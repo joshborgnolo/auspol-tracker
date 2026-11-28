@@ -524,6 +524,17 @@ function parseEtCsv(text) {
 // ---------- merge ---------------------------------------------------------------
 const closeDate = (a, b, slack = 5) => a && b && Math.abs(Date.parse(a) - Date.parse(b)) <= slack * 864e5;
 
+// A stale witness date does not make the same published reading a second wave.
+// Require the release URL, sample and every reported figure, never a date-or-house match alone.
+const sameLeadEvidence = (a, b) => {
+  const url = b.sourceUrl || b.urls?.[0];
+  if (!url || a.sourceUrl !== url || a.series !== b.series || a.firm !== b.firm || a.pair !== b.pair || a.sample !== b.sample) return false;
+  const measure = l => l.series === "preferredPremier"
+    ? Object.keys(l.values || {}).sort().map(k => [k, l.values[k]])
+    : [l.leader, l.pos, l.neg, l.dk, l.net];
+  return JSON.stringify(measure(a)) === JSON.stringify(measure(b));
+};
+
 /* A wiki row merges a CSV row when firm matches and the END dates are close.
    Approx wiki dates ("May – Jun") can sit weeks from the CSV fieldwork end —
    widen to 45 days for approx rows, preferring CSV dates after a merge. */
@@ -600,7 +611,8 @@ const crossCheck = async () => {
   const missingPolls = wikiPolls.filter((w) => !ours.polls.some((p) => pollRowCoversWitness(p, w))).map((w) => ({ firm: w.firm, fwEnd: w.fwEnd, pollster: w.firmRaw }));
   const csvMissing = csvRows.filter((c) => !ours.polls.some((p) => comparisonFirm(p.firm) === comparisonFirm(c.firm) && closeDate(p.fwEnd, c.fwEnd))).map((c) => ({ firm: c.firm, fwEnd: c.fwEnd }));
   const haveLead = new Set(ours.leadership.map((l) => `${l.series}|${comparisonFirm(l.firm)}|${l.date}|${l.leader || l.pair}`));
-  const missingLead = leaders.filter((l) => !haveLead.has(`${l.series}|${comparisonFirm(l.firm)}|${l.date}|${l.leader || l.pair}`)).map((l) => ({ series: l.series, firm: l.firm, date: l.date }));
+  const missingLead = leaders.filter((l) => !haveLead.has(`${l.series}|${comparisonFirm(l.firm)}|${l.date}|${l.leader || l.pair}`)
+    && !ours.leadership.some((p) => sameLeadEvidence(p, l))).map((l) => ({ series: l.series, firm: l.firm, date: l.date }));
   const findings = { missingPolls, csvMissing, missingLead };
   const n = missingPolls.length + csvMissing.length + missingLead.length;
   if (FLAG("json")) console.log(JSON.stringify({ missing: n, ...findings }));
@@ -690,4 +702,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   main().catch((e) => { console.error("FAIL", e.message); process.exit(1); });
 }
 
-export { parseLaTables, parse3pp, parseLeadership, parseEtCsv, parseDateLabel, firmId, mergeRows, pollRowCoversWitness };
+export { parseLaTables, parse3pp, parseLeadership, parseEtCsv, parseDateLabel, firmId, mergeRows, pollRowCoversWitness, sameLeadEvidence };
