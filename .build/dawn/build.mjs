@@ -270,6 +270,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       .replace("/*{{FILTERSCSS}}*/", "");
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
+      .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
       .replace("{{DATA}}", () => JSON.stringify(PG).replace(/</g, "\\u003c"))
@@ -286,8 +287,10 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const mainData = modelContext.window.AUSPOL;
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: {}, markup: { ...demographicsMarkup, shifts: () => shiftsMarkup(mainData) } });
+  const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
-    fill: {}, markup: issuesMarkup(mainData.issues) });
+    fill: { issuesHist: () => "/dawn/" + issueHist },
+    markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(mainData.issues).replace(/</g, "\\u003c") } });
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek } });
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
@@ -423,7 +426,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { issues, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

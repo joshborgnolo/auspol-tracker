@@ -10,6 +10,7 @@
 <title>Issues · auspol tracker</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{issuesHist}}" as="fetch" crossorigin data-issueshist>
 <style>
 /*{{SHARED:css}}*/
 
@@ -39,6 +40,9 @@
 .ownership-verdict{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);margin:0 0 8px}
 .ownership-dots{display:inline-flex;align-items:center;gap:3px;flex:none}
 .ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}
+#ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+#ownership-history .opts,#over-time .opts{margin-top:0}
+#ownership-history .pick select,#over-time .pick select{width:auto;max-width:min(70vw,20em)}
 @media(min-width:680px){
   #ownership .issue-choice{display:none}
   .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
@@ -115,29 +119,44 @@
     <p class="src">Whiskers show 95% credible intervals. A party leads when it beats the runner-up in at least 97.5% of model draws.</p>
   </div>
 </section>
-<section class="sec issue-section" id="ownership-history" aria-labelledby="ownership-history-heading">
-  <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="ownership-history-heading">Who is best on each issue over time?</h2><p class="dek">Estimated share naming Labor, the Coalition or One Nation as best on each issue, month by month, among voters choosing one of the three.</p></header>
-    {{ownershipHistory}}
-    <p class="src">Lines show model estimates; shaded bands show 95% credible intervals.</p>
+<section class="sec" id="ownership-history" data-sec="issues" aria-labelledby="ownership-history-heading">
+  <i class="snap" aria-hidden="true"></i><div class="wrap votes">
+    <header class="hd"><h2 id="ownership-history-heading">Who is best on each issue over time?</h2><p class="dek">Estimated share naming each party as best on the issue, month by month.</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><label class="pick"><span class="pl">Issue&nbsp;</span><select id="ownership-history-issue"></select></label></div></div>
+    <div class="fig" id="ownership-history-fig"><div class="tip" aria-live="polite"></div><svg id="ownership-history-svg" tabindex="0" aria-label="Best party on the selected issue, month by month. Use the left and right arrow keys to read values month by month."></svg></div>
+    <p class="src" id="ownership-history-src"></p><div class="sr"><table id="ownership-history-table"></table></div>
   </div>
 </section>
-<section class="sec issue-section" id="over-time" aria-labelledby="over-time-heading">
-  <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="over-time-heading">How priorities have changed</h2><p class="dek">Estimated share naming the issue among their top three, month by month since the 2025 election.</p></header>
-    {{history}}
-    <p class="src">The shaded band shows the model’s 95% credible interval.</p>
+<section class="sec" id="over-time" data-sec="issues" aria-labelledby="over-time-heading">
+  <i class="snap" aria-hidden="true"></i><div class="wrap votes">
+    <header class="hd"><h2 id="over-time-heading">How priorities have changed</h2><p class="dek">Estimated share naming the issue among their top three, month by month.</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><label class="pick"><span class="pl">Issue&nbsp;</span><select id="over-time-issue"></select></label></div></div>
+    <div class="fig" id="over-time-fig"><div class="tip" aria-live="polite"></div><svg id="over-time-svg" tabindex="0" aria-label="Issue salience, month by month. Use the left and right arrow keys to read values month by month."></svg></div>
+    <p class="src" id="over-time-src"></p><div class="sr"><table id="over-time-table"></table></div>
   </div>
 </section>
 </main>
+<script id="dawn-data" type="application/json">{{DATA}}</script>
+<script id="issue-data" type="application/json">{{issueData}}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}};
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{SHARED:sky}}*/
-/*{{SHARED:nav}}*/
+/*{{SHARED:dates}}*/
+const DATA=JSON.parse($('#dawn-data').textContent);
+const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null})).filter(t=>t.b==null||t.b>1990);
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:0}]},PVSEL=new Set();
+const NOWX=isoX(DATA.asOf),ELX=isoX(DATA.election.date);
+/*{{SHARED:window}}*/
+/*{{CHARTWINDOWS}}*/
+const POLLS_HREF="../polls/";
+/*{{SHARED:chart}}*/
+/*{{SHARED:events}}*/
 for(const select of $$('[data-issue-picker]')){
   const ownership=select.closest("#ownership");
   const overview=matchMedia("(min-width:680px)");
@@ -148,6 +167,8 @@ for(const select of $$('[data-issue-picker]')){
   select.addEventListener('change',choose);
   choose();
 }
+/*{{ISSUECHARTJS}}*/
+/*{{SHARED:nav}}*/
 }
 </script>
 </body>

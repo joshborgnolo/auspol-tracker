@@ -28,6 +28,7 @@ import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, 
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { issuesMarkup } from "./dawn/issues.mjs";
+import { issueHistoryMonths } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -300,6 +301,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!/\{\{[A-Za-z]+\}\}|\/\*\{\{STARS\}\}\*\//.test(html), "every placeholder filled");
   ok(fs.existsSync(path.join(tmp, "dawn", r.hist)), "the past terms' sidecar is beside the page");
   ok(html.includes(`href="${r.hist}"`), "and the page names it");
+  ok(/^issueshist\.[0-9a-f]{8}\.json$/.test(r.issuesHist), "the long issue history has its own hashed sidecar");
+  eq(fs.readFileSync(path.join(tmp, "dawn", r.issuesHist), "utf8"), fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/issues-history.json"), "utf8"), "Dawn carries the model's long issue history verbatim");
+  const builtIssues = fs.readFileSync(r.issues, "utf8");
+  ok(builtIssues.includes(`href="/dawn/${r.issuesHist}"`), "the issue page points at its matching long-history sidecar");
   ok(html.includes(`/assets/fonts/${font}`), "the face from the site's fonts");
   const data = JSON.parse(html.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   eq(data.weeks.length, D0.weeks.length, "the page carries the data");
@@ -366,23 +371,25 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
     eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
     ok(oneNation.includes("axis 0–60%") && oneNation.includes("48%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
-    const monthly = [["2026-09",30,40,30,2,3,4],["2026-10",35,35,30,2.5,3.5,4.5],["2026-11",40,35,25,3,4,5]];
-    const ownHistory = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership }, monthly }] }).ownershipHistory();
-    eq((ownHistory.match(/<polyline/g) || []).length, 3, "issues: the ownership history draws one monthly line per party");
-    eq((ownHistory.match(/<polygon/g) || []).length, 3, "issues: each party has its 95% interval band");
-    for (const party of ["alp", "lnp", "on"]) {
-      ok(ownHistory.includes(`stroke="var(--${party})"`), `issues: the ${party} line uses its party colour`);
-      ok(ownHistory.includes(`--party:var(--${party})`), `issues: the ${party} key uses the same colour`);
-    }
-    ok(ownHistory.includes('id="ownership-history-immigration"') && ownHistory.includes('<option value="ownership-history-immigration">Immigration</option>'), "issues: the history picker selects the drawn issue");
-    ok(ownHistory.includes(">10%</text>") && ownHistory.includes(">50%</text>"), "issues: the y scale covers every party's interval without wasting the 0–100 range");
-    ok(ownHistory.includes("Sept 2026") && ownHistory.includes("Nov 2026") && ownHistory.includes("<td>30% ± 4%</td>"), "issues: the monthly table preserves months, shares and interval half-widths");
-    eq(issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership }, monthly: [] }] }).ownershipHistory(), "<p>No estimates are available.</p>", "issues: no ownership history produces no empty chart");
+    const item = { monthly: [["2026-11",30,40,30,2,3,4]], salMonthly: [["2026-11",38,4,34,42]] };
+    const longHistory = { own: { months: [["2019-01",42,38.5,45.5]] }, sal: { months: [["2019-01",31,26,36]] } };
+    const currentOwn = issueHistoryMonths(item, null, "own", false)[0];
+    assert.deepEqual(currentOwn.ys, [30,40,30], "issues: the current ownership chart retains all three parties");
+    assert.deepEqual(currentOwn.lo, [28,37,26], "issues: current party intervals use their own half-widths");
+    const oldOwn = issueHistoryMonths(item, longHistory, "own", true)[0];
+    assert.deepEqual(oldOwn.ys, [42,58], "issues: historical ownership recombines Labor and the Coalition to 100%, with no fake One Nation zero");
+    assert.deepEqual(oldOwn.lo, [38.5,54.5], "issues: the Coalition's interval is mirrored from Labor's in the two-party view");
+    assert.deepEqual(oldOwn.hi, [45.5,61.5], "issues: the mirrored interval even preserves fractional points");
+    eq(issueHistoryMonths(item, null, "own", true).length, 0, "issues: no history yields no misleading current-basis line in a previous term");
+    eq(issueHistoryMonths(item, longHistory, "sal", true)[0].lo[0], 26, "issues: long salience reads its lower interval from the long-series layout");
     const issueBuilt = fs.readFileSync(path.join(ROOT, "dawn", "issues", "index.html"), "utf8");
-    const historySection = issueBuilt.match(/<section class="sec issue-section" id="ownership-history"[\s\S]*?<\/section>/)[0];
-    eq((historySection.match(/<option value=/g) || []).length, (historySection.match(/<svg class="issue-line ownership-trend"/g) || []).length, "issues: every issue in the built history picker has a chart");
-    ok(historySection.includes(">Economic management</option>"), "issues: the full-width history picker keeps the full Economic management label");
-    ok(historySection.includes("Who is best on each issue over time?") && historySection.includes("among voters choosing one of the three"), "issues: the built panel names the measure and its denominator");
+    for (const id of ["ownership-history", "over-time"]) {
+      const section = issueBuilt.match(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<\\/section>`))[0];
+      ok(section.includes('class="wrap votes"') && section.includes(`id="${id}-fig"`) && section.includes("data-win"), `issues: ${id} uses the full-screen Votes chart layout and its window`);
+      ok(section.includes(`id="${id}-issue"`) && section.includes(`id="${id}-table"`), `issues: ${id} has its own issue selector and accessible monthly table`);
+    }
+    ok(issueBuilt.includes("One Nation was not offered before late 2025"), "issues: the source explains why older ownership windows use a different denominator");
+    ok(issueBuilt.includes("id=\"issue-data\"") && issueBuilt.includes("data-issueshist"), "issues: current data and the long-history sidecar are wired into the page");
   }
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
