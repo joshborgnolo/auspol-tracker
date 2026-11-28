@@ -801,8 +801,9 @@ function settleOutcomeLabels(svg, upLimit, dnLimit) {
     el, length: el.getTotalLength(), pad: 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2,
   }));
   const touches = (label) => {
-    if (!data.length) return false;
     const b = label.getBBox();
+    // nor on the other mark: two nudged off the data must not land on each other
+    if (labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; })) return true;
     return data.some((d) => {
       for (const at of [...Array(Math.ceil(d.length / 2)).keys(), d.length]) {
         const p = d.el.getPointAtLength(at), qx = Math.max(b.x, Math.min(p.x, b.x + b.width)), qy = Math.max(b.y, Math.min(p.y, b.y + b.height));
@@ -953,7 +954,7 @@ function chart(o){
     tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=cls==='idle'?(L.W-L.ML)+'px':'';tip.innerHTML=html;
     const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
   }
-  function idle(){if(!L)return;if(o.use)o.use();const ww=winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
+  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
   function show(kind,i,quiet){
     mode=kind;cur=i;const {S,x,y,MT,PH,W,ML,MR,sg,eg}=L;let s='';
     if(kind==='stop'){

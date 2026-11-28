@@ -620,37 +620,53 @@ function PubOpTracker(props) {
   if (props.c.id === "immigration-less" && window.dawnImmigration) return <PubOpImmigration {...props} model={window.dawnImmigration} />;
   return props.c.form === "longrun" ? <PubOpLongRun {...props} /> : <PubOpPollsTracker {...props} />;
 }
+/* Dawn only (window.dawnImmigration): the immigration question as one modelled
+   line (.build/dawn/immigration-model.mjs), drawn as Dawn's votes charts are –
+   its two-way switch, the y unit on the top tick alone, the figure at the
+   line's end – with each pollster's own readings one press away. */
 function PubOpImmigration({ c, houses, topic, model }) {
-  const [raw,setRaw]=React.useState(false);
-  const narrow=useNarrow(MQ_PHONE);
-  const {trend,rows,sources}=model, latest=trend[trend.length-1];
-  const colour="var(--pubop-w0)", fmt=v=>v.toFixed(1)+"%";
-  const points=trend.map(q=>({x:q.x,y:q.v})), first=points[0].x;
-  const yearTicks=[];
-  for(let y=Math.ceil(first/2)*2;y<=latest.x;y+=narrow?4:2)yearTicks.push({x:y,label:String(y)});
-  const lo=Math.floor(Math.min(...trend.map(q=>q.lo),...rows.map(q=>q.v))/10)*10;
-  const hi=Math.ceil(Math.max(...trend.map(q=>q.hi),...rows.map(q=>q.v))/10)*10;
-  const yTicks=Array.from({length:(hi-lo)/10+1},(_,i)=>lo+10*i);
-  const month=x=>new Date(Date.UTC(Math.floor(x),Math.min(11,Math.floor((x%1)*12)),15)).toLocaleDateString("en-AU",{month:"short",year:"numeric",timeZone:"UTC"});
-  const name=r=>r.house==="lowy"?"Lowy":pubopHouse(r,houses);
+  const [raw, setRaw] = React.useState(false);
+  const narrow = useNarrow(MQ_PHONE);
+  const views = [[false, "Model estimate"], [true, "By pollster"]];
+  const pick = (v) => setRaw(v);
+  const keys = (e) => {
+    if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+    e.preventDefault();
+    pick(!raw);
+    const other = e.currentTarget.parentElement.children[raw ? 0 : 1];
+    if (other) other.focus();
+  };
+  const { trend, rows, sources } = model, latest = trend[trend.length - 1];
+  const colour = "var(--pubop-w0)", fmt = (v) => v.toFixed(1) + "%";
+  const points = trend.map((q) => ({ x: q.x, y: q.v })), first = points[0].x;
+  const yearTicks = [];
+  for (let y = Math.ceil(first / 2) * 2; y <= latest.x; y += narrow ? 4 : 2) yearTicks.push({ x: y, label: String(y) });
+  const lo = Math.floor(Math.min(...trend.map((q) => q.lo), ...rows.map((q) => q.v)) / 10) * 10;
+  const hi = Math.ceil(Math.max(...trend.map((q) => q.hi), ...rows.map((q) => q.v)) / 10) * 10;
+  const yTicks = Array.from({ length: (hi - lo) / 10 + 1 }, (_, i) => lo + 10 * i);
+  const month = (x) => new Date(Date.UTC(Math.floor(x), Math.min(11, Math.floor((x % 1) * 12)), 15)).toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+  const name = (r) => (r.house === "lowy" ? "Lowy" : pubopHouse(r, houses));
+  const METHOD = { telephone: "telephone", lia: "Life in Australia", blended: "blended sample" };
+  const survey = (r) => name(r) + (r.house === "scanlon" && METHOD[r.method] ? ", " + METHOD[r.method] : "");
   return <div className="pubop-tracker">
-    <label>View <select value={raw?"polls":"estimate"} onChange={e=>setRaw(e.target.value==="polls")}>
-      <option value="estimate">Model estimate</option><option value="polls">Pollster comparison</option>
-    </select></label>
-    {raw?<PubOpPollsTracker c={c} houses={houses} topic={topic}/>:<>
-      <p className="pubop-tlab">What share of Australians think immigration is too high?</p>
-      <p className="pubop-tdek"><b>{fmt(latest.v)}</b> on Scanlon’s current question in {month(latest.x)}. The 95% credible interval is {fmt(latest.lo)}–{fmt(latest.hi)}.</p>
-      <div className="card rd-card pubop-chart"><TrendChart heightPx={narrow?260:330} series={[{label:"Estimate",color:colour,points}]}
-        credibleBand={trend} spine={points} xDomain={[first-.15,latest.x+.15]} yDomain={[lo,hi]} yTicks={yTicks} xTicks={yearTicks}
-        notes={yTicks.map(y=>({y,text:y+"%"}))} fmt={fmt} tooltipTitle={i=>month(points[i].x)}
-        scatter={rows.map(r=>({x:r.x,y:r.v,label:"Published",color:"var(--mute)",meta:{pollster:name(r),dateLabel:r.label}}))}
-        copy={{title:"Immigration is too high, estimated share"}}/></div>
-      <p className="pubop-tdek">Dots show published readings. The line estimates the share who would give this answer on Scanlon’s current survey. Shading gives its 95% credible interval.</p>
+    <div className="ctl"><div className="seg" role="radiogroup" aria-label="Immigration view">
+      {views.map(([v, label]) => <button type="button" role="radio" key={label} aria-checked={raw === v} tabIndex={raw === v ? 0 : -1} onClick={() => pick(v)} onKeyDown={keys}>{label}</button>)}
+    </div></div>
+    {raw ? <PubOpPollsTracker c={c} houses={houses} topic={topic} /> : <>
+      <p className="pubop-tlab">Share saying immigration is too high</p>
+      <p className="pubop-tdek">An estimated <b>{fmt(latest.v)}</b> in {month(latest.x)} (95% interval {fmt(latest.lo)}–{fmt(latest.hi)}), as Scanlon’s current survey would read it.</p>
+      <div className="pubop-chart"><TrendChart heightPx={narrow ? 260 : 330} series={[{ label: "Estimate", color: colour, points }]}
+        smooth credibleBand={trend} spine={points} xDomain={[first - .15, latest.x + .15]} yDomain={[lo, hi]} yTicks={yTicks} xTicks={yearTicks}
+        notes={yTicks.map((y) => ({ y, text: y === hi ? y + "%" : String(y) }))} fmt={fmt} tooltipTitle={(i) => month(points[i].x)}
+        ends={[{ name: "Estimate", abbr: "Est.", color: colour, y: latest.v, v: latest.v }]} endX={latest.x}
+        scatter={rows.map((r) => ({ x: r.x, y: r.v, label: "Published", color: "var(--mute)", meta: { pollster: survey(r), dateLabel: r.label } }))}
+        copy={{ title: "Share saying immigration is too high, estimated" }} /></div>
+      <p className="src">Dots are published readings, each on its own survey’s terms. The line is the model’s estimate of what Scanlon’s current survey would find, with its 95% interval.</p>
       <details className="pubop-ledger"><summary>Surveys and method</summary>
-        <p>The model allows opinion to move over time and each survey to read higher or lower. Scanlon’s telephone, Life in Australia and blended surveys have separate offsets, as do Lowy’s earlier and later methods. Annual archive readings are positioned approximately within each year.</p>
-        <p>{model.pooled?"Questions asking whether numbers should fall also contribute, each on its own survey’s terms.":"Only questions about whether the current level is too high contribute. Polls asking whether numbers should fall appear in the pollster comparison."}</p>
+        <p>The model lets opinion move over time and lets each survey method read higher or lower than Scanlon’s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today’s. Lowy’s methods to 2018 and from 2019 are measured separately. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy).</p>
+        <p>{model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. Polls asking whether numbers should fall are in the view by pollster."}</p>
         <p><a href={sources.scanlon}>Scanlon, figure 17</a> · <a href={sources.lowy}>Lowy, immigration rate</a></p>
-        <table><thead><tr><th>Survey</th><th>Wave</th><th>Published share</th></tr></thead><tbody>{rows.slice().reverse().map(r=><tr key={r.key+r.x}><td>{name(r)}</td><td>{r.label}</td><td>{r.v}%</td></tr>)}</tbody></table>
+        <table><thead><tr><th>Survey</th><th>Wave</th><th>Published share</th></tr></thead><tbody>{rows.slice().reverse().map((r) => <tr key={r.key + r.x}><td>{survey(r)}</td><td>{r.label}</td><td>{r.v}%</td></tr>)}</tbody></table>
       </details>
     </>}
   </div>;

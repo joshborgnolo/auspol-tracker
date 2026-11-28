@@ -1,11 +1,12 @@
 // All shares and intervals are the main site's fitted estimates.
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation" };
 const partyColour = k => k === "onp" ? "on" : k;
-const pct = n => Number(n.toFixed(1)) + "%";
+// one decimal throughout, as the votes charts print their figures
+const pct = n => n.toFixed(1) + "%";
 
 function bar(label, value, low, high, colour, scale = 100) {
   const interval = Number.isFinite(low) && Number.isFinite(high), position = value => 100*value/scale;
-  const axis = scale === 100 ? "" : `, axis 0–${pct(scale)}`;
+  const axis = scale === 100 ? "" : `, axis 0–${scale}%`;
   return `<div class="issue-row" title="${label}: ${pct(value)}${interval ? `, 95% credible interval ${pct(low)}–${pct(high)}` : ""}${axis}">
     <span>${label}</span><span class="issue-track" aria-hidden="true"><i style="width:${position(value)}%;background:${colour}"></i>
     ${interval ? `<b style="left:${position(low)}%;width:${position(high-low)}%"></b>` : ""}</span><strong>${pct(value)}</strong>
@@ -15,7 +16,7 @@ function bar(label, value, low, high, colour, scale = 100) {
 function picker(items, id, render, grid = false) {
   if (!items.length) return "<p>No estimates are available.</p>";
   const options = items.map(i => `<option value="${id}-${i.id}">${i.label}</option>`).join("");
-  return `<label class="issue-choice">Issue <select data-issue-picker>${options}</select></label>
+  return `<div class="issue-choice pick"><span class="pl">Issue&nbsp;</span><select data-issue-picker aria-label="Issue">${options}</select></div>
     <div${grid ? ' class="ownership-grid"' : ""}>${items.map((item, i) => `<div class="issue-result" id="${id}-${item.id}"${i && !grid ? " hidden" : ""}>${render(item)}</div>`).join("")}</div>`;
 }
 
@@ -29,6 +30,46 @@ function ownershipVerdict(own) {
   return `<p class="ownership-verdict">No clear leader</p>`;
 }
 
+/* ---------- the heads, each a finding the model's own tests carry ----------
+   What matters: the top issue is "far ahead" only when its 95% interval clears the runner-up's by
+   more than ten points, "tops" when it clears it at all, else the two lead together. Who is best:
+   a party "leads" an issue only where the model's leadSig says so (ahead of the runner-up in 97.5%
+   of draws). One issue's share over time: a monthly change is named only when changeSig. */
+const lower = s => s.charAt(0).toLowerCase() + s.slice(1);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1);
+const IN_WORDS = k => k === "lnp" ? "the Coalition" : parties[k];
+export function prioritiesHead(ranked) {
+  const [top, next] = ranked;
+  if (!top) return "What matters to voters";
+  if (!next) return `${top.label} is voters’ top concern`;
+  if (top.imp.lo > next.imp.hi + 10) return `${top.label} is far ahead of every other concern`;
+  if (top.imp.lo > next.imp.hi) return `${top.label} tops voters’ concerns`;
+  return `${top.label} and ${lower(next.label)} lead voters’ concerns`;
+}
+export function ownershipHead(items) {
+  const owned = items.filter(i => i.own), led = {};
+  for (const i of owned) if (i.own.leadSig) (led[i.own.lead] ||= []).push(lower(i.label));
+  const ranked = Object.entries(led).sort((a, b) => b[1].length - a[1].length);
+  if (!ranked.length) return "No party has a clear lead on any of the main issues";
+  const parts = ranked.map(([k, names], j) => `${j ? IN_WORDS(k) : cap(IN_WORDS(k))}${j ? " on " : " leads on "}${list(names)}`);
+  return parts.join(", ");
+}
+export function ownerHead(item) {
+  const o = item.own, what = lower(item.label);
+  if (!o) return `Who is best on ${what}?`;
+  if (o.leadSig) return `${cap(IN_WORDS(o.lead))} leads on ${what}`;
+  if (o.pairSig) return `${cap(IN_WORDS(o.lead))} and ${IN_WORDS(o.runner)} are ahead on ${what}, with neither clearly first`;
+  return `No party has a clear lead on ${what}`;
+}
+export function salienceHead(item) {
+  const m = item.imp, what = lower(item.label);
+  if (!m) return `How ${what} has ranked among voters’ concerns`;
+  const moved = m.changeSig ? `, ${m.chg > 0 ? "up" : "down"} ${Math.abs(m.chg).toFixed(1)} points in a month` : "";
+  return `${Math.round(m.v)}% of voters put ${what} among their top three concerns${moved}`;
+}
+export const issueHeads = data => ({ ...data, list: (data?.list || []).map(i => ({ ...i, heads: { own: ownerHead(i), sal: salienceHead(i) } })) });
+
 export function issuesMarkup(data) {
   const items = data?.list || [];
   const ranked = items.filter(i => Number.isFinite(i.imp?.v)).sort((a,b) => b.imp.v-a.imp.v);
@@ -36,7 +77,12 @@ export function issuesMarkup(data) {
   const owned = items.filter(i => i.own).map(i => ({...i, label: i.label === "Economic management" ? "Economic mgmt" : i.label}));
   const ownershipValues = owned.flatMap(({own: o}) => [...Object.values(o.v), ...Object.values(o.hi || {})]).filter(Number.isFinite);
   const ownershipScale = ownershipValues.length ? Math.max(10,Math.ceil(Math.max(...ownershipValues)/10)*10) : 100;
+  const first = key => items.find(i => (key === "own" ? i.monthly : i.salMonthly)?.length > 1);
   return {
+    prioritiesHead: () => prioritiesHead(ranked),
+    ownershipHead: () => ownershipHead(items),
+    ownerHead: () => (first("own") ? ownerHead(first("own")) : "Who is best on each issue over time?"),
+    salienceHead: () => (first("sal") ? salienceHead(first("sal")) : "How priorities have changed"),
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),

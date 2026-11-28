@@ -1,5 +1,5 @@
-import { issuesMarkup } from "./issues.mjs";
-import { demographicsMarkup, shiftsMarkup } from "./demographics.mjs";
+import { issuesMarkup, issueHeads } from "./issues.mjs";
+import { demographicsMarkup, shiftsData } from "./demographics.mjs";
 /* /dawn/ – a trial design for the site (the owner's "auspol.html" mock-up,
    Nov 2026), wired to the site's own data and linked from nowhere.
 
@@ -18,8 +18,8 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
-import { cohesionModel } from "./cohesion-model.mjs";
-import { copyFor, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, emapChapeau, emapHead, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
+import { cohesionMonths } from "./cohesion-model.mjs";
+import { copyFor, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { disagreeData } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
@@ -267,7 +267,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
                     ...Object.fromEntries(Object.entries(markup).map(([k, f]) => [k, f(PG)])) };
     let h = fs.readFileSync(path.join(HERE, template), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
-      .replace("/*{{FILTERSCSS}}*/", "");
+      .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
@@ -285,16 +286,24 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const modelContext = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
   const mainData = modelContext.window.AUSPOL;
+  /* the shifts chart's figures, with its heads and deks written here by rule */
+  const shiftSets = shiftsData(mainData).map((set) => ({ ...set, pairs: set.pairs.map((p) => ({ ...p,
+    head: shiftHead(p), dek: shiftDek(p, D.election.date), who: [groupWords(p.a), groupWords(p.b)] })) }));
+  const firstShift = shiftSets[0] && shiftSets[0].pairs[0];
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
-    fill: {}, markup: { ...demographicsMarkup, shifts: () => shiftsMarkup(mainData) } });
+    fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
+            shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
+    markup: { ...demographicsMarkup,
+      shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
+      shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/dawn/" + issueHist },
-    markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(mainData.issues).replace(/</g, "\\u003c") } });
+    markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek } });
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
-    extra: () => {
+    extra: (raw) => {
       const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
       const cohesion = read("social-cohesion.json");
       const polls = read("polls.json").direction.filter(r => r.pollster === "SEC Newgate");
@@ -302,16 +311,22 @@ return menuPageShortcuts(document.getElementById("menu"));})();
         const poll = polls.find(r => r.date.startsWith(date));
         return [date, good, poor, poll?.sampleEff || (poll?.sample || 1500) / 1.6];
       });
-      const lifeHistory = read("life-satisfaction-history.json").series;
-      const demos = read("demosau-one-offs.json").one_offs.find(s => s.id === "life-satisfaction");
-      const score = demos.data.tables.find(t => t.name === "Index scores").rows.find(r => r[0] === "Life Satisfaction Score");
-      lifeHistory.push({ key: "demos", house: "DemosAU", question: demos.question,
-        answers: "Five responses from very satisfied to very unsatisfied. DemosAU converts these to an index out of 100.",
-        scale: "0–100", source: demos.articleUrl, readings: [[demos.waveDate, Number(score[1])]] });
-      return { cohesion: { ...cohesion, trend: cohesionModel(waves) }, lifeHistory };
+      /* the older readings drawn as other surveys: each a 0-10 mean (or the archive's own 0-10
+         conversion) on its survey's own question. Left out: ANUpoll's chart readings (read off a
+         chart to 0.1, on the old panel; its published means are already the line's own dots, and
+         the site's rule is never to file values read off that chart) and DemosAU's index, which
+         the site's data notes isn't comparable with a 0-10 average */
+      const lifeHistory = read("life-satisfaction-history.json").series.filter((s) => s.key !== "anuFigure");
+      const months = cohesionMonths(waves);
+      const col = (i) => cohesion.scanlon.map((r) => [r[0], r[i + 1]]);
+      const heads = { sec: cohesionHead(months, raw.election.date), secDek: cohesionDek(months),
+        index: cohesion.domains.map((d, i) => cohesionIndexHead(d, cohesion.scanlon.at(-1)[i + 1])),
+        indexDek: cohesion.domains.map((d, i) => cohesionIndexDek(d, col(i))) };
+      return { cohesion: { ...cohesion, months, heads }, lifeHistory };
     },
     markup: { questionPanels: moodQuestionPanels },
-    fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek } });
+    fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek,
+      cohesionHead: (M) => M.cohesion.heads.sec, cohesionDek: (M) => M.cohesion.heads.secDek } });
   const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
     fill: { chapeau: cycleChapeau, primaryHead: (C) => cycleHead(C, "primary"), primaryDek: (C) => cycleDek(C, "primary"), netHead: (C) => cycleHead(C, "net"), netDek: (C) => cycleDek(C, "net"),
             ppmHead: (C) => cycleHead(C, "ppmm"), ppmDek: (C) => cycleDek(C, "ppmm"), opprHead: (C) => cycleHead(C, "oppr"), opprDek: (C) => cycleDek(C, "oppr") },
@@ -333,7 +348,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     EM.lastYear = EM.history.at(-1).y;
     /* the full map's script and styles, by content, so a cached copy never outlives a change */
     const asset = (f) => "/map/" + f + "?v=" + crypto.createHash("sha256").update(fs.readFileSync(path.join(mapRoot, "map", f))).digest("hex").slice(0, 8);
-    const words = { MAPCSS: asset("map.css"), MAPJS: asset("map.js"), LASTY: EM.lastYear, FONT: "/assets/fonts/" + font, chapeau: esc(emapChapeau(EM)), mapHead: esc(heads[EM.lastYear]), closestHead: esc(closestHead(EM)) };
+    const words = { MAPCSS: asset("map.css"), MAPJS: asset("map.js"), LASTY: EM.lastYear, FONT: "/assets/fonts/" + font, chapeau: esc(emapChapeau(EM)), senateChapeau: esc(emapSenateChapeau(EM)), mapHead: esc(heads[EM.lastYear]), closestHead: esc(closestHead(EM)) };
     let h = fs.readFileSync(path.join(HERE, "template-emap.html"), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "");
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))

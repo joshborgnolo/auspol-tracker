@@ -333,6 +333,19 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   .nav:not(.over) .logo,.nav:not(.over) .mark .mk,.nav:not(.over) .mk>span{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{animation:none}}
+.fd-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:32px;padding:4px 10px 4px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:500 13.5px/1.25 var(--sans);cursor:pointer;max-width:100%}
+.fd-trigger:hover{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.fd-trigger:disabled{opacity:.45;cursor:default}
+.fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-chev{width:18px;height:18px;flex:none;transition:transform .16s}
+.fd-trigger[aria-expanded="true"] .fd-chev{transform:rotate(180deg)}
+.fd-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 2 * var(--g));max-height:min(60vh,420px);overflow:auto;display:grid;align-self:start;gap:2px;padding:8px;background:var(--bg);border:1px solid var(--rule2);border-radius:16px;box-shadow:0 4px 24px rgb(20 10 40/.1);font-size:13.5px}
+.fd-pop[hidden]{display:none}
+.fd-opt{display:block;width:100%;padding:5px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:400 13.5px/1.35 var(--sans);text-align:left;cursor:pointer}
+.fd-opt:hover,.fd-opt:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.fd-opt[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.fd-opt:disabled{opacity:.4;cursor:default}
+.fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
 /* the hero is a column chart: a column a leader, highest first, up from the zero line when more approve
    and down when more disapprove. The figure rides the column's end; the white line is where the leader
@@ -787,8 +800,9 @@ function settleOutcomeLabels(svg, upLimit, dnLimit) {
     el, length: el.getTotalLength(), pad: 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2,
   }));
   const touches = (label) => {
-    if (!data.length) return false;
     const b = label.getBBox();
+    // nor on the other mark: two nudged off the data must not land on each other
+    if (labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; })) return true;
     return data.some((d) => {
       for (const at of [...Array(Math.ceil(d.length / 2)).keys(), d.length]) {
         const p = d.el.getPointAtLength(at), qx = Math.max(b.x, Math.min(p.x, b.x + b.width)), qy = Math.max(b.y, Math.min(p.y, b.y + b.height));
@@ -939,7 +953,7 @@ function chart(o){
     tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=cls==='idle'?(L.W-L.ML)+'px':'';tip.innerHTML=html;
     const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
   }
-  function idle(){if(!L)return;if(o.use)o.use();const ww=winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
+  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
   function show(kind,i,quiet){
     mode=kind;cur=i;const {S,x,y,MT,PH,W,ML,MR,sg,eg}=L;let s='';
     if(kind==='stop'){

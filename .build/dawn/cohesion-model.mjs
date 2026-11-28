@@ -1,6 +1,9 @@
 // Factor the multinomial into fair vs other, then good vs poor among the rest.
 // Independent Gaussian random walks on the two logits. Integrate each over
 // an equally weighted grid of monthly step sizes and smooth backwards.
+// The walks step month by month, so the months between surveys have an
+// estimate too (a month with no survey has no data: n = 0). cohesionMonths
+// gives every month, cohesionModel the survey months alone.
 const logits = Array.from({length:151}, (_,i)=>(i-75)*0.04);
 const p = logits.map(x=>1/(1+Math.exp(-x)));
 const unit = a => { const s=a.reduce((x,y)=>x+y,0); return a.map(x=>x/s); };
@@ -41,20 +44,32 @@ function fit(waves, conditional, speeds){
   }));
 }
 
-export function cohesionModel(waves,speeds=[0.04,0.09,0.18,0.36]){
-  const fair=fit(waves,false,speeds), balance=fit(waves,true,speeds);
-  return waves.map(([date,g,b],i)=>{
-    const summarize=positive=>{
-      const mass=new Float64Array(1001);let mean=0;
+const monthName=k=>`${Math.floor((k-1)/12)}-${String((k-1)%12+1).padStart(2,'0')}`;
+
+export function cohesionMonths(waves,speeds=[0.04,0.09,0.18,0.36]){
+  const at=new Map(waves.map(w=>[month(w[0]),w])),all=[];
+  for(let k=month(waves[0][0]);k<=month(waves.at(-1)[0]);k++)all.push(at.get(k)||[monthName(k),50,0,0]);
+  const fair=fit(all,false,speeds), balance=fit(all,true,speeds);
+  return all.map(([date],i)=>{
+    // the posterior's mass on a 0.1-point grid, summarised
+    const summarize=(share,lowest=0)=>{
+      const mass=new Float64Array(2001);let mean=0;
       fair[i].post.forEach((w,j)=>balance[i].post.forEach((z,k)=>{
-        const share=100*(1-p[j])*(positive?p[k]:1-p[k]);
-        mass[Math.round(share*10)]+=w*z;mean+=w*z*share;
+        const v=share(p[j],p[k]);
+        mass[Math.round((v-lowest)*10)]+=w*z;mean+=w*z*v;
       }));
       let sum=0,lo,hi;
-      mass.forEach((w,j)=>{sum+=w;if(lo==null&&sum>=0.025)lo=j/10;if(hi==null&&sum>=0.975)hi=j/10});
+      mass.forEach((w,j)=>{sum+=w;if(lo==null&&sum>=0.025)lo=+(j/10+lowest).toFixed(1);if(hi==null&&sum>=0.975)hi=+(j/10+lowest).toFixed(1)});
       return {v:+mean.toFixed(1),lo,hi};
     };
+    const wave=at.get(month(date));
     const other=100*(1-fair[i].forecast);
-    return {date,g,b,good:summarize(true),poor:summarize(false),forecast:[other*balance[i].forecast,other*(1-balance[i].forecast)]};
+    return {date,...(wave?{g:wave[1],b:wave[2]}:{}),
+      good:summarize((f,q)=>100*(1-f)*q),poor:summarize((f,q)=>100*(1-f)*(1-q)),
+      // good less poor, on the joint posterior: what the page's head tests
+      net:summarize((f,q)=>100*(1-f)*(2*q-1),-100),
+      ...(wave?{forecast:[other*balance[i].forecast,other*(1-balance[i].forecast)]}:{})};
   });
 }
+
+export const cohesionModel=(waves,speeds)=>cohesionMonths(waves,speeds).filter(r=>r.g!=null);

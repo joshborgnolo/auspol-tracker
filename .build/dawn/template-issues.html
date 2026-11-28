@@ -26,8 +26,7 @@
 .issue-track i{height:100%;display:block;opacity:.66}
 .issue-track b{position:absolute;top:18%;height:64%;border-inline:1.5px solid var(--ink)}
 .issue-track b::before{content:"";position:absolute;inset:50% 0 auto;border-top:1.5px solid var(--ink)}
-.issue-choice{display:flex;align-items:center;gap:9px;font:600 15px var(--sans);margin-top:18px}
-.issue-choice select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--rule2);border-radius:20px;padding:6px 12px;max-width:80%}
+.issue-choice{display:flex;align-items:center;margin-top:16px}
 .issue-result h3{font:400 clamp(24px,4vw,38px) var(--serif);margin:0 0 8px}
 .issue-party-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:14px}
 .issue-party-key span{display:flex;align-items:center;gap:6px}
@@ -42,7 +41,6 @@
 .ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}
-#ownership-history .pick select,#over-time .pick select{width:auto;max-width:min(70vw,20em)}
 @media(min-width:680px){
   #ownership .issue-choice{display:none}
   .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
@@ -107,30 +105,30 @@
 </section>
 <section class="sec issue-section" id="priorities" aria-labelledby="priorities-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="priorities-heading">What matters to voters</h2><p class="dek">Share naming each issue among their three most important.</p></header>
+    <header class="hd"><h2 id="priorities-heading">{{prioritiesHead}}</h2><p class="dek">% naming each issue among their three most important</p></header>
     <div class="issue-rows">{{priorities}}</div>
     <p class="src">The model puts pollsters’ different questions on the average scale of RedBridge’s and Ipsos’s top-three questions. Whiskers show 95% credible intervals.</p>
   </div>
 </section>
 <section class="sec issue-section" id="ownership" aria-labelledby="ownership-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="ownership-heading">Who is best on each issue?</h2><p class="dek">Among voters naming Labor, the Coalition or One Nation, which party do they trust most to handle the issue?</p></header>
+    <header class="hd"><h2 id="ownership-heading">{{ownershipHead}}</h2><p class="dek">% naming each party best on it, of those naming one of the three</p></header>
     {{trust}}
     <p class="src">Whiskers show 95% credible intervals. A party leads when it beats the runner-up in at least 97.5% of model draws.</p>
   </div>
 </section>
 <section class="sec" id="ownership-history" data-sec="issues" aria-labelledby="ownership-history-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap votes">
-    <header class="hd"><h2 id="ownership-history-heading">Who is best on each issue over time?</h2><p class="dek">Estimated share naming each party as best on the issue, month by month.</p></header>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><label class="pick"><span class="pl">Issue&nbsp;</span><select id="ownership-history-issue"></select></label></div></div>
+    <header class="hd"><h2 id="ownership-history-heading">{{ownerHead}}</h2><p class="dek" id="ownership-history-dek"></p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><div class="pick"><span class="pl">Issue&nbsp;</span><select id="ownership-history-issue" aria-label="Issue"></select></div></div></div>
     <div class="fig" id="ownership-history-fig"><div class="tip" aria-live="polite"></div><svg id="ownership-history-svg" tabindex="0" aria-label="Best party on the selected issue, month by month. Use the left and right arrow keys to read values month by month."></svg></div>
     <p class="src" id="ownership-history-src"></p><div class="sr"><table id="ownership-history-table"></table></div>
   </div>
 </section>
 <section class="sec" id="over-time" data-sec="issues" aria-labelledby="over-time-heading">
   <i class="snap" aria-hidden="true"></i><div class="wrap votes">
-    <header class="hd"><h2 id="over-time-heading">How priorities have changed</h2><p class="dek">Estimated share naming the issue among their top three, month by month.</p></header>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><label class="pick"><span class="pl">Issue&nbsp;</span><select id="over-time-issue"></select></label></div></div>
+    <header class="hd"><h2 id="over-time-heading">{{salienceHead}}</h2><p class="dek" id="over-time-dek"></p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><div class="pick"><span class="pl">Issue&nbsp;</span><select id="over-time-issue" aria-label="Issue"></select></div></div></div>
     <div class="fig" id="over-time-fig"><div class="tip" aria-live="polite"></div><svg id="over-time-svg" tabindex="0" aria-label="Issue salience, month by month. Use the left and right arrow keys to read values month by month."></svg></div>
     <p class="src" id="over-time-src"></p><div class="sr"><table id="over-time-table"></table></div>
   </div>
@@ -145,6 +143,7 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /*{{SHARED:sky}}*/
+/*{{FILTERSJS}}*/
 /*{{SHARED:dates}}*/
 const DATA=JSON.parse($('#dawn-data').textContent);
 const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
@@ -165,6 +164,7 @@ for(const select of $$('[data-issue-picker]')){
   }
   if(ownership) overview.addEventListener('change',choose);
   select.addEventListener('change',choose);
+  filterSelect({select,label:'Issue'});
   choose();
 }
 /*{{ISSUECHARTJS}}*/

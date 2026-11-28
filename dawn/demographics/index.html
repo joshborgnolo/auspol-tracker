@@ -333,6 +333,19 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   .nav:not(.over) .logo,.nav:not(.over) .mark .mk,.nav:not(.over) .mk>span{animation:none}
 }
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{animation:none}}
+.fd-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-height:32px;padding:4px 10px 4px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:500 13.5px/1.25 var(--sans);cursor:pointer;max-width:100%}
+.fd-trigger:hover{background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+.fd-trigger:disabled{opacity:.45;cursor:default}
+.fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-chev{width:18px;height:18px;flex:none;transition:transform .16s}
+.fd-trigger[aria-expanded="true"] .fd-chev{transform:rotate(180deg)}
+.fd-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:max-content;min-width:max(100%,220px);max-width:calc(100vw - 2 * var(--g));max-height:min(60vh,420px);overflow:auto;display:grid;align-self:start;gap:2px;padding:8px;background:var(--bg);border:1px solid var(--rule2);border-radius:16px;box-shadow:0 4px 24px rgb(20 10 40/.1);font-size:13.5px}
+.fd-pop[hidden]{display:none}
+.fd-opt{display:block;width:100%;padding:5px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:400 13.5px/1.35 var(--sans);text-align:left;cursor:pointer}
+.fd-opt:hover,.fd-opt:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.fd-opt[aria-selected="true"]{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.fd-opt:disabled{opacity:.4;cursor:default}
+.fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
 
 .now h1{font:400 clamp(32px,6vh,52px)/1.04 var(--serif);margin:0}
@@ -385,14 +398,10 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .chart-panel th,.chart-panel td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
 .chart-panel th:first-child{text-align:left}
 @media(max-width:650px){.chart-panel th,.chart-panel td{padding:5px 3px}.chart-panel table{font-size:12px}}
-.shifts{height:auto;min-height:100svh;overflow:visible}
-.shifts table{width:100%;max-width:55rem;border-collapse:collapse;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
-.shifts td,.shifts th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right}
-.shifts th:first-child,.shifts td:first-child{text-align:left;padding-left:0}
-.shifts td small{display:block;color:var(--mute)}
-.shifts .facet-name{text-align:left;font:600 17px var(--sans);padding-top:18px}
-.shifts .dek{max-width:67ch}
-@media(max-width:560px){.shifts td,.shifts th{padding:7px 3px;font-size:13px}.shifts th:first-child{width:44%}}
+.shift-ctl .pick select{width:auto}
+@media(max-width:560px){.votes .ctl.shift-ctl{flex-wrap:nowrap;gap:8px}.shift-ctl .opts{min-width:0}.shift-ctl .pl{display:none}.shift-ctl .fd-text{max-width:52vw}}
+.shift-ctl .pick[hidden],.shift-ctl .win[hidden]{display:none}
+#demographic-shifts .src{max-width:none}
 </style>
 </head>
 <body>
@@ -725,32 +734,18 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <thead><tr><th scope="col">Language at home</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
     <tbody><tr><th scope="row">English only</th><td>25.7%</td><td>26.2%</td><td>24.8%</td><td>13.1%</td></tr><tr><th scope="row">Other language</th><td>32.6%</td><td>16.5%</td><td>24.7%</td><td>16.7%</td></tr></tbody></table></details>
     </div></section>
-<section id="demographic-shifts" class="sec shifts" aria-labelledby="shifts-heading">
-    <i class="snap" aria-hidden="true"></i><div class="wrap"><header class="hd"><h2 id="shifts-heading">Demographic shifts</h2>
-    <p class="dek">Where support for a party has shifted between two groups. Each ratio divides the first group’s vote share by the second’s. At 1×, the two groups back the party equally.</p></header>
-    <table aria-labelledby="shifts-heading"><thead><tr><th scope="col">Groups and party</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Change</th></tr></thead><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">Age group</th></tr><tr><td>18–34 / 35–54<small>Others · May 2025–Nov 2026</small></td>
-        <td>0.76×</td><td>0.94×</td><td>+24%</td></tr><tr><td>18–34 / 55+<small>Others · May 2025–Nov 2026</small></td>
-        <td>0.80×</td><td>0.99×</td><td>+23%</td></tr><tr><td>35–54 / 55+<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>1.02×</td><td>0.87×</td><td>−15%</td></tr></tbody><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">Generation</th></tr><tr><td>Gen Z / Boomers<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>0.21×</td><td>0.39×</td><td>+85%</td></tr><tr><td>Gen Z / Boomers<small>Others · May 2025–Nov 2026</small></td>
-        <td>0.72×</td><td>1.29×</td><td>+79%</td></tr><tr><td>Gen Z / Gen X<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>0.21×</td><td>0.38×</td><td>+78%</td></tr><tr><td>Gen Z / Gen X<small>Others · May 2025–Nov 2026</small></td>
-        <td>0.63×</td><td>1.09×</td><td>+72%</td></tr><tr><td>Gen Z / Millennials<small>Others · May 2025–Nov 2026</small></td>
-        <td>0.68×</td><td>1.05×</td><td>+56%</td></tr><tr><td>Gen Z / Millennials<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>0.31×</td><td>0.48×</td><td>+55%</td></tr></tbody><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">Education</th></tr><tr><td>TAFE or trade / University<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>2.41×</td><td>1.79×</td><td>−26%</td></tr><tr><td>Year 12 or less / University<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>2.19×</td><td>1.76×</td><td>−20%</td></tr><tr><td>Year 12 or less / University<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>1.09×</td><td>0.92×</td><td>−16%</td></tr><tr><td>TAFE or trade / University<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>1.00×</td><td>0.87×</td><td>−13%</td></tr></tbody><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">State/territory</th></tr><tr><td>Vic / Qld<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>0.92×</td><td>1.24×</td><td>+34%</td></tr><tr><td>NSW / Vic<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>0.98×</td><td>0.78×</td><td>−20%</td></tr></tbody><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">Seat type</th></tr><tr><td>Inner metro / Provincial<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>0.44×</td><td>0.65×</td><td>+48%</td></tr><tr><td>Inner metro / Rural<small>One Nation · May 2025–Nov 2026</small></td>
-        <td>0.39×</td><td>0.54×</td><td>+38%</td></tr></tbody><tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">Housing tenure</th></tr><tr><td>Mortgage / Renting<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>1.43×</td><td>1.72×</td><td>+20%</td></tr><tr><td>Own outright / Renting<small>Coalition · May 2025–Nov 2026</small></td>
-        <td>1.85×</td><td>2.20×</td><td>+19%</td></tr></tbody></table>
-    <p class="src">Change is the percentage change in relative support. Only shifts passing the main site’s 5% Holm-adjusted test across all parties and group pairs within each demographic are shown.</p>
-    </div></section>
+<section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="shifts-heading">The One Nation gap between Gen Z and Boomers has narrowed</h2><p class="dek" id="shifts-dek">Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now. For others and independents: 0.72× then, 1.29× now.</p></header>
+    <div class="ctl shift-ctl"><div class="win" id="shift-steps" role="group" aria-label="Step through the shifts"></div><div class="opts"><div class="pick"><span class="pl">Comparing&nbsp;</span><select id="shift-pick" aria-label="Groups compared"><optgroup label="Generation"><option value="generation:Gen Z|Boomers">Gen Z v Boomers</option><option value="generation:Gen Z|Gen X">Gen Z v Gen X</option><option value="generation:Gen Z|Millennials">Gen Z v Millennials</option></optgroup><optgroup label="State/territory"><option value="state:Vic|Qld">Vic v Qld</option><option value="state:NSW|Vic">NSW v Vic</option></optgroup><optgroup label="Seat type"><option value="location:Inner metro|Provincial">Inner metro v Provincial</option><option value="location:Inner metro|Rural">Inner metro v Rural</option></optgroup><optgroup label="Education"><option value="education:TAFE or trade|University">TAFE or trade v University</option><option value="education:Year 12 or less|University">Year 12 or less v University</option></optgroup><optgroup label="Housing tenure"><option value="housing:Mortgage|Renting">Mortgage v Renting</option><option value="housing:Own outright|Renting">Own outright v Renting</option></optgroup><optgroup label="Age group"><option value="age:18–34|35–54">18–34 v 35–54</option><option value="age:35–54|55+">35–54 v 55+</option><option value="age:18–34|55+">18–34 v 55+</option></optgroup></select></div></div></div>
+    <div class="fig" id="shifts-fig"><div class="tip" aria-live="polite"></div><svg id="shifts-svg" tabindex="0" aria-label="How one group’s support for a party has moved against another’s since the election. Use the left and right arrow keys to read months."></svg></div>
+    <p class="src" id="shifts-src"></p>
+    <div class="sr"><table id="shifts-table"></table></div>
+  </div>
+</section>
 </main>
+<script id="dawn-data" type="application/json">{"asOf":"2026-11-24","election":{"date":"2025-05-03","tpp":55.2},"terms":[{"year":1943,"gov":"alp","pm":"Curtin → Chifley","e":"1943-08-21"},{"year":1946,"gov":"alp","pm":"Chifley","e":"1946-09-28"},{"year":1949,"gov":"lnp","pm":"Menzies","e":"1949-12-10"},{"year":1951,"gov":"lnp","pm":"Menzies","e":"1951-04-28"},{"year":1954,"gov":"lnp","pm":"Menzies","e":"1954-05-29"},{"year":1955,"gov":"lnp","pm":"Menzies","e":"1955-12-10"},{"year":1958,"gov":"lnp","pm":"Menzies","e":"1958-11-22"},{"year":1961,"gov":"lnp","pm":"Menzies","e":"1961-12-09"},{"year":1963,"gov":"lnp","pm":"Menzies → Holt","e":"1963-11-30"},{"year":1966,"gov":"lnp","pm":"Holt → McEwen → Gorton","e":"1966-11-26"},{"year":1969,"gov":"lnp","pm":"Gorton → McMahon","e":"1969-10-25"},{"year":1972,"gov":"alp","pm":"Whitlam","e":"1972-12-02"},{"year":1974,"gov":"alp","pm":"Whitlam → Fraser","e":"1974-05-18"},{"year":1975,"gov":"lnp","pm":"Fraser","e":"1975-12-13"},{"year":1977,"gov":"lnp","pm":"Fraser","e":"1977-12-10"},{"year":1980,"gov":"lnp","pm":"Fraser","e":"1980-10-18"},{"year":1983,"gov":"alp","pm":"Hawke","e":"1983-03-05"},{"year":1984,"gov":"alp","pm":"Hawke","e":"1984-12-01"},{"year":1987,"gov":"alp","pm":"Hawke","e":"1987-07-11"},{"year":1990,"gov":"alp","pm":"Hawke → Keating","e":"1990-03-24"},{"year":1993,"gov":"alp","pm":"Keating","e":"1993-03-13"},{"year":1996,"gov":"lnp","pm":"Howard","e":"1996-03-02"},{"year":1998,"gov":"lnp","pm":"Howard","e":"1998-10-03"},{"year":2001,"gov":"lnp","pm":"Howard","e":"2001-11-10"},{"year":2004,"gov":"lnp","pm":"Howard","e":"2004-10-09"},{"year":2007,"gov":"alp","pm":"Rudd → Gillard","e":"2007-11-24"},{"year":2010,"gov":"alp","pm":"Gillard → Rudd","e":"2010-08-21"},{"year":2013,"gov":"lnp","pm":"Abbott → Turnbull","e":"2013-09-07"},{"year":2016,"gov":"lnp","pm":"Turnbull → Morrison","e":"2016-07-02"},{"year":2019,"gov":"lnp","pm":"Morrison","e":"2019-05-18"},{"year":2022,"gov":"alp","pm":"Albanese","e":"2022-05-21"},{"year":2025,"gov":"alp","pm":"Albanese","e":"2025-05-03","current":1}],"events":[{"d":"2025-05-20","s":"1st Coalition split","l":"Nationals decline to renew Coalition agreement","t":"David Littleproud announces that the Nationals will sit separately after the election defeat. The parties reach a new agreement on 28 May."},{"d":"2025-12-08","s":"Joyce → ONP","l":"Barnaby Joyce joins One Nation","t":"Joyce defects to One Nation – the first sitting MP defection from the major-party bloc to ONP."},{"d":"2025-12-14","s":"Bondi shooting","l":"Bondi Beach shooting","t":"A shooting at Bondi Beach in Sydney."},{"d":"2026-01-22","s":"2nd Coalition split","l":"Coalition dissolves again","t":"the Liberal–National Coalition dissolves again."},{"d":"2026-02-12","s":"Taylor leads Libs","l":"Angus Taylor becomes Liberal leader","t":"Replaces Sussan Ley as Leader of the Liberal Party and Opposition Leader."},{"d":"2026-03-02","s":"Hormuz crisis","l":"Strait of Hormuz closed","t":"Closure during Iran war triggers an Australian fuel crisis."},{"d":"2026-05-12","s":"2026 Budget","l":"2026 federal Budget","t":"Treasurer Jim Chalmers delivers the Albanese government’s fifth federal budget, rated, according to Newspoll, as the worst for the economy since 1993."},{"d":"2026-09-29","s":"RBA hikes to 4.6%","l":"RBA lifts cash rate to 4.6%","t":"The Reserve Bank raises the cash-rate target to its highest level in 15 years."},{"d":"2026-11-03","s":"RBA hikes again","l":"RBA lifts cash rate to 4.85%","t":"The Reserve Bank raises the cash-rate target to its highest level in 18 years."}],"sets":[{"id":"generation","label":"Generation","pairs":[{"id":"generation:Gen Z|Boomers","a":"Gen Z","b":"Boomers","p":1.81e-8,"lines":[{"party":"onp","r0":0.21,"r1":0.39,"p":1.81e-8,"points":[["2025-05",0.21,0.153,0.288,1.9,9.1],["2025-06",0.214,0.162,0.283,2.1,9.8],["2025-07",0.227,0.173,0.298,2.5,11],["2025-08",0.25,0.194,0.323,3.1,12.4],["2025-09",0.262,0.207,0.332,3.8,14.5],["2025-10",0.285,0.229,0.355,4.7,16.5],["2025-11",0.306,0.248,0.377,5.9,19.3],["2025-12",0.335,0.273,0.41,7.2,21.5],["2026-01",0.369,0.315,0.433,9.3,25.2],["2026-02",0.396,0.338,0.465,11.3,28.5],["2026-03",0.404,0.347,0.471,11.8,29.2],["2026-04",0.392,0.339,0.453,11.1,28.3],["2026-05",0.411,0.355,0.476,12.3,29.9],["2026-06",0.432,0.373,0.5,14.5,33.6],["2026-07",0.406,0.352,0.468,12.5,30.8],["2026-08",0.404,0.348,0.468,12.4,30.7],["2026-09",0.406,0.348,0.473,12.9,31.8],["2026-10",0.392,0.332,0.464,12,30.6],["2026-11",0.39,0.321,0.473,11.6,29.9]]},{"party":"oth","r0":0.72,"r1":1.29,"p":8.43e-8,"points":[["2025-05",0.72,0.581,0.892,9.4,13],["2025-06",0.756,0.618,0.924,9.6,12.7],["2025-07",0.792,0.654,0.958,9.9,12.5],["2025-08",0.85,0.696,1.039,10.2,12],["2025-09",0.914,0.749,1.115,10.6,11.6],["2025-10",0.982,0.809,1.192,10.9,11.1],["2025-11",1.077,0.891,1.302,11.2,10.4],["2025-12",1.163,0.953,1.42,11.4,9.8],["2026-01",1.293,1.058,1.581,11.9,9.2],["2026-02",1.412,1.149,1.735,12,8.5],["2026-03",1.417,1.151,1.744,11.9,8.4],["2026-04",1.376,1.133,1.672,11.7,8.5],["2026-05",1.439,1.165,1.778,11.8,8.2],["2026-06",1.494,1.211,1.843,12.1,8.1],["2026-07",1.393,1.129,1.718,11.7,8.4],["2026-08",1.376,1.117,1.696,11.7,8.5],["2026-09",1.376,1.117,1.696,11.7,8.5],["2026-10",1.31,1.054,1.629,11.4,8.7],["2026-11",1.29,1.021,1.63,11.2,8.7]]}],"head":"The One Nation gap between Gen Z and Boomers has narrowed","dek":"Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now. For others and independents: 0.72× then, 1.29× now.","who":["Gen Z","Boomers"]},{"id":"generation:Gen Z|Gen X","a":"Gen Z","b":"Gen X","p":2.46e-7,"lines":[{"party":"onp","r0":0.21,"r1":0.38,"p":2.46e-7,"points":[["2025-05",0.21,0.153,0.29,1.9,8.9],["2025-06",0.219,0.165,0.291,2.1,9.6],["2025-07",0.231,0.176,0.304,2.5,10.8],["2025-08",0.25,0.193,0.324,3.1,12.4],["2025-09",0.262,0.205,0.335,3.8,14.5],["2025-10",0.283,0.227,0.353,4.7,16.6],["2025-11",0.303,0.245,0.373,5.9,19.5],["2025-12",0.327,0.267,0.401,7.2,22],["2026-01",0.356,0.304,0.418,9.3,26.1],["2026-02",0.382,0.325,0.448,11.3,29.6],["2026-03",0.387,0.332,0.451,11.8,30.5],["2026-04",0.376,0.327,0.434,11.1,29.5],["2026-05",0.393,0.339,0.455,12.3,31.3],["2026-06",0.415,0.359,0.481,14.5,34.9],["2026-07",0.392,0.339,0.453,12.5,31.9],["2026-08",0.391,0.338,0.453,12.4,31.7],["2026-09",0.396,0.338,0.463,12.9,32.6],["2026-10",0.383,0.324,0.454,12,31.3],["2026-11",0.38,0.313,0.462,11.6,30.6]]},{"party":"oth","r0":0.63,"r1":1.09,"p":3.99e-7,"points":[["2025-05",0.63,0.509,0.779,9.4,14.9],["2025-06",0.658,0.537,0.806,9.6,14.6],["2025-07",0.692,0.576,0.833,9.9,14.3],["2025-08",0.739,0.605,0.902,10.2,13.8],["2025-09",0.791,0.649,0.963,10.6,13.4],["2025-10",0.852,0.702,1.033,10.9,12.8],["2025-11",0.926,0.762,1.125,11.2,12.1],["2025-12",0.991,0.808,1.216,11.4,11.5],["2026-01",1.092,0.895,1.331,11.9,10.9],["2026-02",1.176,0.96,1.442,12,10.2],["2026-03",1.19,0.968,1.462,11.9,10],["2026-04",1.158,0.948,1.416,11.7,10.1],["2026-05",1.216,0.993,1.49,11.8,9.7],["2026-06",1.274,1.033,1.57,12.1,9.5],["2026-07",1.17,0.95,1.441,11.7,10],["2026-08",1.158,0.935,1.435,11.7,10.1],["2026-09",1.158,0.935,1.435,11.7,10.1],["2026-10",1.107,0.893,1.372,11.4,10.3],["2026-11",1.09,0.86,1.382,11.2,10.3]]}],"head":"The One Nation gap between Gen Z and Gen X has narrowed","dek":"Gen Z were 0.21× as likely as Gen X to back One Nation at the May 2025 election, and are 0.38× now. For others and independents: 0.63× then, 1.09× now.","who":["Gen Z","Gen X"]},{"id":"generation:Gen Z|Millennials","a":"Gen Z","b":"Millennials","p":0.0000256,"lines":[{"party":"oth","r0":0.68,"r1":1.05,"p":0.0000256,"points":[["2025-05",0.68,0.549,0.843,9.4,13.8],["2025-06",0.701,0.574,0.855,9.6,13.7],["2025-07",0.723,0.599,0.872,9.9,13.7],["2025-08",0.761,0.625,0.927,10.2,13.4],["2025-09",0.803,0.662,0.975,10.6,13.2],["2025-10",0.845,0.697,1.024,10.9,12.9],["2025-11",0.903,0.745,1.095,11.2,12.4],["2025-12",0.95,0.782,1.154,11.4,12],["2026-01",1.035,0.848,1.263,11.9,11.5],["2026-02",1.111,0.911,1.355,12,10.8],["2026-03",1.123,0.918,1.372,11.9,10.6],["2026-04",1.114,0.915,1.357,11.7,10.5],["2026-05",1.157,0.942,1.42,11.8,10.2],["2026-06",1.198,0.978,1.468,12.1,10.1],["2026-07",1.136,0.925,1.395,11.7,10.3],["2026-08",1.125,0.917,1.38,11.7,10.4],["2026-09",1.114,0.903,1.375,11.7,10.5],["2026-10",1.065,0.863,1.316,11.4,10.7],["2026-11",1.05,0.837,1.316,11.2,10.7]]},{"party":"onp","r0":0.31,"r1":0.48,"p":0.00014,"points":[["2025-05",0.31,0.221,0.436,1.9,6.1],["2025-06",0.313,0.233,0.422,2.1,6.7],["2025-07",0.333,0.25,0.445,2.5,7.5],["2025-08",0.352,0.269,0.461,3.1,8.8],["2025-09",0.362,0.282,0.464,3.8,10.5],["2025-10",0.385,0.305,0.486,4.7,12.2],["2025-11",0.404,0.324,0.503,5.9,14.6],["2025-12",0.429,0.345,0.532,7.2,16.8],["2026-01",0.456,0.385,0.539,9.3,20.4],["2026-02",0.481,0.406,0.57,11.3,23.5],["2026-03",0.488,0.416,0.572,11.8,24.2],["2026-04",0.483,0.415,0.561,11.1,23],["2026-05",0.498,0.428,0.579,12.3,24.7],["2026-06",0.52,0.446,0.606,14.5,27.9],["2026-07",0.498,0.427,0.58,12.5,25.1],["2026-08",0.496,0.425,0.579,12.4,25],["2026-09",0.498,0.424,0.585,12.9,25.9],["2026-10",0.488,0.41,0.581,12,24.6],["2026-11",0.48,0.393,0.588,11.6,23.9]]}],"head":"Gen Z have gained on Millennials in backing others and independents","dek":"Gen Z were 0.68× as likely as Millennials to back others and independents at the May 2025 election, and are 1.05× now. For One Nation: 0.31× then, 0.48× now.","who":["Gen Z","Millennials"]}]},{"id":"state","label":"State/territory","pairs":[{"id":"state:Vic|Qld","a":"Vic","b":"Qld","p":0.00000423,"lines":[{"party":"lnp","r0":0.92,"r1":1.24,"p":0.00000423,"points":[["2025-05",0.92,0.828,1.021,31.4,34],["2025-06",0.931,0.844,1.028,31.2,33.5],["2025-07",0.948,0.857,1.048,30.9,32.6],["2025-08",0.981,0.881,1.093,31.2,31.8],["2025-09",1.003,0.899,1.12,30.2,30.1],["2025-10",1.021,0.918,1.135,29,28.4],["2025-11",1.033,0.928,1.15,28.2,27.3],["2025-12",1.048,0.931,1.18,28.2,26.9],["2026-01",1.048,0.941,1.167,26.3,25.1],["2026-02",1.021,0.902,1.156,24.2,23.7],["2026-03",1.013,0.903,1.135,24.3,24],["2026-04",1.037,0.925,1.163,25.1,24.2],["2026-05",1.059,0.943,1.189,25.1,23.7],["2026-06",1.108,0.977,1.256,22.6,20.4],["2026-07",1.137,1.013,1.276,24.9,21.9],["2026-08",1.172,1.038,1.323,25.9,22.1],["2026-09",1.192,1.062,1.337,25.5,21.4],["2026-10",1.228,1.085,1.389,27.5,22.4],["2026-11",1.24,1.065,1.442,29.3,23.6]]}],"head":"Victorians have gained on Queenslanders in backing the Coalition","dek":"Victorians were 0.92× as likely as Queenslanders to back the Coalition at the May 2025 election, and are 1.24× now.","who":["Victorians","Queenslanders"]},{"id":"state:NSW|Vic","a":"NSW","b":"Vic","p":0.000232,"lines":[{"party":"lnp","r0":0.98,"r1":0.78,"p":0.000232,"points":[["2025-05",0.98,0.881,1.088,30.6,31.4],["2025-06",0.971,0.878,1.075,30.3,31.2],["2025-07",0.964,0.872,1.066,29.8,30.9],["2025-08",0.946,0.849,1.052,29.5,31.2],["2025-09",0.95,0.853,1.059,28.7,30.2],["2025-10",0.966,0.872,1.069,28,29],["2025-11",0.933,0.838,1.037,26.3,28.2],["2025-12",0.911,0.812,1.023,25.7,28.2],["2026-01",0.909,0.821,1.006,23.9,26.3],["2026-02",0.901,0.797,1.019,21.8,24.2],["2026-03",0.877,0.784,0.98,21.3,24.3],["2026-04",0.873,0.781,0.975,21.9,25.1],["2026-05",0.88,0.788,0.984,22.1,25.1],["2026-06",0.858,0.76,0.969,19.4,22.6],["2026-07",0.855,0.766,0.955,21.3,24.9],["2026-08",0.834,0.74,0.94,21.6,25.9],["2026-09",0.824,0.736,0.922,21,25.5],["2026-10",0.789,0.701,0.888,21.7,27.5],["2026-11",0.78,0.672,0.904,22.9,29.3]]}],"head":"The Coalition gap between NSW voters and Victorians has widened","dek":"NSW voters were 0.98× as likely as Victorians to back the Coalition at the May 2025 election, and are 0.78× now.","who":["NSW voters","Victorians"]}]},{"id":"location","label":"Seat type","pairs":[{"id":"location:Inner metro|Provincial","a":"Inner metro","b":"Provincial","p":0.00000975,"lines":[{"party":"onp","r0":0.44,"r1":0.65,"p":0.00000975,"points":[["2025-05",0.44,0.346,0.558,3.7,8.3],["2025-06",0.456,0.369,0.562,4.1,9],["2025-07",0.465,0.385,0.563,4.7,10.1],["2025-08",0.478,0.39,0.586,5.5,11.5],["2025-09",0.5,0.406,0.615,6.7,13.4],["2025-10",0.516,0.42,0.635,7.9,15.3],["2025-11",0.542,0.448,0.656,9.7,17.9],["2025-12",0.575,0.472,0.7,11.5,20],["2026-01",0.603,0.509,0.715,14.3,23.7],["2026-02",0.634,0.537,0.749,17,26.8],["2026-03",0.644,0.547,0.757,17.7,27.5],["2026-04",0.648,0.55,0.763,17.1,26.4],["2026-05",0.677,0.579,0.793,18.9,27.9],["2026-06",0.693,0.595,0.808,21.7,31.3],["2026-07",0.67,0.568,0.791,19.1,28.5],["2026-08",0.661,0.557,0.784,18.7,28.3],["2026-09",0.661,0.559,0.781,19.3,29.2],["2026-10",0.649,0.543,0.775,18.1,27.9],["2026-11",0.65,0.53,0.796,17.5,27.3]]}],"head":"The One Nation gap between inner-metro voters and provincial voters has narrowed","dek":"Inner-metro voters were 0.44× as likely as provincial voters to back One Nation at the May 2025 election, and are 0.65× now.","who":["inner-metro voters","provincial voters"]},{"id":"location:Inner metro|Rural","a":"Inner metro","b":"Rural","p":0.000144,"lines":[{"party":"onp","r0":0.39,"r1":0.54,"p":0.000144,"points":[["2025-05",0.39,0.308,0.495,3.7,9.6],["2025-06",0.394,0.319,0.487,4.1,10.4],["2025-07",0.405,0.334,0.491,4.7,11.6],["2025-08",0.417,0.338,0.513,5.5,13.2],["2025-09",0.429,0.349,0.529,6.7,15.6],["2025-10",0.446,0.363,0.549,7.9,17.7],["2025-11",0.469,0.386,0.569,9.7,20.7],["2025-12",0.494,0.405,0.601,11.5,23.3],["2026-01",0.518,0.438,0.612,14.3,27.6],["2026-02",0.541,0.458,0.64,17,31.4],["2026-03",0.553,0.47,0.65,17.7,32],["2026-04",0.557,0.473,0.656,17.1,30.7],["2026-05",0.58,0.495,0.679,18.9,32.6],["2026-06",0.59,0.508,0.685,21.7,36.8],["2026-07",0.563,0.479,0.663,19.1,33.9],["2026-08",0.55,0.466,0.649,18.7,34],["2026-09",0.551,0.467,0.651,19.3,35],["2026-10",0.542,0.456,0.643,18.1,33.4],["2026-11",0.54,0.443,0.66,17.5,32.5]]}],"head":"The One Nation gap between inner-metro voters and rural voters has narrowed","dek":"Inner-metro voters were 0.39× as likely as rural voters to back One Nation at the May 2025 election, and are 0.54× now.","who":["inner-metro voters","rural voters"]}]},{"id":"education","label":"Education","pairs":[{"id":"education:TAFE or trade|University","a":"TAFE or trade","b":"University","p":0.0000171,"lines":[{"party":"onp","r0":2.41,"r1":1.79,"p":0.0000171,"points":[["2025-05",2.41,1.83,3.174,8.8,3.7],["2025-06",2.375,1.889,2.986,9.5,4],["2025-07",2.326,1.915,2.826,10.7,4.6],["2025-08",2.259,1.864,2.739,12.2,5.4],["2025-09",2.2,1.819,2.661,14.3,6.5],["2025-10",2.158,1.806,2.578,16.4,7.6],["2025-11",2.053,1.753,2.405,19.3,9.4],["2025-12",1.991,1.7,2.332,21.7,10.9],["2026-01",1.883,1.66,2.136,25.8,13.7],["2026-02",1.809,1.593,2.054,29.3,16.2],["2026-03",1.813,1.61,2.042,30.1,16.6],["2026-04",1.859,1.652,2.092,29,15.6],["2026-05",1.812,1.616,2.031,30.8,17],["2026-06",1.741,1.557,1.947,34.3,19.7],["2026-07",1.809,1.617,2.025,31.3,17.3],["2026-08",1.813,1.6,2.055,31,17.1],["2026-09",1.777,1.58,1.998,31.8,17.9],["2026-10",1.782,1.565,2.03,30.3,17],["2026-11",1.79,1.527,2.098,29.5,16.5]]},{"party":"lnp","r0":1,"r1":0.87,"p":0.00095,"points":[["2025-05",1,0.869,1.15,30.1,30.2],["2025-06",0.98,0.861,1.116,29.7,30.3],["2025-07",0.963,0.853,1.089,29,30.1],["2025-08",0.953,0.841,1.081,28.6,30],["2025-09",0.942,0.831,1.067,27.4,29.1],["2025-10",0.936,0.825,1.063,26.4,28.2],["2025-11",0.93,0.822,1.053,25.3,27.2],["2025-12",0.929,0.817,1.057,24.9,26.8],["2026-01",0.908,0.805,1.025,22.8,25.1],["2026-02",0.898,0.781,1.032,21.1,23.5],["2026-03",0.886,0.778,1.009,21,23.7],["2026-04",0.881,0.778,0.997,21.4,24.3],["2026-05",0.865,0.766,0.977,21.1,24.4],["2026-06",0.845,0.736,0.969,18.5,21.9],["2026-07",0.845,0.745,0.959,20.2,23.9],["2026-08",0.846,0.744,0.962,20.9,24.7],["2026-09",0.848,0.742,0.968,20.6,24.3],["2026-10",0.862,0.755,0.984,21.8,25.3],["2026-11",0.87,0.748,1.012,23,26.5]]}],"head":"The One Nation gap between the TAFE-trained and graduates has narrowed","dek":"The TAFE-trained were 2.41× as likely as graduates to back One Nation at the May 2025 election, and are 1.79× now. For the Coalition: 1.00× then, 0.87× now.","who":["the TAFE-trained","graduates"]},{"id":"education:Year 12 or less|University","a":"Year 12 or less","b":"University","p":0.0000268,"lines":[{"party":"lnp","r0":1.09,"r1":0.92,"p":0.0000268,"points":[["2025-05",1.09,0.949,1.252,33.2,30.2],["2025-06",1.086,0.956,1.233,32.9,30.3],["2025-07",1.08,0.956,1.22,32.5,30.1],["2025-08",1.067,0.943,1.206,32,30],["2025-09",1.048,0.924,1.189,30.5,29.1],["2025-10",1.032,0.91,1.17,29.1,28.2],["2025-11",1.011,0.895,1.142,27.5,27.2],["2025-12",0.996,0.875,1.134,26.7,26.8],["2026-01",0.972,0.86,1.099,24.4,25.1],["2026-02",0.962,0.84,1.101,22.6,23.5],["2026-03",0.949,0.835,1.08,22.5,23.7],["2026-04",0.955,0.842,1.082,23.2,24.3],["2026-05",0.943,0.834,1.066,23,24.4],["2026-06",0.932,0.815,1.065,20.4,21.9],["2026-07",0.929,0.821,1.05,22.2,23.9],["2026-08",0.919,0.808,1.045,22.7,24.7],["2026-09",0.909,0.798,1.037,22.1,24.3],["2026-10",0.921,0.808,1.05,23.3,25.3],["2026-11",0.92,0.791,1.069,24.4,26.5]]},{"party":"onp","r0":2.19,"r1":1.76,"p":0.00186,"points":[["2025-05",2.19,1.658,2.893,8,3.7],["2025-06",2.2,1.75,2.766,8.8,4],["2025-07",2.174,1.78,2.656,10,4.6],["2025-08",2.148,1.775,2.6,11.6,5.4],["2025-09",2.123,1.743,2.586,13.8,6.5],["2025-10",2.105,1.759,2.519,16,7.6],["2025-11",2.011,1.72,2.35,18.9,9.4],["2025-12",1.972,1.683,2.311,21.5,10.9],["2026-01",1.869,1.643,2.125,25.6,13.7],["2026-02",1.79,1.573,2.038,29,16.2],["2026-03",1.795,1.593,2.023,29.8,16.6],["2026-04",1.821,1.619,2.047,28.4,15.6],["2026-05",1.765,1.572,1.98,30,17],["2026-06",1.701,1.52,1.903,33.5,19.7],["2026-07",1.763,1.574,1.975,30.5,17.3],["2026-08",1.766,1.554,2.007,30.2,17.1],["2026-09",1.737,1.546,1.952,31.1,17.9],["2026-10",1.747,1.535,1.988,29.7,17],["2026-11",1.76,1.506,2.056,29,16.5]]}],"head":"Year 12 leavers have lost ground to graduates in backing the Coalition","dek":"Year 12 leavers were 1.09× as likely as graduates to back the Coalition at the May 2025 election, and are 0.92× now. For One Nation: 2.19× then, 1.76× now.","who":["Year 12 leavers","graduates"]}]},{"id":"housing","label":"Housing tenure","pairs":[{"id":"housing:Mortgage|Renting","a":"Mortgage","b":"Renting","p":0.00103,"lines":[{"party":"lnp","r0":1.43,"r1":1.72,"p":0.00103,"points":[["2025-05",1.43,1.217,1.68,30.5,21.3],["2025-06",1.436,1.233,1.672,30.3,21.1],["2025-07",1.456,1.257,1.687,30,20.6],["2025-08",1.456,1.254,1.69,29.7,20.4],["2025-09",1.487,1.28,1.727,28.7,19.3],["2025-10",1.508,1.295,1.757,27.6,18.3],["2025-11",1.526,1.311,1.776,26.4,17.3],["2025-12",1.533,1.309,1.794,25.9,16.9],["2026-01",1.558,1.343,1.808,24,15.4],["2026-02",1.593,1.362,1.863,22.3,14],["2026-03",1.593,1.366,1.857,22.3,14],["2026-04",1.594,1.379,1.843,22.8,14.3],["2026-05",1.61,1.394,1.859,22.7,14.1],["2026-06",1.661,1.417,1.947,20.1,12.1],["2026-07",1.662,1.438,1.92,22.1,13.3],["2026-08",1.676,1.432,1.963,22.8,13.6],["2026-09",1.705,1.463,1.986,22.5,13.2],["2026-10",1.717,1.46,2.021,23.7,13.8],["2026-11",1.72,1.447,2.046,25.1,14.7]]}],"head":"The Coalition gap between mortgage holders and renters has widened","dek":"Mortgage holders were 1.43× as likely as renters to back the Coalition at the May 2025 election, and are 1.72× now.","who":["mortgage holders","renters"]},{"id":"housing:Own outright|Renting","a":"Own outright","b":"Renting","p":0.00117,"lines":[{"party":"lnp","r0":1.85,"r1":2.2,"p":0.00117,"points":[["2025-05",1.85,1.592,2.151,39.5,21.3],["2025-06",1.858,1.609,2.145,39.2,21.1],["2025-07",1.874,1.629,2.155,38.6,20.6],["2025-08",1.877,1.634,2.157,38.3,20.4],["2025-09",1.917,1.657,2.218,37,19.3],["2025-10",1.951,1.687,2.255,35.7,18.3],["2025-11",1.983,1.713,2.295,34.3,17.3],["2025-12",1.994,1.717,2.316,33.7,16.9],["2026-01",2.039,1.77,2.349,31.4,15.4],["2026-02",2.107,1.814,2.448,29.5,14],["2026-03",2.121,1.83,2.459,29.7,14],["2026-04",2.119,1.847,2.43,30.3,14.3],["2026-05",2.135,1.858,2.452,30.1,14.1],["2026-06",2.231,1.92,2.594,27,12.1],["2026-07",2.195,1.913,2.519,29.2,13.3],["2026-08",2.213,1.905,2.572,30.1,13.6],["2026-09",2.227,1.924,2.578,29.4,13.2],["2026-10",2.225,1.901,2.604,30.7,13.8],["2026-11",2.2,1.859,2.604,32.1,14.7]]}],"head":"The Coalition gap between outright owners and renters has widened","dek":"Outright owners were 1.85× as likely as renters to back the Coalition at the May 2025 election, and are 2.20× now.","who":["outright owners","renters"]}]},{"id":"age","label":"Age group","pairs":[{"id":"age:18–34|35–54","a":"18–34","b":"35–54","p":0.00186,"lines":[{"party":"oth","r0":0.76,"r1":0.94,"p":0.00186,"points":[["2025-05",0.76,0.655,0.882,10.7,14.3],["2025-06",0.739,0.643,0.85,10.5,14.2],["2025-07",0.752,0.657,0.86,10.6,14.1],["2025-08",0.761,0.669,0.866,10.5,13.8],["2025-09",0.778,0.683,0.886,10.5,13.5],["2025-10",0.788,0.694,0.895,10.4,13.2],["2025-11",0.819,0.719,0.932,10.4,12.7],["2025-12",0.829,0.726,0.947,10.2,12.3],["2026-01",0.864,0.759,0.984,10.2,11.8],["2026-02",0.891,0.772,1.028,9.8,11],["2026-03",0.89,0.775,1.022,9.7,10.9],["2026-04",0.872,0.758,1.002,9.5,10.9],["2026-05",0.905,0.785,1.043,9.5,10.5],["2026-06",0.922,0.799,1.064,9.5,10.3],["2026-07",0.914,0.794,1.053,9.6,10.5],["2026-08",0.933,0.799,1.089,9.7,10.4],["2026-09",0.952,0.822,1.102,9.9,10.4],["2026-10",0.934,0.802,1.087,9.9,10.6],["2026-11",0.94,0.79,1.117,9.9,10.5]]}],"head":"The others-and-independents gap between 18–34s and 35–54s has narrowed","dek":"18–34s were 0.76× as likely as 35–54s to back others and independents at the May 2025 election, and are 0.94× now.","who":["18–34s","35–54s"]},{"id":"age:35–54|55+","a":"35–54","b":"55+","p":0.00189,"lines":[{"party":"onp","r0":1.02,"r1":0.87,"p":0.00189,"points":[["2025-05",1.02,0.805,1.293,7.7,7.8],["2025-06",0.954,0.787,1.156,8.3,8.7],["2025-07",0.92,0.794,1.066,9.2,10],["2025-08",0.889,0.767,1.03,10.4,11.7],["2025-09",0.864,0.746,1.001,12.1,14],["2025-10",0.841,0.737,0.961,13.8,16.4],["2025-11",0.84,0.751,0.94,16.3,19.4],["2025-12",0.833,0.741,0.935,18.4,22.1],["2026-01",0.844,0.773,0.922,22.2,26.3],["2026-02",0.849,0.776,0.93,25.4,29.9],["2026-03",0.853,0.785,0.927,26.2,30.7],["2026-04",0.845,0.779,0.917,25.1,29.7],["2026-05",0.856,0.792,0.926,26.8,31.3],["2026-06",0.866,0.798,0.939,30.3,35],["2026-07",0.86,0.794,0.931,27.6,32.1],["2026-08",0.862,0.788,0.943,27.5,31.9],["2026-09",0.863,0.794,0.939,28.4,32.9],["2026-10",0.861,0.781,0.948,27.2,31.6],["2026-11",0.87,0.775,0.978,26.6,30.7]]}],"head":"35–54s have lost ground to over-55s in backing One Nation","dek":"35–54s were 1.02× as likely as over-55s to back One Nation at the May 2025 election, and are 0.87× now.","who":["35–54s","over-55s"]},{"id":"age:18–34|55+","a":"18–34","b":"55+","p":0.00243,"lines":[{"party":"oth","r0":0.8,"r1":0.99,"p":0.00243,"points":[["2025-05",0.8,0.687,0.931,10.7,13.7],["2025-06",0.772,0.67,0.89,10.5,13.6],["2025-07",0.785,0.685,0.9,10.6,13.5],["2025-08",0.802,0.706,0.91,10.5,13.1],["2025-09",0.827,0.727,0.94,10.5,12.7],["2025-10",0.852,0.747,0.973,10.4,12.2],["2025-11",0.904,0.794,1.03,10.4,11.5],["2025-12",0.936,0.818,1.07,10.2,10.9],["2026-01",0.981,0.861,1.118,10.2,10.4],["2026-02",1.01,0.874,1.168,9.8,9.7],["2026-03",1.021,0.888,1.175,9.7,9.5],["2026-04",0.979,0.851,1.127,9.5,9.7],["2026-05",1.022,0.885,1.179,9.5,9.3],["2026-06",1.033,0.894,1.192,9.5,9.2],["2026-07",0.99,0.861,1.138,9.6,9.7],["2026-08",0.99,0.85,1.153,9.7,9.8],["2026-09",1.01,0.875,1.166,9.9,9.8],["2026-10",1,0.855,1.17,9.9,9.9],["2026-11",0.99,0.835,1.174,9.9,10]]}],"head":"The others-and-independents gap between 18–34s and over-55s has narrowed","dek":"18–34s were 0.80× as likely as over-55s to back others and independents at the May 2025 election, and are 0.99× now.","who":["18–34s","over-55s"]}]}]}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -853,6 +848,558 @@ if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const ts=$('#ts
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
+const filterSelect=(()=>{function nativeOptions(select) {
+  return [...select.children].flatMap(e => {
+    if (e.tagName === "OPTGROUP") return [...e.children].map(o => ({ value: o.value, label: o.textContent, group: e.label, disabled: o.disabled }));
+    return [{ value: e.value, label: e.textContent, disabled: e.disabled }];
+  });
+}
+
+/* Dawn's shared selector: the trigger and listbox, not the choice itself.
+   An ordinary select can supply the native change contract; the pollster
+   menu supplies its own set and callback instead. */
+function filterSelect(cfg) {
+  const select = cfg.select, multi = !!cfg.multiple;
+  const trigger = cfg.trigger || document.createElement("button");
+  const root = cfg.root || (select ? select.closest(".pick") : trigger.parentNode);
+  const pop = cfg.popup || document.createElement("div");
+  const labelFor = cfg.label || (select && select.getAttribute("aria-label")) || "Filter";
+  const selected = cfg.selected || (() => select.value);
+  const optionsOf = cfg.options || (() => nativeOptions(select));
+  let shown = [], active = 0;
+  if (!cfg.trigger) { trigger.type = "button"; root.appendChild(trigger); }
+  if (select) select.hidden = true;
+  let text = trigger.querySelector(".fd-text");
+  if (cfg.textElement) text = cfg.textElement;
+  if (!text) { text = document.createElement("span"); text.className = "fd-text"; trigger.appendChild(text); }
+  trigger.classList.add("fd-trigger");
+  trigger.setAttribute("role", "combobox");
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-label", labelFor);
+  pop.classList.remove("pop");
+  pop.classList.add("fd-pop"); pop.setAttribute("role", "listbox");
+  pop.setAttribute("aria-label", labelFor); pop.hidden = true;
+  if (select) pop.id = select.id + "-pop";
+  for (let i = 0; i < 10; i++) if (!pop.id) { const id = "filter-" + labelFor.toLowerCase().replace(/[^a-z0-9]+/g, "-") + (i ? "-" + i : ""); if (!document.getElementById(id)) { pop.id = id; break; } }
+  trigger.setAttribute("aria-controls", pop.id);
+  trigger.setAttribute("aria-expanded", "false");
+  if (multi) pop.setAttribute("aria-multiselectable", "true");
+  pop.tabIndex = -1;
+  if (!pop.parentNode) root.appendChild(pop);
+  if (!trigger.querySelector(".fd-chev")) {
+    const chev = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    chev.classList.add("fd-chev"); chev.setAttribute("viewBox", "0 0 20 20"); chev.setAttribute("aria-hidden", "true");
+    chev.innerHTML = '<path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    trigger.appendChild(chev);
+  }
+  const valueChosen = value => { const v = selected(); return multi ? (value ? v.has(value) : v.size === 0) : v === value; };
+  const focusCurrent = () => { const b = pop.querySelector('[role="option"][tabindex="0"]'); if (b) b.focus({ preventScroll: true }); };
+  function refresh() {
+    shown = optionsOf() || [];
+    if (cfg.disabled) { trigger.disabled = !!cfg.disabled(); if (trigger.disabled) close(false); }
+    if (!trigger.disabled) text.textContent = cfg.summary ? cfg.summary(shown) : ((shown.find(o => valueChosen(o.value)) || shown[0] || {}).label || "");
+    if (pop.hidden) return;
+    pop.replaceChildren();
+    let lastGroup;
+    shown.forEach((o, i) => {
+      if (o.group && o.group !== lastGroup) { const h = document.createElement("div"); h.className = "fd-group"; h.textContent = o.group; h.setAttribute("aria-hidden", "true"); pop.appendChild(h); lastGroup = o.group; }
+      const b = document.createElement("button"); b.type = "button"; b.className = "fd-opt";
+      b.setAttribute("role", "option"); b.dataset.value = o.value; b.textContent = o.label;
+      if (o.data) for (const [k, v] of Object.entries(o.data)) b.dataset[k] = v;
+      b.setAttribute("aria-selected", String(valueChosen(o.value)));
+      b.disabled = !!o.disabled; if (o.disabled) b.setAttribute("aria-disabled", "true");
+      if (i === active && !o.disabled) b.tabIndex = 0; else b.tabIndex = -1;
+      b.addEventListener("focus", () => { active = i; [...pop.children].forEach(x => { if (x.matches('[role="option"]')) x.tabIndex = x === b ? 0 : -1; }); });
+      b.addEventListener("click", () => {
+        active = i;
+        if (select) { select.value = o.value; select.dispatchEvent(new Event("change", { bubbles: true })); }
+        if (cfg.onPick) cfg.onPick(o.value);
+        if (!multi) close(true); else refresh();
+      });
+      pop.appendChild(b);
+    });
+  }
+  function place() {
+    pop.style.left = "0px";
+    const r = pop.getBoundingClientRect(), overflow = Math.min(0, innerWidth - 18 - r.right);
+    pop.style.left = overflow + "px";
+  }
+  function open() {
+    if (trigger.disabled) return;
+    if (cfg.beforeOpen && cfg.beforeOpen() === false) return;
+    if (active >= shown.length || !shown[active] || shown[active].disabled) active = Math.max(0, shown.findIndex((o, i) => valueChosen(o.value) && !o.disabled), 0);
+    pop.hidden = false; trigger.setAttribute("aria-expanded", "true"); refresh(); place(); focusCurrent();
+  }
+  function close(restore) { pop.hidden = true; trigger.setAttribute("aria-expanded", "false"); if (restore) trigger.focus({ preventScroll: true }); }
+  trigger.addEventListener("click", () => pop.hidden ? open() : close(true));
+  trigger.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (pop.hidden) { if (e.key === "ArrowUp") active = Math.max(0, shown.length - 1); open(); } else move(e.key === "ArrowDown" ? 1 : -1); } });
+  pop.addEventListener("keypress", e => { if (e.key === "Escape") { e.preventDefault(); close(true); } });
+  function move(delta) {
+    if (!shown.length) return;
+    for (let i = 0; i < shown.length; i++) { active = (active + delta + shown.length) % shown.length; if (!shown[active].disabled) { focusCurrent(); return; } }
+  }
+  pop.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); move(e.key === "ArrowDown" ? 1 : -1); }
+    if (e.key === "Home" || e.key === "End") { e.preventDefault(); active = e.key === "Home" ? -1 : shown.length; move(e.key === "Home" ? 1 : -1); }
+  });
+  document.addEventListener("click", e => { if (!pop.hidden && !e.composedPath().includes(pop) && !trigger.contains(e.target)) close(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { e.preventDefault(); close(true); } });
+  if (select) {
+    select.addEventListener("change", refresh);
+    if (typeof MutationObserver !== "undefined") new MutationObserver(refresh).observe(select, { childList: true, attributes: true, attributeFilter: ["disabled"] });
+  }
+  refresh();
+  return { trigger, popup: pop, refresh, close };
+}
+return filterSelect;})();
+/* ---------- the shifts: the votes charts' engine on this term, one pair of groups at a time ---------- */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const leap=y=>y%4===0&&(y%100!==0||y%400===0);
+/* a date as a decimal year (gen-data's dx: day of year over the true year length) */
+const isoX=iso=>{const [y,m,d]=iso.split('-').map(Number);return y+(Date.UTC(y,m-1,d||1)-Date.UTC(y,0,1))/864e5/(leap(y)?366:365)};
+const fdate=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
+const xMonth=(x,full)=>{const y=Math.floor(x+1e-9);return (full?MONF:MON)[Math.max(0,Math.min(11,Math.floor((x-y)*12+1e-6)))]+' '+y};
+const monthSpan=(a,b)=>a+'–'+(a.slice(0,3)===b.slice(0,3)?b.slice(4):b);
+const DATA=JSON.parse($('#dawn-data').textContent);
+const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:CUR.a}]},PVSEL=new Set();
+const NOWX=isoX(DATA.asOf),ELX=isoX(DATA.election.date);
+/*@shared format*/
+/* ---------- formatting ---------- */
+const r1=v=>{const r=Math.round(v*10)/10;return Object.is(r,-0)?0:r};
+const f1=v=>r1(v).toFixed(1);
+const sgn=v=>{const r=r1(v);return (r>0?'+':r<0?'−':'')+Math.abs(r).toFixed(1)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cv=document.createElement('canvas').getContext('2d');
+const tw=(s,f)=>{cv.font=f+' "Commissioner",Arial,sans-serif';return cv.measureText(s).width};
+function relax(a,gap,lo,hi){
+  a.sort((p,q)=>p.y0-q.y0);a.forEach(p=>p.y=p.y0);
+  for(let it=0;it<80;it++){
+    let moved=false;
+    for(let i=1;i<a.length;i++){const d=a[i].y-a[i-1].y;if(d<gap){const s=(gap-d)/2;a[i-1].y-=s;a[i].y+=s;moved=true}}
+    if(a.length){if(a[0].y<lo){const s=lo-a[0].y;a.forEach(p=>p.y+=s)}const z=a[a.length-1];if(z.y>hi){const s=z.y-hi;a.forEach(p=>p.y-=s)}}
+    if(!moved)break;
+  }
+}
+const P1=v=>v.toFixed(1);
+/* a smooth line through points (monotone cubic, so it never overshoots a week) */
+function segs(pts){
+  const n=pts.length,dx=[],m=[],t=new Array(n);
+  for(let i=0;i<n-1;i++){dx[i]=pts[i+1][0]-pts[i][0];m[i]=dx[i]?(pts[i+1][1]-pts[i][1])/dx[i]:0}
+  if(n>1){t[0]=m[0];t[n-1]=m[n-2]}
+  for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);
+  const out=[];for(let i=0;i<n-1;i++){const h=dx[i]/3;out.push([pts[i],[pts[i][0]+h,pts[i][1]+t[i]*h],[pts[i+1][0]-h,pts[i+1][1]-t[i+1]*h],pts[i+1]])}
+  return out;
+}
+const curve=(pts,mv=true)=>{if(!pts.length)return '';let s=(mv?'M':'L')+P1(pts[0][0])+' '+P1(pts[0][1]);for(const [,a,b,c] of segs(pts))s+='C'+P1(a[0])+' '+P1(a[1])+' '+P1(b[0])+' '+P1(b[1])+' '+P1(c[0])+' '+P1(c[1]);return s};
+const curveBack=pts=>{if(!pts.length)return '';const z=pts[pts.length-1];let s='L'+P1(z[0])+' '+P1(z[1]);const S=segs(pts);for(let i=S.length-1;i>=0;i--){const [p0,a,b]=S[i];s+='C'+P1(b[0])+' '+P1(b[1])+' '+P1(a[0])+' '+P1(a[1])+' '+P1(p0[0])+' '+P1(p0[1])}return s};
+/* a line's height at x, as drawn between its points (straight between monthly points) */
+const along=(pts,x)=>{if(!pts.length||x<pts[0].x-1e-6||x>pts[pts.length-1].x+1e-6)return null;let i=0;while(i<pts.length-2&&pts[i+1].x<x)i++;const a=pts[i],b=pts[Math.min(i+1,pts.length-1)];return b.x===a.x?a.y:a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x)};
+
+/*@end format*/
+/* ---------- the time window, shared by both charts (the site's: ‹ › step a term or page a span) ---------- */
+const REACH=()=>({lo:HIST&&HIST.terms.length?HIST.terms[0].a:CUR.a,hi:NOWX+.02});
+const SPANS=[{id:'6',label:'6 mo',years:.5},{id:'term',label:'Term'},{id:'10',label:'10 yrs',years:10},{id:'all',label:'All'}];
+let WIN={kind:'term',year:CUR.year};
+const winRange=w=>{const {lo,hi}=REACH();if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};
+const inCur=w=>winRange(w)[0]>=CUR.a-1e-6;
+function winStep(w,dir){
+  const {lo,hi}=REACH();
+  if(w.kind==='term'){const i=TERMS.findIndex(t=>t.year===w.year),j=i+dir;if(i<0||j<0||j>=TERMS.length||(dir<0&&TERMS[i].a<=lo+1e-3))return null;if(!HIST&&!TERMS[j].current)return null;return {kind:'term',year:TERMS[j].year}}
+  if(w.kind==='all')return null;
+  const wid=w.b-w.a,a=Math.max(lo,Math.min(hi-wid,w.a+dir*wid));
+  return Math.abs(a-w.a)<1e-6?null:{kind:'span',years:w.years,a,b:a+wid};
+}
+function winZoom(w,id){
+  const {lo,hi}=REACH(),[a0,b0]=winRange(w),atNow=b0>=hi-1/24;
+  if(id==='all')return {kind:'all'};
+  if(id==='term'){if(w.kind==='term')return w;const c=Math.min((a0+b0)/2,hi);const t=atNow?CUR:TERMS.find(x=>c>=x.a&&c<(x.b!=null?x.b:Infinity))||CUR;return {kind:'term',year:t.year}}
+  const yrs=SPANS.find(s=>s.id===id).years,wid=Math.min(yrs,hi-lo);
+  let a=atNow?hi-wid:(a0+Math.min(b0,hi))/2-wid/2;a=Math.max(lo,Math.min(hi-wid,a));
+  return {kind:'span',years:yrs,a,b:a+wid};
+}
+function winWords(w){
+  const [a,b]=winRange(w),{hi}=REACH(),nowEnd=b>=hi-1/24;
+  if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
+    return t.current?{head:'This term',sub:t.pm+', since '+s(t.e)}:{head:'The '+t.year+' term',sub:t.pm.replace(/ → /g,', then ')+', '+monthSpan(s(t.e),xMonth(t.b))}}
+  if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
+  if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
+  return {head:xMonth(a)+' to '+xMonth(b),sub:''};
+}
+const winActive=w=>w.kind==='term'?'term':w.kind==='all'?'all':(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
+const winBars=$$('[data-win]');
+const chev=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+winBars.forEach(el=>{
+  el.innerHTML=`<button type="button" class="step" data-d="-1">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1">${chev('M6 3.5L10.5 8L6 12.5')}</button><div class="seg" role="radiogroup" aria-label="Window length">${SPANS.map(s=>`<button type="button" role="radio" data-w="${s.id}">${s.label}</button>`).join('')}</div>`;
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const nw=b.dataset.d?winStep(WIN,+b.dataset.d):winZoom(WIN,b.dataset.w);
+    if(!nw)return;
+    setWin(nw);
+  });
+});
+function paintWinBars(els=winBars){
+  const act=winActive(WIN),subOn=!!PVSEL.size,prev=subOn?null:winStep(WIN,-1),next=subOn?null:winStep(WIN,1),unit=WIN.kind==='term'?'term':'stretch';
+  els.forEach(el=>{
+    const [p,n]=$$('.step',el);p.disabled=!prev;n.disabled=!next;
+    p.setAttribute('aria-label',WIN.kind==='term'?'Previous term':'Earlier '+unit);n.setAttribute('aria-label',WIN.kind==='term'?'Next term':'Later '+unit);
+    /* the long windows wait for the past terms, as the site's bar does */
+    $$('.seg button',el).forEach(b=>{b.setAttribute('aria-checked',String(b.dataset.w===act));b.disabled=(!HIST||subOn)&&(b.dataset.w==='10'||b.dataset.w==='all')});
+  });
+}
+const POLLS_HREF='../polls/';
+/* x ticks: a term reads off its elections and years; this term its months, as the design drew them */
+function xTicks(a,b,w,narrow){
+  const out=[],span=b-a;
+  if(w.kind==='term'&&!(TERMS.find(t=>t.year===w.year)||CUR).current){
+    out.push({x:a,s:'Election',strong:1});for(let k=1;k<=3;k++)if(a+k<b-.3)out.push({x:a+k,s:k===1?'1 yr':k+' yrs'});out.push({x:b,s:'Election',strong:1});return out;
+  }
+  if(a>=CUR.a-.02&&span<=4.6){
+    /* months at their middles from the election on, the year on each January and on the first
+       unless "Election" has just given it */
+    const step=span>2.5?12:span>1.1?(narrow?4:2):span>.6?(narrow?3:2):span>.3?(narrow?2:1):1,ms=[],el=ELX>=a-.01&&ELX<=b;
+    for(let m=Math.floor(a*12);m<=Math.floor(b*12);m++){const y=Math.floor(m/12),mo=m-y*12,x=y+(mo+.5)/12;if(mo%step||x<a-.02||x>b)continue;ms.push({x,y,mo})}
+    const yr=y=>narrow?' ’'+String(y).slice(2):' '+y;
+    const rest=ms.map((t,i)=>({x:t.x,y:t.y,s:MON[t.mo]+(t.mo===0||i===0?yr(t.y):'')})).filter(t=>!el||t.x-ELX>Math.max(.1,span*.06));
+    if(el&&rest.length&&rest[0].y===Math.floor(ELX))rest[0].s=rest[0].s.split(' ')[0];
+    return el?[{x:ELX,s:'Election',strong:1},...rest]:rest;
+  }
+  if(span<=2.6){
+    const every=span<=.8?1:narrow?6:3;
+    if(ELX>=a-1e-6&&ELX<=b)out.push({x:ELX,s:'Election',strong:1});
+    for(let m=Math.ceil(a*12-1e-9);m<=Math.floor(b*12+1e-9);m++){const y=Math.floor(m/12),mo=m-y*12;if(mo%every)continue;const x=y+mo/12;if(x<a-1e-6)continue;out.push({x,s:mo===0?String(y):MON[mo]})}
+    const f=out.find(t=>!t.strong);if(f&&!/^\d/.test(f.s)&&!out.some(t=>/^\d/.test(t.s)&&t.x<f.x))f.s+=' ’'+String(Math.floor(f.x+1e-9)).slice(2);
+    return out;
+  }
+  const step=span<=6?1:span<=14?2:span<=32?5:10;
+  for(let y=Math.ceil(a/step-1e-9)*step;y<=b+1e-9;y+=step)out.push({x:y,s:String(y)});
+  return out;
+}
+
+function settleOutcomeLabels(svg, upLimit, dnLimit) {
+  const labels = $$(".rf", svg);
+  if (!labels.length) return;
+  const data = $$(".series,.series-band,.series-dot,.ends circle", svg).map((el) => ({
+    el, length: el.getTotalLength(), pad: 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2,
+  }));
+  const touches = (label) => {
+    const b = label.getBBox();
+    // nor on the other mark: two nudged off the data must not land on each other
+    if (labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; })) return true;
+    return data.some((d) => {
+      for (const at of [...Array(Math.ceil(d.length / 2)).keys(), d.length]) {
+        const p = d.el.getPointAtLength(at), qx = Math.max(b.x, Math.min(p.x, b.x + b.width)), qy = Math.max(b.y, Math.min(p.y, b.y + b.height));
+        if (p.x >= b.x - d.pad && p.x <= b.x + b.width + d.pad && p.y >= b.y - d.pad && p.y <= b.y + b.height + d.pad && Math.hypot(p.x - qx, p.y - qy) <= d.pad) return true;
+      }
+      return false;
+    });
+  };
+  for (const label of labels) {
+    if (!touches(label)) continue;
+    const home = Number(label.getAttribute("y")), preferred = label.textContent.startsWith("▲") ? -1 : 1;
+    for (let step = 1; step <= 160; step++) {
+      let reachedLimit = false;
+      for (const direction of [preferred, -preferred]) {
+        const limit = direction < 0 ? upLimit : dnLimit;
+        const at = direction < 0 ? Math.max(limit, home - step * 4) : Math.min(limit, home + step * 4);
+        label.setAttribute("y", String(at));
+        if (!touches(label)) break;
+        if (at === limit) reachedLimit = true;
+      }
+      if (!touches(label) || reachedLimit) break;
+    }
+  }
+}
+
+const pollHref=p=>POLLS_HREF+(p.q||'')+'#p-'+encodeURIComponent(p.k);
+function chart(o){
+  const fig=o.fig,svg=o.svg,tip=$('.tip',fig);
+  let L=null,cur=null,tmo=0,mode=null,dwell=0;
+  function draw(){
+    if(o.use)o.use();
+    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const narrow=W<560,S=o.scene(narrow);
+    const ticks=[];for(let v=Math.ceil(S.y0/S.ys-1e-9)*S.ys;v<=S.y1+1e-9;v+=S.ys)ticks.push(v);
+    const tl=S.tick?ticks.map(S.tick):ticks.map((v,i)=>i===ticks.length-1?v+'%':String(v));
+    const ML=Math.ceil(Math.max(...tl.map(s=>tw(s,'13px'))))+8;
+    const ends=S.ends||[];
+    const MR=!ends.length?10:narrow?Math.ceil(Math.max(...ends.map(e=>tw(e.abbr,'600 12px'))))+14:Math.ceil(Math.max(...ends.map(e=>Math.max(tw(e.name,'500 13px'),e.v!=null?tw(S.fmt?S.fmt(e.v):'00.0','600 15px'):0))))+22;
+    const evs=S.events||[];
+    const TIPH=34+(evs.length&&!narrow?8:0); // space below the two-line event readout
+    const PW=W-ML-MR,x=v=>ML+PW*(v-S.x0)/(S.x1-S.x0);
+    /* events: their short names over the plot where they fit in two rows, else numbered */
+    let evMode='num',EVH=evs.length?24:4;
+    const placed=[];
+    if(evs.length&&!narrow){
+      /* each name right of its rule in whichever of two rows needs the smaller nudge (a leader joins a
+         nudged name to its rule), or left of it at the right edge; a name nudged more than 72px means numbers */
+      const rowEnd=[-1e9,-1e9];let ok=true;
+      for(const e of evs){
+        const ex=x(e.x),w=tw(e.s,'12px');let pl=null;
+        for(const r of [0,1]){const st=Math.max(ex+4,rowEnd[r]+8);if(st+w<=W-2&&st-ex-4<=72&&(!pl||st<pl.l))pl={r,l:st,h:st+w}}
+        if(!pl)for(const r of [0,1])if(!pl&&ex-4-w>=Math.max(ML,rowEnd[r]+8))pl={r,l:ex-4-w,h:ex-4,end:true};
+        if(!pl){ok=false;break}
+        rowEnd[pl.r]=pl.h;placed.push({e,ex,...pl});
+      }
+      if(ok){evMode='lab';EVH=placed.some(p=>p.r)?38:22}
+    }
+    /* the governments' names: the prime ministers', inside the term when they fit; a term too narrow
+       for them carries them beside it, on the lowest row with room, as near its middle as the neighbours allow;
+       only a name with room on neither row falls back to the party. A phone has the shading alone: names
+       stacked three rows deep couldn't be matched to their terms */
+    let GV=[];const GVF=11.5;
+    if(S.govs&&(!evs.length||S.govShade)){const fz=`500 ${GVF}px`,gap=8,rows=[[],[],[]];
+      const free=(r,a,b)=>rows[r].every(([p,q])=>b+gap<=p||a>=q+gap);
+      /* each government's prime ministers: inside its term where they fit; the rest, narrowest term first,
+         beside their term on the lowest row with room; the party only where no row has */
+      const B=S.govs.map(g=>{const ga=Math.max(ML,x(g.a)),gb=Math.min(W-MR,x(g.b));if(gb-ga<1)return null;
+        const pm=g.pms,c=[...new Set([pm.length<=3?pm.join('–'):null,pm.length>1&&pm[0]!==pm[pm.length-1]?pm[0]+'–'+pm[pm.length-1]:null,pm.length===1?pm[0]:null].filter(Boolean))];
+        return {g,ga,gb,c,mid:(ga+gb)/2,nm:'',r:0,cx:(ga+gb)/2}}).filter(Boolean);
+      B.forEach(v=>{const t=v.c.find(t=>tw(t,fz)<=v.gb-v.ga-6);if(t){const w=tw(t,fz);v.nm=t;rows[0].push([v.mid-w/2,v.mid+w/2])}});
+      const place=(v,list)=>{for(const r of [0,1,2])for(const t of list){const w=tw(t,fz),lo=Math.max(ML+w/2,v.ga-w/2+4),hi=Math.min(W-MR-w/2,v.gb+w/2-4);
+          for(let d=0;d<=Math.max(v.mid-lo,hi-v.mid);d+=2)for(const cx of [v.mid-d,v.mid+d])if(cx>=lo&&cx<=hi&&free(r,cx-w/2,cx+w/2)){rows[r].push([cx-w/2,cx+w/2]);Object.assign(v,{nm:t,r,cx});return true}}return false};
+      /* nearest free spot along the lowest row that still overlaps the term: the shortest full form, then the first prime minister, then the party */
+      B.filter(v=>!v.nm).sort((u,v)=>(u.gb-u.ga)-(v.gb-v.ga)).forEach(v=>{place(v,v.c.slice().sort((a,b)=>tw(a,fz)-tw(b,fz)))||place(v,[v.g.pms[0]])||place(v,[v.g.gov==='alp'?'Labor':'Coalition'])});
+      GV=B;
+      if(evs.length)B.forEach(v=>v.nm='');
+      else if(W<600)B.forEach(v=>v.nm='');else EVH=22+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r))}
+    const MT=TIPH+EVH+(evs.length&&!narrow?8:0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
+    let s='';
+    GV.forEach(({g,ga,gb,nm,r,cx})=>{const col=`var(--${g.gov==='alp'?'alp':'lnp'})`;
+      s+=`<rect x="${P1(ga)}" y="${MT}" width="${P1(gb-ga)}" height="${PH}" style="fill:${col}" fill-opacity=".075"/>`;
+      if(nm)s+=`<text x="${P1(cx)}" y="${MT-7-r*14}" text-anchor="middle" class="gv" style="fill:${col};font-size:${GVF}px">${esc(nm)}</text>`});
+    ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
+    /* reference lines (50% on the two-party chart) */
+    for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
+    let lastR=-1e9;
+    xTicks(S.x0,S.x1,WIN,narrow).forEach(t=>{const w=tw(t.s,t.strong?'600 13px':'13px'),cx=x(t.x),L0=Math.max(ML-2,Math.min(W-w-2,cx-w/2));if(cx<ML-4||cx>W-MR+6||L0<lastR+12)return;lastR=L0+w;s+=`<text x="${P1(L0+w/2)}" y="${H-5}" text-anchor="middle"${t.strong?' class="dt"':''}>${esc(t.s)}</text>`});
+    /* event rules behind everything */
+    const evAt=[];
+    if(evs.length){
+      if(evMode==='lab')placed.forEach(p=>{const ty=TIPH+13+p.r*16,nudged=!p.end&&p.l>p.ex+4.5;evAt.push({e:p.e,ex:p.ex,cx:(p.l+p.h)/2,cy:ty-4,w:p.h-p.l});
+        s+=`<line class="evr" x1="${P1(p.ex)}" x2="${P1(p.ex)}" y1="${nudged?ty+3:ty-9}" y2="${MT+PH}" stroke="var(--ink2)" stroke-opacity=".6" stroke-dasharray="1 3"/>`;
+        if(nudged)s+=`<path d="M${P1(p.ex)} ${ty+3}H${P1(p.l-2)}" stroke="var(--ink2)" stroke-opacity=".45" fill="none"/>`;
+        s+=`<text x="${P1(p.l)}" y="${ty}" class="el">${esc(p.e.s)}</text>`});
+      else{
+        const cy=TIPH+11,ms=evs.map((e,i)=>({e,n:e.n||i+1,ex:x(e.x),y0:x(e.x)}));
+        relax(ms,17,ML+8,W-MR+2);
+        ms.forEach(m=>{evAt.push({e:m.e,ex:m.ex,cx:m.y,cy,w:16,num:true});s+=`<line class="evr" x1="${P1(m.ex)}" x2="${P1(m.ex)}" y1="${cy+11}" y2="${MT+PH}" stroke="var(--ink2)" stroke-opacity=".6" stroke-dasharray="1 3"/>`;if(Math.abs(m.y-m.ex)>1)s+=`<path d="M${P1(m.y)} ${cy+8}L${P1(m.ex)} ${cy+13}" stroke="var(--ink2)" stroke-opacity=".5" fill="none"/>`;s+=`<circle cx="${P1(m.y)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink2)" stroke-opacity=".55"/><text x="${P1(m.y)}" y="${cy}" dy=".36em" text-anchor="middle" class="en">${m.n}</text>`});
+      }
+    }
+    const cid=svg.id+'-clip';
+    /* lines and bands end at the plot's edges; dots and rings keep a margin, so one on an edge stays whole */
+    s+=`<defs><clipPath id="${cid}"><rect x="${ML}" y="${MT-8}" width="${PW}" height="${PH+16}"/></clipPath><clipPath id="${cid}m"><rect x="${ML-6}" y="${MT-8}" width="${PW+12}" height="${PH+16}"/></clipPath></defs><g clip-path="url(#${cid})">`;
+    for(const b of S.bands||[]){if(b.pts.length<2)continue;const up=b.pts.map(q=>[x(q.x),y(q.hi)]),dn=b.pts.map(q=>[x(q.x),y(q.lo)]);s+=`<path class="series-band" d="${b.smooth?curve(up)+curveBack(dn):'M'+up.map(p=>P1(p[0])+' '+P1(p[1])).join('L')+'L'+dn.reverse().map(p=>P1(p[0])+' '+P1(p[1])).join('L')}Z" style="fill:${b.color};fill-opacity:${b.op||'var(--band)'}"/>`}
+    const dr=narrow?2:2.4;
+    const dots=(S.dots||[]).map(d=>({...d,px:x(d.x),py:y(d.y)}));
+    const byCol={};dots.forEach(d=>{(byCol[d.color]=byCol[d.color]||[]).push(d)});
+    s+=`</g><g clip-path="url(#${cid}m)">`;
+    for(const c in byCol)s+=`<g style="fill:${c};fill-opacity:var(--dot)">`+byCol[c].map(d=>`<circle class="series-dot" cx="${P1(d.px)}" cy="${P1(d.py)}" r="${d.r||dr}"/>`).join('')+'</g>';
+    s+=`</g><g clip-path="url(#${cid})">`;
+    for(const l of S.lines||[]){if(l.pts.length<2)continue;const pts=l.pts.map(q=>[x(q.x),y(q.y)]),d=l.smooth?curve(pts):'M'+pts.map(p=>P1(p[0])+' '+P1(p[1])).join('L');
+      s+=`<path class="series" d="${d}" fill="none" style="stroke:${l.color}" stroke-width="${l.w||2.25}" stroke-linejoin="round" stroke-linecap="round"${l.dash?` stroke-dasharray="${l.dash}"`:''}${l.op!=null?` stroke-opacity="${l.op}"`:''}/>`}
+    s+=`</g><g clip-path="url(#${cid}m)">`;
+    /* a ring is a count inside the window: a past term reaching past the edge doesn't bring half a ring with it */
+    for(const r of S.rings||[])if(r.x>=S.x0-1e-6&&r.x<=S.x1+1e-6)s+=`<circle class="series-dot" cx="${P1(x(r.x))}" cy="${P1(y(r.y))}" r="${r.r||4.5}" fill="var(--bg)" style="stroke:${r.color}" stroke-width="${r.r&&r.r<4?1.5:2}"/>`;
+    s+='</g>';
+    /* names for lines with no label at the right edge (past leaders), the longest line first: at its
+       middle, else further along it, above the line or below, wherever no other name is */
+    const named=[];
+    for(const t of [...(S.names||[])].sort((p,q)=>q.span-p.span)){const w=tw(t.s,'500 11.5px'),a=t.pts[0].x;
+      if(x(a+t.span)-x(a)<w*.8)continue;
+      search:for(const f of [.5,.3,.7,.15,.85]){const xv=a+f*t.span,cx=x(xv),ly=y(along(t.pts,xv));if(cx-w/2<ML+2||cx+w/2>W-MR)continue;
+        for(const cy of [ly-9,ly+17]){if(cy<MT+9||cy>MT+PH-3||named.some(q=>Math.abs(q.cx-cx)<(q.w+w)/2+6&&Math.abs(q.cy-cy)<13))continue;
+          named.push({cx,cy,w});s+=`<text x="${P1(cx)}" y="${P1(cy)}" text-anchor="middle" class="gv" style="fill:${t.color}">${esc(t.s)}</text>`;break search}}}
+    let eg='';
+    if(ends.length){
+      const ex=x(S.endX!=null?S.endX:S.x1),lab=ends.map(e=>({...e,y0:y(e.y)}));
+      if(narrow){relax(lab,15,MT+6,MT+PH-4);lab.forEach(t=>{eg+=`<text x="${P1(ex+8)}" y="${P1(t.y)}" dy=".35em" class="ab" style="fill:${t.color}">${esc(t.abbr)}</text>`})}
+      else{const L2=ends.map(e=>({...e,y0:y(e.y)}));relax(L2,32,MT+10,MT+PH-14);L2.forEach(t=>{
+        if(Math.abs(t.y-t.y0)>3)eg+=`<path d="M${P1(ex+6)} ${P1(t.y0)}L${P1(ex+10)} ${P1(t.y0)}L${P1(ex+15)} ${P1(t.y)}" fill="none" style="stroke:${t.color}" stroke-width="1" stroke-opacity=".8"/>`;
+        eg+=t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`})}
+      ends.forEach(e=>{if(e.dot!==false)eg+=`<circle cx="${P1(ex)}" cy="${P1(y(e.y))}" r="4" style="fill:${e.color}" stroke="var(--bg)" stroke-width="2"/>`});
+    }
+    /* a name at each line's own last point (lines that stop on different dates), above it, else the
+       nearest height no other name holds */
+    const tagged=[];
+    for(const t of [...(S.tags||[])].sort((p,q)=>y(p.y)-y(q.y))){const w=tw(t.s,'600 12px'),cx=Math.min(W-MR,Math.max(ML+w,x(t.x)+4)),py=y(t.y);let cy=py-9;
+      for(const d of [-9,17,-23,31,-37,45,-51,59]){cy=py+d;if(cy>MT+4&&cy<MT+PH-3&&!tagged.some(q=>Math.abs(q.cy-cy)<13&&cx-w<q.cx+4&&q.cx-q.w<cx+4))break}
+      tagged.push({cx,cy,w});eg+=`<text x="${P1(cx)}" y="${P1(cy)}" text-anchor="end" class="ab" style="fill:${t.color}">${esc(t.s)}</text>`}
+    s+=`<g class="ends">${eg}</g><g class="scrub"></g>`;
+    svg.innerHTML=s;
+    settleOutcomeLabels(svg, Math.round(y(S.y1)) + 18, Math.round(y(S.y0)) - 18);
+    L={W,H,ML,MR,MT,MB,PH,PW,TIPH,x,y,S,dots,evAt,narrow,eg:$('.ends',svg),sg:$('.scrub',svg)};
+    if(mode&&cur!=null)show(mode,cur,true);else idle();
+  }
+  /* the readout above the plot */
+  function setTip(html,cx,cls){
+    tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=cls==='idle'?(L.W-L.ML)+'px':'';tip.innerHTML=html;
+    const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
+  }
+  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
+  function show(kind,i,quiet){
+    mode=kind;cur=i;const {S,x,y,MT,PH,W,ML,MR,sg,eg}=L;let s='';
+    if(kind==='stop'){
+      const st=S.stops[i],cx=x(st.x);
+      s+=`<line x1="${P1(cx)}" x2="${P1(cx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink)" stroke-opacity=".4"/>`;
+      const its=st.items.map(t=>({...t,y0:y(t.y)}));relax(its,16,MT+8,MT+PH-4);const right=cx<ML+(W-ML-MR)*.6;
+      its.forEach(t=>{s+=`<text x="${P1(right?cx+9:cx-9)}" y="${P1(t.y)}" dy=".35em" text-anchor="${right?'start':'end'}" class="dt"${t.tc?` style="fill:${t.tc}"`:''}>${esc(t.txt||(S.fmt||f1)(t.v))}</text>`});
+      st.items.forEach(t=>{s+=`<circle cx="${P1(cx)}" cy="${P1(y(t.y))}" r="${t.ring?4.5:4}" style="fill:${t.ring?'var(--bg)':t.color};stroke:${t.ring?t.color:'var(--bg)'}" stroke-width="2"/>`});
+      setTip(`<b>${esc(st.label)}</b>${st.sub?' · '+esc(st.sub):''}`,cx);
+      eg.style.opacity=.2;
+    }else if(kind==='dot'){
+      const d=L.dots[i],same=L.dots.filter(q=>q.poll===d.poll),cx=d.px;
+      s+=`<line x1="${P1(cx)}" x2="${P1(cx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink)" stroke-opacity=".18"/>`;
+      const its=same.map(q=>({q,y0:q.py}));relax(its,16,MT+8,MT+PH-4);const right=cx<ML+(W-ML-MR)*.6;
+      its.forEach(t=>{s+=`<text x="${P1(right?cx+9:cx-9)}" y="${P1(t.y)}" dy=".35em" text-anchor="${right?'start':'end'}" class="dt">${esc(t.q.txt)}</text>`});
+      same.forEach(q=>{s+=`<circle cx="${P1(q.px)}" cy="${P1(q.py)}" r="4.5" fill="var(--bg)" style="stroke:${q.color}" stroke-width="2"/><circle cx="${P1(q.px)}" cy="${P1(q.py)}" r="2" style="fill:${q.color}"/>`});
+      const p=d.poll;setTip(`<b>${esc(p.who)}</b> · ${esc(p.when)}${p.n?' · '+esc(p.n):''}${p.k?` <a class="tipgo" href="${pollHref(p)}">Open in polls ›</a>`:''}`,cx);
+      eg.style.opacity=.2;
+    }else if(kind==='ev'){
+      const a=L.evAt[i];
+      s+=`<line x1="${P1(a.ex)}" x2="${P1(a.ex)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink)" stroke-opacity=".55"/>`;
+      if(a.num)s+=`<circle cx="${P1(a.cx)}" cy="${a.cy}" r="8" fill="var(--ink)"/><text x="${P1(a.cx)}" y="${a.cy}" dy=".36em" text-anchor="middle" class="en" style="fill:var(--bg)">${a.e.n}</text>`;
+      setTip(`<b>${esc(a.e.l)}</b> · ${esc(a.e.date||fdate(a.e.d))}${a.e.t&&!L.narrow?`<span class="t2">${esc(a.e.t)}</span>`:''}`,a.ex);
+      eg.style.opacity=1;
+    }
+    sg.innerHTML=s;
+  }
+  function clear(){clearTimeout(dwell);mode=null;cur=null;if(!L)return;L.sg.innerHTML='';L.eg.style.opacity=1;idle()}
+  /* what a pointer is on: an event marker, a poll's dot, else the nearest week */
+  function hit(cx,cy,touch){
+    const b=svg.getBoundingClientRect(),px=cx-b.left,py=cy-b.top,{S,x,evAt,dots,MT,TIPH}=L;
+    if(py<MT+2&&py>TIPH-2){let bi=-1,bd=1e9;evAt.forEach((a,i)=>{const d=Math.abs(px-a.cx);if(d<bd&&d<(a.num?13:a.w/2+6)){bd=d;bi=i}});if(bi>=0)return ['ev',bi]}
+    /* a poll's dot when the pointer is clearly nearer it than any line (by 1.5px, a finger's 4px):
+       the primaries' five lines run through a dozen dots a week, and a hand that rides a line a pixel
+       or two off it must keep reading the weeks; on or by a line, that week */
+    /* a scene whose lines run through its dots (S.direct): a pointer on a linked dot is on that poll,
+       line or no line. A hand riding a line still reads the weeks (a crossed dot waits for a rest) */
+    if(S.direct){const R=touch?12:5;let bi=-1,bd=R*R;dots.forEach((d,j)=>{const q=(d.px-px)**2+(d.py-py)**2;if(d.poll.k&&q<=bd){bd=q;bi=j}});if(bi>=0)return ['dot',bi]}
+    const i=nearStop(cx);
+    if(dots.length){const R=touch?13:7;let bi=-1,bd=R*R;dots.forEach((d,j)=>{const q=(d.px-px)**2+(d.py-py)**2;if(q<bd){bd=q;bi=j}});
+      if(bi>=0){const st=i!=null?S.stops[i]:null,dl=st&&Math.abs(x(st.x)-px)<12?Math.min(...st.items.map(t=>Math.abs(L.y(t.y)-py))):1e9;if(Math.sqrt(bd)+(touch?4:1.5)<dl)return ['dot',bi]}}
+    return i==null?null:['stop',i];
+  }
+  function nearStop(cx){
+    const {S}=L;if(!S.stops.length)return null;
+    const b=svg.getBoundingClientRect(),xv=S.x0+(cx-b.left-L.ML)/L.PW*(S.x1-S.x0);let bi=0,bd=1e9;S.stops.forEach((t,i)=>{const d=Math.abs(t.x-xv);if(d<bd){bd=d;bi=i}});return bi;
+  }
+  let down=null;
+  svg.addEventListener('pointerdown',e=>{if(!L)return;clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
+  svg.addEventListener('pointermove',e=>{
+    if(!L)return;
+    if(e.pointerType==='mouse'&&!e.buttons){
+      clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
+      svg.style.cursor=h&&h[0]==='dot'&&L.dots[h[1]].poll.k?'pointer':'';
+      /* riding a line: a dot the pointer crosses waits for it to rest there, and the weeks read on */
+      if(h&&h[0]==='dot'&&mode==='stop'){const i=nearStop(e.clientX);if(i!=null&&i!==cur)show('stop',i);
+        const X=e.clientX,Y=e.clientY;dwell=setTimeout(()=>{if(!L)return;const g=hit(X,Y,false);if(g&&g[0]==='dot')show('dot',g[1])},160);return}
+      if(h&&(h[0]!==mode||h[1]!==cur))show(h[0],h[1]);return}
+    if(!e.buttons&&e.pointerType!=='touch')return;
+    if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)down.moved=true;
+    /* a drag reads the weeks, never the dots it crosses */
+    if(down&&down.moved){const i=nearStop(e.clientX);if(i!=null&&(i!==cur||mode!=='stop'))show('stop',i)}
+  });
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
+  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
+  svg.addEventListener('pointercancel',()=>{down=null;clear()});
+  svg.addEventListener('keydown',e=>{
+    if(!L||!L.S.stops.length)return;const k=e.key,n=L.S.stops.length-1,c=mode==='stop'&&cur!=null?cur:n;
+    if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();show('stop',Math.max(0,Math.min(n,c+(k==='ArrowLeft'?-1:1))))}
+    else if(k==='Home'){e.preventDefault();show('stop',0)}else if(k==='End'){e.preventDefault();show('stop',n)}else if(k==='Escape')clear();
+  });
+  svg.addEventListener('blur',clear);
+  /* a press on the readout's link must not take focus from the chart: the blur above would rewrite
+     the readout, and the link would be gone before its click */
+  tip.addEventListener('mousedown',e=>e.preventDefault());
+  new ResizeObserver(draw).observe(fig);
+  return {draw,clear};
+}
+
+function govBlocks(a,b){
+  const out=[],{hi}=REACH();
+  TERMS.forEach(t=>{const ta=Math.max(t.a,a),tb=Math.min(t.b!=null?t.b:hi,b);if(tb<=ta)return;
+    const pms=t.pm.split('→').map(x=>x.trim()).filter(Boolean),last=out[out.length-1];
+    if(last&&last.gov===t.gov&&Math.abs(last.b-ta)<.02){last.b=tb;pms.forEach(q=>{if(last.pms[last.pms.length-1]!==q)last.pms.push(q)})}
+    else out.push({gov:t.gov,a:ta,b:tb,pms:pms.slice()})});
+  /* a caretaker who leads the next government (Fraser, Nov–Dec 1975) is that government's name, not this one's */
+  out.forEach((g,i)=>{const n=out[i+1];if(n&&g.pms.length>1&&g.pms[g.pms.length-1]===n.pms[0])g.pms.pop()});
+  return out;
+}
+const govName=(g,w)=>{const pm=g.pms,ends=pm.length>2&&pm[0]!==pm[pm.length-1]?pm[0]+'–'+pm[pm.length-1]:null;
+  return [pm.length<=3?pm.join('–'):null,ends,g.gov==='alp'?'Labor':'Coalition'].filter(Boolean).find(s=>tw(s,'500 11.5px')<=w)||''};
+const elecEvents=(a,b)=>b-a>20?[]:TERMS.filter(t=>t.a>a+.04&&t.a<b-.04).map(t=>({x:t.a,s:t.year+' election',l:t.year+' federal election',t:'Won by '+(t.gov==='alp'?'Labor':'the Coalition')+', led by '+t.pm.split('→')[0].trim()+'.',d:t.e}));
+/* a window's events: this term's own, and, on a window no longer than a term, each past term's
+   (the main site's Past cycles list); longer windows mark the elections alone */
+const PAST_EVENTS=[{"d":"1945-07-13","s":"Chifley sworn in","l":"Chifley becomes prime minister","t":"Ben Chifley takes office after John Curtin’s death and Frank Forde’s eight days as caretaker prime minister."},{"d":"1947-08-16","s":"Bank nationalisation","l":"Chifley announces bank nationalisation","t":"Ben Chifley announces plans to bring the private banks into public ownership."},{"d":"1951-03-09","s":"Communist Party ban struck down","l":"High Court overturns the Communist Party ban","t":"The High Court strikes down the Menzies government’s law dissolving the Communist Party."},{"d":"1951-09-22","s":"Communism referendum defeated","l":"Voters reject new powers over communism","t":"A narrow majority votes against giving the Commonwealth express power to legislate against communism."},{"d":"1954-04-13","s":"Petrov affair","l":"Menzies announces Petrov’s defection","t":"Robert Menzies tells Parliament that Soviet diplomat Vladimir Petrov has defected and announces a royal commission into espionage."},{"d":"1955-04-07","s":"Labor split","l":"Victorian expulsions divide Labor","t":"Labor expels Victorian members associated with the anti-communist Movement. The breakaway party later becomes the Democratic Labor Party."},{"d":"1957-07-06","s":"Japan trade agreement","l":"Australia signs a trade agreement with Japan","t":"Trade minister John McEwen signs an agreement with Japan that opens the way for closer postwar trade."},{"d":"1960-03-07","s":"Evatt → Calwell","l":"Calwell becomes opposition leader","t":"Arthur Calwell succeeds H. V. Evatt as federal Labor leader."},{"d":"1962-08-03","s":"Advisers reach Vietnam","l":"Australian Army advisers arrive in South Vietnam","t":"Thirty Australian Army advisers arrive in Saigon to join their commander and train South Vietnamese forces."},{"d":"1965-04-29","s":"Vietnam troop commitment","l":"Menzies commits a battalion to Vietnam","t":"Robert Menzies tells Parliament that Australia will send an infantry battalion to South Vietnam."},{"d":"1967-05-27","s":"1967 referendum","l":"Voters approve the Aboriginal affairs amendment","t":"Voters remove the constitutional exclusion of Aboriginal people from population counts and give the Commonwealth power to make special laws for them."},{"d":"1967-12-17","s":"Holt disappears","l":"Harold Holt disappears at Cheviot Beach","t":"Prime minister Harold Holt disappears while swimming near Portsea, Victoria."},{"d":"1970-05-08","s":"Vietnam Moratorium","l":"First national Vietnam Moratorium","t":"Australians march against the Vietnam War in coordinated demonstrations across the country."},{"d":"1972-12-20","s":"McMahon → Snedden","l":"Snedden replaces McMahon as opposition leader","t":"Billy Snedden defeats Nigel Bowen 30–29 for the Liberal leadership after William McMahon stands down following the 1972 election defeat, becoming opposition leader."},{"d":"1974-04-11","s":"Double dissolution","l":"Whitlam calls a double dissolution election","t":"With the Senate threatening to block supply, both houses are dissolved on Gough Whitlam’s advice, sending the government to an early election on 18 May."},{"d":"1975-03-21","s":"Snedden → Fraser","l":"Fraser replaces Snedden as opposition leader","t":"Malcolm Fraser defeats Billy Snedden 37–27 in a Liberal leadership spill, becoming opposition leader."},{"d":"1975-10-16","s":"Supply blocked","l":"The Senate blocks supply","t":"Two days after the Loans Affair forces Rex Connor’s resignation, the Coalition-controlled Senate defers the budget bills, starting the crisis that ends in the Dismissal."},{"d":"1975-11-11","s":"The Dismissal","l":"Kerr dismisses Whitlam; Fraser caretaker prime minister","t":"Governor-General Sir John Kerr dismisses the Whitlam government after the Senate blocks supply and commissions Malcolm Fraser as caretaker prime minister pending the 13 December election; Whitlam leads the opposition through the campaign."},{"d":"1976-11-28","s":"Dollar devalued","l":"The dollar is devalued 17.5%","t":"The Fraser government devalues the Australian dollar by 17.5 per cent as foreign reserves drain away."},{"d":"1977-05-15","s":"Democrats launched","l":"Don Chipp launches the Australian Democrats","t":"Former Liberal minister Don Chipp launches the Australian Democrats at Melbourne Town Hall, a new home for voters leaving both major parties."},{"d":"1977-12-22","s":"Whitlam → Hayden","l":"Hayden replaces Whitlam as opposition leader","t":"Bill Hayden defeats Lionel Bowen 36–28 for the Labor leadership after Gough Whitlam resigns following the 1977 election defeat, becoming opposition leader."},{"d":"1977-12-22","s":"Whitlam → Hayden","l":"Hayden replaces Whitlam as opposition leader","t":"Bill Hayden defeats Lionel Bowen 36–28 for the Labor leadership after Gough Whitlam resigns following the 1977 election defeat, becoming opposition leader."},{"d":"1978-08-15","s":"Tax surcharge budget","l":"Howard’s first budget adds a tax surcharge","t":"Treasurer John Howard’s first budget imposes a temporary income tax surcharge, months after the Coalition won the 1977 election promising tax cuts."},{"d":"1981-04-30","s":"Razor Gang cuts","l":"The Razor Gang’s spending cuts","t":"The Fraser government’s Review of Commonwealth Functions – the Razor Gang – announces cuts to public services and programs."},{"d":"1982-04-08","s":"Peacock challenges Fraser","l":"Peacock mounts a leadership challenge","t":"Andrew Peacock, having resigned from cabinet a year earlier, challenges Malcolm Fraser for the Liberal leadership and loses the ballot 54 votes to 27."},{"d":"1982-07-16","s":"Hawke challenges Hayden","l":"Hawke challenges Hayden for the Labor leadership","t":"Bob Hawke challenges Bill Hayden for the Labor leadership and loses the ballot 42 votes to 37."},{"d":"1983-02-03","s":"Hayden → Hawke","l":"Hawke replaces Hayden as opposition leader","t":"Bill Hayden resigns the Labor leadership and Bob Hawke is elected unopposed as his replacement on the morning Malcolm Fraser calls the March 1983 election."},{"d":"1983-03-11","s":"Fraser → Peacock","l":"Peacock replaces Fraser as opposition leader","t":"Andrew Peacock defeats John Howard 36–20 for the Liberal leadership after Malcolm Fraser resigns following the 1983 election defeat, becoming opposition leader."},{"d":"1983-12-12","s":"Dollar floated","l":"The Australian dollar floats","t":"The Hawke government lets the foreign exchange market set the value of the Australian dollar."},{"d":"1984-02-01","s":"Medicare begins","l":"Medicare comes into effect","t":"The Hawke government introduces Medicare, Australia’s universal health insurance scheme."},{"d":"1985-09-05","s":"Peacock → Howard","l":"Howard replaces Peacock as opposition leader","t":"Andrew Peacock resigns the Liberal leadership after the party room refuses to remove John Howard as his deputy; Howard is elected leader 57 votes to 6, becoming opposition leader."},{"d":"1986-05-14","s":"Banana republic","l":"Keating’s “banana republic” warning","t":"Treasurer Paul Keating warns that Australia risks becoming a banana republic without economic reform, and the dollar falls sharply."},{"d":"1987-02-28","s":"Joh for Canberra","l":"Queensland Nationals quit the Coalition","t":"Backing Premier Joh Bjelke-Petersen’s bid for Canberra, the Queensland National Party decides to pull its 12 federal MPs out of the Coalition, splitting the conservative vote before the July election."},{"d":"1987-10-20","s":"Share market crash","l":"The Black Monday share market crash","t":"The global crash reaches Australia and the All Ordinaries falls 25% in a day, its biggest one-day drop."},{"d":"1989-05-09","s":"Howard → Peacock","l":"Peacock replaces Howard as opposition leader","t":"Andrew Peacock defeats John Howard in a Liberal leadership spill, becoming opposition leader."},{"d":"1989-08-18","s":"Pilots’ dispute","l":"The pilots’ dispute grounds domestic flights","t":"Domestic airline pilots begin a campaign for a 29.5% pay rise and resign en masse; the Hawke government brings in the RAAF to keep planes flying."},{"d":"1990-11-29","s":"Recession we had to have","l":"Keating: “the recession Australia had to have”","t":"Treasurer Paul Keating announces that Australia is in recession, calling it “a recession that Australia had to have”."},{"d":"1991-06-03","s":"Keating’s first challenge","l":"Keating challenges Hawke and loses","t":"Paul Keating challenges Bob Hawke for the Labor leadership, loses the ballot 66 votes to 44, and goes to the backbench."},{"d":"1991-11-21","s":"Fightback!","l":"Hewson releases Fightback!","t":"Opposition leader John Hewson releases Fightback!, the Coalition’s platform built around a 15% goods and services tax."},{"d":"1991-12-20","s":"Hawke → Keating","l":"Keating replaces Hawke as prime minister","t":"Paul Keating defeats Bob Hawke in a Labor leadership spill at his second attempt and is sworn in as prime minister."},{"d":"1992-02-26","s":"One Nation statement","l":"Keating’s One Nation statement","t":"Prime Minister Paul Keating answers Fightback! with One Nation, an economic statement of infrastructure spending and promised income tax cuts."},{"d":"1993-08-17","s":"L-A-W tax cuts deferred","l":"The budget defers the promised tax cuts","t":"Months after Labor won the 1993 election promising tax cuts that were “L-A-W law”, the Dawkins budget raises indirect taxes and defers the second round of cuts."},{"d":"1994-05-23","s":"Hewson → Downer","l":"Downer replaces Hewson as opposition leader","t":"Alexander Downer defeats John Hewson in a Liberal leadership spill, becoming opposition leader."},{"d":"1995-01-30","s":"Downer → Howard","l":"Howard replaces Downer as opposition leader","t":"John Howard replaces Alexander Downer as Liberal leader and opposition leader after Downer resigns."},{"d":"1996-04-28","s":"Port Arthur massacre","l":"The Port Arthur massacre","t":"A gunman kills 35 people at Port Arthur in Tasmania; within weeks the Howard government and the states agree on national gun laws."},{"d":"1996-09-10","s":"Hanson’s maiden speech","l":"Pauline Hanson’s maiden speech","t":"Independent MP Pauline Hanson’s first speech in parliament, on immigration and Indigenous policy, draws national attention; she founds One Nation the following April."},{"d":"1998-06-13","s":"One Nation’s Qld breakthrough","l":"One Nation wins 11 seats in Queensland","t":"One Nation takes 22.7% of the vote and 11 seats at the Queensland state election."},{"d":"1998-08-13","s":"GST unveiled","l":"Howard unveils the GST","t":"The Howard government releases A New Tax System, its tax package built on a 10% goods and services tax, and takes it to an election weeks later."},{"d":"2000-07-01","s":"GST begins","l":"The GST starts","t":"The 10% goods and services tax comes into force."},{"d":"2001-08-26","s":"Tampa","l":"The Tampa affair","t":"The Norwegian freighter Tampa rescues 433 asylum seekers; the Howard government refuses to let them land, and SAS troops board the ship three days later."},{"d":"2001-09-11","s":"September 11","l":"The September 11 attacks","t":"Terrorist attacks on New York and Washington; John Howard, in Washington at the time, invokes the ANZUS treaty."},{"d":"2001-11-22","s":"Beazley → Crean","l":"Crean replaces Beazley as opposition leader","t":"Kim Beazley resigns after Labor’s 2001 election defeat and Simon Crean is elected unopposed as Labor leader."},{"d":"2002-10-12","s":"Bali bombings","l":"The Bali bombings","t":"Terrorist bombings in Kuta, Bali, kill 202 people, 88 of them Australians."},{"d":"2003-03-20","s":"Iraq war","l":"Australia joins the invasion of Iraq","t":"Australian forces join the US-led invasion of Iraq."},{"d":"2003-12-02","s":"Crean → Latham","l":"Latham replaces Crean as opposition leader","t":"Mark Latham defeats Kim Beazley 47–45 in a Labor leadership ballot after Simon Crean resigns, becoming opposition leader."},{"d":"2005-01-28","s":"Latham → Beazley","l":"Beazley replaces Latham as opposition leader","t":"Mark Latham resigns the Labor leadership and leaves parliament; Kim Beazley is elected unopposed as his replacement."},{"d":"2006-03-27","s":"WorkChoices","l":"WorkChoices comes into force","t":"The Howard government’s WorkChoices industrial relations laws take effect; the unions’ campaign against them runs through to the 2007 election."},{"d":"2006-12-04","s":"Beazley → Rudd","l":"Rudd replaces Beazley as opposition leader","t":"Kevin Rudd defeats Kim Beazley 49–39 in a Labor leadership spill, becoming opposition leader."},{"d":"2007-11-07","s":"Campaign rate rise","l":"The Reserve Bank raises rates mid-campaign","t":"The Reserve Bank raises the cash rate to 6.75% seventeen days before the election – the first rate rise during a federal election campaign."},{"d":"2008-02-13","s":"The Apology","l":"The Apology to the Stolen Generations","t":"Prime Minister Kevin Rudd apologises in parliament to the Stolen Generations."},{"d":"2008-09-15","s":"Global financial crisis","l":"Lehman Brothers collapses","t":"The collapse of Lehman Brothers turns the credit crunch into a global financial crisis; the Rudd government answers with bank guarantees and stimulus payments."},{"d":"2008-09-16","s":"Nelson → Turnbull","l":"Turnbull replaces Nelson as opposition leader","t":"Malcolm Turnbull defeats Brendan Nelson 45–41 in a Liberal leadership spill, becoming opposition leader."},{"d":"2009-12-01","s":"Turnbull → Abbott","l":"Abbott replaces Turnbull as opposition leader","t":"Tony Abbott defeats Malcolm Turnbull 42–41 in a Liberal leadership spill over emissions trading, becoming opposition leader."},{"d":"2010-04-27","s":"ETS shelved, mining tax","l":"Rudd shelves the ETS and targets miners","t":"Kevin Rudd shelves the emissions trading scheme until at least 2013, and on 2 May announces a resource super profits tax on mining."},{"d":"2010-06-24","s":"Rudd → Gillard","l":"Gillard replaces Rudd as prime minister","t":"Kevin Rudd stands down rather than contest a Labor leadership spill and Julia Gillard is sworn in as prime minister."},{"d":"2010-12-15","s":"Refugee tragedy","l":"Boat sinks off Christmas Island","t":"A boat carrying refugees sinks off Christmas Island, killing 48 people aboard and provoking criticism of the Gillard government’s refugee policy."},{"d":"2011-02-24","s":"Carbon pricing scheme","l":"Gillard announces a carbon pricing scheme","t":"Prime Minister Julia Gillard announces a fixed price on carbon pollution from 1 July 2012 to combat climate change; the Clean Energy Act 2011 is enacted on 18 November."},{"d":"2012-02-27","s":"Rudd challenge fails","l":"Gillard defeats Rudd’s challenge","t":"Julia Gillard defeats Kevin Rudd’s challenge for the Labor leadership 71 votes to 31."},{"d":"2013-06-27","s":"Gillard → Rudd","l":"Rudd replaces Gillard as prime minister","t":"Kevin Rudd defeats Julia Gillard in a Labor leadership spill and is sworn in as prime minister."},{"d":"2013-11-18","s":"Indonesia spy row","l":"Indonesia recalls ambassador over spying revelations","t":"Indonesia recalls its ambassador after leaked documents reveal Australia spied on president Susilo Bambang Yudhoyono."},{"d":"2014-05-13","s":"Hockey’s first budget","l":"Joe Hockey delivers the 2014 federal budget","t":"Treasurer Joe Hockey delivers the Abbott government’s first federal budget with deep cuts to health, education, and welfare."},{"d":"2015-01-26","s":"Prince Philip knighted","l":"Abbott announces knighthood for Prince Philip","t":"Prime Minister Tony Abbott awards Prince Philip a knighthood in the Order of Australia, drawing widespread ridicule."},{"d":"2015-09-15","s":"Abbott → Turnbull","l":"Turnbull replaces Abbott as prime minister","t":"Malcolm Turnbull defeats Tony Abbott in a Liberal leadership spill and is sworn in as prime minister."},{"d":"2017-10-17","s":"Clean Energy Target dumped","l":"Coalition dumps the Clean Energy Target","t":"The Coalition dumps the Clean Energy Target in favour of Malcolm Turnbull’s new plan, a National Energy Guarantee."},{"d":"2017-11-15","s":"Marriage survey Yes vote","l":"Marriage postal survey returns a Yes vote","t":"The Australian Marriage Law Postal Survey delivers a national Yes vote for same-sex marriage."},{"d":"2018-07-28","s":"Super Saturday by-elections","l":"Super Saturday by-elections return every incumbent","t":"Five federal by-elections return every incumbent – Labor holds Braddon, Fremantle, Longman, and Perth, and Centre Alliance holds Mayo, with the Coalition winning none."},{"d":"2018-08-21","s":"Dutton challenges Turnbull","l":"Dutton mounts a leadership challenge","t":"Home Affairs minister Peter Dutton challenges Malcolm Turnbull for the Liberal leadership, losing the spill 48 votes to 35."},{"d":"2018-08-24","s":"Turnbull → Morrison","l":"Morrison replaces Turnbull as prime minister","t":"Malcolm Turnbull resigns and Scott Morrison defeats Peter Dutton in the Liberal leadership spill, becoming prime minister."},{"d":"2019-05-27","s":"Shorten → Albanese","l":"Albanese replaces Shorten as opposition leader","t":"Anthony Albanese is elected unopposed as Labor leader, after Bill Shorten resigns in the wake of the 2019 federal election defeat."},{"d":"2019-11-09","s":"Bushfire emergency","l":"Queensland declares a state of emergency","t":"Queensland declares a state of emergency amid catastrophic bushfire conditions – two days before NSW follows."},{"d":"2020-03-11","s":"COVID-19 pandemic","l":"WHO declares COVID-19 a pandemic","t":"The World Health Organization declares the COVID-19 outbreak a pandemic."},{"d":"2021-02-15","s":"Higgins allegations","l":"Brittany Higgins goes public","t":"Former Liberal staffer Brittany Higgins goes public with allegations that she was raped inside Parliament House."},{"d":"2023-10-14","s":"Voice referendum defeated","l":"Voice to Parliament referendum defeated","t":"Australians vote No to enshrining an Aboriginal and Torres Strait Islander Voice to Parliament in the Constitution – the proposal fails nationally and in every state."},{"d":"2023-11-07","s":"RBA cash rate hits 4.35%","l":"RBA hikes the cash rate to a 12-year high","t":"The RBA board hikes the cash rate 25 basis points to 4.35% – the central bank’s 13th rate rise since May 2022, widely anticipated by economists."},{"d":"2025-03-28","s":"Election called","l":"Albanese announces the federal election","t":"Albanese announces the federal election, kicking off a campaign that produced a dramatic rise in Labor support."}].map(e=>({...e,x:isoX(e.d)}));
+function winEvents(a,b,curOnly){
+  const own=EVENTS.filter(e=>e.x>=a-.02&&e.x<=b+.02);
+  const list=curOnly?own:b-a>4.6?elecEvents(a,b):[...PAST_EVENTS.filter(e=>e.x>=a&&e.x<=b),...(b>CUR.a+1e-3?own:[]),...elecEvents(a,b)].sort((p,q)=>p.x-q.x);
+  return list.map((e,i)=>({...e,n:i+1}));
+}
+
+{
+const PAIRS=DATA.sets.flatMap(s=>s.pairs.map(p=>({...p,set:s.label})));
+const section=$('#demographic-shifts');
+if(!PAIRS.length){$('.shift-ctl').hidden=true;$('#shifts-fig').hidden=true}
+else{
+const NAME={alp:'Labor',lnp:'Coalition',onp:'One Nation',grn:'Greens',oth:'Others'},ABBR={alp:'ALP',lnp:'L/NP',onp:'ON',grn:'GRN',oth:'OTH'};
+const COL=k=>`var(--${k==='onp'?'on':k})`;
+const x2=v=>v.toFixed(2)+'×';
+const ymX=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
+const ymWords=ym=>MON[+ym.slice(5)-1]+' '+ym.slice(0,4);
+let at=0;
+function scene(){
+  const P=PAIRS[at];
+  const S={x0:ELX-.01,x1:0,lines:[],bands:[],dots:[],rings:[],stops:[],ends:[],refs:[{y:1,up:'▲ Likelier among '+P.who[0],dn:'▼ Likelier among '+P.who[1]}]};
+  const ys=[1],stops=new Map();
+  for(const l of P.lines){
+    /* the first month is polling day's estimate, drawn at the election */
+    const pts=l.points.map(([ym,v,lo,hi,ga,gb],i)=>({x:i?ymX(ym):ELX,ym,y:v,lo,hi,ga,gb}));
+    const color=COL(l.party);
+    S.lines.push({color,pts,w:2.25,smooth:true});S.bands.push({color,pts,smooth:true});
+    for(const p of pts){ys.push(p.lo,p.hi);
+      const st=stops.get(p.ym)||{x:p.x,label:p.ym===DATA.election.date.slice(0,7)?'Polling day':ymWords(p.ym),sub:[],items:[]};
+      st.sub.push(NAME[l.party]+': '+P.a+' '+f1(p.ga)+'%, '+P.b+' '+f1(p.gb)+'%');
+      st.items.push({y:p.y,v:p.y,color,tc:color,txt:(P.lines.length>1?ABBR[l.party]+' ':'')+x2(p.y)});stops.set(p.ym,st)}
+    const last=pts[pts.length-1];
+    S.ends.push({name:NAME[l.party],abbr:ABBR[l.party],color,y:last.y,v:last.y});S.x1=Math.max(S.x1,last.x);
+  }
+  S.stops=[...stops.values()].sort((p,q)=>p.x-q.x).map(st=>({...st,sub:st.sub.join(' · ')}));
+  S.endX=S.x1;S.x1=Math.max(S.x1,NOWX)+.02;
+  const lo=Math.min(...ys),hi=Math.max(...ys),step=[.1,.2,.25,.5,1,2].find(s=>(hi-lo)/s<=6)||2;
+  S.ys=step;S.y0=Math.max(0,Math.floor(lo/step-1e-9)*step);S.y1=Math.ceil(hi/step+1e-9)*step;
+  /* the unit on the top tick alone, as the votes charts' % */
+  const tick=v=>String(Math.round(v*100)/100);
+  S.tick=v=>Math.abs(v-S.y1)<1e-6?tick(v)+'×':tick(v);S.fmt=x2;
+  S.events=winEvents(S.x0,S.x1,true);
+  return S;
+}
+const shifts=chart({fig:$('#shifts-fig'),svg:$('#shifts-svg'),scene,use:()=>{WIN={kind:'term',year:CUR.year}},words:()=>({head:PAIRS[at].set,sub:'since the 2025 election'})});
+const pick=$('#shift-pick'),steps=$('#shift-steps');
+steps.innerHTML=`<button type="button" class="step" data-d="-1" aria-label="Previous shift">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1" aria-label="Next shift">${chev('M6 3.5L10.5 8L6 12.5')}</button>`;
+function show(i){
+  at=i;const P=PAIRS[at];
+  pick.value=P.id;pick.dispatchEvent(new Event('input'));
+  $('#shifts-heading').textContent=P.head;$('#shifts-dek').textContent=P.dek;
+  $('#shifts-src').textContent='Each line divides a party’s vote share among '+P.who[0]+' by its share among '+P.who[1]+', month by month from the group model, with a 95% band; at 1× the two back it equally. Only changes since the election that pass a 5% test are charted, adjusted for every party and pair of groups in the demographic (Holm).';
+  $('#shifts-table').innerHTML='<caption>'+esc(P.a+' v '+P.b)+', ratio of vote shares by month</caption><tr><th>Month</th>'+P.lines.map(l=>'<th>'+NAME[l.party]+'</th>').join('')+'</tr>'+
+    P.lines[0].points.map(([ym],j)=>'<tr><td>'+ymWords(ym)+'</td>'+P.lines.map(l=>'<td>'+(l.points[j]?x2(l.points[j][1]):'')+'</td>').join('')+'</tr>').join('');
+  const [prev,next]=$$('.step',steps);prev.disabled=at===0;next.disabled=at===PAIRS.length-1;
+  shifts.clear();shifts.draw();
+}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(at+(+b.dataset.d))});
+const menu=filterSelect({select:pick,label:'Groups compared'});
+pick.addEventListener('change',()=>show(Math.max(0,PAIRS.findIndex(p=>p.id===pick.value))));
+pick.addEventListener('input',()=>menu.refresh());
+show(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.draw());
+}
+}
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
 let menuOpen=false,ticking=false;

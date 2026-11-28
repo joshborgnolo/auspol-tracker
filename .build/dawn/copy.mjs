@@ -240,6 +240,55 @@ export function lifeDek(M) {
   return "Estimated average life satisfaction on a 0–10 scale. " + change + ". ANUpoll’s latest wave printed " + P.v.toFixed(2) + " in " + monthYear(P.ym) + (P.lowest ? ", the lowest of any wave on file" : "") + ".";
 }
 
+/* a demographic shift (demographics.mjs). Every pair drawn has changed significantly since the
+   election, so the head says only what that test carries: while the ratio stays on one side of 1×,
+   the gap narrowed or widened; where it crossed 1×, which group gained on the other. The dek gives
+   each drawn party's two figures, polling day and today. */
+const WHO = { "18–34": "18–34s", "35–54": "35–54s", "55+": "over-55s",
+  "Year 12 or less": "Year 12 leavers", "TAFE or trade": "the TAFE-trained", University: "graduates",
+  NSW: "NSW voters", Vic: "Victorians", Qld: "Queenslanders", SA: "South Australians", WA: "Western Australians",
+  "ACT/NT/Tas": "ACT, NT and Tasmanian voters", "Inner metro": "inner-metro voters", "Outer metro": "outer-metro voters",
+  Provincial: "provincial voters", Rural: "rural voters", Mortgage: "mortgage holders", Renting: "renters", "Own outright": "outright owners" };
+export const groupWords = (g) => WHO[g] || g;
+const SHIFT_PARTY = { alp: "Labor", lnp: "the Coalition", onp: "One Nation", grn: "the Greens", oth: "others and independents" };
+const SHIFT_GAP = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens", oth: "others-and-independents" };
+export function shiftHead(pair) {
+  const [lead] = pair.lines, A = groupWords(pair.a), B = groupWords(pair.b);
+  if ((lead.r0 - 1) * (lead.r1 - 1) <= 0) return cap(A) + " have " + (lead.r1 > lead.r0 ? "gained on " : "lost ground to ") + B + " in backing " + SHIFT_PARTY[lead.party];
+  const closer = Math.abs(Math.log(lead.r1)) < Math.abs(Math.log(lead.r0));
+  return "The " + SHIFT_GAP[lead.party] + " gap between " + A + " and " + B + " has " + (closer ? "narrowed" : "widened");
+}
+export function shiftDek(pair, electionDate) {
+  const A = groupWords(pair.a), B = groupWords(pair.b), x = (v) => v.toFixed(2) + "×";
+  const [lead, ...rest] = pair.lines;
+  const when = MONF[+electionDate.slice(5, 7) - 1] + " " + electionDate.slice(0, 4);
+  return cap(A) + " were " + x(lead.r0) + " as likely as " + B + " to back " + SHIFT_PARTY[lead.party] + " at the " + when + " election, and are " + x(lead.r1) + " now."
+    + rest.map((l) => " For " + SHIFT_PARTY[l.party] + ": " + x(l.r0) + " then, " + x(l.r1) + " now.").join("");
+}
+
+/* social cohesion (cohesion-model.mjs). The public head compares good-or-better with poor-or-very-poor
+   only when the 95% interval of their difference excludes zero, else the country is split; it adds the
+   change on the last survey before the election only when the two months' intervals for "good or
+   better" don't overlap. The Scanlon view's head sets the latest yearly score against 2007's 100. */
+export function cohesionHead(months, electionDate) {
+  const waves = months.filter((r) => r.g != null), last = waves.at(-1), before = waves.filter((r) => r.date < electionDate.slice(0, 7)).at(-1);
+  const lean = last.net.lo > 0 ? "good" : last.net.hi < 0 ? "poor" : "";
+  const base = lean === "good" ? "More Australians rate social cohesion good than poor"
+    : lean === "poor" ? "More Australians rate social cohesion poor than good"
+    : "Australians are split on whether social cohesion is good or poor";
+  const moved = !before ? 0 : last.good.hi < before.good.lo ? -1 : last.good.lo > before.good.hi ? 1 : 0;
+  if (!moved) return base;
+  const but = (moved < 0 && lean === "good") || (moved > 0 && lean === "poor") ? ", but " : ", and ";
+  return base + but + (moved < 0 ? "fewer" : "more") + " call it good than before the " + electionDate.slice(0, 4) + " election";
+}
+export const cohesionDek = (months) => "% rating social cohesion good or better, and % rating it poor or very poor, since " + monthYear(months[0].date);
+export function cohesionIndexHead(domain, value) {
+  const what = domain === "Overall" ? "Scanlon’s cohesion index" : "Scanlon’s score for " + domain.charAt(0).toLowerCase() + domain.slice(1);
+  const d = value - 100, pts = (n) => n + (n === 1 ? " point" : " points");
+  return what + " is " + (d ? pts(Math.abs(d)) + (d < 0 ? " below" : " above") + " its 2007 level" : "back at its 2007 level");
+}
+export const cohesionIndexDek = (domain, rows) => "Yearly " + (domain === "Overall" ? "index" : domain.toLowerCase() + " score") + ", with 2007 set at 100, " + rows[0][0] + " to " + rows.at(-1)[0];
+
 /* preferred prime minister: a leader "leads" only when the 95% interval of the lead among those who
    chose excludes zero, else the two are "level"; the opposition leader's pairing is said first */
 export function ppmHead(L) {
@@ -456,6 +505,13 @@ export function seatLeader(seats) {
   return { k, n, total: Object.values(seats).reduce((t, v) => t + v, 0) };
 }
 export function emapChapeau(E) { const l = seatLeader(E.history[E.history.length - 1].seats); return cap(SEAT_NAMES[l.k]) + " won " + l.n + " of " + l.total + " seats:"; }
+/* the Senate's line above its bar, as the page paints it for the latest election */
+export function emapSenateChapeau(E) {
+  const row = E.senate.history.at(-1), [a, b] = Object.entries(row.seats).sort((x, y) => y[1] - x[1]);
+  const name = (k) => ({ alp: "Labor", lnp: "The Coalition", grn: "Greens", onp: "One Nation", ind: "Independents", oth: "Others" })[k];
+  const level = b && b[1] === a[1];
+  return (level ? name(a[0]) + " and " + (b[0] === "lnp" ? "the Coalition" : name(b[0])) : name(a[0])) + " held " + a[1] + " of " + row.total + " Senate seats" + (level ? " each" : "") + ":";
+}
 export function emapHead(E) {
   const seats = E.history[E.history.length - 1].seats, l = seatLeader(seats), need = Math.floor(l.total / 2) + 1;
   const [, second] = Object.entries(seats).sort((a, b) => b[1] - a[1]);

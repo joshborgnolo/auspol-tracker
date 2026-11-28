@@ -63,14 +63,10 @@
 .chart-panel th,.chart-panel td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
 .chart-panel th:first-child{text-align:left}
 @media(max-width:650px){.chart-panel th,.chart-panel td{padding:5px 3px}.chart-panel table{font-size:12px}}
-.shifts{height:auto;min-height:100svh;overflow:visible}
-.shifts table{width:100%;max-width:55rem;border-collapse:collapse;margin:18px 0;font-size:15px;font-variant-numeric:tabular-nums}
-.shifts td,.shifts th{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right}
-.shifts th:first-child,.shifts td:first-child{text-align:left;padding-left:0}
-.shifts td small{display:block;color:var(--mute)}
-.shifts .facet-name{text-align:left;font:600 17px var(--sans);padding-top:18px}
-.shifts .dek{max-width:67ch}
-@media(max-width:560px){.shifts td,.shifts th{padding:7px 3px;font-size:13px}.shifts th:first-child{width:44%}}
+.shift-ctl .pick select{width:auto}
+@media(max-width:560px){.votes .ctl.shift-ctl{flex-wrap:nowrap;gap:8px}.shift-ctl .opts{min-width:0}.shift-ctl .pl{display:none}.shift-ctl .fd-text{max-width:52vw}}
+.shift-ctl .pick[hidden],.shift-ctl .win[hidden]{display:none}
+#demographic-shifts .src{max-width:none}
 </style>
 </head>
 <body>
@@ -121,8 +117,18 @@
   </div>
 </section>
 {{panels}}
-{{shifts}}
+<section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="shifts-heading">{{shiftHead}}</h2><p class="dek" id="shifts-dek">{{shiftDek}}</p></header>
+    <div class="ctl shift-ctl"><div class="win" id="shift-steps" role="group" aria-label="Step through the shifts"></div><div class="opts"><div class="pick"><span class="pl">Comparing&nbsp;</span><select id="shift-pick" aria-label="Groups compared">{{shiftOptions}}</select></div></div></div>
+    <div class="fig" id="shifts-fig"><div class="tip" aria-live="polite"></div><svg id="shifts-svg" tabindex="0" aria-label="How one group’s support for a party has moved against another’s since the election. Use the left and right arrow keys to read months."></svg></div>
+    <p class="src" id="shifts-src"></p>
+    <div class="sr"><table id="shifts-table"></table></div>
+  </div>
+</section>
 </main>
+<script id="dawn-data" type="application/json">{{shiftData}}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -130,6 +136,77 @@ const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}};
 /*{{SHARED:sky}}*/
+/*{{FILTERSJS}}*/
+/* ---------- the shifts: the votes charts' engine on this term, one pair of groups at a time ---------- */
+/*{{SHARED:dates}}*/
+const DATA=JSON.parse($('#dawn-data').textContent);
+const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:CUR.a}]},PVSEL=new Set();
+const NOWX=isoX(DATA.asOf),ELX=isoX(DATA.election.date);
+/*{{SHARED:window}}*/
+const POLLS_HREF='../polls/';
+/*{{SHARED:chart}}*/
+/*{{SHARED:events}}*/
+{
+const PAIRS=DATA.sets.flatMap(s=>s.pairs.map(p=>({...p,set:s.label})));
+const section=$('#demographic-shifts');
+if(!PAIRS.length){$('.shift-ctl').hidden=true;$('#shifts-fig').hidden=true}
+else{
+const NAME={alp:'Labor',lnp:'Coalition',onp:'One Nation',grn:'Greens',oth:'Others'},ABBR={alp:'ALP',lnp:'L/NP',onp:'ON',grn:'GRN',oth:'OTH'};
+const COL=k=>`var(--${k==='onp'?'on':k})`;
+const x2=v=>v.toFixed(2)+'×';
+const ymX=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
+const ymWords=ym=>MON[+ym.slice(5)-1]+' '+ym.slice(0,4);
+let at=0;
+function scene(){
+  const P=PAIRS[at];
+  const S={x0:ELX-.01,x1:0,lines:[],bands:[],dots:[],rings:[],stops:[],ends:[],refs:[{y:1,up:'▲ Likelier among '+P.who[0],dn:'▼ Likelier among '+P.who[1]}]};
+  const ys=[1],stops=new Map();
+  for(const l of P.lines){
+    /* the first month is polling day's estimate, drawn at the election */
+    const pts=l.points.map(([ym,v,lo,hi,ga,gb],i)=>({x:i?ymX(ym):ELX,ym,y:v,lo,hi,ga,gb}));
+    const color=COL(l.party);
+    S.lines.push({color,pts,w:2.25,smooth:true});S.bands.push({color,pts,smooth:true});
+    for(const p of pts){ys.push(p.lo,p.hi);
+      const st=stops.get(p.ym)||{x:p.x,label:p.ym===DATA.election.date.slice(0,7)?'Polling day':ymWords(p.ym),sub:[],items:[]};
+      st.sub.push(NAME[l.party]+': '+P.a+' '+f1(p.ga)+'%, '+P.b+' '+f1(p.gb)+'%');
+      st.items.push({y:p.y,v:p.y,color,tc:color,txt:(P.lines.length>1?ABBR[l.party]+' ':'')+x2(p.y)});stops.set(p.ym,st)}
+    const last=pts[pts.length-1];
+    S.ends.push({name:NAME[l.party],abbr:ABBR[l.party],color,y:last.y,v:last.y});S.x1=Math.max(S.x1,last.x);
+  }
+  S.stops=[...stops.values()].sort((p,q)=>p.x-q.x).map(st=>({...st,sub:st.sub.join(' · ')}));
+  S.endX=S.x1;S.x1=Math.max(S.x1,NOWX)+.02;
+  const lo=Math.min(...ys),hi=Math.max(...ys),step=[.1,.2,.25,.5,1,2].find(s=>(hi-lo)/s<=6)||2;
+  S.ys=step;S.y0=Math.max(0,Math.floor(lo/step-1e-9)*step);S.y1=Math.ceil(hi/step+1e-9)*step;
+  /* the unit on the top tick alone, as the votes charts' % */
+  const tick=v=>String(Math.round(v*100)/100);
+  S.tick=v=>Math.abs(v-S.y1)<1e-6?tick(v)+'×':tick(v);S.fmt=x2;
+  S.events=winEvents(S.x0,S.x1,true);
+  return S;
+}
+const shifts=chart({fig:$('#shifts-fig'),svg:$('#shifts-svg'),scene,use:()=>{WIN={kind:'term',year:CUR.year}},words:()=>({head:PAIRS[at].set,sub:'since the 2025 election'})});
+const pick=$('#shift-pick'),steps=$('#shift-steps');
+steps.innerHTML=`<button type="button" class="step" data-d="-1" aria-label="Previous shift">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1" aria-label="Next shift">${chev('M6 3.5L10.5 8L6 12.5')}</button>`;
+function show(i){
+  at=i;const P=PAIRS[at];
+  pick.value=P.id;pick.dispatchEvent(new Event('input'));
+  $('#shifts-heading').textContent=P.head;$('#shifts-dek').textContent=P.dek;
+  $('#shifts-src').textContent='Each line divides a party’s vote share among '+P.who[0]+' by its share among '+P.who[1]+', month by month from the group model, with a 95% band; at 1× the two back it equally. Only changes since the election that pass a 5% test are charted, adjusted for every party and pair of groups in the demographic (Holm).';
+  $('#shifts-table').innerHTML='<caption>'+esc(P.a+' v '+P.b)+', ratio of vote shares by month</caption><tr><th>Month</th>'+P.lines.map(l=>'<th>'+NAME[l.party]+'</th>').join('')+'</tr>'+
+    P.lines[0].points.map(([ym],j)=>'<tr><td>'+ymWords(ym)+'</td>'+P.lines.map(l=>'<td>'+(l.points[j]?x2(l.points[j][1]):'')+'</td>').join('')+'</tr>').join('');
+  const [prev,next]=$$('.step',steps);prev.disabled=at===0;next.disabled=at===PAIRS.length-1;
+  shifts.clear();shifts.draw();
+}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(at+(+b.dataset.d))});
+const menu=filterSelect({select:pick,label:'Groups compared'});
+pick.addEventListener('change',()=>show(Math.max(0,PAIRS.findIndex(p=>p.id===pick.value))));
+pick.addEventListener('input',()=>menu.refresh());
+show(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.draw());
+}
+}
 /*{{SHARED:nav}}*/
 for(const button of $$('.facets button')){
   button.addEventListener('click',()=>{

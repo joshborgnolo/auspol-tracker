@@ -343,6 +343,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 /* the hero: House and Senate as matching rounded bars, with the line a majority needs */
 .em-hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 .em-hero>.now{position:relative;left:auto;right:auto;top:auto;box-sizing:border-box;width:100%;max-width:none;padding:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px)) max(18px,env(safe-area-inset-right)) clamp(16px,3vh,36px) var(--col)}
+.em-mode{display:flex;align-items:center;gap:18px}
 .em-chambers{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
 .em-chamber{min-width:0}
 @media(min-width:960px){
@@ -403,7 +404,7 @@ html.mp-dawn .mp .mp-legend.dm-slot{display:block;order:0;min-height:0;margin:0;
 .dm-filters #dm-filters.none{display:none!important}
 html.mp-dawn .mp .dm-filters .mp-legend .lg-jump.lg-row,html.mp-dawn .mp .dm-filters .lg-jump.lg-row{display:flex!important;column-gap:6px!important;flex-wrap:nowrap;align-items:center;gap:6px;width:auto;margin:0!important;padding:1px 0!important;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}
 .dm-filters .lg-jump::-webkit-scrollbar{display:none}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{display:flex!important;align-items:center;align-self:stretch;position:sticky;left:0;z-index:1;flex:none;width:5.2em;margin:0 -6px 0 0!important;padding:0!important;border-radius:0;background:var(--bg);font:500 12px/1 var(--sans);color:var(--mute);text-align:left}
+html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{display:flex!important;align-items:center;align-self:stretch;position:sticky;left:0;z-index:1;flex:none;width:7.6em;margin:0 -6px 0 0!important;padding:0!important;border-radius:0;background:var(--bg);font:500 12px/1 var(--sans);color:var(--mute);text-align:left}
 .mp .dm-filters .lg-jump .mp-ca{flex:none;display:flex}
 html.mp-dawn .mp .dm-filters .lg-jump button{flex:none;display:inline-flex;align-items:center;gap:5px;font:500 13px/1 var(--sans);color:var(--ink2);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 11px;text-decoration:none}
 html.mp-dawn .mp .dm-filters .lg-jump button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
@@ -463,8 +464,9 @@ html.mp-dawn:not(.mp-retro) .mp-view:not(.fs) .mp-zoom{border-radius:12px;border
 .mp .dm-ctl .mp-search{grid-column:1/-1}
 /* the chips wrap, beside their label: a mouse can't swipe a row along */
 .dm-filters{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:12px}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row{position:relative;flex-wrap:wrap!important;overflow:visible;row-gap:6px;padding-left:5.2em!important}
-html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{position:absolute;left:0;top:1px;height:30px;width:5.2em;margin:0!important}
+html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row{position:relative;flex-wrap:wrap!important;overflow:visible;row-gap:6px;padding-left:88px!important}
+html.mp-dawn .mp .dm-filters .lg-jump.lg-row.lg-row button{padding:0 9px}
+html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{position:absolute;left:0;top:1px;height:30px;width:86px;margin:0!important}
 html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
 .dm-info{display:block;margin-top:20px;padding-bottom:8px}
 .dm-seat,.dm-more{display:none}
@@ -527,21 +529,20 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
-    <h1 class="sr">auspol tracker: the House of Representatives seat by seat</h1>
+    <h1 class="sr">auspol tracker: both houses of Parliament, seat by seat</h1>
     <h2>Electoral map</h2>
-    <p class="now-d">The House of Representatives: the seats each side won, election by election. <span id="em-date">May 2025</span>.</p>
-    <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button></div>
+    <p class="now-d">Seats in both houses of Parliament, election by election. <span id="em-date">May 2025</span>.</p>
+    <div class="now-mode em-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay every election since 1993"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="em-chambers">
       <section class="em-chamber" id="em-house" aria-labelledby="em-chapeau">
         <p class="em-chapeau" id="em-chapeau">Labor won 94 of 150 seats:</p>
-    <div class="pv-h"><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay every election since 1993"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="em" id="pv">
       <div class="em-barwrap"><div class="em-bar" id="em-bar" role="img"></div><div class="em-maj" id="em-maj"><span></span></div></div>
       <ul class="em-list" id="em-list"></ul>
     </div>
       </section>
       <section class="em-chamber" id="em-senate" aria-labelledby="em-senate-chapeau">
-        <p class="em-chapeau" id="em-senate-chapeau">Senate composition</p>
+        <p class="em-chapeau" id="em-senate-chapeau">Labor held 29 of 76 Senate seats:</p>
         <div class="em">
           <div class="em-barwrap"><div class="em-bar" id="em-senate-bar" role="img"></div><div class="em-maj" id="em-senate-maj"><span></span></div></div>
           <ul class="em-list" id="em-senate-list"></ul>
@@ -749,22 +750,29 @@ function paintComposition(prefix,seats,prev){
   GROUPS.forEach(([k],i)=>{bar.children[i].style.setProperty('--w',(100*seats[k]/total)+'%');const li=list.children[i];$('b',li).textContent=seats[k];const d=prev?seats[k]-prev[k]:null;$('small',li).textContent=d==null?'':d>0?'+'+d:d<0?'−'+(-d):'–'});
   const m=$('#'+prefix+'-maj');m.style.setProperty('--x',(100*need/total)+'%');$('span',m).textContent=need+' for a majority';
   bar.setAttribute('aria-label',(prefix==='em'?'House: ':'Senate: ')+GROUPS.map(([k,n])=>n+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
-  return {lead:GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2])[0],total};
+  return {leaders:GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2]),total};
+}
+const LEAD=([k,n])=>k==='lnp'?'The Coalition':n;
+/* "Labor won 94 of 150 House seats", or two level leaders, "… 28 of 76 Senate seats each" */
+function chamberLine(prefix,leaders,total,verb,house){
+  const [a,b]=leaders,level=b&&b[2]===a[2];
+  return (level?LEAD(a)+' and '+(b[0]==='lnp'?'the Coalition':b[1]):LEAD(a))+' '+verb(level)+' '+a[2]+' of '+total+' '+house+' seats'+(level?' each':'');
 }
 function paintHouse(){
-  const now=today&&yi===LASTY,{lead,total}=paintComposition('em',now?E.today.seats:H[yi].seats,now?H[LASTY].seats:yi?H[yi-1].seats:null);
-  $('#em-chapeau').textContent=(lead[0]==='lnp'?'The Coalition':lead[1])+(now?' holds ':' won ')+lead[2]+' of '+total+' House seats:';
-  $('#em-date').textContent=now?'As it sits today, with '+E.today.changed+' seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(yi?'; the small figures are the change from the election before':'');
+  const now=today&&yi===LASTY,{leaders,total}=paintComposition('em',now?E.today.seats:H[yi].seats,now?H[LASTY].seats:yi?H[yi-1].seats:null);
+  $('#em-chapeau').textContent=chamberLine('em',leaders,total,level=>now?(level?'hold':'holds'):'won','House')+':';
+  const sat=SEN.history[yi]&&SEN.history[yi].asOf;
+  $('#em-date').textContent=now?'As Parliament sits today, with '+E.today.changed+' House seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(sat?', with the Senate as it first sat that '+MONF[+sat.slice(5,7)-1]:'')+(yi?'; the small figures are the change from the election before':'');
 }
 function paintSenate(){
   const now=today&&yi===LASTY,row=now?SEN.today:SEN.history[yi],prev=now?SEN.history[LASTY].seats:yi?SEN.history[yi-1].seats:null;
-  const {lead,total}=paintComposition('em-senate',row.seats,prev);
-  $('#em-senate-chapeau').textContent='With '+lead[2]+' of '+total+' Senate seats:';
+  const {leaders,total}=paintComposition('em-senate',row.seats,prev);
+  $('#em-senate-chapeau').textContent=chamberLine('em-senate',leaders,total,level=>now?(level?'hold':'holds'):'held','Senate')+':';
   $('#em-senate').title='Senate composition as at '+SEN_DATE.format(new Date(row.asOf+'T00:00:00Z'))+(row.source?'. '+row.source:'');
 }
 function paintChambers(){paintHouse();paintSenate()}
 const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
-function paintMode(){modeLabel.textContent=today?'The House today':'At the 2025 election';modeBtn.setAttribute('aria-label','Showing '+(today?'the House as it sits today':'the 2025 result')+'; switch to '+(today?'the 2025 result':'today'));modeBtn.title='Switch to '+(today?'the 2025 result':'the House today')}
+function paintMode(){modeLabel.textContent=today?'Parliament today':'At the 2025 election';modeBtn.setAttribute('aria-label','Showing '+(today?'Parliament as it sits today':'the 2025 result')+'; switch to '+(today?'the 2025 result':'today'));modeBtn.title='Switch to '+(today?'the 2025 result':'Parliament today')}
 modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn)return;today=!today;paintMode();paintChambers()});
 paintMode();paintChambers();
 const rpBtn=$('#replay');let rpTimer=0;

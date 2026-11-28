@@ -1,12 +1,18 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { cohesionModel } from './dawn/cohesion-model.mjs';
+import { cohesionModel, cohesionMonths } from './dawn/cohesion-model.mjs';
+import { cohesionHead } from './dawn/copy.mjs';
 
 const page = fs.readFileSync(new URL('../dawn/mood/index.html', import.meta.url), 'utf8');
 assert.ok(page.indexOf('id="cohesion"') > page.indexOf('id="life"'));
 const { cohesion } = JSON.parse(page.match(/<script[^>]*id="dawn-data"[^>]*>(.*?)<\/script>/s)[1]);
-const { sec, trend, scanlon, domains } = cohesion;
+const { sec, months, scanlon, domains, heads } = cohesion;
+const trend = months.filter(r => r.g != null);
 assert.equal(trend.length, sec.length);
+// every month from the first survey to the last, in order
+const k = d => 12 * +d.slice(0, 4) + +d.slice(5, 7);
+assert.equal(months.length, k(sec.at(-1)[0]) - k(sec[0][0]) + 1);
+assert.ok(months.every((r, i) => !i || k(r.date) === k(months[i - 1].date) + 1));
 assert.ok(scanlon.every(r => r.length === domains.length + 1));
 const polls = JSON.parse(fs.readFileSync(new URL('../data/polls.json', import.meta.url))).direction;
 const waves = sec.map(([d,g,b]) => {
@@ -14,10 +20,26 @@ const waves = sec.map(([d,g,b]) => {
   return [d,g,b,p?.sampleEff || (p?.sample || 1500)/1.6];
 });
 assert.deepEqual(cohesionModel(waves), trend);
+assert.deepEqual(cohesionMonths(waves), months);
 for (const r of trend) {
   for (const q of [r.good, r.poor]) assert.ok(0 < q.lo && q.lo <= q.v && q.v <= q.hi && q.hi < 100);
   assert.ok(r.good.v + r.poor.v < 100);
 }
+for (const r of months) {
+  for (const q of [r.good, r.poor]) assert.ok(0 < q.lo && q.lo <= q.v && q.v <= q.hi && q.hi < 100);
+  assert.ok(r.net.lo <= r.net.v && r.net.v <= r.net.hi && Math.abs(r.net.v - (r.good.v - r.poor.v)) < 0.2, 'net is good less poor');
+}
+// the head's rules: a lean only when the net's interval clears zero, a change only when the two months' intervals part
+const mk = (net, good, before = [44, 50]) => [{ date: '2025-04', g: 1, good: { lo: before[0], hi: before[1] } },
+  { date: '2026-11', g: 1, net: { lo: net[0], hi: net[1] }, good: { lo: good[0], hi: good[1] } }];
+const E = '2025-05-03';
+assert.equal(cohesionHead(mk([2, 10], [45, 48]), E), 'More Australians rate social cohesion good than poor');
+assert.equal(cohesionHead(mk([2, 10], [35, 40]), E), 'More Australians rate social cohesion good than poor, but fewer call it good than before the 2025 election');
+assert.equal(cohesionHead(mk([-3, 4], [35, 40]), E), 'Australians are split on whether social cohesion is good or poor, and fewer call it good than before the 2025 election');
+assert.equal(cohesionHead(mk([-12, -4], [52, 56]), E), 'More Australians rate social cohesion poor than good, but more call it good than before the 2025 election');
+assert.equal(heads.sec, cohesionHead(months, E));
+assert.ok(page.includes('>' + heads.sec + '</h2>'));
+assert.equal(heads.index.length, domains.length);
 const prefix = cohesionModel(waves.slice(0, 4));
 assert.deepEqual(prefix[3].forecast, trend[3].forecast, 'future waves cannot affect a forecast');
 const mae = previous => trend.slice(1).reduce((sum,r,i) => {

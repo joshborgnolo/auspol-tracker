@@ -24,11 +24,12 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, leadersHead, leadersDek, leaderMoves, favHead, favDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, plainShare, tenthShare, ppmHead, ppmDek, cycleRank, cycleRankLine, cycleHead, cycleDek, cycleLit, cycleMode, cycleChapeau, cycleStatsHtml, cycleNow, CYCLE_STATS, splitChapeau, splitHead, splitDek, splitMonths, spreadHead, spreadDek, spreadNow } from "./dawn/copy.mjs";
+import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, leadersHead, leadersDek, leaderMoves, favHead, favDek, moodHead, moodDek, shiftHead, shiftDek, emapSenateChapeau, trustHead, trustDek, lifeHead, lifeDek, plainShare, tenthShare, ppmHead, ppmDek, cycleRank, cycleRankLine, cycleHead, cycleDek, cycleLit, cycleMode, cycleChapeau, cycleStatsHtml, cycleNow, CYCLE_STATS, splitChapeau, splitHead, splitDek, splitMonths, spreadHead, spreadDek, spreadNow } from "./dawn/copy.mjs";
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
-import { issuesMarkup } from "./dawn/issues.mjs";
-import { issueHistoryMonths } from "./dawn/issue-charts.mjs";
+import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } from "./dawn/issues.mjs";
+import { shiftsData } from "./dawn/demographics.mjs";
+import { issueHistoryMonths, endToday } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -370,7 +371,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(paired.includes('aria-label="Coalition and Labor lead One Nation, with no clear leader between them"'), "issues: the paired verdict names both parties for assistive readers");
     ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
     eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
-    ok(oneNation.includes("axis 0–60%") && oneNation.includes("48%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
+    ok(oneNation.includes("axis 0–60%") && oneNation.includes("48.0%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
     const item = { monthly: [["2026-11",30,40,30,2,3,4]], salMonthly: [["2026-11",38,4,34,42]] };
     const longHistory = { own: { months: [["2019-01",42,38.5,45.5]] }, sal: { months: [["2019-01",31,26,36]] } };
     const currentOwn = issueHistoryMonths(item, null, "own", false)[0];
@@ -382,6 +383,30 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     assert.deepEqual(oldOwn.hi, [45.5,61.5], "issues: the mirrored interval even preserves fractional points");
     eq(issueHistoryMonths(item, null, "own", true).length, 0, "issues: no history yields no misleading current-basis line in a previous term");
     eq(issueHistoryMonths(item, longHistory, "sal", true)[0].lo[0], 26, "issues: long salience reads its lower interval from the long-series layout");
+    /* this term's line ends on the figure the cards print */
+    {
+      const it = { own: { v: { alp: 31, lnp: 39, onp: 30 }, lo: { alp: 28, lnp: 36, onp: 27 }, hi: { alp: 34, lnp: 42, onp: 33 } }, imp: { v: 25, lo: 22, hi: 28 } };
+      const rows = [{ x: 2026.79, ym: "2026-10", ys: [1, 2, 3], lo: [1, 2, 3], hi: [1, 2, 3] }, { x: 2026.875, ym: "2026-11", ys: [4, 5, 6], lo: [4, 5, 6], hi: [4, 5, 6] }];
+      const now = { x: 2026.897, ym: "2026-11" };
+      const out = endToday(rows, it, "own", now);
+      assert.deepEqual([out.length, out.at(-1).ys, out.at(-1).x], [2, [31, 39, 30], 2026.897], "issues: today's figures take the place of this month's row"); n++;
+      eq(endToday(rows.slice(0, 1), it, "sal", now).length, 2, "issues: and follow the last row when this month has none");
+      eq(endToday(rows, {}, "own", now), rows, "issues: with no current figure the months stand");
+    }
+    /* the heads: each claim only where the model's own test carries it */
+    {
+      const sal = (label, v, lo, hi) => ({ label, imp: { v, lo, hi } });
+      eq(prioritiesHead([sal("Cost of living", 72, 68, 76), sal("Housing", 34, 30, 38)]), "Cost of living is far ahead of every other concern", "issues: far ahead needs a ten-point clear gap");
+      eq(prioritiesHead([sal("Cost of living", 40, 37, 43), sal("Housing", 34, 31, 36)]), "Cost of living tops voters’ concerns", "issues: a clear but small lead tops");
+      eq(prioritiesHead([sal("Cost of living", 36, 32, 40), sal("Housing", 34, 31, 37)]), "Cost of living and housing lead voters’ concerns", "issues: overlapping intervals share the lead");
+      const own = (label, lead, leadSig, pairSig) => ({ label, own: { lead, runner: lead === "alp" ? "lnp" : "alp", leadSig, pairSig } });
+      eq(ownershipHead([own("Health", "alp", true), own("Immigration", "onp", true), own("Climate change", "alp", true), own("Crime", "lnp", false)]),
+         "Labor leads on health and climate change, One Nation on immigration", "issues: only significant leads are named");
+      eq(ownershipHead([own("Crime", "lnp", false)]), "No party has a clear lead on any of the main issues", "issues: and none when none is significant");
+      eq(ownerHead(own("Crime", "lnp", false, true)), "The Coalition and Labor are ahead on crime, with neither clearly first", "issues: a clear pair is named as a pair");
+      eq(salienceHead({ label: "Housing", imp: { v: 33.9, chg: 2.4, changeSig: false } }), "34% of voters put housing among their top three concerns", "issues: an unproven monthly move is not named");
+      eq(salienceHead({ label: "Housing", imp: { v: 33.9, chg: -2.4, changeSig: true } }), "34% of voters put housing among their top three concerns, down 2.4 points in a month", "issues: a significant one is");
+    }
     const issueBuilt = fs.readFileSync(path.join(ROOT, "dawn", "issues", "index.html"), "utf8");
     for (const id of ["ownership-history", "over-time"]) {
       const section = issueBuilt.match(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<\\/section>`))[0];
@@ -390,6 +415,28 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
     ok(issueBuilt.includes("One Nation was not offered before late 2025"), "issues: the source explains why older ownership windows use a different denominator");
     ok(issueBuilt.includes("id=\"issue-data\"") && issueBuilt.includes("data-issueshist"), "issues: current data and the long-history sidecar are wired into the page");
+  }
+  /* the demographic shifts: exactly the main site's significant changes, drawn from polling day to today */
+  {
+    const ctx = { window: {} };
+    vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
+    const S = ctx.window.AUSPOL, sets = shiftsData(S);
+    const want = Object.entries(S.demoGaps).flatMap(([id, f]) => f.pass.map((r) => `${id}:${r.a}|${r.b}:${r.party}`)).sort();
+    const got = sets.flatMap((s) => s.pairs.flatMap((p) => p.lines.map((l) => `${p.id}:${l.party}`))).sort();
+    assert.deepEqual(got, want, "shifts: every significant change, and only those"); n++;
+    for (const s of sets) for (const p of s.pairs) for (const l of p.lines) {
+      const r = S.demoGaps[s.id].pass.find((q) => q.a === p.a && q.b === p.b && q.party === l.party);
+      ok(l.points[0][0] === "2025-05" && l.points[0][1] === r.r0 && l.points.at(-1)[1] === r.r1, `shifts: ${p.id} ${l.party} runs from the tested polling-day ratio to today's`);
+      ok(l.points.every((q) => q[2] <= q[1] && q[1] <= q[3]), `shifts: ${p.id} ${l.party} sits inside its band`);
+    }
+    const page = fs.readFileSync(path.join(ROOT, "dawn", "demographics", "index.html"), "utf8");
+    ok(!page.includes('id="demographic-shifts" class="sec shifts"') && !/<th scope="col">Change<\/th>/.test(page), "shifts: a chart, not the old table");
+    ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(sets[0].pairs[0]) + "</h2>"), "shifts: opens on the strongest change, its head written by rule");
+    const pair = (r0, r1, party = "onp") => ({ a: "Gen Z", b: "Boomers", lines: [{ party, r0, r1 }] });
+    eq(shiftHead(pair(0.21, 0.39)), "The One Nation gap between Gen Z and Boomers has narrowed", "shifts: towards 1× narrows");
+    eq(shiftHead(pair(1.43, 1.72, "lnp")), "The Coalition gap between Gen Z and Boomers has widened", "shifts: away from 1× widens");
+    eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
+    ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
@@ -710,6 +757,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(readings.find(r => r.key === "phone" && r.date === "2024-06").value, 7.5, "the 2024 phone sample is retained");
   eq(readings.find(r => r.key === "online" && r.date === "2024-06").value.toFixed(2), "6.77", "the parallel online sample has its own score");
   eq(moodData.life.months[0][4], "2019-10", "historical dots do not extend the fitted line");
+  ok(readings.every(r => r.key !== "anuFigure" && r.key !== "demos"), "mood: no chart readings or index scores on the 0-10 means chart");
+  ok(built.includes("let HILDA=false;") && !/color:'var\(--(alp|lnp|grn|on)\)'[^\n]*(HILDA|Scanlon|lifeKeys)/.test(built), "mood: HILDA is off until asked, and no survey wears a party's colour");
   new vm.Script(built.slice(built.lastIndexOf("<script>") + 8, built.lastIndexOf("</script>"))); n++;
   ok([moodHead(M0), moodDek(M0), trustHead(M0), trustDek(M0), lifeHead(M0), lifeDek(M0)].every((w) => built.includes(w)), "mood: its words are today's rules");
   ok(built.includes('id="life-svg"') && built.includes("wLife=windowedChart"), "mood: life satisfaction has its own chart window");
@@ -964,7 +1013,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* the map is /map/'s own engine, in Dawn's dress, with the page's menus and rows around it */
   ok(/classList\.add\('mp-dawn'\)/.test(built) && /<script src="\/map\/map\.js\?v=[0-9a-f]{8}"><\/script>/.test(built) && /href="\/map\/map\.css\?v=[0-9a-f]{8}"/.test(built), "electoral map: runs the full map's own script and styles");
   for (const id of ["dm-year", "dm-basis", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
-  ok(built.includes("' of '+total+' House seats:'") && built.includes("'With '+lead[2]+' of '+total+' Senate seats:'"), "electoral map: the House and both Senate headings name their chamber");
+  ok(built.includes(">" + emapSenateChapeau(E) + "</p>") && /^[A-Z].* held \d+ of 76 Senate seats( each)?:$/.test(emapSenateChapeau(E)), "electoral map: the Senate's line is a whole sentence, painted at build");
+  ok(built.includes("' of '+total+' '+house+' seats'") || built.includes("' '+a[2]+' of '+total+' '+house+' seats'"), "electoral map: both chambers' lines name their house");
+  ok(built.indexOf('id="replay"') < built.indexOf('class="em-chambers"'), "electoral map: the replay sits over both houses, so the bars start level");
   ok(built.includes("const tick=()=>{yi=i;paintChambers()") && built.includes("function finish(){") && built.includes("paintChambers();paintNow()"), "electoral map: replay and reset update both chambers");
   ok(built.includes(".em-hero{height:auto;min-height:") && built.includes(".em-hero>.now{position:relative") && built.includes("width:100%;max-width:none"), "electoral map: the two stacked chambers use the available width and stay inside a hero with a full viewport minimum");
   ok(built.includes('.em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}'), "electoral map: the chambers sit beside one another on wide screens");
@@ -1021,6 +1072,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const data = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
   const im = data.immigration;
   ok(im.rows.some(r => r.key === "scanlon-telephone") && im.rows.some(r => r.key === "scanlon-current"), "immigration: separate Scanlon methods");
+  const at = (year, method) => im.rows.find(r => r.house === "scanlon" && r.label === year && r.method === method)?.v;
+  assert.deepEqual([at("2018", "telephone"), at("2018", "lia"), at("2025", "lia"), at("2025", "blended"), at("2026", "blended")], [44, 44, 50, 52, 59], "immigration: both side-by-side surveys, each filed under its own method (Scanlon 2026, figure 17)"); n++;
+  ok(im.rows.filter(r => r.key === "scanlon-current").every(r => r.method === "blended"), "immigration: the line's terms are the blended survey's alone");
+  ok(im.scores.filter(r => r.house === "scanlon" && r.label === "2025").every(r => r.v === 51), "immigration: the backtest scores 2025 as first printed, and never a figure published a year late");
   ok(im.trend.every((r,i) => (!i || r.x > im.trend[i-1].x) && 0 < r.lo && r.lo < r.v && r.v < r.hi && r.hi < 100), "immigration: chronological estimates within their probability intervals");
   ok(im.scores.some(r => r.last != null) && im.scores.every(r => Number.isFinite(r.expanded.v) && Number.isFinite(r.direct.v)), "immigration: both models tested on the same targets");
   eq(JSON.stringify(data.slides), JSON.stringify(slides), "opinion: the page's slides are today's");

@@ -69,6 +69,7 @@ html{scroll-snap-type:y proximity}
 .po-fig{margin-top:6px;flex:none;min-height:0;--dot:.9}
 .po-fig .tip.idle{visibility:hidden}
 .pubop-chart{display:block}
+.pubop-tracker>.ctl{margin:0 0 16px}
 .pubop-ledger summary,.pubop-wd summary,.pubop-cuts>summary,.pubop-more>summary,.pubop-mi>summary{min-height:30px}
 .po noscript p{margin:24px 0;color:var(--mute)}
 </style>
@@ -172,11 +173,13 @@ function sceneOf(p,narrow){
     tick:v=>note.has(v)?note.get(v):v===y0?'':String(v),
     refs:(p.refLines||[]).map(r=>({y:r.y}))};
   for(const s of p.series){
-    S.lines.push({color:s.color,pts:s.points,w:long?1.6:2.1,smooth:false,thin:long});
+    S.lines.push({color:s.color,pts:s.points,w:p.smooth?2.25:long?1.6:2.1,smooth:!!p.smooth,thin:long&&!p.smooth});
     const last=s.points[s.points.length-1];
     if(s.endLabel&&last)S.tags.push({s:s.endLabel,color:s.color,x:last.x,y:last.y});
   }
-  if(p.credibleBand) S.bands.push({color:p.series[0].color,pts:p.credibleBand});
+  if(p.credibleBand) S.bands.push({color:p.series[0].color,pts:p.credibleBand,smooth:!!p.smooth});
+  /* a chart that ends on its figure, as the votes charts do */
+  if(p.ends){S.ends=p.ends;S.endX=p.endX}
   const memo=new Map();
   for(const d of p.scatter||[]){
     const m=d.meta||{},id=m.pollster+'|'+m.dateLabel;

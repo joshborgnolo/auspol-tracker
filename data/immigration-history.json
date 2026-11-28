@@ -1,12 +1,45 @@
 {
   "scanlon": {
     "source": "https://scanloninstitute.org.au/wp-content/uploads/SI_Mapping-Social-Cohesion_Report_2026.pdf#page=61",
-    "note": "Figure 17, annual series. Telephone to 2017, Life in Australia from 2018, blended from 2025. For modelling, annual waves are placed at midyear.",
-    "rows": [[2007,36],[2009,37],[2010,47],[2011,39],[2012,38],[2013,42],[2014,35],[2015,35],[2016,34],[2017,37],[2018,44],[2019,42],[2020,38],[2021,31],[2022,24],[2023,33],[2024,49],[2025,50],[2026,59]]
+    "note": "Share saying the number of immigrants accepted at present is too high. Figure 17 of the 2026 report, annual series: telephone to 2017, Life in Australia from 2018, the blended Life in Australia and Online Research Unit sample from 2025. Scanlon ran two methods side by side twice: in 2018 (telephone and Life in Australia; the 2025 report's Figure 4 draws both at 44, the 2018 report printed 43 for telephone) and in 2025 (Life in Australia 50, blended 52; the 2026 report: 'an increase from 52% in 2025'). The 2025 report first printed 51 for the Life in Australia 2025 reading; the blended 2025 figure first appeared on 5 November 2026. Annual waves are placed at midyear.",
+    "pairSource": "https://scanloninstitute.org.au/wp-content/uploads/SI0001_MappingSocialCohesion_2025_v6.pdf#page=12",
+    "columns": ["year", "tooHigh", "method", "extra"],
+    "rows": [
+      [2007, 36, "telephone"],
+      [2009, 37, "telephone"],
+      [2010, 47, "telephone"],
+      [2011, 39, "telephone"],
+      [2012, 38, "telephone"],
+      [2013, 42, "telephone"],
+      [2014, 35, "telephone"],
+      [2015, 35, "telephone"],
+      [2016, 34, "telephone"],
+      [2017, 37, "telephone"],
+      [2018, 44, "telephone"],
+      [2018, 44, "lia"],
+      [2019, 42, "lia"],
+      [2020, 38, "lia"],
+      [2021, 31, "lia"],
+      [2022, 24, "lia"],
+      [2023, 33, "lia"],
+      [2024, 49, "lia"],
+      [2025, 50, "lia", {"firstPrinted": 51}],
+      [2025, 52, "blended", {"published": "2026-11-05"}],
+      [2026, 59, "blended", {"published": "2026-11-05"}]
+    ]
   },
   "lowy": {
     "source": "https://poll.lowyinstitute.org/charts/immigration-rate/",
-    "note": "Immigration rate, too high. Annual results placed in autumn. Separate polling methods before and after 2018.",
-    "rows": [[2014,37],[2017,40],[2018,54],[2019,47],[2024,48],[2025,53],[2026,55]]
+    "note": "Immigration rate, too high. Annual results placed in autumn. Separate polling methods to 2018 and from 2019.",
+    "columns": ["year", "tooHigh", "method"],
+    "rows": [
+      [2014, 37, "telephone"],
+      [2017, 40, "telephone"],
+      [2018, 54, "telephone"],
+      [2019, 47, "panel"],
+      [2024, 48, "panel"],
+      [2025, 53, "panel"],
+      [2026, 55, "panel"]
+    ]
   }
 }

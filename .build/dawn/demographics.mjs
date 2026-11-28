@@ -128,28 +128,50 @@ export const demographicsMarkup = {
   panels: () => charts.map(panel).join("\n"),
 };
 
-// Use the main site's published passes. Its Holm test uses unrounded probabilities.
-export function shiftsMarkup({ demoGaps, demoTrend }) {
-  const facets = { age: "Age group", generation: "Generation", gender: "Gender", education: "Education",
-    state: "State/territory", location: "Seat type", housing: "Housing tenure", language: "Language at home",
-    working: "Employment", income: "Income" };
-  const names = { alp: "Labor", lnp: "Coalition", onp: "One Nation", grn: "Greens", oth: "Others" };
-  const month = ym => new Intl.DateTimeFormat("en-AU", { month: "short", year: "numeric", timeZone: "UTC" })
-    .format(new Date(ym + "-01T00:00:00Z"));
-  const sections = Object.entries(demoGaps || {}).filter(([, family]) => family.pass.length).map(([id, family]) => {
-    const rows = family.pass.toSorted((x, y) => Math.abs(y.lr) - Math.abs(x.lr)).map(r => {
-      const period = r.model ? demoTrend[r.party].rows.find(row => row.set === id && row.group === r.a) : r;
-      const change = Math.round(100 * Math.expm1(r.lr));
-      return `<tr><td>${r.a} / ${r.b}<small>${names[r.party]} · ${month(period.from)}–${month(period.to)}</small></td>
-        <td>${r.r0.toFixed(2)}×</td><td>${r.r1.toFixed(2)}×</td><td>${change > 0 ? "+" : "−"}${Math.abs(change)}%</td></tr>`;
-    }).join("");
-    return `<tbody><tr><th class="facet-name" colspan="4" scope="rowgroup">${facets[id] || id}</th></tr>${rows}</tbody>`;
-  }).join("");
-  return `<section id="demographic-shifts" class="sec shifts" aria-labelledby="shifts-heading">
-    <i class="snap" aria-hidden="true"></i><div class="wrap"><header class="hd"><h2 id="shifts-heading">Demographic shifts</h2>
-    <p class="dek">Where support for a party has shifted between two groups. Each ratio divides the first group’s vote share by the second’s. At 1×, the two groups back the party equally.</p></header>
-    ${sections ? `<table aria-labelledby="shifts-heading"><thead><tr><th scope="col">Groups and party</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Change</th></tr></thead>${sections}</table>` :
-      `<p>${demoGaps ? "No shifts passed the significance test." : "Shift estimates are unavailable."}</p>`}
-    <p class="src">Change is the percentage change in relative support. Only shifts passing the main site’s 5% Holm-adjusted test across all parties and group pairs within each demographic are shown.</p>
-    </div></section>`;
+/* The shifts chart: every pair of groups whose relative gap has moved significantly since the
+   election, as the main site's gap charts test it (gen-data §7gb demoGaps: Holm across every
+   party and pair in the demographic, on unrounded probabilities). A pair's chart draws the ratio
+   of the two groups' vote shares month by month for each party that passed, with a 95% band: the
+   two groups' monthly intervals carried onto the log scale, independent, as the test takes them.
+   Its ends are the test's own figures, polling day and today. */
+const FACETS = { age: "Age group", generation: "Generation", gender: "Gender", education: "Education",
+  state: "State/territory", location: "Seat type", housing: "Housing tenure", language: "Language at home",
+  working: "Employment", income: "Income" };
+export function shiftsData({ demographics, demoGaps, demoIncome }) {
+  if (!demographics || !demoGaps) return [];
+  const tabs = [...demographics.tabs, ...(demoIncome ? [demoIncome] : [])];
+  const K = demographics.order.length;
+  const sets = new Map(tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
+  const out = [];
+  for (const [id, family] of Object.entries(demoGaps)) {
+    const st = sets.get(id);
+    if (!st || !family.pass.length) continue;
+    const group = (label) => st.groups.find((g) => g.label === label);
+    const pairs = new Map();
+    for (const r of family.pass.toSorted((x, y) => x.p - y.p)) {
+      const A = group(r.a), B = group(r.b), i = demographics.order.indexOf(r.party);
+      if (!A || !B || i < 0) throw new Error(`dawn shifts: ${id} ${r.a} / ${r.b} ${r.party} has no monthly groups`);
+      const base = new Map((B.monthly || []).map((m) => [m[0], m]));
+      const points = (A.monthly || []).flatMap((m) => {
+        const o = base.get(m[0]), ga = m[1 + i], gb = o && o[1 + i];
+        if (!(ga > 0) || !(gb > 0)) return [];
+        const sd = Math.hypot((m[1 + K + i] || 0) / 1.96 / ga, (o[1 + K + i] || 0) / 1.96 / gb), ratio = ga / gb;
+        const round = (v) => Math.round(v * 1000) / 1000;
+        return [[m[0], round(ratio), round(ratio * Math.exp(-1.96 * sd)), round(ratio * Math.exp(1.96 * sd)), ga, gb]];
+      });
+      const key = r.a + "|" + r.b;
+      if (!pairs.has(key)) pairs.set(key, { id: id + ":" + key, a: r.a, b: r.b, p: r.p, lines: [] });
+      /* the monthly shares are printed to a decimal, so the ends are pinned to the test's own
+         ratios (from unrounded shares), their bands scaled with them: the figures the head and dek
+         quote are the ones the line starts and ends on */
+      for (const [at, v] of [[0, r.r0], [points.length - 1, r.r1]]) {
+        const [ym, was, lo, hi, ga, gb] = points[at], k = v / was;
+        points[at] = [ym, v, Math.round(lo * k * 1000) / 1000, Math.round(hi * k * 1000) / 1000, ga, gb];
+      }
+      pairs.get(key).lines.push({ party: r.party, r0: r.r0, r1: r.r1, p: r.p, points });
+    }
+    out.push({ id, label: FACETS[id] || id, pairs: [...pairs.values()] });
+  }
+  /* the strongest change first, its demographic's pairs together */
+  return out.sort((x, y) => x.pairs[0].p - y.pairs[0].p);
 }
