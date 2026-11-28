@@ -358,8 +358,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .issue-result summary{cursor:pointer;color:var(--ink2);font-size:14px;margin:12px 0}
 .issue-result table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .issue-result td,.issue-result th{border-bottom:1px solid var(--rule);padding:5px 10px;text-align:right}
-.ownership-verdict{font-size:14px;color:var(--ink2);margin:0 0 8px}
-.ownership-head[data-leader] h3,.ownership-head[data-leader] .ownership-verdict{color:var(--leader)}
+.ownership-verdict{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.ownership-dots{display:inline-flex;align-items:center;gap:3px;flex:none}
+.ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}
 @media(min-width:680px){
   #ownership .issue-choice{display:none}
   .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
@@ -458,7 +459,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="ownership-heading">Who is best on each issue?</h2><p class="dek">Among voters naming Labor, the Coalition or One Nation, which party do they trust most to handle the issue?</p></header>
     <label class="issue-choice">Issue <select data-issue-picker><option value="trust-col">Cost of living</option><option value="trust-housing">Housing</option><option value="trust-crime">Crime</option><option value="trust-health">Health</option><option value="trust-economy">Economic mgmt</option><option value="trust-immigration">Immigration</option><option value="trust-climate">Climate change</option><option value="trust-security">National security</option></select></label>
-    <div class="ownership-grid"><div class="issue-result" id="trust-col"><div class="ownership-head"><h3>Cost of living</h3><p class="ownership-verdict">No clear leader</p></div><div class="issue-row" title="Labor: 32.3%, 95% credible interval 29.7%–35.3%, axis 0–60%">
+    <div class="ownership-grid"><div class="issue-result" id="trust-col"><h3>Cost of living</h3><p class="ownership-verdict">No clear leader</p><div class="issue-row" title="Labor: 32.3%, 95% credible interval 29.7%–35.3%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:53.83333333333333%;background:var(--alp)"></i>
     <b style="left:49.5%;width:9.33333333333333%"></b></span><strong>32.3%</strong>
     <span class="sr">95% credible interval 29.7% to 35.3%</span></div><div class="issue-row" title="Coalition: 36.2%, 95% credible interval 33.4%–39.1%, axis 0–60%">
@@ -467,7 +468,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 33.4% to 39.1%</span></div><div class="issue-row" title="One Nation: 31.4%, 95% credible interval 28.2%–34.8%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:52.333333333333336%;background:var(--on)"></i>
     <b style="left:47%;width:10.999999999999996%"></b></span><strong>31.4%</strong>
-    <span class="sr">95% credible interval 28.2% to 34.8%</span></div></div><div class="issue-result" id="trust-housing"><div class="ownership-head"><h3>Housing</h3><p class="ownership-verdict">No clear leader</p></div><div class="issue-row" title="Labor: 35%, 95% credible interval 31.8%–38.4%, axis 0–60%">
+    <span class="sr">95% credible interval 28.2% to 34.8%</span></div></div><div class="issue-result" id="trust-housing"><h3>Housing</h3><p class="ownership-verdict">No clear leader</p><div class="issue-row" title="Labor: 35%, 95% credible interval 31.8%–38.4%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:58.333333333333336%;background:var(--alp)"></i>
     <b style="left:53%;width:10.999999999999996%"></b></span><strong>35%</strong>
     <span class="sr">95% credible interval 31.8% to 38.4%</span></div><div class="issue-row" title="Coalition: 30.8%, 95% credible interval 27.6%–33.8%, axis 0–60%">
@@ -476,7 +477,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 27.6% to 33.8%</span></div><div class="issue-row" title="One Nation: 34%, 95% credible interval 30.5%–38.1%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:56.666666666666664%;background:var(--on)"></i>
     <b style="left:50.833333333333336%;width:12.666666666666668%"></b></span><strong>34%</strong>
-    <span class="sr">95% credible interval 30.5% to 38.1%</span></div></div><div class="issue-result" id="trust-crime"><div class="ownership-head"><h3>Crime</h3><p class="ownership-verdict">No clear leader</p></div><div class="issue-row" title="Labor: 30.7%, 95% credible interval 27.8%–33.8%, axis 0–60%">
+    <span class="sr">95% credible interval 30.5% to 38.1%</span></div></div><div class="issue-result" id="trust-crime"><h3>Crime</h3><p class="ownership-verdict">No clear leader</p><div class="issue-row" title="Labor: 30.7%, 95% credible interval 27.8%–33.8%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:51.166666666666664%;background:var(--alp)"></i>
     <b style="left:46.333333333333336%;width:9.999999999999995%"></b></span><strong>30.7%</strong>
     <span class="sr">95% credible interval 27.8% to 33.8%</span></div><div class="issue-row" title="Coalition: 32.7%, 95% credible interval 29.5%–35.8%, axis 0–60%">
@@ -485,7 +486,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 29.5% to 35.8%</span></div><div class="issue-row" title="One Nation: 36.5%, 95% credible interval 32.6%–40.7%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:60.833333333333336%;background:var(--on)"></i>
     <b style="left:54.333333333333336%;width:13.500000000000002%"></b></span><strong>36.5%</strong>
-    <span class="sr">95% credible interval 32.6% to 40.7%</span></div></div><div class="issue-result" id="trust-health"><div class="ownership-head" data-leader="alp" style="--leader:var(--alp)"><h3>Health</h3><p class="ownership-verdict">Labor leads</p></div><div class="issue-row" title="Labor: 42.2%, 95% credible interval 38.8%–45.2%, axis 0–60%">
+    <span class="sr">95% credible interval 32.6% to 40.7%</span></div></div><div class="issue-result" id="trust-health"><h3>Health</h3><p class="ownership-verdict"><span class="ownership-dots" aria-hidden="true"><i class="ownership-dot" style="--party:var(--alp)"></i></span>Labor leads</p><div class="issue-row" title="Labor: 42.2%, 95% credible interval 38.8%–45.2%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:70.33333333333333%;background:var(--alp)"></i>
     <b style="left:64.66666666666666%;width:10.666666666666677%"></b></span><strong>42.2%</strong>
     <span class="sr">95% credible interval 38.8% to 45.2%</span></div><div class="issue-row" title="Coalition: 31.1%, 95% credible interval 28%–34.5%, axis 0–60%">
@@ -494,7 +495,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 28% to 34.5%</span></div><div class="issue-row" title="One Nation: 26.7%, 95% credible interval 23.6%–30.2%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:44.5%;background:var(--on)"></i>
     <b style="left:39.333333333333336%;width:10.999999999999996%"></b></span><strong>26.7%</strong>
-    <span class="sr">95% credible interval 23.6% to 30.2%</span></div></div><div class="issue-result" id="trust-economy"><div class="ownership-head"><h3>Economic mgmt</h3><p class="ownership-verdict">No clear leader</p></div><div class="issue-row" title="Labor: 34.8%, 95% credible interval 31.6%–37.7%, axis 0–60%">
+    <span class="sr">95% credible interval 23.6% to 30.2%</span></div></div><div class="issue-result" id="trust-economy"><h3>Economic mgmt</h3><p class="ownership-verdict" aria-label="Coalition and Labor lead One Nation, with no clear leader between them" title="Coalition and Labor lead One Nation, with no clear leader between them"><span class="ownership-dots" aria-hidden="true"><i class="ownership-dot" style="--party:var(--lnp)"></i><i class="ownership-dot" style="--party:var(--alp)"></i></span>No clear leader</p><div class="issue-row" title="Labor: 34.8%, 95% credible interval 31.6%–37.7%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:57.99999999999999%;background:var(--alp)"></i>
     <b style="left:52.666666666666664%;width:10.166666666666668%"></b></span><strong>34.8%</strong>
     <span class="sr">95% credible interval 31.6% to 37.7%</span></div><div class="issue-row" title="Coalition: 38.9%, 95% credible interval 35.8%–42.3%, axis 0–60%">
@@ -503,7 +504,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 35.8% to 42.3%</span></div><div class="issue-row" title="One Nation: 26.2%, 95% credible interval 22.7%–29.9%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:43.666666666666664%;background:var(--on)"></i>
     <b style="left:37.833333333333336%;width:11.999999999999998%"></b></span><strong>26.2%</strong>
-    <span class="sr">95% credible interval 22.7% to 29.9%</span></div></div><div class="issue-result" id="trust-immigration"><div class="ownership-head" data-leader="onp" style="--leader:var(--on)"><h3>Immigration</h3><p class="ownership-verdict">One Nation leads</p></div><div class="issue-row" title="Labor: 29.2%, 95% credible interval 26.1%–32.5%, axis 0–60%">
+    <span class="sr">95% credible interval 22.7% to 29.9%</span></div></div><div class="issue-result" id="trust-immigration"><h3>Immigration</h3><p class="ownership-verdict"><span class="ownership-dots" aria-hidden="true"><i class="ownership-dot" style="--party:var(--on)"></i></span>One Nation leads</p><div class="issue-row" title="Labor: 29.2%, 95% credible interval 26.1%–32.5%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:48.666666666666664%;background:var(--alp)"></i>
     <b style="left:43.5%;width:10.666666666666664%"></b></span><strong>29.2%</strong>
     <span class="sr">95% credible interval 26.1% to 32.5%</span></div><div class="issue-row" title="Coalition: 22.6%, 95% credible interval 20.2%–25.5%, axis 0–60%">
@@ -512,7 +513,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 20.2% to 25.5%</span></div><div class="issue-row" title="One Nation: 48%, 95% credible interval 43.7%–52.4%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:80%;background:var(--on)"></i>
     <b style="left:72.83333333333333%;width:14.499999999999993%"></b></span><strong>48%</strong>
-    <span class="sr">95% credible interval 43.7% to 52.4%</span></div></div><div class="issue-result" id="trust-climate"><div class="ownership-head" data-leader="alp" style="--leader:var(--alp)"><h3>Climate change</h3><p class="ownership-verdict">Labor leads</p></div><div class="issue-row" title="Labor: 40.2%, 95% credible interval 36.7%–43.6%, axis 0–60%">
+    <span class="sr">95% credible interval 43.7% to 52.4%</span></div></div><div class="issue-result" id="trust-climate"><h3>Climate change</h3><p class="ownership-verdict"><span class="ownership-dots" aria-hidden="true"><i class="ownership-dot" style="--party:var(--alp)"></i></span>Labor leads</p><div class="issue-row" title="Labor: 40.2%, 95% credible interval 36.7%–43.6%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:67.00000000000001%;background:var(--alp)"></i>
     <b style="left:61.16666666666667%;width:11.499999999999998%"></b></span><strong>40.2%</strong>
     <span class="sr">95% credible interval 36.7% to 43.6%</span></div><div class="issue-row" title="Coalition: 28.2%, 95% credible interval 25%–31.3%, axis 0–60%">
@@ -521,7 +522,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <span class="sr">95% credible interval 25% to 31.3%</span></div><div class="issue-row" title="One Nation: 31.6%, 95% credible interval 27.8%–35.8%, axis 0–60%">
     <span>One Nation</span><span class="issue-track" aria-hidden="true"><i style="width:52.666666666666664%;background:var(--on)"></i>
     <b style="left:46.333333333333336%;width:13.333333333333327%"></b></span><strong>31.6%</strong>
-    <span class="sr">95% credible interval 27.8% to 35.8%</span></div></div><div class="issue-result" id="trust-security"><div class="ownership-head"><h3>National security</h3><p class="ownership-verdict">No clear leader</p></div><div class="issue-row" title="Labor: 33.2%, 95% credible interval 30%–36.4%, axis 0–60%">
+    <span class="sr">95% credible interval 27.8% to 35.8%</span></div></div><div class="issue-result" id="trust-security"><h3>National security</h3><p class="ownership-verdict">No clear leader</p><div class="issue-row" title="Labor: 33.2%, 95% credible interval 30%–36.4%, axis 0–60%">
     <span>Labor</span><span class="issue-track" aria-hidden="true"><i style="width:55.33333333333334%;background:var(--alp)"></i>
     <b style="left:50%;width:10.666666666666664%"></b></span><strong>33.2%</strong>
     <span class="sr">95% credible interval 30% to 36.4%</span></div><div class="issue-row" title="Coalition: 35.8%, 95% credible interval 32.7%–39.2%, axis 0–60%">

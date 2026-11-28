@@ -52,6 +52,16 @@ function picker(items, id, render, grid = false) {
     <div${grid ? ' class="ownership-grid"' : ""}>${items.map((item, i) => `<div class="issue-result" id="${id}-${item.id}"${i && !grid ? " hidden" : ""}>${render(item)}</div>`).join("")}</div>`;
 }
 
+function ownershipVerdict(own) {
+  const dots = qs => `<span class="ownership-dots" aria-hidden="true">${qs.map(q => `<i class="ownership-dot" style="--party:var(--${partyColour(q)})"></i>`).join("")}</span>`;
+  if (own.leadSig) return `<p class="ownership-verdict">${dots([own.lead])}${parties[own.lead]} leads</p>`;
+  if (own.pairSig) {
+    const label = `${parties[own.lead]} and ${parties[own.runner]} lead ${parties[own.third]}, with no clear leader between them`;
+    return `<p class="ownership-verdict" aria-label="${label}" title="${label}">${dots([own.lead,own.runner])}No clear leader</p>`;
+  }
+  return `<p class="ownership-verdict">No clear leader</p>`;
+}
+
 export function issuesMarkup(data) {
   const items = data?.list || [];
   const ranked = items.filter(i => Number.isFinite(i.imp?.v)).sort((a,b) => b.imp.v-a.imp.v);
@@ -64,7 +74,7 @@ export function issuesMarkup(data) {
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
     trust: () => picker(owned, "trust", ({own,label}) =>
-      `<div class="ownership-head"${own.leadSig ? ` data-leader="${own.lead}" style="--leader:var(--${partyColour(own.lead)})"` : ""}><h3>${label}</h3><p class="ownership-verdict">${own.leadSig ? parties[own.lead] + " leads" : "No clear leader"}</p></div>` +
+      `<h3>${label}</h3>${ownershipVerdict(own)}` +
       Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${partyColour(k)})`,ownershipScale)).join(""), true),
     ownershipHistory: () => picker(items.filter(i => i.own && i.monthly?.length > 1), "ownership-history", ({monthly: rows,label}) => ownershipTrend(rows,label)),
     history: () => picker(items.filter(i => i.salMonthly?.length), "trend", ({salMonthly: rows}) =>
