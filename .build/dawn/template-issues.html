@@ -39,6 +39,16 @@
 .ownership-verdict{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);margin:0 0 8px}
 .ownership-dots{display:inline-flex;align-items:center;gap:3px;flex:none}
 .ownership-dot{display:block;width:10px;height:10px;border-radius:50%;background:var(--party);flex:none}
+.ownership-grn{display:flex;gap:7px;font-size:13px;line-height:1.4;color:var(--ink2);margin:10px 0 0}
+.ownership-grn .ownership-dot{margin-top:4px}
+/* one colour an issue where all share a chart: none a party's red, blue or orange, near-black for cost of living */
+:root{--iss-col:#1d1b33;--iss-housing:#0196b0;--iss-health:#e74390;--iss-crime:#2d6101;--iss-economy:#6222b6;--iss-immigration:#931055;--iss-climate:#9f8d0e;--iss-security:#996df0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--iss-col:#f3eee8;--iss-housing:#27b0b2;--iss-health:#d864e3;--iss-crime:#26730e;--iss-economy:#8140d0;--iss-immigration:#a8465d;--iss-climate:#a5a100;--iss-security:#006e9c}}
+:root[data-theme=dark]{--iss-col:#f3eee8;--iss-housing:#27b0b2;--iss-health:#d864e3;--iss-crime:#26730e;--iss-economy:#8140d0;--iss-immigration:#a8465d;--iss-climate:#a5a100;--iss-security:#006e9c}
+.pickend{cursor:pointer;outline:none}
+/* eight names need a plot they can stand beside their lines in: on a short screen the panel grows */
+@media(max-height:760px){#over-time.sec{height:auto;overflow:visible}#over-time .fig{min-height:340px}}
+.pickend:focus-visible rect{stroke:var(--ink);stroke-width:1.5}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}
 @media(min-width:680px){
@@ -129,7 +139,7 @@
   <i class="snap" aria-hidden="true"></i><div class="wrap votes">
     <header class="hd"><h2 id="over-time-heading">{{salienceHead}}</h2><p class="dek" id="over-time-dek"></p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div><div class="opts"><div class="pick"><span class="pl">Issue&nbsp;</span><select id="over-time-issue" aria-label="Issue"></select></div></div></div>
-    <div class="fig" id="over-time-fig"><div class="tip" aria-live="polite"></div><svg id="over-time-svg" tabindex="0" aria-label="Issue salience, month by month. Use the left and right arrow keys to read values month by month."></svg></div>
+    <div class="fig" id="over-time-fig"><div class="tip" aria-live="polite"></div><svg id="over-time-svg" tabindex="0" aria-label="How much each issue matters to voters, month by month. Use the left and right arrow keys to read values month by month; the names at the lines’ ends pick one line out."></svg></div>
     <p class="src" id="over-time-src"></p><div class="sr"><table id="over-time-table"></table></div>
   </div>
 </section>

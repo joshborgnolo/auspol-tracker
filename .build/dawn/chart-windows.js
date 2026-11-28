@@ -1,10 +1,11 @@
 /* A time window of its own for each chart, on a page whose charts reach back different distances.
    The shared window code (template.html's "window" block) reads one WIN and one HIST: they are set
    here to a chart's own before it draws, is read, or has its bar pressed. The page declares HIST as
-   {terms:[{a:0}]}; lo is the first year the chart has anything for. */
+   {terms:[{a:0}]}; lo is the first year the chart has anything for, or a function giving it where that changes with the chart's
+   own picker. */
 const WINDOWS=[];
 let ACTIVE=null;
-const useWindow=c=>{WIN=c.win;HIST.terms[0].a=c.lo};
+const useWindow=c=>{WIN=c.win;HIST.terms[0].a=typeof c.lo==='function'?c.lo():c.lo};
 const paintWindow=c=>{useWindow(c);paintWinBars([c.bar])};
 /* section: the chart's panel; src(): rewrites the note under it; make(use): builds the chart;
    load(), when present, supplies the extra data a historical window needs before it draws */

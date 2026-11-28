@@ -29,7 +29,7 @@ import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { issuesMarkup, prioritiesHead, ownershipHead, ownerHead, salienceHead } from "./dawn/issues.mjs";
 import { shiftsData } from "./dawn/demographics.mjs";
-import { issueHistoryMonths, endToday } from "./dawn/issue-charts.mjs";
+import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastOwnHead, pastSalHead, combinedHead } from "./dawn/issue-charts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -480,6 +480,65 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(salienceHead({ label: "Housing", imp: { v: 33.9, chg: 2.4, changeSig: false } }), "34% of voters put housing among their top three concerns", "issues: an unproven monthly move is not named");
       eq(salienceHead({ label: "Housing", imp: { v: 33.9, chg: -2.4, changeSig: true } }), "34% of voters put housing among their top three concerns, down 2.4 points in a month", "issues: a significant one is");
     }
+    /* an offered Greens first on an issue: no head or verdict claims the lead without saying so */
+    {
+      const own = { v: { alp: 40, lnp: 28, onp: 32 }, lo: { alp: 37, lnp: 25, onp: 29 }, hi: { alp: 43, lnp: 31, onp: 35 }, lead: "alp", runner: "onp", third: "lnp", leadSig: true };
+      const grnTop = { house: "RedBridge", grn: 29, next: "alp", nextV: 14 };
+      const climate = { id: "climate", label: "Climate change", own, grnTop };
+      const health = { id: "health", label: "Health", own };
+      eq(ownershipHead([health, climate]), "Labor leads on health", "issues: a Greens-first issue stays out of a party's list of leads");
+      eq(ownershipHead([climate]), "Among the three, Labor leads only on climate change, where the Greens come first when offered", "issues: and is never turned into 'no party leads'");
+      eq(ownerHead(climate), "Labor leads the three on climate change, but the Greens come first when offered", "issues: its own head says both");
+      eq(ownerHead({ ...climate, own: { ...own, leadSig: false } }), "No party has a clear lead on climate change; the Greens come first when offered", "issues: with no clear leader among the three too");
+      const card = issuesMarkup({ list: [climate] }).trust();
+      ok(card.includes("Labor leads these three") && card.includes("RedBridge also offers the Greens, who come first: 29% of all voters to Labor’s 14%."), "issues: the card carries the Greens figures");
+    }
+    /* a month stands solid only within four months of a poll */
+    {
+      ok(polledAt(2020, [2020.3]) && !polledAt(2020, [2020.4]), "issues: four months is the reach of a reading");
+      const runs = dottedRuns([2020, 2020.25, 2020.5, 2020.75, 2021, 2021.25].map(x => ({ x, y: 1 })), [2020, 2021.25]);
+      assert.deepEqual(runs.map(r => [r.bridge, r.pts[0].x, r.pts.at(-1).x]), [[false, 2020, 2020.25], [true, 2020.25, 2020.75], [false, 2020.75, 2021.25]], "issues: unpolled stretches are their own runs, sharing their end months"); n++;
+    }
+    /* a window reaching from earlier terms into this one keeps One Nation */
+    {
+      const it = { monthly: [["2025-11", 43, 37, 20, 3, 3, 3]], own: { v: { alp: 32, lnp: 36, onp: 32 }, lo: { alp: 29, lnp: 33, onp: 29 }, hi: { alp: 35, lnp: 39, onp: 35 } } };
+      const h = { own: { months: [["2025-10", 54.8, 52, 58], ["2025-11", 54.1, 51, 57], ["2025-12", 53, 50, 56]] } };
+      const out = joinedMonths(it, h, { x: 2026.9, ym: "2026-11" });
+      assert.deepEqual(out.map(m => [m.ym, m.ys, !!m.three]), [["2025-10", [54.8, 45.2, null], false], ["2025-11", [43, 37, 20], true], ["2026-11", [32, 36, 32], true]],
+        "issues: two parties up to the first One Nation month, then all three, ending on today's figures"); n++;
+    }
+    /* the history heads for windows that end before today */
+    {
+      const w = { over: "in the 2022 term", through: "throughout the 2022 term", name: "the 2022 term", span: "May 2022–May 2025", from: "May 2022", to: "May 2025", partial: false };
+      const o = (lo, hi) => ({ ym: "2023-01", lo: [lo], hi: [hi], ys: [(lo + hi) / 2] });
+      eq(pastOwnHead("Health", [o(52, 58), o(51, 57)], w), "Labor stayed ahead of the Coalition on health throughout the 2022 term", "issues past: ahead in every month");
+      eq(pastOwnHead("Health", [o(52, 58), o(51, 57)], { ...w, partial: true }), "Labor was ahead of the Coalition on health whenever polls asked in the 2022 term", "issues past: but only whenever polled, if the polls leave gaps");
+      eq(pastOwnHead("Health", [o(52, 58), o(42, 48)], w), "The lead on health between Labor and the Coalition changed hands in the 2022 term", "issues past: a clear lead each way");
+      eq(pastOwnHead("Health", [o(47, 53), o(42, 48)], w), "The Coalition was ahead of Labor on health by the end of the 2022 term", "issues past: ahead at the end");
+      eq(pastOwnHead("Health", [o(42, 48), o(47, 53)], w), "The Coalition was ahead of Labor on health for part of the 2022 term, but not at the end", "issues past: ahead for a while");
+      eq(pastOwnHead("Health", [o(47, 53)], w), "Neither Labor nor the Coalition was clearly ahead on health in the 2022 term", "issues past: never clear");
+      eq(pastOwnHead("Health", [], w), "No poll asked who was best on health in the 2022 term", "issues past: never polled");
+      const s = (ym, v, ci = 3, x = 0) => ({ ym, x, ys: [v], lo: [v - ci], hi: [v + ci] });
+      eq(pastSalHead("Health", [s("2022-06", 45), s("2025-04", 36)], w), "The share putting health in their top three fell from 45% to 36% in the 2022 term", "issues past: a fall clear of both intervals");
+      eq(pastSalHead("Health", [s("2022-06", 45), s("2025-04", 41)], w), "41% of voters put health among their top three concerns in Apr 2025", "issues past: overlapping ends claim no move");
+      eq(pastSalHead("Health", [], w), "No poll asked how much health mattered in the 2022 term", "issues past: never polled");
+      /* every issue at once */
+      const ser = (label, a, b, ci = 2) => ({ label, months: [s("2025-05", a, ci, 2025.37), s("2026-11", b, ci, 2026.87)] });
+      const now = { move: true, endsNow: true, since: "the election", from: "May 2025" };
+      eq(combinedHead([ser("Immigration", 16, 23), ser("Health", 36, 26), ser("Housing", 39, 37)], now), "Since the election, immigration has risen most and health has fallen most", "issues all: the biggest significant rise and fall");
+      eq(combinedHead([ser("Immigration", 16, 23), ser("Health", 36, 26, 8), ser("Crime", 30, 25)], now), "Since the election, immigration has risen most and crime has fallen", "issues all: no 'most' where another issue's estimate moved further");
+      eq(combinedHead([ser("Immigration", 22, 23), ser("Health", 27, 26)], now), "No concern has risen or fallen significantly since the election", "issues all: nothing moved");
+      const long = { move: false, endsNow: true, from: "Nov 2016", over: "between Nov 2016 and Nov 2026" };
+      const two = (label, pts) => ({ label, months: pts.map(([ym, v]) => s(ym, v)) });
+      eq(combinedHead([two("Health", [["2016-11", 42], ["2026-11", 26]]), two("Cost of living", [["2016-11", 29], ["2026-11", 72]])], long),
+        "Cost of living has overtaken health as voters’ top concern", "issues all: a change at the top, clear at both ends");
+      eq(combinedHead([two("Health", [["2016-11", 42], ["2026-11", 26]]), two("Cost of living", [["2016-11", 39], ["2026-11", 72]])], long),
+        "Cost of living is voters’ top concern, though it hasn’t been throughout", "issues all: a close start names only the end");
+      eq(combinedHead([two("Health", [["2016-11", 42], ["2026-11", 36]]), two("Cost of living", [["2016-11", 29], ["2026-11", 37]])], long),
+        "How voters’ concerns have shifted since Nov 2016", "issues all: a close finish names nobody");
+      eq(combinedHead([two("Health", [["2022-05", 46], ["2025-04", 37]]), two("Cost of living", [["2022-05", 61], ["2025-04", 69]])], { ...long, endsNow: false, through: "throughout the 2022 term" }),
+        "Cost of living was voters’ top concern throughout the 2022 term", "issues all: on top in every month");
+    }
     const issueBuilt = fs.readFileSync(path.join(ROOT, "dawn", "issues", "index.html"), "utf8");
     for (const id of ["ownership-history", "over-time"]) {
       const section = issueBuilt.match(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<\\/section>`))[0];
@@ -488,6 +547,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
     ok(issueBuilt.includes("One Nation was not offered before late 2025"), "issues: the source explains why older ownership windows use a different denominator");
     ok(issueBuilt.includes("id=\"issue-data\"") && issueBuilt.includes("data-issueshist"), "issues: current data and the long-history sidecar are wired into the page");
+    ok(issueBuilt.includes('<option value="${ALL}">All issues</option>') && /--iss-col:#1d1b33;[^}]*--iss-security:#996df0\}/.test(issueBuilt) && issueBuilt.includes("data-pick="), "issues: the importance chart can show every issue, in its own colours, with names that pick a line out");
+    ok(/<h2 id="over-time-heading">(Since the election|No concern has)/.test(issueBuilt), "issues: it opens on every issue's head over this term");
   }
   /* the demographic shifts: exactly the main site's significant changes, drawn from polling day to today */
   {

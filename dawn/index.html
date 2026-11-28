@@ -1369,11 +1369,14 @@ function chart(o){
     let eg='';
     if(ends.length){
       const ex=x(S.endX!=null?S.endX:S.x1),lab=ends.map(e=>({...e,y0:y(e.y)}));
-      if(narrow){relax(lab,15,MT+6,MT+PH-4);lab.forEach(t=>{eg+=`<text x="${P1(ex+8)}" y="${P1(t.y)}" dy=".35em" class="ab" style="fill:${t.color}">${esc(t.abbr)}</text>`})}
-      else{const L2=ends.map(e=>({...e,y0:y(e.y)}));relax(L2,32,MT+10,MT+PH-14);L2.forEach(t=>{
-        if(Math.abs(t.y-t.y0)>3)eg+=`<path d="M${P1(ex+6)} ${P1(t.y0)}L${P1(ex+10)} ${P1(t.y0)}L${P1(ex+15)} ${P1(t.y)}" fill="none" style="stroke:${t.color}" stroke-width="1" stroke-opacity=".8"/>`;
-        eg+=t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`})}
-      ends.forEach(e=>{if(e.dot!==false)eg+=`<circle cx="${P1(ex)}" cy="${P1(y(e.y))}" r="4" style="fill:${e.color}" stroke="var(--bg)" stroke-width="2"/>`});
+      /* an end with a key is a button: its name picks its line out (o.pick) */
+      const pickable=(t,h,body)=>t.key==null?body:`<g class="pickend" data-pick="${esc(t.key)}" role="button" tabindex="0" aria-pressed="${!!t.pressed}" aria-label="Pick out ${esc(t.name)}"${t.op!=null?` opacity="${t.op}"`:''}><rect x="${P1(ex+4)}" y="${P1(t.y-h/2)}" width="${P1(Math.max(24,W-ex-4))}" height="${h}" fill="transparent"/>${body}</g>`;
+      if(narrow){const gap=Math.min(S.endGap||15,(PH-10)/Math.max(1,lab.length-1));relax(lab,gap,MT+6,MT+PH-4);lab.forEach(t=>{eg+=pickable(t,gap,`<text x="${P1(ex+8)}" y="${P1(t.y)}" dy=".35em" class="ab" style="fill:${t.color}">${esc(t.abbr)}</text>`)})}
+      /* a scene whose names are one line each (S.endGap) stacks them closer than name-over-figure pairs */
+      else{const L2=ends.map(e=>({...e,y0:y(e.y)})),gap=S.endGap?Math.min(S.endGap,(PH-10)/Math.max(1,L2.length-1)):32;relax(L2,gap,MT+10,MT+PH-(S.endGap?4:14));L2.forEach(t=>{
+        if(Math.abs(t.y-t.y0)>3)eg+=`<path d="M${P1(ex+6)} ${P1(t.y0)}L${P1(ex+10)} ${P1(t.y0)}L${P1(ex+15)} ${P1(t.y)}" fill="none" style="stroke:${t.color}" stroke-width="1" stroke-opacity=".8"${t.op!=null?` opacity="${t.op}"`:''}/>`;
+        eg+=pickable(t,Math.min(28,gap),t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`)})}
+      ends.forEach(e=>{if(e.dot!==false)eg+=`<circle cx="${P1(ex)}" cy="${P1(y(e.y))}" r="4" style="fill:${e.color}" stroke="var(--bg)" stroke-width="2"${e.op!=null?` opacity="${e.op}"`:''}/>`});
     }
     /* a name at each line's own last point (lines that stop on different dates), above it, else the
        nearest height no other name holds */
@@ -1381,6 +1384,9 @@ function chart(o){
     for(const t of [...(S.tags||[])].sort((p,q)=>y(p.y)-y(q.y))){const w=tw(t.s,'600 12px'),cx=Math.min(W-MR,Math.max(ML+w,x(t.x)+4)),py=y(t.y);let cy=py-9;
       for(const d of [-9,17,-23,31,-37,45,-51,59]){cy=py+d;if(cy>MT+4&&cy<MT+PH-3&&!tagged.some(q=>Math.abs(q.cy-cy)<13&&cx-w<q.cx+4&&q.cx-q.w<cx+4))break}
       tagged.push({cx,cy,w});eg+=`<text x="${P1(cx)}" y="${P1(cy)}" text-anchor="end" class="ab" style="fill:${t.color}">${esc(t.s)}</text>`}
+    /* a change in what the lines measure: a dashed rule through the plot, named at its top */
+    if(S.split&&S.split.x>S.x0&&S.split.x<S.x1){const sx=x(S.split.x),w=tw(S.split.s,'12px'),left=sx+6+w>W-MR;
+      s+=`<line class="split" x1="${P1(sx)}" x2="${P1(sx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${P1(sx+(left?-6:6))}" y="${MT+12}" text-anchor="${left?'end':'start'}" class="el">${esc(S.split.s)}</text>`}
     s+=`<g class="ends">${eg}</g><g class="scrub"></g>`;
     svg.innerHTML=s;
     settleOutcomeLabels(svg, Math.round(y(S.y1)) + 18, Math.round(y(S.y0)) - 18);
@@ -1441,9 +1447,14 @@ function chart(o){
     const b=svg.getBoundingClientRect(),xv=S.x0+(cx-b.left-L.ML)/L.PW*(S.x1-S.x0);let bi=0,bd=1e9;S.stops.forEach((t,i)=>{const d=Math.abs(t.x-xv);if(d<bd){bd=d;bi=i}});return bi;
   }
   let down=null;
-  svg.addEventListener('pointerdown',e=>{if(!L)return;clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
+  const picked=e=>o.pick&&e.target.closest?e.target.closest('[data-pick]'):null;
+  svg.addEventListener('keydown',e=>{const b=picked(e);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.pick(b.getAttribute('data-pick'))}});
+  /* a name is pressed by a click, never on the way down: a phone's scroll may start on one */
+  svg.addEventListener('click',e=>{const b=picked(e);if(b)o.pick(b.getAttribute('data-pick'))});
+  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
+    if(picked(e)){svg.style.cursor='pointer';return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
       svg.style.cursor=h&&h[0]==='dot'&&L.dots[h[1]].poll.k?'pointer':'';
