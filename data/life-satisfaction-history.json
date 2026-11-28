@@ -134,15 +134,25 @@
       "scale": "0–10",
       "source": "https://worlddatabaseofhappiness.eur.nl/publications/happiness-in-australia-2001-2023-17912/",
       "readings": [
-        ["2016-04", 7.73],
-        ["2017-04", 7.6],
-        ["2018-04", 7.55],
-        ["2019-05", 7.52],
-        ["2020-05", 7.63],
-        ["2021-06", 7.54],
-        ["2022-06", 7.45],
+        ["2016", 7.73],
+        ["2017", 7.6],
+        ["2018", 7.55],
+        ["2019", 7.52],
+        ["2020", 7.63],
+        ["2021", 7.54],
+        ["2022", 7.45],
         ["2023", 7.46]
-      ]
+      ],
+      "pages": {
+        "2016": { "n": 974, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2016-20878/" },
+        "2017": { "n": 1964, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2017-20879/" },
+        "2018": { "n": 1963, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2018-20880/" },
+        "2019": { "n": 1967, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2019-20881/" },
+        "2020": { "n": 1963, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2020-20882/" },
+        "2021": { "n": 1968, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2021-20883/" },
+        "2022": { "n": 1971, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2022-20884/" },
+        "2023": { "n": 1958, "url": "https://worlddatabaseofhappiness.eur.nl/studies/cummins-2024-study-au-2023-20885/" }
+      }
     },
     {
       "key": "phone",

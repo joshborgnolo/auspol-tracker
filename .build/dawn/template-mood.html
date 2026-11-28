@@ -34,7 +34,6 @@
 .md-u{display:flex;justify-content:center;align-items:center;gap:7px;margin:10px 0 0;font-size:clamp(13.5px,3.8vw,16px);color:rgb(238 238 255/.82);--c:var(--h-neu)}
 .md-u b{font-weight:600;font-variant-numeric:tabular-nums}
 #life-svg{--dot:.75}
-.other-key{display:inline-flex;align-items:center;gap:7px}.other-key[hidden]{display:none}.dot-key{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.75}
 #cohesion .src a{color:inherit}
 .mood .chk[hidden],.mood .ext[hidden]{display:none}
 .mood .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
@@ -145,8 +144,8 @@
     </header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
     <div class="fig" id="life-fig"><div class="tip" aria-live="polite"></div><svg id="life-svg" tabindex="0" aria-label="Line chart of average life satisfaction out of 10. Use the left and right arrow keys to read values."></svg></div>
-    <div class="keys"><button type="button" class="chk" role="checkbox" aria-checked="false" id="cmp-hilda"><i></i>HILDA <span class="sw dash" style="--c:var(--kb)"></span></button><span class="other-key" id="life-other-key" hidden><span class="dot-key"></span>Other surveys</span></div>
-    <p class="src"><span id="life-src"></span> See the questions the pollsters ask <button type="button" class="q-open" aria-haspopup="dialog" aria-controls="questions-life">here</button>.</p>
+    <div class="keys"><button type="button" class="chk" role="checkbox" aria-checked="false" id="cmp-hilda"><i></i>HILDA <span class="sw dash" style="--c:var(--kb)"></span></button></div>
+    <p class="src"><span id="life-src"></span> Other surveys, with readings back to 1948, are listed with the questions the pollsters ask <button type="button" class="q-open" aria-haspopup="dialog" aria-controls="questions-life">here</button>.</p>
     <div class="sr"><table id="life-table"></table></div>
   </div>
 </section>
@@ -290,17 +289,7 @@ function trustScene(){
 let HILDA=false;
 const f2=v=>v.toFixed(2);
 const LC='var(--life)';
-/* the other surveys, each on its own question: one neutral grey, never a party's colour, named on tap */
-const OTHER='var(--mute)',HC='var(--kb)';
-const lifeKeys={archive:'Historical surveys',wvs:'World Values Survey',phone:'Australian Unity, phone',online:'Australian Unity, online'};
-const historyDots=DATA.lifeHistory.flatMap(s=>s.readings.map(([date,printed,converted])=>{
-  const yearOnly=date.length===4;
-  const x=yearOnly?Number(date)+.5:isoX(date.length===7?date+'-15':date);
-  const when=yearOnly?date:date.length===7?ymWords(date):fdate(date);
-  const y=converted??(s.scale==='0–100'?printed/10:printed);
-  return {x,y,key:s.key,color:OTHER,label:lifeKeys[s.key],
-    poll:{who:s.house,when,n:'Published '+printed+' ('+s.scale+')'},txt:f2(y),r:2.6};
-}));
+const HC='var(--kb)';
 function lifeScene(){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
@@ -310,12 +299,8 @@ function lifeScene(){
   if(M.length>1){S.lines.push({color:LC,pts:M,w:long?1.8:2.5,thin:long});S.bands.push({color:LC,pts:M})}
   const hp=HILDA?LF.hilda.map(r=>({x:r.x,y:r.v,year:r.date})):[];
   if(hp.length>1)S.lines.push({color:HC,pts:hp,w:1.5,dash:'4 4',thin:true});
-  S.dots.push(...historyDots.filter(d=>inW(d.x)));
   for(const d of LF.dots.filter(d=>inW(d.x))){
     S.dots.push({x:d.x,y:d.v,color:LC,poll:{who:d.who,when:d.field||ymWords(d.date),n:'Published '+d.printed+' (0–10)'},txt:f2(d.v),r:long?2:3});
-  }
-  for(const r of LF.scanlon.filter(r=>inW(r.x))){
-    S.dots.push({x:r.x,y:r.v,color:OTHER,poll:{who:'Scanlon',when:ymWords(r.date),n:'Published (0–10)'},txt:f2(r.v),r:2.6});
   }
   for(const r of hp.filter(r=>inW(r.x))){
     S.dots.push({x:r.x,y:r.y,color:HC,poll:{who:'HILDA',when:r.year},txt:f2(r.y),r:2.5});
@@ -332,7 +317,7 @@ function lifeScene(){
   for(const d of S.dots){
     const stop=stops.get(d.x);
     const who=d.poll.who+(d.poll.n?' · '+d.poll.n:'');
-    addStop(d.x,d.poll.when,{color:d.color,tc:d.color,y:d.y,v:d.y,txt:(d.key==='archive'?'Survey':d.label||d.poll.who)+' '+d.txt});
+    addStop(d.x,d.poll.when,{color:d.color,tc:d.color,y:d.y,v:d.y,txt:d.poll.who+' '+d.txt});
     stops.get(d.x).sub=[stop?.sub,who].filter(Boolean).join(' · ');
   }
   S.stops=[...stops.values()].sort((l,r)=>l.x-r.x);
@@ -422,19 +407,16 @@ function trustSrc(){
 }
 function lifeSrc(){
   useWindow(wLife);
-  const [a,b]=winRange(WIN),inW=x=>x>=a&&x<=b;
+  const [a,b]=winRange(WIN);
   const hasHilda=LF.hilda.length>1&&LF.hilda[0].x<=b&&LF.hilda.at(-1).x>=a;
   $('#cmp-hilda').hidden=!hasHilda;
-  const other=historyDots.some(d=>inW(d.x))||LF.scanlon.some(r=>inW(r.x));
-  $('#life-other-key').hidden=!other;
   $('#life-src').textContent='The line is a model of ANUpoll’s and the ABS General Social Survey’s readings, on ANUpoll’s current terms, with its 95% band; it starts in '+ymWords(LF.months[0][4])+'. Gold dots are those readings moved onto the same terms.'+
-    (other?' Grey dots are other surveys as published, on their own questions, which the model leaves out'+(historyDots.some(d=>d.key==='archive'&&inW(d.x))?'; the older ones use the World Database of Happiness’s 0–10 conversions':'')+'.':'')+
-    (HILDA&&hasHilda?' HILDA follows the same households each year.':'')+
-    (WIN.kind==='all'?'':' All shows readings back to 1948.');
+    (HILDA&&hasHilda?' HILDA follows the same households each year.':'');
 }
 const dirFirst=DATA.past.length?DATA.past[0][0]:ELX,trustFirst=Math.min(T.months[0][0],T.dots[0].x);
 const make=(id,scene)=>use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene,use});
-const lifeFirst=Math.min(...historyDots.map(d=>Math.floor(d.x)),LF.months[0][0],LF.dots[0].x,...LF.hilda.map(r=>r.x),...LF.scanlon.map(r=>r.x));
+/* All opens where the line does: nothing older or from outside it stretches the axis */
+const lifeFirst=LF.months[0][0];
 let wDir=null,wTrust=null,wLife=null;
 wDir=windowedChart({section:$('#direction'),lo:dirFirst,src:()=>{if(wDir)dirSrc()},make:make('direction',dirScene)});
 wTrust=windowedChart({section:$('#trust'),lo:trustFirst,src:()=>{if(wTrust)trustSrc()},make:make('trust',trustScene)});
@@ -542,10 +524,8 @@ glob.addEventListener('click',()=>{GLOBAL=!GLOBAL;glob.setAttribute('aria-checke
 $('#direction-table').innerHTML='<caption>Estimated national direction, %</caption><tr><th>Week of</th><th>Right direction</th><th>Wrong track</th><th>Unsure</th></tr>'+idx.map(i=>`<tr><td>${fdate(G[i])}</td><td>${f1(DATA.right.v[i])}</td><td>${f1(DATA.wrong.v[i])}</td><td>${f1(DATA.unsure[i])}</td></tr>`).join('');
 const lifeRows=[
   ...LF.months.map(([x,v,,,ym])=>[x,ymWords(ym),'Bayesian estimate',f2(v),'']),
-  ...historyDots.map(d=>[d.x,d.poll.when,d.poll.who,d.txt,d.poll.n]),
-  ...LF.dots.map(d=>[d.x,d.field||ymWords(d.date),d.who,f2(d.v),String(d.printed)]),
-  ...LF.hilda.map(d=>[d.x,d.date,'HILDA',f2(d.v),String(d.v)]),
-  ...LF.scanlon.map(d=>[d.x,ymWords(d.date),'Scanlon',f2(d.v),String(d.v)])
+  ...LF.dots.filter(d=>d.x>=lifeFirst-1e-6).map(d=>[d.x,d.field||ymWords(d.date),d.who,f2(d.v),String(d.printed)]),
+  ...LF.hilda.filter(d=>d.x>=lifeFirst-1e-6).map(d=>[d.x,d.date,'HILDA',f2(d.v),String(d.v)])
 ].sort((a,b)=>a[0]-b[0]);
 $('#life-table').innerHTML='<caption>Life satisfaction estimates and survey readings</caption><tr><th>Date</th><th>Series</th><th>Plotted out of 10</th><th>Published score</th></tr>'+
   lifeRows.map(row=>'<tr>'+row.slice(1).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('');

@@ -750,15 +750,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "mood: every placeholder filled");
   const moodData = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
   eq(moodData.asOf, M0.asOf, "mood: its data parses");
-  const readings = moodData.lifeHistory.flatMap(s => s.readings.map(([date, raw, converted]) =>
-    ({ date, key: s.key, raw, value: converted ?? (s.scale === "0–100" ? raw / 10 : raw) })));
-  ok(readings.every(r => Number.isFinite(r.value) && r.value >= 0 && r.value <= 10), "all historical scores are on the plotted scale");
-  eq(readings.find(r => r.date === "1948").value, 6.68, "Gallup's three-category responses use the archive's conversion");
-  eq(readings.find(r => r.key === "phone" && r.date === "2024-06").value, 7.5, "the 2024 phone sample is retained");
-  eq(readings.find(r => r.key === "online" && r.date === "2024-06").value.toFixed(2), "6.77", "the parallel online sample has its own score");
+  const guide = built.match(/<dialog class="q-panel" id="questions-life".*?<\/dialog>/s)[0];
+  const sections = guide.split('<section class="q-survey">').slice(1);
+  const part = (house) => sections.find((x) => x.startsWith("<h3>" + house)) || "";
+  ok(part("Australian Gallup Poll (1948)").includes("1–3 scale: 1948, 2.02 (6.68 out of 10)"), "mood: Gallup's three-category reading is listed with the archive's conversion");
+  ok(part("Australian Unity / Deakin (phone)").includes("June 2024, 75"), "mood: the 2024 phone sample is listed");
+  ok(part("Australian Unity / Deakin (online)").includes("June 2024, 67.7"), "mood: and the parallel online sample beside it");
+  ok(part("HILDA").includes("2001, 7.95") && part("Scanlon").includes("July 2024, 6.8."), "mood: HILDA and Scanlon are listed with their readings");
+  ok(sections.every((x) => /In the line\.|Not in the line\./.test(x)) && sections.filter((x) => x.includes(">In the line.")).map((x) => x.slice(4, x.indexOf("</h3>"))).join() === "ANUpoll,ABS General Social Survey", "mood: the guide says which surveys are in the line");
+  ok(!/chart reading|DemosAU/i.test(guide), "mood: no chart readings or index scores beside 0-10 means");
   eq(moodData.life.months[0][4], "2019-10", "historical dots do not extend the fitted line");
-  ok(readings.every(r => r.key !== "anuFigure" && r.key !== "demos"), "mood: no chart readings or index scores on the 0-10 means chart");
-  ok(built.includes("let HILDA=false;") && !/color:'var\(--(alp|lnp|grn|on)\)'[^\n]*(HILDA|Scanlon|lifeKeys)/.test(built), "mood: HILDA is off until asked, and no survey wears a party's colour");
+  eq(moodData.lifeHistory, undefined, "mood: no older survey is drawn on the life chart");
+  ok(built.includes("const lifeFirst=LF.months[0][0];") && !/LF\.scanlon\.(filter|map)/.test(built), "mood: All opens where the line does");
+  ok(built.includes("let HILDA=false;") && !/color:'var\(--(alp|lnp|grn|on)\)'[^\n]*(HILDA|lifeKeys)/.test(built), "mood: HILDA is off until asked, and wears no party's colour");
   new vm.Script(built.slice(built.lastIndexOf("<script>") + 8, built.lastIndexOf("</script>"))); n++;
   ok([moodHead(M0), moodDek(M0), trustHead(M0), trustDek(M0), lifeHead(M0), lifeDek(M0)].every((w) => built.includes(w)), "mood: its words are today's rules");
   ok(built.includes('id="life-svg"') && built.includes("wLife=windowedChart"), "mood: life satisfaction has its own chart window");

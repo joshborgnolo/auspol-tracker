@@ -100,7 +100,30 @@ export function readScore(file) {
   };
 }
 
-function moodQuestionPanels({ lifeHistory }) {
+/* the life chart draws only its line, the readings moved onto it and HILDA; every other survey's
+   readings are listed here. ANUpoll's chart readings are left out: the site never files a value
+   read off that chart */
+export function lifeGuide(main, history) {
+  const when = d => d.length === 4 ? d : MONF[+d.slice(5, 7) - 1] + " " + d.slice(0, 4);
+  const list = (scale, rows) => "Published on a " + scale + " scale: " +
+    rows.map(([d, v, out]) => when(d) + ", " + v + (out == null ? "" : " (" + out.toFixed(2) + " out of 10)")).join("; ") + ".";
+  const OUT = "Not in the line.", drawn = ["anupoll", "abs-gss"];
+  const current = main.series.map(s => drawn.includes(s.id) ? { ...s, status: "In the line.", readings: [] }
+    : { ...s, status: OUT + (s.id === "hilda" ? " The chart can show it beside the line." : ""),
+      readings: [list("0–10", s.readings.map(r => [r.date, r.v]))] });
+  const older = history.series.filter(s => s.key !== "anuFigure");
+  return [...current, ...Array.from(new Set(older.map(s => s.house)), house => {
+    const entries = older.filter(s => s.house === house);
+    return { house, question: entries[0].question, status: OUT +
+        (entries.some(s => s.readings.some(r => r[2] != null)) ? " The figures out of 10 are the World Database of Happiness’s conversions." : ""),
+      readings: [...new Set(entries.map(s => s.scale))].map(scale =>
+        list(scale, entries.filter(s => s.scale === scale).flatMap(s => s.readings))),
+      links: entries.map(s => ({ url: s.source, label: s.readings[0][0].slice(0, 4) +
+        (s.readings.length > 1 ? "–" + s.readings.at(-1)[0].slice(0, 4) : "") + " source ↗" })) };
+  })];
+}
+
+function moodQuestionPanels() {
   const panelSource = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
   // These are the same literal question guides rendered by National mood.
   const notes = name => {
@@ -116,13 +139,7 @@ function moodQuestionPanels({ lifeHistory }) {
     direction: Object.entries(notes("DIRECTION_HOUSE_NOTES")).map(([house, q]) => ({ house, ...q })),
     trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
       .map(s => ({ ...s, url: s.source, ...trustNotes[s.id] })),
-    life: [...read("life-satisfaction.json").series, ...Array.from(new Set(lifeHistory.map(s => s.house)), house => {
-      const entries = lifeHistory.filter(s => s.house === house);
-      return { house, question: entries[0].question, answers: entries[0].answers ||
-        "Published scale: " + [...new Set(entries.map(s => s.scale))].join(" or ") + ".",
-        links: entries.map(s => ({ url: s.source, label: s.readings[0][0].slice(0, 4) +
-          (s.readings.length > 1 ? "–" + s.readings.at(-1)[0].slice(0, 4) : "") + " source ↗" })) };
-    })],
+    life: lifeGuide(read("life-satisfaction.json"), read("life-satisfaction-history.json")),
     cohesion: [
       { house: "SEC Newgate", question: "Thinking about social cohesion – by that we mean the way in which different people and groups in society get along and feel connected to one another. How would you rate the level of social cohesion in Australia at the current time?",
         answers: "Excellent, very good, good, fair, poor or very poor. The chart groups the first three and the last two responses.", url: cohesion.secSource },
@@ -137,7 +154,7 @@ function moodQuestionPanels({ lifeHistory }) {
       const links = q.links || (url ? [{ url, label: "Source ↗" }] : []);
       const sources = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(" · ");
       return `<section class="q-survey"><h3>${esc(q.house)}</h3><p>${esc(q.question)}</p>
-        ${q.answers ? `<p class="q-answers">${esc(q.answers)}</p>` : ""}
+        ${[q.answers, q.status, ...(q.readings || [])].filter(Boolean).map(t => `<p class="q-answers">${esc(t)}</p>`).join("")}
         ${sources}</section>`;
     }).join("");
     return `<dialog class="q-panel" id="questions-${id}" aria-labelledby="questions-${id}-title">
@@ -311,18 +328,12 @@ return menuPageShortcuts(document.getElementById("menu"));})();
         const poll = polls.find(r => r.date.startsWith(date));
         return [date, good, poor, poll?.sampleEff || (poll?.sample || 1500) / 1.6];
       });
-      /* the older readings drawn as other surveys: each a 0-10 mean (or the archive's own 0-10
-         conversion) on its survey's own question. Left out: ANUpoll's chart readings (read off a
-         chart to 0.1, on the old panel; its published means are already the line's own dots, and
-         the site's rule is never to file values read off that chart) and DemosAU's index, which
-         the site's data notes isn't comparable with a 0-10 average */
-      const lifeHistory = read("life-satisfaction-history.json").series.filter((s) => s.key !== "anuFigure");
       const months = cohesionMonths(waves);
       const col = (i) => cohesion.scanlon.map((r) => [r[0], r[i + 1]]);
       const heads = { sec: cohesionHead(months, raw.election.date), secDek: cohesionDek(months),
         index: cohesion.domains.map((d, i) => cohesionIndexHead(d, col(i))),
         indexDek: cohesion.domains.map((d, i) => cohesionIndexDek(d, col(i))) };
-      return { cohesion: { ...cohesion, months, heads }, lifeHistory };
+      return { cohesion: { ...cohesion, months, heads } };
     },
     markup: { questionPanels: moodQuestionPanels },
     fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek,
