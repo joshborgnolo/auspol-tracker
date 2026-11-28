@@ -942,8 +942,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 }
 console.log(`PASS: dawn – ${n} checks: data ends on the site's figures, every copy branch, the built pages, the next polls on mocked clocks`);
 
-/* the Issues ownership grid does not round-ticket an empty lower half */
+/* the Issues ownership grid fills its laptop viewport by enlarging the charts */
 {
   const css = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
-  ok(css.includes("#ownership.issue-section{min-height:0}"), "issues: the laptop ownership grid uses its content height rather than a forced viewport height");
+  ok(css.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
+  ok(css.includes("min-height:clamp(48px,8vh,76px)") && !css.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
 }

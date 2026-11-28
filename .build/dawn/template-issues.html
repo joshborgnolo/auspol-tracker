@@ -35,14 +35,19 @@
 .issue-result td,.issue-result th{border-bottom:1px solid var(--rule);padding:5px 10px;text-align:right}
 .ownership-verdict{font-size:14px;color:var(--ink2);margin:0 0 8px}
 @media(min-width:680px){
-  #ownership.issue-section{min-height:0}
   #ownership .issue-choice{display:none}
   .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
   .ownership-grid .issue-result{margin:0;min-width:0}
   .ownership-grid h3{font-size:clamp(20px,1.7vw,25px);margin:0 0 4px}
   .ownership-grid .issue-row{grid-template-columns:5.25em minmax(0,1fr) 3.4em;gap:6px;min-height:32px;font-size:14px}
 }
-@media(min-width:1024px){.ownership-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){
+.ownership-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ownership-grid h3{font-size:clamp(24px,2vw,32px)}
+.ownership-grid .issue-row{grid-template-columns:5.75em minmax(0,1fr) 3.4em;gap:6px;min-height:clamp(48px,8vh,76px);font-size:16px}
+.ownership-grid .issue-track{height:22px}
+.ownership-verdict{font-size:16px}
+}
 </style>
 </head>
 <body>
