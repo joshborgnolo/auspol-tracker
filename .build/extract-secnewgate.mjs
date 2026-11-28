@@ -75,6 +75,13 @@
    waves, so a conflict between reports for one month is a revision and
    goes to warnings.
 
+   data/sec-social-cohesion.json is a third, read by Dawn's Mood page: each
+   cached wave's own good-or-better and poor-or-very-poor totals on social
+   cohesion (F36a), "fair" wherever a six-answer breakdown prints it, and a
+   link to the newest report's page (see socialCohesionOf). A new wave
+   reaches the page through it; a tracking report whose page won't read is
+   pending.
+
    Usage: node .build/extract-secnewgate.mjs [--force]  (--force refetches)
    SECNEWGATE_SRC_DIR redirects the cache.
    --probe asks the media API and the disclosure-statements library, and
@@ -100,6 +107,7 @@ const SRC = process.env.SECNEWGATE_SRC_DIR || path.join(ROOT, ".build", "secnewg
 const POLLS = process.env.SECNEWGATE_POLLS || path.join(ROOT, "data", "polls.json");
 const STATES_OUT = process.env.SECNEWGATE_STATES || path.join(ROOT, "data", "sec-direction-states.json");
 const ISSUES_OUT = process.env.SECNEWGATE_ISSUES || path.join(ROOT, "data", "sec-issues.json");
+const COHESION_OUT = process.env.SECNEWGATE_COHESION || path.join(ROOT, "data", "sec-social-cohesion.json");
 const API = "https://www.secnewgate.com.au/wp-json/wp/v2/media?search=Mood&per_page=100";
 const DISCLOSE = "https://www.secnewgate.com.au/disclosure-statements/";
 const DISCLOSE_PAGES = 8;    // the statements library paginates newest-first; 2025-07 sits on page 3 today
@@ -666,6 +674,49 @@ export function heatGridOf(bboxHtml, wantN = 36) {
   return { items, problems };
 }
 
+/* The social cohesion page's question F36a ("How would you rate the level
+   of social cohesion in Australia at the current time?"), off the whole-
+   report -layout text. Every layout so far prints the wave's own TOTAL in a
+   table headed "MONTH YYYY (%)  TOTAL …", with the rows "Excellent / very
+   good / good" and "Poor / very poor"; that is the only source of those two
+   figures (the bands' rounded sums can miss the printed total by a point).
+   Reports to July 2026 also draw the six answers for every wave so far, one
+   row each ("May 2026  excellent, very good, good, fair, poor, very poor,
+   total of the first three"): the only print of "fair". September 2026 on
+   draws just the two totals, so those waves bank no fair. `page` is the
+   PDF's page, one past the number printed at its foot. null when the report
+   has no such page. */
+export function socialCohesionOf(text) {
+  const pages = String(text).split("\f");
+  const i = pages.findIndex((pg) => /Level of social cohesion \(%\)/.test(pg));
+  if (i < 0) return null;
+  const problems = [], lines = pages[i].split("\n");
+  const ymOf = (name, year) => {
+    const mo = MONTHS[name.toLowerCase()];
+    return mo == null ? null : `${year}-${String(mo + 1).padStart(2, "0")}`;
+  };
+  let ym = null;
+  const total = {}, fair = {};
+  for (const line of lines) {
+    const head = line.match(/^\s*([A-Z]+) (\d{4}) \(%\)\s+TOTAL\b/);
+    if (head) { ym = ymOf(head[1], head[2]); continue; }
+    const row = line.match(/^\s*(Excellent \/ very good \/ good|Poor \/ very poor)\s+(\d{1,2})\b/i);
+    if (row && ym) { total[/^poor/i.test(row[1]) ? "poor" : "good"] = +row[2]; continue; }
+    const bands = line.match(/^\s*([A-Z][a-z]+) (\d{4})\s+(\d[\d\s]*?)\s*$/);
+    if (!bands || !ymOf(bands[1], bands[2])) continue;
+    const v = bands[3].split(/\s+/).map(Number);
+    const six = v.slice(0, 6).reduce((a, b) => a + b, 0);
+    if (v.length !== 7 || Math.abs(six - 100) > 2 || Math.abs(v[0] + v[1] + v[2] - v[6]) > 2) {
+      problems.push(`the ${bands[1]} ${bands[2]} answer row doesn't read as six answers and their total`);
+      continue;
+    }
+    fair[ymOf(bands[1], bands[2])] = v[3];
+  }
+  if (!ym || total.good == null || total.poor == null) problems.push("no TOTAL table with both of the wave's figures");
+  else if (total.good + total.poor > 100) problems.push(`${total.good}% good and ${total.poor}% poor pass 100`);
+  return { page: i + 1, ym, good: total.good ?? null, poor: total.poor ?? null, fair, problems };
+}
+
 const slugOf = (url) => decodeURIComponent(url.split("/").pop())
   .replace(/\.pdf$/i, "").replace(/[^A-Za-z0-9._-]+/g, "_");
 
@@ -1068,6 +1119,44 @@ async function main() {
     if (!fs.existsSync(ISSUES_OUT) || fs.readFileSync(ISSUES_OUT, "utf8") !== outJson) {
       writeAtomic(ISSUES_OUT, outJson);
       console.log("wrote " + path.relative(ROOT, ISSUES_OUT));
+    }
+  }
+
+  // social cohesion banks from every cached tracking wave, delisted ones too
+  {
+    const cached = [];
+    for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith(".json")).sort()) {
+      let side;
+      try { side = JSON.parse(fs.readFileSync(path.join(SRC, f), "utf8")); } catch { continue; }
+      if (!side || side.wave == null || side.date == null) continue;
+      const slug = f.replace(/\.json$/, "");
+      const txtPath = path.join(SRC, slug + ".txt");
+      if (fs.existsSync(txtPath)) cached.push({ slug, side, read: socialCohesionOf(fs.readFileSync(txtPath, "utf8")) });
+    }
+    const waves = {}, fairs = {};
+    let source = null;
+    for (const { slug, side, read } of cached.sort((a, b) => a.side.wave - b.side.wave)) {
+      const month = side.date.slice(0, 7);
+      const why = !read ? "no social cohesion page" : read.problems[0]
+        || (read.ym !== month ? `the table's month is ${read.ym}, not the wave's ${month}` : null);
+      if (why) { status.pending.push(`${slug}: social cohesion didn't read (${why})`); continue; }
+      waves[month] = { good: read.good, poor: read.poor };
+      source = `${side.url || side.pdf}#page=${read.page}`;
+      for (const [ym, v] of Object.entries(read.fair)) {
+        if (fairs[ym] != null && fairs[ym] !== v)
+          status.warnings.push(`social cohesion ${ym}: fair reprinted as ${fairs[ym]}, then ${v} – SEC Newgate revised a wave`);
+        fairs[ym] = v;
+      }
+    }
+    if (source) {
+      const sorted = (o) => Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]]));
+      const outJson = JSON.stringify({
+        _about: "SEC Newgate's Mood of the Nation rating of social cohesion (question F36a), read from the cached reports by .build/extract-secnewgate.mjs and charted on Dawn's Mood page. waves: each cached wave's own good-or-better and poor-or-very-poor TOTAL, %. fair: the 'fair' answer, %, wherever a report's six-answer breakdown prints it (none does from September 2026). source: the newest report, at the page with the chart. The waves older than the cache are in data/social-cohesion.json.",
+        source, waves: sorted(waves), fair: sorted(fairs) }, null, 1) + "\n";
+      if (!fs.existsSync(COHESION_OUT) || fs.readFileSync(COHESION_OUT, "utf8") !== outJson) {
+        writeAtomic(COHESION_OUT, outJson);
+        console.log("wrote " + path.relative(ROOT, COHESION_OUT));
+      }
     }
   }
 

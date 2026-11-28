@@ -269,7 +269,9 @@ export function shiftDek(pair, electionDate) {
 /* social cohesion (cohesion-model.mjs). The public head compares good-or-better with poor-or-very-poor
    only when the 95% interval of their difference excludes zero, else the country is split; it adds the
    change on the last survey before the election only when the two months' intervals for "good or
-   better" don't overlap. The Scanlon view's head sets the latest yearly score against 2007's 100. */
+   better" don't overlap. The Scanlon view's head says the score has held when its last three or more
+   years are the same, else sets the latest against the chart's first year. It never compares with
+   2007's 100: the survey moved from phone to mostly online in 2018. */
 export function cohesionHead(months, electionDate) {
   const waves = months.filter((r) => r.g != null), last = waves.at(-1), before = waves.filter((r) => r.date < electionDate.slice(0, 7)).at(-1);
   const lean = last.net.lo > 0 ? "good" : last.net.hi < 0 ? "poor" : "";
@@ -282,10 +284,14 @@ export function cohesionHead(months, electionDate) {
   return base + but + (moved < 0 ? "fewer" : "more") + " call it good than before the " + electionDate.slice(0, 4) + " election";
 }
 export const cohesionDek = (months) => "% rating social cohesion good or better, and % rating it poor or very poor, since " + monthYear(months[0].date);
-export function cohesionIndexHead(domain, value) {
+export function cohesionIndexHead(domain, rows) {
   const what = domain === "Overall" ? "Scanlon’s cohesion index" : "Scanlon’s score for " + domain.charAt(0).toLowerCase() + domain.slice(1);
-  const d = value - 100, pts = (n) => n + (n === 1 ? " point" : " points");
-  return what + " is " + (d ? pts(Math.abs(d)) + (d < 0 ? " below" : " above") + " its 2007 level" : "back at its 2007 level");
+  const [first, value] = rows[0], [, latest] = rows.at(-1);
+  let from = rows.length - 1;
+  while (from && rows[from - 1][1] === latest) from--;
+  if (rows.length - from >= 3) return what + " has held at " + latest + " since " + rows[from][0];
+  const d = latest - value, pts = (n) => n + (n === 1 ? " point" : " points");
+  return what + " is " + (d ? pts(Math.abs(d)) + (d < 0 ? " below" : " above") + " its " + first + " level" : "back at its " + first + " level");
 }
 export const cohesionIndexDek = (domain, rows) => "Yearly " + (domain === "Overall" ? "index" : domain.toLowerCase() + " score") + ", with 2007 set at 100, " + rows[0][0] + " to " + rows.at(-1)[0];
 

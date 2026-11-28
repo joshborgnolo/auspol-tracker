@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { titleMonthOf, pickReports, methodologyOf, directionPageOf, directionChartOf, stateTableOf, reconcileStateTables, concernTableOf, g4BestPartyOf, gridPageOf, heatGridOf, gridTileCount, motnStatementsOf, motnStatementYm }
+import { titleMonthOf, pickReports, methodologyOf, directionPageOf, directionChartOf, stateTableOf, reconcileStateTables, concernTableOf, g4BestPartyOf, gridPageOf, heatGridOf, gridTileCount, motnStatementsOf, motnStatementYm, socialCohesionOf }
   from "./extract-secnewgate.mjs";
 
 const SRC = ".build/secnewgate-src";
@@ -453,6 +453,36 @@ assert.equal(motnStatementYm("https://www.secnewgate.com.au/wp-content/uploads/2
     "2025-07-16": 1187, "2025-09-15": 970, "2025-11-03": 954, "2026-02-09": 1170,
     "2026-05-18": 653, "2026-07-13": 1244, "2026-09-14": 1095, "2026-11-23": undefined,
   }, "every SEC wave's statement-derived effective sample (wave 28's statement is pending)");
+}
+
+/* social cohesion (F36a): every cached tracking wave reads, and
+   data/sec-social-cohesion.json carries exactly what they print */
+{
+  const reads = reports.map((r) => ({ ...r, read: socialCohesionOf(fs.readFileSync(path.join(SRC, r.slug + ".txt"), "utf8")) }));
+  const bank = JSON.parse(fs.readFileSync("data/sec-social-cohesion.json", "utf8"));
+  const fairs = {};
+  for (const { slug, sidecar, read } of reads) {
+    assert.ok(read, slug + " has the cohesion page");
+    assert.deepEqual(read.problems, [], slug);
+    const month = sidecar.date.slice(0, 7);
+    assert.equal(read.ym, month, slug + ": the table is the wave's own month");
+    assert.deepEqual(bank.waves[month], { good: read.good, poor: read.poor },
+      "the banked cohesion totals match the cached report (rerun extract-secnewgate.mjs)");
+    for (const [ym, v] of Object.entries(read.fair)) {
+      assert.equal(fairs[ym] ?? v, v, ym + ": every reprint of fair agrees");
+      fairs[ym] = v;
+    }
+  }
+  assert.equal(Object.keys(bank.waves).length, reads.length);
+  assert.deepEqual(bank.fair, fairs);
+  const newest = reads.at(-1);
+  assert.equal(bank.source, (newest.sidecar.url || newest.sidecar.pdf) + "#page=" + newest.read.page, "linked to the newest report's page");
+  const nov = reads.find((r) => r.sidecar.date.startsWith("2026-11")).read;
+  assert.deepEqual([nov.good, nov.poor, nov.page, Object.keys(nov.fair).length], [38, 27, 28, 0], "November 2026: PDF page 28 (27 is printed at its foot), no six-answer breakdown");
+  // a page that can't be read says so; a report without the page is null
+  assert.equal(socialCohesionOf("no such page"), null);
+  assert.ok(socialCohesionOf("Level of social cohesion (%)\n").problems.length);
+  assert.ok(socialCohesionOf("Level of social cohesion (%)\n July 2026 1 6 25 37 24 32\n").problems.length, "a missing answer is not guessed");
 }
 
 console.log("test-secnewgate: all assertions passed");

@@ -18,7 +18,7 @@ import crypto from "node:crypto";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
-import { cohesionMonths } from "./cohesion-model.mjs";
+import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
 import { copyFor, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { disagreeData } from "./disagree-data.mjs";
@@ -111,7 +111,7 @@ function moodQuestionPanels({ lifeHistory }) {
   };
   const read = file => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", file), "utf8"));
   const trustNotes = notes("TRUST_HOUSE_NOTES");
-  const cohesion = read("social-cohesion.json");
+  const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"));
   const groups = {
     direction: Object.entries(notes("DIRECTION_HOUSE_NOTES")).map(([house, q]) => ({ house, ...q })),
     trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
@@ -305,7 +305,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
     extra: (raw) => {
       const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
-      const cohesion = read("social-cohesion.json");
+      const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"));
       const polls = read("polls.json").direction.filter(r => r.pollster === "SEC Newgate");
       const waves = cohesion.sec.map(([date, good, poor]) => {
         const poll = polls.find(r => r.date.startsWith(date));
@@ -320,7 +320,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       const months = cohesionMonths(waves);
       const col = (i) => cohesion.scanlon.map((r) => [r[0], r[i + 1]]);
       const heads = { sec: cohesionHead(months, raw.election.date), secDek: cohesionDek(months),
-        index: cohesion.domains.map((d, i) => cohesionIndexHead(d, cohesion.scanlon.at(-1)[i + 1])),
+        index: cohesion.domains.map((d, i) => cohesionIndexHead(d, col(i))),
         indexDek: cohesion.domains.map((d, i) => cohesionIndexDek(d, col(i))) };
       return { cohesion: { ...cohesion, months, heads }, lifeHistory };
     },

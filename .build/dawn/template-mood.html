@@ -454,11 +454,11 @@ function cohesionScene(){
     C.scanlon.forEach(r=>{values.push(r[col]);
       S.dots.push({x:r[0]+.5,y:r[col],color:TC,r:3,poll:{who:'Scanlon, '+C.domains[col-1],when:String(r[0])},txt:String(r[col])});
       S.stops.push({x:r[0]+.5,label:String(r[0]),sub:'Scanlon, 2007 = 100',items:[{y:r[col],v:r[col],color:TC,txt:String(r[col])}]})});
-    S.ends.push({name:col===1?'Index':'Score',abbr:'Index',color:TC,y:pts.at(-1).y,v:pts.at(-1).y});
+    S.ends.push({name:col===1?'Index':'Score',abbr:col===1?'Index':'Score',color:TC,y:pts.at(-1).y,v:pts.at(-1).y});
     S.x0=pts[0].x;S.x1=pts.at(-1).x;
   }else{
     const M=C.months.map(m=>({...m,x:isoX(m.date+'-15')}));
-    const series=[['Good or better','var(--yes)','good','g','Good+'],['Poor or very poor','var(--no)','poor','b','Poor']];
+    const series=[['Good or better','var(--yes)','good','g','Good'],['Poor or very poor','var(--no)','poor','b','Poor']];
     for(const m of M){
       S.stops.push({x:m.x,label:ymWords(m.date),sub:m.g!=null?'SEC Newgate found '+m.g+'% good or better, '+m.b+'% poor or very poor':'',
         items:series.map(([name,color,key])=>({y:m[key].v,v:m[key].v,color,tc:color,txt:f1(m[key].v)+' ('+f1(m[key].lo)+'–'+f1(m[key].hi)+')'}))});
@@ -477,18 +477,26 @@ function cohesionScene(){
   S.events=winEvents(S.x0,S.x1,!isIndex);
   return S;
 }
-const cohesionWords=()=>cohesionMeasure==='index'?{head:'Every Scanlon survey',sub:C.scanlon[0][0]+' to '+C.scanlon.at(-1)[0]}:{head:'Every SEC Newgate survey',sub:'since '+ymWords(C.sec[0][0])};
+/* what the Scanlon chart needs said beside it: Figure 7 of the 2026 report draws 2018 twice, 90 by phone
+   and 82 online, and p36 of its PDF gives Scanlon's own 15% estimate for the overall index */
+function scanlonNote(domain){
+  return 'Dots are Scanlon’s published yearly scores (July’s for 2020). Its survey moved from phone to mostly online in 2018'+
+    (domain==='Overall'?', when the index was 90 by phone and 82 online. Allowing for survey changes, Scanlon estimates a 15% fall since 2007.':
+      ', so gaps from 2007’s 100 partly reflect the switch.')+
+    ' The redesigned 2026 index is linked to 2025'+(domain==='Participation'?', and participation now takes in more than political activity.':'.');
+}
+const cohesionWords=()=>cohesionMeasure==='index'?{head:'Yearly Scanlon scores',sub:C.scanlon[0][0]+' to '+C.scanlon.at(-1)[0]}:{head:'Every SEC Newgate survey',sub:'since '+ymWords(C.sec[0][0])};
 const cohesionChart=chart({fig:$('#cohesion-fig'),svg:$('#cohesion-svg'),scene:cohesionScene,words:cohesionWords,use:()=>{WIN={kind:'all'};HIST.terms[0].a=cohesionMeasure==='index'?C.scanlon[0][0]+.5:isoX(C.sec[0][0]+'-15')}});
 function updateCohesion(){
   const index=cohesionMeasure==='index',col=Number(domain.value);
   domain.closest('.pick').hidden=!index;
   $('#cohesion-h').textContent=index?C.heads.index[col-1]:C.heads.sec;
   $('#cohesion-dek').textContent=index?C.heads.indexDek[col-1]:C.heads.secDek;
-  $('#cohesion-note').textContent=index?'Dots are Scanlon’s yearly scores as published. Scanlon linked its redesigned 2026 index to 2025. The 2020 reading is from July.':
+  $('#cohesion-note').textContent=index?scanlonNote(C.domains[col-1]):
     'Lines are a model’s monthly estimates of what SEC Newgate’s question would find, with their 95% bands. Dots are its surveys as published, every two to three months. Tap a number for its event.';
   $('#cohesion-source').href=index?C.scanlonSource:C.secSource;
-  const header=index?['Year',C.domains[col-1]]:['Wave','Good or better (%)','Fair (approx. %)','Poor or very poor (%)','Net (pts)'];
-  const rows=index?C.scanlon.map(r=>[r[0],r[col]]):C.sec.map(([d,g,p])=>[d,g,100-g-p,p,g-p]);
+  const header=index?['Year',C.domains[col-1]]:['Wave','Good or better (%)','Fair (%)','Poor or very poor (%)','Net (pts)'];
+  const rows=index?C.scanlon.map(r=>[r[0],r[col]]):C.sec.map(([d,g,p,fair])=>[d,g,fair??'about '+(100-g-p),p,g-p]);
   $('#cohesion-table').innerHTML='<tr>'+header.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
   cohesionChart.clear();cohesionChart.draw();
 }
