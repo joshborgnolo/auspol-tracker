@@ -101,8 +101,7 @@ export function readScore(file) {
 }
 
 /* the life chart draws only its line, the readings moved onto it and HILDA; every other survey's
-   readings are listed here. ANUpoll's chart readings are left out: the site never files a value
-   read off that chart */
+   readings are listed here */
 export function lifeGuide(main, history) {
   const when = d => d.length === 4 ? d : MONF[+d.slice(5, 7) - 1] + " " + d.slice(0, 4);
   const list = (scale, rows) => "Published on a " + scale + " scale: " +
@@ -111,7 +110,7 @@ export function lifeGuide(main, history) {
   const current = main.series.map(s => drawn.includes(s.id) ? { ...s, status: "In the line.", readings: [] }
     : { ...s, status: OUT + (s.id === "hilda" ? " The chart can show it beside the line." : ""),
       readings: [list("0–10", s.readings.map(r => [r.date, r.v]))] });
-  const older = history.series.filter(s => s.key !== "anuFigure");
+  const older = history.series;
   return [...current, ...Array.from(new Set(older.map(s => s.house)), house => {
     const entries = older.filter(s => s.house === house);
     return { house, question: entries[0].question, status: OUT +

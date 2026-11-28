@@ -28,11 +28,11 @@
    · Australian Unity's phone series (2001–2024, one question throughout).
      Tested 2026-11-29 (.build/analysis/life-bayes/au-phone.mjs) because it
      could have taken the line back to 2001. Given its own sensitivity it
-     sits at zero or below with 57% of the weight (68% from 2019 on), none
+     sits at zero or below with 56% of the weight (68% from 2019 on), none
      at 0.75 or above; "doesn't move" beats "moves one-for-one" (log
-     evidence 39.1 v 32.1). In 2020 it printed 7.63, up from
+     evidence 39.1 v 32.0). In 2020 it printed 7.63, up from
      7.52, as ANUpoll fell 0.5. Adding it doesn't help predict ANUpoll or
-     the ABS (average miss 0.112 v 0.114, log score 3.0 v 4.9).
+     the ABS (average miss 0.112 v 0.114, log score 3.1 v 4.9).
    · A survey with one reading (Scanlon). With a lean of its own it says
      nothing about the line, and moved onto the line's terms its dot would
      land on the line by construction.

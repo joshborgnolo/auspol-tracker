@@ -137,7 +137,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DETAIL="$(cat life-detail.txt 2>/dev/null || true)"
-          BODY="National mood's life satisfaction view is hand-filed. File any new release in data/life-satisfaction.json (with its verbatim quote), set \"checked\" to the day you looked, then rebuild. [workflow run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          BODY="National mood's life satisfaction view is hand-filed. File any new release in data/life-satisfaction.json, or in data/life-satisfaction-history.json for Australian Unity (with its verbatim quote), set \"checked\" in that file to the day you looked, then rebuild. [workflow run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
           BODY="${BODY}"$'\n\n```\n'"${DETAIL}"$'\n```'
           bash .build/alert-issue.sh \
             "Life satisfaction: readings are due a check" \

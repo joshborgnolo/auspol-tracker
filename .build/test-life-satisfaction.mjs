@@ -1,4 +1,4 @@
-// data/life-satisfaction.json — every published mean is separately sourced
+// data/life-satisfaction.json and its older-surveys file — every published mean is separately sourced
 import fs from "node:fs";
 import assert from "node:assert/strict";
 import { lifeStaleness } from "./check-life-satisfaction.mjs";
@@ -65,8 +65,43 @@ for (const m of M.months) assert.ok(m.lo <= m.v && m.v <= m.hi && m.v > 4 && m.v
 const lastAnu = S.find((s) => s.id === "anupoll").readings.at(-1);
 assert.equal(M.now.ym, lastAnu.date.slice(0, 7) > M.now.ym ? lastAnu.date.slice(0, 7) : M.now.ym, "the line reaches ANUpoll's latest wave");
 assert.ok(Math.abs(M.now.v - lastAnu.v) < 0.3, "today's estimate sits near ANUpoll's latest print");
+// the older surveys (data/life-satisfaction-history.json, listed on Dawn): each reading carries its source's words
+const history = JSON.parse(fs.readFileSync(new URL("../data/life-satisfaction-history.json", import.meta.url), "utf8"));
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+let older = 0;
+assert.match(history.checked, /^\d{4}-\d{2}-\d{2}$/, "the older file records when it was last checked");
+for (const s of history.series) {
+  const who = s.house + " " + s.readings[0][0];
+  for (const key of ["key", "house", "question", "scale"]) assert.ok(s[key], who + " has " + key);
+  assert.match(s.source, /^https:\/\//, who + " source URL");
+  assert.ok(["archive", "wvs", "phone", "online"].includes(s.key), who + ": a printed series (nothing read off a chart)");
+  assert.deepEqual(Object.keys(s.proof).sort(), s.readings.map((r) => r[0]).sort(), who + ": one proof a reading, and none spare");
+  const top = +s.scale.split("–")[1];
+  for (const [date, value, converted] of s.readings) {
+    const p = s.proof[date], at = who + " " + date, year = date.slice(0, 4);
+    assert.ok(value >= +s.scale.split("–")[0] && value <= top, at + " is on its scale");
+    if (converted != null) assert.ok(converted >= 0 && converted <= 10, at + " converted value");
+    if (p.url) assert.match(p.url, /^https:\/\//, at + " proof URL");
+    if (p.n != null) assert.ok(Number.isInteger(p.n) && p.n >= 100 && p.n < 100000, at + " sample");
+    // the quote carries the figure (and the archive's conversion) as whole numbers, not as part of another
+    const figures = (p.quote.match(/(?<![\d,.])\d+(?:\.\d+)?(?![\d,]|\.\d)/g) || []).map(Number);
+    assert.ok(figures.includes(value), at + " quote contains " + value + ": " + p.quote);
+    if (converted != null) assert.ok(figures.includes(converted), at + " quote contains " + converted);
+    if (p.survey) {
+      // an undated table row: its survey number ties it to the transcribed chart label that dates it
+      const [, k, mon, y] = p.survey.match(/^S(\d+) ([A-Z][a-z]+) (\d{4})$/);
+      assert.ok(p.quote.startsWith("Survey " + k + " " + p.n + " "), at + " row, survey and sample agree");
+      assert.equal(y + "-" + String(MONTHS.indexOf(mon.slice(0, 3)) + 1).padStart(2, "0"), date, at + " date is its label's");
+      assert.ok(s.datesSource && s.datesNote, who + " says where its dates come from");
+    } else assert.ok(p.quote.includes(year), at + " quote names " + year);
+    older++;
+  }
+}
 // the freshness watchdog: quiet when just checked, loud as the sources age
-assert.deepEqual(lifeStaleness(d, d.checked), [], "fresh on the day it was checked");
-const late = lifeStaleness(d, "2028-08-01").join("\n");
-for (const want of [/ANUpoll/, /HILDA/, /last checked/]) assert.match(late, want, "stale in 2028: " + want);
-console.log("life-satisfaction: ok (" + S.length + " series, " + S.reduce((n, s) => n + s.readings.length, 0) + " quoted means + DemosAU 61.5/100 snapshot)");
+const checked = [d.checked, history.checked].sort().at(-1);
+assert.deepEqual(lifeStaleness(d, history, checked), [], "fresh on the day it was checked");
+const late = lifeStaleness(d, history, "2028-08-01").join("\n");
+for (const want of [/ANUpoll/, /HILDA/, /Australian Unity: newest year/, /life-satisfaction\.json last checked/, /life-satisfaction-history\.json last checked/]) assert.match(late, want, "stale in 2028: " + want);
+assert.ok(!lifeStaleness(d, history, "2027-11-30").some((s) => s.startsWith("Australian Unity")), "next year's report isn't due before December");
+assert.ok(lifeStaleness(d, history, "2027-12-01").some((s) => s.startsWith("Australian Unity")), "and is from December");
+console.log("life-satisfaction: ok (" + S.length + " series, " + S.reduce((n, s) => n + s.readings.length, 0) + " quoted means, " + older + " older ones + DemosAU 61.5/100 snapshot)");

@@ -11,12 +11,10 @@ fs.writeFileSync(new URL("./.au-phone-lib.mjs", import.meta.url), run + "\nexpor
 const { obs: all, run: filter, grid, DAY } = await import("./.au-phone-lib.mjs");
 fs.unlinkSync(new URL("./.au-phone-lib.mjs", import.meta.url));
 
-/* samples: the World Database of Happiness prints them for 2016–2023; about 2,000 a survey before
-   (the early reports print 1,989 and the like); 2024's phone arm is taken as 1,000 */
-const N = { 2016: 974, 2017: 1964, 2018: 1963, 2019: 1967, 2020: 1963, 2021: 1968, 2022: 1971, 2023: 1958, 2024: 1000 };
+/* each reading's sample is the one its source prints (the file's "proof") */
 const phone = JSON.parse(read("../../../data/life-satisfaction-history.json")).series.filter((s) => s.key === "phone")
   .flatMap((s) => s.readings.map(([date, v]) => {
-    const y = s.scale === "0–100" ? v / 10 : v, n = N[date.slice(0, 4)] || 1950;
+    const y = s.scale === "0–100" ? v / 10 : v, n = s.proof[date].n;
     return { t: DAY((date.length > 4 ? date : date + "-06") + "-15"), y, h: "phone", n, v: (1.6 * 1.75 ** 2) / n + 0.005 ** 2 / 3, date };
   }));
 const ref = all.filter((o) => o.h !== "hilda" && o.h !== "scanlon");
