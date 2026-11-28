@@ -18,7 +18,15 @@
 /*{{SHARED:css}}*/
 /* the parties on this page: independents their own teal, the rest of the crossbench grey */
 :root{--em-alp:var(--alp);--em-lnp:var(--lnp);--em-grn:var(--grn);--em-onp:var(--on);--em-ind:#14a3a0;--em-oth:var(--oth);--h-ind:#3fd1cc;--h-rest:#c9c6d8}
-/* the hero: the House as one rounded bar, with the line a majority needs */
+/* the hero: House and Senate as matching rounded bars, with the line a majority needs */
+.em-hero{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+.em-hero>.now{position:relative;left:auto;right:auto;top:auto;box-sizing:border-box;width:100%;max-width:none;padding:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px)) max(18px,env(safe-area-inset-right)) clamp(16px,3vh,36px) var(--col)}
+.em-chambers{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.em-chamber{min-width:0}
+@media(min-width:960px){
+.em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.em-chamber .em-chapeau{min-height:2.3em;display:flex;align-items:flex-end}
+}
 .em-chapeau{margin:clamp(8px,1.8vh,18px) 0 0;font:400 clamp(21px,min(6vw,3.4vh),32px)/1.15 var(--serif);color:#f6f4ff}
 .em-barwrap{position:relative;margin-top:clamp(2px,.6vh,6px);padding-bottom:22px}
 .em-bar{display:flex;height:clamp(26px,4.4vh,40px);border-radius:999px;overflow:hidden;box-shadow:0 0 0 1px rgb(255 255 255/.14),0 4px 22px rgb(4 10 40/.35);background:rgb(255 255 255/.12)}
@@ -201,11 +209,22 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
     <h2>Electoral map</h2>
     <p class="now-d">The House of Representatives: the seats each side won, election by election. <span id="em-date">May 2025</span>.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">At the 2025 election</span> <span aria-hidden="true">⇄</span></button></div>
-    <p class="em-chapeau" id="em-chapeau">{{chapeau}}</p>
+    <div class="em-chambers">
+      <section class="em-chamber" id="em-house" aria-labelledby="em-chapeau">
+        <p class="em-chapeau" id="em-chapeau">{{chapeau}}</p>
     <div class="pv-h"><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay every election since 1993"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="em" id="pv">
       <div class="em-barwrap"><div class="em-bar" id="em-bar" role="img"></div><div class="em-maj" id="em-maj"><span></span></div></div>
       <ul class="em-list" id="em-list"></ul>
+    </div>
+      </section>
+      <section class="em-chamber" id="em-senate" aria-labelledby="em-senate-chapeau">
+        <p class="em-chapeau" id="em-senate-chapeau">Senate composition</p>
+        <div class="em">
+          <div class="em-barwrap"><div class="em-bar" id="em-senate-bar" role="img"></div><div class="em-maj" id="em-senate-maj"><span></span></div></div>
+          <ul class="em-list" id="em-senate-list"></ul>
+        </div>
+      </section>
     </div>
   </div>
 </section>
@@ -294,32 +313,43 @@ const PARTY={ALP:'Labor',LP:'Liberal',NP:'Nationals',LNP:'Liberal National',CLP:
 const party=ab=>PARTY[ab]||ab;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- the hero: the House as one bar, at each election and today ---------- */
-const H=E.history,LASTY=H.length-1;
+/* ---------- the hero: both federal chambers, at each election and today ---------- */
+const H=E.history,SEN=E.senate,LASTY=H.length-1,SEN_DATE=new Intl.DateTimeFormat("en-AU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 let today=false,yi=LASTY;
-const bar=$('#em-bar'),list=$('#em-list');
-bar.innerHTML=GROUPS.map(([k])=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
-list.innerHTML=GROUPS.map(([k,n])=>`<li style="--c:${HERO_C[k]}"><span>${n}</span><b></b><small></small></li>`).join('');
-function paintHouse(){
-  const now=today&&yi===LASTY,seats=now?E.today.seats:H[yi].seats,prev=now?H[LASTY].seats:yi?H[yi-1].seats:null,total=Object.values(seats).reduce((t,v)=>t+v,0),need=Math.floor(total/2)+1;
-  GROUPS.forEach(([k],i)=>{bar.children[i].style.setProperty('--w',(100*seats[k]/total)+'%');const li=list.children[i];$('b',li).textContent=seats[k];const d=prev?seats[k]-prev[k]:null;$('small',li).textContent=d==null?'':d>0?'+'+d:d<0?'−'+(-d):'–'});
-  const m=$('#em-maj');m.style.setProperty('--x',(100*need/total)+'%');$('span',m).textContent=need+' for a majority';
-  const lead=GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2])[0];
-  $('#em-chapeau').textContent=(lead[0]==='lnp'?'The Coalition':lead[1])+(now?' holds ':' won ')+lead[2]+' of '+total+' seats:';
-  $('#em-date').textContent=now?'As it sits today, with '+E.today.changed+' seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(yi?'; the small figures are the change from the election before':'');
-  bar.setAttribute('aria-label',GROUPS.map(([k,n])=>n+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
+for(const prefix of ['em','em-senate']){
+  $('#'+prefix+'-bar').innerHTML=GROUPS.map(([k])=>`<i style="--c:${HERO_C[k]};--w:0%"></i>`).join('');
+  $('#'+prefix+'-list').innerHTML=GROUPS.map(([k,n])=>`<li style="--c:${HERO_C[k]}"><span>${n}</span><b></b><small></small></li>`).join('');
 }
+function paintComposition(prefix,seats,prev){
+  const bar=$('#'+prefix+'-bar'),list=$('#'+prefix+'-list'),total=Object.values(seats).reduce((t,v)=>t+v,0),need=Math.floor(total/2)+1;
+  GROUPS.forEach(([k],i)=>{bar.children[i].style.setProperty('--w',(100*seats[k]/total)+'%');const li=list.children[i];$('b',li).textContent=seats[k];const d=prev?seats[k]-prev[k]:null;$('small',li).textContent=d==null?'':d>0?'+'+d:d<0?'−'+(-d):'–'});
+  const m=$('#'+prefix+'-maj');m.style.setProperty('--x',(100*need/total)+'%');$('span',m).textContent=need+' for a majority';
+  bar.setAttribute('aria-label',(prefix==='em'?'House: ':'Senate: ')+GROUPS.map(([k,n])=>n+' '+seats[k]).join(', ')+'; '+need+' needed for a majority');
+  return {lead:GROUPS.map(([k,n])=>[k,n,seats[k]]).sort((a,b)=>b[2]-a[2])[0],total};
+}
+function paintHouse(){
+  const now=today&&yi===LASTY,{lead,total}=paintComposition('em',now?E.today.seats:H[yi].seats,now?H[LASTY].seats:yi?H[yi-1].seats:null);
+  $('#em-chapeau').textContent=(lead[0]==='lnp'?'The Coalition':lead[1])+(now?' holds ':' won ')+lead[2]+' of '+total+' House seats:';
+  $('#em-date').textContent=now?'As it sits today, with '+E.today.changed+' seats changed since the election; the small figures are the change since then':MONF[+H[yi].date.slice(5,7)-1]+' '+H[yi].y+(yi?'; the small figures are the change from the election before':'');
+}
+function paintSenate(){
+  const now=today&&yi===LASTY,row=now?SEN.today:SEN.history[yi],prev=now?SEN.history[LASTY].seats:yi?SEN.history[yi-1].seats:null;
+  const {lead,total}=paintComposition('em-senate',row.seats,prev);
+  $('#em-senate-chapeau').textContent='With '+lead[2]+' of '+total+' Senate seats:';
+  $('#em-senate').title='Senate composition as at '+SEN_DATE.format(new Date(row.asOf+'T00:00:00Z'))+(row.source?'. '+row.source:'');
+}
+function paintChambers(){paintHouse();paintSenate()}
 const modeBtn=$('#pv-whisker-mode'),modeLabel=$('#pv-whisker-label');
 function paintMode(){modeLabel.textContent=today?'The House today':'At the 2025 election';modeBtn.setAttribute('aria-label','Showing '+(today?'the House as it sits today':'the 2025 result')+'; switch to '+(today?'the 2025 result':'today'));modeBtn.title='Switch to '+(today?'the 2025 result':'the House today')}
-modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn)return;today=!today;paintMode();paintHouse()});
-paintMode();paintHouse();
+modeBtn.addEventListener('click',e=>{e.stopPropagation();if(rpOn)return;today=!today;paintMode();paintChambers()});
+paintMode();paintChambers();
 const rpBtn=$('#replay');let rpTimer=0;
-function finish(){clearTimeout(rpTimer);yi=LASTY;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintHouse();paintNow()}
+function finish(){clearTimeout(rpTimer);yi=LASTY;rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay every election since 1993');paintChambers();paintNow()}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){finish();return}
   rpOn=true;today=false;paintMode();rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
   const f0=dayFrac();let i=0;
-  const tick=()=>{yi=i;paintHouse();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
+  const tick=()=>{yi=i;paintChambers();if(!reduce)paintCycle(f0+2*i/LASTY);if(i<LASTY){i++;rpTimer=setTimeout(tick,reduce?500:1100)}else rpTimer=setTimeout(finish,600)};tick();
 });
 
 /* ---------- the map: the full election map's own engine (/map/map.js), run in Dawn's dress.

@@ -913,6 +913,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(JSON.stringify(E.history.at(-1).seats), JSON.stringify(bar), "the 2025 bar is the map's seats counted");
   ok(E.history.every((h) => h.total >= 147 && h.total <= 151), "each House is whole");
   eq(Object.values(E.today.seats).reduce((a, b) => a + b, 0), 150, "today's House");
+  /* every Senate cohort, classified exactly as the main map classifies its members */
+  const senFamily = vm.runInNewContext(fs.readFileSync(path.join(ROOT, ".build", "map", "app", "app-1-base.js"), "utf8").match(/const FAM = \(ab\) =>[^\n]+/)[0] + "; FAM", {});
+  for (const row of [...E.senate.history, { y: "now", ...E.senate.today }]) {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "map", "data", row.y === "now" ? "senate-now.json" : `senate-${row.y}.json`), "utf8"));
+    const counted = Object.fromEntries(GROUPS.map(([k]) => [k, 0]));
+    for (const senator of raw.senators) if (senator.ab != null) counted[senFamily(senator.ab)]++;
+    eq(JSON.stringify(row.seats), JSON.stringify(counted), `electoral map: Senate ${row.y} matches the member ledger`);
+    eq(row.total, raw.seatsN || raw.senators.length, `electoral map: Senate ${row.y} retains the chamber's total`);
+    eq(row.asOf, raw.asOf, `electoral map: Senate ${row.y} keeps its composition date`);
+  }
+  eq(Math.floor(E.senate.today.total / 2) + 1, 39, "Senate majority is 39 of 76");
+  eq(JSON.stringify(E.senate.today.seats), JSON.stringify({ alp: 30, lnp: 27, grn: 10, onp: 4, ind: 2, oth: 3 }), "today's Senate composition");
+  ok(E.senate.history.length === E.history.length && E.senate.history.every((row, i) => row.y === E.history[i].y), "Senate and House histories share one year order");
   /* heads on their rules */
   const H = (seats) => ({ history: [{ seats }] });
   eq(emapHead(H({ alp: 94, lnp: 43, ind: 10 })), "Labor won a majority: 94 seats to the Coalition’s 43");
@@ -938,7 +951,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(built.slice(own, built.indexOf("</script>", own))); n++;
   /* the map is /map/'s own engine, in Dawn's dress, with the page's menus and rows around it */
   ok(/classList\.add\('mp-dawn'\)/.test(built) && /<script src="\/map\/map\.js\?v=[0-9a-f]{8}"><\/script>/.test(built) && /href="\/map\/map\.css\?v=[0-9a-f]{8}"/.test(built), "electoral map: runs the full map's own script and styles");
-  for (const id of ["dm-year", "dm-basis", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
+  for (const id of ["dm-year", "dm-basis", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
+  ok(built.includes("' of '+total+' House seats:'") && built.includes("'With '+lead[2]+' of '+total+' Senate seats:'"), "electoral map: the House and both Senate headings name their chamber");
+  ok(built.includes("const tick=()=>{yi=i;paintChambers()") && built.includes("function finish(){") && built.includes("paintChambers();paintNow()"), "electoral map: replay and reset update both chambers");
+  ok(built.includes(".em-hero{height:auto;min-height:") && built.includes(".em-hero>.now{position:relative") && built.includes("width:100%;max-width:none"), "electoral map: the two stacked chambers use the available width and stay inside a hero with a full viewport minimum");
+  ok(built.includes('.em-chambers{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}'), "electoral map: the chambers sit beside one another on wide screens");
   ok(built.includes('id="dm-hint">Tap a seat on the map, or a seat type or state or territory above, to read it here.'), "electoral map: the hint covers seats, seat types and states or territories");
   /* big screens: the square map, and the figures in the column beside it. The script that moves them asks the stylesheet's question */
   const big = "(min-width:1100px) and (min-height:600px)";

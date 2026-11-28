@@ -26,12 +26,18 @@ export function emapData(root) {
     }
     return seat;
   });
-  const count = (list, ab) => { const o = Object.fromEntries(GROUPS.map(([k]) => [k, 0])); for (const s of list) o[groupOf(ab(s))]++; return o; };
+  const count = (list, ab, family = groupOf) => { const o = Object.fromEntries(GROUPS.map(([k]) => [k, 0])); for (const s of list) o[family(ab(s))]++; return o; };
   const history = YEARS.map((y) => {
     const d = y === 2025 ? core : read("core-" + y + ".json"), by = Object.fromEntries(GROUPS.map(([k]) => [k, 0]));
     for (const [ab, n] of Object.entries(d.agg.AUS.seats)) by[groupOf(ab)] += n;
     return { y, date: d.date, seats: by, total: Object.values(by).reduce((t, v) => t + v, 0) };
   });
   const today = { asOf: now.asOf, seats: count(seats, (s) => (s.now ? s.now.ab : s.ab)), changed: seats.filter((s) => s.now).length };
-  return { v: 2, asOf: now.asOf, election: { date: core.date }, seats, history, today };
+  /* the Senate cohorts behind the main map's chamber, already keyed by its party families */
+  const senateGroupOf = (ab) => ab === "ALP" ? "alp" : ["LP", "LNP", "NP", "CLP", "NAT", "NATS", "LNQ", "LIB"].includes(ab) ? "lnp" :
+    ["GRN", "GWA", "TG", "GVIC", "AGV", "GA", "QG", "CCG", "ESG", "GDA", "GLO", "GSA", "RCG", "VGA", "WSG"].includes(ab) ? "grn" :
+    ["ON", "HAN", "ONP"].includes(ab) ? "onp" : ["IND", "", "NAFD", "CSA"].includes(ab) ? "ind" : "oth";
+  const senateFor = (raw) => ({ asOf: raw.asOf, source: raw.source, seats: count(raw.senators.filter((s) => s.ab != null), (s) => s.ab, senateGroupOf), total: raw.seatsN || raw.senators.length });
+  return { v: 2, asOf: now.asOf, election: { date: core.date }, seats, history, today,
+    senate: { history: YEARS.map((y) => ({ y, ...senateFor(read("senate-" + y + ".json")) })), today: senateFor(read("senate-now.json")) } };
 }
