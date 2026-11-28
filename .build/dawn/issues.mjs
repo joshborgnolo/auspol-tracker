@@ -24,11 +24,11 @@ function trend(rows) {
     <text x="38" y="190">${month(first)}</text><text x="444" y="190" text-anchor="end">${month(last)}</text></svg>`;
 }
 
-function picker(items, id, render) {
+function picker(items, id, render, grid = false) {
   if (!items.length) return "<p>No estimates are available.</p>";
   const options = items.map(i => `<option value="${id}-${i.id}">${i.label}</option>`).join("");
   return `<label class="issue-choice">Issue <select data-issue-picker>${options}</select></label>
-    ${items.map((item, i) => `<div class="issue-result" id="${id}-${item.id}"${i ? " hidden" : ""}>${render(item)}</div>`).join("")}`;
+    <div${grid ? ' class="ownership-grid"' : ""}>${items.map((item, i) => `<div class="issue-result" id="${id}-${item.id}"${i && !grid ? " hidden" : ""}>${render(item)}</div>`).join("")}</div>`;
 }
 
 export function issuesMarkup(data) {
@@ -39,9 +39,9 @@ export function issuesMarkup(data) {
     overview: () => top ? `<p class="issue-big">${pct(top.imp.v)}</p><p class="issue-lead">put ${top.label.toLowerCase()} among their three most important issues.</p>
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
-    trust: () => picker(items.filter(i => i.own), "trust", ({own}) =>
-      `<h3>${own.leadSig ? parties[own.lead] + " leads" : "No clear leader"}</h3>` +
-      Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${k === "onp" ? "on" : k})`)).join("")),
+    trust: () => picker(items.filter(i => i.own), "trust", ({own,label}) =>
+      `<h3>${label}</h3><p class="ownership-verdict">${own.leadSig ? parties[own.lead] + " leads" : "No clear leader"}</p>` +
+      Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${k === "onp" ? "on" : k})`)).join(""), true),
     history: () => picker(items.filter(i => i.salMonthly?.length), "trend", ({salMonthly: rows}) =>
       trend(rows) + `<details><summary>Monthly estimates</summary><table><thead><tr><th>Month</th><th>Top three</th><th>95% interval</th></tr></thead><tbody>${rows.map(r =>
         `<tr><th>${month(r[0])}</th><td>${pct(r[1])}</td><td>${pct(r[3])}–${pct(r[4])}</td></tr>`).join("")}</tbody></table></details>`),

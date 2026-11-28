@@ -33,6 +33,15 @@
 .issue-result summary{cursor:pointer;color:var(--ink2);font-size:14px;margin:12px 0}
 .issue-result table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .issue-result td,.issue-result th{border-bottom:1px solid var(--rule);padding:5px 10px;text-align:right}
+.ownership-verdict{font-size:14px;color:var(--ink2);margin:0 0 8px}
+@media(min-width:680px){
+  #ownership .issue-choice{display:none}
+  .ownership-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0}
+  .ownership-grid .issue-result{margin:0;min-width:0}
+  .ownership-grid h3{font-size:clamp(20px,1.7vw,25px);margin:0 0 4px}
+  .ownership-grid .issue-row{grid-template-columns:5.25em minmax(0,1fr) 3.4em;gap:6px;min-height:32px;font-size:14px}
+}
+@media(min-width:1024px){.ownership-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -112,9 +121,12 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}}
 /*{{SHARED:sky}}*/
 /*{{SHARED:nav}}*/
 for(const select of $$('[data-issue-picker]')){
+  const ownership=select.closest("#ownership");
+  const overview=matchMedia("(min-width:680px)");
   function choose(){
-    for(const panel of $$('.issue-result', select.closest('section'))) panel.hidden=panel.id!==select.value;
+    for(const panel of $$('.issue-result', select.closest('section'))) panel.hidden=!(ownership && overview.matches) && panel.id!==select.value;
   }
+  if(ownership) overview.addEventListener('change',choose);
   select.addEventListener('change',choose);
   choose();
 }
