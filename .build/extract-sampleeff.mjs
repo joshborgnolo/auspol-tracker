@@ -633,6 +633,7 @@ const errors = [];
    the updater scripts run the offline Accent pass alone right after
    extract-redbridge.mjs, skipping the network legs entirely. */
 const LEG_ONLY = process.argv[2] || null;
+const OFFLINE_ONLY = LEG_ONLY === "no-network-leg";
 /* YouGov rows also need their statements when they lack a methodUrl –
    the same listing pass serves both fields, so an already-eff-stamped wave
    is fetched once more to capture its URL, not its number. */
@@ -654,7 +655,7 @@ if (npStatementsNeeded.length)
   legs.push(["newspoll", () => legNewspoll(npStatementsNeeded.map((p) => (p.published || p.date).slice(0, 10)))]);
 if (secNeeds.length) legs.push(["secnewgate", () => legSecNewgate(secNeeds)]);
 
-for (const [name, fn] of LEG_ONLY ? legs.filter(([n]) => n === LEG_ONLY) : legs) {
+for (const [name, fn] of OFFLINE_ONLY ? [] : LEG_ONLY ? legs.filter(([n]) => n === LEG_ONLY) : legs) {
   try { records.push(...await fn()); }
   catch (e) { errors.push(`leg ${name}: ${String(e.message).slice(0, 180)}`); }
 }
@@ -763,7 +764,7 @@ if (!LEG_ONLY || LEG_ONLY === "pooled") {
    are left to the weekly sweep. */
 const tailOff = LEG_ONLY === "pooled";
 let npLinks = [];
-if (!tailOff && D.polls.some((p) => p.pollster === "Newspoll" && p.methodUrl == null)) {
+if (!tailOff && !OFFLINE_ONLY && D.polls.some((p) => p.pollster === "Newspoll" && p.methodUrl == null)) {
   const needDates = D.polls
     .filter((p) => p.pollster === "Newspoll" && p.methodUrl == null)
     .map((p) => (p.published || p.date).slice(0, 10));

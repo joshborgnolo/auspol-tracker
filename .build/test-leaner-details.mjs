@@ -29,9 +29,10 @@ for (const p of before.polls) {
 }
 writeFileSync(out, JSON.stringify(before, null, 2) + "\n");
 assert.ok(missing >= 1, "the replay starts with already-eff-stamped Newspoll rows needing the new field");
+const networkGuard = `--import=data:text/javascript,${encodeURIComponent("globalThis.fetch=()=>{throw new Error('no-network-leg attempted HTTP')}")}`;
 const run = () => {
   const stdout = execFileSync(process.execPath, [".build/extract-sampleeff.mjs", "no-network-leg"], {
-    encoding: "utf8", env: { ...process.env, SAMPLEEFF_OUT: out },
+    encoding: "utf8", env: { ...process.env, SAMPLEEFF_OUT: out, NODE_OPTIONS: [process.env.NODE_OPTIONS, networkGuard].filter(Boolean).join(" ") },
   });
   return JSON.parse(stdout.trim().split("\n").at(-1).replace(/^SAMPLEEFF_STATUS /, ""));
 };
