@@ -28,6 +28,9 @@
 .issue-choice{display:flex;align-items:center;gap:9px;font:600 15px var(--sans);margin-top:18px}
 .issue-choice select{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--rule2);border-radius:20px;padding:6px 12px;max-width:80%}
 .issue-result h3{font:400 clamp(24px,4vw,38px) var(--serif);margin:0 0 8px}
+.issue-party-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 4px;font-size:14px}
+.issue-party-key span{display:flex;align-items:center;gap:6px}
+.issue-party-key span::before{content:"";width:16px;height:3px;background:var(--party)}
 .issue-line{width:100%;height:auto;display:block}
 .issue-line text{font:12px var(--sans);stroke:none;fill:var(--mute)}
 .issue-result summary{cursor:pointer;color:var(--ink2);font-size:14px;margin:12px 0}
@@ -109,6 +112,13 @@
     <header class="hd"><h2 id="ownership-heading">Who is best on each issue?</h2><p class="dek">Among voters naming Labor, the Coalition or One Nation, which party do they trust most to handle the issue?</p></header>
     {{trust}}
     <p class="src">Whiskers show 95% credible intervals. A party leads when it beats the runner-up in at least 97.5% of model draws.</p>
+  </div>
+</section>
+<section class="sec issue-section" id="ownership-history" aria-labelledby="ownership-history-heading">
+  <i class="snap" aria-hidden="true"></i><div class="wrap">
+    <header class="hd"><h2 id="ownership-history-heading">Who is best on each issue over time?</h2><p class="dek">Estimated share naming Labor, the Coalition or One Nation as best on each issue, month by month, among voters choosing one of the three.</p></header>
+    {{ownershipHistory}}
+    <p class="src">Lines show model estimates; shaded bands show 95% credible intervals.</p>
   </div>
 </section>
 <section class="sec issue-section" id="over-time" aria-labelledby="over-time-heading">

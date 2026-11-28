@@ -361,6 +361,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
     eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
     ok(oneNation.includes("axis 0–60%") && oneNation.includes("48%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
+    const monthly = [["2026-09",30,40,30,2,3,4],["2026-10",35,35,30,2.5,3.5,4.5],["2026-11",40,35,25,3,4,5]];
+    const ownHistory = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership }, monthly }] }).ownershipHistory();
+    eq((ownHistory.match(/<polyline/g) || []).length, 3, "issues: the ownership history draws one monthly line per party");
+    eq((ownHistory.match(/<polygon/g) || []).length, 3, "issues: each party has its 95% interval band");
+    for (const party of ["alp", "lnp", "on"]) {
+      ok(ownHistory.includes(`stroke="var(--${party})"`), `issues: the ${party} line uses its party colour`);
+      ok(ownHistory.includes(`--party:var(--${party})`), `issues: the ${party} key uses the same colour`);
+    }
+    ok(ownHistory.includes('id="ownership-history-immigration"') && ownHistory.includes('<option value="ownership-history-immigration">Immigration</option>'), "issues: the history picker selects the drawn issue");
+    ok(ownHistory.includes(">10%</text>") && ownHistory.includes(">50%</text>"), "issues: the y scale covers every party's interval without wasting the 0–100 range");
+    ok(ownHistory.includes("Sept 2026") && ownHistory.includes("Nov 2026") && ownHistory.includes("<td>30% ± 4%</td>"), "issues: the monthly table preserves months, shares and interval half-widths");
+    eq(issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership }, monthly: [] }] }).ownershipHistory(), "<p>No estimates are available.</p>", "issues: no ownership history produces no empty chart");
+    const issueBuilt = fs.readFileSync(path.join(ROOT, "dawn", "issues", "index.html"), "utf8");
+    const historySection = issueBuilt.match(/<section class="sec issue-section" id="ownership-history"[\s\S]*?<\/section>/)[0];
+    eq((historySection.match(/<option value=/g) || []).length, (historySection.match(/<svg class="issue-line ownership-trend"/g) || []).length, "issues: every issue in the built history picker has a chart");
+    ok(historySection.includes(">Economic management</option>"), "issues: the full-width history picker keeps the full Economic management label");
+    ok(historySection.includes("Who is best on each issue over time?") && historySection.includes("among voters choosing one of the three"), "issues: the built panel names the measure and its denominator");
   }
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
