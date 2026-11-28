@@ -941,3 +941,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(hits.length, 0, "no page links /dawn/");
 }
 console.log(`PASS: dawn – ${n} checks: data ends on the site's figures, every copy branch, the built pages, the next polls on mocked clocks`);
+
+/* the Issues ownership grid does not round-ticket an empty lower half */
+{
+  const css = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
+  ok(css.includes("#ownership.issue-section{min-height:0}"), "issues: the laptop ownership grid uses its content height rather than a forced viewport height");
+}
