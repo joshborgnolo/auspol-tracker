@@ -27,6 +27,7 @@ import vm from "node:vm";
 import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, leadersHead, leadersDek, leaderMoves, favHead, favDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, plainShare, tenthShare, ppmHead, ppmDek, cycleRank, cycleRankLine, cycleHead, cycleDek, cycleLit, cycleMode, cycleChapeau, cycleStatsHtml, cycleNow, CYCLE_STATS, splitChapeau, splitHead, splitDek, splitMonths, spreadHead, spreadDek, spreadNow } from "./dawn/copy.mjs";
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
 import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
+import { issuesMarkup } from "./dawn/issues.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -347,6 +348,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const issueCss = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
     ok(issueCss.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
     ok(issueCss.includes("min-height:clamp(48px,8vh,76px)") && !issueCss.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
+    const trust = issuesMarkup({ list: [{ id: "economic-management", label: "Economic management", own: { leadSig: true, lead: "onp",
+      v: { alp: 25, lnp: 40, onp: 48 }, lo: { alp: 22, lnp: 36, onp: 44 }, hi: { alp: 28, lnp: 44, onp: 52.4 } } }] }).trust();
+    const oneNation = trust.match(/<div class="issue-row" title="One Nation:[\s\S]*?<\/div>/)[0];
+    ok(trust.includes("<h3>Economic mgmt</h3>") && trust.includes('id="trust-economic-management"'), "issues: the shorter ownership heading keeps the issue's anchor");
+    ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
+    eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
+    ok(oneNation.includes("axis 0–60%") && oneNation.includes("48%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");
   }
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
