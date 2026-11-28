@@ -52,7 +52,11 @@ const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
 /* demographics' comparison sentences name every party in its Dawn colour */
 {
   const css = fs.readFileSync(path.join(HERE, "dawn", "template-demographics.html"), "utf8");
-  const { demographicsMarkup } = await import("./dawn/demographics.mjs");
+  const { demographicsMarkup: markupOf, demographicCharts, apart, curves, panelHead } = await import("./dawn/demographics.mjs");
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
+  const demo = ctx.window.AUSPOL.demographics;
+  const demographicsMarkup = markupOf(demo, D0.asOf), charts = demographicCharts(demo);
   ok(/\.takeaway \.party-name\{[^}]*color:#fff[;}]/.test(css), "comparison party names have white lettering");
   for (const key of ["alp", "onp", "lnp", "grn"]) {
     const rule = css.split(".finding .party-name." + key + "{")[1]?.split("}")[0];
@@ -75,11 +79,80 @@ const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
   eq((panels.match(/<svg class="gg-party"/g) || []).length, 24, "four inline ggplot panels per facet");
   ok(!/<(?:img|image)\b/.test(panels), "plots are drawn directly in the page");
   const shortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
-  for (const finding of findings) {
-    eq((finding.match(/class="party-name (alp|onp|lnp|grn)"/g) || []).length, 2, "both comparison parties carry their colour class");
+  for (const [i, finding] of findings.entries()) {
+    const c = charts[i], [base, target] = c.comparison || [0, c.groups.length - 1];
+    const passes = [0, 1, 2, 3].filter((p) => apart(c, p, base, target)).map((p) => c.votes[p][target] > c.votes[p][base]);
+    eq((finding.match(/class="party-name (alp|onp|lnp|grn)"/g) || []).length, passes.includes(true) + passes.includes(false),
+      c.id + ": the sentence names the furthest party each way, only where the gap passes");
     for (const [, key, name] of finding.matchAll(/<span class="party-name (alp|onp|lnp|grn)">([^<]+)<\/span>/g))
       eq(name, shortNames[key], `${key} is abbreviated only in the comparison sentence`);
   }
+}
+
+/* the demographic panels are the group model's figures for today, with their claims gated */
+{
+  const { demographicCharts, demographicsMarkup, apart, curves, panelHead, monthWords } = await import("./dawn/demographics.mjs");
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
+  const demo = ctx.window.AUSPOL.demographics, sets = new Map(demo.tabs.flatMap((t) => t.sets.map((st) => [st.id, st])));
+  for (const c of demographicCharts(demo)) {
+    c.groups.forEach((label, i) => {
+      const g = sets.get(c.set).groups.find((q) => q.label === label);
+      ok(["alp", "onp", "lnp", "grn"].every((k, p) => c.votes[p][i] === g.v[k] && c.halfWidths[p][i] === g.ci[k]), `demographics: ${c.id} ${label} is the model's figure and interval`);
+    });
+    c.pairs.forEach((links, p) => {
+      ok(links.every(([i, j]) => apart(c, p, i, j)), `demographics: ${c.id} draws a curve only between groups that differ`);
+      const root = c.groups.map((_, i) => i), find = (i) => (root[i] === i ? i : find(root[i]));
+      for (const [i, j] of links) root[find(j)] = find(i);
+      ok(c.groups.every((_, i) => c.groups.every((__, j) => j <= i || !apart(c, p, i, j) || find(i) === find(j))), `demographics: ${c.id} leaves no differing pair unjoined`);
+      ok(links.length < c.groups.length, `demographics: ${c.id} draws no redundant curve`);
+    });
+  }
+  /* every head, by rule: each claim falls away when the figures stop carrying it */
+  const flat = (n, v = 25) => [0, 1, 2, 3].map(() => Array(n).fill(v));
+  const real = new Map(demographicCharts(demo).map((c) => [c.id, c]));
+  const made = (id, votes, ci = 2) => { const c = { ...real.get(id), votes, halfWidths: votes.map((v) => v.map(() => ci)) }; c.headline = panelHead(c); return c; };
+  eq(made("generation", [[27, 27, 27, 27], [10, 20, 30, 30], [14, 20, 26, 32], [34, 18, 9, 4]]).headline, "Labor is the only party with even intergenerational appeal");
+  eq(made("generation", [[27, 27, 27, 27], [25, 25, 25, 25], [14, 20, 26, 32], [34, 18, 9, 4]]).headline,
+    "The Greens poll at 4.0% among Boomers and 34.0% among Gen Z", "demographics: two even parties are not 'the only one'");
+  eq(made("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]).headline, "The Greens are the only party with even intergenerational appeal", "demographics: the Greens take a plural verb");
+  eq(made("age", flat(3)).headline, "No party’s support differs clearly by age");
+  eq(curves(made("age", flat(3)), 0).length, 0, "demographics: no curve without a gap that passes");
+  eq(made("education", [[25, 25, 31], [22, 31, 21], [25, 24, 26], [13, 12, 15]]).headline, "One Nation polls at 21.0% among university graduates and 31.0% among TAFE- or trade-trained voters",
+    "demographics: 'lowest' needs a clear gap from every other group");
+  eq(made("state-territory", [flat(6)[0], [25, 24, 31, 30, 24, 19], flat(6)[0], flat(6)[0]]).headline, "One Nation polls at 19.0% in the ACT, NT and Tasmania and 31.0% in Queensland",
+    "demographics: 'highest in Queensland' needs a clear gap from every state");
+  eq(made("language", [[25, 25], [27, 17], [25, 25], [13, 13]]).headline, "One Nation polls higher among voters who speak only English at home");
+  const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12 } })) })) })) }, "2027-02-03");
+  ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
+  eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
+  ok(none.panels().includes("Estimated first preferences, February 2027."), "demographics: and so do the footnotes");
+  eq(monthWords("2026-11-29"), "November 2026");
+  ok(!/halfWidths: \[|votes: \[\[|November 2026\./.test(fs.readFileSync(path.join(HERE, "dawn", "demographics.mjs"), "utf8")), "demographics: no typed figures left");
+}
+
+/* the reference labels never settle on each other, even when one direction runs out of room first */
+{
+  const src = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
+  const code = src.slice(src.indexOf("function settleOutcomeLabels("), src.indexOf("const pollHref="));
+  /* labels are 14 tall on a baseline y; the data are flat strokes at the given heights */
+  const mark = (text, y) => { const o = { textContent: text, y, getAttribute: () => String(o.y), setAttribute: (_, v) => { o.y = +v; }, getBBox: () => ({ x: 0, y: o.y - 11, width: 100, height: 14 }) }; return o; };
+  const stroke = (y, band) => ({ matches: (q) => band && q === ".series-band", getTotalLength: () => 100, getPointAtLength: (t) => ({ x: t, y }) });
+  const settle = (labels, shapes, up, down) => vm.runInNewContext(code + ";settleOutcomeLabels", { $$: (q) => (q === ".rf" ? labels : shapes), getComputedStyle: () => ({ strokeWidth: "2" }) })(null, up, down);
+  const clash = (a, b) => Math.abs(a.y - b.y) < 14;
+  /* lines everywhere above the limit: the lower label must keep searching downwards after the top is reached */
+  let up = mark("▲ A", 100), dn = mark("▼ B", 118);
+  settle([up, dn], [60, 70, 80, 90, 100, 116, 124].map((y) => stroke(y, false)), 80, 300);
+  ok(!clash(up, dn), "labels: the two marks never share a spot");
+  ok([up, dn].every((l) => [60, 70, 80, 90, 100, 116, 124].every((y) => y < l.y - 13 || y > l.y + 5)), "labels: each reaches clear space past the first limit hit");
+  /* nowhere clear of everything: a faint band is taken before a line */
+  up = mark("▲ A", 100); dn = mark("▼ B", 118);
+  settle([up, dn], [...Array.from({ length: 8 }, (_, i) => stroke(50 + 10 * i, false)), stroke(120, false), ...Array.from({ length: 20 }, (_, i) => stroke(130 + 10 * i, true))], 60, 200);
+  ok(!clash(up, dn) && dn.y - 13 > 122, "labels: over a band rather than across a line");
+  /* lines everywhere: apart from each other all the same */
+  up = mark("▲ A", 100); dn = mark("▼ B", 118);
+  settle([up, dn], Array.from({ length: 40 }, (_, i) => stroke(40 + 6 * i, false)), 60, 200);
+  ok(!clash(up, dn), "labels: with no clear space they still stay apart");
 }
 
 /* the latest poll's publication age, rounded in the unit the reader is given */

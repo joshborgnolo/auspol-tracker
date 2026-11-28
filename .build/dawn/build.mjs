@@ -310,7 +310,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
-    markup: { ...demographicsMarkup,
+    markup: { ...demographicsMarkup(mainData.demographics, D.asOf),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   const issueHist = side("issues-history.json", "issueshist");

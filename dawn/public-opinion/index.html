@@ -1011,11 +1011,15 @@ function settleOutcomeLabels(svg, upLimit, dnLimit) {
   const data = $$(".series,.series-band,.series-dot,.ends circle", svg).map((el) => ({
     el, length: el.getTotalLength(), pad: 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2,
   }));
-  const touches = (label) => {
+  // nor on the other mark: two nudged off the data must not land on each other
+  const onMark = (label) => {
     const b = label.getBBox();
-    // nor on the other mark: two nudged off the data must not land on each other
-    if (labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; })) return true;
-    return data.some((d) => {
+    return labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; });
+  };
+  const touches = (label, shapes = data) => {
+    const b = label.getBBox();
+    if (onMark(label)) return true;
+    return shapes.some((d) => {
       for (const at of [...Array(Math.ceil(d.length / 2)).keys(), d.length]) {
         const p = d.el.getPointAtLength(at), qx = Math.max(b.x, Math.min(p.x, b.x + b.width)), qy = Math.max(b.y, Math.min(p.y, b.y + b.height));
         if (p.x >= b.x - d.pad && p.x <= b.x + b.width + d.pad && p.y >= b.y - d.pad && p.y <= b.y + b.height + d.pad && Math.hypot(p.x - qx, p.y - qy) <= d.pad) return true;
@@ -1026,17 +1030,15 @@ function settleOutcomeLabels(svg, upLimit, dnLimit) {
   for (const label of labels) {
     if (!touches(label)) continue;
     const home = Number(label.getAttribute("y")), preferred = label.textContent.startsWith("▲") ? -1 : 1;
-    for (let step = 1; step <= 160; step++) {
-      let reachedLimit = false;
-      for (const direction of [preferred, -preferred]) {
-        const limit = direction < 0 ? upLimit : dnLimit;
-        const at = direction < 0 ? Math.max(limit, home - step * 4) : Math.min(limit, home + step * 4);
-        label.setAttribute("y", String(at));
-        if (!touches(label)) break;
-        if (at === limit) reachedLimit = true;
-      }
-      if (!touches(label) || reachedLimit) break;
-    }
+    // nearest first, the label's own side before the other, each as far as its limit
+    const spots = [home];
+    for (let step = 1; step <= 160; step++) for (const direction of [preferred, -preferred])
+      spots.push(direction < 0 ? Math.max(upLimit, home - step * 4) : Math.min(dnLimit, home + step * 4));
+    const first = (blocked) => spots.find((at) => (label.setAttribute("y", String(at)), !blocked(label)));
+    // clear of everything; failing that, on a faint band but off the lines and dots; failing that,
+    // over the data but never over the other mark
+    const solid = data.filter((d) => !d.el.matches(".series-band"));
+    label.setAttribute("y", String(first((l) => touches(l)) ?? first((l) => touches(l, solid)) ?? first(onMark) ?? home));
   }
 }
 

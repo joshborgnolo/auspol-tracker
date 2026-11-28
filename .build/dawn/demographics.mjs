@@ -1,65 +1,147 @@
-// The November 2026 graphics and their accompanying plotting data use this party order.
+// The comparison bars and the five-and-one ggplot panels, drawn from the group model's figures for
+// today (the main site's demographics payload): shares, 95% intervals, curves, heads and sentences.
+// What is fixed here is only what each facet compares and how its groups are named in a sentence.
 const parties = ["Labor", "One Nation", "the Coalition", "the Greens"];
-const charts = [
-  { id: "generation", label: "Generation", subject: "Boomers", baseline: "Gen Z voters",
-    groups: ["Gen Z", "Millennials", "Gen X", "Boomers"],
-    headline: "Labor is the only party with even intergenerational appeal",
-    sources: "YouGov and RedBridge/Accent",
-    halfWidths: [[2.9, 2.7, 2.6, 2.6], [1.9, 2.6, 2.7, 2.6], [2.2, 2.5, 2.7, 3.1], [2.7, 2.1, 1.3, 0.8]],
-    pairs: [[], [[0, 1], [1, 2], [1, 3]], [[0, 1], [1, 2], [2, 3]], [[0, 1], [1, 2], [2, 3]]],
-    votes: [[28.8,28.1,25.7,26.6],[11.2,23.2,29.8,29.1],[15.2,20.8,25.3,31.4],[33.6,17,8.6,4]] },
-  { id: "age", label: "Age group", subject: "voters aged 55+", baseline: "18–34-year-olds",
-    groups: ["18–34", "35–54", "55+"],
-    headline: "Voting intention varies markedly by age",
-    sources: "YouGov, Essential, DemosAU and Resolve",
-    halfWidths: [[2.4, 2.2, 2.0], [2.0, 2.4, 2.4], [2.0, 2.3, 2.6], [2.1, 1.4, 0.7]],
-    pairs: [[[1, 2], [0, 2]], [[0, 1], [1, 2]], [[0, 1], [1, 2]], [[0, 1], [1, 2]]],
-    votes: [[29.5,27.6,24.5],[15.7,25.7,30],[18.2,22.8,30.5],[26.8,12.8,5]] },
-  { id: "education", label: "Education", subject: "university graduates", baseline: "voters without post-school education",
-    groups: ["Year 12 or less", "TAFE or trade", "University"],
-    headline: "One Nation support is lowest among university graduates",
-    sources: "YouGov, DemosAU and RedBridge/Accent",
-    halfWidths: [[2.5, 2.5, 2.8], [2.5, 2.7, 2.0], [2.6, 2.5, 2.7], [1.7, 1.5, 1.8]],
-    pairs: [[[1, 2], [0, 2]], [[1, 2], [0, 2]], [[1, 2]], [[0, 1], [1, 2]]],
-    votes: [[24.9,25.4,31],[28.2,28.8,15.7],[24.5,23,26.9],[13.6,11.4,15.7]] },
-  { id: "seat-type", label: "Seat type", subject: "voters in rural seats", baseline: "inner metro voters",
-    groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
-    headline: "One Nation polls at 17% in inner metro seats and 31% in rural seats",
-    sources: "YouGov, DemosAU and RedBridge/Accent",
-    halfWidths: [[3.1, 3.2, 3.8, 2.8], [2.8, 3.1, 3.5, 4.0], [3.1, 2.9, 3.4, 3.7], [2.5, 2.0, 2.5, 1.9]],
-    pairs: [[[2, 3], [1, 3], [0, 3]], [[0, 1], [2, 3], [0, 2]], [[1, 3]], [[0, 1], [2, 3], [0, 2]]],
-    votes: [[29,31.2,29.5,18.3],[17.1,24.6,26.5,31.4],[25.1,22.8,23.6,27.7],[18.3,12.4,13,9.2]] },
-  { id: "language", label: "Language at home", subject: "those who speak another language", baseline: "voters who speak only English at home",
-    groups: ["English only", "Other language"],
-    headline: "Labor polls higher among voters who speak another language at home",
-    sources: "YouGov and DemosAU",
-    halfWidths: [[2.4, 3.5], [2.5, 2.7], [2.5, 3.4], [1.6, 2.3]],
-    pairs: [[[0, 1]], [[0, 1]], [], [[0, 1]]],
-    votes: [[25.7,32.6],[26.2,16.5],[24.8,24.7],[13.1,16.7]] },
-  { id: "state-territory", label: "State/territory", subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
-    groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
-    headline: "One Nation polls highest in Queensland",
-    sources: "YouGov, Resolve and Roy Morgan",
-    halfWidths: [[2.5,2.4,2.5,3.6,3.1,6.1],[2.7,2.6,2.9,3,3,3.8],[2.5,2.9,2.6,3.1,3.1,4.8],[1.5,1.8,1.8,2.5,2.1,3.6]],
-    pairs: [[[0,1],[2,3],[0,2],[2,4],[2,5]],[[1,2],[2,3],[3,4],[4,5],[0,2]],[[0,1],[1,2],[1,3],[1,4],[1,5]],[[0,1],[2,3],[0,3]]],
-    votes: [[28.4,24.2,24.1,31.4,27.9,32.3],[24.3,22.9,30.2,20.9,25.2,18.1],[23,29.5,23.8,22.5,24.8,20.4],[11.4,14.6,12.5,16.1,13.6,13.5]] },
-];
-
-const demographicOrder = ["generation", "age", "education", "state-territory", "seat-type", "language"];
-charts.sort((a, b) => demographicOrder.indexOf(a.id) - demographicOrder.indexOf(b.id));
-
-// Both bars start at zero. Keep the same scale when switching comparisons.
-const scaleMax = Math.ceil(Math.max(...charts.flatMap(chart => chart.votes.flat())) / 10) * 10;
 const partyKeys = ["alp", "onp", "lnp", "grn"];
 const partyShortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
 
-function finding({ id, groups, subject, baseline, votes, comparison = [0, groups.length - 1] }, index) {
+/* in strongest-contrast order, as first published. `set` is the model's set; `comparison` the two
+   groups the sunrise bars set side by side (first and last unless named); `prefers` the claims the
+   panel's head tries first, each only while the model carries it (panelHead) */
+const FACETS_SHOWN = [
+  { id: "generation", set: "generation", label: "Generation", noun: "generation", appeal: "intergenerational appeal",
+    subject: "Boomers", baseline: "Gen Z voters",
+    groups: ["Gen Z", "Millennials", "Gen X", "Boomers"],
+    where: ["among Gen Z", "among Millennials", "among Gen X", "among Boomers"],
+    prefers: [{ kind: "even" }, { kind: "varies" }] },
+  { id: "age", set: "age", label: "Age group", noun: "age", appeal: "appeal across age groups",
+    subject: "voters aged 55+", baseline: "18–34-year-olds",
+    groups: ["18–34", "35–54", "55+"],
+    where: ["among 18–34s", "among 35–54s", "among over-55s"],
+    prefers: [{ kind: "varies" }] },
+  { id: "education", set: "education", label: "Education", noun: "education", appeal: "appeal across levels of education",
+    subject: "university graduates", baseline: "voters without post-school education",
+    groups: ["Year 12 or less", "TAFE or trade", "University"],
+    where: ["among voters with Year 12 or less", "among TAFE- or trade-trained voters", "among university graduates"],
+    prefers: [{ kind: "lowest", party: "onp", group: "University" }] },
+  { id: "state-territory", set: "state", label: "State/territory", noun: "state", appeal: "appeal across the states",
+    subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
+    groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
+    where: ["in New South Wales", "in Victoria", "in Queensland", "in South Australia", "in Western Australia", "in the ACT, NT and Tasmania"],
+    prefers: [{ kind: "highest", party: "onp", group: "Qld" }] },
+  { id: "seat-type", set: "location", label: "Seat type", noun: "seat type", appeal: "appeal across seat types",
+    subject: "voters in rural seats", baseline: "inner metro voters",
+    groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
+    where: ["in inner metro seats", "in outer metro seats", "in provincial seats", "in rural seats"],
+    prefers: [{ kind: "range", party: "onp" }] },
+  { id: "language", set: "language", label: "Language at home", noun: "language spoken at home", appeal: "appeal across languages",
+    subject: "those who speak another language", baseline: "voters who speak only English at home",
+    groups: ["English only", "Other language"],
+    where: ["among voters who speak only English at home", "among voters who speak another language at home"],
+    prefers: [{ kind: "higher", party: "alp", group: "Other language" }] },
+];
+
+/* Two groups differ for a party when the gap between their figures is wider than its 95% margin,
+   the two intervals combined as independent: the shifts chart's rule, and read off the whiskers */
+export function apart(chart, p, i, j) {
+  return Math.abs(chart.votes[p][i] - chart.votes[p][j]) > Math.hypot(chart.halfWidths[p][i], chart.halfWidths[p][j]);
+}
+/* a party's curves: its differing pairs, nearest groups first, skipping any two already joined
+   through others, so each panel shows who differs without drawing every pair */
+export function curves(chart, p) {
+  const n = chart.groups.length, root = chart.groups.map((_, i) => i);
+  const find = (i) => (root[i] === i ? i : (root[i] = find(root[i])));
+  const out = [];
+  for (let span = 1; span < n; span++) for (let i = 0; i + span < n; i++) {
+    const j = i + span;
+    if (find(i) === find(j) || !apart(chart, p, i, j)) continue;
+    root[find(j)] = find(i);
+    out.push([i, j]);
+  }
+  return out;
+}
+
+/* the model's figures for each facet */
+export function demographicCharts(demographics) {
+  const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
+  return FACETS_SHOWN.map((facet) => {
+    const groups = facet.groups.map((label) => {
+      const g = sets.get(facet.set)?.groups.find((q) => q.label === label);
+      if (!g || !partyKeys.every((k) => Number.isFinite(g.v?.[k]) && g.ci?.[k] > 0))
+        throw new Error(`dawn demographics: the group model has no figures for ${facet.set} / ${label}`);
+      return g;
+    });
+    const recent = groups.flatMap((g) => g.pd || []);
+    const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
+    const chart = { ...facet, houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+      votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
+      halfWidths: partyKeys.map((k) => groups.map((g) => g.ci[k])) };
+    chart.pairs = partyKeys.map((_, p) => curves(chart, p));
+    chart.headline = panelHead(chart);
+    return chart;
+  });
+}
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pct = (v) => v.toFixed(1) + "%";
+/* "the Greens poll", every other party "polls" */
+const plural = (p) => partyKeys[p] === "grn";
+const polls = (p) => `${cap(parties[p])} ${plural(p) ? "poll" : "polls"}`;
+/* a panel's head, by rule: the facet's preferred claim while the figures carry it, else the party
+   with the widest gap that passes, else that nothing differs */
+export function panelHead(chart) {
+  const ids = partyKeys.map((_, p) => p), at = chart.groups.map((_, i) => i);
+  const differing = (p) => at.flatMap((i) => at.filter((j) => j > i && apart(chart, p, i, j)).map((j) => [i, j]));
+  const widest = (p) => differing(p).map(([i, j]) => (chart.votes[p][i] <= chart.votes[p][j] ? [i, j] : [j, i]))
+    .map(([lo, hi]) => ({ p, lo, hi, gap: chart.votes[p][hi] - chart.votes[p][lo] }))
+    .sort((a, b) => b.gap - a.gap)[0];
+  /* a group is a party's best (or worst) only when it clears every other group's test */
+  const clear = (p, g, sign) => at.every((i) => i === g || (apart(chart, p, i, g) && sign * (chart.votes[p][g] - chart.votes[p][i]) > 0));
+  const spread = ids.map(widest).filter(Boolean).sort((a, b) => b.gap - a.gap);
+  const range = (w) => `${polls(w.p)} at ${pct(chart.votes[w.p][w.lo])} ${chart.where[w.lo]} and ${pct(chart.votes[w.p][w.hi])} ${chart.where[w.hi]}`;
+  const claim = {
+    even: () => {
+      const flat = ids.filter((p) => !differing(p).length);
+      return chart.groups.length > 2 && flat.length === 1 && `${cap(parties[flat[0]])} ${plural(flat[0]) ? "are" : "is"} the only party with even ${chart.appeal}`;
+    },
+    varies: () => spread.length === ids.length && spread[0].gap >= 10 && `Voting intention varies markedly by ${chart.noun}`,
+    highest: ({ party, group }) => {
+      const p = partyKeys.indexOf(party), g = chart.groups.indexOf(group);
+      return clear(p, g, 1) && `${polls(p)} highest ${chart.where[g]}`;
+    },
+    lowest: ({ party, group }) => {
+      const p = partyKeys.indexOf(party), g = chart.groups.indexOf(group);
+      return clear(p, g, -1) && `${cap(parties[p])} support is lowest ${chart.where[g]}`;
+    },
+    higher: ({ party, group }) => {
+      const p = partyKeys.indexOf(party), g = chart.groups.indexOf(group);
+      return clear(p, g, 1) && `${polls(p)} higher ${chart.where[g]}`;
+    },
+    range: ({ party }) => {
+      const w = widest(partyKeys.indexOf(party));
+      return w && range(w);
+    },
+  };
+  for (const c of chart.prefers) {
+    const head = claim[c.kind](c);
+    if (head) return head;
+  }
+  if (!spread.length) return `No party’s support differs clearly by ${chart.noun}`;
+  const w = spread[0];
+  return chart.groups.length === 2 ? `${polls(w.p)} higher ${chart.where[w.hi]}` : range(w);
+}
+
+function finding(chart, index, scaleMax) {
+  const { id, groups, subject, baseline, votes, comparison = [0, groups.length - 1] } = chart;
   const [base, target] = comparison;
   const differences = votes.map((shares, i) => ({
     party: parties[i], key: partyKeys[i], first: shares[base], last: shares[target],
     gap: shares[target] - shares[base], ratio: shares[target] / shares[base],
+    clear: apart(chart, i, base, target),
   })).sort((a, b) => b.gap - a.gap);
-  const high = differences[0], low = differences.at(-1);
+  /* the party the second group leans furthest to, and furthest from: only gaps that pass */
+  const passing = differences.filter((p) => p.clear);
+  const named = [passing.find((p) => p.gap > 0), passing.findLast((p) => p.gap < 0)].filter(Boolean);
   const likelihood = p => p.ratio >= 2 ? `${p.ratio.toFixed(1)}× as likely`
     : `${Math.round(Math.abs(p.ratio - 1) * 100)}% ${p.gap > 0 ? "more" : "less"} likely`;
   const rows = differences.toSorted((a, b) => Math.abs(b.gap) - Math.abs(a.gap)).map(p => {
@@ -67,28 +149,31 @@ function finding({ id, groups, subject, baseline, votes, comparison = [0, groups
       `<span class="bar-line"><i class="bar ${i ? 'solid' : 'hatched'}" style="width:${100 * value / scaleMax}%"></i><b>${value.toFixed(1)}%</b></span>`
     ).join("");
     const label = p.party.replace(/^the /, "");
-    return `<div class="party-row ${p.key}" role="img" aria-label="${label}. ${groups[base]}: ${p.first}%. ${groups[target]}: ${p.last}%."><span class="party-label">${label}</span><span class="bar-pair">${bars}</span></div>`;
+    return `<div class="party-row ${p.key}" role="img" aria-label="${label}. ${groups[base]}: ${p.first.toFixed(1)}%. ${groups[target]}: ${p.last.toFixed(1)}%."><span class="party-label">${label}</span><span class="bar-pair">${bars}</span></div>`;
   }).join("");
+  const takeaway = named.length
+    ? `<p class="takeaway-context">Compared with ${baseline}, ${subject} are</p>
+      <ul>${named.map(p => `<li><strong>${likelihood(p)}</strong> to back <span class="party-name ${p.key}">${partyShortNames[p.key]}</span></li>`).join("")}</ul>`
+    : `<p class="takeaway-context">The polls show no clear difference between ${subject} and ${baseline} in backing any party.</p>`;
   return `<div id="finding-${id}" class="finding"${index ? " hidden" : ""}>
     <div class="bar-key"><span><i class="hatched"></i>${groups[base]}</span><span><i class="solid"></i>${groups[target]}</span></div>
     <div class="party-plot">${rows}</div>
     <div class="takeaway">
-      <p class="takeaway-context">Compared with ${baseline}, ${subject} are</p>
-      <ul>${[high, low].map(p => `<li><strong>${likelihood(p)}</strong> to back <span class="party-name ${p.key}">${partyShortNames[p.key]}</span></li>`).join("")}</ul>
+      ${takeaway}
     </div>
   </div>`;
 }
 
-function panel({ id, label, groups, votes, halfWidths, pairs, headline, sources }) {
+function panel({ id, label, groups, votes, halfWidths, pairs, headline, houses, latest }, { month, top }) {
   // Coordinates in the original ggplot panels, relative to each party heading.
   const colours = ["#f34c59", "#f88c35", "#258fda", "#30aa72"];
   const axis = 237, track = 458, step = 61;
-  const scale = value => value * track / 65;
+  const scale = value => value * track / top;
   const plots = votes.map((shares, partyIndex) => {
     const name = parties[partyIndex].replace(/^the /, "");
     const colour = colours[partyIndex];
     const bottom = 101 + (groups.length - 1) * step;
-    const ticks = Array.from({length: 7}, (_, i) => {
+    const ticks = Array.from({length: Math.floor(top / 10) + 1}, (_, i) => {
       const x = axis + scale(10 * i);
       return `<text x="${x}" y="21" text-anchor="middle">${10 * i}</text><path d="M${x} 33V${bottom}" stroke="#53473f" stroke-opacity=".24" stroke-width="1.5"/>`;
     }).join("");
@@ -99,7 +184,7 @@ function panel({ id, label, groups, votes, halfWidths, pairs, headline, sources 
       const low = axis + scale(value - half), high = axis + scale(value + half);
       const rect = (width, fill) => `<rect x="${axis}" y="${y}" width="${width}" height="42" fill="${fill}"/><path d="M${axis+width} ${y}H${axis}v42h${width}" fill="none" stroke="#69625f" stroke-width="1.5"/>`;
       backgrounds.push(rect(track, "#e9dcd2"));
-      bars.push(`<g><title>${groups[i]} · ${value}% (95% interval ${(value-half).toFixed(1)}–${(value+half).toFixed(1)}%)</title>
+      bars.push(`<g><title>${groups[i]} · ${value.toFixed(1)}% (95% interval ${(value-half).toFixed(1)}–${(value+half).toFixed(1)}%)</title>
         <text x="43" y="${mid+10}">${groups[i]}</text>${rect(scale(value), colour)}
         <path class="gg-whisker" d="M${low} ${mid}H${high}M${low} ${mid-5}v10M${high} ${mid-5}v10" stroke="#352e2b" stroke-width="2"/></g>`);
     });
@@ -109,24 +194,39 @@ function panel({ id, label, groups, votes, halfWidths, pairs, headline, sources 
     }).join("");
     return `<svg class="gg-party" viewBox="-20 -12 736 ${bottom+42}" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}"><text class="gg-name" x="0" y="23">${name}</text>${backgrounds.join("")}${ticks}${bars.join("")}${arcs}</svg>`;
   }).join("");
-  const table = groups.map((g, i) => `<tr><th scope="row">${g}</th>${votes.map(v => `<td>${v[i]}%</td>`).join("")}</tr>`).join("");
+  const table = groups.map((g, i) => `<tr><th scope="row">${g}</th>${votes.map(v => `<td>${v[i].toFixed(1)}%</td>`).join("")}</tr>`).join("");
+  const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
     <div class="gg-plots">${plots}</div>
-    <p class="src">Estimated first preferences, November 2026. Whiskers show approximate 95% credible intervals. Curves connect selected groups whose 95% interval for the difference excludes zero.</p>
-    <p class="src">AusPol Tracker estimates from ${sources}, 24 November 2026.</p>
-    <details><summary>View vote shares</summary><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, November 2026</caption>
+    <p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p>
+    <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>
+    <details><summary>View vote shares</summary><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${["Labor","One Nation","Coalition","Greens"].map(p => `<th scope="col">${p}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
     </div></section>`;
 }
 
-export const demographicsMarkup = {
-  buttons: () => charts.map(({id, label}, i) => `<button type="button" aria-pressed="${i === 0}" aria-controls="finding-${id}">${label}</button>`).join(""),
-  findings: () => charts.map(finding).join("\n"),
-  panels: () => charts.map(panel).join("\n"),
-};
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
+const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);
+
+export function demographicsMarkup(demographics, asOf) {
+  const charts = demographicCharts(demographics);
+  /* Both bars start at zero, on one scale for every comparison; the panels' axis runs to 65 unless
+     a whisker needs more */
+  const scaleMax = Math.ceil(Math.max(...charts.flatMap(chart => chart.votes.flat())) / 10) * 10;
+  const reach = Math.max(...charts.flatMap(c => c.votes.flatMap((v, p) => v.map((x, i) => x + c.halfWidths[p][i]))));
+  const top = Math.max(65, Math.ceil(reach / 10) * 10 + 5);
+  const month = monthWords(asOf);
+  return {
+    buttons: () => charts.map(({id, label}, i) => `<button type="button" aria-pressed="${i === 0}" aria-controls="finding-${id}">${label}</button>`).join(""),
+    findings: () => charts.map((c, i) => finding(c, i, scaleMax)).join("\n"),
+    panels: () => charts.map((c) => panel(c, { month, top })).join("\n"),
+    demoMonth: () => month,
+  };
+}
 
 /* The shifts chart: every pair of groups whose relative gap has moved significantly since the
    election, as the main site's gap charts test it (gen-data §7gb demoGaps: Holm across every
