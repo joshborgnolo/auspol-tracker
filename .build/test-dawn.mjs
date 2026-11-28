@@ -922,9 +922,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(JSON.stringify(row.seats), JSON.stringify(counted), `electoral map: Senate ${row.y} matches the member ledger`);
     eq(row.total, raw.seatsN || raw.senators.length, `electoral map: Senate ${row.y} retains the chamber's total`);
     eq(row.asOf, raw.asOf, `electoral map: Senate ${row.y} keeps its composition date`);
+    eq(Object.values(row.seats).reduce((a, b) => a + b, 0), row.total, `electoral map: Senate ${row.y} accounts for every seat`);
   }
   eq(Math.floor(E.senate.today.total / 2) + 1, 39, "Senate majority is 39 of 76");
-  eq(JSON.stringify(E.senate.today.seats), JSON.stringify({ alp: 30, lnp: 27, grn: 10, onp: 4, ind: 2, oth: 3 }), "today's Senate composition");
   ok(E.senate.history.length === E.history.length && E.senate.history.every((row, i) => row.y === E.history[i].y), "Senate and House histories share one year order");
   /* heads on their rules */
   const H = (seats) => ({ history: [{ seats }] });
