@@ -940,6 +940,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const src = fs.readFileSync(path.join(HERE, "dawn", f), "utf8");
     ok(/href="(\.\.\/)?electoral-map\/">electoral map</.test(src) && !/seats <small>soon/.test(src), `${f}'s menu lists the electoral map`);
   }
+  for (const f of fs.readdirSync(path.join(HERE, "dawn")).filter(f => /^template.*\.html$/.test(f))) {
+    const src = fs.readFileSync(path.join(HERE, "dawn", f), "utf8");
+    ok(!/<li><span class="soon">states\b/.test(src), `${f}'s menu omits the inactive States item`);
+  }
 }
 /* 12. the public opinion page: the site's own catalogue component, styles and
    sidecar under a sunrise of its findings */
