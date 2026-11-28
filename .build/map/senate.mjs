@@ -19,7 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PLAN = process.env.SENATE_PLAN || join(ROOT, ".build/map/src/senate-aph-2026-10-09");
+const PLAN = process.env.SENATE_PLAN || join(ROOT, ".build/map/src/senate-aph-2026-11-26");
 const AS_OF = PLAN.match(/(\d{4}-\d{2}-\d{2})$/)[1];
 const require = createRequire(join(ROOT, "package.json"));
 const puppeteer = require("puppeteer-core");
@@ -58,11 +58,13 @@ const senators = sitting.map((x) => {
 const gone = ELECTED.filter((r) => !claimed.has(r) && !(TERRITORY.has(r.st) && r.year === 2022));
 // where one state and party had two vacancies, the appointments name whose seat each filled
 const CASUAL_FOR = { "Maria Kovacic": "MOLAN", "Dave Sharma": "PAYNE" }; // Molan died in January 2023, Payne resigned in October 2024
+// a party switch after appointment must not move the senator's term to another party's vacancy
+const CASUAL_AB = { "Leah Blyth": "LP" };
 for (const s of senators) {
   if (s.e) continue;
   const fam = (ab) => (["LP", "LNP", "NP", "CLP"].includes(ab) ? "COAL" : ab);
   const name = `${s.x.givenName} ${s.x.surname}`;
-  const cands = gone.filter((r) => r.st === s.st && fam(r.ab) === fam(s.ab) && (!CASUAL_FOR[name] || r.sur === CASUAL_FOR[name]));
+  const cands = gone.filter((r) => r.st === s.st && fam(r.ab) === fam(CASUAL_AB[name] || s.ab) && (!CASUAL_FOR[name] || r.sur === CASUAL_FOR[name]));
   if (!cands.length) throw new Error(`no vacancy for ${name} (${s.st}, ${s.ab})`);
   // two vacancies a casual senator could have filled, with different terms, need naming
   if (cands.length > 1 && new Set(cands.map((r) => r.year)).size > 1) throw new Error(`${name} could fill ${cands.map((r) => r.sur).join(" or ")}: name it in CASUAL_FOR`);
@@ -193,10 +195,14 @@ const out = {
   source: "Parliament of Australia, Senate seating plan as at " + AS_OF + "; terms from the AEC's Senators Elected lists, 2022 (event 27966) and 2025 (event 31496)",
   senators: senators.map(({ x, st, ab, e, casual, casualOf }) => {
     const year = e ? e.year : casual.year;
-    const o = { seat: x.seatID, n: `${x.givenName} ${x.surname}`, st, ab, term: termOf(st, year) };
+    const name = `${x.givenName} ${x.surname}`;
+    const o = { seat: x.seatID, n: name, st, ab, term: termOf(st, year) };
     if (e) { o.elected = e.year; if (e.ab !== ab && !(e.ab === "LNP" && ["LP", "NP"].includes(ab)) && !(e.ab === "CLP" && ab === "LP")) o.electedAs = e.ab; }
     else if (casualOf) o.casual = { elected: casual.year };
-    else o.casual = { for: `${title(casual.given.split(" ")[0])} ${title(casual.sur).replace(/-(\w)/g, (m, c) => "-" + c.toUpperCase())}`, elected: casual.year };
+    else {
+      o.casual = { for: `${title(casual.given.split(" ")[0])} ${title(casual.sur).replace(/-(\w)/g, (m, c) => "-" + c.toUpperCase())}`, elected: casual.year };
+      if (CASUAL_AB[name] && CASUAL_AB[name] !== ab) o.casual.as = CASUAL_AB[name];
+    }
     if (x.seatID === "president") o.role = "president";
     else if (x.seatID === "leader_of_the_government") o.role = "leader";
     else if (x.seatID === "leader_of_the_opposition") o.role = "oppLeader";

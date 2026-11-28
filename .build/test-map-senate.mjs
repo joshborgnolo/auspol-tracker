@@ -45,6 +45,13 @@ for (const s of S) {
   else assert.ok(s.casual && s.term === (s.casual.elected === 2022 ? 2028 : 2031), `${s.n}: a casual senator serves out the vacancy's term`);
 }
 assert.equal(S.filter((s) => s.term !== 2031).length, 40, "40 seats up at the next election: 36 from 2022, 4 territory");
+{
+  const blyth = S.find((s) => s.n === "Leah Blyth");
+  assert.equal(blyth.ab, "ON", "Blyth defected to One Nation on 26 November 2026");
+  assert.equal(S.filter((s) => s.ab === "ON").length, 5, "Blyth is One Nation's fifth senator");
+  assert.equal(blyth.term, 2028, "Blyth keeps Simon Birmingham's term");
+  assert.deepEqual(blyth.casual, { for: "Simon Birmingham", elected: 2022, as: "LP" }, "Blyth filled Birmingham's Liberal vacancy before defecting");
+}
 
 // ---- the floor
 const rows = [1, 2, 3].map((r) => floor.seats.filter((c) => c.row === r).length);
@@ -62,6 +69,7 @@ assert.ok(!floor.furniture.outlines, "the plan's line work left out, as the Hous
 const js = R("map/map.js");
 const part = R(".build/map/app/app-3b-senate.js");
 assert.ok(js.includes(part.trim()), "map.js carries app-3b-senate.js as is (run node .build/map/assemble.mjs)");
+assert.ok(part.includes("const at = x.casual.as || d.hold.ab"), "a casual senator's defection does not rewrite the party whose vacancy she filled");
 assert.ok(js.includes('const chamberGeom = (m) => (m && VIC_YEARS.has(m.year) ? (m.house === "senate" ? vicLCGeom() : vicGeom()) : m && NSW_YEARS.has(m.year) && m.house !== "senate" ? nswGeom() : m && QLD_YEARS.has(m.year) ? qldGeom() : m && STATE_YEARS.has(m.year) ? saGeom(saFloorOf(m)) : m && m.house === "senate" ? senateGeom() : houseGeom());'), "one renderer, the chamber's geometry chosen by the model (every Victorian frame's Legislative Council on its own floor, its Assembly on the House-style floor, every NSW Assembly on its Macquarie Street floor, Queensland's frames on their own Brisbane floor, the other state frames on their own floors)");
 assert.ok(js.includes("loadSenate(y) : null"), "an election on the timeline loads its Senate in the Senate's chamber");
 assert.ok(js.includes('if (p.get("c") === "senate") {'), "a Senate URL may name any election");
@@ -112,13 +120,14 @@ assert.ok(js.includes("getJSON(`/map/data/senate-informal-${k}.json`, bg)"), "th
 // ---- the Senate's own "Since the election" list (build_map_data.py's senChanges → data-now.json →
 // storyArea's senate-lane rendering)
 const senChanges = JSON.parse(R("map/data/data-now.json")).senChanges;
-assert.equal(senChanges.length, 7, "seven senate changes since the 2025 election");
-assert.deepEqual(senChanges.map((c) => c.date), ["2025-05-08", "2025-05-27", "2025-06-02", "2025-09-18", "2026-05-14", "2026-08-13", "2026-08-20"], "the seven dates (Handbook casual vacancies + announcements)");
+assert.equal(senChanges.length, 8, "eight senate changes since the 2025 election");
+assert.deepEqual(senChanges.map((c) => c.date), ["2025-05-08", "2025-05-27", "2025-06-02", "2025-09-18", "2026-05-14", "2026-08-13", "2026-08-20", "2026-11-26"], "the eight dates (Handbook casual vacancies + announcements)");
 {
   const inDeck = new Set(JSON.parse(R("map/data/senate-now.json")).senators.map((s) => s.n));
   for (const c of senChanges) assert.ok(inDeck.has(c.who), `${c.who} sits in the deck its row links to`);
   assert(senChanges.some((c) => /Dorinda Cox left the Greens for Labor/.test(c.text)), "Cox's defection");
   assert(senChanges.some((c) => /Tammy Tyrrell.*joined Labor/.test(c.text)), "Tyrrell's defection");
+  assert(senChanges.some((c) => /Leah Blyth left the Liberals for One Nation/.test(c.text)), "Blyth's defection");
   assert.equal(senChanges.filter((c) => c.kind === "replaced").length, 4, "four same-party replacements");
 }
 assert.ok(js.includes("m.senChanges = now.senChanges || null"), "the senate change list rides the data-now payload into the model");

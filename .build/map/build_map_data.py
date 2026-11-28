@@ -1190,7 +1190,7 @@ def main():
              "text": "Zali Steggall co-founded Community Strong Australia"},
         ],
         # every change in the Senate since the 2025 election (dates: APH Parliamentary Handbook's
-        # casual-vacancies list and the members' own announcements, verified 2026-11-10)
+        # casual-vacancies list and the members' own announcements, verified 2026-11-26)
         "senChanges": [
             {"date": "2025-05-08", "kind": "joined", "who": "Jacinta Nampijinpa Price", "st": "NT", "to": "LP",
              "text": "Jacinta Nampijinpa Price moved from the Nationals to the Liberal party room"},
@@ -1206,6 +1206,8 @@ def main():
              "text": "Chris Gatenby replaced Wendy Askew for the Liberals"},
             {"date": "2026-08-20", "kind": "replaced", "who": "Vanessa Bleyer", "st": "TAS", "to": "GRN", "replaces": "Peter Whish-Wilson",
              "text": "Vanessa Bleyer replaced Peter Whish-Wilson for the Greens"},
+            {"date": "2026-11-26", "kind": "left", "who": "Leah Blyth", "st": "SA", "from": "LP", "to": "ON",
+             "text": "Leah Blyth left the Liberals for One Nation"},
         ],
         # who holds each changed seat today
         "holders": {"New England": {"n": "Barnaby Joyce", "ab": "ON"}, "Farrer": {"n": "David Farley", "ab": "ON"},

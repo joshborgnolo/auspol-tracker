@@ -440,7 +440,8 @@ const senMoved = (m, d) => `${tv(m, "now", "by " + monthYear(m.asOf) + ",")} ${d
 function senFilled(m, d) {
   const x = d.sen, to = termWords(m, d);
   if (x.recount) return `Declared elected by the High Court in ${x.recount.for}’s place on ${shortDate(x.recount.date)}, to ${to}`;
-  return x.casual.for ? `Filled ${x.casual.for}’s vacancy for ${theParty(d.hold.ab)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}` : `Filled a ${partyName(d.hold.ab, d.hold.pn)} vacancy, to ${to}`;
+  const at = x.casual.as || d.hold.ab, moved = x.casual.as && x.casual.as !== d.hold.ab ? `; ${senMoved(m, d)}` : "";
+  return x.casual.for ? `Filled ${x.casual.for}’s vacancy for ${theParty(at)}${x.casual.date ? ` on ${shortDate(x.casual.date)}` : ""}, to ${to}${moved}` : `Filled a ${partyName(at, x.casual.as ? null : d.hold.pn)} vacancy, to ${to}${moved}`;
 }
 // "…": the council's up-next half defended party by party (never "the Coalition": SA's is the Liberals)
 function lcDefends(m) {
