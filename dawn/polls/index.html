@@ -981,10 +981,61 @@ fillHouses();render();arrive();addEventListener('hashchange',arrive);
 $('#note').textContent='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “undisclosed” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
 /* the menu */
 const burger=$('#burger'),menu=$('#menu'),nav=$('#nav');
-const setMenu=o=>{menu.hidden=!o;burger.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':''};
+const setMenu=o=>{clearPageNumber();menu.hidden=!o;burger.setAttribute('aria-expanded',String(o));nav.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':''};
 burger.addEventListener('click',()=>setMenu(menu.hidden));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
+</script>
+<script>
+const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
+   plain inline script, just as it does the filter controls. */
+function menuPageShortcuts(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView;
+  const pages = Array.from(menu.querySelectorAll('a[href]'));
+  pages.forEach((a, i) => {
+    const number = String(i + 1);
+    a.setAttribute('aria-keyshortcuts', number);
+    const badge = doc.createElement('span');
+    badge.className = 'menu-page-number';
+    badge.textContent = number;
+    badge.setAttribute('aria-hidden', 'true');
+    a.prepend(badge);
+  });
+  const hint = doc.createElement('p');
+  hint.className = 'menu-shortcut-hint';
+  hint.textContent = "Type a page's number to go there";
+  menu.append(hint);
+
+  let pending = '', timer = null;
+  function clear() {
+    pending = '';
+    win.clearTimeout(timer);
+    timer = null;
+  }
+  function navigate() {
+    const index = Number(pending);
+    clear();
+    if (index > 0 && index <= pages.length) pages[index - 1].click();
+  }
+  win.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { clear(); return; }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat || event.isComposing) return;
+    if (event.target?.isContentEditable || event.target?.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (!/^[0-9]$/.test(event.key) || !pages.length) return;
+    const next = pending + event.key;
+    if (!Number(next) || Number(next) > pages.length) { clear(); return; }
+    event.preventDefault();
+    pending = next;
+    win.clearTimeout(timer);
+    /* Let the first digit become a two-digit page number before navigating. */
+    if (next.length >= String(pages.length).length) navigate();
+    else timer = win.setTimeout(navigate, 600);
+  }, true);
+  win.addEventListener('blur', clear);
+  return clear;
+}
+
+return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
 </body>
 </html>

@@ -53,6 +53,9 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .menu a,.menu .soon{font:400 clamp(30px,8.6vw,44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
 .menu .soon{color:#8f95bd}
 .menu .soon small{font:500 12.5px/1 var(--sans);letter-spacing:0;color:#9aa0c6;border:1px solid #39416d;border-radius:99px;padding:5px 9px}
+.menu .menu-page-number{flex:0 0 1.8em;font:500 14px/1 var(--sans);font-variant-numeric:tabular-nums;color:#a9b1d3}
+.menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:#a9b1d3}
+@media(min-width:960px){.menu-shortcut-hint{display:block}}
 
 /* hero */
 @supports (height:100dvh){:root{--tbd:calc(100lvh - 100dvh)}}
@@ -844,10 +847,10 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
-function openMenu(){menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
-function closeMenu(){if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
+function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
+function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
-addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){closeMenu();burger.focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){clearPageNumber();if(menuOpen){closeMenu();burger.focus()}}});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;
   const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
@@ -863,6 +866,57 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt(
 paintNow();root.classList.remove('wait');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 }
+</script>
+<script>
+const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
+   plain inline script, just as it does the filter controls. */
+function menuPageShortcuts(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView;
+  const pages = Array.from(menu.querySelectorAll('a[href]'));
+  pages.forEach((a, i) => {
+    const number = String(i + 1);
+    a.setAttribute('aria-keyshortcuts', number);
+    const badge = doc.createElement('span');
+    badge.className = 'menu-page-number';
+    badge.textContent = number;
+    badge.setAttribute('aria-hidden', 'true');
+    a.prepend(badge);
+  });
+  const hint = doc.createElement('p');
+  hint.className = 'menu-shortcut-hint';
+  hint.textContent = "Type a page's number to go there";
+  menu.append(hint);
+
+  let pending = '', timer = null;
+  function clear() {
+    pending = '';
+    win.clearTimeout(timer);
+    timer = null;
+  }
+  function navigate() {
+    const index = Number(pending);
+    clear();
+    if (index > 0 && index <= pages.length) pages[index - 1].click();
+  }
+  win.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { clear(); return; }
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.repeat || event.isComposing) return;
+    if (event.target?.isContentEditable || event.target?.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (!/^[0-9]$/.test(event.key) || !pages.length) return;
+    const next = pending + event.key;
+    if (!Number(next) || Number(next) > pages.length) { clear(); return; }
+    event.preventDefault();
+    pending = next;
+    win.clearTimeout(timer);
+    /* Let the first digit become a two-digit page number before navigating. */
+    if (next.length >= String(pages.length).length) navigate();
+    else timer = win.setTimeout(navigate, 600);
+  }, true);
+  win.addEventListener('blur', clear);
+  return clear;
+}
+
+return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
 </body>
 </html>
