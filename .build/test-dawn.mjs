@@ -26,6 +26,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { votesHead, votesDek, tppStory, flowsHead, flowNote, verdicts, copyFor, leadersHead, leadersDek, leaderMoves, favHead, favDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, plainShare, tenthShare, ppmHead, ppmDek, cycleRank, cycleRankLine, cycleHead, cycleDek, cycleLit, cycleMode, cycleChapeau, cycleStatsHtml, cycleNow, CYCLE_STATS, splitChapeau, splitHead, splitDek, splitMonths, spreadHead, spreadDek, spreadNow } from "./dawn/copy.mjs";
 import { latestPollLine, pollPublishedMs } from "./dawn/poll-meta.mjs";
+import { menuPageShortcuts } from "./dawn/menu-shortcuts.mjs";
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
@@ -306,6 +307,52 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/<div class="sky"[\s\S]*?<div class="twin"><div class="tsky"[\s\S]*?<\/div>\s*<div class="grain" id="grain"/.test(html), "the bar's sky sits inside the hero's sky");
   ok(/\.tsky\{[^}]*overflow:hidden/.test(html) && /translateY\(-8192px\)/.test(html) && /animation-range:0px 8192px/.test(html), "the bar's sky is clipped like the hero and slides with the scroll");
   ok(/\.menu-on \.twin\{visibility:hidden\}/.test(html) && !/\.nav\{[^}]*background:var\(--bg\)/.test(html), "the open menu shows through the bar; the bar itself has no fill");
+  /* every page's menu numbers its actual links, and one shared key handler works open or closed */
+  {
+    const timers = new Map(); let nextTimer = 0, keydown = null, capture = null, selector = null, hint = null;
+    const element = () => ({ attrs: {}, children: [], textContent: "",
+      setAttribute(name, value) { this.attrs[name] = value; },
+      prepend(child) { this.children.unshift(child); },
+    });
+    const doc = { createElement: element };
+    doc.defaultView = {
+      addEventListener(name, handler, options) { if (name === "keydown") { capture = options; keydown = handler; } },
+      setTimeout(fn, delay) { timers.set(++nextTimer, { fn, delay }); return nextTimer; },
+      clearTimeout(id) { timers.delete(id); },
+    };
+    const links = Array.from({ length: 12 }, () => Object.assign(element(), { clicks: 0, click() { this.clicks++; } }));
+    const menu = { ownerDocument: doc, querySelectorAll(s) { selector = s; return links; }, append(el) { hint = el; } };
+    const clear = menuPageShortcuts(menu);
+    eq(selector, "a[href]", "menu: number only real page links, not soon entries");
+    eq(links.map(a => a.children[0].textContent).join(","), Array.from({ length: 12 }, (_, i) => i + 1).join(","), "menu: links are numbered in menu order");
+    eq(links.map(a => a.children[0].attrs["aria-hidden"]).join(), "true,true,true,true,true,true,true,true,true,true,true,true", "menu: decorative numbers are not repeated in link names");
+    eq(hint.textContent, "Type a page's number to go there", "menu: the exact desktop hint is installed");
+    eq(capture, true, "menu: the global key handler uses capture");
+    const press = (key, extra = {}) => { const ev = { key, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }, ...extra }; keydown(ev); return ev; };
+    const flush = () => { const jobs = [...timers.values()]; timers.clear(); for (const job of jobs) job.fn(); };
+    const first = press("1");
+    eq([first.defaultPrevented, timers.size, [...timers.values()][0].delay].join(), "true,1,600", "menu: a single page number waits for a possible second digit");
+    flush(); eq(links[0].clicks, 1, "menu: one digit navigates from outside the menu");
+    press("3", { target: links[0] }); flush(); eq(links[2].clicks, 1, "menu: a digit also navigates while the menu is open");
+    press("1"); press("0"); eq([links[0].clicks, links[9].clicks].join(), "1,1", "menu: typing 10 navigates to page 10 without first taking page 1");
+    eq(timers.size, 0, "menu: a complete two-digit sequence leaves no delayed navigation");
+    press("4"); press("Escape"); flush(); eq(links[3].clicks, 0, "menu: Escape cancels an incomplete shortcut");
+    press("2"); clear(); flush(); eq(links[1].clicks, 0, "menu: closing the menu cancels its unfired shortcut");
+    const text = press("2", { target: { closest() { return { tagName: "INPUT" }; } } });
+    eq([text.defaultPrevented, timers.size, links[1].clicks].join(), "false,0,0", "menu: number keys still work normally in inputs");
+    press("2", { ctrlKey: true }); press("3", { isComposing: true });
+    eq([timers.size, links[1].clicks, links[2].clicks].join(), "0,0,1", "menu: modifier-key and IME input are left alone");
+    eq(typeof clear, "function", "menu: the page exposes its shortcut cancellation to menu controls");
+    /* the Issues ownership grid fills its laptop viewport by enlarging the charts */
+    const issueCss = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
+    ok(issueCss.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
+    ok(issueCss.includes("min-height:clamp(48px,8vh,76px)") && !issueCss.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
+  }
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
+    const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
+    eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
+  }
+  ok(/\.menu-shortcut-hint\{display:none/.test(html) && /@media\(min-width:960px\)\{\.menu-shortcut-hint\{display:block\}\}/.test(html), "the shortcut hint appears only on big screens");
   ok(/if\(i0===0&&iS<=1\)\{const c=EST\[k\]\[0\]\.m;pts\.push\(\{x:ELX,y:c\}\)/.test(html) && /const open=\(c,a,band\)=>c==='lnp'&&cnt0!=null/.test(html), "this term's primary and Labor v Coalition lines open on the 2025 count");
   ok(/<clipPath id="\$\{cid\}"><rect x="\$\{ML\}" y="\$\{MT-8\}" width="\$\{PW\}"/.test(html), "lines and bands clip at the plot's edges");
   ok(!html.includes("cursor:crosshair"), "chart hover has no crosshair cursor");
@@ -941,10 +988,3 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(hits.length, 0, "no page links /dawn/");
 }
 console.log(`PASS: dawn – ${n} checks: data ends on the site's figures, every copy branch, the built pages, the next polls on mocked clocks`);
-
-/* the Issues ownership grid fills its laptop viewport by enlarging the charts */
-{
-  const css = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
-  ok(css.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
-  ok(css.includes("min-height:clamp(48px,8vh,76px)") && !css.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
-}

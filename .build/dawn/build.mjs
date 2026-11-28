@@ -147,7 +147,15 @@ function moodQuestionPanels({ lifeHistory }) {
 }
 
 export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
-                            keep = () => false, write = (f, s) => fs.writeFileSync(f, s) } = {}) {
+                            keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
+  const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
+  const write = (file, content) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
+    ? content.replace("</body>", `<script>
+const clearPageNumber=(()=>{${menuShortcuts}
+return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+</body>`)
+    : content);
   const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
   const out = path.join(root, "dawn");
   fs.mkdirSync(out, { recursive: true });
