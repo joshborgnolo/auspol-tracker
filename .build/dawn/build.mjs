@@ -133,7 +133,7 @@ function moodQuestionPanels() {
   };
   const read = file => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", file), "utf8"));
   const trustNotes = notes("TRUST_HOUSE_NOTES");
-  const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"));
+  const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
   const groups = {
     direction: Object.entries(notes("DIRECTION_HOUSE_NOTES")).map(([house, q]) => ({ house, ...q })),
     trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
@@ -321,7 +321,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
     extra: (raw) => {
       const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
-      const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"));
+      const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
       const polls = read("polls.json").direction.filter(r => r.pollster === "SEC Newgate");
       const waves = cohesion.sec.map(([date, good, poor]) => {
         const poll = polls.find(r => r.date.startsWith(date));

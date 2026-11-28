@@ -113,6 +113,23 @@ case "$EMRSLAST" in
     UNFINISHED="$UNFINISHED emrs"
     ;;
 esac
+# The Scanlon Index (Dawn's social cohesion panel) comes out once a year.
+# A new report that doesn't read cleanly (pending) fails the run, as does
+# none read by mid-December (stale); a page that won't load is a warning.
+SCAN="$(node .build/extract-scanlon-cohesion.mjs 2>&1)"
+SCANLAST="$(echo "$SCAN" | tail -1)"
+echo "$SCAN" | grep '^\(pending\|restated\|warning\) ' | while IFS= read -r l; do log "scanlon-cohesion: $l"; done
+log "$SCANLAST"
+case "$SCANLAST" in
+  SCANLON_COHESION_STATUS*)
+    S="$(echo "$SCANLAST" | sed -n 's/.*"stale":\[\([^]]*\)\].*/\1/p')"
+    if [ -n "$S" ]; then STALE="$STALE scanlon: $S"; fi
+    if echo "$SCANLAST" | grep -q '"pending":\["'; then UNFINISHED="$UNFINISHED scanlon-cohesion"; fi
+    ;;
+  *)
+    UNFINISHED="$UNFINISHED scanlon-cohesion"
+    ;;
+esac
 for b in vote-switching demographics issues confidence macro; do
   OUT="$(node ".build/$b.mjs" 2>&1)"
   CODE=$?
@@ -152,7 +169,7 @@ esac
 if [ $HCODE -ne 0 ]; then UNFINISHED="$UNFINISHED ipsos-history"; fi
 if echo "$HISTORY_LAST" | grep -q '"changed":true'; then CHANGED=true; fi
 
-if [ -n "$(git status --porcelain -- .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/ipsos-issues-history.json)" ]; then CHANGED=true; fi
+if [ -n "$(git status --porcelain -- .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json)" ]; then CHANGED=true; fi
 
 if $CHANGED; then
   log "crosstab tables changed; running validate/build/commit/push"
@@ -166,7 +183,7 @@ if $CHANGED; then
     log "FAIL build; no commit made"
     exit 1
   fi
-  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
+  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
   git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
   MSG="Update crosstab tables $(date '+%Y-%m-%d')"
   if ! git commit -m "$MSG" >> "$LOG" 2>&1; then

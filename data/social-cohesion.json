@@ -1,7 +1,4 @@
 {
-  "_about":"Dawn's Mood page, social cohesion. secEarlier: SEC Newgate's waves older than the reports cached in .build/secnewgate-src, good or better and poor or very poor, as its September and November 2026 charts print them; later waves and every 'fair' figure are read by .build/extract-secnewgate.mjs into data/sec-social-cohesion.json. scanlon: Table 1 of Mapping Social Cohesion 2026 (PDF page 38), updated by hand when each year's report is out.",
-  "secEarlier":[["2024-07",39,24],["2024-09",43,20],["2024-11",37,25],["2025-02",45,23],["2025-04",49,19]],
-  "scanlonSource":"https://scanloninstitute.org.au/wp-content/uploads/SI_Mapping-Social-Cohesion_Report_2026.pdf#page=38",
-  "domains":["Overall","Belonging","Worth","Social inclusion and justice","Participation","Acceptance"],
-  "scanlon":[[2018,82,85,77,88,95,63],[2019,84,86,80,93,93,67],[2020,90,88,84,112,96,68],[2021,88,84,82,98,95,82],[2022,83,81,78,86,97,74],[2023,78,78,75,77,96,65],[2024,78,77,74,74,100,63],[2025,78,78,75,77,101,60],[2026,78,79,75,76,98,60]]
+  "_about":"Dawn's Mood page, social cohesion. secEarlier: SEC Newgate's waves older than the reports cached in .build/secnewgate-src, good or better and poor or very poor, as its September and November 2026 charts print them; later waves and every 'fair' figure are read by .build/extract-secnewgate.mjs into data/sec-social-cohesion.json.",
+  "secEarlier":[["2024-07",39,24],["2024-09",43,20],["2024-11",37,25],["2025-02",45,23],["2025-04",49,19]]
 }

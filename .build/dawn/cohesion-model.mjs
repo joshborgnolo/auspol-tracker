@@ -47,11 +47,12 @@ function fit(waves, conditional, speeds){
 /* the page's figures from the two files: SEC Newgate's waves older than the cached reports
    (data/social-cohesion.json) and the ones extract-secnewgate.mjs reads from them
    (data/sec-social-cohesion.json). A row is [month, good or better, poor or very poor,
-   fair as printed or null]. */
-export function cohesionData({_about,secEarlier,...hand},bank){
+   fair as printed or null]. The Scanlon index is extract-scanlon-cohesion.mjs's
+   (data/scanlon-cohesion.json). */
+export function cohesionData({secEarlier},bank,index){
   const rows=new Map(secEarlier.map(([ym,g,b])=>[ym,[g,b]]));
   for(const [ym,w] of Object.entries(bank.waves))rows.set(ym,[w.good,w.poor]);
-  return {...hand,secSource:bank.source,sec:[...rows].sort(([a],[b])=>a<b?-1:1).map(([ym,[g,b]])=>[ym,g,b,bank.fair[ym]??null])};
+  return {scanlonSource:index.source,scanlonDecline:index.decline,domains:index.domains,scanlon:index.scanlon,secSource:bank.source,sec:[...rows].sort(([a],[b])=>a<b?-1:1).map(([ym,[g,b]])=>[ym,g,b,bank.fair[ym]??null])};
 }
 
 const monthName=k=>`${Math.floor((k-1)/12)}-${String((k-1)%12+1).padStart(2,'0')}`;

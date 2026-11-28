@@ -11,7 +11,7 @@ const trend = months.filter(r => r.g != null);
 assert.equal(trend.length, sec.length);
 // the page's rows are the two data files', and the newest SEC wave anywhere on the site is among them
 const data = f => JSON.parse(fs.readFileSync(new URL('../data/' + f, import.meta.url)));
-const merged = cohesionData(data('social-cohesion.json'), data('sec-social-cohesion.json'));
+const merged = cohesionData(data('social-cohesion.json'), data('sec-social-cohesion.json'), data('scanlon-cohesion.json'));
 assert.deepEqual(sec, merged.sec);
 assert.equal(cohesion.secSource, merged.secSource);
 assert.equal(sec.at(-1)[0], data('polls.json').direction.filter(r => r.pollster === 'SEC Newgate').map(r => r.date.slice(0, 7)).sort().at(-1),
@@ -27,7 +27,9 @@ assert.equal(cohesionIndexHead('Overall', yr(82, 84, 78, 78)), 'Scanlon’s cohe
 assert.equal(cohesionIndexHead('Participation', yr(95, 96)), 'Scanlon’s score for participation is 1 point above its 2018 level');
 assert.equal(cohesionIndexHead('Worth', yr(77, 80, 77)), 'Scanlon’s score for worth is back at its 2018 level');
 assert.ok(heads.index.every(h => !h.includes('2007')));
-assert.ok(cohesion.scanlonSource.endsWith('#page=38'), 'Table 1');
+assert.deepEqual(scanlon, data('scanlon-cohesion.json').scanlon);
+assert.equal(cohesion.scanlonSource, data('scanlon-cohesion.json').source);
+assert.equal(cohesion.scanlonDecline, data('scanlon-cohesion.json').decline);
 // every month from the first survey to the last, in order
 const k = d => 12 * +d.slice(0, 4) + +d.slice(5, 7);
 assert.equal(months.length, k(sec.at(-1)[0]) - k(sec[0][0]) + 1);

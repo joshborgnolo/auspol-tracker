@@ -35,6 +35,17 @@ and pushes `HEAD:main` itself after your session ends.
   (demosau.com's captcha, shared with extract-demosau.mjs).
   `node .build/test-crosstabs.mjs` pins the parsers.
 
+## The Scanlon index (`scanlon-cohesion`)
+
+The wrapper also runs `.build/extract-scanlon-cohesion.mjs` (writes
+`data/scanlon-cohesion.json` for Dawn's social cohesion panel; one report a
+year, about November). "did not finish: scanlon-cohesion" or a `scanlon:`
+stale entry: read its `pending` / `warning` lines in the log. Fix the reader
+against the new report's own table (`pdftotext -layout`), keeping its checks,
+and keep `node .build/test-scanlon-cohesion.mjs` passing. Never type scores
+into the data file. If the report states no adjusted fall since 2007 any more,
+drop that `pending` push; the page already leaves the sentence out.
+
 ## Reading a stale wave's reason
 
 - YouGov "no News24 extractor cache for this wave yet" / "chart ids aren't
