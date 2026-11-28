@@ -348,10 +348,16 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const issueCss = fs.readFileSync(path.join(HERE, "dawn", "template-issues.html"), "utf8");
     ok(issueCss.includes(".issue-section{height:auto;min-height:100svh"), "issues: the ownership section keeps its full viewport height");
     ok(issueCss.includes("min-height:clamp(48px,8vh,76px)") && !issueCss.includes("#ownership.issue-section{min-height:0}"), "issues: larger desktop row tracks use that space instead of collapsing the section");
-    const trust = issuesMarkup({ list: [{ id: "economic-management", label: "Economic management", own: { leadSig: true, lead: "onp",
-      v: { alp: 25, lnp: 40, onp: 48 }, lo: { alp: 22, lnp: 36, onp: 44 }, hi: { alp: 28, lnp: 44, onp: 52.4 } } }] }).trust();
+    ok(issueCss.includes(".ownership-head[data-leader] h3,.ownership-head[data-leader] .ownership-verdict{color:var(--leader)}"), "issues: both lines of a clear-lead header take the winner's colour");
+    const ownership = { v: { alp: 25, lnp: 40, onp: 48 }, lo: { alp: 22, lnp: 36, onp: 44 }, hi: { alp: 28, lnp: 44, onp: 52.4 } };
+    const trustFor = own => issuesMarkup({ list: [{ id: "economic-management", label: "Economic management", own: { ...ownership, ...own } }] }).trust();
+    const trust = trustFor({ leadSig: true, lead: "onp" });
     const oneNation = trust.match(/<div class="issue-row" title="One Nation:[\s\S]*?<\/div>/)[0];
     ok(trust.includes("<h3>Economic mgmt</h3>") && trust.includes('id="trust-economic-management"'), "issues: the shorter ownership heading keeps the issue's anchor");
+    for (const [lead, colour] of [["alp", "alp"], ["lnp", "lnp"], ["onp", "on"]])
+      ok(trustFor({ leadSig: true, lead }).includes(`data-leader="${lead}" style="--leader:var(--${colour})"`), `issues: a clear ${lead} lead supplies its party colour`);
+    const noLeader = issuesMarkup({ list: [{ id: "immigration", label: "Immigration", own: { ...ownership, leadSig: false, lead: "onp" } }] }).trust();
+    ok(noLeader.includes('<div class="ownership-head"><h3>Immigration</h3><p class="ownership-verdict">No clear leader</p>') && !noLeader.includes("data-leader=") && !noLeader.includes("--leader:"), "issues: no clear lead leaves the header uncoloured");
     ok(oneNation.includes('<i style="width:80%;background:var(--on)">'), "issues: 48% uses 80% of a shared 60% axis");
     eq(Math.round(Number(oneNation.match(/<b style="left:([^%]+)%/)[1])*1000)/1000, 73.333, "issues: the lower interval endpoint uses the same scale");
     ok(oneNation.includes("axis 0–60%") && oneNation.includes("48%") && oneNation.includes("52.4%"), "issues: the compressed axis preserves the figures and declares its scale");

@@ -1,5 +1,6 @@
 // All shares and intervals are the main site's fitted estimates.
 const parties = { alp: "Labor", lnp: "Coalition", onp: "One Nation" };
+const partyColour = k => k === "onp" ? "on" : k;
 const month = ym => new Intl.DateTimeFormat("en-AU", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(ym + "-01T00:00:00Z"));
 const pct = n => Number(n.toFixed(1)) + "%";
 
@@ -44,8 +45,8 @@ export function issuesMarkup(data) {
       ${next ? `<p class="issue-next">${next.label} ranks second at ${pct(next.imp.v)}.</p>` : ""}` : "<p>No current estimates.</p>",
     priorities: () => ranked.map(i => bar(i.label,i.imp.v,i.imp.lo,i.imp.hi,"var(--bt)")).join(""),
     trust: () => picker(owned, "trust", ({own,label}) =>
-      `<h3>${label}</h3><p class="ownership-verdict">${own.leadSig ? parties[own.lead] + " leads" : "No clear leader"}</p>` +
-      Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${k === "onp" ? "on" : k})`,ownershipScale)).join(""), true),
+      `<div class="ownership-head"${own.leadSig ? ` data-leader="${own.lead}" style="--leader:var(--${partyColour(own.lead)})"` : ""}><h3>${label}</h3><p class="ownership-verdict">${own.leadSig ? parties[own.lead] + " leads" : "No clear leader"}</p></div>` +
+      Object.entries(parties).map(([k,name]) => bar(name,own.v[k],own.lo[k],own.hi[k],`var(--${partyColour(k)})`,ownershipScale)).join(""), true),
     history: () => picker(items.filter(i => i.salMonthly?.length), "trend", ({salMonthly: rows}) =>
       trend(rows) + `<details><summary>Monthly estimates</summary><table><thead><tr><th>Month</th><th>Top three</th><th>95% interval</th></tr></thead><tbody>${rows.map(r =>
         `<tr><th>${month(r[0])}</th><td>${pct(r[1])}</td><td>${pct(r[3])}–${pct(r[4])}</td></tr>`).join("")}</tbody></table></details>`),
