@@ -1211,9 +1211,13 @@ function ecScene(spec,narrow){
         S.dots.push({x:d[0],y:d[1],color:L.color,r:spec.unit==='gini'?3.2:undefined,poll:{who:L.name,when},txt:L.abbr+' '+printed});seen.push(d[1])}
     }
   }
-  /* the readout's stops: each month the longest line in the window reaches, with every line read there */
-  const lead=spec.lanes.map(L=>L.line.filter(p=>p[0]>=x0-1e-6&&p[0]<=x1+1e-6)).sort((p,q)=>q.length-p.length)[0]||[];
-  let spine=lead.map(p=>p[0]);
+  /* the readout's stops: each month the longest line in the window reaches, with every line read there;
+     where another line runs on before or after it, that line's months too */
+  let spine=[];
+  for(const l of spec.lanes.map(L=>L.line.map(p=>p[0]).filter(x=>x>=x0-1e-6&&x<=x1+1e-6)).sort((p,q)=>q.length-p.length)){
+    const from=spine[0],to=spine[spine.length-1];
+    spine=spine.length?[...l.filter(x=>x<from-1/24),...spine,...l.filter(x=>x>to+1/24)]:l;
+  }
   if(spine.length>220){const byM=new Map();spine.forEach(x=>byM.set(Math.floor(x*12),x));spine=[...byM.values()]}
   const asLines=spec.lanes.map(L=>({...L,pts:L.line.map(p=>({x:p[0],y:p[1]}))}));
   S.stops=spine.map(x=>{const items=asLines.map(L=>{const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
