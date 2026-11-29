@@ -12884,7 +12884,7 @@ if (!JUR && LDM && leaderModel) {
         if (!q) return [name, null];
         const qs = idx.filter(i => weeks[i] >= q.t0 && weeks[i] <= q.t1 && isoD(weeks[i]) < S.to);
         const m = ldMoments(q, LDM.stR, qs.map(i => weeks[i])).main;
-        return [name, { v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) }];
+        return [name, { i0: qs[0], v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) }];
       }));
       out.parts = partNames("approval", [["approval", "app"], ["disapproval", "dis"]]);
       const favBySide = partNames("fav", [["favourability", "app"], ["unfavourability", "dis"]]);

@@ -100,10 +100,13 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .now-d{margin:6px 0 0;font-size:14px;line-height:1.4;color:rgb(238 238 255/.82);max-width:44ch}
 .now-mode{margin-top:6px}
 /* the whiskers' flip: it names what they show now, and ⇄ says a press swaps to the other reading (the main site's .rd-pl-flip) */
-.now-mode .flip{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font:500 13.5px/1 var(--sans);color:#f6f4ff}
-.now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);font-weight:400}
+.now-mode .flip{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font:500 13.5px/1 var(--sans);color:inherit}
+.now-mode .flip span[aria-hidden]{color:inherit;opacity:.6;font-weight:400}
 .now-mode .flip:hover .flip-label,.now-mode .flip:hover #pv-whisker-label{text-decoration:underline;text-underline-offset:3px}
-.now-mode .flip:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:3px}
+.now-mode .flip:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.now-mode .flip:disabled{cursor:default;opacity:.55}
+.now .now-mode .flip{color:#f6f4ff}
+.now .now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);opacity:1}
 .now{--fs:clamp(24px,min(7.6vw,4.2vh),40px)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fs)*2.8) 3.7em;column-gap:14px}
 .pv-h{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:clamp(6px,1.296vh,20px);font-size:13px;color:rgb(238 238 255/.72)}

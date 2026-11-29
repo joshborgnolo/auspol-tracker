@@ -181,8 +181,22 @@ function ratingHead(L, series, what, none) {
 export const leadersHead = (L) => ratingHead(L, L.series, "net rating", "The leaders\u2019 ratings are much where they started");
 export const favHead = (L) => ratingHead(L, L.fav.series, "net favourability", "The leaders\u2019 favourability is much where it started");
 const sinceElection = (L) => { const [y, mo] = L.election.date.split("-").map(Number); return "since the " + MONF[mo - 1] + " " + y + " election"; };
-export const leadersDek = (L) => "% approving each leader\u2019s job performance less % disapproving, " + sinceElection(L);
-export const favDek = (L) => "% having a favourable opinion of each leader less % unfavourable, " + sinceElection(L);
+export const leadersDek = (L, mode = "net") => {
+  const wording = {
+    net: "% approving each leader\u2019s job performance less % disapproving",
+    approval: "% approving each leader\u2019s job performance",
+    disapproval: "% disapproving of each leader\u2019s job performance",
+  }[mode];
+  return wording + ", " + sinceElection(L);
+};
+export const favDek = (L, mode = "net") => {
+  const wording = {
+    net: "% having a favourable opinion of each leader less % unfavourable",
+    favourability: "% having a favourable opinion of each leader",
+    unfavourability: "% having an unfavourable opinion of each leader",
+  }[mode];
+  return wording + ", " + sinceElection(L);
+};
 
 /* a share as the nearest plain fraction a reader would say (the site's
    plainShare): "About" within half a point of it */

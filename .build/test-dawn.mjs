@@ -832,12 +832,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(favHead(fall).head, "Albanese’s net favourability has fallen 12.0 points since the election", "the favourability head");
   eq(leadersDek(L0), "% approving each leader’s job performance less % disapproving, since the May 2025 election", "the owner's wording, job performance");
   eq(favDek(L0), "% having a favourable opinion of each leader less % unfavourable, since the May 2025 election", "the owner's wording, favourability");
+  eq(leadersDek(L0, "approval"), "% approving each leader’s job performance, since the May 2025 election", "approval-only wording");
+  eq(leadersDek(L0, "disapproval"), "% disapproving of each leader’s job performance, since the May 2025 election", "disapproval-only wording");
+  eq(favDek(L0, "favourability"), "% having a favourable opinion of each leader, since the May 2025 election", "favourability-only wording");
+  eq(favDek(L0, "unfavourability"), "% having an unfavourable opinion of each leader, since the May 2025 election", "unfavourability-only wording");
   for (const [src, field] of [["approval", "disapproval"], ["favourability", "unfavourability"]]) {
     const series = field === "approval" || field === "disapproval" ? L0.series : L0.fav.series;
     ok(series.some(s => s.parts?.[field]?.v.length), `approval and favourability have their own ${field} series`);
   }
   ok(L0.fav.series.some(s => s.parts?.favourability?.v.length && s.parts?.unfavourability?.v.length), "favourability has both component series");
   ok(L0.polls.some(p => Number.isFinite(p.approval) && Number.isFinite(p.disapproval)) && L0.fav.polls.some(p => Number.isFinite(p.favourability) && Number.isFinite(p.unfavourability)), "both metrics retain published component dots");
+  for (const s of [...L0.series, ...L0.fav.series]) for (const metric of ["approval", "disapproval", "favourability", "unfavourability"]) {
+    const p = s.parts?.[metric]; if (!p?.v?.length) continue;
+    ok(Number.isInteger(p.i0) && p.i0 >= 0 && p.i0 + p.v.length <= L0.weeks.length, `${s.person}'s ${metric} has its own valid week offset`);
+  }
+  ok(L0.fav.series.some(s => s.parts?.favourability?.i0 > s.i0), "the later-starting favourability component keeps its later offset");
   for (const h of [...L0.history, ...L0.fav.history]) for (const field of ["approval", "disapproval", "favourability", "unfavourability"]) {
     const row = h.parts?.[field]; if (!row) continue;
     ok(row.every(p => Number.isFinite(p[1]) && p[1] >= 0 && p[1] <= 100), `published ${field} history is a percentage share, not net approval`);
@@ -868,6 +877,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(disagreementTemplate.includes('class="flip" id="lean-base"') && disagreementTemplate.includes('class="flip-label"'), "Against other pollsters uses the same flip formatting");
   const base = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
   ok(base.includes(".now-mode .flip:hover .flip-label"), "flip-label hover styling is shared");
+  ok(/\.now-mode \.flip\{[^}]*color:inherit\}/.test(base) && base.includes(".now .now-mode .flip{color:#f6f4ff}"), "flip controls use the panel's ink while keeping the hero's white");
   ok(base.includes("white-space:nowrap;min-width:max-content"), "desktop menu labels keep their own column width instead of wrapping");
   for (const k of ["css", "logo", "sky", "dates", "window", "chart", "events", "odometer", "nav"]) ok(sharedBlock(base, k).length > 100, `template.html marks the shared block ${k}`);
   assert.throws(() => sharedBlock(base, "missing")); n++;

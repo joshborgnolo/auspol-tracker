@@ -106,7 +106,7 @@
   <div class="wrap votes leaders">
     <header class="hd">
       <h2 id="ratings-h">{{leadersHead}}</h2>
-      <p class="dek">{{leadersDek}}</p>
+      <p class="dek" id="ratings-dek">{{leadersDek}}</p>
     </header>
     <div class="now-mode"><button type="button" class="flip" id="ratings-view" aria-pressed="false"><span class="flip-label">Show approval only</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
@@ -136,7 +136,7 @@
   <div class="wrap votes leaders">
     <header class="hd">
       <h2 id="fav-h">{{favHead}}</h2>
-      <p class="dek">{{favDek}}</p>
+      <p class="dek" id="fav-dek">{{favDek}}</p>
     </header>
     <div class="now-mode"><button type="button" class="flip" id="fav-view" aria-pressed="false"><span class="flip-label">Show favourability only</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
@@ -210,8 +210,8 @@ const offersComponent=(M,mode)=>{
 function ratingScene(M,narrow){
   const mode=modeOf(M), atView=(s,i)=>{
     if(mode==='net')return at(s,i);
-    const q=s.parts?.[mode];
-    return !q||i<s.i0||i>=s.i0+q.v.length||q.v[i-s.i0]==null?null:{m:q.v[i-s.i0],lo:q.lo[i-s.i0],hi:q.hi[i-s.i0]};
+    const q=s.parts?.[mode], j=i-(q?.i0??s.i0);
+    return !q||j<0||j>=q.v.length||q.v[j]==null?null:{m:q.v[j],lo:q.lo[j],hi:q.hi[j]};
   };
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
@@ -229,9 +229,9 @@ function ratingScene(M,narrow){
       if(!pts.length)continue;
       if(!long)S.bands.push({color:col,pts:bd,smooth:true});
       S.lines.push({color:col,pts,smooth:true,w:lineW(long),thin:long});
-      const q=atView(s,LAST);if(q)if(s.to)nameLine(s.person,col,pts);else S.ends.push({color:col,y:q.m,name:s.person,abbr:s.person,v:q.m});
+      const q=mode==='net'?at(s,LAST):{m:pts[pts.length-1].y};if(q)if(s.to)nameLine(s.person,col,pts);else S.ends.push({color:col,y:q.m,name:s.person,abbr:s.person,v:q.m});
     }
-    S.ends.sort((p,q)=>q.v-p.v);S.endX=NOWX;
+    S.ends.sort((p,q)=>q.v-p.v);S.endX=mode==='net'||!S.lines.length?NOWX:Math.max(...S.lines.map(l=>l.pts[l.pts.length-1].x));
     if(dots){const memo=new Map();for(const p of M.polls){const x=isoX(p.m);if(x<x0||x>x1)continue;const s=M.series[p.s];if(!s)continue;
       if(mode!=='net'&&p[mode]==null)continue;
       const key=p.k||p.m+'|'+p.h;
@@ -457,13 +457,16 @@ function paintRival(c){
 
 /* ---------- the charts over time: job performance, preferred prime minister, favourability ---------- */
 const VIEW_NAMES={ratings:{net:'net approval',approval:'approval',disapproval:'disapproval'},fav:{net:'net favourability',favourability:'favourability',unfavourability:'unfavourability'}};
+const VIEW_DEKS={{viewDeks}};
 const ASKED={ratings:'approval of, or satisfaction with, each leader’s job performance',fav:'whether voters see each leader favourably or unfavourably'};
 function noteFor(id,M,c){
   const mode=VIEW[id];
   useWindow(c);
+  $('#'+id+'-dek').textContent=VIEW_DEKS[id][mode];
   const parts=Object.keys(VIEW_NAMES[id]).slice(1),missing=parts.every(p=>!offersComponent(M,p));
   if(missing||mode!=='net'&&!offersComponent(M,mode)){
     VIEW[id]='net';
+    $('#'+id+'-dek').textContent=VIEW_DEKS[id].net;
     const button=$('#'+id+'-view');
     button.disabled=missing;
     button.title='No published component split is available in this period';
@@ -524,7 +527,7 @@ $('#ppm-table').innerHTML=`<caption>Preferred prime minister, share of those who
 function paintViewTable(id){
   const M=id==='ratings'?APPROVAL:FAV,mode=VIEW[id];
   $('#'+id+'-table').innerHTML=`<caption>Estimated ${VIEW_NAMES[id][mode]}, ${mode==='net'?'points':'%'}</caption><tr><th>Week of</th>${M.series.map(s=>`<th>${esc(s.person)}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${M.series.map(s=>{
-    const v=mode==='net'?at(s,i)?.m:s.parts?.[mode]?.v[i-s.i0];
+    const p=s.parts?.[mode],v=mode==='net'?at(s,i)?.m:p?.v[i-(p?.i0??s.i0)];
     return `<td>${v==null?'':(mode==='net'?sgn(v):f1(v))}</td>`;
   }).join('')}</tr>`).join('');
 }
