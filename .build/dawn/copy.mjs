@@ -379,7 +379,7 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
   const termOf = (w) => w.who + "’s " + w.year + " term";
   if (mode === "share" && r.kind !== "gain" && r.kind !== "unread") {
     const own = " share of its primary vote";
-    if (r.kind === "record") return "No " + H.who + " on record has lost a bigger" + own + when;
+    if (r.kind === "record") return "No " + H.who + " on record has lost a larger" + own + when;
     if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (H.who === "opposition" ? "an " : "a ") + H.who + " lost this big a" + own + when;
     if (r.kind === "second") return "Only one " + H.who + (r.W ? " since " + termOf(r.W) : " on record") + " has lost a bigger" + own + when;
     return "The share of its primary vote the " + H.who + " has lost is the " + ordinal(r.place) + " biggest of " + r.of + " terms" + when;

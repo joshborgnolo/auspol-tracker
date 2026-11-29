@@ -977,7 +977,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(line([-9, 20, 30, 10], 4, "net"), "Worst since 1990 (L0)", "a leader figure ranks whatever its sign");
   eq(line([-5, 2, 3, 4], -5), "Worst since 1990 (L0)", "a tie counts against this term");
   eq(cycleHead(mk([1, 2, 3], -5), "primary", "points"), "No government on record has lost this much primary vote 18 months in", "the record head");
-  eq(cycleHead(mk([1, 2, 3], -5), "primary"), "No government on record has lost a bigger share of its primary vote 18 months in", "the primary charts open on the share");
+  eq(cycleHead(mk([1, 2, 3], -5), "primary"), "No government on record has lost a larger share of its primary vote 18 months in", "the primary charts open on the share");
   eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary", "points"), "Not since L0’s 1990 term has a government lost this much primary vote 18 months in");
   eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary"), "Not since L0’s 1990 term has a government lost this big a share of its primary vote 18 months in");
   eq(cycleHead(mk([-9, 2, 1, 0, -6], -5, "net"), "net"), "Only one prime minister since L0’s 1990 term has been rated lower 18 months in");
