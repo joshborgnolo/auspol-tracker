@@ -164,9 +164,33 @@ function finding(chart, index, scaleMax) {
   </div>`;
 }
 
-function panel({ id, label, groups, votes, halfWidths, pairs, headline, houses, latest }, { month, top }) {
+const colours = ["#f34c59", "#f88c35", "#258fda", "#30aa72"];
+
+/* A phone's version of the same panels: two parties abreast under one column of group names, as a
+   ggplot facet grid shares its axis, in rows that share out whatever height the screen has, so a
+   whole demographic is on one screen. Four full-width panels stacked ran to twice a phone's height. */
+function phoneGrid({ label, groups, votes, halfWidths, pairs }, top) {
+  const n = groups.length, at = (v) => +(100 * v / top).toFixed(2);
+  const names = `<div class="gm-col gm-names" aria-hidden="true"><b></b><s></s><div class="gm-rows">${groups.map((g) => `<span>${g}</span>`).join("")}</div></div>`;
+  const ticks = [0, 20, 40, 60].map((v) => `<i style="left:${at(v)}%">${v}</i>`).join("");
+  const party = (p) => {
+    const name = parties[p].replace(/^the /, "");
+    /* the curves: from one group's row to the other's, wider the further they span */
+    const curvesIn = pairs[p].map(([i, j]) =>
+      `<path d="M13 ${100 * i + 50}a${Math.min(12, 5 + 3.5 * (j - i - 1))} ${50 * (j - i)} 0 0 0 0 ${100 * (j - i)}"><title>${groups[i]} and ${groups[j]}</title></path>`).join("");
+    const rows = votes[p].map((v, i) => {
+      const half = halfWidths[p][i];
+      return `<span><u style="width:${at(v)}%"></u><em style="left:${at(v - half)}%;width:${at(2 * half)}%"></em></span>`;
+    }).join("");
+    const said = groups.map((g, i) => `${g} ${votes[p][i].toFixed(1)}%`).join(", ");
+    return `<div class="gm-col gm-party" style="--c:${colours[p]};--grid:${at(10)}%" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}: ${said}"><b>${name}</b><s>${ticks}</s><div class="gm-plot"><svg viewBox="0 0 14 ${100 * n}" preserveAspectRatio="none" aria-hidden="true">${curvesIn}</svg><div class="gm-rows">${rows}</div></div></div>`;
+  };
+  return `<div class="gm" style="--n:${n}">${[[0, 1], [2, 3]].map((band) => `<div class="gm-band">${names}${band.map(party).join("")}</div>`).join("")}</div>`;
+}
+
+function panel(chart, { month, top }) {
+  const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   // Coordinates in the original ggplot panels, relative to each party heading.
-  const colours = ["#f34c59", "#f88c35", "#258fda", "#30aa72"];
   const axis = 237, track = 458, step = 61;
   const scale = value => value * track / top;
   const plots = votes.map((shares, partyIndex) => {
@@ -192,7 +216,7 @@ function panel({ id, label, groups, votes, halfWidths, pairs, headline, houses, 
       const distance = to - from;
       return `<path d="M35 ${70+step*from}a${12+8*(distance-1)} ${step*distance/2} 0 0 0 0 ${distance*step}" fill="none" stroke="${colour}" stroke-width="2.8"><title>${groups[from]} and ${groups[to]}</title></path>`;
     }).join("");
-    return `<svg class="gg-party" viewBox="-20 -12 736 ${bottom+42}" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}"><text class="gg-name" x="0" y="23">${name}</text>${backgrounds.join("")}${ticks}${bars.join("")}${arcs}</svg>`;
+    return `<svg class="gg-party" viewBox="-20 -12 736 ${bottom+42}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}"><text class="gg-name" x="0" y="23">${name}</text>${backgrounds.join("")}${ticks}${bars.join("")}${arcs}</svg>`;
   }).join("");
   const table = groups.map((g, i) => `<tr><th scope="row">${g}</th>${votes.map(v => `<td>${v[i].toFixed(1)}%</td>`).join("")}</tr>`).join("");
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
@@ -200,14 +224,16 @@ function panel({ id, label, groups, votes, halfWidths, pairs, headline, houses, 
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
     <div class="gg-plots">${plots}</div>
-    <p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p>
+    ${phoneGrid(chart, top)}
+    <p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
     <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>
-    <details><summary>View vote shares</summary><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
+    <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${["Labor","One Nation","Coalition","Greens"].map(p => `<th scope="col">${p}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
     </div></section>`;
 }
 
+const CURVE_RULE = "Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.";
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);

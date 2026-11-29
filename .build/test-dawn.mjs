@@ -131,28 +131,43 @@ const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
   ok(!/halfWidths: \[|votes: \[\[|November 2026\./.test(fs.readFileSync(path.join(HERE, "dawn", "demographics.mjs"), "utf8")), "demographics: no typed figures left");
 }
 
-/* the reference labels never settle on each other, even when one direction runs out of room first */
+/* the reference labels: each stays on its own side of its line, whatever is in the way */
 {
   const src = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
   const code = src.slice(src.indexOf("function settleOutcomeLabels("), src.indexOf("const pollHref="));
-  /* labels are 14 tall on a baseline y; the data are flat strokes at the given heights */
+  /* a reference line at 110: ▲ starts at 103 and ▼ at 126; labels are 14 tall on a baseline y, the data flat strokes */
   const mark = (text, y) => { const o = { textContent: text, y, getAttribute: () => String(o.y), setAttribute: (_, v) => { o.y = +v; }, getBBox: () => ({ x: 0, y: o.y - 11, width: 100, height: 14 }) }; return o; };
-  const stroke = (y, band) => ({ matches: (q) => band && q === ".series-band", getTotalLength: () => 100, getPointAtLength: (t) => ({ x: t, y }) });
-  const settle = (labels, shapes, up, down) => vm.runInNewContext(code + ";settleOutcomeLabels", { $$: (q) => (q === ".rf" ? labels : shapes), getComputedStyle: () => ({ strokeWidth: "2" }) })(null, up, down);
-  const clash = (a, b) => Math.abs(a.y - b.y) < 14;
-  /* lines everywhere above the limit: the lower label must keep searching downwards after the top is reached */
-  let up = mark("▲ A", 100), dn = mark("▼ B", 118);
-  settle([up, dn], [60, 70, 80, 90, 100, 116, 124].map((y) => stroke(y, false)), 80, 300);
-  ok(!clash(up, dn), "labels: the two marks never share a spot");
-  ok([up, dn].every((l) => [60, 70, 80, 90, 100, 116, 124].every((y) => y < l.y - 13 || y > l.y + 5)), "labels: each reaches clear space past the first limit hit");
-  /* nowhere clear of everything: a faint band is taken before a line */
-  up = mark("▲ A", 100); dn = mark("▼ B", 118);
-  settle([up, dn], [...Array.from({ length: 8 }, (_, i) => stroke(50 + 10 * i, false)), stroke(120, false), ...Array.from({ length: 20 }, (_, i) => stroke(130 + 10 * i, true))], 60, 200);
-  ok(!clash(up, dn) && dn.y - 13 > 122, "labels: over a band rather than across a line");
-  /* lines everywhere: apart from each other all the same */
-  up = mark("▲ A", 100); dn = mark("▼ B", 118);
-  settle([up, dn], Array.from({ length: 40 }, (_, i) => stroke(40 + 6 * i, false)), 60, 200);
-  ok(!clash(up, dn), "labels: with no clear space they still stay apart");
+  const shape = (d, band) => ({ tagName: "path", matches: (q) => !!band && q === ".series-band", getAttribute: (k) => (k === "d" ? d : null) });
+  const stroke = (y, band) => shape("M0 " + y + "L100 " + y, band);
+  const clear = (l, ys) => ys.every((y) => y < l.y - 13 || y > l.y + 5);
+  const settle = (shapes, up = 40, down = 220, at = [103, 126]) => {
+    const labels = [mark("▲ A", at[0]), mark("▼ B", at[1])];
+    vm.runInNewContext(code + ";settleOutcomeLabels", { $$: (q) => (q === ".rf" ? labels : shapes), getComputedStyle: () => ({ strokeWidth: "2" }) })(null, up, down);
+    return labels;
+  };
+  let ys = [98, 128], [up, dn] = settle(ys.map((y) => stroke(y, false)));
+  ok(up.y < 103 && dn.y > 126 && clear(up, ys) && clear(dn, ys), "labels: each moves away from the line to clear space");
+  /* its own side full, the other side empty: it stays all the same */
+  [up, dn] = settle(Array.from({ length: 20 }, (_, i) => stroke(30 + 5 * i, false)));
+  ok(up.y <= 103 && dn.y >= 126, "labels: ▲ never goes below its line, however crowded above");
+  [up, dn] = settle(Array.from({ length: 24 }, (_, i) => stroke(118 + 5 * i, false)));
+  ok(up.y <= 103 && dn.y >= 126, "labels: nor ▼ above it, however crowded below");
+  /* a line near the chart's edge: the limit is already passed, and must not drag the label across */
+  [up, dn] = settle([stroke(100, false), stroke(130, false)], 108, 120);
+  ok(up.y === 103 && dn.y === 126, "labels: a limit already passed leaves the label at home");
+  /* a line is checked along its whole length, and along a curve between its ends; the page is never
+     asked for points on a path (the fake paths here have no getPointAtLength to ask) */
+  [up, dn] = settle([shape("M900 128L500 128L0 128")]);
+  ok(dn.y - 11 > 130, "labels: the far end of a line counts too");
+  [up, dn] = settle([shape("M-300 40C-100 149.33 200 149.33 400 40")]);
+  ok(dn.y - 11 > 124 && up.y === 103, "labels: so does the belly of a curve whose ends are far from the label");
+  /* a dot is a disc of its own radius */
+  [up, dn] = settle([{ tagName: "circle", matches: () => false, getAttribute: (k) => ({ cx: 50, cy: 140, r: 9 })[k] }]);
+  ok(dn.y - 11 > 151, "labels: a dot is steered round");
+  /* nowhere clear of everything on its side: a faint band is taken before a line */
+  const band = Array.from({ length: 20 }, (_, i) => stroke(135 + 5 * i, true));
+  [up, dn] = settle([stroke(128, false), ...band]);
+  ok(dn.y - 11 > 130, "labels: over a band rather than across a line");
 }
 
 /* the latest poll's publication age, rounded in the unit the reader is given */
@@ -644,7 +659,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes('name="robots" content="noindex"'), "a trial: kept out of search");
   ok(/const STARS=\[/.test(html), "the sky's stars");
   ok(!/\.hero\{[^}]*cursor:pointer/.test(html), "the non-clickable sun and hero do not show a pointer cursor");
-  ok(html.includes("function settleOutcomeLabels(svg, upLimit, dnLimit)") && html.includes("if (!touches(label)) continue;"), "2PP labels keep their normal positions unless a data series touches them");
+  ok(html.includes("function settleOutcomeLabels(svg, upLimit, dnLimit)") && html.includes("if (!touches(home)) continue;"), "2PP labels keep their normal positions unless a data series touches them");
   ok(!html.includes(".skyset") && !html.includes('role="radiogroup" aria-label="Sky"'), "Sky’s Auto, Sunrise and Sunset controls are absent");
   ok(html.includes("const pickMode=") && html.includes("sky.dataset.mode=mode"), "Sky stays automatic by local time instead of a menu choice");
   ok(/window\.AP\.pmEngine\s*=/.test(html), "the browser copy of the model, for the pollster menu");

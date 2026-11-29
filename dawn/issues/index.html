@@ -939,38 +939,58 @@ function xTicks(a,b,w,narrow){
 function settleOutcomeLabels(svg, upLimit, dnLimit) {
   const labels = $$(".rf", svg);
   if (!labels.length) return;
-  const data = $$(".series,.series-band,.series-dot,.ends circle", svg).map((el) => ({
-    el, length: el.getTotalLength(), pad: 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2,
-  }));
-  // nor on the other mark: two nudged off the data must not land on each other
-  const onMark = (label) => {
-    const b = label.getBBox();
-    return labels.some((o) => { if (o === label) return false; const c = o.getBBox(); return b.x < c.x + c.width && c.x < b.x + b.width && b.y < c.y + c.height && c.y < b.y + b.height; });
-  };
-  const touches = (label, shapes = data) => {
-    const b = label.getBBox();
-    if (onMark(label)) return true;
-    return shapes.some((d) => {
-      for (const at of [...Array(Math.ceil(d.length / 2)).keys(), d.length]) {
-        const p = d.el.getPointAtLength(at), qx = Math.max(b.x, Math.min(p.x, b.x + b.width)), qy = Math.max(b.y, Math.min(p.y, b.y + b.height));
-        if (p.x >= b.x - d.pad && p.x <= b.x + b.width + d.pad && p.y >= b.y - d.pad && p.y <= b.y + b.height + d.pad && Math.hypot(p.x - qx, p.y - qy) <= d.pad) return true;
-      }
-      return false;
-    });
-  };
+  /* what a label can run into: each line and band edge as points along its whole length, worked
+     out from its own path, and each dot as a disc. Asking WebKit for points on a path
+     (getPointAtLength) took seconds a redraw */
+  const data = $$(".series,.series-band,.series-dot,.ends circle", svg).map((el) => {
+    const dot = el.tagName === "circle", pad = 1 + (parseFloat(getComputedStyle(el).strokeWidth) || 0) / 2;
+    return { band: el.matches(".series-band"), pad: pad + (dot ? +el.getAttribute("r") : 0),
+      pts: dot ? [{ x: +el.getAttribute("cx"), y: +el.getAttribute("cy") }] : pathPoints(el.getAttribute("d")) };
+  });
   for (const label of labels) {
-    if (!touches(label)) continue;
-    const home = Number(label.getAttribute("y")), preferred = label.textContent.startsWith("▲") ? -1 : 1;
-    // nearest first, the label's own side before the other, each as far as its limit
-    const spots = [home];
-    for (let step = 1; step <= 160; step++) for (const direction of [preferred, -preferred])
-      spots.push(direction < 0 ? Math.max(upLimit, home - step * 4) : Math.min(dnLimit, home + step * 4));
-    const first = (blocked) => spots.find((at) => (label.setAttribute("y", String(at)), !blocked(label)));
-    // clear of everything; failing that, on a faint band but off the lines and dots; failing that,
-    // over the data but never over the other mark
-    const solid = data.filter((d) => !d.el.matches(".series-band"));
-    label.setAttribute("y", String(first((l) => touches(l)) ?? first((l) => touches(l, solid)) ?? first(onMark) ?? home));
+    const home = Number(label.getAttribute("y")), box = label.getBBox(), rise = box.y - home;
+    /* a label only moves up or down, so only the points under its width can ever be in its way */
+    const under = data.map((d) => ({ ...d, pts: d.pts.filter((p) => p.x >= box.x - d.pad && p.x <= box.x + box.width + d.pad) }));
+    const touches = (at, shapes = under) => shapes.some((d) => d.pts.some((p) => {
+      const qx = Math.max(box.x, Math.min(p.x, box.x + box.width)), qy = Math.max(at + rise, Math.min(p.y, at + rise + box.height));
+      return Math.hypot(p.x - qx, p.y - qy) <= d.pad;
+    }));
+    if (!touches(home)) continue;
+    /* only away from its line: ▲ starts just above it and ▼ just below, and what each says is true on
+       that side alone (so the two can never meet). Nearest first, as far as its limit; a limit already
+       passed never pulls it back */
+    const up = label.textContent.startsWith("▲"), spots = [];
+    for (let step = 1; step <= 160; step++)
+      spots.push(up ? Math.min(home, Math.max(upLimit, home - step * 4)) : Math.max(home, Math.min(dnLimit, home + step * 4)));
+    // clear of everything; failing that, on a faint band but off the lines and dots; failing that, home
+    const solid = under.filter((d) => !d.band);
+    label.setAttribute("y", String(spots.find((at) => !touches(at)) ?? [home, ...spots].find((at) => !touches(at, solid)) ?? home));
   }
+}
+
+/* a path of absolute M, L, C and Z, all this chart writes, as points at most two pixels apart */
+function pathPoints(d) {
+  const out = [];
+  let at = [0, 0], from = [0, 0];
+  const to = (...c) => {
+    /* c: the segment's other points, its end last; the polygon through them is no shorter than the segment */
+    const q = [at, ...c];
+    let reach = 0;
+    for (let i = 1; i < q.length; i++) reach += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]);
+    const n = Math.max(1, Math.ceil((q.length === 4 ? 1.5 : 1) * reach / 2));
+    for (let k = 1; k <= n; k++) {
+      const t = k / n, u = 1 - t, w = q.length === 4 ? [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t] : [u, t];
+      out.push({ x: w.reduce((a, v, i) => a + v * q[i][0], 0), y: w.reduce((a, v, i) => a + v * q[i][1], 0) });
+    }
+    at = q[q.length - 1];
+  };
+  for (const [, op, args] of (d || "").matchAll(/([MLCZ])([^MLCZ]*)/g)) {
+    const v = (args.match(/-?[\d.]+/g) || []).map(Number), pair = (i) => [v[i], v[i + 1]];
+    if (op === "M") { at = from = pair(0); out.push({ x: at[0], y: at[1] }); }
+    else if (op === "Z") to(from);
+    else for (let i = 0; i < v.length; i += op === "C" ? 6 : 2) to(...(op === "C" ? [pair(i), pair(i + 2), pair(i + 4)] : [pair(i)]));
+  }
+  return out;
 }
 
 const pollHref=p=>POLLS_HREF+(p.q||'')+'#p-'+encodeURIComponent(p.k);
