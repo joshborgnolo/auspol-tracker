@@ -312,6 +312,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { ...demographicsMarkup(mainData.demographics, D.asOf),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
+  /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */
+  const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/dawn/" + issueHist },
@@ -451,7 +453,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

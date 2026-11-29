@@ -587,9 +587,24 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map"]) {
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map", "feedback"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
+    /* two menus once linked a feedback page that was never built: every menu lists it, and every
+       menu link lands on a page this build wrote */
+    const menu = (page.match(/<div class="menu" id="menu"[\s\S]*?<\/ul>/) || [""])[0];
+    ok(/>feedback<\/a>/.test(menu), `the ${dir || "votes"} menu lists feedback`);
+    for (const [, href] of menu.matchAll(/href="([^"#]+)/g))
+      ok(fs.existsSync(path.join(path.dirname(r.file), dir, href, "index.html")), `the ${dir || "votes"} menu's link ${href} is a page`);
+  }
+  /* the feedback page sends to the same inbox as the site's own, and never snaps a reader off the form */
+  {
+    const page = fs.readFileSync(r.feedback, "utf8");
+    const inbox = /https:\/\/formspree\.io\/f\/\w+/;
+    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "feedback", "index.html"), "utf8").match(inbox)[0], "feedback: the same inbox as /feedback/");
+    ok(page.includes('name="robots" content="noindex"'), "feedback: unlisted");
+    ok(page.includes(":root{scroll-snap-type:none;") && /\.fbk\{position:relative;background:var\(--bg\)/.test(page), "feedback: no scroll snap, and the form stands on paper while the sky tints the page");
+    ok(page.includes("get('msg')") && ['name="kind"', 'name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)), "feedback: the form's fields, and ?msg= fills the box");
   }
   ok(/\.menu-shortcut-hint\{display:none/.test(html) && /@media\(min-width:960px\)\{\.menu-shortcut-hint\{display:block\}\}/.test(html), "the shortcut hint appears only on big screens");
   ok(/if\(i0===0&&iS<=1\)\{const c=EST\[k\]\[0\]\.m;pts\.push\(\{x:ELX,y:c\}\)/.test(html) && /const open=\(c,a,band\)=>c==='lnp'&&cnt0!=null/.test(html), "this term's primary and Labor v Coalition lines open on the 2025 count");
