@@ -41,9 +41,15 @@ body{margin:0;touch-action:manipulation;background:var(--bg);color:var(--ink);fo
 .menu{position:fixed;inset:0;z-index:15;background:#0b1433;color:#f3f0ff;padding:calc(var(--navh) + env(safe-area-inset-top) + 20px) var(--g) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;overflow:auto}
 .menu[hidden]{display:none}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.menu a,.menu .soon{font:400 clamp(30px,8.6vw,44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
+.menu a,.menu .soon{font:400 clamp(22px,min(8.6vw,3.8vh),44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
+/* seventeen entries: sized by the screen's height on a phone, two columns on a wide screen, so none is
+   a scroll away */
+@media(min-width:900px){.menu ul{grid-template-columns:repeat(2,max-content);grid-template-rows:repeat(9,auto);grid-auto-flow:column;column-gap:96px}.menu a,.menu .soon{font-size:clamp(28px,4.8vh,44px)}}
 .menu .soon{color:#8f95bd}
 .menu .soon small{font:500 12.5px/1 var(--sans);letter-spacing:0;color:#9aa0c6;border:1px solid #39416d;border-radius:99px;padding:5px 9px}
+.menu .menu-page-number{flex:0 0 1.8em;font:500 14px/1 var(--sans);font-variant-numeric:tabular-nums;color:#a9b1d3}
+.menu-shortcut-hint{display:none;margin:0;font:400 13px/1.5 var(--sans);color:#a9b1d3}
+@media(min-width:960px){.menu-shortcut-hint{display:block}}
 .nav.open{color:#f3f0ff;background:transparent;box-shadow:none}
 /* the page */
 main{padding:0 max(18px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) var(--g)}
