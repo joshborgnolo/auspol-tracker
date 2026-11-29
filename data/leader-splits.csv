@@ -2065,7 +2065,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2018-02-03,newspoll,opp,Shorten,34,52,Press and blogs,0,0
 2018-02-10,essential,pm,,39,42,AEForecasts,0,0
 2018-02-13,essential,opp,Shorten,33,46,Press and blogs,0,0
-2018-02-17,newspoll,pm,,34,54,AEForecasts,0,0
+2018-02-18,newspoll,opp,Shorten,34,54,Adjudicated,0,0
+2018-02-18,newspoll,pm,Turnbull,34,54,Adjudicated,1,1
 2018-03-03,newspoll,opp,Shorten,33,56,Press and blogs,0,0
 2018-03-03,newspoll,pm,,32,57,AEForecasts,0,0
 2018-03-13,essential,opp,Shorten,37,44,Press and blogs,0,0

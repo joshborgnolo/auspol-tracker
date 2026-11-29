@@ -59849,8 +59849,8 @@
       {
         "date": "2018-02-18",
         "firm": "Newspoll",
-        "pmNet": -18,
-        "oppNet": -18,
+        "pmNet": -20,
+        "oppNet": -20,
         "pmPpm": 40,
         "oppPpm": 33
       },
@@ -60399,7 +60399,7 @@
       {
         "date": "2020-01-11",
         "firm": "Essential",
-        "pmNet": -20,
+        "pmNet": -12,
         "oppNet": null,
         "pmPpm": 36,
         "oppPpm": 39
