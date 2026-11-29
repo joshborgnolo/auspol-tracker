@@ -223,6 +223,16 @@ other pages' `<nav class="tabs">`.
   waves into `cyclePolls`; a wave whose Greens share was never published stays
   a transcript rather than gaining an invented one, which is why 18 of the 21
   are in the tracker and 3 are on the page only. The third writes the page.
+- **Approve and disapprove shares behind past leader ratings** – most past
+  terms are filed as net ratings alone. `.build/extract-leader-splits.mjs`
+  builds `data/leader-splits.csv` from the extracts in
+  `.build/leader-splits-src/` (Newspoll's archived releases, Wikipedia,
+  AEForecasts' government-leader series, the Resolve and Essential files; its
+  header lists each source). The leadership model attaches a split only to a
+  net rating it reproduces, and only the Dawn page's approval and disapproval
+  views read it. Newspoll's opposition-leader splits for 1985–1995, and many
+  for 1996–2000, have not been found.
+
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend
   tables of PM and opposition-leader approve/disapprove, and the NLA

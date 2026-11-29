@@ -22,6 +22,7 @@ import { fitDirection, FORMAT as DIR_FORMAT, leanHouse as dirLeanHouse, mean as 
 import { fitTrust, mean as tmean, quant as tquant, toTerms as trustTerms } from "./trust-model.mjs";
 import { fitLife, REF as LIFE_REF } from "./life-model.mjs";
 import { ratingSeries as ldRatingSeries, ppmSeries as ldPpmSeries, fitSettings as ldFit, lineMoments as ldMoments, drawReads as ldDrawReads, houseCoef as ldHouseCoef } from "./leader-model.mjs";
+import { houseKey as splitHouse } from "../extract-leader-splits.mjs";
 import { tppRead, tppNowOut, tppChgOut } from "./primary-model.mjs";
 import { fitSwitch, colOf as swCol, pOf as swP, mean as swMean, quant as swQuant } from "./switch-model.mjs";
 import { buildSeries as imBuildSeries, fitFamily as imFit, drawSeries as imDrawSeries, lineMoments as imMoments, salObs as imSalObs, ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN } from "./issue-model.mjs";
@@ -9569,6 +9570,32 @@ const LDM = JUR ? null : (() => {
       ppmRows.push({ day: DAYn(iso) - 1, date: iso, house: firm, kind: "two", contest: "pm-opp", pm: pmS.person, opp: opS.person, pmParty: pmS.party, oppParty: opS.party,
         series: "pm-opp:" + pmS.person + ":" + pmS.from + ":" + opS.person + ":" + opS.from, to: pmS.to < opS.to ? pmS.to : opS.to, a: r.pmPpm, b: r.oppPpm, n: 1200 });
   }
+  /* the shares behind the other past nets (data/leader-splits.csv,
+     .build/extract-leader-splits.mjs). A wave is attached only to a net it
+     reproduces – the same house and office, the same leader where it names
+     one, within eight days and a point – each wave to one reading, the
+     closest first. They are kept apart (sR, sW, sU) from the splits above:
+     only the side lines and their dots read them, so the net lines are
+     fitted on exactly what they were. */
+  {
+    const SPLITS = csvRows("leader-splits.csv"), byKey = new Map();
+    SPLITS.forEach((x, i) => { const k = x.house + "|" + x.role; (byKey.get(k) || byKey.set(k, []).get(k)).push({ ...x, i, day: DAYn(x.date) }); });
+    const pairs = [];
+    for (const r of ratings) {
+      if (r.R != null) continue;
+      const day = DAYn(r.date);
+      for (const x of byKey.get(splitHouse(r.house) + "|" + r.role) || []) {
+        const off = Math.abs(x.day - day), miss = Math.abs(+x.approve - +x.disapprove - r.net);
+        if (off <= 8 && miss <= 1 && (!x.leader || x.leader === r.person)) pairs.push({ r, x, off, miss });
+      }
+    }
+    pairs.sort((a, b) => a.off - b.off || a.miss - b.miss || a.x.i - b.x.i);
+    const used = new Set();
+    for (const { r, x } of pairs) {
+      if (r.sR != null || used.has(x.i)) continue;
+      used.add(x.i); r.sR = +x.approve; r.sW = +x.disapprove; r.sU = Math.max(0, 100 - r.sR - r.sW);
+    }
+  }
   /* this term: the approval rows every leadership figure reads (apprAgg) */
   const curPm = at(PM_ST, LATEST_ISO), oppNow = (iso) => at(OPP_ST, iso);
   for (const p of apprAgg) {
@@ -9738,16 +9765,20 @@ const LDM = JUR ? null : (() => {
      one set of settings, fitted to shares: the net settings are about twice
      the size and its sampling variance is a difference's. */
   const SIDES = [["approval", "app"], ["approval", "dis"], ["fav", "app"], ["fav", "dis"]];
-  const sideSeries = new Map(SIDES.map(([metric, field]) => {
-    const rows = RS.flatMap((S) => S.obs).filter((o) => o.raw.metric === metric && !o.raw.format && o.raw.R != null && o.raw.W != null)
-      .map((o) => ({ ...o.raw, net: o.raw[field === "app" ? "R" : "W"] }));
+  /* this term and the terms before it are fitted apart: a side's zero is its
+     regular houses', and a house that printed the split only before the
+     election (Freshwater's favourability) must not set this term's */
+  const sideRows = RS.flatMap((S) => S.obs).map((o) => (o.raw.sR != null ? { ...o.raw, R: o.raw.sR, W: o.raw.sW, U: o.raw.sU } : o.raw));
+  const sideSeries = new Map(SIDES.flatMap(([metric, field]) => ["now", "past"].map((era) => {
+    const rows = sideRows.filter((r) => r.metric === metric && !r.format && r.R != null && r.W != null && (r.date >= ELECTION.date) === (era === "now"))
+      .map((r) => ({ ...r, net: r[field === "app" ? "R" : "W"] }));
     const list = ldRatingSeries(rows, { jumpsIn: ELEC_DAYS, share: true, coreMetric: metric, minCore: metric === "fav" ? 3 : 4 });
-    return [metric + "|" + field, new Map(list.map((q) => [q.id, q]))];
-  }));
-  const GRID_S = { w: [0.003, 0.0045, 0.007], d: [0.0001, 0.0002, 0.00035, 0.0007], s: [0.02, 0.035, 0.06], tau: [0, 0.007, 0.014, 0.02, 0.028], J: [0.05, 0.1, 0.2, 0.3] };
+    return [metric + "|" + field + "|" + era, new Map(list.map((q) => [q.id, q]))];
+  })));
+  const GRID_S = { w: [0.0045, 0.007, 0.01, 0.014], d: [0.0002, 0.0007, 0.0015, 0.003], s: [0.02, 0.035, 0.06], tau: [0, 0.007, 0.014, 0.02], J: [0.0125, 0.025, 0.05, 0.1, 0.2] };
   const stS = ldFit([...sideSeries.values()].flatMap((m) => [...m.values()]), GRID_S);
   if (stS.edges.length) console.warn("leaderModel: share settings on a grid edge –", stS.edges.join(", "));
-  const part = (S, metric, field) => sideSeries.get(metric + "|" + field).get(S.id) || null;
+  const part = (S, metric, field, era) => sideSeries.get(metric + "|" + field + "|" + era).get(S.id) || null;
   const T3 = Date.now();
   console.log(`leaderModel: ${RS.length} rating series (${ratings.length} readings), ${PS.length} preferred-PM pairings (${ppmRows.length}); ratings ${JSON.stringify(stR.best)}, ppm ${JSON.stringify(stP.best)}, shares ${JSON.stringify(stS.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms, now ${T3 - T2} ms`);
   return { t1, rSeries, pSeries, now, pnow, three, leans, stR, stP, stS, part, monthDays, ymOfDay, ISOd, PM_ST, OPP_ST, neither: [...NEITHER_PPM] };
@@ -12886,7 +12917,7 @@ if (!JUR && LDM && leaderModel) {
       out.since = { chg: r1(r1(out.v[out.v.length - 1]) - r1(out.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
       /* the published sides of each question are separate views of the same fitted trend family */
       const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField]) => {
-        const q = LDM.part(S, metric, rawField);
+        const q = LDM.part(S, metric, rawField, "now");
         if (!q) return [name, null];
         /* like the net line, a running leader's side reads to the latest poll
            day – unless nobody has printed that side for half a year */
@@ -12943,7 +12974,7 @@ if (!JUR && LDM && leaderModel) {
       const r = o.raw, isFav = r.metric === "fav";
       if (!isFav && (r.metric !== "approval" || r.format)) continue;
       const house = r.house.replace(" (likeability)", "");
-      if (r.date < ELECTION.date) { (isFav ? favPast : past).push([isoD(o.t), house, pIx(S), r.net, r.R, r.W]); continue; }
+      if (r.date < ELECTION.date) { (isFav ? favPast : past).push([isoD(o.t), house, pIx(S), r.net, r.sR ?? r.R, r.sW ?? r.W]); continue; }
       const P = POLL_BY_KEY.get(r.date + "|" + house), key = dawnKey({ pollster: house, released: r.date });
       const at = (isFav ? favSeries : series.map((s) => s.out)).findIndex((s) => s.id === S.id);
       if (at < 0) continue;
@@ -12964,7 +12995,7 @@ if (!JUR && LDM && leaderModel) {
         if (!S.obs.some(o => o.raw.metric === metric)) continue;
         const parts = {};
         for (const [name, field] of names) {
-          const q = LDM.part(S, metric, field); if (!q) continue;
+          const q = LDM.part(S, metric, field, "past"); if (!q) continue;
           /* from the side's first reading to its last, and only the months
              with a reading near: a long hole in the splits breaks the line */
           const days = LDM.monthDays(q.t0, Math.min(q.t1, eDay), []).filter(d => d < eDay && q.obs.some(o => Math.abs(o.t - d) <= 100));

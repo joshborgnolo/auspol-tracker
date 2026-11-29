@@ -460,10 +460,16 @@ function paintRival(c){
 const nextView=(id,M,from)=>{const names=Object.keys(VIEW_NAMES[id]),k=names.indexOf(from);
   for(let n=1;n<names.length;n++){const m=names[(k+n)%names.length];if(offersComponent(M,m))return m}return from};
 const flipLabel=(id,m)=>'Show '+VIEW_NAMES[id][m]+(m==='net'?'':' only');
-/* the stretches of years this side's past-term lines cover, for a window that reaches back past them */
-const sideYears=(M,mode)=>{const runs=[];
-  for(const x of M.history.flatMap(h=>(h.parts?.[mode]||[]).map(p=>p[0])).sort((a,b)=>a-b)){const r=runs[runs.length-1];if(r&&x-r[1]<=1.5)r[1]=x;else runs.push([x,x])}
+/* the stretches of years this side's past-term lines cover, office by office, for a window that reaches
+   back past them: a prime minister's splits run on where an opposition leader's have a hole */
+const yearRuns=hs=>{const runs=[];
+  for(const x of hs.flatMap(h=>h.xs).sort((a,b)=>a-b)){const r=runs[runs.length-1];if(r&&x-r[1]<=1.5)r[1]=x;else runs.push([x,x])}
   const t=runs.map(([a,b])=>Math.floor(a)+'–'+Math.floor(b));return t.length>1?t.slice(0,-1).join(', ')+' and '+t[t.length-1]:t.join('')};
+const sideYears=(M,mode)=>{const of=role=>yearRuns(M.history.filter(h=>h.role===role).map(h=>({xs:(h.parts?.[mode]||[]).map(p=>p[0])})));
+  const pm=of('pm'),opp=of('opp');
+  if(!pm&&!opp)return ' Past-term '+mode+' shares aren’t on file.';
+  if(pm===opp)return ' Past-term '+mode+' shares are on file for '+pm+'.';
+  return ' Past-term '+mode+' shares are on file for '+[pm&&'prime ministers '+pm,opp&&'opposition leaders '+opp].filter(Boolean).join('; ')+'.'};
 /* whether any past-term line of this side is in the window */
 const sideShows=(M,mode,a,b)=>M.history.some(h=>(h.parts?.[mode]||[]).some(p=>p[0]>=a&&p[0]<=Math.min(b,CUR.a-1e-6)));
 const VIEW_NAMES={ratings:{net:'net approval',approval:'approval',disapproval:'disapproval'},fav:{net:'net favourability',favourability:'favourability',unfavourability:'unfavourability'}};
@@ -499,8 +505,7 @@ function noteFor(id,M,c){
   const lines=!past&&cur?'Lines are the model’s weekly estimates':'Past terms are the model’s monthly estimates'+(cur?' (this term is weekly)':'');
   const source=mode==='net'?' the average pollster’s figure, from questions on '+ASKED[id]:' each leader’s '+mode;
   /* a side's past lines stop where its splits on file stop */
-  const years=mode!=='net'&&!curOnly?sideYears(M,mode):'';
-  const gap=mode==='net'||curOnly?'':years?' Past-term '+mode+' shares are on file only for '+years+'.':' Past-term '+mode+' shares aren’t on file.';
+  const gap=mode!=='net'&&!curOnly?sideYears(M,mode):'';
   /* a side's line counts only the polls printing that share: some print a net figure alone */
   const only=mode==='net'?'':' Only polls that print this share count here, so the two sides’ gap needn’t match the net figure.';
   $('#'+id+'-src').textContent=lines+' of'+source+bands+'.'+only+gap

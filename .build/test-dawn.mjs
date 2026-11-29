@@ -19,6 +19,7 @@
       site's styles and component carried whole, and the built page.
    Run: node .build/test-dawn.mjs */
 import fs from "node:fs";
+import { splitsTable } from "./extract-leader-splits.mjs";
 import { ratingSeries, DEFF } from "./newtracker/leader-model.mjs";
 import os from "node:os";
 import path from "node:path";
@@ -857,11 +858,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(row.length && row[row.length - 1][0] <= h.m[h.m.length - 1][0] + 0.1, `${h.person}'s past ${field} line ends with the leader's own`);
     ok(row.every((p) => p[2] > 0 && p[2] < 20), `${h.person}'s past ${field} band is a poll model's, not an open forecast`);
   }
-  /* one share is surer than the difference of two: a side's band is no wider than its net line's */
+  /* one share is surer than the difference of two: an approval side's band is no wider than its net
+     line's. Net favourability also learns from the approval polls, so a favourability side may be a
+     little wider than it – but nowhere near the ±17 of a fit with no regular house */
   const mid = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
   for (const s of [...L0.series, ...L0.fav.series]) for (const [field, p] of Object.entries(s.parts || {})) {
     if (!p?.v.length) continue;
-    ok(mid(p.hi.map((h, i) => (h - p.lo[i]) / 2)) <= mid(s.hi.map((h, i) => (h - s.lo[i]) / 2)), `${s.person}'s ${field} band is no wider than the net one`);
+    const half = mid(p.hi.map((h, i) => (h - p.lo[i]) / 2));
+    if (/^(dis)?approval$/.test(field)) ok(half <= mid(s.hi.map((h, i) => (h - s.lo[i]) / 2)), `${s.person}'s ${field} band is no wider than the net one`);
+    else ok(half < 6, `${s.person}'s ${field} band is a poll model's`);
     if (!s.to) eq(p.i0 + p.v.length - 1, LW, `${s.person}'s ${field} line reaches the last week`);
   }
   /* each side's fit has regular houses to hold its level, by its own question, however few its readings */
@@ -872,6 +877,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(side([row("X", 0), row("Y", 1)]).core.sort().join(), "X,Y", "with no regular, every house asking counts");
     const o = side([row("X", 0)]).obs[0];
     ok(Math.abs(o.v - DEFF * 0.4 * 0.6 / 1000) < 1e-12, "a share's sampling variance is p(1 − p)");
+  }
+  /* the shares behind past nets: a past dot's two shares make its net (a split is attached only to a net
+     it reproduces), and the prime minister's are on file for nearly every rating since 1992 */
+  ok(L0.past.every((r) => r[4] == null || Math.abs(r[4] - r[5] - r[3]) <= 1.01), "every past dot's shares reproduce its net");
+  {
+    const pm = L0.past.filter((r) => r[0] >= "1992-01-01" && L0.people[r[2]].role === "pm");
+    ok(pm.filter((r) => r[4] != null).length / pm.length > 0.9, "past prime ministers' shares are on file");
+  }
+  /* data/leader-splits.csv is what the extractor makes of its cached sources */
+  {
+    const was = fs.readFileSync(path.join(HERE, "..", "data", "leader-splits.csv"), "utf8");
+    eq(splitsTable(), was, "leader-splits.csv rebuilds from its sources");
   }
   /* preferred prime minister: today's shares are the site's, and the head's every branch */
   const SITE_PPM = { "pm-opp": "alb_prefD", "alb-han": "alb_prefHD" };
