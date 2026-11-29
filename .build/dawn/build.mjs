@@ -326,7 +326,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { viewDeks: (L) => JSON.stringify({
       ratings: { net: leadersDek(L), approval: leadersDek(L, "approval"), disapproval: leadersDek(L, "disapproval") },
       fav: { net: favDek(L), favourability: favDek(L, "favourability"), unfavourability: favDek(L, "unfavourability") },
-    }).replace(/</g, "\u003c") } });
+    }).replace(/</g, "\\u003c") } });
   const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
     extra: (raw) => {
       const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));

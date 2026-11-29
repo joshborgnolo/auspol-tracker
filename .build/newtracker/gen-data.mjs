@@ -9730,21 +9730,27 @@ const LDM = JUR ? null : (() => {
     }
     leans[lk] = o;
   }
+  /* ---- one side of each question (the Dawn page's approval, disapproval,
+     favourability and unfavourability views): a line per leader per side,
+     fitted only to printed splits of that question, never inferred from net.
+     Its zero comes from the houses asking THAT question (favourability's
+     regulars at the three readings favCoefOf asks), and all the sides share
+     one set of settings, fitted to shares: the net settings are about twice
+     the size and its sampling variance is a difference's. */
+  const SIDES = [["approval", "app"], ["approval", "dis"], ["fav", "app"], ["fav", "dis"]];
+  const sideSeries = new Map(SIDES.map(([metric, field]) => {
+    const rows = RS.flatMap((S) => S.obs).filter((o) => o.raw.metric === metric && !o.raw.format && o.raw.R != null && o.raw.W != null)
+      .map((o) => ({ ...o.raw, net: o.raw[field === "app" ? "R" : "W"] }));
+    const list = ldRatingSeries(rows, { jumpsIn: ELEC_DAYS, share: true, coreMetric: metric, minCore: metric === "fav" ? 3 : 4 });
+    return [metric + "|" + field, new Map(list.map((q) => [q.id, q]))];
+  }));
+  const GRID_S = { w: [0.003, 0.0045, 0.007], d: [0.0001, 0.0002, 0.00035, 0.0007], s: [0.02, 0.035, 0.06], tau: [0, 0.007, 0.014, 0.02, 0.028], J: [0.05, 0.1, 0.2, 0.3] };
+  const stS = ldFit([...sideSeries.values()].flatMap((m) => [...m.values()]), GRID_S);
+  if (stS.edges.length) console.warn("leaderModel: share settings on a grid edge –", stS.edges.join(", "));
+  const part = (S, metric, field) => sideSeries.get(metric + "|" + field).get(S.id) || null;
   const T3 = Date.now();
-  const partCache = new Map();
-  const part = (S, metric, field) => {
-    const key = S.id + "|" + metric + "|" + field;
-    if (partCache.has(key)) return partCache.get(key);
-    /* Component series are fitted only to published splits of that metric, not inferred from net */
-    const rows = S.obs.filter(o => o.raw.metric === metric && !o.raw.format && o.raw[field === "app" ? "R" : "W"] != null)
-      .map(o => ({ ...o.raw, net: o.raw[field === "app" ? "R" : "W"] }));
-    const result = ldRatingSeries(rows, { jumpsIn: ELEC_DAYS,
-      monthDays: (a, b, rs) => monthDays(a, Math.max(b, rs.some(r => r.to > LATEST_ISO) ? t1 : b), rs) })[0] || null;
-    partCache.set(key, result);
-    return result;
-  };
-  console.log(`leaderModel: ${RS.length} rating series (${ratings.length} readings), ${PS.length} preferred-PM pairings (${ppmRows.length}); ratings ${JSON.stringify(stR.best)}, ppm ${JSON.stringify(stP.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms, now ${T3 - T2} ms`);
-  return { t1, rSeries, pSeries, now, pnow, three, leans, stR, stP, part, monthDays, ymOfDay, ISOd, PM_ST, OPP_ST, neither: [...NEITHER_PPM] };
+  console.log(`leaderModel: ${RS.length} rating series (${ratings.length} readings), ${PS.length} preferred-PM pairings (${ppmRows.length}); ratings ${JSON.stringify(stR.best)}, ppm ${JSON.stringify(stP.best)}, shares ${JSON.stringify(stS.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms, now ${T3 - T2} ms`);
+  return { t1, rSeries, pSeries, now, pnow, three, leans, stR, stP, stS, part, monthDays, ymOfDay, ISOd, PM_ST, OPP_ST, neither: [...NEITHER_PPM] };
 })();
 
 /* ---- 4m'. the model's figures into the panel's shapes -------------------
@@ -12882,8 +12888,12 @@ if (!JUR && LDM && leaderModel) {
       const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField]) => {
         const q = LDM.part(S, metric, rawField);
         if (!q) return [name, null];
-        const qs = idx.filter(i => weeks[i] >= q.t0 && weeks[i] <= q.t1 && isoD(weeks[i]) < S.to);
-        const m = ldMoments(q, LDM.stR, qs.map(i => weeks[i])).main;
+        /* like the net line, a running leader's side reads to the latest poll
+           day – unless nobody has printed that side for half a year */
+        const to = running && t1 - q.t1 <= 183 ? t1 : q.t1;
+        const qs = idx.filter(i => weeks[i] >= q.t0 && weeks[i] <= to && isoD(weeks[i]) < S.to);
+        if (!qs.length) return [name, null];
+        const m = ldMoments(q, LDM.stS, qs.map(i => weeks[i])).main;
         return [name, { i0: qs[0], v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) }];
       }));
       out.parts = partNames("approval", [["approval", "app"], ["disapproval", "dis"]]);
@@ -12955,9 +12965,11 @@ if (!JUR && LDM && leaderModel) {
         const parts = {};
         for (const [name, field] of names) {
           const q = LDM.part(S, metric, field); if (!q) continue;
-          const days = LDM.monthDays(q.t0, eDay, []).filter(d => d < eDay);
+          /* from the side's first reading to its last, and only the months
+             with a reading near: a long hole in the splits breaks the line */
+          const days = LDM.monthDays(q.t0, Math.min(q.t1, eDay), []).filter(d => d < eDay && q.obs.some(o => Math.abs(o.t - d) <= 100));
           if (!days.length) continue;
-          const mm = ldMoments(q, LDM.stR, days).main;
+          const mm = ldMoments(q, LDM.stS, days).main;
           parts[name] = days.map((d, i) => [yearOfDate(d), r2t(mm[i].m * 100), r2(mm[i].sd * 196)]);
         }
         if (Object.keys(parts).length) history.push({ id: S.id, role: S.role, person: S.person, party: S.party, from: S.from, ...(S.to ? { to: S.to } : {}), parts });

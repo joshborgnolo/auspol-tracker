@@ -19,6 +19,7 @@
       site's styles and component carried whole, and the built page.
    Run: node .build/test-dawn.mjs */
 import fs from "node:fs";
+import { ratingSeries, DEFF } from "./newtracker/leader-model.mjs";
 import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -850,6 +851,27 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const h of [...L0.history, ...L0.fav.history]) for (const field of ["approval", "disapproval", "favourability", "unfavourability"]) {
     const row = h.parts?.[field]; if (!row) continue;
     ok(row.every(p => Number.isFinite(p[1]) && p[1] >= 0 && p[1] <= 100), `published ${field} history is a percentage share, not net approval`);
+  }
+  /* a side's line stops where the leader's does: no past line runs on past its splits (they once ran to 2025) */
+  for (const h of [...L0.history, ...L0.fav.history]) for (const [field, row] of Object.entries(h.parts || {})) {
+    ok(row.length && row[row.length - 1][0] <= h.m[h.m.length - 1][0] + 0.1, `${h.person}'s past ${field} line ends with the leader's own`);
+    ok(row.every((p) => p[2] > 0 && p[2] < 20), `${h.person}'s past ${field} band is a poll model's, not an open forecast`);
+  }
+  /* one share is surer than the difference of two: a side's band is no wider than its net line's */
+  const mid = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+  for (const s of [...L0.series, ...L0.fav.series]) for (const [field, p] of Object.entries(s.parts || {})) {
+    if (!p?.v.length) continue;
+    ok(mid(p.hi.map((h, i) => (h - p.lo[i]) / 2)) <= mid(s.hi.map((h, i) => (h - s.lo[i]) / 2)), `${s.person}'s ${field} band is no wider than the net one`);
+    if (!s.to) eq(p.i0 + p.v.length - 1, LW, `${s.person}'s ${field} line reaches the last week`);
+  }
+  /* each side's fit has regular houses to hold its level, by its own question, however few its readings */
+  {
+    const row = (house, k, extra) => ({ day: 20000 + 7 * k, house, role: "pm", person: "A", party: "alp", series: "s", metric: "fav", net: 40, R: 40, W: 45, U: 15, n: 1000, ...extra });
+    const side = (rows) => ratingSeries(rows, { share: true, coreMetric: "fav", minCore: 3 })[0];
+    eq(side([0, 1, 2].map((k) => row("X", k)).concat(row("Y", 3))).core.join(), "X", "favourability's regulars come from favourability readings");
+    eq(side([row("X", 0), row("Y", 1)]).core.sort().join(), "X,Y", "with no regular, every house asking counts");
+    const o = side([row("X", 0)]).obs[0];
+    ok(Math.abs(o.v - DEFF * 0.4 * 0.6 / 1000) < 1e-12, "a share's sampling variance is p(1 − p)");
   }
   /* preferred prime minister: today's shares are the site's, and the head's every branch */
   const SITE_PPM = { "pm-opp": "alb_prefD", "alb-han": "alb_prefHD" };

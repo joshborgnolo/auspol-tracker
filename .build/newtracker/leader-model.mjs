@@ -306,10 +306,14 @@ export function predictAll(series, th, kappa) {
 /* ======================================================= series builders
    readings → series. Rating rows: { day, house, role, person, series,
    metric ("approval" | "fav"), net, R, W, U (printed shares or null), n,
-   format? ("scale": a different rating scale – sets no zero) }. */
+   format? ("scale": a different rating scale – sets no zero) }.
+   share: the rows' `net` holds one side's share (approval, say, alone), so
+   its sampling variance is p(1 − p). coreMetric: the question whose regular
+   houses set the line's zero; where none has minCore readings, every house
+   asking it on the plain scale counts, so the level is never left free. */
 export const DEFF = 1.6;
 const ROLE_U = { pm: 0.10, opp: 0.20, han: 0.15 };
-export function ratingSeries(rows, { minCore = 4, jumpsIn = [], monthDays = () => [] } = {}) {
+export function ratingSeries(rows, { minCore = 4, jumpsIn = [], monthDays = () => [], coreMetric = "approval", share = false } = {}) {
   const uSum = new Map();
   for (const r of rows) if (r.U != null) { const k = r.house + "|" + r.role; const a = uSum.get(k) || [0, 0]; a[0] += r.U / 100; a[1]++; uSum.set(k, a); }
   const uOf = (h, role) => { const a = uSum.get(h + "|" + role); return a && a[1] >= 3 ? a[0] / a[1] : ROLE_U[role]; };
@@ -319,7 +323,9 @@ export function ratingSeries(rows, { minCore = 4, jumpsIn = [], monthDays = () =
   for (const [id, rs] of by) {
     const role = rs[0].role;
     const cnt = {}; for (const r of rs) cnt[r.house] = (cnt[r.house] || 0) + 1;
-    const core = new Set(rs.filter((r) => r.metric === "approval" && !r.format && cnt[r.house] >= minCore).map((r) => r.house));
+    const asking = rs.filter((r) => r.metric === coreMetric && !r.format);
+    const core = new Set(asking.filter((r) => cnt[r.house] >= minCore).map((r) => r.house));
+    if (share && !core.size) for (const r of asking.length ? asking : rs) core.add(r.house);
     /* each house's mean printed unsure in this series, against the regular houses' mean: c */
     const hu = new Map();
     for (const r of rs) if (r.U != null) { const a = hu.get(r.house) || [0, 0]; a[0] += r.U / 100; a[1]++; hu.set(r.house, a); }
@@ -329,7 +335,8 @@ export function ratingSeries(rows, { minCore = 4, jumpsIn = [], monthDays = () =
     const cOf = (h) => (uRef != null && uH(h) != null ? (1 - uH(h)) / (1 - uRef) : 1);
     const obs = rs.map((r) => {
       const y = r.net / 100, und = r.U != null ? r.U / 100 : uOf(r.house, role);
-      return { t: r.day, y, v: DEFF * Math.max(0.02, (1 - und) - y * y) / r.n, house: r.house, c: cOf(r.house), i: r.i, raw: r };
+      const spread = share ? y * (1 - y) : (1 - und) - y * y;
+      return { t: r.day, y, v: DEFF * Math.max(0.02, spread) / r.n, house: r.house, c: cOf(r.house), i: r.i, raw: r };
     });
     const t0 = Math.min(...obs.map((o) => o.t)), t1 = Math.max(...obs.map((o) => o.t));
     const S = makeSeries(id, obs, { core, jumps: new Set(jumpsIn.filter((d) => d > t0 && d <= t1)), wide: WIDE.net, p0: 0.2, outDays: monthDays(t0, t1, rs) });
