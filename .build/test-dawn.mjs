@@ -834,10 +834,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(favHead(fall).head, "Albanese’s net favourability has fallen 12.0 points since the election", "the favourability head");
   eq(leadersDek(L0), "% approving each leader’s job performance less % disapproving, since the May 2025 election", "the owner's wording, job performance");
   eq(favDek(L0), "% having a favourable opinion of each leader less % unfavourable, since the May 2025 election", "the owner's wording, favourability");
-  eq(leadersDek(L0, "approval"), "% approving each leader’s job performance, since the May 2025 election", "approval-only wording");
-  eq(leadersDek(L0, "disapproval"), "% disapproving of each leader’s job performance, since the May 2025 election", "disapproval-only wording");
-  eq(favDek(L0, "favourability"), "% having a favourable opinion of each leader, since the May 2025 election", "favourability-only wording");
-  eq(favDek(L0, "unfavourability"), "% having an unfavourable opinion of each leader, since the May 2025 election", "unfavourability-only wording");
+  /* a side's view is dated from its first line, not the election, and its title is about that side */
+  for (const [head, dek, series, side, words] of [[leadersHead, leadersDek, L0.series, "approval", "% approving each leader’s job performance"], [leadersHead, leadersDek, L0.series, "disapproval", "% disapproving of each leader’s job performance"],
+    [favHead, favDek, L0.fav.series, "favourability", "% having a favourable opinion of each leader"], [favHead, favDek, L0.fav.series, "unfavourability", "% having an unfavourable opinion of each leader"]]) {
+    const first = Math.min(...series.filter((s) => s.parts?.[side]?.v.length).map((s) => s.parts[side].i0));
+    const month = new Date(L0.weeks[first] + "T00:00:00Z").toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
+    eq(dek(L0, side), words + ", since " + month, side + "-only wording, from its first week");
+    for (const s of series) { const p = s.parts?.[side]; if (!p?.v.length) continue;
+      ok(p.since.lo <= p.since.hi && Math.abs(p.since.chg - (r1(p.v[p.v.length - 1]) - r1(p.v[0]))) < 0.051, `${s.person}'s ${side} change is its line's, with an interval`); }
+    const h = head(L0, side);
+    if (h.lead) ok(h.lead.sig && new RegExp("^" + h.lead.person + "’s " + side + " has (risen|fallen) [0-9.]+ points since [A-Z][a-z]+ 20\\d\\d$").test(h.head), side + " title names the side, its change and its start month: " + h.head);
+    else eq(h.head, "The leaders’ " + side + " is much where it started", "no " + side + " change clears");
+  }
+  {
+    const flatSides = copy(); for (const s of [...flatSides.series, ...flatSides.fav.series]) for (const p of Object.values(s.parts || {})) if (p?.since) p.since = { chg: 2, lo: -3, hi: 7 };
+    eq(leadersHead(flatSides, "disapproval").head, "The leaders’ disapproval is much where it started", "a side with no clear change says so");
+    eq(favHead(flatSides, "unfavourability").head, "The leaders’ unfavourability is much where it started", "the same for favourability");
+  }
   for (const [src, field] of [["approval", "disapproval"], ["favourability", "unfavourability"]]) {
     const series = field === "approval" || field === "disapproval" ? L0.series : L0.fav.series;
     ok(series.some(s => s.parts?.[field]?.v.length), `approval and favourability have their own ${field} series`);

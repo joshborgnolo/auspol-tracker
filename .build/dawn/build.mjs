@@ -323,7 +323,10 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek },
-    markup: { viewDeks: (L) => JSON.stringify({
+    markup: { viewHeads: (L) => JSON.stringify({
+      ratings: Object.fromEntries(["net", "approval", "disapproval"].map((m) => [m, leadersHead(L, m).head])),
+      fav: Object.fromEntries(["net", "favourability", "unfavourability"].map((m) => [m, favHead(L, m).head])),
+    }).replace(/</g, "\\u003c"), viewDeks: (L) => JSON.stringify({
       ratings: { net: leadersDek(L), approval: leadersDek(L, "approval"), disapproval: leadersDek(L, "disapproval") },
       fav: { net: favDek(L), favourability: favDek(L, "favourability"), unfavourability: favDek(L, "unfavourability") },
     }).replace(/</g, "\\u003c") } });

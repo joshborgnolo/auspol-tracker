@@ -9590,6 +9590,14 @@ const LDM = JUR ? null : (() => {
       }
     }
     pairs.sort((a, b) => a.off - b.off || a.miss - b.miss || a.x.i - b.x.i);
+    /* Essential asked about the leaders once a month, and some of its nets are filed at the month's end,
+       weeks after the wave came out: after the closest matches, the same calendar month's, exact only */
+    for (const r of ratings) {
+      if (r.R != null || splitHouse(r.house) !== "essential") continue;
+      for (const x of byKey.get("essential|" + r.role) || [])
+        if (x.date.slice(0, 7) === r.date.slice(0, 7) && +x.approve - +x.disapprove === r.net && Math.abs(x.day - DAYn(r.date)) > 8 && (!x.leader || x.leader === r.person))
+          pairs.push({ r, x, off: Math.abs(x.day - DAYn(r.date)), miss: 0 });
+    }
     const used = new Set();
     for (const { r, x } of pairs) {
       if (r.sR != null || used.has(x.i)) continue;
@@ -12897,6 +12905,7 @@ if (!JUR && LDM && leaderModel) {
     const W = weeks.length, r2t = (v) => { let o = r2(v); if (r1(o) !== r1(v)) o = r2(o + (r1(v) > r1(o) ? 0.01 : -0.01)); return o; };
     const q = (a, p) => { const s = Float64Array.from(a).sort(); const i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo); };
     const avg = (a) => { let t = 0; for (const v of a) t += v; return t / a.length; };
+    const quantOf = q;
     const NOWKEY = { Albanese: "alb_net", Taylor: "taylor_net", Hanson: "hanson_net" };
     const cur = LDM.rSeries.filter(({ S }) => S.to > ELECTION.date && S.t1 >= eDay);
     const NOWFAV = { Albanese: "alb_fav", Taylor: "taylor_fav", Hanson: "hanson_fav" };
@@ -12916,7 +12925,7 @@ if (!JUR && LDM && leaderModel) {
       const last = dr[dr.length - 1], diff = last.map((x, i) => x - dr[0][i]);
       out.since = { chg: r1(r1(out.v[out.v.length - 1]) - r1(out.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
       /* the published sides of each question are separate views of the same fitted trend family */
-      const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField]) => {
+      const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField], n) => {
         const q = LDM.part(S, metric, rawField, "now");
         if (!q) return [name, null];
         /* like the net line, a running leader's side reads to the latest poll
@@ -12925,7 +12934,12 @@ if (!JUR && LDM && leaderModel) {
         const qs = idx.filter(i => weeks[i] >= q.t0 && weeks[i] <= to && isoD(weeks[i]) < S.to);
         if (!qs.length) return [name, null];
         const m = ldMoments(q, LDM.stS, qs.map(i => weeks[i])).main;
-        return [name, { i0: qs[0], v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) }];
+        const part = { i0: qs[0], v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) };
+        /* the change since the side's own first week, from the same fit's draws: its view's head rule */
+        const ends = ldDrawReads(q, LDM.stS, [weeks[qs[0]], weeks[qs[qs.length - 1]]], { main: null }, { nDraw: 2000, seed: 20261129 + 10 * k + 2 * n + (metric === "fav") }).main;
+        const diff = ends[1].map((x, i) => 100 * (x - ends[0][i]));
+        part.since = { chg: r1(r1(part.v[part.v.length - 1]) - r1(part.v[0])), lo: r1(quantOf(diff, 0.025)), hi: r1(quantOf(diff, 0.975)) };
+        return [name, part];
       }));
       out.parts = partNames("approval", [["approval", "app"], ["disapproval", "dis"]]);
       const favBySide = partNames("fav", [["favourability", "app"], ["unfavourability", "dis"]]);

@@ -226,12 +226,13 @@ other pages' `<nav class="tabs">`.
 - **Approve and disapprove shares behind past leader ratings** – most past
   terms are filed as net ratings alone. `.build/extract-leader-splits.mjs`
   builds `data/leader-splits.csv` from the extracts in
-  `.build/leader-splits-src/` (Newspoll's archived releases, Wikipedia,
-  AEForecasts' government-leader series, the Resolve and Essential files; its
-  header lists each source). The leadership model attaches a split only to a
+  `.build/leader-splits-src/` (Newspoll's archived releases and tables, Wikipedia,
+  AEForecasts, the Resolve, Essential and Trove files, and checked press and
+  blog reports; `adjudicated.csv` settles disagreements; its header lists each
+  source). The leadership model attaches a split only to a
   net rating it reproduces, and only the Dawn page's approval and disapproval
-  views read it. Newspoll's opposition-leader splits for 1985–1995, and many
-  for 1996–2000, have not been found.
+  views read it. Some ratings still have none, chiefly Newspoll's opposition
+  leader in 2004–06 and Essential's prime minister in early 2008.
 
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend

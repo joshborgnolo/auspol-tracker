@@ -172,14 +172,25 @@ export function leaderMoves(L, series = L.series) {
   return series.filter((s) => !s.to).map((s) => ({ ...s.since, person: s.person, party: s.party, i0: s.i0, from: s.from,
     v: s.v[s.v.length - 1], start: s.v[0], sig: s.since.lo > 0 || s.since.hi < 0 }));
 }
-function ratingHead(L, series, what, none) {
+function ratingHead(L, series, what, none, side) {
   const m = leaderMoves(L, series).filter((x) => x.sig).sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg))[0];
   if (!m) return { head: none, lead: null };
-  const since = m.from > L.election.date ? "since taking the job" : m.i0 === 0 ? "since the election" : "since " + monthYear(L.weeks[m.i0].slice(0, 7));
+  /* a side's line starts when a poll first printed it, so it is dated by that month, never by the election or the job */
+  const since = !side && m.from > L.election.date ? "since taking the job" : !side && m.i0 === 0 ? "since the election" : "since " + monthYear(L.weeks[m.i0].slice(0, 7));
   return { head: m.person + "\u2019s " + what + " has " + (m.chg > 0 ? "risen " : "fallen ") + f1(Math.abs(m.chg)) + " points " + since, lead: m };
 }
-export const leadersHead = (L) => ratingHead(L, L.series, "net rating", "The leaders\u2019 ratings are much where they started");
-export const favHead = (L) => ratingHead(L, L.fav.series, "net favourability", "The leaders\u2019 favourability is much where it started");
+/* one side of a question as series ratingHead can read: its own line, first week and change */
+const sideSeriesOf = (series, side) => series.filter((s) => s.parts?.[side]?.since).map((s) => ({ ...s, ...s.parts[side] }));
+const sideHead = (L, series, side) => ratingHead(L, sideSeriesOf(series, side), side, "The leaders\u2019 " + side + " is much where it started", true);
+export const leadersHead = (L, mode = "net") => mode === "net"
+  ? ratingHead(L, L.series, "net rating", "The leaders\u2019 ratings are much where they started") : sideHead(L, L.series, mode);
+export const favHead = (L, mode = "net") => mode === "net"
+  ? ratingHead(L, L.fav.series, "net favourability", "The leaders\u2019 favourability is much where it started") : sideHead(L, L.fav.series, mode);
+/* a side's view runs from the first week any leader's line of it does, which can be months after polling day */
+const sinceSide = (L, series, side) => {
+  const starts = sideSeriesOf(series, side).map((s) => s.i0);
+  return starts.length ? "since " + monthYear(L.weeks[Math.min(...starts)].slice(0, 7)) : sinceElection(L);
+};
 const sinceElection = (L) => { const [y, mo] = L.election.date.split("-").map(Number); return "since the " + MONF[mo - 1] + " " + y + " election"; };
 export const leadersDek = (L, mode = "net") => {
   const wording = {
@@ -187,7 +198,7 @@ export const leadersDek = (L, mode = "net") => {
     approval: "% approving each leader\u2019s job performance",
     disapproval: "% disapproving of each leader\u2019s job performance",
   }[mode];
-  return wording + ", " + sinceElection(L);
+  return wording + ", " + (mode === "net" ? sinceElection(L) : sinceSide(L, L.series, mode));
 };
 export const favDek = (L, mode = "net") => {
   const wording = {
@@ -195,7 +206,7 @@ export const favDek = (L, mode = "net") => {
     favourability: "% having a favourable opinion of each leader",
     unfavourability: "% having an unfavourable opinion of each leader",
   }[mode];
-  return wording + ", " + sinceElection(L);
+  return wording + ", " + (mode === "net" ? sinceElection(L) : sinceSide(L, L.fav.series, mode));
 };
 
 /* a share as the nearest plain fraction a reader would say (the site's

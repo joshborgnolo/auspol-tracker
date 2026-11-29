@@ -473,16 +473,18 @@ const sideYears=(M,mode)=>{const of=role=>yearRuns(M.history.filter(h=>h.role===
 /* whether any past-term line of this side is in the window */
 const sideShows=(M,mode,a,b)=>M.history.some(h=>(h.parts?.[mode]||[]).some(p=>p[0]>=a&&p[0]<=Math.min(b,CUR.a-1e-6)));
 const VIEW_NAMES={ratings:{net:'net approval',approval:'approval',disapproval:'disapproval'},fav:{net:'net favourability',favourability:'favourability',unfavourability:'unfavourability'}};
-const VIEW_DEKS={{viewDeks}};
+const VIEW_DEKS={{viewDeks}},VIEW_HEADS={{viewHeads}};
+/* the title and the line under it say what the chart below them draws */
+const paintWords=(id,mode)=>{$('#'+id+'-h').textContent=VIEW_HEADS[id][mode];$('#'+id+'-dek').textContent=VIEW_DEKS[id][mode]};
 const ASKED={ratings:'approval of, or satisfaction with, each leader’s job performance',fav:'whether voters see each leader favourably or unfavourably'};
 function noteFor(id,M,c){
   const mode=VIEW[id];
   useWindow(c);
-  $('#'+id+'-dek').textContent=VIEW_DEKS[id][mode];
+  paintWords(id,mode);
   const parts=Object.keys(VIEW_NAMES[id]).slice(1),missing=parts.every(p=>!offersComponent(M,p));
   if(missing||mode!=='net'&&!offersComponent(M,mode)){
     VIEW[id]='net';
-    $('#'+id+'-dek').textContent=VIEW_DEKS[id].net;
+    paintWords(id,'net');
     const button=$('#'+id+'-view'),next=nextView(id,M,'net');
     button.disabled=next==='net';
     button.title=missing?'No separate shares are on file for this period':'';
