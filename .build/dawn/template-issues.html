@@ -48,6 +48,8 @@
 .pickend{cursor:pointer;outline:none}
 /* eight names need a plot they can stand beside their lines in: on a short screen the panel grows */
 @media(max-height:760px){#over-time.sec{height:auto;overflow:visible}#over-time .fig{min-height:340px}}
+/* on a phone it takes what the heading, controls and note leave, so the panel shows whole */
+@media(max-width:720px) and (max-height:760px){#over-time .fig{min-height:clamp(235px,calc(100svh - 396px),340px)}}
 .pickend:focus-visible rect{stroke:var(--ink);stroke-width:1.5}
 #ownership-history .ctl,#over-time .ctl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
 #ownership-history .opts,#over-time .opts{margin-top:0}

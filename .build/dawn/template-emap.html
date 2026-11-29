@@ -42,6 +42,8 @@
 .em-list small{grid-area:d;font-size:12.5px;color:rgb(238 238 255/.7);font-variant-numeric:tabular-nums}
 @media(max-width:359px){.em-list{column-gap:8px}.em-list span{font-size:11.5px;gap:4px}.em-list span::before{width:7px;height:7px}}
 @media(max-height:660px){.em-hero .now-d{font-size:13px}.em-chapeau{margin-top:6px;font-size:19px}.em-list li{padding:4px 0}.em-list b{font-size:24px}}
+/* a phone under 760px tall: the chambers close up so the Senate's last row shows */
+@media(max-width:720px) and (max-height:760px){.em-hero .now-d{font-size:13px;line-height:1.35}.em-chambers{gap:8px}.em-chapeau{margin-top:4px;font-size:19px}.em-bar{height:24px}.em-maj span{font-size:11px}.em-list{margin-top:3px}.em-list li{padding:3px 0;row-gap:0}.em-list span{font-size:12.5px}.em-list b{font-size:23px}}
 
 /* the map's own type, set in Dawn's face (its canvas asks for it by name) */
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300 700;font-display:swap;src:url("{{FONT}}") format("woff2")}
