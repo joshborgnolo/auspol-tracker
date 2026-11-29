@@ -1246,6 +1246,20 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(im.scores.filter(r => r.house === "scanlon" && r.label === "2025").every(r => r.v === 51), "immigration: the backtest scores 2025 as first printed, and never a figure published a year late");
   ok(im.trend.every((r,i) => (!i || r.x > im.trend[i-1].x) && 0 < r.lo && r.lo < r.v && r.v < r.hi && r.hi < 100), "immigration: chronological estimates within their probability intervals");
   ok(im.scores.some(r => r.last != null) && im.scores.every(r => Number.isFinite(r.expanded.v) && Number.isFinite(r.direct.v)), "immigration: both models tested on the same targets");
+  {
+    const { SETTINGS, accuracyNote, leanNote } = await import("./dawn/immigration-model.mjs");
+    ok(Object.values(SETTINGS).every((g) => g.length >= 6 && g.every((v, i) => !i || v > g[i - 1])), "immigration: all three settings are weighed over a range, none fixed");
+    ok(im.check.accuracy.n >= 20 && im.check.accuracy.model > 0 && im.check.accuracy.last > 0, "immigration: the accuracy claim rests on every past reading it can be tried on, not a handful");
+    assert.deepEqual(im.notes, [accuracyNote(im.check.accuracy), leanNote(im.check.lean)], "immigration: the page's two verdicts are the rules' own"); n++;
+    ok(Object.keys(im.check.lean.without).sort().join() === [...new Set(im.rows.map((r) => r.house))].sort().join() && im.check.lean.all === im.trend.at(-1).v, "immigration: today's figure is retried without each survey in turn");
+    /* each verdict, only where its figures carry it */
+    ok(accuracyNote({ n: 23, model: 5.65, last: 5.26, t: 0.54 }).includes("did no better or worse than repeating that survey’s last figure: missing by 5.7 points on average against 5.3, not a significant difference."), "immigration: a gap within chance is called neither way");
+    ok(accuracyNote({ n: 23, model: 3.1, last: 5.2, t: -2.4 }).includes("came closer than repeating that survey’s last figure, missing by 3.1 points"), "immigration: closer only when significant");
+    ok(accuracyNote({ n: 23, model: 6.9, last: 5.2, t: 2.1 }).includes("did worse than repeating"), "immigration: and worse when it is");
+    eq(leanNote({ all: 54.47, without: { scanlon: 55.29, secnewgate: 57.44, resolve: 54.52 } }), "Today’s figure leans most on SEC Newgate: without its readings it would be 57.4%, not 54.5%.");
+    eq(leanNote({ all: 54.47, without: { scanlon: 55.29, secnewgate: 53.9 } }), "Leaving out any one survey moves today’s figure by less than a point.");
+    ok(/model\.notes\.map\(\(s\) => <p key=\{s\}>/.test(fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8")), "immigration: both verdicts are printed under Surveys and method");
+  }
   eq(JSON.stringify(data.slides), JSON.stringify(slides), "opinion: the page's slides are today's");
   const po = built.match(/href="\.\.\/(po\.[0-9a-f]{8}\.json)"/)[1], app = built.match(/src="\.\.\/(po-app\.[0-9a-f]{8}\.js)"/)[1];
   eq(fs.readFileSync(path.join(ROOT, "dawn", po), "utf8"), fs.readFileSync(path.join(A, "oneoffs-source.json"), "utf8"), "opinion: its sidecar is the site's own");

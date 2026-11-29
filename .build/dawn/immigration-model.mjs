@@ -1,6 +1,15 @@
 // Gaussian random walk on log odds, with constant survey/method offsets.
 // Conditioning its joint normal distribution gives both historical smoothing
-// and forward prediction. Each fit integrates over the volatility grid.
+// and forward prediction. Each fit integrates over a grid of three settings,
+// each point weighted by how well it explains the readings: how fast opinion
+// moves, how far surveys differ, and the noise in a reading beyond sampling.
+// The last two were fixed at 0.25 and 0.07 until 2026-11-29; the readings put
+// 0.25 about 12 to 1 behind the best value, and a fixed one can never learn
+// from the next side-by-side survey. It is a change of design, not a proven
+// gain: predicting each reading from earlier ones, neither does significantly
+// better than the other, or than repeating the survey's last figure (the page
+// says which, by rule: accuracyNote). Smoother trends (Matern 3/2 and 5/2)
+// were tried and predicted the next reading worse than the random walk.
 //
 // The line is on the terms of Scanlon's current (blended) survey, whose offset
 // is zero. Scanlon's two side-by-side surveys are what tie its earlier methods
@@ -19,6 +28,9 @@ const yearOf=iso=>Number(iso.slice(0,4))+(Date.parse(iso.slice(0,10))-Date.UTC(+
 const METHOD={telephone:'telephone',lia:'LiA',blended:'current',panel:'panel'};
 // the 2026 report: it first printed the blended 2025 figure and revised the Life in Australia one
 const REPORT_2026=yearOf('2026-11-05');
+
+// a reading as it stood at the time: first printed figures, before any revision
+const vintage=(q,at)=>q.firstPrinted!=null && at<REPORT_2026 ? {...q,v:q.firstPrinted} : q;
 
 function observations(block){
   const rows=[];
@@ -44,10 +56,17 @@ function observations(block){
 
 const anchor='scanlon-current';
 const baseYear=2007;
+// the grid, each setting roughly log-spaced and every point equally likely beforehand (all on log odds)
+export const SETTINGS={
+  speed:[.08,.12,.18,.24,.32,.40,.55,.75],     // sd of the walk over a year
+  offset:[.04,.07,.12,.18,.25,.35],            // sd of a survey method's lean against the anchor
+  extra:[.01,.03,.05,.07,.10,.14],             // sd of a reading's noise beyond its sampling error
+};
+const GRID=SETTINGS.speed.flatMap(speed=>SETTINGS.offset.flatMap(offset=>SETTINGS.extra.map(extra=>({speed,offset,extra}))));
 function fit(rows){
-  const settings=[.12,.24,.40,.65].map(speed=>{
-    const cov=(a,b)=>1+speed**2*(Math.min(a.x,b.x)-baseYear)+(a.key===b.key&&a.key!==anchor?.25**2:0);
-    const noise=r=>((r.se/(r.v*(1-r.v/100)))**2+.07**2);
+  const settings=GRID.map(({speed,offset,extra})=>{
+    const cov=(a,b)=>1+speed**2*(Math.min(a.x,b.x)-baseYear)+(a.key===b.key&&a.key!==anchor?offset**2:0);
+    const noise=r=>((r.se/(r.v*(1-r.v/100)))**2+extra**2);
     const L=[],z=[];
     let score=0;
     for(const [i,r] of rows.entries()){
@@ -74,9 +93,11 @@ function fit(rows){
     return {score,predict};
   });
   const max=Math.max(...settings.map(s=>s.score));
-  const weights=settings.map(s=>Math.exp(s.score-max)),total=weights.reduce((a,b)=>a+b);
+  // settings carrying under a millionth of the weight add nothing and are not carried
+  const kept=settings.filter(s=>s.score-max>-14);
+  const weights=kept.map(s=>Math.exp(s.score-max)),total=weights.reduce((a,b)=>a+b);
   return target=>{
-    const mix=settings.map(s=>s.predict(target));
+    const mix=kept.map(s=>s.predict(target));
     // Normal CDF approximation, absolute error below 1e-6.
     const cdf=x=>{
       const a=Math.abs(x),t=1/(1+.2316419*a);
@@ -95,10 +116,39 @@ function fit(rows){
   };
 }
 
+const HOUSE={scanlon:'Scanlon',lowy:'Lowy',resolve:'Resolve',secnewgate:'SEC Newgate'};
+const houseName=h=>HOUSE[h]||h;
+/* each reading predicted from the ones published before it, beside that survey's own last figure.
+   `t` is the paired difference in misses over its standard error */
+function accuracy(direct){
+  const cases=[];
+  for(const r of direct.filter(r=>r.available<=r.x+.5)){
+    const prior=direct.filter(q=>q.available<r.x && q.x<r.x).map(q=>vintage(q,r.x));
+    const last=prior.filter(q=>q.key===r.key||q.house===r.house).at(-1);
+    if(prior.length<8||!last)continue;
+    const actual=vintage(r,r.x).v;
+    cases.push({model:Math.abs(actual-fit(prior)(vintage(r,r.x)).v),last:Math.abs(actual-last.v)});
+  }
+  const n=cases.length,mean=k=>cases.reduce((s,c)=>s+c[k],0)/n,gap=cases.map(c=>c.model-c.last),m=gap.reduce((a,b)=>a+b,0)/n;
+  const se=Math.sqrt(gap.reduce((s,v)=>s+(v-m)**2,0)/(n-1)/n);
+  return {n,model:+mean('model').toFixed(2),last:+mean('last').toFixed(2),t:se?+(m/se).toFixed(2):0};
+}
+export function accuracyNote({n,model,last,t}){
+  const misses=`missing by ${model.toFixed(1)} points on average against ${last.toFixed(1)}`;
+  const lead=`Asked to predict each of ${n} past readings from those published before it, the model`;
+  if(t<=-2)return `${lead} came closer than repeating that survey’s last figure, ${misses}.`;
+  if(t>=2)return `${lead} did worse than repeating that survey’s last figure, ${misses}.`;
+  return `${lead} did no better or worse than repeating that survey’s last figure: ${misses}, not a significant difference.`;
+}
+/* the survey today's figure leans on most: what it would be without each one in turn */
+export function leanNote({all,without}){
+  const [house,v]=Object.entries(without).sort((a,b)=>Math.abs(b[1]-all)-Math.abs(a[1]-all))[0];
+  if(Math.abs(v-all)<1)return 'Leaving out any one survey moves today’s figure by less than a point.';
+  return `Today’s figure leans most on ${houseName(house)}: without its readings it would be ${v.toFixed(1)}%, not ${all.toFixed(1)}%.`;
+}
+
 export function immigrationModel(block){
   const all=observations(block),scores=[];
-  // a reading as it stood at the time: first printed figures, before any revision
-  const vintage=(q,at)=>q.firstPrinted!=null && at<REPORT_2026 ? {...q,v:q.firstPrinted} : q;
   // targets: readings published in their own cycle (the blended 2025 figure came a year late)
   for(const r of all.filter(r=>r.direct && r.available<=r.x+.5)){
     const target=vintage(r,r.x);
@@ -119,6 +169,9 @@ export function immigrationModel(block){
   const first=rows[0].x,last=rows.at(-1).x;
   const times=[...new Set([...rows.map(r=>r.x),...Array.from({length:Math.floor((last-first)*12)},(_,i)=>first+(i+1)/12)])].sort((a,b)=>a-b);
   const trend=times.map(x=>({x,...estimate({x,key:anchor})}));
-  return {trend,rows:rows.map(({x,label,v,house,key,method})=>({x,label,v,house,key,...(method?{method}:{})})),pooled,scores,
+  const today=trend.at(-1);
+  const without=Object.fromEntries([...new Set(rows.map(r=>r.house))].map(h=>[h,fit(rows.filter(r=>r.house!==h))({x:today.x,key:anchor}).v]));
+  const check={accuracy:accuracy(all.filter(r=>r.direct)),lean:{all:today.v,without}};
+  return {trend,check,notes:[accuracyNote(check.accuracy),leanNote(check.lean)],rows:rows.map(({x,label,v,house,key,method})=>({x,label,v,house,key,...(method?{method}:{})})),pooled,scores,
     sources:Object.fromEntries(Object.entries(history).map(([k,v])=>[k,v.source]))};
 }
