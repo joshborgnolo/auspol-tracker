@@ -842,7 +842,14 @@ const along=(pts,x)=>{if(!pts.length||x<pts[0].x-1e-6||x>pts[pts.length-1].x+1e-
 
 /*@end format*/
 /* ---------- the time window, shared by both charts (the site's: ‹ › step a term or page a span) ---------- */
-const REACH=()=>({lo:HIST&&HIST.terms.length?HIST.terms[0].a:CUR.a,hi:NOWX+.02});
+const REACH=()=>{
+  const lo=HIST&&HIST.terms.length?HIST.terms[0].a:CUR.a;
+  if(typeof GRP!=="undefined"&&GRP&&typeof GIDX!=="undefined"&&GIDX[GRP]&&typeof GHIST!=="undefined"&&GHIST?.terms?.length){
+    const term=GHIST.terms.find(t=>t.sets?.[GIDX[GRP].setId]?.[GRP]);
+    if(term)return {lo:term.a,hi:NOWX+.02};
+  }
+  return {lo,hi:NOWX+.02};
+};
 const SPANS=[{id:'6',label:'6 mo',years:.5},{id:'term',label:'Term'},{id:'10',label:'10 yrs',years:10},{id:'all',label:'All'}];
 let WIN={kind:'term',year:CUR.year};
 const winRange=w=>{const {lo,hi}=REACH();if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};

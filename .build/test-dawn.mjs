@@ -218,6 +218,18 @@ const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
   eq(proper.map(optionLabel).join("|"), proper.join("|"), "proper nouns and abbreviations retain their capital letters");
 }
 
+/* a group's All starts where that group's history actually starts */
+{
+  const source = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dawn/template.html"), "utf8").match(/const REACH=\(\)=>\{[\s\S]*?\n\};/)[0];
+  const base = { HIST: { terms: [{ a: 1946 }] }, CUR: { a: 2025.34 }, NOWX: 2026.9 };
+  const start = ctx => vm.runInNewContext(`${source};REACH()`, { ...base, ...ctx }).lo;
+  eq(start({}), 1946, "All voters still span the whole primary history");
+  const groups = {}, byName = { Men: { setId: "gender" }, Renting: { setId: "tenure" } };
+  const history = { terms: [{ a: 1946 }, { a: 1987.5, sets: { gender: { Men: {} } } }, { a: 2004.4, sets: { tenure: { Renting: {} } } }] };
+  eq(start({ GRP: "Men", GROUPS: groups, GHIST: history, GIDX: byName }), 1987.5, "All follows a demographic's first available term, not the global first term");
+  eq(start({ GRP: "Renting", GROUPS: groups, GHIST: history, GIDX: byName }), 2004.4, "changing demographic follows that selector's own history, not the longest group's");
+}
+
 /* the comparison switch only offers a rival where that series has readings */
 {
   const src = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dawn/template.html"), "utf8");
