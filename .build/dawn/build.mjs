@@ -372,7 +372,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
   const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);
   const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
-    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
       countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
   /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
      each entry's first line cut the way the main site's menu cuts it */

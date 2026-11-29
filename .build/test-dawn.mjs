@@ -1455,6 +1455,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(P.driftHead({ v: -3, ci: 2 }, { v: 1, ci: 2.8 }), "Against the Coalition, pollsters’ own figures have moved towards the Coalition", "prefs: a clear move");
   eq(P.driftHead({ v: -1, ci: 2 }, { v: 1, ci: 2.8 }), "Pollsters’ own two-party figures haven’t clearly moved from fixed flows", "prefs: neither clear");
 
+  /* the counts at past elections, and their head's rules */
+  const F = M.flowHistory.fed, REC = PF.record;
+  eq(REC.groups.find((g) => g.id === "grn").pts.at(-1).v, F.grn.at(-1), "prefs record: the newest count as the main site has it");
+  eq(REC.groups.flatMap((g) => g.pts).length, [...F.grn, ...F.onp, ...F.oth].filter((v) => v != null).length, "prefs record: every figure, no gap filled");
+  ok(REC.groups.every((g) => g.pts.every((p) => (p.err != null) === F.estYears.includes(p.y))), "prefs record: estimates alone carry a miss");
+  const rec = (grn, onp, oth) => P.flowRecord({ years: [2016, 2019, 2022, 2025], grn, onp, oth });
+  eq(P.histHead(rec([80, 81, 82, 85], [40, 38, 36, 25], [40, 50, 45, 46])), "In 2025 the Greens’ flow to Labor was the highest counted, and One Nation’s the lowest", "prefs record: a high and a low");
+  eq(P.histHead(rec([80, 81, 82, 85], [40, 38, 36, 37], [40, 44, 45, 46])), "In 2025 the Greens’ and other voters’ flows to Labor were the highest counted", "prefs record: two highs");
+  eq(P.histHead(rec([80, 86, 82, 83], [40, 24, 36, 30], [40, 50, 45, 46])), "In 2025 the biggest change was in One Nation’s flow to Labor: down 6.0 points on 2022", "prefs record: no end of the range");
+  /* an estimate is no count: it neither sets nor blocks a record */
+  eq(P.histHead(P.flowRecord({ years: [1993, 2019, 2022, 2025], estYears: [1993], grn: [90, 81, 82, 85], grnErr: [3], onp: [null, null, null, null], onpErr: [null], oth: [40, 50, 45, 46], othErr: [2] })),
+    "In 2025 the Greens’ flow to Labor was the highest counted", "prefs record: counts alone");
+
   /* the change log: every entry drawn, none reworded */
   const L = await import("./dawn/changelog-data.mjs");
   const log = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "changelog.json"), "utf8"));

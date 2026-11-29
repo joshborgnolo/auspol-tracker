@@ -41,6 +41,10 @@
 .pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
 .pf-marks span{display:inline-flex;align-items:center;gap:6px}
 #over-svg{--dot:.95}
+#record .src a{color:inherit}
+/* the elections: a short screen lengthens the panel rather than squashing the plot */
+#record.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+#record .fig{min-height:250px}
 /* the counts: a row a voter group on one 0–100 scale; every mark is named, with its figure, under it */
 /* a row a group: tall where they need to be, so the panel grows rather than clipping them */
 #counts.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
@@ -135,6 +139,18 @@
     <div class="pf-marks ct-key" id="counts-key"></div>
     <div class="ct" id="counts-rows"></div>
     <p class="src" id="counts-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="record" data-sec="prefs" aria-labelledby="record-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="record-h">{{recordHead}}</h2><p class="dek" id="record-dek"></p></header>
+    <div class="pf-reads" id="record-reads"></div>
+    <div class="fig" id="record-fig"><div class="tip" aria-live="polite"></div><svg id="record-svg" tabindex="0" aria-label="Line chart of each voter group’s preferences to Labor over the Coalition at past federal elections. Use the left and right arrow keys to read values."></svg></div>
+    <div class="pf-marks" id="record-key"></div>
+    <p class="src" id="record-src"></p>
+    <div class="sr"><table id="record-table"></table></div>
   </div>
 </section>
 
@@ -263,6 +279,39 @@ function paintCounts(){
     :'Only DemosAU asks voters to choose between the Coalition and One Nation, in its quarterly MRP.');
 }
 
+/* ---------- the counts at past elections: Labor v Coalition only, whatever contest is picked ---------- */
+const REC=DATA.record;
+const elX=y=>{const t=TERMS.find(q=>q.year===y);return t?t.a:y+.5};
+const abbrOf=id=>id==='onp'?'ON':id==='grn'?'GRN':'OTH';
+/* a mark that is not a poll: a line of no length with round caps, so no pointer reads it as one */
+const spot=(x,y,color)=>({color,pts:[{x,y},{x:x+1e-4,y}],w:6.5});
+function recordScene(){
+  const x0=elX(REC.from)-1,x1=elX(REC.last)+.8;
+  const S={x0,x1,ys:20,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:f1};
+  const every=[...new Set(REC.groups.flatMap(g=>g.pts.map(p=>p.y)))].sort();
+  /* a group with no figure at an election leaves a gap, never a line across it */
+  for(const g of REC.groups){
+    let run=[];const flush=()=>{if(run.length>1)S.lines.push({color:g.color,pts:run,w:2.4});run=[]};
+    for(const y of every){const p=g.pts.find(q=>q.y===y);if(!p){flush();continue}
+      const x=elX(y);run.push({x,y:p.v});
+      if(p.err!=null){S.lines.push({color:g.color,pts:[{x,y:p.v-p.err},{x,y:p.v+p.err}],w:1.4,op:.55});S.rings.push({x,y:p.v,color:g.color,r:3.6})}
+      else S.lines.push(spot(x,p.v,g.color))}
+    flush();
+  }
+  S.stops=every.map(y=>({x:elX(y),label:y+' election',sub:REC.estYears.includes(y)?'estimates':'the count',
+    items:REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);return p&&{color:g.color,tc:g.color,y:p.v,v:p.v,ring:p.err!=null,txt:abbrOf(g.id)+' '+f1(p.v)+(p.err!=null?' ±'+f1(p.err):'')}}).filter(Boolean).sort((a,b)=>b.v-a.v)}));
+  S.ends=REC.groups.map(g=>{const p=g.pts[g.pts.length-1];return {color:g.color,y:p.v,name:g.name,abbr:abbrOf(g.id),v:p.v}}).sort((a,b)=>b.y-a.y);S.endX=elX(REC.last);
+  S.govs=govBlocks(x0,x1);S.govShade=1;
+  S.events=[];
+  return S;
+}
+const record=chart({fig:$('#record-fig'),svg:$('#record-svg'),scene:recordScene,words:()=>({head:'Elections since '+REC.from,sub:''})});
+$('#record-dek').textContent=`% of each group’s preferences to Labor over the Coalition at federal House elections, ${REC.from}–${REC.last}`;
+$('#record-reads').innerHTML=REC.groups.map(g=>{const [was,is]=g.pts.slice(-2),d=Math.round((is.v-was.v)*10)/10;return `<span style="--c:${g.color}"><i></i>${esc(g.name)} <b>${f1(is.v)}%</b><small style="color:var(--mute);font-size:12px">${sgn(d)} on ${was.y}</small></span>`}).join('');
+$('#record-key').innerHTML=`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="3.6" style="fill:var(--ink2)"/></svg>Count</span><span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0 -7V-4M0 4V7" style="stroke:var(--ink2)" stroke-width="1.4"/><circle r="3.8" fill="none" style="stroke:var(--ink2)" stroke-width="1.5"/></svg>Estimate and its likely miss</span>`;
+$('#record-src').innerHTML=esc(`Electoral Commission counts from 1996: to ${REC.classicTo}, of the seats that finished Labor v Coalition; after that, of every seat, so ${REC.last} differs a little from the count above. ${REC.estYears[0]}–${String(REC.estYears[REC.estYears.length-1]).slice(2)} are this site’s estimates; each bar is how far the method missed, nine times in ten, on later counts. Gaps have no figure. Contests with One Nation have no such record.`)+' <a href="/flows-explained/">States, Senate and seat types on the main site ›</a>';
+$('#record-table').innerHTML=`<caption>Preferences to Labor over the Coalition at federal elections, %</caption><tr><th>Election</th>${REC.groups.map(g=>`<th>${esc(g.name)}</th>`).join('')}</tr>`+[...new Set(REC.groups.flatMap(g=>g.pts.map(p=>p.y)))].sort().map(y=>`<tr><td>${y}${REC.estYears.includes(y)?' (estimate)':''}</td>${REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);return `<td>${p?f1(p.v)+(p.err!=null?' ±'+f1(p.err):''):''}</td>`}).join('')}</tr>`).join('');
+
 /* ---------- pollsters' own two-party figures against fixed flows ---------- */
 const DR=DATA.drift;
 function driftScene(narrow){
@@ -309,7 +358,7 @@ function paintContest(){
 }
 conSegs.forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===CON)return;CON=b.dataset.c;paintContest();paintNow()}));
 paintContest();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();drift.draw()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();record.draw();drift.draw()});
 
 /*{{SHARED:nav}}*/
 }

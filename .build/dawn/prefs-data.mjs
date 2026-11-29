@@ -13,6 +13,7 @@
      few waves) says so.
    - The counts: the 2025 count for Labor against the Coalition; against One Nation, how few federal
      counts have tested the pairing; none for the Coalition against One Nation.
+   - The record: see histHead, below.
    - The drift: a contest's current move is said only when it clears its own 95% margin. */
 import { engine } from "./disagree-data.mjs";
 
@@ -66,6 +67,39 @@ export function driftHead(co, on) {
   return "Pollsters’ own two-party figures haven’t clearly moved from fixed flows";
 }
 
+/* The counted flows at past federal elections (D.flowHistory.fed, the explainer chart's Labor v
+   Coalition House series: the AEC's counts from 1996, the site's estimates for 1984-93). The head,
+   by rule, over the counts alone: the groups whose newest flow is the highest or the lowest on
+   record (of three counts or more); none, the biggest change since the election before. */
+export const HIST_GROUPS = [["grn", "Greens", "the Greens’"], ["onp", "One Nation", "One Nation’s"], ["oth", "Other", "other voters’"]];
+export function flowRecord(fed) {
+  const est = new Set(fed.estYears || []);
+  const groups = HIST_GROUPS.map(([id, name, poss]) => ({ id, name, poss, color: PARTY[id].color,
+    pts: fed.years.map((y, i) => (fed[id][i] == null ? null : { y, v: fed[id][i], ...(est.has(y) ? { err: fed[id + "Err"][i] } : {}) })).filter(Boolean) }));
+  return { from: fed.years[0], last: fed.years[fed.years.length - 1], estYears: [...est],
+    classicTo: Math.max(0, ...(fed.hollowYears || [])), groups };
+}
+export function histHead(h) {
+  const ends = { highest: [], lowest: [] }, moves = [];
+  for (const g of h.groups) {
+    const counts = g.pts.filter((p) => p.err == null), now = counts[counts.length - 1];
+    if (!now || now.y !== h.last || counts.length < 2) continue;
+    const before = counts.slice(0, -1);
+    if (counts.length >= 3 && before.every((p) => p.v < now.v)) ends.highest.push(g);
+    else if (counts.length >= 3 && before.every((p) => p.v > now.v)) ends.lowest.push(g);
+    moves.push({ g, from: before[before.length - 1], d: r1(now.v - before[before.length - 1].v) });
+  }
+  const said = Object.entries(ends).filter(([, gs]) => gs.length).map(([end, gs]) => ({ end, gs }));
+  if (said.length) {
+    const flow = (gs) => list(gs.map((g) => g.poss)) + (gs.length > 1 ? " flows to Labor were" : " flow to Labor was");
+    const [a, b] = said;
+    return "In " + h.last + " " + flow(a.gs) + " the " + a.end + " counted" + (b ? ", and " + list(b.gs.map((g) => g.poss)) + " the " + b.end : "");
+  }
+  const m = moves.sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+  if (!m || !m.d) return "Preference flows to Labor at past federal elections";
+  return "In " + h.last + " the biggest change was in " + m.g.poss + " flow to Labor: " + (m.d > 0 ? "up " : "down ") + Math.abs(m.d).toFixed(1) + " points on " + m.from.y;
+}
+
 export function prefsData(assets, source, base) {
   const { AP, D } = engine(assets, source);
   const FF = D.flowForced, T = D.flowTables, story = AP.flowStory();
@@ -109,10 +143,13 @@ export function prefsData(assets, source, base) {
   /* the newest forced-choice answers on the page */
   const newest = [...FF.vsCoal.map((w) => ({ ...w, who: "RedBridge/Accent" })), ...FF.vsOn.map((w) => ({ ...w, who: "RedBridge/Accent" })),
     ...(FF.demosOn || []).map((w) => ({ ...w, who: "DemosAU" }))].reduce((a, b) => (!a || b.date > a.date ? b : a), null);
+  const fed = D.flowHistory && D.flowHistory.fed;
+  if (!fed) return null;
+  const record = flowRecord(fed);
   const lead = D.latest.rivalLead === "alp_on" ? "on" : "co";
   return {
     asOf: base.asOf, election: base.election, terms: base.terms, events: base.events,
     newest: newest ? "The newest are " + newest.who + "’s, polled " + newest.win + "." : "",
-    lead, contests, drift, driftHead: driftHead(co && co.now, on && on.now),
+    lead, contests, record: { ...record, head: histHead(record) }, drift, driftHead: driftHead(co && co.now, on && on.now),
   };
 }
