@@ -978,8 +978,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(line([-5, 2, 3, 4], -5), "Worst since 1990 (L0)", "a tie counts against this term");
   eq(cycleHead(mk([1, 2, 3], -5), "primary", "points"), "No government on record has lost this much primary vote 18 months in", "the record head");
   eq(cycleHead(mk([1, 2, 3], -5), "primary"), "No government on record has lost a larger share of its primary vote 18 months in", "the primary charts open on the share");
+  eq(cycleHead(mk([1, 2, 3, -5], -5), "primary"), "Only one government on record has lost a larger share of its primary vote 18 months in", "the second-place headline uses larger too");
   eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary", "points"), "Not since L0’s 1990 term has a government lost this much primary vote 18 months in");
-  eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary"), "Not since L0’s 1990 term has a government lost this big a share of its primary vote 18 months in");
+  eq(cycleHead(mk([-9, 2, 1, 0], -5), "primary"), "Not since L0’s 1990 term has a government lost this large a share of its primary vote 18 months in");
   eq(cycleHead(mk([-9, 2, 1, 0, -6], -5, "net"), "net"), "Only one prime minister since L0’s 1990 term has been rated lower 18 months in");
   eq(cycleHead(mk([-9, 2, 1, 0], 2), "primary"), "The government’s primary vote has not fallen since the election, 18 months in");
   /* 10 points from 50 is a smaller share than 8 from 32 */
@@ -987,7 +988,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   two.terms[0].base = { primary: 50 }; two.terms[3].base = { primary: 32 };
   eq(cycleRankLine(cycleRank(two, "primary", "points")), "Worst since 1990 (L0)", "in points the bigger fall is worse");
   eq(cycleRankLine(cycleRank(two, "primary")), "Worst on record, back to 1990", "as a share the smaller start loses more");
-  ok(cycleDek(two, "primary").endsWith(". L0’s 1990 term lost more points by this stage, but from a bigger starting vote."), "the share dek names a term that lost more points");
+  ok(cycleDek(two, "primary").endsWith(". L0’s 1990 term lost more points by this stage, but from a larger starting vote."), "the share dek names a term that lost more points");
   ok(!cycleDek(two, "primary", "points").includes("starting vote"), "and the points dek has no need to");
   eq(cycleMode("net") + cycleMode("tpp") + cycleMode("ppmm"), "pointspointspoints", "only the primary votes are read as shares");
   for (const k of ["primary", "oppr"]) {

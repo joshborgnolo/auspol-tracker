@@ -380,9 +380,9 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
   if (mode === "share" && r.kind !== "gain" && r.kind !== "unread") {
     const own = " share of its primary vote";
     if (r.kind === "record") return "No " + H.who + " on record has lost a larger" + own + when;
-    if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (H.who === "opposition" ? "an " : "a ") + H.who + " lost this big a" + own + when;
-    if (r.kind === "second") return "Only one " + H.who + (r.W ? " since " + termOf(r.W) : " on record") + " has lost a bigger" + own + when;
-    return "The share of its primary vote the " + H.who + " has lost is the " + ordinal(r.place) + " biggest of " + r.of + " terms" + when;
+    if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (H.who === "opposition" ? "an " : "a ") + H.who + " lost this large a" + own + when;
+    if (r.kind === "second") return "Only one " + H.who + (r.W ? " since " + termOf(r.W) : " on record") + " has lost a larger" + own + when;
+    return "The share of its primary vote the " + H.who + " has lost is the " + ordinal(r.place) + " largest of " + r.of + " terms" + when;
   }
   if (r.kind === "record") return "No " + H.who + " on record has " + H.did + when;
   if (r.kind === "since") return "Not since " + termOf(r.W) + " has a " + H.who + " " + H.did + when;
@@ -402,7 +402,7 @@ const SHARE_DEKS = {
   oppr: "Change in the opposition’s primary vote since each election, as a % of the vote it won there",
 };
 /* past terms that have lost more points than this one but a smaller share, which
-   only a bigger starting vote can do: the share reading names them, so the
+   only a larger starting vote can do: the share reading names them, so the
    points they lost are never out of sight. Up to three by name, then a count. */
 export function morePoints(C, key) {
   const r = cycleRank(C, key, "share"), M = cycleNow(C);
@@ -414,10 +414,10 @@ export function morePoints(C, key) {
 export function morePointsLine(C, key) {
   const m = morePoints(C, key), side = key === "primary" ? "government" : "opposition";
   if (!m.length) return "";
-  if (m.length > 3) return m.length + " past " + side + "s lost more points by this stage, but from bigger starting votes.";
+  if (m.length > 3) return m.length + " past " + side + "s lost more points by this stage, but from larger starting votes.";
   const names = m.map((w) => w.who + "’s " + w.year + " term");
   const list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names[names.length - 1] : names[0];
-  return list + " lost more points by this stage, but from " + (m.length > 1 ? "bigger starting votes." : "a bigger starting vote.");
+  return list + " lost more points by this stage, but from " + (m.length > 1 ? "larger starting votes." : "a larger starting vote.");
 }
 export function cycleDek(C, key, mode = cycleMode(key)) {
   const first = C.terms.find((t) => t[key].some((v, m) => m > 0 && v != null));
