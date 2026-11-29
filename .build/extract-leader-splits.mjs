@@ -37,11 +37,16 @@
      tables printed by The Australian (2007) and a mirrored release (2005);
      ozpolitics.info and Andrew Catsaras's blog; one Canberra Times report
      (1991). Figures and links only.
+   - newspoll-pm-1985-2015.csv: Newspoll's prime-minister satisfaction with
+     each poll's first and last fieldwork day, November 1985 to March 2015, from
+     data/leader_sat_data/leader_satisfaction.csv in the same emma-chisit commit
+     (scraped there from Newspoll's own history).
    - wikipedia-leaders.csv: the leadership tables of "Opinion polling for the
      {2013,2016,2019,2022,2025} Australian federal election" (CC BY-SA;
      revisions 1387933822, 1388226915, 1388031560, 1388157069, 1388229882).
    - data/resolve-political-monitor.csv and data/essential-report.csv, the
      pollsters' own files.
+   - data/acnielsen-polls.csv, AC Nielsen's reports as transcribed.
    - data/trove-leader-approval.csv, the Morgan Gallup ratings mined from
      Trove (1971–72 is filed nowhere else here).
    - aeforecasts-government-leader.csv: the prime minister's GLApp/GLDis from
@@ -196,6 +201,7 @@ function sources() {
   for (const r of csv(path.join(SRC, "adjudicated.csv"))) add(-1, "Adjudicated", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
   for (const r of csv(NP_CSV)) add(0, "Newspoll release", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "newspoll-2007-2012.csv"))) add(1, "emma-chisit", { house: "newspoll", date: r.date, role: r.role, leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
+  for (const r of csv(path.join(SRC, "newspoll-pm-1985-2015.csv"))) add(1, "emma-chisit PM", { house: "newspoll", date: r.end, role: "pm", leader: "", app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "mumble-newspoll-opposition.csv"))) add(1.5, "Mumble", { house: "newspoll", date: r.date, role: "opp", leader: r.leader, app: +r.satisfied, dis: +r.dissatisfied });
   for (const r of csv(path.join(SRC, "press-and-blogs.csv"))) add(3, "Press and blogs", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
   /* a table names the leader, not the office: the office is who held it that day */
@@ -218,6 +224,10 @@ function sources() {
     return pmSet ? { role: "pm", leader: "Albanese" } : r.date < "2025-05-03" ? { role: "opp", leader: "Dutton" } : null;
   }, (a) => a === "TOTAL GOOD");
   sides(ess, "Essential", "essential", (r) => { const leader = { scott_morrison: "Morrison", anthony_albanese: "Albanese", peter_dutton: "Dutton" }[r.dataset.slice("approval_of_".length)]; return { role: pmOn(r.date) === leader ? "pm" : "opp", leader }; }, (a) => /(^|\s)approve$/i.test(a));
+  /* AC Nielsen's own annual reports, as transcribed (data/acnielsen-polls.csv) */
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  for (const r of csv(path.join(DATA, "acnielsen-polls.csv"))) for (const [who, a, d, role] of [["pm", "pm_approve", "pm_disapprove", "pm"], ["opp_leader", "ol_approve", "ol_disapprove", "opp"]])
+    if (r[who] && r[a] && r[d]) add(3, "AC Nielsen", { house: "nielsen", date: r.date, role, leader: cap(r[who]), app: +r[a], dis: +r[d] });
   /* the Morgan Gallup ratings mined from Trove's newspapers (data/trove-leader-approval.csv) */
   const SURNAME = { john_gorton: "Gorton", william_mcmahon: "McMahon", gough_whitlam: "Whitlam", bill_snedden: "Snedden", malcolm_fraser: "Fraser", bill_hayden: "Hayden", bob_hawke: "Hawke", andrew_peacock: "Peacock" };
   for (const r of csv(path.join(DATA, "trove-leader-approval.csv"))) {
