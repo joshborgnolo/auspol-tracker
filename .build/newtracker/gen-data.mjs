@@ -9731,8 +9731,20 @@ const LDM = JUR ? null : (() => {
     leans[lk] = o;
   }
   const T3 = Date.now();
+  const partCache = new Map();
+  const part = (S, metric, field) => {
+    const key = S.id + "|" + metric + "|" + field;
+    if (partCache.has(key)) return partCache.get(key);
+    /* Component series are fitted only to published splits of that metric, not inferred from net */
+    const rows = S.obs.filter(o => o.raw.metric === metric && !o.raw.format && o.raw[field === "app" ? "R" : "W"] != null)
+      .map(o => ({ ...o.raw, net: o.raw[field === "app" ? "R" : "W"] }));
+    const result = ldRatingSeries(rows, { jumpsIn: ELEC_DAYS,
+      monthDays: (a, b, rs) => monthDays(a, Math.max(b, rs.some(r => r.to > LATEST_ISO) ? t1 : b), rs) })[0] || null;
+    partCache.set(key, result);
+    return result;
+  };
   console.log(`leaderModel: ${RS.length} rating series (${ratings.length} readings), ${PS.length} preferred-PM pairings (${ppmRows.length}); ratings ${JSON.stringify(stR.best)}, ppm ${JSON.stringify(stP.best)}; fit ${T1 - T0} ms, lines ${T2 - T1} ms, now ${T3 - T2} ms`);
-  return { t1, rSeries, pSeries, now, pnow, three, leans, stR, stP, ymOfDay, ISOd, PM_ST, OPP_ST, neither: [...NEITHER_PPM] };
+  return { t1, rSeries, pSeries, now, pnow, three, leans, stR, stP, part, monthDays, ymOfDay, ISOd, PM_ST, OPP_ST, neither: [...NEITHER_PPM] };
 })();
 
 /* ---- 4m'. the model's figures into the panel's shapes -------------------
@@ -12866,6 +12878,16 @@ if (!JUR && LDM && leaderModel) {
       /* the change since the leader's first week, from the same draws */
       const last = dr[dr.length - 1], diff = last.map((x, i) => x - dr[0][i]);
       out.since = { chg: r1(r1(out.v[out.v.length - 1]) - r1(out.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
+      /* the published sides of each question are separate views of the same fitted trend family */
+      const partNames = (metric, names) => Object.fromEntries(names.map(([name, rawField]) => {
+        const q = LDM.part(S, metric, rawField);
+        if (!q) return [name, null];
+        const qs = idx.filter(i => weeks[i] >= q.t0 && weeks[i] <= q.t1 && isoD(weeks[i]) < S.to);
+        const m = ldMoments(q, LDM.stR, qs.map(i => weeks[i])).main;
+        return [name, { v: m.map(x => r2t(x.m * 100)), lo: m.map(x => r2((x.m - 1.96 * x.sd) * 100)), hi: m.map(x => r2((x.m + 1.96 * x.sd) * 100)) }];
+      }));
+      out.parts = partNames("approval", [["approval", "app"], ["disapproval", "dis"]]);
+      const favBySide = partNames("fav", [["favourability", "app"], ["unfavourability", "dis"]]);
       /* its line starts with the first favourability question about this leader */
       let fav = null;
       const fj = fc ? idx.map((i, j) => j).filter((j) => weeks[idx[j]] >= fc.from) : [];
@@ -12878,6 +12900,7 @@ if (!JUR && LDM && leaderModel) {
         }
         const f0 = fd[fj[0]], diff = fd[fj[fj.length - 1]].map((x, i) => x - f0[i]);
         fav.since = { chg: r1(r1(fav.v[fav.v.length - 1]) - r1(fav.v[0])), lo: r1(q(diff, 0.025)), hi: r1(q(diff, 0.975)) };
+        fav.parts = favBySide;
       }
       return { out, dr, idx, fav };
     });
@@ -12910,20 +12933,48 @@ if (!JUR && LDM && leaderModel) {
       const r = o.raw, isFav = r.metric === "fav";
       if (!isFav && (r.metric !== "approval" || r.format)) continue;
       const house = r.house.replace(" (likeability)", "");
-      if (r.date < ELECTION.date) { (isFav ? favPast : past).push([isoD(o.t), house, pIx(S), r.net]); continue; }
+      if (r.date < ELECTION.date) { (isFav ? favPast : past).push([isoD(o.t), house, pIx(S), r.net, r.R, r.W]); continue; }
       const P = POLL_BY_KEY.get(r.date + "|" + house), key = dawnKey({ pollster: house, released: r.date });
       const at = (isFav ? favSeries : series.map((s) => s.out)).findIndex((s) => s.id === S.id);
       if (at < 0) continue;
       (isFav ? favPolls : polls).push({ ...(onPage.has(key) ? { k: key } : {}), h: house, m: isoD(o.t), f: onPage.has(key) ? onPage.get(key).field : null, ...(P && P.sample != null ? { n: P.sample } : {}),
-        s: at, net: r.net });
+        s: at, net: r.net,
+        ...(r.R != null ? { [isFav ? "favourability" : "approval"]: r.R } : {}),
+        ...(r.W != null ? { [isFav ? "unfavourability" : "disapproval"]: r.W } : {}) });
     }
     const rated = individualPolls.concat(directionOnlyPolls || []).filter((x) => x.appr && (x.appr.alb != null || x.appr.taylor != null || x.appr.hanson != null));
     const newest = rated.slice().sort((a, b) => ((a.published || a.released) < (b.published || b.released) ? 1 : -1))[0];
+    const yearOfDate = d => {
+      const iso = isoD(d), y = +iso.slice(0, 4);
+      return y + (Date.parse(iso + "T00:00:00Z") - Date.parse(y + "-01-01T00:00:00Z")) / (Date.parse((y + 1) + "-01-01T00:00:00Z") - Date.parse(y + "-01-01T00:00:00Z"));
+    };
+    const partHistory = (metric, names) => {
+      const history = [];
+      for (const S of LDM.rSeries.map(x => x.S)) {
+        if (!S.obs.some(o => o.raw.metric === metric)) continue;
+        const parts = {};
+        for (const [name, field] of names) {
+          const q = LDM.part(S, metric, field); if (!q) continue;
+          const days = LDM.monthDays(q.t0, eDay, []).filter(d => d < eDay);
+          if (!days.length) continue;
+          const mm = ldMoments(q, LDM.stR, days).main;
+          parts[name] = days.map((d, i) => [yearOfDate(d), r2t(mm[i].m * 100), r2(mm[i].sd * 196)]);
+        }
+        if (Object.keys(parts).length) history.push({ id: S.id, role: S.role, person: S.person, party: S.party, from: S.from, ...(S.to ? { to: S.to } : {}), parts });
+      }
+      return history;
+    };
+    const approvalHistory = partHistory("approval", [["approval", "app"], ["disapproval", "dis"]]);
     const history = leaderModel.ratings.filter((s) => s.from < ELECTION.date).map((s) => ({ id: s.id, role: s.role, person: s.person, party: s.party, from: s.from, ...(s.to ? { to: s.to } : {}),
-      m: s.m.filter((m) => m[0] < dx(ELECTION.date)).map((m) => m.slice(0, 3)) })).filter((s) => s.m.length);
+      m: s.m.filter((m) => m[0] < dx(ELECTION.date)).map((m) => m.slice(0, 3)),
+      parts: approvalHistory.find(p => p.id === s.id)?.parts || {},
+    })).filter((s) => s.m.length);
     const firstX = Math.min(...history.map((s) => s.m[0][0]));
+    const favourHistory = partHistory("fav", [["favourability", "app"], ["unfavourability", "dis"]]);
     const favHistory = leaderModel.ratings.filter((s) => s.from < ELECTION.date).map((s) => ({ id: s.id, role: s.role, person: s.person, party: s.party, from: s.from, ...(s.to ? { to: s.to } : {}),
-      m: s.m.filter((m) => m[0] < dx(ELECTION.date) && m.length > 3).map((m) => [m[0], m[3], m[4]]) })).filter((s) => s.m.length);
+      m: s.m.filter((m) => m[0] < dx(ELECTION.date) && m.length > 3).map((m) => [m[0], m[3], m[4]]),
+      parts: favourHistory.find(p => p.id === s.id)?.parts || {},
+    })).filter((s) => s.m.length);
     const favFirstX = Math.min(...favHistory.map((s) => s.m[0][0]));
     const byDay = (a, b) => (a[0] < b[0] ? -1 : 1);
     /* preferred prime minister, the model's basis (§4m): the PM's share of those who chose one of the

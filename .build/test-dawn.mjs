@@ -832,6 +832,16 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(favHead(fall).head, "Albanese’s net favourability has fallen 12.0 points since the election", "the favourability head");
   eq(leadersDek(L0), "% approving each leader’s job performance less % disapproving, since the May 2025 election", "the owner's wording, job performance");
   eq(favDek(L0), "% having a favourable opinion of each leader less % unfavourable, since the May 2025 election", "the owner's wording, favourability");
+  for (const [src, field] of [["approval", "disapproval"], ["favourability", "unfavourability"]]) {
+    const series = field === "approval" || field === "disapproval" ? L0.series : L0.fav.series;
+    ok(series.some(s => s.parts?.[field]?.v.length), `approval and favourability have their own ${field} series`);
+  }
+  ok(L0.fav.series.some(s => s.parts?.favourability?.v.length && s.parts?.unfavourability?.v.length), "favourability has both component series");
+  ok(L0.polls.some(p => Number.isFinite(p.approval) && Number.isFinite(p.disapproval)) && L0.fav.polls.some(p => Number.isFinite(p.favourability) && Number.isFinite(p.unfavourability)), "both metrics retain published component dots");
+  for (const h of [...L0.history, ...L0.fav.history]) for (const field of ["approval", "disapproval", "favourability", "unfavourability"]) {
+    const row = h.parts?.[field]; if (!row) continue;
+    ok(row.every(p => Number.isFinite(p[1]) && p[1] >= 0 && p[1] <= 100), `published ${field} history is a percentage share, not net approval`);
+  }
   /* preferred prime minister: today's shares are the site's, and the head's every branch */
   const SITE_PPM = { "pm-opp": "alb_prefD", "alb-han": "alb_prefHD" };
   for (const p of L0.ppm.series.filter((q) => !q.to)) {
@@ -847,8 +857,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(PH(pair("pm-opp", "Ley", 2, 12, "2026-02-13"), pair("pm-opp", "Taylor", -9, 5)), "Albanese and Taylor are level as preferred prime minister", "a pairing that has ended says nothing");
   eq(PH(), "Preferred prime minister");
   eq(ppmDek(L0), "% preferring each as prime minister, of those who chose one of the two, since the May 2025 election");
-  /* the built page */
+  /* the built page and its mode controls */
+  const leaderTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-leaders.html"), "utf8");
+  for (const id of ["ratings-view", "fav-view"]) ok(leaderTemplate.includes(`class="flip" id="${id}"`), `${id} uses the shared flip button`);
+  for (const label of ["Show approval only", "Show favourability only"]) ok(leaderTemplate.includes(label), `mode labels include ${label}`);
+  ok(leaderTemplate.includes('id="ratings-view" aria-pressed="false"') && leaderTemplate.includes('id="fav-view" aria-pressed="false"'), "both toggles start in net mode");
+  const idxStart = leaderTemplate.indexOf("const idx=[]");
+  ok(idxStart > 0 && idxStart < leaderTemplate.indexOf("for(const id of ['ratings','fav'])paintView"), "the first mode render has a month index to read");
+  const disagreementTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-disagree.html"), "utf8");
+  ok(disagreementTemplate.includes('class="flip" id="lean-base"') && disagreementTemplate.includes('class="flip-label"'), "Against other pollsters uses the same flip formatting");
   const base = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
+  ok(base.includes(".now-mode .flip:hover .flip-label"), "flip-label hover styling is shared");
+  ok(base.includes("white-space:nowrap;min-width:max-content"), "desktop menu labels keep their own column width instead of wrapping");
   for (const k of ["css", "logo", "sky", "dates", "window", "chart", "events", "odometer", "nav"]) ok(sharedBlock(base, k).length > 100, `template.html marks the shared block ${k}`);
   assert.throws(() => sharedBlock(base, "missing")); n++;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-lead-"));

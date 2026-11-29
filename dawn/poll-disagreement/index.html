@@ -50,7 +50,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .menu{position:fixed;inset:0;z-index:15;background:#0b1433;color:#f3f0ff;padding:calc(var(--navh) + env(safe-area-inset-top) + 20px) var(--g) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:24px;overflow:auto}
 .menu[hidden]{display:none}
 .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-.menu a,.menu .soon{font:400 clamp(22px,min(8.6vw,3.8vh),44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px}
+.menu a,.menu .soon{font:400 clamp(22px,min(8.6vw,3.8vh),44px)/1.18 var(--serif);letter-spacing:-.015em;color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap;min-width:max-content}
 /* seventeen entries: sized by the screen's height on a phone, two columns on a wide screen, so none is
    a scroll away */
 @media(min-width:900px){.menu ul{grid-template-columns:repeat(2,max-content);grid-template-rows:repeat(9,auto);grid-auto-flow:column;column-gap:96px}.menu a,.menu .soon{font-size:clamp(28px,4.8vh,44px)}}
@@ -98,7 +98,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* the whiskers' flip: it names what they show now, and ⇄ says a press swaps to the other reading (the main site's .rd-pl-flip) */
 .now-mode .flip{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;font:500 13.5px/1 var(--sans);color:#f6f4ff}
 .now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);font-weight:400}
-.now-mode .flip:hover #pv-whisker-label{text-decoration:underline;text-underline-offset:3px}
+.now-mode .flip:hover .flip-label,.now-mode .flip:hover #pv-whisker-label{text-decoration:underline;text-underline-offset:3px}
 .now-mode .flip:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:3px}
 .now{--fs:clamp(24px,min(7.6vw,4.2vh),40px)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fs)*2.8) 3.7em;column-gap:14px}
@@ -491,10 +491,10 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="wrap votes pdp">
     <header class="hd"><h2 id="leans-h">Newspoll leans furthest to Labor, and by 1.5 points</h2><p class="dek" id="leans-dek">Spectre Strategy is next, 1.3 points off; no other pollster is further out. The averages take each lean out before the polls are combined.</p></header>
     <div class="pd-tabs" role="tablist" aria-label="Measure" id="lean-tabs"></div>
-    <div class="pd-ctl pd-sub">
+    <div class="pd-ctl pd-sub now-mode">
       <button type="button" class="rival-toggle" id="lean-rival" data-r="lnp">Coalition</button>
       <button type="button" class="chk" role="checkbox" aria-checked="false" id="lean-pub"><i></i>Published figures</button>
-      <button type="button" class="pbtn" id="lean-base">Against other pollsters ⇄</button>
+      <button type="button" class="flip" id="lean-base"><span class="flip-label">Against other pollsters</span> <span aria-hidden="true">⇄</span></button>
     </div>
     <div class="pd-lhead" aria-hidden="true"><span></span><span class="pd-scale"><b id="lean-neg"></b><b id="lean-pos"></b></span><span id="lean-col">Now</span><span class="pd-since" id="lean-since">Since the election</span></div>
     <ol class="pd-rows" id="lean-rows"></ol>
@@ -803,7 +803,7 @@ function leansPanel(){
     rb.hidden=pb.hidden=!tpp;bb.hidden=tpp||!DATA.record;
     rb.dataset.r=rival;rb.textContent=rival==='on'?'One Nation':'Coalition';rb.setAttribute('aria-label','Labor against '+rb.textContent+'; switch the rival');
     pb.setAttribute('aria-checked',String(pub));
-    bb.textContent=(elect?'Against election results':'Against other pollsters')+' ⇄';
+    bb.innerHTML=`<span class="flip-label">${elect?'Against election results':'Against other pollsters'}</span> <span aria-hidden="true">⇄</span>`;
     const posC=tpp?PCOL.alp:PCOL[view],negC=tpp?PCOL[rival]:PCOL[view];
     $('#lean-neg').textContent=tpp?'◀ to '+(rival==='on'?'One Nation':'the Coalition'):'◀ lower';$('#lean-neg').style.color=negC;
     $('#lean-pos').textContent=tpp?'to Labor ▶':'higher ▶';$('#lean-pos').style.color=posC;

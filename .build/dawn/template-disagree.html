@@ -166,10 +166,10 @@
   <div class="wrap votes pdp">
     <header class="hd"><h2 id="leans-h">{{leansHead}}</h2><p class="dek" id="leans-dek">{{leansDek}}</p></header>
     <div class="pd-tabs" role="tablist" aria-label="Measure" id="lean-tabs"></div>
-    <div class="pd-ctl pd-sub">
+    <div class="pd-ctl pd-sub now-mode">
       <button type="button" class="rival-toggle" id="lean-rival" data-r="lnp">Coalition</button>
       <button type="button" class="chk" role="checkbox" aria-checked="false" id="lean-pub"><i></i>Published figures</button>
-      <button type="button" class="pbtn" id="lean-base">Against other pollsters ⇄</button>
+      <button type="button" class="flip" id="lean-base"><span class="flip-label">Against other pollsters</span> <span aria-hidden="true">⇄</span></button>
     </div>
     <div class="pd-lhead" aria-hidden="true"><span></span><span class="pd-scale"><b id="lean-neg"></b><b id="lean-pos"></b></span><span id="lean-col">Now</span><span class="pd-since" id="lean-since">Since the election</span></div>
     <ol class="pd-rows" id="lean-rows"></ol>
@@ -346,7 +346,7 @@ function leansPanel(){
     rb.hidden=pb.hidden=!tpp;bb.hidden=tpp||!DATA.record;
     rb.dataset.r=rival;rb.textContent=rival==='on'?'One Nation':'Coalition';rb.setAttribute('aria-label','Labor against '+rb.textContent+'; switch the rival');
     pb.setAttribute('aria-checked',String(pub));
-    bb.textContent=(elect?'Against election results':'Against other pollsters')+' ⇄';
+    bb.innerHTML=`<span class="flip-label">${elect?'Against election results':'Against other pollsters'}</span> <span aria-hidden="true">⇄</span>`;
     const posC=tpp?PCOL.alp:PCOL[view],negC=tpp?PCOL[rival]:PCOL[view];
     $('#lean-neg').textContent=tpp?'◀ to '+(rival==='on'?'One Nation':'the Coalition'):'◀ lower';$('#lean-neg').style.color=negC;
     $('#lean-pos').textContent=tpp?'to Labor ▶':'higher ▶';$('#lean-pos').style.color=posC;
