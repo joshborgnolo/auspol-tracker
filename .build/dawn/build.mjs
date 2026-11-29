@@ -19,9 +19,12 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
 import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
-import { copyFor, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
+import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
-import { disagreeData } from "./disagree-data.mjs";
+import { economyData, economyMarkup } from "./economy-data.mjs";
+import { prefsData } from "./prefs-data.mjs";
+import { changelogData } from "./changelog-data.mjs";
+import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
@@ -273,10 +276,10 @@ return menuPageShortcuts(document.getElementById("menu"));})();
      and long charts of the votes page, drawn from the leader, direction and trust models; what the
      pages share is read out of template.html, and chart-windows.js gives each chart its own window */
   const base = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
-  const sunPage = ({ asset, template, dir, fill, markup = {}, extra = () => ({}) }) => {
-    const src = path.join(assets, asset);
-    if (!fs.existsSync(src)) return null;
-    const raw = JSON.parse(fs.readFileSync(src, "utf8"));
+  const sunPage = ({ asset, data, template, dir, fill, markup = {}, extra = () => ({}) }) => {
+    const src = asset && path.join(assets, asset);
+    if (src && !fs.existsSync(src)) return null;
+    const raw = data ? data() : JSON.parse(fs.readFileSync(src, "utf8"));
     const PG = { ...raw, ...extra(raw) };
     const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(PG.asOf)), latestPoll: esc(latestPollLine(PG)),
                     ...Object.fromEntries(Object.entries(fill).map(([k, f]) => [k, esc(f(PG))])),
@@ -339,6 +342,41 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { questionPanels: moodQuestionPanels },
     fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek,
       cohesionHead: (M) => M.cohesion.heads.sec, cohesionDek: (M) => M.cohesion.heads.secDek } });
+  /* the vote switching page (template-switching.html): the switching model's rows, rates and table
+     (gen-data §13, dawn-switching.json); its words from copy.mjs's switching rules. The flow
+     diagram's totals are set against today's primary estimate */
+  const primNow = Object.fromEntries(D.parties.map((k) => [k, D.prim[k].v[D.weeks.length - 1]]));
+  const switchFile = !fs.existsSync(path.join(assets, "dawn-switching.json")) ? null : sunPage({
+    asset: "dawn-switching.json", dir: "vote-switching", template: "template-switching.html",
+    extra: (S) => ({ copy: {
+      flowHead: switchGainStory(S).head, onHead: switchOnHead(S), onDek: switchOnDek(S), gainDek: switchGainDek(S),
+      onNote: switchOnNote(S), keptNote: switchKeptNote(S),
+      gone: Object.fromEntries(["lnp", "alp", "grn"].map((c) => [c, { head: switchGoHead(S, c), dek: switchGoDek(S, c), note: switchGoNote(S, c) }])),
+    } }),
+    fill: { latestTable: (S) => switchLatest(S, latestPollLine(S)), flowHead: (S) => switchGainStory(S).head, flowDek: switchFlowDek,
+      totalsNote: (S) => switchTotalsNote(S, primNow), onHead: switchOnHead, onDek: switchOnDek, keptHead: switchKeptHead, keptDek: switchKeptDek,
+      goneHead: (S) => switchGoHead(S, "lnp"), goneDek: (S) => switchGoDek(S, "lnp") } });
+  /* the economy page (template-economy.html): the main site's Economic sentiment figures
+     (economy-data.mjs), its opening screen written here */
+  const EC = economyData(mainData, D);
+  const ecMarkup = economyMarkup(EC);
+  const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
+    markup: { gauges: () => ecMarkup.gauges, stats: () => ecMarkup.stats },
+    fill: { newest: (E) => (E.newest ? E.newest.line : ""), consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
+      livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head } });
+  /* the preference flows page (template-prefs.html): what voters say they would do with their
+     preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
+  const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);
+  const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
+    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+      countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
+  /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
+     each entry's first line cut the way the main site's menu cuts it */
+  const logPath = path.resolve(HERE, "../../data/changelog.json");
+  const CL = changelogData(fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : null,
+    siteEngine(assets, path.join(HERE, "..", "newtracker", "assets")).AP.changelogGist);
+  const changelogFile = sunPage({ data: () => ({ asOf: D.asOf }), dir: "changelog", template: "template-changelog.html",
+    markup: { filters: () => CL.filters, log: () => CL.markup }, fill: { lede: () => CL.lede } });
   const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
     fill: { chapeau: cycleChapeau, primaryHead: (C) => cycleHead(C, "primary"), primaryDek: (C) => cycleDek(C, "primary"), netHead: (C) => cycleHead(C, "net"), netDek: (C) => cycleDek(C, "net"),
             ppmHead: (C) => cycleHead(C, "ppmm"), ppmDek: (C) => cycleDek(C, "ppmm"), opprHead: (C) => cycleHead(C, "oppr"), opprDek: (C) => cycleDek(C, "oppr") },
@@ -453,7 +491,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

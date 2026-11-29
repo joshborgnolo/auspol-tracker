@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<meta name="robots" content="noindex">
+<title>Preference flows · auspol tracker</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* the hero: each voter group's preferences, split between the two sides; the white tick is what the
+   site's two-party figures assume */
+.now .seg{margin-top:clamp(10px,2vh,18px);background:rgb(255 255 255/.12)}
+.now .seg button{color:rgb(238 238 255/.82);padding:0 10px;font-size:13px}
+.now .seg button[aria-checked=true]{background:#fff;color:#14173a;box-shadow:none}
+.pf-chapeau{margin:clamp(8px,1.8vh,20px) 0 0;font:400 clamp(19px,min(5.4vw,3vh),28px)/1.15 var(--serif);color:#f6f4ff}
+.pf-r{padding-top:clamp(7px,1.3vh,16px)}
+.pf-n{font-size:clamp(15px,4.2vw,18px);font-weight:600;color:#fff}
+.pf-figs{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px;color:#fff;white-space:nowrap}
+.pf-figs b{font-weight:600;font-size:clamp(22px,min(6.6vw,3.7vh),38px);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+.pf-figs b small{font-size:.46em;font-weight:500;opacity:.72;margin-left:1px;letter-spacing:0}
+.pf-figs span{font-size:13px;color:rgb(238 238 255/.82)}
+.pf-figs span+span{text-align:right}
+.pf-bar{position:relative;display:flex;gap:1.5px;height:clamp(11px,1.6vh,16px);margin-top:clamp(4px,.8vh,8px);border-radius:99px}
+.pf-bar i{display:block;height:100%;transition:width .5s cubic-bezier(.45,0,.2,1)}
+.pf-bar i:first-child{border-radius:99px 0 0 99px;background:var(--a);width:var(--w)}
+.pf-bar i:nth-child(2){border-radius:0 99px 99px 0;background:var(--b);flex:1}
+.pf-bar s{position:absolute;top:-5px;bottom:-5px;left:var(--x);width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 .5px rgb(8 16 50/.55);transition:left .5s cubic-bezier(.45,0,.2,1)}
+.pf-sub{margin:5px 0 0;font-size:12px;line-height:1.3;color:rgb(238 238 255/.76)}
+@media(max-height:700px){.pf-hero .now-d{font-size:13px}.pf-chapeau{margin-top:6px;font-size:17px}.pf-r{padding-top:5px}.pf-sub{margin-top:3px;font-size:11.5px}.pf-figs b{font-size:22px}.now .seg{margin-top:8px}}
+.pfp .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+@media (min-width:900px){.pfp .ctl{margin-top:16px}.pfp .fig{margin-top:8px}}
+.pf-reads{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.pf-reads span{display:inline-flex;align-items:baseline;gap:6px}
+.pf-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
+.pf-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-marks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.pf-marks span{display:inline-flex;align-items:center;gap:6px}
+#over-svg{--dot:.95}
+/* the counts: a row a voter group on one 0–100 scale; every mark is named, with its figure, under it */
+/* a row a group: tall where they need to be, so the panel grows rather than clipping them */
+#counts.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
+.ct{flex:none;margin-top:12px;display:flex;flex-direction:column;gap:clamp(10px,2.2vh,24px)}
+#counts .src{margin-top:14px}
+.ct-r{border-top:1px solid var(--rule);padding-top:10px}
+.ct-n{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;color:var(--c)}
+.ct-n small{font-weight:400;font-size:12px;color:var(--mute)}
+.ct-t{position:relative;display:block;width:100%;height:38px;margin-top:2px;overflow:visible}
+.ct-t line.base{stroke:var(--rule2)}
+.ct-key{margin-top:10px;color:var(--ink2)}
+.ct-l{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13.5px;color:var(--ink2);list-style:none;margin:0;padding:0}
+.ct-l li{display:inline-flex;align-items:center;gap:6px}
+.ct-l b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.mk-i{width:13px;height:13px;flex:none;overflow:visible}
+.ct-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:-6px}
+@media(max-width:720px) and (min-height:601px) and (max-height:700px){[data-sec=prefs] h2{font-size:22px;line-height:1.1}[data-sec=prefs] .dek{margin-top:4px;font-size:13.5px;line-height:1.32}[data-sec=prefs] .ctl{margin-top:8px}[data-sec=prefs] .src{font-size:11.5px;line-height:1.3}[data-sec=prefs] .fig{min-height:140px}.ct{gap:6px;margin-top:8px}.ct-r{padding-top:5px}#counts .src{margin-top:8px}.ct-t{height:28px}.ct-l{font-size:12px;gap:1px 10px}}
+@media(max-width:720px) and (min-height:601px) and (max-height:780px){#counts h2{font-size:24px;line-height:1.1}#counts .dek{margin-top:5px;font-size:14px;line-height:1.35}#counts .ctl{margin-top:8px}.ct-key{margin-top:7px;font-size:12px;gap:2px 11px}.ct{gap:5px;margin-top:6px}.ct-r{padding-top:5px}.ct-n{font-size:14px}.ct-t{height:30px}.ct-l{font-size:12.5px;gap:1px 12px}#counts .src{margin-top:7px;font-size:12px;line-height:1.3}}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="#top" aria-current="page">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../feedback/">feedback</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero pf-hero" id="top" aria-label="Preference flows">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1 class="sr">auspol tracker: respondent-allocated preference flows</h1>
+    <h2>Preference flows</h2>
+    <p class="now-d">Where voters say their preferences would go, when asked to choose. {{newest}} <span id="pf-key"></span></p>
+    <div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div>
+    <p class="pf-chapeau" id="pf-chapeau"></p>
+    <div id="pf-hero-rows" role="table" aria-label="Latest answers by voter group"></div>
+  </div>
+</section>
+
+<section class="sec" id="over" data-sec="prefs" aria-labelledby="over-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="over-h">{{overHead}}</h2><p class="dek" id="over-dek"></p></header>
+    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div></div>
+    <div class="pf-reads" id="over-reads"></div>
+    <div class="fig" id="over-fig"><div class="tip" aria-live="polite"></div><svg id="over-svg" tabindex="0" aria-label="Line chart of each voter group’s preferences as asked. Use the left and right arrow keys to read values."></svg></div>
+    <div class="pf-marks" id="over-key"></div>
+    <p class="src" id="over-src"></p>
+    <div class="sr"><table id="over-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="counts" data-sec="prefs" aria-labelledby="counts-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="counts-h">{{countsHead}}</h2><p class="dek" id="counts-dek"></p></header>
+    <div class="ctl"><div class="seg" role="radiogroup" aria-label="Two-party contest" data-contest></div></div>
+    <div class="pf-marks ct-key" id="counts-key"></div>
+    <div class="ct" id="counts-rows"></div>
+    <p class="src" id="counts-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="drift" data-sec="prefs" aria-labelledby="drift-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes pfp">
+    <header class="hd"><h2 id="drift-h">{{driftHead}}</h2><p class="dek">Points that pollsters’ two-party figures have moved against fixed flows since just after the election; above zero is towards Labor</p></header>
+    <div class="pf-reads" id="drift-reads"></div>
+    <div class="fig" id="drift-fig"><div class="tip" aria-live="polite"></div><svg id="drift-svg" tabindex="0" aria-label="Line chart of how far pollsters’ own two-party figures have moved from fixed flows. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="drift-src">Each pollster’s published figure less what its primary votes give on fixed flows (the 2025 count against the Coalition, the site’s table against One Nation), set against that pollster’s own gap just after the election, or in its first polls if it started later. A pollster that shares preferences by fixed flows stays near zero; one that asks its respondents can move. Lines are monthly with 95% bands, ending on today’s estimate; dots are polls.</p>
+    <div class="sr"><table id="drift-table"></table></div>
+  </div>
+</section>
+</main>
+
+<script id="dawn-data" type="application/json">{{DATA}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DATA=JSON.parse($('#dawn-data').textContent);
+
+/*{{SHARED:sky}}*/
+
+/*{{SHARED:dates}}*/
+const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4);
+const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:0}]},PVSEL=new Set();
+
+/*{{SHARED:window}}*/
+function setWin(){}
+
+const POLLS_HREF='../polls/';
+/*{{SHARED:chart}}*/
+
+/*{{SHARED:events}}*/
+
+const sideName=s=>s.id==='lnp'?'Coalition':s.name;
+const toWhom=s=>s.id==='lnp'?'the Coalition':s.name;
+const C=()=>DATA.contests.find(c=>c.id===CON);
+let CON=DATA.lead;
+const num=v=>Math.round(v*10)%10===0?String(Math.round(v)):v.toFixed(1);
+const RB='RedBridge',DM='DemosAU';
+/* a group's newest answer: whichever pollster's fieldwork ends latest */
+const latestOf=k=>{const r=k.rb[k.rb.length-1],d=k.dm[k.dm.length-1];if(!d||(r&&r.x>=d.x))return r&&{...r,who:RB};return {...d,who:DM}};
+
+/* ---------- the opening screen ---------- */
+function paintHero(){
+  const c=C();
+  $('#pf-chapeau').textContent=`Choosing between ${toWhom(c.a)} and ${toWhom(c.r)}, they said:`;
+  const rows=$('#pf-hero-rows'),fresh=rows.dataset.c!==c.id;
+  if(fresh||!rows.children.length){
+    rows.dataset.c=c.id;
+    rows.innerHTML=c.cohorts.map(k=>`<div class="pf-r" role="row" data-k="${k.id}"><div class="pf-n" role="rowheader">${esc(k.name)}</div><div class="pf-figs" role="cell"><span><b></b> ${esc(sideName(c.a))}</span><span>${esc(sideName(c.r))} <b></b></span></div><div class="pf-bar" aria-hidden="true" style="--a:${c.a.hero};--b:${c.r.hero}"><i></i><i></i>${k.assume!=null?'<s></s>':''}</div><p class="pf-sub" role="cell"></p></div>`).join('');
+  }
+  c.cohorts.forEach(k=>{
+    const r=$(`.pf-r[data-k="${k.id}"]`,rows),L=latestOf(k);if(!L)return;
+    const [a,b]=$$('.pf-figs b',r);a.innerHTML=num(L.v)+'<small>%</small>';b.innerHTML=num(Math.round((100-L.v)*10)/10)+'<small>%</small>';
+    $('.pf-bar i',r).style.setProperty('--w',L.v+'%');
+    if(k.assume!=null)$('.pf-bar s',r).style.setProperty('--x',k.assume+'%');
+    const other=L.who===RB?k.dm[k.dm.length-1]:null;
+    $('.pf-sub',r).textContent=[(L.who===RB?RB:DM+' (MRP)')+', '+L.win.replace(/ \d{4}$/,''),other?DM+' '+num(other.v)+'%':null,k.assume!=null?'assumed '+num(k.assume)+'%':null].filter(Boolean).join(' · ');
+  });
+  $('#pf-key').textContent=c.cohorts.some(k=>k.assume!=null)?'White ticks show what the site assumes.':'The site assumes nothing for this pairing.';
+}
+
+/* ---------- the answers over time ---------- */
+const allWaves=c=>c.cohorts.flatMap(k=>[...k.rb,...k.dm]);
+function overScene(narrow){
+  const c=C(),W=allWaves(c),x0=Math.min(...W.map(w=>w.x))-.04,x1=NOWX+.015;
+  const S={x0,x1,ys:20,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],direct:true,tick:v=>v?v+'%':'0',fmt:num};
+  for(const k of c.cohorts){
+    if(k.assume!=null)S.lines.push({color:k.color,pts:[{x:x0,y:k.assume},{x:x1,y:k.assume}],w:1.3,dash:'3 4',op:.7});
+    const main=k.rb.length?k.rb:k.dm;
+    if(main.length>1)S.lines.push({color:k.color,pts:main.map(w=>({x:w.x,y:w.v})),w:2.4});
+    for(const w of k.rb)S.dots.push({x:w.x,y:w.v,r:3.4,color:k.color,poll:{who:RB,when:w.win,n:w.n?'n = '+w.n.toLocaleString('en-AU'):''},txt:k.name.replace(/ voters$/,'')+' '+num(w.v)});
+    for(const w of k.dm)S.rings.push({x:w.x,y:w.v,color:k.color,r:3.8});
+  }
+  const stops=new Map();
+  for(const k of c.cohorts)for(const [who,ws] of [[RB,k.rb],[DM,k.dm]])for(const w of ws){const key=who+w.x;
+    if(!stops.has(key))stops.set(key,{x:w.x,label:who+(who===DM?' (MRP)':''),sub:w.win,items:[]});
+    stops.get(key).items.push({color:k.color,tc:k.color,y:w.v,v:w.v,ring:who===DM,txt:k.name.replace(/ voters$/,'')+' '+num(w.v)})}
+  S.stops=[...stops.values()].sort((a,b)=>a.x-b.x);S.stops.forEach(t=>t.items.sort((a,b)=>b.v-a.v));
+  const ends=c.cohorts.map(k=>{const main=k.rb.length?k.rb:k.dm,L=main[main.length-1];return {color:k.color,y:L.v,x:L.x,name:k.name.replace(/ voters$/,''),abbr:k.id==='coal'?'L/NP':k.id==='oth'?'OTH':k.id==='onp'?'ON':k.id.toUpperCase(),v:L.v}});
+  S.ends=ends.sort((a,b)=>b.y-a.y);S.endX=Math.max(...ends.map(e=>e.x));
+  S.events=winEvents(x0,NOWX,true);
+  return S;
+}
+const firstWords=()=>{const x=Math.min(...allWaves(C()).map(w=>w.x));return {head:'Since '+xMonth(x,true),sub:''}};
+const over=chart({fig:$('#over-fig'),svg:$('#over-svg'),scene:overScene,words:firstWords});
+const MARK={
+  assume:(c,col)=>`<line x1="${c}" x2="${c}" y1="-7" y2="7" style="stroke:var(--ink)" stroke-width="2.2"/>`,
+  rb:(c,col)=>`<circle cx="${c}" cy="0" r="5.5" style="fill:${col}"/>`,
+  dm:(c,col)=>`<circle cx="${c}" cy="0" r="5.4" fill="none" style="stroke:${col}" stroke-width="2.2"/>`,
+  count:(c)=>`<rect x="${c-4.6}" y="-4.6" width="9.2" height="9.2" rx="1" style="fill:var(--ink)"/>`,
+  est:(c)=>`<path d="M${c} -6.4L${c+6.4} 0L${c} 6.4L${c-6.4} 0Z" fill="var(--bg)" style="stroke:var(--ink)" stroke-width="1.8"/>`,
+  part:(c)=>`<path d="M${c} -6L${c+6} 5H${c-6}Z" fill="var(--bg)" style="stroke:var(--ink2)" stroke-width="1.8"/>`,
+};
+const icon=(kind,col)=>`<svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true">${MARK[kind](0,col)}</svg>`;
+/* how a count was got: a full count, this site's estimate from published ones, or part of one */
+const markFor=q=>q.kind==='count'?'count':q.id==='harbour'?'part':'est';
+function paintCounts(){
+  const c=C();
+  $('#counts-h').textContent=c.countsHead;
+  $('#counts-dek').textContent=`% of each group’s preferences to ${toWhom(c.a)} over ${toWhom(c.r)}: ${c.cohorts.some(k=>k.counts.length)?'what this site assumes, the newest answers and the counts':c.id==='ln'?'DemosAU’s newest answers':'the newest answers'}`;
+  $('#counts-rows').innerHTML=`<div class="ct-scale" aria-hidden="true"><span>0% to ${esc(sideName(c.a))}</span><span>50%</span><span>100%</span></div>`+c.cohorts.map(k=>{
+    const rb=k.rb[k.rb.length-1],dm=k.dm[k.dm.length-1];
+    const marks=[...(k.assume!=null?[{kind:'assume',v:k.assume,name:'Site assumes'}]:[]),...(rb?[{kind:'rb',v:rb.v,name:RB}]:[]),...(dm?[{kind:'dm',v:dm.v,name:DM}]:[]),
+      ...k.counts.map(q=>({kind:markFor(q),v:q.v,name:q.name.replace(' by-election',''),group:q.group}))];
+    /* what voters were asked on the upper track, what was counted on the lower, the assumption across both */
+    const asked=m=>m.kind==='rb'||m.kind==='dm',hasCounts=marks.some(m=>!asked(m)&&m.kind!=='assume');
+    const at=m=>m.kind==='assume'?50:asked(m)?(hasCounts?30:50):72;
+    const svg=`<svg class="ct-t" role="img" aria-label="${esc(k.name)}: ${esc(marks.map(m=>m.name+' '+num(m.v)+'%').join(', '))}">${(hasCounts?[30,72]:[50]).map(y=>`<line class="base" x1="0" x2="100%" y1="${y}%" y2="${y}%"/>`).join('')}${[0,25,50,75,100].map(v=>`<line class="base" x1="${v}%" x2="${v}%" y1="${v===50?5:22}%" y2="${v===50?95:80}%"${v===50?' stroke-dasharray="2 3"':''}/>`).join('')}${marks.map(m=>m.kind==='assume'?`<line x1="${m.v}%" x2="${m.v}%" y1="8%" y2="94%" style="stroke:var(--ink)" stroke-width="2.2"/>`:`<svg x="${m.v}%" y="${at(m)}%" overflow="visible">${MARK[m.kind](0,k.color)}</svg>`).join('')}</svg>`;
+    return `<div class="ct-r" style="--c:${k.color}"><p class="ct-n" style="margin:0">${esc(k.name)}</p>${svg}<ul class="ct-l">${marks.map(m=>`<li>${icon(m.kind,k.color)}<span class="sr">${esc(m.name)} </span><b aria-hidden="true">${num(m.v)}</b></li>`).join('')}</ul></div>`;
+  }).join('');
+  /* one key for every row: each mark that appears, once */
+  const keyed=new Map();
+  c.cohorts.forEach(k=>{if(k.assume!=null)keyed.set('Site assumes','assume');if(k.rb.length)keyed.set(RB+', latest','rb');if(k.dm.length)keyed.set(DM+', latest','dm');k.counts.forEach(q=>keyed.set(q.name.replace(' by-election',''),markFor(q)))});
+  $('#counts-key').innerHTML=[...keyed].map(([name,kind])=>`<span>${icon(kind,'var(--ink2)')}${esc(name)}</span>`).join('');
+  $('#counts-src').textContent=(c.cohorts.some(k=>k.counts.length)?'The upper track is what voters said; the lower, what was counted. ':'')+(c.id==='co'?'The 2025 count is the AEC’s two-party flows in the 115 seats that finished Labor against the Coalition. The site’s implied figures use the flows from all 150 seats, which differ most for other voters.'
+    :c.id==='on'?'Hunter is the AEC’s count, where the Coalition was the Nationals alone. South Australia 2026 and Secret Harbour are this site’s estimates from published counts. The assumption is built from 2025’s ballots.'
+    :'Only DemosAU asks voters to choose between the Coalition and One Nation, in its quarterly MRP.');
+}
+
+/* ---------- pollsters' own two-party figures against fixed flows ---------- */
+const DR=DATA.drift;
+function driftScene(narrow){
+  const lines=DR,x0=Math.min(...lines.map(d=>d.m[0][0]))-.04,x1=NOWX+.015;
+  const S={x0,x1,ys:2,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:0,up:'▲ Towards Labor',dn:'▼ Towards its rival'}],ends:[],direct:true,fmt:v=>sgn(v),tick:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)};
+  const series=lines.map(d=>{const pts=d.m.slice(0,-1).map(q=>({x:q[0],y:q[1],lo:q[2],hi:q[3],ym:q[4]})).concat([{x:NOWX,y:d.now.v,lo:d.now.v-d.now.ci,hi:d.now.v+d.now.ci,ym:DATA.asOf.slice(0,7),now:1}]);return {...d,pts}});
+  for(const d of series){S.bands.push({color:d.color,pts:d.pts,smooth:true});S.lines.push({color:d.color,pts:d.pts,smooth:true,w:2.4});
+    for(const p of d.polls)if(p[0]>=x0)S.dots.push({x:p[0],y:p[1],color:d.color,poll:{who:p[2],when:p[3]},txt:d.abbr+' '+sgn(p[1])})}
+  const months=[...new Set(series.flatMap(d=>d.pts.map(p=>p.ym)))].sort();
+  S.stops=months.map(ym=>{const items=series.map(d=>{const p=d.pts.find(q=>q.ym===ym);return p&&{color:d.color,tc:d.color,y:p.y,v:p.y,x:p.x,txt:d.abbr+' '+sgn(p.y)}}).filter(Boolean);
+    return {x:items[0].x,label:ym===DATA.asOf.slice(0,7)?fdate(DATA.asOf):MONF[+ym.slice(5,7)-1]+' '+ym.slice(0,4),sub:'',items:items.sort((a,b)=>b.v-a.v)}});
+  S.ends=series.map(d=>({color:d.color,y:d.now.v,name:d.abbr,abbr:d.abbr,v:d.now.v})).sort((a,b)=>b.y-a.y);S.endX=NOWX;
+  const ys=[...S.bands.flatMap(b=>b.pts.flatMap(p=>[p.lo,p.hi])),...S.dots.map(d=>d.y),0];
+  const lo=Math.min(...ys),hi=Math.max(...ys);S.ys=hi-lo>12?4:2;S.y0=Math.floor(lo/S.ys)*S.ys;S.y1=Math.ceil(hi/S.ys)*S.ys;
+  S.events=winEvents(x0,NOWX,true);
+  return S;
+}
+const drift=chart({fig:$('#drift-fig'),svg:$('#drift-svg'),scene:driftScene,words:()=>({head:'Since '+xMonth(Math.min(...DR.map(d=>d.m[0][0])),true),sub:''})});
+$('#drift-reads').innerHTML=DR.map(d=>`<span style="--c:${d.color}"><i></i>${esc(d.name)} <b>${sgn(d.now.v)}</b><small style="color:var(--mute);font-size:12px">±${f1(d.now.ci)}</small></span>`).join('');
+$('#drift-table').innerHTML=`<caption>Pollsters’ two-party figures against fixed flows, points</caption><tr><th>Month</th>${DR.map(d=>`<th>${esc(d.name)}</th>`).join('')}</tr>`+DR[0].m.map(q=>`<tr><td>${MONF[+q[4].slice(5,7)-1]} ${q[4].slice(0,4)}</td>${DR.map(d=>{const m=d.m.find(r=>r[4]===q[4]);return `<td>${m?sgn(m[1]):''}</td>`}).join('')}</tr>`).join('');
+
+/* ---------- one contest for the opening screen and the two charts under it ---------- */
+const conSegs=$$('[data-contest]');
+conSegs.forEach(el=>{el.innerHTML=DATA.contests.map(c=>`<button type="button" role="radio" data-c="${c.id}">${esc(c.id==='co'?'v Coalition':c.id==='on'?'v One Nation':'L/NP v ON')}</button>`).join('')});
+conSegs.forEach(el=>el.setAttribute('aria-label','Two-party contest: Labor v Coalition, Labor v One Nation, or Coalition v One Nation'));
+function paintContest(){
+  const c=C();
+  conSegs.forEach(el=>$$('button',el).forEach(b=>{const t=DATA.contests.find(q=>q.id===b.dataset.c);b.setAttribute('aria-checked',String(b.dataset.c===CON));b.setAttribute('aria-label',t.tab)}));
+  paintHero();
+  $('#over-h').textContent=c.head;
+  $('#over-dek').textContent=`% of each group’s preferences to ${toWhom(c.a)} over ${toWhom(c.r)}, as pollsters asked`;
+  $('#over-reads').innerHTML=c.cohorts.map(k=>{const L=latestOf(k);return `<span style="--c:${k.color}"><i></i>${esc(k.name)} <b>${num(L.v)}%</b></span>`}).join('');
+  $('#over-key').innerHTML=[c.cohorts.some(k=>k.rb.length)?`<span>${icon('rb','var(--ink2)')}RedBridge, monthly (lines join them)</span>`:'',
+    `<span>${icon('dm','var(--ink2)')}DemosAU MRP${c.cohorts.some(k=>k.rb.length)?'':', quarterly (lines join them)'}</span>`,
+    c.cohorts.some(k=>k.assume!=null)?'<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><line x1="-7" x2="7" y1="0" y2="0" stroke="var(--ink2)" stroke-width="1.6" stroke-dasharray="3 3"/></svg>Site assumes</span>':''].join('');
+  $('#over-src').textContent='These are each pollster’s answers as published, with no model between them. '
+    +(c.cohorts.some(k=>k.rb.length)?'RedBridge asks its monthly sample to choose between the pair; DemosAU’s figures come from its quarterly MRP.':'The figures come from DemosAU’s quarterly MRP.')
+    +(c.cohorts.some(k=>k.rb.some(w=>w.est))?' RedBridge’s June figure for Coalition voters combines the two Coalition rows it printed.':'')
+    +' Each group is a slice of the sample, so a single wave can swing several points by chance. The heading tests the trend across all of them.';
+  const rows=[...new Set(c.cohorts.flatMap(k=>[...k.rb.map(w=>RB+'|'+w.x+'|'+w.win),...k.dm.map(w=>DM+'|'+w.x+'|'+w.win)]))].sort((a,b)=>a.split('|')[1]-b.split('|')[1]);
+  $('#over-table').innerHTML=`<caption>${esc(c.tab)}: preferences to ${esc(toWhom(c.a))}, %</caption><tr><th>Pollster</th><th>Fieldwork</th>${c.cohorts.map(k=>`<th>${esc(k.name)}</th>`).join('')}</tr>`+rows.map(r=>{const [who,x,win]=r.split('|');return `<tr><td>${who}</td><td>${win}</td>${c.cohorts.map(k=>{const w=(who===RB?k.rb:k.dm).find(q=>String(q.x)===x);return `<td>${w?num(w.v):''}</td>`}).join('')}</tr>`}).join('');
+  paintCounts();
+  over.clear();over.draw();
+}
+conSegs.forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===CON)return;CON=b.dataset.c;paintContest();paintNow()}));
+paintContest();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{over.draw();drift.draw()});
+
+/*{{SHARED:nav}}*/
+}
+</script>
+</body>
+</html>

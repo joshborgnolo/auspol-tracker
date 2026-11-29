@@ -33,7 +33,7 @@ import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastO
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
-import { disagreeData, engine } from "./dawn/disagree-data.mjs";
+import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
 import { emapData, groupOf, GROUPS, YEARS } from "./dawn/emap-data.mjs";
 import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "./dawn/po-data.mjs";
 import { emapChapeau, emapHead, opinionLede, closestHead, closestSeats } from "./dawn/copy.mjs";
@@ -587,7 +587,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map", "feedback"]) {
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map", "feedback", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
     /* two menus once linked a feedback page that was never built: every menu lists it, and every
@@ -1288,5 +1288,100 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 {
   const hits = ["index.html", "info/index.html", "allpolls/index.html"].filter((f) => fs.existsSync(path.join(ROOT, f)) && /href="\/?dawn\//.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
   eq(hits.length, 0, "no page links /dawn/");
+}
+/* ---- vote switching, economy, preference flows and the change log ---------- */
+{
+  const vmCtx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), vmCtx);
+  const M = vmCtx.window.AUSPOL;
+  const S0 = JSON.parse(fs.readFileSync(path.join(A, "dawn-switching.json"), "utf8"));
+  const C = await import("./dawn/copy.mjs");
+  const sw = () => JSON.parse(JSON.stringify(S0));
+  /* the page quotes the main site's own switching figures */
+  for (const g of M.onSources.going) for (const d of g.dests) eq(S0.rows[g.id].dests[d.id].v, d.now.v, `switching: ${g.id} ${d.id} is the main site's figure`);
+  eq(S0.rows.onp.dests.kept.v, M.onSources.kept.v ?? M.onSources.kept.now.v, "switching: One Nation's kept share is the main site's");
+  for (const sr of M.onSources.series) eq(S0.toOn[sr.id].v, sr.rate.now.v, `switching: ${sr.id}'s rate to One Nation is the main site's`);
+  eq(JSON.stringify(S0.flows), JSON.stringify(M.switchFlows.flows), "switching: the flow diagram draws the model's table");
+  ok(S0.months.length === S0.rows.lnp.dests.kept.m.length && S0.months.length === S0.rows.onp.dests.onp?.m.length || S0.months.length === S0.rows.onp.dests.kept.m.length, "switching: every row runs the same months");
+  eq(S0.months.at(-1).x.toFixed(2), (() => { const [y, mo, d] = S0.asOf.split("-").map(Number); return (y + (Date.UTC(y, mo - 1, d) - Date.UTC(y, 0, 1)) / 86400000 / 365).toFixed(2); })(), "switching: the lines end today");
+  /* every branch of the flow head */
+  let S = sw(); S.gains.lnp = { ...S.gains.lnp, v: 60, lo: 52, hi: 68 };
+  eq(C.switchGainStory(S).head, "Most of One Nation’s new voters came from the Coalition", "switching: a majority only when the low end clears half");
+  S = sw(); S.gains.lnp = { ...S.gains.lnp, v: 55, lo: 45, hi: 63 }; S.gains.alp = { ...S.gains.alp, v: 22, lo: 16, hi: 28 }; S.gains.oth.hi = 25; S.gains.oth.v = 20;
+  eq(C.switchGainStory(S).head, "The Coalition is One Nation’s biggest source of new voters", "switching: else the biggest source, clear of the next");
+  S = sw(); S.gains.lnp = { ...S.gains.lnp, v: 40, lo: 30, hi: 50 }; S.gains.alp = { ...S.gains.alp, v: 35, lo: 25, hi: 45 };
+  eq(C.switchGainStory(S).head, "One Nation’s new voters have come from several parties", "switching: else no single source");
+  /* a share is never said more precisely than its margin */
+  eq(C.swShare(34.6, 6.8), "About one in three", "switching: inside the interval reads About");
+  eq(C.swShare(38.5, 1), "Almost two in five", "switching: clear of the fraction says which side");
+  S = sw(); S.compare.apart = false;
+  eq(C.switchOnHead(S), "Coalition and Labor voters have moved to One Nation at much the same rate", "switching: rates not apart");
+  /* a party's own head: a change only when it passes */
+  S = sw(); S.rows.lnp.dests.kept.trend = { ...S.rows.lnp.dests.kept.trend, sig: true, chg: -6 };
+  eq(C.switchGoHead(S, "lnp"), "The Coalition is keeping fewer of its 2025 voters than in February", "switching: a clear fall");
+  S = sw(); S.rows.grn.dests.kept.trend = { ...S.rows.grn.dests.kept.trend, sig: false };
+  ok(/^The Greens have kept .+ of their 2025 voters, with no clear change since February$/.test(C.switchGoHead(S, "grn")), "switching: no clear change, plural verb: " + C.switchGoHead(S, "grn"));
+  S = sw(); for (const d of Object.values(S.rows.lnp.dests)) d.trend.sig = false;
+  eq(C.switchGoNote(S, "lnp"), "No move to another party has clearly changed since February.", "switching: no moves");
+  /* the retention head names only a party apart from all three others */
+  S = sw(); for (const k of Object.keys(S.keptApart)) S.keptApart[k] = false;
+  eq(C.switchKeptHead(S), "No party stands out for keeping its 2025 voters, or for losing them", "switching: nobody apart");
+  S = sw(); for (const k of Object.keys(S.keptApart)) S.keptApart[k] = /(^lnp\||\|lnp$)/.test(k);
+  S.rows.lnp.dests.kept.v = 40;
+  eq(C.switchKeptHead(S), "The Coalition has lost more of its 2025 voters than any other party", "switching: only the worst apart");
+  const swPage = fs.readFileSync(path.join(ROOT, "dawn", "vote-switching", "index.html"), "utf8");
+  ok(!/\{\{[A-Za-z]+\}\}/.test(swPage) && swPage.includes(C.switchGainStory(S0).head), "switching: the built page carries its head");
+  const pollsKeys = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((q) => q.k));
+  eq(S0.polls.filter((q) => q.k && !pollsKeys.has(q.k)).length, 0, "switching: every dot's link has a row on the polls page");
+
+  /* economy: the main site's releases and prints, and the heads' branches */
+  const E = await import("./dawn/economy-data.mjs");
+  const EC = E.economyData(M, D0);
+  for (const g of EC.hero.gauges) ok(Object.values(M.confidence).some((l) => l.latest.v === g.v && l.latest.released === g.released), `economy: ${g.house}'s figure is its latest release`);
+  eq(EC.jobs.lanes[0].line.at(-1)[1], M.macro.unemp.rows.at(-1).v, "economy: unemployment ends on the ABS print");
+  const deep = [{ ym: "1990-01", v: 70 }, { ym: "2020-04", v: 60 }, { ym: "2026-01", v: 90 }];
+  const polls = (v) => [v, v, v, v].map((x) => ({ v: x }));
+  eq(E.consumerHead(polls(59), deep, "2026-11-24"), "Consumer confidence is at its lowest on record", "economy: a new low");
+  eq(E.consumerHead(polls(63), deep, "2026-11-24"), "Consumer confidence is close to the record low it set in April 2020", "economy: near the low");
+  eq(E.consumerHead(polls(65), deep, "2026-11-24"), "Consumer confidence is close to the record low it set in April 2020", "economy: five points counts as close");
+  eq(E.consumerHead(polls(75), deep, "2026-11-24"), "Consumer confidence is the weakest since April 2020", "economy: weakest since");
+  eq(E.consumerHead(polls(95), deep, "2026-11-24"), "Pessimists still outnumber optimists among consumers", "economy: lower within the year says the side");
+  eq(E.businessHead(81, -15), "Pessimists lead among businesses on both surveys", "economy: both below");
+  eq(E.businessHead(105, -2), "The two business surveys fall either side of neutral", "economy: split");
+  eq(E.inflationHead(2.5), "Inflation is 2.5%, within the Reserve Bank’s 2–3% target", "economy: within the band");
+  eq(E.inflationHead(1.9), "Inflation is 1.9%, below the Reserve Bank’s 2–3% target", "economy: below");
+  eq(E.livingHead("Real full-time weekly earnings", -0.3), "Real full-time weekly earnings are down 0.3% on a year earlier", "economy: earnings are plural");
+  eq(E.livingHead("Real GDP per person", 0), "Real GDP per person is unchanged on a year earlier", "economy: no change");
+  const yr = (a, b) => [{ date: "2025-10-31", v: a }, { date: "2026-10-31", v: b }];
+  eq(E.unempHead(yr(4.6, 4.9)), "Unemployment is 4.9%, about where it was a year earlier", "economy: a gap under 0.4 is not a move");
+  eq(E.unempHead(yr(4.5, 4.9)), "Unemployment has risen to 4.9%, from 4.5% a year earlier", "economy: 0.4 or more is");
+  eq(E.unempHead(yr(5.4, 4.9)), "Unemployment has fallen to 4.9%, from 5.4% a year earlier", "economy: a fall");
+  ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
+
+  /* preference flows */
+  const P = await import("./dawn/prefs-data.mjs");
+  const PF = P.prefsData(A, A, D0);
+  const co = PF.contests.find((c) => c.id === "co"), on = PF.contests.find((c) => c.id === "on");
+  eq(on.cohorts.find((k) => k.id === "coal").assume, r1(M.flowTables.onp.lnp * 100), "prefs: the assumption is the site's table");
+  eq(co.cohorts.find((k) => k.id === "grn").rb.at(-1).v, M.flowForced.vsCoal.at(-1).grn, "prefs: the newest RedBridge answer as printed");
+  const mv = (ck, up) => ({ ck, up, from: 20, to: up ? 30 : 10, ym: "2026-02" });
+  eq(P.movedHead({ a: "alp" }, [], true), "No group’s answer has clearly changed since the first polls", "prefs: nothing moved");
+  eq(P.movedHead({ a: "alp" }, [], false), "Too few polls yet to say whether these answers have moved", "prefs: too few to test");
+  eq(P.movedHead({ a: "alp" }, [mv("onp", false)], true), "One Nation voters say they would now send Labor fewer preferences than in February", "prefs: one group");
+  eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", true)], true), "Coalition and other voters have all moved towards Labor since February".replace("other", "Other"), "prefs: two the same way");
+  eq(P.movedHead({ a: "alp" }, [mv("coal", true), mv("oth", false)], true), "Voters’ answers have moved since February, in different directions", "prefs: two ways");
+  eq(P.countsHead({ id: "on" }, [{ kind: "count" }, { kind: "est" }]), "Only one federal seat has counted Labor against One Nation", "prefs: one count");
+  eq(P.driftHead({ v: -3, ci: 2 }, { v: 1, ci: 2.8 }), "Against the Coalition, pollsters’ own figures have moved towards the Coalition", "prefs: a clear move");
+  eq(P.driftHead({ v: -1, ci: 2 }, { v: 1, ci: 2.8 }), "Pollsters’ own two-party figures haven’t clearly moved from fixed flows", "prefs: neither clear");
+
+  /* the change log: every entry drawn, none reworded */
+  const L = await import("./dawn/changelog-data.mjs");
+  const log = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "changelog.json"), "utf8"));
+  const gist = disagreeEngine(A, A).AP.changelogGist;
+  const CL = L.changelogData(log, gist);
+  eq((CL.markup.match(/<li class="lg-e /g) || []).length, log.entries.length, "changelog: every entry");
+  eq(CL.counts.poll + CL.counts.finding + CL.counts.conf + CL.counts.method, log.entries.length, "changelog: the four filters cover every kind");
+  for (const e of log.entries) eq(L.sentences(e.text).join(" "), e.text.replace(/\.\s+/g, ". "), "changelog: the sentence split keeps the words");
+  ok(CL.markup.indexOf(`datetime="${log.entries.at(-1).date}"`) < CL.markup.indexOf(`datetime="${log.entries[0].date}"`), "changelog: newest first");
 }
 console.log(`PASS: dawn – ${n} checks: data ends on the site's figures, every copy branch, the built pages, the next polls on mocked clocks`);

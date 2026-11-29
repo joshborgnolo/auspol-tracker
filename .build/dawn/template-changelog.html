@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<meta name="robots" content="noindex">
+<title>Changelog · auspol tracker</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* a short sunrise, then the form on paper: the other pages' hero fills the screen and snaps, which would
+   put the form a swipe away and could pull a reader typing in it back to the top. The band takes the small
+   viewport's height, so neither Safari's toolbar nor the keyboard resizes it, and it needs no allowance
+   for the toolbar under it */
+:root{scroll-snap-type:none;--ext:0px;--tbd:0px;--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34vh,330px))}
+@supports (height:100svh){:root{--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34svh,330px))}}
+.hero.band,.band .tsky,.tsky{height:var(--fbh)}
+.sun{--d:clamp(140px,min(40vw,27vh),250px)}
+.now{top:calc(var(--navh) + env(safe-area-inset-top) + clamp(6px,2vh,28px))}
+@media (min-width:900px){.now-d{max-width:46ch}}
+/* the mark emerges as this shorter band leaves */
+@supports (animation-timeline:scroll()){
+  .logo,.mark .mk{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 98px) calc(var(--fbh) - env(safe-area-inset-top) - 8px)}
+  .mk>span{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 40px) calc(var(--fbh) - env(safe-area-inset-top) - 12px)}
+}
+/* the log, on its own paper (while the sky shows, the shared nav tints the page's background navy) */
+.lg{position:relative;background:var(--bg);padding:clamp(14px,3vh,30px) max(18px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) var(--g);min-height:100vh;min-height:100lvh}
+.lg .wrap{display:block}
+.lg-in{max-width:44rem}
+/* the filters stay with the reader, under the bar */
+.lg-bar{position:sticky;top:calc(var(--navh) + env(safe-area-inset-top));z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.lg-bar::-webkit-scrollbar{display:none}
+.lg-bar button{flex:none}
+.lg-bar button{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border:1px solid var(--rule2);border-radius:999px;background:none;color:var(--ink2);font:500 14px/1 var(--sans);cursor:pointer}
+.lg-bar button small{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lg-bar button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lg-bar button[aria-checked=true] small{color:inherit;opacity:.75}
+.lg-day h3{margin:26px 0 4px;font:400 clamp(21px,5.4vw,26px)/1.2 var(--serif)}
+.lg-day:first-child h3{margin-top:8px}
+.lg-day ol{list-style:none;margin:0;padding:0}
+.lg-e{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--rule)}
+.lg-e::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.k-poll{--c:var(--ink)}.k-finding{--c:var(--kb)}.k-conf{--c:var(--bt)}.k-method{--c:var(--mute)}
+.k-method::before,.k-conf::before{border-radius:2px}
+.lg-kind{display:block;font:600 12.5px/1.3 var(--sans);color:var(--mute)}
+.lg-head{margin:2px 0 0;font-size:15.5px;line-height:1.45;text-wrap:pretty}
+.k-poll .lg-head{font-size:16.5px;font-weight:500}
+.lg-aside{margin:2px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.mv{font-variant-numeric:tabular-nums}.mv b{font-weight:700}
+.lg-more{margin-top:4px}
+.lg-more summary{display:inline-flex;align-items:center;min-height:30px;cursor:pointer;font:500 13.5px/1 var(--sans);color:var(--ink2);list-style:none;text-decoration:underline;text-underline-offset:3px}
+.lg-more summary::-webkit-details-marker{display:none}
+.lg-more ul{margin:4px 0 0;padding:0 0 0 16px;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.lg-more li{margin-top:5px;text-wrap:pretty}
+.lg-src{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;font-size:13.5px}
+.lg-src a{color:var(--ink2);text-underline-offset:3px}
+.lg-day[hidden],.lg-e[hidden]{display:none}
+.lg-older{margin-top:24px;font:500 14px/1 var(--sans);min-height:40px;padding:0 18px;border:1px solid var(--rule2);border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.lg-older[hidden]{display:none}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="#top" aria-current="page">changelog</a></li>
+    <li><a href="../feedback/">feedback</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero band" id="top" aria-label="Changelog">
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1 class="sr">auspol tracker: changelog</h1>
+    <h2>Changelog</h2>
+    <p class="now-d">{{lede}}</p>
+  </div>
+</section>
+
+<div class="lg">
+  <div class="wrap">
+    <div class="lg-in">
+      <div class="lg-bar" role="radiogroup" aria-label="Show">{{filters}}</div>
+      <div id="lg-days">{{log}}</div>
+      <button type="button" class="lg-older" id="lg-older" hidden>Show earlier days</button>
+    </div>
+    <noscript><style>.hero.band .sky{background:linear-gradient(#0a1640,#23498f)}.lg-bar{display:none}</style></noscript>
+  </div>
+</div>
+</main>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/*{{SHARED:sky}}*/
+
+/*{{SHARED:nav}}*/
+
+/* ---------- the filters, and ten days at a time ---------- */
+const PAGE=10;
+const days=$$('.lg-day'),older=$('#lg-older'),bar=$('.lg-bar');
+let F='all',shown=PAGE;
+function paint(){
+  let n=0,more=false;
+  for(const d of days){
+    let any=false;
+    for(const e of $$('.lg-e',d)){const on=F==='all'||e.dataset.k===F;e.hidden=!on;any=any||on}
+    if(any)n++;
+    d.hidden=!any||n>shown;if(any&&n>shown)more=true;
+  }
+  older.hidden=!more;
+}
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;shown=PAGE;
+  $$('button',bar).forEach(q=>q.setAttribute('aria-checked',String(q===b)));paint();
+  /* a pick made part way down starts the new list from its top */
+  const top=$('#lg-days').getBoundingClientRect().top+scrollY-bar.offsetHeight-$('#nav').offsetHeight;if(scrollY>top)scrollTo(0,top)});
+older.addEventListener('click',()=>{shown+=PAGE;paint()});
+paint();
+}
+</script>
+</body>
+</html>

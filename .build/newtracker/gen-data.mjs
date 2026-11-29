@@ -4855,12 +4855,25 @@ const SWM = (() => {
     const d = fit.shares(g, t1);
     return [g, Object.fromEntries(SWITCH_KEYS.map((k) => [k, r2(SW_SHARE25[g] * swMean(swCol(d, qi(k))) / 100)]))];
   }));
+  /* for /dawn/vote-switching/ alone (§13), leaving the main site's data as it
+     is: where One Nation's own 2025 voters are, month by month, and which two
+     parties' retention differs beyond the joint 95% interval today */
+  const onpRow = Object.fromEntries(SWITCH_KEYS.map((k) => [k === "onp" ? "kept" : k, line((d) => cell("onp", k, d))]));
+  const KEEPERS = ["alp", "lnp", "grn", "onp"];
+  const keptApart = {};
+  for (const a of KEEPERS) for (const b of KEEPERS) if (a !== b) {
+    const s = sm(diff(cell(a, a, t1), cell(b, b, t1)));
+    keptApart[a + "|" + b] = s.lo > 0 || s.hi < 0;
+  }
+  const monthDays = months.map((m) => m.day);
+  /* and each of the four's retention since the first month, Holm across the four */
+  const keptTrend = sinceFamily(KEEPERS.map((g) => ({ id: g, f: (d) => cell(g, g, d) })));
   const th = fit.theta;
   console.log(`switching model: ${SW_TABLES.length} tables (${[...new Set(SW_TABLES.map((t) => t.house))].join(", ")}) in ${((Date.now() - T0) / 1000).toFixed(1)}s`
     + ` | Coalition→ON ${rates.lnp.now.v} ±${rates.lnp.now.ci95}, Labor→ON ${rates.alp.now.v} ±${rates.alp.now.ci95}, kept ${kept.now.v}`
     + ` | ESS ${fit.settings.ess.toFixed(1)} of 64 | κ ${JSON.stringify(Object.fromEntries([...fit.settings.kappa].filter(([h]) => !fit.lone.has(h))))}`
     + ` | ω ${SWITCH_KEYS.map((k) => k + " " + th["w_" + k].toPrecision(2)).join(" ")}`);
-  return { t1, first, firstYm, months, rates, gains, kept, rateTrend, compare, going, leans, table, drawn: r1(swMean(gNow.drawn)) };
+  return { t1, first, firstYm, months, rates, gains, kept, rateTrend, compare, going, leans, table, drawn: r1(swMean(gNow.drawn)), onpRow, keptApart, keptTrend, monthDays };
 })();
 const onSources = onSourceWaves.length && SWM ? {
   model: true,
@@ -13241,3 +13254,56 @@ console.log("subCadence:", subCadence.map((c) => `${c.pollster} ${c.cadence}d±$
 console.log("events:", events.length, "(major:", events.filter((e) => e.major).length + ")");
 console.log("cycles:", CYCLE_DEFS.map((c) => `${c.year} m0..${c.months.at(-1)} tpp ${c.tpp[0]}→${c.tpp.at(-1)} prim ${c.primary[0]}→${c.primary.at(-1)} net ${c.net[0]}→${c.net.at(-1)} opp ${c.oppnet[0]}→${c.oppnet.at(-1)}`).join("\n        "));
 console.log("cycle ranges: tpp", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.tpp); return [Math.min(...v), Math.max(...v)]; })(), "| prim", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.primary); return [Math.min(...v), Math.max(...v)]; })(), "| net", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.net); return [Math.min(...v), Math.max(...v)]; })(), "| oppnet", ...(() => { const v = CYCLE_DEFS.flatMap((c) => c.oppnet); return [Math.min(...v), Math.max(...v)]; })());
+/* The vote switching page (/dawn/vote-switching/): the switching model
+   (§5bm) as the page draws it – each 2025 group's row by month (One
+   Nation's own 2025 voters too, which the main panel keeps only as the
+   share kept), the shares moving to One Nation and One Nation's gain split,
+   the switching table today, and each table as a dot at its fieldwork's
+   middle. The figures are onSources' own, so the two pages can't differ;
+   each month sits at the day the model reads it, the last one today. */
+const DAWN_SWITCH_ASSET = path.join(OUT_DIR, "dawn-switching.json");
+if (!JUR && SWM && onSources) {
+  try {
+    const isoD = (d) => new Date(d * 86400000).toISOString().slice(0, 10);
+    const months = SWM.months.map((m, i) => ({ ym: m.ym, x: Math.round(dx(isoD(SWM.monthDays[i])) * 1e4) / 1e4 }));
+    const nowOf = (n) => ({ v: n.v, ci: n.ci95, lo: n.lo, hi: n.hi });
+    const lineOf = (m) => m.map((q) => [q.v, q.lo, q.hi]);
+    const trendOf = (t) => ({ from: t.from, to: t.to, chg: t.chg, lo: t.lo, hi: t.hi, sig: t.sig });
+    const destOf = (d, extra) => ({ ...nowOf(d.now), m: lineOf(d.monthly), ...extra });
+    const rows = Object.fromEntries(onSources.going.map((g) => [g.id, {
+      dests: Object.fromEntries(g.dests.map((d) => [d.id, destOf(d, { trend: trendOf(d.trend) })])), apart: g.apart,
+    }]));
+    rows.onp = { dests: Object.fromEntries(Object.entries(SWM.onpRow).map(([k, m]) => {
+      const last = m[m.length - 1];
+      return [k, { v: last.v, ci: last.ci95, lo: last.lo, hi: last.hi, m: lineOf(m) }];
+    })) };
+    rows.onp.dests.kept = { ...rows.onp.dests.kept, ...nowOf(onSources.kept.now) };
+    const toOn = Object.fromEntries(onSources.series.map((s) => [s.id, { ...nowOf(s.rate.now), m: lineOf(s.rate.monthly), trend: trendOf(s.rate.trend) }]));
+    const gains = Object.fromEntries(onSources.series.map((s) => [s.id, { v: s.now.v, ci: s.now.ci95, lo: s.now.lo, hi: s.now.hi, pts: s.now.pts,
+      m: s.monthly.map((q) => [q.v, r1(q.v - q.ci95), r1(q.v + q.ci95)]) }]));
+    const onPage = new Map(individualPolls.concat(directionOnlyPolls || [], issuesOnlyPolls || []).map((x) => [dawnKey(x), x]));
+    const polls = onSourceWaves.map((w) => {
+      const key = dawnKey({ pollster: w.pollster, released: w.date }), P = onPage.get(key);
+      const s = pmDay(w.dateStart || w.date), e = pmDay(w.date);
+      return { ...(P ? { k: key } : {}), h: w.pollster, m: isoD(Math.round((s + e) / 2)), end: w.date,
+        f: P && P.field ? P.field : fwLabel(w.dateStart, w.date), ...(w.sample ? { n: w.sample } : {}),
+        toOn: w.toOn, share: w.share, dest: w.dest, keptOn: w.keptPct };
+    });
+    const newest = polls.reduce((a, b) => (!a || b.end > a.end ? b : a), null);
+    const NP = newest && POLL_BY_KEY.get(newest.end + "|" + newest.h);
+    writeAtomic(DAWN_SWITCH_ASSET, JSON.stringify({
+      v: 1, asOf: isoD(SWM.t1), latestPoll: newest ? { h: newest.h, ...(NP && NP.published ? { pub: NP.published } : {}) } : null,
+      election: { date: ELECTION.date }, shares: SW_SHARE25, since: SWM.firstYm, months, tables: SW_TABLES.length,
+      houses: [...new Set(onSourceWaves.map((w) => w.pollster))],
+      rows, toOn, gains, drawn: onSources.now.drawn, compare: onSources.compare, keptApart: SWM.keptApart,
+      keptTrend: Object.fromEntries(Object.entries(SWM.keptTrend).map(([k, t]) => [k, trendOf(t)])),
+      flows: SWM.table, polls,
+      terms: CYCLE_DEFS.filter((c) => c.eDate).map((c) => ({ year: c.year, gov: c.gov, pm: c.pm || "", e: c.eDate, ...(c.current ? { current: 1 } : {}) }))
+        .sort((a, b) => (a.e < b.e ? -1 : 1)),
+      events: events.filter((e) => e.major || ["2026-02-12", "2025-12-08"].includes(e.date)).map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })),
+    }));
+    console.log(`dawn switching: ${months.length} months, ${polls.length} tables (${polls.filter((p) => p.k).length} on the polls page)`);
+  } catch (e) {
+    console.error("dawn switching data: skipped –", e && e.stack ? e.stack : e);
+  }
+}

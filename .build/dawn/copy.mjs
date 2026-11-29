@@ -532,6 +532,110 @@ export function closestHead(E) {
   return (NUM[under] || under + " seats had margins") + " under a point; the closest, " + c.n + ", came down to " + votes;
 }
 
+/* the vote switching page (assets/dawn-switching.json, the switching model).
+   The rules:
+   - A share is said as the nearest plain fraction, "About" while the
+     fraction sits inside the figure's 95% interval, else "More than" or
+     "Almost" (swShare).
+   - The flow diagram's head names One Nation's biggest source of new voters:
+     "Most … came from" only when its share of the gain clears half at the
+     interval's low end, "the biggest source" when that low end also clears
+     the next source's high end, else that they came from several parties.
+   - The One Nation chart's heads say the higher of the Coalition's and
+     Labor's rates while the model has the two apart, else that they are much
+     the same; its gain view says the flow diagram's finding.
+   - A party's own chart: "keeping fewer (more) of its 2025 voters than in
+     February" only when the change in the share it kept since the first month
+     passes (Holm across the party's five lines), else the share it has kept,
+     with no clear change.
+   - The retention head names the best or worst keeper only when it is apart
+     from each of the other three, else says the four lie closer than that.
+   - A note says "since February" something moved only for lines that pass
+     Holm's correction across the lines they are chosen from; none passing is
+     said as no clear change. */
+export const SW_PARTY = {
+  alp: { the: "Labor", start: "Labor", who: "Labor", pl: false },
+  lnp: { the: "the Coalition", start: "The Coalition", who: "Coalition", pl: false },
+  grn: { the: "the Greens", start: "The Greens", who: "Greens", pl: true },
+  onp: { the: "One Nation", start: "One Nation", who: "One Nation", pl: false },
+  oth: { the: "others", start: "Others", who: "minor-party and independent", pl: true },
+};
+const SW_KEEPERS = ["alp", "lnp", "grn", "onp"];
+export function swShare(v, ci) {
+  const [a, b] = PLAIN.reduce((best, f) => (Math.abs(v - 100 * f[0] / f[1]) < Math.abs(v - 100 * best[0] / best[1]) ? f : best));
+  const d = v - 100 * a / b;
+  const lead = Math.abs(d) <= Math.max(0.5, ci || 0) ? "About" : d < 0 ? "Almost" : "More than";
+  return lead + " " + (a === 1 && b === 2 ? "half of" : COUNT[a] + " in " + COUNT[b]);
+}
+const lower1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const swSince = (S) => MONF[+S.since.slice(5, 7) - 1] + " " + S.since.slice(0, 4);
+const swMonth = (S) => MONF[+S.since.slice(5, 7) - 1];
+const swList = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+const pc0 = (v) => Math.round(v) + "%";
+export const switchLatest = (S, line) => line.replace(/^Latest poll is/, "The latest table is");
+export function switchGainStory(S) {
+  const [top, next] = Object.entries(S.gains).sort((a, b) => b[1].v - a[1].v);
+  const [k, g] = top;
+  if (g.lo > 50) return { lead: k, head: "Most of One Nation’s new voters came from " + SW_PARTY[k].the };
+  if (g.lo > next[1].hi) return { lead: k, head: SW_PARTY[k].start + (SW_PARTY[k].pl ? " are" : " is") + " One Nation’s biggest source of new voters" };
+  return { lead: null, head: "One Nation’s new voters have come from several parties" };
+}
+export const switchFlowDek = () => "% of the national vote: each party’s 2025 voters along the top, where they are now along the foot";
+export function switchOnHead(S) {
+  const l = S.toOn.lnp, a = S.toOn.alp;
+  if (!S.compare.apart) return "Coalition and Labor voters have moved to One Nation at much the same rate";
+  const [k, r] = l.v >= a.v ? ["lnp", l] : ["alp", a];
+  return swShare(r.v, r.ci) + " 2025 " + SW_PARTY[k].who + " voters now back One Nation";
+}
+export const switchOnDek = (S) => "% of each party’s 2025 voters now backing One Nation, since " + swSince(S);
+export const switchGainDek = (S) => "% of One Nation’s new voters from each 2025 party, since " + swSince(S);
+export function switchOnNote(S) {
+  const moved = ["lnp", "alp", "oth", "grn"].filter((k) => S.toOn[k].trend.sig);
+  if (!moved.length) return "No group’s rate has clearly changed since " + swMonth(S) + ".";
+  const said = moved.map((k) => { const t = S.toOn[k].trend;
+    return "the share of " + SW_PARTY[k].who + " voters backing it has " + (t.chg > 0 ? "risen" : "fallen") + ", from " + pc0(t.from) + " to " + pc0(t.to); });
+  return "Since " + swMonth(S) + ", " + swList(said) + (moved.length < 4 ? "; no other group’s rate has clearly changed." : ".");
+}
+export function switchGoHead(S, c) {
+  const P = SW_PARTY[c], kept = S.rows[c].dests.kept, t = kept.trend;
+  if (t.sig) return P.start + (P.pl ? " are" : " is") + " keeping " + (t.chg < 0 ? "fewer" : "more") + " of " + (P.pl ? "their" : "its") + " 2025 voters than in " + swMonth(S);
+  return P.start + (P.pl ? " have" : " has") + " kept " + lower1(swShare(kept.v, kept.ci)).replace(/ half of$/, " half") + " of " + (P.pl ? "their" : "its") + " 2025 voters, with no clear change since " + swMonth(S);
+}
+export const switchGoDek = (S, c) => "% of 2025 " + SW_PARTY[c].who + " voters now backing each other party, since " + swSince(S);
+export function switchGoNote(S, c) {
+  const moves = Object.entries(S.rows[c].dests).filter(([d, q]) => d !== "kept" && q.trend.sig);
+  if (!moves.length) return "No move to another party has clearly changed since " + swMonth(S) + ".";
+  const said = (up) => { const k = moves.filter(([, q]) => (q.trend.chg > 0) === up).map(([d]) => SW_PARTY[d].the);
+    return k.length ? "the " + (k.length > 1 ? "moves" : "move") + " to " + swList(k) + " " + (k.length > 1 ? "have" : "has") + " clearly " + (up ? "grown" : "shrunk") : ""; };
+  return "Since " + swMonth(S) + ", " + [said(true), said(false)].filter(Boolean).join(" and ") + ".";
+}
+export function switchKeptHead(S) {
+  const order = [...SW_KEEPERS].sort((a, b) => S.rows[b].dests.kept.v - S.rows[a].dests.kept.v);
+  const apart = (k) => SW_KEEPERS.every((o) => o === k || S.keptApart[k + "|" + o]);
+  const top = order[0], bot = order[order.length - 1];
+  const has = (k) => (SW_PARTY[k].pl ? " have" : " has");
+  if (apart(top)) return SW_PARTY[top].start + has(top) + " held on to more of " + (SW_PARTY[top].pl ? "their" : "its") + " 2025 voters than any other party";
+  if (apart(bot)) return SW_PARTY[bot].start + has(bot) + " lost more of " + (SW_PARTY[bot].pl ? "their" : "its") + " 2025 voters than any other party";
+  return "No party stands out for keeping its 2025 voters, or for losing them";
+}
+export const switchKeptDek = (S) => "% of each party’s 2025 voters still backing it, since " + swSince(S);
+export function switchKeptNote(S) {
+  const moved = SW_KEEPERS.filter((k) => S.keptTrend[k].sig);
+  if (!moved.length) return "No party’s share has clearly changed since " + swMonth(S) + ".";
+  const said = moved.map((k) => { const t = S.keptTrend[k];
+    return SW_PARTY[k].the + (SW_PARTY[k].pl ? " have" : " has") + " gone from " + pc0(t.from) + " to " + pc0(t.to); });
+  return "Since " + swMonth(S) + ", " + swList(said) + (moved.length < 4 ? "; no other party’s share has clearly changed." : ".");
+}
+/* what the tables add up to against the primary estimate, party by party:
+   the widest gap is named, so the foot of the diagram can't pass for it */
+export function switchTotalsNote(S, prim) {
+  const keys = ["alp", "lnp", "grn", "onp", "oth"];
+  const total = (k) => keys.reduce((s, g) => s + S.flows[g][k], 0);
+  const gaps = keys.map((k) => ({ k, t: total(k), p: prim[k] })).sort((a, b) => Math.abs(b.t - b.p) - Math.abs(a.t - a.p));
+  const w = gaps[0], who = w.k === "oth" ? "others" : SW_PARTY[w.k].the;
+  return "The totals along the foot are what the switching tables add up to. The Primaries estimate reads every poll and differs by up to "
+    + f1(Math.abs(w.t - w.p)) + " points (" + who + ": " + f1(w.p) + "%).";
+}
 export function copyFor(D) {
   const st = tppStory(D);
   return {
