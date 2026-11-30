@@ -85,7 +85,10 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    inherited from .sky) and slid with the page on the compositor, so over the hero the bar is the sky
    itself, sun and all, and past it the page's own ground */
 .twin{position:fixed;top:0;left:0;right:0;z-index:19;height:calc(var(--navh) + env(safe-area-inset-top));overflow:hidden;pointer-events:none;background:var(--bg)}
-.menu-on .twin{visibility:hidden}
+/* the copy goes clear, never hidden, with the menu open and at the top (where the hero itself is
+   behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
+   leaves the page's pale ground in the bar */
+.menu-on .twin,.attop .twin{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
 @keyframes twin{to{transform:translateY(-8192px)}}
@@ -451,6 +454,28 @@ p.gm-short{display:block}
 @media(max-width:560px){.votes .ctl.shift-ctl{flex-wrap:nowrap;gap:8px}.shift-ctl .opts{min-width:0}.shift-ctl .pl{display:none}.shift-ctl .fd-text{max-width:52vw}}
 .shift-ctl .pick[hidden],.shift-ctl .win[hidden]{display:none}
 #demographic-shifts .src{max-width:none}
+</style>
+<style>
+/* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
+.dnx{display:none}
+@media (min-width:1100px){
+/* it takes only the room left over, so it can never move the name or the links */
+.dnx{display:flex;flex:1 1 0;min-width:0;align-items:baseline;justify-content:center;gap:16px;margin:0 28px;padding:4px 0;overflow:hidden;white-space:nowrap;font:400 13px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+}
+.dnx.dnx-none{visibility:hidden}
+/* dawn lets every box shrink (*{min-width:0}): here that would squash the words into each other */
+.dnx>*{flex:none}
+.dnx a{color:inherit;text-decoration:none}
+.dnx a:hover,.dnx a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.dnx a:focus-visible{outline-offset:-2px}
+/* quieter by opacity, so both inks hold: light over the sky, dark past it */
+.dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
+.dnx-item{display:inline-flex;align-items:baseline;gap:6px}
+.dnx-firm{font-weight:600}
+.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
+.nav.over .dnx-when.dnx-late{color:#ff9d8f}
+.dnx-item.dnx-park{display:none}
 </style>
 </head>
 <body>
@@ -1501,8 +1526,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.dra
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
 let menuOpen=false,ticking=false;
+addEventListener('pageshow',()=>onScroll());
 function onScroll(){
   ticking=false;
+  /* at the top the sky's copy is put away: Safari has shown the bar pale over the sunrise, which is the
+     copy out of place and the page's ground showing */
+  root.classList.toggle('attop',scrollY<1);
   // light lettering while the sky is behind the bar's middle
   const over=menuOpen||hero.getBoundingClientRect().bottom>nav.offsetHeight-26;
   /* the status-bar strip turns with the bar, on the same frame: the logo rides the scroll timeline, so the
@@ -1554,7 +1583,7 @@ for(const button of $$('.facets button')){
 }
 }
 </script>
-<script defer src="../ticker.34bd97f9.js"></script>
+<script defer src="../ticker.ebc40d31.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */

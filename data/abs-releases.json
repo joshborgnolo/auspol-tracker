@@ -1,0 +1,126 @@
+{
+  "source": "Australian Bureau of Statistics, each publication's latest-release page",
+  "publications": [
+    {
+      "id": "cpi",
+      "name": "ABS inflation",
+      "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
+      "releases": [
+        {
+          "date": "2027-01-06",
+          "title": "Consumer Price Index, Australia, November 2026"
+        },
+        {
+          "date": "2027-01-27",
+          "title": "Consumer Price Index, Australia, December 2026"
+        },
+        {
+          "date": "2027-02-24",
+          "title": "Consumer Price Index, Australia, January 2027"
+        }
+      ]
+    },
+    {
+      "id": "labour",
+      "name": "ABS jobs",
+      "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
+      "releases": [
+        {
+          "date": "2026-12-17",
+          "title": "Labour Force, Australia, November 2026"
+        },
+        {
+          "date": "2027-01-21",
+          "title": "Labour Force, Australia, December 2026"
+        },
+        {
+          "date": "2027-02-18",
+          "title": "Labour Force, Australia, January 2027"
+        }
+      ]
+    },
+    {
+      "id": "accounts",
+      "name": "ABS national accounts",
+      "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
+      "releases": [
+        {
+          "date": "2026-12-02",
+          "title": "Australian National Accounts: National Income, Expenditure and Product, September 2026"
+        },
+        {
+          "date": "2027-03-03",
+          "title": "Australian National Accounts: National Income, Expenditure and Product, December 2026"
+        },
+        {
+          "date": "2027-06-02",
+          "title": "Australian National Accounts: National Income, Expenditure and Product, March 2027"
+        }
+      ]
+    },
+    {
+      "id": "earnings",
+      "name": "ABS earnings",
+      "url": "https://www.abs.gov.au/statistics/labour/earnings-and-working-conditions/average-weekly-earnings-australia/latest-release",
+      "releases": [
+        {
+          "date": "2027-02-25",
+          "title": "Average Weekly Earnings, Australia, November 2026"
+        },
+        {
+          "date": "2027-08-19",
+          "title": "Average Weekly Earnings, Australia, May 2027"
+        }
+      ]
+    },
+    {
+      "id": "population",
+      "name": "ABS population",
+      "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release",
+      "releases": [
+        {
+          "date": "2026-12-17",
+          "title": "National, state and territory population, June 2026"
+        },
+        {
+          "date": "2027-03-18",
+          "title": "National, state and territory population, September 2026"
+        },
+        {
+          "date": "2027-06-29",
+          "title": "National, state and territory population, December 2026"
+        }
+      ]
+    },
+    {
+      "id": "completions",
+      "name": "ABS homes completed",
+      "url": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-activity-australia/latest-release",
+      "releases": [
+        {
+          "date": "2027-01-13",
+          "title": "Building Activity, Australia, September 2026"
+        },
+        {
+          "date": "2027-04-07",
+          "title": "Building Activity, Australia, December 2026"
+        }
+      ]
+    },
+    {
+      "id": "approvals",
+      "name": "ABS home approvals",
+      "url": "https://www.abs.gov.au/statistics/industry/building-and-construction/building-approvals-australia/latest-release",
+      "releases": [
+        {
+          "date": "2026-12-01",
+          "title": "Building Approvals, Australia, October 2026"
+        },
+        {
+          "date": "2027-01-11",
+          "title": "Building Approvals, Australia, November 2026"
+        }
+      ]
+    }
+  ]
+}

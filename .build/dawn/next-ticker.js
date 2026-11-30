@@ -1,52 +1,72 @@
 /* the main site's next-polls countdown (NextPollTicker, d1a1d215…js), in the /dawn/ bar.
 
-   build.mjs wraps np-project.js, the page's cadence table and this file into one sidecar,
+   build.mjs wraps np-project.js, the cadence tables, the ABS release dates and this file into one sidecar,
    dawn/ticker.<hash>.js, which every dawn page loads. Inside the wrapper `window` is a private
    { AP } object, so the projection can't clobber a page's own window.AP; `doc` is the page and
    `home` the address of dawn/. The roll and every phrase in it are np-project.js's own
    (nextPollItems), so this bar and the main site's name the same houses on the same days.
 
+   Its styles are next-ticker.css, which build.mjs puts in each page's head: the script adds no
+   styles to a page already drawn.
+
    As on the main site it shows on wide screens only, and it seats as many houses as the gap
-   between the name and the links holds, nearest first (overdue ahead of everything). */
+   between the name and the links holds, nearest first (overdue ahead of everything).
+
+   The economy page (its script tag says data-ticker="economy") counts down the releases it
+   charts instead: the ABS's publications, on the dates the Bureau has announced
+   (data/abs-releases.json), among the four confidence surveys the main site's Release calendar
+   projects. An ABS date goes through the same roll as a poll slot, as a day with an hour and no
+   doubt about it, so the two are worded and ordered alike. */
 (function () {
   const AP = window.AP;
   const nav = doc.querySelector(".nav"), links = nav && nav.querySelector(".links");
   if (!links || !AP.nextPollItems) return;
+  const DAY = 86400000, ABS_MINS = 11 * 60 + 30;   // 11.30 am, Canberra time
+  const SURVEYS = {
+    "ANZ–Roy Morgan Consumer Confidence": "ANZ–Roy Morgan confidence",
+    "Westpac–MI Consumer Sentiment": "Westpac–MI sentiment",
+    "Roy Morgan Business Confidence": "Roy Morgan business",
+    "NAB Monthly Business Survey": "NAB business",
+  };
+  const surveyRoll = () => {
+    const proj = AP.nextPolls(null, { horizonDays: 62, includeTracked: true });
+    const t0 = proj.t0 || 0, now = easternNow(), today = t0 || now.day;
+    const nowMs = t0 ? proj.nowMs : today + now.mins * 60000;
+    const rows = proj.rows.filter((r) => r.tracked === "confidence");
+    const titles = {};
+    /* each publication's next date: today's until it is out */
+    for (const p of abs) {
+      const next = p.releases.find((r) => {
+        const day = Date.parse(r.date);
+        return day > today || (day === today && nowMs <= day + ABS_MINS * 60000);
+      });
+      if (!next) continue;
+      const day = Date.parse(next.date);
+      titles[p.name] = next.title + " (ABS)";
+      rows.push({ pollster: p.name, site: p.url, release: day, releaseDow: new Date(day).getUTCDay(),
+        releaseMins: ABS_MINS, releaseFrom: ABS_MINS, releaseTo: ABS_MINS, winHalf: 0, spread: 0,
+        spreadEarly: 0, spreadLate: 0, slotEarly: 0, slotLate: 0, ahead: 0, loose: false, missed: false,
+        cadence: 30 });
+    }
+    return AP.nextPollItems({ rows, t0: today, nowMs })
+      .map((it) => ({ ...it, firm: SURVEYS[it.firm] || it.firm, title: titles[it.firm] }));
+  };
+  const economy = kind === "economy";
+  const roll = economy ? surveyRoll : () => AP.nextPollItems(AP.nextPolls());
   const el = (tag, cls, text) => {
     const e = doc.createElement(tag);
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
   };
-  const style = el("style");
-  style.textContent = [
-    ".dnx{display:none}",
-    "@media (min-width:1100px){",
-    /* it takes only the room left over, so it can never move the name or the links */
-    ".dnx{display:flex;flex:1 1 0;min-width:0;align-items:baseline;justify-content:center;gap:16px;margin:0 28px;padding:4px 0;overflow:hidden;white-space:nowrap;font:400 13px/1.4 var(--sans);font-variant-numeric:tabular-nums}",
-    "}",
-    ".dnx.dnx-none{visibility:hidden}",
-    /* dawn lets every box shrink (*{min-width:0}): here that would squash the words into each other */
-    ".dnx>*{flex:none}",
-    ".dnx a{color:inherit;text-decoration:none}",
-    ".dnx a:hover,.dnx a:focus-visible{text-decoration:underline;text-underline-offset:3px}",
-    ".dnx a:focus-visible{outline-offset:-2px}",
-    /* quieter by opacity, so both inks hold: light over the sky, dark past it */
-    ".dnx-lab,.dnx-when,.dnx-mark{opacity:.72}",
-    ".dnx-item{display:inline-flex;align-items:baseline;gap:6px}",
-    ".dnx-firm{font-weight:600}",
-    ".dnx-mark{font-size:.85em;margin-left:1px}",
-    ".dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}",
-    ".nav.over .dnx-when.dnx-late{color:#ff9d8f}",
-    ".dnx-item.dnx-park{display:none}",
-  ].join("\n");
-  doc.head.appendChild(style);
-
   const box = el("div", "dnx dnx-none");
-  box.title = "Projected from each house's recent publication intervals – the earliest each wave could land, not the likeliest. "
-    + "A dated slot that passes unrecorded counts up as overdue for two days, then the expectation moves on to the house's next plausible date";
-  const label = el("a", "dnx-lab", "Next polls");
-  label.href = home + "next/";
+  box.title = economy
+    ? "ABS dates are the ones the Bureau has announced, out at 11.30 am Canberra time. Survey dates are projected from each series' recent releases: the earliest each could land"
+    : "Projected from each house's recent publication intervals – the earliest each wave could land, not the likeliest. "
+      + "A dated slot that passes unrecorded counts up as overdue for two days, then the expectation moves on to the house's next plausible date";
+  /* the polls have a page of their own to go to; the economy releases don't */
+  const label = el(economy ? "span" : "a", "dnx-lab", economy ? "Next releases" : "Next polls");
+  if (!economy) label.href = home + "next/";
   box.appendChild(label);
   nav.insertBefore(box, links);
 
@@ -63,7 +83,7 @@
   };
   let last = null;
   const render = () => {
-    const items = AP.nextPollItems(AP.nextPolls());
+    const items = roll();
     /* redrawn only when the words change, so a link under the pointer or holding focus stays */
     const key = JSON.stringify(items);
     if (key === last) return;
@@ -73,7 +93,7 @@
       const item = el("span", "dnx-item"), firm = el("span", "dnx-firm");
       if (it.site) {
         const a = el("a", null, it.firm), mark = el("span", "dnx-mark", "↗");
-        a.href = it.site; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = "Where " + it.firm + " publishes";
+        a.href = it.site; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = it.title || "Where " + it.firm + " publishes";
         mark.setAttribute("aria-hidden", "true");
         a.appendChild(mark); firm.appendChild(a);
       } else firm.textContent = it.firm;

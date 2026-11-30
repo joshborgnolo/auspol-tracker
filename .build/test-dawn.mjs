@@ -415,7 +415,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
      is, slid one px per px of scroll; this term's lines open on the 2025 count; lines stop at the plot's edges */
   ok(/<div class="sky"[\s\S]*?<div class="twin"><div class="tsky"[\s\S]*?<\/div>\s*<div class="grain" id="grain"/.test(html), "the bar's sky sits inside the hero's sky");
   ok(/\.tsky\{[^}]*overflow:hidden/.test(html) && /translateY\(-8192px\)/.test(html) && /animation-range:0px 8192px/.test(html), "the bar's sky is clipped like the hero and slides with the scroll");
-  ok(/\.menu-on \.twin\{visibility:hidden\}/.test(html) && !/\.nav\{[^}]*background:var\(--bg\)/.test(html), "the open menu shows through the bar; the bar itself has no fill");
+  ok(/\.menu-on \.twin,\.attop \.twin\{opacity:0\}/.test(html) && !/\.nav\{[^}]*background:var\(--bg\)/.test(html), "the open menu shows through the bar; the bar itself has no fill");
   /* every page's menu numbers its actual links, and one shared key handler works open or closed */
   {
     const timers = new Map(); let nextTimer = 0, keydown = null, capture = null, selector = null, hint = null;
@@ -741,17 +741,55 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const pages = [path.join(tmp, "dawn", "index.html"), ...fs.readdirSync(path.join(tmp, "dawn"), { withFileTypes: true })
     .filter((d) => d.isDirectory()).map((d) => path.join(tmp, "dawn", d.name, "index.html"))];
   const tickers = pages.map((f) => {
-    const m = fs.readFileSync(f, "utf8").match(/<script defer src="([^"]*ticker\.[0-9a-f]{8}\.js)"><\/script>/);
+    const m = fs.readFileSync(f, "utf8").match(/<script defer src="([^"]*ticker\.[0-9a-f]{8}\.js)"(?: data-ticker="economy")?><\/script>/);
     return m ? path.resolve(path.dirname(f), m[1]) : "";
   });
   ok(pages.length > 3 && new Set(tickers).size === 1 && fs.existsSync(tickers[0]), "every page loads the one countdown script");
   const tk = fs.readFileSync(tickers[0], "utf8");
   new vm.Script(tk); n++;
   const own = { mine: 1 }, tctx = vm.createContext({ Intl, console, URL, AP: own,
-    document: { currentScript: { src: "https://x.test/dawn/t.js" }, querySelector: () => null } });
+    document: { currentScript: { src: "https://x.test/dawn/t.js", getAttribute: () => null }, querySelector: () => null } });
   tctx.window = tctx;
   vm.runInContext(tk, tctx);
   ok(tctx.AP === own && Object.keys(own).join() === "mine", "the countdown leaves the page's own window.AP alone");
+  ok(pages.every((f) => /<style>\n\/\* the next-polls countdown[\s\S]*?<\/style>\n<\/head>/.test(fs.readFileSync(f, "utf8"))) && !tk.includes('createElement("style")') && !tk.includes('el("style")'),
+    "the countdown's styles are in each page's head, none added by its script");
+  const sunPages = pages.map((f) => fs.readFileSync(f, "utf8")).filter((h) => h.includes('id="tsky"'));
+  ok(sunPages.length > 3 && sunPages.every((h) => h.includes(".menu-on .twin,.attop .twin{opacity:0}") && !/\.twin[^{}]*\{visibility:hidden\}|\.tsky\{visibility:hidden\}/.test(h) && h.includes("toggle('attop',scrollY<1)")), "at the top, no copy of the sky behind the bar; the copy goes clear, never hidden");
+  eq(pages.filter((f) => fs.readFileSync(f, "utf8").includes('data-ticker="economy"')).map((f) => path.basename(path.dirname(f))).join(), "economy",
+    "the economy page alone counts down economic releases");
+  /* the bar's words as the script writes them, on a bare stand-in for the page with the clock held
+     (`at` is UTC; in the summer used here Sydney is eleven hours ahead) */
+  const barAt = (at, kind) => {
+    const node = (tag) => ({ tag, className: "", textContent: "", children: [], offsetWidth: 0, clientWidth: 1e6, classList: { add() {}, remove() {}, toggle() {} },
+      get lastChild() { return this.children.at(-1) || null; }, appendChild(c) { this.children.push(c); return c; },
+      insertBefore(c) { this.children.push(c); }, removeChild(c) { this.children.splice(this.children.indexOf(c), 1); },
+      setAttribute() {}, querySelectorAll() { return []; } });
+    const nav = node("nav"), links = {};
+    nav.querySelector = () => links;
+    const ms = Date.parse(at), Clock = class extends Date { constructor(...a) { super(...(a.length ? a : [ms])); } static now() { return ms; } };
+    const c = vm.createContext({ Intl, console, URL, Date: Clock, setInterval: () => 0, getComputedStyle: () => ({ columnGap: "0" }),
+      document: { currentScript: { src: "https://x.test/dawn/t.js", getAttribute: () => kind }, head: node("head"), createElement: node,
+        querySelector: () => nav, addEventListener() {} } });
+    c.window = c;
+    vm.runInContext(tk, c);
+    const box = nav.children[0], words = (e) => e.textContent + e.children.map(words).join("");
+    return { label: words(box.children[0]), items: box.children.slice(1).map((it) => it.children.map(words).join(" | ")) };
+  };
+  const abs = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "abs-releases.json"), "utf8")).publications;
+  const first = abs.flatMap((p) => p.releases.map((r) => ({ name: p.name, date: r.date }))).sort((a, b) => (a.date < b.date ? -1 : 1))
+    .find((r) => /-(0[123]|1[012])-/.test(r.date));
+  const before = barAt(first.date + "T09:30:00+11:00", "economy");
+  const after = barAt(first.date + "T12:00:00+11:00", "economy");
+  eq(before.label, "Next releases", "the economy bar's label");
+  ok(before.items.some((t) => t === first.name + "↗ | 2 hours"), `an ABS release counts down to 11.30 on its day: ${before.items.slice(0, 3)}`);
+  ok(!after.items.includes(first.name + "↗ | 2 hours") && !after.items.some((t) => t.startsWith(first.name + "↗ | today")), `and leaves once it is out: ${after.items.slice(0, 3)}`);
+  const ns = new Set(before.items.map((t) => t.split("↗")[0]));
+  ok(ns.size === before.items.length, "one date a series");
+  ok(abs.filter((p) => p.releases.some((r) => r.date >= first.date)).every((p) => ns.has(p.name)), "every ABS publication on the bar");
+  ok([...ns].some((x) => /confidence|sentiment|business/.test(x)), "with the confidence surveys among them");
+  const pollBar = barAt(first.date + "T09:30:00+11:00", null);
+  ok(pollBar.label === "Next polls" && !pollBar.items.some((t) => /^ABS |confidence|sentiment/.test(t)), "the other pages still count down polls alone");
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 /* ---- 4. the next-polls page: the projection and its words on mocked clocks -------- */
@@ -1286,7 +1324,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "electoral map: every placeholder filled");
   ok(built.includes("section.hero{margin-top:0}"), "electoral map: map.css's own .hero rule can't push the sunrise down");
-  ok(built.includes(".sunk .tsky{visibility:hidden}") && built.includes("classList.toggle('sunk'"), "electoral map: past the sunrise the bar can't show the sky copy");
+  ok(built.includes(".sunk .tsky{opacity:0}") && built.includes("classList.toggle('sunk'"), "electoral map: past the sunrise the bar can't show the sky copy");
   const own = built.lastIndexOf("<script>") + 8;
   new vm.Script(built.slice(own, built.indexOf("</script>", own))); n++;
   /* the map is /map/'s own engine, in Dawn's dress, with the page's menus and rows around it */

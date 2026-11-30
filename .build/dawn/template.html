@@ -91,7 +91,10 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    inherited from .sky) and slid with the page on the compositor, so over the hero the bar is the sky
    itself, sun and all, and past it the page's own ground */
 .twin{position:fixed;top:0;left:0;right:0;z-index:19;height:calc(var(--navh) + env(safe-area-inset-top));overflow:hidden;pointer-events:none;background:var(--bg)}
-.menu-on .twin{visibility:hidden}
+/* the copy goes clear, never hidden, with the menu open and at the top (where the hero itself is
+   behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
+   leaves the page's pale ground in the bar */
+.menu-on .twin,.attop .twin{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
 @keyframes twin{to{transform:translateY(-8192px)}}
@@ -1614,8 +1617,12 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{charts.fo
 /* ---------- nav, menu, sky setting ---------- */
 const nav=$('#nav'),links=$$('.links a'),secs=$$('main > section'),burger=$('#burger'),menu=$('#menu');
 let menuOpen=false,ticking=false;
+addEventListener('pageshow',()=>onScroll());
 function onScroll(){
   ticking=false;
+  /* at the top the sky's copy is put away: Safari has shown the bar pale over the sunrise, which is the
+     copy out of place and the page's ground showing */
+  root.classList.toggle('attop',scrollY<1);
   // light lettering while the sky is behind the bar's middle
   const over=menuOpen||hero.getBoundingClientRect().bottom>nav.offsetHeight-26;
   /* the status-bar strip turns with the bar, on the same frame: the logo rides the scroll timeline, so the

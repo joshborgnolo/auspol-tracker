@@ -165,16 +165,17 @@ function moodQuestionPanels() {
   }).join("\n");
 }
 
-/* the countdown's sidecar. The projection and the ticker run with `window` bound to a private
+/* the countdown's sidecar (the economy page's counts down economic releases instead). The projection and the ticker run with `window` bound to a private
    object, so neither can overwrite a page's own window.AP; the page is reached as `doc` */
-export function tickerSource(projection, pollCadence, tickerJs) {
+export function tickerSource(projection, pollCadence, tickerJs, abs = []) {
   return `/* written by .build/dawn/build.mjs from np-project.js and next-ticker.js; edit those */
-(function (doc, home) {
+(function (doc, home, kind) {
 (function (window) {
 ${projection}
+const abs = ${JSON.stringify(abs)};
 ${tickerJs}
 })({ AP: { D: { pollCadence: ${JSON.stringify(pollCadence)} } } });
-})(document, new URL(".", document.currentScript.src).href);
+})(document, new URL(".", document.currentScript.src).href, document.currentScript.getAttribute("data-ticker"));
 `;
 }
 
@@ -182,8 +183,9 @@ export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path
                             keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
   let ticker = "";   // dawn/ticker.<hash>.js, once it is written
+  const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
   const write = (file, content) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
-    ? content.replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, "dawn", ticker))}"></script>\n`}<script>
+    ? content.replace("</head>", () => (ticker ? tickerStyle : "") + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, "dawn", ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
 const clearPageNumber=(()=>{${menuShortcuts}
 return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
@@ -202,11 +204,19 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
     return name;
   };
+  const modelContext = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
+  const mainData = modelContext.window.AUSPOL;
   /* the bar's next-polls countdown, one script for every page (next-ticker.js) */
   const nextData = path.join(assets, "dawn-next.json"), projPath = path.join(assets, "np-project.js");
   if (fs.existsSync(nextData) && fs.existsSync(projPath)) {
-    const src = tickerSource(fs.readFileSync(projPath, "utf8"), JSON.parse(fs.readFileSync(nextData, "utf8")).pollCadence,
-      fs.readFileSync(path.join(HERE, "next-ticker.js"), "utf8"));
+    /* the polls' cadence, with the confidence surveys' for the economy page: the poll roll leaves
+       tracked series out, so the other pages are as before */
+    const surveys = (mainData.pollCadence || []).filter((c) => c.tracked === "confidence");
+    const absFile = path.resolve(HERE, "../../data/abs-releases.json");
+    const abs = fs.existsSync(absFile) ? JSON.parse(fs.readFileSync(absFile, "utf8")).publications : [];
+    const src = tickerSource(fs.readFileSync(projPath, "utf8"), JSON.parse(fs.readFileSync(nextData, "utf8")).pollCadence.concat(surveys),
+      fs.readFileSync(path.join(HERE, "next-ticker.js"), "utf8"), abs);
     ticker = `ticker.${hash8(Buffer.from(src))}.js`;
     const file = path.join(out, ticker);
     if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== src) write(file, src);
@@ -327,9 +337,6 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     write(file, h);
     return file;
   };
-  const modelContext = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
-  const mainData = modelContext.window.AUSPOL;
   /* the shifts chart's figures, with its heads and deks written here by rule */
   const shiftSets = shiftsData(mainData).map((set) => ({ ...set, pairs: set.pairs.map((p) => ({ ...p,
     head: shiftHead(p), dek: shiftDek(p, D.election.date), who: [groupWords(p.a), groupWords(p.b)] })) }));

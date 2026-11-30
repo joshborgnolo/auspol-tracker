@@ -149,6 +149,28 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .nav .logo{width:26px;opacity:1;transform:none;margin-right:9px}
 @media (prefers-reduced-motion:reduce){.logo{transition:none}}
 </style>
+<style>
+/* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
+.dnx{display:none}
+@media (min-width:1100px){
+/* it takes only the room left over, so it can never move the name or the links */
+.dnx{display:flex;flex:1 1 0;min-width:0;align-items:baseline;justify-content:center;gap:16px;margin:0 28px;padding:4px 0;overflow:hidden;white-space:nowrap;font:400 13px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+}
+.dnx.dnx-none{visibility:hidden}
+/* dawn lets every box shrink (*{min-width:0}): here that would squash the words into each other */
+.dnx>*{flex:none}
+.dnx a{color:inherit;text-decoration:none}
+.dnx a:hover,.dnx a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.dnx a:focus-visible{outline-offset:-2px}
+/* quieter by opacity, so both inks hold: light over the sky, dark past it */
+.dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
+.dnx-item{display:inline-flex;align-items:baseline;gap:6px}
+.dnx-firm{font-weight:600}
+.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
+.nav.over .dnx-when.dnx-late{color:#ff9d8f}
+.dnx-item.dnx-park{display:none}
+</style>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -1339,7 +1361,7 @@ burger.addEventListener('click',()=>setMenu(menu.hidden));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
 </script>
-<script defer src="../ticker.34bd97f9.js"></script>
+<script defer src="../ticker.ebc40d31.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */
