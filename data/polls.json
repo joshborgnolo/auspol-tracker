@@ -528,6 +528,13 @@
       "label": "RBA lifts cash rate to 4.85%",
       "desc": "The Reserve Bank raises the cash-rate target to its highest level in 18 years.",
       "major": true
+    },
+    {
+      "date": "2026-11-28",
+      "short": "Vic Labor drubbed",
+      "label": "Labor drubbed at Victorian state election",
+      "desc": "The Coalition under Jess Wilson wins in a landslide, ending 12 years of Labor government. Premier Ben Carroll loses his seat.",
+      "major": true
     }
   ],
   "direction": [
