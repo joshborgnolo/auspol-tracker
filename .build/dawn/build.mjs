@@ -365,12 +365,13 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       goneHead: (S) => switchGoHead(S, "lnp"), goneDek: (S) => switchGoDek(S, "lnp") } });
   /* the economy page (template-economy.html): the main site's Economic sentiment figures
      (economy-data.mjs), its opening screen written here */
-  const EC = economyData(mainData, D);
+  const EC = economyData(mainData, D, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/population.json"), "utf8")));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
     markup: { gauges: () => ecMarkup.gauges, stats: () => ecMarkup.stats },
     fill: { newest: (E) => (E.newest ? E.newest.line : ""), consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
-      livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head } });
+      livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
+      populationHead: (E) => E.population.head, housingHead: (E) => E.housing.head } });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
   const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);

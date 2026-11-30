@@ -1430,7 +1430,28 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 
   /* economy: the main site's releases and prints, and the heads' branches */
   const E = await import("./dawn/economy-data.mjs");
-  const EC = E.economyData(M, D0);
+  const POPDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA);
+  /* population: the printed series, their shares, and the heads' branches */
+  const Pop = await import("./population.mjs");
+  eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
+  for (const id of Object.keys(Pop.HOMES)) eq(Pop.homesGuard(id, POPDATA[id]).length, 0, `population: the filed ${id} series passes its guard`);
+  ok(Pop.populationGuard(POPDATA.rows.slice(0, -1), POPDATA.rows).length > 0, "population: a shorter pull is refused");
+  const months = "TIME_PERIOD,OBS_VALUE,UNIT_MULT\n2025-01,1,0\n2025-02,2,0\n2025-03,3,0\n2025-04,4,0\n";
+  eq(JSON.stringify(Pop.homeRows(months)), JSON.stringify([["2025-03-31", 6]]), "population: months add into whole quarters only");
+  const PO = EC.population, last = POPDATA.rows.at(-1), prev = POPDATA.rows.at(-2);
+  eq(PO.lanes[0].line.at(-1)[1], Math.round((last[1] - prev[1]) / prev[1] * 1e6) / 1e4, "population: growth is the change on the quarter before");
+  eq(PO.sums[0].line.at(-1)[1], Math.round(last[1] * 10) / 1e4, "population: the totals end on the ABS count");
+  eq(PO.sums[1].line[0][1] + PO.sums[2].line[0][1], 0, "population: each source is added up from zero");
+  eq(E.populationHead(0.47, 0.11, 0.36, "2026-03-31"), "The population grew 0.5% in the March quarter 2026, mostly through overseas migration", "population: migration the larger part");
+  eq(E.populationHead(0.4, 0.3, 0.1, "2026-03-31"), "The population grew 0.4% in the March quarter 2026, mostly through natural increase", "population: births the larger part");
+  eq(E.populationHead(0.4, 0.18, 0.19, "2026-03-31"), "The population grew 0.4% in the March quarter 2026", "population: neither over half");
+  eq(E.populationHead(0.1, 0.2, -0.1, "2021-03-31"), "The population grew 0.1% in the March quarter 2021, though more people left for overseas than came", "population: a net loss to migration");
+  eq(E.populationHead(-0.1, 0.1, -0.2, "2020-09-30"), "The population fell 0.1% in the September quarter 2020", "population: a fall");
+  eq(E.ratioHead(1.97, 1.86, "2026-03-31"), "Australia added 2.0 people for each new home completed in the year to March 2026, about the average of 1.9", "housing: near the average");
+  eq(E.ratioHead(2.3, 1.86, "2026-03-31"), "Australia added 2.3 people for each new home completed in the year to March 2026, above the average of 1.9", "housing: above");
+  eq(E.ratioHead(1.4, 1.86, "2026-03-31"), "Australia added 1.4 people for each new home completed in the year to March 2026, below the average of 1.9", "housing: below");
+  eq(EC.housing.ratio[0].dates.at(-1), [last[0], POPDATA.completed.at(-1)[0]].sort()[0], "housing: the ratio ends where both series do");
   for (const g of EC.hero.gauges) ok(Object.values(M.confidence).some((l) => l.latest.v === g.v && l.latest.released === g.released), `economy: ${g.house}'s figure is its latest release`);
   eq(EC.jobs.lanes[0].line.at(-1)[1], M.macro.unemp.rows.at(-1).v, "economy: unemployment ends on the ABS print");
   const deep = [{ ym: "1990-01", v: 70 }, { ym: "2020-04", v: 60 }, { ym: "2026-01", v: 90 }];

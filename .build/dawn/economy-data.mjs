@@ -9,7 +9,17 @@
      every figure printed is the house's own.
    - The macro series are the prints, joined as they are.
 
+   - Population and new homes are data/population.json (population.mjs): the ABS's quarterly count
+     and its two sources, and dwellings completed and approved in new building work, as printed.
+     They are the series here the main site doesn't draw.
+   - People per home is the population added over the year to a quarter over the homes completed (or
+     approved) in the same four quarters; its average is over every such year on file.
+
    The heads, by rule:
+   - Population: the latest quarter's growth, and which source gave more than half of it; or, on the
+     totals view, the count at that quarter's end.
+   - Housing: over the latest year that has both a population count and completions, the two counts;
+     or people per home completed, "about" its average within 0.15, else above or below it.
    - Consumers: the average of ANZ–Roy Morgan's last four weekly readings against its monthly
      history since 1973. At or below the lowest month on record: "at its lowest on record"; within
      5 points of it: "close to the record low it set in <month>" (the weekly index's own noise is
@@ -122,7 +132,113 @@ export function unempHead(rows) {
   return "Unemployment is " + f1(now.v) + "%, about where it was a year earlier";
 }
 
-export function economyData(D, base) {
+/* ---------- population ---------- */
+/* a quarter's gap is a gap only past the rounding of three figures printed to a hundred people */
+const POP_ROUNDING = 0.25;
+const people = (k) => (Math.abs(k) >= 1000 ? f1(k / 1000) + " million" : (Math.round(Math.abs(k)) * 1000).toLocaleString("en-AU"));
+export function populationHead(t, ni, nom, date) {
+  const when = " in the " + quarterWords(date);
+  if (t < 0) return "The population fell " + f1(-t) + "%" + when;
+  const lead = "The population grew " + f1(t) + "%" + when;
+  if (nom < 0) return lead + ", though more people left for overseas than came";
+  if (nom > ni && nom > t / 2) return lead + ", mostly through overseas migration";
+  if (ni > nom && ni > t / 2) return lead + ", mostly through natural increase";
+  return lead;
+}
+export function populationData(rows) {
+  /* each quarter's growth, and each source's, as a share of the population the quarter began with */
+  const change = rows.slice(1).map((r, i) => {
+    const [date, pop, ni, nom] = r, was = rows[i][1];
+    return { date, t: (pop - was) / was * 100, ni: ni / was * 100, nom: nom / was * 100, gap: pop - was - ni - nom };
+  });
+  /* the totals: the count itself, and each source added up from the series' first quarter's end */
+  let sumNi = 0, sumNom = 0;
+  const totals = rows.map(([date, pop, ni, nom], i) => {
+    if (i) { sumNi += ni; sumNom += nom; }
+    return { date, pop, ni: sumNi, nom: sumNom };
+  });
+  const SERIES = [
+    { id: "ni", name: "Natural increase", abbr: "Natural", color: "var(--kb)" },
+    { id: "nom", name: "Overseas migration", abbr: "Migration", color: "var(--bt)" },
+  ];
+  const lanesFrom = (set, total, per) => [{ ...total, color: "var(--ink)" }, ...SERIES.map((s) => ({ ...s, faint: true }))].map((s) => ({
+    ...s, line: set.map((q) => [r4(isoX(q.date)), r4(per(q, s.id))]), dates: set.map((q) => q.date),
+  }));
+  const first = rows[0], now = rows.at(-1), last = change.at(-1), end = totals.at(-1);
+  const lanes = lanesFrom(change, { id: "t", name: "All growth", abbr: "All" }, (q, id) => q[id]);
+  const sums = lanesFrom(totals, { id: "pop", name: "Population", abbr: "All" }, (q, id) => q[id] / 1000);
+
+  /* the last quarter whose change the two sources don't account for */
+  const lastGap = change.reduce((m, q, i) => (Math.abs(q.gap) > POP_ROUNDING ? i : m), -1);
+  const gaps = change.slice(0, lastGap + 1).map((q) => q.gap);
+  const netGap = end.pop - first[1] - end.ni - end.nom;
+  const gapNote = lastGap < 0 ? "The two sources add up to all the growth, to rounding."
+    : "Up to the " + quarterWords(change[lastGap].date) + " the two sources don’t add up to all growth, mainly because the ABS spreads each census’s correction (the intercensal difference) over earlier quarters: up to "
+      + people(Math.max(...gaps.map(Math.abs))) + " people in a quarter.";
+  /* the totals' own sum, from the figures as they are printed here */
+  const m1 = (k) => r1(k / 1000), made = r1(m1(first[1]) + m1(end.ni) + m1(end.nom)), shownGap = r1(made - m1(end.pop));
+  const q0 = monthYear(first[0].slice(0, 7));
+  const sumNote = q0 + "’s " + f1(m1(first[1])) + " million, plus " + f1(m1(end.nom)) + " million from migration and "
+    + f1(m1(end.ni)) + " million from natural increase since, makes " + f1(made) + " million. "
+    + (shownGap === 0 ? "That is the count, to rounding."
+      : "Census corrections (the intercensal difference) " + (netGap < 0 ? "take that down" : "bring that up") + " to the count of " + f1(m1(end.pop)) + " million.");
+  return {
+    lanes, sums,
+    /* from this quarter an arrival counts after 12 months in any 16 */
+    split: r4(isoX("2006-09-30")),
+    head: populationHead(last.t, last.ni, last.nom, last.date),
+    sumHead: "Australia’s population was " + f1(now[1] / 1000) + " million at the end of the " + quarterWords(now[0]),
+    note: "ABS population estimates, quarterly since 1981. " + gapNote + " Migration is counted differently from September 2006.",
+    sumNote,
+  };
+}
+
+/* ---------- new homes beside population growth ---------- */
+export const RATIO_NEAR = 0.15;
+const thousands = (n) => (Math.round(n / 1000) * 1000).toLocaleString("en-AU");
+export const housingHead = (added, built, date) => "Australia added " + thousands(added) + " people and " + thousands(built)
+  + " new homes in the year to " + monthYear(date.slice(0, 7));
+export function ratioHead(v, avg, date) {
+  const gap = r1(v) - r1(avg), where = Math.abs(v - avg) <= RATIO_NEAR || !gap ? "about the average of " : gap > 0 ? "above the average of " : "below the average of ";
+  return "Australia added " + f1(v) + " people for each new home completed in the year to " + monthYear(date.slice(0, 7)) + ", " + where + f1(avg);
+}
+export function housingData({ rows, completed, approved }) {
+  const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
+  const added = rows.slice(1).map((r, i) => [r[0], r[1] - rows[i][1]]);
+  const counts = [
+    { id: "people", name: "People added", abbr: "People", color: "var(--ink)", ...line(added) },
+    { id: "completed", name: "Homes completed", abbr: "Completed", color: "var(--kb)", ...line(completed.map(([d, n]) => [d, n / 1000])) },
+    { id: "approved", name: "Homes approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(approved.map(([d, n]) => [d, n / 1000])) },
+  ];
+  /* years ending at each quarter that has four quarters of both */
+  const per = (homes) => {
+    const by = new Map(homes);
+    return added.map((q, i) => {
+      if (i < 3) return null;
+      const year = added.slice(i - 3, i + 1);
+      if (!year.every(([d]) => by.has(d))) return null;
+      const people = year.reduce((s, [, k]) => s + k * 1000, 0), n = year.reduce((s, [d]) => s + by.get(d), 0);
+      return [q[0], people / n, people, n];
+    }).filter(Boolean);
+  };
+  const done = per(completed), ok = per(approved);
+  const avg = done.reduce((s, q) => s + q[1], 0) / done.length;
+  const [date, v, people, built] = done.at(-1);
+  const ratio = [
+    { id: "perCompleted", name: "Per home completed", abbr: "Completed", color: "var(--kb)", ...line(done.map((q) => [q[0], q[1]])) },
+    { id: "perApproved", name: "Per home approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(ok.map((q) => [q[0], q[1]])) },
+  ];
+  const basis = "ABS figures for new building: conversions and alterations are left out, and demolitions aren’t taken off.";
+  return {
+    counts, ratio, avg: r2(avg),
+    head: housingHead(people, built, date),
+    ratioHead: ratioHead(v, avg, date),
+    note: basis + " Not seasonally adjusted. Not every approved home is built.",
+    ratioNote: "A year’s population growth divided by the same year’s homes. The average is of completions, from the year to " + monthYear(done[0][0].slice(0, 7)) + ". " + basis,
+  };
+}
+
+export function economyData(D, base, population) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -186,6 +302,8 @@ export function economyData(D, base) {
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
+    population: populationData(population.rows),
+    housing: housingData(population),
     asOf, election, terms, events: base.events,
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,
