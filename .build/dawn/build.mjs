@@ -404,7 +404,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { stats: () => ecMarkup.stats },
     fill: { consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
-      populationHead: (E) => E.population.head, housingHead: (E) => E.housing.head.ratio } });
+      populationHead: (E) => E.population.head, housingHead: (E) => E.housing.head.person } });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
   const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);

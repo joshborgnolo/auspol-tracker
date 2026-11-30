@@ -380,7 +380,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .ec-reads small{color:var(--mute);font-size:12px}
 .ec-keys{margin-top:6px}
 .ec-reads em{font-style:normal}.ec-reads em.ab{display:none}
-@media(max-width:360px){#home-view button{padding-left:8px;padding-right:8px}}
+@media(max-width:420px){#home-view button{padding-left:10px;padding-right:10px}}
+@media(max-width:360px){#home-view button{padding-left:6px;padding-right:6px;font-size:12px}}
 .ec-about{display:none}
 @media(max-width:720px){
   .ecp{position:relative}
@@ -552,9 +553,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 <section class="sec" id="housing" data-sec="economy" aria-labelledby="housing-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="housing-h">People added per new home are 21% above their post-1955 average</h2><p class="dek" id="housing-dek">People added in a year for each new home; dashed is the average, dotted is household size</p></header>
+    <header class="hd"><h2 id="housing-h">Home completions per person are at a record low, 25% below their post-1955 average</h2><p class="dek" id="housing-dek">New homes a year per 1,000 residents; the dashed line is average completions</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="home-view"><button type="button" role="radio" data-v="ratio" aria-checked="true">People per home</button><button type="button" role="radio" data-v="person" aria-checked="false">Per person</button><button type="button" role="radio" data-v="counts" aria-checked="false">Counts</button></div></div></div>
+      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="home-view"><button type="button" role="radio" data-v="person" aria-checked="true">Homes per person</button><button type="button" role="radio" data-v="ratio" aria-checked="false">People per home</button><button type="button" role="radio" data-v="counts" aria-checked="false">Counts</button></div></div></div>
     <div class="ec-reads tri" id="housing-reads"></div>
     <div class="fig" id="housing-fig"><div class="tip" aria-live="polite"></div><svg id="housing-svg" tabindex="0" aria-label="Line chart of new homes completed and approved beside population growth, year by year. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="housing-src"></p>
@@ -1330,7 +1331,7 @@ const BANDS={consumers:true,businesses:true};
 const dotsNote=c=>{useWindow(c);const [a,b]=winRange(WIN);return b-a<=4.6};
 const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consumers'?'consumer':'business'].bandTerms;return WIN.kind==='term'&&a>=CUR.a-1e-6&&BANDS[id]?' The grey band is the middle half of the '+n+' earlier terms on file, at the same point after their elections; their average is dashed.':''};
 const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
-let INFL='rate',LIVE=DATA.living[0].id,POP='change',HOME_V='ratio';
+let INFL='rate',LIVE=DATA.living[0].id,POP='change',HOME_V='person';
 const homeUnit=()=>HOME_V==='counts'?'count':'ratio',
   HOME_DEK={person:'New homes a year per 1,000 residents; the dashed line is average completions',counts:'Thousands a year: people added, and new homes; the dashed line is average completions',ratio:'People added in a year for each new home; dashed is the average, dotted is household size'},
   POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'},homeLanes=()=>DATA.housing[HOME_V];
