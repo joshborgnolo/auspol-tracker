@@ -3,11 +3,11 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 50.3
+      "alp": 50.1
     },
-    "imp": 50.3,
-    "pub": 48.4,
-    "on": 50.8,
+    "imp": 50.1,
+    "pub": 47.5,
+    "on": 51,
     "momSig": false,
     "flows": {
       "grn": 88.2,
@@ -222,13 +222,12 @@
       "2026-11-17|YouGov",
       "2026-11-19|Newspoll",
       "2026-11-22|DemosAU",
-      "2026-11-24|Essential"
+      "2026-11-24|Essential",
+      "2026-11-29|Roy Morgan"
     ],
     "moves": {
       "lnp|education|University": 1,
-      "lnp|housing|Renting": -1,
       "lnp|state|Vic": 1,
-      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|state|WA": -1,
@@ -243,14 +242,6 @@
         "r0": 0.98,
         "r1": 1.08
       },
-      "lnp|housing|Renting": {
-        "party": "lnp",
-        "group": "Renting",
-        "setLabel": "By housing",
-        "model": true,
-        "r0": 0.69,
-        "r1": 0.59
-      },
       "lnp|state|Vic": {
         "party": "lnp",
         "group": "Vic",
@@ -258,14 +249,6 @@
         "model": true,
         "r0": 1.01,
         "r1": 1.19
-      },
-      "onp|education|University": {
-        "party": "onp",
-        "group": "University",
-        "setLabel": "Education",
-        "model": true,
-        "r0": 0.54,
-        "r1": 0.64
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -289,7 +272,7 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.19,
-        "r1": 1.01
+        "r1": 1.02
       },
       "oth|generation|Gen Z": {
         "party": "oth",
@@ -297,43 +280,43 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.71,
-        "r1": 1.13
+        "r1": 1.12
       }
     },
     "prim": {
-      "alp": 26.5,
+      "alp": 26.4,
       "grn": 13.4,
-      "lnp": 24.5,
-      "onp": 25.6,
-      "oth": 10
+      "lnp": 25.3,
+      "onp": 24.8,
+      "oth": 10.1
     },
     "leaders": {
       "alb_fav": -25.4,
-      "alb_net": -25.2,
-      "hanson_fav": -2.4,
-      "hanson_net": 1.1,
-      "taylor_fav": 3.4,
-      "taylor_net": -2.9
+      "alb_net": -25.3,
+      "hanson_fav": -2.2,
+      "hanson_net": 1.4,
+      "taylor_fav": 3.5,
+      "taylor_net": -2.8
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
-        "DemosAU": 0,
+        "DemosAU": 0.1,
         "Essential": -0.5,
         "Fox & Hedgehog": -0.8,
         "Freshwater": -0.4,
-        "Newspoll": 1.5,
+        "Newspoll": 1.7,
         "RedBridge/Accent": -0.2,
-        "Resolve": 0.6,
-        "Roy Morgan": 0.9,
+        "Resolve": 0.7,
+        "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
-        "YouGov": 0.1
+        "YouGov": 0.2
       }
     },
     "dir": {
-      "right": 23.3,
-      "wrong": 62,
-      "net": -38.7
+      "right": 23.1,
+      "wrong": 62.2,
+      "net": -39
     },
     "issLead": {
       "climate": "alp",
@@ -355,8 +338,12 @@
       "immigration": "Immigration",
       "security": "National security"
     },
-    "sig": {},
-    "sigMeta": {},
+    "sig": {
+      "prim|lnp": 1
+    },
+    "sigMeta": {
+      "prim|lnp": "the Coalition’s primary vote"
+    },
     "conf": {
       "business": 81.7,
       "consumer": 66.7,
@@ -1223,6 +1210,31 @@
       "label": "27 Nov 2026",
       "kind": "finding",
       "text": "The month-on-month fall in Albanese’s net approval is no longer statistically significant."
+    },
+    {
+      "date": "2026-11-30",
+      "label": "30 Nov 2026",
+      "kind": "poll",
+      "text": "Roy Morgan (fieldwork 16–29 Nov, n=2,636) added — the two-party preferred estimate moved 50.3 → 50.1 (Labor v the Coalition, implied flows). Primary votes: Labor 26.5 → 26.4, the Coalition 24.5 → 25.3, One Nation 25.6 → 24.8, others 10.0 → 10.1. Leader ratings: Albanese’s net approval −25.2 → −25.3, Taylor’s net approval −2.9 → −2.8, Taylor’s net favourability +3.4 → +3.5, Hanson’s net approval +1.1 → +1.4, Hanson’s net favourability −2.4 → −2.2. National direction: right track 23.3 → 23.1, wrong track 62.0 → 62.2 (net −38.7 → −39.0). House effect (Labor v the Coalition, implied flows; positive leans Labor): Roy Morgan +0.9 → +0.6.",
+      "url": "https://www.roymorgan.com/findings/10401-federal-voting-intention-november-30-2026"
+    },
+    {
+      "date": "2026-11-30",
+      "label": "30 Nov 2026",
+      "kind": "finding",
+      "text": "The rise in the Coalition’s primary vote over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-11-30",
+      "label": "30 Nov 2026",
+      "kind": "finding",
+      "text": "Renting voters (by housing) no longer show a significant move away from the Coalition relative to all voters since polling day."
+    },
+    {
+      "date": "2026-11-30",
+      "label": "30 Nov 2026",
+      "kind": "finding",
+      "text": "University voters (by education) no longer show a significant move toward One Nation relative to all voters since polling day."
     }
   ]
 }

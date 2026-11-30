@@ -1562,6 +1562,14 @@
       "unsure": 16,
       "url": "https://essentialreport.com.au/reports/25th-november-2026",
       "published": "2026-11-25T01:00"
+    },
+    {
+      "date": "2026-11-29",
+      "dateStart": "2026-11-16",
+      "pollster": "Roy Morgan",
+      "right": 21.5,
+      "wrong": 64.5,
+      "unsure": 14
     }
   ],
   "polls": [
@@ -6815,6 +6823,29 @@
       "releaseUrl": "https://essentialreport.com.au/reports/25th-november-2026",
       "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf",
       "assimilated": true
+    },
+    {
+      "date": "2026-11-29",
+      "published": "2026-11-30T17:14",
+      "dateStart": "2026-11-16",
+      "pollster": "Roy Morgan",
+      "client": "—",
+      "sample": 2636,
+      "undecided": 6.5,
+      "alp": 23.5,
+      "lnp": 26.5,
+      "grn": 15.5,
+      "onp": 21.5,
+      "ind": 13,
+      "oth": null,
+      "tpp_alp": 47.5,
+      "tpp_lnp": 52.5,
+      "tpp_flows": 50,
+      "lnpSplit": {
+        "Lib": 22.5,
+        "Nat": 4
+      },
+      "url": "https://www.roymorgan.com/findings/10401-federal-voting-intention-november-30-2026"
     }
   ],
   "ppm": [
@@ -10493,6 +10524,12 @@
       "date": "2026-11-17",
       "firm": "YouGov",
       "alpVsOnp_alp": 56,
+      "lnpVsOnp_lnp": null
+    },
+    {
+      "date": "2026-11-29",
+      "firm": "Roy Morgan",
+      "alpVsOnp_alp": 53.5,
       "lnpVsOnp_lnp": null
     }
   ],

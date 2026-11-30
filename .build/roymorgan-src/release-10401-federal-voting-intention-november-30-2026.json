@@ -1,0 +1,291 @@
+{
+  "id": "cG9zdDo1NTQ2OQ==",
+  "__typename": "Post",
+  "findingTopics": {
+    "nodes": [
+      {
+        "name": "Federal Poll"
+      },
+      {
+        "name": "Press Release"
+      }
+    ]
+  },
+  "findings": {
+    "findingNumber": 10401,
+    "hideMarginOfError": null,
+    "listingImage": {
+      "sourceUrl": "https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/01/20073840/9796-328x288-1.png",
+      "mediaDetails": {
+        "height": 288,
+        "width": 328,
+        "meta": {
+          "title": ""
+        }
+      }
+    },
+    "pdfDownload": {
+      "mediaItemUrl": "https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061319/10401-Federal-Voting-Intention-November-30-2026.pdf",
+      "slug": "10401-federal-voting-intention-november-30-2026"
+    },
+    "pdfDownloadCustomLabel": {
+      "useCustomLabel": true,
+      "customLabel": "Download PDF"
+    },
+    "additionalPdfs": null,
+    "summary": "Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636 electors.",
+    "releaseDate": "30/11/2026",
+    "relatedFindings": [
+      {
+        "finding": {
+          "id": "cG9zdDo1NTIzOA==",
+          "title": "L-NP Coalition surges to two-party preferred lead, and primary vote lead, for the first time since the 2025 Federal Election",
+          "slug": "10387-federal-voting-intention-november-16-2026",
+          "findings": {
+            "releaseDate": "16/11/2026",
+            "findingNumber": 10387
+          }
+        }
+      },
+      {
+        "finding": {
+          "id": "cG9zdDo1NTA5MQ==",
+          "title": "Federal Election is now ‘too close to call’ as ALP (25.5%) holds narrow primary vote lead over One Nation (24.5%) and L-NP Coalition (22%)",
+          "slug": "10377-federal-voting-intention-november-9-2026",
+          "findings": {
+            "releaseDate": "09/11/2026",
+            "findingNumber": 10377
+          }
+        }
+      },
+      {
+        "finding": {
+          "id": "cG9zdDo1NDk4Mg==",
+          "title": "ALP holds a narrow election winning lead; L-NP (23.5%) overtakes One Nation (22.5%) for first time since mid-July",
+          "slug": "10376-federal-voting-intention-october-26-2026",
+          "findings": {
+            "releaseDate": "26/10/2026",
+            "findingNumber": 10376
+          }
+        }
+      }
+    ],
+    "relatedProducts": [
+      {
+        "product": {
+          "id": "cG9zdDoyMDE2NA==",
+          "title": "Helix Personas",
+          "excerpt": "<p>Unlock the DNA of Australia to discover the Why and What Next of consumer behaviour. Helix Personas is a powerful psychographic consumer segmentation and data integration tool that combines sophisticated psychographic, attitudinal and behavioural data to classify the Australian population.</p>\n",
+          "slug": "helix-personas",
+          "featuredImage": {
+            "node": {
+              "sourceUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/08/02005349/Helix-Personas-2.png",
+              "mediaDetails": {
+                "height": 714,
+                "width": 896,
+                "meta": {
+                  "title": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "product": {
+          "id": "cG9zdDoyMDIxMQ==",
+          "title": "Single Source",
+          "excerpt": "<p>Single Source delivers an atlas of truthful, concrete networks between and within target customers. Connect purchase behaviour to media preference. Put ad awareness in the context of lifestyle goals. Correlate specific product attitudes to credit cards, technology adoption, or ‘No Junk Mail’ stickers. Explore. Discover. Know.   </p>\n",
+          "slug": "single-source",
+          "featuredImage": {
+            "node": {
+              "sourceUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/08/02011129/SIngle-Source-1.png",
+              "mediaDetails": {
+                "height": 714,
+                "width": 896,
+                "meta": {
+                  "title": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "product": {
+          "id": "cG9zdDo5MQ==",
+          "title": "Asteroid",
+          "excerpt": "<p>ASTEROID gives researchers the speed, creativity and power to extract maximum value from their survey data. With minimal experience and training users can explore data, generate and test hypotheses, follow up ideas, search for supporting evidence, and transform simple data into usable market intelligence.</p>\n",
+          "slug": "asteroid",
+          "featuredImage": {
+            "node": {
+              "sourceUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2021/10/25012021/product-asteroid2.png",
+              "mediaDetails": {
+                "height": 357,
+                "width": 448,
+                "meta": {
+                  "title": ""
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "excerpt": "",
+  "archiveName": "Findings",
+  "archiveUri": "/findings",
+  "content": "\n<p class=\"wp-block-paragraph\"><strong><a href=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061319/10401-Federal-Voting-Intention-November-30-2026.pdf\">View full tables and cross-tabulations of the results here.</a></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll&nbsp;conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636&nbsp;electors.</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">The L-NP Coalition increased its lead on a two-party preferred basis: L-NP 52.5% (up 0.5% in two weeks) cf. ALP 47.5% (down 0.5%).</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>The L-NP has consistently improved its two-party preferred result for the last seven weeks since early October.</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">When preferences for the major parties are&nbsp;allocated&nbsp;based on how Australians voted at the 2025 Federal Election&nbsp;the gap is closer, L-NP&nbsp;50% (unchanged) cf. ALP 50% (unchanged).&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>If a Federal Election were held now the result would be an L-NP Coalition victory</strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">In many electorates at the&nbsp;Federal Election&nbsp;the contest is set to be between the ALP and One Nation. When preferences are&nbsp;allocated&nbsp;for Coalition, Greens, Independent, and Other Party supporters between the ALP and One Nation, Roy Morgan&nbsp;estimates the ALP is in a stronger position and narrowly leads One Nation:<br><strong>ALP&nbsp;53.5% (up 1%) in front of One&nbsp;Nation&nbsp;46.5% (down 1%).</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Victorian Election shows the importance of preferences in a closely contested election</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">The Victorian Election proved when multiple parties contest an election even small movements in support can deliver a large election victory. The L-NP Coalition in Victoria increased its primary vote by only 1.4% to 35.8% from the previous Victorian State Election. However, that increase is set to win the party a record number of seats –over 60 at last count, and up from only 29 seats held by the L-NP pre-election.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The L-NP was able to win many seats due to strong preference flows from One Nation across Victoria with the resurgent party receiving over 20% of the vote in the Victorian Election. <strong><u>Roy Morgan was the most accurate pollster at predicting the support One Nation would receive at the Victorian Election</u></strong>, measuring the party at 20% of the vote – closer than any other pollster.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Roy Morgan’s average error on the parties for the Victorian Election is currently at 2.2% as vote counting continues around the state, amongst the most accurate of the nine pollsters that released polls on the Victorian Election during the month of November.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The three polls conducted in the final week (interviewing as late as November 24-25, 2026) showed the L-NP with an average of 34% support. For the six polls which concluded interviewing earlier (including the final <a href=\"https://www.roymorgan.com/findings/10393-victorian-state-voting-intention-november-2026\">Roy Morgan SMS Poll interviewed on November 18-19, 2026</a>) the L-NP had average support of 31%. This shows a late swing to the L-NP of up to 3%.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The late swing to the L-NP in the final week is no surprise given <strong><u>Melbourne experienced the most violent ‘crime’ weekend ever</u></strong> on November 20-22, 2026, with multiple stabbings, including deaths, in the city and suburbs highlighting the crime wave facing Victoria under the former ALP Government.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Large&nbsp;majority of&nbsp;64.5% of electors say Australia is ‘going in the wrong direction’</strong><strong>&nbsp;</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">A&nbsp;large&nbsp;majority of&nbsp;Australians,&nbsp;64.5% (unchanged from two weeks ago),&nbsp;say the country is ‘going in the wrong direction’. Only&nbsp;21.5% (unchanged) say the country is ‘going in the right direction’.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong><u>Roy Morgan Interviewing in September, October &amp; November 2026: Primary Vote &amp; Two-Party Preferred</u></strong></p>\n\n\n\n<figure class=\"wp-block-image size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"664\" height=\"633\" src=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061144/image-41.png\" alt=\"\" class=\"wp-image-55472\" srcset=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061144/image-41.png 664w, https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061144/image-41-300x286.png 300w\" sizes=\"auto, (max-width: 664px) 100vw, 664px\" /></figure>\n\n\n\n<p class=\"wp-block-paragraph\">*Interviewing dates of Australian electors aged 18+: <strong>Sep. 28 – Oct 11, 2026 </strong>(n=2,655), <strong>Oct 12-25, 2026 </strong>(n=2,711), <strong>Oct 26 – Nov 8, 2026</strong> (n=2,574), <strong>Nov 9-15, 2026 </strong>(n=1,595), <strong>Nov 16-29, 2026 </strong>(n=2,636). This week 6.5% (down 1%) of those surveyed can’t say who they would vote for.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Further details will be released in </strong><a href=\"https://www.youtube.com/c/roymorganaus\"><strong>Roy Morgan’s weekly video update</strong></a><strong> presented by Roy Morgan Chief Executive Officer Michele Levine</strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>For detailed analysis such as by States, capital cities/country areas, age, gender, occupation, and education contact Julian McCrann on (03) 9224 5365 or email </strong><a href=\"mailto:julian.mccrann@roymorgan.com\"><strong>julian.mccrann@roymorgan.com</strong></a><strong>.</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>About Roy Morgan</strong><strong><u></u></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"><a></a>Roy Morgan is Australia’s largest independent Australian research company, with offices in each state, as well as in the U.S. and U.K. A full-service research organisation, Roy Morgan has over 80 years’ experience collecting objective, independent information on consumers.<strong><br></strong><strong></strong></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+  "date": "2026-11-30T06:14:38",
+  "featuredImage": {
+    "node": {
+      "sourceUrl": "https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/01/20073912/9796-670x450-1.png",
+      "mediaDetails": {
+        "height": 450,
+        "width": 670
+      }
+    }
+  },
+  "seo": {
+    "metaDesc": "Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636 electors.",
+    "title": "Federal Vote: L-NP Coalition consolidates two-party preferred lead as Coalition in Victoria sweeps to landslide election win - Roy Morgan Research",
+    "opengraphAuthor": "",
+    "opengraphTitle": "Federal Vote: L-NP Coalition consolidates two-party preferred lead as Coalition in Victoria sweeps to landslide election win - Roy Morgan Research",
+    "opengraphDescription": "Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636 electors.",
+    "opengraphImage": {
+      "altText": "",
+      "sourceUrl": "https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/01/20073912/9796-670x450-1.png",
+      "srcSet": "https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/01/20073912/9796-670x450-1-300x201.png 300w, https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/01/20073912/9796-670x450-1.png 670w"
+    },
+    "opengraphUrl": "https://www.roymorgan.com/findings/10401-federal-voting-intention-november-30-2026/",
+    "opengraphSiteName": "Roy Morgan Research",
+    "opengraphPublishedTime": "2026-11-30T06:14:38+00:00",
+    "opengraphModifiedTime": "2026-11-30T06:14:48+00:00",
+    "twitterTitle": "",
+    "twitterDescription": "",
+    "twitterImage": null
+  },
+  "template": {
+    "templateName": "Default"
+  },
+  "title": "Federal Vote: L-NP Coalition consolidates two-party preferred lead as Coalition in Victoria sweeps to landslide election win",
+  "slug": "10401-federal-voting-intention-november-30-2026",
+  "blocks": [
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong><a href=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061319/10401-Federal-Voting-Intention-November-30-2026.pdf\">View full tables and cross-tabulations of the results here.</a></strong></p>",
+      "originalContent": "<p><strong><a href=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061319/10401-Federal-Voting-Intention-November-30-2026.pdf\">View full tables and cross-tabulations of the results here.</a></strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll&nbsp;conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636&nbsp;electors.</strong></p>",
+      "originalContent": "<p><strong>Over the last two weeks the L-NP Coalition 26.5% (up 1%): (22.5% Liberals, 4% Nationals) has increased its primary vote lead over the ALP 23.5% (down 1%) and One Nation 21.5% (down 2%). Support for the Greens 15.5% (up 1%) and Independent/ Others 13% (up 1%) also increased according to the Roy Morgan Poll&nbsp;conducted November 16-29, 2026, with a representative Australia-wide cross-section of 2,636&nbsp;electors.</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>The L-NP Coalition increased its lead on a two-party preferred basis: L-NP 52.5% (up 0.5% in two weeks) cf. ALP 47.5% (down 0.5%).</p>",
+      "originalContent": "<p>The L-NP Coalition increased its lead on a two-party preferred basis: L-NP 52.5% (up 0.5% in two weeks) cf. ALP 47.5% (down 0.5%).</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>The L-NP has consistently improved its two-party preferred result for the last seven weeks since early October.</strong></p>",
+      "originalContent": "<p><strong>The L-NP has consistently improved its two-party preferred result for the last seven weeks since early October.</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>When preferences for the major parties are&nbsp;allocated&nbsp;based on how Australians voted at the 2025 Federal Election&nbsp;the gap is closer, L-NP&nbsp;50% (unchanged) cf. ALP 50% (unchanged).&nbsp;</p>",
+      "originalContent": "<p>When preferences for the major parties are&nbsp;allocated&nbsp;based on how Australians voted at the 2025 Federal Election&nbsp;the gap is closer, L-NP&nbsp;50% (unchanged) cf. ALP 50% (unchanged).&nbsp;</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>If a Federal Election were held now the result would be an L-NP Coalition victory</strong><strong></strong></p>",
+      "originalContent": "<p><strong>If a Federal Election were held now the result would be an L-NP Coalition victory</strong><strong></strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>In many electorates at the&nbsp;Federal Election&nbsp;the contest is set to be between the ALP and One Nation. When preferences are&nbsp;allocated&nbsp;for Coalition, Greens, Independent, and Other Party supporters between the ALP and One Nation, Roy Morgan&nbsp;estimates the ALP is in a stronger position and narrowly leads One Nation:<br><strong>ALP&nbsp;53.5% (up 1%) in front of One&nbsp;Nation&nbsp;46.5% (down 1%).</strong></p>",
+      "originalContent": "<p>In many electorates at the&nbsp;Federal Election&nbsp;the contest is set to be between the ALP and One Nation. When preferences are&nbsp;allocated&nbsp;for Coalition, Greens, Independent, and Other Party supporters between the ALP and One Nation, Roy Morgan&nbsp;estimates the ALP is in a stronger position and narrowly leads One Nation:<br><strong>ALP&nbsp;53.5% (up 1%) in front of One&nbsp;Nation&nbsp;46.5% (down 1%).</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>Victorian Election shows the importance of preferences in a closely contested election</strong></p>",
+      "originalContent": "<p><strong>Victorian Election shows the importance of preferences in a closely contested election</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>The Victorian Election proved when multiple parties contest an election even small movements in support can deliver a large election victory. The L-NP Coalition in Victoria increased its primary vote by only 1.4% to 35.8% from the previous Victorian State Election. However, that increase is set to win the party a record number of seats –over 60 at last count, and up from only 29 seats held by the L-NP pre-election.</p>",
+      "originalContent": "<p>The Victorian Election proved when multiple parties contest an election even small movements in support can deliver a large election victory. The L-NP Coalition in Victoria increased its primary vote by only 1.4% to 35.8% from the previous Victorian State Election. However, that increase is set to win the party a record number of seats –over 60 at last count, and up from only 29 seats held by the L-NP pre-election.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>The L-NP was able to win many seats due to strong preference flows from One Nation across Victoria with the resurgent party receiving over 20% of the vote in the Victorian Election. <strong><u>Roy Morgan was the most accurate pollster at predicting the support One Nation would receive at the Victorian Election</u></strong>, measuring the party at 20% of the vote – closer than any other pollster.</p>",
+      "originalContent": "<p>The L-NP was able to win many seats due to strong preference flows from One Nation across Victoria with the resurgent party receiving over 20% of the vote in the Victorian Election. <strong><u>Roy Morgan was the most accurate pollster at predicting the support One Nation would receive at the Victorian Election</u></strong>, measuring the party at 20% of the vote – closer than any other pollster.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>Roy Morgan’s average error on the parties for the Victorian Election is currently at 2.2% as vote counting continues around the state, amongst the most accurate of the nine pollsters that released polls on the Victorian Election during the month of November.</p>",
+      "originalContent": "<p>Roy Morgan’s average error on the parties for the Victorian Election is currently at 2.2% as vote counting continues around the state, amongst the most accurate of the nine pollsters that released polls on the Victorian Election during the month of November.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>The three polls conducted in the final week (interviewing as late as November 24-25, 2026) showed the L-NP with an average of 34% support. For the six polls which concluded interviewing earlier (including the final <a href=\"https://www.roymorgan.com/findings/10393-victorian-state-voting-intention-november-2026\">Roy Morgan SMS Poll interviewed on November 18-19, 2026</a>) the L-NP had average support of 31%. This shows a late swing to the L-NP of up to 3%.</p>",
+      "originalContent": "<p>The three polls conducted in the final week (interviewing as late as November 24-25, 2026) showed the L-NP with an average of 34% support. For the six polls which concluded interviewing earlier (including the final <a href=\"https://www.roymorgan.com/findings/10393-victorian-state-voting-intention-november-2026\">Roy Morgan SMS Poll interviewed on November 18-19, 2026</a>) the L-NP had average support of 31%. This shows a late swing to the L-NP of up to 3%.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>The late swing to the L-NP in the final week is no surprise given <strong><u>Melbourne experienced the most violent ‘crime’ weekend ever</u></strong> on November 20-22, 2026, with multiple stabbings, including deaths, in the city and suburbs highlighting the crime wave facing Victoria under the former ALP Government.</p>",
+      "originalContent": "<p>The late swing to the L-NP in the final week is no surprise given <strong><u>Melbourne experienced the most violent ‘crime’ weekend ever</u></strong> on November 20-22, 2026, with multiple stabbings, including deaths, in the city and suburbs highlighting the crime wave facing Victoria under the former ALP Government.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>Large&nbsp;majority of&nbsp;64.5% of electors say Australia is ‘going in the wrong direction’</strong><strong>&nbsp;</strong></p>",
+      "originalContent": "<p><strong>Large&nbsp;majority of&nbsp;64.5% of electors say Australia is ‘going in the wrong direction’</strong><strong>&nbsp;</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>A&nbsp;large&nbsp;majority of&nbsp;Australians,&nbsp;64.5% (unchanged from two weeks ago),&nbsp;say the country is ‘going in the wrong direction’. Only&nbsp;21.5% (unchanged) say the country is ‘going in the right direction’.</p>",
+      "originalContent": "<p>A&nbsp;large&nbsp;majority of&nbsp;Australians,&nbsp;64.5% (unchanged from two weeks ago),&nbsp;say the country is ‘going in the wrong direction’. Only&nbsp;21.5% (unchanged) say the country is ‘going in the right direction’.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong><u>Roy Morgan Interviewing in September, October &amp; November 2026: Primary Vote &amp; Two-Party Preferred</u></strong></p>",
+      "originalContent": "<p><strong><u>Roy Morgan Interviewing in September, October &amp; November 2026: Primary Vote &amp; Two-Party Preferred</u></strong></p>"
+    },
+    {
+      "name": "core/image",
+      "saveContent": "<figure class=\"wp-block-image size-full\"><img src=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061144/image-41.png\" alt=\"\" class=\"wp-image-55472\"/></figure>",
+      "originalContent": "<figure class=\"wp-block-image size-full\"><img src=\"https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2026/11/30061144/image-41.png\" alt=\"\" class=\"wp-image-55472\"/></figure>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p>*Interviewing dates of Australian electors aged 18+: <strong>Sep. 28 – Oct 11, 2026 </strong>(n=2,655), <strong>Oct 12-25, 2026 </strong>(n=2,711), <strong>Oct 26 – Nov 8, 2026</strong> (n=2,574), <strong>Nov 9-15, 2026 </strong>(n=1,595), <strong>Nov 16-29, 2026 </strong>(n=2,636). This week 6.5% (down 1%) of those surveyed can’t say who they would vote for.</p>",
+      "originalContent": "<p>*Interviewing dates of Australian electors aged 18+: <strong>Sep. 28 – Oct 11, 2026 </strong>(n=2,655), <strong>Oct 12-25, 2026 </strong>(n=2,711), <strong>Oct 26 – Nov 8, 2026</strong> (n=2,574), <strong>Nov 9-15, 2026 </strong>(n=1,595), <strong>Nov 16-29, 2026 </strong>(n=2,636). This week 6.5% (down 1%) of those surveyed can’t say who they would vote for.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>Further details will be released in </strong><a href=\"https://www.youtube.com/c/roymorganaus\"><strong>Roy Morgan’s weekly video update</strong></a><strong> presented by Roy Morgan Chief Executive Officer Michele Levine</strong>.</p>",
+      "originalContent": "<p><strong>Further details will be released in </strong><a href=\"https://www.youtube.com/c/roymorganaus\"><strong>Roy Morgan’s weekly video update</strong></a><strong> presented by Roy Morgan Chief Executive Officer Michele Levine</strong>.</p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>For detailed analysis such as by States, capital cities/country areas, age, gender, occupation, and education contact Julian McCrann on (03) 9224 5365 or email </strong><a href=\"mailto:julian.mccrann@roymorgan.com\"><strong>julian.mccrann@roymorgan.com</strong></a><strong>.</strong></p>",
+      "originalContent": "<p><strong>For detailed analysis such as by States, capital cities/country areas, age, gender, occupation, and education contact Julian McCrann on (03) 9224 5365 or email </strong><a href=\"mailto:julian.mccrann@roymorgan.com\"><strong>julian.mccrann@roymorgan.com</strong></a><strong>.</strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><strong>About Roy Morgan</strong><strong><u></u></strong></p>",
+      "originalContent": "<p><strong>About Roy Morgan</strong><strong><u></u></strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p><a></a>Roy Morgan is Australia’s largest independent Australian research company, with offices in each state, as well as in the U.S. and U.K. A full-service research organisation, Roy Morgan has over 80 years’ experience collecting objective, independent information on consumers.<strong><br></strong><strong></strong></p>",
+      "originalContent": "<p><a></a>Roy Morgan is Australia’s largest independent Australian research company, with offices in each state, as well as in the U.S. and U.K. A full-service research organisation, Roy Morgan has over 80 years’ experience collecting objective, independent information on consumers.<strong><br></strong><strong></strong></p>"
+    },
+    {
+      "name": "core/paragraph",
+      "saveContent": "<p></p>",
+      "originalContent": "<p></p>"
+    }
+  ]
+}
