@@ -233,6 +233,12 @@ export function populationData(population, history) {
 }
 
 /* ---------- new homes beside population growth ---------- */
+/* people per household at each census, as the ABS prints it. 1911–1996: Year Book Australia 2001,
+   table C4.32 (people in occupied private dwellings over the number of those dwellings). 2001–2021:
+   Census QuickStats, to one decimal (2006's gives 2001 beside it). A census is every five years from
+   1961: add 2026 when it is out. The chart starts in the 1950s, so only 1954 on is carried */
+export const HOUSEHOLD_SIZE = [[1954, "3.55"], [1961, "3.55"], [1966, "3.47"], [1971, "3.31"], [1976, "3.12"], [1981, "2.98"],
+  [1986, "2.88"], [1991, "2.80"], [1996, "2.64"], [2001, "2.6"], [2006, "2.6"], [2011, "2.6"], [2016, "2.6"], [2021, "2.5"]];
 export function housingData(population, history) {
   const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
   const added = popYears(population, history).filter((q) => !q.broken).map((q) => [q.date, (q.pop - q.was) * 1000]);
@@ -265,13 +271,17 @@ export function housingData(population, history) {
     { id: ids[0], name: names[0], abbr: "Completed", color: "var(--kb)", ...line(a) },
     { id: ids[1], name: names[1], abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(b) },
   ];
+  /* beside people per home, since both are people to a home: a stock at each census, not a year's
+     flow. said: each figure with the ABS's own decimals */
+  const household = { id: "household", name: "People per household", abbr: "Household", color: "var(--mute)", dash: "0.1 4.5", census: true,
+    ...line(HOUSEHOLD_SIZE.map(([y, v]) => [y + "-06-30", +v])), said: HOUSEHOLD_SIZE.map(([, v]) => v) };
   const basis = "New building only; demolitions aren’t taken off.";
   const broken = " 1961 and 1971 have no population growth, as the counting changed.";
   const yearsNote = "Calendar years to 1981, then years to each quarter. ";
   return {
     person: lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]),
     counts,
-    ratio: lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]),
+    ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],
     avg: { person: r4(longAverage(capDone)), counts: r4(longAverage(inK(done))), ratio: r4(longAverage(perDone)) },
     head: {
       person: longHead("Home completions per person", capDone, true),
@@ -281,7 +291,8 @@ export function housingData(population, history) {
     note: {
       person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
       counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
-      ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken,
+      ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken
+        + " The dotted line is the average household at each census (people in occupied private homes), joined up between them; from 2001 the ABS figure used has one decimal.",
     },
   };
 }

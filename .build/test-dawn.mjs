@@ -1526,6 +1526,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.totalsHead(27.9, 1.15, 1860), "Australia’s population is 24 times what it was in 1860", "long: the totals");
   ok(EC.housing.person.every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
   eq(EC.housing.ratio[0].dates.at(-1), [last[0], POPDATA.completed.at(-1)[0]].sort()[0], "housing: the ratio ends where both series do");
+  const hh = EC.housing.ratio.find((l) => l.census);
+  ok(hh && hh.line.length === hh.said.length && hh.line.every((p, i) => p[1] === +hh.said[i] && p[1] > 2 && p[1] < 4) && hh.dates.every((d, i) => !i || d > hh.dates[i - 1]), "housing: household size is each census as printed, in order");
+  ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
   const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
   for (const g of EC.hero.gauges) ok(Object.values(M.confidence).some((l) => l.latest.v === g.v && l.latest.released === g.released), `economy: ${g.house}'s figure is its latest release`);

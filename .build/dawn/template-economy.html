@@ -40,6 +40,7 @@
 .ec-reads span{display:inline-flex;align-items:baseline;gap:6px}
 .ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
 .ec-reads i.dash{background:linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px,var(--c) 7px 11px,transparent 11px)}
+.ec-reads i.dots{background:radial-gradient(circle,var(--c) 1.4px,transparent 1.9px) 0 50%/4.7px 100%}
 .ec-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ec-reads small{color:var(--mute);font-size:12px}
 .ec-keys{margin-top:6px}
@@ -198,7 +199,7 @@
 <section class="sec" id="housing" data-sec="economy" aria-labelledby="housing-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">People added in a year for each new home; the dashed line is the average</p></header>
+    <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">People added in a year for each new home; dashed is the average, dotted is household size</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="home-view"><button type="button" role="radio" data-v="ratio" aria-checked="true">People per home</button><button type="button" role="radio" data-v="person" aria-checked="false">Per person</button><button type="button" role="radio" data-v="counts" aria-checked="false">Counts</button></div></div></div>
     <div class="ec-reads tri" id="housing-reads"></div>
@@ -280,7 +281,7 @@ function ecScene(spec,narrow){
     let i0=L.line.findIndex(p=>p[0]>=x0);if(i0<0)continue;let i1=L.line.length-1;while(i1>=0&&L.line[i1][0]>x1)i1--;
     const pts=L.line.slice(Math.max(0,i0-1),Math.min(L.line.length,i1+2)).map(p=>({x:p[0],y:p[1]}));
     /* a part of a total is drawn fainter than the total */
-    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:undefined});
+    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.census?(long?1.6:2):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:L.census?.75:undefined});
     seen.push(...pts.filter(p=>p.x>=x0&&p.x<=x1).map(p=>p.y));
     const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
     if((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint)){
@@ -293,17 +294,20 @@ function ecScene(spec,narrow){
   /* the readout's stops: each month the longest line in the window reaches, with every line read there;
      where another line runs on before or after it, that line's months too */
   let spine=[];
-  for(const l of spec.lanes.map(L=>L.line.map(p=>p[0]).filter(x=>x>=x0-1e-6&&x<=x1+1e-6)).sort((p,q)=>q.length-p.length)){
+  for(const l of spec.lanes.filter(L=>!L.census).map(L=>L.line.map(p=>p[0]).filter(x=>x>=x0-1e-6&&x<=x1+1e-6)).sort((p,q)=>q.length-p.length)){
     const from=spine[0],to=spine[spine.length-1];
     spine=spine.length?[...l.filter(x=>x<from-1/24),...spine,...l.filter(x=>x>to+1/24)]:l;
   }
   if(spine.length>220){const byM=new Map();spine.forEach(x=>byM.set(Math.floor(x*12),x));spine=[...byM.values()]}
   const asLines=spec.lanes.map(L=>({...L,pts:L.line.map(p=>({x:p[0],y:p[1]}))}));
-  S.stops=spine.map(x=>{const items=asLines.map(L=>{const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
+  S.stops=spine.map(x=>{const items=asLines.map(L=>{
+    /* a census figure is read only in the year that holds its census, never between two */
+    if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
+    const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
     items.sort((p,q)=>q.v-p.v);return {x,label:spec.unit==='gini'?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
   if(cur&&!long&&x1>=lastX){
-    S.ends=asLines.filter(L=>L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(spec.ends==='values'?{v:L.pts[L.pts.length-1].y}:{})}));
+    S.ends=asLines.filter(L=>!L.census&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(spec.ends==='values'?{v:L.pts[L.pts.length-1].y}:{})}));
     S.endX=lastX;
   }
   if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
@@ -325,8 +329,8 @@ function ecScene(spec,narrow){
 /* ---------- reads: where each series stands, as printed ---------- */
 const lastOf=L=>L.line[L.line.length-1];
 const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
-const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${UNIT[unit].fmt(p[1])}</b><small>${when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
-const srTable=(el,cap,lanes,unit)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],UNIT[unit].fmt(p[1])]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
+const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="dots"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
+const srTable=(el,cap,lanes,unit)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:UNIT[unit].fmt(p[1])]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
 
 /* ---------- the charts ---------- */
 const BANDS={consumers:true,businesses:true};
@@ -335,7 +339,7 @@ const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consum
 const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
 let INFL='rate',LIVE=DATA.living[0].id,POP='change',HOME_V='ratio';
 const homeUnit=()=>HOME_V==='counts'?'count':'ratio',
-  HOME_DEK={person:'New homes a year per 1,000 residents; the dashed line is average completions',counts:'Thousands a year: people added, and new homes; the dashed line is average completions',ratio:'People added in a year for each new home; the dashed line is the average'},
+  HOME_DEK={person:'New homes a year per 1,000 residents; the dashed line is average completions',counts:'Thousands a year: people added, and new homes; the dashed line is average completions',ratio:'People added in a year for each new home; dashed is the average, dotted is household size'},
   POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'},homeLanes=()=>DATA.housing[HOME_V];
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>DATA.living.find(m=>m.id===LIVE);
@@ -386,7 +390,7 @@ const CH={};
 /* population from its first quarter: the long run is its story */
 const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',housing:'all'};
 ['consumers','inflation','living','jobs','businesses','population','housing'].forEach(id=>{
-  const lo=()=>Math.floor(Math.min(...specs[id]().lanes.map(l=>l.line[0][0])));
+  const lo=()=>Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
   const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use})});
   c.w=w;CH[id]=w;
