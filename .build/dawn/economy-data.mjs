@@ -17,23 +17,17 @@
      year to each quarter, so the seasons don't swing the lines. Totals are counts, not years.
    - 1961 and 1971 have no growth in the whole population: each year's change is partly a change in
      who or how the ABS counted. Their two sources are real and are drawn.
+   - Per person is the homes completed (or approved) in a year for every 1,000 residents at its end.
    - People per home is the people added over a year over the homes completed (or approved) in the
-     same year; its average is over the calendar years, one reading each.
+     same year.
+   - An average is over the calendar years on file, one reading each, and is the chart's dashed line.
 
    The heads, by rule:
-   - Population: growth over the year to the latest quarter, and which source gave more than half of
-     it; or, on the totals view, the count at that quarter's end.
-   - Housing: over the latest year that has both a population count and completions, the two counts;
-     or people per home completed, "about" its average within 0.15, else above or below it.
-   - Consumers: the average of ANZ–Roy Morgan's last four weekly readings against its monthly
-     history since 1973. At or below the lowest month on record: "at its lowest on record"; within
-     5 points of it: "close to the record low it set in <month>" (the weekly index's own noise is
-     about 2 points a week); else "the weakest since <month>" when no month in the last year was
-     lower; else on which side of neutral it sits.
-   - Businesses: both surveys' latest below neutral, both above, or split.
-   - Inflation: the latest monthly annual rate against the Reserve Bank's 2–3% band.
-   - Living standards: the latest annual change of the picked measure, as printed; inequality, the
-     latest HILDA reading.
+   - Population and housing are headed by the long run (longHead), the strongest claim that is true
+     of the latest reading: a record high or low across everything on file (with its distance from
+     the average); else the highest or lowest in LONG_SINCE years or more; else its distance from
+     the average, or "in line" within IN_LINE per cent of it. The population's totals, always a
+     record, say how many times over it has grown.
    - Unemployment: risen or fallen when the rate is 0.4 points or more from a year earlier (it is a
      sample estimate, and a smaller gap is not read as a move), else about where it was. */
 
@@ -151,15 +145,31 @@ export const NOM_RULE = { from: "2006-09-30", higher: 25 };
 /* the years whose change in the count is partly a change in the counting */
 export const POP_BREAKS = [1961, 1971];
 const people = (k) => (Math.abs(k) >= 1000 ? f1(k / 1000) + " million" : (Math.round(Math.abs(k)) * 1000).toLocaleString("en-AU"));
-export function populationHead(t, ni, nom, date) {
-  const when = " in the year to " + monthYear(date.slice(0, 7));
-  if (t < 0) return "The population fell " + f1(-t) + "%" + when;
-  const lead = "The population grew " + f1(t) + "%" + when;
-  if (nom < 0) return lead + ", though more people left for overseas than came";
-  if (nom > ni && nom > t / 2) return lead + ", mostly through overseas migration";
-  if (ni > nom && ni > t / 2) return lead + ", mostly through natural increase";
-  return lead;
+/* ---------- the long-run heads ---------- */
+export const IN_LINE = 10;
+export const LONG_SINCE = 30;
+/* the mean of the calendar years before the latest reading */
+export function longAverage(series) {
+  const last = series.at(-1)[0];
+  const calendar = series.filter(([d]) => d.slice(5) === "12-31" && d < last);
+  return calendar.reduce((s, q) => s + q[1], 0) / calendar.length;
 }
+/* series: [[date, value]], oldest first, the latest last; subject a plural or singular phrase */
+export function longHead(subject, series, plural) {
+  const [date, v] = series.at(-1), before = series.slice(0, -1), first = +series[0][0].slice(0, 4);
+  const is = plural ? " are " : " is ", its = plural ? "their" : "its";
+  const avg = longAverage(series), pct = Math.round(Math.abs(v / avg - 1) * 100);
+  const off = pct < IN_LINE ? "" : pct + "% " + (v > avg ? "above" : "below") + " " + its + " post-" + first + " average";
+  for (const [word, beats] of [["high", (q) => q >= v], ["low", (q) => q <= v]]) {
+    const met = [...before].reverse().find(([, q]) => beats(q));
+    if (!met) return subject + is + "at a record " + word + (off ? ", " + off : " for the years since " + first);
+    const year = +met[0].slice(0, 4);
+    if (+date.slice(0, 4) - year >= LONG_SINCE) return subject + is + "the " + word + "est since " + year;
+  }
+  return subject + is + (off || "in line with " + its + " post-" + first + " average");
+}
+export const totalsHead = (now, then, year) => "Australia’s population is " + Math.round(now / then) + " times what it was in " + year;
+
 /* every year on file, in thousands: the calendar years to 1981 (history), then the year to each
    quarter. pop at its end, was a year before, ni and nom over it */
 export function popYears({ rows }, history) {
@@ -196,7 +206,8 @@ export function populationData(population, history) {
   const lanes = lanesFrom(share, { id: "t", name: "All growth", abbr: "All" }, (q, id) => q[id]);
   const sums = lanesFrom(totals, { id: "pop", name: "Population", abbr: "All" }, (q, id) => q[id] / 1000);
 
-  const now = population.rows.at(-1), last = share.at(-1), end = totals.at(-1);
+  const end = totals.at(-1);
+  const grown = share.filter((q) => q.t != null).map((q) => [q.date, q.t]);
   /* the first year to a quarter from which the two sources account for all growth */
   const lastGap = years.reduce((m, q, i) => (Math.abs(q.pop - q.was - q.ni - q.nom) > POP_ROUNDING ? i : m), -1);
   const clean = years[lastGap + 1];
@@ -212,8 +223,9 @@ export function populationData(population, history) {
   return {
     lanes, sums,
     split: { x: r4(isoX(NOM_RULE.from)), s: "New migration count (+" + NOM_RULE.higher + "%)" },
-    head: populationHead(last.t, last.ni, last.nom, last.date),
-    sumHead: "Australia’s population was " + f1(now[1] / 1000) + " million at the end of the " + quarterWords(now[0]),
+    avg: r4(longAverage(grown)),
+    head: longHead("Population growth", grown, false),
+    sumHead: totalsHead(end.pop, totals[0].pop, year0),
     note: "Calendar years to 1981, then years to each quarter. Aboriginal and Torres Strait Islander people count from 1961. No totals for 1961 or 1971, when counting changed. "
       + gapNote + " +" + NOM_RULE.higher + "%: new v old migration count, ABS average, late 2003 to September 2006. Earlier years aren’t adjusted.",
     sumNote: "Yearly to 1981, then quarterly. " + sumNote + " Aboriginal and Torres Strait Islander people count from 1961.",
@@ -221,14 +233,6 @@ export function populationData(population, history) {
 }
 
 /* ---------- new homes beside population growth ---------- */
-export const RATIO_NEAR = 0.15;
-const thousands = (n) => (Math.round(n / 1000) * 1000).toLocaleString("en-AU");
-export const housingHead = (added, built, date) => "Australia added " + thousands(added) + " people and " + thousands(built)
-  + " new homes in the year to " + monthYear(date.slice(0, 7));
-export function ratioHead(v, avg, date) {
-  const gap = r1(v) - r1(avg), where = Math.abs(v - avg) <= RATIO_NEAR || !gap ? "about the average of " : gap > 0 ? "above the average of " : "below the average of ";
-  return "Australia added " + f1(v) + " people for each new home completed in the year to " + monthYear(date.slice(0, 7)) + ", " + where + f1(avg);
-}
 export function housingData(population, history) {
   const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
   const added = popYears(population, history).filter((q) => !q.broken).map((q) => [q.date, (q.pop - q.was) * 1000]);
@@ -249,23 +253,36 @@ export function housingData(population, history) {
   ];
   const per = (homes) => {
     const by = new Map(homes);
-    return added.filter(([d]) => by.has(d)).map(([d, n]) => [d, n / by.get(d), n, by.get(d)]);
+    return added.filter(([d]) => by.has(d)).map(([d, n]) => [d, n / by.get(d)]);
   };
   const perDone = per(done), perOk = per(ok);
-  const calendar = perDone.filter((q) => q[0].slice(5) === "12-31");
-  const avg = calendar.reduce((s, q) => s + q[1], 0) / calendar.length;
-  const [date, v, addedNow, built] = perDone.at(-1);
-  const ratio = [
-    { id: "perCompleted", name: "Per home completed", abbr: "Completed", color: "var(--kb)", ...line(perDone.map((q) => [q[0], q[1]])) },
-    { id: "perApproved", name: "Per home approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(perOk.map((q) => [q[0], q[1]])) },
+  /* homes for every 1,000 residents: the year's homes over the count at its end. The calendar years
+     before the population record's quarters take theirs from the history */
+  const residents = new Map(popYears(population, history).map((q) => [q.date, q.pop * 1000]));
+  const head1000 = (homes) => homes.filter(([d]) => residents.has(d)).map(([d, n]) => [d, n / residents.get(d) * 1000]);
+  const capDone = head1000(done), capOk = head1000(ok);
+  const lanes = (a, b, ids, names) => [
+    { id: ids[0], name: names[0], abbr: "Completed", color: "var(--kb)", ...line(a) },
+    { id: ids[1], name: names[1], abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(b) },
   ];
-  const basis = "New building only; demolitions aren’t taken off. 1961 and 1971 have no population figure, as the counting changed.";
+  const basis = "New building only; demolitions aren’t taken off.";
+  const broken = " 1961 and 1971 have no population growth, as the counting changed.";
+  const yearsNote = "Calendar years to 1981, then years to each quarter. ";
   return {
-    counts, ratio, avg: r2(avg),
-    head: housingHead(addedNow, built, date),
-    ratioHead: ratioHead(v, avg, date),
-    note: "Calendar years to 1981, then years to each quarter. " + basis + " Not every approved home is built.",
-    ratioNote: "People added over a year divided by the same year’s homes. The average is per home completed, over calendar years from " + calendar[0][0].slice(0, 4) + ". " + basis,
+    person: lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]),
+    counts,
+    ratio: lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]),
+    avg: { person: r4(longAverage(capDone)), counts: r4(longAverage(inK(done))), ratio: r4(longAverage(perDone)) },
+    head: {
+      person: longHead("Home completions per person", capDone, true),
+      counts: longHead("Home completions", done, true),
+      ratio: longHead("People added per new home", perDone, true),
+    },
+    note: {
+      person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
+      counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
+      ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken,
+    },
   };
 }
 

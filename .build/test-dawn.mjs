@@ -1512,15 +1512,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* sources add up exactly in a quiet year of the old record */
   const y1951 = POPHIST.rows.findIndex((r) => r[0] === 1951), [, pop51, b51, d51, m51] = POPHIST.rows[y1951];
   eq(pop51 - POPHIST.rows[y1951 - 1][1], b51 - d51 + m51, "population: 1951's two sources make its growth");
-  eq(E.populationHead(1.43, 0.37, 1.1, "2026-03-31"), "The population grew 1.4% in the year to March 2026, mostly through overseas migration", "population: migration the larger part");
-  eq(E.populationHead(0.4, 0.3, 0.1, "2026-03-31"), "The population grew 0.4% in the year to March 2026, mostly through natural increase", "population: births the larger part");
-  eq(E.populationHead(0.4, 0.18, 0.19, "2026-03-31"), "The population grew 0.4% in the year to March 2026", "population: neither over half");
-  eq(E.populationHead(0.1, 0.2, -0.1, "2021-03-31"), "The population grew 0.1% in the year to March 2021, though more people left for overseas than came", "population: a net loss to migration");
-  eq(E.populationHead(-0.1, 0.1, -0.2, "2020-09-30"), "The population fell 0.1% in the year to September 2020", "population: a fall");
-  eq(E.ratioHead(1.97, 1.86, "2026-03-31"), "Australia added 2.0 people for each new home completed in the year to March 2026, about the average of 1.9", "housing: near the average");
-  eq(E.ratioHead(2.3, 1.86, "2026-03-31"), "Australia added 2.3 people for each new home completed in the year to March 2026, above the average of 1.9", "housing: above");
-  eq(E.ratioHead(1.4, 1.86, "2026-03-31"), "Australia added 1.4 people for each new home completed in the year to March 2026, below the average of 1.9", "housing: below");
+  /* the long-run heads: a record, else a thirty-year mark, else the distance from the average */
+  const yr2 = (vals, from = 1950) => vals.map((v, i) => [from + i + "-12-31", v]);
+  const flat = Array(40).fill(10);
+  eq(E.longHead("Home completions per person", yr2([...flat, 7]), true), "Home completions per person are at a record low, 30% below their post-1950 average", "long: a record low");
+  eq(E.longHead("Population growth", yr2([...flat, 11]), false), "Population growth is at a record high, 10% above its post-1950 average", "long: a record high");
+  eq(E.longHead("Population growth", yr2([...flat, 9.5]), false), "Population growth is at a record low for the years since 1950", "long: a record close to the average");
+  eq(E.longHead("Population growth", yr2([5, ...flat, 7]), false), "Population growth is the lowest since 1950", "long: lowest in 30 years or more");
+  eq(E.longHead("Population growth", yr2([15, ...flat, 13]), false), "Population growth is the highest since 1950", "long: highest in 30 years or more");
+  eq(E.longHead("Population growth", yr2([5, 15, ...flat, 5, 15, 7]), false), "Population growth is 30% below its post-1950 average", "long: else the average");
+  eq(E.longHead("Home completions", yr2([5, 15, ...flat, 5, 15, 10.5]), true), "Home completions are in line with their post-1950 average", "long: in line");
+  eq(E.longAverage([["2000-12-31", 1], ["2001-03-31", 50], ["2001-12-31", 3], ["2002-03-31", 9]]), 2, "long: the average is of calendar years");
+  eq(E.totalsHead(27.9, 1.15, 1860), "Australia’s population is 24 times what it was in 1860", "long: the totals");
+  ok(EC.housing.person.every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
   eq(EC.housing.ratio[0].dates.at(-1), [last[0], POPDATA.completed.at(-1)[0]].sort()[0], "housing: the ratio ends where both series do");
+  const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
+  ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
   for (const g of EC.hero.gauges) ok(Object.values(M.confidence).some((l) => l.latest.v === g.v && l.latest.released === g.released), `economy: ${g.house}'s figure is its latest release`);
   eq(EC.jobs.lanes[0].line.at(-1)[1], M.macro.unemp.rows.at(-1).v, "economy: unemployment ends on the ABS print");
   const deep = [{ ym: "1990-01", v: 70 }, { ym: "2020-04", v: 60 }, { ym: "2026-01", v: 90 }];
