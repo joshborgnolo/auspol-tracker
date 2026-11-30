@@ -61,7 +61,11 @@ const block = (p, k) => opening(p).blocks.find((b) => b.k === k);
   assert.deepEqual([other.a.v, other.b.v], (on ? [S.alp, S.lnp] : [L.onImp.a, L.onImp.b]).map((v) => v.toFixed(1)), "the other contest's pair");
   const pv = block(P(now, "primary"), "pvstats");
   const NAME = { alp: "Labor", lnp: "Coalition", grn: "Greens", onp: "One Nation", oth: "Others & independents" };
-  assert.deepEqual(pv.stats.map((s) => [s.name, s.v]), L.primaryOrder.map((id) => [NAME[id], L.primary[id].toFixed(1)]), "the primary votes are latest.primary, in the site's order");
+  /* the panel is a ranking (rd-panels RdPrimary sorts by the figures, a tie keeping this list's
+     order), not latest.primaryOrder: that is the tables' column order, which holds a party's place
+     until another leads it by more than a point */
+  const ranked = ["alp", "lnp", "grn", "onp", "oth"].sort((x, y) => L.primary[y] - L.primary[x]);
+  assert.deepEqual(pv.stats.map((s) => [s.name, s.v]), ranked.map((id) => [NAME[id], L.primary[id].toFixed(1)]), "the primary votes are latest.primary, ranked as the modern panel ranks them");
   const hb = block(P(now, "leaders"), "hbars").bars[0];
   /* the model's basis (of those who chose, alb_prefD) where the leadership model ran, else the published one */
   const pa = LN.alb_prefD || LN.alb_pref, po = LN.taylor_prefD || LN.taylor_pref;

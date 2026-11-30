@@ -290,7 +290,8 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   const latest = A.pollsterTable.find((p) => p.pollster === "Essential");
   assert.equal(latest.released, "2026-11-24");
   assert.equal((latest.leadershipLatest || latest).released, "2026-11-24", "Latest follows the measure instead of replacing VI");
-  assert.equal(A.leaderModel.t1, ess.released, "the leadership model sees newer measure-only waves");
+  /* the model ends at the newest reading or poll on file, so later releases move it past this wave */
+  assert.ok(A.leaderModel.t1 >= ess.released, "the leadership model reaches newer measure-only waves");
   // Each wave's source cohorts form all seven dimensions and 19 groups.
   const dem = JSON.parse(read("data/demographics.json")).waves.find((w) => w.pollster === "DemosAU" && w.date === "2026-11-22");
   assert.deepEqual(Object.keys(dem.dims).sort(), ["age", "education", "gender", "housing", "income", "language", "location"].sort());
