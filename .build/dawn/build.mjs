@@ -401,8 +401,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
-    markup: { gauges: () => ecMarkup.gauges, stats: () => ecMarkup.stats },
-    fill: { newest: (E) => (E.newest ? E.newest.line : ""), consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
+    markup: { stats: () => ecMarkup.stats },
+    fill: { consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
       populationHead: (E) => E.population.head, housingHead: (E) => E.housing.head.ratio } });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
