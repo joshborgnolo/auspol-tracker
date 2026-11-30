@@ -394,7 +394,7 @@ const cmpKey=()=>STAGE==='completed'?'compareDone':'compare',cmpLanes=()=>DATA.h
 /* what the housing chart is showing: its data's key, its dek and its table's caption */
 /* the same switch, All homes, in Homes per person and People per home counts every home standing */
 const standingOn=()=>MIX==='stock'&&(HOME_V==='person'||HOME_V==='ratio'),standingView=()=>DATA.housing.standing[HOME_V];
-const STANDING_DEK={person:'All homes for every 1,000 residents',ratio:'All residents for each home'};
+const STANDING_DEK={person:'All homes for every 1,000 residents, with the OECD median',ratio:'All residents for each home'};
 const homeKey=()=>HOME_V==='compare'?cmpKey():HOME_V==='mix'&&MIX==='stock'?'stock':HOME_V,homeDek=()=>standingOn()?STANDING_DEK[HOME_V]:homeKey()==='compareDone'?DONE_VIEW[1]:homeKey()==='stock'?STOCK_DEK:HOME_VIEWS[HOME_V][3];
 const homeHead=()=>standingOn()?standingView().head:homeKey()==='stock'?DATA.housing.stock.head:DATA.housing.head[homeKey()];
 const freeColour=()=>[0,2,3,4,5,6,7].find(i=>![...LIT.values()].includes(i));
@@ -461,7 +461,7 @@ const priceKeys=()=>{const all=rebased(),lit=priceLit(all),rest=all.filter(L=>!H
     +(HPLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
-  housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>printRead(L,homeUnit(),homeKey()==='stock'?iso=>iso.slice(0,4)+' census':standingOn()?iso=>MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4):yearTo)).join(''),
+  housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>printRead(L,homeUnit(),homeKey()==='stock'?iso=>iso.slice(0,4)+' census':L.id==='oecdStock'?iso=>'around '+iso.slice(0,4):standingOn()?iso=>MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4):yearTo)).join(''),
   population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
   consumers:()=>DATA.consumer.lanes.map(confRead).join(''),
   businesses:()=>DATA.business.lanes.map(confRead).join(''),

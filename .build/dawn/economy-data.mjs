@@ -298,6 +298,51 @@ export function compareHead(lanes, did = "approved") {
 export const HOUSEHOLD_SIZE = [[1954, "3.55"], [1961, "3.55"], [1966, "3.47"], [1971, "3.31"], [1976, "3.12"], [1981, "2.98"],
   [1986, "2.88"], [1991, "2.80"], [1996, "2.64"], [2001, "2.6"], [2006, "2.6"], [2011, "2.6"], [2016, "2.6"], [2021, "2.5"]];
 /* ---------- all homes standing, beside everyone living ---------- */
+/* dwellings per 1,000 inhabitants around 2011, around 2018, and in 2022 or the latest year before it:
+   OECD Affordable Housing Database, indicator HM1.1, table HM1.1.A1 (the April 2024 edition), as
+   filed there. The 33 OECD members with a figure for all three, so the median doesn't move as
+   countries come and go (Greece, Japan and Korea lack one; Israel and Mexico aren't in the table).
+   "UK (England)" is England alone. The years of reference run 2010 to 2017 in the first column and 2019 to
+   2022 in the last. Replace the whole table with a new edition's */
+export const OECD_STOCK_YEARS = [2011, 2018, 2022];
+export const OECD_STOCK = [
+  ["Australia", 403.0, 411.1, 420.0],
+  ["Austria", 529.5, 538.1, 558.1],
+  ["Belgium", 437.5, 451.9, 484.7],
+  ["Canada", 424.3, 426.8, 426.0],
+  ["Chile", 323.6, 352.2, 336.1],
+  ["Colombia", 289.5, 348.4, 369.4],
+  ["Costa Rica", 279.6, 307.8, 330.4],
+  ["Czechia", 453.2, 473.3, 508.5],
+  ["Denmark", 487.0, 500.9, 507.6],
+  ["Estonia", 495.5, 531.7, 538.1],
+  ["Finland", 523.5, 545.1, 573.6],
+  ["France", 517.3, 541.2, 591.0],
+  ["Germany", 505.1, 509.4, 517.9],
+  ["Hungary", 442.6, 455.8, 470.6],
+  ["Iceland", 411.4, 398.6, 398.8],
+  ["Ireland", 436.0, 422.7, 416.6],
+  ["Italy", 556.9, 586.0, 598.3],
+  ["Latvia", 485.6, 549.6, 564.6],
+  ["Lithuania", 436.8, 525.6, 530.8],
+  ["Luxembourg", 401.2, 391.9, 387.6],
+  ["Netherlands", 440.9, 449.2, 454.4],
+  ["New Zealand", 395.2, 384.5, 396.1],
+  ["Norway", 445.2, 485.9, 493.7],
+  ["Poland", 349.7, 380.5, 402.5],
+  ["Portugal", 554.1, 574.9, 573.7],
+  ["Slovak Republic", 369.5, 369.6, 410.8],
+  ["Slovenia", 411.5, 411.7, 410.2],
+  ["Spain", 539.2, 562.5, 563.1],
+  ["Sweden", 460.7, 484.0, 491.9],
+  ["Switzerland", 523.5, 528.8, 534.2],
+  ["Türkiye", 395.7, 464.5, 477.7],
+  ["UK (England)", 430.0, 432.6, 440.9],
+  ["United States", 425.0, 422.6, 428.1],
+];
+const median = (set) => { const v = [...set].sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+export const oecdMedians = () => OECD_STOCK_YEARS.map((year, i) => [year, median(OECD_STOCK.map((r) => r[i + 1]))]);
+
 /* census counts of every private dwelling, occupied and unoccupied, 1911 to 1961, from Year Book
    Australia 1964, chapter XI, "Dwellings: Australia, censuses": [year, occupied private,
    unoccupied, residents counted with them where the chapter prints it]. They leave out dwellings
@@ -333,17 +378,25 @@ export function standingData(population, history) {
   const views = {};
   for (const [key, i] of [["person", 1], ["ratio", 2]]) {
     const lane = (set, o) => ({ ...o, line: set.map((r) => [r4(isoX(r[0])), r4(r[i])]), dates: set.map((r) => r[0]) });
+    /* homes per 1,000 beside the OECD's middle country; it prints no residents per home */
+    const med = oecdMedians(), auOecd = OECD_STOCK.find((r) => r[0] === "Australia").slice(1);
+    const oecdLane = { id: "oecdStock", name: "OECD median", abbr: "OECD", color: "var(--bt)", dash: "4 3", everyPrint: true, points: true,
+      line: med.map(([y, v]) => [r4(isoX(y + "-06-30")), r2(v)]), dates: med.map(([y]) => y + "-06-30") };
     views[key] = {
       lanes: [
         lane(quarters, { id: "stockQuarters", name: "Quarterly count", abbr: "Quarterly", color: "var(--kb)" }),
         lane(census, { id: "stockCensus", name: "Census", abbr: "Census", color: "var(--mute)", dash: "0.1 4.5", everyPrint: true, points: true }),
+        ...(key === "person" ? [oecdLane] : []),
       ],
       head: standingHead(quarters, key),
       note: (key === "person" ? "Every home standing for each 1,000 residents, empty ones included." : "Everyone living here for each home standing, empty ones included.")
         + " Quarterly count: the ABS’s residential dwellings, from " + monthOf(quarters[0][0]) + ", over its population. Census: private dwellings at the censuses of "
         + CENSUS_DWELLINGS[0][0] + " to " + CENSUS_DWELLINGS.at(-1)[0] + " (Year Book Australia 1964), joined up between them; Aboriginal people not then counted, and their dwellings, are out. The two count differently."
         + " No official count with empty homes was found for the years between, so none is drawn."
-        + (key === "ratio" ? " This isn’t household size, which counts only homes lived in." : ""),
+        + (key === "ratio" ? " This isn’t household size, which counts only homes lived in."
+          : " OECD median: the middle of " + OECD_STOCK.length + " OECD countries with a figure around " + med[0][0] + ", around " + med[1][0] + " and in " + med[2][0]
+            + " or the latest year before it (OECD Affordable Housing Database, 2024); a country’s own year can be a few earlier or later, and the United Kingdom is England alone. On the OECD’s figures Australia had "
+            + auOecd.map((v) => Math.round(v)).join(", ").replace(/, (\d+)$/, " and $1") + " at those three. Countries don’t count homes alike."),
     };
   }
   return views;
