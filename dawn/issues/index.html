@@ -1055,7 +1055,19 @@ function chart(o){
     /* events: their short names over the plot where they fit in two rows, else numbered */
     let evMode='num',EVH=evs.length?24:4;
     const placed=[];
-    if(evs.length&&!narrow){
+    /* a scene with many events (S.evRich: the economy page's long histories) names what it can, the
+       first-ranked first, in three rows; the rest keep a dot. No name sits across another's rule */
+    const dotted=[];
+    if(S.evRich&&evs.length&&!narrow){
+      evMode='lab';
+      for(const e of [...evs].sort((p,q)=>p.rank-q.rank||p.x-q.x)){
+        const ex=x(e.x),w=tw(e.s,'12px');let pl=null;
+        const fits=(r,l,h)=>l>=ML-2&&h<=W-2&&placed.every(p=>p.r===r?h+10<=Math.min(p.l,p.ex)||l>=Math.max(p.h,p.ex)+10:p.r<r?!(p.ex>l-4&&p.ex<h+4):!(ex>p.l-4&&ex<p.h+4));
+        for(let r=0;r<3&&!pl;r++){if(fits(r,ex+4,ex+4+w))pl={r,l:ex+4,h:ex+4+w};else if(fits(r,ex-4-w,ex-4))pl={r,l:ex-4-w,h:ex-4,end:true};else if(ex+4+w>W-2&&fits(r,W-2-w,W-2))pl={r,l:W-2-w,h:W-2,end:true}}
+        if(pl)placed.push({e,ex,...pl});else dotted.push({e,ex});
+      }
+      EVH=22+16*Math.max(0,...placed.map(p=>p.r))+(dotted.length?15:0);
+    }else if(evs.length&&!narrow){
       /* each name right of its rule in whichever of two rows needs the smaller nudge (a leader joins a
          nudged name to its rule), or left of it at the right edge; a name nudged more than 72px means numbers */
       const rowEnd=[-1e9,-1e9];let ok=true;
@@ -1086,13 +1098,14 @@ function chart(o){
       /* nearest free spot along the lowest row that still overlaps the term: the shortest full form, then the first prime minister, then the party */
       B.filter(v=>!v.nm).sort((u,v)=>(u.gb-u.ga)-(v.gb-v.ga)).forEach(v=>{place(v,v.c.slice().sort((a,b)=>tw(a,fz)-tw(b,fz)))||place(v,[v.g.pms[0]])||place(v,[v.g.gov==='alp'?'Labor':v.g.old?'Non-Labor':'Coalition'])});
       GV=B;
-      if(evs.length)B.forEach(v=>v.nm='');
-      else if(W<600)B.forEach(v=>v.nm='');else EVH=22+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r))}
-    const MT=TIPH+EVH+(evs.length&&!narrow?8:0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
-    let s='';
+      if(evs.length&&!S.evRich)B.forEach(v=>v.nm='');
+      else if(W<600)B.forEach(v=>v.nm='');else if(!evs.length)EVH=22+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r))}
+    const GVH=S.evRich&&evs.length&&GV.some(v=>v.nm)?18+14*Math.max(0,...GV.filter(v=>v.nm).map(v=>v.r)):0;
+    const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0),MB=24,PH=H-MT-MB,y=v=>MT+PH*(S.y1-v)/(S.y1-S.y0);
+    let s='',gvs='';
     GV.forEach(({g,ga,gb,nm,r,cx})=>{const col=`var(--${g.gov==='alp'?'alp':'lnp'})`;
       s+=`<rect x="${P1(ga)}" y="${MT}" width="${P1(gb-ga)}" height="${PH}" style="fill:${col}" fill-opacity=".075"/>`;
-      if(nm)s+=`<text x="${P1(cx)}" y="${MT-7-r*14}" text-anchor="middle" class="gv" style="fill:${col};font-size:${GVF}px">${esc(nm)}</text>`});
+      if(nm)gvs+=`<text x="${P1(cx)}" y="${MT-7-r*14}" text-anchor="middle" class="gv" style="fill:${col};font-size:${GVF}px${GVH?';paint-order:stroke;stroke:var(--bg);stroke-width:5px':''}">${esc(nm)}</text>`});
     ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
     /* reference lines (50% on the two-party chart) */
     for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
@@ -1101,16 +1114,19 @@ function chart(o){
     /* event rules behind everything */
     const evAt=[];
     if(evs.length){
-      if(evMode==='lab')placed.forEach(p=>{const ty=TIPH+13+p.r*16,nudged=!p.end&&p.l>p.ex+4.5;evAt.push({e:p.e,ex:p.ex,cx:(p.l+p.h)/2,cy:ty-4,w:p.h-p.l});
+      if(evMode==='lab'){placed.forEach(p=>{const ty=TIPH+13+p.r*16,nudged=!p.end&&p.l>p.ex+4.5;evAt.push({e:p.e,ex:p.ex,cx:(p.l+p.h)/2,cy:ty-4,w:p.h-p.l});
         s+=`<line class="evr" x1="${P1(p.ex)}" x2="${P1(p.ex)}" y1="${nudged?ty+3:ty-9}" y2="${MT+PH}" stroke="var(--ink2)" stroke-opacity=".6" stroke-dasharray="1 3"/>`;
         if(nudged)s+=`<path d="M${P1(p.ex)} ${ty+3}H${P1(p.l-2)}" stroke="var(--ink2)" stroke-opacity=".45" fill="none"/>`;
         s+=`<text x="${P1(p.l)}" y="${ty}" class="el">${esc(p.e.s)}</text>`});
+      if(dotted.length){const cy=TIPH+EVH-3,ms=dotted.map(m=>({...m,y0:m.ex}));relax(ms,11,ML+5,W-MR);
+        ms.forEach(m=>{evAt.push({e:m.e,ex:m.ex,cx:m.y,cy,w:10,dot:true});s+=`<line class="evr" x1="${P1(m.ex)}" x2="${P1(m.ex)}" y1="${cy+4}" y2="${MT+PH}" stroke="var(--ink2)" stroke-opacity=".35" stroke-dasharray="1 3"/><circle cx="${P1(m.y)}" cy="${cy}" r="3.5" fill="var(--bg)" stroke="var(--ink2)" stroke-width="1.4"/>`})}}
       else{
         const cy=TIPH+11,ms=evs.map((e,i)=>({e,n:e.n||i+1,ex:x(e.x),y0:x(e.x)}));
         relax(ms,17,ML+8,W-MR+2);
         ms.forEach(m=>{evAt.push({e:m.e,ex:m.ex,cx:m.y,cy,w:16,num:true});s+=`<line class="evr" x1="${P1(m.ex)}" x2="${P1(m.ex)}" y1="${cy+11}" y2="${MT+PH}" stroke="var(--ink2)" stroke-opacity=".6" stroke-dasharray="1 3"/>`;if(Math.abs(m.y-m.ex)>1)s+=`<path d="M${P1(m.y)} ${cy+8}L${P1(m.ex)} ${cy+13}" stroke="var(--ink2)" stroke-opacity=".5" fill="none"/>`;s+=`<circle cx="${P1(m.y)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink2)" stroke-opacity=".55"/><text x="${P1(m.y)}" y="${cy}" dy=".36em" text-anchor="middle" class="en">${m.n}</text>`});
       }
     }
+    s+=gvs;
     const cid=svg.id+'-clip';
     /* lines and bands end at the plot's edges; dots and rings keep a margin, so one on an edge stays whole */
     s+=`<defs><clipPath id="${cid}"><rect x="${ML}" y="${MT-8}" width="${PW}" height="${PH+16}"/></clipPath><clipPath id="${cid}m"><rect x="${ML-6}" y="${MT-8}" width="${PW+12}" height="${PH+16}"/></clipPath></defs><g clip-path="url(#${cid})">`;
@@ -1190,7 +1206,9 @@ function chart(o){
       const a=L.evAt[i];
       s+=`<line x1="${P1(a.ex)}" x2="${P1(a.ex)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink)" stroke-opacity=".55"/>`;
       if(a.num)s+=`<circle cx="${P1(a.cx)}" cy="${a.cy}" r="8" fill="var(--ink)"/><text x="${P1(a.cx)}" y="${a.cy}" dy=".36em" text-anchor="middle" class="en" style="fill:var(--bg)">${a.e.n}</text>`;
-      setTip(`<b>${esc(a.e.l)}</b> · ${esc(a.e.date||fdate(a.e.d))}${a.e.t&&!L.narrow?`<span class="t2">${esc(a.e.t)}</span>`:''}`,a.ex);
+      if(a.dot)s+=`<circle cx="${P1(a.cx)}" cy="${a.cy}" r="4.5" fill="var(--ink)"/>`;
+      /* an economy event's sentence is its point: it wraps, and shows on a phone too */
+      setTip(`<b>${esc(a.e.l)}</b> · ${esc(a.e.date||fdate(a.e.d))}${a.e.t&&(!L.narrow||S.evRich)?`<span class="t2">${esc(a.e.t)}</span>`:''}`,a.ex,S.evRich?'evw':undefined);
       eg.style.opacity=1;
     }
     sg.innerHTML=s;
@@ -1199,7 +1217,7 @@ function chart(o){
   /* what a pointer is on: an event marker, a poll's dot, else the nearest week */
   function hit(cx,cy,touch){
     const b=svg.getBoundingClientRect(),px=cx-b.left,py=cy-b.top,{S,x,evAt,dots,MT,TIPH}=L;
-    if(py<MT+2&&py>TIPH-2){let bi=-1,bd=1e9;evAt.forEach((a,i)=>{const d=Math.abs(px-a.cx);if(d<bd&&d<(a.num?13:a.w/2+6)){bd=d;bi=i}});if(bi>=0)return ['ev',bi]}
+    if(py<MT+2&&py>TIPH-2){let bi=-1,bd=1e9;evAt.forEach((a,i)=>{const dx=Math.abs(px-a.cx),d=S.evRich&&!a.num?dx/(a.w/2+6)+Math.abs(py-a.cy)/8:dx;if(d<bd&&dx<(a.num?13:a.w/2+6)){bd=d;bi=i}});if(bi>=0)return ['ev',bi]}
     /* a poll's dot when the pointer is clearly nearer it than any line (by 1.5px, a finger's 4px):
        the primaries' five lines run through a dozen dots a week, and a hand that rides a line a pixel
        or two off it must keep reading the weeks; on or by a line, that week */

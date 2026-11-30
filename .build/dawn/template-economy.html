@@ -35,6 +35,8 @@
 .ec-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ec-reads small{color:var(--mute);font-size:12px}
 .ec-keys{margin-top:6px}
+/* an event's sentence wraps, over the chart, on a card of its own */
+.ecp .tip.evw{white-space:normal;width:max-content;max-width:min(440px,100%);padding:7px 11px 8px;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;box-shadow:0 6px 22px rgb(0 0 0/.16);z-index:4}
 .ec-reads em{font-style:normal}.ec-reads em.ab{display:none}
 @media(max-width:420px){#home-view button{padding-left:10px;padding-right:10px}}
 @media(max-width:360px){#home-view button{padding-left:6px;padding-right:6px;font-size:12px}}
@@ -212,8 +214,8 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 
 /*{{SHARED:dates}}*/
 const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4);
-/* this term's events, less the parties' own changes of hand (the main site's rule for these charts) */
-const EVENTS=DATA.events.filter(e=>!['2025-05-20','2025-12-08','2026-01-22','2026-02-12'].includes(e.d)).map(e=>({...e,x:isoX(e.d)}));
+/* the shared window code lists the votes page's events; these charts carry their own (DATA.events) */
+const EVENTS=[];
 const ALL_TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
 /* every term any chart on the page reaches: each chart's window stops at its own first reading,
    but its government shading needs the terms back to there (inflation starts in 1949) */
@@ -299,7 +301,13 @@ function ecScene(spec,narrow){
     S.endX=lastX;
   }
   if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
-  S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
+  /* the economy's own events (econ-events.mjs), on every window. A phone numbers them in one row,
+     and where they outrun it the second-ranked go first */
+  S.events=(DATA.events[spec.ev]||[]).map(e=>({...e,x:isoX(e.d),date:MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)})).filter(e=>e.x>=x0-.02&&e.x<=x1+.02);
+  if(narrow){const room=Math.floor((Math.min(innerWidth,560)-60)/17);
+    if(S.events.length>room){const first=S.events.filter(e=>e.rank===1);S.events=first.length<=room?S.events.filter(e=>e.rank===1||S.events.filter(q=>q.rank!==1).slice(0,room-first.length).includes(e)):first.slice(-room)}}
+  S.events=S.events.map((e,i)=>({...e,n:i+1}));
+  S.evRich=S.events.length>0;
   if(spec.neutral!=null){seen.push(spec.neutral);S.refs.push({y:spec.neutral,up:'▲ Optimists lead',dn:'▼ Pessimists lead'})}
   if(S.band&&S.band.length)seen.push(...S.band.flatMap(r=>[r.lo,r.hi]));
   let lo=Math.min(...seen),hi=Math.max(...seen);
@@ -332,15 +340,15 @@ const homeUnit=()=>HOME_V==='counts'?'count':'ratio',
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>DATA.living.find(m=>m.id===LIVE);
 const specs={
-  consumers:()=>({lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
-  inflation:()=>INFL==='rate'?{lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
-    :{lanes:DATA.inflation.gap,unit:'pts',zero:true,zeroWords:{up:'▲ Above target',dn:'▼ Below target'},dots:'prints',ends:'values'},
-  living:()=>{const m=liveM();return {lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
-  jobs:()=>({lanes:DATA.jobs.lanes,unit:'pct',fromZero:false,dots:'prints',ends:'values'}),
-  businesses:()=>({lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
-  population:()=>POP==='change'?{lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
-    :{lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
-  housing:()=>({lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values'}),
+  consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
+  inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
+    :{ev:'inflation',lanes:DATA.inflation.gap,unit:'pts',zero:true,zeroWords:{up:'▲ Above target',dn:'▼ Below target'},dots:'prints',ends:'values'},
+  living:()=>{const m=liveM();return {ev:m.id,lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
+  jobs:()=>({ev:'jobs',lanes:DATA.jobs.lanes,unit:'pct',fromZero:false,dots:'prints',ends:'values'}),
+  businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
+  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
+    :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
+  housing:()=>({ev:HOME_V==='ratio'?'housing':'homes',lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values'}),
 };
 const notes={
   housing:c=>{$('#housing-src').textContent=DATA.housing.note[HOME_V]},
@@ -364,7 +372,9 @@ const readsFor={
 const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],businesses:()=>[DATA.business.lanes,'idx','Business confidence'],
   inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
   housing:()=>[homeLanes(),homeUnit(),{person:'New homes per 1,000 residents',counts:'Population growth and new homes',ratio:'People added per new home'}[HOME_V]]};
-const paintExtra=id=>{$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u)};
+const paintExtra=id=>{$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u);
+  const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
+  el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
 $$('.ecp .src').forEach(src=>{
   const b=document.createElement('button');b.type='button';b.className='ec-about';b.textContent='About these figures';
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',src.id);src.after(b);

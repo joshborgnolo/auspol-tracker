@@ -635,7 +635,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes(".tpp .ctl2>.hd-sw>.rival-toggle{min-height:32px") && html.includes("row.insertBefore(box,row.querySelector('.opts'))"), "the compact pill and inferred support follow the year selector on desktop");
   ok(html.includes('#tpp:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"])') && html.includes("var(--ext) + 57px") && !html.includes(".tpp .keys{min-height:84px"), "comparison rows expand their panel instead of shrinking the originally taller plot");
   ok(html.includes("svg.onclick=e=>") && html.includes("if(i===chosen)clear()") && html.includes("if(!svg.contains(e.target))clear()"), "repeat and outside clicks clear a selected ribbon");
-  ok(html.includes("const MT=TIPH+EVH+(evs.length&&!narrow?8:0)"), "eight extra pixels after desktop event labels, and only there");
+  ok(html.includes("const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0)") && html.includes("const GVH=S.evRich&&"), "eight extra pixels after desktop event labels, and only there");
   const scale = html.match(/S\.y0=0;S\.y1=([^;]+);/);
   ok(!!scale, "the primaries chart's y-axis rule is in the page");
   const primaryYMax = new Function("ys", `return ${scale[1]}`);
@@ -1085,7 +1085,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.includes('class="seg" role="radiogroup" aria-label="Cohesion measure"'), "mood: cohesion uses the Dawn segmented control");
   ok(built.includes("S.events=winEvents("), "mood: every long-range mood view has event data, including cohesion's all-history view");
   ok(built.includes("S.govs&&(!evs.length||S.govShade)"), "the shared renderer can preserve government fills under event rules");
-  ok(built.includes("if(evs.length)B.forEach(v=>v.nm='')"), "government names yield to event names when both would collide");
+  ok(built.includes("if(evs.length&&!S.evRich)B.forEach(v=>v.nm='')"), "government names yield to event names, save where a scene gives both their own rows");
   ok(/name="robots" content="noindex"/.test(built), "mood: unlisted");
   ok(built.includes("direct:true};") && built.includes("q:'?facet=direction'"), "mood: a pressed dot opens its poll on the Direction view");
   const rows = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((p) => p.k));
@@ -1531,6 +1531,16 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
   const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
+  /* the charts' events */
+  const EV = await import("./dawn/econ-events.mjs");
+  eq(Object.keys(EC.events).join(), EV.ECON_CHARTS.join(), "economy: a list of events for every chart");
+  for (const [chart, list] of Object.entries(EC.events)) {
+    ok(list.length > 0 && list.every((e, i) => /^\d{4}-\d\d-\d\d$/.test(e.d) && e.s && e.l && e.t && /[.]$/.test(e.t) && (e.rank === 1 || e.rank === 2) && (!i || e.d >= list[i - 1].d)), `economy: ${chart}'s events are dated, worded, ranked and in order`);
+    ok(list.every((e) => e.s.length <= 18), `economy: ${chart}'s marker names are short`);
+  }
+  ok(EV.ECON_EVENTS.every((e) => Object.keys(e.on).every((c) => EV.ECON_CHARTS.includes(c)) && Object.keys(e.for || {}).every((c) => e.on[c])), "economy: no event names a chart that isn't there");
+  ok(["population", "housing", "homes"].every((c) => EC.events[c].some((e) => e.d === "2020-03-20" && e.rank === 1)), "economy: COVID is first-ranked on population and homes");
+  { let threw = false; try { EV.econEvents([]); } catch { threw = true; } ok(threw, "economy: a site event that goes missing stops the build"); }
   const [hInf, hJobs, hInc, hNom, hHomes, hMood] = EC.hero.stats;
   eq(EC.hero.stats.map((q) => q.to).join(), "inflation,jobs,living,population,housing,consumers", "economy: the six opening figures");
   eq(hInf.v, M.macro.cpiMonthly.rows.at(-1).v.toFixed(1) + "%", "economy: inflation is the latest print");

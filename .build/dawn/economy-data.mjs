@@ -42,6 +42,8 @@
    - Unemployment: risen or fallen when the rate is 0.4 points or more from a year earlier (it is a
      sample estimate, and a smaller gap is not read as a move), else about where it was. */
 
+import { econEvents } from "./econ-events.mjs";
+
 export const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = MONF.map((m) => m.slice(0, 3));
 export const isoX = (iso) => {
@@ -430,7 +432,7 @@ export function economyData(D, base, population, history) {
   return {
     population: populationData(population, history),
     housing: housingData(population, history),
-    asOf, election, terms, events: base.events,
+    asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },
