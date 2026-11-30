@@ -1,28 +1,28 @@
 {
  "_about": "W4 of .build/analysis/seat-model-plan.md — vote layer: national nowcast ΔV (gen-data §7e primaryNow vs certified 2025), per-state swing deviations (self-centred per house, DL-pooled, shrunk toward 0), and differential-swing β for age/gender (Resolve difference-in-differences vs its 2025-05-03 baseline wave, self-centred so Σ w_g β_g = 0). lnp = combined Coalition. Deviations/β are pp. NOT ESTIMABLE: education/income/location/housing/generation — no May-2025 baseline wave carries them (the polling-day Resolve wave carries age/gender/state only). Tas/NT/ACT are composition-only. Marginals, not joints; no interaction terms exist for layer 3. Structural uncertainty exceeds everything these SEs express — intervals are floor, not ceiling.",
  "_provenance": {
-  "generated": "2026-11-25",
+  "generated": "2026-11-30",
   "inputs": {
-   "data/polls.json": "9c0477ad629bb493",
-   "data/demographics.json": "437842a6d7db238e",
+   "data/polls.json": "355dfcb717766842",
+   "data/demographics.json": "a6dfe6fe8ce49bfd",
    "data/census-2021-divisions.json": "0131bfe18529aefe",
    "data/seats-2025-baseline.json": "a076ea5a2877dfa0",
    "data/aes-2025-groups.json": "00823a6ddedb8345"
   },
   "genData": {
    "spawnedWith": "GEN_DATA_OUT=<tmp> node .build/newtracker/gen-data.mjs",
-   "captured": "primaryNow: alp 26.5 lnp 24.5 grn 13.4 onp 25.6 oth 10 | n=7"
+   "captured": "primaryNow: alp 26.4 lnp 25.3 grn 13.4 onp 24.8 oth 10.1 | n=6"
   }
  },
  "national": {
   "nowcast": {
-   "alp": 26.5,
-   "lnp": 24.5,
+   "alp": 26.4,
+   "lnp": 25.3,
    "grn": 13.4,
-   "on": 25.6,
-   "oth": 10
+   "on": 24.8,
+   "oth": 10.1
   },
-  "nPolls": 7,
+  "nPolls": 6,
   "result2025": {
    "alp": 34.56,
    "lnp": 31.82,
@@ -31,11 +31,11 @@
    "oth": 15.01
   },
   "delta": {
-   "alp": -8.06,
-   "lnp": -7.32,
-   "on": 19.2,
+   "alp": -8.16,
+   "lnp": -6.52,
+   "on": 18.4,
    "grn": 1.2,
-   "oth": -5.01
+   "oth": -4.91
   },
   "note": "Δ = nowcast − certified 2025, pp, 5-key (lnp combined Coalition). Uncertainty deliberately not printed at this layer: W5 takes the estimator's own within gen-data."
  },
