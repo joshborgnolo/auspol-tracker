@@ -15,6 +15,9 @@
                   September quarter 1955. The rest were built for the public sector. It is taken as
                   total less private because the API's own public series (sector 5) prints 0 up to the
                   June quarter 1969, when the two others show the public homes were there.
+     stock      – RES_DWELL_ST (Total value of dwellings, cat 6432.0), the number of residential
+                  dwellings standing at each quarter's end, Australia, from the September quarter
+                  2011, the first it is published for. Filed in thousands, as printed.
    "New" building work is the one basis both run on back to the 1950s; it leaves out the dwellings
    made by altering or converting a building (under 1% in recent years). Neither counts demolitions.
 
@@ -29,7 +32,7 @@
    (the ABS revises it) and writes only on a change.
    - exit 0 success; last line `POPULATION_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
    - --check never writes; --fixture-dir <dir> reads population.csv, completed.csv, approved.csv,
-     apartments.csv and privateCompleted.csv there instead of the API */
+     apartments.csv, privateCompleted.csv and stock.csv there instead of the API */
 import { readFileSync, existsSync } from "node:fs";
 import { TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, writeAtomic } from "./extract-common.mjs";
 
@@ -52,6 +55,8 @@ export const HOMES = {
   privateCompleted: { first: "1955-09-30", min: 280, lo: 9000, hi: 80000, stale: 220 },
 };
 const FIRST = "1981-06-30";
+const STOCK_URL = API + "RES_DWELL_ST/4.AUS.Q";
+export const STOCK = { first: "2011-09-30", min: 60, lo: 8500, hi: 20000, stale: 250 };
 /* the June quarter's figures arrive in mid-December, about five and a half months on */
 const STALE_DAYS = 290;
 const END = { Q1: "03-31", Q2: "06-30", Q3: "09-30", Q4: "12-31" };
@@ -104,6 +109,29 @@ export function homeRows(csv) {
   return [...by.keys()].sort().filter((d) => by.get(d).parts === by.get(d).want).map((d) => [d, by.get(d).n]);
 }
 
+/* SDMX CSV of the standing stock → [[quarter end, dwellings in thousands]] */
+export function stockRows(csv) {
+  const [head, ...lines] = csv.trim().split(/\r?\n/);
+  const col = head.split(",");
+  const at = (n) => { const i = col.indexOf(n); if (i < 0) throw new Error("no column " + n); return i; };
+  const [m, r, t, v, u] = ["MEASURE", "REGION", "TIME_PERIOD", "OBS_VALUE", "UNIT_MULT"].map(at);
+  return lines.map((l) => l.split(",")).filter((c) => c[v] !== "").map((c) => {
+    const q = /^(\d{4})-(Q[1-4])$/.exec(c[t]);
+    if (!q || c[m] !== "4" || c[r] !== "AUS" || c[u] !== "3") throw new Error("not Australia's dwellings in thousands: " + c.join(","));
+    return [q[1] + "-" + END[q[2]], Number(c[v])];
+  }).sort((a, b) => a[0].localeCompare(b[0]));
+}
+export function stockGuard(rows, before = []) {
+  const bad = [];
+  if (!rows.length || rows[0][0] !== STOCK.first) bad.push("stock: no longer starts at " + STOCK.first);
+  if (rows.length < Math.max(STOCK.min, before.length)) bad.push(`stock: only ${rows.length} quarters (had ${before.length})`);
+  rows.forEach(([date, n], i) => {
+    if (!(n > STOCK.lo && n < STOCK.hi)) bad.push(`stock ${date}: ${n} thousand dwellings`);
+    if (i && !nextQuarter(rows[i - 1][0], date)) bad.push(`stock ${rows[i - 1][0]} → ${date}: not the next quarter`);
+  });
+  return bad;
+}
+
 const nextQuarter = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + +b.slice(5, 7) - +a.slice(5, 7) === 3;
 export function homesGuard(id, rows, before = []) {
   const s = HOMES[id], bad = [];
@@ -140,7 +168,7 @@ async function pull(id) {
   let last;
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
-      const res = await fetch(URLS[id], { headers: { "user-agent": TRACKER_UA, accept: "application/vnd.sdmx.data+csv" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      const res = await fetch(URLS[id] || STOCK_URL, { headers: { "user-agent": TRACKER_UA, accept: "application/vnd.sdmx.data+csv" }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
       if (!res.ok) throw new Error("HTTP " + res.status);
       return await res.text();
     } catch (e) { last = e; }
@@ -154,16 +182,18 @@ async function main() {
   const rows = populationRows(await pull("population"));
   const homes = {};
   for (const id of Object.keys(HOMES)) homes[id] = homeRows(await pull(id));
+  const stock = stockRows(await pull("stock"));
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   const bad = [...populationGuard(rows, old?.rows || []), ...Object.keys(HOMES).flatMap((id) => homesGuard(id, homes[id], old?.[id] || []))];
+  bad.push(...stockGuard(stock, old?.stock || []));
   const all = new Map(homes.approved);
   bad.push(...homes.apartments.filter(([d, n]) => !(n < all.get(d))).map(([d]) => `apartments ${d}: not fewer than all homes approved`));
   const total = new Map(homes.completed);
   bad.push(...homes.privateCompleted.filter(([d, n]) => !(n <= total.get(d) && n > total.get(d) * 0.6)).map(([d]) => `privateCompleted ${d}: not 60–100% of all homes completed`));
   if (bad.length) { console.error(bad.slice(0, 8).join("\n")); process.exit(2); }
-  const about = "Behind Dawn’s two population charts. rows: Australia’s estimated resident population by quarter, [quarter end, population, natural increase in the quarter, net overseas migration in the quarter], thousands of people as printed (ABS cat 3101.0, data API ERP_COMP_Q measures 10, 3 and 9); the two sources do not add up to the change where it also holds an intercensal difference. completed and approved: [quarter end, dwellings] in new building work, all sectors, original (ABS cat 8752.0, data API BUILDING_ACTIVITY M7; cat 8731.0, BA_GCCSA, its months added into whole quarters). apartments: the flats, units and apartments among approved (BA_GCCSA building type 130). privateCompleted: the completed built for private-sector owners (BUILDING_ACTIVITY sector 1); the rest are public sector. Built by .build/population.mjs, never hand-edit.";
-  const next = '{\n "_about": ' + JSON.stringify(about) + ",\n" + [block("rows", rows), ...Object.keys(HOMES).map((id) => block(id, homes[id]))].join(",\n") + "\n}\n";
-  const series = { population: [rows, STALE_DAYS, old?.rows], ...Object.fromEntries(Object.keys(HOMES).map((id) => [id, [homes[id], HOMES[id].stale, old?.[id]]])) };
+  const about = "Behind Dawn’s two population charts. rows: Australia’s estimated resident population by quarter, [quarter end, population, natural increase in the quarter, net overseas migration in the quarter], thousands of people as printed (ABS cat 3101.0, data API ERP_COMP_Q measures 10, 3 and 9); the two sources do not add up to the change where it also holds an intercensal difference. completed and approved: [quarter end, dwellings] in new building work, all sectors, original (ABS cat 8752.0, data API BUILDING_ACTIVITY M7; cat 8731.0, BA_GCCSA, its months added into whole quarters). apartments: the flats, units and apartments among approved (BA_GCCSA building type 130). privateCompleted: the completed built for private-sector owners (BUILDING_ACTIVITY sector 1); the rest are public sector. stock: [quarter end, residential dwellings standing, thousands] (cat 6432.0, RES_DWELL_ST measure 4). Built by .build/population.mjs, never hand-edit.";
+  const next = '{\n "_about": ' + JSON.stringify(about) + ",\n" + [block("rows", rows), ...Object.keys(HOMES).map((id) => block(id, homes[id])), block("stock", stock)].join(",\n") + "\n}\n";
+  const series = { population: [rows, STALE_DAYS, old?.rows], stock: [stock, STOCK.stale, old?.stock], ...Object.fromEntries(Object.keys(HOMES).map((id) => [id, [homes[id], HOMES[id].stale, old?.[id]]])) };
   const changed = !old || Object.values(series).some(([now, , was]) => JSON.stringify(was) !== JSON.stringify(now));
   if (changed && !process.argv.includes("--check")) writeAtomic(OUT, next);
   console.log("POPULATION_STATUS " + JSON.stringify({ changed,

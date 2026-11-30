@@ -1587,6 +1587,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     let broke = null; try { new Function(code); } catch (e) { broke = e.message; }
     ok(broke === null, "economy: the built page's script parses: " + broke);
   }
+  /* all homes standing, beside everyone */
+  { const { census, quarters } = E.standing(POPDATA, POPHIST);
+    eq(Pop.stockGuard(POPDATA.stock).length, 0, "standing: the filed stock passes its guard");
+    ok(Pop.stockGuard(POPDATA.stock.slice(0, -1), POPDATA.stock).length > 0, "standing: a shorter pull is refused");
+    eq(census.map((r) => r[0].slice(0, 4)).join(), "1911,1921,1933,1947,1954,1961", "standing: six censuses with their empty homes");
+    eq(census.at(-1)[2].toFixed(2), (10508186 / 2976059).toFixed(2), "standing: 1961 is its people over occupied and empty homes");
+    ok(census.every((r) => r[1] > 150 && r[1] < 350 && r[2] > 3 && r[2] < 5.5) && quarters.every((r) => r[1] > 350 && r[1] < 500 && r[2] > 2 && r[2] < 3), "standing: both runs in range");
+    const last = quarters.at(-1), n = POPDATA.stock.find((r) => r[0] === last[0])[1], people = POPDATA.rows.find((r) => r[0] === last[0])[1];
+    eq(last[1].toFixed(3), (n / people * 1000).toFixed(3), "standing: a quarter is its homes over its residents");
+    const v = EC.housing.standing;
+    ok(v.person.lanes.length === 2 && v.person.lanes[1].points && v.ratio.note.includes("none is drawn"), "standing: the census run is points of its own, and the gap is said");
+    const q = (a, b) => [["2011-09-30", a, a], ["2026-03-31", b, b]];
+    eq(E.standingHead(q(400, 420), "person"), "There were 420 homes for every 1,000 residents in March 2026, up from 400 in September 2011", "standing: up");
+    eq(E.standingHead(q(2.6, 2.4), "ratio"), "There were 2.40 residents for every home in March 2026, down from 2.60 in September 2011", "standing: down");
+    eq(E.standingHead(q(400, 402), "person"), "There were 402 homes for every 1,000 residents in March 2026, about the same as in September 2011", "standing: level"); }
   /* all homes, by census */
   { const [flats, social] = EC.housing.stock.lanes, at = (L) => L.line.map((p) => p[1].toFixed(1)).join(" ");
     eq(social.dates.map((d) => d.slice(0, 4)).join(), "2001,2006,2011,2016,2021", "stock: five censuses");

@@ -297,6 +297,58 @@ export function compareHead(lanes, did = "approved") {
    1961: add 2026 when it is out. The chart starts in the 1950s, so only 1954 on is carried */
 export const HOUSEHOLD_SIZE = [[1954, "3.55"], [1961, "3.55"], [1966, "3.47"], [1971, "3.31"], [1976, "3.12"], [1981, "2.98"],
   [1986, "2.88"], [1991, "2.80"], [1996, "2.64"], [2001, "2.6"], [2006, "2.6"], [2011, "2.6"], [2016, "2.6"], [2021, "2.5"]];
+/* ---------- all homes standing, beside everyone living ---------- */
+/* census counts of every private dwelling, occupied and unoccupied, 1911 to 1961, from Year Book
+   Australia 1964, chapter XI, "Dwellings: Australia, censuses": [year, occupied private,
+   unoccupied, residents counted with them where the chapter prints it]. They leave out dwellings
+   occupied solely by "full-blood Aboriginals", as the population then did. No official count with the
+   empty homes was found for 1966 to 2006: nothing is drawn there. From September 2011 it is the
+   ABS's quarterly count (population.json's stock) */
+export const CENSUS_DWELLINGS = [
+  [1911, 894389, 33473], [1921, 1107010, 51163], [1933, 1509671, 68772], [1947, 1873623, 47041],
+  [1954, 2343421, 112594, 8986530], [1961, 2781945, 194114, 10508186],
+];
+/* [[date, homes per 1,000 residents, residents per home]] for each of the two runs. A census year
+   without its printed count takes the mid-year population, halfway between the year ends either side */
+export function standing(population, history) {
+  const yearEnd = new Map(history.rows.map((r) => [r[0], r[1]]));
+  const both = (date, homes, people) => [date, homes / people * 1000, people / homes];
+  const census = CENSUS_DWELLINGS.map(([y, occupied, empty, counted]) => both(y + "-06-30", occupied + empty, counted || (yearEnd.get(y - 1) + yearEnd.get(y)) / 2));
+  const residents = new Map(population.rows.map((r) => [r[0], r[1]]));
+  const quarters = population.stock.filter(([d]) => residents.has(d)).map(([d, n]) => both(d, n, residents.get(d)));
+  return { census, quarters };
+}
+const monthOf = (iso) => MONF[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
+/* the latest beside the quarterly count's first: within 1% is the same */
+export function standingHead(quarters, key) {
+  const [first, now] = [quarters[0], quarters.at(-1)];
+  const i = key === "person" ? 1 : 2, say = (v) => (key === "person" ? String(Math.round(v)) : v.toFixed(2));
+  const lead = key === "person" ? "There were " + say(now[i]) + " homes for every 1,000 residents in " + monthOf(now[0])
+    : "There were " + say(now[i]) + " residents for every home in " + monthOf(now[0]);
+  return Math.abs(now[i] / first[i] - 1) < 0.01 ? lead + ", about the same as in " + monthOf(first[0])
+    : lead + (now[i] > first[i] ? ", up from " : ", down from ") + say(first[i]) + " in " + monthOf(first[0]);
+}
+export function standingData(population, history) {
+  const { census, quarters } = standing(population, history);
+  const views = {};
+  for (const [key, i] of [["person", 1], ["ratio", 2]]) {
+    const lane = (set, o) => ({ ...o, line: set.map((r) => [r4(isoX(r[0])), r4(r[i])]), dates: set.map((r) => r[0]) });
+    views[key] = {
+      lanes: [
+        lane(quarters, { id: "stockQuarters", name: "Quarterly count", abbr: "Quarterly", color: "var(--kb)" }),
+        lane(census, { id: "stockCensus", name: "Census", abbr: "Census", color: "var(--mute)", dash: "0.1 4.5", everyPrint: true, points: true }),
+      ],
+      head: standingHead(quarters, key),
+      note: (key === "person" ? "Every home standing for each 1,000 residents, empty ones included." : "Everyone living here for each home standing, empty ones included.")
+        + " Quarterly count: the ABS’s residential dwellings, from " + monthOf(quarters[0][0]) + ", over its population. Census: private dwellings at the censuses of "
+        + CENSUS_DWELLINGS[0][0] + " to " + CENSUS_DWELLINGS.at(-1)[0] + " (Year Book Australia 1964), joined up between them; Aboriginal people not then counted, and their dwellings, are out. The two count differently."
+        + " No official count with empty homes was found for the years between, so none is drawn."
+        + (key === "ratio" ? " This isn’t household size, which counts only homes lived in." : ""),
+    };
+  }
+  return views;
+}
+
 /* ---------- all homes: what the census counts ---------- */
 /* occupied private dwellings at each census: [year, all, structure not stated, flats and apartments,
    tenure not stated, rented from a state or territory housing authority, rented from a community
@@ -413,6 +465,7 @@ export function housingData(population, history, peers) {
     counts,
     mix,
     stock: stockData(),
+    standing: standingData(population, history),
     compare,
     compareDone,
     ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],
