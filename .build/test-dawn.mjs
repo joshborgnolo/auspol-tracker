@@ -1488,7 +1488,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const E = await import("./dawn/economy-data.mjs");
   const POPDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population.json"), "utf8"));
   const POPHIST = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population-history.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST);
+  const PEERDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "homes-peers.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA);
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -1526,21 +1527,44 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.longHead("Home completions", yr2([5, 15, ...flat, 5, 15, 10.5]), true), "Home completions are in line with their post-1950 average", "long: in line");
   eq(E.longAverage([["2000-12-31", 1], ["2001-03-31", 50], ["2001-12-31", 3], ["2002-03-31", 9]]), 2, "long: the average is of calendar years");
   eq(E.totalsHead(27.9, 1.15, 1860), "Australia’s population is 24 times what it was in 1860", "long: the totals");
-  ok(EC.housing.person.filter((l) => !l.share).every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
-  { const apt = EC.housing.person.find((l) => l.share), sum = (rows) => rows.slice(-4).reduce((t, q) => t + q[1], 0);
-    ok(apt && EC.housing.counts.includes(apt) && !EC.housing.ratio.some((l) => l.share), "housing: the apartment share is beside the homes, not people per home");
-    eq(apt.dates[0], "1992-06-30", "housing: the share starts with the first whole year of apartments");
-    eq(apt.line.at(-1)[1], Math.round(sum(POPDATA.apartments) / sum(POPDATA.approved) * 1e6) / 1e4, "housing: the share is apartments over all homes approved in the same year");
-    const pub = EC.housing.person.find((l) => l.id === "publicBuilt");
-    ok(pub && EC.housing.counts.includes(pub) && pub.dates[0].startsWith("1956") && pub.line.every((p) => p[1] >= 0 && p[1] < 35), "housing: the public share runs from the first whole year");
+  ok(EC.housing.person.every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
+  ok(EC.housing.person.length === 2 && EC.housing.counts.length === 3, "housing: the homes views hold the homes alone");
+  { const [apt, pub] = EC.housing.mix, sum = (rows) => rows.slice(-4).reduce((t, q) => t + q[1], 0), near = (v) => Math.round(v * 1e4) / 1e4;
+    eq(apt.dates[0], "1992-06-30", "housing: the apartment share starts with the first whole year of apartments");
+    eq(apt.line.at(-1)[1], near(sum(POPDATA.apartments) / sum(POPDATA.approved) * 100), "housing: apartments are a share of all homes approved in the same year");
+    ok(pub.dates[0].startsWith("1956") && pub.line.every((p) => p[1] >= 0 && p[1] < 35), "housing: the public share runs from the first whole year");
     const done = POPDATA.completed.filter((q) => q[0] <= POPDATA.privateCompleted.at(-1)[0]);
-    eq(pub.line.at(-1)[1], Math.round((1 - sum(POPDATA.privateCompleted) / sum(done)) * 1e6) / 1e4, "housing: public is what private leaves of all completed"); }
+    eq(pub.line.at(-1)[1], near((1 - sum(POPDATA.privateCompleted) / sum(done)) * 100), "housing: public is what private leaves of all completed"); }
+  { const Peers = await import("./homes-peers.mjs");
+    for (const id of Object.keys(Peers.PEERS)) eq(Peers.peerGuard(id, PEERDATA[id]).length, 0, `peers: the filed ${id} series passes its guard`);
+    ok(Peers.peerGuard("nz", PEERDATA.nz.slice(0, -1), PEERDATA.nz).length > 0, "peers: a shorter pull is refused");
+    ok(Peers.peerGuard("us", PEERDATA.us.filter((r, i) => i !== 40)).length > 0, "peers: a missing quarter is refused");
+    const months = new Map(Array.from({ length: 15 }, (_, i) => [new Date(Date.UTC(1999, 9 + i, 1)).toISOString().slice(0, 7), 10]));
+    eq(JSON.stringify(Peers.usRows(months, new Map([["2000-09", 1000], ["2000-12", 1000]]))), JSON.stringify([["2000-09-30", 120, 1000], ["2000-12-31", 120, 1000]]), "peers: permits are added over twelve months");
+    eq(JSON.stringify(Peers.nzRows("Period,Data_value,Series_title_1\n2000.02,5,New Zealand\n2000.03,6,New Zealand\n2000.03,9,Otago Region")), JSON.stringify([["2000-03-31", 6]]), "peers: the country's quarter ends alone");
+    eq(Peers.nzReleaseUrl("2026-09").split("/").at(-1), "building-consents-issued-september-2026.zip", "peers: a release's address");
+    const [au, nz, us] = EC.housing.compare;
+    eq(au.line.at(-1)[1], EC.housing.person[1].line.at(-1)[1], "compare: Australia is the approvals per person");
+    eq(nz.line.at(-1)[1], PEERDATA.nz.at(-1)[1], "compare: New Zealand is Stats NZ's own rate");
+    eq(us.line.at(-1)[1], Math.round(Peers.usPer1000(PEERDATA.us.at(-1)) * 1e4) / 1e4, "compare: the US is permits over population");
+    const to = (v) => [["2025-12-31", 99], ["2026-03-31", v]];
+    const said = (a, n, u) => E.compareHead(to(a), { nz: to(n), us: [...to(u), ["2026-06-30", 50]] });
+    eq(said(7, 7.5, 6.5), "Australia, New Zealand and the US approve homes at much the same rate per person", "compare: all alike");
+    eq(said(7, 5, 4), "Australia approves more homes per person than New Zealand or the US", "compare: ahead of both");
+    eq(said(5, 8, 7), "Australia approves fewer homes per person than New Zealand or the US", "compare: behind both");
+    eq(said(7, 7.2, 4), "Australia approves about as many homes per person as New Zealand, and more than the US", "compare: one alike");
+    eq(said(7, 9, 7.2), "Australia approves about as many homes per person as the US, and fewer than New Zealand", "compare: the other alike");
+    eq(said(7, 9, 4), "Australia approves fewer homes per person than New Zealand, and more than the US", "compare: between them"); }
   eq(EC.housing.ratio[0].dates.at(-1), [last[0], POPDATA.completed.at(-1)[0]].sort()[0], "housing: the ratio ends where both series do");
   const hh = EC.housing.ratio.find((l) => l.census);
   ok(hh && hh.line.length === hh.said.length && hh.line.every((p, i) => p[1] === +hh.said[i] && p[1] > 2 && p[1] < 4) && hh.dates.every((d, i) => !i || d > hh.dates[i - 1]), "housing: household size is each census as printed, in order");
   ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
   const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
+  for (const [, code] of ecPage.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    let broke = null; try { new Function(code); } catch (e) { broke = e.message; }
+    ok(broke === null, "economy: the built page's script parses: " + broke);
+  }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
   eq(Object.keys(EC.events).join(), EV.ECON_CHARTS.join(), "economy: a list of events for every chart");

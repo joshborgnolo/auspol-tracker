@@ -256,6 +256,27 @@ export function populationData(population, history) {
   };
 }
 
+/* what's built: the two shares as they stand */
+export const mixHead = (flats, publicly) => "Apartments are " + Math.round(flats) + "% of homes approved, and the public sector " + Math.round(publicly) + "% of homes completed";
+/* Australia beside the other two in the newest quarter all three have. A country within IN_LINE per
+   cent of Australia approves about as many */
+export function compareHead(au, abroad) {
+  const date = [au, abroad.nz, abroad.us].map((s) => s.at(-1)[0]).sort()[0];
+  const at = (s) => s.find((r) => r[0] === date)[1];
+  const a = at(au);
+  const set = [["New Zealand", at(abroad.nz)], ["the US", at(abroad.us)]]
+    .map(([name, v]) => ({ name, is: Math.abs(v / a - 1) * 100 < IN_LINE ? "same" : a > v ? "more" : "fewer" }));
+  const [p, q] = set;
+  if (p.is === q.is) return p.is === "same" ? "Australia, New Zealand and the US approve homes at much the same rate per person"
+    : "Australia approves " + p.is + " homes per person than New Zealand or the US";
+  const same = set.find((s) => s.is === "same");
+  if (same) {
+    const other = set.find((s) => s !== same);
+    return "Australia approves about as many homes per person as " + same.name + ", and " + other.is + " than " + other.name;
+  }
+  return "Australia approves " + p.is + " homes per person than " + p.name + ", and " + q.is + " than " + q.name;
+}
+
 /* ---------- new homes beside population growth ---------- */
 /* people per household at each census, as the ABS prints it. 1911–1996: Year Book Australia 2001,
    table C4.32 (people in occupied private dwellings over the number of those dwellings). 2001–2021:
@@ -263,7 +284,7 @@ export function populationData(population, history) {
    1961: add 2026 when it is out. The chart starts in the 1950s, so only 1954 on is carried */
 export const HOUSEHOLD_SIZE = [[1954, "3.55"], [1961, "3.55"], [1966, "3.47"], [1971, "3.31"], [1976, "3.12"], [1981, "2.98"],
   [1986, "2.88"], [1991, "2.80"], [1996, "2.64"], [2001, "2.6"], [2006, "2.6"], [2011, "2.6"], [2016, "2.6"], [2021, "2.5"]];
-export function housingData(population, history) {
+export function housingData(population, history, peers) {
   const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
   const added = popYears(population, history).filter((q) => !q.broken).map((q) => [q.date, (q.pop - q.was) * 1000]);
   /* a homes series a year at a time, on the people's dates: calendar years to 1981, then the year
@@ -281,16 +302,6 @@ export function housingData(population, history) {
     { id: "completed", name: "Homes completed", abbr: "Completed", color: "var(--kb)", ...line(inK(done)) },
     { id: "approved", name: "Homes approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(inK(ok)) },
   ];
-  /* apartments among all the homes approved in the same year, on its own % axis */
-  const approvedIn = new Map(ok);
-  const share = yearly(population.apartments).map(([d, n]) => [d, n / approvedIn.get(d) * 100]);
-  const apartments = { id: "apartments", name: "Apartment share", abbr: "Apt share", color: "var(--on)", share: true, ...line(share) };
-  /* homes built for the public sector among all completed: the ABS has no social or non-market
-     count, and this is its nearest. Total less private (see population.mjs) */
-  const completedIn = new Map(done);
-  const publicShare = yearly(population.privateCompleted).filter(([d]) => completedIn.has(d)).map(([d, n]) => [d, (completedIn.get(d) - n) / completedIn.get(d) * 100]);
-  const shares = [apartments, { id: "publicBuilt", name: "Public-sector share", abbr: "Public share", color: "var(--pub)", share: true, ...line(publicShare) }];
-  counts.push(...shares);
   const per = (homes) => {
     const by = new Map(homes);
     return added.filter(([d]) => by.has(d)).map(([d, n]) => [d, n / by.get(d)]);
@@ -309,26 +320,53 @@ export function housingData(population, history) {
      flow. said: each figure with the ABS's own decimals */
   const household = { id: "household", name: "People per household", abbr: "Household", color: "var(--mute)", dash: "0.1 4.5", census: true,
     ...line(HOUSEHOLD_SIZE.map(([y, v]) => [y + "-06-30", +v])), said: HOUSEHOLD_SIZE.map(([, v]) => v) };
+  /* what's built: apartments among all the homes approved in the same year; and homes built for the
+     public sector among all completed. The ABS has no social or non-market count, and the public
+     sector is its nearest. Total less private (see population.mjs) */
+  const approvedIn = new Map(ok), completedIn = new Map(done);
+  const flats = yearly(population.apartments).map(([d, n]) => [d, n / approvedIn.get(d) * 100]);
+  const publicly = yearly(population.privateCompleted).filter(([d]) => completedIn.has(d)).map(([d, n]) => [d, (completedIn.get(d) - n) / completedIn.get(d) * 100]);
+  const mix = [
+    { id: "apartments", name: "Apartments", abbr: "Apartments", color: "var(--on)", ...line(flats) },
+    { id: "publicBuilt", name: "Public sector", abbr: "Public", color: "var(--pub)", ...line(publicly) },
+  ];
+  /* the comparison: homes approved, the one stage all three countries count (homes-peers.mjs). New
+     Zealand's and the United States' years are taken on the same dates as Australia's */
+  const onDates = (rows) => rows.filter(([d]) => d > handover || d.slice(5) === "12-31");
+  const abroad = { nz: onDates(peers.nz), us: onDates(peers.us.map((r) => [r[0], r[1] / r[2] * 1000])) };
+  const compare = [
+    { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)", ...line(capOk) },
+    { id: "nz", name: "New Zealand", abbr: "NZ", color: "var(--bt)", ...line(abroad.nz) },
+    { id: "us", name: "United States", abbr: "US", color: "var(--on)", ...line(abroad.us) },
+  ];
   const basis = "New building only; demolitions aren’t taken off.";
   const broken = " 1961 and 1971 have no population growth, as the counting changed.";
   const yearsNote = "Calendar years to 1981, then years to each quarter. ";
-  const shareNote = " On the right axis, apartment share: flats, units and apartments, not townhouses, as a % of all homes approved, from the year to "
-    + monthYear(share[0][0].slice(0, 7)) + ". It counts approvals because the ABS completions series used here doesn’t separate apartments."
-    + " Public-sector share: homes built for government owners, as a % of all homes completed, from " + publicShare[0][0].slice(0, 4)
-    + ". It isn’t a count of social or non-market housing, which the ABS series don’t give: homes built for community housing providers and other non-profits count as private, and public homes need not be social housing.";
   return {
-    person: [...lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]), ...shares],
+    person: lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]),
     counts,
+    mix,
+    compare,
     ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],
     avg: { person: r4(longAverage(capDone)), counts: r4(longAverage(inK(done))), ratio: r4(longAverage(perDone)) },
     head: {
       person: longHead("Home completions per person", capDone, true),
       counts: longHead("Home completions", done, true),
       ratio: longHead("People added per new home", perDone, true),
+      mix: mixHead(flats.at(-1)[1], publicly.at(-1)[1]),
+      compare: compareHead(capOk, abroad),
     },
     note: {
-      person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis + shareNote,
-      counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built." + shareNote,
+      mix: yearsNote + "Apartments: flats, units and apartments, not townhouses, as a % of all homes approved, from the year to "
+        + monthYear(flats[0][0].slice(0, 7)) + ". They are counted at approval because the ABS completions series used here doesn’t separate them."
+        + " Public sector: homes built for government owners, as a % of all homes completed, from " + publicly[0][0].slice(0, 4)
+        + ". It isn’t a count of social or non-market housing, which the ABS series don’t give: homes built for community housing providers and other non-profits count as private, and public homes need not be social housing.",
+      compare: yearsNote + "Australia: homes approved in new building work (ABS)."
+        + " New Zealand: homes consented, including those converted from non-residential buildings (Stats NZ’s own rate per resident), from " + abroad.nz[0][0].slice(0, 4)
+        + ". United States: new privately owned homes permitted (Census Bureau, via FRED), without public housing, manufactured homes or homes made inside existing buildings, from "
+        + abroad.us[0][0].slice(0, 4) + ". Not every approved home is built. The headline compares the newest quarter all three have.",
+      person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
+      counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
       ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken
         + " The dotted line is the average household at each census (people in occupied private homes), joined up between them; from 2001 the ABS figure used has one decimal.",
     },
@@ -379,7 +417,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history) {
+export function economyData(D, base, population, history, peers) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -401,7 +439,7 @@ export function economyData(D, base, population, history) {
     .map((s) => ({ k: s.k, off: r1(M[s.k].latest.v * s.scale + s.shift - 100) }));
   const mood = M.consumer.latest;
   const migrant = popYears(population, history).at(-1);
-  const homes = housingData(population, history).person[0];
+  const homes = housingData(population, history, peers).person[0];
   const perThousand = homes.dates.map((d, i) => [d, homes.line[i][1]]);
   const stats = [
     { to: "inflation", v: f1(cpiLatest.v) + "%", label: "inflation", when: "year to " + MON_YEAR(cpiLatest.date),
@@ -445,7 +483,7 @@ export function economyData(D, base, population, history) {
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
     population: populationData(population, history),
-    housing: housingData(population, history),
+    housing: housingData(population, history, peers),
     asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

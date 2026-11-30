@@ -9,8 +9,9 @@
    last to lose its marker on a phone. A chart that needs other words gives them in `for`.
 
    Charts: consumers, businesses, inflation, jobs, hhdi, earn, gdppc, prod, gini, population, and
-   the homes chart's two: housing (its People per home view) and homes (Homes per person and
-   Counts), as an event that lifts one measure can lower the other. This term's rate rises, budget and fuel crisis are the main site's own events
+   the homes chart's four: housing (its People per home view), homes (Homes per person and
+   Counts), as an event that lifts one measure can lower the other, mix (What's built) and compare
+   (Other countries). This term's rate rises, budget and fuel crisis are the main site's own events
    (economy-data.mjs adds them from there: SITE_EVENTS). */
 export const ECON_EVENTS = [
   /* ---------- before the 1950s: population alone reaches back here ---------- */
@@ -29,8 +30,9 @@ export const ECON_EVENTS = [
       inflation: { t: "The Menzies government tightened credit and raised sales tax. Prices stopped rising by 1962." } } },
   { d: "1961-02-01", s: "The Pill", l: "The contraceptive pill goes on sale", t: "Births fell through the 1960s, and with them natural increase.", on: { population: 2 } },
   { d: "1973-10-01", s: "Oil shock", l: "First oil shock", t: "Oil prices jumped as wages were also surging; inflation passed 15%.", on: { inflation: 1 } },
-  { d: "1974-07-01", s: "1974 squeeze", l: "The 1974 credit squeeze", t: "Approvals fell from about 201,000 in 1973 to 137,000 in 1974.", on: { homes: 1, housing: 2, consumers: 2 },
-    for: { homes: { t: "Approvals fell from a record 14.8 per 1,000 residents in 1973 to 9.9 in 1974, and completions followed down in 1975." }, consumers: { s: "1974 slump", l: "The 1974 slump", t: "Credit was tight, inflation high and unemployment rising." } } },
+  { d: "1974-07-01", s: "1974 squeeze", l: "The 1974 credit squeeze", t: "Approvals fell from about 201,000 in 1973 to 137,000 in 1974.", on: { mix: 2, compare: 2, homes: 1, housing: 2, consumers: 2 },
+    for: { mix: { t: "The public sector’s share of completions rose from 8% in 1973 to 15% in 1975." }, compare: { t: "From 1973 to 1974, approvals per 1,000 residents fell from 14.8 to 9.9 in Australia, from 13.4 to 11.5 in New Zealand and from 8.5 to 5.0 in the US." },
+      homes: { t: "Approvals fell from a record 14.8 per 1,000 residents in 1973 to 9.9 in 1974, and completions followed down in 1975." }, consumers: { s: "1974 slump", l: "The 1974 slump", t: "Credit was tight, inflation high and unemployment rising." } } },
   { d: "1975-01-01", s: "Migration cut", l: "Migrant intake cut", t: "Migrant targets were cut from 1971 to a low in 1975, as the economy turned down.", on: { population: 1, housing: 1 },
     for: { housing: { t: "Migrant targets were cut to a low in 1975, so fewer people were added for each new home: about one, in 1975 and 1976." } } },
   { d: "1979-01-01", s: "2nd oil shock", l: "Second oil shock", t: "Oil prices roughly doubled over 1979, keeping inflation high.", on: { inflation: 2 } },
@@ -54,19 +56,23 @@ export const ECON_EVENTS = [
   { d: "2006-09-30", s: "New count", l: "The ABS changes how it counts migrants", t: "Arrivals now count after 12 months in any 16, which raises net migration and so people added per new home.", on: { housing: 2 } },
   { d: "2007-01-01", s: "Resources boom", l: "The resources boom draws migrants", t: "Net migration climbed to about 316,000 in 2008, then a record.", on: { homes: 1, population: 1, housing: 1 },
     for: { homes: { t: "Migration surged while completions stayed near 145,000 to 155,000 a year. The faster-growing population is much of why homes per person run low through the Rudd–Gillard–Rudd years, 6.8 per 1,000 on average." }, housing: { t: "Net migration climbed to a then-record 316,000 in 2008 while completions stayed near 145,000. It began under Howard and is much of why the Rudd–Gillard–Rudd years run high." } } },
-  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1 },
-    for: { homes: { t: "Credit tightened, and completions stayed flat as the population grew quickly: 6.7 per 1,000 residents in 2009." }, housing: { t: "Credit tightened and completions stayed flat just as migration peaked: 3.2 people were added per home completed in 2008." },
+  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1 },
+    for: { compare: { t: "US approvals per 1,000 residents fell from 6.1 in 2006 to 1.9 in 2009, and New Zealand’s from 6.2 to 3.4. Australia’s were back to 8.2 by 2010." },
+      homes: { t: "Credit tightened, and completions stayed flat as the population grew quickly: 6.7 per 1,000 residents in 2009." }, housing: { t: "Credit tightened and completions stayed flat just as migration peaked: 3.2 people were added per home completed in 2008." },
       inflation: { t: "Inflation fell from about 5% to near 1% in 2009." },
       jobs: { t: "Unemployment rose from about 4% to near 6%, far short of past recessions." } } },
   { d: "2008-12-08", s: "Stimulus payments", l: "GFC stimulus payments", t: "One-off government payments, from December 2008 and again in 2009, lifted household income.", on: { hhdi: 1 } },
+  { d: "2009-02-03", s: "Social housing", l: "Stimulus money for social housing", t: "The GFC stimulus paid for new social housing. The public sector’s share of completions rose from 2% in the year to June 2009 to 8.5% two years later.", on: { mix: 1 } },
   { d: "2012-01-01", s: "Boom, 2nd wave", l: "Migration rises again", t: "Net migration was back near 240,000 in 2012, with completions still about 145,000.", on: { housing: 2 } },
   { d: "2013-01-01", s: "Mining slows", l: "The mining investment boom ebbs", t: "Unemployment drifted up to about 6% by 2014.", on: { jobs: 2 } },
   { d: "2014-05-13", s: "2014 Budget", l: "The 2014 federal Budget", t: "Confidence fell around the Abbott government’s first budget and its cuts.", on: { consumers: 2 } },
-  { d: "2014-07-01", s: "Apartment boom", l: "The apartment-led building boom", t: "Completions climbed from about 150,000 to a record 221,000 in the year to March 2017, so the ratio fell although migration stayed high. With COVID, it is why the Abbott–Turnbull–Morrison years sit low.", on: { homes: 1, housing: 1 }, for: { homes: { t: "Completions climbed to a record 221,000 in the year to March 2017, 8.7 per 1,000 residents by late 2016. Even so, the Abbott–Turnbull–Morrison years average 7.8, below the long-run figure." } } },
+  { d: "2014-07-01", s: "Apartment boom", l: "The apartment-led building boom", t: "Completions climbed from about 150,000 to a record 221,000 in the year to March 2017, so the ratio fell although migration stayed high. With COVID, it is why the Abbott–Turnbull–Morrison years sit low.", on: { mix: 1, homes: 1, housing: 1 }, for: { mix: { t: "Apartments reached about 36% of approvals in the year to September 2015, the highest on the chart." },
+      homes: { t: "Completions climbed to a record 221,000 in the year to March 2017, 8.7 per 1,000 residents by late 2016. Even so, the Abbott–Turnbull–Morrison years average 7.8, below the long-run figure." } } },
 
   /* ---------- 2020 on ---------- */
-  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1 },
-    for: { homes: { t: "Building carried on through lockdowns, with completions near 180,000 in 2020, while borders closed." }, population: { t: "Borders closed: net migration was negative, about −85,000 in the year to June 2021." },
+  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1 },
+    for: { compare: { t: "Building was approved faster in the next year or so: in 2021, 8.9 homes per 1,000 residents in Australia, 9.6 in New Zealand and 5.2 in the US." },
+      homes: { t: "Building carried on through lockdowns, with completions near 180,000 in 2020, while borders closed." }, population: { t: "Borders closed: net migration was negative, about −85,000 in the year to June 2021." },
       housing: { t: "Borders closed while building carried on: people added per home completed fell to about 0.1 in the year to March 2021." },
       jobs: { t: "Lockdowns lifted unemployment above 7%; JobKeeper kept many people counted as employed." },
       gdppc: { t: "Lockdowns brought the sharpest fall on the chart, about 7% over a year." },
@@ -97,7 +103,7 @@ export const SITE_EVENTS = {
 };
 
 /* one list per chart: [{ d, s, l, t, rank }], oldest first */
-export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes"];
+export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare"];
 export function econEvents(site) {
   const own = Object.entries(SITE_EVENTS).map(([d, on]) => {
     const e = site.find((q) => q.d === d);
