@@ -10,14 +10,19 @@
    - The macro series are the prints, joined as they are.
 
    - Population and new homes are data/population.json (population.mjs): the ABS's quarterly count
-     and its two sources, and dwellings completed and approved in new building work, as printed.
-     They are the series here the main site doesn't draw.
-   - People per home is the population added over the year to a quarter over the homes completed (or
-     approved) in the same four quarters; its average is over every such year on file.
+     and its two sources, and dwellings completed and approved in new building work. Before the
+     quarterly count there are the calendar years from 1861 (data/population-history.json). They are
+     the series here the main site doesn't draw.
+   - Growth, its sources and homes are all drawn a year at a time: calendar years to 1981, then the
+     year to each quarter, so the seasons don't swing the lines. Totals are counts, not years.
+   - 1961 and 1971 have no growth in the whole population: each year's change is partly a change in
+     who or how the ABS counted. Their two sources are real and are drawn.
+   - People per home is the people added over a year over the homes completed (or approved) in the
+     same year; its average is over the calendar years, one reading each.
 
    The heads, by rule:
-   - Population: the latest quarter's growth, and which source gave more than half of it; or, on the
-     totals view, the count at that quarter's end.
+   - Population: growth over the year to the latest quarter, and which source gave more than half of
+     it; or, on the totals view, the count at that quarter's end.
    - Housing: over the latest year that has both a population count and completions, the two counts;
      or people per home completed, "about" its average within 0.15, else above or below it.
    - Consumers: the average of ANZ–Roy Morgan's last four weekly readings against its monthly
@@ -133,11 +138,21 @@ export function unempHead(rows) {
 }
 
 /* ---------- population ---------- */
-/* a quarter's gap is a gap only past the rounding of three figures printed to a hundred people */
-const POP_ROUNDING = 0.25;
+/* a gap is a gap only past the rounding of the quarterly figures, printed to a hundred people */
+const POP_ROUNDING = 0.5;
+/* From the September quarter 2006 an arrival counts after 12 months in any 16, not 12 in a row.
+   Where the ABS worked out both (December quarter 2003 to September quarter 2006) the new method's
+   net overseas migration was "on average 25% higher than the previous estimate" (Migration,
+   Australia, 2016-17, technical note, paragraph 13). That is the label on the chart's rule. The
+   older figures are NOT scaled up: the ABS measured those three years alone, and the census-anchored
+   count has no room for it. In each five years between censuses from 1986 to 2006, natural increase
+   and the old migration figure already come to more than the population grew. */
+export const NOM_RULE = { from: "2006-09-30", higher: 25 };
+/* the years whose change in the count is partly a change in the counting */
+export const POP_BREAKS = [1961, 1971];
 const people = (k) => (Math.abs(k) >= 1000 ? f1(k / 1000) + " million" : (Math.round(Math.abs(k)) * 1000).toLocaleString("en-AU"));
 export function populationHead(t, ni, nom, date) {
-  const when = " in the " + quarterWords(date);
+  const when = " in the year to " + monthYear(date.slice(0, 7));
   if (t < 0) return "The population fell " + f1(-t) + "%" + when;
   const lead = "The population grew " + f1(t) + "%" + when;
   if (nom < 0) return lead + ", though more people left for overseas than came";
@@ -145,51 +160,63 @@ export function populationHead(t, ni, nom, date) {
   if (ni > nom && ni > t / 2) return lead + ", mostly through natural increase";
   return lead;
 }
-export function populationData(rows) {
-  /* each quarter's growth, and each source's, as a share of the population the quarter began with */
-  const change = rows.slice(1).map((r, i) => {
-    const [date, pop, ni, nom] = r, was = rows[i][1];
-    return { date, t: (pop - was) / was * 100, ni: ni / was * 100, nom: nom / was * 100, gap: pop - was - ni - nom };
+/* every year on file, in thousands: the calendar years to 1981 (history), then the year to each
+   quarter. pop at its end, was a year before, ni and nom over it */
+export function popYears({ rows }, history) {
+  const old = history.rows.slice(1).map((r, i) => {
+    const [year, pop, births, deaths, nom] = r;
+    return { date: year + "-12-31", year, pop: pop / 1000, was: history.rows[i][1] / 1000, ni: (births - deaths) / 1000, nom: nom / 1000, broken: POP_BREAKS.includes(year) };
   });
-  /* the totals: the count itself, and each source added up from the series' first quarter's end */
+  const end = old.at(-1).date;
+  const rolling = rows.slice(4).map((r, i) => {
+    const year = rows.slice(i + 1, i + 5);
+    return { date: r[0], pop: r[1], was: rows[i][1], ni: year.reduce((s, q) => s + q[2], 0), nom: year.reduce((s, q) => s + q[3], 0), broken: false };
+  }).filter((q) => q.date > end);
+  return old.concat(rolling);
+}
+export function populationData(population, history) {
+  const years = popYears(population, history);
+  const share = years.map((q) => ({ date: q.date, t: q.broken ? null : (q.pop - q.was) / q.was * 100, ni: q.ni / q.was * 100, nom: q.nom / q.was * 100 }));
+  /* the totals: the count, and each source added up from the end of 1860: calendar years to 1981,
+     then quarter by quarter */
+  const [year0, pop0] = history.rows[0];
+  const handover = history.rows.at(-1)[0] + "-12-31";
   let sumNi = 0, sumNom = 0;
-  const totals = rows.map(([date, pop, ni, nom], i) => {
-    if (i) { sumNi += ni; sumNom += nom; }
-    return { date, pop, ni: sumNi, nom: sumNom };
-  });
+  const totals = [{ date: year0 + "-12-31", pop: pop0 / 1000, ni: 0, nom: 0 }]
+    .concat(years.filter((q) => q.date <= handover).map((q) => ({ date: q.date, pop: q.pop, ni: (sumNi += q.ni), nom: (sumNom += q.nom) })))
+    .concat(population.rows.filter((r) => r[0] > handover).map(([date, pop, ni, nom]) => ({ date, pop, ni: (sumNi += ni), nom: (sumNom += nom) })));
   const SERIES = [
     { id: "ni", name: "Natural increase", abbr: "Natural", color: "var(--kb)" },
     { id: "nom", name: "Overseas migration", abbr: "Migration", color: "var(--bt)" },
   ];
-  const lanesFrom = (set, total, per) => [{ ...total, color: "var(--ink)" }, ...SERIES.map((s) => ({ ...s, faint: true }))].map((s) => ({
-    ...s, line: set.map((q) => [r4(isoX(q.date)), r4(per(q, s.id))]), dates: set.map((q) => q.date),
-  }));
-  const first = rows[0], now = rows.at(-1), last = change.at(-1), end = totals.at(-1);
-  const lanes = lanesFrom(change, { id: "t", name: "All growth", abbr: "All" }, (q, id) => q[id]);
+  const lanesFrom = (set, total, per) => [{ ...total, color: "var(--ink)" }, ...SERIES.map((s) => ({ ...s, faint: true }))].map((s) => {
+    const has = set.filter((q) => per(q, s.id) != null);
+    return { ...s, line: has.map((q) => [r4(isoX(q.date)), r4(per(q, s.id))]), dates: has.map((q) => q.date) };
+  });
+  const lanes = lanesFrom(share, { id: "t", name: "All growth", abbr: "All" }, (q, id) => q[id]);
   const sums = lanesFrom(totals, { id: "pop", name: "Population", abbr: "All" }, (q, id) => q[id] / 1000);
 
-  /* the last quarter whose change the two sources don't account for */
-  const lastGap = change.reduce((m, q, i) => (Math.abs(q.gap) > POP_ROUNDING ? i : m), -1);
-  const gaps = change.slice(0, lastGap + 1).map((q) => q.gap);
-  const netGap = end.pop - first[1] - end.ni - end.nom;
-  const gapNote = lastGap < 0 ? "The two sources add up to all the growth, to rounding."
-    : "Up to the " + quarterWords(change[lastGap].date) + " the two sources don’t add up to all growth, mainly because the ABS spreads each census’s correction (the intercensal difference) over earlier quarters: up to "
-      + people(Math.max(...gaps.map(Math.abs))) + " people in a quarter.";
+  const now = population.rows.at(-1), last = share.at(-1), end = totals.at(-1);
+  /* the first year to a quarter from which the two sources account for all growth */
+  const lastGap = years.reduce((m, q, i) => (Math.abs(q.pop - q.was - q.ni - q.nom) > POP_ROUNDING ? i : m), -1);
+  const clean = years[lastGap + 1];
+  const gapNote = "The sources can miss the total, since 1972 mainly through census corrections (the intercensal difference)"
+    + (clean ? "; they match from the year to " + monthYear(clean.date.slice(0, 7)) + "." : ".");
   /* the totals' own sum, from the figures as they are printed here */
-  const m1 = (k) => r1(k / 1000), made = r1(m1(first[1]) + m1(end.ni) + m1(end.nom)), shownGap = r1(made - m1(end.pop));
-  const q0 = monthYear(first[0].slice(0, 7));
-  const sumNote = q0 + "’s " + f1(m1(first[1])) + " million, plus " + f1(m1(end.nom)) + " million from migration and "
+  const m1 = (k) => r1(k / 1000), made = r1(m1(totals[0].pop) + m1(end.ni) + m1(end.nom)), shownGap = r1(made - m1(end.pop));
+  const netGap = end.pop - totals[0].pop - end.ni - end.nom;
+  const sumNote = "The " + f1(m1(totals[0].pop)) + " million people counted at the end of " + year0 + ", plus " + f1(m1(end.nom)) + " million from migration and "
     + f1(m1(end.ni)) + " million from natural increase since, makes " + f1(made) + " million. "
-    + (shownGap === 0 ? "That is the count, to rounding."
-      : "Census corrections (the intercensal difference) " + (netGap < 0 ? "take that down" : "bring that up") + " to the count of " + f1(m1(end.pop)) + " million.");
+    + (shownGap === 0 ? "That matches the count only because the gaps along the way (changes in the counting, the world wars, census corrections) roughly cancel."
+      : "Changes in the counting, the world wars and census corrections " + (netGap < 0 ? "take that down" : "bring that up") + " to the count of " + f1(m1(end.pop)) + " million.");
   return {
     lanes, sums,
-    /* from this quarter an arrival counts after 12 months in any 16 */
-    split: r4(isoX("2006-09-30")),
+    split: { x: r4(isoX(NOM_RULE.from)), s: "New migration count (+" + NOM_RULE.higher + "%)" },
     head: populationHead(last.t, last.ni, last.nom, last.date),
     sumHead: "Australia’s population was " + f1(now[1] / 1000) + " million at the end of the " + quarterWords(now[0]),
-    note: "ABS population estimates, quarterly since 1981. " + gapNote + " Migration is counted differently from September 2006.",
-    sumNote,
+    note: "Calendar years to 1981, then years to each quarter. Aboriginal and Torres Strait Islander people count from 1961. No totals for 1961 or 1971, when counting changed. "
+      + gapNote + " +" + NOM_RULE.higher + "%: new v old migration count, ABS average, late 2003 to September 2006. Earlier years aren’t adjusted.",
+    sumNote: "Yearly to 1981, then quarterly. " + sumNote + " Aboriginal and Torres Strait Islander people count from 1961.",
   };
 }
 
@@ -202,43 +229,47 @@ export function ratioHead(v, avg, date) {
   const gap = r1(v) - r1(avg), where = Math.abs(v - avg) <= RATIO_NEAR || !gap ? "about the average of " : gap > 0 ? "above the average of " : "below the average of ";
   return "Australia added " + f1(v) + " people for each new home completed in the year to " + monthYear(date.slice(0, 7)) + ", " + where + f1(avg);
 }
-export function housingData({ rows, completed, approved }) {
+export function housingData(population, history) {
   const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
-  const added = rows.slice(1).map((r, i) => [r[0], r[1] - rows[i][1]]);
+  const added = popYears(population, history).filter((q) => !q.broken).map((q) => [q.date, (q.pop - q.was) * 1000]);
+  /* a homes series a year at a time, on the people's dates: calendar years to 1981, then the year
+     to each quarter */
+  const handover = history.rows.at(-1)[0] + "-12-31";
+  const yearly = (quarters) => quarters.map(([date], i) => {
+    if (i < 3 || (date <= handover && date.slice(5) !== "12-31")) return null;
+    return [date, quarters.slice(i - 3, i + 1).reduce((s, q) => s + q[1], 0)];
+  }).filter(Boolean);
+  const done = yearly(population.completed), ok = yearly(population.approved);
+  const first = done[0][0];
+  const inK = (set) => set.map(([d, n]) => [d, n / 1000]);
   const counts = [
-    { id: "people", name: "People added", abbr: "People", color: "var(--ink)", ...line(added) },
-    { id: "completed", name: "Homes completed", abbr: "Completed", color: "var(--kb)", ...line(completed.map(([d, n]) => [d, n / 1000])) },
-    { id: "approved", name: "Homes approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(approved.map(([d, n]) => [d, n / 1000])) },
+    { id: "people", name: "People added", abbr: "People", color: "var(--ink)", ...line(inK(added.filter(([d]) => d >= first))) },
+    { id: "completed", name: "Homes completed", abbr: "Completed", color: "var(--kb)", ...line(inK(done)) },
+    { id: "approved", name: "Homes approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(inK(ok)) },
   ];
-  /* years ending at each quarter that has four quarters of both */
   const per = (homes) => {
     const by = new Map(homes);
-    return added.map((q, i) => {
-      if (i < 3) return null;
-      const year = added.slice(i - 3, i + 1);
-      if (!year.every(([d]) => by.has(d))) return null;
-      const people = year.reduce((s, [, k]) => s + k * 1000, 0), n = year.reduce((s, [d]) => s + by.get(d), 0);
-      return [q[0], people / n, people, n];
-    }).filter(Boolean);
+    return added.filter(([d]) => by.has(d)).map(([d, n]) => [d, n / by.get(d), n, by.get(d)]);
   };
-  const done = per(completed), ok = per(approved);
-  const avg = done.reduce((s, q) => s + q[1], 0) / done.length;
-  const [date, v, people, built] = done.at(-1);
+  const perDone = per(done), perOk = per(ok);
+  const calendar = perDone.filter((q) => q[0].slice(5) === "12-31");
+  const avg = calendar.reduce((s, q) => s + q[1], 0) / calendar.length;
+  const [date, v, addedNow, built] = perDone.at(-1);
   const ratio = [
-    { id: "perCompleted", name: "Per home completed", abbr: "Completed", color: "var(--kb)", ...line(done.map((q) => [q[0], q[1]])) },
-    { id: "perApproved", name: "Per home approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(ok.map((q) => [q[0], q[1]])) },
+    { id: "perCompleted", name: "Per home completed", abbr: "Completed", color: "var(--kb)", ...line(perDone.map((q) => [q[0], q[1]])) },
+    { id: "perApproved", name: "Per home approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(perOk.map((q) => [q[0], q[1]])) },
   ];
-  const basis = "ABS figures for new building: conversions and alterations are left out, and demolitions aren’t taken off.";
+  const basis = "New building only; demolitions aren’t taken off. 1961 and 1971 have no population figure, as the counting changed.";
   return {
     counts, ratio, avg: r2(avg),
-    head: housingHead(people, built, date),
+    head: housingHead(addedNow, built, date),
     ratioHead: ratioHead(v, avg, date),
-    note: basis + " Not seasonally adjusted. Not every approved home is built.",
-    ratioNote: "A year’s population growth divided by the same year’s homes. The average is of completions, from the year to " + monthYear(done[0][0].slice(0, 7)) + ". " + basis,
+    note: "Calendar years to 1981, then years to each quarter. " + basis + " Not every approved home is built.",
+    ratioNote: "People added over a year divided by the same year’s homes. The average is per home completed, over calendar years from " + calendar[0][0].slice(0, 4) + ". " + basis,
   };
 }
 
-export function economyData(D, base, population) {
+export function economyData(D, base, population, history) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -302,8 +333,8 @@ export function economyData(D, base, population) {
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
-    population: populationData(population.rows),
-    housing: housingData(population),
+    population: populationData(population, history),
+    housing: housingData(population, history),
     asOf, election, terms, events: base.events,
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

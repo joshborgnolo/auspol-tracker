@@ -1431,7 +1431,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* economy: the main site's releases and prints, and the heads' branches */
   const E = await import("./dawn/economy-data.mjs");
   const POPDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA);
+  const POPHIST = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population-history.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST);
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -1439,15 +1440,29 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(Pop.populationGuard(POPDATA.rows.slice(0, -1), POPDATA.rows).length > 0, "population: a shorter pull is refused");
   const months = "TIME_PERIOD,OBS_VALUE,UNIT_MULT\n2025-01,1,0\n2025-02,2,0\n2025-03,3,0\n2025-04,4,0\n";
   eq(JSON.stringify(Pop.homeRows(months)), JSON.stringify([["2025-03-31", 6]]), "population: months add into whole quarters only");
-  const PO = EC.population, last = POPDATA.rows.at(-1), prev = POPDATA.rows.at(-2);
-  eq(PO.lanes[0].line.at(-1)[1], Math.round((last[1] - prev[1]) / prev[1] * 1e6) / 1e4, "population: growth is the change on the quarter before");
+  const PO = EC.population, last = POPDATA.rows.at(-1), yearAgo = POPDATA.rows.at(-5);
+  eq(PO.lanes[0].line.at(-1)[1], Math.round((last[1] - yearAgo[1]) / yearAgo[1] * 1e6) / 1e4, "population: growth is the change over a year");
   eq(PO.sums[0].line.at(-1)[1], Math.round(last[1] * 10) / 1e4, "population: the totals end on the ABS count");
   eq(PO.sums[1].line[0][1] + PO.sums[2].line[0][1], 0, "population: each source is added up from zero");
-  eq(E.populationHead(0.47, 0.11, 0.36, "2026-03-31"), "The population grew 0.5% in the March quarter 2026, mostly through overseas migration", "population: migration the larger part");
-  eq(E.populationHead(0.4, 0.3, 0.1, "2026-03-31"), "The population grew 0.4% in the March quarter 2026, mostly through natural increase", "population: births the larger part");
-  eq(E.populationHead(0.4, 0.18, 0.19, "2026-03-31"), "The population grew 0.4% in the March quarter 2026", "population: neither over half");
-  eq(E.populationHead(0.1, 0.2, -0.1, "2021-03-31"), "The population grew 0.1% in the March quarter 2021, though more people left for overseas than came", "population: a net loss to migration");
-  eq(E.populationHead(-0.1, 0.1, -0.2, "2020-09-30"), "The population fell 0.1% in the September quarter 2020", "population: a fall");
+  eq(PO.lanes[0].dates[0], "1861-12-31", "population: growth starts with the split, in 1861");
+  ok(E.POP_BREAKS.every((y) => !PO.lanes[0].dates.includes(y + "-12-31") && PO.lanes[2].dates.includes(y + "-12-31")), "population: a year the counting changed has sources and no total");
+  ok(PO.lanes[0].dates.every((d, i, a) => !i || d > a[i - 1]), "population: calendar years hand over to rolling years in order");
+  eq(PO.split.s, "New migration count (+25%)", "population: the rule is labelled with the ABS's measured difference");
+  /* why the older migration isn't scaled up: between censuses the sources already outrun the count */
+  for (const [a, b] of [["1986-09-30", "1991-06-30"], ["1991-09-30", "1996-06-30"], ["1996-09-30", "2001-06-30"], ["2001-09-30", "2006-06-30"]]) {
+    const over = POPDATA.rows.reduce((s, r, i) => (r[0] >= a && r[0] <= b ? s + r[2] + r[3] - (r[1] - POPDATA.rows[i - 1][1]) : s), 0);
+    ok(over > 0, `population: ${a.slice(0, 4)}–${b.slice(0, 4)}'s sources already exceed its growth`);
+  }
+  /* the ABS's calendar years and its quarterly count are one series where both run */
+  eq(Math.round(POPHIST.rows.at(-1)[1] / 100), Math.round(POPDATA.rows.find((r) => r[0] === "1981-12-31")[1] * 10), "population: the two files agree where they meet");
+  /* sources add up exactly in a quiet year of the old record */
+  const y1951 = POPHIST.rows.findIndex((r) => r[0] === 1951), [, pop51, b51, d51, m51] = POPHIST.rows[y1951];
+  eq(pop51 - POPHIST.rows[y1951 - 1][1], b51 - d51 + m51, "population: 1951's two sources make its growth");
+  eq(E.populationHead(1.43, 0.37, 1.1, "2026-03-31"), "The population grew 1.4% in the year to March 2026, mostly through overseas migration", "population: migration the larger part");
+  eq(E.populationHead(0.4, 0.3, 0.1, "2026-03-31"), "The population grew 0.4% in the year to March 2026, mostly through natural increase", "population: births the larger part");
+  eq(E.populationHead(0.4, 0.18, 0.19, "2026-03-31"), "The population grew 0.4% in the year to March 2026", "population: neither over half");
+  eq(E.populationHead(0.1, 0.2, -0.1, "2021-03-31"), "The population grew 0.1% in the year to March 2021, though more people left for overseas than came", "population: a net loss to migration");
+  eq(E.populationHead(-0.1, 0.1, -0.2, "2020-09-30"), "The population fell 0.1% in the year to September 2020", "population: a fall");
   eq(E.ratioHead(1.97, 1.86, "2026-03-31"), "Australia added 2.0 people for each new home completed in the year to March 2026, about the average of 1.9", "housing: near the average");
   eq(E.ratioHead(2.3, 1.86, "2026-03-31"), "Australia added 2.3 people for each new home completed in the year to March 2026, above the average of 1.9", "housing: above");
   eq(E.ratioHead(1.4, 1.86, "2026-03-31"), "Australia added 1.4 people for each new home completed in the year to March 2026, below the average of 1.9", "housing: below");

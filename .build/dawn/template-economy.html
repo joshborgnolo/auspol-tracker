@@ -168,11 +168,11 @@
 <section class="sec" id="population" data-sec="economy" aria-labelledby="population-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth in the population on the quarter before, and the part from each source</p></header>
+    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth in the population over a year, and the part from each source</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="pop-view"><button type="button" role="radio" data-v="change" aria-checked="true">Growth</button><button type="button" role="radio" data-v="sums" aria-checked="false">Totals</button></div></div></div>
     <div class="ec-reads" id="population-reads"></div>
-    <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of Australia’s population, natural increase and net overseas migration, by quarter. Use the left and right arrow keys to read values."></svg></div>
+    <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of Australia’s population, natural increase and net overseas migration, over time. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="population-src"></p>
     <div class="sr"><table id="population-table"></table></div>
   </div>
@@ -181,11 +181,11 @@
 <section class="sec" id="housing" data-sec="economy" aria-labelledby="housing-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">Thousands each quarter: people added to the population, and new homes completed and approved</p></header>
+    <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">Thousands over a year: people added to the population, and new homes completed and approved</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="home-view"><button type="button" role="radio" data-v="counts" aria-checked="true">Counts</button><button type="button" role="radio" data-v="ratio" aria-checked="false">People per home</button></div></div></div>
     <div class="ec-reads" id="housing-reads"></div>
-    <div class="fig" id="housing-fig"><div class="tip" aria-live="polite"></div><svg id="housing-svg" tabindex="0" aria-label="Line chart of new homes completed and approved beside population growth, by quarter. Use the left and right arrow keys to read values."></svg></div>
+    <div class="fig" id="housing-fig"><div class="tip" aria-live="polite"></div><svg id="housing-svg" tabindex="0" aria-label="Line chart of new homes completed and approved beside population growth, year by year. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="housing-src"></p>
     <div class="sr"><table id="housing-table"></table></div>
   </div>
@@ -230,7 +230,6 @@ const ymd=x=>{const y=Math.floor(x+1e-9);return xMonth(x)};
 const neg=v=>(v<0?'−':'')+Math.abs(v).toFixed(1);
 const pct=v=>neg(v)+'%';
 const UNIT={idx:{fmt:v=>f1(v),tick:v=>String(v)},pct:{fmt:pct,tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'%':'')},
-  growth:{fmt:v=>(v<0?'−':'')+Math.abs(v).toFixed(2)+'%',tick:v=>(v<0?'−':'')+(+Math.abs(v).toFixed(2))+(v?'%':'')},
   people:{fmt:v=>(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+'m',tick:v=>v+(v?'m':'')},
   count:{fmt:v=>neg(v)+'k',tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'k':'')},
   ratio:{fmt:v=>neg(v),tick:v=>(v<0?'−':'')+Math.abs(v)},
@@ -263,7 +262,7 @@ function ecScene(spec,narrow){
     const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
     if((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint)){
       for(const d of src){if(d[0]<x0||d[0]>x1)continue;
-        const when=spec.dots==='conf'?'released '+fdate(d[3]):spec.unit==='gini'?(L.id==='oecdGiniMed'?d[3].slice(0,4):(+d[3].slice(0,4)-1)+'–'+d[3].slice(2,4)):xMonth(d[0]);
+        const when=spec.dots==='conf'?'released '+fdate(d[3]):spec.yearly?'year to '+xMonth(d[0]):spec.unit==='gini'?(L.id==='oecdGiniMed'?d[3].slice(0,4):(+d[3].slice(0,4)-1)+'–'+d[3].slice(2,4)):xMonth(d[0]);
         const printed=spec.dots==='conf'?(L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])):U.fmt(d[1]);
         S.dots.push({x:d[0],y:d[1],color:L.color,r:spec.unit==='gini'?3.2:undefined,poll:{who:L.name,when},txt:L.abbr+' '+printed});seen.push(d[1])}
     }
@@ -279,7 +278,7 @@ function ecScene(spec,narrow){
   const asLines=spec.lanes.map(L=>({...L,pts:L.line.map(p=>({x:p[0],y:p[1]}))}));
   S.stops=spine.map(x=>{const items=asLines.map(L=>{const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
-    items.sort((p,q)=>q.v-p.v);return {x,label:spec.unit==='gini'?String(Math.floor(x)):xMonth(x,true),sub:'',items}});
+    items.sort((p,q)=>q.v-p.v);return {x,label:spec.unit==='gini'?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
   if(cur&&!long&&x1>=lastX){
     S.ends=asLines.filter(L=>L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(spec.ends==='values'?{v:L.pts[L.pts.length-1].y}:{})}));
     S.endX=lastX;
@@ -292,7 +291,7 @@ function ecScene(spec,narrow){
   if(spec.avg!=null){S.refs.push({y:spec.avg});seen.push(spec.avg);lo=Math.min(lo,spec.avg);hi=Math.max(hi,spec.avg)}
   if(spec.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
   if(spec.unit==='pct'&&lo>=0&&spec.fromZero)lo=0;
-  const st=spec.unit==='gini'?niceStep(hi-lo,[.01,.02,.05,.1]):spec.unit==='growth'?niceStep(hi-lo,[.1,.2,.25,.5,1],narrow?3:6):niceStep(hi-lo,[.5,1,2,5,10,20,25,50],spec.unit==='count'&&narrow?3:6);
+  const st=spec.unit==='gini'?niceStep(hi-lo,[.01,.02,.05,.1]):niceStep(hi-lo,[.5,1,2,5,10,20,25,50,100,200],spec.few&&narrow?(long?4:3):6);
   S.ys=st;S.y0=Math.floor((lo-st*.15)/st)*st;S.y1=Math.ceil((hi+st*.15)/st)*st;
   if(spec.fromZero&&S.y0<0&&Math.min(...seen)>=0)S.y0=0;
   if(spec.zero&&S.y0<0)S.refs.push({y:0,...(spec.zeroWords||{})});
@@ -313,7 +312,7 @@ const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consum
 const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
 let INFL='rate',LIVE=DATA.living[0].id,POP='change',HOME_V='counts';
 const homeUnit=()=>HOME_V==='counts'?'count':'ratio',homeLanes=()=>DATA.housing[HOME_V];
-const popUnit=()=>POP==='change'?'growth':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
+const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>DATA.living.find(m=>m.id===LIVE);
 const specs={
   consumers:()=>({lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
@@ -322,10 +321,10 @@ const specs={
   living:()=>{const m=liveM();return {lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
   jobs:()=>({lanes:DATA.jobs.lanes,unit:'pct',fromZero:false,dots:'prints',ends:'values'}),
   businesses:()=>({lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
-  population:()=>POP==='change'?{lanes:popLanes(),unit:'growth',zero:true,dots:'prints',ends:'values',split:{x:DATA.population.split,s:'New migration count'}}
+  population:()=>POP==='change'?{lanes:popLanes(),unit:'pct',yearly:true,few:true,zero:true,dots:'prints',ends:'values',split:DATA.population.split}
     :{lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
-  housing:()=>HOME_V==='counts'?{lanes:homeLanes(),unit:'count',zero:true,fromZero:true,dots:'prints',ends:'values'}
-    :{lanes:homeLanes(),unit:'ratio',fromZero:true,avg:DATA.housing.avg,dots:'prints',ends:'values'},
+  housing:()=>HOME_V==='counts'?{lanes:homeLanes(),unit:'count',yearly:true,few:true,zero:true,fromZero:true,dots:'prints',ends:'values'}
+    :{lanes:homeLanes(),unit:'ratio',yearly:true,fromZero:true,avg:DATA.housing.avg,dots:'prints',ends:'values'},
 };
 const notes={
   housing:c=>{$('#housing-src').textContent=DATA.housing[HOME_V==='counts'?'note':'ratioNote']},
@@ -336,10 +335,10 @@ const notes={
   living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:'ABS full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth.',gdppc:'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:'GDP per hour worked from the ABS national accounts; the grey line is the median OECD country’s GDP per worker.',gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
   jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note},
 };
-const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4);
+const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>'year to '+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
 const readsFor={
-  housing:()=>homeLanes().map(L=>printRead(L,homeUnit(),qtr)).join(''),
-  population:()=>popLanes().map(L=>printRead(L,popUnit(),qtr)).join(''),
+  housing:()=>homeLanes().map(L=>printRead(L,homeUnit(),yearTo)).join(''),
+  population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
   consumers:()=>DATA.consumer.lanes.map(confRead).join(''),
   businesses:()=>DATA.business.lanes.map(confRead).join(''),
   inflation:()=>(INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap).map(L=>printRead(L,INFL==='rate'?'pct':'pts')).join(''),
@@ -370,10 +369,10 @@ const paintBandKeys=()=>$$('[data-band]').forEach(b=>{const w=CH[b.dataset.band]
 document.addEventListener('click',()=>paintBandKeys());
 $('#pop-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===POP)return;POP=b.dataset.v;$$('#pop-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
   $('#population-h').textContent=DATA.population[POP==='change'?'head':'sumHead'];
-  $('#population-dek').textContent=POP==='change'?'% growth in the population on the quarter before, and the part from each source':'Millions of people: the population, and what each source has added since 1981';redraw('population')});
+  $('#population-dek').textContent=POP==='change'?'% growth in the population over a year, and the part from each source':'Millions of people: the population, and what each source has added since 1860';redraw('population')});
 $('#home-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===HOME_V)return;HOME_V=b.dataset.v;$$('#home-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
   $('#housing-h').textContent=DATA.housing[HOME_V==='counts'?'head':'ratioHead'];
-  $('#housing-dek').textContent=HOME_V==='counts'?'Thousands each quarter: people added to the population, and new homes completed and approved':'People added for each new home, over the year to each quarter; the dashed line across is the average';redraw('housing')});
+  $('#housing-dek').textContent=HOME_V==='counts'?'Thousands over a year: people added to the population, and new homes completed and approved':'People added over a year for each new home; the dashed line across is the average';redraw('housing')});
 $('#infl-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===INFL)return;INFL=b.dataset.v;$$('#infl-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
   $('#inflation-dek').textContent=INFL==='rate'?'% change in consumer prices on a year earlier':'Points above or below the central bank’s inflation target';redraw('inflation')});
 {const btn=$('#living-btn'),pop=$('#living-pop'),name=$('#living-name');
