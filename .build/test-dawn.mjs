@@ -1526,7 +1526,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.longHead("Home completions", yr2([5, 15, ...flat, 5, 15, 10.5]), true), "Home completions are in line with their post-1950 average", "long: in line");
   eq(E.longAverage([["2000-12-31", 1], ["2001-03-31", 50], ["2001-12-31", 3], ["2002-03-31", 9]]), 2, "long: the average is of calendar years");
   eq(E.totalsHead(27.9, 1.15, 1860), "Australia’s population is 24 times what it was in 1860", "long: the totals");
-  ok(EC.housing.person.every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
+  ok(EC.housing.person.filter((l) => !l.share).every((l) => l.line.length > 190 && l.dates[0].slice(0, 4) <= "1956"), "housing: per person runs from the first homes");
+  { const apt = EC.housing.person.find((l) => l.share), sum = (rows) => rows.slice(-4).reduce((t, q) => t + q[1], 0);
+    ok(apt && EC.housing.counts.includes(apt) && !EC.housing.ratio.some((l) => l.share), "housing: the apartment share is beside the homes, not people per home");
+    eq(apt.dates[0], "1992-06-30", "housing: the share starts with the first whole year of apartments");
+    eq(apt.line.at(-1)[1], Math.round(sum(POPDATA.apartments) / sum(POPDATA.approved) * 1e6) / 1e4, "housing: the share is apartments over all homes approved in the same year");
+    const pub = EC.housing.person.find((l) => l.id === "publicBuilt");
+    ok(pub && EC.housing.counts.includes(pub) && pub.dates[0].startsWith("1956") && pub.line.every((p) => p[1] >= 0 && p[1] < 35), "housing: the public share runs from the first whole year");
+    const done = POPDATA.completed.filter((q) => q[0] <= POPDATA.privateCompleted.at(-1)[0]);
+    eq(pub.line.at(-1)[1], Math.round((1 - sum(POPDATA.privateCompleted) / sum(done)) * 1e6) / 1e4, "housing: public is what private leaves of all completed"); }
   eq(EC.housing.ratio[0].dates.at(-1), [last[0], POPDATA.completed.at(-1)[0]].sort()[0], "housing: the ratio ends where both series do");
   const hh = EC.housing.ratio.find((l) => l.census);
   ok(hh && hh.line.length === hh.said.length && hh.line.every((p, i) => p[1] === +hh.said[i] && p[1] > 2 && p[1] < 4) && hh.dates.every((d, i) => !i || d > hh.dates[i - 1]), "housing: household size is each census as printed, in order");

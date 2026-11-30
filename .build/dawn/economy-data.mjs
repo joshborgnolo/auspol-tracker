@@ -281,6 +281,16 @@ export function housingData(population, history) {
     { id: "completed", name: "Homes completed", abbr: "Completed", color: "var(--kb)", ...line(inK(done)) },
     { id: "approved", name: "Homes approved", abbr: "Approved", color: "var(--bt)", dash: "4 3", ...line(inK(ok)) },
   ];
+  /* apartments among all the homes approved in the same year, on its own % axis */
+  const approvedIn = new Map(ok);
+  const share = yearly(population.apartments).map(([d, n]) => [d, n / approvedIn.get(d) * 100]);
+  const apartments = { id: "apartments", name: "Apartment share", abbr: "Apt share", color: "var(--on)", share: true, ...line(share) };
+  /* homes built for the public sector among all completed: the ABS has no social or non-market
+     count, and this is its nearest. Total less private (see population.mjs) */
+  const completedIn = new Map(done);
+  const publicShare = yearly(population.privateCompleted).filter(([d]) => completedIn.has(d)).map(([d, n]) => [d, (completedIn.get(d) - n) / completedIn.get(d) * 100]);
+  const shares = [apartments, { id: "publicBuilt", name: "Public-sector share", abbr: "Public share", color: "var(--pub)", share: true, ...line(publicShare) }];
+  counts.push(...shares);
   const per = (homes) => {
     const by = new Map(homes);
     return added.filter(([d]) => by.has(d)).map(([d, n]) => [d, n / by.get(d)]);
@@ -302,8 +312,12 @@ export function housingData(population, history) {
   const basis = "New building only; demolitions aren’t taken off.";
   const broken = " 1961 and 1971 have no population growth, as the counting changed.";
   const yearsNote = "Calendar years to 1981, then years to each quarter. ";
+  const shareNote = " On the right axis, apartment share: flats, units and apartments, not townhouses, as a % of all homes approved, from the year to "
+    + monthYear(share[0][0].slice(0, 7)) + ". It counts approvals because the ABS completions series used here doesn’t separate apartments."
+    + " Public-sector share: homes built for government owners, as a % of all homes completed, from " + publicShare[0][0].slice(0, 4)
+    + ". It isn’t a count of social or non-market housing, which the ABS series don’t give: homes built for community housing providers and other non-profits count as private, and public homes need not be social housing.";
   return {
-    person: lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]),
+    person: [...lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]), ...shares],
     counts,
     ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],
     avg: { person: r4(longAverage(capDone)), counts: r4(longAverage(inK(done))), ratio: r4(longAverage(perDone)) },
@@ -313,8 +327,8 @@ export function housingData(population, history) {
       ratio: longHead("People added per new home", perDone, true),
     },
     note: {
-      person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
-      counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
+      person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis + shareNote,
+      counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built." + shareNote,
       ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken
         + " The dotted line is the average household at each census (people in occupied private homes), joined up between them; from 2001 the ABS figure used has one decimal.",
     },

@@ -8,6 +8,13 @@
      approved   – BA_GCCSA (Building Approvals, cat 8731.0), dwelling units approved in new building
                   work, all sectors, Australia, original, monthly from 1956, added into quarters
                   (only whole ones file).
+     apartments – the flats, units and apartments among the approved (building type 130, so not
+                  townhouses), from the September quarter 1991, the first the data API splits out.
+                  Its completions split houses from all other homes only.
+     privateCompleted – the completed homes built for private-sector owners (sector 1), from the
+                  September quarter 1955. The rest were built for the public sector. It is taken as
+                  total less private because the API's own public series (sector 5) prints 0 up to the
+                  June quarter 1969, when the two others show the public homes were there.
    "New" building work is the one basis both run on back to the 1950s; it leaves out the dwellings
    made by altering or converting a building (under 1% in recent years). Neither counts demolitions.
 
@@ -21,8 +28,8 @@
    Run by the daily crosstabs pass (.build/crosstabs-updater.sh). Every run re-reads the whole series
    (the ABS revises it) and writes only on a change.
    - exit 0 success; last line `POPULATION_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
-   - --check never writes; --fixture-dir <dir> reads population.csv, completed.csv and approved.csv
-     there instead of the API */
+   - --check never writes; --fixture-dir <dir> reads population.csv, completed.csv, approved.csv,
+     apartments.csv and privateCompleted.csv there instead of the API */
 import { readFileSync, existsSync } from "node:fs";
 import { TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, writeAtomic } from "./extract-common.mjs";
 
@@ -32,6 +39,8 @@ const URLS = {
   population: API + "ERP_COMP_Q,1.0.0/3+9+10.AUS.Q",
   completed: API + "BUILDING_ACTIVITY/M7.AUS..1.9.100.10.Q",
   approved: API + "BA_GCCSA/1.1.9.1.100.10.AUS.M",
+  apartments: API + "BA_GCCSA/1.1.9.1.130.10.AUS.M",
+  privateCompleted: API + "BUILDING_ACTIVITY/M7.AUS..1.1.100.10.Q",
 };
 /* each homes series: where it starts, the fewest quarters it may have, a plausible quarter, and how
    old its newest quarter may grow (completions come a quarter and a half after it ends, approvals
@@ -39,6 +48,8 @@ const URLS = {
 export const HOMES = {
   completed: { first: "1955-03-31", min: 280, lo: 10000, hi: 80000, stale: 220 },
   approved: { first: "1956-03-31", min: 280, lo: 10000, hi: 90000, stale: 160 },
+  apartments: { first: "1991-09-30", min: 135, lo: 1000, hi: 45000, stale: 160 },
+  privateCompleted: { first: "1955-09-30", min: 280, lo: 9000, hi: 80000, stale: 220 },
 };
 const FIRST = "1981-06-30";
 /* the June quarter's figures arrive in mid-December, about five and a half months on */
@@ -145,8 +156,12 @@ async function main() {
   for (const id of Object.keys(HOMES)) homes[id] = homeRows(await pull(id));
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   const bad = [...populationGuard(rows, old?.rows || []), ...Object.keys(HOMES).flatMap((id) => homesGuard(id, homes[id], old?.[id] || []))];
+  const all = new Map(homes.approved);
+  bad.push(...homes.apartments.filter(([d, n]) => !(n < all.get(d))).map(([d]) => `apartments ${d}: not fewer than all homes approved`));
+  const total = new Map(homes.completed);
+  bad.push(...homes.privateCompleted.filter(([d, n]) => !(n <= total.get(d) && n > total.get(d) * 0.6)).map(([d]) => `privateCompleted ${d}: not 60–100% of all homes completed`));
   if (bad.length) { console.error(bad.slice(0, 8).join("\n")); process.exit(2); }
-  const about = "Behind Dawn’s two population charts. rows: Australia’s estimated resident population by quarter, [quarter end, population, natural increase in the quarter, net overseas migration in the quarter], thousands of people as printed (ABS cat 3101.0, data API ERP_COMP_Q measures 10, 3 and 9); the two sources do not add up to the change where it also holds an intercensal difference. completed and approved: [quarter end, dwellings] in new building work, all sectors, original (ABS cat 8752.0, data API BUILDING_ACTIVITY M7; cat 8731.0, BA_GCCSA, its months added into whole quarters). Built by .build/population.mjs, never hand-edit.";
+  const about = "Behind Dawn’s two population charts. rows: Australia’s estimated resident population by quarter, [quarter end, population, natural increase in the quarter, net overseas migration in the quarter], thousands of people as printed (ABS cat 3101.0, data API ERP_COMP_Q measures 10, 3 and 9); the two sources do not add up to the change where it also holds an intercensal difference. completed and approved: [quarter end, dwellings] in new building work, all sectors, original (ABS cat 8752.0, data API BUILDING_ACTIVITY M7; cat 8731.0, BA_GCCSA, its months added into whole quarters). apartments: the flats, units and apartments among approved (BA_GCCSA building type 130). privateCompleted: the completed built for private-sector owners (BUILDING_ACTIVITY sector 1); the rest are public sector. Built by .build/population.mjs, never hand-edit.";
   const next = '{\n "_about": ' + JSON.stringify(about) + ",\n" + [block("rows", rows), ...Object.keys(HOMES).map((id) => block(id, homes[id]))].join(",\n") + "\n}\n";
   const series = { population: [rows, STALE_DAYS, old?.rows], ...Object.fromEntries(Object.keys(HOMES).map((id) => [id, [homes[id], HOMES[id].stale, old?.[id]]])) };
   const changed = !old || Object.values(series).some(([now, , was]) => JSON.stringify(was) !== JSON.stringify(now));
