@@ -1385,6 +1385,11 @@ function chart(o){
       st.items.forEach(t=>{s+=`<circle cx="${P1(cx)}" cy="${P1(y(t.y))}" r="${t.ring?4.5:4}" style="fill:${t.ring?'var(--bg)':t.color};stroke:${t.ring?t.color:'var(--bg)'}" stroke-width="2"/>`});
       setTip(`<b>${esc(st.label)}</b>${st.sub?' · '+esc(st.sub):''}`,cx);
       eg.style.opacity=.2;
+    }else if(kind==='peer'){
+      const p=S.peers[i[0]],q=p.pts[i[1]];
+      s+=`<g clip-path="url(#${svg.id}-clip)"><path d="M${p.pts.map(r=>P1(x(r.x))+' '+P1(y(r.y))).join('L')}" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></g><circle cx="${P1(x(q.x))}" cy="${P1(y(q.y))}" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
+      setTip(`<b>${esc(p.name)}</b> · ${esc(q.said)} · ${matchMedia('(pointer:coarse)').matches?'tap again':'click'} to colour it`,x(q.x));
+      eg.style.opacity=.2;
     }else if(kind==='dot'){
       const d=L.dots[i],same=L.dots.filter(q=>q.poll===d.poll),cx=d.px;
       s+=`<line x1="${P1(cx)}" x2="${P1(cx)}" y1="${MT}" y2="${MT+PH}" stroke="var(--ink)" stroke-opacity=".18"/>`;
@@ -1415,6 +1420,11 @@ function chart(o){
     /* a scene whose lines run through its dots (S.direct): a pointer on a linked dot is on that poll,
        line or no line. A hand riding a line still reads the weeks (a crossed dot waits for a rest) */
     if(S.direct){const R=touch?12:5;let bi=-1,bd=R*R;dots.forEach((d,j)=>{const q=(d.px-px)**2+(d.py-py)**2;if(d.poll.k&&q<=bd){bd=q;bi=j}});if(bi>=0)return ['dot',bi]}
+    /* a scene's grey lines (S.peers: other countries on the economy page) are read where the pointer
+       is nearer one than any coloured line */
+    if(S.peers&&px>=L.ML&&px<=L.ML+L.PW){const xv=S.x0+(px-L.ML)/L.PW*(S.x1-S.x0),far=ps=>{const v=along(ps,xv);return v==null?1e9:Math.abs(L.y(v)-py)};
+      let bi=-1,bd=touch?18:7;S.peers.forEach((p,j)=>{const d=far(p.pts);if(d<bd){bd=d;bi=j}});
+      if(bi>=0&&bd+1<Math.min(1e9,...S.coloured.map(far))){const ps=S.peers[bi].pts;let k=0;ps.forEach((q,j)=>{if(Math.abs(q.x-xv)<Math.abs(ps[k].x-xv))k=j});return ['peer',[bi,k]]}}
     const i=nearStop(cx);
     if(dots.length){const R=touch?13:7;let bi=-1,bd=R*R;dots.forEach((d,j)=>{const q=(d.px-px)**2+(d.py-py)**2;if(q<bd){bd=q;bi=j}});
       if(bi>=0){const st=i!=null?S.stops[i]:null,dl=st&&Math.abs(x(st.x)-px)<12?Math.min(...st.items.map(t=>Math.abs(L.y(t.y)-py))):1e9;if(Math.sqrt(bd)+(touch?4:1.5)<dl)return ['dot',bi]}}
@@ -1429,13 +1439,13 @@ function chart(o){
   svg.addEventListener('keydown',e=>{const b=picked(e);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.pick(b.getAttribute('data-pick'))}});
   /* a name is pressed by a click, never on the way down: a phone's scroll may start on one */
   svg.addEventListener('click',e=>{const b=picked(e);if(b)o.pick(b.getAttribute('data-pick'))});
-  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
+  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
     if(picked(e)){svg.style.cursor='pointer';return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
-      svg.style.cursor=h&&h[0]==='dot'&&L.dots[h[1]].poll.k?'pointer':'';
+      svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k))?'pointer':'';
       /* riding a line: a dot the pointer crosses waits for it to rest there, and the weeks read on */
       if(h&&h[0]==='dot'&&mode==='stop'){const i=nearStop(e.clientX);if(i!=null&&i!==cur)show('stop',i);
         const X=e.clientX,Y=e.clientY;dwell=setTimeout(()=>{if(!L)return;const g=hit(X,Y,false);if(g&&g[0]==='dot')show('dot',g[1])},160);return}
@@ -1446,7 +1456,7 @@ function chart(o){
     if(down&&down.moved){const i=nearStop(e.clientX);if(i!=null&&(i!==cur||mode!=='stop'))show('stop',i)}
   });
   svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
-  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
+  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved&&down.peer&&o.pick){const k=down.peer;down=null;o.pick(k);return}if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
   svg.addEventListener('pointercancel',()=>{down=null;clear()});
   svg.addEventListener('keydown',e=>{
     if(!L||!L.S.stops.length)return;const k=e.key,n=L.S.stops.length-1,c=mode==='stop'&&cur!=null?cur:n;

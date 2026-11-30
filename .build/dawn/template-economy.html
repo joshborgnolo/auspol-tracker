@@ -12,6 +12,22 @@
 <link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
 <style>
 /*{{SHARED:css}}*/
+/* other countries: every one a grey line until it is coloured, as on Past cycles; the coloured ones
+   are keyed by removable chips, with a menu for the rest */
+:root{--cy0:#cf3a2f;--cy1:#7e52a8;--cy2:#10998d;--cy3:#b9770a;--cy4:#2a5cb4;--cy5:#b0306b;--cy6:#4f7d1f;--cy7:#7a5230}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}}
+:root[data-theme=dark]{--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}
+.cy-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;font:500 13px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.cy-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.cy-chip b{font-variant-numeric:tabular-nums}
+.cy-chip small{color:var(--mute);font-size:12px}
+.cy-chip em{font-style:normal;color:var(--mute);font-size:14px;line-height:1}
+.cy-chip[disabled]{cursor:default;color:var(--ink);opacity:1}
+.cy-pick{font:500 13px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 10px;max-width:11em}
+.ec-reads.keys-row{gap:6px 8px;align-items:center}
+.ec-reads.keys-row .cy-chip i{height:9px;width:9px;border-radius:50%}
+/* on a phone the countries keep to one row, swiped sideways, the menu first */
+@media(max-width:720px){.ec-reads.keys-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x pan-y}.ec-reads.keys-row>*{flex:none;order:1}.ec-reads.keys-row>.cy-pick{order:0}.ec-reads.keys-row::-webkit-scrollbar{display:none}}
 /* the public sector's own colour, on the housing chart */
 :root{--pub:#c2417f}
 /* the hero: six figures, three across, two on a phone */
@@ -191,7 +207,7 @@
   <div class="wrap votes ecp">
     <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">New homes a year per 1,000 residents; the dashed line is average completions</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="home-btn" aria-haspopup="true" aria-expanded="false" aria-controls="home-pop"><b id="home-name"></b></button><div class="pop" id="home-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="home-btn" aria-haspopup="true" aria-expanded="false" aria-controls="home-pop"><b id="home-name"></b></button><div class="pop" id="home-pop" role="group" aria-label="Measure" hidden></div></div><div class="seg" role="radiogroup" aria-label="Homes counted" id="cmp-stage" hidden><button type="button" role="radio" data-v="approved" aria-checked="true">Approved</button><button type="button" role="radio" data-v="completed" aria-checked="false">Completed</button></div></div></div>
     <div class="ec-reads tri" id="housing-reads"></div>
     <div class="fig" id="housing-fig"><div class="tip" aria-live="polite"></div><svg id="housing-svg" tabindex="0" aria-label="Line chart of new homes, year by year. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="housing-src"></p>
@@ -271,7 +287,7 @@ function ecScene(spec,narrow){
     let i0=L.line.findIndex(p=>p[0]>=x0);if(i0<0)continue;let i1=L.line.length-1;while(i1>=0&&L.line[i1][0]>x1)i1--;
     const pts=L.line.slice(Math.max(0,i0-1),Math.min(L.line.length,i1+2)).map(p=>({x:p[0],y:p[1]}));
     /* a part of a total is drawn fainter than the total */
-    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.census?(long?1.6:2):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:L.census?.75:undefined});
+    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.w?(long?L.w*.7:L.w):L.census?(long?1.6:2):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:L.census?.75:undefined});
     seen.push(...pts.filter(p=>p.x>=x0&&p.x<=x1).map(p=>p.y));
     const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
     if((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint)){
@@ -280,6 +296,15 @@ function ecScene(spec,narrow){
         const printed=spec.dots==='conf'?(L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])):U.fmt(d[1]);
         S.dots.push({x:d[0],y:d[1],color:L.color,r:spec.unit==='gini'?3.2:undefined,poll:{who:L.name,when},txt:L.abbr+' '+printed});seen.push(d[1])}
     }
+  }
+  if(spec.grey){
+    S.peers=[];S.coloured=S.lines.map(l=>l.pts);
+    for(const L of spec.grey){
+      const pts=L.line.map((p,i)=>({x:p[0],y:p[1],said:(L.annual?L.dates[i].slice(0,4):'year to '+xMonth(p[0]))+': '+U.fmt(p[1])})).filter(p=>p.x>=x0-1e-6&&p.x<=x1+1e-6);
+      if(pts.length<2)continue;
+      S.peers.push({key:L.id,name:L.name,pts});
+    }
+    S.lines.unshift(...S.peers.map(p=>({color:'var(--mute)',pts:p.pts,w:1,op:.3})));
   }
   /* the readout's stops: each month the longest line in the window reaches, with every line read there;
      where another line runs on before or after it, that line's months too */
@@ -293,11 +318,12 @@ function ecScene(spec,narrow){
   S.stops=spine.map(x=>{const items=asLines.map(L=>{
     /* a census figure is read only in the year that holds its census, never between two */
     if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
+    if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+')'}}
     const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
     items.sort((p,q)=>q.v-p.v);return {x,label:spec.unit==='gini'?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
-  if(cur&&!long&&x1>=lastX){
-    S.ends=asLines.filter(L=>!L.census&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(spec.ends==='values'?{v:L.pts[L.pts.length-1].y}:{})}));
+  if(cur&&(!long||spec.allEnds)&&x1>=lastX){
+    S.ends=asLines.filter(L=>!L.census&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(L.pick?{key:L.id,pressed:true}:{}),...(spec.ends==='values'?{v:L.pts[L.pts.length-1].y}:{})}));
     S.endX=lastX;
   }
   if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
@@ -339,8 +365,20 @@ const HOME_VIEWS={person:['Homes per person','ratio','homes','New homes a year p
   ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, dotted is household size','People added per new home'],
   counts:['Counts','count','homes','Thousands a year: people added, and new homes; the dashed line is average completions','Population growth and new homes'],
   mix:['What’s built','pct','mix','Apartments as a % of homes approved, and public-sector homes as a % of homes completed','Apartment and public-sector shares of new homes'],
-  compare:['Other countries','ratio','compare','New homes approved in a year per 1,000 residents','New homes approved per 1,000 residents']};
-const homeUnit=()=>HOME_VIEWS[HOME_V][1],homeLanes=()=>DATA.housing[HOME_V];
+  compare:['Other countries','ratio','compare','New homes approved in a year per 1,000 residents (Canada: started); grey lines are other countries','New homes approved per 1,000 residents']};
+/* Other countries counts homes approved, or completed, where far fewer countries publish them */
+const DONE_VIEW=['compareDone','New homes completed in a year per 1,000 residents','New homes completed per 1,000 residents'];
+/* the countries brought out, each with a colour it keeps; Australia always, in its own */
+const COLOURS=8,LITS={approved:new Map([['au',1],['nz',2],['ca',0],['us',3],['eu',4]]),completed:new Map([['au',1],['us',3],['ca',0],['eng',5]])};
+let STAGE='approved',LIT=LITS[STAGE];
+const cmpKey=()=>STAGE==='completed'?'compareDone':'compare',cmpLanes=()=>DATA.housing[cmpKey()];
+/* what the housing chart is showing: its data's key, its dek and its table's caption */
+const homeKey=()=>HOME_V==='compare'?cmpKey():HOME_V,homeDek=()=>homeKey()==='compareDone'?DONE_VIEW[1]:HOME_VIEWS[HOME_V][3];
+const freeColour=()=>[0,2,3,4,5,6,7].find(i=>![...LIT.values()].includes(i));
+const paint=L=>({...L,color:'var(--cy'+LIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au',dash:undefined});
+const litLanes=()=>[...LIT.keys()].map(id=>cmpLanes().find(L=>L.id===id)).map(paint);
+const greyLanes=()=>cmpLanes().filter(L=>!LIT.has(L.id));
+const homeUnit=()=>HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():DATA.housing[HOME_V];
 const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>DATA.living.find(m=>m.id===LIVE);
@@ -353,10 +391,10 @@ const specs={
   businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
   population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
     :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
-  housing:()=>({ev:HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values'}),
+  housing:()=>({ev:homeKey()==='compareDone'?'compareDone':HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values',...(HOME_V==='compare'?{grey:greyLanes(),allEnds:true}:{})}),
 };
 const notes={
-  housing:c=>{$('#housing-src').textContent=DATA.housing.note[HOME_V]},
+  housing:c=>{$('#housing-src').textContent=DATA.housing.note[homeKey()]},
   population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
   businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
@@ -365,8 +403,12 @@ const notes={
   jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note},
 };
 const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
+/* each coloured country with its latest figure and when it was, removable; and the rest to add */
+const countryKeys=()=>{const rest=greyLanes().sort((a,b)=>a.name.localeCompare(b.name));
+  return litLanes().map(L=>{const iso=L.dates.at(-1);return `<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.ratio.fmt(lastOf(L)[1])}</b><small>${L.annual?iso.slice(0,4):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`}).join('')
+    +(LIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
-  housing:()=>homeLanes().map(L=>printRead(L,homeUnit(),yearTo)).join(''),
+  housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>printRead(L,homeUnit(),yearTo)).join(''),
   population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
   consumers:()=>DATA.consumer.lanes.map(confRead).join(''),
   businesses:()=>DATA.business.lanes.map(confRead).join(''),
@@ -376,8 +418,8 @@ const readsFor={
 };
 const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],businesses:()=>[DATA.business.lanes,'idx','Business confidence'],
   inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
-  housing:()=>[homeLanes(),homeUnit(),HOME_VIEWS[HOME_V][4]]};
-const paintExtra=id=>{$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u);
+  housing:()=>[homeLanes(),homeUnit(),homeKey()==='compareDone'?DONE_VIEW[2]:HOME_VIEWS[HOME_V][4]]};
+const paintExtra=id=>{if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u);
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
   el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
 $$('.ecp .src').forEach(src=>{
@@ -395,12 +437,15 @@ const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,p
 ['consumers','inflation','living','jobs','businesses','population','housing'].forEach(id=>{
   const lo=()=>Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
-  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use})});
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
 });
 const redraw=id=>{paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
+function toggleCountry(id){if(id==='au'||HOME_V!=='compare')return;if(LIT.has(id))LIT.delete(id);else{if(LIT.size>=COLOURS)return;LIT.set(id,freeColour())}redraw('housing')}
+$('#housing-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleCountry(b.dataset.c)});
+$('#housing-reads').addEventListener('change',e=>{if(e.target.value)toggleCountry(e.target.value)});
 $$('[data-band]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.band;BANDS[id]=!BANDS[id];b.setAttribute('aria-checked',String(BANDS[id]));redraw(id)}));
 /* the past-terms switch is about this term's window alone */
 const paintBandKeys=()=>$$('[data-band]').forEach(b=>{const w=CH[b.dataset.band].win;b.parentElement.style.visibility=w.kind==='term'&&w.year===CUR.year?'':'hidden'});
@@ -409,11 +454,13 @@ $('#pop-view').addEventListener('click',e=>{const b=e.target.closest('button');i
   $('#population-h').textContent=DATA.population[POP==='change'?'head':'sumHead'];
   $('#population-dek').textContent=POP_DEK[POP];redraw('population')});
 {const btn=$('#home-btn'),pop=$('#home-pop'),name=$('#home-name');
-  const paint=()=>{name.textContent=HOME_VIEWS[HOME_V][0];$('#housing-h').textContent=DATA.housing.head[HOME_V];$('#housing-dek').textContent=HOME_VIEWS[HOME_V][3]};
+  const paint=()=>{name.textContent=HOME_VIEWS[HOME_V][0];$('#cmp-stage').hidden=HOME_V!=='compare';$('#housing-h').textContent=DATA.housing.head[homeKey()];$('#housing-dek').textContent=homeDek()};
   const pick=v=>{if(v&&v!==HOME_V){HOME_V=v;paint();redraw('housing')}};
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
     options:()=>Object.entries(HOME_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([HOME_V]),summary:()=>HOME_VIEWS[HOME_V][0],onPick:pick});
   paint();
+  $('#cmp-stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===STAGE)return;STAGE=b.dataset.v;LIT=LITS[STAGE];
+    $$('#cmp-stage button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));paint();redraw('housing')});
   /* an opening figure that a chart prints only on another measure opens that measure */
   $$('.st a[data-view]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.view)));
 }

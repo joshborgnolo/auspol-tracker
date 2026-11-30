@@ -43,6 +43,7 @@
      sample estimate, and a smaller gap is not read as a move), else about where it was. */
 
 import { econEvents } from "./econ-events.mjs";
+import { EUROPE, euPer1000 } from "../homes-peers.mjs";
 
 export const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = MONF.map((m) => m.slice(0, 3));
@@ -258,23 +259,31 @@ export function populationData(population, history) {
 
 /* what's built: the two shares as they stand */
 export const mixHead = (flats, publicly) => "Apartments are " + Math.round(flats) + "% of homes approved, and the public sector " + Math.round(publicly) + "% of homes completed";
-/* Australia beside the other two in the newest quarter all three have. A country within IN_LINE per
-   cent of Australia approves about as many */
-export function compareHead(au, abroad) {
-  const date = [au, abroad.nz, abroad.us].map((s) => s.at(-1)[0]).sort()[0];
-  const at = (s) => s.find((r) => r[0] === date)[1];
-  const a = at(au);
-  const set = [["New Zealand", at(abroad.nz)], ["the US", at(abroad.us)]]
-    .map(([name, v]) => ({ name, is: Math.abs(v / a - 1) * 100 < IN_LINE ? "same" : a > v ? "more" : "fewer" }));
-  const [p, q] = set;
-  if (p.is === q.is) return p.is === "same" ? "Australia, New Zealand and the US approve homes at much the same rate per person"
-    : "Australia approves " + p.is + " homes per person than New Zealand or the US";
-  const same = set.find((s) => s.is === "same");
-  if (same) {
-    const other = set.find((s) => s !== same);
-    return "Australia approves about as many homes per person as " + same.name + ", and " + other.is + " than " + other.name;
+/* Australia's place among the countries in the newest calendar year that it and at least half of
+   them have. The EU is no country, and one without that year is left out. A tie counts for neither
+   side */
+export function compareHead(lanes, did = "approved") {
+  const at = (L, year) => { const i = L.dates.indexOf(year + "-12-31"); return i < 0 ? null : L.line[i][1]; };
+  const au = lanes.find((L) => L.id === "au"), others = lanes.filter((L) => L.id !== "au" && L.id !== "eu" && !L.starts);
+  const year = au.dates.filter((d) => d.endsWith("-12-31")).map((d) => d.slice(0, 4)).reverse()
+    .find((y) => others.filter((L) => at(L, y) != null).length * 2 >= others.length);
+  const a = at(au, year), set = others.map((L) => at(L, year)).filter((v) => v != null), n = set.length;
+  const below = set.filter((v) => v < a).length, above = set.filter((v) => v > a).length;
+  const lead = "In " + year + " Australia " + did + " ";
+  /* three or fewer are named */
+  if (n <= 3) {
+    const named = others.filter((L) => at(L, year) != null);
+    const join = (list, word) => list.map((L) => (L.id === "us" ? "the US" : L.name)).reduce((s, name, i) => s + (i ? (i === list.length - 1 ? " " + word + " " : ", ") : "") + name, "");
+    const under = named.filter((L) => at(L, year) < a), over = named.filter((L) => at(L, year) > a);
+    if (under.length === n) return lead + "more homes per person than " + join(under, "or");
+    if (over.length === n) return lead + "fewer homes per person than " + join(over, "or");
+    if (under.length && over.length) return lead + "more homes per person than " + join(under, "and") + ", and fewer than " + join(over, "and");
+    return lead + "about as many homes per person as " + join(named, "and");
   }
-  return "Australia approves " + p.is + " homes per person than " + p.name + ", and " + q.is + " than " + q.name;
+  if (below === n) return lead + "more homes per person than any of the " + n + " other countries here";
+  if (above === n) return lead + "fewer homes per person than any of the " + n + " other countries here";
+  if (below >= above) return lead + "more homes per person than " + below + " of the " + n + " other countries here";
+  return lead + "fewer homes per person than " + above + " of the " + n + " other countries here";
 }
 
 /* ---------- new homes beside population growth ---------- */
@@ -334,10 +343,26 @@ export function housingData(population, history, peers) {
      Zealand's and the United States' years are taken on the same dates as Australia's */
   const onDates = (rows) => rows.filter(([d]) => d > handover || d.slice(5) === "12-31");
   const abroad = { nz: onDates(peers.nz), us: onDates(peers.us.map((r) => [r[0], r[1] / r[2] * 1000])) };
+  /* every country on one chart, grey until the reader colours it (the template's LIT). Europe's are
+     calendar years, flagged so a reading between two is never made up */
+  const europe = Object.entries(EUROPE).filter(([g]) => (peers.eu[g] || []).length)
+    .map(([g, name]) => ({ id: g === "EU27_2020" ? "eu" : g.toLowerCase(), name, abbr: g === "EU27_2020" ? "EU" : name, annual: true,
+      ...line(peers.eu[g].map((r) => [r[0], euPer1000(r)])) }));
+  const perHead = (rows) => onDates(rows.map((r) => [r[0], r[1] / r[2] * 1000]));
   const compare = [
-    { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)", ...line(capOk) },
-    { id: "nz", name: "New Zealand", abbr: "NZ", color: "var(--bt)", ...line(abroad.nz) },
-    { id: "us", name: "United States", abbr: "US", color: "var(--on)", ...line(abroad.us) },
+    { id: "au", name: "Australia", abbr: "Australia", ...line(capOk) },
+    { id: "nz", name: "New Zealand", abbr: "NZ", ...line(abroad.nz) },
+    { id: "us", name: "United States", abbr: "US", ...line(abroad.us) },
+    /* homes begun: Canada's approvals don't run back unbroken, so its starts stand beside the
+       others', marked, and stay out of the head's count */
+    { id: "ca", name: "Canada (starts)", abbr: "Canada starts", starts: true, ...line(perHead(peers.caStarts)) },
+    ...europe,
+  ];
+  const compareDone = [
+    { id: "au", name: "Australia", abbr: "Australia", ...line(capDone) },
+    { id: "us", name: "United States", abbr: "US", ...line(perHead(peers.usDone)) },
+    { id: "ca", name: "Canada", abbr: "Canada", ...line(perHead(peers.caCompleted)) },
+    { id: "eng", name: "England", abbr: "England", annual: true, ...line(peers.england.map((r) => [r[0], r[1] / r[2] * 1000])) },
   ];
   const basis = "New building only; demolitions aren’t taken off.";
   const broken = " 1961 and 1971 have no population growth, as the counting changed.";
@@ -347,6 +372,7 @@ export function housingData(population, history, peers) {
     counts,
     mix,
     compare,
+    compareDone,
     ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],
     avg: { person: r4(longAverage(capDone)), counts: r4(longAverage(inK(done))), ratio: r4(longAverage(perDone)) },
     head: {
@@ -354,17 +380,28 @@ export function housingData(population, history, peers) {
       counts: longHead("Home completions", done, true),
       ratio: longHead("People added per new home", perDone, true),
       mix: mixHead(flats.at(-1)[1], publicly.at(-1)[1]),
-      compare: compareHead(capOk, abroad),
+      compare: compareHead(compare),
+      compareDone: compareHead(compareDone, "completed"),
     },
     note: {
       mix: yearsNote + "Apartments: flats, units and apartments, not townhouses, as a % of all homes approved, from the year to "
         + monthYear(flats[0][0].slice(0, 7)) + ". They are counted at approval because the ABS completions series used here doesn’t separate them."
         + " Public sector: homes built for government owners, as a % of all homes completed, from " + publicly[0][0].slice(0, 4)
         + ". It isn’t a count of social or non-market housing, which the ABS series don’t give: homes built for community housing providers and other non-profits count as private, and public homes need not be social housing.",
+      compareDone: yearsNote + "Homes completed in a year for every 1,000 residents. Australia: new building only (ABS)."
+        + " United States: new privately owned homes (Census Bureau, via FRED), from " + peers.usDone[0][0].slice(0, 4)
+        + ". Canada: all areas (CMHC, Statistics Canada), from " + peers.caCompleted[0][0].slice(0, 4) + " to " + peers.caCompleted.at(-1)[0].slice(0, 4)
+        + ", the last year in that table. England: new-build homes only, in calendar years, from " + peers.england[0][0].slice(0, 4)
+        + "; it is one part of the United Kingdom. There is no completions figure here for New Zealand or the other European countries. Countries don’t count alike, so small gaps mean little.",
       compare: yearsNote + "Australia: homes approved in new building work (ABS)."
         + " New Zealand: homes consented, including those converted from non-residential buildings (Stats NZ’s own rate per resident), from " + abroad.nz[0][0].slice(0, 4)
         + ". United States: new privately owned homes permitted (Census Bureau, via FRED), without public housing, manufactured homes or homes made inside existing buildings, from "
-        + abroad.us[0][0].slice(0, 4) + ". Not every approved home is built. The headline compares the newest quarter all three have.",
+        + abroad.us[0][0].slice(0, 4)
+        + ". Canada: homes started, not approved (CMHC, Statistics Canada), from " + peers.caStarts[0][0].slice(0, 4)
+        + "; it is left out of the headline’s count"
+        + ". Europe: homes permitted in calendar years (Eurostat), without residences for communities, over the population as the next year began, from "
+        + europe[0].dates[0].slice(0, 4) + "; the United Kingdom stops at " + europe.find((L) => L.id === "uk").dates.at(-1).slice(0, 4)
+        + ", and the European Union is its 27 members together. Countries don’t count alike, so small gaps mean little. The scale fits the coloured lines. Not every approved home is built.",
       person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
       counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
       ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken
