@@ -1582,6 +1582,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
   const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
+  ok(/id="cmp-stage" hidden>/.test(ecPage) && ecPage.includes(".seg[hidden]{display:none}"), "economy: the approved and completed switch starts hidden, and hidden means gone");
   for (const [, code] of ecPage.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     let broke = null; try { new Function(code); } catch (e) { broke = e.message; }
     ok(broke === null, "economy: the built page's script parses: " + broke);
