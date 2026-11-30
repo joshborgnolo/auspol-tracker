@@ -23,6 +23,7 @@
 .cy-v b{font-weight:600;font-size:clamp(24px,min(7.4vw,4.2vh),40px);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cy-v small{font-size:11.5px;line-height:1.25;color:rgb(238 238 255/.62);text-align:right}
 @media(max-height:660px){.cy .now-d{font-size:13px}.cy-chapeau{margin-top:6px;font-size:19px}.cy-stats li{padding:3px 0}.cy-k{font-size:12px;gap:0}.cy-k b{font-size:14px}.cy-v b{font-size:22px}.cy-v small{font-size:10.5px}}
+@media(max-width:359px) and (max-height:600px){.cy .now-d{font-size:12px}.cy-stats li{padding:1px 0}}
 /* the term lines: grey, but for the ones brought out */
 .cyc .fig{margin-top:12px}
 .cy-keys{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:8px;font-size:13px;color:var(--mute)}
@@ -152,6 +153,20 @@
   </div>
 </section>
 
+<section class="sec" id="oppnet" data-sec="cycles" data-key="oppnet" aria-labelledby="oppnet-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes cyc">
+    <header class="hd">
+      <h2 id="oppnet-h">{{oppnetHead}}</h2>
+      <p class="dek">{{oppnetDek}}</p>
+    </header>
+    <div class="fig" id="oppnet-fig"><div class="tip" aria-live="polite"></div><svg id="oppnet-svg" tabindex="0" aria-label="Line chart of the opposition leader’s net approval, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
+    <div class="cy-keys"></div>
+    <p class="src"></p>
+    <div class="sr"><table></table></div>
+  </div>
+</section>
+
 </main>
 
 <script id="dawn-data" type="application/json">{{DATA}}</script>
@@ -173,7 +188,7 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 const DAYS=DATA.days,M=DAYS.length-1,SPAN=DAYS[M],MONTH=30.4375,TERMS=DATA.terms,CUR=TERMS.find(t=>t.current),PREV=TERMS.filter(t=>!t.current).slice(-1)[0];
 const BY=Object.fromEntries(TERMS.map(t=>[t.year,t]));
 const COLOURS=8;
-const whoOf=(t,key)=>key==='oppr'?t.oppParty:key==='primary'?t.govLead:t.pm;
+const whoOf=(t,key)=>key==='oppnet'?t.oppLeader:key==='oppr'?t.oppParty:key==='primary'?t.govLead:t.pm;
 const label=(t,key)=>t.year+' '+(whoOf(t,key)||'');
 /* the two primary charts read a change as a share of the starting vote, or in points: one choice for both */
 const VIEWS=DATA.views,modeCharts=[];
@@ -187,6 +202,7 @@ const NOTES={
   primary:'Each line is one term’s estimate week by week from the primary vote model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   oppr:'Each line is one term’s estimate week by week from the primary vote model, less the opposition’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   net:'Each line is the model’s estimate week by week for whoever was prime minister then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the prime minister changes.',
+  oppnet:'Each line is the model’s estimate week by week for whoever led the opposition then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the opposition leader changes.',
   ppmm:'Each line is the model’s estimate week by week of the prime minister’s share less the opposition leader’s, among those who chose one of the two. A line breaks where either leader changes.',
 };
 

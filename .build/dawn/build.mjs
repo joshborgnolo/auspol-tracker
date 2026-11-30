@@ -420,10 +420,11 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     markup: { filters: () => CL.filters, log: () => CL.markup }, fill: { lede: () => CL.lede } });
   const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
     fill: { chapeau: cycleChapeau, primaryHead: (C) => cycleHead(C, "primary"), primaryDek: (C) => cycleDek(C, "primary"), netHead: (C) => cycleHead(C, "net"), netDek: (C) => cycleDek(C, "net"),
-            ppmHead: (C) => cycleHead(C, "ppmm"), ppmDek: (C) => cycleDek(C, "ppmm"), opprHead: (C) => cycleHead(C, "oppr"), opprDek: (C) => cycleDek(C, "oppr") },
+            ppmHead: (C) => cycleHead(C, "ppmm"), ppmDek: (C) => cycleDek(C, "ppmm"), opprHead: (C) => cycleHead(C, "oppr"), opprDek: (C) => cycleDek(C, "oppr"),
+            oppnetHead: (C) => cycleHead(C, "oppnet"), oppnetDek: (C) => cycleDek(C, "oppnet") },
     markup: { cyStats: cycleStatsHtml },
     /* which terms each chart opens with brought out */
-    extra: (C) => ({ lit: Object.fromEntries(["primary", "net", "ppmm", "oppr"].map((k) => [k, cycleLit(C, k)])),
+    extra: (C) => ({ lit: Object.fromEntries(["primary", "net", "ppmm", "oppr", "oppnet"].map((k) => [k, cycleLit(C, k)])),
       /* the primary charts' two readings: each one's head, dek and terms brought out */
       views: Object.fromEntries(SHARE_KEYS.map((k) => [k, Object.fromEntries(["share", "points"].map((m) => [m, { head: cycleHead(C, k, m), dek: cycleDek(C, k, m), lit: cycleLit(C, k, m) }]))])) }) });
   /* the electoral map page: the main map's own 2025 results and boundaries (emap-data.mjs) */

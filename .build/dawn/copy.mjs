@@ -354,6 +354,7 @@ export const CYCLE_STATS = [
   { key: "net", name: "PM’s net approval", unit: "net points", who: "pm" },
   { key: "ppmm", name: "PM’s lead as preferred PM", unit: "points", who: "pm" },
   { key: "oppr", name: "Opposition’s primary vote", unit: "points since the election", change: true, who: "oppParty" },
+  { key: "oppnet", name: "Opposition leader’s net approval", unit: "net points", who: "oppLeader" },
 ];
 /* the point every term is compared at: the last of the weekly grid, the days this term has run */
 export const cycleNow = (C) => C.days.length - 1;
@@ -397,6 +398,7 @@ const HEADS = {
   primary: { who: "government", did: "lost this much primary vote", more: "lost more primary vote", thing: "The government’s primary vote", up: "The government’s primary vote has not fallen since the election" },
   oppr: { who: "opposition", did: "lost this much primary vote", more: "lost more primary vote", thing: "The opposition’s primary vote", up: "The opposition’s primary vote has not fallen since the election" },
   net: { who: "prime minister", did: "been rated this low", more: "been rated lower", thing: "The prime minister’s net approval" },
+  oppnet: { who: "opposition leader", did: "been rated this low", more: "been rated lower", thing: "The opposition leader’s net approval" },
   ppmm: { who: "prime minister", did: "done this badly as preferred PM", more: "done worse as preferred PM", thing: "The prime minister’s preferred-PM lead" },
 };
 export function cycleHead(C, key, mode = cycleMode(key)) {
@@ -410,7 +412,7 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
     return "The share of its primary vote the " + H.who + " has lost is the " + ordinal(r.place) + " largest of " + r.of + " terms" + when;
   }
   if (r.kind === "record") return "No " + H.who + " on record has " + H.did + when;
-  if (r.kind === "since") return "Not since " + termOf(r.W) + " has a " + H.who + " " + H.did + when;
+  if (r.kind === "since") return "Not since " + termOf(r.W) + " has " + (/^[aeiou]/.test(H.who) ? "an " : "a ") + H.who + " " + H.did + when;
   if (r.kind === "second") return "Only one " + H.who + (r.W ? " since " + termOf(r.W) : " on record") + " has " + H.more + when;
   if (r.kind === "place") return H.thing + " is the " + ordinal(r.place) + " worst of " + r.of + " terms" + when;
   if (r.kind === "gain") return H.up + "," + when;
@@ -421,6 +423,7 @@ const CYCLE_DEKS = {
   net: "The prime minister’s net approval, % approving less % disapproving",
   ppmm: "The prime minister’s lead as preferred PM, points, among those who chose one of the two",
   oppr: "Change in the opposition’s primary vote since each election, points",
+  oppnet: "The opposition leader’s net approval, % approving less % disapproving",
 };
 const SHARE_DEKS = {
   primary: "Change in the government’s primary vote since each election, as a % of the vote it won there",

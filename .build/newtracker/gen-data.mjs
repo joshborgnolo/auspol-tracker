@@ -13255,6 +13255,7 @@ if (!JUR && LDM && PRIMM && TPM) {
       return { get: (year) => out.get(year), breaks };
     };
     const netBy = read(LDM.rSeries, LDM.stR, (S) => S.role === "pm", (m) => 100 * m);
+    const oppNetBy = read(LDM.rSeries, LDM.stR, (S) => S.role === "opp", (m) => 100 * m);
     const ppmBy = read(LDM.pSeries, LDM.stP, (S) => S.contest === "pm-opp", (m) => 200 / (1 + Math.exp(-m)) - 100);
     const holderAt = (list, c, name) => { const iso = isoD(dayN(c.eDate) + NOWD); const x = list.find((q) => iso >= q.from && iso < q.to); return x ? x.person : String(name || "").split(/\s*→\s*/).pop() || null; };
     /* a vote line is a party's: it is named for that party's leader in the office then, or, where the
@@ -13264,14 +13265,15 @@ if (!JUR && LDM && PRIMM && TPM) {
     const terms = CYCLE_DEFS.map((c) => {
       const base = { tpp: c.tpp[0], primary: c.primary[0], oppr: c.oppr[0] };
       const vote = (key) => at.map((d) => { const v = c.current ? curVote(key, d) : pastVote(c, key, d); return v == null || base[key] == null ? null : r2(r1(v) === r1(base[key]) && d === 0 ? 0 : v - base[key]); });
-      const net = netBy.get(c.year).slice(), ppmm = ppmBy.get(c.year).slice();
-      if (c.current) { net[at.length - 1] = leaderNow.alb_net.v; if (LDM.pnow.taylor) ppmm[at.length - 1] = r1(2 * LDM.pnow.taylor.share.v - 100); }
+      const net = netBy.get(c.year).slice(), ppmm = ppmBy.get(c.year).slice(), oppnet = oppNetBy.get(c.year).slice();
+      if (c.current) { net[at.length - 1] = leaderNow.alb_net.v; if (leaderNow.taylor_net) oppnet[at.length - 1] = leaderNow.taylor_net.v; if (LDM.pnow.taylor) ppmm[at.length - 1] = r1(2 * LDM.pnow.taylor.share.v - 100); }
       const t = { year: c.year, gov: c.gov, opp: c.opp, ...(c.current ? { current: 1 } : {}), eDate: c.eDate,
         pm: holderAt(LDM.PM_ST, c, c.pm), govLead: partyLeader(LDM.PM_ST, c, c.gov, c.pm), oppParty: partyLeader(LDM.OPP_ST, c, c.opp, c.oppLead),
+        oppLeader: holderAt(LDM.OPP_ST, c, c.oppLead),
         /* the two primary votes at the opening election, so a change can be read as a share of them */
         base: { primary: base.primary == null ? null : r2(base.primary), oppr: base.oppr == null ? null : r2(base.oppr) },
-        tpp: vote("tpp"), primary: vote("primary"), oppr: vote("oppr"), net: round(net), ppmm: round(ppmm),
-        brk: { net: netBy.breaks(c.year), ppmm: ppmBy.breaks(c.year) } };
+        tpp: vote("tpp"), primary: vote("primary"), oppr: vote("oppr"), net: round(net), ppmm: round(ppmm), oppnet: round(oppnet),
+        brk: { net: netBy.breaks(c.year), ppmm: ppmBy.breaks(c.year), oppnet: oppNetBy.breaks(c.year) } };
       /* this term's last vote figures are the printed ones, to the tenth */
       if (c.current) for (const k of ["tpp", "primary", "oppr"]) t[k][at.length - 1] = r1(c[k][c[k].length - 1] - base[k]);
       return t;
