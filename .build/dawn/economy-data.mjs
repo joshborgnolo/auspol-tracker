@@ -297,6 +297,43 @@ export function compareHead(lanes, did = "approved") {
    1961: add 2026 when it is out. The chart starts in the 1950s, so only 1954 on is carried */
 export const HOUSEHOLD_SIZE = [[1954, "3.55"], [1961, "3.55"], [1966, "3.47"], [1971, "3.31"], [1976, "3.12"], [1981, "2.98"],
   [1986, "2.88"], [1991, "2.80"], [1996, "2.64"], [2001, "2.6"], [2006, "2.6"], [2011, "2.6"], [2016, "2.6"], [2021, "2.5"]];
+/* ---------- all homes: what the census counts ---------- */
+/* occupied private dwellings at each census: [year, all, structure not stated, flats and apartments,
+   tenure not stated, rented from a state or territory housing authority, rented from a community
+   housing provider (before 2021, "housing co-operative, community or church group")]. ABS data API,
+   Time Series Profile table T18, Australia: 2001 and 2006 from the 2011 profile (ABS_CENSUS2011_T18),
+   2011 to 2021 from the 2021 profile (C21_T18_SA2), whose 2021 figures are those of the ABS's 2021
+   Housing data summary, table 3. The two profiles don't count alike: CENSUS_2011_OLD is 2011 as the
+   older one has it. Add 2026 when it is out */
+export const CENSUS_HOMES = [
+  [2001, 7072202, 55304, 923139, 334803, 318292, 45250],
+  [2006, 7596179, 4589, 1076312, 540047, 306698, 51166],
+  [2011, 8093380, 9828, 1145142, 495327, 295301, 46526],
+  [2016, 8774110, 44533, 1194799, 680973, 283098, 46132],
+  [2021, 9808428, 33889, 1418893, 530212, 277534, 74608],
+];
+export const CENSUS_2011_OLD = [2011, 8182565, 10226, 1167246, 495322, 317266, 52445];
+/* flats among dwellings whose structure was stated; social housing among those whose tenure was */
+export const censusShares = ([year, all, noStructure, flats, noTenure, publicly, community]) =>
+  ({ year, flats: flats / (all - noStructure) * 100, social: (publicly + community) / (all - noTenure) * 100 });
+export const stockHead = (now) => "At the " + now.year + " census social housing was " + f1(now.social) + "% of homes, and flats and apartments " + f1(now.flats) + "%";
+export function stockData() {
+  const set = CENSUS_HOMES.map(censusShares), now = set.at(-1);
+  const was = censusShares(CENSUS_HOMES[2]), old = censusShares(CENSUS_2011_OLD);
+  const lane = (key) => ({ line: set.map((q) => [r4(isoX(q.year + "-08-09")), r2(q[key])]), dates: set.map((q) => q.year + "-08-09") });
+  return {
+    lanes: [
+      { id: "stockFlats", name: "Flats and apartments", abbr: "Apartments", color: "var(--on)", everyPrint: true, ...lane("flats") },
+      { id: "stockSocial", name: "Social housing", abbr: "Social", color: "var(--pub)", everyPrint: true, ...lane("social") },
+    ],
+    /* between 2006 and 2011, where the count changes */
+    split: { x: r4(isoX("2009-01-01")), s: "New count" },
+    head: stockHead(now),
+    note: "Occupied private homes at each census, " + set[0].year + " to " + now.year + " (ABS), joined up between them; empty homes aren’t in. Social housing: homes rented from a state or territory housing authority or a community housing provider, as a % of homes whose tenure was stated. Flats and apartments: not townhouses, as a % of homes whose type was stated. 2001 and 2006 come from an older table which, for 2011, put social housing "
+      + f1(old.social - was.social) + " points higher and flats " + f1(old.flats - was.flats) + " points higher; they aren’t adjusted. The 2026 census figures aren’t out yet.",
+  };
+}
+
 export function housingData(population, history, peers) {
   const line = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r4(v)]), dates: set.map(([d]) => d) });
   const added = popYears(population, history).filter((q) => !q.broken).map((q) => [q.date, (q.pop - q.was) * 1000]);
@@ -375,6 +412,7 @@ export function housingData(population, history, peers) {
     person: lanes(capDone, capOk, ["capCompleted", "capApproved"], ["Completed", "Approved"]),
     counts,
     mix,
+    stock: stockData(),
     compare,
     compareDone,
     ratio: [...lanes(perDone, perOk, ["perCompleted", "perApproved"], ["Per home completed", "Per home approved"]), household],

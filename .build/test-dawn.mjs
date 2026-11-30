@@ -1587,6 +1587,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     let broke = null; try { new Function(code); } catch (e) { broke = e.message; }
     ok(broke === null, "economy: the built page's script parses: " + broke);
   }
+  /* all homes, by census */
+  { const [flats, social] = EC.housing.stock.lanes, at = (L) => L.line.map((p) => p[1].toFixed(1)).join(" ");
+    eq(social.dates.map((d) => d.slice(0, 4)).join(), "2001,2006,2011,2016,2021", "stock: five censuses");
+    eq(at(social), "5.4 5.1 4.5 4.1 3.8", "stock: social housing among homes of stated tenure");
+    eq(at(flats), "13.2 14.2 14.2 13.7 14.5", "stock: flats among homes of stated type");
+    const last = E.CENSUS_HOMES.at(-1);
+    eq([last[5], last[6], last[1]].join(), "277534,74608,9808428", "stock: 2021 is the ABS's housing data summary, table 3");
+    ok(EC.housing.stock.note.includes("0.3 points higher"), "stock: the older table's difference is said");
+    ok(/id="mix-stage" hidden>/.test(fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8")), "stock: the new or all homes switch starts hidden"); }
   /* house prices (their chart's quarters are "2000-06-30" even where a head says "June quarter") */
   { const HP = await import("./house-prices.mjs"), P = EC.prices;
     eq(HP.guard(PRICEDATA).filter((x) => PRICEDATA.incomes || !x.startsWith("incomes")).length, 0, "prices: the filed series pass the guard");
