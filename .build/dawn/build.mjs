@@ -165,11 +165,25 @@ function moodQuestionPanels() {
   }).join("\n");
 }
 
+/* the countdown's sidecar. The projection and the ticker run with `window` bound to a private
+   object, so neither can overwrite a page's own window.AP; the page is reached as `doc` */
+export function tickerSource(projection, pollCadence, tickerJs) {
+  return `/* written by .build/dawn/build.mjs from np-project.js and next-ticker.js; edit those */
+(function (doc, home) {
+(function (window) {
+${projection}
+${tickerJs}
+})({ AP: { D: { pollCadence: ${JSON.stringify(pollCadence)} } } });
+})(document, new URL(".", document.currentScript.src).href);
+`;
+}
+
 export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
                             keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
+  let ticker = "";   // dawn/ticker.<hash>.js, once it is written
   const write = (file, content) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
-    ? content.replace("</body>", `<script>
+    ? content.replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, "dawn", ticker))}"></script>\n`}<script>
 const clearPageNumber=(()=>{${menuShortcuts}
 return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
@@ -188,6 +202,17 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
     return name;
   };
+  /* the bar's next-polls countdown, one script for every page (next-ticker.js) */
+  const nextData = path.join(assets, "dawn-next.json"), projPath = path.join(assets, "np-project.js");
+  if (fs.existsSync(nextData) && fs.existsSync(projPath)) {
+    const src = tickerSource(fs.readFileSync(projPath, "utf8"), JSON.parse(fs.readFileSync(nextData, "utf8")).pollCadence,
+      fs.readFileSync(path.join(HERE, "next-ticker.js"), "utf8"));
+    ticker = `ticker.${hash8(Buffer.from(src))}.js`;
+    const file = path.join(out, ticker);
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== src) write(file, src);
+    for (const f of fs.readdirSync(out))
+      if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
+  }
   const histName = side("dawn-hist.json", "hist");
   const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups") : "";
   /* a group's past terms: gen-data's group-history.json, the file the site's

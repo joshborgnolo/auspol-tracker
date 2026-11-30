@@ -736,6 +736,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     .filter((u) => u !== "/assets/favicon.svg" && u !== `/assets/fonts/${font}`);
   eq(outside.length, 0, "every local reference stays inside dawn/ " + outside.join(", "));
   ok(/class="logo"/.test(html) && /class="logo"/.test(ph) && /\.nav:not\(\.over\) \.logo\{/.test(html), "the mark's sun, shown once the hero has gone");
+  /* the bar's countdown: one sidecar, on every page with the menu, running the site's own roll
+     behind a private window so a page's own window.AP is left alone */
+  const pages = [path.join(tmp, "dawn", "index.html"), ...fs.readdirSync(path.join(tmp, "dawn"), { withFileTypes: true })
+    .filter((d) => d.isDirectory()).map((d) => path.join(tmp, "dawn", d.name, "index.html"))];
+  const tickers = pages.map((f) => {
+    const m = fs.readFileSync(f, "utf8").match(/<script defer src="([^"]*ticker\.[0-9a-f]{8}\.js)"><\/script>/);
+    return m ? path.resolve(path.dirname(f), m[1]) : "";
+  });
+  ok(pages.length > 3 && new Set(tickers).size === 1 && fs.existsSync(tickers[0]), "every page loads the one countdown script");
+  const tk = fs.readFileSync(tickers[0], "utf8");
+  new vm.Script(tk); n++;
+  const own = { mine: 1 }, tctx = vm.createContext({ Intl, console, URL, AP: own,
+    document: { currentScript: { src: "https://x.test/dawn/t.js" }, querySelector: () => null } });
+  tctx.window = tctx;
+  vm.runInContext(tk, tctx);
+  ok(tctx.AP === own && Object.keys(own).join() === "mine", "the countdown leaves the page's own window.AP alone");
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 /* ---- 4. the next-polls page: the projection and its words on mocked clocks -------- */
