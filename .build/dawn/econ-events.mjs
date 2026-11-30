@@ -50,6 +50,7 @@ export const ECON_EVENTS = [
       jobs: { t: "Unemployment passed 11% in 1992." } } },
 
   /* ---------- 1997 to 2019 ---------- */
+  { d: "1999-09-21", s: "CGT discount", l: "The capital gains tax discount begins", t: "Only half of a capital gain on an asset held a year was now taxed, in place of an allowance for inflation. Real prices rose 55% from September 1999 to the end of 2003; the timing alone doesn’t show how much the discount did.", on: { hpIncomes: 1, hpReal: 1 } },
   { d: "2000-07-01", s: "GST", l: "The GST begins", t: "A new 10% goods and services tax.", on: { homes: 1, inflation: 1, housing: 2, consumers: 2, businesses: 2, hhdi: 2 },
     for: { homes: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001, or 6.3 per 1,000 residents." }, inflation: { t: "The new 10% tax added a one-off jump: annual inflation was about 6% for a year." },
       housing: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001 and the ratio jumped." },
@@ -98,6 +99,7 @@ export const ECON_EVENTS = [
       earn: { s: "Inflation surge", l: "Prices outrun pay", t: "Inflation ran well ahead of wage rises, so real earnings fell." } } },
   { d: "2023-03-31", s: "Builder failures", l: "Builders fail as costs jump", t: "Porter Davis and other builders collapsed after costs surged; completions stayed near 175,000.", on: { homes: 1, housing: 2 }, for: { homes: { t: "Porter Davis and other builders collapsed after costs surged. Completions stayed near 175,000 as the population grew, and by 2025 were at a record low per person, 6.2 per 1,000." } } },
   { d: "2024-07-01", s: "Power rebates", l: "Electricity rebates", t: "Government energy bill rebates held down measured inflation for a time.", on: { inflation: 2 } },
+  { d: "2026-05-12", s: "CGT changes", l: "The 2026 Budget changes the discount", t: "The Budget set out replacing the 50% capital gains discount with an allowance for inflation and a 30% minimum tax, from July 2027. Investors in new homes may choose either.", on: { hpIncomes: 2, hpReal: 2 } },
 ];
 
 /* the main site's own events, by date, and the charts that mark them */

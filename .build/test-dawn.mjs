@@ -1616,6 +1616,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     for (const [, code] of fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8").matchAll(/id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/g)) ok(JSON.parse(code).prices.countries.length > 50, "prices: the built page carries the countries"); }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
+  ok(["hpReal", "hpIncomes"].every((c) => EC.events[c].some((e) => e.d === "1999-09-21" && e.rank === 1) && EC.events[c].some((e) => e.d === "2026-05-12")), "economy: house prices mark the capital gains discount, and the budget that changed it");
+  { const au = EC.prices.real[0], at = (d) => au.line[au.dates.indexOf(d)][1];
+    eq(Math.round((at("2003-12-31") / at("1999-09-30") - 1) * 100), 55, "economy: the discount event quotes the chart's own rise; reword it if the figures are revised"); }
   eq(Object.keys(EC.events).join(), EV.ECON_CHARTS.join(), "economy: a list of events for every chart");
   for (const [chart, list] of Object.entries(EC.events)) {
     ok(list.length > 0 && list.every((e, i) => /^\d{4}-\d\d-\d\d$/.test(e.d) && e.s && e.l && e.t && /[.]$/.test(e.t) && (e.rank === 1 || e.rank === 2) && (!i || e.d >= list[i - 1].d)), `economy: ${chart}'s events are dated, worded, ranked and in order`);
