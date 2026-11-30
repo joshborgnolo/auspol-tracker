@@ -28,6 +28,8 @@
 .ec-reads.keys-row .cy-chip i{height:9px;width:9px;border-radius:50%}
 /* on a phone the countries keep to one row, swiped sideways, the menu first */
 @media(max-width:720px){.ec-reads.keys-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x pan-y}.ec-reads.keys-row>*{flex:none;order:1}.ec-reads.keys-row>.cy-pick{order:0}.ec-reads.keys-row::-webkit-scrollbar{display:none}}
+/* three views in one row on a narrow phone */
+@media(max-width:420px){#price-view button{padding-left:9px;padding-right:9px;font-size:12.5px}}
 /* the public sector's own colour, on the housing chart */
 :root{--pub:#c2417f}
 /* the hero: six figures, three across, two on a phone */
@@ -120,7 +122,7 @@
   <div class="now" id="now">
     <h1 class="sr">auspol tracker: Australia’s economy, confidence and the official figures</h1>
     <h2>Economy</h2>
-    <p class="now-d">Prices, jobs, incomes, migration, new homes and consumer confidence.</p>
+    <p class="now-d">Prices, jobs, incomes, migration, housing and consumer confidence.</p>
     <div class="st">{{stats}}</div>
   </div>
 </section>
@@ -202,6 +204,19 @@
   </div>
 </section>
 
+<section class="sec" id="prices" data-sec="economy" aria-labelledby="prices-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="prices-h">{{pricesHead}}</h2><p class="dek" id="prices-dek">{{pricesDek}}</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="price-view"><button type="button" role="radio" data-v="incomes" aria-checked="true">Against incomes</button><button type="button" role="radio" data-v="real" aria-checked="false">After inflation</button><button type="button" role="radio" data-v="countries" aria-checked="false">Other countries</button></div></div></div>
+    <div class="ec-reads" id="prices-reads"></div>
+    <div class="fig" id="prices-fig"><div class="tip" aria-live="polite"></div><svg id="prices-svg" tabindex="0" aria-label="Line chart of house prices, quarter by quarter. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="prices-src"></p>
+    <div class="sr"><table id="prices-table"></table></div>
+  </div>
+</section>
+
 <section class="sec" id="housing" data-sec="economy" aria-labelledby="housing-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
@@ -235,7 +250,7 @@ const EVENTS=[];
 const ALL_TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
 /* every term any chart on the page reaches: each chart's window stops at its own first reading,
    but its government shading needs the terms back to there (inflation starts in 1949) */
-const FIRSTX=Math.min(...[DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,DATA.population.lanes,DATA.housing.counts,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
+const FIRSTX=Math.min(...[DATA.prices.real,DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,DATA.population.lanes,DATA.housing.counts,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
 const TERMS=ALL_TERMS.filter(t=>t.b==null||t.b>Math.floor(FIRSTX));
 /* before the 1943 election (where the terms begin) governments mostly changed between elections, so
    these are dated by the day each prime minister took office, from Federation. Hughes appears twice:
@@ -290,7 +305,7 @@ function ecScene(spec,narrow){
     if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.w?(long?L.w*.7:L.w):L.census?(long?1.6:2):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:L.census?.75:undefined});
     seen.push(...pts.filter(p=>p.x>=x0&&p.x<=x1).map(p=>p.y));
     const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
-    if((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint)){
+    if(!spec.quarters&&((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint))){
       for(const d of src){if(d[0]<x0||d[0]>x1)continue;
         const when=spec.dots==='conf'?'released '+fdate(d[3]):spec.yearly?'year to '+xMonth(d[0]):spec.unit==='gini'?(L.id==='oecdGiniMed'?d[3].slice(0,4):(+d[3].slice(0,4)-1)+'–'+d[3].slice(2,4)):xMonth(d[0]);
         const printed=spec.dots==='conf'?(L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])):U.fmt(d[1]);
@@ -378,11 +393,33 @@ const freeColour=()=>[0,2,3,4,5,6,7].find(i=>![...LIT.values()].includes(i));
 const paint=L=>({...L,color:'var(--cy'+LIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au',dash:undefined});
 const litLanes=()=>[...LIT.keys()].map(id=>cmpLanes().find(L=>L.id===id)).map(paint);
 const greyLanes=()=>cmpLanes().filter(L=>!LIT.has(L.id));
+/* house prices: [dek, events, the table's caption]; its countries are coloured and sent back as the
+   housing chart's are, with colours of their own */
+const PRICE_VIEWS={incomes:['House prices against incomes, where 100 is the long-run average','hpIncomes','House prices against incomes'],
+  real:['House prices after inflation, where 100 is 1970','hpReal','House prices after inflation'],
+  countries:['House prices after inflation, 100 at the start of the time shown; grey lines are other countries','hpCountries','House prices after inflation by country']};
+let PRICE_V=DATA.prices.first;
+$$('#price-view button').forEach(b=>{if(b.dataset.v==='incomes'&&!DATA.prices.incomes)b.remove();else b.setAttribute('aria-checked',String(b.dataset.v===PRICE_V))});
+const HPLIT=new Map([['au',1],['nz',2],['ca',0],['us',3],['gb',4]]);
+const QEND=['03-31','06-30','09-30','12-31'];
+const PRICES_ABROAD=DATA.prices.countries.map(c=>{const y=+c.from.slice(0,4),q=(+c.from.slice(5,7))/3-1;
+  const dates=c.v.map((v,i)=>{const n=y*4+q+i;return Math.floor(n/4)+'-'+QEND[n%4]});
+  return {id:c.id,name:c.name,abbr:c.abbr,dates,line:c.v.map((v,i)=>[isoX(dates[i]),v])}});
+/* the countries on one footing for the window shown: each at 100 in the window's first quarter (never
+   before Australia's first), those without that quarter, or stopped before it, left out */
+const priceBase=()=>{const au=PRICES_ABROAD.find(L=>L.id==='au');const [a]=winRange(CH.prices?CH.prices.win:WIN);
+  const i=au.line.findIndex(p=>p[0]>=a-1e-6);return au.dates[Math.max(0,i)]};
+const rebased=()=>{const at=priceBase();return PRICES_ABROAD.map(L=>{const i=L.dates.indexOf(at);if(i<0||i>=L.dates.length-1)return null;const k=100/L.line[i][1];
+  return {...L,since:at,line:L.line.slice(i).map(p=>[p[0],Math.round(p[1]*k*10)/10]),dates:L.dates.slice(i)}}).filter(Boolean)};
+const priceLit=all=>[...HPLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+HPLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'}));
+const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE_V];
 const homeUnit=()=>HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():DATA.housing[HOME_V];
 const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>DATA.living.find(m=>m.id===LIVE);
 const specs={
+  prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
+    const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
   consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
   inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
     :{ev:'inflation',lanes:DATA.inflation.gap,unit:'pts',zero:true,zeroWords:{up:'▲ Above target',dn:'▼ Below target'},dots:'prints',ends:'values'},
@@ -394,6 +431,7 @@ const specs={
   housing:()=>({ev:homeKey()==='compareDone'?'compareDone':HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values',...(HOME_V==='compare'?{grey:greyLanes(),allEnds:true}:{})}),
 };
 const notes={
+  prices:c=>{$('#prices-src').textContent=DATA.prices.note[PRICE_V]},
   housing:c=>{$('#housing-src').textContent=DATA.housing.note[homeKey()]},
   population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
@@ -407,7 +445,14 @@ const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchM
 const countryKeys=()=>{const rest=greyLanes().sort((a,b)=>a.name.localeCompare(b.name));
   return litLanes().map(L=>{const iso=L.dates.at(-1);return `<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.ratio.fmt(lastOf(L)[1])}</b><small>${L.annual?iso.slice(0,4):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`}).join('')
     +(LIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const priceKeys=()=>{const all=rebased(),lit=priceLit(all),rest=all.filter(L=>!HPLIT.has(L.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const gone=[...HPLIT.keys()].filter(id=>!all.some(L=>L.id===id)).map(id=>PRICES_ABROAD.find(L=>L.id===id));
+  const chip=(L,figure,pick)=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:var(--cy${HPLIT.get(L.id)})"${pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} ${figure}${pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.map(L=>chip(L,`<b>${f1(lastOf(L)[1])}</b><small>${qtr(L.dates.at(-1))}</small>`,L.pick)).join('')
+    +gone.map(L=>chip(L,`<small>from ${qtr(L.dates[0])}</small>`,L.id!=='au')).join('')
+    +(HPLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
+  prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
   housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>printRead(L,homeUnit(),yearTo)).join(''),
   population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
   consumers:()=>DATA.consumer.lanes.map(confRead).join(''),
@@ -418,8 +463,9 @@ const readsFor={
 };
 const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],businesses:()=>[DATA.business.lanes,'idx','Business confidence'],
   inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
+  prices:()=>[priceLanes(),'idx',PRICE_VIEWS[PRICE_V][2]],
   housing:()=>[homeLanes(),homeUnit(),homeKey()==='compareDone'?DONE_VIEW[2]:HOME_VIEWS[HOME_V][4]]};
-const paintExtra=id=>{if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u);
+const paintExtra=id=>{if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u);
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
   el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
 $$('.ecp .src').forEach(src=>{
@@ -433,16 +479,24 @@ const CH={};
 /* this term for confidence, set beside past terms; ten years for the official series, whose quarters
    leave a term only a handful of points */
 /* population from its first quarter: the long run is its story */
-const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',housing:'all'};
-['consumers','inflation','living','jobs','businesses','population','housing'].forEach(id=>{
-  const lo=()=>Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
+const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',prices:'all',housing:'all'};
+['consumers','inflation','living','jobs','businesses','population','prices','housing'].forEach(id=>{
+  /* the countries' lines start where the window does, so its reach is Australia's own */
+  const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
-  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):undefined})});
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
 });
 const redraw=id=>{paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
+function togglePrice(id){if(id==='au'||PRICE_V!=='countries')return;if(HPLIT.has(id))HPLIT.delete(id);else{if(HPLIT.size>=COLOURS)return;HPLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...HPLIT.values()].includes(i)))}redraw('prices')}
+$('#prices-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)togglePrice(b.dataset.c)});
+$('#prices-reads').addEventListener('change',e=>{if(e.target.value)togglePrice(e.target.value)});
+$('#price-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===PRICE_V)return;PRICE_V=b.dataset.v;$$('#price-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
+  $('#prices-h').textContent=DATA.prices.head[PRICE_V];$('#prices-dek').textContent=PRICE_VIEWS[PRICE_V][0];redraw('prices')});
+/* a new window is a new starting point: the countries' figures follow it */
+document.addEventListener('click',e=>{if(PRICE_V==='countries'&&e.target.closest&&e.target.closest('#prices [data-win],#prices .ctl>button'))paintExtra('prices')});
 function toggleCountry(id){if(id==='au'||HOME_V!=='compare')return;if(LIT.has(id))LIT.delete(id);else{if(LIT.size>=COLOURS)return;LIT.set(id,freeColour())}redraw('housing')}
 $('#housing-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleCountry(b.dataset.c)});
 $('#housing-reads').addEventListener('change',e=>{if(e.target.value)toggleCountry(e.target.value)});

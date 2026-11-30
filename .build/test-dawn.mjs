@@ -1489,7 +1489,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const POPDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population.json"), "utf8"));
   const POPHIST = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population-history.json"), "utf8"));
   const PEERDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "homes-peers.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA);
+  const PRICEDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "house-prices.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA);
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -1585,6 +1586,33 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     let broke = null; try { new Function(code); } catch (e) { broke = e.message; }
     ok(broke === null, "economy: the built page's script parses: " + broke);
   }
+  /* house prices (their chart's quarters are "2000-06-30" even where a head says "June quarter") */
+  { const HP = await import("./house-prices.mjs"), P = EC.prices;
+    eq(HP.guard(PRICEDATA).filter((x) => PRICEDATA.incomes || !x.startsWith("incomes")).length, 0, "prices: the filed series pass the guard");
+    ok(HP.guard({ ...PRICEDATA, real: { ...PRICEDATA.real, AU: { from: "1990-03-31", v: PRICEDATA.real.AU.v.slice(80) } } }, PRICEDATA).length > 0, "prices: a series that loses its start is refused");
+    ok(HP.guard({ ...PRICEDATA, incomes: null }, { ...PRICEDATA, incomes: { from: "1970-03-31", v: [1] } }).length > 0, "prices: incomes, once read, may not be lost");
+    const csv = 'REF_AREA,TIME_PERIOD,OBS_VALUE,MEASURE,Label\nAU,2000-Q2,2,X,"a, b"\nAU,2000-Q1,1,X,c\nAU,2000-Q1,9,Y,d\nNZ,2000-Q1,,X,e';
+    eq(JSON.stringify(HP.quarterly(csv, { MEASURE: "X" })), JSON.stringify({ AU: [["2000-03-31", 1], ["2000-06-30", 2]] }), "prices: quarters in order, the measure asked for alone");
+    eq(JSON.stringify(HP.run([["2000-03-31", 1], ["2000-09-30", 2], ["2000-12-31", 3]])), JSON.stringify({ from: "2000-09-30", v: [2, 3] }), "prices: a gap ends a series");
+    const unread = { incomes: null, real: "2026-06-30" };
+    eq(HP.staleSeries(unread, Date.parse("2026-12-01")).join(), "", "prices: unread incomes don't fail the daily pass before their day");
+    eq(HP.staleSeries(unread, Date.parse("2026-12-20")).join(), "incomes", "prices: after it they do");
+    eq(HP.staleSeries({ incomes: "2025-06-30", real: "2026-06-30" }, Date.parse("2026-12-01")).join(), "incomes", "prices: an old series is stale");
+    eq(HP.quarterEnd("2000-12-31", 5), "2002-03-31", "prices: quarters count across years");
+    eq(P.first, PRICEDATA.incomes ? "incomes" : "real", "prices: the chart opens on incomes once they are on file");
+    eq(P.real[0].line[0][1], 100, "prices: Australia starts at 100");
+    eq(P.countries.length, Object.keys(PRICEDATA.real).length, "prices: every economy is sent");
+    ok(P.countries.every((c) => HP.AREAS[c.id === "ea" ? "XM" : c.id.toUpperCase()] === c.name), "prices: every economy is named");
+    const q = (vals) => vals.map((v, i) => [HP.quarterEnd("2000-03-31", i), v]);
+    eq(E.incomesHead(q([90, 120, 130])), "Australian house prices are 30% higher against incomes than their average since 2000, a record high", "prices: above its average at a record");
+    eq(E.incomesHead(q([90, 130, 105])), "Australian house prices are in line with their average since 2000", "prices: near its average");
+    eq(E.realHead(q([100, 300, 453])), "After inflation, Australian house prices are 4.5 times their 2000 level, a record high", "prices: a record");
+    eq(E.realHead(q([100, 300, 299])), "After inflation, Australian house prices are 3.0 times their 2000 level, just off the record set in the June quarter of 2000", "prices: just off");
+    eq(E.realHead(q([100, 200, 150])), "After inflation, Australian house prices are 50% above their 2000 level, 25% below the record set in the June quarter of 2000", "prices: well off");
+    const ab = (au, ...o) => E.pricesAbroadHead({ AU: q([100, au]), XM: q([100, 999]), ...Object.fromEntries(o.map((v, i) => ["C" + i, q([100, v])])) });
+    eq(ab(150, 120, 130, 180), "Since 2000 real house prices have risen more in Australia than in 2 of 3 other countries", "prices: most rose less, the euro area aside");
+    eq(ab(110, 120, 130, 105), "Since 2000 real house prices have risen less in Australia than in 2 of 3 other countries", "prices: most rose more");
+    for (const [, code] of fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8").matchAll(/id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/g)) ok(JSON.parse(code).prices.countries.length > 50, "prices: the built page carries the countries"); }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
   eq(Object.keys(EC.events).join(), EV.ECON_CHARTS.join(), "economy: a list of events for every chart");

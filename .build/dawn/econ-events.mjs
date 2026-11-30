@@ -11,7 +11,7 @@
    Charts: consumers, businesses, inflation, jobs, hhdi, earn, gdppc, prod, gini, population, and
    the homes chart's four: housing (its People per home view), homes (Homes per person and
    Counts), as an event that lifts one measure can lower the other, mix (What's built) and compare
-   (Other countries). This term's rate rises, budget and fuel crisis are the main site's own events
+   (Other countries); and house prices' three: hpIncomes, hpReal and hpCountries. This term's rate rises, budget and fuel crisis are the main site's own events
    (economy-data.mjs adds them from there: SITE_EVENTS). */
 export const ECON_EVENTS = [
   /* ---------- before the 1950s: population alone reaches back here ---------- */
@@ -40,6 +40,7 @@ export const ECON_EVENTS = [
     for: { homes: { t: "Completions fell to about 110,000 in 1983, or 7.1 per 1,000 residents." }, jobs: { t: "Unemployment passed 10% in 1983." },
       housing: { t: "Net migration more than halved between 1982 and 1984." } } },
   { d: "1984-02-01", s: "Medicare", l: "Medicare begins", t: "Much health spending left the consumer price index, which lowered measured inflation for a year.", on: { inflation: 2 } },
+  { d: "1987-07-01", s: "Late-80s boom", l: "The late-1980s price boom", t: "Real house prices rose about a third from March 1987 to June 1989.", on: { hpReal: 2 } },
   { d: "1987-10-20", s: "1987 crash", l: "October 1987 sharemarket crash", t: "Share prices collapsed worldwide.", on: { consumers: 2 } },
   { d: "1988-03-01", s: "Migration peak", l: "The late-1980s migration peak", t: "Net migration passed 170,000 in 1988 as completions dipped, lifting people added per new home above two.", on: { housing: 2 } },
   { d: "1990-07-01", s: "1990s recession", l: "The 1990–91 recession", t: "High interest rates ended in recession.", on: { homes: 2, population: 2, housing: 1, inflation: 1, jobs: 1, consumers: 1, hhdi: 1, gdppc: 1, prod: 2 },
@@ -53,11 +54,13 @@ export const ECON_EVENTS = [
     for: { homes: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001, or 6.3 per 1,000 residents." }, inflation: { t: "The new 10% tax added a one-off jump: annual inflation was about 6% for a year." },
       housing: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001 and the ratio jumped." },
       hhdi: { t: "The tax raised prices, while income tax cuts and higher payments came with it." } } },
+  { d: "2000-07-01", s: "First home grant", l: "The First Home Owner Grant begins", t: "A grant for first buyers began with the GST. Real prices rose by nearly half from mid-2000 to the end of 2003.", on: { hpReal: 2 } },
   { d: "2006-09-30", s: "New count", l: "The ABS changes how it counts migrants", t: "Arrivals now count after 12 months in any 16, which raises net migration and so people added per new home.", on: { housing: 2 } },
   { d: "2007-01-01", s: "Resources boom", l: "The resources boom draws migrants", t: "Net migration climbed to about 316,000 in 2008, then a record.", on: { homes: 1, population: 1, housing: 1 },
     for: { homes: { t: "Migration surged while completions stayed near 145,000 to 155,000 a year. The faster-growing population is much of why homes per person run low through the Rudd–Gillard–Rudd years, 6.8 per 1,000 on average." }, housing: { t: "Net migration climbed to a then-record 316,000 in 2008 while completions stayed near 145,000. It began under Howard and is much of why the Rudd–Gillard–Rudd years run high." } } },
-  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1 },
-    for: { compare: { t: "US approvals per 1,000 residents fell from 6.1 in 2006 to 1.9 in 2009, and New Zealand’s from 6.2 to 3.4. Australia’s were back to 8.2 by 2010." },
+  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { hpIncomes: 2, hpReal: 1, hpCountries: 1, compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1 },
+    for: { hpReal: { t: "Real prices fell 7% from March 2008 to March 2009, and were past their old level by mid-2010." }, hpCountries: { t: "From late 2007 to early 2009 real prices fell 21% in the UK, 20% in the US, 13% in New Zealand and 8% in Canada and Australia." },
+      compare: { t: "US approvals per 1,000 residents fell from 6.1 in 2006 to 1.9 in 2009, and New Zealand’s from 6.2 to 3.4. Australia’s were back to 8.2 by 2010." },
       homes: { t: "Credit tightened, and completions stayed flat as the population grew quickly: 6.7 per 1,000 residents in 2009." }, housing: { t: "Credit tightened and completions stayed flat just as migration peaked: 3.2 people were added per home completed in 2008." },
       inflation: { t: "Inflation fell from about 5% to near 1% in 2009." },
       jobs: { t: "Unemployment rose from about 4% to near 6%, far short of past recessions." } } },
@@ -70,8 +73,10 @@ export const ECON_EVENTS = [
       homes: { t: "Completions climbed to a record 221,000 in the year to March 2017, 8.7 per 1,000 residents by late 2016. Even so, the Abbott–Turnbull–Morrison years average 7.8, below the long-run figure." } } },
 
   /* ---------- 2020 on ---------- */
-  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1 },
-    for: { compare: { t: "Building was approved faster in the next year or so: in 2021, 8.9 homes per 1,000 residents in Australia, 9.6 in New Zealand and 5.2 in the US." },
+  { d: "2017-12-01", s: "2017–19 fall", l: "Prices turn down", t: "Real prices fell 11% from December 2017 to June 2019.", on: { hpReal: 2 } },
+  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1 },
+    for: { hpReal: { t: "Real prices rose 23% from September 2020 to March 2022." }, hpCountries: { t: "From late 2019 to late 2021 real prices rose 36% in New Zealand, 23% in Australia, 18% in the US, 17% in Canada and 8% in the UK." },
+      compare: { t: "Building was approved faster in the next year or so: in 2021, 8.9 homes per 1,000 residents in Australia, 9.6 in New Zealand and 5.2 in the US." },
       homes: { t: "Building carried on through lockdowns, with completions near 180,000 in 2020, while borders closed." }, population: { t: "Borders closed: net migration was negative, about −85,000 in the year to June 2021." },
       housing: { t: "Borders closed while building carried on: people added per home completed fell to about 0.1 in the year to March 2021." },
       jobs: { t: "Lockdowns lifted unemployment above 7%; JobKeeper kept many people counted as employed." },
@@ -87,8 +92,9 @@ export const ECON_EVENTS = [
       housing: { t: "Migration rebounded to a record 556,000 while completions stayed near 175,000, taking the ratio to its highest on the chart, 3.8 in the year to September 2023." },
       jobs: { t: "As the economy reopened, unemployment fell to about 3.4%, the lowest on the chart." } } },
   { d: "2022-02-24", s: "Ukraine war", l: "Russia invades Ukraine", t: "Energy prices jumped on top of pandemic supply snags; inflation neared 8% by December.", on: { inflation: 1 } },
-  { d: "2022-05-03", s: "Rate rises", l: "The Reserve Bank starts raising rates", t: "The first rise from the pandemic’s 0.1% cash rate; more followed into 2023.", on: { consumers: 1, businesses: 2, hhdi: 1, earn: 1 },
-    for: { hhdi: { t: "Higher mortgage interest, with high inflation, cut real income per person." },
+  { d: "2022-05-03", s: "Rate rises", l: "The Reserve Bank starts raising rates", t: "The first rise from the pandemic’s 0.1% cash rate; more followed into 2023.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 2, consumers: 1, businesses: 2, hhdi: 1, earn: 1 },
+    for: { hpReal: { t: "Real prices fell 12% from March 2022 to March 2023, then climbed back to a record by March 2026." }, hpCountries: { t: "From late 2021 to early 2023 real prices fell 20% in New Zealand, 12% in Australia, 11% in Canada and 5% in the UK, and barely moved in the US." },
+      hhdi: { t: "Higher mortgage interest, with high inflation, cut real income per person." },
       earn: { s: "Inflation surge", l: "Prices outrun pay", t: "Inflation ran well ahead of wage rises, so real earnings fell." } } },
   { d: "2023-03-31", s: "Builder failures", l: "Builders fail as costs jump", t: "Porter Davis and other builders collapsed after costs surged; completions stayed near 175,000.", on: { homes: 1, housing: 2 }, for: { homes: { t: "Porter Davis and other builders collapsed after costs surged. Completions stayed near 175,000 as the population grew, and by 2025 were at a record low per person, 6.2 per 1,000." } } },
   { d: "2024-07-01", s: "Power rebates", l: "Electricity rebates", t: "Government energy bill rebates held down measured inflation for a time.", on: { inflation: 2 } },
@@ -103,7 +109,7 @@ export const SITE_EVENTS = {
 };
 
 /* one list per chart: [{ d, s, l, t, rank }], oldest first */
-export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare"];
+export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries"];
 export function econEvents(site) {
   const own = Object.entries(SITE_EVENTS).map(([d, on]) => {
     const e = site.find((q) => q.d === d);

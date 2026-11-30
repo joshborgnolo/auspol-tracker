@@ -9,6 +9,9 @@
      every figure printed is the house's own.
    - The macro series are the prints, joined as they are.
 
+   - House prices are data/house-prices.json (house-prices.mjs): the OECD's price-to-income ratio,
+     redrawn against its own average, and the BIS's prices after inflation, which the page puts on
+     one starting point for whatever window is shown.
    - Population and new homes are data/population.json (population.mjs): the ABS's quarterly count
      and its two sources, and dwellings completed and approved in new building work. Before the
      quarterly count there are the calendar years from 1861 (data/population-history.json). They are
@@ -44,6 +47,7 @@
 
 import { econEvents } from "./econ-events.mjs";
 import { EUROPE, euPer1000 } from "../homes-peers.mjs";
+import { AREAS, rowsOf } from "../house-prices.mjs";
 
 export const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = MONF.map((m) => m.slice(0, 3));
@@ -410,6 +414,66 @@ export function housingData(population, history, peers) {
   };
 }
 
+/* ---------- house prices ---------- */
+const QUARTER = { "03": "March", "06": "June", "09": "September", 12: "December" };
+const theQuarter = (iso) => "the " + QUARTER[iso.slice(5, 7)] + " quarter of " + iso.slice(0, 4);
+/* the ratio against its own average: the OECD's base year means nothing to a reader */
+export function incomesHead(series) {
+  const [date, v] = series.at(-1), first = series[0][0].slice(0, 4), max = Math.max(...series.map((r) => r[1])), pct = Math.round(Math.abs(v - 100));
+  const off = pct < IN_LINE ? "in line with their average since " + first : pct + "% " + (v > 100 ? "higher" : "lower") + " against incomes than their average since " + first;
+  const top = v >= max ? ", a record high" : "";
+  return "Australian house prices are " + off + top;
+}
+/* how many times over, and the distance from the record */
+export function realHead(series) {
+  const [date, v] = series.at(-1), [first, base] = series[0];
+  const times = v / base, said = (times >= 2 ? times.toFixed(1) + " times" : Math.round((times - 1) * 100) + "% above") + " their " + first.slice(0, 4) + " level";
+  const peak = series.reduce((m, r) => (r[1] > m[1] ? r : m));
+  const below = (1 - v / peak[1]) * 100;
+  const where = peak[0] === date ? "a record high" : below < 1 ? "just off the record set in " + theQuarter(peak[0])
+    : Math.round(below) + "% below the record set in " + theQuarter(peak[0]);
+  return "After inflation, Australian house prices are " + said + ", " + where;
+}
+/* Australia's rise since COMPARE_SINCE among the economies with that quarter and one within a year
+   of Australia's latest, each to its own latest. The euro area is no country */
+export const COMPARE_SINCE = "2000-03-31";
+export function pricesAbroadHead(real) {
+  const au = real.AU, newest = au.at(-1)[0];
+  const rise = (s) => { const base = s.find((r) => r[0] === COMPARE_SINCE); return base && s.at(-1)[0] > +newest.slice(0, 4) - 1 + newest.slice(4) ? s.at(-1)[1] / base[1] : null; };
+  const a = rise(au), others = Object.entries(real).filter(([k]) => k !== "AU" && k !== "XM").map(([, s]) => rise(s)).filter((v) => v != null);
+  const n = others.length, below = others.filter((v) => v < a).length;
+  const year = COMPARE_SINCE.slice(0, 4);
+  return below * 2 >= n ? "Since " + year + " real house prices have risen more in Australia than in " + below + " of " + n + " other countries"
+    : "Since " + year + " real house prices have risen less in Australia than in " + (n - below) + " of " + n + " other countries";
+}
+export function priceData(prices) {
+  /* the OECD's ratio, absent until it has once been read: the chart then opens on prices */
+  const raw = prices.incomes ? rowsOf(prices.incomes) : null, mean = raw && raw.reduce((s, r) => s + r[1], 0) / raw.length;
+  const incomes = raw && raw.map(([d, v]) => [d, v / mean * 100]);
+  const real = Object.fromEntries(Object.entries(prices.real).map(([k, s]) => [k, rowsOf(s)]));
+  /* Australia from its first quarter at 100 */
+  const au = real.AU.map(([d, v]) => [d, v / real.AU[0][1] * 100]);
+  const lane = (set) => ({ line: set.map(([d, v]) => [r4(isoX(d)), r2(v)]), dates: set.map(([d]) => d) });
+  const first = au[0][0].slice(0, 4);
+  return {
+    first: incomes ? "incomes" : "real",
+    incomes: incomes && [{ id: "au", name: "Prices to incomes", abbr: "Australia", color: "var(--kb)", ...lane(incomes) }],
+    real: [{ id: "au", name: "Real house prices", abbr: "Australia", color: "var(--kb)", ...lane(au) }],
+    /* sent as printed, a first quarter and a value a quarter: the page makes the lines, and puts each
+       window's countries on one starting point. 61 of them spelt out would double the page */
+    countries: Object.entries(prices.real).map(([k, s]) => ({ id: k === "XM" ? "ea" : k.toLowerCase(), name: AREAS[k],
+      abbr: k === "US" ? "US" : k === "GB" ? "UK" : k === "NZ" ? "NZ" : AREAS[k], from: s.from, v: s.v })),
+    head: { incomes: incomes && incomesHead(incomes), real: realHead(au), countries: pricesAbroadHead(real) },
+    note: {
+      incomes: incomes && "House prices over disposable income per person, quarterly (OECD), set so that its average since " + first
+        + " is 100. It says whether prices have outrun incomes, not what a loan costs: interest rates, deposits and repayments aren’t in it.",
+      real: "House prices less consumer price inflation, quarterly (Bank for International Settlements), set so that the first quarter of " + first + " is 100.",
+      countries: "House prices less consumer price inflation, quarterly (Bank for International Settlements). Every line starts at 100 in the first quarter shown, so it reads how far prices have moved since, never whether homes cost more in one country than another. A country whose figures begin later, or have stopped by then, isn’t drawn: a shorter window brings in more. Countries don’t measure house prices alike. The headline compares rises since "
+        + COMPARE_SINCE.slice(0, 4) + " whatever the window.",
+    },
+  };
+}
+
 /* ---------- the opening screen's context lines ---------- */
 const MON_YEAR = (iso) => MON[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const signed = (v) => (v > 0 ? "+" : "") + f1(v) + "%";
@@ -454,7 +518,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers) {
+export function economyData(D, base, population, history, peers, prices) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -521,6 +585,7 @@ export function economyData(D, base, population, history, peers) {
   return {
     population: populationData(population, history),
     housing: housingData(population, history, peers),
+    prices: priceData(prices),
     asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

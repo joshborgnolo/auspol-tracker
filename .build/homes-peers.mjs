@@ -46,10 +46,12 @@ const FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=";
 const ESTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/";
 const EU_PERMITS = "sts_cobp_a?format=JSON&lang=en&indic_bt=BPRM_DW&cpa2_1=CPA_F41001_X_410014&unit=THS";
 const EU_POP = "demo_gind?format=JSON&lang=en&indic_de=JAN";
-/* Eurostat's code for each, and the name drawn */
-export const EUROPE = { EU27_2020: "European Union", AT: "Austria", BE: "Belgium", BG: "Bulgaria", HR: "Croatia", CY: "Cyprus",
+/* Eurostat's code for each, and the name drawn. Cyprus and Malta, EU members of about a million and
+   under, are left out: their permit rates swing far above everyone else's. The EU line is
+   Eurostat's own total, so it still holds them */
+export const EUROPE = { EU27_2020: "European Union", AT: "Austria", BE: "Belgium", BG: "Bulgaria", HR: "Croatia",
   CZ: "Czechia", DK: "Denmark", EE: "Estonia", FI: "Finland", FR: "France", DE: "Germany", EL: "Greece", HU: "Hungary",
-  IE: "Ireland", IT: "Italy", LV: "Latvia", LT: "Lithuania", LU: "Luxembourg", MT: "Malta", NL: "Netherlands", NO: "Norway",
+  IE: "Ireland", IT: "Italy", LV: "Latvia", LT: "Lithuania", LU: "Luxembourg", NL: "Netherlands", NO: "Norway",
   PL: "Poland", PT: "Portugal", RO: "Romania", SK: "Slovakia", SI: "Slovenia", ES: "Spain", SE: "Sweden", TR: "Turkey",
   UK: "United Kingdom" };
 /* the one country whose figures are known to have stopped */

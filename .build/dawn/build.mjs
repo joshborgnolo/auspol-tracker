@@ -398,13 +398,13 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   /* the economy page (template-economy.html): the main site's Economic sentiment figures
      (economy-data.mjs), its opening screen written here */
   const dataFile = (name) => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
-  const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"));
+  const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
     markup: { stats: () => ecMarkup.stats },
     fill: { consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
       livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
-      populationHead: (E) => E.population.head, housingHead: (E) => E.housing.head.person } });
+      populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person } });
   /* the preference flows page (template-prefs.html): what voters say they would do with their
      preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
   const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);
