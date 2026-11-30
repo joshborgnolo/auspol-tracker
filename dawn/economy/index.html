@@ -730,8 +730,10 @@ const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4)
 /* this term's events, less the parties' own changes of hand (the main site's rule for these charts) */
 const EVENTS=DATA.events.filter(e=>!['2025-05-20','2025-12-08','2026-01-22','2026-02-12'].includes(e.d)).map(e=>({...e,x:isoX(e.d)}));
 const ALL_TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
-const FIRSTX=Math.min(...DATA.consumer.lanes.map(l=>l.line[0][0]),DATA.jobs.lanes[0].line[0][0]);
-const TERMS=ALL_TERMS.filter(t=>t.b==null||t.b>Math.min(FIRSTX,1973));
+/* every term any chart on the page reaches: each chart's window stops at its own first reading,
+   but its government shading needs the terms back to there (inflation starts in 1949) */
+const FIRSTX=Math.min(...[DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
+const TERMS=ALL_TERMS.filter(t=>t.b==null||t.b>Math.floor(FIRSTX));
 const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
 const HIST={terms:[{a:0}]},PVSEL=new Set();
 
