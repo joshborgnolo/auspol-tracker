@@ -95,9 +95,16 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .rws{list-style:none;margin:0;padding:0}
 .axis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"st";padding:14px 4px 2px;color:var(--mute)}
 .rw{border-bottom:1px solid var(--rule)}
-.rw>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;padding:12px 4px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nx" "rh rh" "st st";column-gap:12px;row-gap:5px}
-.rw>button:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
-.rw>button:focus-visible{outline:2px solid var(--ink2);outline-offset:-2px}
+.rw>.hit{position:relative;box-sizing:border-box;padding:12px 4px;border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nx" "rh rh" "st st";column-gap:12px;row-gap:5px}
+.rw>.hit:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.rw .tg{all:unset;cursor:pointer}
+.rw .tg::after{content:"";position:absolute;inset:0;border-radius:8px}
+.rw .tg:focus-visible::after{outline:2px solid var(--ink2);outline-offset:-2px}
+/* a pollster's name goes to where it publishes; in a row it sits above the button's cover */
+a.pn{color:inherit;text-decoration:none;position:relative;z-index:1;border-radius:3px}
+a.pn i{font-style:normal;font-weight:400;font-size:.78em;color:var(--mute);margin-left:2px}
+a.pn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .rw .nm{grid-area:nm;min-width:0}
 .rw .nm b{font-weight:600}
 .rw .nm small{display:block;font-size:13px;color:var(--mute)}
@@ -106,7 +113,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .rw .nx b{font-weight:600;white-space:nowrap}
 .rw .nx small{display:block;font-size:13px;color:var(--mute);white-space:nowrap}
 .rw .nx.miss b,.rw .nx.miss small{color:var(--alp)}
-.rw.subr>button{padding-left:22px}
+.rw.subr>.hit{padding-left:22px}
 .rw.subr .nm b{font-weight:500}
 .st{grid-area:st;display:block;min-width:0;height:26px}
 .st svg{display:block;width:100%;height:26px;overflow:visible}
@@ -136,9 +143,9 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .scroll{overflow-x:auto}
 .note{font-size:13.5px;color:var(--mute);margin:32px 0 0;line-height:1.5;max-width:72ch}
 @media (min-width:900px){
-.rw>button,.axis{grid-template-columns:minmax(140px,1.05fr) minmax(170px,1.25fr) minmax(0,3fr) 11.5rem;grid-template-areas:"nm rh st nx";align-items:center;column-gap:16px}
+.rw>.hit,.axis{grid-template-columns:minmax(140px,1.05fr) minmax(170px,1.25fr) minmax(0,3fr) 11.5rem;grid-template-areas:"nm rh st nx";align-items:center;column-gap:16px}
 .axis{grid-template-areas:". . st ."}
-.rw.subr>button{padding-left:4px}
+.rw.subr>.hit{padding-left:4px}
 .rw.subr .nm{padding-left:16px}
 }
 /* the mark's sun: the hero in miniature, on its sky, beside the name once the hero has scrolled away */
@@ -234,6 +241,12 @@ function project(){
 const clientOf=h=>{const m=SUB_RE.exec(h),c=ND.clients[m?m[1]:h];return c?(/^self/i.test(c)?'self-published':c):''};
 const tagOf=r=>r.tracked?(TRACK[r.tracked]||''):clientOf(r.pollster);
 const isLate=r=>r.loose?r.missed:(r.overdue&&r.inDays<0);
+/* where a pollster publishes: its own page on the cadence table, or for an MRP or pooled series
+   with none, its parent's */
+const siteOf=h=>{const m=SUB_RE.exec(h),own=CAD.get(h),up=m&&CAD.get(m[1]);return (own&&own.site)||(up&&up.site)||''};
+/* a pollster's name, linked to that page wherever the page names one as an entry (not in its prose).
+   The word joiner keeps the arrow on the name's line */
+const named=h=>{const u=siteOf(h),m=SUB_RE.exec(h);return u?`<a class="pn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Where ${esc(m?m[1]:h)} publishes">${esc(h)}\u2060<i aria-hidden="true">↗</i></a>`:esc(h)};
 const rhythmOf=r=>SUB_RE.test(r.pollster)?W.subRhythm(r,relN(r.pollster)):W.rhythm(r);
 
 /* ---- the weeks ahead: late slots first, then each day's, then the windows, then anyone further out ---- */
@@ -247,7 +260,7 @@ function item(r,ctx,pr){
   }else{wh=nw.date;sb=[nw.sub,r.tracked?TRACKW[r.tracked]:''].filter(Boolean).join(' · ')}
   const g=ctx==='late'?'late':r.loose?'win':'';
   const tag=tagOf(r);
-  return `<li class="it"><i class="g ${g}${r.tracked?' tr':''}" aria-hidden="true"></i><span class="nm"><b>${esc(r.pollster)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="wh">${esc(wh)}</span>${sb?`<span class="sb">${esc(sb)}</span>`:''}</li>`;
+  return `<li class="it"><i class="g ${g}${r.tracked?' tr':''}" aria-hidden="true"></i><span class="nm"><b>${named(r.pollster)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="wh">${esc(wh)}</span>${sb?`<span class="sb">${esc(sb)}</span>`:''}</li>`;
 }
 const flat=(h,items,cls)=>`<div class="wk${cls?' '+cls:''}"><h3>${h}</h3><ul class="its flat">${items.join('')}</ul></div>`;
 function agenda(pr){
@@ -319,8 +332,8 @@ function axis(pr){
 const idOf=h=>'r-'+h.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function row(h,rows,pr,sub){
   const c=CAD.get(h)||rows[0],next=rows.find(r=>r.ahead===0)||rows[0],nw=W.nextWords(next,pr.now,sub),id=idOf(h),on=OPEN===h;
-  const tag=sub?'':tagOf(next),nm=h;
-  return `<li class="rw${sub?' subr':''}" id="${id}"><button type="button" aria-expanded="${on}" aria-controls="${id}-d" data-h="${esc(h)}"><span class="nm"><b>${esc(nm)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><span class="nx${nw.missed||isLate(next)?' miss':''}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></span></button><div class="det" id="${id}-d"${on?'':' hidden'}>${on?detail(h,rows,c,pr,sub):''}</div></li>`;
+  const tag=sub?'':tagOf(next);
+  return `<li class="rw${sub?' subr':''}" id="${id}"><div class="hit"><span class="nm"><b>${named(h)}</b>${tag?`<small>${esc(tag)}</small>`:''}</span><span class="rh">${esc(rhythmWords(next,sub))}</span><span class="st">${strip(h,rows,c,pr)}</span><button type="button" class="tg nx${nw.missed||isLate(next)?' miss':''}" aria-expanded="${on}" aria-controls="${id}-d" data-h="${esc(h)}" aria-label="${esc(h+': '+nw.date+', '+nw.sub+'. How this date is worked out')}"><b>${esc(nw.date)}</b><small>${esc(nw.sub)}</small></button></div><div class="det" id="${id}-d"${on?'':' hidden'}>${on?detail(h,rows,c,pr,sub):''}</div></li>`;
 }
 function rhythms(pr){
   const by=new Map(),subBy=new Map();
@@ -376,7 +389,7 @@ function record(){
   $('#rec-d').textContent=`Since ${S.sinceLabel||'September'} the site has logged each pollster’s next date before it came. ${o.h} of ${o.n} landed inside their window, and ${o.err===0?'at least half came out on the very day projected':'the median miss, from the window’s centre to the day the poll came out, was '+(o.err===1?'one day':W.num(o.err)+' days')}.${o.rolledN?` Of the dates moved on by a confirmed skip, ${o.rolledH} of ${o.rolledN} landed too.`:''}`;
   const rows=Object.entries(S.houses).filter(([,v])=>v.prim||v.rolled).sort((x,y)=>((y[1].prim||[0,0])[1]-(x[1].prim||[0,0])[1])||x[0].localeCompare(y[0]));
   const fr=v=>v?`${v[0]} of ${v[1]}`:'–';
-  $('#rec-t').innerHTML=`<thead><tr><th>Pollster</th><th>Landed</th><th>Median miss</th><th>After a skip</th></tr></thead><tbody>${rows.map(([h,v])=>`<tr><td>${esc(h)}</td><td>${fr(v.prim)}</td><td>${v.err==null?'–':v.err===1?'1 day':v.err+' days'}</td><td>${fr(v.rolled)}</td></tr>`).join('')}</tbody>`;
+  $('#rec-t').innerHTML=`<thead><tr><th>Pollster</th><th>Landed</th><th>Median miss</th><th>After a skip</th></tr></thead><tbody>${rows.map(([h,v])=>`<tr><td>${named(h)}</td><td>${fr(v.prim)}</td><td>${v.err==null?'–':v.err===1?'1 day':v.err+' days'}</td><td>${fr(v.rolled)}</td></tr>`).join('')}</tbody>`;
   $('#rec-n').textContent='A weekly pollster’s window is its one day, a monthly one’s can run a fortnight, so how often each lands doesn’t compare across pollsters. The median miss does.';
 }
 
@@ -391,9 +404,9 @@ function render(){
   $('#rows').innerHTML=rhythms(PR);
   const w=measure();if(w&&Math.abs(w-SW)>1){SW=w;$('#rows').innerHTML=rhythms(PR)}
 }
-$('#rows').addEventListener('click',e=>{const b=e.target.closest('.rw>button');if(!b)return;const h=b.dataset.h,on=OPEN!==h;
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('.rw .tg');if(!b)return;const h=b.dataset.h,on=OPEN!==h;
   if(OPEN&&OPEN!==h){const o=document.getElementById(idOf(OPEN));if(o){o.querySelector('button').setAttribute('aria-expanded','false');const d=o.querySelector('.det');d.hidden=true;d.innerHTML=''}}
-  OPEN=on?h:null;const li=b.parentElement,d=li.querySelector('.det');b.setAttribute('aria-expanded',String(on));
+  OPEN=on?h:null;const li=b.closest('.rw'),d=li.querySelector('.det');b.setAttribute('aria-expanded',String(on));
   if(on){const sub=li.classList.contains('subr'),rows=[...PR.P.rows,...PR.S.rows].filter(r=>r.pollster===h);d.innerHTML=detail(h,rows,CAD.get(h)||rows[0],PR,sub);d.hidden=false}else{d.hidden=true;d.innerHTML=''}});
 let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=measure();if(w&&Math.abs(w-SW)>1){SW=w;$('#rows').innerHTML=rhythms(PR)}},80)}).observe($('#rows'));
 record();render();
