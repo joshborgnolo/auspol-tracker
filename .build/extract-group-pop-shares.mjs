@@ -13,6 +13,10 @@
      aec.gov.au/_content/what/enrolment/stats/, Internet Archive copies; July
      2002 and 2004, else June). No ages or genders, so these years give state
      and seat type only;
+   - the 2004 election: the old site's page of its certified list by age and
+     state (Internet Archive): age and generation only, from the nation's
+     column. One cell is mistyped (Tasmania's 40–44) and put back from the
+     printed totals; the 17-year-olds its footnote counts are taken out;
    - 2007–2009: "Elector count by division, age groups and gender", a PDF a
      state – 2007's the election's certified list (on the AEC's site), 2008's
      and 2009's each June (Internet Archive);
@@ -43,7 +47,10 @@
    NOT HERE – education, language at home, housing and work status: the roll
    does not record them. No line is drawn rather than an estimate.
    Lines start at the first count that holds them – state and seat type 2002,
-   the rest 2007 – and before it nothing is drawn. */
+   age and generation 2004 (nothing counts ages in 2005 or 2006, so the line
+   runs straight from 2004 to 2007), gender 2007 – and before it nothing is
+   drawn. No count of the roll by age before 2002 was found (searched
+   December 2026). */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
@@ -66,6 +73,9 @@ const BY_STATE = [
   ["2008-06", (s) => archived("pdf/elector_count/2008/06/" + s + ".pdf")],
   ["2009-06", (s) => archived("Enrolment_stats/elector_count/2009/06/" + s + (/^(vic|wa|tas|nt)$/.test(s) ? ".PDF" : ".pdf"))],
 ];
+/* the 2004 election's certified list by age and state: no genders, no divisions. The same figures are in
+   both of the Archive's copies (December 2004 and April 2005) */
+const NATIONAL_2004 = WAYBACK + "20041205060929id_/http://www.aec.gov.au:80/_content/What/enrolment/age_list.htm";
 /* [year-month of the count, the AEC's file] */
 const SNAPSHOTS = [
   ["2010-07", "2010/elector-count-election-2010.pdf"],
@@ -200,6 +210,29 @@ function parseTotalsPage(html, when) {
   return divisions;
 }
 
+/* that page: a row an age band, a column a state and a total, then a TOTAL row. Every row must add across.
+   One cell is mistyped – Tasmania's 40–44 repeats its 35–39, and the row total was added from it – so the
+   columns are checked too: only Tasmania's and the total's may miss, by the same amount, which the printed
+   TOTAL row puts back. The first row's enrolled 17-year-olds, counted in its footnote, are taken out */
+function parseNational2004(html, when) {
+  const clean = (c) => c.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const labels = ["18*", "19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49", "50-54", "55-59", "60-64", "65-69", "70+", "TOTAL"], rows = {};
+  for (const tr of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...tr[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => clean(m[1]));
+    if (cells.length === 10 && labels.includes(cells[0])) rows[cells[0]] = cells.slice(1).map(figure);
+  }
+  if (Object.keys(rows).length !== labels.length) throw new Error(`${when}: ${Object.keys(rows).length} of ${labels.length} rows`);
+  for (const [label, v] of Object.entries(rows)) if (v.slice(0, 8).reduce((a, b) => a + b, 0) !== v[8]) throw new Error(`${when}: row ${label} doesn't add across`);
+  const ages = labels.slice(0, -1), miss = rows.TOTAL.map((t, i) => t - ages.reduce((a, l) => a + rows[l][i], 0)), tas = STATES.indexOf("TAS"), short = miss[8];
+  if (miss.some((d, i) => d !== (i === tas || i === 8 ? short : 0)) || (short && rows["40-44"][tas] !== rows["35-39"][tas])) throw new Error(`${when}: the columns are out by ${miss.join()}, not by the one known cell`);
+  const young = html.replace(/\s+/g, " ").match(/\* includes ([\d,]+) enrolled 17 year olds/);
+  if (!young) throw new Error(`${when}: no count of the 17-year-olds in the first row`);
+  const of = (l) => rows[l][8];
+  const bands = [of("18*") - figure(young[1]) + of("19"), ...ages.slice(2).map((l) => of(l) + (l === "40-44" ? short : 0))];
+  if (bands.length !== BANDS.length || bands.reduce((a, b) => a + b, 0) !== rows.TOTAL[8] - figure(young[1])) throw new Error(`${when}: the bands don't add to the printed total`);
+  return bands;
+}
+
 async function fetchSources() {
   const tmp = mkdtempSync(path.join(os.tmpdir(), "elector-count-")), rolls = [];
   /* the AEC answers at once; the Internet Archive refuses a fast client, so it is asked slowly and again */
@@ -225,7 +258,10 @@ async function fetchSources() {
     writeFileSync(pdf, bytes);
     return execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8", maxBuffer: 64e6 });
   };
-  for (const [when, url] of TOTALS) rolls.push({ when, file: url, divisions: parseTotalsPage((await get(url)).toString("latin1"), when) });
+  for (const [when, url] of TOTALS) {
+    rolls.push({ when, file: url, divisions: parseTotalsPage((await get(url)).toString("latin1"), when) });
+    if (when === "2004-07") rolls.push({ when: "2004-10", file: NATIONAL_2004, national: parseNational2004((await get(NATIONAL_2004)).toString("latin1"), "2004-10") });
+  }
   for (const [when, urlOf] of BY_STATE) {
     const texts = {};
     for (const state of STATES) texts[state] = pdfText(await get(urlOf(state.toLowerCase())), `${when}-${state}`);
@@ -237,7 +273,7 @@ async function fetchSources() {
     rolls.push({ when, file, divisions: parseCount(text, isCsv, when) });
   }
   /* the ABS's residents by single year of age at each June, to divide the roll's bands by birth year */
-  const url = "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/1.3..AUS.Q?startPeriod=2007-Q2";
+  const url = "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/1.3..AUS.Q?startPeriod=2004-Q2";
   const res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } });
   if (!res.ok) throw new Error(`ABS data API ${res.status}`);
   const [head, ...lines] = (await res.text()).trim().split(/\r?\n/).map((l) => l.split(","));
@@ -249,13 +285,13 @@ async function fetchSources() {
     (erp[q] ||= Array(83).fill(null))[+age - 18] = +r[at("OBS_VALUE")];
   }
   const latest = Object.keys(erp).sort().at(-1), ages = {};
-  for (const { when, divisions } of rolls) {
-    if (!Object.values(divisions)[0].b) continue;
+  for (const { when, divisions, national } of rolls) {
+    if (!national && !Object.values(divisions)[0].b) continue;
     const q = when.slice(0, 4) + "-Q2", use = erp[q] ? q : latest;
     if (erp[use].some((v) => v == null)) throw new Error(`ERP ${use}: a single year is missing`);
     ages[when] = { quarter: use, byAge: erp[use] };
   }
-  writeFileSync(SRC, JSON.stringify({ _about: "Built by .build/extract-group-pop-shares.mjs --fetch: the AEC's elector counts (per division: state, enrolled by age band from 18, women, men) and ABS residents by single year of age 18–100.", bands: BANDS, rolls, ages }) + "\n");
+  writeFileSync(SRC, JSON.stringify({ _about: "Built by .build/extract-group-pop-shares.mjs --fetch: the AEC's elector counts (per division: state, enrolled by age band from 18, women, men; 2002–2006 each division's enrolment alone, and 2004-10 the nation's by age band alone) and ABS residents by single year of age 18–100.", bands: BANDS, rolls, ages }) + "\n");
 }
 
 /* ------------------------------------------------------------- the shares */
@@ -271,13 +307,31 @@ export function shares(src, classes) {
   const series = {}, used = [];
   for (const roll of src.rolls) {
     const y = +roll.when.slice(0, 4), m = +roll.when.slice(5), x = +(y + m / 12).toFixed(4);
+    const born = (band) => {
+      const byAge = src.ages[roll.when].byAge;
+      for (const [g, [first, last]] of Object.entries(BORN)) {
+        const inside = (yr) => (yr >= first && yr <= last ? 1 : 0);
+        (series[g] ||= []).push([x, +(100 * band.reduce((total, v, i) => {
+          const lo = BANDS[i], hi = i + 1 < BANDS.length ? BANDS[i + 1] - 1 : 100;
+          let weight = 0, of = 0;
+          for (let a = lo; a <= hi; a++) { const w = byAge[a - 18]; weight += w; of += w * ((m / 12) * inside(y - a) + (1 - m / 12) * inside(y - a - 1)); }
+          return total + v * of / weight;
+        }, 0) / band.reduce((a, b) => a + b, 0)).toFixed(1)]);
+      }
+    };
+    const ageGroups = (band) => {
+      const N = band.reduce((a, b) => a + b, 0);
+      for (const [g, [lo, hi]] of Object.entries(AGE)) (series[g] ||= []).push([x, +(100 * band.reduce((a, v, i) => a + (BANDS[i] >= lo && BANDS[i] <= hi ? v : 0), 0) / N).toFixed(1)]);
+    };
+    /* the 2004 election's count is the nation's by age alone */
+    if (roll.national) { ageGroups(roll.national); born(roll.national); continue; }
     const divs = Object.entries(roll.divisions), sum = (keep, get) => divs.reduce((a, [n, d]) => a + (keep(n, d) ? get(d) : 0), 0);
     /* a count by age and gender, or (2002–2006) each division's enrolment alone */
     const byAge_ = !!divs[0][1].b, all = (d) => (d.b ? d.b.reduce((a, b) => a + b, 0) : d.n), N = sum(() => true, all);
     const push = (g, v) => (series[g] ||= []).push([x, +(100 * v / N).toFixed(1)]);
     const band = byAge_ ? BANDS.map((_, i) => sum(() => true, (d) => d.b[i])) : null;
     if (byAge_) {
-      for (const [g, [lo, hi]] of Object.entries(AGE)) push(g, band.reduce((a, v, i) => a + (BANDS[i] >= lo && BANDS[i] <= hi ? v : 0), 0));
+      ageGroups(band);
       push("Women", sum(() => true, (d) => d.f));
       push("Men", sum(() => true, (d) => d.m));
     }
@@ -303,17 +357,7 @@ export function shares(src, classes) {
     if (borrowed.length > 6) throw new Error(`${roll.when}: ${borrowed.length} divisions are not in the ${main.year} classes: ${borrowed.join(", ")}`);
     used.push([roll.when, main.year + (borrowed.length ? " + " + borrowed.join(", ") : "")]);
     for (const [cls, g] of Object.entries(SEAT)) push(g, sum((n) => classOf.get(n) === cls, all));
-    if (!byAge_) continue;
-    const byAge = src.ages[roll.when].byAge;
-    for (const [g, [first, last]] of Object.entries(BORN)) {
-      const inside = (yr) => (yr >= first && yr <= last ? 1 : 0);
-      push(g, band.reduce((total, v, i) => {
-        const lo = BANDS[i], hi = i + 1 < BANDS.length ? BANDS[i + 1] - 1 : 100;
-        let weight = 0, born = 0;
-        for (let a = lo; a <= hi; a++) { const w = byAge[a - 18]; weight += w; born += w * ((m / 12) * inside(y - a) + (1 - m / 12) * inside(y - a - 1)); }
-        return total + v * born / weight;
-      }, 0));
-    }
+    if (byAge_) born(band);
   }
   /* a generation's line starts once it is worth a reading */
   for (const g of Object.keys(BORN)) series[g] = series[g].slice(series[g].findIndex((p) => p[1] >= 0.5));

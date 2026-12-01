@@ -239,8 +239,8 @@ other pages' `<nav class="tabs">`.
   reads the AEC's yearly enrolment counts (needs `pdftotext`; the pre-2010
   ones from the Internet Archive, so slow; set `AUSPOL_ROLL_CACHE` to keep
   downloads) and builds `data/group-pop-shares.json`: age, gender and
-  generation (estimated from the roll's age bands) from 2007, state and seat
-  type from 2002, the income groups by definition. The roll doesn't record
+  generation (estimated from the roll's age bands) from the 2004 election and
+  yearly from 2007, gender from 2007, state and seat type from 2002, the income groups by definition. The roll doesn't record
   education, language, housing or work status, so those get no line. For a
   newer count, add its file to `SNAPSHOTS` and rerun with `--fetch`.
 

@@ -1000,9 +1000,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(popBuild(), text, "group-pop-shares.json rebuilds from the cached counts");
     const P = JSON.parse(text), at = (g, i) => P.series[g][i][1];
     for (const set of [["18–34", "35–54", "55+"], ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], ["Inner metro", "Outer metro", "Provincial", "Rural"]]) {
-      /* the age counts begin with the 2007 election's; electorates' totals, so states and seats, in 2002 */
-      const from = set[0] === "18–34" ? 2007 : 2002, years = [...new Set(P.series[set[0]].map((p) => Math.floor(p[0])))];
-      ok(set.every((g) => P.series[g].length === P.series[set[0]].length) && years[0] === from && years.at(-1) >= 2026 && years.every((y, i) => y === from + i), `${set[0]}…: a count every year from ${from}`);
+      /* the age counts begin with the 2004 election's (none in 2005–06); electorates' totals, so states and seats, in 2002 */
+      const from = set[0] === "18–34" ? 2004 : 2002, years = [...new Set(P.series[set[0]].map((p) => Math.floor(p[0])))];
+      ok(set.every((g) => P.series[g].length === P.series[set[0]].length) && years[0] === from && years.at(-1) >= 2026 && years.every((y, i) => y === from + i + (from === 2004 && i > 0 ? 2 : 0)), `${set[0]}…: a count every year from ${from}`);
       ok(P.series[set[0]].every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of the roll add to 100 every year`);
     }
     /* the roll files a few voters as neither, so the two genders may fall just short */
@@ -1013,7 +1013,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ok(!P.series[g] && !P.fixed[g], `${g}: the roll doesn't record it, so no line is drawn`);
     /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
     const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));
-    ok(src.rolls.every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { if (!v.b) return v.n > 0; const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
+    const nat = src.rolls.filter((r) => r.national);
+    ok(nat.length === 1 && nat[0].when === "2004-10" && nat[0].national.reduce((a, b) => a + b, 0) === 13021230 - 13803 && nat[0].national[5] === 1306927 + 4995, "2004's count is the printed total less its 17-year-olds, the mistyped 40–44 cell put back");
+    ok(src.rolls.filter((r) => !r.national).every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { if (!v.b) return v.n > 0; const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
     ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()"), "the shares travel with the group figures the page loads");
   }

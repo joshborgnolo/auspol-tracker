@@ -1182,7 +1182,9 @@ function popLine(label,lo,hi){
 }
 const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
   if(P.series[label]){const s=P.series[label],[y,m]=P.latest.split('-').map(Number);
-    return ' The long-dashed line is this group’s share of enrolled voters aged 18 and over (AEC electoral roll, yearly from '+Math.floor(s[0][0])+' to '+MONF[m-1]+' '+y+', held since'+(P.estimated.includes(label)?'; estimated from the roll’s age bands':'')+').'}
+    /* age and generation open on the 2004 election's count, with none again till 2007 */
+    const from=Math.floor(s[0][0]),gap=s[1]&&Math.floor(s[1][0])-from>1;
+    return ' The long-dashed line is this group’s share of enrolled voters aged 18 and over (AEC electoral roll, '+(gap?from+', then yearly from '+Math.floor(s[1][0]):'yearly from '+from)+' to '+MONF[m-1]+' '+y+', held since'+(P.estimated.includes(label)?'; estimated from the roll’s age bands':'')+').'}
   return P.fixed[label]?' The long-dashed line is this group’s share of adults, set by its definition.':''};
 /* the roll counts voters; an income group's definition is of adults */
 const popUnit=label=>GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label]?'% of adults':'% of voters';
