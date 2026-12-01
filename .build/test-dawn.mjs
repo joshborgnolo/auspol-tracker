@@ -1952,7 +1952,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 }
 /* the votes chart: a generation's ages in the readout, and a group's window opening on its own data */
 {
-  const votes = fs.readFileSync(path.join(ROOT, "dawn", "index.html"), "utf8");
+  const votes = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const born = new Function("return " + votes.match(/const BORN=(\{.*?\});/)[1])();
   const extractor = fs.readFileSync(path.join(HERE, "extract-group-pop-shares.mjs"), "utf8");
   assert.deepEqual(born, new Function("return " + extractor.match(/const BORN = (\{.*?\});/)[1])(), "votes: the readout's birth years are the share lines'"); n++;
@@ -1963,7 +1963,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(agesAt("Gen Z", 2007.9), "0–10 years old", "votes: no negative ages");
   ok(votes.includes("if(g&&BORN[GRP])S.stops.forEach"), "votes: every readout of a generation carries its ages");
   /* groupFrom on the built page's own files */
-  const read = (re) => JSON.parse(fs.readFileSync(path.join(ROOT, "dawn", votes.match(re)[0]), "utf8"));
+  const read = (re) => JSON.parse(fs.readFileSync(path.join(ROOT, votes.match(re)[0]), "utf8"));
   const GROUPS = read(/groups\.[0-9a-f]{8}\.json/), GHIST = read(/ghist\.[0-9a-f]{8}\.json/);
   const GIDX = {}; GROUPS.tabs.forEach((t) => t.sets.forEach((st) => st.groups.forEach((g) => { GIDX[g.label] = { ...g, setId: st.id }; })));
   const isoX = (d) => +d.slice(0, 4) + (Date.parse(d.slice(0, 10)) - Date.UTC(+d.slice(0, 4), 0, 1)) / 31557600000;
