@@ -223,8 +223,13 @@ async function pulseWaves(D, wikiWaves, notes) {
     const art = await fetchNews24Article(url);
     if (!art.html) { notes.push(`Pulse story ${id.slice(0, 8)}: unreadable`); continue; }
     const parsed = parseNews24Article(art.html, url);
-    if (!parsed) continue; // not the poll series
     const ids = n24IdsOf(art.html);
+    if (!parsed) {
+      // not the poll series, or the series in wording the gate doesn't know: say
+      // so when the story names the pollster and carries embeds
+      if (ids.length && /YouGov/.test(art.html)) notes.push(`Pulse story ${id.slice(0, 8)}: names YouGov and has embeds, but the series sentence didn't match`);
+      continue;
+    }
     const fig = ids.length ? n24Figures(await n24InfogramFetch(fetchIgEmbed, ids)) : null;
     if (!fig?.window || !fig.vi) continue; // a spin-off without the voting-intention embeds
     if (knownDates.has(fig.window.end)) continue;
@@ -583,12 +588,18 @@ function parseNews24Article(html, url) {
   // the mid-Nov style "News24 Pulse/YouGov survey" (17 Nov 2026 wave), and
   // the early-2026 co-branding "The Sky News Pulse / YouGov poll" (the
   // 10 Feb and 24 Mar 2026 waves — the series went by Sky News Pulse then).
-  const gate = t.match(/(?:news24(?:\.com\.au)?|sky news)(?:\s+Pulse)?\s*\/\s*YouGov\s+(?:poll|results|survey)/i);
+  const gate = t.match(/(?:news24(?:\.com\.au)?|sky news)(?:\s+Pulse)?\s*\/\s*YouGov\s+(?:poll|results|survey)/i)
+    // the 1 Dec 2026 style: "News24.com.au Pulse poll, conducted by YouGov"
+    ?? t.match(/news24(?:\.com\.au)?\s+Pulse\s+(?:poll|results|survey),?\s+conducted\s+by\s+YouGov/i);
   if (!gate) return null;
 
-  const block = t.slice(gate.index, gate.index + 2200);
+  // A party's share of its caucus, of a state's seats or of one group's vote
+  // is not its primary vote (1 Dec 2026: "27 ... are held by Labor MPs, who
+  // account for about 29 per cent of the federal Labor caucus").
+  const block = t.slice(gate.index, gate.index + 2200).split(/(?<=[.!?])\s+/)
+    .filter((s) => !/\bcaucus\b|\bamong\s+Victorian\b/i.test(s)).join(" ");
   const fw = news24Window(t, pubIso);
-  const sample = t.match(/(?:poll|survey)\s+of\s+([\d,]+)\s+voters\b/i)?.[1];
+  const sample = t.match(/(?:(?:poll|survey)\s+of|\bsurveyed)\s+([\d,]+)\s+voters\b/i)?.[1];
   const tpp = t.match(new RegExp(`Labor[^%.]{0,140}?Coalition\\s+${N24_PAIR}`, "i"));
   // subject order fixes the pair order: "…and/beat One Nation X-Y" is
   // ALP-first by the lead clause it follows; "the government's advantage
@@ -1376,6 +1387,11 @@ try {
   const N24_ADJUDICATED = new Set([
     "2026-10-20|caption window drift: 2026-10-06 (_/eV94Fuhrp3iWc2qYhN6U) != 2026-10-13",
     "2026-10-20|caption window drift: 2026-10-06 (_/yUQea8IIbSHL6pdQOURK) != 2026-10-13",
+    // 2026-12-01: the same slip on the one ppm project (titled 01122026,
+    // captioned 10-17 November). Its figures are this wave's: the article
+    // gives Taylor 45-37, and Albanese's lead over Hanson cut to six points.
+    "2026-12-01|caption window drift: 2026-11-10 (_/vUBzZiZSHbK7H2gSNUYQ) != 2026-11-24",
+    "2026-12-01|caption window drift: 2026-11-17 (_/vUBzZiZSHbK7H2gSNUYQ) != 2026-12-01",
   ]);
   // Fallback: waves YouGov never released on yougov.com. Wikipedia discovers
   // the wave and its canonical article URL; with NEWSIE_CHROME=1, News24 then
