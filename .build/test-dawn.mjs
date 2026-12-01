@@ -1287,6 +1287,24 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(M.primaryHead(2000, [row("A", 4, 1), row("B", -1, 0), row("C", 3, 0)]), "In 2000 the final polls’ biggest primary miss was on Labor: 2.0 points too high on average", "primaries: mixed");
   eq(M.primaryHead(2000, [row("A", 1, -3)]), "In 2000 A’s final poll missed most on the Coalition, by 3.0 points", "primaries: a lone poll");
   eq(M.primaryHead(2000, [row("A", .5, -.9)]), "In 2000 A’s final poll was within a point on every primary vote", "primaries: a lone poll close");
+  /* the five error measures, checked by hand on a two-party case: a poll at 60-40 of a 50-50 count */
+  const two = M.errorsOf({ alp: 60, lnp: 0, grn: null, onp: null, oth: 40 }, { alp: 50, lnp: 0, grn: null, onp: null, oth: 50 }, ["alp", "oth"]);
+  ok(two.mis === 10 && two.mae === 10 && two.rmse === 10 && two.max === 10, "errors: ten points moved");
+  ok(Math.abs(two.kl - 100 * (0.5 * Math.log(0.5 / 0.6) + 0.5 * Math.log(0.5 / 0.4))) < 1e-4, "errors: the count's divergence from the poll, times 100");
+  const same = M.errorsOf({ alp: 36, lnp: 36, grn: 9, onp: 3.6, oth: 5.4 }, count, M.PRIM);
+  ok(same.mis === 0 && same.rmse === 0 && Math.abs(same.kl) < 1e-9, "errors: undecided shared out, a matching poll scores nothing");
+  eq(M.errorsOf({ alp: 0, lnp: 50, grn: null, onp: null, oth: 50 }, { alp: 10, lnp: 45, grn: null, onp: null, oth: 45 }, ["alp", "lnp", "oth"]).kl, null, "errors: no divergence from a share of nothing");
+  eq(M.errorParties([{ v: { alp: 1, lnp: 1, grn: 1, onp: null, oth: 1 } }], count).join(), "alp,lnp,grn,oth", "errors: a party a poll left unnamed is in Other");
+  for (const c of PR) for (const x of c.rows) {
+    const e = x.err;
+    ok(e.mae <= e.rmse + 1e-3 && e.rmse <= e.max + 1e-3 && e.max <= e.mis + 1e-3 && Math.abs(e.mis - (e.mae * c.errParties.length) / 2) < 1e-3 && e.kl >= -1e-9, `errors ${c.year} ${x.firm}: the measures keep their order`);
+  }
+  const er = (firm, mis, mae, rmse, max, kl) => ({ firm, err: { mis, mae, rmse, max, kl } });
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on all five measures", "errors: one poll leads");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 2, 2, 2, 2)]), "In 2000 A was closest, or joint closest, on all five measures", "errors: level as printed is joint");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 3, 3), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on three of the five measures", "errors: most measures");
+  eq(M.errorHead(2000, [er("A", 1, 1, 3, 3, 3), er("B", 2, 2, 1, 1, 3), er("C", 3, 3, 3, 3, 1)]), "In 2000 no one final poll came closest on most measures", "errors: split");
+  eq(M.errorHead(2000, [er("A", 3.44, 1, 1, 1, 1)]), "In 2000 A’s final poll put 3.4% of the vote with the wrong party", "errors: a lone poll");
   /* the built page */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-pvr-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
@@ -1300,6 +1318,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const E = P.heads.pub;
   ok([E.elections.head, E.elections.dek, E.pollsters.current.head, M.resultsMarkup(P).chapeau, M.resultsMarkup(P).tally].every((w) => built.includes(w)), "results: its words are today's rules");
   ok(/name="robots" content="noindex"/.test(built), "results: unlisted");
+  ok(built.includes(PR[0].errHead) && built.includes('id="errors-table"'), "errors: the screen");
   ok(built.includes(PR[0].head) && PR.every((c) => built.includes(`<option value="${c.year}">`)) && built.includes("function filterSelect"), "primaries: the screen, every election in its menu");
   for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t)))
     ok(/href="(\.\.\/|#top)?(polls-vs-results\/)?"[^>]*>polls vs results</.test(fs.readFileSync(path.join(HERE, "dawn", t), "utf8")), `${t}'s menu lists polls vs results`);

@@ -43,24 +43,35 @@
 
 /* each final poll's primary votes: a row a pollster under the count, the miss beneath each figure */
 #primaries .pick{position:relative}
-.pv-tbl{flex:none;margin-top:8px}
+.pv-tbl{flex:none;width:100%;max-width:720px;margin-top:8px}
+#primaries .src,#errors .src{max-width:720px}
+#pollsters .src{max-width:900px}
+.pv-tbl table td,.pv-tbl table thead th+th{padding-right:4px}
 .pv-tbl table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .pv-tbl col.nm{width:27%}
 .pv-tbl th,.pv-tbl td{padding:0 0 0 2px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--rule);line-height:1.12}
 .pv-tbl thead th{font:600 12px/1.2 var(--sans);color:var(--c,var(--mute));padding-bottom:4px;border-bottom-color:var(--rule2)}
 .pv-tbl thead th:first-child{text-align:left}
-.pv-tbl tbody th{text-align:left;font:600 13.5px/1.15 var(--sans);padding-left:0;overflow-wrap:anywhere}
+.pv-tbl tbody th{text-align:left;font:400 13.5px/1.15 var(--sans);padding-left:0;overflow-wrap:anywhere}
 .pv-tbl tbody th small{display:block;font-weight:400;font-size:10.5px;color:var(--mute)}
 .pv-tbl tbody tr{height:36px}
-.pv-tbl td b{display:block;font-weight:600;font-size:14px}
+.pv-tbl td b{display:block;font-weight:400;font-size:14px}
+.pv-tbl .res th,.pv-tbl .res td b{font-weight:700}
 .pv-tbl td small{display:block;font-size:11px;color:var(--mute)}
 .pv-tbl .res{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .pv-tbl .res th{padding-left:4px}
 .pv-tbl .tp{border-left:1px solid var(--rule2)}
+#primaries .pick,#errors .pick{position:relative}
+/* the five measures: the lowest in each column is tinted, and a column's name sorts by it */
+.pv-err thead th{color:var(--mute);line-height:1.15;vertical-align:bottom}
+.pv-err thead button{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
+.pv-err thead th[aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pv-err td.low{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 @media(min-width:900px){.pv-tbl col.nm{width:22%}.pv-tbl thead th{font-size:13px}.pv-tbl td b{font-size:16px}.pv-tbl td small{font-size:12px}.pv-tbl tbody th{font-size:15px}.pv-tbl tbody tr{height:42px}}
-@media(max-width:599px){#primaries .dek{font-size:13.5px}#primaries .src{font-size:11.5px}#primaries .pv-ctl{margin-top:8px}}
-@media(max-width:359px){.pv-tbl tbody th{font-size:11.5px}.pv-tbl thead th{font-size:10.5px}.pv-tbl td b{font-size:12px}.pv-tbl td small{font-size:10px}}
-@media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:29px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2{font-size:23px}#primaries .pv-ctl{margin-top:8px}}
+@media(max-width:599px){#primaries .dek,#errors .dek{font-size:13.5px}#primaries .src,#errors .src{font-size:11.5px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}.pv-err thead th{font-size:11px}}
+.pv-err .sm{display:none}
+@media(max-width:359px){.pv-err .sm{display:inline}.pv-err thead th{font-size:9.5px}.pv-err col.nm{width:25%}.pv-tbl tbody th{font-size:11.5px}.pv-tbl thead th{font-size:10.5px}.pv-tbl td b{font-size:12px}.pv-tbl td small{font-size:10px}}
+@media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:29px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2,#errors h2{font-size:23px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}}
 
 /* one row a pollster */
 .pv-lhead,.pv-rows li{display:grid;grid-template-columns:minmax(0,138px) minmax(0,1fr) 26px 74px;column-gap:8px;align-items:center}
@@ -71,19 +82,19 @@
 .pv-rows{list-style:none;margin:0;padding:0;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
 .pv-rows li{flex:0 1 54px;min-height:34px;border-bottom:1px solid var(--rule)}
 .pv-nm{min-width:0;font-size:12px;line-height:1.2}
-.pv-nm b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-nm b{display:block;font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pv-nm small{display:block;font-size:11.5px;color:var(--mute);white-space:nowrap}
 .pv-bar{position:relative;height:12px;border-left:1.5px solid var(--rule2)}
 .pv-bar i{position:absolute;left:0;top:0;height:12px;border-radius:0 3px 3px 0;background:var(--ink2)}
-.pv-val{justify-self:end;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.pv-val{justify-self:end;font-size:15px;font-variant-numeric:tabular-nums}
 .pv-lean{justify-self:end;text-align:right;font-size:12px;line-height:1.2;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pv-spark{display:none;height:36px}
 .pv-spark svg{display:block;width:100%;height:100%;overflow:visible}
-@media(min-width:900px){.pv-lhead,.pv-rows li{grid-template-columns:minmax(0,190px) minmax(0,1fr) 40px 100px minmax(0,1.2fr);column-gap:22px}.pv-lhead>span:nth-child(4),.pv-spark{display:block}}
+@media(min-width:900px){.pv-lhead,.pv-rows{width:100%;max-width:900px}.pv-lhead,.pv-rows li{grid-template-columns:minmax(0,190px) minmax(0,1fr) 40px 100px minmax(0,1.2fr);column-gap:22px}.pv-lhead>span:nth-child(4),.pv-spark{display:block}}
 @media(max-height:700px){.pv-rows li{min-height:28px}}
 /* the smallest phones */
 @media(max-width:359px){.pv-lhead,.pv-rows li{grid-template-columns:minmax(0,108px) minmax(0,1fr) 24px 64px;column-gap:6px}.pv-nm b{font-size:12.5px}.pv-nm small{font-size:10px}.pv-lean{font-size:10.5px}.pv-val{font-size:13.5px}.pv-ctl .seg button{font-size:12px;padding-left:9px;padding-right:9px}}
-@media(max-height:600px){#primaries h2{font-size:19px}#primaries .dek,#primaries .src{font-size:10.5px;margin-top:3px}.pv-tbl tbody tr{height:25px}.pv-tbl td b{font-size:11.5px}.pv-tbl td small{font-size:9.5px}.pv-tbl tbody th{font-size:11px}#elections h2,#pollsters h2{font-size:21px}#elections .dek,#pollsters .dek{font-size:12.5px;margin-top:4px}#elections .src,#pollsters .src{font-size:10.5px;margin-top:4px}.pv-ctl{margin-top:6px;gap:4px}#elections .fig{min-height:180px}.pv-lhead{margin-top:6px}.pv-rows li{flex-basis:29px;min-height:23px}.pv-nm small{display:none}}
+@media(max-height:600px){#primaries h2,#errors h2{font-size:19px}#primaries .dek,#primaries .src,#errors .dek,#errors .src{font-size:10.5px;margin-top:3px}.pv-tbl tbody tr{height:25px}.pv-tbl td b{font-size:11.5px}.pv-tbl td small{font-size:9.5px}.pv-tbl tbody th{font-size:11px}#elections h2,#pollsters h2{font-size:21px}#elections .dek,#pollsters .dek{font-size:12.5px;margin-top:4px}#elections .src,#pollsters .src{font-size:10.5px;margin-top:4px}.pv-ctl{margin-top:6px;gap:4px}#elections .fig{min-height:180px}.pv-lhead{margin-top:6px}.pv-rows li{flex-basis:29px;min-height:23px}.pv-nm small{display:none}}
 </style>
 </head>
 <body>
@@ -159,6 +170,16 @@
     <div class="pv-ctl"><div class="pick"><select id="pv-year" aria-label="Election">{{yearOptions}}</select></div></div>
     <div class="pv-tbl"><table id="primaries-table"></table></div>
     <p class="src" id="primaries-src"></p>
+  </div>
+</section>
+
+<section class="sec" id="errors" data-sec="results" aria-labelledby="errors-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="errors-h">{{errorHead}}</h2><p class="dek" id="errors-dek">{{errorDek}}</p></header>
+    <div class="pv-ctl"><div class="pick"><select id="pv-err-year" aria-label="Election">{{yearOptions}}</select></div></div>
+    <div class="pv-tbl pv-err"><table id="errors-table"></table></div>
+    <p class="src" id="errors-src"></p>
   </div>
 </section>
 
@@ -281,6 +302,29 @@ function primaryTable(){
   return {paint,set(year){if(sel.value===String(year))return;sel.value=String(year);pick.refresh();paint()}};
 }
 
+/* ---------- each final poll's error, five ways ---------- */
+const ERRS=[['mis','Mis-<br>allo<span class="sm">-<br></span>cated',1],['mae','MAE',1],['rmse','RMSE',1],['max','Largest',1],['kl','KL<br>× 100',2]];
+const PFULL={alp:'Labor',lnp:'L/NP',grn:'Greens',onp:'ON',oth:'Other'};
+function errorTable(){
+  const sel=$('#pv-err-year'),table=$('#errors-table');let by='mis';
+  const year=()=>PRIMS.find(q=>String(q.year)===sel.value)||PRIMS[0];
+  function paint(){
+    const c=year(),one=c.rows.length===1;
+    $('#errors-h').textContent=c.errHead;$('#errors-dek').textContent=c.errDek;
+    const shown=(r,m,d)=>r.err[m]==null?null:r.err[m].toFixed(d);
+    const low=Object.fromEntries(ERRS.map(([m,,d])=>[m,Math.min(...c.rows.map(r=>shown(r,m,d)).filter(v=>v!=null).map(Number))]));
+    const rows=[...c.rows].sort((a,b)=>by==='firm'?a.firm.localeCompare(b.firm):(a.err[by]??1/0)-(b.err[by]??1/0)||a.firm.localeCompare(b.firm));
+    const th=(m,label)=>`<th scope="col"${by===m?' aria-sort="ascending"':''}>${one?label:`<button type="button" data-by="${m}">${label}</button>`}</th>`;
+    table.innerHTML=`<caption class="sr">${c.year}: five measures of each final poll’s error on the primary vote. Smaller is closer.</caption><colgroup><col class="nm">${'<col>'.repeat(ERRS.length)}</colgroup><thead><tr>${th('firm','Pollster')}${ERRS.map(([m,l])=>th(m,l)).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.firm)}</th>${ERRS.map(([m,,d])=>{const v=shown(r,m,d);return `<td${!one&&v!=null&&+v===low[m]?' class="low"':''}><b>${v??'–'}</b>${m==='max'?`<small>${PFULL[r.err.maxAt]}</small>`:''}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+    $('#errors-src').innerHTML=`Misallocated: % of vote on the wrong party. MAE: average miss a party; RMSE: big misses count more. Largest: worst single miss. KL × 100: Kullback–Leibler divergence; weighs small parties more. Parties: ${c.errParties.map(k=>PFULL[k]).join(', ')}; each total scaled to 100.${one?'':'<span class="pv-more"> The lowest in each column is shaded. Small gaps between polls can come from sampling alone.</span>'}`;
+  }
+  table.addEventListener('click',e=>{const b=e.target.closest('button[data-by]');if(!b)return;by=b.dataset.by;paint();$(`button[data-by="${by}"]`,table).focus({preventScroll:true})});
+  sel.addEventListener('change',paint);
+  const pick=filterSelect({select:sel,label:'Election'});
+  paint();
+  return {set(y){if(sel.value===String(y))return;sel.value=String(y);pick.refresh();paint()}};
+}
+
 /* ---------- each pollster over its whole record ---------- */
 function pollsterList(){
   const list=$('#pv-rows');
@@ -301,11 +345,12 @@ function pollsterList(){
   return {paint};
 }
 
-const prims=primaryTable(),go=$('#pv-go');
-const elections=electionChart(year=>{prims.set(year);go.textContent=year+' primary votes ↓'}),pollsters=pollsterList();
+const prims=primaryTable(),errors=errorTable(),go=$('#pv-go');
+const elections=electionChart(year=>{prims.set(year);errors.set(year);go.textContent=year+' primary votes ↓'}),pollsters=pollsterList();
 go.addEventListener('click',()=>$('#primaries').scrollIntoView({behavior:reduce?'auto':'smooth'}));
 /* the picker leads: the link under the chart names the election it holds */
-$('#pv-year').addEventListener('change',e=>{go.textContent=e.target.value+' primary votes ↓'});
+$('#pv-year').addEventListener('change',e=>{errors.set(e.target.value);go.textContent=e.target.value+' primary votes ↓'});
+$('#pv-err-year').addEventListener('change',e=>{prims.set(e.target.value);go.textContent=e.target.value+' primary votes ↓'});
 /* one choice of reading for both panels, one of pollsters for the list */
 function radios(cls,attr,pick){
   const groups=$$('.'+cls);

@@ -507,6 +507,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
       pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
       primaryHead: (P) => P.primaries[0].head, primaryDek: (P) => P.primaries[0].dek,
+      errorHead: (P) => P.primaries[0].errHead, errorDek: (P) => P.primaries[0].errDek,
       lastYear: (P) => P.readings.pub.cycles[0].year },
     markup: { stats: (P) => resultsMarkup(P).stats, yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
   /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under

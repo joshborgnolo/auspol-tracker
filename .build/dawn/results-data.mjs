@@ -137,6 +137,52 @@ export function primaryDek(rows) {
   return one ? "The one final poll’s primary votes, with its miss in points beneath." : "Each final poll’s primary votes, with the miss in points beneath. Closest first.";
 }
 
+/* ---- each final poll's error across its primary votes, five ways ----
+   Within an election every poll is scored on the same parties: those the count and every poll give
+   separately, the rest summed into Other. The poll and the count are each scaled to total 100 over
+   them, so the misses cancel (as a misallocated share needs) and both are distributions (as the
+   divergence needs); undecided left in a poll is shared out by the same step. */
+export const MEASURES = [["mis", 1], ["mae", 1], ["rmse", 1], ["max", 1], ["kl", 2]];
+
+export function errorParties(rows, result) {
+  return PRIM.filter((k) => k === "oth" || (result[k] != null && rows.every((r) => r.v[k] != null)));
+}
+
+export function errorsOf(v, result, parties) {
+  const shares = (o) => {
+    const a = parties.map((k) => (k === "oth" ? PRIM.filter((q) => q === "oth" || !parties.includes(q)).reduce((t, q) => t + (o[q] || 0), 0) : o[k]));
+    const sum = a.reduce((t, x) => t + x, 0);
+    return a.map((x) => (100 * x) / sum);
+  };
+  const p = shares(v), c = shares(result), e = p.map((x, i) => x - c[i]), abs = e.map(Math.abs), top = abs.indexOf(Math.max(...abs));
+  /* Kullback-Leibler of the count from the poll, natural log, times 100; a party the poll gave
+     nothing and the count gave something has no finite value */
+  const kl = p.some((x, i) => x <= 0 && c[i] > 0) ? null : 100 * c.reduce((t, x, i) => t + (x > 0 ? (x / 100) * Math.log(x / p[i]) : 0), 0);
+  const r4 = (x) => Math.round(x * 1e4) / 1e4;
+  return { mis: r4(abs.reduce((t, x) => t + x, 0) / 2), mae: r4(mean(abs)), rmse: r4(Math.sqrt(mean(e.map((x) => x * x)))),
+    max: r4(abs[top]), maxAt: parties[top], kl: kl == null ? null : r4(kl) };
+}
+
+/* who came closest on most of the five. A measure level at the precision printed counts for each */
+export function errorHead(year, rows) {
+  if (rows.length === 1) return `In ${year} ${rows[0].firm}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
+  const wins = new Map(rows.map((r) => [r.firm, 0])), shared = new Set();
+  for (const [m, d] of MEASURES) {
+    const shown = rows.filter((r) => r.err[m] != null).map((r) => [r.firm, +r.err[m].toFixed(d)]), low = Math.min(...shown.map((q) => q[1]));
+    const at = shown.filter((q) => q[1] === low).map((q) => q[0]);
+    for (const firm of at) { wins.set(firm, wins.get(firm) + 1); if (at.length > 1) shared.add(firm); }
+  }
+  const top = Math.max(...wins.values()), lead = [...wins].filter(([, k]) => k === top).map(([f]) => f);
+  if (top < 3 || lead.length > 2) return `In ${year} no one final poll came closest on most measures`;
+  const on = top === 5 ? "all five measures" : `${nw(top)} of the five measures`;
+  const level = lead.some((f) => shared.has(f));
+  return `In ${year} ${list(lead)} ${lead.length > 1 ? "were each" : "was"} closest${level ? ", or joint closest," : ""} on ${on}`;
+}
+export function errorDek(rows) {
+  return rows.length === 1 ? "How far the one final poll’s primary votes were from the count. Smaller is closer."
+    : "Each final poll’s primaries against the result. Smaller is closer; sort by any column.";
+}
+
 export function primaries(D, source) {
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
@@ -146,8 +192,10 @@ export function primaries(D, source) {
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
       return { firm: h.firm, date: h.date, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
     }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
+    const errParties = errorParties(rows, result);
+    for (const r of rows) r.err = errorsOf(r.v, result, errParties);
     return { year: c.year, result, tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
-      rows, head: primaryHead(c.year, rows), dek: primaryDek(rows) };
+      rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
   });
 }
 
