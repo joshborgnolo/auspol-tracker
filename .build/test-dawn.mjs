@@ -982,6 +982,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const disagreementTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-disagree.html"), "utf8");
   ok(disagreementTemplate.includes('class="flip" id="lean-base"') && disagreementTemplate.includes('class="flip-label"'), "Against other pollsters uses the same flip formatting");
   const base = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
+  /* a group's chart reads out every month of its line: run the page's own line that lists the stops over a
+     year of mid-month points, then find each stop's point as the page does */
+  {
+    const line = base.match(/^ *const xs=\[\.\.\.new Map\(PK\.flatMap.*$/m);
+    ok(line, "the group chart's stop list is where the test reads it");
+    const ym = (m) => 2025 + (m - 0.5) / 12, pts = { alp: Array.from({ length: 24 }, (_, i) => ({ x: ym(i + 1) })) };
+    const xs = new Function("PK", "pts", line[0] + ";return xs")(["alp"], pts);
+    eq(xs.filter((x) => pts.alp.some((q) => Math.abs(q.x - x) < 1e-6)).length, 24, "every month of a group's line has a readout");
+  }
   ok(base.includes(".now-mode .flip:hover .flip-label"), "flip-label hover styling is shared");
   ok(/\.now-mode \.flip\{[^}]*color:inherit\}/.test(base) && base.includes(".now .now-mode .flip{color:#f6f4ff}"), "flip controls use the panel's ink while keeping the hero's white");
   ok(base.includes("white-space:nowrap;min-width:max-content"), "desktop menu labels keep their own column width instead of wrapping");

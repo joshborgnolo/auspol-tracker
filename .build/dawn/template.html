@@ -1166,7 +1166,9 @@ function primScene(narrow){
     if(cnt&&ELX>=x0-1e-6)PK.forEach(k=>{const v=cnt[oi(k)];if(v!=null)S.rings.push({x:ELX,y:v,color:COLOR(k),r:long?3:4.5})});
     if(span<=4.6){const gi=GROUPS.groups.indexOf(GRP);GROUPS.polls.forEach(q=>{const v=q.v[gi];if(!v)return;const x=isoX(q.m);if(x<x0||x>x1)return;const w=nearWeek(x),poll={who:q.h,when:pollWhen({m:q.m,f:q.f}),n:q.n?'n = '+Number(q.n).toLocaleString('en-AU')+' in all':'',k:q.k};
       PK.forEach((k,j)=>{if(v[j]==null||q.t[j]==null)return;S.dots.push({x,y:EST[k][w].m+(v[j]-q.t[j]),color:COLOR(k),poll,txt:ABBR[k]+' '+f1(v[j])})})})}
-    const xs=[...new Set(PK.flatMap(k=>pts[k].map(q=>q.x.toFixed(4))))].map(Number).sort((p,q)=>p-q);
+    /* a stop a month, keyed rounded but kept exact: mid-month is exact to four places only in February,
+       May, August and November, so rounded stops once matched no point in the other months */
+    const xs=[...new Map(PK.flatMap(k=>pts[k].map(q=>[q.x.toFixed(4),q.x]))).values()].sort((p,q)=>p-q);
     xs.forEach(x=>{const items=order.map(k=>{const q=pts[k].find(r=>Math.abs(r.x-x)<1e-6);return q?{color:COLOR(k),y:q.y,v:q.y,ring:!!(q.el&&cnt)}:null}).filter(Boolean);
       if(items.length)S.stops.push({x,label:Math.abs(x-ELX)<1e-6?'2025 election':xMonth(x,true),sub:Math.abs(x-ELX)<1e-6?(cnt?'the count':'the model’s estimate'):'',items})});
     S.ends=order.filter(k=>pts[k].length).map(k=>({color:COLOR(k),y:lastV(k),name:NAME[k],abbr:ABBR[k],v:lastV(k)}));
