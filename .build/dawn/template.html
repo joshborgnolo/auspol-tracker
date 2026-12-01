@@ -881,6 +881,22 @@ function chart(o){
     ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
     /* reference lines (50% on the two-party chart) */
     for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
+    /* a group chart's share of adults: faint, long-dashed (the 50% line's dash is short, the events' dotted),
+       named where it runs clearest of the party lines */
+    if(S.pop){
+      const ps=S.pop.pts;
+      s+=`<path class="pop" d="${ps.map((p,i)=>(i?'L':'M')+P1(x(p.x))+' '+P1(y(p.y))).join('')}" fill="none" stroke="var(--ink)" stroke-opacity=".34" stroke-width="1.25" stroke-dasharray="10 5"/>`;
+      const a=x(ps[0].x),z=x(ps[ps.length-1].x),room=tw('00% of adults','12px');let best=null;
+      for(let px=a+4;px+room<=Math.min(z,W-MR-4);px+=Math.max(12,(z-a)/40)){
+        const at=u=>S.x0+(u-ML)/PW*(S.x1-S.x0),v=along(ps,at(px+room/2));if(v==null)continue;
+        for(const dy of [-6,14]){const ly=y(v)+dy;if(ly<MT+12||ly>MT+PH-3)continue;let clear=60;
+          for(const l of S.lines)for(const u of [px,px+room/2,px+room]){const lv=along(l.pts,at(u));if(lv!=null)clear=Math.min(clear,Math.abs(y(lv)-(ly-4)))}
+          if(!best||clear>best.clear+1)best={clear,px,ly,v}}
+      }
+      /* a stretch too short to hold its name (this term's line in a long window) is named just before it */
+      if(!best&&a-6-room>=ML)best={px:a-6,ly:y(ps[0].y)+4,v:ps[0].y,end:1};
+      if(best)s+=`<text class="pop-l" x="${P1(best.px)}" y="${P1(best.ly)}"${best.end?' text-anchor="end"':''} style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${Math.round(best.v)}% of adults</text>`;
+    }
     let lastR=-1e9;
     xTicks(S.x0,S.x1,WIN,narrow).forEach(t=>{const w=tw(t.s,t.strong?'600 13px':'13px'),cx=x(t.x),L0=Math.max(ML-2,Math.min(W-w-2,cx-w/2));if(cx<ML-4||cx>W-MR+6||L0<lastR+12)return;lastR=L0+w;s+=`<text x="${P1(L0+w/2)}" y="${H-5}" text-anchor="middle"${t.strong?' class="dt"':''}>${esc(t.s)}</text>`});
     /* event rules behind everything */
@@ -1147,6 +1163,27 @@ function winEvents(a,b,curOnly){
 /* the primary vote: every voter week by week, a group month by month (the Who-votes model), or the model
    re-run on the ticked pollsters week by week */
 const ymX2=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
+/* what share of residents aged 18 and over a group makes up at x (GROUPS.pop, data/group-pop-shares.json):
+   a yearly series is read between its years and held after its last; a seat type's one figure is 2021
+   Census residents in today's seat classes, so it speaks for this term alone; an income group's is its
+   definition. Null where there is no figure for adults. */
+function popAt(label,x){
+  const P=GROUPS&&GROUPS.pop;if(!P)return null;
+  const s=P.series[label];
+  if(s)return x<s[0][0]-1e-6?null:along(s.map(p=>({x:p[0],y:p[1]})),Math.min(x,s[s.length-1][0]));
+  const f=P.fixed[label];
+  return f&&(f.basis==='by definition'||x>=ELX-.02)?f.share:null;
+}
+function popLine(label,lo,hi){
+  const P=GROUPS&&GROUPS.pop,s=P&&P.series[label];
+  const from=s?Math.max(lo,s[0][0]):P&&P.fixed[label]&&P.fixed[label].basis!=='by definition'?Math.max(lo,ELX):lo;
+  if(from>=hi)return [];
+  const xs=[from,...(s?s.map(p=>p[0]).filter(v=>v>from&&v<hi):[]),hi];
+  return xs.map(x=>({x,y:popAt(label,x)})).filter(p=>p.y!=null);
+}
+const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
+  if(P.series[label]){const [y,q]=P.quarter.split('-Q');return ' The long-dashed line is the share of residents aged 18 and over who are in this group (ABS estimates, yearly to '+['March','June','September','December'][q-1]+' '+y+', held since).'}
+  const f=P.fixed[label];return !f?'':f.basis==='by definition'?' The long-dashed line is this group’s share of adults, set by its definition.':' The long-dashed line is the share of residents aged 18 and over in these seats ('+f.basis+'), this term only.'};
 const nearWeek=x=>{let bi=1,bd=1e9;for(let i=1;i<=LAST;i++){const d=Math.abs(GX[i]-x);if(d<bd){bd=d;bi=i}}return bi};
 function primScene(narrow){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
@@ -1204,7 +1241,14 @@ function primScene(narrow){
   /* government fills stay under long-window event labels, not in place of them */
   if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
   S.events=winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
-  const ys=[...(S.yAlt||[]),...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(b=>b.pts.map(p=>p.hi)),...S.dots.map(d=>d.y),...S.rings.map(r=>r.y)];
+  if(g&&S.lines.length){
+    /* the group's share of adults, faint behind its vote: only across the stretch the group's lines cover */
+    const lx=S.lines.flatMap(l=>l.pts.map(p=>p.x)),lo=Math.max(x0,Math.min(...lx)),hi=Math.min(x1,Math.max(...lx));
+    const pts=popLine(GRP,lo,hi);
+    if(pts.length>1){S.pop={pts};
+      S.stops.forEach(t=>{const v=popAt(GRP,t.x);if(v!=null)t.sub=[t.sub,Math.round(v)+'% of adults'].filter(Boolean).join(' · ')})}
+  }
+  const ys=[...(S.yAlt||[]),...(S.pop?S.pop.pts.map(p=>p.y):[]),...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(b=>b.pts.map(p=>p.hi)),...S.dots.map(d=>d.y),...S.rings.map(r=>r.y)];
   S.y0=0;S.y1=Math.max(40,Math.ceil(Math.max(...ys,0)/10)*10);
   return S;
 }
@@ -1404,7 +1448,7 @@ const tppSrc=()=>{
 };
 const votesSrc=()=>{
   const cur=inCur(WIN);
-  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.');return}
+  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.')+(cur||reachesNow()||(GROUPS&&GROUPS.pop&&GROUPS.pop.series[GRP])?popSaid(GRP):'');return}
   if(PVSEL.size){const hs=[...PVSEL],list=hs.length<2?hs[0]:hs.slice(0,-1).join(', ')+' and '+hs[hs.length-1];$('#votes-src').textContent='Lines are the model re-run on '+list+' alone, week by week, with 95% bands; dots are their polls. Rings are the 2025 count.';return}
   const wk=reachesNow()?' This term is weekly.':'',tap=dotsOn()?' Tap a dot for its poll.':'';
   if(!cur&&MEASURED){$('#votes-src').textContent='Past terms are the polls’ own monthly figures, before the election adjustment; the rings are the election results.'+wk+tap;return}

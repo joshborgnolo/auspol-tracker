@@ -198,8 +198,9 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   /* the sidecars, hashed so a browser keeps each until it changes: the past
      terms (read once the page is idle) and the vote by group (read when a
      group is first picked) */
-  const side = (src, stem) => {
-    const buf = fs.readFileSync(path.join(assets, src)), name = `${stem}.${hash8(buf)}.json`;
+  const side = (src, stem, edit) => {
+    const raw = fs.readFileSync(path.join(assets, src));
+    const buf = edit ? Buffer.from(JSON.stringify(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
     if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
     for (const f of fs.readdirSync(out))
       if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
@@ -225,7 +226,9 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
   }
   const histName = side("dawn-hist.json", "hist");
-  const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups") : "";
+  /* each group's share of adults travels with the group figures, drawn faint on the group chart */
+  const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { quarter: p.quarter, series: p.series, fixed: p.fixed }; };
+  const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups", (g) => g && { ...g, pop: popShares() }) : "";
   /* a group's past terms: gen-data's group-history.json, the file the site's
      own pages fetch, in a sidecar of this page's own. Pointing at the site's
      copy tore the tree whenever a commit made without this page renamed it

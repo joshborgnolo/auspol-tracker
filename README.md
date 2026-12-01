@@ -234,6 +234,14 @@ other pages' `<nav class="tabs">`.
   views read it. Some ratings still have none, chiefly Newspoll's opposition
   leader in 2004–06 and Essential's prime minister in early 2008.
 
+- **Each vote group's share of adults** – the faint long-dashed line on the
+  Dawn page's group chart. `node .build/extract-group-pop-shares.mjs` builds
+  `data/group-pop-shares.json` from the ABS population estimates (age,
+  generation, gender and state, yearly), the 2021 Census by seat type, and
+  the income groups' definitions. Education, language, housing and work
+  status have no figure for adults here, so they get no line. Refresh by
+  rerunning it.
+
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend
   tables of PM and opposition-leader approve/disapprove, and the NLA
