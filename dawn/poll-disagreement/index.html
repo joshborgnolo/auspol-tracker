@@ -89,6 +89,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
    leaves the page's pale ground in the bar */
 .menu-on .twin,.attop .twin{opacity:0}
+.sunk .tsky{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
 @keyframes twin{to{transform:translateY(-8192px)}}
@@ -875,6 +876,9 @@ function onScroll(){
   /* at the top the sky's copy is put away: Safari has shown the bar pale over the sunrise, which is the
      copy out of place and the page's ground showing */
   root.classList.toggle('attop',scrollY<1);
+  /* past the sunrise the sky's copy goes clear, whatever its slide says: a page that jumps down while it is
+     still building (a poll's link into public opinion) can leave Safari's copy stuck at the top of the sky */
+  root.classList.toggle('sunk',hero.getBoundingClientRect().bottom<=.5);
   // light lettering while the sky is behind the bar's middle
   const over=menuOpen||hero.getBoundingClientRect().bottom>nav.offsetHeight-26;
   /* the status-bar strip turns with the bar, on the same frame: the logo rides the scroll timeline, so the
@@ -888,6 +892,9 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
+/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
+{let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
+  const t=$('#tsky');if(t){t.style.animationName='none';void t.offsetHeight;t.style.animationName=''}onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
