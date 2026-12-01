@@ -1037,6 +1037,23 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
     ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()"), "the shares travel with the group figures the page loads");
   }
+  /* a generation's reading, clicked: the page's own helpers lining each generation up by age */
+  {
+    const tpl = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
+    const region = tpl.match(/\/\*@compare\*\/([\s\S]*?)\/\*@end compare\*\//), born = tpl.match(/^const BORN=(\{.*\});$/m);
+    const near = (v, w, tol, m) => ok(Math.abs(v - w) < tol, `${m}: ${v}`);
+    ok(region && born, "the age comparison's helpers sit between their markers");
+    const H = new Function("BORN", "GIDX", "GROUPS", "ELX", "PK", "along", "groupVH", "ymX2", region[1] + "; return { agesNum, sameAgeX, GENS, readingAt };")(eval("(" + born[1] + ")"), {}, null, 2025.35, ["alp"], () => null, () => null, () => 0);
+    eq(H.agesNum("Gen Z", 2026.9).join("–"), "13–29", "Gen Z in late 2026 is 13–29, as the readout says");
+    near(H.sameAgeX("Gen Z", "Millennials", 2026.9), 2010.9, 1e-9, "Millennials are read 16 years before Gen Z");
+    near(H.sameAgeX("Gen Z", "Gen X", 2026.9), 1994.9, 1e-9, "Gen X, 32 years before");
+    near(H.sameAgeX("Gen Z", "Boomers", 2026.9), 1977.4, 1e-9, "Boomers, 49 and a half years before");
+    ok(["Millennials", "Gen X"].every((g) => H.agesNum(g, H.sameAgeX("Gen Z", g, 2026.9)).join("–") === "13–29"), "each is then the same 13–29");
+    eq(H.GENS.join(), "Boomers,Gen X,Millennials,Gen Z", "oldest to youngest, left to right");
+    ok(H.readingAt("Gen Z", 2026.9) === null, "no group data loaded, no reading");
+    ok(tpl.includes("stopGo:st=>openCompare(st.x)") && tpl.includes("S.compare=GRP") && !tpl.includes("S.compare=PVSEL"), "only a generation's line takes the click");
+    ok(/if\(CMP&&CMP\.key!==GRP\+'\|'\+JSON\.stringify\(WIN\)\)closeCompare\(\)/.test(tpl) && tpl.includes("e.key==='Escape'") && tpl.includes("cmp-back"), "a change of group or window, Escape and the Back button all return to the lines");
+  }
   /* a group's chart reads out every month of its line: run the page's own line that lists the stops over a
      year of mid-month points, then find each stop's point as the page does */
   {
@@ -1974,7 +1991,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(agesAt("Gen Z", 2026.875), "13–29 years old", "votes: ages this November");
   eq(agesAt("Boomers", 1987.5), "22–41 years old", "votes: ages in 1987");
   eq(agesAt("Gen Z", 2007.9), "0–10 years old", "votes: no negative ages");
-  ok(votes.includes("if(g&&BORN[GRP])S.stops.forEach"), "votes: every readout of a generation carries its ages");
+  ok(votes.includes("if(g&&BORN[GRP]){S.compare=GRP;S.stops.forEach"), "votes: every readout of a generation carries its ages");
   /* groupFrom on the built page's own files */
   const read = (re) => JSON.parse(fs.readFileSync(path.join(ROOT, votes.match(re)[0]), "utf8"));
   const GROUPS = read(/groups\.[0-9a-f]{8}\.json/), GHIST = read(/ghist\.[0-9a-f]{8}\.json/);

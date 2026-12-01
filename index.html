@@ -386,6 +386,25 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .fd-group{padding:8px 12px 3px;color:var(--mute);font-size:11px;font-weight:600}
 
 /*@end css*/
+.fig.cmp-on>svg,.fig.cmp-on>.tip{opacity:0;pointer-events:none}
+.cmp{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--bg)}
+.cmp[hidden]{display:none}
+.cmp-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:13px;line-height:1.3;color:var(--ink2)}
+.cmp-h b{font-weight:600;color:var(--ink)}
+.cmp-back{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.cmp-plot{position:relative;flex:1 1 auto;min-height:0;margin-top:8px}
+.cmp-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;font-family:inherit}
+.cmp-read{min-height:18px;margin-top:4px;font-size:13px;line-height:1.3;color:var(--ink2)}
+.cmp-read b{font-weight:600;color:var(--ink)}
+.cmp .ax{font-size:11px;fill:var(--mute)}
+.cmp-v{font-size:11px;fill:var(--ink2);pointer-events:none}
+.cmp-g{font-size:13px;font-weight:500;fill:var(--ink2)}
+.cmp-g.on{font-weight:700;fill:var(--ink)}
+.cmp-y{font-size:11.5px;fill:var(--mute)}
+.cmp-none{font-size:12px;fill:var(--mute)}
+.cmp-na{font-size:12px;fill:var(--mute);pointer-events:none}
+.cmp-bar{outline:none}
+.cmp-bar:hover rect:first-child,.cmp-bar:focus-visible rect:first-child{stroke:var(--ink);stroke-width:1.5}
 </style>
 <style>
 /* the next-polls countdown in the /dawn/ bar (next-ticker.js) */
@@ -457,7 +476,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <h2>Primaries</h2>
-    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published three hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
+    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published four hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
@@ -1156,7 +1175,7 @@ const POLLS=DATA.polls.map(p=>({...p,x:isoX(p.m),cur:true}));
 const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
 const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
 const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
-let HIST=null,histP=null,GROUPS=null,groupsP=null,GHIST=null,ghistP=null;
+let HIST=null,histP=null,GROUPS=null,groupsP=null,GHIST=null,ghistP=null,CMP=null;
 /* the chart's options: a group ('' is every voter), a set of pollsters (empty is every one), measured support */
 let GRP='',PVSEL=new Set(),MEASURED=false,SUBW=null;
 const linkOf=sel=>($(sel)||{}).href;
@@ -1538,7 +1557,7 @@ function chart(o){
       const its=st.items.map(t=>({...t,y0:y(t.y)}));relax(its,16,MT+8,MT+PH-4);const right=cx<ML+(W-ML-MR)*.6;
       its.forEach(t=>{s+=`<text x="${P1(right?cx+9:cx-9)}" y="${P1(t.y)}" dy=".35em" text-anchor="${right?'start':'end'}" class="dt"${t.tc?` style="fill:${t.tc}"`:''}>${esc(t.txt||(S.fmt||f1)(t.v))}</text>`});
       st.items.forEach(t=>{s+=`<circle cx="${P1(cx)}" cy="${P1(y(t.y))}" r="${t.ring?4.5:4}" style="fill:${t.ring?'var(--bg)':t.color};stroke:${t.ring?t.color:'var(--bg)'}" stroke-width="2"/>`});
-      setTip(`<b class="tipbit">${esc(st.label)}</b>${st.sub?st.sub.split(' · ').map(q=>` · <span class="tipbit">${esc(q)}</span>`).join(''):''}`,cx);
+      setTip(`<b class="tipbit">${esc(st.label)}</b>${st.sub?st.sub.split(' · ').map(q=>` · <span class="tipbit">${esc(q)}</span>`).join(''):''}${S.compare&&o.stopGo&&st.go?` · <span class="tipbit">${matchMedia('(pointer:coarse)').matches?'tap again':'click'} to compare generations at these ages</span>`:''}`,cx);
       eg.style.opacity=.2;
     }else if(kind==='peer'){
       const p=S.peers[i[0]],q=p.pts[i[1]];
@@ -1595,13 +1614,13 @@ function chart(o){
   svg.addEventListener('keydown',e=>{const b=picked(e);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.pick(b.getAttribute('data-pick'))}});
   /* a name is pressed by a click, never on the way down: a phone's scroll may start on one */
   svg.addEventListener('click',e=>{const b=picked(e);if(b)o.pick(b.getAttribute('data-pick'))});
-  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
+  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare&&e.pointerType!=='mouse'&&mode==='stop'&&cur===h[1])down.go=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
     if(picked(e)){svg.style.cursor='pointer';return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
-      svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k))?'pointer':'';
+      svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k)||(h[0]==='stop'&&o.stopGo&&L.S.compare))?'pointer':'';
       /* riding a line: a dot the pointer crosses waits for it to rest there, and the weeks read on */
       if(h&&h[0]==='dot'&&mode==='stop'){const i=nearStop(e.clientX);if(i!=null&&i!==cur)show('stop',i);
         const X=e.clientX,Y=e.clientY;dwell=setTimeout(()=>{if(!L)return;const g=hit(X,Y,false);if(g&&g[0]==='dot')show('dot',g[1])},160);return}
@@ -1612,12 +1631,12 @@ function chart(o){
     if(down&&down.moved){const i=nearStop(e.clientX);if(i!=null&&(i!==cur||mode!=='stop'))show('stop',i)}
   });
   svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
-  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved&&down.peer&&o.pick){const k=down.peer;down=null;o.pick(k);return}if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
+  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved&&down.peer&&o.pick){const k=down.peer;down=null;o.pick(k);return}if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(down.go){const st=L.S.stops[cur];down=null;o.stopGo(st);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare){down=null;o.stopGo(L.S.stops[h[1]]);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
   svg.addEventListener('pointercancel',()=>{down=null;clear()});
   svg.addEventListener('keydown',e=>{
     if(!L||!L.S.stops.length)return;const k=e.key,n=L.S.stops.length-1,c=mode==='stop'&&cur!=null?cur:n;
     if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();show('stop',Math.max(0,Math.min(n,c+(k==='ArrowLeft'?-1:1))))}
-    else if(k==='Home'){e.preventDefault();show('stop',0)}else if(k==='End'){e.preventDefault();show('stop',n)}else if(k==='Escape')clear();
+    else if(k==='Home'){e.preventDefault();show('stop',0)}else if(k==='End'){e.preventDefault();show('stop',n)}else if((k==='Enter'||k===' ')&&mode==='stop'&&o.stopGo&&L.S.compare&&L.S.stops[cur]&&L.S.stops[cur].go){e.preventDefault();o.stopGo(L.S.stops[cur])}else if(k==='Escape')clear();
   });
   svg.addEventListener('blur',clear);
   /* a press on the readout's link must not take focus from the chart: the blur above would rewrite
@@ -1668,19 +1687,19 @@ function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false){
   }
   return {lines,bands,rings,stops};
 }
-let ghCache=null;
-function groupVH(){
-  const gi=GRP&&GROUPS?GIDX[GRP]:null;if(!gi||!GHIST||!GHIST.terms)return null;
-  if(ghCache&&ghCache.key===GRP)return ghCache.vh;
+let ghCache={};
+function groupVH(label=GRP){
+  const gi=label&&GROUPS?GIDX[label]:null;if(!gi||!GHIST||!GHIST.terms)return null;
+  if(ghCache[label])return ghCache[label];
   const KG=['alp','lnp','onp','grn','oth'];
-  const terms=GHIST.terms.map(t=>{const c=t.sets&&t.sets[gi.setId]&&t.sets[gi.setId][GRP];if(!c)return null;
+  const terms=GHIST.terms.map(t=>{const c=t.sets&&t.sets[gi.setId]&&t.sets[gi.setId][label];if(!c)return null;
     const series={},open={},close={},openCi={},closeCi={};
     KG.forEach((k,i)=>{const rows=c.months.filter(m=>m[1+i]!=null).map(m=>[m[0],m[1+i],m[1+i],m[6+i],null,m[6+i]]);
       if(c.open&&c.open[i]!=null){open[k]=c.open[i];openCi[k]=c.open[5+i]}
       if(c.close&&c.close[i]!=null){close[k]=c.close[i];closeCi[k]=c.close[5+i]}
       if(rows.length+(open[k]!=null?1:0)+(close[k]!=null?1:0)>=2)series[k]=rows});
     return {year:t.year,src:t.src,a:t.a,b:t.b,lanes:Object.keys(series),open,close,openCi,closeCi,est:[!c.counted[0],!c.counted[1]],series}}).filter(Boolean);
-  ghCache={key:GRP,vh:{terms}};return ghCache.vh;
+  return ghCache[label]={terms};
 }
 let GIDX={};
 function pastPolls(a,b,fn){
@@ -1754,6 +1773,7 @@ const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
 const popUnit=label=>{const F=GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label];return F?F.unit||'% of adults':'% of voters'};
 const nearWeek=x=>{let bi=1,bd=1e9;for(let i=1;i<=LAST;i++){const d=Math.abs(GX[i]-x);if(d<bd){bd=d;bi=i}}return bi};
 function primScene(narrow){
+  if(CMP&&CMP.key!==GRP+'|'+JSON.stringify(WIN))closeCompare();
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
   const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[]};
@@ -1816,7 +1836,7 @@ function primScene(narrow){
     if(pts.length>1){S.pop={pts,unit:popUnit(GRP)};
       S.stops.forEach(t=>{const v=popAt(GRP,t.x);if(v!=null)t.sub=[t.sub,Math.round(v)+popUnit(GRP)].filter(Boolean).join(' · ')})}
   }
-  if(g&&BORN[GRP])S.stops.forEach(t=>{t.sub=[t.sub,agesAt(GRP,t.x)].filter(Boolean).join(' · ')});
+  if(g&&BORN[GRP]){S.compare=GRP;S.stops.forEach(t=>{t.sub=[t.sub,agesAt(GRP,t.x)].filter(Boolean).join(' · ');t.go=true})}
   const ys=[...(S.yAlt||[]),...(S.pop?S.pop.pts.map(p=>p.y):[]),...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(b=>b.pts.map(p=>p.hi)),...S.dots.map(d=>d.y),...S.rings.map(r=>r.y)];
   S.y0=0;S.y1=Math.max(40,Math.ceil(Math.max(...ys,0)/10)*10);
   return S;
@@ -2000,7 +2020,94 @@ rpBtn.addEventListener('click',e=>{
 
 /* ---------- section 2: the primary vote, week by week ---------- */
 const POLLS_HREF='polls/';
-const votes=chart({fig:$('#votes-fig'),svg:$('#votes-svg'),scene:primScene,mode:()=>GRP?'among '+GRP:PVSEL.size?$('#pv-name').textContent:''});
+const votes=chart({fig:$('#votes-fig'),svg:$('#votes-svg'),scene:primScene,mode:()=>GRP?'among '+GRP:PVSEL.size?$('#pv-name').textContent:'',stopGo:st=>openCompare(st.x)});
+/*@compare*/
+/* Click a point on a generation's line (tap it twice on a phone, or press Enter) and the chart turns into
+   columns: every generation's vote in the year it was the ages the clicked one was then. Generations are
+   lined up by the middle of their birth years, so Millennials are read 16 years before Gen Z, Gen X 32,
+   Boomers 49 and a half. A generation with no reading that year (before the model's 1987 start, or not yet
+   that age) keeps its place, blank. */
+const GENS=['Boomers','Gen X','Millennials','Gen Z'];
+const agesNum=(g,x)=>{const [first,last]=BORN[g];return [Math.max(0,Math.floor(x-last-1+1e-6)),Math.floor(x-first+1e-6)]};
+const sameAgeX=(g0,g,x)=>x-((BORN[g0][0]+BORN[g0][1])/2-(BORN[g][0]+BORN[g][1])/2);
+/* a generation's vote at x, as its line is drawn: the current term's monthly points (with the election's
+   count or estimate at the start), or the past term's, straight between points. Null where it has none */
+function readingAt(label,x){
+  const g=GIDX[label];if(!g||!GROUPS)return null;
+  const val={},ci={};
+  const take=(k,ys,cs)=>{const v=along(ys,x);if(v!=null){val[k]=v;ci[k]=along(cs,x)||0}};
+  if(x>=ELX-1e-6){
+    const O=GROUPS.order,oi=k=>O.indexOf(k),cnt=GROUPS.counted[label]||null;
+    for(const k of PK){const ys=[],cs=[];
+      if(g.el||cnt){const v=cnt?cnt[oi(k)]:g.el[oi(k)];if(v!=null){ys.push({x:ELX,y:v});cs.push({x:ELX,y:cnt?0:(g.el?g.el[5+oi(k)]:0)})}}
+      for(const r of g.monthly){const xx=ymX2(r[0]);if(xx<=ELX)continue;const v=r[1+oi(k)];if(v!=null){ys.push({x:xx,y:v});cs.push({x:xx,y:r[1+O.length+oi(k)]||0})}}
+      take(k,ys,cs)}
+  }else{
+    const vh=groupVH(label),t=vh&&vh.terms.find(q=>x>=q.a-1e-6&&x<=q.b+1e-6);if(!t)return null;
+    for(const k of PK){const rows=t.series[k];if(!rows)continue;const ys=[],cs=[];
+      if(t.open[k]!=null){ys.push({x:t.a,y:t.open[k]});cs.push({x:t.a,y:t.openCi[k]||0})}
+      rows.forEach(r=>{ys.push({x:r[0],y:r[1]});cs.push({x:r[0],y:r[3]||0})});
+      if(t.close[k]!=null){ys.push({x:t.b,y:t.close[k]});cs.push({x:t.b,y:t.closeCi[k]||0})}
+      take(k,ys,cs)}
+  }
+  return Object.keys(val).length?{val,ci}:null;
+}
+/*@end compare*/
+const cmpFig=$('#votes-fig'),cmpEl=document.createElement('div');
+cmpEl.className='cmp';cmpEl.hidden=true;
+cmpEl.innerHTML='<div class="cmp-top"><button type="button" class="cmp-back">‹ Back to the lines</button><span class="cmp-h"></span></div><div class="cmp-plot"><svg role="img"></svg></div><div class="cmp-read" aria-live="polite"></div>';
+cmpFig.appendChild(cmpEl);
+const cmpSvg=$('svg',cmpEl),cmpRead=$('.cmp-read',cmpEl),CMP_HINT='Hover or tap a column for its figure.';
+function openCompare(x){
+  const g0=GRP;if(!g0||!BORN[g0])return;
+  loadGHist().then(()=>{
+    if(GRP!==g0||!GHIST)return;
+    CMP={g0,x,key:GRP+'|'+JSON.stringify(WIN)};
+    cmpEl.hidden=false;cmpFig.classList.add('cmp-on');
+    drawCompare();
+    $('.cmp-back',cmpEl).focus({preventScroll:true});
+  });
+}
+function closeCompare(refocus){
+  if(!CMP)return;CMP=null;cmpEl.hidden=true;cmpFig.classList.remove('cmp-on');votesSrc();
+  if(refocus)$('#votes-svg').focus({preventScroll:true});
+}
+function drawCompare(){
+  if(!CMP)return;
+  const {g0,x}=CMP,box=$('.cmp-plot',cmpEl).getBoundingClientRect(),W=Math.max(200,box.width),H=Math.max(150,box.height),narrow=W<520;
+  const [a0,b0]=agesNum(g0,x),start=GHIST.terms[0].a;
+  const cols=GENS.map(g=>{const gx=g===g0?x:sameAgeX(g0,g,x),r=readingAt(g,gx);
+    return {g,x:gx,r,ages:agesNum(g,gx).join('–'),why:r?'':gx>NOWX+.02?'not yet':gx<start?'before '+Math.floor(start):'none this year'}});
+  const top=Math.max(40,Math.ceil(Math.max(...cols.flatMap(c=>c.r?PK.map(k=>c.r.val[k]==null?0:c.r.val[k]+c.r.ci[k]):[0]))/10)*10);
+  const ML=narrow?28:34,MR=6,MT=14,MB=narrow?40:46,PW=W-ML-MR,PH=H-MT-MB,y=v=>MT+PH-v/top*PH,slot=PW/GENS.length;
+  const bw=Math.min(24,(slot*.84)/PK.length-2),group=PK.length*(bw+2)-2;
+  let s='';
+  for(let v=0;v<=top;v+=10)s+=`<line x1="${ML}" x2="${W-MR}" y1="${P1(y(v))}" y2="${P1(y(v))}" stroke="var(--ink)" stroke-opacity="${v?.08:.3}"/><text x="${ML-5}" y="${P1(y(v))}" dy=".35em" text-anchor="end" class="ax">${v}</text>`;
+  cols.forEach((c,i)=>{
+    const cx=ML+slot*(i+.5),yr=Math.floor(c.x+1e-6),when=c.g===g0&&c.x>NOWX-.2?xMonth(c.x,true):String(yr);
+    if(c.g===g0)s+=`<rect x="${P1(ML+slot*i+2)}" y="${MT}" width="${P1(slot-4)}" height="${P1(PH)}" fill="var(--ink)" fill-opacity=".045" rx="3"/>`;
+    if(!c.r){s+=`<text x="${P1(cx)}" y="${P1(MT+PH/2-6)}" text-anchor="middle" class="cmp-none"><tspan x="${P1(cx)}">No reading</tspan><tspan x="${P1(cx)}" dy="1.35em">${esc(c.why)}</tspan></text>`}
+    else PK.forEach((k,j)=>{const v=c.r.val[k],bx=cx-group/2+j*(bw+2);if(v==null){s+=`<text x="${P1(bx+bw/2)}" y="${P1(y(0)-4)}" text-anchor="middle" class="cmp-na">–</text>`;return}const ci=c.r.ci[k],lo=Math.max(0,v-ci),hi=v+ci;
+      s+=`<g class="cmp-bar" tabindex="0" data-g="${esc(c.g)}" data-k="${k}" aria-label="${esc(c.g+', '+when+', '+NAME[k]+' '+f1(v)+'%')}"><rect x="${P1(bx)}" y="${P1(y(v))}" width="${P1(bw)}" height="${P1(y(0)-y(v))}" rx="2" style="fill:${COLOR(k)}"/>`+
+        (ci>0?`<line x1="${P1(bx+bw/2)}" x2="${P1(bx+bw/2)}" y1="${P1(y(lo))}" y2="${P1(y(hi))}" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.2"/>`:'')+
+        `<rect x="${P1(bx-1)}" y="${MT}" width="${P1(bw+2)}" height="${P1(PH)}" fill="transparent"/>`+
+        `<text x="${P1(bx+bw/2)}" y="${P1(y(Math.max(v,hi))-3)}" text-anchor="middle" class="cmp-v">${Math.round(v)}</text></g>`});
+    s+=`<text x="${P1(cx)}" y="${P1(MT+PH+16)}" text-anchor="middle" class="cmp-g${c.g===g0?' on':''}">${esc(c.g)}</text><text x="${P1(cx)}" y="${P1(MT+PH+31)}" text-anchor="middle" class="cmp-y">${c.r||c.x<=NOWX?esc(when)+(c.r&&!narrow?' · aged '+c.ages:''):''}</text>`;
+  });
+  cmpSvg.setAttribute('viewBox',`0 0 ${P1(W)} ${P1(H)}`);cmpSvg.setAttribute('aria-label',`Columns: the primary vote of each generation when it was ${a0}–${b0} years old`);
+  cmpSvg.innerHTML=s;
+  $('.cmp-h',cmpEl).innerHTML=`<b>${esc(g0)}, ${a0}–${b0} years old</b> · against each generation at the same age`;
+  $('#votes-src').textContent='Each generation’s estimated first preferences in the year it was the ages shown, lined up by the middle of its birth years. Figures come from the vote-by-group model, which runs back to 1987; whiskers are 95% intervals. A generation is blank where the model has no reading for that year, and a dash marks a party it doesn’t separate then.';
+  cmpRead.textContent=CMP_HINT;
+}
+const cmpAt=e=>{const b=e.target.closest&&e.target.closest('.cmp-bar');if(!b||!CMP)return;
+  const {x,g0}=CMP,g=b.dataset.g,k=b.dataset.k,gx=g===g0?x:sameAgeX(g0,g,x),r=readingAt(g,gx);if(!r)return;
+  const v=r.val[k],ci=r.ci[k];cmpRead.innerHTML=`<b>${esc(g)}</b> in ${esc(g===g0&&gx>NOWX-.2?xMonth(gx,true):String(Math.floor(gx+1e-6)))}, aged ${agesNum(g,gx).join('–')} · ${esc(NAME[k])} <b>${f1(v)}%</b>${ci>0?` (95%: ${f1(Math.max(0,v-ci))}–${f1(v+ci)})`:''}`};
+cmpSvg.addEventListener('pointerover',cmpAt);cmpSvg.addEventListener('focusin',cmpAt);
+cmpSvg.addEventListener('pointerleave',()=>{cmpRead.textContent=CMP_HINT});
+$('.cmp-back',cmpEl).addEventListener('click',()=>closeCompare(true));
+document.addEventListener('keydown',e=>{if(CMP&&e.key==='Escape'){e.preventDefault();closeCompare(true)}});
+new ResizeObserver(()=>{if(CMP)drawCompare()}).observe(cmpFig);
 
 /* ---------- section 3: Labor's two-party vote, week by week ---------- */
 const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,'')});

@@ -1244,7 +1244,7 @@ function chart(o){
       const its=st.items.map(t=>({...t,y0:y(t.y)}));relax(its,16,MT+8,MT+PH-4);const right=cx<ML+(W-ML-MR)*.6;
       its.forEach(t=>{s+=`<text x="${P1(right?cx+9:cx-9)}" y="${P1(t.y)}" dy=".35em" text-anchor="${right?'start':'end'}" class="dt"${t.tc?` style="fill:${t.tc}"`:''}>${esc(t.txt||(S.fmt||f1)(t.v))}</text>`});
       st.items.forEach(t=>{s+=`<circle cx="${P1(cx)}" cy="${P1(y(t.y))}" r="${t.ring?4.5:4}" style="fill:${t.ring?'var(--bg)':t.color};stroke:${t.ring?t.color:'var(--bg)'}" stroke-width="2"/>`});
-      setTip(`<b class="tipbit">${esc(st.label)}</b>${st.sub?st.sub.split(' · ').map(q=>` · <span class="tipbit">${esc(q)}</span>`).join(''):''}`,cx);
+      setTip(`<b class="tipbit">${esc(st.label)}</b>${st.sub?st.sub.split(' · ').map(q=>` · <span class="tipbit">${esc(q)}</span>`).join(''):''}${S.compare&&o.stopGo&&st.go?` · <span class="tipbit">${matchMedia('(pointer:coarse)').matches?'tap again':'click'} to compare generations at these ages</span>`:''}`,cx);
       eg.style.opacity=.2;
     }else if(kind==='peer'){
       const p=S.peers[i[0]],q=p.pts[i[1]];
@@ -1301,13 +1301,13 @@ function chart(o){
   svg.addEventListener('keydown',e=>{const b=picked(e);if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.pick(b.getAttribute('data-pick'))}});
   /* a name is pressed by a click, never on the way down: a phone's scroll may start on one */
   svg.addEventListener('click',e=>{const b=picked(e);if(b)o.pick(b.getAttribute('data-pick'))});
-  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h)show(h[0],h[1])});
+  svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare&&e.pointerType!=='mouse'&&mode==='stop'&&cur===h[1])down.go=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
     if(picked(e)){svg.style.cursor='pointer';return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
-      svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k))?'pointer':'';
+      svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k)||(h[0]==='stop'&&o.stopGo&&L.S.compare))?'pointer':'';
       /* riding a line: a dot the pointer crosses waits for it to rest there, and the weeks read on */
       if(h&&h[0]==='dot'&&mode==='stop'){const i=nearStop(e.clientX);if(i!=null&&i!==cur)show('stop',i);
         const X=e.clientX,Y=e.clientY;dwell=setTimeout(()=>{if(!L)return;const g=hit(X,Y,false);if(g&&g[0]==='dot')show('dot',g[1])},160);return}
@@ -1318,12 +1318,12 @@ function chart(o){
     if(down&&down.moved){const i=nearStop(e.clientX);if(i!=null&&(i!==cur||mode!=='stop'))show('stop',i)}
   });
   svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')clear()});
-  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved&&down.peer&&o.pick){const k=down.peer;down=null;o.pick(k);return}if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
+  svg.addEventListener('pointerup',e=>{if(L&&down&&!down.moved&&down.peer&&o.pick){const k=down.peer;down=null;o.pick(k);return}if(L&&down&&!down.moved){if(down.again){location.href=pollHref(L.dots[cur].poll);return}if(down.go){const st=L.S.stops[cur];down=null;o.stopGo(st);return}if(e.pointerType==='mouse'&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<6){const h=hit(e.clientX,e.clientY,false),k=h&&h[0]==='dot'&&L.dots[h[1]].poll.k;if(k){location.href=pollHref(h&&L.dots[h[1]].poll);return}if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare){down=null;o.stopGo(L.S.stops[h[1]]);return}}}if(e.pointerType!=='mouse'){clearTimeout(tmo);tmo=setTimeout(clear,mode==='stop'?2400:5200)}down=null});
   svg.addEventListener('pointercancel',()=>{down=null;clear()});
   svg.addEventListener('keydown',e=>{
     if(!L||!L.S.stops.length)return;const k=e.key,n=L.S.stops.length-1,c=mode==='stop'&&cur!=null?cur:n;
     if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();show('stop',Math.max(0,Math.min(n,c+(k==='ArrowLeft'?-1:1))))}
-    else if(k==='Home'){e.preventDefault();show('stop',0)}else if(k==='End'){e.preventDefault();show('stop',n)}else if(k==='Escape')clear();
+    else if(k==='Home'){e.preventDefault();show('stop',0)}else if(k==='End'){e.preventDefault();show('stop',n)}else if((k==='Enter'||k===' ')&&mode==='stop'&&o.stopGo&&L.S.compare&&L.S.stops[cur]&&L.S.stops[cur].go){e.preventDefault();o.stopGo(L.S.stops[cur])}else if(k==='Escape')clear();
   });
   svg.addEventListener('blur',clear);
   /* a press on the readout's link must not take focus from the chart: the blur above would rewrite
