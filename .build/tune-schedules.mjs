@@ -138,7 +138,9 @@ const TARGETS = [
   // files back into the final byline once it lands. Essential's Wednesday
   // comb ends by ~02:00.
   { workflow: "news24-update.yml", houses: ["YouGov"], mode: "dense", sweep: "06:20", phase: 3,
-    eve: { window: ["20:50", "23:30"], step: 20 } },
+    // `at`: exact minutes straight after the 9pm byline, unphased, so a wave is
+    // read within minutes of landing rather than at the next 20-minute slot
+    eve: { window: ["20:50", "23:30"], step: 20, at: ["21:01", "21:03", "21:05", "21:08"] } },
   // the daily 07:05 sweep stays hand-authored in the file (the run gate
   // names its cron string), so the tuner adds the bracketing checks only
   // `medianComb`: a house with no weekday still has a habitual HOUR — Capital
@@ -359,6 +361,7 @@ function layout(target, m) {
     const eve = (d + 6) % 7;
     for (let t = toMins(target.eve.window[0]); t <= toMins(target.eve.window[1]); t += target.eve.step)
       addP(eve, t, `drop eve (files ~9pm the evening before its stamped date), every ${target.eve.step} min`);
+    for (const t of target.eve.at || []) add0(eve, toMins(t), "drop eve, straight after the 9pm byline");
   }
   if (target.lateReport?.window) {
     for (let t = toMins(target.lateReport.window[0]); t <= toMins(target.lateReport.window[1]); t += target.lateReport.step)

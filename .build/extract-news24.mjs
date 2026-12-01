@@ -206,7 +206,7 @@ const isNews24Url = (u) => {
   try { return /(^|\.)news24\.com\.au$/.test(new URL(u ?? "").hostname) ? u : null; }
   catch { return null; }
 };
-async function pulseWaves(D, wikiWaves, notes) {
+async function pulseWaves(D, wikiWaves, notes, alarms) {
   if (process.env.N24_PULSE === "0" || WIKI_FILE || NEWS24_FILE || IG_DIR) return []; // test runs stay offline
   const yg = D.polls.filter((p) => p.pollster === "YouGov");
   const known = new Set([...yg.map((p) => p.url), ...wikiWaves.map((w) => w.url)].map(storyId).filter(Boolean));
@@ -217,27 +217,29 @@ async function pulseWaves(D, wikiWaves, notes) {
   const urls = [...new Set([...html.matchAll(/href="((?:https:\/\/www\.news24\.com\.au)?\/[a-z0-9\/-]+\/news-story\/[0-9a-f]{32})"/g)]
     .map((m) => new URL(m[1], "https://www.news24.com.au").href))];
   const fresh = urls.filter((u) => !known.has(storyId(u))).slice(0, PULSE_MAX);
-  const byDate = new Map();
+  const byDate = new Map(), unmatched = new Map();
   for (const url of fresh) {
     const id = storyId(url);
     const art = await fetchNews24Article(url);
     if (!art.html) { notes.push(`Pulse story ${id.slice(0, 8)}: unreadable`); continue; }
     const parsed = parseNews24Article(art.html, url);
     const ids = n24IdsOf(art.html);
-    if (!parsed) {
-      // not the poll series, or the series in wording the gate doesn't know: say
-      // so when the story names the pollster and carries embeds
-      if (ids.length && /YouGov/.test(art.html)) notes.push(`Pulse story ${id.slice(0, 8)}: names YouGov and has embeds, but the series sentence didn't match`);
-      continue;
-    }
     const fig = ids.length ? n24Figures(await n24InfogramFetch(fetchIgEmbed, ids)) : null;
     if (!fig?.window || !fig.vi) continue; // a spin-off without the voting-intention embeds
     if (knownDates.has(fig.window.end)) continue;
+    // a new wave's crosstab in a story the series sentence doesn't match is
+    // either a spin-off or new wording: held until every story is read
+    if (!parsed) { unmatched.set(fig.window.end, id); continue; }
     const cand = { date: fig.window.end, dateStart: fig.window.start, sample: parsed.sample ?? null,
       vi: { ...fig.vi, ...(fig.tpp ?? {}) }, url, client: "News24", source: "news24", published: parsed.published };
     const prev = byDate.get(cand.date);
     if (!prev || (cand.published ?? "9") < (prev.published ?? "9")) byDate.set(cand.date, cand);
   }
+  // no other story filed that wave: alarm, or the wave goes missing behind a
+  // green run (1 Dec 2026)
+  for (const [end, id] of unmatched)
+    if (!byDate.has(end))
+      alarms.push(`Pulse story ${id.slice(0, 8)} carries the unfiled ${end} wave's voting-intention chart, but the series sentence didn't match`);
   return [...byDate.values()];
 }
 
@@ -1413,7 +1415,7 @@ try {
       status.fallback.wikiError = String(e?.message || e);
     }
     const pulseNotes = [];
-    const pulse = await pulseWaves(D, waves, pulseNotes);
+    const pulse = await pulseWaves(D, waves, pulseNotes, status.warnings);
     for (const n of pulseNotes) console.error(`N24_NOTE ${n}`);
     status.fallback.pulse = pulse.map((w) => w.date);
     waves = [...waves, ...pulse];
