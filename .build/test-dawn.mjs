@@ -998,10 +998,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   {
     const text = fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8");
     eq(popBuild(), text, "group-pop-shares.json rebuilds from the cached counts");
-    const P = JSON.parse(text), n = P.series.Women.length, at = (g, i) => P.series[g][i][1];
+    const P = JSON.parse(text), at = (g, i) => P.series[g][i][1];
     for (const set of [["18–34", "35–54", "55+"], ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], ["Inner metro", "Outer metro", "Provincial", "Rural"]]) {
-      ok(set.every((g) => P.series[g].length === n && P.series[g][0][0] > 2010 && P.series[g][0][0] < 2011), `${set[0]}…: a count every year from 2010`);
-      ok(P.series.Women.every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of the roll add to 100 every year`);
+      /* the age counts begin with the 2007 election's; electorates' totals, so states and seats, in 2002 */
+      const from = set[0] === "18–34" ? 2007 : 2002, years = [...new Set(P.series[set[0]].map((p) => Math.floor(p[0])))];
+      ok(set.every((g) => P.series[g].length === P.series[set[0]].length) && years[0] === from && years.at(-1) >= 2026 && years.every((y, i) => y === from + i), `${set[0]}…: a count every year from ${from}`);
+      ok(P.series[set[0]].every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of the roll add to 100 every year`);
     }
     /* the roll files a few voters as neither, so the two genders may fall just short */
     ok(P.series.Women.every((_, i) => { const t = at("Women", i) + at("Men", i); return t > 99 && t <= 100.1; }), "women and men are all but the whole roll");
@@ -1011,7 +1013,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ok(!P.series[g] && !P.fixed[g], `${g}: the roll doesn't record it, so no line is drawn`);
     /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
     const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));
-    ok(src.rolls.every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
+    ok(src.rolls.every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { if (!v.b) return v.n > 0; const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
     ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()"), "the shares travel with the group figures the page loads");
   }

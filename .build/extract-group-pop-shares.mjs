@@ -7,13 +7,23 @@
        and ABS into .build/group-pop-src/ (needs `pdftotext` for 2010–2014)
    A new year: add its file to SNAPSHOTS and run with --fetch.
 
-   THE ROLL. The AEC's "Elector count by division, age group and gender"
-   (aec.gov.au/Enrolling_to_vote/Enrolment_stats/elector_count/; CC BY 4.0,
-   © Commonwealth of Australia): one count a year – the close of the 2010
-   election's rolls, then each 30 June – and the latest quarter. PDFs to
-   2014, CSVs from 2015. Enrolled 16- and 17-year-olds are left out. Every
-   row's age bands must add to its printed total, and every state's divisions
-   to its printed state row, or the build stops.
+   THE ROLL. The AEC's counts (CC BY 4.0, © Commonwealth of Australia), one a
+   year:
+   - 2002–2006: its monthly page of each division's enrolment (old
+     aec.gov.au/_content/what/enrolment/stats/, Internet Archive copies; July
+     2002 and 2004, else June). No ages or genders, so these years give state
+     and seat type only;
+   - 2007–2009: "Elector count by division, age groups and gender", a PDF a
+     state – 2007's the election's certified list (on the AEC's site), 2008's
+     and 2009's each June (Internet Archive);
+   - 2010 on: the same count in one file
+     (aec.gov.au/Enrolling_to_vote/Enrolment_stats/elector_count/) – the
+     close of the 2010 election's rolls, each 30 June, and the latest
+     quarter. PDFs to 2014, CSVs from 2015.
+   Enrolled under-18s are left out. Every row's age bands must add to its
+   printed total and every state's divisions to its printed state total, or
+   the build stops; the 2007–2009 files must also add to the national total
+   they print, and each division's genders to its own.
    - age (18–34, 35–54, 55+): the roll's own bands;
    - gender: its Male and Female rows over all enrolled (a few are filed as
      indeterminate or unknown, so the two fall just short of 100);
@@ -32,9 +42,10 @@
      are the definition.
    NOT HERE – education, language at home, housing and work status: the roll
    does not record them. No line is drawn rather than an estimate.
-   Lines start at the first count, 2010; before it nothing is drawn. */
+   Lines start at the first count that holds them – state and seat type 2002,
+   the rest 2007 – and before it nothing is drawn. */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +54,18 @@ import { writeAtomic } from "./atomic-write.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, ".build", "group-pop-src", "rolls.json");
 const AEC = "https://www.aec.gov.au/Enrolling_to_vote/Enrolment_stats/elector_count/";
+const WAYBACK = "https://web.archive.org/web/";
+const OLD_PAGES = WAYBACK + "2007id_/http://www.aec.gov.au/_content/what/enrolment/stats/";
+const archived = (u) => WAYBACK + "2010id_/http://www.aec.gov.au/Enrolling_to_vote/" + u;
+/* before the one-file counts. 2002–2006: the AEC's monthly page of each division's enrolment (no ages or
+   genders), one a year. 2007–2009: one PDF a state – 2007 the election's certified list, still on the
+   AEC's site; 2008 and 2009 each June, from the Internet Archive */
+const TOTALS = ["2002-07", "2003-06", "2004-07", "2005-06", "2006-06"].map((when) => [when, OLD_PAGES + when.replace("-", "/") + ".htm"]);
+const BY_STATE = [
+  ["2007-10", (s) => AEC + "2007/" + s + ".pdf"],
+  ["2008-06", (s) => archived("pdf/elector_count/2008/06/" + s + ".pdf")],
+  ["2009-06", (s) => archived("Enrolment_stats/elector_count/2009/06/" + s + (/^(vic|wa|tas|nt)$/.test(s) ? ".PDF" : ".pdf"))],
+];
 /* [year-month of the count, the AEC's file] */
 const SNAPSHOTS = [
   ["2010-07", "2010/elector-count-election-2010.pdf"],
@@ -107,23 +130,114 @@ function parseCount(text, isCsv, when) {
   return divisions;
 }
 
+/* the 2007–2009 counts, a PDF a state: each division's Female, Male and Indeterminate rows and its
+   "<name> Total" row, then the state's own total and the nation's */
+function parseStateFiles(texts, when) {
+  const divisions = {};
+  let national = null, summed = null;
+  for (const [file, text] of Object.entries(texts)) {
+    const state = file.toUpperCase(), young = /(16\s*-\s*17|(^|\s)17)\s+18\s*-\s*19/m.test(text), n = BANDS.length + (young ? 1 : 0) + 1;
+    let part = "divisions", parts = {}, stateTotal = null;
+    const own = {};
+    /* line by line, for the "State Totals" and "National Totals" headings that open the closing blocks
+       (2007's rows there carry no prefix) */
+    for (const line of text.split("\n")) {
+      if (/^\s*State Totals\s*$/i.test(line)) { part = "state"; continue; }
+      if (/^\s*National Totals\s*$/i.test(line)) { part = "national"; continue; }
+      const [{ label, figs }] = rowsOf(line, false);
+      if (!label || figs.length !== n) continue;
+      const v = figs.map(figure), bands = v.slice(young ? 1 : 0, n - 1);
+      if (v.slice(0, n - 1).reduce((a, b) => a + b, 0) !== v[n - 1]) throw new Error(`${when} ${state}: ${label}'s bands don't add to its total`);
+      const sex = label.match(/^(?:[A-Z]{2,3}: |National: )?(Female|Male|Indeterminate)/i);
+      if (/^National:/i.test(label)) { part = "national"; continue; }
+      if (new RegExp("^" + state + ":", "i").test(label)) { part = "state"; continue; }
+      if (sex) { if (part === "divisions") parts[sex[1][0].toLowerCase()] = bands; continue; }
+      if (/^total$/i.test(label)) {
+        if (part !== "national") { if (stateTotal && stateTotal.join() !== bands.join()) throw new Error(`${when} ${state}: two different state totals`); stateTotal = bands; }
+        else if (part === "national") { if (national && national.join() !== bands.join()) throw new Error(`${when}: the state files print different national totals`); national = bands; }
+        continue;
+      }
+      const div = label.match(/^(.*?)\s+Total$/i);
+      if (!div || part !== "divisions") continue;
+      const name = div[1].toLowerCase().replace(/’/g, "'");
+      BANDS.forEach((_, i) => { const g = ["f", "m", "i"].reduce((a, k) => a + (parts[k] ? parts[k][i] : 0), 0);
+        if (g !== bands[i]) throw new Error(`${when}: ${name}'s women, men and others add to ${g} in band ${BANDS[i]}, its total row says ${bands[i]}`); });
+      own[name] = { s: state, b: bands, f: parts.f.reduce((a, b) => a + b, 0), m: parts.m.reduce((a, b) => a + b, 0) };
+      parts = {};
+    }
+    if (!stateTotal || !Object.keys(own).length) throw new Error(`${when} ${state}: no divisions or no state total`);
+    BANDS.forEach((_, i) => { const sum = Object.values(own).reduce((a, d) => a + d.b[i], 0);
+      if (sum !== stateTotal[i]) throw new Error(`${when}: ${state}'s divisions add to ${sum} in band ${BANDS[i]}, its total says ${stateTotal[i]}`); });
+    Object.assign(divisions, own);
+  }
+  const count = Object.keys(divisions).length;
+  if (count < 148 || count > 152) throw new Error(`${when}: ${count} divisions`);
+  if (!national) throw new Error(`${when}: no national total to check against`);
+  summed = BANDS.map((_, i) => Object.values(divisions).reduce((a, d) => a + d.b[i], 0));
+  if (summed.join() !== national.join()) throw new Error(`${when}: the states add to ${summed}, the national total is ${national}`);
+  return divisions;
+}
+/* a 2002–2006 page: eight tables in the page's order of states, each division's enrolment, then "Totals" */
+function parseTotalsPage(html, when) {
+  const clean = (c) => c.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&#39;|&#8217;|&rsquo;|’/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const order = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"], divisions = {};
+  let k = 0, sum = 0;
+  for (const tr of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...tr[1].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => clean(m[1]));
+    if (cells.length < 2 || !/^[\d,]+$/.test(cells[1])) continue;
+    const [name, n] = [cells[0], figure(cells[1])];
+    if (/^average/i.test(name)) continue;
+    if (/^totals?$/i.test(name)) {
+      if (n !== sum) throw new Error(`${when}: ${order[k]}'s divisions add to ${sum}, its Totals row says ${n}`);
+      k++; sum = 0; continue;
+    }
+    if (!order[k]) throw new Error(`${when}: a division after the eighth state's totals`);
+    divisions[name.toLowerCase()] = { s: order[k], n };
+    sum += n;
+  }
+  const count = Object.keys(divisions).length;
+  if (k !== 8 || count < 148 || count > 152) throw new Error(`${when}: ${k} state totals, ${count} divisions`);
+  return divisions;
+}
+
 async function fetchSources() {
   const tmp = mkdtempSync(path.join(os.tmpdir(), "elector-count-")), rolls = [];
-  for (const [when, file] of SNAPSHOTS) {
-    const res = await fetch(AEC + encodeURI(file), { headers: { "User-Agent": "auspol-tracker" } });
-    if (!res.ok) throw new Error(`AEC ${res.status} for ${file}`);
-    const bytes = Buffer.from(await res.arrayBuffer()), isCsv = file.endsWith(".csv");
-    let text = bytes.toString("latin1");
-    if (!isCsv) {
-      const pdf = path.join(tmp, when + ".pdf");
-      writeFileSync(pdf, bytes);
-      text = execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8", maxBuffer: 64e6 });
+  /* the AEC answers at once; the Internet Archive refuses a fast client, so it is asked slowly and again */
+  /* AUSPOL_ROLL_CACHE=dir keeps the downloads, so a run the Archive cuts short resumes where it stopped */
+  const cache = process.env.AUSPOL_ROLL_CACHE;
+  const get = async (url) => {
+    const slow = url.startsWith(WAYBACK), kept = cache && path.join(cache, url.replace(/[^A-Za-z0-9.]+/g, "_").slice(-160));
+    if (kept && existsSync(kept)) return readFileSync(kept);
+    for (let attempt = 1; ; attempt++) {
+      const res = await fetch(url, { headers: { "User-Agent": "auspol-tracker" } }).catch(() => null);
+      await new Promise((r) => setTimeout(r, slow ? 6000 : 1200));
+      if (res && res.ok) {
+        const bytes = Buffer.from(await res.arrayBuffer());
+        if (kept) { mkdirSync(cache, { recursive: true }); writeFileSync(kept, bytes); }
+        return bytes;
+      }
+      if (attempt === 6) throw new Error(`${res ? res.status : "no answer"} for ${url}`);
+      await new Promise((r) => setTimeout(r, 30000 * attempt));
     }
+  };
+  const pdfText = (bytes, name) => {
+    const pdf = path.join(tmp, name + ".pdf");
+    writeFileSync(pdf, bytes);
+    return execFileSync("pdftotext", ["-layout", pdf, "-"], { encoding: "utf8", maxBuffer: 64e6 });
+  };
+  for (const [when, url] of TOTALS) rolls.push({ when, file: url, divisions: parseTotalsPage((await get(url)).toString("latin1"), when) });
+  for (const [when, urlOf] of BY_STATE) {
+    const texts = {};
+    for (const state of STATES) texts[state] = pdfText(await get(urlOf(state.toLowerCase())), `${when}-${state}`);
+    rolls.push({ when, file: urlOf("<state>"), divisions: parseStateFiles(texts, when) });
+  }
+  for (const [when, file] of SNAPSHOTS) {
+    const bytes = await get(AEC + encodeURI(file)), isCsv = file.endsWith(".csv");
+    const text = isCsv ? bytes.toString("latin1") : pdfText(bytes, when);
     rolls.push({ when, file, divisions: parseCount(text, isCsv, when) });
-    await new Promise((r) => setTimeout(r, 1200));
   }
   /* the ABS's residents by single year of age at each June, to divide the roll's bands by birth year */
-  const url = "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/1.3..AUS.Q?startPeriod=2010-Q2";
+  const url = "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/1.3..AUS.Q?startPeriod=2007-Q2";
   const res = await fetch(url, { headers: { Accept: "application/vnd.sdmx.data+csv" } });
   if (!res.ok) throw new Error(`ABS data API ${res.status}`);
   const [head, ...lines] = (await res.text()).trim().split(/\r?\n/).map((l) => l.split(","));
@@ -135,7 +249,8 @@ async function fetchSources() {
     (erp[q] ||= Array(83).fill(null))[+age - 18] = +r[at("OBS_VALUE")];
   }
   const latest = Object.keys(erp).sort().at(-1), ages = {};
-  for (const { when } of rolls) {
+  for (const { when, divisions } of rolls) {
+    if (!Object.values(divisions)[0].b) continue;
     const q = when.slice(0, 4) + "-Q2", use = erp[q] ? q : latest;
     if (erp[use].some((v) => v == null)) throw new Error(`ERP ${use}: a single year is missing`);
     ages[when] = { quarter: use, byAge: erp[use] };
@@ -145,6 +260,9 @@ async function fetchSources() {
 
 /* ------------------------------------------------------------- the shares */
 const read = (f) => JSON.parse(readFileSync(path.join(ROOT, "data", f), "utf8"));
+/* the July 2004 page misprints Paterson */
+const MISPRINT = { patterson: "paterson" };
+const letters = (s) => { const k = s.toLowerCase().replace(/[^a-z]/g, ""); return MISPRINT[k] || k; };
 const SEAT = { "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" };
 export function shares(src, classes) {
   const BORN = { "Gen Z": [1997, 2012], Millennials: [1981, 1996], "Gen X": [1965, 1980], Boomers: [1946, 1964] };
@@ -154,32 +272,38 @@ export function shares(src, classes) {
   for (const roll of src.rolls) {
     const y = +roll.when.slice(0, 4), m = +roll.when.slice(5), x = +(y + m / 12).toFixed(4);
     const divs = Object.entries(roll.divisions), sum = (keep, get) => divs.reduce((a, [n, d]) => a + (keep(n, d) ? get(d) : 0), 0);
-    const all = (d) => d.b.reduce((a, b) => a + b, 0), N = sum(() => true, all);
+    /* a count by age and gender, or (2002–2006) each division's enrolment alone */
+    const byAge_ = !!divs[0][1].b, all = (d) => (d.b ? d.b.reduce((a, b) => a + b, 0) : d.n), N = sum(() => true, all);
     const push = (g, v) => (series[g] ||= []).push([x, +(100 * v / N).toFixed(1)]);
-    const band = BANDS.map((_, i) => sum(() => true, (d) => d.b[i]));
-    for (const [g, [lo, hi]] of Object.entries(AGE)) push(g, band.reduce((a, v, i) => a + (BANDS[i] >= lo && BANDS[i] <= hi ? v : 0), 0));
-    push("Women", sum(() => true, (d) => d.f));
-    push("Men", sum(() => true, (d) => d.m));
+    const band = byAge_ ? BANDS.map((_, i) => sum(() => true, (d) => d.b[i])) : null;
+    if (byAge_) {
+      for (const [g, [lo, hi]] of Object.entries(AGE)) push(g, band.reduce((a, v, i) => a + (BANDS[i] >= lo && BANDS[i] <= hi ? v : 0), 0));
+      push("Women", sum(() => true, (d) => d.f));
+      push("Men", sum(() => true, (d) => d.m));
+    }
     for (const [g, list] of Object.entries(STATE)) push(g, sum((_, d) => list.includes(d.s), all));
     /* seat type: each division's class from the nearest election that has it. The main table is the one
        naming most of the count's divisions; a count taken between redistributions (Clark in June 2018)
        borrows the odd one from the nearest other */
     const tables = Object.entries(classes).map(([year, table]) => {
-      const names = new Map(Object.entries(table).filter(([k]) => !k.startsWith("_")).map(([k, v]) => [k.toLowerCase().replace(/’/g, "'"), v.classification]));
-      return { year: +year, names, missing: divs.filter(([n]) => !names.has(n)).length };
+      /* matched on letters alone: the 2002 page runs "WIDEBAY" together, and apostrophes differ */
+      const of = Object.entries(table).filter(([k]) => !k.startsWith("_")), names = new Map(of.map(([k, v]) => [letters(k), v.classification]));
+      if (names.size !== of.length) throw new Error(`seat classes ${year}: two divisions share their letters`);
+      return { year: +year, names, missing: divs.filter(([n]) => !names.has(letters(n))).length };
     });
     const order = [...tables].sort((a, b) => a.missing - b.missing || Math.abs(a.year - x) - Math.abs(b.year - x));
     const main = order[0], near = [main, ...order.slice(1).sort((a, b) => Math.abs(a.year - x) - Math.abs(b.year - x))];
     const classOf = new Map(), borrowed = [];
     for (const [n] of divs) {
-      const from = near.find((t) => t.names.has(n));
-      if (!from || !SEAT[from.names.get(n)]) throw new Error(`${roll.when}: no AEC seat class for ${n}`);
-      classOf.set(n, from.names.get(n));
+      const from = near.find((t) => t.names.has(letters(n)));
+      if (!from || !SEAT[from.names.get(letters(n))]) throw new Error(`${roll.when}: no AEC seat class for ${n}`);
+      classOf.set(n, from.names.get(letters(n)));
       if (from !== main) borrowed.push(`${n} (${from.year})`);
     }
     if (borrowed.length > 6) throw new Error(`${roll.when}: ${borrowed.length} divisions are not in the ${main.year} classes: ${borrowed.join(", ")}`);
     used.push([roll.when, main.year + (borrowed.length ? " + " + borrowed.join(", ") : "")]);
     for (const [cls, g] of Object.entries(SEAT)) push(g, sum((n) => classOf.get(n) === cls, all));
+    if (!byAge_) continue;
     const byAge = src.ages[roll.when].byAge;
     for (const [g, [first, last]] of Object.entries(BORN)) {
       const inside = (yr) => (yr >= first && yr <= last ? 1 : 0);

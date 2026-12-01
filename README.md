@@ -236,13 +236,13 @@ other pages' `<nav class="tabs">`.
 
 - **Each vote group's share of voters** – the faint long-dashed line on the
   Dawn page's group chart. `node .build/extract-group-pop-shares.mjs --fetch`
-  reads the AEC's elector counts by division, age and gender (yearly from
-  2010; needs `pdftotext` for 2010–2014) and builds
-  `data/group-pop-shares.json`: age, gender, state and seat type from the
-  roll, generations estimated from its age bands, the income groups by
-  definition. The roll doesn't record education, language, housing or work
-  status, so those get no line. For a newer count, add its file to
-  `SNAPSHOTS` and rerun with `--fetch`.
+  reads the AEC's yearly enrolment counts (needs `pdftotext`; the pre-2010
+  ones from the Internet Archive, so slow; set `AUSPOL_ROLL_CACHE` to keep
+  downloads) and builds `data/group-pop-shares.json`: age, gender and
+  generation (estimated from the roll's age bands) from 2007, state and seat
+  type from 2002, the income groups by definition. The roll doesn't record
+  education, language, housing or work status, so those get no line. For a
+  newer count, add its file to `SNAPSHOTS` and rerun with `--fetch`.
 
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend
