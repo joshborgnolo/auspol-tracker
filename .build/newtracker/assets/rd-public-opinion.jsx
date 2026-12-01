@@ -626,24 +626,41 @@ function PubOpTracker(props) {
    as Dawn's votes charts are – its two-way switch, the y unit on the top tick
    alone, the figure at the line's end – with each pollster's own readings one
    press away. */
-function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, band, domain, yTicks, yNote, xTicks, when, fmt, scatter, caption, children }) {
-  const [raw, setRaw] = React.useState(false);
+function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, band, domain, yTicks, yNote, xTicks, when, fmt, scatter, caption, shares, children }) {
+  /* `shares` adds a second model view, each side drawn by its own chart */
+  const [view, setView] = React.useState(0);
   const narrow = useNarrow(MQ_PHONE);
-  const views = [[false, "Model estimate"], [true, "By pollster"]];
-  const pick = (v) => setRaw(v);
+  const views = [[0, shares ? "Net" : "Model estimate"], ...(shares ? [[1, shares.label]] : []), [2, "By pollster"]];
+  const raw = view === 2;
+  const pick = (v) => setView(v);
   const keys = (e) => {
     if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
     e.preventDefault();
-    pick(!raw);
-    const other = e.currentTarget.parentElement.children[raw ? 0 : 1];
+    const at = views.findIndex(([v]) => v === view), to = (at + (/Left|Up/.test(e.key) ? views.length - 1 : 1)) % views.length;
+    pick(views[to][0]);
+    const other = e.currentTarget.parentElement.children[to];
     if (other) other.focus();
   };
   const latest = band[band.length - 1], colour = "var(--pubop-w0)";
+  const ledger = <details className="pubop-ledger"><summary>{summary}</summary>
+    {children}
+  </details>;
   return <div className="pubop-tracker">
     <div className="ctl"><div className="seg" role="radiogroup" aria-label={name + " view"}>
-      {views.map(([v, label]) => <button type="button" role="radio" key={label} aria-checked={raw === v} tabIndex={raw === v ? 0 : -1} onClick={() => pick(v)} onKeyDown={keys}>{label}</button>)}
+      {views.map(([v, label]) => <button type="button" role="radio" key={label} aria-checked={view === v} tabIndex={view === v ? 0 : -1} onClick={() => pick(v)} onKeyDown={keys}>{label}</button>)}
     </div></div>
-    {raw ? <PubOpPollsTracker c={c} houses={houses} topic={topic} /> : <>
+    {raw ? <PubOpPollsTracker c={c} houses={houses} topic={topic} /> : view === 1 ? <>
+      <p className="pubop-tlab">{shares.title}</p>
+      <p className="pubop-tdek">{shares.lede}</p>
+      <div className="pubop-chart"><TrendChart heightPx={narrow ? 260 : 330} series={shares.series} smooth spine={shares.series[0].points}
+        xDomain={domain.x} yDomain={shares.domain} yTicks={shares.yTicks} xTicks={xTicks}
+        notes={shares.yTicks.map((y) => ({ y, text: y + (y === shares.domain[1] ? "%" : "") }))} fmt={shares.fmt} tooltipTitle={(i) => when(shares.series[0].points[i].x)}
+        ends={shares.series.map((s) => ({ name: s.label, abbr: s.abbr, color: s.color, y: s.points[s.points.length - 1].y, v: s.points[s.points.length - 1].y }))} endX={latest.x}
+        scatter={shares.scatter}
+        copy={{ title: shares.title + ", estimated" }} /></div>
+      <p className="src">{shares.caption}</p>
+      {ledger}
+    </> : <>
       <p className="pubop-tlab">{title}</p>
       <p className="pubop-tdek">{lede(latest)}</p>
       <div className="pubop-chart"><TrendChart heightPx={narrow ? 260 : 330} series={[{ label: "Estimate", color: colour, points }]}
@@ -653,9 +670,7 @@ function PubOpModelled({ c, houses, topic, name, summary, title, lede, points, b
         scatter={scatter}
         copy={{ title: title + ", estimated" }} /></div>
       <p className="src">{caption}</p>
-      <details className="pubop-ledger"><summary>{summary}</summary>
-        {children}
-      </details>
+      {ledger}
     </>}
   </div>;
 }
@@ -709,7 +724,22 @@ function PubOpTrump({ c, houses, topic, model }) {
   const three = anchor.map((h) => pubopHouse({ house: h }, houses));
   const average = "the average of " + three.slice(0, -1).join(", ") + " and " + three[three.length - 1];
   const asOf = new Date(model.asOf + "T00:00:00Z").toLocaleDateString("en-AU", { month: "long", year: "numeric", timeZone: "UTC" });
-  return <PubOpModelled c={c} houses={houses} topic={topic} name="Trump" summary="Polls and method" title="Donald Trump’s net favourability"
+  const pc = (v) => v.toFixed(1) + "%", both = (k) => trend.map((q) => ({ x: q.x, y: q[k].v }));
+  const sLo = Math.floor(Math.min(...trend.map((q) => q.fav.lo), ...rows.map((q) => q.a)) / 10) * 10;
+  const sHi = Math.ceil(Math.max(...trend.map((q) => q.unf.hi), ...rows.map((q) => q.b)) / 10) * 10;
+  const dots = (k, label, color) => rows.map((q) => ({ x: q.x, y: q[k], label, color,
+    meta: q.rk ? { pollster: q.rk.split("|")[0], released: q.rk.split("|")[1], facet: q.fk, dateLabel: pubopSpan(q.field), sample: q.n }
+      : { pollster: pubopHouse(q, houses, true), dateLabel: pubopSpan(q.field), sample: q.n } }));
+  const shares = {
+    label: "Favourable and unfavourable", title: "Share viewing Donald Trump favourably and unfavourably",
+    lede: <>An estimated <b>{pc(latest.fav.v)}</b> favourable and <b>{pc(latest.unf.v)}</b> unfavourable in {asOf}, on {average}. The rest have no view or are not sure.</>,
+    series: [{ label: "Favourable", abbr: "Fav.", color: "var(--yes)", points: both("fav"), band: trend.map((q) => ({ x: q.x, ...q.fav })) },
+      { label: "Unfavourable", abbr: "Unfav.", color: "var(--no)", points: both("unf"), band: trend.map((q) => ({ x: q.x, ...q.unf })) }],
+    domain: [sLo, sHi], yTicks: Array.from({ length: (sHi - sLo) / 10 + 1 }, (_, i) => sLo + 10 * i), fmt: pc,
+    scatter: [...dots("a", "Favourable", "var(--yes)"), ...dots("b", "Unfavourable", "var(--no)")],
+    caption: "Dots are published readings, each on its own pollster’s terms. The lines are the model’s estimates on " + average + ", each with its 95% interval.",
+  };
+  return <PubOpModelled c={c} houses={houses} topic={topic} name="Trump" shares={shares} summary="Polls and method" title="Donald Trump’s net favourability"
     lede={(q) => <>An estimated net <b>{num(q.v)}</b> in {asOf} (95% interval {num(q.lo)} to {num(q.hi)}): the share viewing him favourably less the share viewing him unfavourably, on {average}.</>}
     points={points} band={trend} domain={{ x: [first - .03, latest.x + .03], y: [lo, hi] }} yTicks={yTicks}
     yNote={(y) => (y === hi ? "Net " : "") + (y > 0 ? "+" : y < 0 ? "−" : "") + Math.abs(y)} xTicks={ticks} when={day} fmt={num}
@@ -717,6 +747,7 @@ function PubOpTrump({ c, houses, topic, model }) {
       meta: q.rk ? { pollster: q.rk.split("|")[0], released: q.rk.split("|")[1], facet: q.fk, dateLabel: pubopSpan(q.field), sample: q.n }
         : { pollster: pubopHouse(q, houses, true), dateLabel: pubopSpan(q.field), sample: q.n } }))}
     caption={"Dots are published readings, each on its own pollster’s terms. The line is the model’s estimate on " + average + ", with its 95% interval."}>
+    <p>The shares are modelled the same way: net, and the share with a view either way, are each fitted to the readings, then split into favourable and unfavourable. Their intervals treat the two fits as independent.</p>
     <p>The model lets opinion move over time and lets each pollster read higher or lower than the others. The line is on {average}, the three that offer a middle answer. Essential offers none, so its reading counts, with a lean of its own, but does not help set the line’s level. SEC Newgate asks whether people feel positive or negative and the others whether they view him favourably; any difference that makes is part of SEC Newgate’s lean. How fast opinion moves, how far pollsters differ and how noisy each reading is are judged from the readings themselves.</p>
     {model.notes.map((s) => <p key={s}>{s}</p>)}
     <table><thead><tr><th>Pollster</th><th>Fieldwork</th><th>Published net</th></tr></thead><tbody>{rows.slice().reverse().map((q) => <tr key={q.house + q.wave}><td>{pubopHouse(q, houses)}</td><td>{pubopSpan(q.field)}</td><td>{pubopSigned(q.v)}</td></tr>)}</tbody></table>

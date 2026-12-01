@@ -1558,6 +1558,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const { accuracyNote } = await import("./dawn/immigration-model.mjs");
     const block = src.topics.find((t) => t.id === "trump-us").blocks.find((b) => b.id === "trump"), tm = data.trump;
     eq(JSON.stringify(tm), JSON.stringify(trumpModel(block)), "trump: the page's model is the sidecar's readings, refitted");
+    ok(tm.trend.every((r) => r.fav.lo < r.fav.v && r.fav.v < r.fav.hi && r.unf.lo < r.unf.v && r.unf.v < r.unf.hi && r.fav.v > 0 && r.unf.v < 100), "trump: favourable and unfavourable each sit within their interval");
+    ok(tm.trend.every((r) => { const t = tm.rows.length && r.fav.v + r.unf.v; return t > 50 && t < 100 && Math.abs((r.fav.v - r.unf.v) - r.v) < 0.02; }), "trump: the two shares always difference to the net line");
     eq(tm.rows.length, block.panels.reduce((s, p) => s + p.points.length, 0), "trump: every reading on the site's chart reaches the model");
     ok(Object.values(SETTINGS).every((g) => g.length >= 6 && g.every((v, i) => !i || v > g[i - 1])), "trump: all three settings are weighed over a range, none fixed");
     ok(tm.trend.every((r, i) => (!i || r.x > tm.trend[i - 1].x) && -100 < r.lo && r.lo < r.v && r.v < r.hi && r.hi < 100), "trump: chronological estimates within their probability intervals");

@@ -45,16 +45,18 @@ export const SETTINGS={
 const GRID=SETTINGS.speed.flatMap(speed=>SETTINGS.offset.flatMap(offset=>SETTINGS.extra.map(extra=>({speed,offset,extra}))));
 // the level before any reading: wide enough to leave it to the readings
 const PRIOR={mean:-50,sd:30};
+// the share with a view either way (favourable plus unfavourable) starts wide too
+const PRIOR_SHARE={mean:80,sd:30};
 
 // how much of each pollster's lean a target carries: its own, or the line's third of each of the three
 const leans=r=>r.house?{[r.house]:1}:Object.fromEntries(ANCHOR.map(h=>[h,1/ANCHOR.length]));
 const shared=(a,b)=>{const A=leans(a),B=leans(b);return Object.keys(A).reduce((s,k)=>s+A[k]*(B[k]||0),0)};
 
-function fit(rows){
+function fit(rows,key='v',prior=PRIOR){
   const base=Math.min(...rows.map(r=>r.x))-.5;
   const settings=GRID.map(({speed,offset,extra})=>{
-    const cov=(a,b)=>PRIOR.sd**2+speed**2*Math.max(0,Math.min(a.x,b.x)-base)+offset**2*shared(a,b);
-    const noise=r=>r.se**2+extra**2;
+    const cov=(a,b)=>prior.sd**2+speed**2*Math.max(0,Math.min(a.x,b.x)-base)+offset**2*shared(a,b);
+    const noise=r=>(r.sd??r.se)**2+extra**2;
     const L=[],z=[];
     let score=0;
     for(const [i,r] of rows.entries()){
@@ -65,7 +67,7 @@ function fit(rows){
         row.push(cross/L[j][j]);
       }
       const sd=Math.sqrt(cov(r,r)+noise(r)-dot(row,row));
-      const residual=(r.v-PRIOR.mean-dot(row,z))/sd;
+      const residual=(r[key]-prior.mean-dot(row,z))/sd;
       score-=Math.log(sd)+residual**2/2;
       row.push(sd);L.push(row);z.push(residual);
     }
@@ -76,7 +78,7 @@ function fit(rows){
         for(let j=0;j<i;j++)v-=L[i][j]*cross[j];
         cross.push(v/L[i][i]);
       }
-      return {mu:PRIOR.mean+dot(cross,z),sd:Math.sqrt(cov(target,target)-dot(cross,cross)+(target.se?noise(target):0))};
+      return {mu:prior.mean+dot(cross,z),sd:Math.sqrt(cov(target,target)-dot(cross,cross)+(target.se?noise(target):0))};
     }
     return {score,predict};
   });
@@ -129,7 +131,17 @@ export function trumpModel(block){
   const weeks=Math.floor((last-first)/WEEK);
   const times=[...Array.from({length:weeks+1},(_,i)=>last-(weeks-i)*WEEK)];
   if(times[0]-first>1e-6)times.unshift(first);
-  const trend=times.map(x=>({x:+x.toFixed(4),...estimate({x})}));
+  const net=times.map(x=>({x:+x.toFixed(4),...estimate({x})}));
+  // The shares: net and the share with a view either way are fitted alike, then split into favourable and
+  // unfavourable. A reading's sampling error for that total follows from its net's (same sample, same design effect).
+  const view=rows.map(r=>{const t=(r.a+r.b)/100,m=r.v/100;return {...r,t:r.a+r.b,sd:r.se*Math.sqrt(t*(1-t)/Math.max(1e-6,t-m*m))}});
+  const total=fit(view,'t',PRIOR_SHARE);
+  const half=p=>(p.hi-p.lo)/2;
+  const trend=net.map(q=>{
+    const t=total({x:q.x}),hn=half(q),ht=half(t),w=Math.sqrt(hn*hn+ht*ht)/2;
+    const fav=(t.v+q.v)/2,unf=(t.v-q.v)/2;
+    return {...q,fav:{v:+fav.toFixed(2),lo:+(fav-w).toFixed(2),hi:+(fav+w).toFixed(2)},unf:{v:+unf.toFixed(2),lo:+(unf-w).toFixed(2),hi:+(unf+w).toFixed(2)}};
+  });
   const today=trend.at(-1);
   const houses=[...new Set(rows.map(r=>r.house))];
   const without=Object.fromEntries(houses.map(h=>[h,fit(rows.filter(r=>r.house!==h))({x:today.x}).v]));
