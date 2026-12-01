@@ -291,6 +291,7 @@ export const THEME_OF = {
   "card-surcharge-ban-price-tradeoff": "cost-of-living",
   "essential-spending-cut-back": "cost-of-living",
   "essential-spending-cut-back-items": "cost-of-living",
+  "christmas-spending-cutback-items": "cost-of-living",
   // newspoll
   "inflation-response-priorities": "cost-of-living",
   // redbridge
