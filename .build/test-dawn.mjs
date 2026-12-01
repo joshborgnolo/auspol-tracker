@@ -221,16 +221,22 @@ const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
   eq(proper.map(optionLabel).join("|"), proper.join("|"), "proper nouns and abbreviations retain their capital letters");
 }
 
-/* a group's All starts where that group's history actually starts */
+/* a group's All starts where that group's data actually starts */
 {
-  const source = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dawn/template.html"), "utf8").match(/const REACH=\(\)=>\{[\s\S]*?\n\};/)[0];
-  const base = { HIST: { terms: [{ a: 1946 }] }, CUR: { a: 2025.34 }, NOWX: 2026.9 };
-  const start = ctx => vm.runInNewContext(`${source};REACH()`, { ...base, ...ctx }).lo;
+  const source = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dawn/template.html"), "utf8").match(/function groupFrom\(label\)\{[\s\S]*?const REACH=[\s\S]*?\n\};/)[0];
+  const base = { HIST: { terms: [{ a: 1946 }] }, CUR: { a: 2025.34 }, ELX: 2025.34, NOWX: 2026.9, ymX2: (x) => x, isoX: (x) => x };
+  const start = (ctx, call = "REACH()") => vm.runInNewContext(`${source};${call}`, { ...base, ...ctx }).lo;
   eq(start({}), 1946, "All voters still span the whole primary history");
-  const groups = {}, byName = { Men: { setId: "gender" }, Renting: { setId: "tenure" } };
-  const history = { terms: [{ a: 1946 }, { a: 1987.5, sets: { gender: { Men: {} } } }, { a: 2004.4, sets: { tenure: { Renting: {} } } }] };
-  eq(start({ GRP: "Men", GROUPS: groups, GHIST: history, GIDX: byName }), 1987.5, "All follows a demographic's first available term, not the global first term");
-  eq(start({ GRP: "Renting", GROUPS: groups, GHIST: history, GIDX: byName }), 2004.4, "changing demographic follows that selector's own history, not the longest group's");
+  const byName = { Men: { setId: "gender" }, Renting: { setId: "tenure" }, English: { setId: "language" }, Earners: { setId: "income", monthly: [[2025.625], [2025.708]] } };
+  const GROUPS = { counted: {}, groups: ["Earners"], polls: [] };
+  const history = { terms: [{ a: 1946 }, { a: 1987.5, sets: { gender: { Men: { open: [1], months: [[1987.6]] } } } }, { a: 2004.4, sets: { tenure: { Renting: { open: [1], months: [[2004.5]] } } } }, { a: 2022.38, sets: { language: { English: { months: [[2022.79]] } } } }] };
+  const ctx = (GRP) => ({ GRP, GROUPS, GHIST: history, GIDX: byName });
+  eq(start(ctx("Men")), 1987.5, "All follows a demographic's first available term, not the global first term");
+  eq(start(ctx("Renting")), 2004.4, "changing demographic follows that selector's own history, not the longest group's");
+  eq(start(ctx("English")), 2022.79, "a history with no polling-day figure opens on its first month, not the term's start");
+  eq(start(ctx("Earners")), 2025.625, "a group with no past terms opens on its own first reading");
+  eq(start({ ...ctx("Earners"), GROUPS: { ...GROUPS, polls: [{ m: 2025.59, v: [[30]], t: [31] }] } }), 2025.59, "or on its first poll's dot, if that is earlier");
+  eq(start(ctx("Earners"), "REACH('')"), 1946, "the two-party chart asks for every voter's reach whatever the votes chart's group");
 }
 
 /* the comparison switch only offers a rival where that series has readings */
@@ -1546,6 +1552,26 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(leanNote({ all: 54.47, without: { scanlon: 55.29, secnewgate: 53.9 } }), "Leaving out any one survey moves today’s figure by less than a point.");
     ok(/model\.notes\.map\(\(s\) => <p key=\{s\}>/.test(fs.readFileSync(path.join(HERE, "newtracker", "assets", "rd-public-opinion.jsx"), "utf8")), "immigration: both verdicts are printed under Surveys and method");
   }
+  {
+    const { ANCHOR, SETTINGS, leanNote, trumpModel } = await import("./dawn/trump-model.mjs");
+    const { accuracyNote } = await import("./dawn/immigration-model.mjs");
+    const block = src.topics.find((t) => t.id === "trump-us").blocks.find((b) => b.id === "trump"), tm = data.trump;
+    eq(JSON.stringify(tm), JSON.stringify(trumpModel(block)), "trump: the page's model is the sidecar's readings, refitted");
+    eq(tm.rows.length, block.panels.reduce((s, p) => s + p.points.length, 0), "trump: every reading on the site's chart reaches the model");
+    ok(Object.values(SETTINGS).every((g) => g.length >= 6 && g.every((v, i) => !i || v > g[i - 1])), "trump: all three settings are weighed over a range, none fixed");
+    ok(tm.trend.every((r, i) => (!i || r.x > tm.trend[i - 1].x) && -100 < r.lo && r.lo < r.v && r.v < r.hi && r.hi < 100), "trump: chronological estimates within their probability intervals");
+    ok(Math.abs(tm.trend.at(-1).x - Math.max(...tm.rows.map((r) => r.x))) < 1e-3 && tm.asOf === tm.rows.at(-1).field.end, "trump: the line ends on the newest reading");
+    assert.deepEqual(tm.anchor, ["freshwater", "redbridge", "secnewgate"], "trump: the line's terms are the three that offer a middle answer"); n++;
+    eq(trumpModel({ ...block, panels: block.panels.filter((p) => p.house !== ANCHOR[0]) }), null, "trump: no line without all three");
+    /* a pollster new to the question gets a lean of its own and does not move the terms much */
+    const extra = { house: "newcomer", points: [{ ...block.panels[0].points.at(-1), v: -20 }] };
+    ok(Math.abs(trumpModel({ ...block, panels: [...block.panels, extra] }).trend.at(-1).v - tm.trend.at(-1).v) < 3, "trump: one reading from a new pollster 30 points off barely moves today");
+    assert.deepEqual(tm.notes, [accuracyNote(tm.check.accuracy, "pollster"), leanNote(tm.check.lean)], "trump: the page's two verdicts are the rules' own"); n++;
+    ok(Object.keys(tm.check.lean.without).sort().join() === [...new Set(tm.rows.map((r) => r.house))].sort().join() && tm.check.lean.all === tm.trend.at(-1).v, "trump: today's figure is retried without each pollster in turn");
+    eq(leanNote({ all: -56.26, without: { secnewgate: -51.78, essential: -56.65 } }), "Today’s figure leans most on SEC Newgate: without its readings it would be −51.8, not −56.3.");
+    eq(leanNote({ all: -56.26, without: { secnewgate: -55.9 } }), "Leaving out any one pollster moves today’s figure by less than a point.");
+    ok(accuracyNote({ n: 12, model: 4.95, last: 5.49, t: -0.5 }, "pollster").includes("did no better or worse than repeating that pollster’s last figure: missing by 5.0 points"), "trump: a gap within chance is called neither way");
+  }
   eq(JSON.stringify(data.slides), JSON.stringify(slides), "opinion: the page's slides are today's");
   const po = built.match(/href="\.\.\/(po\.[0-9a-f]{8}\.json)"/)[1], app = built.match(/src="\.\.\/(po-app\.[0-9a-f]{8}\.js)"/)[1];
   eq(fs.readFileSync(path.join(ROOT, "dawn", po), "utf8"), fs.readFileSync(path.join(A, "oneoffs-source.json"), "utf8"), "opinion: its sidecar is the site's own");
@@ -1918,5 +1944,36 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(CL.counts.poll + CL.counts.finding + CL.counts.conf + CL.counts.method, log.entries.length, "changelog: the four filters cover every kind");
   for (const e of log.entries) eq(L.sentences(e.text).join(" "), e.text.replace(/\.\s+/g, ". "), "changelog: the sentence split keeps the words");
   ok(CL.markup.indexOf(`datetime="${log.entries.at(-1).date}"`) < CL.markup.indexOf(`datetime="${log.entries[0].date}"`), "changelog: newest first");
+}
+/* the votes chart: a generation's ages in the readout, and a group's window opening on its own data */
+{
+  const votes = fs.readFileSync(path.join(ROOT, "dawn", "index.html"), "utf8");
+  const born = new Function("return " + votes.match(/const BORN=(\{.*?\});/)[1])();
+  const extractor = fs.readFileSync(path.join(HERE, "extract-group-pop-shares.mjs"), "utf8");
+  assert.deepEqual(born, new Function("return " + extractor.match(/const BORN = (\{.*?\});/)[1])(), "votes: the readout's birth years are the share lines'"); n++;
+  const agesAt = new Function("BORN", "return " + votes.match(/const agesAt=(.*);\n/)[1])(born);
+  eq(agesAt("Millennials", 2019.375), "22–38 years old", "votes: ages at the 2019 election");
+  eq(agesAt("Gen Z", 2026.875), "13–29 years old", "votes: ages this November");
+  eq(agesAt("Boomers", 1987.5), "22–41 years old", "votes: ages in 1987");
+  eq(agesAt("Gen Z", 2007.9), "0–10 years old", "votes: no negative ages");
+  ok(votes.includes("if(g&&BORN[GRP])S.stops.forEach"), "votes: every readout of a generation carries its ages");
+  /* groupFrom on the built page's own files */
+  const read = (re) => JSON.parse(fs.readFileSync(path.join(ROOT, "dawn", votes.match(re)[0]), "utf8"));
+  const GROUPS = read(/groups\.[0-9a-f]{8}\.json/), GHIST = read(/ghist\.[0-9a-f]{8}\.json/);
+  const GIDX = {}; GROUPS.tabs.forEach((t) => t.sets.forEach((st) => st.groups.forEach((g) => { GIDX[g.label] = { ...g, setId: st.id }; })));
+  const isoX = (d) => +d.slice(0, 4) + (Date.parse(d.slice(0, 10)) - Date.UTC(+d.slice(0, 4), 0, 1)) / 31557600000;
+  const ymX2 = (ym) => { const [y, m] = ym.split("-").map(Number); return y + (m - .5) / 12; };
+  const ELX = isoX("2025-05-03");
+  const groupFrom = new Function("GIDX", "GHIST", "GROUPS", "ELX", "ymX2", "isoX", votes.match(/function groupFrom\(label\)\{[\s\S]*?\n\}\n/)[0] + "return groupFrom")(GIDX, GHIST, GROUPS, ELX, ymX2, isoX);
+  for (const label of Object.keys(GIDX)) {
+    const from = groupFrom(label), term = GHIST.terms.find((t) => t.sets?.[GIDX[label].setId]?.[label]);
+    if (!term) {
+      const first = Math.min(...GIDX[label].monthly.map((r) => ymX2(r[0])).filter((x) => x > ELX));
+      ok(from > ELX && from <= first, `votes: ${label} has no past terms, so its widest window opens on its first reading`);
+    } else {
+      const c = term.sets[GIDX[label].setId][label], open = c.open && c.open.slice(0, 5).some((v) => v != null);
+      eq(from, open ? term.a : c.months[0][0], `votes: ${label}'s widest window opens on its first point`);
+    }
+  }
 }
 console.log(`PASS: dawn – ${n} checks: data ends on the site's figures, every copy branch, the built pages, the next polls on mocked clocks`);

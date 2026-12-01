@@ -98,12 +98,6 @@ function fit(rows){
   const weights=kept.map(s=>Math.exp(s.score-max)),total=weights.reduce((a,b)=>a+b);
   return target=>{
     const mix=kept.map(s=>s.predict(target));
-    // Normal CDF approximation, absolute error below 1e-6.
-    const cdf=x=>{
-      const a=Math.abs(x),t=1/(1+.2316419*a);
-      const tail=Math.exp(-a*a/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
-      return x>=0?1-tail:tail;
-    };
     function quantile(prob){
       let lo=-8,hi=8;
       for(let i=0;i<32;i++){
@@ -115,6 +109,13 @@ function fit(rows){
     return {v:quantile(.5),lo:quantile(.025),hi:quantile(.975)};
   };
 }
+
+// Normal CDF approximation, absolute error below 1e-6.
+export const cdf=x=>{
+  const a=Math.abs(x),t=1/(1+.2316419*a);
+  const tail=Math.exp(-a*a/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+  return x>=0?1-tail:tail;
+};
 
 const HOUSE={scanlon:'Scanlon',lowy:'Lowy',resolve:'Resolve',secnewgate:'SEC Newgate'};
 const houseName=h=>HOUSE[h]||h;
@@ -133,12 +134,12 @@ function accuracy(direct){
   const se=Math.sqrt(gap.reduce((s,v)=>s+(v-m)**2,0)/(n-1)/n);
   return {n,model:+mean('model').toFixed(2),last:+mean('last').toFixed(2),t:se?+(m/se).toFixed(2):0};
 }
-export function accuracyNote({n,model,last,t}){
+export function accuracyNote({n,model,last,t},source='survey'){
   const misses=`missing by ${model.toFixed(1)} points on average against ${last.toFixed(1)}`;
   const lead=`Asked to predict each of ${n} past readings from those published before it, the model`;
-  if(t<=-2)return `${lead} came closer than repeating that survey’s last figure, ${misses}.`;
-  if(t>=2)return `${lead} did worse than repeating that survey’s last figure, ${misses}.`;
-  return `${lead} did no better or worse than repeating that survey’s last figure: ${misses}, not a significant difference.`;
+  if(t<=-2)return `${lead} came closer than repeating that ${source}’s last figure, ${misses}.`;
+  if(t>=2)return `${lead} did worse than repeating that ${source}’s last figure, ${misses}.`;
+  return `${lead} did no better or worse than repeating that ${source}’s last figure: ${misses}, not a significant difference.`;
 }
 /* the survey today's figure leans on most: what it would be without each one in turn */
 export function leanNote({all,without}){

@@ -865,13 +865,30 @@ function PubOpTracker(props) {
   if (props.c.id === "immigration-less" && window.dawnImmigration) return React.createElement(PubOpImmigration, _extends({}, props, {
     model: window.dawnImmigration
   }));
+  if (props.c.id === "trump" && window.dawnTrump) return React.createElement(PubOpTrump, _extends({}, props, {
+    model: window.dawnTrump
+  }));
   return props.c.form === "longrun" ? React.createElement(PubOpLongRun, props) : React.createElement(PubOpPollsTracker, props);
 }
-function PubOpImmigration({
+function PubOpModelled({
   c,
   houses,
   topic,
-  model
+  name,
+  summary,
+  title,
+  lede,
+  points,
+  band,
+  domain,
+  yTicks,
+  yNote,
+  xTicks,
+  when,
+  fmt,
+  scatter,
+  caption,
+  children
 }) {
   const [raw, setRaw] = React.useState(false);
   const narrow = useNarrow(MQ_PHONE);
@@ -884,14 +901,86 @@ function PubOpImmigration({
     const other = e.currentTarget.parentElement.children[raw ? 0 : 1];
     if (other) other.focus();
   };
+  const latest = band[band.length - 1],
+    colour = "var(--pubop-w0)";
+  return React.createElement("div", {
+    className: "pubop-tracker"
+  }, React.createElement("div", {
+    className: "ctl"
+  }, React.createElement("div", {
+    className: "seg",
+    role: "radiogroup",
+    "aria-label": name + " view"
+  }, views.map(([v, label]) => React.createElement("button", {
+    type: "button",
+    role: "radio",
+    key: label,
+    "aria-checked": raw === v,
+    tabIndex: raw === v ? 0 : -1,
+    onClick: () => pick(v),
+    onKeyDown: keys
+  }, label)))), raw ? React.createElement(PubOpPollsTracker, {
+    c: c,
+    houses: houses,
+    topic: topic
+  }) : React.createElement(React.Fragment, null, React.createElement("p", {
+    className: "pubop-tlab"
+  }, title), React.createElement("p", {
+    className: "pubop-tdek"
+  }, lede(latest)), React.createElement("div", {
+    className: "pubop-chart"
+  }, React.createElement(TrendChart, {
+    heightPx: narrow ? 260 : 330,
+    series: [{
+      label: "Estimate",
+      color: colour,
+      points
+    }],
+    smooth: true,
+    credibleBand: band,
+    spine: points,
+    xDomain: domain.x,
+    yDomain: domain.y,
+    yTicks: yTicks,
+    xTicks: xTicks,
+    notes: yTicks.map(y => ({
+      y,
+      text: yNote(y)
+    })),
+    fmt: fmt,
+    tooltipTitle: i => when(points[i].x),
+    ends: [{
+      name: "Estimate",
+      abbr: "Est.",
+      color: colour,
+      y: latest.v,
+      v: latest.v
+    }],
+    endX: latest.x,
+    scatter: scatter,
+    copy: {
+      title: title + ", estimated"
+    }
+  })), React.createElement("p", {
+    className: "src"
+  }, caption), React.createElement("details", {
+    className: "pubop-ledger"
+  }, React.createElement("summary", null, summary), children)));
+}
+function PubOpImmigration({
+  c,
+  houses,
+  topic,
+  model
+}) {
+  const narrow = useNarrow(MQ_PHONE);
   const {
       trend,
       rows,
       sources
     } = model,
     latest = trend[trend.length - 1];
-  const colour = "var(--pubop-w0)",
-    fmt = v => v.toFixed(1) + "%";
+  const fmt = v => v.toFixed(1) + "%";
   const points = trend.map(q => ({
       x: q.x,
       y: q.v
@@ -919,60 +1008,25 @@ function PubOpImmigration({
     blended: "blended sample"
   };
   const survey = r => name(r) + (r.house === "scanlon" && METHOD[r.method] ? ", " + METHOD[r.method] : "");
-  return React.createElement("div", {
-    className: "pubop-tracker"
-  }, React.createElement("div", {
-    className: "ctl"
-  }, React.createElement("div", {
-    className: "seg",
-    role: "radiogroup",
-    "aria-label": "Immigration view"
-  }, views.map(([v, label]) => React.createElement("button", {
-    type: "button",
-    role: "radio",
-    key: label,
-    "aria-checked": raw === v,
-    tabIndex: raw === v ? 0 : -1,
-    onClick: () => pick(v),
-    onKeyDown: keys
-  }, label)))), raw ? React.createElement(PubOpPollsTracker, {
+  return React.createElement(PubOpModelled, {
     c: c,
     houses: houses,
-    topic: topic
-  }) : React.createElement(React.Fragment, null, React.createElement("p", {
-    className: "pubop-tlab"
-  }, "Share saying immigration is too high"), React.createElement("p", {
-    className: "pubop-tdek"
-  }, "An estimated ", React.createElement("b", null, fmt(latest.v)), " in ", month(latest.x), " (95% interval ", fmt(latest.lo), "\u2013", fmt(latest.hi), "), as Scanlon\u2019s current survey would read it."), React.createElement("div", {
-    className: "pubop-chart"
-  }, React.createElement(TrendChart, {
-    heightPx: narrow ? 260 : 330,
-    series: [{
-      label: "Estimate",
-      color: colour,
-      points
-    }],
-    smooth: true,
-    credibleBand: trend,
-    spine: points,
-    xDomain: [first - .15, latest.x + .15],
-    yDomain: [lo, hi],
+    topic: topic,
+    name: "Immigration",
+    summary: "Surveys and method",
+    title: "Share saying immigration is too high",
+    lede: q => React.createElement(React.Fragment, null, "An estimated ", React.createElement("b", null, fmt(q.v)), " in ", month(q.x), " (95% interval ", fmt(q.lo), "\u2013", fmt(q.hi), "), as Scanlon\u2019s current survey would read it."),
+    points: points,
+    band: trend,
+    domain: {
+      x: [first - .15, latest.x + .15],
+      y: [lo, hi]
+    },
     yTicks: yTicks,
+    yNote: y => y === hi ? y + "%" : String(y),
     xTicks: yearTicks,
-    notes: yTicks.map(y => ({
-      y,
-      text: y === hi ? y + "%" : String(y)
-    })),
+    when: month,
     fmt: fmt,
-    tooltipTitle: i => month(points[i].x),
-    ends: [{
-      name: "Estimate",
-      abbr: "Est.",
-      color: colour,
-      y: latest.v,
-      v: latest.v
-    }],
-    endX: latest.x,
     scatter: rows.map(r => ({
       x: r.x,
       y: r.v,
@@ -983,14 +1037,8 @@ function PubOpImmigration({
         dateLabel: r.label
       }
     })),
-    copy: {
-      title: "Share saying immigration is too high, estimated"
-    }
-  })), React.createElement("p", {
-    className: "src"
-  }, "Dots are published readings, each on its own survey\u2019s terms. The line is the model\u2019s estimate of what Scanlon\u2019s current survey would find, with its 95% interval."), React.createElement("details", {
-    className: "pubop-ledger"
-  }, React.createElement("summary", null, "Surveys and method"), React.createElement("p", null, "The model lets opinion move over time and lets each survey method read higher or lower than Scanlon\u2019s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today\u2019s. Lowy\u2019s methods to 2018 and from 2019 are measured separately. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy). How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves."), model.notes.map(s => React.createElement("p", {
+    caption: "Dots are published readings, each on its own survey\u2019s terms. The line is the model\u2019s estimate of what Scanlon\u2019s current survey would find, with its 95% interval."
+  }, React.createElement("p", null, "The model lets opinion move over time and lets each survey method read higher or lower than Scanlon\u2019s current one. Scanlon ran two methods side by side twice, telephone with its Life in Australia panel in 2018 and that panel with its current blended sample in 2025, and those pairs tie its older readings to today\u2019s. Lowy\u2019s methods to 2018 and from 2019 are measured separately. Yearly readings sit at mid-year (Scanlon) or autumn (Lowy). How fast opinion moves, how far surveys differ and how noisy each reading is are judged from the readings themselves."), model.notes.map(s => React.createElement("p", {
     key: s
   }, s)), React.createElement("p", null, model.pooled ? "Questions asking whether numbers should fall also count, each on its own survey’s terms." : "Only questions asking whether the current level is too high count. Polls asking whether numbers should fall are in the view by pollster."), React.createElement("p", null, React.createElement("a", {
     href: sources.scanlon
@@ -998,7 +1046,103 @@ function PubOpImmigration({
     href: sources.lowy
   }, "Lowy, immigration rate")), React.createElement("table", null, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Survey"), React.createElement("th", null, "Wave"), React.createElement("th", null, "Published share"))), React.createElement("tbody", null, rows.slice().reverse().map(r => React.createElement("tr", {
     key: r.key + r.x
-  }, React.createElement("td", null, survey(r)), React.createElement("td", null, r.label), React.createElement("td", null, r.v, "%"))))))));
+  }, React.createElement("td", null, survey(r)), React.createElement("td", null, r.label), React.createElement("td", null, r.v, "%"))))));
+}
+function PubOpTrump({
+  c,
+  houses,
+  topic,
+  model
+}) {
+  const narrow = useNarrow(MQ_PHONE);
+  const {
+      trend,
+      rows,
+      anchor
+    } = model,
+    latest = trend[trend.length - 1];
+  const num = v => (+v.toFixed(1) > 0 ? "+" : +v.toFixed(1) < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+  const points = trend.map(q => ({
+      x: q.x,
+      y: q.v
+    })),
+    first = points[0].x;
+  const ticks = [];
+  for (let y = Math.floor(first); y <= Math.ceil(latest.x); y++) {
+    for (const m of narrow ? [0, 6] : [0, 3, 6, 9]) {
+      const x = y + m / 12;
+      if (x >= first && x <= latest.x) ticks.push({
+        x,
+        label: PUBOP_MON[m] + " " + String(y).slice(2)
+      });
+    }
+  }
+  const lo = Math.floor(Math.min(...trend.map(q => q.lo), ...rows.map(q => q.v)) / 10) * 10;
+  const hi = Math.ceil(Math.max(...trend.map(q => q.hi), ...rows.map(q => q.v)) / 10) * 10;
+  const yTicks = Array.from({
+    length: (hi - lo) / 10 + 1
+  }, (_, i) => lo + 10 * i);
+  const day = x => {
+    const y = Math.floor(x),
+      t = Date.UTC(y, 0, 1) + Math.round((x - y) * (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)));
+    return new Date(t).toLocaleDateString("en-AU", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    });
+  };
+  const three = anchor.map(h => pubopHouse({
+    house: h
+  }, houses));
+  const average = "the average of " + three.slice(0, -1).join(", ") + " and " + three[three.length - 1];
+  const asOf = new Date(model.asOf + "T00:00:00Z").toLocaleDateString("en-AU", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+  return React.createElement(PubOpModelled, {
+    c: c,
+    houses: houses,
+    topic: topic,
+    name: "Trump",
+    summary: "Polls and method",
+    title: "Donald Trump\u2019s net favourability",
+    lede: q => React.createElement(React.Fragment, null, "An estimated net ", React.createElement("b", null, num(q.v)), " in ", asOf, " (95% interval ", num(q.lo), " to ", num(q.hi), "): the share viewing him favourably less the share viewing him unfavourably, on ", average, "."),
+    points: points,
+    band: trend,
+    domain: {
+      x: [first - .03, latest.x + .03],
+      y: [lo, hi]
+    },
+    yTicks: yTicks,
+    yNote: y => (y === hi ? "Net " : "") + (y > 0 ? "+" : y < 0 ? "−" : "") + Math.abs(y),
+    xTicks: ticks,
+    when: day,
+    fmt: num,
+    scatter: rows.map(q => ({
+      x: q.x,
+      y: q.v,
+      label: "Published",
+      color: "var(--mute)",
+      meta: q.rk ? {
+        pollster: q.rk.split("|")[0],
+        released: q.rk.split("|")[1],
+        facet: q.fk,
+        dateLabel: pubopSpan(q.field),
+        sample: q.n
+      } : {
+        pollster: pubopHouse(q, houses, true),
+        dateLabel: pubopSpan(q.field),
+        sample: q.n
+      }
+    })),
+    caption: "Dots are published readings, each on its own pollster’s terms. The line is the model’s estimate on " + average + ", with its 95% interval."
+  }, React.createElement("p", null, "The model lets opinion move over time and lets each pollster read higher or lower than the others. The line is on ", average, ", the three that offer a middle answer. Essential offers none, so its reading counts, with a lean of its own, but does not help set the line\u2019s level. SEC Newgate asks whether people feel positive or negative and the others whether they view him favourably; any difference that makes is part of SEC Newgate\u2019s lean. How fast opinion moves, how far pollsters differ and how noisy each reading is are judged from the readings themselves."), model.notes.map(s => React.createElement("p", {
+    key: s
+  }, s)), React.createElement("table", null, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Pollster"), React.createElement("th", null, "Fieldwork"), React.createElement("th", null, "Published net"))), React.createElement("tbody", null, rows.slice().reverse().map(q => React.createElement("tr", {
+    key: q.house + q.wave
+  }, React.createElement("td", null, pubopHouse(q, houses)), React.createElement("td", null, pubopSpan(q.field)), React.createElement("td", null, pubopSigned(q.v)))))));
 }
 function PubOpPollsTracker({
   c,

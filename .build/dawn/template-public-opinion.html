@@ -195,7 +195,7 @@ function sceneOf(p,narrow){
   (p.spine||[]).forEach((at,i)=>{
     if(p.credibleBand){
       const q=p.credibleBand[i];
-      S.stops.push({x:at.x,label:p.tooltipTitle(i),sub:'95% interval '+fmt(q.lo)+'–'+fmt(q.hi),items:[{y:at.y,v:at.y,color:p.series[0].color}]});
+      S.stops.push({x:at.x,label:p.tooltipTitle(i),sub:'95% interval '+fmt(q.lo)+(q.lo<0?' to ':'–')+fmt(q.hi),items:[{y:at.y,v:at.y,color:p.series[0].color}]});
       return;
     }
     const here=(p.scatter||[]).filter(d=>d.x===at.x);if(!here.length)return;
@@ -226,6 +226,7 @@ window.useNarrow=function(q){
 };
 const PO_URL=$('link[data-po]').href;
 window.dawnImmigration=DATA.immigration;
+window.dawnTrump=DATA.trump;
 window.AP={D:{loadOneOffs:()=>fetch(PO_URL).then(r=>r.ok?r.json():null).catch(()=>null)}};
 
 /* ---------- the sunrise: the findings, one at a time ---------- */

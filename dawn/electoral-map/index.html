@@ -205,6 +205,9 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .tip a.tipgo{pointer-events:auto;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:4px}
 .tip .t2{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .tip.idle{color:var(--mute);white-space:normal}
+/* a readout wider than the chart takes a second line, breaking between its parts */
+.tip.tipfold{white-space:normal;width:100%}
+.tip .tipbit{white-space:nowrap}
 /* compare toggles and the outside lines' key */
 .keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
 .chk{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:6px 0;cursor:pointer}

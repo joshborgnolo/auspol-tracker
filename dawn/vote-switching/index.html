@@ -201,6 +201,9 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .tip a.tipgo{pointer-events:auto;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:4px}
 .tip .t2{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .tip.idle{color:var(--mute);white-space:normal}
+/* a readout wider than the chart takes a second line, breaking between its parts */
+.tip.tipfold{white-space:normal;width:100%}
+.tip .tipbit{white-space:nowrap}
 /* compare toggles and the outside lines' key */
 .keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
 .chk{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:6px 0;cursor:pointer}
@@ -732,18 +735,27 @@ const along=(pts,x)=>{if(!pts.length||x<pts[0].x-1e-6||x>pts[pts.length-1].x+1e-
 
 /*@end format*/
 /* ---------- the time window, shared by both charts (the site's: ‹ › step a term or page a span) ---------- */
-const REACH=()=>{
+/* where a group's data begins: the first point of its first past term, or, for a group with no past
+   term (the income groups), its first point or poll since the election. Null until its files are read */
+function groupFrom(label){
+  const g=typeof GIDX!=="undefined"&&GIDX[label];if(!g||typeof GHIST==="undefined"||!GHIST?.terms?.length)return null;
+  const term=GHIST.terms.find(t=>t.sets?.[g.setId]?.[label]);
+  if(term){const c=term.sets[g.setId][label];return c.open&&c.open.slice(0,5).some(v=>v!=null)?term.a:Math.min(...c.months.map(m=>m[0]))}
+  if(g.el||GROUPS.counted[label])return ELX;
+  const gi=GROUPS.groups.indexOf(label);
+  return Math.min(...g.monthly.map(r=>ymX2(r[0])).filter(x=>x>ELX),
+    ...GROUPS.polls.filter(q=>q.v[gi]&&q.v[gi].some((v,j)=>v!=null&&q.t[j]!=null)).map(q=>isoX(q.m)));
+}
+/* how far a window reaches: every term on record, or the picked group's own data. The two-party chart
+   counts every voter, so it asks for the reach with no group ('') */
+const REACH=(grp=typeof GRP!=="undefined"?GRP:'')=>{
   const lo=HIST&&HIST.terms.length?HIST.terms[0].a:CUR.a;
-  if(typeof GRP!=="undefined"&&GRP&&typeof GIDX!=="undefined"&&GIDX[GRP]&&typeof GHIST!=="undefined"&&GHIST?.terms?.length){
-    const term=GHIST.terms.find(t=>t.sets?.[GIDX[GRP].setId]?.[GRP]);
-    if(term)return {lo:term.a,hi:NOWX+.02};
-  }
-  return {lo,hi:NOWX+.02};
+  return {lo:(grp?groupFrom(grp):null)??lo,hi:NOWX+.02};
 };
 const SPANS=[{id:'6',label:'6 mo',years:.5},{id:'term',label:'Term'},{id:'10',label:'10 yrs',years:10},{id:'all',label:'All'}];
 let WIN={kind:'term',year:CUR.year};
-const winRange=w=>{const {lo,hi}=REACH();if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};
-const inCur=w=>winRange(w)[0]>=CUR.a-1e-6;
+const winRange=(w,grp)=>{const {lo,hi}=REACH(grp);if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;return [t.a,t.b!=null?t.b:hi]}if(w.kind==='all')return [lo,hi];return [w.a,w.b]};
+const inCur=(w,grp)=>winRange(w,grp)[0]>=CUR.a-1e-6;
 function winStep(w,dir){
   const {lo,hi}=REACH();
   if(w.kind==='term'){const i=TERMS.findIndex(t=>t.year===w.year),j=i+dir;if(i<0||j<0||j>=TERMS.length||(dir<0&&TERMS[i].a<=lo+1e-3))return null;if(!HIST&&!TERMS[j].current)return null;return {kind:'term',year:TERMS[j].year}}
@@ -759,8 +771,8 @@ function winZoom(w,id){
   let a=atNow?hi-wid:(a0+Math.min(b0,hi))/2-wid/2;a=Math.max(lo,Math.min(hi-wid,a));
   return {kind:'span',years:yrs,a,b:a+wid};
 }
-function winWords(w){
-  const [a,b]=winRange(w),{hi}=REACH(),nowEnd=b>=hi-1/24;
+function winWords(w,grp){
+  const [a,b]=winRange(w,grp),{hi}=REACH(grp),nowEnd=b>=hi-1/24;
   if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
     return t.current?{head:'This term',sub:t.pm+', since '+s(t.e)}:{head:'The '+t.year+' term',sub:t.pm.replace(/ → /g,', then ')+', '+monthSpan(s(t.e),xMonth(t.b))}}
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
@@ -1040,6 +1052,7 @@ function chart(o){
   /* the readout above the plot */
   function setTip(html,cx,cls){
     tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=cls==='idle'?(L.W-L.ML)+'px':'';tip.innerHTML=html;
+    if(cls!=='idle'&&tip.scrollWidth>L.W+.5){tip.classList.add('tipfold');tip.style.maxWidth=L.W+'px'}
     const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
   }
   function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
@@ -1051,7 +1064,7 @@ function chart(o){
       const its=st.items.map(t=>({...t,y0:y(t.y)}));relax(its,16,MT+8,MT+PH-4);const right=cx<ML+(W-ML-MR)*.6;
       its.forEach(t=>{s+=`<text x="${P1(right?cx+9:cx-9)}" y="${P1(t.y)}" dy=".35em" text-anchor="${right?'start':'end'}" class="dt"${t.tc?` style="fill:${t.tc}"`:''}>${esc(t.txt||(S.fmt||f1)(t.v))}</text>`});
       st.items.forEach(t=>{s+=`<circle cx="${P1(cx)}" cy="${P1(y(t.y))}" r="${t.ring?4.5:4}" style="fill:${t.ring?'var(--bg)':t.color};stroke:${t.ring?t.color:'var(--bg)'}" stroke-width="2"/>`});
-      setTip(`<b>${esc(st.label)}</b>${st.sub?' · '+esc(st.sub):''}`,cx);
+      setTip(`<b class="tipbit">${esc(st.label)}</b>${st.sub?st.sub.split(' · ').map(q=>` · <span class="tipbit">${esc(q)}</span>`).join(''):''}`,cx);
       eg.style.opacity=.2;
     }else if(kind==='peer'){
       const p=S.peers[i[0]],q=p.pts[i[1]];
