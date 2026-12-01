@@ -188,8 +188,8 @@ function menuItems(k) {
     }
     case "help": return [
       ...(D.notes ? [{ label: D.notes, act: () => { const n = document.getElementById("rp-notes"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); } }] : []),
-      { label: "How the tracker works", href: "/info/retro/" },
-      { label: "Send feedback…", href: "/feedback/" },
+      { label: "How the tracker works", href: "/old/info/retro/" },
+      { label: "Send feedback…", href: "/old/feedback/" },
     ];
     case "more": return D.pages.more.map((p) => ({ label: p.label, href: p.href }));
     case "pages": return [...D.pages.tabs.map((p) => ({ label: p.label, href: p.href, check: p.href === HERE })), { sep: true }, ...D.pages.more.map((p) => ({ label: p.label, href: p.href }))];

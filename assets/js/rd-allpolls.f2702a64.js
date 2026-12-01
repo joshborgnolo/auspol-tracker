@@ -1715,7 +1715,7 @@ function RdApDetail({
   const move = e => rdApSigned(Math.round((e.hi - e.lo) * 10) / 10);
   const inside = rdApInside(ydHe != null ? adj : lean, moe);
   const yr = p.year != null ? p.year : Number(String(p.released).slice(0, 4));
-  const report = "/feedback/?msg=" + encodeURIComponent(`${p.pollster}, ${p.fieldPending ? "TBC" : p.field} ${yr} – `);
+  const report = "/old/feedback/?msg=" + encodeURIComponent(`${p.pollster}, ${p.fieldPending ? "TBC" : p.field} ${yr} – `);
   const from = rdApYmTrail(p.ym, 6)[0];
   const isDir = facet === "direction";
   const dirNow = isDir ? D.directionNow || null : null;
@@ -6048,7 +6048,7 @@ function RdAllPolls(P) {
     className: "rd-foot-links"
   }, React.createElement("a", {
     className: "rd-how",
-    href: "/feedback/"
+    href: "/old/feedback/"
   }, "Report an error"), React.createElement(RdHow, {
     term: "all-polls",
     from: "All polls"

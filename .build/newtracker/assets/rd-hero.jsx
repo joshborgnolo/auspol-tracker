@@ -931,7 +931,7 @@ function RdHero(p) {
             : "The default reads every poll’s primary votes through fixed flows." + (otherSays ? " On those it has " + otherSays + "." : "")}</p>
         </>
       )}
-      <a href="/flows-explained/">Read the full explainer →</a>
+      <a href="/old/flows-explained/">Read the full explainer →</a>
     </RdQPop>
   );
 
@@ -1637,7 +1637,7 @@ function RdHero(p) {
           HH.bridges ? { kind: "dots", color: "var(--ink-3)", label: "No polls" } : null,
         ] : keyItems} />
       </div>
-      <RdFoot how={KAL || TPMH ? { term: "weighted-aggregate", from: "Two-party preferred" } : { href: "/flows-explained/" }}>
+      <RdFoot how={KAL || TPMH ? { term: "weighted-aggregate", from: "Two-party preferred" } : { href: "/old/flows-explained/" }}>
         {KAL ? "Figures are a smoothed trend through every poll this term, adjusted for each pollster’s lean, and can step at a change of leader. Changes are on a month ago."
           : TPMH ? "Figures are the model’s estimates from every poll this term, each pollster’s lean taken out, and can step at a change of leader. Changes are on a month ago, read from the model’s simulations."
           : "Figures pool the last " + D.latest.method.windowDays + " days of polls, weighted towards the most recent and adjusted for each pollster’s lean. Changes are on a month ago."}

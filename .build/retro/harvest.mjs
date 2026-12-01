@@ -146,7 +146,7 @@ export function modernRunner({ root, doc = "cycles/index.html", clock }) {
     setTimeout: () => 0, clearTimeout: NOOP, setInterval: () => 0, clearInterval: NOOP,
     requestAnimationFrame: () => 0, cancelAnimationFrame: NOOP, requestIdleCallback: () => 0, cancelIdleCallback: NOOP, queueMicrotask: NOOP,
     innerWidth: 1440, innerHeight: 950, outerWidth: 1440, outerHeight: 950, devicePixelRatio: 1, scrollY: 0, scrollX: 0, pageYOffset: 0, pageXOffset: 0,
-    location: { pathname: "/", hash: "", search: "", href: "https://auspoltracker.com/", origin: "https://auspoltracker.com", host: "auspoltracker.com", hostname: "auspoltracker.com", protocol: "https:", reload: NOOP, assign: NOOP, replace: NOOP },
+    location: { pathname: "/old/", hash: "", search: "", href: "https://auspoltracker.com/old/", origin: "https://auspoltracker.com", host: "auspoltracker.com", hostname: "auspoltracker.com", protocol: "https:", reload: NOOP, assign: NOOP, replace: NOOP },
     history: { replaceState: NOOP, pushState: NOOP, back: NOOP, state: null, length: 1 },
     navigator: { userAgent: "auspol-retro-harvest", language: "en-AU", languages: ["en-AU"], clipboard: {}, maxTouchPoints: 0, platform: "node" },
     localStorage: storage(), sessionStorage: storage(),
@@ -216,7 +216,7 @@ export function modernRunner({ root, doc = "cycles/index.html", clock }) {
   }
   /* render a component as the root of a fresh tree; the handle re-renders it
      after a click, its components keeping their state */
-  function mount(name, props = {}, { path: p = "/" } = {}) {
+  function mount(name, props = {}, { path: p = "/old/" } = {}) {
     const type = typeof name === "function" ? name : vm.runInContext(name, ctx);
     if (typeof type !== "function") throw new Error("harvest: no component " + name);
     win.location.pathname = p;

@@ -1211,7 +1211,7 @@ function RdApDetail({ p, onM, pub, today, winN, facet, onBack, backLabel, demSpl
   const move = (e) => rdApSigned(Math.round((e.hi - e.lo) * 10) / 10);
   const inside = rdApInside(ydHe != null ? adj : lean, moe);
   const yr = p.year != null ? p.year : Number(String(p.released).slice(0, 4));
-  const report = "/feedback/?msg=" + encodeURIComponent(`${p.pollster}, ${p.fieldPending ? "TBC" : p.field} ${yr} – `);
+  const report = "/old/feedback/?msg=" + encodeURIComponent(`${p.pollster}, ${p.fieldPending ? "TBC" : p.field} ${yr} – `);
   const from = rdApYmTrail(p.ym, 6)[0];
   /* on the direction facet the rail counts toward the DIRECTION headline
      instead: same steps, read off the national-direction series - the
@@ -4412,7 +4412,7 @@ function RdAllPolls(P) {
               : "Every poll’s primary votes are read through the same preference flows, the " + rdElecYear + " election’s, so the polls compare like for like; the pollster’s own figure sits beneath where it published one. Those flows carry doubt of their own, but the same doubt for every poll, so each interval is sampling error alone. A dash marks a figure the pollster didn’t publish."))
           : "A dash marks a figure the pollster didn’t publish. Open any row for the poll in full."}</span>
         <span className="rd-grow"></span>
-        <span className="rd-foot-links"><a className="rd-how" href="/feedback/">Report an error</a><RdHow term="all-polls" from="All polls" /></span>
+        <span className="rd-foot-links"><a className="rd-how" href="/old/feedback/">Report an error</a><RdHow term="all-polls" from="All polls" /></span>
       </div>
       {sheet && phone && (
         <RdApSheet onClose={() => setSheet(false)} houses={houses} houseRank={houseRank} houseN={houseN} sel={sel}

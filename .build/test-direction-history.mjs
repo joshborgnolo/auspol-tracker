@@ -157,7 +157,7 @@ assert.equal(waves.find((w) => w.end === "2011-12-18").sample, 1950);
 
 // gen-data's monthly means, read from the built payload, verified by an
 // independent regrouping of the wave file for its opening month.
-const dataMatch = fs.readFileSync("index.html", "utf8").match(/assets\/js\/data\.[a-z0-9]+\.js/);
+const dataMatch = fs.readFileSync("old/index.html", "utf8").match(/assets\/js\/data\.[a-z0-9]+\.js/);
 assert.ok(dataMatch, "the built index references its data asset");
 const dataFile = dataMatch[0];
 const js = fs.readFileSync(dataFile, "utf8");

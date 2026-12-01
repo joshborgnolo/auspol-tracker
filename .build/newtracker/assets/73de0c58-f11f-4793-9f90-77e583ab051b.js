@@ -1557,7 +1557,7 @@ function Hero({ rangeId, setRangeId, showScatter = true, matchup, setMatchup, ba
                 a plain link to the /flows-explained/ explainer page, so the
                 toggle keeps its one sentence and the deeper case keeps its
                 own address (and tab). */}
-            <a className="hb-q" href="/flows-explained/"
+            <a className="hb-q" href="/old/flows-explained/"
                aria-label="How the two bases work – read the full explainer"
                title="How the two bases work – the full explainer">?</a>
           </div>
@@ -1919,7 +1919,7 @@ function MethodNote({ onInfo }) {
               </>
             )}
             Spot an error, a missing poll, or have any other feedback? Please{" "}
-            <a className="fb-link" href="/feedback/">let me know</a>.
+            <a className="fb-link" href="/old/feedback/">let me know</a>.
           </p>
           {!J ? (
           <p className="colo-arch">
@@ -2039,7 +2039,7 @@ const TAB_MENU = Object.fromEntries(TABS.filter((t) => t.menu && !t.ext).map((t)
    the history again. pathToTab returns null off every tab path (a scratch
    BUILD_OUT copy previewed directly), where callers leave the address bar
    alone. */
-const TAB_BASE = window.JUR ? "/vic/" : "/";
+const TAB_BASE = window.JUR ? "/vic/" : "/old/";
 const tabToPath = (id) => (id === "now" ? TAB_BASE : TAB_BASE + id + "/");
 const pathToTab = () => {
   const p = window.location.pathname;

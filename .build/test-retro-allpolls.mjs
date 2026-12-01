@@ -25,10 +25,10 @@ const grab = (name) => {
   return JSON.parse(dataset.slice(i + name.length + 9, dataset.indexOf("\n", i)).replace(/;$/, ""));
 };
 const L = grab("latest"), S = grab("synthLatest"), P = grab("individualPolls");
-const { html, data: D } = retroAllPolls({ dataset, shellPages: shellPages(), footer: mainChrome().footer, built: L.publishedISO });
+const { html, data: D } = retroAllPolls({ siteUrl: "https://auspoltracker.com/old/", dataset, shellPages: shellPages(), footer: mainChrome().footer, built: L.publishedISO });
 
 // ---- the committed page is the build's, from the committed dataset ------------------------
-assert.equal(R("allpolls/retro/index.html"), html, "allpolls/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
+assert.equal(R("old/allpolls/retro/index.html"), html, "allpolls/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
 assert.ok(/if \(!VIC\) \{\n  const \{ retroAllPolls \} = await import\("\.\.\/retro\/allpolls\.mjs"\);/.test(R(".build/newtracker/build.mjs")), "build.mjs writes it on the federal build only (/vic/ has no retro map)");
 assert.ok(/SITE_FILES=\([\s\S]*?allpolls\/retro\/index\.html[\s\S]*?\)/.test(R(".build/git-push-main.sh")), "SITE_FILES commits allpolls/retro/index.html (every data refresh rewrites it)");
 
@@ -199,7 +199,7 @@ assert.equal(RA.csv(D, st0, V0).trim().split("\r\n").length, P.length + 1, "the 
 // ---- the page: its links, its look, and nothing pretending to be a browser ---------------
 const json = html.match(/<script type="application\/json" id="ap-data">([\s\S]*?)<\/script>/)[1];
 assert.ok(!/<\/script/i.test(json) && JSON.parse(json).rows.length === P.length, "the data block parses and can't close its script early");
-assert.ok(html.includes(`<link rel="canonical" href="https://auspoltracker.com/allpolls/">`), "its canonical is the modern All polls page");
+assert.ok(html.includes(`<link rel="canonical" href="https://auspoltracker.com/old/allpolls/">`), "its canonical is the modern All polls page");
 assert.ok(html.includes(R(".build/retro/chrome.css")) && R("map/map.css").includes(R(".build/retro/chrome.css")), "the page and the retro map wear the one chrome");
 // the chrome's own inks survive a page's era link colours (allpolls.css's bare a:visited outranks a lone class and loads after chrome.css): navbar, kicker and menu links declare their visited inks (was the purple-kicker bug of 2026-11-09)
 {
@@ -207,16 +207,16 @@ assert.ok(html.includes(R(".build/retro/chrome.css")) && R("map/map.css").includ
   for (const [sel, ink] of [[".rt-nav .rt-ni:visited, .rt-pages a:visited", "#fff"], [".rt-kicker:visited", "#ffd94a"], [".rt-drop a:visited", "#000"]])
     assert.ok(chrome.includes(`${sel} { color: ${ink}; }`), `the chrome's links hold ${ink} when visited (${sel}) – a page's bare a:visited must never recolour the shared chrome`);
 }
-assert.ok(html.includes('<a href="/allpolls/retro/" aria-current="page">All polls</a>'), "the navbar marks this page");
+assert.ok(html.includes('<a href="/old/allpolls/retro/" aria-current="page">All polls</a>'), "the navbar marks this page");
 assert.ok(D.pages.more.some((p) => p.label === "Electoral map" && p.href === "/map/#retro=1"), "the Electoral map opens in its retro view");
-assert.ok(D.pages.tabs.every((p) => p.href !== "/" && p.href !== "/retro/") && D.pages.tabs.some((p) => p.href === "/cycles/retro/"), "the bar's views but Now (the navbar's Home), Past cycles opening its retro twin");
-assert.ok(html.includes('<a class="rt-ni" href="/retro/" title="auspol tracker’s home page">') && html.includes('<a class="rt-kicker" href="/retro/">'), "Home and the banner open the retro Now page");
+assert.ok(D.pages.tabs.every((p) => p.href !== "/old/" && p.href !== "/old/retro/") && D.pages.tabs.some((p) => p.href === "/old/cycles/retro/"), "the bar's views but Now (the navbar's Home), Past cycles opening its retro twin");
+assert.ok(html.includes('<a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page">') && html.includes('<a class="rt-kicker" href="/old/retro/">'), "Home and the banner open the retro Now page");
 assert.ok(/data-rt-menu="edit"[\s\S]*data-rt-menu="view"[\s\S]*data-rt-menu="fav"[\s\S]*data-rt-menu="help"/.test(html), "Edit, View, Favorites and Help, as on the retro map");
 assert.ok(!/rt-titlebar|rt-menubar|rt-toolbar|rt-address|rt-status|rt-taskbar|rt-start/.test(html), "no pretend browser or desktop");
 assert.ok(!/text-transform:\s*uppercase/i.test(html), "no small caps");
 assert.ok(R(".build/retro/allpolls.client.js").includes('FAV_KEY = "auspol.map.favs"') && R(".build/retro/allpolls.client.js").includes("list.unshift({ t: favLabel(), h, p: HERE });"), "Favorites are the retro map's list, this page's entries carrying their page");
 // linked from the retro pages' navbars and from nowhere else (the map's script, the page itself, its retro Now and Past cycles siblings)
-assert.ok(R("map/map.js").includes('const RT_TWIN = { "/": "/retro/", "/cycles/": "/cycles/retro/", "/allpolls/": "/allpolls/retro/", "/info/": "/info/retro/" };'), "the retro map's navbar opens it");
+assert.ok(R("map/map.js").includes('const RT_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };'), "the retro map's navbar opens it");
 assert.ok(!R("sitemap.xml").includes("allpolls/retro"), "not in the sitemap");
 {
   const htmls = [];
@@ -226,8 +226,8 @@ assert.ok(!R("sitemap.xml").includes("allpolls/retro"), "not in the sitemap");
     if (f.isDirectory()) walk(rel); else if (f.name.endsWith(".html")) htmls.push(rel);
   } };
   walk(".");
-  const RETRO_FAMILY = ["allpolls/retro/index.html", "retro/index.html", "cycles/retro/index.html", "info/retro/index.html"].map((f) => path.normalize(f));
-  const linking = htmls.filter((f) => !RETRO_FAMILY.includes(path.normalize(f)) && R(f).includes("/allpolls/retro/"));
+  const RETRO_FAMILY = ["old/allpolls/retro/index.html", "old/retro/index.html", "old/cycles/retro/index.html", "old/info/retro/index.html"].map((f) => path.normalize(f));
+  const linking = htmls.filter((f) => !RETRO_FAMILY.includes(path.normalize(f)) && !["allpolls/retro/index.html","info/retro/index.html","cycles/retro/index.html","retro/index.html"].some((x) => path.normalize(x) === path.normalize(f)) && R(f).includes("/old/allpolls/retro/"));
   assert.deepEqual(linking, [], "no page outside the retro family links it");
 }
 

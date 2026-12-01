@@ -85,7 +85,7 @@ const BASE = (process.env.SITE_CHECK_URL || "https://auspoltracker.com/")
    the hand-kept list it replaced still named auspol-polling.html after that
    page was deleted on 2026-09-06: every run for 19 days crashed on the
    missing file, and the crash was reported as inconclusive, which is green. */
-const ROOT_FILES = ["index.html", "feed.xml", "sitemap.xml", "robots.txt"];
+const ROOT_FILES = ["index.html", "old/index.html", "feed.xml", "sitemap.xml", "robots.txt"];
 function sitemapPages() {
   let xml;
   try { xml = readFileSync(join(ROOT, "sitemap.xml"), "utf8"); } catch { return []; } // main() reports the missing file

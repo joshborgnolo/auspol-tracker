@@ -152,11 +152,11 @@ export function retroNow({ root, dataset, shellPages, footer, siteUrl = "https:/
   const meta = `Aggregated opinion polling for the next federal election · ${L.pollsTracked} polls from ${L.housesTracked} pollsters, updated ${L.updated}`;
   const data = { built: L.publishedISO, clock: M.win.Date.now(), panels: panels.map((p) => ({ id: p.id, title: p.title, meta: p.meta, ctl: p.ctl, variants: p.variants, def: p.def })) };
   const html = retroPage({
-    here: "/retro/", modern: "/", canonical: "", siteUrl, shellPages, footer,
+    here: "/old/retro/", modern: "/old/", canonical: "", siteUrl, shellPages, footer,
     title: "Now", meta, views: NOW_VIEWS, def: "vote", main, data,
     notes: [
       { h: "The modern page in old clothes", html: "Every headline, figure and chart here is the modern front page’s own, read from it each time the site is built and drawn the way a website of about 2000 would have drawn it. Where a modern section switches between views, its panel here offers the same switch." },
-      { h: "More in the modern view", html: `The modern page adds tooltips and time ranges to its charts, the primary vote by pollster or group of voters, and each latest poll opened in full. <a href="/allpolls/retro/">All polls</a> and <a href="/cycles/retro/">Past cycles</a> have retro views too, and so does <a href="/map/#retro=1">the Electoral map</a>.` },
+      { h: "More in the modern view", html: `The modern page adds tooltips and time ranges to its charts, the primary vote by pollster or group of voters, and each latest poll opened in full. <a href="/old/allpolls/retro/">All polls</a> and <a href="/old/cycles/retro/">Past cycles</a> have retro views too, and so does <a href="/map/#retro=1">the Electoral map</a>.` },
     ],
     desc: "auspol tracker’s front page in the dress of a website from about 2000: the two-party and primary vote, the latest polls, the leaders, who votes for whom, the issues and the national mood, with the modern page’s own figures.",
   });

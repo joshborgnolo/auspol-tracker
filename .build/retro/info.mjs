@@ -39,7 +39,7 @@ const ATTR_NAME = { colSpan: "colspan", rowSpan: "rowspan" };
 
 export function retroInfo({ root, dataset, shellPages, footer, siteUrl = "https://auspoltracker.com/", runner }) {
   const M = runner || modernRunner({ root, clock: dataClock(dataset) });
-  const h = M.mount("InfoView", {}, { path: "/info/" });
+  const h = M.mount("InfoView", {}, { path: "/old/info/" });
   const AP = M.win.AP;
 
   /* a cross-reference's target: the modern button's own click, with the
@@ -49,8 +49,8 @@ export function retroInfo({ root, dataset, shellPages, footer, siteUrl = "https:
     const keep = { openTerm: AP.openTerm, gotoFinalPolls: AP.gotoFinalPolls, gotoTab: AP.gotoTab };
     let to = null;
     AP.openTerm = (id) => { to = { term: id }; };
-    AP.gotoFinalPolls = () => { to = { href: "/cycles/retro/#v=final" }; };
-    AP.gotoTab = (id) => { to = { href: RETRO_TWIN["/" + id + "/"] || "/" + id + "/" }; };
+    AP.gotoFinalPolls = () => { to = { href: "/old/cycles/retro/#v=final" }; };
+    AP.gotoTab = (id) => { to = { href: RETRO_TWIN["/old/" + id + "/"] || "/old/" + id + "/" }; };
     try { btn.props.onClick && btn.props.onClick({ preventDefault() {}, stopPropagation() {} }); } finally { Object.assign(AP, keep); }
     if (!to) throw new Error(`retro Info: the link "${words(btn)}" leads nowhere this page knows`);
     return to;
@@ -175,12 +175,12 @@ export function retroInfo({ root, dataset, shellPages, footer, siteUrl = "https:
   const L = M.D.latest;
   const data = { built: L.publishedISO, clock: M.win.Date.now(), panels: [], terms: terms.map(({ id, view: v }) => [id, v]) };
   const page = retroPage({
-    here: "/info/retro/", modern: "/info/", canonical: "info/", siteUrl, shellPages, footer,
+    here: "/old/info/retro/", modern: "/old/info/", canonical: "info/", siteUrl, shellPages, footer,
     title: "Info", meta, views: INFO_VIEWS, def: "about", main: mainHTML, data,
     css: read("info.css"), client: read("info.client.js"),
     notes: [
       { h: "The modern page in old clothes", html: "Every answer, formula and worked table here is the modern Info page’s own, read from it each time the site is built, so the figures it quotes are today’s. It is drawn the way a help site of about 2000 would have drawn it." },
-      { h: "More in the modern view", html: `In the modern look an underlined term anywhere on the site opens its entry where you are reading. <a href="/retro/">The front page</a>, <a href="/allpolls/retro/">All polls</a> and <a href="/cycles/retro/">Past cycles</a> have retro views too, and so does <a href="/map/#retro=1">the Electoral map</a>.` },
+      { h: "More in the modern view", html: `In the modern look an underlined term anywhere on the site opens its entry where you are reading. <a href="/old/retro/">The front page</a>, <a href="/old/allpolls/retro/">All polls</a> and <a href="/old/cycles/retro/">Past cycles</a> have retro views too, and so does <a href="/map/#retro=1">the Electoral map</a>.` },
     ],
     desc: "How auspol tracker works, in the dress of a website from about 2000: the aggregate's weighting and house-lean method, the questions readers ask, and an explainer for every panel.",
   });

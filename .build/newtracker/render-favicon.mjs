@@ -43,6 +43,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { squareGlyph } from "./sun-glyph.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -50,13 +51,6 @@ const SRC = path.join(ROOT, "assets", "favicon.svg");
 const OUT = path.join(ROOT, "assets", "favicon-192.png");
 const STAMP = path.join(ROOT, "assets", "favicon-192.json");
 const SIZE = 192;
-/* The glyph is dark ink and saturated bars with no ground of its own, which is
-   correct on a tab bar and wrong in a search result: Google draws favicons on
-   surfaces it chooses, and a transparent needle over a dark one disappears.
-   So it gets the site's own paper as a ground - the same --bg the page uses,
-   which is why the tile reads as part of the site rather than as a sticker. */
-const GROUND = "#faf6f0";
-
 const die = (msg) => { console.error("render-favicon: " + msg); process.exit(1); };
 
 if (!fs.existsSync(SRC)) die("no assets/favicon.svg – run build.mjs first.");
@@ -96,9 +90,9 @@ try {
   await page.setViewport({ width: SIZE, height: SIZE, deviceScaleFactor: 1 });
   await page.setContent(
     `<!doctype html><meta charset="utf-8">`
-    + `<style>html,body{margin:0;padding:0;background:${GROUND}}`
+    + `<style>html,body{margin:0;padding:0}`
     + `svg{display:block;width:${SIZE}px;height:${SIZE}px}</style>`
-    + svg,
+    + squareGlyph(svg),
     { waitUntil: "load" });
   const buf = await page.screenshot({ type: "png" });
   fs.writeFileSync(OUT, buf);

@@ -612,7 +612,7 @@ const PH = matchMedia("(max-width: 560px)");
 const fresh = (hash) => ({ ...RA.fromHash(D, hash), ph: PH.matches });
 let st = fresh(location.hash);
 let open = null;   // the opened row: its index (and, in an Offcuts family, "index|family")
-const FAV_KEY = "auspol.map.favs", RT_KEY = "auspol.map.retro", HERE = "/allpolls/retro/";
+const FAV_KEY = "auspol.map.favs", RT_KEY = "auspol.map.retro", HERE = "/old/allpolls/retro/";
 
 function render(o = {}) {
   const V = RA.view(D, st);
@@ -698,8 +698,8 @@ function menuItems(k) {
     }
     case "help": return [
       { label: "About these polls", act: () => $("#ap-notes").scrollIntoView({ behavior: "smooth", block: "start" }) },
-      { label: "How the tracker works", href: "/info/retro/" },
-      { label: "Send feedback…", href: "/feedback/" },
+      { label: "How the tracker works", href: "/old/info/retro/" },
+      { label: "Send feedback…", href: "/old/feedback/" },
     ];
     case "more": return D.pages.more.map((p) => ({ label: p.label, href: p.href }));
     case "pages": return [...D.pages.tabs.map((p) => ({ label: p.label, href: p.href, check: p.href === HERE })), { sep: true }, ...D.pages.more.map((p) => ({ label: p.label, href: p.href }))];
@@ -783,7 +783,7 @@ function favGo(i) {
 function goModern() {
   // leaving the retro look: the map's saved choice goes too, as the map's own Modern view does
   try { localStorage.removeItem(RT_KEY); } catch (e) {}
-  location.href = "/allpolls/";
+  location.href = "/old/allpolls/";
 }
 function saveCsv() {
   const V = RA.view(D, st);

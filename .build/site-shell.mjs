@@ -95,7 +95,7 @@ export const SHELL_PAGES = [
   { file: "lef-success/index.html" },                       // hand-maintained: bonham-lef-track-record.mjs written up (renamed from /LEF-performance/ 2026-10-23; a redirect stub sits at the old path)
   { file: "model/index.html", menu: "model" },              // the Election model: built by .build/model/assemble.mjs (+ export.mjs), a ☰ menu page outside the main build (TABS' ext entry "model")
   { file: "map/index.html", menu: "map" },                  // Electoral map: built by .build/map/assemble.mjs, a ☰ menu page outside the main build (TABS' ext entry); /maps/ is a redirect stub (2026-11-07, from the same-day /map/ → /maps/ → /map/ rename dance)
-  { file: "feedback/index.html", page: "feedback" },
+  { file: "old/feedback/index.html", page: "feedback" },
   { file: "provenance/index.html", page: "archives" },        // hand-maintained: the Provenance hub (moved from /archives/ 2026-10-24, which reverted to a redirect stub)
   { file: "archives/newspoll/index.html", page: "archives" },
   { file: "archives/acnielsen/index.html", page: "archives" },
@@ -150,7 +150,7 @@ const mainTabs = (() => {
     const body = fs.readFileSync(path.join(dir, file), "utf8").match(/const TABS = \[([\s\S]*?)\n\s*\];/);
     if (!body) throw new Error("site-shell: TABS array in " + file + " did not parse");
     const tabs = [...body[1].matchAll(/\{ id: "([^"]+)", label: "([^"]+)"([\s\S]*?)\}/g)]
-      .map((m) => ({ id: m[1], label: m[2], href: m[1] === "now" ? "/" : "/" + m[1] + "/",
+      .map((m) => ({ id: m[1], label: m[2], href: /ext:\s*true/.test(m[3]) ? "/" + m[1] + "/" : m[1] === "now" ? "/old/" : "/old/" + m[1] + "/",
                      ...(/pinHide:\s*true/.test(m[3]) ? { pinHide: true } : {}),
                      ...(/menu:\s*true/.test(m[3]) ? { menu: true } : {}),
                      ...((m[3].match(/tip: "([^"]+)"/) || [])[1] && /menu:\s*true/.test(m[3]) ? { tip: m[3].match(/tip: "([^"]+)"/)[1] } : {}),
@@ -374,7 +374,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
   <header class="sh-head">
     <div class="sh-brand">
     <div class="sh-lockup">
-      <a class="wordmark stacked" href="/" title="The interactive tracker">
+      <a class="wordmark stacked" href="/old/" title="The interactive tracker">
         <span class="wm-textcol">
           <span class="wm-name">${C.wm.name}</span>
           <span class="sr-only"> </span>
@@ -382,7 +382,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
         </span>
         <span class="wm-sr">${C.wm.sr}</span>
       </a>
-      <a class="wm-glyph" href="/#story" title="${C.dial.title}" aria-label="${C.dial.title}" aria-describedby="wm-action">
+      <a class="wm-glyph" href="/old/#story" title="${C.dial.title}" aria-label="${C.dial.title}" aria-describedby="wm-action">
         <img class="wm-dial-img" src="/assets/masthead-dial.svg" alt="" width="57" height="39.7">
       </a>
       <span id="wm-action" hidden>${C.dial.action}</span>
@@ -412,7 +412,7 @@ export function shellHeader({ tab, menu, page, file } = {}) {
         <button type="button" class="sh-tab sh-menu-btn${menu ? " active" : ""}" aria-haspopup="menu" aria-expanded="false" aria-controls="sh-menu" aria-label="${menuPage ? `More pages – on ${menuPage.label}` : "More pages"}" title="More pages"><span class="sh-menu-paper" aria-hidden="true"></span>${SHELL_MENU_ICON}<span class="sh-menu-lab">${menuPage ? menuPage.label : "More"}</span>${SHELL_MENU_CHEV}</button>
       </div>
       <div class="sh-next" hidden title="Projected from each house’s recent publication intervals – the earliest each wave could land, not the likeliest. A dated slot that passes unrecorded counts up as overdue for two days, then the expectation moves on to the house’s next plausible date"><span class="sh-tn-lab">Next</span></div>
-      <a class="sh-score" href="/" hidden title="The latest two-party preferred – go to ${NOW_LABEL}"><span class="sh-eyebrow">${C.score.eyebrow}</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
+      <a class="sh-score" href="/old/" hidden title="The latest two-party preferred – go to ${NOW_LABEL}"><span class="sh-eyebrow">${C.score.eyebrow}</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
     </div>
   </div>
   ${shellMenu(menu)}
@@ -431,8 +431,8 @@ export function shellHeader({ tab, menu, page, file } = {}) {
 export function shellFooter({ page } = {}) {
   const F = CHROME().footer;
   const fb = page === "feedback"
-    ? `${F.infoLead}<a href="/info/">${F.infoWord}</a>.`
-    : `${F.infoLead}<a href="/info/">${F.infoWord}</a>. ${F.spot} <a class="sh-fb-link" href="/feedback/">${F.linkWord}</a>.`;
+    ? `${F.infoLead}<a href="/old/info/">${F.infoWord}</a>.`
+    : `${F.infoLead}<a href="/old/info/">${F.infoWord}</a>. ${F.spot} <a class="sh-fb-link" href="/old/feedback/">${F.linkWord}</a>.`;
   const arch = page === "archives" ? ""
     : `\n        <p class="sh-arch">${F.archLead}<a href="${F.archHref}">${F.archWord}</a>${F.archTail}</p>`;
   return `<div class="sh-frame">
@@ -1558,7 +1558,7 @@ ${npProjectSrc()}
           if (mi) mi.textContent = t.label;
           continue;
         }
-        var h = t.id === "now" ? "/" : "/" + t.id + "/";
+        var h = t.id === "now" ? "/old/" : "/old/" + t.id + "/";
         a.className = "sh-tab" + (t.pinHide ? " sh-tab-pinhide" : "");
         a.setAttribute("href", h);
         if (act === h) { a.className += " active"; a.setAttribute("aria-current", "page"); }
@@ -1633,8 +1633,8 @@ ${npProjectSrc()}
       if (disc) disc.textContent = F.disc;
       var fbp = document.querySelector(".sh-fb");
       if (fbp) {
-        fbp.innerHTML = esc(F.infoLead) + '<a href="/info/">' + esc(F.infoWord) + "</a>."
-          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/feedback/">' + esc(F.linkWord) + "</a>." : "");
+        fbp.innerHTML = esc(F.infoLead) + '<a href="/old/info/">' + esc(F.infoWord) + "</a>."
+          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/old/feedback/">' + esc(F.linkWord) + "</a>." : "");
       }
       var arch = document.querySelector(".sh-arch");
       if (arch) arch.innerHTML = esc(F.archLead) + '<a href="' + F.archHref + '">' + esc(F.archWord) + "</a>" + esc(F.archTail);

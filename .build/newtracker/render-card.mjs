@@ -86,8 +86,8 @@ const DESIGN = crypto.createHash("sha1")
   .update(fs.readFileSync(path.join(HERE, "make-card.js")))
   .update(fs.readFileSync(path.join(HERE, "fonts", "doto-card.woff2")))
   .digest("hex").slice(0, 8);
-if (!fs.existsSync(path.join(ROOT, "index.html")))
-  die("no index.html – run build.mjs first; the card is drawn from the built page.");
+if (!fs.existsSync(path.join(ROOT, "old", "index.html")))
+  die("no old/index.html – run build.mjs first; the card is drawn from the built page.");
 
 /* Same static server as .claude/serve.js, minus the preview niceties, on an
    ephemeral port so it never collides with one the user has running. */
@@ -99,7 +99,7 @@ const TYPES = {
 };
 const server = http.createServer((req, res) => {
   let rel = decodeURIComponent(req.url.split("?")[0]);
-  if (rel === "/") rel = "/index.html";
+  if (rel.endsWith("/")) rel += "index.html";
   const file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT)) { res.writeHead(403); res.end("Forbidden"); return; }
   fs.readFile(file, (err, buf) => {
@@ -121,7 +121,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.error("  [page] " + e.message));
 
-  await page.goto(origin, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.goto(origin + "old/", { waitUntil: "networkidle0", timeout: 60000 });
   await page.waitForFunction("!!(window.AUSPOL && window.AUSPOL.latest)", { timeout: 60000 });
   await page.evaluate("document.fonts.ready.then(() => 0)");
 

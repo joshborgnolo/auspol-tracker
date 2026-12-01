@@ -34,14 +34,14 @@ const TABS = [
   { id: "changelog", label: "Changelog", h1: "Changelog", descFrag: "the economic-confidence gauges, recorded entry by entry" },
   { id: "info", label: "Info", h1: "About auspol tracker", descFrag: "How auspol tracker works" },
 ];
-const rootHtml = read("index.html");
+const rootHtml = read("old/index.html");
 assert.ok(!rootHtml.includes("window.AP_INITIAL_TAB="),
   "the Now document carries no initial-tab constant (absent means Now)");
 for (const t of TABS) {
-  const doc = read(`${t.id}/index.html`);
+  const doc = read(`old/${t.id}/index.html`);
   assert.ok(doc.includes(`<title>auspol tracker – ${t.label}</title>`), `${t.id}/ has its own title`);
-  assert.ok(doc.includes(`<link rel="canonical" href="https://auspoltracker.com/${t.id}/">`), `${t.id}/ has its own canonical`);
-  assert.ok(doc.includes(`<meta property="og:url" content="https://auspoltracker.com/${t.id}/">`)
+  assert.ok(doc.includes(`<link rel="canonical" href="https://auspoltracker.com/old/${t.id}/">`), `${t.id}/ has its own canonical`);
+  assert.ok(doc.includes(`<meta property="og:url" content="https://auspoltracker.com/old/${t.id}/">`)
     && doc.includes(`<meta property="og:title" content="auspol tracker – ${t.label}">`), `${t.id}/ has its own og tags`);
   assert.equal(doc.match(/description[\s\S]{0,40}content="([^"]+)"/g).length > 0, true, `${t.id}/ carries a description`);
   assert.ok(doc.includes(t.descFrag), `${t.id}/ carries its own description, not the Now page's`);
@@ -64,10 +64,17 @@ assert.ok(!read("vic/index.html").includes("window.AP_INITIAL_TAB="), "Vic's Now
 
 // ---- the sitemap and the push list -------------------------------------------------------
 const sm = read("sitemap.xml");
-for (const u of ["cycles/", "allpolls/", "disagreement/", "leans/", "flows/", "flows-explained/", "public-opinion/", "changelog/", "info/",
+for (const u of ["", "polls/", "next/", "public-opinion/", "changelog/", "preference-flows/", "feedback/",
                  "vic/allpolls/", "vic/disagreement/", "vic/leans/", "vic/flows/", "vic/info/"])
   assert.ok(sm.includes(`<loc>https://auspoltracker.com/${u}</loc>`), `the sitemap carries /${u}`);
-assert.ok(!sm.includes("preference-flows/"), "the retired explainer satellite left the sitemap (its stub redirects)");
+assert.ok(!sm.includes("auspoltracker.com/old/"), "the old site stays out of the sitemap (noindex)");
+for (const id of ["cycles", "allpolls", "info", "disagreement", "leans", "flows", "flows-explained"]) {
+  assert.ok(!sm.includes(`<loc>https://auspoltracker.com/${id}/</loc>`), `/${id}/ left the sitemap (its stub redirects)`);
+  const stub = read(`${id}/index.html`);
+  assert.ok(stub.includes(`location.replace("/old/${id}/" + location.search + location.hash)`) && stub.includes('name="robots" content="noindex"'),
+    `the /${id}/ stub sends a reader to /old/${id}/, filters and anchors and all`);
+}
+assert.ok(rootHtml.includes('name="robots" content="noindex"'), "the old front page is kept out of search");
 assert.ok(!sm.includes("vic/flows-explained/"), "the explainer is federal-only");
 assert.ok(!sm.includes("vic/public-opinion/"), "Public opinion is federal-only");
 assert.ok(!sm.includes("beyond-the-vote/"), "the retired /beyond-the-vote/ path left the sitemap (its stub redirects)");
@@ -87,10 +94,10 @@ assert.ok(!sm.includes("/ad-hocs/"), "the retired /ad-hocs/ path left the sitema
 assert.ok(!sm.includes("vic/changelog/"), "the change log is federal-only (Vic never writes data/changelog.json)");
 assert.ok(!sm.includes("vic/cycles/"), "the sitemap does not foretell /vic/cycles/");
 const push = read(path.join(".build", "git-push-main.sh"));
-for (const f of ["cycles/index.html", "allpolls/index.html", "info/index.html",
-                 "disagreement/index.html", "leans/index.html", "flows/index.html",
-                 "flows-explained/index.html", "preference-flows/index.html",
-                 "public-opinion/index.html", "beyond-the-vote/index.html", "ad-hocs/index.html", "changelog/index.html",
+for (const f of ["old/index.html", "old/cycles/index.html", "old/allpolls/index.html", "old/info/index.html",
+                 "old/disagreement/index.html", "old/leans/index.html", "old/flows/index.html",
+                 "old/flows-explained/index.html",
+                 "old/public-opinion/index.html", "beyond-the-vote/index.html", "ad-hocs/index.html", "old/changelog/index.html",
                  "vic/allpolls/index.html", "vic/info/index.html",
                  "vic/disagreement/index.html", "vic/leans/index.html", "vic/flows/index.html"])
   assert.ok(push.includes(f), `SITE_FILES commits ${f} (a data refresh regenerates it)`);
@@ -115,8 +122,8 @@ assert.ok(genData.includes("oneoffs-source.json") && genData.includes("loadOneOf
 
 // ---- the client routes by path -----------------------------------------------------------
 const hdr = read(path.join(".build", "newtracker", "assets", "73de0c58-f11f-4793-9f90-77e583ab051b.js"));
-assert.ok(hdr.includes('const TAB_BASE = window.JUR ? "/vic/" : "/";'),
-  "Vic's tabs route under /vic/, the federal ones under /");
+assert.ok(hdr.includes('const TAB_BASE = window.JUR ? "/vic/" : "/old/";'),
+  "Vic's tabs route under /vic/, the federal ones under /old/");
 assert.ok(hdr.includes('const tabToPath = (id) => (id === "now" ? TAB_BASE : TAB_BASE + id + "/");'),
   "Now is the root path, every other tab one segment under it");
 assert.ok(hdr.includes("if (!p.startsWith(TAB_BASE)) return null;")

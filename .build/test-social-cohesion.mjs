@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { cohesionData, cohesionModel, cohesionMonths } from './dawn/cohesion-model.mjs';
 import { cohesionHead, cohesionIndexHead } from './dawn/copy.mjs';
 
-const page = fs.readFileSync(new URL('../dawn/mood/index.html', import.meta.url), 'utf8');
+const page = fs.readFileSync(new URL('../mood/index.html', import.meta.url), 'utf8');
 assert.ok(page.indexOf('id="cohesion"') > page.indexOf('id="life"'));
 const { cohesion } = JSON.parse(page.match(/<script[^>]*id="dawn-data"[^>]*>(.*?)<\/script>/s)[1]);
 const { sec, months, scanlon, domains, heads } = cohesion;

@@ -27,7 +27,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => { errors.push(e.message); console.error(e.message); });
   page.on("console", (m) => { if (m.type() === "error") console.error("console", m.text()); });
-  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.goto(`http://127.0.0.1:${port}/old/`, { waitUntil: "networkidle0", timeout: 60000 });
   await page.waitForSelector("#latest-polls", { timeout: 30000 });
   const clickFacet = async (name) => {
     const target = await page.evaluateHandle((label) => {

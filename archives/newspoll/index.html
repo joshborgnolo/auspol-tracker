@@ -124,7 +124,7 @@ iframe { flex: 1; width: 100%; border: 0; display: block; }
 <link rel="preload" href="/assets/fonts/crimsontext-400-latin.aac0df38.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/crimsontext-600-latin.94af2060.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/sourcesans3-latin.ac057a55.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site-shell.css?v=4e10193977">
+<link rel="stylesheet" href="/assets/site-shell.css?v=9b7757cc85">
 <script>(function(){var c=document.documentElement.classList;c.add("sh-js");try{var t=JSON.parse(localStorage.getItem("auspol.tweaks")||"null")||{};if(t.theme==="light"||t.theme==="dark")c.add("sh-"+t.theme);if(t.accent==="cool")c.add("sh-cool")}catch(e){}})();</script>
 <style>
 /* this page's dark-mode rules, for a reader who chose dark on a light device */
@@ -141,7 +141,7 @@ iframe { flex: 1; width: 100%; border: 0; display: block; }
   <header class="sh-head">
     <div class="sh-brand">
     <div class="sh-lockup">
-      <a class="wordmark stacked" href="/" title="The interactive tracker">
+      <a class="wordmark stacked" href="/old/" title="The interactive tracker">
         <span class="wm-textcol">
           <span class="wm-name">auspol</span>
           <span class="sr-only"> </span>
@@ -149,7 +149,7 @@ iframe { flex: 1; width: 100%; border: 0; display: block; }
         </span>
         <span class="wm-sr">– Australian federal polling</span>
       </a>
-      <a class="wm-glyph" href="/#story" title="Wind the dial back through the term" aria-label="Wind the dial back through the term" aria-describedby="wm-action">
+      <a class="wm-glyph" href="/old/#story" title="Wind the dial back through the term" aria-label="Wind the dial back through the term" aria-describedby="wm-action">
         <img class="wm-dial-img" src="/assets/masthead-dial.svg" alt="" width="57" height="39.7">
       </a>
       <span id="wm-action" hidden>Replays the term on the masthead dial</span>
@@ -175,17 +175,17 @@ iframe { flex: 1; width: 100%; border: 0; display: block; }
   <div class="sh-frame">
     <div class="sh-tabs-inner">
       <div class="sh-tabs-set">
-        <a class="sh-tab" href="/">Now</a>
-        <a class="sh-tab" href="/cycles/"><span class="sh-tab-long">Past cycles</span><span class="sh-tab-short" aria-hidden="true">Cycles</span></a>
-        <a class="sh-tab" href="/allpolls/">All polls</a>
-        <a class="sh-tab sh-tab-pinhide" href="/info/">Info</a>
+        <a class="sh-tab" href="/old/">Now</a>
+        <a class="sh-tab" href="/old/cycles/"><span class="sh-tab-long">Past cycles</span><span class="sh-tab-short" aria-hidden="true">Cycles</span></a>
+        <a class="sh-tab" href="/old/allpolls/">All polls</a>
+        <a class="sh-tab sh-tab-pinhide" href="/old/info/">Info</a>
         <button type="button" class="sh-tab sh-menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="sh-menu" aria-label="More pages" title="More pages"><span class="sh-menu-paper" aria-hidden="true"></span><svg class="sh-menu-ic" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"></path></svg><span class="sh-menu-lab">More</span><svg class="sh-menu-chev" viewBox="0 0 10 6" width="9" height="6" aria-hidden="true"><path d="M1.4 1.3l3.6 3.4 3.6-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg></button>
       </div>
       <div class="sh-next" hidden title="Projected from each house’s recent publication intervals – the earliest each wave could land, not the likeliest. A dated slot that passes unrecorded counts up as overdue for two days, then the expectation moves on to the house’s next plausible date"><span class="sh-tn-lab">Next</span></div>
-      <a class="sh-score" href="/" hidden title="The latest two-party preferred – go to Now"><span class="sh-eyebrow">2PP</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
+      <a class="sh-score" href="/old/" hidden title="The latest two-party preferred – go to Now"><span class="sh-eyebrow">2PP</span><span class="sh-party"><span class="sh-abbr sh-abbr-a">ALP</span><span class="sh-num sh-num-a"></span></span><span class="sh-sep" aria-hidden="true"></span><span class="sh-party"><span class="sh-num sh-num-b"></span><span class="sh-abbr sh-abbr-b"></span></span></a>
     </div>
   </div>
-  <div class="sh-menu" id="sh-menu" role="menu" aria-label="More pages" hidden><div class="sh-menu-list"><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/disagreement/" data-id="disagreement"><span class="sh-menu-n" aria-hidden="true">1</span><span class="sh-menu-txt"><span class="sh-menu-t">Poll disagreement</span><span class="sh-menu-d">How much the polls disagree with one another</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/leans/" data-id="leans"><span class="sh-menu-n" aria-hidden="true">2</span><span class="sh-menu-txt"><span class="sh-menu-t">Pollster leans</span><span class="sh-menu-d">How each pollster leans against the others</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/flows/" data-id="flows"><span class="sh-menu-n" aria-hidden="true">3</span><span class="sh-menu-txt"><span class="sh-menu-t">Respondent-allocated preference flows</span><span class="sh-menu-d">Where minor-party preferences are flowing now, against the last election</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/flows-explained/" data-id="flows-explained"><span class="sh-menu-n" aria-hidden="true">4</span><span class="sh-menu-txt"><span class="sh-menu-t">Preference flows explained</span><span class="sh-menu-d">How preferences decide the two-party figure</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/map/" data-id="map"><span class="sh-menu-n" aria-hidden="true">5</span><span class="sh-menu-txt"><span class="sh-menu-t">Electoral map</span><span class="sh-menu-d">Every federal seat and polling place since 2004, plus state elections and the Senate, on the map and in the chamber</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/model/" data-id="model"><span class="sh-menu-n" aria-hidden="true">6</span><span class="sh-menu-txt"><span class="sh-menu-t">Election model (beta)</span><span class="sh-menu-d">Who would win the House: 20,000 simulated elections from the polls, seat by seat</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/public-opinion/" data-id="public-opinion"><span class="sh-menu-n" aria-hidden="true">7</span><span class="sh-menu-txt"><span class="sh-menu-t">Public opinion</span><span class="sh-menu-d">What Australians tell the pollsters beyond their vote, by topic</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/changelog/" data-id="changelog"><span class="sh-menu-n" aria-hidden="true">8</span><span class="sh-menu-txt"><span class="sh-menu-t">Changelog</span><span class="sh-menu-d">What has moved the aggregate, each finding and the confidence gauges, entry by entry</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item sh-menu-info" href="/info/" data-id="info"><span class="sh-menu-n" aria-hidden="true">9</span><span class="sh-menu-txt"><span class="sh-menu-t">Info</span></span><span class="sh-menu-f"></span></a></div></div>
+  <div class="sh-menu" id="sh-menu" role="menu" aria-label="More pages" hidden><div class="sh-menu-list"><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/disagreement/" data-id="disagreement"><span class="sh-menu-n" aria-hidden="true">1</span><span class="sh-menu-txt"><span class="sh-menu-t">Poll disagreement</span><span class="sh-menu-d">How much the polls disagree with one another</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/leans/" data-id="leans"><span class="sh-menu-n" aria-hidden="true">2</span><span class="sh-menu-txt"><span class="sh-menu-t">Pollster leans</span><span class="sh-menu-d">How each pollster leans against the others</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/flows/" data-id="flows"><span class="sh-menu-n" aria-hidden="true">3</span><span class="sh-menu-txt"><span class="sh-menu-t">Respondent-allocated preference flows</span><span class="sh-menu-d">Where minor-party preferences are flowing now, against the last election</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/flows-explained/" data-id="flows-explained"><span class="sh-menu-n" aria-hidden="true">4</span><span class="sh-menu-txt"><span class="sh-menu-t">Preference flows explained</span><span class="sh-menu-d">How preferences decide the two-party figure</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/map/" data-id="map"><span class="sh-menu-n" aria-hidden="true">5</span><span class="sh-menu-txt"><span class="sh-menu-t">Electoral map</span><span class="sh-menu-d">Every federal seat and polling place since 2004, plus state elections and the Senate, on the map and in the chamber</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/model/" data-id="model"><span class="sh-menu-n" aria-hidden="true">6</span><span class="sh-menu-txt"><span class="sh-menu-t">Election model (beta)</span><span class="sh-menu-d">Who would win the House: 20,000 simulated elections from the polls, seat by seat</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/public-opinion/" data-id="public-opinion"><span class="sh-menu-n" aria-hidden="true">7</span><span class="sh-menu-txt"><span class="sh-menu-t">Public opinion</span><span class="sh-menu-d">What Australians tell the pollsters beyond their vote, by topic</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item" href="/old/changelog/" data-id="changelog"><span class="sh-menu-n" aria-hidden="true">8</span><span class="sh-menu-txt"><span class="sh-menu-t">Changelog</span><span class="sh-menu-d">What has moved the aggregate, each finding and the confidence gauges, entry by entry</span></span><span class="sh-menu-f"></span></a><a role="menuitem" tabindex="-1" class="sh-menu-item sh-menu-info" href="/old/info/" data-id="info"><span class="sh-menu-n" aria-hidden="true">9</span><span class="sh-menu-txt"><span class="sh-menu-t">Info</span></span><span class="sh-menu-f"></span></a></div></div>
 </nav>
 <nav class="tabs" aria-label="Poll archives">
   <a class="tab" href="/provenance/">Provenance</a>
@@ -245,13 +245,13 @@ iframe { flex: 1; width: 100%; border: 0; display: block; }
         <p class="sh-disc">The aggregate figures are estimates only.</p>
       </div>
       <div class="sh-ways">
-        <p class="sh-fb">How the figures are built is in <a href="/info/">Info</a>. Spot an error, a missing poll, or have any other feedback? Please <a class="sh-fb-link" href="/feedback/">let me know</a>.</p>
+        <p class="sh-fb">How the figures are built is in <a href="/old/info/">Info</a>. Spot an error, a missing poll, or have any other feedback? Please <a class="sh-fb-link" href="/old/feedback/">let me know</a>.</p>
       </div>
     </div>
   </footer>
 </div>
 <div class="sh-band" aria-hidden="true"></div>
-<script src="/assets/site-shell.js?v=4e10193977" defer></script>
+<script src="/assets/site-shell.js?v=9b7757cc85" defer></script>
 <!--/shell:footer-->
 </body>
 </html>

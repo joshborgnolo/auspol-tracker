@@ -727,7 +727,7 @@ function RdPolls({
     const nx = nextWords(e);
     const then = e.proj.filter(x => x.ahead === 1)[0];
     const yr = Number(String(r.released || ip.released || "").slice(0, 4));
-    const report = "/feedback/?msg=" + encodeURIComponent(`${r.pollster}, ${r.fieldPending ? "TBC" : r.field} ${yr} – `);
+    const report = "/old/feedback/?msg=" + encodeURIComponent(`${r.pollster}, ${r.fieldPending ? "TBC" : r.field} ${yr} – `);
     const rhythm = pj && React.createElement("div", {
       className: "rd-pld-rhythm"
     }, React.createElement("div", {

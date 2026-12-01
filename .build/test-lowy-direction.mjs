@@ -38,7 +38,7 @@ assert.equal(doc.waves[0].modeChange, false);
 assert.equal(doc.waves[1].modeChange, true);
 assert.ok(doc.waves[1].method.includes("600 online") && doc.waves[1].method.includes("600 telephone"));
 
-const html = fs.readFileSync("index.html", "utf8");
+const html = fs.readFileSync("old/index.html", "utf8");
 const asset = html.match(/assets\/js\/data\.[a-z0-9]+\.js/);
 const js = fs.readFileSync(asset[0], "utf8");
 function decodedDirection(js, name) {
@@ -79,7 +79,7 @@ assert.ok(dirPre.model && dirPre.houses.includes("Ipsos"), "Ipsos enters the mod
 assert.ok(!dirPre.houses.includes("Lowy Institute") && !dirPre.houses.includes("McKinnon"), "the pre-term roster is March 2022 – April 2025 only");
 
 const { modernRunner, findAll, press, words } = await import("./retro/harvest.mjs");
-const runner = modernRunner({ root: process.cwd(), doc: "cycles/index.html" });
+const runner = modernRunner({ root: process.cwd(), doc: "old/cycles/index.html" });
 const main = runner.mount("RdDirectionView", {});
 function mainChart(handle) {
   return findAll(handle.tree, (n) => n.tag === "$chart").find((n) =>

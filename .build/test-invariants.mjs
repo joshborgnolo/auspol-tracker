@@ -153,12 +153,12 @@ for (const c of A.cycles) {
 
 // ---- T7: the changelog page is a full-share citizen ---------------------------------------
 {
-  const ch = read(path.join("changelog", "index.html"));
+  const ch = read(path.join("old", "changelog", "index.html"));
   assert.ok(ch.includes('<html lang="en-AU">'), "changelog/ declares en-AU like the other documents");
   for (const tag of [
     '<meta property="og:site_name" content="auspoltracker.com">',
     '<meta property="og:locale" content="en_AU">',
-    '<meta property="og:url" content="https://auspoltracker.com/changelog/">',
+    '<meta property="og:url" content="https://auspoltracker.com/old/changelog/">',
     '<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png?v=',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:alt"',

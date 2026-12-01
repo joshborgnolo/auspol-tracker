@@ -15232,12 +15232,12 @@ function rtHouseSVG() {
    Home, built by .build/retro/cycles.mjs and now.mjs; Info at /info/retro/,
    info.mjs), each linking back
    here with retro=1 */
-const RT_TWIN = { "/": "/retro/", "/cycles/": "/cycles/retro/", "/allpolls/": "/allpolls/retro/", "/info/": "/info/retro/" };
+const RT_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };
 // the site's pages, read off the shell's own tabs and More menu (so they never drift from it); the home page is the navbar's Home
 function rtPages() {
   const twin = (h) => RT_TWIN[h] || h;
   // (Now is the navbar's Home, so it leaves the list before its link turns into the twin's)
-  const tabs = $$(".sh-tabs-set a.sh-tab").filter((a) => a.getAttribute("href") !== "/").map((a) => ({ label: (a.querySelector(".sh-tab-long") || a).textContent.replace(/\s+/g, " ").trim(), href: twin(a.getAttribute("href")) }));
+  const tabs = $$(".sh-tabs-set a.sh-tab").filter((a) => a.getAttribute("href") !== "/old/").map((a) => ({ label: (a.querySelector(".sh-tab-long") || a).textContent.replace(/\s+/g, " ").trim(), href: twin(a.getAttribute("href")) }));
   const more = $$("#sh-menu a.sh-menu-item").filter((a) => !tabs.some((t) => t.href === twin(a.getAttribute("href")))).map((a) => ({ label: (a.querySelector(".sh-menu-t") || a).textContent.trim(), href: twin(a.getAttribute("href")), on: a.dataset.id === "map" }));
   return { tabs, more };
 }
@@ -15253,11 +15253,11 @@ function rtBuild() {
   const top = document.createElement("div");
   top.className = "rt-top rt-only";
   top.innerHTML = `<nav class="rt-nav" aria-label="Site and page">
-      <a class="rt-ni" href="/retro/" title="auspol tracker’s home page">${RT_ICON.home}Home</a>${menu("edit", "Edit")}${menu("view", "View")}${menu("fav", "Favorites", RT_ICON.star)}${menu("help", "Help")}
+      <a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page">${RT_ICON.home}Home</a>${menu("edit", "Edit")}${menu("view", "View")}${menu("fav", "Favorites", RT_ICON.star)}${menu("help", "Help")}
       <span class="rt-navgap"></span>
       <span class="rt-pages">${pages.map((p) => `<a href="${esc(p.href)}">${esc(p.label)}</a>`).join("")}${menu("more", `More pages ${RT_ICON.dd}`)}</span>${menu("pages", `Pages ${RT_ICON.dd}`).replace('class="rt-ni"', 'class="rt-ni rt-pagesb"')}
     </nav>
-    <div class="rt-banner"><a class="rt-home" href="/retro/" title="auspol tracker: the tracker’s home page">${rtFlagSVG()}</a><div class="rt-bcol"><a class="rt-kicker" href="/retro/">auspol tracker</a><span class="rt-bline"><span class="rt-btitle" aria-hidden="true">Electoral map</span><span class="rt-bmeta" aria-hidden="true"></span></span></div>${rtHouseSVG()}</div>
+    <div class="rt-banner"><a class="rt-home" href="/old/retro/" title="auspol tracker: the tracker’s home page">${rtFlagSVG()}</a><div class="rt-bcol"><a class="rt-kicker" href="/old/retro/">auspol tracker</a><span class="rt-bline"><span class="rt-btitle" aria-hidden="true">Electoral map</span><span class="rt-bmeta" aria-hidden="true"></span></span></div>${rtHouseSVG()}</div>
     <div class="rt-tabs" role="tablist" aria-label="View"></div>`;
   eb.before(top);
   // the view tabs: proxies for the eyebrow's switch (it parks in full screen's plate), full screen, and the way back
@@ -15368,7 +15368,7 @@ function rtMenuItems(k) {
     }
     case "help": return [
       { label: "How the map is built", act: () => { const n = $(".mp-notes"); if (n) n.scrollIntoView({ behavior: "smooth", block: "start" }); } },
-      { label: "Send feedback…", href: "/feedback/" },
+      { label: "Send feedback…", href: "/old/feedback/" },
     ];
     case "more": return rtPages().more.map((p) => ({ label: p.label, href: p.href, check: p.on }));
     case "pages": { const { tabs, more } = rtPages(); return [...tabs.map((p) => ({ label: p.label, href: p.href })), { sep: true }, ...more.map((p) => ({ label: p.label, href: p.href, check: p.on }))]; }

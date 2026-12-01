@@ -12,7 +12,7 @@ assert.deepEqual([input.globalAverage.right, input.globalAverage.wrong], [37, 63
 assert.ok(input.countries.every((c) => c.code !== "WORLD" && !/^(?:World|Global.*Average)$/i.test(c.name)),
   "global average is not a country-distribution observation");
 
-const html = fs.readFileSync("index.html", "utf8");
+const html = fs.readFileSync("old/index.html", "utf8");
 const match = html.match(/assets\/js\/data\.[a-z0-9]+\.js/);
 assert.ok(match, "built site has a data asset");
 const js = fs.readFileSync(match[0], "utf8");

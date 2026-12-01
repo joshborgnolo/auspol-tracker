@@ -106,7 +106,7 @@ assert.ok(new Set(assignLines({ lnp: 100, grn: Infinity, onp: NaN, oth: null }, 
 /* ---- 5. the build carried it — fresh index.html + satellite files --------
    (npm test runs build.mjs before this file.) */
 {
-  const built = read("index.html");
+  const built = read("old/index.html");
   const grab = (html, v) => decodeURIComponent(html.match(
     new RegExp(v.replace(/-/g, "\\$&") + ": url\\(\"data:image/svg\\+xml,(.*?)\"\\);"),
   )[1]);

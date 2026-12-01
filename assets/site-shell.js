@@ -1097,7 +1097,7 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
           if (mi) mi.textContent = t.label;
           continue;
         }
-        var h = t.id === "now" ? "/" : "/" + t.id + "/";
+        var h = t.id === "now" ? "/old/" : "/old/" + t.id + "/";
         a.className = "sh-tab" + (t.pinHide ? " sh-tab-pinhide" : "");
         a.setAttribute("href", h);
         if (act === h) { a.className += " active"; a.setAttribute("aria-current", "page"); }
@@ -1172,8 +1172,8 @@ window.AP.npMonthEndSlot = npMonthEndSlot;
       if (disc) disc.textContent = F.disc;
       var fbp = document.querySelector(".sh-fb");
       if (fbp) {
-        fbp.innerHTML = esc(F.infoLead) + '<a href="/info/">' + esc(F.infoWord) + "</a>."
-          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/feedback/">' + esc(F.linkWord) + "</a>." : "");
+        fbp.innerHTML = esc(F.infoLead) + '<a href="/old/info/">' + esc(F.infoWord) + "</a>."
+          + (fbp.querySelector(".sh-fb-link") ? " " + esc(F.spot) + ' <a class="sh-fb-link" href="/old/feedback/">' + esc(F.linkWord) + "</a>." : "");
       }
       var arch = document.querySelector(".sh-arch");
       if (arch) arch.innerHTML = esc(F.archLead) + '<a href="' + F.archHref + '">' + esc(F.archWord) + "</a>" + esc(F.archTail);

@@ -1294,7 +1294,7 @@ function RdHero(p) {
   })), React.createElement("p", {
     className: "rd-qnote"
   }, onImp ? "Their own head-to-heads, from where respondents say their preferences would go." + (otherSays ? " Against " + (m.b.name === "Coalition" ? "the Coalition" : m.b.name) + " they have " + otherSays + "." : "") : "The default reads every poll’s primary votes through fixed flows." + (otherSays ? " On those it has " + otherSays + "." : ""))), React.createElement("a", {
-    href: "/flows-explained/"
+    href: "/old/flows-explained/"
   }, "Read the full explainer \u2192"));
   const laborIds = orderedMatchups.filter(id => M[id].vsLabor);
   const otherOf = id => M[id] && M[id].vsLabor ? laborIds.find(x => x !== id) || null : null;
@@ -2325,7 +2325,7 @@ function RdHero(p) {
       term: "weighted-aggregate",
       from: "Two-party preferred"
     } : {
-      href: "/flows-explained/"
+      href: "/old/flows-explained/"
     }
   }, KAL ? "Figures are a smoothed trend through every poll this term, adjusted for each pollster’s lean, and can step at a change of leader. Changes are on a month ago." : TPMH ? "Figures are the model’s estimates from every poll this term, each pollster’s lean taken out, and can step at a change of leader. Changes are on a month ago, read from the model’s simulations." : "Figures pool the last " + D.latest.method.windowDays + " days of polls, weighted towards the most recent and adjusted for each pollster’s lean. Changes are on a month ago.", extOn && isCoal && React.createElement(React.Fragment, null, " BludgerTrack\u2019s line is its published trend. Bonham\u2019s is his published figure, averaged by month like ours, from the launch of his aggregate in September 2025."), extOn && isOn && React.createElement(React.Fragment, null, " Bonham\u2019s line is his published shadow-2PP, averaged by month like ours. He converts each poll\u2019s primary votes with his own estimates of 2025 preferences and averages the latest ten polls, at most two from each pollster. Our flows differ, so the two lines need not agree.")));
 }

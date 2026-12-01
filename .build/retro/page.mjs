@@ -70,11 +70,11 @@ ${o.css || ""}
 <div class="rp-frame">
 <div class="rt-top">
   <nav class="rt-nav" aria-label="Site and page">
-    <a class="rt-ni" href="/retro/" title="auspol tracker’s home page"${o.here === "/retro/" ? ' aria-current="page"' : ""}>${RT_ICON.home}Home</a>${mi("edit", "Edit")}${mi("view", "View")}${mi("fav", "Favorites", RT_ICON.star)}${mi("help", "Help")}
+    <a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page"${o.here === "/old/retro/" ? ' aria-current="page"' : ""}>${RT_ICON.home}Home</a>${mi("edit", "Edit")}${mi("view", "View")}${mi("fav", "Favorites", RT_ICON.star)}${mi("help", "Help")}
     <span class="rt-navgap"></span>
     <span class="rt-pages">${pages.tabs.map((p) => `<a href="${esc(p.href)}"${p.href === o.here ? ' aria-current="page"' : ""}>${esc(p.label)}</a>`).join("")}${mi("more", `More pages ${RT_ICON.dd}`)}</span>${mi("pages", `Pages ${RT_ICON.dd}`).replace('class="rt-ni"', 'class="rt-ni rt-pagesb"')}
   </nav>
-  <div class="rt-banner"><a class="rt-home" href="/retro/" title="auspol tracker: the tracker’s home page">${RT_FLAG}</a><div class="rt-bcol"><a class="rt-kicker" href="/retro/">auspol tracker</a><span class="rt-bline"><h1 class="rt-btitle">${esc(o.title)}</h1><span class="rt-bmeta">${esc(o.meta)}</span></span></div>${RT_HOUSE}</div>
+  <div class="rt-banner"><a class="rt-home" href="/old/retro/" title="auspol tracker: the tracker’s home page">${RT_FLAG}</a><div class="rt-bcol"><a class="rt-kicker" href="/old/retro/">auspol tracker</a><span class="rt-bline"><h1 class="rt-btitle">${esc(o.title)}</h1><span class="rt-bmeta">${esc(o.meta)}</span></span></div>${RT_HOUSE}</div>
   <div class="rt-tabs" role="tablist" aria-label="View">${o.views.map((v) => `<button type="button" role="tab" id="rp-t-${v.id}" data-rp-tab="${v.id}" aria-controls="rp-v-${v.id}" aria-selected="${v.id === o.def}">${ICONS[v.icon] || ""}<span class="rt-tl">${esc(v.label)}</span><span class="rp-ts">${esc(v.short)}</span></button>`).join("")}<button type="button" class="rt-modern" data-rp="modern" title="Back to the modern look">${RT_ICON.modern}<span class="rt-tl">Modern view</span></button></div>
 </div>
 <main id="rp-main">
@@ -86,7 +86,7 @@ ${o.notes ? `<section class="rp-panel rp-notes" id="rp-notes" aria-labelledby="r
 </main>
 ${F ? `<footer class="rp-foot-site">
   <div><p>${esc(F.lede)}</p><p>${esc(F.disc)}</p></div>
-  <div><p>${esc(F.infoLead)}<a href="/info/retro/">${esc(F.infoWord)}</a>. ${esc(F.spot)} <a href="/feedback/">${esc(F.linkWord)}</a>.</p><p>${esc(F.archLead)}<a href="${esc(F.archHref)}">${esc(F.archWord)}</a>${esc(F.archTail)}</p></div>
+  <div><p>${esc(F.infoLead)}<a href="/old/info/retro/">${esc(F.infoWord)}</a>. ${esc(F.spot)} <a href="/old/feedback/">${esc(F.linkWord)}</a>.</p><p>${esc(F.archLead)}<a href="${esc(F.archHref)}">${esc(F.archWord)}</a>${esc(F.archTail)}</p></div>
 </footer>` : ""}
 </div>
 <div class="rt-drop" role="menu" hidden></div>

@@ -22,13 +22,13 @@ assert.ok(pollRowCoversWitness({ firm: "yougov-mrp", fwEnd: "2026-11-23" }, { fi
 assert.ok(pollRowCoversWitness({ firm: "agenda-c-synesis-antenna", fwEnd: "2026-11-18" }, { firm: "agenda-c-synesis", fwEnd: "2026-11-18" }), "Agenda C's full name covers the CSV's abbreviated firm");
 const SCRATCH = fs.mkdtempSync(path.join(os.tmpdir(), "vic-build-"));
 const OUT = path.join(SCRATCH, "index.html");
-const FED = ["index.html", "feed.xml", "sitemap.xml", "robots.txt", "assets/favicon.svg",
+const FED = ["index.html", "old/index.html", "feed.xml", "sitemap.xml", "robots.txt", "assets/favicon.svg",
              "assets/masthead-dial.svg", "assets/auspol-now.json", "assets/auspol-latest.json",
              "assets/site-shell.css", "assets/site-shell.js",
              // the federal per-tab pages (real-URL tabs since 2026-10-10) are
              // the federal build's alone
-             "cycles/index.html", "allpolls/index.html", "info/index.html",
-             "disagreement/index.html", "leans/index.html", "flows/index.html"];
+             "old/cycles/index.html", "old/allpolls/index.html", "old/info/index.html",
+             "old/disagreement/index.html", "old/leans/index.html", "old/flows/index.html"];
 const before = FED.map((f) => [f, fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f)) : null]);
 execFileSync(process.execPath, [path.join(ROOT, ".build/newtracker/build.mjs")],
   { cwd: ROOT, env: { ...process.env, BUILD_JUR: "vic", BUILD_OUT: OUT }, stdio: "pipe" });

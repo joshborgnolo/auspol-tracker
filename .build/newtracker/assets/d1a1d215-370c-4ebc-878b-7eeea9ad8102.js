@@ -4881,7 +4881,7 @@ function ArchPollDetail({ p, onBack, backLabel }) {
         : p.fullDate ? p.fullDate : "";
       return (
         <a className="back-to-chart pd-report" key="report"
-           href={`/feedback/?msg=${encodeURIComponent(`${p.pollster}${when ? ", " + when : ""} – `)}`}
+           href={`/old/feedback/?msg=${encodeURIComponent(`${p.pollster}${when ? ", " + when : ""} – `)}`}
            title="Report an error in this poll" aria-label="Report an error in this poll"
            onClick={(e) => e.stopPropagation()}>
           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
@@ -8296,7 +8296,7 @@ function infoTerms(D) {
           election that opened it (see
           {" "}{xref("last-election-flows", "implied 2PP", "Last-election flows")}). Both tables, and
           the case for reading every poll through a fixed table, are set out in the
-          {" "}<a href="/flows-explained/">preference flows explainer</a>.</span></>) },
+          {" "}<a href="/old/flows-explained/">preference flows explainer</a>.</span></>) },
         { id: "preference-flows", term: "Preference flows", body: (
           <>How minor-party votes split between the final two candidates once preferences are
           distributed. The {xref("implied-2pp", "preference flows", "implied 2PP")} against the
@@ -8304,7 +8304,7 @@ function infoTerms(D) {
           {" "}(<a href="https://results.aec.gov.au/31496/Website/HouseStateTppFlow-31496-NAT.htm"
           target="_blank" rel="noopener noreferrer">Greens 88.2%, One Nation 25.5% and all others
           54.5% to Labor</a>). The party-by-party history is charted in the
-          {" "}<a href="/flows-explained/">preference flows explainer</a> — flows exist only from
+          {" "}<a href="/old/flows-explained/">preference flows explainer</a> — flows exist only from
           1996, when full preference data was first published, and One Nation’s line breaks where
           it barely stood candidates. Labor v One Nation
           uses its own {xref("fp-flows", "preference flows", "Labor v One Nation flows")}, estimated
@@ -8320,7 +8320,7 @@ function infoTerms(D) {
           flows, that chart shows drift since each pollster’s first head-to-heads. The check
           corrects no other figure.</span></>) },
         { id: "flow-history", term: "Counted and estimated flows", body: (
-          <>The chart in the <a href="/flows-explained/">preference flows explainer</a> tracks the
+          <>The chart in the <a href="/old/flows-explained/">preference flows explainer</a> tracks the
           share of each group’s ballots that ended with Labor rather than the Coalition, election by
           election.
           <span className="info-p"><b>Federal: counted.</b> The Australian Electoral Commission
@@ -8497,7 +8497,7 @@ function infoTerms(D) {
           pollsters’ own Labor v One Nation figures rest on what respondents say, without the
           how-to-vote card close to half of Coalition voters copy, so they stay on the chart as a
           cross-check. The working is in the{" "}
-          <a href="/flows-explained/">preference flows explainer</a>.</span></>) },
+          <a href="/old/flows-explained/">preference flows explainer</a>.</span></>) },
       ] },
     { id: "s-primary", title: "Primary vote", nav: "Primary vote",
       lead: { id: "primary-vote", body: (
@@ -8600,7 +8600,7 @@ function infoTerms(D) {
         <>The newest poll from each pollster, and when its next is likely to land. An earlier poll
         leaves the table once a newer one comes out: All polls keeps every poll this term, and Past
         cycles the ones before. If a published poll is missing from All polls too, that’s an error:
-        please <a className="fb-link" href="/feedback/">report it</a>.</>) },
+        please <a className="fb-link" href="/old/feedback/">report it</a>.</>) },
       entries: [
         { id: "house", term: "House", body: (
           <>A polling company: Newspoll, YouGov, Resolve and the rest. The industry calls them
@@ -9396,7 +9396,7 @@ function infoTerms(D) {
           the 148 to 150.
           Before 1996 the AEC published no flows by party. Every seat&rsquo;s full distribution
           exists from 1984, and flows by party can be estimated from it (the
-          {" "}<a href="/flows-explained/">preference flows explainer</a> charts them), but the
+          {" "}<a href="/old/flows-explained/">preference flows explainer</a> charts them), but the
           1987–93 polls on file give one combined figure for the minor parties, so each of those
           terms uses the single minor-party flow its opening election&rsquo;s official result
           implies, which reproduces that election exactly. The Morgan Gallup polls of 1943–84
@@ -9507,11 +9507,11 @@ function infoTerms(D) {
       poll lands.</p>
       <p className="info-about-p"><b>Following along.</b> The <a className="fb-link" href="/feed.xml">RSS feed</a> lists
       each new poll as it is added, with a link to the pollster’s own release.
-      {!window.JUR ? <> The <a className="fb-link" href="/changelog/">change log</a> records
+      {!window.JUR ? <> The <a className="fb-link" href="/old/changelog/">change log</a> records
       what has moved the two-party preferred estimate, each statistical finding and
       the economic-confidence gauges, entry by entry.</> : null}</p>
       <p className="info-about-p"><b>Feedback.</b> Spot a wrong number or have any other feedback?
-      {" "}<a className="fb-link" href="/feedback/">Let me know</a>.</p>
+      {" "}<a className="fb-link" href="/old/feedback/">Let me know</a>.</p>
       <p className="info-about-p"><b>Archives.</b> Older federal polling archives are kept
       {" "}<a className="fb-link" href="/provenance/">here</a> for safekeeping.</p>
     </>
@@ -9893,7 +9893,7 @@ function infoTerms(D) {
           <>The newest poll from each pollster, and when its next is likely to land. An earlier poll
           leaves the table once a newer one comes out, and All polls keeps every poll this term. If
           a published poll is missing from All polls too, that’s an error: please
-          {" "}<a className="fb-link" href="/feedback/">report it</a>.</>) },
+          {" "}<a className="fb-link" href="/old/feedback/">report it</a>.</>) },
         entries: [
           { id: "house", term: "House", body: (
             <>A polling company: {topHouses.join(", ")} and the rest. The industry calls them
@@ -9992,7 +9992,7 @@ function infoTerms(D) {
         <p className="info-about-p"><b>Updates.</b> New polls are added as they are released, and
         every figure is rebuilt when one lands.</p>
         <p className="info-about-p"><b>Feedback.</b> Spot a wrong number or have any other feedback?
-        {" "}<a className="fb-link" href="/feedback/">Let me know</a>.</p>
+        {" "}<a className="fb-link" href="/old/feedback/">Let me know</a>.</p>
         <p className="info-about-p"><b>Federal polling.</b> The federal edition,
         {" "}<a className="fb-link" href="/">auspol tracker</a>, tracks the next Australian federal
         election.</p>

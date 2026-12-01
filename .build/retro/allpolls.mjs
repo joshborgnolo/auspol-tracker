@@ -372,10 +372,10 @@ const HOUSE = `<svg class="rt-house" viewBox="0 0 210 58" aria-hidden="true"><g 
    and Past cycles twins, .build/retro/now.mjs and cycles.mjs, and the
    Info twin, info.mjs) opens the
    twin, so a reader in the old look stays in it. Home is the Now twin. */
-export const RETRO_TWIN = { "/": "/retro/", "/cycles/": "/cycles/retro/", "/allpolls/": "/allpolls/retro/", "/info/": "/info/retro/", "/map/": "/map/#retro=1" };
+export const RETRO_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/", "/map/": "/map/#retro=1" };
 export function retroPages(shellPages) {
   const twin = (p) => (RETRO_TWIN[p.href] ? { ...p, href: RETRO_TWIN[p.href] } : p);
-  const tabs = shellPages.tabs.filter((t) => t.href !== "/").map(twin);
+  const tabs = shellPages.tabs.filter((t) => t.href !== "/old/").map(twin);
   const more = shellPages.menu.filter((m) => !shellPages.tabs.some((t) => t.href === m.href)).map(twin);
   return { tabs: tabs.map(({ label, href }) => ({ label, href })), more: more.map(({ label, href }) => ({ label, href })) };
 }
@@ -426,11 +426,11 @@ ${read("allpolls.css")}
 <div class="ap-frame">
 <div class="rt-top">
   <nav class="rt-nav" aria-label="Site and page">
-    <a class="rt-ni" href="/retro/" title="auspol tracker’s home page">${ICON.home}Home</a>${mi("edit", "Edit")}${mi("view", "View")}${mi("fav", "Favorites", ICON.star)}${mi("help", "Help")}
+    <a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page">${ICON.home}Home</a>${mi("edit", "Edit")}${mi("view", "View")}${mi("fav", "Favorites", ICON.star)}${mi("help", "Help")}
     <span class="rt-navgap"></span>
-    <span class="rt-pages">${pages.tabs.map((p) => `<a href="${esc(p.href)}"${p.href === "/allpolls/retro/" ? ' aria-current="page"' : ""}>${esc(p.label)}</a>`).join("")}${mi("more", `More pages ${ICON.dd}`)}</span>${mi("pages", `Pages ${ICON.dd}`).replace('class="rt-ni"', 'class="rt-ni rt-pagesb"')}
+    <span class="rt-pages">${pages.tabs.map((p) => `<a href="${esc(p.href)}"${p.href === "/old/allpolls/retro/" ? ' aria-current="page"' : ""}>${esc(p.label)}</a>`).join("")}${mi("more", `More pages ${ICON.dd}`)}</span>${mi("pages", `Pages ${ICON.dd}`).replace('class="rt-ni"', 'class="rt-ni rt-pagesb"')}
   </nav>
-  <div class="rt-banner"><a class="rt-home" href="/retro/" title="auspol tracker: the tracker’s home page">${FLAG}</a><div class="rt-bcol"><a class="rt-kicker" href="/retro/">auspol tracker</a><span class="rt-bline"><h1 class="rt-btitle">All polls</h1><span class="rt-bmeta">${esc(meta)}</span></span></div>${HOUSE}</div>
+  <div class="rt-banner"><a class="rt-home" href="/old/retro/" title="auspol tracker: the tracker’s home page">${FLAG}</a><div class="rt-bcol"><a class="rt-kicker" href="/old/retro/">auspol tracker</a><span class="rt-bline"><h1 class="rt-btitle">All polls</h1><span class="rt-bmeta">${esc(meta)}</span></span></div>${HOUSE}</div>
   <div class="rt-tabs" role="tablist" aria-label="Measure">${RA.TABS.map((x) => `<button type="button" role="tab" data-ap-tab="${x.id}" aria-selected="${x.id === st.m}">${ICON[x.id]}<span class="rt-tl">${x.label}</span><span class="ap-ts">${x.short}</span></button>`).join("")}<button type="button" class="rt-modern" data-ap="modern" title="Back to the modern look">${ICON.modern}<span class="rt-tl">Modern view</span></button></div>
 </div>
 <main id="ap-main">
@@ -496,14 +496,14 @@ ${read("allpolls.css")}
       <h3>Economic sentiment</h3>
       <p>Confidence lists the economic gauges release by release: ${esc(gaugeList(D))}. They aren’t polls of voting intention and never count as polls. Most are indexes where 100 is neutral; NAB prints a net balance, where 0 is neutral.</p>
       <h3>More in the modern view</h3>
-      <p>This is the <a href="/allpolls/">All polls</a> page in old clothes, with the same figures. The modern view adds charts, and opens each poll with charts of how it sits against the others. <a href="/map/#retro=1">The Electoral map</a> has a retro view too.</p>
+      <p>This is the <a href="/old/allpolls/">All polls</a> page in old clothes, with the same figures. The modern view adds charts, and opens each poll with charts of how it sits against the others. <a href="/map/#retro=1">The Electoral map</a> has a retro view too.</p>
     </div>
   </div>
 </section>
 </main>
 ${F ? `<footer class="ap-foot">
   <div class="ap-about"><p>${esc(F.lede)}</p><p>${esc(F.disc)}</p></div>
-  <div class="ap-ways"><p>${esc(F.infoLead)}<a href="/info/retro/">${esc(F.infoWord)}</a>. ${esc(F.spot)} <a href="/feedback/">${esc(F.linkWord)}</a>.</p><p>${esc(F.archLead)}<a href="${esc(F.archHref)}">${esc(F.archWord)}</a>${esc(F.archTail)}</p></div>
+  <div class="ap-ways"><p>${esc(F.infoLead)}<a href="/old/info/retro/">${esc(F.infoWord)}</a>. ${esc(F.spot)} <a href="/old/feedback/">${esc(F.linkWord)}</a>.</p><p>${esc(F.archLead)}<a href="${esc(F.archHref)}">${esc(F.archWord)}</a>${esc(F.archTail)}</p></div>
 </footer>` : ""}
 </div>
 <div class="rt-drop" role="menu" hidden></div>

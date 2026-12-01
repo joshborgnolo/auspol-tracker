@@ -3524,7 +3524,7 @@ function ArchPollDetail({
     return React.createElement("a", {
       className: "back-to-chart pd-report",
       key: "report",
-      href: `/feedback/?msg=${encodeURIComponent(`${p.pollster}${when ? ", " + when : ""} – `)}`,
+      href: `/old/feedback/?msg=${encodeURIComponent(`${p.pollster}${when ? ", " + when : ""} – `)}`,
       title: "Report an error in this poll",
       "aria-label": "Report an error in this poll",
       onClick: e => e.stopPropagation()
@@ -6778,7 +6778,7 @@ function infoTerms(D) {
       }, "Labor v One Nation uses a different table, the", " ", xref("fp-flows", "implied 2PP", "Labor v One Nation flows"), ", because no election has ever counted that pairing: ", L.onImp.a.toFixed(1), " to Labor,", " ", L.onImp.b.toFixed(1), " to One Nation, \xB1", onM.toFixed(1), " once doubt about that table", " ", "is added to the polls\u2019 own margin.") : null, React.createElement("span", {
         className: "info-p"
       }, "Past cycles reads each earlier term through the flows of the election that opened it (see", " ", xref("last-election-flows", "implied 2PP", "Last-election flows"), "). Both tables, and the case for reading every poll through a fixed table, are set out in the", " ", React.createElement("a", {
-        href: "/flows-explained/"
+        href: "/old/flows-explained/"
       }, "preference flows explainer"), "."))
     }, {
       id: "preference-flows",
@@ -6788,7 +6788,7 @@ function infoTerms(D) {
         target: "_blank",
         rel: "noopener noreferrer"
       }, "Greens 88.2%, One Nation 25.5% and all others 54.5% to Labor"), "). The party-by-party history is charted in the", " ", React.createElement("a", {
-        href: "/flows-explained/"
+        href: "/old/flows-explained/"
       }, "preference flows explainer"), " \u2014 flows exist only from 1996, when full preference data was first published, and One Nation\u2019s line breaks where it barely stood candidates. Labor v One Nation uses its own ", xref("fp-flows", "preference flows", "Labor v One Nation flows"), ", estimated because no election has counted that pairing.", React.createElement("span", {
         className: "info-p"
       }, React.createElement("b", null, "Are they still flowing that way?"), " The Respondent-allocated preference flows page, in the More menu, checks two ways, one contest at a time. It sets what each party\u2019s voters tell pollsters, when asked to choose between the final two, beside the flows the site assumes. And it watches the pollsters\u2019 own two-party figures, which come largely from where their respondents say their preferences would go: if those drift from where the pollster\u2019s primary votes and the 2025 flows put them, voters may be sending preferences differently. Each pollster is measured against its own habits: its polls in the six months after the election, or its first polls if it started later. With no counted Labor v One Nation flows, that chart shows drift since each pollster\u2019s first head-to-heads. The check corrects no other figure."))
@@ -6796,7 +6796,7 @@ function infoTerms(D) {
       id: "flow-history",
       term: "Counted and estimated flows",
       body: React.createElement(React.Fragment, null, "The chart in the ", React.createElement("a", {
-        href: "/flows-explained/"
+        href: "/old/flows-explained/"
       }, "preference flows explainer"), " tracks the share of each group\u2019s ballots that ended with Labor rather than the Coalition, election by election.", React.createElement("span", {
         className: "info-p"
       }, React.createElement("b", null, "Federal: counted."), " The Australian Electoral Commission follows every ballot to the final two and publishes where each party\u2019s voters ended up. From 1996 to 2001 that count covers the seats where Labor and the Coalition were the final two, 142 to 145 of the 148 to 150. Since 2004 it covers every seat, nationally and by state: the Commission sorts every ballot between Labor and the Coalition, even where someone else made the final two. The seat-type and socio-economic views below take one estimated step."), React.createElement("span", {
@@ -6834,7 +6834,7 @@ function infoTerms(D) {
       }, "On today\u2019s primaries: Labor\u2019s ", prim.alp.toFixed(1), ", plus", " ", fpc(FT.lnp), " of the Coalition\u2019s ", prim.lnp.toFixed(1), ", ", fpc(FT.grn), " of the Greens\u2019", " ", prim.grn.toFixed(1), " and ", fpc(FT.oth), " of the others\u2019 ", prim.oth.toFixed(1), ", gives", " ", L.onImp.a.toFixed(1), " to Labor and ", L.onImp.b.toFixed(1), " to One Nation. The table\u2019s own range, \xB1", L.onImp.band.toFixed(1), ", adds up the three settings\u2019 ranges. It measures doubt about the table, not sampling chance, so the hero adds it to the polls\u2019", " ", "own margin", L.onImp.cs != null ? React.createElement(React.Fragment, null, " (\xB1", L.onImp.cs.toFixed(1), ")") : null, " as a separate", " ", "error: \xB1", onM.toFixed(1), " in all, \xB1", (2 * onM).toFixed(1), " on the lead.") : null, React.createElement("span", {
         className: "info-p"
       }, React.createElement("b", null, "Where the numbers come from."), " The ballots that do exist. The AEC\u2019s 2025 Senate ballot data records how every Coalition, Greens and other voter ranked Labor against One Nation. The 2026 lower-house contests where One Nation made the final two, the SA state election and the Secret Harbour by-election, show how that ranking carries into a House count, though both are estimates from partial data. The settings also allow for voters those contests left out, such as Nationals voters, and the Coalition setting sits partway between the site\u2019s reading and Kevin Bonham\u2019s independent estimate. The table stays fixed between such evidence and is never fitted to current polls. The pollsters\u2019 own Labor v One Nation figures rest on what respondents say, without the how-to-vote card close to half of Coalition voters copy, so they stay on the chart as a cross-check. The working is in the", " ", React.createElement("a", {
-        href: "/flows-explained/"
+        href: "/old/flows-explained/"
       }, "preference flows explainer"), "."))
     }]
   }, {
@@ -6882,7 +6882,7 @@ function infoTerms(D) {
       id: "latest-polls",
       body: React.createElement(React.Fragment, null, "The newest poll from each pollster, and when its next is likely to land. An earlier poll leaves the table once a newer one comes out: All polls keeps every poll this term, and Past cycles the ones before. If a published poll is missing from All polls too, that\u2019s an error: please ", React.createElement("a", {
         className: "fb-link",
-        href: "/feedback/"
+        href: "/old/feedback/"
       }, "report it"), ".")
     },
     entries: [{
@@ -7161,7 +7161,7 @@ function infoTerms(D) {
       }, React.createElement("b", null, "How it\u2019s worked out."), " A poll\u2019s two-party figure for Labor is its Labor primary vote, plus each other group\u2019s primary vote times that group\u2019s flow to Labor in the term\u2019s table, plus a small fixed correction: whatever the table leaves between the opening election\u2019s own primary votes and its official result (Coalition preferences leaking to Labor in three-cornered seats, or the few seats a count didn\u2019t cover), never more than ", lefAnchorMax.toFixed(2), " points. With it, each term starts exactly at the official result. A poll that doesn\u2019t list a party separately reads it at the election\u2019s own mix, and one whose shares don\u2019t total 100 is rescaled first."), React.createElement("span", {
         className: "info-p"
       }, React.createElement("b", null, "Where the tables come from."), " From 2004, the AEC\u2019s count of every ballot between Labor and the Coalition, in every seat. For 1996\u20132001, its official statistics, from the seats where the final two were Labor and the Coalition: 142 to 145 of the 148 to 150. Before 1996 the AEC published no flows by party. Every seat\u2019s full distribution exists from 1984, and flows by party can be estimated from it (the", " ", React.createElement("a", {
-        href: "/flows-explained/"
+        href: "/old/flows-explained/"
       }, "preference flows explainer"), " charts them), but the 1987\u201393 polls on file give one combined figure for the minor parties, so each of those terms uses the single minor-party flow its opening election\u2019s official result implies, which reproduces that election exactly. The Morgan Gallup polls of 1943\u201384 published no two-party figure at all, so those terms are read through tables fitted to the two-party result of the election that opened each term. Each table solves one flow so that it reproduces that result: everyone else\u2019s to 1954, the DLP\u2019s to 1975, the Democrats\u2019 from 1977. The rest are fixed: everyone else at 45%, and the DLP at 27% once its vote collapsed. Two are assumptions: the Democrats\u2019 50% in the 1975 table, since they had never stood, and the DLP\u2019s 27% in 1955, the year of the Labor split, whose solved value (0.2%) misread 1957\u201358. With nothing solved, the 1955 table misses its own election by 1.4 points, so that term starts off its official result. Before 1984 those results are themselves estimates, by the Parliamentary Library and Malcolm Mackerras, so these tables are fitted to estimates, not counts. And since no one at the time had the flows, they reconstruct what a last-election reading would have given, rather than one anyone could have made."), lefMean != null ? React.createElement("span", {
         className: "info-p"
       }, React.createElement("b", null, "How well it works."), " Applied to the next election\u2019s actual primary votes, each table since 1984 misses the counted 2PP by ", lefMean.toFixed(1), " points on average. The biggest misses were ", lefBigText, ".", lefOldMean != null ? React.createElement(React.Fragment, null, " The older tables miss by ", lefOldMean.toFixed(1), " on average, but before 1984 the official two-party results are themselves estimates, built partly on assumed preference flows, so those misses measure agreement with an estimate, not a count, and probably flatter the tables: the 1958\u201383 ones miss by only ", lefMidMean != null ? lefMidMean.toFixed(1) : "0.2", ", and the 1955 table\u2019s DLP flow was chosen with the 1958 result in view. Read their real error as at least the counted era\u2019s.") : null, LPM ? React.createElement(React.Fragment, null, " Either way the conversion is the smaller error: the final polls before 1984 missed the official two-party result by ", LPM.tpp.toFixed(1), " points on average, almost all of it through their primary votes (Labor\u2019s alone missed by ", LPM.prim.toFixed(1), ").") : null) : null, working(lefWork))
@@ -7221,12 +7221,12 @@ function infoTerms(D) {
     href: "/feed.xml"
   }, "RSS feed"), " lists each new poll as it is added, with a link to the pollster\u2019s own release.", !window.JUR ? React.createElement(React.Fragment, null, " The ", React.createElement("a", {
     className: "fb-link",
-    href: "/changelog/"
+    href: "/old/changelog/"
   }, "change log"), " records what has moved the two-party preferred estimate, each statistical finding and the economic-confidence gauges, entry by entry.") : null), React.createElement("p", {
     className: "info-about-p"
   }, React.createElement("b", null, "Feedback."), " Spot a wrong number or have any other feedback?", " ", React.createElement("a", {
     className: "fb-link",
-    href: "/feedback/"
+    href: "/old/feedback/"
   }, "Let me know"), "."), React.createElement("p", {
     className: "info-about-p"
   }, React.createElement("b", null, "Archives."), " Older federal polling archives are kept", " ", React.createElement("a", {
@@ -7443,7 +7443,7 @@ function infoTerms(D) {
         id: "latest-polls",
         body: React.createElement(React.Fragment, null, "The newest poll from each pollster, and when its next is likely to land. An earlier poll leaves the table once a newer one comes out, and All polls keeps every poll this term. If a published poll is missing from All polls too, that\u2019s an error: please", " ", React.createElement("a", {
           className: "fb-link",
-          href: "/feedback/"
+          href: "/old/feedback/"
         }, "report it"), ".")
       },
       entries: [{
@@ -7518,7 +7518,7 @@ function infoTerms(D) {
       className: "info-about-p"
     }, React.createElement("b", null, "Feedback."), " Spot a wrong number or have any other feedback?", " ", React.createElement("a", {
       className: "fb-link",
-      href: "/feedback/"
+      href: "/old/feedback/"
     }, "Let me know"), "."), React.createElement("p", {
       className: "info-about-p"
     }, React.createElement("b", null, "Federal polling."), " The federal edition,", " ", React.createElement("a", {

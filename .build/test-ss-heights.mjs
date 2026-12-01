@@ -118,7 +118,7 @@ const jsChunks = fs.readdirSync(path.join(ROOT, "assets", "js"))
   .map((f) => fs.readFileSync(path.join(ROOT, "assets", "js", f), "utf8"));
 assert.ok(jsChunks.some((s) => s.includes("syncHeights")),
   "the atomic height sync compiled into a served js chunk");
-for (const doc of ["index.html", path.join("vic", "index.html")]) {
+for (const doc of [path.join("old", "index.html"), path.join("vic", "index.html")]) {
   const html = read(doc);
   assert.ok(html.includes("min-height:calc(100vh - 252px)") || html.includes("min-height: calc(100vh - 252px)"),
     `${doc}: the viewport floor compiled in`);

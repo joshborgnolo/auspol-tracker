@@ -51,6 +51,7 @@ const INDEX = `<!doctype html><html><head><link rel="preload" href="assets/somef
   `<body><div id="root"></div><script>fetch("assets/cycle-source.fbdfeeb3.json")</script></body></html>`;
 const SITE = {
   "index.html": INDEX,
+  "old/index.html": "<!doctype html><html><body>the old front page</body></html>",
   "feed.xml": "<?xml version=\"1.0\"?><rss><channel/></rss>",
   "sitemap.xml": "<?xml version=\"1.0\"?><urlset>" +
     "<url><loc>https://auspoltracker.com/</loc></url>" +
@@ -84,7 +85,7 @@ const wholeSite = (over = {}) => (path) =>
 function rootWith(over = {}) {
   const dir = mkdtempSync(join(tmpdir(), "site-check-root-"));
   const files = { ...SITE, ...over };
-  for (const f of ["index.html", "feed.xml", "sitemap.xml", "robots.txt", "archives/house/index.html"]) {
+  for (const f of ["index.html", "old/index.html", "feed.xml", "sitemap.xml", "robots.txt", "archives/house/index.html"]) {
     if (files[f] == null) continue; // a case that leaves a file out of the commit
     mkdirSync(dirname(join(dir, f)), { recursive: true });
     writeFileSync(join(dir, f), files[f]);

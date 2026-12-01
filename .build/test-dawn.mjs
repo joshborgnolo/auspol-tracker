@@ -1,4 +1,4 @@
-/* test-dawn.mjs – the /dawn/ trial design (.build/dawn/, gen-data §13).
+/* test-dawn.mjs – the front pages, trialled as /dawn/ (.build/dawn/, gen-data §13).
    1. its data ends on the site's own figures: the last week's primaries are
       latest.primary, and the two-party lines end on the site's implied lines;
    2. every branch of the copy rules (copy.mjs) on mutated data, so a head
@@ -41,7 +41,8 @@ import { emapData, groupOf, GROUPS, YEARS } from "./dawn/emap-data.mjs";
 import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "./dawn/po-data.mjs";
 import { emapChapeau, emapHead, opinionLede, closestHead, closestSeats } from "./dawn/copy.mjs";
 import { decidedData, decidedStory, partyStory, ageStory, ofHundred, oneIn, oneInShare } from "./dawn/decided-data.mjs";
-import { buildDawn, flowTotals, readScore, sharedBlock } from "./dawn/build.mjs";
+import { buildDawn, flowTotals, readScore, sharedBlock, PAGE_DESC } from "./dawn/build.mjs";
+const indexed = (h) => /<link rel="canonical" href="https:\/\/auspoltracker\.com\/(?:[a-z-]+\/)?">/.test(h) && !/<meta name="robots"/.test(h);
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, "..");
 const A = path.join(HERE, "newtracker", "assets");
@@ -409,12 +410,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const r = buildDawn({ root: tmp, assets: A });
   const html = fs.readFileSync(r.file, "utf8");
   ok(!/\{\{[A-Za-z]+\}\}|\/\*\{\{STARS\}\}\*\//.test(html), "every placeholder filled");
-  ok(fs.existsSync(path.join(tmp, "dawn", r.hist)), "the past terms' sidecar is beside the page");
+  ok(fs.existsSync(path.join(tmp, r.hist)), "the past terms' sidecar is beside the page");
   ok(html.includes(`href="${r.hist}"`), "and the page names it");
   ok(/^issueshist\.[0-9a-f]{8}\.json$/.test(r.issuesHist), "the long issue history has its own hashed sidecar");
-  eq(fs.readFileSync(path.join(tmp, "dawn", r.issuesHist), "utf8"), fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/issues-history.json"), "utf8"), "Dawn carries the model's long issue history verbatim");
+  eq(fs.readFileSync(path.join(tmp, r.issuesHist), "utf8"), fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/issues-history.json"), "utf8"), "Dawn carries the model's long issue history verbatim");
   const builtIssues = fs.readFileSync(r.issues, "utf8");
-  ok(builtIssues.includes(`href="/dawn/${r.issuesHist}"`), "the issue page points at its matching long-history sidecar");
+  ok(builtIssues.includes(`href="/${r.issuesHist}"`), "the issue page points at its matching long-history sidecar");
   ok(html.includes(`/assets/fonts/${font}`), "the face from the site's fonts");
   const data = JSON.parse(html.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
   eq(data.weeks.length, D0.weeks.length, "the page carries the data");
@@ -575,7 +576,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(combinedHead([two("Health", [["2022-05", 46], ["2025-04", 37]]), two("Cost of living", [["2022-05", 61], ["2025-04", 69]])], { ...long, endsNow: false, through: "throughout the 2022 term" }),
         "Cost of living was voters’ top concern throughout the 2022 term", "issues all: on top in every month");
     }
-    const issueBuilt = fs.readFileSync(path.join(ROOT, "dawn", "issues", "index.html"), "utf8");
+    const issueBuilt = fs.readFileSync(path.join(ROOT, "issues", "index.html"), "utf8");
     for (const id of ["ownership-history", "over-time"]) {
       const section = issueBuilt.match(new RegExp(`<section class="sec" id="${id}"[\\s\\S]*?<\\/section>`))[0];
       ok(section.includes('class="wrap votes"') && section.includes(`id="${id}-fig"`) && section.includes("data-win"), `issues: ${id} uses the full-screen Votes chart layout and its window`);
@@ -599,7 +600,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       ok(l.points[0][0] === "2025-05" && l.points[0][1] === r.r0 && l.points.at(-1)[1] === r.r1, `shifts: ${p.id} ${l.party} runs from the tested polling-day ratio to today's`);
       ok(l.points.every((q) => q[2] <= q[1] && q[1] <= q[3]), `shifts: ${p.id} ${l.party} sits inside its band`);
     }
-    const page = fs.readFileSync(path.join(ROOT, "dawn", "demographics", "index.html"), "utf8");
+    const page = fs.readFileSync(path.join(ROOT, "demographics", "index.html"), "utf8");
     ok(!page.includes('id="demographic-shifts" class="sec shifts"') && !/<th scope="col">Change<\/th>/.test(page), "shifts: a chart, not the old table");
     ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(sets[0].pairs[0]) + "</h2>"), "shifts: opens on the strongest change, its head written by rule");
     const pair = (r0, r1, party = "onp") => ({ a: "Gen Z", b: "Boomers", lines: [{ party, r0, r1 }] });
@@ -622,8 +623,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   {
     const page = fs.readFileSync(r.feedback, "utf8");
     const inbox = /https:\/\/formspree\.io\/f\/\w+/;
-    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "feedback", "index.html"), "utf8").match(inbox)[0], "feedback: the same inbox as /feedback/");
-    ok(page.includes('name="robots" content="noindex"'), "feedback: unlisted");
+    eq(page.match(inbox)[0], fs.readFileSync(path.join(ROOT, "old", "feedback", "index.html"), "utf8").match(inbox)[0], "feedback: the same inbox as /old/feedback/");
+    ok(indexed(page), "feedback: indexed under its own address");
     ok(page.includes(":root{scroll-snap-type:none;") && /\.fbk\{position:relative;background:var\(--bg\)/.test(page), "feedback: no scroll snap, and the form stands on paper while the sky tints the page");
     ok(page.includes("get('msg')") && ['name="kind"', 'name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)), "feedback: the form's fields, and ?msg= fills the box");
   }
@@ -692,15 +693,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes('value="${esc(gl)}">${esc(dawnOptionLabel(gl))}</option>'), "menu labels are formatted separately from canonical option values");
   ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV===\'lnp\'?\'the \':\'\'}${FNAME[RIV]}</span>'), "the Sankey margin colours 'the Coalition' as one party label");
   ok(html.includes("color:var(--${lead>0?'alp':RIV})") && html.includes("header.style.color='var(--mute)'"), "the signed lead follows the winner, with the other connecting words neutral");
-  ok(html.includes('name="robots" content="noindex"'), "a trial: kept out of search");
+  ok(indexed(html), "the front page: indexed under its own address");
   ok(/const STARS=\[/.test(html), "the sky's stars");
   ok(!/\.hero\{[^}]*cursor:pointer/.test(html), "the non-clickable sun and hero do not show a pointer cursor");
   ok(html.includes("function settleOutcomeLabels(svg, upLimit, dnLimit)") && html.includes("if (!touches(home)) continue;"), "2PP labels keep their normal positions unless a data series touches them");
   ok(!html.includes(".skyset") && !html.includes('role="radiogroup" aria-label="Sky"'), "Sky’s Auto, Sunrise and Sunset controls are absent");
   ok(html.includes("const pickMode=") && html.includes("sky.dataset.mode=mode"), "Sky stays automatic by local time instead of a menu choice");
   ok(/window\.AP\.pmEngine\s*=/.test(html), "the browser copy of the model, for the pollster menu");
-  ok(!!r.groups && fs.existsSync(path.join(tmp, "dawn", r.groups)) && html.includes(`href="${r.groups}"`), "the vote-by-group sidecar beside the page, named by it");
-  ok(/^ghist\.[0-9a-f]{8}\.json$/.test(r.ghist) && fs.existsSync(path.join(tmp, "dawn", r.ghist)) && html.includes(`href="${r.ghist}"`), "the groups' past terms in a sidecar of the page's own");
+  ok(!!r.groups && fs.existsSync(path.join(tmp, r.groups)) && html.includes(`href="${r.groups}"`), "the vote-by-group sidecar beside the page, named by it");
+  ok(/^ghist\.[0-9a-f]{8}\.json$/.test(r.ghist) && fs.existsSync(path.join(tmp, r.ghist)) && html.includes(`href="${r.ghist}"`), "the groups' past terms in a sidecar of the page's own");
   ok(!/href="#lead"/.test(html) && /href="polls\/"/.test(html), "one votes link, and the polls page");
   /* the polls page: every poll a dot can open has its row */
   ok(!!r.polls && fs.existsSync(r.polls), "the polls page is built");
@@ -740,13 +741,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!NX.score && NX.score.overall.n > 0, "np-score's record rides along");
   ok(/href="\.\.\/next\/"/.test(ph) && /href="\.\.\/polls\/"/.test(nh) && !/>next polls</.test(html + ph + nh), "the two polls pages link each other through their tabs; no menu lists next polls");
   const outside = [html, ph, nh].flatMap((h) => [...h.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]))
-    .filter((u) => u !== "/assets/favicon.svg" && u !== `/assets/fonts/${font}`);
-  eq(outside.length, 0, "every local reference stays inside dawn/ " + outside.join(", "));
+    .filter((u) => u !== "/assets/favicon.svg" && u !== "/assets/favicon-192.png" && u !== `/assets/fonts/${font}`);
+  eq(outside.length, 0, "every local reference stays inside the front pages' own files " + outside.join(", "));
   ok(/class="logo"/.test(html) && /class="logo"/.test(ph) && /\.nav:not\(\.over\) \.logo\{/.test(html), "the mark's sun, shown once the hero has gone");
   /* the bar's countdown: one sidecar, on every page with the menu, running the site's own roll
      behind a private window so a page's own window.AP is left alone */
-  const pages = [path.join(tmp, "dawn", "index.html"), ...fs.readdirSync(path.join(tmp, "dawn"), { withFileTypes: true })
-    .filter((d) => d.isDirectory()).map((d) => path.join(tmp, "dawn", d.name, "index.html"))];
+  const pages = [path.join(tmp, "index.html"), ...fs.readdirSync(tmp, { withFileTypes: true })
+    .filter((d) => d.isDirectory()).map((d) => path.join(tmp, d.name, "index.html")).filter((f) => fs.existsSync(f))];
   const tickers = pages.map((f) => {
     const m = fs.readFileSync(f, "utf8").match(/<script defer src="([^"]*ticker\.[0-9a-f]{8}\.js)"(?: data-ticker="economy")?><\/script>/);
     return m ? path.resolve(path.dirname(f), m[1]) : "";
@@ -1056,7 +1057,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.indexOf('id="ratings-svg"') < built.indexOf('id="ppm-svg"') && built.indexOf('id="ppm-svg"') < built.indexOf('id="fav-svg"'), "preferred PM sits between job performance and favourability");
   ok(built.includes(ppmHead(L0)) && built.includes(ppmDek(L0)), "the preferred-PM words");
   ok(built.includes("function windowedChart("), "each chart its own window");
-  ok(/name="robots" content="noindex"/.test(built), "unlisted");
+  ok(indexed(built), "indexed under its own address");
   ok(built.includes("const POLLS_HREF='../polls/'"), "its dots open the polls page");
   ok(built.includes("tip.addEventListener('mousedown',e=>e.preventDefault());"), "the readout's link survives its own press");
   ok(built.includes("direct:true};") && built.includes("q:'?facet=leaders'"), "a pressed dot opens its poll on the Leaders view");
@@ -1138,7 +1139,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.includes("S.events=winEvents("), "mood: every long-range mood view has event data, including cohesion's all-history view");
   ok(built.includes("S.govs&&(!evs.length||S.govShade)"), "the shared renderer can preserve government fills under event rules");
   ok(built.includes("if(evs.length&&!S.evRich)B.forEach(v=>v.nm='')"), "government names yield to event names, save where a scene gives both their own rows");
-  ok(/name="robots" content="noindex"/.test(built), "mood: unlisted");
+  ok(indexed(built), "mood: indexed under its own address");
   ok(built.includes("direct:true};") && built.includes("q:'?facet=direction'"), "mood: a pressed dot opens its poll on the Direction view");
   const rows = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((p) => p.k));
   ok(M0.polls.every((p) => (p.k ? rows.has(p.k) : p.h === "Ipsos" || p.h === "McKinnon")), "mood: only Ipsos and McKinnon, which the polls table doesn't carry, have no row");
@@ -1215,7 +1216,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(built.includes(cycleStatsHtml(C0)) && built.includes(cycleChapeau(C0)) && ["primary", "net", "ppmm", "oppr", "oppnet"].every((k) => built.includes(cycleHead(C0, k)) && built.includes(cycleDek(C0, k))), "cycles: its words are today's rules");
   const order = ["primary", "net", "ppmm", "oppr", "oppnet"].map((k) => built.indexOf(`id="${k}-svg"`));
   ok(order.every((v, i) => v > 0 && (!i || v > order[i - 1])), "the five panels in order");
-  ok(/name="robots" content="noindex"/.test(built), "cycles: unlisted");
+  ok(indexed(built), "cycles: indexed under its own address");
   eq((built.match(/class="seg cy-mode"/g) || []).length, 2, "both primary charts carry the share / points switch");
   const V = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]).views;
   for (const k of ["primary", "oppr"]) for (const m of ["share", "points"]) ok(V[k][m].head === cycleHead(C0, k, m) && V[k][m].dek === cycleDek(C0, k, m) && V[k][m].lit.join() === cycleLit(C0, k, m).join(), `${k} ${m}: the switch's words and terms`);
@@ -1274,7 +1275,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok([splitHead(P), splitDek(P), spreadHead(P), spreadDek(P), splitChapeau(P)].every((w) => built.includes(w)), "disagreement: its words are today's rules");
   ok(!/class="pd still"/.test(built) && /class="pdl still" id="pv"/.test(built), "the opening table doesn't take the votes page's .pd styles");
   ok(/--cy7:/.test(built), "the pollsters' line colours are defined here");
-  ok(/name="robots" content="noindex"/.test(built), "disagreement: unlisted");
+  ok(indexed(built), "disagreement: indexed under its own address");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html"]) ok(/href="(\.\.\/)?poll-disagreement\/">poll disagreement</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists poll disagreement`);
 }
 /* polls vs results: the main site's How the final polls have done */
@@ -1360,7 +1361,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(built.slice(built.lastIndexOf("<script>", built.indexOf("function electionChart")) + 8, built.indexOf("</script>", built.indexOf("function electionChart")))); n++;
   const E = P.heads.pub;
   ok([E.elections.head, E.elections.dek, E.pollsters.current.head, M.resultsMarkup(P).chapeau, M.resultsMarkup(P).tally].every((w) => built.includes(w)), "results: its words are today's rules");
-  ok(/name="robots" content="noindex"/.test(built), "results: unlisted");
+  ok(indexed(built), "results: indexed under its own address");
   ok(built.includes(PR[0].errHead) && built.includes('id="errors-table"'), "errors: the screen");
   ok(built.includes(PR[0].head) && PR.every((c) => built.includes(`<option value="${c.year}">`)) && built.includes("function filterSelect"), "primaries: the screen, every election in its menu");
   for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t)))
@@ -1415,7 +1416,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const S = decidedStory(U, D.firmness);
   ok([S.head, S.dek, partyStory(D.firmness).head, ageStory(U.softAge).head].every((w) => built.includes(w)), "decidedness: its heads are today's rules");
   ok(/class="dc-bar"[^>]*><i[^>]*><\/i><i[^>]*><\/i><i[^>]*><\/i><\/div>/.test(built) && /\.dc-bar\{[^}]*border-radius:999px;overflow:hidden/.test(built), "the opening panel is one rounded bar: firm, soft, undecided");
-  ok(/name="robots" content="noindex"/.test(built), "decidedness: unlisted");
+  ok(indexed(built), "decidedness: indexed under its own address");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html", "template-disagree.html"]) ok(/href="(\.\.\/)?decidedness\/">decidedness</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists decidedness`);
 }
 /* electoral map */
@@ -1491,7 +1492,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const y of [...YEARS, "now"]) ok(typeof data.heads[y] === "string" && data.heads[y].length > 20, `electoral map: a heading for ${y}`);
   ok(!/ won /.test(data.heads.now), "electoral map: today's House holds, it didn't win");
   ok([emapHead(E), closestHead(E), emapChapeau(E)].every((w) => built.includes(w)), "electoral map: its heads are today's rules");
-  ok(built.includes('href="/map/"') && /name="robots" content="noindex"/.test(built), "electoral map: links the full map, unlisted");
+  ok(built.includes('href="/map/"') && indexed(built), "electoral map: links the full map, indexed");
   ok(Buffer.byteLength(built) < 200e3, "electoral map: the page stays light");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html", "template-disagree.html", "template-decided.html"]) {
     const src = fs.readFileSync(path.join(HERE, "dawn", f), "utf8");
@@ -1524,9 +1525,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const tcss = pubopCss(fs.readFileSync(path.join(HERE, "newtracker", "template.html"), "utf8"));
   ok(/\.pubop-bar\s*\{/.test(tcss) && /@media[^{]*\{[^@]*\.pubop-row\s*\{/.test(tcss) && !tcss.includes(".pubop-ss"), "opinion: the site's rules come across, media queries kept, the static article's left out");
   eq((tcss.match(/\{/g) || []).length, (tcss.match(/\}/g) || []).length, "opinion: the lifted rules are whole");
-  const file = path.join(ROOT, "dawn", "public-opinion", "index.html");
+  const file = path.join(ROOT, "public-opinion", "index.html");
   const built = fs.readFileSync(file, "utf8");
-  ok(/name="robots" content="noindex"/.test(built), "opinion: unlisted");
+  ok(indexed(built), "opinion: indexed under its own address");
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "opinion: every placeholder filled");
   ok(built.includes(opinionLede(src, newestPublished(src))), "opinion: today's lede");
   const data = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
@@ -1574,8 +1575,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(JSON.stringify(data.slides), JSON.stringify(slides), "opinion: the page's slides are today's");
   const po = built.match(/href="\.\.\/(po\.[0-9a-f]{8}\.json)"/)[1], app = built.match(/src="\.\.\/(po-app\.[0-9a-f]{8}\.js)"/)[1];
-  eq(fs.readFileSync(path.join(ROOT, "dawn", po), "utf8"), fs.readFileSync(path.join(A, "oneoffs-source.json"), "utf8"), "opinion: its sidecar is the site's own");
-  const code = fs.readFileSync(path.join(ROOT, "dawn", app), "utf8");
+  eq(fs.readFileSync(path.join(ROOT, po), "utf8"), fs.readFileSync(path.join(A, "oneoffs-source.json"), "utf8"), "opinion: its sidecar is the site's own");
+  const code = fs.readFileSync(path.join(ROOT, app), "utf8");
   new vm.Script(code); n++;
   ok(code.includes("PublicOpinionBody") && code.includes("function rdTabsKey("), "opinion: its script is the site's component and the helpers it borrows");
   /* every global the component takes from the app it was written for, the page provides */
@@ -1588,17 +1589,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html", "template-disagree.html", "template-decided.html", "template-emap.html"])
     ok(/href="(\.\.\/)?public-opinion\/">public opinion</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists public opinion`);
   /* each release that asked more links to its questions from its poll */
-  const by = rowQuestions(src), pollsPage = fs.readFileSync(path.join(ROOT, "dawn", "polls", "index.html"), "utf8");
+  const by = rowQuestions(src), pollsPage = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
   eq([...by.keys()].filter((k) => !polls.has(k)).join(" "), "", "opinion: every release with questions has its row on the polls page");
   const carried = JSON.parse(pollsPage.match(/<script id="polls-data" type="application\/json">(.*?)<\/script>/s)[1]).polls.filter((p) => p.po);
   ok(by.size > 0 && carried.length === by.size && carried.every((p) => JSON.stringify(p.po) === JSON.stringify(by.get(p.k))), "opinion: the polls page carries each release's questions");
   ok(pollsPage.includes('href="../public-opinion/?pollster=') && built.includes("window.AP.pubopGo('pubop-p-'+from"), "opinion: a poll's link, and the trip that answers it");
   ok(jsx.includes("window.AP.pubopGo = (h, wave)"), "opinion: the component still offers the trip");
 }
-/* linked from nowhere */
+/* the front pages are listed, each with its own description; the old site is not */
 {
-  const hits = ["index.html", "info/index.html", "allpolls/index.html"].filter((f) => fs.existsSync(path.join(ROOT, f)) && /href="\/?dawn\//.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
-  eq(hits.length, 0, "no page links /dawn/");
+  const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  for (const dir of Object.keys(PAGE_DESC)) {
+    const url = "https://auspoltracker.com/" + (dir ? dir + "/" : "");
+    const page = fs.readFileSync(path.join(ROOT, dir, "index.html"), "utf8");
+    ok(sm.includes(`<loc>${url}</loc>`) && page.includes(`<link rel="canonical" href="${url}">`) && indexed(page), `/${dir}: in the sitemap and indexed`);
+  }
 }
 /* ---- vote switching, economy, preference flows and the change log ---------- */
 {
@@ -1640,7 +1645,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   S = sw(); for (const k of Object.keys(S.keptApart)) S.keptApart[k] = /(^lnp\||\|lnp$)/.test(k);
   S.rows.lnp.dests.kept.v = 40;
   eq(C.switchKeptHead(S), "The Coalition has lost more of its 2025 voters than any other party", "switching: only the worst apart");
-  const swPage = fs.readFileSync(path.join(ROOT, "dawn", "vote-switching", "index.html"), "utf8");
+  const swPage = fs.readFileSync(path.join(ROOT, "vote-switching", "index.html"), "utf8");
   ok(!/\{\{[A-Za-z]+\}\}/.test(swPage) && swPage.includes(C.switchGainStory(S0).head), "switching: the built page carries its head");
   const pollsKeys = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((q) => q.k));
   eq(S0.polls.filter((q) => q.k && !pollsKeys.has(q.k)).length, 0, "switching: every dot's link has a row on the polls page");
@@ -1743,7 +1748,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
   ok(EC.housing.note.ratio.includes("It ends at the " + E.HOUSEHOLD_SIZE.at(-1)[0] + " census.") && EC.housing.note.ratio.includes("Where Per home completed is above it")
     && EC.housing.note.ratio.includes("Being below it doesn’t show there were enough homes") && EC.housing.ratio[0].name === "Per home completed", "housing: the note says how to read household size, and how not to");
-  const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
+  const ecPage = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
   ok(!hh.dash && /L\.census\)\{for\(const p of L\.line\).*S\.rings\.push/.test(ecPage) && ecPage.includes(".ec-reads i.rings{") && !ecPage.includes("dotted is household size"),
     "economy: household size is unbroken with a ring at each census, unlike the dotted event rules and the dashed average");
@@ -1824,7 +1829,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const last = E.CENSUS_HOMES.at(-1);
     eq([last[5], last[6], last[1]].join(), "277534,74608,9808428", "stock: 2021 is the ABS's housing data summary, table 3");
     ok(EC.housing.stock.note.includes("0.3 points higher"), "stock: the older table's difference is said");
-    ok(/id="mix-stage" hidden>/.test(fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8")), "stock: the new or all homes switch starts hidden"); }
+    ok(/id="mix-stage" hidden>/.test(fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8")), "stock: the new or all homes switch starts hidden"); }
   /* house prices (their chart's quarters are "2000-06-30" even where a head says "June quarter") */
   { const HP = await import("./house-prices.mjs"), P = EC.prices;
     eq(HP.guard(PRICEDATA).filter((x) => PRICEDATA.incomes || !x.startsWith("incomes")).length, 0, "prices: the filed series pass the guard");
@@ -1851,7 +1856,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const ab = (au, ...o) => E.pricesAbroadHead({ AU: q([100, au]), XM: q([100, 999]), ...Object.fromEntries(o.map((v, i) => ["C" + i, q([100, v])])) });
     eq(ab(150, 120, 130, 180), "Since 2000 real house prices have risen more in Australia than in 2 of 3 other countries", "prices: most rose less, the euro area aside");
     eq(ab(110, 120, 130, 105), "Since 2000 real house prices have risen less in Australia than in 2 of 3 other countries", "prices: most rose more");
-    for (const [, code] of fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8").matchAll(/id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/g)) ok(JSON.parse(code).prices.countries.length > 50, "prices: the built page carries the countries"); }
+    for (const [, code] of fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8").matchAll(/id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/g)) ok(JSON.parse(code).prices.countries.length > 50, "prices: the built page carries the countries"); }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
   ok(["hpReal", "hpIncomes"].every((c) => EC.events[c].some((e) => e.d === "1999-09-21" && e.rank === 1) && EC.events[c].some((e) => e.d === "2026-05-12")), "economy: house prices mark the capital gains discount, and the budget that changed it");

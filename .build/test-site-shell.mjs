@@ -24,8 +24,8 @@ for (const p of SHELL_PAGES) {
 }
 
 // ---- the markup's variants ----------------------------------------------------------
-assert.ok(!/href="\/feedback\/"/.test(shellFooter({ page: "feedback" })), "the feedback page doesn't invite feedback on itself");
-assert.ok(/href="\/feedback\/"/.test(shellFooter({})), "every other page does");
+assert.ok(!/href="\/old\/feedback\/"/.test(shellFooter({ page: "feedback" })), "the feedback page doesn't invite feedback on itself");
+assert.ok(/href="\/old\/feedback\/"/.test(shellFooter({})), "every other page does");
 assert.ok(!/stored <a href="\/(archives|provenance)\/">here<\/a>/.test(shellFooter({ page: "archives" })), "an archive page doesn't point at the archives/provenance hub");
 assert.ok(/estimates only\./.test(shellFooter({})), "the disclaimer rides the colophon");
 assert.equal((shellHeader({}).match(/<a class="sh-tab[" ]/g) || []).length, 4, "the four views on the bar, and nothing else");
@@ -35,7 +35,7 @@ assert.equal((shellHeader({}).match(/<a class="sh-tab[" ]/g) || []).length, 4, "
 {
   const h = shellHeader({});
   assert.ok(h.includes('class="sh-tab sh-menu-btn" aria-haspopup="menu"'), "the bar ends in the ☰ button");
-  for (const href of ["/disagreement/", "/leans/", "/flows/", "/flows-explained/", "/public-opinion/", "/changelog/", "/info/"])
+  for (const href of ["/old/disagreement/", "/old/leans/", "/old/flows/", "/old/flows-explained/", "/old/public-opinion/", "/old/changelog/", "/old/info/"])
     assert.ok(new RegExp(`<a role="menuitem"[^>]*href="${href}"`).test(h), `the menu links ${href}`);
   assert.ok(!/sh-menu-sep/.test(h + shellCss()), "the menu's explainer separator is retired");
   assert.ok(/class="sh-menu-item sh-menu-info"/.test(h), "Info rides the menu for the pinned phone bar");
@@ -55,7 +55,7 @@ const unlisted = /(?:<a\b[^>]*\bhref=|\bhref:\s*)"(?:https:\/\/auspoltracker\.co
 assert.ok(!unlisted.test(shellHeader({}) + shellFooter({})), "the shell links neither /prediction/, /atlas/ nor /vic/");
 // (vic/ is the main page's own build on Victorian data, shell-less, and
 // unlisted all the same)
-for (const f of ["index.html", "vic/index.html", ...SHELL_PAGES.map((p) => p.file)])
+for (const f of ["index.html", "old/index.html", "vic/index.html", ...SHELL_PAGES.map((p) => p.file)])
   assert.ok(!unlisted.test(fs.readFileSync(path.join(ROOT, f), "utf8")), `${f} links /prediction/ or /atlas/ or /vic/`);
 
 // ---- applyShell on a page it has never seen ------------------------------------------------
@@ -141,7 +141,7 @@ for (const [what, v] of [["lede", chrome.footer.lede], ["disclaimer", chrome.foo
                          ["feedback clause", chrome.footer.spot], ["feedback link word", chrome.footer.linkWord],
                          ["archives lead", chrome.footer.archLead], ["archives tail", chrome.footer.archTail]])
   assert.ok(foot.includes(v), `shellFooter bakes the lifted ${what}`);
-assert.ok(foot.includes(chrome.footer.infoLead + '<a href="/info/">' + chrome.footer.infoWord), "the Info signpost lands first in sh-fb");
+assert.ok(foot.includes(chrome.footer.infoLead + '<a href="/old/info/">' + chrome.footer.infoWord), "the Info signpost lands first in sh-fb");
 assert.ok(foot.includes(`href="${chrome.footer.archHref}"`), "shellFooter bakes the lifted archives href");
 assert.ok(shellJs().includes('querySelector(".sh-lede")') && shellJs().includes('querySelector(".sh-arch")'),
   "site-shell.js re-applies the colophon from the copy block");
@@ -152,10 +152,10 @@ assert.ok(shellJs().includes("var fillCopy = function (cp)"), "site-shell.js car
 // tabs became real pages 2026-10-10), never t.href ("undefined" – a
 // click went to <satellite>/undefined)
 assert.ok(!shellJs().includes('setAttribute("href", t.href)'), "the runtime tab reconcile never writes t.href");
-assert.ok(shellJs().includes('t.id === "now" ? "/" : "/" + t.id + "/"'), "the runtime tab href derives from the tab id");
+assert.ok(shellJs().includes('t.id === "now" ? "/old/" : "/old/" + t.id + "/"'), "the runtime tab href derives from the tab id");
 // the baked header routes each tab to its real page
-assert.ok(head.includes('class="sh-tab" href="/"'), "shellHeader's Now tab links to /");
-assert.ok(head.includes('href="/allpolls/"') && head.includes('href="/cycles/"') && head.includes('href="/info/"'),
+assert.ok(head.includes('class="sh-tab" href="/old/"'), "shellHeader's Now tab links to /old/");
+assert.ok(head.includes('href="/old/allpolls/"') && head.includes('href="/old/cycles/"') && head.includes('href="/old/info/"'),
   "shellHeader's other tabs link to their per-tab pages");
 // auspol-now.json (emitted by the build that precedes this test) carries the SAME parse
 const now = JSON.parse(fs.readFileSync(path.join(ROOT, "assets", "auspol-now.json"), "utf8"));
@@ -184,9 +184,9 @@ assert.throws(() => parseChrome(noLede, scoreSrc, chrome.tabs), /colophon lede/,
 // block's three-entry list before that again)
 const hesc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const clEntries = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "changelog.json"), "utf8")).entries || [];
-const clPage = fs.readFileSync(path.join(ROOT, "changelog", "index.html"), "utf8");
+const clPage = fs.readFileSync(path.join(ROOT, "old", "changelog", "index.html"), "utf8");
 assert.ok(clPage.includes("<title>auspol tracker – Changelog</title>"), "changelog page: the title");
-assert.ok(/<link rel="canonical" href="https:\/\/auspoltracker\.com\/changelog\/">/.test(clPage), "changelog page: the canonical");
+assert.ok(/<link rel="canonical" href="https:\/\/auspoltracker\.com\/old\/changelog\/">/.test(clPage), "changelog page: the canonical");
 assert.ok(clPage.includes("<h1>Changelog</h1>"), "changelog page: the h1");
 assert.ok(!/shell:(?:head|header|footer)/.test(clPage), "changelog page: a main-build tab page, not a shell satellite");
 assert.ok(clPage.includes('window.AP_INITIAL_TAB="changelog";'), "changelog page: opens straight into the changelog tab");
@@ -214,15 +214,15 @@ assert.ok(clPage.includes("body.dark .cl-term"), "the console carries its dark-t
 assert.ok(clPage.includes("IBM Plex Mono"), "IBM Plex Mono is registered for the console");
 // a refresh commit carries it (2026-10-12: joined SITE_FILES with data/changelog.json)
 const siteFiles = (fs.readFileSync(path.join(ROOT, ".build", "git-push-main.sh"), "utf8").match(/SITE_FILES=\(([\s\S]*?)\)/) || [])[1] || "";
-assert.ok(/(^|\s)changelog\/index\.html(\s|$)/.test(siteFiles), "SITE_FILES commits changelog/index.html");
+assert.ok(/(^|\s)old\/changelog\/index\.html(\s|$)/.test(siteFiles), "SITE_FILES commits changelog/index.html");
 assert.ok(/<loc>https:\/\/auspoltracker\.com\/changelog\/<\/loc>/.test(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8")),
   "the sitemap lists /changelog/");
 
 // ---- the feed link is absolute everywhere (the relative href="feed.xml" 404'd from /info/) --
 assert.ok(clPage.includes('href="/feed.xml"'), "the changelog page points at the feed");
-const rootDocs = ["index.html", "cycles/index.html", "allpolls/index.html", "info/index.html",
-  "disagreement/index.html", "leans/index.html", "flows/index.html", "flows-explained/index.html",
-  "changelog/index.html",
+const rootDocs = ["old/index.html", "old/cycles/index.html", "old/allpolls/index.html", "old/info/index.html",
+  "old/disagreement/index.html", "old/leans/index.html", "old/flows/index.html", "old/flows-explained/index.html",
+  "old/changelog/index.html", "index.html",
   "vic/index.html", "vic/allpolls/index.html", "vic/info/index.html",
   "vic/disagreement/index.html", "vic/leans/index.html", "vic/flows/index.html"];
 for (const f of rootDocs) {

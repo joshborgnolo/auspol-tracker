@@ -178,7 +178,7 @@
   const monthLab = "MONTH " + round + (termMonths > round ? "/" + termMonths : "");
 
   /* ---- drawing ---------------------------------------------------------- */
-  const FONT_URL = ".build/newtracker/fonts/doto-card.woff2";
+  const FONT_URL = "/.build/newtracker/fonts/doto-card.woff2";
   const face = new FontFace("Doto", "url(" + FONT_URL + ")", { weight: "900" });
   await face.load();
   document.fonts.add(face);

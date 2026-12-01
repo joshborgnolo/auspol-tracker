@@ -26,6 +26,7 @@ import { validate } from "./validate.mjs";
 import { rewriteTideArt } from "./tide-art.mjs";
 import { shellCss, shellJs, shellDrift, mainChrome } from "../site-shell.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
+import { sunGlyph } from "./sun-glyph.mjs";
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -54,7 +55,7 @@ const sweepKeep = (rel) => HEAD_REFS !== null && HEAD_REFS.has(rel);
 const VIC = process.env.BUILD_JUR === "vic";
 /* index.html, so a static host serves it at the site root with no config and
    no redirect. The name is the deploy contract, not a description. */
-const OUT = process.env.BUILD_OUT || (VIC ? path.join(ROOT, "vic", "index.html") : path.join(ROOT, "index.html"));
+const OUT = process.env.BUILD_OUT || (VIC ? path.join(ROOT, "vic", "index.html") : path.join(ROOT, "old", "index.html"));
 
 /* Where this page is published. Open Graph requires og:image and og:url to be
    ABSOLUTE – a relative path is invalid per the spec and Facebook, LinkedIn,
@@ -67,7 +68,7 @@ const OUT = process.env.BUILD_OUT || (VIC ? path.join(ROOT, "vic", "index.html")
    moves, or set SITE_URL= in the environment. */
 const SITE_URL = (process.env.SITE_URL || "https://auspoltracker.com/")
   .replace(/\/*$/, "/");
-const PAGE_URL = SITE_URL + (VIC ? "vic/" : "");
+const PAGE_URL = SITE_URL + (VIC ? "vic/" : "old/");
 const A = (f) => path.join(HERE, "assets", f);
 /* gen-data's two outputs: beside the components federally, in .build/vic/out
    (gitignored) for /vic/ so the two builds never overwrite each other */
@@ -688,8 +689,11 @@ function pastCycleFirst() {
   return Math.min(...pastCycleRows().map(Number));
 }
 
-const fav = buildFavicon();
-console.log("  favicon:", fav.note);
+/* the icon of every page is the front pages' sun (sun-glyph.mjs, 1 Dec 2026).
+   buildFavicon still draws the old design's data dial, for its masthead and
+   the score the satellites' shell reads. */
+const fav = { ...buildFavicon(), svg: sunGlyph() };
+console.log("  favicon: the sun ·", fav.note);
 console.log(`  theme-color: ${THEME_LIGHT} light · ${THEME_DARK} dark (matches --bg / the pinned bar)`);
 /* The satellite pages (/archives/*, /prediction/) link this file as their tab
    icon instead of carrying their own copies, so every page shows the
@@ -967,7 +971,7 @@ function ssChangelogBlock(esc) {
       </section>
       <p class="ss-note">A poll landing is what writes most of these &#8211; the
         <a class="fb-link" href="/feed.xml">RSS feed</a> lists each new poll as it is added, with a
-        link to the pollster&#8217;s own release, and <a class="fb-link" href="/allpolls/">All polls</a>
+        link to the pollster&#8217;s own release, and <a class="fb-link" href="/old/allpolls/">All polls</a>
         is the interactive archive.</p>`;
 }
 
@@ -1771,7 +1775,7 @@ html = html.replace(OG_ANCHOR, VIC
   <meta property="og:description" content="${metaDesc}">
   <meta property="og:site_name" content="auspoltracker.com">
   <meta property="og:locale" content="en_AU">
-  <meta property="og:url" content="${SITE_URL}">
+  <meta property="og:url" content="${PAGE_URL}">
   <meta property="og:image" content="${cardUrl}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -1782,7 +1786,8 @@ html = html.replace(OG_ANCHOR, VIC
   <meta name="google-site-verification" content="sUMvJK3smMtuRAQNZiu9yW3FPS5rD4XI_eod7Dc6k5g">
   <meta name="theme-color" content="${THEME_LIGHT}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="${THEME_DARK}" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="${SITE_URL}">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${PAGE_URL}">
   <link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="${SITE_URL}feed.xml">
   ${favPng ? `<link rel="icon" type="image/png" sizes="192x192" href="${SITE_URL}assets/favicon-192.png">
   ` : ""}${/* iOS scales the 192 to its 180 home-screen slot, and the PNG is
@@ -1972,10 +1977,11 @@ if (!html.includes("<!--SCRIPTS-->")) throw new Error("SCRIPTS marker not found 
 html = html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, open, css, close) =>
   open + css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\n[ \t]*(?=\n)/g, "").replace(/\n{2,}/g, "\n") + close);
 html = html.replace("<!--SCRIPTS-->", parts.join("\n  "));
-/* /vic/ sits one folder down: the shared fonts and the hashed js files are
-   site-root assets. Relative, never /assets/…: a saved file:// copy must
-   still boot, and an absolute path resolves to the filesystem root there. */
-if (VIC) html = html.replace(/href="assets\//g, 'href="/assets/').replace(/url\("assets\//g, 'url("/assets/').replace(/src="assets\//g, 'src="../assets/');
+/* Both pages sit one folder down (/old/ and /vic/): the shared fonts and the
+   hashed js files are site-root assets. The scripts stay relative: a saved
+   file:// copy must still boot, and an absolute path resolves to the
+   filesystem root there. */
+html = html.replace(/href="assets\//g, 'href="/assets/').replace(/url\("assets\//g, 'url("/assets/').replace(/src="assets\//g, 'src="../assets/');
 
 /* Every <script src> a document keeps is also announced in <head> as a
    preload. The tags sit at the foot of the body, behind ~490KB of inline CSS
@@ -2062,12 +2068,10 @@ const withScriptPreloads = (doc) => {
     if (VIC) doc = doc.replace(
       /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"WebPage"[\s\S]*?<\/script>/,
       () => vicPageJsonLdFor(`${BRAND} tracker – ${t.label}`, url, t.desc));
-    if (!VIC) doc = doc.replace(/href="assets\//g, 'href="/assets/').replace(/url\("assets\//g, 'url("/assets/');
     /* the hashed js files ride one level up per folder: a tab document sits
        a folder down from its root page (Vic's two, since vic/ itself sits a
        folder down), so its script srcs re-root accordingly */
-    doc = doc.replace(/src="assets\//g, 'src="../assets/');
-    if (VIC) doc = doc.replace(/src="\.\.\/assets\//g, 'src="../../assets/');
+    doc = doc.replace(/src="\.\.\/assets\//g, 'src="../../assets/');
     fs.mkdirSync(path.join(BASE_DIR, t.id), { recursive: true });
     writeAtomic(path.join(BASE_DIR, t.id, "index.html"), withScriptPreloads(doc));
   }
@@ -2083,7 +2087,7 @@ if (!VIC) {
   const { shellPages } = await import("../site-shell.mjs");
   let footer = null;
   try { footer = mainChrome().footer; } catch (e) { console.warn(`  retro All polls: colophon words missed (${e.message}) – the page goes without its colophon`); }
-  const { html: retroHtml, data: retroD } = retroAllPolls({ dataset: fs.readFileSync(DA(DATASET), "utf8"), shellPages: shellPages(), footer, siteUrl: SITE_URL, built: grabLatest().publishedISO });
+  const { html: retroHtml, data: retroD } = retroAllPolls({ dataset: fs.readFileSync(DA(DATASET), "utf8"), shellPages: shellPages(), footer, siteUrl: PAGE_URL, built: grabLatest().publishedISO });
   const dir = path.join(path.dirname(OUT), "allpolls", "retro");
   fs.mkdirSync(dir, { recursive: true });
   writeAtomic(path.join(dir, "index.html"), retroHtml);
@@ -2110,9 +2114,9 @@ if (!VIC) {
     try { footer = mainChrome().footer; } catch (e) { console.warn(`  retro pages: colophon words missed (${e.message}) – the pages go without their colophon`); }
     const base = path.dirname(OUT), dataset = fs.readFileSync(DA(DATASET), "utf8");
     const runner = modernRunner({ root: base, clock: dataClock(dataset) });
-    const now = retroNow({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: SITE_URL, runner });
-    const cyc = retroCycles({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: SITE_URL, runner });
-    const inf = retroInfo({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: SITE_URL, runner });
+    const now = retroNow({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: PAGE_URL, runner });
+    const cyc = retroCycles({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: PAGE_URL, runner });
+    const inf = retroInfo({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: PAGE_URL, runner });
     for (const [rel, html] of [["retro", now.html], [path.join("cycles", "retro"), cyc.html], [path.join("info", "retro"), inf.html]]) {
       fs.mkdirSync(path.join(base, rel), { recursive: true });
       writeAtomic(path.join(base, rel, "index.html"), html);
@@ -2227,11 +2231,12 @@ const LATE_MODULES = ["data-late", "data-vic-late", "pv-agg", "a11e1559-f455-44d
     const cssBase = VIC ? "late-css-vic" : "late-css";
     for (const old of fs.readdirSync(JS_DIR))
       if (new RegExp(`^${cssBase}\\.[0-9a-f]{8}\\.js$`).test(old) && !src.endsWith(old) && !sweepKeep(`assets/js/${old}`)) fs.unlinkSync(path.join(JS_DIR, old));
-    const rel = VIC ? "../" + src : src;
+    const rel = "../" + src;
     html = html.replace(/window\.AP_LATE=\[/, `window.AP_LATE=[${JSON.stringify(rel)},`);
   }
 }
 html = withScriptPreloads(html);
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
 writeAtomic(OUT, html);
 if (VIC) {
   const vsize = fs.statSync(OUT).size;
@@ -2449,14 +2454,11 @@ const MAP_STAMP = "2026-11-07";
 /* model/ is the seat model's page (.build/model/): dated by its latest official run, read from the
    run itself, so the daily model refresh moves it with no stamp to bump */
 const MODEL_STAMP = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "seat-model-2028-nowcast.json"), "utf8"))._provenance.generated; } catch { return "2026-11-01"; } })();
-/* Tab pages are born the day the build first emits them; a page younger
-   than the data it carries must not be dated before it existed, so their
-   lastmod is the later of the go-live stamp and the data stamp (the
-   VIC_STAMP pattern below). Bump yours when a new tab page ships. */
-const TAB_STAMP = { cycles: "2026-10-11", allpolls: "2026-10-11", info: "2026-10-11",
-  disagreement: "2026-10-15", leans: "2026-10-15", flows: "2026-10-15",
-  "flows-explained": "2026-10-15", "public-opinion": "2026-10-21", changelog: "2026-10-12" };
-const tabLastmod = (id) => (TAB_STAMP[id] || "") > dataStamp ? TAB_STAMP[id] : dataStamp;
+/* The front pages (.build/dawn/, one per entry of its PAGE_DESC) took these
+   addresses on 1 Dec 2026, so none is dated before that. /old/ and its tab
+   pages carry noindex and stay out. */
+const FRONT_STAMP = dataStamp > "2026-12-01" ? dataStamp : "2026-12-01";
+const FRONT_DIRS = Object.keys((await import("../dawn/build.mjs")).PAGE_DESC);
 /* vic/ is rebuilt from data/vic-polls.json (npm run build:vic), so it is
    dated as this page is, by its data – the newest Victorian poll's
    fieldwork end – or by the rebuild onto this page's code, 2026-10-05,
@@ -2488,13 +2490,9 @@ const VIC_TAB_IDS = await (async () => {
 })();
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${SITE_URL}</loc>
-    <lastmod>${dataStamp}</lastmod>
-  </url>
-${["cycles", "allpolls", "info", "disagreement", "leans", "flows", "flows-explained", "public-opinion", "changelog"].map((id) => `  <url>
-    <loc>${SITE_URL}${id}/</loc>
-    <lastmod>${tabLastmod(id)}</lastmod>
+${FRONT_DIRS.map((dir) => `  <url>
+    <loc>${SITE_URL}${dir ? dir + "/" : ""}</loc>
+    <lastmod>${FRONT_STAMP}</lastmod>
   </url>`).join("\n")}
   <url>
     <loc>${SITE_URL}provenance/</loc>
@@ -2526,10 +2524,6 @@ ${["cycles", "allpolls", "info", "disagreement", "leans", "flows", "flows-explai
   </url>
   <url>
     <loc>${SITE_URL}atlas/</loc>
-    <lastmod>${ARCHIVE_STAMP}</lastmod>
-  </url>
-  <url>
-    <loc>${SITE_URL}feedback/</loc>
     <lastmod>${ARCHIVE_STAMP}</lastmod>
   </url>
   <url>
@@ -2567,7 +2561,7 @@ if (!process.env.BUILD_OUT && !VIC) {
   try {
     const { buildDawn } = await import("../dawn/build.mjs");
     const r = buildDawn({ root: ROOT, assets: GEN_OUT, keep: sweepKeep, write: (f, s) => writeAtomic(f, s) });
-    console.log(`built dawn/index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks`);
+    console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks`);
   } catch (e) {
     console.error("dawn: not built –", e && e.message ? e.message : e);
   }

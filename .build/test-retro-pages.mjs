@@ -31,19 +31,19 @@ const grab = (name) => { const i = dataset.indexOf("const " + name + " = "); ret
 const L = grab("latest"), S = grab("synthLatest"), LN = grab("leaderNow"), DN = grab("directionNow"), ACC = grab("accuracy");
 
 let runner;
-try { runner = modernRunner({ root: ROOT, clock: dataClock(dataset) }); }
+try { runner = modernRunner({ root: path.join(ROOT, "old"), clock: dataClock(dataset) }); }
 catch (e) { assert.fail(`the modern page no longer runs in the harvest (${e.message}) – mend .build/retro/harvest.mjs`); }
 const footer = mainChrome().footer;
-const now = retroNow({ root: ROOT, dataset, shellPages: shellPages(), footer, runner });
-const cyc = retroCycles({ root: ROOT, dataset, shellPages: shellPages(), footer, runner });
+const now = retroNow({ root: path.join(ROOT, "old"), siteUrl: "https://auspoltracker.com/old/", dataset, shellPages: shellPages(), footer, runner });
+const cyc = retroCycles({ root: path.join(ROOT, "old"), siteUrl: "https://auspoltracker.com/old/", dataset, shellPages: shellPages(), footer, runner });
 
 // ---- the committed pages are the build's ----------------------------------------------------
-assert.equal(R("retro/index.html"), now.html, "retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
-assert.equal(R("cycles/retro/index.html"), cyc.html, "cycles/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
+assert.equal(R("old/retro/index.html"), now.html, "retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
+assert.equal(R("old/cycles/retro/index.html"), cyc.html, "cycles/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
 const build = R(".build/newtracker/build.mjs");
 assert.ok(build.includes('const { retroNow } = await import("../retro/now.mjs");') && build.includes('const { retroCycles } = await import("../retro/cycles.mjs");'), "build.mjs writes both pages (block 5a'')");
 assert.ok(build.indexOf("5a''. the retro Now, Past cycles and Info pages") > build.indexOf("for (const t of tabs) {"), "after the tab documents the harvest reads");
-assert.ok(/SITE_FILES=\([\s\S]*?retro\/index\.html cycles\/retro\/index\.html[\s\S]*?\)/.test(R(".build/git-push-main.sh")), "SITE_FILES commits both pages");
+assert.ok(/SITE_FILES=\([\s\S]*?old\/retro\/index\.html old\/cycles\/retro\/index\.html[\s\S]*?\)/.test(R(".build/git-push-main.sh")), "SITE_FILES commits both pages");
 assert.ok(R("package.json").includes("node .build/test-retro-pages.mjs"), "npm test runs this test");
 
 // ---- the figures are the modern page's, which are the dataset's -------------------------------
@@ -147,7 +147,7 @@ assert.doesNotThrow(() => new Function(R(".build/retro/pages.client.js")), "the 
 {
   const sj = R(".build/retro/select.client.js");
   assert.doesNotThrow(() => new Function(sj), "the drop-downs' script parses");
-  for (const [f, src] of [["retro/index.html", now.html], ["cycles/retro/index.html", cyc.html], ["allpolls/retro/index.html", R("allpolls/retro/index.html")], ["map/map.js", R("map/map.js")]]) assert.ok(src.includes(sj), `${f} carries the retro drop-downs`);
+  for (const [f, src] of [["old/retro/index.html", now.html], ["old/cycles/retro/index.html", cyc.html], ["old/allpolls/retro/index.html", R("old/allpolls/retro/index.html")], ["map/map.js", R("map/map.js")]]) assert.ok(src.includes(sj), `${f} carries the retro drop-downs`);
   assert.ok(/html\.mp-retro select\.rt-native \{ display: none !important; \}/.test(R(".build/retro/chrome.css")) && /\.rt-combo \{ display: none; \}/.test(R(".build/retro/chrome.css")), "in the retro look a select hands its place to the combo box; outside it, the select shows as itself");
 }
 // the latest polls' primary tab: a column per party, in the site's order, each poll's figures under them
@@ -163,13 +163,13 @@ assert.doesNotThrow(() => new Function(R(".build/retro/pages.client.js")), "the 
 assert.ok(/fieldset legend \{ float: left; width: 100%;/.test(R(".build/retro/pages.css")) && !/fieldset[^{]*legend \{[^}]*background/.test(R(".build/retro/pages.css")), "group-box captions sit inside their frames, clear of its lines");
 
 // ---- the pages: the retro family's, linked only from it ---------------------------------------
-for (const [file, html, here, canon, title] of [["retro/index.html", now.html, "/retro/", "", "Now"], ["cycles/retro/index.html", cyc.html, "/cycles/retro/", "cycles/", "Past cycles"]]) {
-  assert.ok(html.includes(`<link rel="canonical" href="https://auspoltracker.com/${canon}">`), `${file}: canonical is the modern page`);
+for (const [file, html, here, canon, title] of [["old/retro/index.html", now.html, "/old/retro/", "", "Now"], ["old/cycles/retro/index.html", cyc.html, "/old/cycles/retro/", "cycles/", "Past cycles"]]) {
+  assert.ok(html.includes(`<link rel="canonical" href="https://auspoltracker.com/old/${canon}">`), `${file}: canonical is the modern page`);
   assert.ok(html.includes(`<h1 class="rt-btitle">${title}</h1>`), `${file}: the banner names the page`);
-  assert.ok(html.includes('<a class="rt-ni" href="/retro/" title="auspol tracker’s home page"') && html.includes('<a class="rt-kicker" href="/retro/">'), `${file}: Home and the banner open the retro Now page`);
-  assert.ok(html.includes('href="/allpolls/retro/"') && html.includes("/map/#retro=1"), `${file}: the navbar opens the retro All polls page and the retro map`);
-  if (here === "/cycles/retro/") assert.ok(html.includes('<a href="/cycles/retro/" aria-current="page">Past cycles</a>'), `${file}: the navbar marks the page`);
-  else assert.ok(html.includes('href="/retro/" title="auspol tracker’s home page" aria-current="page"') && html.includes('<a href="/cycles/retro/">Past cycles</a>'), `${file}: Home is this page; Past cycles opens its twin`);
+  assert.ok(html.includes('<a class="rt-ni" href="/old/retro/" title="auspol tracker’s home page"') && html.includes('<a class="rt-kicker" href="/old/retro/">'), `${file}: Home and the banner open the retro Now page`);
+  assert.ok(html.includes('href="/old/allpolls/retro/"') && html.includes("/map/#retro=1"), `${file}: the navbar opens the retro All polls page and the retro map`);
+  if (here === "/old/cycles/retro/") assert.ok(html.includes('<a href="/old/cycles/retro/" aria-current="page">Past cycles</a>'), `${file}: the navbar marks the page`);
+  else assert.ok(html.includes('href="/old/retro/" title="auspol tracker’s home page" aria-current="page"') && html.includes('<a href="/old/cycles/retro/">Past cycles</a>'), `${file}: Home is this page; Past cycles opens its twin`);
   assert.ok(html.includes(R(".build/retro/chrome.css")), `${file}: wears the retro chrome every retro page wears`);
   assert.ok(/data-rt-menu="edit"[\s\S]*data-rt-menu="view"[\s\S]*data-rt-menu="fav"[\s\S]*data-rt-menu="help"/.test(html), `${file}: Edit, View, Favorites and Help`);
   assert.ok(html.includes('data-rp="modern"'), `${file}: Modern view, the way back`);
@@ -179,8 +179,8 @@ for (const [file, html, here, canon, title] of [["retro/index.html", now.html, "
   assert.ok(!/<\/script/i.test(json) && JSON.parse(json).panels.length >= 5, `${file}: the data block parses and can't close its script early`);
 }
 assert.ok(R(".build/retro/pages.client.js").includes('const FAV_KEY = "auspol.map.favs"') && R(".build/retro/pages.client.js").includes("list.unshift({ t: favLabel(), h, p: HERE });"), "Favorites are the retro map's list, these pages' entries carrying their page");
-assert.ok(R("map/map.js").includes('const RT_TWIN = { "/": "/retro/", "/cycles/": "/cycles/retro/", "/allpolls/": "/allpolls/retro/", "/info/": "/info/retro/" };'), "the retro map's navbar opens them");
-assert.ok(R("allpolls/retro/index.html").includes('<a href="/cycles/retro/">Past cycles</a>') && R("allpolls/retro/index.html").includes('href="/retro/"'), "the retro All polls page's navbar opens them");
+assert.ok(R("map/map.js").includes('const RT_TWIN = { "/old/": "/old/retro/", "/old/cycles/": "/old/cycles/retro/", "/old/allpolls/": "/old/allpolls/retro/", "/old/info/": "/old/info/retro/" };'), "the retro map's navbar opens them");
+assert.ok(R("old/allpolls/retro/index.html").includes('<a href="/old/cycles/retro/">Past cycles</a>') && R("old/allpolls/retro/index.html").includes('href="/old/retro/"'), "the retro All polls page's navbar opens them");
 const sitemap = R("sitemap.xml");
 assert.ok(!/\/retro\//.test(sitemap), "neither is in the sitemap");
 {
@@ -191,8 +191,8 @@ assert.ok(!/\/retro\//.test(sitemap), "neither is in the sitemap");
     if (f.isDirectory()) walk(rel); else if (f.name.endsWith(".html")) htmls.push(rel);
   } };
   walk(".");
-  const FAMILY = ["allpolls/retro/index.html", "retro/index.html", "cycles/retro/index.html", "info/retro/index.html"].map((f) => path.normalize(f));
-  const linking = htmls.filter((f) => !FAMILY.includes(path.normalize(f)) && /["'(]\/(cycles\/)?retro\//.test(R(f)));
+  const FAMILY = ["old/allpolls/retro/index.html", "old/retro/index.html", "old/cycles/retro/index.html", "old/info/retro/index.html"].map((f) => path.normalize(f));
+  const linking = htmls.filter((f) => !FAMILY.includes(path.normalize(f)) && !["allpolls/retro/index.html","info/retro/index.html","cycles/retro/index.html","retro/index.html"].some((x) => path.normalize(x) === path.normalize(f)) && /["'(]\/(cycles\/)?retro\//.test(R(f)));
   assert.deepEqual(linking, [], "no page outside the retro family links them");
 }
 

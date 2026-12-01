@@ -1,7 +1,8 @@
 import { issuesMarkup, issueHeads } from "./issues.mjs";
 import { demographicsMarkup, shiftsData } from "./demographics.mjs";
-/* /dawn/ – a trial design for the site (the owner's "auspol.html" mock-up,
-   Nov 2026), wired to the site's own data and linked from nowhere.
+/* The site's front pages, written at the root (the owner's "auspol.html"
+   mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
+   the design before it moved to /old/), wired to the site's own data.
 
    Four screens: the primaries (the mock-up's sunrise, as drawn), the primary
    vote week by week, Labor's two-party vote week by week, and where
@@ -181,21 +182,72 @@ ${tickerJs}
 `;
 }
 
+/* what each page says of itself to a search engine or a shared link */
+export const PAGE_DESC = {
+  "": "Australian federal opinion polls in one place: the primary vote, the two-party preferred vote and where preferences flow, week by week.",
+  polls: "Every published Australian federal opinion poll since the May 2025 election, newest first, with each release's figures and links.",
+  next: "When each Australian pollster's next federal poll is expected, from its release pattern.",
+  "leadership-ratings": "Job approval, preferred prime minister and favourability for Australia's federal leaders.",
+  mood: "Whether Australians think the country is heading the right way, with trust in government, life satisfaction and social cohesion.",
+  "public-opinion": "What Australians tell the pollsters beyond their vote, charted across pollsters, with every figure and source.",
+  issues: "The issues Australians rank first, and which party they back to handle them.",
+  demographics: "How the federal vote differs by age, gender, education, language and kind of seat.",
+  "past-cycles": "This federal term's polls set against past terms at the same point.",
+  "poll-disagreement": "How far the Australian federal polls sit from one another, against what sampling error alone would leave.",
+  "polls-vs-results": "How the final polls compared with Australian federal election results.",
+  decidedness: "How many Australian voters say they are undecided or might change their vote.",
+  "electoral-map": "Every federal electorate's results, election by election, on a map.",
+  feedback: "Report an error or send feedback about auspol tracker.",
+  "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
+  "preference-flows": "Where Australian federal preferences are flowing, from the polls and from the count.",
+  economy: "Australia's economy in charts: confidence, prices, wages, housing and population.",
+  changelog: "What has moved auspol tracker's estimates, entry by entry.",
+};
+/* the head every page shares: its own address and words, with the share card the build drew
+   (read off /old/'s head, which stamps it) and the feed */
+export function headMeta(html, dir, root) {
+  const site = "https://auspoltracker.com/", url = site + (dir ? dir + "/" : "");
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "auspol tracker";
+  const desc = PAGE_DESC[dir];
+  if (!desc) throw new Error("dawn: no description for the page at /" + dir);
+  let built = "";
+  try { built = fs.readFileSync(path.join(root, "old", "index.html"), "utf8"); } catch { /* a scratch root: no card */ }
+  const card = (built.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
+  const alt = (built.match(/<meta property="og:image:alt" content="([^"]*)">/) || [])[1];
+  return [
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="auspoltracker.com">`,
+    `<meta property="og:locale" content="en_AU">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    ...(card ? [`<meta property="og:image" content="${card}">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:alt" content="${alt || ""}">`, `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${card}">`] : []),
+    ...(dir ? [] : [`<meta name="google-site-verification" content="sUMvJK3smMtuRAQNZiu9yW3FPS5rD4XI_eod7Dc6k5g">`]),
+    `<link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="${site}feed.xml">`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">`,
+    `<link rel="apple-touch-icon" href="/assets/favicon-192.png">`,
+  ].join("\n") + "\n";
+}
+
 export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
                             keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
   let ticker = "";   // dawn/ticker.<hash>.js, once it is written
   const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
-  const write = (file, content) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
-    ? content.replace("</head>", () => (ticker ? tickerStyle : "") + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, "dawn", ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
+  const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
+    ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), root)) : content);
+  const write = (file, raw, content = withHead(file, raw)) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
+    ? content.replace("</head>", () => (ticker ? tickerStyle : "") + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
 const clearPageNumber=(()=>{${menuShortcuts}
 return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
 </body>`)
     : content);
   const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
-  const out = path.join(root, "dawn");
-  fs.mkdirSync(out, { recursive: true });
+  const out = root;
   /* the sidecars, hashed so a browser keeps each until it changes: the past
      terms (read once the page is idle) and the vote by group (read when a
      group is first picked) */
@@ -204,7 +256,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     const buf = edit ? Buffer.from(JSON.stringify(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
     if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
     for (const f of fs.readdirSync(out))
-      if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
+      if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
     return name;
   };
   const modelContext = { window: {} };
@@ -224,7 +276,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     const file = path.join(out, ticker);
     if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== src) write(file, src);
     for (const f of fs.readdirSync(out))
-      if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
+      if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(f)) fs.unlinkSync(path.join(out, f));
   }
   const histName = side("dawn-hist.json", "hist");
   /* each group's share of enrolled voters travels with the group figures, drawn faint on the group chart */
@@ -356,7 +408,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
-    fill: { issuesHist: () => "/dawn/" + issueHist },
+    fill: { issuesHist: () => "/" + issueHist },
     markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
   const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
     fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek },
@@ -525,7 +577,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       const buf = Buffer.from(body), name = `${stem}.${hash8(buf)}.${ext}`;
       if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
       for (const f of fs.readdirSync(out))
-        if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.${ext}$`).test(f) && f !== name && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
+        if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.${ext}$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
       return name;
     };
     const poJson = hashed("po", "json", fs.readFileSync(oneOffsPath, "utf8"));
@@ -554,5 +606,5 @@ return menuPageShortcuts(document.getElementById("menu"));})();
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r = buildDawn();
-  console.log(`built dawn/index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks · ${r.hist}`);
+  console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks · ${r.hist}`);
 }

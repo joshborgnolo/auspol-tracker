@@ -23,19 +23,19 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const R = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const dataset = R(".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js");
 let runner;
-try { runner = modernRunner({ root: ROOT, clock: dataClock(dataset) }); }
+try { runner = modernRunner({ root: path.join(ROOT, "old"), clock: dataClock(dataset) }); }
 catch (e) { assert.fail(`the modern page no longer runs in the harvest (${e.message}) – mend .build/retro/harvest.mjs`); }
-const inf = retroInfo({ root: ROOT, dataset, shellPages: shellPages(), footer: mainChrome().footer, runner });
+const inf = retroInfo({ root: path.join(ROOT, "old"), siteUrl: "https://auspoltracker.com/old/", dataset, shellPages: shellPages(), footer: mainChrome().footer, runner });
 const html = inf.html;
 
 // ---- current, and written by the build ------------------------------------------------------
-assert.equal(R("info/retro/index.html"), html, "info/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
+assert.equal(R("old/info/retro/index.html"), html, "info/retro/index.html is current – run node .build/newtracker/build.mjs and commit it");
 const build = R(".build/newtracker/build.mjs");
 assert.ok(build.includes('const { retroInfo } = await import("../retro/info.mjs");') && build.includes('[path.join("info", "retro"), inf.html]'), "build.mjs writes it (block 5a'')");
 assert.ok(/SITE_FILES=\([\s\S]*?info\/retro\/index\.html[\s\S]*?\)/.test(R(".build/git-push-main.sh")), "a refresh commit carries it (SITE_FILES)");
 
 // ---- every modern entry, in its part, with its words ----------------------------------------
-const h = runner.mount("InfoView", {}, { path: "/info/" });
+const h = runner.mount("InfoView", {}, { path: "/old/info/" });
 const modern = findAll(h.tree, (t) => hasCls(t, "info-term")).map((t) => ({ id: String(t.props.id).replace(/^term-/, ""), text: words(t) }));
 assert.ok(modern.length >= 30, `the modern page has its entries (${modern.length})`);
 assert.deepEqual(inf.terms.map((t) => t.id), modern.map((m) => m.id), "every modern entry, in the modern order");
@@ -59,16 +59,16 @@ const viewOf = Object.fromEntries(inf.terms.map((t) => [t.id, t.view]));
 const xrefs = [...html.matchAll(/href="#v=([\w-]+)&amp;t=([\w-]+)" data-term="([\w-]+)"/g)];
 assert.ok(xrefs.length >= 20, `term links and contents lists link entries (${xrefs.length})`);
 for (const [, v, t, d] of xrefs) assert.ok(t === d && viewOf[t] === v, `a link to ${t} opens ${viewOf[t]} (it says ${v})`);
-assert.ok(!html.includes('href="/info/"'), "no link out to the modern Info: Modern view is the way back");
-assert.ok(html.includes('href="/cycles/retro/#v=final"'), "How the final polls have done opens the retro Past cycles' final polls");
+assert.ok(!html.includes('href="/old/info/"'), "no link out to the modern Info: Modern view is the way back");
+assert.ok(html.includes('href="/old/cycles/retro/#v=final"'), "How the final polls have done opens the retro Past cycles' final polls");
 assert.ok(!html.includes('class="hi-term"'), "no modern term button survives");
 
 // ---- the retro family's -----------------------------------------------------------------------
-assert.equal(RETRO_TWIN["/info/"], "/info/retro/", "Info's twin is this page");
-assert.ok(html.includes('<a href="/info/retro/" aria-current="page">Info</a>'), "the navbar's Info is this page, marked");
-assert.ok(html.includes('<link rel="canonical" href="https://auspoltracker.com/info/">'), "canonical is the modern Info page");
-for (const f of ["retro/index.html", "cycles/retro/index.html", "allpolls/retro/index.html"]) assert.ok(R(f).includes('href="/info/retro/"'), `${f}: the navbar opens it`);
-assert.ok(R("map/map.js").includes('"/info/": "/info/retro/"'), "the retro map's navbar opens it");
+assert.equal(RETRO_TWIN["/old/info/"], "/old/info/retro/", "Info's twin is this page");
+assert.ok(html.includes('<a href="/old/info/retro/" aria-current="page">Info</a>'), "the navbar's Info is this page, marked");
+assert.ok(html.includes('<link rel="canonical" href="https://auspoltracker.com/old/info/">'), "canonical is the modern Info page");
+for (const f of ["old/retro/index.html", "old/cycles/retro/index.html", "old/allpolls/retro/index.html"]) assert.ok(R(f).includes('href="/old/info/retro/"'), `${f}: the navbar opens it`);
+assert.ok(R("map/map.js").includes('"/old/info/": "/old/info/retro/"'), "the retro map's navbar opens it");
 assert.ok(!/\/info\/retro\//.test(R("sitemap.xml")), "not in the sitemap");
 {
   const htmls = [];
@@ -78,8 +78,8 @@ assert.ok(!/\/info\/retro\//.test(R("sitemap.xml")), "not in the sitemap");
     if (f.isDirectory()) walk(rel); else if (f.name.endsWith(".html")) htmls.push(rel);
   } };
   walk(".");
-  const FAMILY = ["allpolls/retro/index.html", "retro/index.html", "cycles/retro/index.html", "info/retro/index.html"].map((f) => path.normalize(f));
-  const linking = htmls.filter((f) => !FAMILY.includes(path.normalize(f)) && R(f).includes("/info/retro/"));
+  const FAMILY = ["old/allpolls/retro/index.html", "old/retro/index.html", "old/cycles/retro/index.html", "old/info/retro/index.html"].map((f) => path.normalize(f));
+  const linking = htmls.filter((f) => !FAMILY.includes(path.normalize(f)) && !["allpolls/retro/index.html","info/retro/index.html","cycles/retro/index.html","retro/index.html"].some((x) => path.normalize(x) === path.normalize(f)) && R(f).includes("/old/info/retro/"));
   assert.deepEqual(linking, [], "no page outside the retro family links it");
 }
 assert.doesNotThrow(() => new Function(R(".build/retro/info.client.js")), "the browser half parses");

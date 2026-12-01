@@ -519,7 +519,7 @@ jobs:
           # 3. Generated files are never taken from the agent: put them back
           #    as they were at the base (dropping any the agent's commits
           #    added), then rebuild them from the repaired sources here.
-          GEN="index.html feed.xml sitemap.xml robots.txt assets .build/newtracker/assets"
+          GEN="index.html old/index.html feed.xml sitemap.xml robots.txt assets .build/newtracker/assets"
           # shellcheck disable=SC2086 # fixed path list, split on purpose
           git checkout -q "$BASE" -- $GEN || block "could not restore the generated files"
           # shellcheck disable=SC2086

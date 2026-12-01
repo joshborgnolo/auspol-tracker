@@ -787,20 +787,17 @@ assert.ok(cssRd.includes(".rd-cross { fill: none; stroke-width: 2; stroke-lineca
 assert.ok(ap.includes('<span className="rd-fx-keyx" aria-hidden="true"></span>Contest counts and estimates</span>'),
   "the /flows/ key names counts AND estimates (SA 2026 is an estimate)");
 
-// ---- the retired satellite is a redirect stub --------------------------------------------
-/* preference-flows/index.html retired 2026-10-15 to a hash-preserving
-   redirect: the explainer's content lives in the main build's
-   /flows-explained/ tab page (build.mjs 5a + explained-article.html). */
-const page = fs.readFileSync(path.join(ROOT, "preference-flows", "index.html"), "utf8");
-for (const dead of ['id="forced"', '<a href="#forced"', "flow-splits.json", 'id="fsq-', ".fsq ", "--fs-alp",
-                    'draw("fsq-', "<!--shell:", "sh-menu"])
-  assert.ok(!page.includes(dead), `the stub keeps no trace of: ${dead}`);
-assert.ok(page.includes('<meta http-equiv="refresh" content="0; url=/flows-explained/">'),
-  "the stub's meta refresh points at /flows-explained/");
-assert.ok(page.includes('location.replace("/flows-explained/" + location.hash)'),
-  "the script redirect preserves the hash (the old page's section anchors survive as ids)");
-assert.ok(page.includes('<link rel="canonical" href="https://auspoltracker.com/flows-explained/">'),
-  "the stub cedes the canonical to the new page");
+// ---- the explainer's old address is a redirect stub ----------------------------------------
+/* the explainer lives in the old site's /old/flows-explained/ tab page (build.mjs 5a +
+   explained-article.html); the address it had at the root keeps answering, section
+   anchors and all. (/preference-flows/, its address before that, is a page of the new site.) */
+const page = fs.readFileSync(path.join(ROOT, "flows-explained", "index.html"), "utf8");
+assert.ok(page.includes('<meta http-equiv="refresh" content="0; url=/old/flows-explained/">'),
+  "the stub's meta refresh points at /old/flows-explained/");
+assert.ok(page.includes('location.replace("/old/flows-explained/" + location.search + location.hash)'),
+  "the script redirect preserves the hash (the page's section anchors survive as ids)");
+assert.ok(page.includes('<link rel="canonical" href="https://auspoltracker.com/old/flows-explained/">'),
+  "the stub cedes the canonical to the page's new address");
 assert.ok(!fs.existsSync(path.join(ROOT, "assets", "flow-splits.json")),
   "the retired flow-splits.json asset is gone");
 console.log("test-flow-splits: ok");

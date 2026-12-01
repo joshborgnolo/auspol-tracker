@@ -1342,7 +1342,7 @@ function Hero({
     className: "hb-what"
   }, (basis || "imp") === "imp" ? "implied preference flows" : "respondent-allocated preferences only"), (basis || "imp") === "imp" ? " (default)" : ""), React.createElement("a", {
     className: "hb-q",
-    href: "/flows-explained/",
+    href: "/old/flows-explained/",
     "aria-label": "How the two bases work \u2013 read the full explainer",
     title: "How the two bases work \u2013 the full explainer"
   }, "?")), React.createElement("div", {
@@ -1612,7 +1612,7 @@ function MethodNote({
     onClick: infoClick
   }, "Info"), ".", " "), "Spot an error, a missing poll, or have any other feedback? Please", " ", React.createElement("a", {
     className: "fb-link",
-    href: "/feedback/"
+    href: "/old/feedback/"
   }, "let me know"), "."), !J ? React.createElement("p", {
     className: "colo-arch"
   }, "Federal polling archives I\u2019ve located are stored", " ", React.createElement("a", {
@@ -1706,7 +1706,7 @@ if (window.JUR && window.JUR.id === "vic") Object.assign(TABS.find(t => t.id ===
 });else if (window.JUR) TABS.splice(TABS.findIndex(t => t.id === "model"), 1);
 const TAB_IDS = TABS.filter(t => !t.ext).map(t => t.id);
 const TAB_MENU = Object.fromEntries(TABS.filter(t => t.menu && !t.ext).map(t => [t.id, t]));
-const TAB_BASE = window.JUR ? "/vic/" : "/";
+const TAB_BASE = window.JUR ? "/vic/" : "/old/";
 const tabToPath = id => id === "now" ? TAB_BASE : TAB_BASE + id + "/";
 const pathToTab = () => {
   const p = window.location.pathname;
