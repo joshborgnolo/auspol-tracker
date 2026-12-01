@@ -54,7 +54,7 @@ assert.deepEqual(reports.map((r) => [r.sidecar.wave, r.sidecar.method]), [
   [25, "https://www.secnewgate.com.au/wp-content/uploads/2026/05/NGR-2203003-MOTN-Methodology-Disclosure-Statement-May-2026.pdf"],
   [26, "https://www.secnewgate.com.au/wp-content/uploads/2026/07/NGR-2203003-MOTN-Methodology-Disclosure-Statement-July-2026.pdf"],
   [27, "https://www.secnewgate.com.au/wp-content/uploads/2026/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2026.pdf"],
-  [28, undefined],
+  [28, "https://www.secnewgate.com.au/wp-content/uploads/2026/12/NGR-2203003-MOTN-Methodology-Disclosure-Statement-November-2026.pdf"],
 ], "the sidecar APC statement links off the disclosure library");
 
 // ---- titleMonthOf ------------------------------------------------------------
@@ -451,8 +451,8 @@ assert.equal(motnStatementYm("https://www.secnewgate.com.au/wp-content/uploads/2
   // statement percentage (× its filed sample), date-keyed
   assert.deepEqual(Object.fromEntries((D.direction || []).filter((d) => d.pollster === "SEC Newgate").map((d) => [d.date, d.sampleEff])), {
     "2025-07-16": 1187, "2025-09-15": 970, "2025-11-03": 954, "2026-02-09": 1170,
-    "2026-05-18": 653, "2026-07-13": 1244, "2026-09-14": 1095, "2026-11-23": undefined,
-  }, "every SEC wave's statement-derived effective sample (wave 28's statement is pending)");
+    "2026-05-18": 653, "2026-07-13": 1244, "2026-09-14": 1095, "2026-11-23": 1173,
+  }, "every SEC wave's statement-derived effective sample");
 }
 
 /* social cohesion (F36a): every cached tracking wave reads, and

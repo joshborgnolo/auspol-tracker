@@ -282,7 +282,7 @@ assert.equal(daOwnership(daRep("DemosAU_National_Poll_November_2026_Methodology_
     assert.ok(row, `${ym}: its ownership row exists`);
     assert.deepEqual([row.dateStart, row.sample, row.source], [dir.dateStart, dir.sample, dir.url],
       `${ym}: dates, sample and link are the direction row's`);
-    assert.equal(row.sampleEff, { "2026-05": 653, "2026-07": 1244, "2026-09": 1095, "2026-11": null }[ym],
+    assert.equal(row.sampleEff, { "2026-05": 653, "2026-07": 1244, "2026-09": 1095, "2026-11": 1173 }[ym],
       `${ym}: the wave's statement-published effective sample rides the direction row`);
     assert.deepEqual(Object.keys(row.issues), ["col"], `${ym}: the one issue it asks about`);
     const b = bank[ym];
