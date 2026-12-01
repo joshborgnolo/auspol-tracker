@@ -1624,8 +1624,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const hh = EC.housing.ratio.find((l) => l.census);
   ok(hh && hh.line.length === hh.said.length && hh.line.every((p, i) => p[1] === +hh.said[i] && p[1] > 2 && p[1] < 4) && hh.dates.every((d, i) => !i || d > hh.dates[i - 1]), "housing: household size is each census as printed, in order");
   ok(![...EC.housing.person, ...EC.housing.counts].some((l) => l.census), "housing: household size is only beside people per home");
+  ok(EC.housing.note.ratio.includes("It ends at the " + E.HOUSEHOLD_SIZE.at(-1)[0] + " census.") && EC.housing.note.ratio.includes("Where Per home completed is above it")
+    && EC.housing.note.ratio.includes("Being below it doesn’t show there were enough homes") && EC.housing.ratio[0].name === "Per home completed", "housing: the note says how to read household size, and how not to");
   const ecPage = fs.readFileSync(path.join(ROOT, "dawn", "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
+  ok(!hh.dash && /L\.census\)\{for\(const p of L\.line\).*S\.rings\.push/.test(ecPage) && ecPage.includes(".ec-reads i.rings{") && !ecPage.includes("dotted is household size"),
+    "economy: household size is unbroken with a ring at each census, unlike the dotted event rules and the dashed average");
   ok(/id="cmp-stage" hidden>/.test(ecPage) && ecPage.includes(".seg[hidden]{display:none}"), "economy: the approved and completed switch starts hidden, and hidden means gone");
   for (const [, code] of ecPage.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     let broke = null; try { new Function(code); } catch (e) { broke = e.message; }

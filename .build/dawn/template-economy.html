@@ -51,7 +51,7 @@
 .ec-reads span{display:inline-flex;align-items:baseline;gap:6px}
 .ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
 .ec-reads i.dash{background:linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px,var(--c) 7px 11px,transparent 11px)}
-.ec-reads i.dots{background:radial-gradient(circle,var(--c) 1.4px,transparent 1.9px) 0 50%/4.7px 100%}
+.ec-reads i.rings{height:8px;border-radius:0;background:radial-gradient(circle,var(--bg) 1.6px,var(--c) 2.1px 3.5px,transparent 4px),linear-gradient(var(--c),var(--c)) 0 50%/100% 1.5px no-repeat}
 .ec-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .ec-reads small{color:var(--mute);font-size:12px}
 .ec-keys{margin-top:6px}
@@ -303,8 +303,10 @@ function ecScene(spec,narrow){
     let i0=L.line.findIndex(p=>p[0]>=x0);if(i0<0)continue;let i1=L.line.length-1;while(i1>=0&&L.line[i1][0]>x1)i1--;
     const pts=L.line.slice(Math.max(0,i0-1),Math.min(L.line.length,i1+2)).map(p=>({x:p[0],y:p[1]}));
     /* a part of a total is drawn fainter than the total */
-    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.w?(long?L.w*.7:L.w):L.census?(long?1.6:2):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:L.census?.75:undefined});
+    if(pts.length>1)S.lines.push({color:L.color,pts,smooth:spec.dots==='conf'&&!long,w:L.w?(long?L.w*.7:L.w):L.census?(long?1.2:1.5):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:undefined});
     seen.push(...pts.filter(p=>p.x>=x0&&p.x<=x1).map(p=>p.y));
+    /* household size: a ring on each census, at any window; the readout says its figure */
+    if(L.census){for(const p of L.line)if(p[0]>=x0&&p[0]<=x1)S.rings.push({x:p[0],y:p[1],color:L.color,r:3});continue}
     const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
     if(!spec.quarters&&((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint))){
       for(const d of src){if(d[0]<x0||d[0]>x1)continue;
@@ -368,7 +370,7 @@ function ecScene(spec,narrow){
 /* ---------- reads: where each series stands, as printed ---------- */
 const lastOf=L=>L.line[L.line.length-1];
 const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
-const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="dots"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
+const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
 const srTable=(el,cap,lanes,unit)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:UNIT[unit].fmt(p[1])]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
 
 /* ---------- the charts ---------- */
@@ -379,7 +381,7 @@ const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='
 let INFL='rate',LIVE=DATA.living[0].id,POP='change',HOME_V='person';
 /* the housing chart's views: [name in the menu, unit, events, dek, the table's caption] */
 const HOME_VIEWS={person:['Homes per person','ratio','homes','New homes a year per 1,000 residents; the dashed line is average completions','New homes per 1,000 residents'],
-  ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, dotted is household size','People added per new home'],
+  ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, the ringed line is household size','People added per new home'],
   counts:['Counts','count','homes','Thousands a year: people added, and new homes; the dashed line is average completions','Population growth and new homes'],
   mix:['What’s built','pct','mix','Apartments as a % of homes approved, and public-sector homes as a % of homes completed','Apartment and public-sector shares of new homes'],
   compare:['Other countries','ratio','compare','New homes approved in a year per 1,000 residents (Canada: started); grey lines are other countries','New homes approved per 1,000 residents']};

@@ -550,7 +550,9 @@ export function housingData(population, history, peers) {
   ];
   /* beside people per home, since both are people to a home: a stock at each census, not a year's
      flow. said: each figure with the ABS's own decimals */
-  const household = { id: "household", name: "People per household", abbr: "Household", color: "var(--mute)", dash: "0.1 4.5", census: true,
+  /* census: a thin unbroken line with a ring at each census (the template's), so it is neither a
+     dotted event rule nor the dashed average, and shows which years were counted */
+  const household = { id: "household", name: "People per household", abbr: "Household", color: "var(--ink2)", census: true,
     ...line(HOUSEHOLD_SIZE.map(([y, v]) => [y + "-06-30", +v])), said: HOUSEHOLD_SIZE.map(([, v]) => v) };
   /* what's built: apartments among all the homes approved in the same year; and homes built for the
      public sector among all completed. The ABS has no social or non-market count, and the public
@@ -630,7 +632,9 @@ export function housingData(population, history, peers) {
       person: yearsNote + "Homes in a year for every 1,000 residents at its end. The average is of completions. " + basis,
       counts: yearsNote + "The average is of completions. " + basis + broken + " Not every approved home is built.",
       ratio: "People added over a year divided by the same year’s homes. The average is per home completed. " + basis + broken
-        + " The dotted line is the average household at each census (people in occupied private homes), joined up between them; from 2001 the ABS figure used has one decimal.",
+        + " The ringed line is the average household (people in occupied private homes): a ring at each census, joined up between them, and from 2001 the ABS figure used has one decimal. It ends at the " + HOUSEHOLD_SIZE.at(-1)[0] + " census."
+        + " Where Per home completed is above it, that year’s completed homes were too few to house the people added at that household size; taking off demolitions would only widen the gap."
+        + " Being below it doesn’t show there were enough homes: household size itself can depend on how much housing there is.",
     },
   };
 }
