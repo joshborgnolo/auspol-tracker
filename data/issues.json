@@ -21606,7 +21606,7 @@
    "date": "2026-11-23",
    "dateStart": "2026-11-20",
    "sample": 1524,
-   "sampleEff": null,
+   "sampleEff": 1173,
    "source": "https://www.secnewgate.com.au/wp-content/uploads/2026/11/SEC-Newgate-Mood-of-the-Nation-Report-Nov-2026-W28.pdf",
    "read": "report",
    "question": "best party to manage the cost of living",
