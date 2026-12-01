@@ -455,7 +455,7 @@ window.AUSPOL = (function () {
   /* the House as it stands (/map/'s data) - the menu's Election map line; null off the federal page */
   const house = {"asOf":"2026-10-25","total":150,"seats":{"alp":94,"lnp":41,"grn":1,"onp":2,"ind":10,"oth":2},"changed":4,"senate":{"asOf":"2026-11-26","total":76,"seats":{"alp":30,"lnp":26,"grn":10,"onp":5,"ind":2,"oth":3}}};
   /* the seat model's latest run (/model/) - the menu's Election model line; null off the federal page */
-  const seatModel = {"headline":"Labor would probably win the most seats, probably short of a majority","pollsTo":"2026-11-24","draws":20000,"expectedSeats":{"alp":59.86,"lnp":36.28,"on":30.14,"grn":3.98,"oth":0,"member":19.75},"mostSeats":{"alp":0.8336,"lnp":0.0737,"on":0.0926,"grn":0.0001,"oth":0,"member":0},"majority":{"alp":0.085,"coalition":0.0033,"on":0.0081,"noMajority":0.9036}};
+  const seatModel = {"headline":"Labor would probably win the most seats, probably short of a majority","pollsTo":"2026-12-01","draws":20000,"expectedSeats":{"alp":58.57,"lnp":35.17,"on":32.54,"grn":4.02,"oth":0,"member":19.7},"mostSeats":{"alp":0.8088,"lnp":0.0699,"on":0.1213,"grn":0.0001,"oth":0,"member":0},"majority":{"alp":0.0719,"coalition":0.0028,"on":0.0103,"noMajority":0.915}};
   /* which All-polls rows a public-opinion wave pairs to (§8e): rk → { h:
      the pollster's store key, n: questions, t: topic shorts }. The poll
      ledger's "Public opinion" line reads it - null off the federal page */
