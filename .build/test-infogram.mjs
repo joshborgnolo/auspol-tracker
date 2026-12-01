@@ -76,13 +76,21 @@ try {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return { url: r.url ?? url, text: await r.text() };
   };
+  // A read that failed to reach the chart says nothing about the reader, and the network
+  // is not ours: skip with the reason (one such read failed on GitHub, 2026-12-01, with
+  // nothing recorded). A page whose shape changed is a real "guard" and still fails.
+  const unreached = (x) => x.state === "unavailable" || (x.state === "guard" && /fetch\/parse failed/.test(x.why));
   const A = await infogramLive(fetchText, "2026-08-01");
+  if (unreached(A)) throw new Error(`live chart not reached (${A.state}: ${A.why})`);
   ok("rung A state ok", A.state === "ok");
+  if (A.state !== "ok") console.log(`     ${A.state}: ${A.why}`);
   ok("rung A primaries shape", [A.figs.alp, A.figs.lnp, A.figs.grn, A.figs.onp, A.figs.ind].every((v) => typeof v === "number"));
   ok("rung A primaries Σ~100", Math.abs([A.figs.alp, A.figs.lnp, A.figs.grn, A.figs.onp, A.figs.ind].reduce((a, b) => a + b, 0) - 100) <= 5);
   ok("rung A pubIso parses", /^\d{4}-\d{2}-\d{2}$/.test(A.pubIso));
   const stale = await infogramLive(fetchText, "2999-01-01");
+  if (unreached(stale)) throw new Error(`live chart not reached on the second read (${stale.state}: ${stale.why})`);
   ok("staleness detected", stale.state === "stale");
+  if (stale.state !== "stale") console.log(`     ${stale.state}: ${stale.why}`);
   const S = await infogramStatic(fetchText, ["8b461452-4d45-46fc-8d8f-d1c761a4932e"]);
   ok("static rung resolves (ok or live-skip as the project evolves)", ["ok", "live-skip"].includes(S[0]?.state));
 } catch (e) {
