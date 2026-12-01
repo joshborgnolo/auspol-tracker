@@ -58941,12 +58941,6 @@
         "oppPpm": 37
       },
       {
-        "date": "2015-06-02",
-        "firm": "Essential",
-        "pmNet": -11,
-        "oppNet": -13
-      },
-      {
         "date": "2015-06-07",
         "firm": "Essential",
         "pmNet": -11,
@@ -58987,12 +58981,6 @@
         "oppNet": -28,
         "pmPpm": 39,
         "oppPpm": 39
-      },
-      {
-        "date": "2015-07-07",
-        "firm": "Essential",
-        "pmNet": -16,
-        "oppNet": -25
       },
       {
         "date": "2015-07-12",
@@ -59111,12 +59099,6 @@
         "oppPpm": 17
       },
       {
-        "date": "2015-10-31",
-        "firm": "Essential",
-        "pmNet": 30,
-        "oppNet": -12
-      },
-      {
         "date": "2015-11-08",
         "firm": "Newspoll",
         "pmNet": 32,
@@ -59153,12 +59135,6 @@
         "oppNet": null
       },
       {
-        "date": "2015-11-30",
-        "firm": "Essential",
-        "pmNet": 36,
-        "oppNet": -20
-      },
-      {
         "date": "2015-12-06",
         "firm": "Newspoll",
         "pmNet": 22,
@@ -59171,12 +59147,6 @@
         "oppNet": -20,
         "pmPpm": 54,
         "oppPpm": 15
-      },
-      {
-        "date": "2015-12-31",
-        "firm": "Essential",
-        "pmNet": 33,
-        "oppNet": -20
       },
       {
         "date": "2016-01-17",
@@ -59199,12 +59169,6 @@
         "oppNet": -35,
         "pmPpm": 59,
         "oppPpm": 20
-      },
-      {
-        "date": "2016-01-31",
-        "firm": "Essential",
-        "pmNet": 26,
-        "oppNet": -20
       },
       {
         "date": "2016-02-07",
@@ -59235,12 +59199,6 @@
         "oppPpm": 21
       },
       {
-        "date": "2016-02-28",
-        "firm": "Essential",
-        "pmNet": 24,
-        "oppNet": -21
-      },
-      {
         "date": "2016-03-06",
         "firm": "Newspoll",
         "pmNet": 3,
@@ -59269,12 +59227,6 @@
         "oppNet": -24,
         "pmPpm": 52,
         "oppPpm": 21
-      },
-      {
-        "date": "2016-03-31",
-        "firm": "Essential",
-        "pmNet": 10,
-        "oppNet": -20
       },
       {
         "date": "2016-04-03",
@@ -59311,12 +59263,6 @@
         "oppNet": -21,
         "pmPpm": 47,
         "oppPpm": 28
-      },
-      {
-        "date": "2016-04-30",
-        "firm": "Essential",
-        "pmNet": 0,
-        "oppNet": -14
       },
       {
         "date": "2016-05-05",
