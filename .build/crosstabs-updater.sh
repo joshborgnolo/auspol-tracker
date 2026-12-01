@@ -143,7 +143,7 @@ for b in vote-switching demographics issues confidence macro population homes-pe
   OUT="$(node ".build/$b.mjs" 2>&1)"
   CODE=$?
   LAST="$(echo "$OUT" | tail -1)"
-  echo "$OUT" | grep '^\(pending\|dropped\|reminder\) ' | while IFS= read -r l; do log "$b: $l"; done
+  echo "$OUT" | grep '^\(pending\|dropped\|reminder\|warning\) ' | while IFS= read -r l; do log "$b: $l"; done
   case "$LAST" in
     VS_STATUS*|DEMO_STATUS*|ISSUES_STATUS*|CONFIDENCE_STATUS*|MACRO_STATUS*|POPULATION_STATUS*|HOMESPEERS_STATUS*|HOUSEPRICES_STATUS*|ABSREL_STATUS*) ;;
     *) [ $CODE -eq 0 ] && CODE=1 ;;

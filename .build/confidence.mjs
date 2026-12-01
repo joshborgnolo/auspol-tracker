@@ -1078,15 +1078,31 @@ async function rowsFor(name) {
 export { parseText, SERIES, dmyToIso, parseWMDesc, parseNabPdf, nabMeasure, safeName, htmlToText,
          resolveWinYear, parseRmConsumerPdf, parseRmBusinessPost, parseWestpacPdf, parseNabFw, surveyMonthOf, daJson };
 if (!process.env.CONFIDENCE_LIB) {
-const consumer = await rowsFor("consumer");
-const business = await rowsFor("business");
+/* One publisher refusing a fetch (Westpac IQ answered the CI runner HTTP 403
+   on 24 Nov, 25 Nov and 1 Dec 2026) must not hold back the other four: that
+   lane keeps its rows on file, warns and is listed in `blocked`. A lane gone
+   for good still trips `stale`. Only fetch failures are held: a parse error
+   or a guard trip fails the run as before. */
+const blocked = [];
+const lane = async (key, read) => {
+  try { return await read(); }
+  catch (e) {
+    const held = prev?.[key]?.rows;
+    if (!held?.length || !/^(fetch|feed page) /.test(e.message)) throw e;
+    console.log(`warning ${key}: ${e.message}; the rows on file are kept`);
+    blocked.push(key);
+    return held;
+  }
+};
+const consumer = await lane("consumer", () => rowsFor("consumer"));
+const business = await lane("business", () => rowsFor("business"));
 await enrichRmRows("consumer", consumer);
 await enrichRmRows("business", business);
-const westpac = await westpacRows();
-const nab = await nabRows();
+const westpac = await lane("westpacConsumer", westpacRows);
+const nab = await lane("nabBusiness", nabRows);
 /* the DemosAU lane follows the fixture rule like every lane above: a
    --feed-dir run reads committed rows, never the live site */
-const demosau = FIXTURE ? (((prev || {}).demosauConsumer || {}).rows || []) : await demosauConfidenceRows();
+const demosau = FIXTURE ? (((prev || {}).demosauConsumer || {}).rows || []) : await lane("demosauConsumer", demosauConfidenceRows);
 
 const doc = {
   _about: "Business and consumer confidence. consumer/business: Roy Morgan's findings feed (weekly, dense from Aug 2019 / monthly since 2019; 100 = neutral). westpacConsumer: Westpac–Melbourne Institute Consumer Sentiment (monthly; IQ-sitemap coverage Jan 2022 →; 100 = neutral). nabBusiness: NAB Monthly Business Survey (monthly; AEM-sitemap coverage Apr 2025 →; the earlier WP-era archive is offline). Rows: {date, v, chg (printed period change; null when none printed or unreconciled), url, slug}. NAB rows add {cond, condChg, ym}; NAB figures are NET BALANCES (0 = neutral) — the site plots them SHIFTED +100 so the shared neutral line holds. Advisory per-release fields, each lane's own release print only: n (sample; NAB's is the printed 'around' figure), fwStart/fwEnd (ISO survey window; business files fwm 'YYYY-MM' instead — the survey month IS its window). Lane details: .build/confidence.mjs header.",
@@ -1117,5 +1133,6 @@ console.log("CONFIDENCE_STATUS " + JSON.stringify({
     fw: doc[k].rows.filter((x) => x.fwStart != null || x.fwm != null).length,
   }])),
   stale,
+  blocked,
 }));
 } // CONFIDENCE_LIB

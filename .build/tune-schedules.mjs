@@ -486,6 +486,9 @@ export const FIXED_SLOTS = [
   { workflow: "np-score.yml", day: "daily", time: "07:15", label: "daily score (twin of its cron line)" },
   { workflow: "prediction-refresh.yml", day: "daily", time: "13:00", label: "daily model read (twin of its cron line)" },
   { workflow: "seat-model-refresh.yml", day: "daily", time: "06:30", label: "daily election model run (twin of its cron line)" },
+  // after Roy Morgan's Tuesday consumer confidence post (about 10am) and the
+  // ABS's 11:30 releases; GitHub ran the cron line alone 8-10 hours late
+  { workflow: "crosstabs-update.yml", day: "daily", time: "11:40", label: "daily crosstabs, confidence and ABS pass (twin of its cron line)" },
 ];
 export function dispatchTable(blocks, { previous = null, now = new Date() } = {}) {
   const slots = [];

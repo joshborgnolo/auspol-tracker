@@ -121,6 +121,9 @@ const DAY = 86400000;
 // parsed waves to stderr.
 const WIKI_TITLE = "Opinion_polling_for_the_next_Australian_federal_election";
 const WIKI_RAW = `https://en.wikipedia.org/w/index.php?title=${WIKI_TITLE}&action=raw`;
+// Wikimedia asks a client to say who it is. From 27 Nov 2026 it answered the
+// CI runner's browser string HTTP 429; this is the label check-coverage.mjs sends.
+const WIKI_UA = "auspol-tracker poll updater (contact via github.com/joshborgnolo/auspol-tracker)";
 const WIKI_FILE = process.env.N24_WIKI_FILE ?? null;
 const WIKI_DEBUG = !!process.env.N24_WIKI_DEBUG;
 export const MAX_WIKI_ADDS = 4; // fortnightly series: >4 new fallback waves in one run = upstream layout shift
@@ -1408,7 +1411,7 @@ try {
   try {
     let waves = [], unparsed = [];
     try {
-      const wikiText = WIKI_FILE ? readFileSync(WIKI_FILE, "utf8") : (await fetchText(WIKI_RAW)).text;
+      const wikiText = WIKI_FILE ? readFileSync(WIKI_FILE, "utf8") : (await fetchText(WIKI_RAW, { ua: WIKI_UA })).text;
       ({ waves, unparsed } = parseWikiYouGov(wikiText));
     } catch (e) {
       console.error(`N24_NOTE Wikipedia unavailable (${e.message}) — News24 Pulse discovery only`);

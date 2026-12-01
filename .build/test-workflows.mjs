@@ -105,4 +105,17 @@ assert.ok(healerList.length >= 2, "healer.yml's watch list parsed");
 for (const w of healerList) assert.ok(names.has(w), `healer watches '${w}', which is no workflow's name`);
 assert.ok(!healerList.includes("healer"), "healer must not watch itself");
 
+// ---- 5: every workflow that can push to main is followed by a deploy check -------------
+{
+  const after = text["pages-after-bot.yml"];
+  const watched = new Set([...after.split("types:")[0].matchAll(/^      - (.+?)\s*$/gm)].map((m) => m[1]));
+  for (const f of files) {
+    if (f === "poll-agent.yml" || f === "pages-deploy.yml" || f === "pages-after-bot.yml") continue;
+    if (!/^\s+contents: write/m.test(text[f])) continue;
+    assert.ok(watched.has(nameOf(text[f])), `${f} can push to main, but pages-after-bot.yml doesn't watch it: its commits would never deploy`);
+  }
+  const real = new Set(files.map((f) => nameOf(text[f])));
+  for (const w of watched) assert.ok(real.has(w), `pages-after-bot.yml watches "${w}", which names no workflow`);
+}
+
 console.log(`test-workflows: ok (${files.length} workflows, ${callers.length} poll-agent callers)`);
