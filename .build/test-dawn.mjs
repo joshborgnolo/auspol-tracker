@@ -19,6 +19,7 @@
       site's styles and component carried whole, and the built page.
    Run: node .build/test-dawn.mjs */
 import fs from "node:fs";
+import { build as popBuild } from "./extract-group-pop-shares.mjs";
 import { splitsTable } from "./extract-leader-splits.mjs";
 import { ratingSeries, DEFF } from "./newtracker/leader-model.mjs";
 import os from "node:os";
@@ -993,19 +994,24 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const disagreementTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-disagree.html"), "utf8");
   ok(disagreementTemplate.includes('class="flip" id="lean-base"') && disagreementTemplate.includes('class="flip-label"'), "Against other pollsters uses the same flip formatting");
   const base = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
-  /* each group's share of adults: only groups with a true 18-and-over figure, adding up as they must */
+  /* each group's share of enrolled voters, from the AEC's roll: only what the roll records, adding up as it must */
   {
-    const P = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8"));
-    const at = (g, i) => P.series[g][i][1];
-    for (const set of [["18–34", "35–54", "55+"], ["Men", "Women"], ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"]]) {
-      ok(set.every((g) => P.series[g].length === P.series.Men.length), `${set[0]}…: a point every year`);
-      ok(P.series.Men.every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of adults add to 100 every year`);
+    const text = fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8");
+    eq(popBuild(), text, "group-pop-shares.json rebuilds from the cached counts");
+    const P = JSON.parse(text), n = P.series.Women.length, at = (g, i) => P.series[g][i][1];
+    for (const set of [["18–34", "35–54", "55+"], ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], ["Inner metro", "Outer metro", "Provincial", "Rural"]]) {
+      ok(set.every((g) => P.series[g].length === n && P.series[g][0][0] > 2010 && P.series[g][0][0] < 2011), `${set[0]}…: a count every year from 2010`);
+      ok(P.series.Women.every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of the roll add to 100 every year`);
     }
-    const seats = ["Inner metro", "Outer metro", "Provincial", "Rural"];
-    ok(Math.abs(seats.reduce((a, g) => a + P.fixed[g].share, 0) - 100) <= 0.2, "the seat types' shares add to 100");
-    for (const g of ["Gen Z", "Millennials", "Gen X", "Boomers"]) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of adults`);
+    /* the roll files a few voters as neither, so the two genders may fall just short */
+    ok(P.series.Women.every((_, i) => { const t = at("Women", i) + at("Men", i); return t > 99 && t <= 100.1; }), "women and men are all but the whole roll");
+    ok(P.estimated.join() === "Gen Z,Millennials,Gen X,Boomers", "the generations are marked as estimates");
+    for (const g of P.estimated) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of the roll`);
     for (const g of ["Renting", "Mortgage", "Own outright", "University", "TAFE or trade", "Year 12 or less", "English only", "Other language", "Full time", "Part time", "Retired"])
-      ok(!P.series[g] && !P.fixed[g], `${g}: no figure for adults is held, so none is drawn`);
+      ok(!P.series[g] && !P.fixed[g], `${g}: the roll doesn't record it, so no line is drawn`);
+    /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
+    const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));
+    ok(src.rolls.every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
     ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()"), "the shares travel with the group figures the page loads");
   }

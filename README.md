@@ -234,13 +234,15 @@ other pages' `<nav class="tabs">`.
   views read it. Some ratings still have none, chiefly Newspoll's opposition
   leader in 2004–06 and Essential's prime minister in early 2008.
 
-- **Each vote group's share of adults** – the faint long-dashed line on the
-  Dawn page's group chart. `node .build/extract-group-pop-shares.mjs` builds
-  `data/group-pop-shares.json` from the ABS population estimates (age,
-  generation, gender and state, yearly), the 2021 Census by seat type, and
-  the income groups' definitions. Education, language, housing and work
-  status have no figure for adults here, so they get no line. Refresh by
-  rerunning it.
+- **Each vote group's share of voters** – the faint long-dashed line on the
+  Dawn page's group chart. `node .build/extract-group-pop-shares.mjs --fetch`
+  reads the AEC's elector counts by division, age and gender (yearly from
+  2010; needs `pdftotext` for 2010–2014) and builds
+  `data/group-pop-shares.json`: age, gender, state and seat type from the
+  roll, generations estimated from its age bands, the income groups by
+  definition. The roll doesn't record education, language, housing or work
+  status, so those get no line. For a newer count, add its file to
+  `SNAPSHOTS` and rerun with `--fetch`.
 
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend

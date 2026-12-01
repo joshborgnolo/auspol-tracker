@@ -226,8 +226,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(`dawn/${f}`)) fs.unlinkSync(path.join(out, f));
   }
   const histName = side("dawn-hist.json", "hist");
-  /* each group's share of adults travels with the group figures, drawn faint on the group chart */
-  const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { quarter: p.quarter, series: p.series, fixed: p.fixed }; };
+  /* each group's share of enrolled voters travels with the group figures, drawn faint on the group chart */
+  const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { latest: p.latest, series: p.series, fixed: p.fixed, estimated: p.estimated }; };
   const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups", (g) => g && { ...g, pop: popShares() }) : "";
   /* a group's past terms: gen-data's group-history.json, the file the site's
      own pages fetch, in a sidecar of this page's own. Pointing at the site's

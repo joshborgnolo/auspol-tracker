@@ -951,12 +951,12 @@ function chart(o){
     ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
     /* reference lines (50% on the two-party chart) */
     for(const r of S.refs||[]){const yy=Math.round(y(r.y))+.5;s+=`<line x1="${ML}" x2="${W-MR+4}" y1="${yy}" y2="${yy}" stroke="var(--rule2)" stroke-dasharray="3 3"/>`;if(r.up)s+=`<text x="${ML+6}" y="${yy-7}" class="rf">${esc(r.up)}</text>`;if(r.dn)s+=`<text x="${ML+6}" y="${yy+16}" class="rf">${esc(r.dn)}</text>`}
-    /* a group chart's share of adults: faint, long-dashed (the 50% line's dash is short, the events' dotted),
+    /* a group chart's share of voters: faint, long-dashed (the 50% line's dash is short, the events' dotted),
        named where it runs clearest of the party lines */
     if(S.pop){
       const ps=S.pop.pts;
       s+=`<path class="pop" d="${ps.map((p,i)=>(i?'L':'M')+P1(x(p.x))+' '+P1(y(p.y))).join('')}" fill="none" stroke="var(--ink)" stroke-opacity=".34" stroke-width="1.25" stroke-dasharray="10 5"/>`;
-      const a=x(ps[0].x),z=x(ps[ps.length-1].x),room=tw('00% of adults','12px');let best=null;
+      const a=x(ps[0].x),z=x(ps[ps.length-1].x),room=tw('00'+S.pop.unit,'12px');let best=null;
       for(let px=a+4;px+room<=Math.min(z,W-MR-4);px+=Math.max(12,(z-a)/40)){
         const at=u=>S.x0+(u-ML)/PW*(S.x1-S.x0),v=along(ps,at(px+room/2));if(v==null)continue;
         for(const dy of [-6,14]){const ly=y(v)+dy;if(ly<MT+12||ly>MT+PH-3)continue;let clear=60;
@@ -965,7 +965,7 @@ function chart(o){
       }
       /* a stretch too short to hold its name (this term's line in a long window) is named just before it */
       if(!best&&a-6-room>=ML)best={px:a-6,ly:y(ps[0].y)+4,v:ps[0].y,end:1};
-      if(best)s+=`<text class="pop-l" x="${P1(best.px)}" y="${P1(best.ly)}"${best.end?' text-anchor="end"':''} style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${Math.round(best.v)}% of adults</text>`;
+      if(best)s+=`<text class="pop-l" x="${P1(best.px)}" y="${P1(best.ly)}"${best.end?' text-anchor="end"':''} style="font-size:12px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:3px">${Math.round(best.v)}${S.pop.unit}</text>`;
     }
     let lastR=-1e9;
     xTicks(S.x0,S.x1,WIN,narrow).forEach(t=>{const w=tw(t.s,t.strong?'600 13px':'13px'),cx=x(t.x),L0=Math.max(ML-2,Math.min(W-w-2,cx-w/2));if(cx<ML-4||cx>W-MR+6||L0<lastR+12)return;lastR=L0+w;s+=`<text x="${P1(L0+w/2)}" y="${H-5}" text-anchor="middle"${t.strong?' class="dt"':''}>${esc(t.s)}</text>`});
