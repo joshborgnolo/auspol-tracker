@@ -248,7 +248,9 @@ other pages' `<nav class="tabs">`.
   downloads) and builds `data/group-pop-shares.json`: age, gender and
   generation (estimated from the roll's age bands) from the 2004 election and
   yearly from 2007, gender from 2007, state and seat type from 2002, the income groups by definition. The roll doesn't record
-  education, language, housing or work status, so those get no line. For a
+  education, language or work status, so those are the 2021 census's shares
+  (`.build/group-pop-src/census-2021.json`, read off ABS TableBuilder; flat
+  from August 2021). Housing and retirement get no line. For a
   newer count, add its file to `SNAPSHOTS` and rerun with `--fetch`.
 
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the

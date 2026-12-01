@@ -43,9 +43,22 @@
      was born in the year to then: m/12 of them in y − a, the rest in
      y − a − 1.
    - income: the two groups are slices of adults by income, so their shares
-     are the definition.
-   NOT HERE – education, language at home, housing and work status: the roll
-   does not record them. No line is drawn rather than an estimate.
+     are the definition;
+   - education, work status, language at home: the roll does not record them,
+     so these are the 2021 CENSUS's shares, read off ABS TableBuilder into
+     .build/group-pop-src/census-2021.json (which says how). Education
+     (University: a degree or graduate qualification; TAFE or trade: diploma
+     or certificate; Year 12 or less: school only) and work status (full time,
+     part time) are every resident aged 18 and over, because the census
+     datasets can't cut them by citizenship; language (English only, other)
+     is Australian citizens aged 18 and over. Each is the share among those
+     who answered, and each starts at the census (August 2021) and holds
+     flat. The census can't give a count that moves between years. A share
+     above 60% is left out (English only, 82%: it would stretch the axis to 90
+     and flatten the party lines; Other language, its complement, is drawn).
+   NOT HERE – housing and retirement: the census's only tenure variable is of
+   dwellings, counting households, with no ages; and it doesn't ask whether
+   someone is retired. No line is drawn rather than an estimate.
    Lines start at the first count that holds them – state and seat type 2002,
    age and generation 2004 (nothing counts ages in 2005 or 2006, so the line
    runs straight from 2004 to 2007), gender 2007 – and before it nothing is
@@ -60,6 +73,7 @@ import { writeAtomic } from "./atomic-write.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, ".build", "group-pop-src", "rolls.json");
+const CENSUS = path.join(ROOT, ".build", "group-pop-src", "census-2021.json");
 const AEC = "https://www.aec.gov.au/Enrolling_to_vote/Enrolment_stats/elector_count/";
 const WAYBACK = "https://web.archive.org/web/";
 const OLD_PAGES = WAYBACK + "2007id_/http://www.aec.gov.au/_content/what/enrolment/stats/";
@@ -300,7 +314,25 @@ const read = (f) => JSON.parse(readFileSync(path.join(ROOT, "data", f), "utf8"))
 const MISPRINT = { patterson: "paterson" };
 const letters = (s) => { const k = s.toLowerCase().replace(/[^a-z]/g, ""); return MISPRINT[k] || k; };
 const SEAT = { "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer metro", Provincial: "Provincial", Rural: "Rural" };
-export function shares(src, classes) {
+/* the 2021 census's shares, among those who answered: [group → { share, basis, from, unit, note }]. Every
+   group's counts are checked against the table's printed total (random adjustments allow a few dozen) */
+export function censusShares(c) {
+  const sum = (o, keys) => keys.reduce((a, k) => a + o[k], 0), out = {}, x = +(2021 + (7.3 / 12)).toFixed(4);
+  /* a share above 60% is left out: it would stretch the chart's axis to 90 and flatten every party's line
+     (English only, 82% – Other language, its complement, is drawn) */
+  const done = (name, what, num, base, unit, who) => 100 * num / base > 60 || (out[name] = { share: +(100 * num / base).toFixed(1), basis: "census", from: x, unit, note: `the 2021 census’s share of ${what} (${who ? who + "; " : ""}a single count, August 2021, held flat after it)` });
+  for (const [set, text, unit] of [["education", "adults with a stated level of education", "% of adults"], ["work", "adults with a stated labour force status", "% of adults"]]) {
+    const t = c[set], all = Object.keys(t.counts).filter((k) => k !== "Not stated" && k !== "Supplementary Codes"), base = sum(t.counts, all);
+    if (Math.abs(sum(t.counts, Object.keys(t.counts)) - t.printedTotal) > 100) throw new Error(`census ${set}: the counts miss the printed total`);
+    for (const [g, keys] of Object.entries(t.groups)) done(g, text, sum(t.counts, keys), base, unit, "all residents, not only citizens");
+  }
+  const L = c.language, base = sum(L.counts, L.families);
+  if (Math.abs(sum(L.counts, [...L.families, "Supplementary codes", "Not stated"]) - L.printedTotal) > 100) throw new Error("census language: the counts miss the printed total");
+  done("English only", "Australian citizens aged 18 and over who gave a language", L.counts[L.english], base, "% of citizens", "");
+  done("Other language", "Australian citizens aged 18 and over who gave a language", base - L.counts[L.english], base, "% of citizens", "");
+  return out;
+}
+export function shares(src, classes, census) {
   const BORN = { "Gen Z": [1997, 2012], Millennials: [1981, 1996], "Gen X": [1965, 1980], Boomers: [1946, 1964] };
   const AGE = { "18–34": [18, 34], "35–54": [35, 54], "55+": [55, 200] };
   const STATE = { NSW: ["NSW"], Vic: ["VIC"], Qld: ["QLD"], SA: ["SA"], WA: ["WA"], "ACT/NT/Tas": ["ACT", "NT", "TAS"], "Non-NSW/Vic/Qld": ["SA", "WA", "TAS", "ACT", "NT"] };
@@ -361,11 +393,11 @@ export function shares(src, classes) {
   }
   /* a generation's line starts once it is worth a reading */
   for (const g of Object.keys(BORN)) series[g] = series[g].slice(series[g].findIndex((p) => p[1] >= 0.5));
-  const fixed = { "Lower earners (bottom 50%)": { share: 50, basis: "by definition" }, "Higher earners (top 15%)": { share: 15, basis: "by definition" } };
+  const fixed = { "Lower earners (bottom 50%)": { share: 50, basis: "by definition" }, "Higher earners (top 15%)": { share: 15, basis: "by definition" }, ...censusShares(census) };
   return { latest: src.rolls.at(-1).when, series, fixed, estimated: Object.keys(BORN), classYears: used };
 }
 export function build() {
-  const out = shares(JSON.parse(readFileSync(SRC, "utf8")), read("division-classifications.json").elections);
+  const out = shares(JSON.parse(readFileSync(SRC, "utf8")), read("division-classifications.json").elections, JSON.parse(readFileSync(CENSUS, "utf8")));
   return JSON.stringify({
     _about: "Each vote group's share (%) of enrolled voters aged 18 and over. Built by .build/extract-group-pop-shares.mjs, whose header gives the sources, how generations are estimated, and what is deliberately absent. series: [year as a decimal at the count's month, share]; fixed: the income groups, by definition. AEC elector counts, CC BY 4.0; ABS Estimated Resident Population, CC BY 4.0.",
     ...out,

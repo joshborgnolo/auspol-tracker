@@ -30,7 +30,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/commissioner-latin.737ec8f2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="prefetch" href="hist.d49f119b.json" as="fetch" crossorigin data-hist>
-<link rel="alternate" type="application/json" href="groups.cfa9a5f8.json" data-groups>
+<link rel="alternate" type="application/json" href="groups.a180cd35.json" data-groups>
 <link rel="alternate" type="application/json" href="ghist.647a6036.json" data-ghist>
 <style>
 /*@shared css*/
@@ -457,7 +457,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <h2>Primaries</h2>
-    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published two hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
+    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published three hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
@@ -1733,11 +1733,12 @@ function popAt(label,x){
   const P=GROUPS&&GROUPS.pop;if(!P)return null;
   const s=P.series[label];
   if(s)return x<s[0][0]-1e-6?null:along(s.map(p=>({x:p[0],y:p[1]})),Math.min(x,s[s.length-1][0]));
-  return P.fixed[label]?P.fixed[label].share:null;
+  const F=P.fixed[label];
+  return F?(F.from&&x<F.from-1e-6?null:F.share):null;
 }
 function popLine(label,lo,hi){
   const P=GROUPS&&GROUPS.pop,s=P&&P.series[label];
-  const from=s?Math.max(lo,s[0][0]):lo;
+  const F=P&&P.fixed[label],from=s?Math.max(lo,s[0][0]):F&&F.from?Math.max(lo,F.from):lo;
   if(from>=hi)return [];
   const xs=[from,...(s?s.map(p=>p[0]).filter(v=>v>from&&v<hi):[]),hi];
   return xs.map(x=>({x,y:popAt(label,x)})).filter(p=>p.y!=null);
@@ -1747,9 +1748,10 @@ const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
     /* age and generation open on the 2004 election's count, with none again till 2007 */
     const from=Math.floor(s[0][0]),gap=s[1]&&Math.floor(s[1][0])-from>1;
     return ' The long-dashed line is this group’s share of enrolled voters aged 18 and over (AEC electoral roll, '+(gap?from+', then yearly from '+Math.floor(s[1][0]):'yearly from '+from)+' to '+MONF[m-1]+' '+y+', held since'+(P.estimated.includes(label)?'; estimated from the roll’s age bands':'')+').'}
-  return P.fixed[label]?' The long-dashed line is this group’s share of adults, set by its definition.':''};
+  const F=P.fixed[label];
+  return F?(F.note?' The long-dashed line is '+F.note+'.':' The long-dashed line is this group’s share of adults, set by its definition.'):''};
 /* the roll counts voters; an income group's definition is of adults */
-const popUnit=label=>GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label]?'% of adults':'% of voters';
+const popUnit=label=>{const F=GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label];return F?F.unit||'% of adults':'% of voters'};
 const nearWeek=x=>{let bi=1,bd=1e9;for(let i=1;i<=LAST;i++){const d=Math.abs(GX[i]-x);if(d<bd){bd=d;bi=i}}return bi};
 function primScene(narrow){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;

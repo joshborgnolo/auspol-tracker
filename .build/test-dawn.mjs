@@ -1016,8 +1016,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(P.series.Women.every((_, i) => { const t = at("Women", i) + at("Men", i); return t > 99 && t <= 100.1; }), "women and men are all but the whole roll");
     ok(P.estimated.join() === "Gen Z,Millennials,Gen X,Boomers", "the generations are marked as estimates");
     for (const g of P.estimated) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of the roll`);
-    for (const g of ["Renting", "Mortgage", "Own outright", "University", "TAFE or trade", "Year 12 or less", "English only", "Other language", "Full time", "Part time", "Retired"])
-      ok(!P.series[g] && !P.fixed[g], `${g}: the roll doesn't record it, so no line is drawn`);
+    for (const g of ["Renting", "Mortgage", "Own outright", "Retired"])
+      ok(!P.series[g] && !P.fixed[g], `${g}: neither the roll nor the census gives it, so no line is drawn`);
+    /* the census's shares: from the counts in census-2021.json, among those who answered, one set adding to 100 */
+    const cen = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-2021.json"), "utf8"));
+    ok(!P.fixed["English only"] && P.fixed["Other language"].share > 15 && P.fixed["Other language"].share < 20, "English only (82%) has no line, as it would flatten the chart; Other language does");
+    for (const set of [["University", "TAFE or trade", "Year 12 or less"], ["Other language"]]) {
+      ok(set.every((g) => P.fixed[g] && P.fixed[g].basis === "census" && P.fixed[g].from > 2021.5 && P.fixed[g].from < 2021.7 && P.fixed[g].note && P.fixed[g].unit), `${set[0]}…: a census line from August 2021, with its own note and unit`);
+      ok(set.length < 2 || Math.abs(set.reduce((a, g) => a + P.fixed[g].share, 0) - 100) <= 0.2, `${set[0]}…: the census shares add to 100`);
+    }
+    const E = cen.education.counts, share = (n, d) => +(100 * n / d).toFixed(1);
+    ok(P.fixed.University.share === share(E["Postgraduate Degree Level"] + E["Graduate Diploma and Graduate Certificate Level"] + E["Bachelor Degree Level"], Object.entries(E).filter(([k]) => k !== "Not stated" && k !== "Supplementary Codes").reduce((a, [, v]) => a + v, 0)), "University is degrees over everyone with a stated level");
+    ok(P.fixed["Full time"].share + P.fixed["Part time"].share < 60 && P.fixed["Full time"].share > P.fixed["Part time"].share, "full time and part time are shares of all adults, not of workers");
+    ok(P.fixed["Other language"].unit === "% of citizens" && P.fixed.University.unit === "% of adults" && P.fixed["Lower earners (bottom 50%)"].from === undefined, "units: the language line is of citizens, the others adults; income is held across the window");
     /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
     const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));
     const nat = src.rolls.filter((r) => r.national);

@@ -1,0 +1,62 @@
+{
+  "_about": "ABS 2021 Census counts, read off TableBuilder on 2 December 2026 (data © Commonwealth of Australia, CC BY 4.0; TableBuilder adds small random adjustments, so a table's rows can miss its total by a few dozen people). Persons by place of usual residence, aged 18 and over (AGEP 18–115 summed). education and work: 'Census TableBuilder Basic' > '2021 Census - employment, income and education', AGEP in columns, HEAP (1-digit level) or LFSP in rows – every resident, because that dataset has no citizenship. language: '2021 Census - cultural diversity', AGEP in columns, LANP × CITP in rows, Australian citizens only (English from the 2-digit level of Northern European Languages; the rest from the 1-digit families). Nothing here for housing tenure (its only variable, TEND, sits in the dwelling dataset, which counts households and has no ages) or retirement (the census doesn't ask).",
+  "when": "2021-08",
+  "education": {
+    "universe": "residents aged 18 and over",
+    "counts": {
+      "Postgraduate Degree Level": 1359419,
+      "Graduate Diploma and Graduate Certificate Level": 495914,
+      "Bachelor Degree Level": 3609194,
+      "Advanced Diploma and Diploma Level": 1944951,
+      "Certificate III & IV Level": 3324933,
+      "Certificate I & II Level": 15904,
+      "Secondary Education - Years 10 and above": 5641149,
+      "Secondary Education - Years 9 and below": 1189879,
+      "Supplementary Codes": 678164,
+      "Not stated": 1638304
+    },
+    "printedTotal": 19897809,
+    "groups": {
+      "University": ["Postgraduate Degree Level", "Graduate Diploma and Graduate Certificate Level", "Bachelor Degree Level"],
+      "TAFE or trade": ["Advanced Diploma and Diploma Level", "Certificate III & IV Level", "Certificate I & II Level"],
+      "Year 12 or less": ["Secondary Education - Years 10 and above", "Secondary Education - Years 9 and below"]
+    }
+  },
+  "work": {
+    "universe": "residents aged 18 and over",
+    "counts": {
+      "Employed, worked full-time": 7076835,
+      "Employed, worked part-time": 3733857,
+      "Employed, away from work": 951733,
+      "Unemployed, looking for full-time work": 344677,
+      "Unemployed, looking for part-time work": 242611,
+      "Not in the labour force": 6387010,
+      "Not stated": 1161121
+    },
+    "printedTotal": 19897809,
+    "groups": {
+      "Full time": ["Employed, worked full-time"],
+      "Part time": ["Employed, worked part-time"]
+    }
+  },
+  "language": {
+    "universe": "Australian citizens aged 18 and over",
+    "counts": {
+      "English": 13275106,
+      "Northern European Languages (all, English included)": 13369318,
+      "Southern European Languages": 558862,
+      "Eastern European Languages": 289736,
+      "Southwest and Central Asian Languages": 394982,
+      "Southern Asian Languages": 475537,
+      "Southeast Asian Languages": 460565,
+      "Eastern Asian Languages": 505531,
+      "Australian Indigenous Languages": 51578,
+      "Other Languages": 101914,
+      "Supplementary codes": 20977,
+      "Not stated": 141971
+    },
+    "printedTotal": 16370997,
+    "english": "English",
+    "families": ["Northern European Languages (all, English included)", "Southern European Languages", "Eastern European Languages", "Southwest and Central Asian Languages", "Southern Asian Languages", "Southeast Asian Languages", "Eastern Asian Languages", "Australian Indigenous Languages", "Other Languages"]
+  }
+}
