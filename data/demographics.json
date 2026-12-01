@@ -16176,6 +16176,315 @@
     "oth": 5,
     "und": 5
    }
+  },
+  {
+   "pollster": "YouGov",
+   "date": "2026-12-01",
+   "dateStart": "2026-11-24",
+   "dateEnd": "2026-12-01",
+   "sample": 1520,
+   "article": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8",
+   "source": "https://e.infogram.com/_/Orvj9oD09GfgoksEFq2Z",
+   "read": "published table",
+   "dims": {
+    "gender": {
+     "Men": {
+      "alp": 25,
+      "lnp": 24,
+      "onp": 30,
+      "grn": 11,
+      "oth": 10
+     },
+     "Women": {
+      "alp": 23,
+      "lnp": 23,
+      "onp": 24,
+      "grn": 17,
+      "oth": 13
+     }
+    },
+    "age": {
+     "18–34": {
+      "alp": 27,
+      "lnp": 11,
+      "onp": 18,
+      "grn": 30,
+      "oth": 14
+     },
+     "35–49": {
+      "alp": 26,
+      "lnp": 22,
+      "onp": 25,
+      "grn": 14,
+      "oth": 13
+     },
+     "50+": {
+      "alp": 22,
+      "lnp": 30,
+      "onp": 32,
+      "grn": 6,
+      "oth": 10
+     }
+    },
+    "generation": {
+     "Gen Z": {
+      "alp": 25,
+      "lnp": 8,
+      "onp": 15,
+      "grn": 36,
+      "oth": 16
+     },
+     "Millennials": {
+      "alp": 28,
+      "lnp": 18,
+      "onp": 24,
+      "grn": 17,
+      "oth": 13
+     },
+     "Gen X": {
+      "alp": 25,
+      "lnp": 28,
+      "onp": 31,
+      "grn": 9,
+      "oth": 7
+     },
+     "Boomers": {
+      "alp": 21,
+      "lnp": 32,
+      "onp": 32,
+      "grn": 4,
+      "oth": 11
+     },
+     "Silent": {
+      "alp": 6,
+      "lnp": 30,
+      "onp": 47,
+      "grn": 2,
+      "oth": 15
+     }
+    },
+    "state": {
+     "NSW": {
+      "alp": 25,
+      "lnp": 21,
+      "onp": 29,
+      "grn": 12,
+      "oth": 13
+     },
+     "Vic": {
+      "alp": 21,
+      "lnp": 28,
+      "onp": 24,
+      "grn": 17,
+      "oth": 10
+     },
+     "Qld": {
+      "alp": 23,
+      "lnp": 22,
+      "onp": 28,
+      "grn": 14,
+      "oth": 13
+     },
+     "SA": {
+      "alp": 23,
+      "lnp": 16,
+      "onp": 34,
+      "grn": 13,
+      "oth": 14
+     },
+     "WA": {
+      "alp": 29,
+      "lnp": 24,
+      "onp": 26,
+      "grn": 13,
+      "oth": 8
+     },
+     "ACT/NT/Tas": {
+      "alp": 36,
+      "lnp": 24,
+      "onp": 15,
+      "grn": 15,
+      "oth": 10
+     }
+    },
+    "location": {
+     "Inner metro": {
+      "alp": 30,
+      "lnp": 23,
+      "onp": 19,
+      "grn": 19,
+      "oth": 9
+     },
+     "Outer metro": {
+      "alp": 24,
+      "lnp": 23,
+      "onp": 29,
+      "grn": 13,
+      "oth": 11
+     },
+     "Provincial": {
+      "alp": 29,
+      "lnp": 22,
+      "onp": 25,
+      "grn": 12,
+      "oth": 11
+     },
+     "Rural": {
+      "alp": 15,
+      "lnp": 24,
+      "onp": 37,
+      "grn": 11,
+      "oth": 14
+     }
+    },
+    "children": {
+     "Children under 18": {
+      "alp": 30,
+      "lnp": 22,
+      "onp": 26,
+      "grn": 11,
+      "oth": 11
+     },
+     "Children 18+": {
+      "alp": 20,
+      "lnp": 30,
+      "onp": 34,
+      "grn": 6,
+      "oth": 10
+     },
+     "No children": {
+      "alp": 23,
+      "lnp": 16,
+      "onp": 20,
+      "grn": 27,
+      "oth": 14
+     }
+    },
+    "working": {
+     "Full time": {
+      "alp": 30,
+      "lnp": 22,
+      "onp": 25,
+      "grn": 13,
+      "oth": 10
+     },
+     "Part time": {
+      "alp": 19,
+      "lnp": 20,
+      "onp": 29,
+      "grn": 19,
+      "oth": 13
+     },
+     "Retired": {
+      "alp": 23,
+      "lnp": 32,
+      "onp": 30,
+      "grn": 5,
+      "oth": 10
+     }
+    },
+    "income": {
+     "Under $100k": {
+      "alp": 21,
+      "lnp": 22,
+      "onp": 32,
+      "grn": 12,
+      "oth": 12
+     },
+     "$100k or more": {
+      "alp": 28,
+      "lnp": 24,
+      "onp": 24,
+      "grn": 14,
+      "oth": 10
+     }
+    },
+    "education": {
+     "Year 12 or less": {
+      "alp": 25,
+      "lnp": 21,
+      "onp": 32,
+      "grn": 12,
+      "oth": 10
+     },
+     "TAFE or college": {
+      "alp": 31,
+      "lnp": 24,
+      "onp": 16,
+      "grn": 16,
+      "oth": 13
+     },
+     "University": {
+      "alp": 35,
+      "lnp": 24,
+      "onp": 15,
+      "grn": 14,
+      "oth": 12
+     }
+    },
+    "language": {
+     "English only": {
+      "alp": 23,
+      "lnp": 23,
+      "onp": 29,
+      "grn": 14,
+      "oth": 11
+     }
+    },
+    "housing": {
+     "Own outright": {
+      "alp": 22,
+      "lnp": 33,
+      "onp": 29,
+      "grn": 7,
+      "oth": 9
+     },
+     "Mortgage": {
+      "alp": 28,
+      "lnp": 25,
+      "onp": 26,
+      "grn": 12,
+      "oth": 10
+     },
+     "Renting": {
+      "alp": 25,
+      "lnp": 11,
+      "onp": 31,
+      "grn": 19,
+      "oth": 14
+     }
+    },
+    "class": {
+     "Well off": {
+      "alp": 35,
+      "lnp": 25,
+      "onp": 19,
+      "grn": 11,
+      "oth": 10
+     },
+     "Middle class": {
+      "alp": 26,
+      "lnp": 27,
+      "onp": 22,
+      "grn": 14,
+      "oth": 11
+     },
+     "Working class": {
+      "alp": 22,
+      "lnp": 19,
+      "onp": 32,
+      "grn": 14,
+      "oth": 12
+     }
+    }
+   },
+   "total": {
+    "alp": 24,
+    "lnp": 23,
+    "onp": 27,
+    "grn": 14,
+    "oth": 12
+   }
   }
  ],
  "skipped": [

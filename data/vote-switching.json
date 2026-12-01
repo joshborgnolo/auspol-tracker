@@ -2055,6 +2055,81 @@
     "ind": 6,
     "oth": 6
    }
+  },
+  {
+   "pollster": "YouGov",
+   "date": "2026-12-01",
+   "dateStart": "2026-11-24",
+   "sample": 1520,
+   "article": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8",
+   "onp": 27,
+   "source": "https://e.infogram.com/_/Orvj9oD09GfgoksEFq2Z",
+   "read": "published table",
+   "rows": {
+    "alp": {
+     "alp": 62,
+     "lnp": 12,
+     "onp": 14,
+     "grn": 7,
+     "community-strong-australia": 1,
+     "ind": 2,
+     "oth": 2
+    },
+    "lnp": {
+     "alp": 2,
+     "lnp": 55,
+     "onp": 40,
+     "grn": 0,
+     "community-strong-australia": 0,
+     "ind": 1,
+     "oth": 2
+    },
+    "grn": {
+     "alp": 8,
+     "lnp": 1,
+     "onp": 3,
+     "grn": 83,
+     "community-strong-australia": 0,
+     "ind": 2,
+     "oth": 3
+    },
+    "onp": {
+     "alp": 1,
+     "lnp": 5,
+     "onp": 91,
+     "grn": 0,
+     "community-strong-australia": 0,
+     "ind": 0,
+     "oth": 3
+    },
+    "ind": {
+     "alp": 18,
+     "lnp": 2,
+     "onp": 9,
+     "grn": 11,
+     "community-strong-australia": 14,
+     "ind": 45,
+     "oth": 1
+    },
+    "oth": {
+     "alp": 7,
+     "lnp": 12,
+     "onp": 34,
+     "grn": 3,
+     "community-strong-australia": 1,
+     "ind": 3,
+     "oth": 40
+    }
+   },
+   "total": {
+    "alp": 24,
+    "lnp": 23,
+    "onp": 27,
+    "grn": 14,
+    "community-strong-australia": 2,
+    "ind": 5,
+    "oth": 5
+   }
   }
  ],
  "skipped": [

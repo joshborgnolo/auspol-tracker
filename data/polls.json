@@ -6855,6 +6855,23 @@
         "Nat": 4
       },
       "url": "https://www.roymorgan.com/findings/10401-federal-voting-intention-november-30-2026"
+    },
+    {
+      "date": "2026-12-01",
+      "dateStart": "2026-11-24",
+      "pollster": "YouGov",
+      "client": "News24",
+      "sample": 1520,
+      "alp": 24,
+      "lnp": 23,
+      "grn": 14,
+      "onp": 27,
+      "ind": 5,
+      "oth": 7,
+      "tpp_alp": 50,
+      "tpp_lnp": 50,
+      "published": "2026-12-01T21:00",
+      "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8"
     }
   ],
   "ppm": [
@@ -7778,6 +7795,15 @@
       "firm": "DemosAU",
       "alb": 37,
       "opp": 38,
+      "oppName": "Taylor",
+      "han": null,
+      "extra": null
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "YouGov",
+      "alb": 37,
+      "opp": 45,
       "oppName": "Taylor",
       "han": null,
       "extra": null
@@ -9972,6 +9998,24 @@
       },
       "url": "https://essentialreport.com.au/reports/25th-november-2026",
       "published": "2026-11-26T01:00"
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "YouGov",
+      "alb": -33,
+      "opp": 1,
+      "oppName": "Taylor",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 31,
+          "dis": 64
+        },
+        "opp": {
+          "app": 43,
+          "dis": 42
+        }
+      }
     }
   ],
   "ppmHeadToHead": [
@@ -10118,6 +10162,12 @@
       "firm": "YouGov",
       "alb": 52,
       "han": 38
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "YouGov",
+      "alb": 48,
+      "han": 42
     }
   ],
   "altTpp": [
@@ -10539,6 +10589,12 @@
       "date": "2026-11-29",
       "firm": "Roy Morgan",
       "alpVsOnp_alp": 53.5,
+      "lnpVsOnp_lnp": null
+    },
+    {
+      "date": "2026-12-01",
+      "firm": "YouGov",
+      "alpVsOnp_alp": 52,
       "lnpVsOnp_lnp": null
     }
   ],

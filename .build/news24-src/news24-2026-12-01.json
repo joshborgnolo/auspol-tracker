@@ -1,0 +1,104 @@
+{
+  "source": "news24 (Pulse topic page)",
+  "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8",
+  "published": "2026-12-01T21:00",
+  "fieldwork": {
+    "date": "2026-12-01",
+    "dateStart": "2026-11-24",
+    "sample": 1520
+  },
+  "vi": {
+    "alp": 24,
+    "lnp": 23,
+    "onp": 27,
+    "grn": 14,
+    "ind": 5,
+    "oth": 7,
+    "tpp_alp": 50,
+    "tpp_lnp": 50
+  },
+  "satisfaction": {
+    "pmApp": 31,
+    "pmDis": 64,
+    "pmNet": -33,
+    "oppApp": 43,
+    "oppDis": 42,
+    "oppNet": 1
+  },
+  "ppm": {
+    "alb": 37,
+    "opp": 45,
+    "albVsHanson": 48,
+    "hanson": 42
+  },
+  "altTpp": {
+    "alpVsOnp_alp": 52,
+    "alpVsOnp_onp": 48
+  },
+  "infogram": {
+    "via": "anon",
+    "ids": [
+      "_/pPvS6K69xweKbDq5WyZz",
+      "_/CfArcCVlkCykFr1JUU8v",
+      "_/mFlBjnrlslQn4B3eovNd",
+      "_/Orvj9oD09GfgoksEFq2Z",
+      "_/vUBzZiZSHbK7H2gSNUYQ"
+    ],
+    "kinds": [
+      "horserace",
+      "approvals",
+      "tpp",
+      "crosstab",
+      "ppm"
+    ],
+    "window": {
+      "start": "2026-11-24",
+      "end": "2026-12-01"
+    },
+    "vi": {
+      "alp": 24,
+      "lnp": 23,
+      "onp": 27,
+      "grn": 14,
+      "ind": 5,
+      "oth": 7
+    },
+    "tpp": {
+      "tpp_alp": 50,
+      "tpp_lnp": 50
+    },
+    "altTpp": {
+      "alpVsOnp_alp": 52,
+      "alpVsOnp_onp": 48
+    },
+    "approval": {
+      "alb": {
+        "app": 31,
+        "dis": 64,
+        "unc": 5
+      },
+      "opp": {
+        "app": 43,
+        "dis": 42,
+        "unc": 15
+      },
+      "oppName": "taylor"
+    },
+    "ppm": [
+      {
+        "alb": 48,
+        "dk": 10,
+        "opp": 42,
+        "oppRaw": "Pauline Hanson",
+        "table": "ppm"
+      },
+      {
+        "alb": 37,
+        "dk": 18,
+        "opp": 45,
+        "oppRaw": "Angus Taylor",
+        "table": "ppm"
+      }
+    ]
+  }
+}

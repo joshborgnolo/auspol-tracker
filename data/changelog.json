@@ -3,11 +3,11 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 50.1
+      "alp": 50
     },
-    "imp": 50.1,
-    "pub": 47.5,
-    "on": 51,
+    "imp": 50,
+    "pub": 47.8,
+    "on": 50.6,
     "momSig": false,
     "flows": {
       "grn": 88.2,
@@ -223,14 +223,18 @@
       "2026-11-19|Newspoll",
       "2026-11-22|DemosAU",
       "2026-11-24|Essential",
-      "2026-11-29|Roy Morgan"
+      "2026-11-29|Roy Morgan",
+      "2026-12-01|YouGov"
     ],
     "moves": {
       "lnp|education|University": 1,
+      "lnp|housing|Renting": -1,
       "lnp|state|Vic": 1,
+      "onp|education|TAFE or trade": -1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|state|WA": -1,
+      "oth|age|18–34": 1,
       "oth|generation|Gen Z": 1
     },
     "movesMeta": {
@@ -242,13 +246,29 @@
         "r0": 0.98,
         "r1": 1.08
       },
+      "lnp|housing|Renting": {
+        "party": "lnp",
+        "group": "Renting",
+        "setLabel": "By housing",
+        "model": true,
+        "r0": 0.69,
+        "r1": 0.59
+      },
       "lnp|state|Vic": {
         "party": "lnp",
         "group": "Vic",
         "setLabel": "By state",
         "model": true,
         "r0": 1.01,
-        "r1": 1.19
+        "r1": 1.2
+      },
+      "onp|education|TAFE or trade": {
+        "party": "onp",
+        "group": "TAFE or trade",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 1.31,
+        "r1": 1.12
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -256,7 +276,7 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.28,
-        "r1": 0.45
+        "r1": 0.46
       },
       "onp|location|Inner metro": {
         "party": "onp",
@@ -264,7 +284,7 @@
         "setLabel": "By location",
         "model": true,
         "r0": 0.55,
-        "r1": 0.68
+        "r1": 0.69
       },
       "onp|state|WA": {
         "party": "onp",
@@ -272,7 +292,15 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.19,
-        "r1": 1.02
+        "r1": 1.01
+      },
+      "oth|age|18–34": {
+        "party": "oth",
+        "group": "18–34",
+        "setLabel": "By age",
+        "model": true,
+        "r0": 0.82,
+        "r1": 1
       },
       "oth|generation|Gen Z": {
         "party": "oth",
@@ -280,23 +308,23 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.71,
-        "r1": 1.12
+        "r1": 1.13
       }
     },
     "prim": {
-      "alp": 26.4,
+      "alp": 26.2,
       "grn": 13.4,
-      "lnp": 25.3,
-      "onp": 24.8,
-      "oth": 10.1
+      "lnp": 25,
+      "onp": 25.5,
+      "oth": 10
     },
     "leaders": {
-      "alb_fav": -25.4,
-      "alb_net": -25.3,
+      "alb_fav": -26.3,
+      "alb_net": -26.2,
       "hanson_fav": -2.2,
       "hanson_net": 1.4,
-      "taylor_fav": 3.5,
-      "taylor_net": -2.8
+      "taylor_fav": 7.8,
+      "taylor_net": 2.7
     },
     "lean": {
       "key": "alp_lnp|imp",
@@ -305,18 +333,18 @@
         "Essential": -0.5,
         "Fox & Hedgehog": -0.8,
         "Freshwater": -0.4,
-        "Newspoll": 1.7,
+        "Newspoll": 1.6,
         "RedBridge/Accent": -0.2,
         "Resolve": 0.7,
         "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
-        "YouGov": 0.2
+        "YouGov": 0.1
       }
     },
     "dir": {
       "right": 23.1,
       "wrong": 62.2,
-      "net": -39
+      "net": -39.1
     },
     "issLead": {
       "climate": "alp",
@@ -339,10 +367,12 @@
       "security": "National security"
     },
     "sig": {
-      "prim|lnp": 1
+      "lead|taylor_fav": 1,
+      "lead|taylor_net": 1
     },
     "sigMeta": {
-      "prim|lnp": "the Coalition’s primary vote"
+      "lead|taylor_fav": "Taylor’s net favourability",
+      "lead|taylor_net": "Taylor’s net approval"
     },
     "conf": {
       "business": 81.7,
@@ -1235,6 +1265,49 @@
       "label": "30 Nov 2026",
       "kind": "finding",
       "text": "University voters (by education) no longer show a significant move toward One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "poll",
+      "text": "YouGov (fieldwork 24 Nov–1 Dec, n=1,520) added — the two-party preferred estimate moved 50.1 → 50.0 (Labor v the Coalition, implied flows). Primary votes: Labor 26.4 → 26.2, the Coalition 25.3 → 25.0, One Nation 24.8 → 25.5, others 10.1 → 10.0. Leader ratings: Albanese’s net approval −25.3 → −26.2, Albanese’s net favourability −25.4 → −26.3, Taylor’s net approval −2.8 → +2.7, Taylor’s net favourability +3.5 → +7.8. House effect (Labor v the Coalition, implied flows; positive leans Labor): YouGov +0.2 → +0.1.",
+      "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8"
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month rise in the Coalition’s primary vote is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "The rise in Taylor’s net favourability over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "The rise in Taylor’s net approval over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "Renting voters (by housing) now show a significant move away from the Coalition relative to all voters since polling day (0.69× → 0.59× the national share)."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "TAFE or trade voters (by education) now show a significant move away from One Nation relative to all voters since polling day (1.31× → 1.12× the national share)."
+    },
+    {
+      "date": "2026-12-01",
+      "label": "1 Dec 2026",
+      "kind": "finding",
+      "text": "18–34 voters (by age) now show a significant move toward others relative to all voters since polling day (0.82× → 1.00× the national share)."
     }
   ]
 }
