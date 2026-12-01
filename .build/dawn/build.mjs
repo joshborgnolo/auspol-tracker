@@ -501,13 +501,14 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     write(disagreeFile, h);
   }
   /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
-  const PV = mainData.accuracy ? resultsData(mainData) : null;
+  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8"))) : null;
   const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
-    markup: { stats: (P) => resultsMarkup(P).stats },
     fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
       pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
-      lastYear: (P) => P.readings.pub.cycles[0].year } });
+      primaryHead: (P) => P.primaries[0].head, primaryDek: (P) => P.primaries[0].dek,
+      lastYear: (P) => P.readings.pub.cycles[0].year },
+    markup: { stats: (P) => resultsMarkup(P).stats, yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
   /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under
      a sunrise of its findings. Its script and data are sidecars of this page's own, hashed */
   let opinionFile = null;

@@ -1230,7 +1230,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const M = await import("./dawn/results-data.mjs");
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
-  const D = ctx.window.AUSPOL, P = M.resultsData(D), R = P.readings.pub, S = D.accuracy;
+  const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
+  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
   eq(R.cycles.length, S.cycles.length, "results: every election");
@@ -1253,6 +1254,30 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(M.recordDek(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "In 2025 all two pollsters understated Labor, by 2.0 points on average; in 2022 all two overstated it.", "results: the dek's two elections");
   eq(M.recordDek(rd(cyc(2025, -2, false))), "In 2025 the final polls’ average understated Labor by 2.0 points.", "results: a split field");
   eq(M.recordDek(rd(cyc(2025, .01, false))), "In 2025 the final polls’ average matched the result.", "results: on the result");
+  /* each final poll's primaries: found for every poll the record scores, and the same poll */
+  const PR = P.primaries;
+  eq(PR.length, S.cycles.length, "primaries: every election");
+  eq(PR.reduce((t, c) => t + c.rows.length, 0), R.polls, "primaries: every final poll");
+  for (const c of PR) {
+    const acc = S.cycles.find((q) => q.year === c.year);
+    ok(c.tpp === acc.result && c.rows.every((x) => acc.houses.some((h) => h.firm === x.firm && h.date === x.date && h.alp2pp === x.tpp.pub[0])), `primaries ${c.year}: the record's own polls`);
+    ok(c.rows.every((x, i) => (!i || c.rows[i - 1].avg <= x.avg) && x.v.alp > 0 && x.v.lnp > 0), `primaries ${c.year}: both majors, closest first`);
+    /* a total far from 100 would mean the wrong row, or a party dropped from it */
+    ok(c.rows.every((x) => { const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0); return x.und ? Math.abs(t + x.und - 100) < 0.02 : t >= 98 && t <= 102; }), `primaries ${c.year}: each poll adds up`);
+  }
+  const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
+  eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
+  eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: 3, oth: 7 }, { ...count, onp: null, oth: 10 }).miss.oth, 0, "primaries: and the other way round");
+  eq(M.primaryRow({ alp: 40, lnp: 40, grn: null, onp: null, oth: 9, dlp: 5, dem: 6 }, count).v.oth, 20, "primaries: the DLP and Democrats are in Other");
+  eq(M.primaryResult({ alp: 50, lnp: 45, grn: 0, onp: 0, oth: 5 }).grn, null, "primaries: no vote, no column");
+  const short = M.primaryRow({ alp: 36, lnp: 36, grn: 9, onp: 3.6, oth: 5.4 }, count);
+  ok(short.und === 10 && short.miss.alp === 0 && short.v.alp === 36, "primaries: undecided shared out to score, printed as published");
+  const row = (firm, alp, lnp) => ({ firm, miss: { alp, lnp, grn: null, onp: null, oth: 0 } });
+  eq(M.primaryHead(2000, [row("A", .5, -.5), row("B", .2, -.2)]), "In 2000 the final polls’ average was within a point on every primary vote", "primaries: all close");
+  eq(M.primaryHead(2000, [row("A", -3, 1), row("B", -2, -1)]), "In 2000 both final polls understated Labor, by 2.5 points on average", "primaries: one way");
+  eq(M.primaryHead(2000, [row("A", 4, 1), row("B", -1, 0), row("C", 3, 0)]), "In 2000 the final polls’ biggest primary miss was on Labor: 2.0 points too high on average", "primaries: mixed");
+  eq(M.primaryHead(2000, [row("A", 1, -3)]), "In 2000 A’s final poll missed most on the Coalition, by 3.0 points", "primaries: a lone poll");
+  eq(M.primaryHead(2000, [row("A", .5, -.9)]), "In 2000 A’s final poll was within a point on every primary vote", "primaries: a lone poll close");
   /* the built page */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-pvr-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
@@ -1266,6 +1291,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const E = P.heads.pub;
   ok([E.elections.head, E.elections.dek, E.pollsters.current.head, M.resultsMarkup(P).chapeau, M.resultsMarkup(P).tally].every((w) => built.includes(w)), "results: its words are today's rules");
   ok(/name="robots" content="noindex"/.test(built), "results: unlisted");
+  ok(built.includes(PR[0].head) && PR.every((c) => built.includes(`<option value="${c.year}">`)) && built.includes("function filterSelect"), "primaries: the screen, every election in its menu");
   for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t)))
     ok(/href="(\.\.\/|#top)?(polls-vs-results\/)?"[^>]*>polls vs results</.test(fs.readFileSync(path.join(HERE, "dawn", t), "utf8")), `${t}'s menu lists polls vs results`);
 }

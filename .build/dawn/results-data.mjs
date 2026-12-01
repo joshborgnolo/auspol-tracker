@@ -92,14 +92,73 @@ export function pollsterDek(set, R) {
     : "Average miss in points, ignoring direction, for every pollster with two elections or more.";
 }
 
-export function resultsData(D) {
+/* ---- each final poll's primary votes ----
+   D.accuracy carries only the two-party figure, so each final poll is found again in data/polls.json
+   by its pollster and date (the record's own pick: the last row of that day with a two-party figure).
+   Figures stay as published. The Australian Democrats and the DLP are in a poll's Others, as they
+   are in the count's. */
+export const PRIM = ["alp", "lnp", "grn", "onp", "oth"];
+const WHOM = { alp: "Labor", lnp: "the Coalition", grn: "the Greens", onp: "One Nation", oth: "other parties" };
+/* under this total a poll has left its undecided in; they are shared out before it is scored */
+const SHORT = 98;
+
+export function primaryRow(p, result) {
+  const v = { alp: p.alp, lnp: p.lnp, grn: p.grn ?? null, onp: p.onp ?? null, oth: (p.oth || 0) + (p.dem || 0) + (p.dlp || 0) };
+  const sum = PRIM.reduce((t, k) => t + (v[k] || 0), 0), und = sum < SHORT ? r2(100 - sum) : null, scale = und ? 100 / sum : 1;
+  /* a party only one side names sits in the other side's Others: both Others are widened to match */
+  const lone = (a, b) => ["grn", "onp"].reduce((t, k) => t + (a[k] != null && b[k] == null ? a[k] : 0), 0);
+  const miss = Object.fromEntries(PRIM.map((k) => {
+    if (v[k] == null || result[k] == null) return [k, null];
+    return [k, r2(k === "oth" ? (v.oth + lone(v, result)) * scale - (result.oth + lone(result, v)) : v[k] * scale - result[k])];
+  }));
+  return { v, miss, und, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
+}
+
+/* the count as the primaries panel reads it: a party with no vote recorded had none to poll */
+export function primaryResult(e) {
+  return { alp: e.alp, lnp: e.lnp, grn: e.grn || null, onp: e.onp || null, oth: e.oth };
+}
+
+export function primaryHead(year, rows) {
+  const parties = PRIM.map((k) => ({ k, m: rows.map((r) => r.miss[k]) })).filter((p) => p.m.every((m) => m != null))
+    .map((p) => ({ ...p, avg: mean(p.m) })).sort((a, b) => Math.abs(b.avg) - Math.abs(a.avg));
+  const top = parties[0], n = rows.length;
+  const way = (v) => (v > 0 ? "overstated" : "understated");
+  if (n === 1) return +f1(top.avg) < 1
+    ? `In ${year} ${rows[0].firm}’s final poll was within a point on every primary vote`
+    : `In ${year} ${rows[0].firm}’s final poll missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
+  if (+f1(top.avg) < 1) return `In ${year} the final polls’ average was within a point on every primary vote`;
+  const allOne = top.m.every((m) => m > 0) || top.m.every((m) => m < 0);
+  if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}, by ${pts(top.avg)} on average`;
+  return `In ${year} the final polls’ biggest primary miss was on ${WHOM[top.k]}: ${pts(top.avg)} too ${top.avg > 0 ? "high" : "low"} on average`;
+}
+export function primaryDek(rows) {
+  const one = rows.length === 1;
+  return one ? "The one final poll’s primary votes, with its miss in points beneath." : "Each final poll’s primary votes, with the miss in points beneath. Closest first.";
+}
+
+export function primaries(D, source) {
+  const canon = (D.electionLean && D.electionLean.canon) || {};
+  return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
+    const result = primaryResult(source.elections["e" + c.year]);
+    const rows = c.houses.map((h) => {
+      const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
+      if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
+      return { firm: h.firm, date: h.date, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+    }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
+    return { year: c.year, result, tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
+      rows, head: primaryHead(c.year, rows), dek: primaryDek(rows) };
+  });
+}
+
+export function resultsData(D, source) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source) };
 }
 
 /* the opening panel, as published */
