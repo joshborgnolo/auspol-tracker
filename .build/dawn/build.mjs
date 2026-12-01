@@ -27,6 +27,7 @@ import { changelogData } from "./changelog-data.mjs";
 import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
+import { resultsData, resultsMarkup } from "./results-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 
@@ -499,6 +500,14 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     disagreeFile = path.join(out, "poll-disagreement", "index.html");
     write(disagreeFile, h);
   }
+  /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
+  const PV = mainData.accuracy ? resultsData(mainData) : null;
+  const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
+    markup: { stats: (P) => resultsMarkup(P).stats },
+    fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
+      recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
+      pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
+      lastYear: (P) => P.readings.pub.cycles[0].year } });
   /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under
      a sunrise of its findings. Its script and data are sidecars of this page's own, hashed */
   let opinionFile = null;
@@ -533,7 +542,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

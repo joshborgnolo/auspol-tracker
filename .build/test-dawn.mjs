@@ -601,7 +601,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "decidedness", "electoral-map", "feedback", "vote-switching", "preference-flows", "economy", "changelog"]) {
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
     /* two menus once linked a feedback page that was never built: every menu lists it, and every
@@ -1224,6 +1224,50 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/--cy7:/.test(built), "the pollsters' line colours are defined here");
   ok(/name="robots" content="noindex"/.test(built), "disagreement: unlisted");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html", "template-mood.html", "template-cycles.html"]) ok(/href="(\.\.\/)?poll-disagreement\/">poll disagreement</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists poll disagreement`);
+}
+/* polls vs results: the main site's How the final polls have done */
+{
+  const M = await import("./dawn/results-data.mjs");
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
+  const D = ctx.window.AUSPOL, P = M.resultsData(D), R = P.readings.pub, S = D.accuracy;
+  eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
+  eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
+  eq(R.cycles.length, S.cycles.length, "results: every election");
+  eq(R.polls, S.cycles.reduce((t, c) => t + c.houses.length, 0), "results: every final poll");
+  ok(R.high + R.low <= R.polls && R.cycles.every((c, i) => !i || c.year < R.cycles[i - 1].year), "results: newest first");
+  ok(R.cycles.every((c) => !c.oneWay || c.houses.length > 1), "results: one poll is never all one way");
+  ok(!R.current.some((f) => f.name === "Ipsos") && R.repeat.every((f) => f.n > 1), "results: who each list holds");
+  /* the heads' rules */
+  const f = (name, n, miss) => ({ name, n, miss });
+  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 2)]), "A has come closest; B has missed by most", "results: both ends");
+  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 1.04), f("C", 2, 2)]), "A and B have come closest; C has missed by most", "results: level to the tenth share a place");
+  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 2), f("Y", 1, 3)]), "Among pollsters with more than one election, A has come closest", "results: a lone election listed further out ends the claim of most");
+  eq(M.pollsterHead([f("Y", 1, .2), f("A", 3, 1), f("B", 2, 2)]), "Among pollsters with more than one election, B has missed by most", "results: or of closest");
+  eq(M.pollsterHead([f("A", 3, 1), f("B", 2, 1)]), "No pollster’s record stands apart", "results: all level");
+  eq(M.pollsterHead([f("A", 3, 1)]), "How each pollster has done", "results: one record ranks nothing");
+  const cyc = (year, err, oneWay, n = 2) => ({ year, err, oneWay, houses: Array.from({ length: n }, () => ({ err })) });
+  const rd = (...cycles) => ({ meanAbs: 1, cycles });
+  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "Final polls have missed by 1.0 point on average, in both directions", "results: both ways");
+  eq(M.recordHead(rd(cyc(2025, -2, true), cyc(2022, 1, false))), "Final polls have missed by 1.0 point on average", "results: one way alone");
+  eq(M.recordDek(rd(cyc(2025, -2, true), cyc(2022, 1, true))), "In 2025 all two pollsters understated Labor, by 2.0 points on average; in 2022 all two overstated it.", "results: the dek's two elections");
+  eq(M.recordDek(rd(cyc(2025, -2, false))), "In 2025 the final polls’ average understated Labor by 2.0 points.", "results: a split field");
+  eq(M.recordDek(rd(cyc(2025, .01, false))), "In 2025 the final polls’ average matched the result.", "results: on the result");
+  /* the built page */
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-pvr-"));
+  fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
+  for (const f of fs.readdirSync(path.join(ROOT, "assets", "fonts"))) if (f.startsWith("commissioner")) fs.writeFileSync(path.join(tmp, "assets", "fonts", f), "");
+  fs.mkdirSync(path.join(tmp, "data"));
+  fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
+  const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
+  fs.rmSync(tmp, { recursive: true, force: true });
+  ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "results: every placeholder filled");
+  new vm.Script(built.slice(built.lastIndexOf("<script>", built.indexOf("function electionChart")) + 8, built.indexOf("</script>", built.indexOf("function electionChart")))); n++;
+  const E = P.heads.pub;
+  ok([E.elections.head, E.elections.dek, E.pollsters.current.head, M.resultsMarkup(P).chapeau, M.resultsMarkup(P).tally].every((w) => built.includes(w)), "results: its words are today's rules");
+  ok(/name="robots" content="noindex"/.test(built), "results: unlisted");
+  for (const t of fs.readdirSync(path.join(HERE, "dawn")).filter((t) => /^template.*\.html$/.test(t)))
+    ok(/href="(\.\.\/|#top)?(polls-vs-results\/)?"[^>]*>polls vs results</.test(fs.readFileSync(path.join(HERE, "dawn", t), "utf8")), `${t}'s menu lists polls vs results`);
 }
 /* decidedness */
 {
