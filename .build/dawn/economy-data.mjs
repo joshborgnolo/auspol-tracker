@@ -346,37 +346,104 @@ export const oecdMedians = () => OECD_STOCK_YEARS.map((year, i) => [year, median
 /* census counts of every private dwelling, occupied and unoccupied, 1911 to 1961, from Year Book
    Australia 1964, chapter XI, "Dwellings: Australia, censuses": [year, occupied private,
    unoccupied, residents counted with them where the chapter prints it]. They leave out dwellings
-   occupied solely by "full-blood Aboriginals", as the population then did. They are not drawn: no
-   official count with the empty homes was found for 1966 to 2006, and beside fifty years of nothing
-   they squeezed the later count into a corner. The note says how far each figure moved from the first
-   to the last. The chart's own line, from September 2011, is the ABS's quarterly count
-   (population.json's stock) */
+   occupied solely by "full-blood Aboriginals", as the population then did. Not drawn: the note says
+   how far each figure moved from the first to the last */
 export const CENSUS_DWELLINGS = [
   [1911, 894389, 33473], [1921, 1107010, 51163], [1933, 1509671, 68772], [1947, 1873623, 47041],
   [1954, 2343421, 112594, 8986530], [1961, 2781945, 194114, 10508186],
 ];
-/* [[date, homes per 1,000 residents, residents per home]] for each of the two runs. A census year
-   without its printed count takes the mid-year population, halfway between the year ends either side */
+/* every private dwelling, empty ones included, at each census from 1961: [census date, dwellings].
+   What the estimate before the quarterly count is fixed to.
+   1961 to 1986: Year Book Australia 1989, chapter 20, "Dwellings: Australia: census years",
+   occupied private + unoccupied. 1986 adds its 77,094 occupied caravans in caravan parks, which it
+   lists apart and which are private dwellings from 1991 (before 1986 each park was one non-private
+   dwelling, and they can't be had).
+   1991: Australian Social Trends 1994 (ABS 4102.0), "Numbers and types of private dwellings", in
+   thousands as printed; its caravans are in (ABS census working paper 95/1).
+   1996 to 2021: census QuickStats, Australia, "All private dwellings" (including unoccupied; 1996
+   is printed beside 2001's). Add 2026 when it is out */
+export const CARAVANS_1986 = 77094;
+export const CENSUS_ALL_DWELLINGS = [
+  ["1961-06-30", 2781945 + 194114], ["1966-06-30", 3155340 + 263873], ["1971-06-30", 3670553 + 339057],
+  ["1976-06-30", 4140521 + 431200], ["1981-06-30", 4668909 + 469742], ["1986-06-30", 5187422 + CARAVANS_1986 + 543539],
+  ["1991-08-06", 6450000], ["1996-08-06", 7175237], ["2001-08-07", 7790079], ["2006-08-08", 8426559],
+  ["2011-08-09", 9117033], ["2016-08-09", 9901496], ["2021-08-10", 10852208],
+];
+/* homes completed, added up, read at any date: a quarter's homes spread evenly over it */
+function completedTo(completed) {
+  let run = 0;
+  const set = completed.map(([d, n], i) => [Date.parse(d), (run += i ? n : 0)]);
+  return (date) => {
+    const t = Date.parse(date), i = set.findIndex((p) => p[0] >= t);
+    if (i < 1) { if (i === 0 && set[0][0] === t) return 0; throw new Error("economy housing: no completions at " + date); }
+    const [a, x] = set[i - 1], [b, y] = set[i];
+    return x + (y - x) * (t - a) / (b - a);
+  };
+}
+/* between two censuses, [date, count], the homes are added as they were completed: whatever the
+   censuses differ by, shared out in step with completions */
+const between = (done, [a, x], [b, y], date) => x + (y - x) * (done(date) - done(a)) / (done(b) - done(a));
+/* how far out that is: each census in turn left out and read from the two beside it, as a % of its
+   own count. Those two are about ten years apart, twice the gap the estimate itself has to fill */
+export function estimateMiss(completed, censuses = CENSUS_ALL_DWELLINGS) {
+  const done = completedTo(completed);
+  const misses = censuses.slice(1, -1).map(([d, n], i) => Math.abs(between(done, censuses[i], censuses[i + 2], d) / n - 1) * 100);
+  return { mean: misses.reduce((s, v) => s + v, 0) / misses.length, worst: Math.max(...misses), n: misses.length };
+}
+/* dwellings at any date before the quarterly count, on that count's footing: the censuses count a
+   little higher than the ABS's series, so all are scaled by what makes the two meet at its first
+   quarter */
+export function dwellingEstimate(population) {
+  const done = completedTo(population.completed), c = CENSUS_ALL_DWELLINGS;
+  const censusBasis = (date) => {
+    const i = Math.max(1, c.findIndex((q) => q[0] >= date));
+    return between(done, c[i - 1], c[i], date);
+  };
+  const [joinDate, joinK] = population.stock[0], scale = joinK * 1000 / censusBasis(joinDate);
+  /* 1.5% under at the join when built: far from that, one of the two isn't what it was */
+  if (!(scale > 0.97 && scale < 1.02)) throw new Error("economy housing: the censuses and the ABS dwelling count no longer meet (" + scale.toFixed(4) + ")");
+  return { at: (date) => censusBasis(date) * scale, scale, join: joinDate };
+}
+/* the step in the resident population in 1971, when the count of people present gave way to the
+   estimated resident population: the year's change that births, deaths and migration don't make */
+export function populationStep(history) {
+  const row = (y) => history.rows.find((r) => r[0] === y);
+  const was = row(1970), [, pop, births, deaths, migration] = row(1971);
+  return (pop - was[1] - (births - deaths + migration)) / was[1] * 100;
+}
+/* [[date, homes per 1,000 residents, residents per home]] for each run: the censuses to 1961, the
+   estimate to the quarterly count's first quarter (calendar years to 1980, then quarters, as the
+   population is counted), and the count itself. A census year without its printed count takes the
+   mid-year population, halfway between the year ends either side */
 export function standing(population, history) {
   const yearEnd = new Map(history.rows.map((r) => [r[0], r[1]]));
   const both = (date, homes, people) => [date, homes / people * 1000, people / homes];
   const census = CENSUS_DWELLINGS.map(([y, occupied, empty, counted]) => both(y + "-06-30", occupied + empty, counted || (yearEnd.get(y - 1) + yearEnd.get(y)) / 2));
   const residents = new Map(population.rows.map((r) => [r[0], r[1]]));
   const quarters = population.stock.filter(([d]) => residents.has(d)).map(([d, n]) => both(d, n, residents.get(d)));
-  return { census, quarters };
+  const homes = dwellingEstimate(population), from = +CENSUS_ALL_DWELLINGS[0][0].slice(0, 4), byQuarter = population.rows[0][0];
+  const years = history.rows.filter(([y]) => y >= from && y + "-12-31" < byQuarter).map(([y, pop]) => both(y + "-12-31", homes.at(y + "-12-31"), pop));
+  const recent = population.rows.filter(([d]) => d <= homes.join).map(([d, pop]) => both(d, homes.at(d) / 1000, pop));
+  return { census, quarters, estimate: [...years, ...recent], scale: homes.scale };
 }
 const monthOf = (iso) => MONF[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
-/* the latest beside the quarterly count's first: within 1% is the same */
-export function standingHead(quarters, key) {
-  const [first, now] = [quarters[0], quarters.at(-1)];
+/* the latest count beside where the chart begins. That first figure is the estimate's, so it is
+   said round, and within 2% of the latest is the same: the estimate and the 1971 step are each
+   about that rough */
+export function standingHead(estimate, quarters, key) {
+  const [first, now] = [estimate[0], quarters.at(-1)];
   const i = key === "person" ? 1 : 2, say = (v) => (key === "person" ? String(Math.round(v)) : v.toFixed(2));
+  const about = (v) => (key === "person" ? String(Math.round(v / 10) * 10) : v.toFixed(1));
   const lead = key === "person" ? "There were " + say(now[i]) + " homes for every 1,000 residents in " + monthOf(now[0])
     : "There were " + say(now[i]) + " residents for every home in " + monthOf(now[0]);
-  return Math.abs(now[i] / first[i] - 1) < 0.01 ? lead + ", about the same as in " + monthOf(first[0])
-    : lead + (now[i] > first[i] ? ", up from " : ", down from ") + say(first[i]) + " in " + monthOf(first[0]);
+  const year = first[0].slice(0, 4);
+  return Math.abs(now[i] / first[i] - 1) < 0.02 ? lead + ", about the same as in " + year
+    : lead + (now[i] > first[i] ? ", up from about " : ", down from about ") + about(first[i]) + " in " + year;
 }
 export function standingData(population, history) {
-  const { census, quarters } = standing(population, history);
+  const { census, quarters, estimate, scale } = standing(population, history);
+  const miss = estimateMiss(population.completed), step = Math.round(populationStep(history));
+  const lowered = (Math.abs(1 - scale) * 100).toFixed(1);
   const views = {};
   for (const [key, i] of [["person", 1], ["ratio", 2]]) {
     const say = (v) => (key === "person" ? String(Math.round(v)) : v.toFixed(2));
@@ -388,13 +455,21 @@ export function standingData(population, history) {
     views[key] = {
       lanes: [
         lane(quarters, { id: "stockQuarters", name: "Australia", abbr: "Australia", color: "var(--kb)" }),
+        /* noEnd: it stops in 2011, so no figure of its own stands at the chart's right-hand edge */
+        lane(estimate, { id: "stockEstimate", name: "Estimate", abbr: "Estimate", color: "var(--kb)", dash: "2 3", noEnd: true }),
         ...(key === "person" ? [oecdLane] : []),
       ],
-      head: standingHead(quarters, key),
+      split: { x: r4(isoX("1971-06-30")), s: "New population count" },
+      head: standingHead(estimate, quarters, key),
       note: (key === "person" ? "Every home standing for each 1,000 residents, empty ones included." : "Everyone living here for each home standing, empty ones included.")
         + " Australia: the ABS’s residential dwellings, quarterly from " + monthOf(quarters[0][0]) + ", over its population."
-        + " Longer ago: at the censuses, " + (key === "person" ? "homes per 1,000 residents rose" : "residents per home fell") + " from " + say(census[0][i]) + " in " + CENSUS_DWELLINGS[0][0]
-        + " to " + say(census.at(-1)[i]) + " in " + CENSUS_DWELLINGS.at(-1)[0] + " (Year Book Australia 1964; Aboriginal people not then counted, and their dwellings, are out). They count differently, so they aren’t drawn."
+        + " Estimate: our own figure for before then, not the ABS’s. It starts from every private dwelling counted at each census from " + CENSUS_ALL_DWELLINGS[0][0].slice(0, 4) + ", fills the years between in step with the homes completed, and lowers them all by " + lowered + "% to meet the ABS’s count."
+        + " Tested by leaving out a census and working it out from the two beside it, it was " + f1(miss.mean) + "% out on average and " + f1(miss.worst) + "% at most."
+        + " Before 1971 the population counts the people present, which came out about " + step + "% lower than the count that replaced it, so " + (key === "person" ? "homes per 1,000 residents read about that much high" : "residents per home read about that much low") + " there."
+        + " Before 1986 the census didn’t count caravans in caravan parks as homes (" + f1(CARAVANS_1986 / CENSUS_ALL_DWELLINGS[5][1] * 100) + "% of homes that year)."
+        + " Further back, on the censuses’ own counts, " + (key === "person" ? "homes per 1,000 residents rose" : "residents per home fell") + " from " + say(census[0][i]) + " in " + CENSUS_DWELLINGS[0][0]
+        + " to " + say(census.at(-1)[i]) + " in " + CENSUS_DWELLINGS.at(-1)[0] + " (Aboriginal people weren’t then counted, nor their dwellings)."
+        + " Census counts: Year Book Australia 1964 and 1989, Australian Social Trends 1994 and census QuickStats (ABS)."
         + (key === "ratio" ? " This isn’t household size, which counts only homes lived in."
           : " OECD median: the middle of " + OECD_STOCK.length + " OECD countries with a figure around " + med[0][0] + ", around " + med[1][0] + " and in " + med[2][0]
             + " or the latest year before it (OECD Affordable Housing Database, 2024); a country’s own year can be a few earlier or later, and the United Kingdom is England alone. On the OECD’s figures Australia had "

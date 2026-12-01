@@ -1597,19 +1597,50 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const last = quarters.at(-1), n = POPDATA.stock.find((r) => r[0] === last[0])[1], people = POPDATA.rows.find((r) => r[0] === last[0])[1];
     eq(last[1].toFixed(3), (n / people * 1000).toFixed(3), "standing: a quarter is its homes over its residents");
     const v = EC.housing.standing;
-    ok(v.person.lanes.length === 2 && v.ratio.lanes.length === 1 && [...v.person.lanes, ...v.ratio.lanes].every((l) => l.dates[0] >= "2011"), "standing: nothing is drawn before 2011");
+    /* the estimate, 1961 to the quarterly count */
+    const C = E.CENSUS_ALL_DWELLINGS, S0 = POPDATA.stock[0], E1 = E.dwellingEstimate(POPDATA), { estimate, scale } = E.standing(POPDATA, POPHIST);
+    eq(C.map((r) => r[0].slice(0, 4)).join(), "1961,1966,1971,1976,1981,1986,1991,1996,2001,2006,2011,2016,2021", "estimate: every census from 1961");
+    eq(C.map((r) => r[1]).slice(0, 6).join(), "2976059,3419213,4009610,4571721,5138651,5808055", "estimate: 1961 to 1986 add up as the Year Book prints them, 1986 with its caravan parks");
+    /* occupied and empty homes, as QuickStats and the occupied counts above give them */
+    eq(C[9][1] - 830376, 7596183, "estimate: 2006 is its occupied and empty homes");
+    ok(Math.abs(C[10][1] - 934470 - E.CENSUS_2011_OLD[1]) < 5 && Math.abs(C[12][1] - 1043776 - E.CENSUS_HOMES.at(-1)[1]) < 5, "estimate: 2011 and 2021 agree with the occupied homes counted for What’s built");
+    ok(C.every((r, i) => !i || r[1] > C[i - 1][1]), "estimate: each census counts more than the last");
+    ok(C.every((r) => Math.abs(E1.at(r[0]) / E1.scale / r[1] - 1) < 1e-9 || r[0] > "2016-12-31"), "estimate: before its scaling it is each census at that census");
+    ok(Math.abs(E1.at(S0[0]) / (S0[1] * 1000) - 1) < 1e-9 && E1.join === S0[0] && scale === E1.scale, "estimate: it meets the ABS count at that count’s first quarter");
+    eq(estimate[0][0], "1961-12-31", "estimate: from the end of 1961");
+    eq(estimate.at(-1)[0], S0[0], "estimate: to the count’s first quarter");
+    eq(estimate.at(-1)[1].toFixed(6), quarters[0][1].toFixed(6), "estimate: the two lines join");
+    ok(estimate.every((r, i) => !i || (r[0] > estimate[i - 1][0] && Math.abs(r[1] / estimate[i - 1][1] - 1) < 0.035)), "estimate: in order, with no jump over 3.5% between points");
+    ok(estimate[0][1] > 260 && estimate[0][1] < 300, "estimate: 1961 in range");
+    const miss = E.estimateMiss(POPDATA.completed);
+    ok(miss.n === 11 && miss.mean < 0.75 && miss.worst < 2, "estimate: left out one at a time, the censuses come back close (mean " + miss.mean.toFixed(2) + "%, worst " + miss.worst.toFixed(2) + "%)");
+    { /* censuses that follow completions exactly are found exactly */
+      const flat = Array.from({ length: 90 }, (_, i) => [new Date(Date.UTC(1955, 3 * i + 3, 0)).toISOString().slice(0, 10), 100]);
+      const even = ["1961-06-30", "1966-06-30", "1971-06-30"].map((d, i) => [d, 1000 + i * 2000]);
+      ok(E.estimateMiss(flat, even).worst < 1e-9, "estimate: censuses in step with completions miss by nothing"); }
+    ok((() => { try { E.dwellingEstimate({ ...POPDATA, stock: [[S0[0], S0[1] * 1.1], ...POPDATA.stock.slice(1)] }); return false; } catch (e) { return /no longer meet/.test(e.message); } })(), "estimate: a count the censuses don’t meet fails the build");
+    ok(Math.abs(E.populationStep(POPHIST) - 2.29) < 0.01, "estimate: the 1971 change of population count");
+    ok(v.person.lanes.length === 3 && v.ratio.lanes.length === 2, "standing: the count and the estimate, and the OECD beside homes per person");
+    for (const k of ["person", "ratio"]) {
+      const [count, est] = v[k].lanes;
+      ok(est.id === "stockEstimate" && est.dash && est.noEnd && !count.dash && count.dates[0] === S0[0] && est.dates[0] === "1961-12-31", "standing: " + k + ": the estimate is dashed, named and ends where the count starts");
+      ok(v[k].split.s === "New population count" && Math.abs(v[k].split.x - 1971.5) < 0.01, "standing: " + k + ": 1971 is marked");
+      ok(v[k].note.includes("our own figure") && v[k].note.includes(miss.mean.toFixed(1) + "% out on average and " + miss.worst.toFixed(1) + "% at most")
+        && v[k].note.includes("lowers them all by " + ((1 - scale) * 100).toFixed(1) + "%") && v[k].note.includes("about 2% lower") && v[k].note.includes("1.3% of homes"), "standing: " + k + ": the note says whose figure it is, how it is made and how far out it ran");
+    }
     ok(v.person.note.includes("homes per 1,000 residents rose from " + Math.round(census[0][1]) + " in 1911 to " + Math.round(census.at(-1)[1]) + " in 1961")
       && v.ratio.note.includes("residents per home fell from " + census[0][2].toFixed(2) + " in 1911 to " + census.at(-1)[2].toFixed(2) + " in 1961"), "standing: the notes say the long change the censuses show");
-    const med = E.oecdMedians(), oecd = v.person.lanes[1];
+    const med = E.oecdMedians(), oecd = v.person.lanes[2];
     eq(E.OECD_STOCK.length, 33, "standing: the same 33 OECD countries in each period");
     eq(med.map((r) => r[1].toFixed(1)).join(), "437.5,455.8,477.7", "standing: the OECD median of the filed table");
     eq(E.OECD_STOCK.find((r) => r[0] === "Australia").slice(1).join(), "403,411.1,420", "standing: Australia as the OECD has it");
     ok(oecd.id === "oecdStock" && oecd.points && oecd.line.map((p) => p[1]).join() === med.map((r) => Math.round(r[1] * 100) / 100).join(), "standing: the OECD line is those medians, read at their own years");
     ok(v.person.note.includes("Australia had 403, 411 and 420") && !v.ratio.note.includes("OECD"), "standing: the OECD note is the per-person view's alone");
-    const q = (a, b) => [["2011-09-30", a, a], ["2026-03-31", b, b]];
-    eq(E.standingHead(q(400, 420), "person"), "There were 420 homes for every 1,000 residents in March 2026, up from 400 in September 2011", "standing: up");
-    eq(E.standingHead(q(2.6, 2.4), "ratio"), "There were 2.40 residents for every home in March 2026, down from 2.60 in September 2011", "standing: down");
-    eq(E.standingHead(q(400, 402), "person"), "There were 402 homes for every 1,000 residents in March 2026, about the same as in September 2011", "standing: level"); }
+    const head = (a, b, k) => E.standingHead([["1961-12-31", a, a]], [["2026-03-31", b, b]], k);
+    eq(head(279.2, 420, "person"), "There were 420 homes for every 1,000 residents in March 2026, up from about 280 in 1961", "standing: up, the estimate said round");
+    eq(head(3.58, 2.43, "ratio"), "There were 2.43 residents for every home in March 2026, down from about 3.6 in 1961", "standing: down");
+    eq(head(400, 407, "person"), "There were 407 homes for every 1,000 residents in March 2026, about the same as in 1961", "standing: within the estimate’s roughness is level");
+    eq(v.person.head, E.standingHead(estimate, quarters, "person"), "standing: the page’s head is that rule’s"); }
   /* all homes, by census */
   { const [flats, social] = EC.housing.stock.lanes, at = (L) => L.line.map((p) => p[1].toFixed(1)).join(" ");
     eq(social.dates.map((d) => d.slice(0, 4)).join(), "2001,2006,2011,2016,2021", "stock: five censuses");
