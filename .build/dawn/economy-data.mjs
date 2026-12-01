@@ -340,8 +340,59 @@ export const OECD_STOCK = [
   ["UK (England)", 430.0, 432.6, 440.9],
   ["United States", 425.0, 422.6, 428.1],
 ];
+/* the same indicator around 1990, 2000 and 2010, from its 2017 edition, table HM1.1.1b "Total
+   housing stock in OECD and EU countries, selected years", as printed (the 2017 file, in the web
+   archive's copy of www.oecd.org/els/family/HM1-1-Housing-stock-and-construction.xlsx taken
+   1 September 2017; later editions keep it only as a hidden sheet): [country, 1990, 2000, 2010].
+   The countries of the table above with all three. The United Kingdom is left out: that edition has
+   the whole of it and the later one England alone. The years of reference run 1988 (Poland) to 1996
+   (Canada) in the first column, 2000 to 2002 in the second and 2010 to 2013 in the third. The
+   third isn't drawn: it shows how far apart the two editions are where they meet.
+   Nothing earlier is filed. No edition of the indicator goes back before 1988. The OECD's
+   ECO/WKP(2011)5, figure 3, has about 1980 for many countries, but only as bars with no table, and
+   at its other end (2005) 5 of the 19 countries it shares with the 2017 table are over 5% from it */
+export const OECD_STOCK_EARLY_YEARS = [1990, 2000];
+export const OECD_STOCK_EARLY = [
+  ["Australia", 376.8, 407.0, 411.2],
+  ["Austria", 440.0, 481.6, 529.7],
+  ["Canada", 370.1, 407.1, 427.9],
+  ["Chile", 248.8, 281.0, 280.2],
+  ["Czechia", 393.4, 425.3, 453.6],
+  ["Denmark", 437.3, 453.0, 462.7],
+  ["Estonia", 353.3, 414.1, 494.7],
+  ["Finland", 441.0, 486.7, 530.6],
+  ["France", 473.8, 506.2, 533.5],
+  ["Hungary", 371.4, 398.5, 441.4],
+  ["Ireland", 335.3, 372.2, 439.8],
+  ["Italy", 441.1, 479.1, 525.7],
+  ["Lithuania", 310.0, 372.8, 436.8],
+  ["Luxembourg", 376.4, 389.7, 406.3],
+  ["Netherlands", 392.6, 420.4, 439.8],
+  ["New Zealand", 338.8, 353.3, 338.9],
+  ["Norway", 413.7, 435.6, 436.6],
+  ["Poland", 293.6, 327.4, 350.3],
+  ["Portugal", 415.7, 485.9, 554.2],
+  ["Sweden", 474.4, 482.2, 484.9],
+  ["Switzerland", 475.5, 498.2, 526.8],
+  ["United States", 412.1, 412.9, 416.1],
+];
 const median = (set) => { const v = [...set].sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
-export const oecdMedians = () => OECD_STOCK_YEARS.map((year, i) => [year, median(OECD_STOCK.map((r) => r[i + 1]))]);
+/* one set of countries along the whole line: those with every year */
+export const oecdPanel = () => {
+  const early = new Map(OECD_STOCK_EARLY.map((r) => [r[0], r]));
+  return OECD_STOCK.filter((r) => early.has(r[0])).map((r) => ({ name: r[0], early: early.get(r[0]).slice(1), late: r.slice(1) }));
+};
+export const oecdMedians = () => {
+  const set = oecdPanel();
+  return [...OECD_STOCK_EARLY_YEARS.map((year, i) => [year, median(set.map((c) => c.early[i]))]),
+    ...OECD_STOCK_YEARS.map((year, i) => [year, median(set.map((c) => c.late[i]))])];
+};
+/* where the two editions meet: each one's median of those countries around 2010-11, and how far the
+   named countries' earlier figure is under the later */
+export const oecdJoin = (names) => {
+  const set = oecdPanel(), under = (c) => (1 - c.early[2] / c.late[0]) * 100;
+  return { was: median(set.map((c) => c.early[2])), now: median(set.map((c) => c.late[0])), under: names.map((n) => under(set.find((c) => c.name === n))) };
+};
 
 /* census counts of every private dwelling, occupied and unoccupied, 1911 to 1961, from Year Book
    Australia 1964, chapter XI, "Dwellings: Australia, censuses": [year, occupied private,
@@ -449,7 +500,8 @@ export function standingData(population, history) {
     const say = (v) => (key === "person" ? String(Math.round(v)) : v.toFixed(2));
     const lane = (set, o) => ({ ...o, line: set.map((r) => [r4(isoX(r[0])), r4(r[i])]), dates: set.map((r) => r[0]) });
     /* homes per 1,000 beside the OECD's middle country; it prints no residents per home */
-    const med = oecdMedians(), auOecd = OECD_STOCK.find((r) => r[0] === "Australia").slice(1);
+    const med = oecdMedians(), au = oecdPanel().find((c) => c.name === "Australia"), auOecd = [...au.early.slice(0, 2), ...au.late];
+    const meet = oecdJoin(["New Zealand", "Chile"]);
     const oecdLane = { id: "oecdStock", name: "OECD median", abbr: "OECD", color: "var(--bt)", dash: "4 3", everyPrint: true, points: true,
       line: med.map(([y, v]) => [r4(isoX(y + "-06-30")), r2(v)]), dates: med.map(([y]) => y + "-06-30") };
     views[key] = {
@@ -471,9 +523,11 @@ export function standingData(population, history) {
         + " to " + say(census.at(-1)[i]) + " in " + CENSUS_DWELLINGS.at(-1)[0] + " (Aboriginal people weren’t then counted, nor their dwellings)."
         + " Census counts: Year Book Australia 1964 and 1989, Australian Social Trends 1994 and census QuickStats (ABS)."
         + (key === "ratio" ? " This isn’t household size, which counts only homes lived in."
-          : " OECD median: the middle of " + OECD_STOCK.length + " OECD countries with a figure around " + med[0][0] + ", around " + med[1][0] + " and in " + med[2][0]
-            + " or the latest year before it (OECD Affordable Housing Database, 2024); a country’s own year can be a few earlier or later, and the United Kingdom is England alone. On the OECD’s figures Australia had "
-            + auOecd.map((v) => Math.round(v)).join(", ").replace(/, (\d+)$/, " and $1") + " at those three. Countries don’t count homes alike."),
+          : " OECD median: the middle of the same " + oecdPanel().length + " OECD countries with a figure around " + med.slice(0, -1).map((m) => m[0]).join(", ") + " and in " + med.at(-1)[0]
+            + " or the latest year before it (OECD Affordable Housing Database). A country’s own year can be up to six years off (Canada’s first is for 1996)."
+            + " The figures for around " + med[0][0] + " and " + med[1][0] + " are from the database’s 2017 edition, the rest from its 2024 one: around 2010 and 2011, where they meet, the two put these countries’ median at "
+            + Math.round(meet.was) + " and " + Math.round(meet.now) + ", though the earlier one has New Zealand " + Math.round(meet.under[0]) + "% and Chile " + Math.round(meet.under[1]) + "% lower."
+            + " On the OECD’s figures Australia had " + auOecd.map((v) => Math.round(v)).join(", ").replace(/, (\d+)$/, " and $1") + " in those years; its " + OECD_STOCK_EARLY_YEARS.join(" and ") + " figures are on census counts, which run a little higher. Countries don’t count homes alike."),
     };
   }
   return views;

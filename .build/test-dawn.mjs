@@ -1749,11 +1749,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(v.person.note.includes("homes per 1,000 residents rose from " + Math.round(census[0][1]) + " in 1911 to " + Math.round(census.at(-1)[1]) + " in 1961")
       && v.ratio.note.includes("residents per home fell from " + census[0][2].toFixed(2) + " in 1911 to " + census.at(-1)[2].toFixed(2) + " in 1961"), "standing: the notes say the long change the censuses show");
     const med = E.oecdMedians(), oecd = v.person.lanes[2];
-    eq(E.OECD_STOCK.length, 33, "standing: the same 33 OECD countries in each period");
-    eq(med.map((r) => r[1].toFixed(1)).join(), "437.5,455.8,477.7", "standing: the OECD median of the filed table");
+    eq(E.OECD_STOCK.length, 33, "standing: the later edition's 33 countries are filed");
+    const panel = E.oecdPanel();
+    eq(E.OECD_STOCK_EARLY.length, 22, "standing: the earlier edition's countries");
+    ok(panel.length === 22 && panel.every((c) => c.early.length === 3 && c.late.length === 3) && !panel.some((c) => /UK|United Kingdom/.test(c.name)),
+      "standing: one set of countries along the whole OECD line, each with every year, the United Kingdom out as its geography changes");
+    eq(med.map((r) => r[0]).join(), "1990,2000,2011,2018,2022", "standing: the OECD line from around 1990");
+    eq(med.map((r) => r[1].toFixed(1)).join(), "393.0,417.3,443.9,478.6,492.8", "standing: the OECD median of those countries");
+    { const meet = E.oecdJoin(["New Zealand", "Chile"]);
+      eq([meet.was, meet.now].map((x) => x.toFixed(1)).join(), "440.6,443.9", "standing: where the two editions meet");
+      ok(Math.abs(meet.was / meet.now - 1) < 0.02, "standing: the editions meet within 2%");
+      ok(v.person.note.includes("put these countries’ median at 441 and 444, though the earlier one has New Zealand 14% and Chile 13% lower")
+        && v.person.note.includes("the same 22 OECD countries with a figure around 1990, 2000, 2011, 2018 and in 2022") && v.person.note.includes("2017 edition"), "standing: the note says there are two editions, and how they meet"); }
     eq(E.OECD_STOCK.find((r) => r[0] === "Australia").slice(1).join(), "403,411.1,420", "standing: Australia as the OECD has it");
     ok(oecd.id === "oecdStock" && oecd.points && oecd.line.map((p) => p[1]).join() === med.map((r) => Math.round(r[1] * 100) / 100).join(), "standing: the OECD line is those medians, read at their own years");
-    ok(v.person.note.includes("Australia had 403, 411 and 420") && !v.ratio.note.includes("OECD"), "standing: the OECD note is the per-person view's alone");
+    ok(v.person.note.includes("Australia had 377, 407, 403, 411 and 420 in those years; its 1990 and 2000 figures are on census counts") && !v.ratio.note.includes("OECD"), "standing: the OECD note is the per-person view's alone");
     const head = (a, b, k) => E.standingHead([["1961-12-31", a, a]], [["2026-03-31", b, b]], k);
     eq(head(279.2, 420, "person"), "There were 420 homes for every 1,000 residents in March 2026, up from about 280 in 1961", "standing: up, the estimate said round");
     eq(head(3.58, 2.43, "ratio"), "There were 2.43 residents for every home in March 2026, down from about 3.6 in 1961", "standing: down");
