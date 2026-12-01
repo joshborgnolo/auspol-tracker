@@ -1597,8 +1597,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const last = quarters.at(-1), n = POPDATA.stock.find((r) => r[0] === last[0])[1], people = POPDATA.rows.find((r) => r[0] === last[0])[1];
     eq(last[1].toFixed(3), (n / people * 1000).toFixed(3), "standing: a quarter is its homes over its residents");
     const v = EC.housing.standing;
-    ok(v.person.lanes.length === 3 && v.ratio.lanes.length === 2 && v.person.lanes[1].points && v.ratio.note.includes("none is drawn"), "standing: the census run is points of its own, and the gap is said");
-    const med = E.oecdMedians(), oecd = v.person.lanes[2];
+    ok(v.person.lanes.length === 2 && v.ratio.lanes.length === 1 && [...v.person.lanes, ...v.ratio.lanes].every((l) => l.dates[0] >= "2011"), "standing: nothing is drawn before 2011");
+    ok(v.person.note.includes("homes per 1,000 residents rose from " + Math.round(census[0][1]) + " in 1911 to " + Math.round(census.at(-1)[1]) + " in 1961")
+      && v.ratio.note.includes("residents per home fell from " + census[0][2].toFixed(2) + " in 1911 to " + census.at(-1)[2].toFixed(2) + " in 1961"), "standing: the notes say the long change the censuses show");
+    const med = E.oecdMedians(), oecd = v.person.lanes[1];
     eq(E.OECD_STOCK.length, 33, "standing: the same 33 OECD countries in each period");
     eq(med.map((r) => r[1].toFixed(1)).join(), "437.5,455.8,477.7", "standing: the OECD median of the filed table");
     eq(E.OECD_STOCK.find((r) => r[0] === "Australia").slice(1).join(), "403,411.1,420", "standing: Australia as the OECD has it");

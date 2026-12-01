@@ -346,9 +346,11 @@ export const oecdMedians = () => OECD_STOCK_YEARS.map((year, i) => [year, median
 /* census counts of every private dwelling, occupied and unoccupied, 1911 to 1961, from Year Book
    Australia 1964, chapter XI, "Dwellings: Australia, censuses": [year, occupied private,
    unoccupied, residents counted with them where the chapter prints it]. They leave out dwellings
-   occupied solely by "full-blood Aboriginals", as the population then did. No official count with the
-   empty homes was found for 1966 to 2006: nothing is drawn there. From September 2011 it is the
-   ABS's quarterly count (population.json's stock) */
+   occupied solely by "full-blood Aboriginals", as the population then did. They are not drawn: no
+   official count with the empty homes was found for 1966 to 2006, and beside fifty years of nothing
+   they squeezed the later count into a corner. The note says how far each figure moved from the first
+   to the last. The chart's own line, from September 2011, is the ABS's quarterly count
+   (population.json's stock) */
 export const CENSUS_DWELLINGS = [
   [1911, 894389, 33473], [1921, 1107010, 51163], [1933, 1509671, 68772], [1947, 1873623, 47041],
   [1954, 2343421, 112594, 8986530], [1961, 2781945, 194114, 10508186],
@@ -377,6 +379,7 @@ export function standingData(population, history) {
   const { census, quarters } = standing(population, history);
   const views = {};
   for (const [key, i] of [["person", 1], ["ratio", 2]]) {
+    const say = (v) => (key === "person" ? String(Math.round(v)) : v.toFixed(2));
     const lane = (set, o) => ({ ...o, line: set.map((r) => [r4(isoX(r[0])), r4(r[i])]), dates: set.map((r) => r[0]) });
     /* homes per 1,000 beside the OECD's middle country; it prints no residents per home */
     const med = oecdMedians(), auOecd = OECD_STOCK.find((r) => r[0] === "Australia").slice(1);
@@ -384,15 +387,14 @@ export function standingData(population, history) {
       line: med.map(([y, v]) => [r4(isoX(y + "-06-30")), r2(v)]), dates: med.map(([y]) => y + "-06-30") };
     views[key] = {
       lanes: [
-        lane(quarters, { id: "stockQuarters", name: "Quarterly count", abbr: "Quarterly", color: "var(--kb)" }),
-        lane(census, { id: "stockCensus", name: "Census", abbr: "Census", color: "var(--mute)", dash: "0.1 4.5", everyPrint: true, points: true }),
+        lane(quarters, { id: "stockQuarters", name: "Australia", abbr: "Australia", color: "var(--kb)" }),
         ...(key === "person" ? [oecdLane] : []),
       ],
       head: standingHead(quarters, key),
       note: (key === "person" ? "Every home standing for each 1,000 residents, empty ones included." : "Everyone living here for each home standing, empty ones included.")
-        + " Quarterly count: the ABS’s residential dwellings, from " + monthOf(quarters[0][0]) + ", over its population. Census: private dwellings at the censuses of "
-        + CENSUS_DWELLINGS[0][0] + " to " + CENSUS_DWELLINGS.at(-1)[0] + " (Year Book Australia 1964), joined up between them; Aboriginal people not then counted, and their dwellings, are out. The two count differently."
-        + " No official count with empty homes was found for the years between, so none is drawn."
+        + " Australia: the ABS’s residential dwellings, quarterly from " + monthOf(quarters[0][0]) + ", over its population."
+        + " Longer ago: at the censuses, " + (key === "person" ? "homes per 1,000 residents rose" : "residents per home fell") + " from " + say(census[0][i]) + " in " + CENSUS_DWELLINGS[0][0]
+        + " to " + say(census.at(-1)[i]) + " in " + CENSUS_DWELLINGS.at(-1)[0] + " (Year Book Australia 1964; Aboriginal people not then counted, and their dwellings, are out). They count differently, so they aren’t drawn."
         + (key === "ratio" ? " This isn’t household size, which counts only homes lived in."
           : " OECD median: the middle of " + OECD_STOCK.length + " OECD countries with a figure around " + med[0][0] + ", around " + med[1][0] + " and in " + med[2][0]
             + " or the latest year before it (OECD Affordable Housing Database, 2024); a country’s own year can be a few earlier or later, and the United Kingdom is England alone. On the OECD’s figures Australia had "
