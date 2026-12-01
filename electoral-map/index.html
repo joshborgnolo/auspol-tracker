@@ -109,6 +109,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
    behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
    leaves the page's pale ground in the bar */
 .menu-on .twin,.attop .twin{opacity:0}
+.sunk .tsky{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */
 @keyframes twin{to{transform:translateY(-8192px)}}
@@ -220,6 +221,9 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .tip a.tipgo{pointer-events:auto;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-left:4px}
 .tip .t2{display:block;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .tip.idle{color:var(--mute);white-space:normal}
+/* a readout wider than the chart takes a second line, breaking between its parts */
+.tip.tipfold{white-space:normal;width:100%}
+.tip .tipbit{white-space:nowrap}
 /* compare toggles and the outside lines' key */
 .keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mute)}
 .chk{display:inline-flex;align-items:center;gap:7px;font:500 13.5px/1 var(--sans);color:var(--ink2);background:none;border:0;padding:6px 0;cursor:pointer}
@@ -402,9 +406,6 @@ body{display:block;min-height:100%;font-size:16px;line-height:1.5;font-feature-s
 /* map.css has an old rule of its own for .hero (18px off the top), which pushed the sunrise down the
    page: a pale strip behind the bar, and the bar's copy of the sky out of step with the sky */
 section.hero{margin-top:0}
-/* once the sunrise has left the screen the bar is the page's plain ground, whatever the sky copy's
-   scroll-linked slide is doing (laptop Safari left the bar coloured here, now and then, after a reload) */
-.sunk .tsky{opacity:0}
 /* the map's marks aren't the page's chart type */
 .mp svg text,.mp-tip svg text{paint-order:normal;stroke:none}
 
@@ -891,6 +892,9 @@ function onScroll(){
   /* at the top the sky's copy is put away: Safari has shown the bar pale over the sunrise, which is the
      copy out of place and the page's ground showing */
   root.classList.toggle('attop',scrollY<1);
+  /* past the sunrise the sky's copy goes clear, whatever its slide says: a page that jumps down while it is
+     still building (a poll's link into public opinion) can leave Safari's copy stuck at the top of the sky */
+  root.classList.toggle('sunk',hero.getBoundingClientRect().bottom<=.5);
   // light lettering while the sky is behind the bar's middle
   const over=menuOpen||hero.getBoundingClientRect().bottom>nav.offsetHeight-26;
   /* the status-bar strip turns with the bar, on the same frame: the logo rides the scroll timeline, so the
@@ -904,6 +908,9 @@ function onScroll(){
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
+/* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
+{let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
+  const t=$('#tsky');if(t){t.style.animationName='none';void t.offsetHeight;t.style.animationName=''}onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
@@ -922,17 +929,6 @@ addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt(
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
 paintNow();root.classList.remove('wait');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
-
-/* this page grows after it opens (the map fills in the seat's figures, and each seat chosen changes
-   them), which no other Dawn page does. So the bar doesn't rest on the sky copy's slide past the
-   sunrise, and the slide is started afresh whenever the page's height changes */
-const sunk=()=>root.classList.toggle('sunk',hero.getBoundingClientRect().bottom<=.5);
-addEventListener('scroll',sunk,{passive:true});addEventListener('resize',sunk);addEventListener('pageshow',sunk);sunk();
-let tall=0;
-new ResizeObserver(()=>{
-  const h=document.body.offsetHeight;if(h===tall)return;tall=h;
-  const t=$('#tsky');t.style.animationName='none';void t.offsetHeight;t.style.animationName='';sunk();
-}).observe(document.body);
 }
 </script>
 <script src="/map/vendor/d3-7.9.0.min.js"></script>
