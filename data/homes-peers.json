@@ -1,6 +1,6 @@
 {
  "_about": "Behind the Compare view of Dawn’s housing chart: new homes approved per 1,000 residents. nz: [quarter end, new dwellings consented per 1,000 residents over the year to it], Stats NZ’s own series, from the release named in nzRelease. us: [quarter end, new privately owned units authorised over the year to it, population in its last month], both in thousands (Census Bureau via FRED, PERMITNSA and POPTHM). eu: by Eurostat country code, [year’s end, dwellings permitted in the calendar year in thousands, residents on 1 January after it] (sts_cobp_a and demo_gind). caStarts and caCompleted: [quarter end, dwellings over the year to it, residents as the next quarter began] (Statistics Canada 34-10-0135 and 17-10-0009). usDone: as us, completions (COMPUTNSA). england: [year’s end, new dwellings completed, mid-year residents] (live table 244; ONS ENPOP). Built by .build/homes-peers.mjs, never hand-edit.",
- "nzRelease": "2026-09",
+ "nzRelease": "2026-10",
  "nz": [
   ["1966-03-31",9.7],
   ["1966-06-30",9.4],

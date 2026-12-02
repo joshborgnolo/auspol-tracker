@@ -45,16 +45,16 @@
       "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
       "releases": [
         {
-          "date": "2026-12-02",
-          "title": "Australian National Accounts: National Income, Expenditure and Product, September 2026"
-        },
-        {
           "date": "2027-03-03",
           "title": "Australian National Accounts: National Income, Expenditure and Product, December 2026"
         },
         {
           "date": "2027-06-02",
           "title": "Australian National Accounts: National Income, Expenditure and Product, March 2027"
+        },
+        {
+          "date": "2027-09-01",
+          "title": "Australian National Accounts: National Income, Expenditure and Product, June 2027"
         }
       ]
     },
