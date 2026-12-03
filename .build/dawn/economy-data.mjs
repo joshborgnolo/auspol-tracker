@@ -1011,8 +1011,20 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       lane(X.giniSih && X.giniSih.rows, { id: "sih", name: "ABS income survey", abbr: "ABS", color: "var(--bt)", everyPrint: true }),
       oecd("oecdGiniMed", "OECD median country", { everyPrint: true })].filter(Boolean) });
 
+  /* Earnings' Actual view uses the level on the same reference-date cadence,
+     not the differently based OECD average-wage annual-change comparator. */
+  const livingActual = {};
+  if (X.aweRealLevel && X.aweRealLevel.rows.length) {
+    const rows = X.aweRealLevel.rows, now = rows.at(-1);
+    livingActual.earn = { id: "earn", chip: "Earnings",
+      head: "Real full-time weekly earnings are $" + Math.round(now.v).toLocaleString("en-AU") + " a week",
+      dek: "Real dollars a week, seasonally adjusted",
+      when: MON_YEAR(now.date), unit: "aud", lanes: [au(rows, "Australia")] };
+  }
+
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
+    livingActual,
     population: populationData(population, history),
     housing: housingData(population, history, peers),
     prices: priceData(prices),

@@ -2084,6 +2084,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.unempHead(yr(4.5, 4.9)), "Unemployment has risen to 4.9%, from 4.5% a year earlier", "economy: 0.4 or more is");
   eq(E.unempHead(yr(5.4, 4.9)), "Unemployment has fallen to 4.9%, from 5.4% a year earlier", "economy: a fall");
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
+  const earnActual = EC.livingActual.earn;
+  const earnLatest = M.macro.aweRealLevel.rows.at(-1);
+  eq(earnActual.unit, "aud", "economy: Earnings Actual is dollars a week, not an annual change");
+  eq(earnActual.lanes.length, 1, "economy: Actual leaves out the differently based OECD annual-wage comparator");
+  eq(earnActual.lanes[0].dates[0], M.macro.aweRealLevel.rows[0].date, "economy: Actual starts at the first real level, August 1994");
+  eq(earnActual.lanes[0].line.at(-1)[1], earnLatest.v, "economy: Actual ends on the latest real-weekly print");
+  eq(earnActual.head, "Real full-time weekly earnings are $" + Math.round(earnLatest.v).toLocaleString("en-AU") + " a week", "economy: Actual headlines the real-dollar value");
 
   /* preference flows */
   const P = await import("./dawn/prefs-data.mjs");
