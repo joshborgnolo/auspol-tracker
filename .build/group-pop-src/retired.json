@@ -1,5 +1,5 @@
 {
- "_about": "Built by .build/extract-group-pop-shares.mjs --fetch. The ABS's Retirement and Retirement Intentions, Australia (cat. 6238.0) data cube https://www.abs.gov.au/statistics/labour/employment-and-unemployment/retirement-and-retirement-intentions-australia/2024-25/62380_Table02.xlsx, sheet 'Data 2.1': retired = thousands of people aged 45 and over who have retired from the labour force (Retirement type 'Retired from the labour force', Age 'People aged 45 years and over', Australia, Persons) at each survey; adults = the ABS's estimated resident population aged 18 and over (ERP_Q, single years 18–100) at the December quarter of the survey (November 1997; the middle of a financial-year survey). x = the survey's date as a decimal year (a financial year's middle is 1 January). The cube's earlier surveys (1983–94) count those retired from full-time work, a different measure, and are not used.",
+ "_about": "Built by .build/extract-group-pop-shares.mjs --fetch. The ABS's Retirement and Retirement Intentions, Australia (cat. 6238.0) data cube https://www.abs.gov.au/statistics/labour/employment-and-unemployment/retirement-and-retirement-intentions-australia/2024-25/62380_Table02.xlsx, sheet 'Data 2.1': retired = thousands of people aged 45 and over who have retired from the labour force (Retirement type 'Retired from the labour force', Age 'People aged 45 years and over', Australia, Persons) at each survey; adults = the ABS's estimated resident population aged 18 and over (ERP_Q, single years 18–100) at the December quarter of the survey (November 1997; the middle of a financial-year survey). x = the survey's date as a decimal year (a financial year's middle is 1 January). earlier: the cube's surveys of 1983–97 count those retired from full-time work, a different measure, which retiredShare scales to the labour-force measure by the two at November 1997, the one survey with both.",
  "surveys": [
   {
    "label": "1997 Nov",
@@ -84,6 +84,57 @@
    "quarter": "2024-Q4",
    "retired": 4494.753,
    "adults": 21586983
+  }
+ ],
+ "earlier": [
+  {
+   "label": "1983 Sep",
+   "x": 1983.7083,
+   "quarter": "1983-Q3",
+   "retired": 2155.4,
+   "adults": 10925544
+  },
+  {
+   "label": "1984 Sep",
+   "x": 1984.7083,
+   "quarter": "1984-Q3",
+   "retired": 2388.8,
+   "adults": 11112835
+  },
+  {
+   "label": "1986 Nov",
+   "x": 1986.875,
+   "quarter": "1986-Q4",
+   "retired": 2395,
+   "adults": 11601631
+  },
+  {
+   "label": "1989 Nov",
+   "x": 1989.875,
+   "quarter": "1989-Q4",
+   "retired": 2631.93,
+   "adults": 12377467
+  },
+  {
+   "label": "1992 Oct",
+   "x": 1992.7917,
+   "quarter": "1992-Q4",
+   "retired": 2800.1,
+   "adults": 12971208
+  },
+  {
+   "label": "1994 Nov",
+   "x": 1994.875,
+   "quarter": "1994-Q4",
+   "retired": 3022.012,
+   "adults": 13281242
+  },
+  {
+   "label": "1997 Nov",
+   "x": 1997.875,
+   "quarter": "1997-Q4",
+   "retired": 3223.78,
+   "adults": 13827031
   }
  ]
 }

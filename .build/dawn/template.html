@@ -1200,7 +1200,7 @@ const agesAt=(label,x)=>{const [first,last]=BORN[label];return Math.max(0,Math.f
    re-run on the ticked pollsters week by week */
 const ymX2=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
 /* what share of voters aged 18 and over a group makes up at x (GROUPS.pop, data/group-pop-shares.json):
-   the electoral roll's yearly counts, or a census's, a survey's (pts), read between them and held after
+   the electoral roll's counts, or a census's, a survey's (pts), read between them and held after
    the latest; nothing before the first. An income group's share is its definition. Null where nothing
    counts the group (English only is left off: at 82% it would flatten the party lines). */
 function popAt(label,x){
@@ -1221,10 +1221,8 @@ function popLine(label,lo,hi){
   return xs.map(x=>({x,y:popAt(label,x)})).filter(p=>p.y!=null);
 }
 const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
-  if(P.series[label]){const s=P.series[label],[y,m]=P.latest.split('-').map(Number);
-    /* age and generation open on the 2004 election's count, with none again till 2007 */
-    const from=Math.floor(s[0][0]),gap=s[1]&&Math.floor(s[1][0])-from>1;
-    return ' The long-dashed line is this group’s share of enrolled voters aged 18 and over (AEC electoral roll, '+(gap?from+', then yearly from '+Math.floor(s[1][0]):'yearly from '+from)+' to '+MONF[m-1]+' '+y+', held since'+(P.estimated.includes(label)?'; estimated from the roll’s age bands':'')+').'}
+  /* the roll's lines carry their own sentence (data/group-pop-shares.json notes): its sources, the years it covers and where it stands in for the roll */
+  if(P.series[label])return P.notes&&P.notes[label]?' The long-dashed line is '+P.notes[label]+'.':'';
   const F=P.fixed[label];
   return F?(F.note?' The long-dashed line is '+F.note+'.':' The long-dashed line is this group’s share of adults, set by its definition.'):''};
 /* the roll counts voters; an income group's definition is of adults */

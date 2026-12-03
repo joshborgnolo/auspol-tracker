@@ -1,6 +1,61 @@
 {
- "_about": "Built by .build/extract-group-pop-shares.mjs --fetch from the ABS's census time-series tables on data.api.abs.gov.au (© Commonwealth of Australia, CC BY 4.0), the nation, persons: T31 highest non-school qualification by level and age, T33 labour force status by age, and the age tables T01 (2006) and T03 (2011–2021). Per census year: pop = residents aged 15–17, 18–19 and 18 and over; education and work = for each class [the 15–19 band, all ages from 15]. 2006 is from the 2016 set (ABS_C16_T*_TS_SA), 2011–2021 from the 2021 set (C21_T*_SA2). Classes: PG postgraduate, GD graduate diploma or certificate, BA bachelor, AD advanced diploma or diploma, C34 certificate III and IV, CN certificate not further defined, IN level inadequately described, NS not stated; work FT full time, PT part time, NS not stated.",
+ "_about": "Built by .build/extract-group-pop-shares.mjs --fetch from the ABS's census time-series tables on data.api.abs.gov.au (© Commonwealth of Australia, CC BY 4.0), the nation, persons: T31 highest non-school qualification by level and age, T33 labour force status by age, and the age tables T01 (2006) and T03 (2011–2021). Per census year: pop = residents aged 15–17, 18–19 and 18 and over; education and work = for each class [the 15–19 band, all ages from 15]. 2001 is from the 2011 set (ABS_CENSUS2011_T30, T32, T03: 2001, 2006, 2011), 2006 from the 2016 set (ABS_C16_T*_TS_SA), 2011–2021 from the 2021 set (C21_T*_SA2). Classes: PG postgraduate, GD graduate diploma or certificate, BA bachelor, AD advanced diploma or diploma, C34 certificate III and IV, CN certificate not further defined, IN level inadequately described, NS not stated; work FT full time, PT part time, NS not stated.",
  "years": {
+  "2001": {
+   "pop": {
+    "p1517": 800704,
+    "p1819": 524560,
+    "p18": 14056070
+   },
+   "education": {
+    "PG": [
+     171,
+     269042
+    ],
+    "GD": [
+     115,
+     203928
+    ],
+    "BA": [
+     1101,
+     1445943
+    ],
+    "AD": [
+     6153,
+     892359
+    ],
+    "C34": [
+     32075,
+     1938490
+    ],
+    "CN": [
+     6826,
+     73205
+    ],
+    "IN": [
+     0,
+     0
+    ],
+    "NS": [
+     134429,
+     1513152
+    ]
+   },
+   "work": {
+    "FT": [
+     168789,
+     5360693
+    ],
+    "PT": [
+     332673,
+     2364862
+    ],
+    "NS": [
+     42786,
+     632033
+    ]
+   }
+  },
   "2006": {
    "pop": {
     "p1517": 828358,

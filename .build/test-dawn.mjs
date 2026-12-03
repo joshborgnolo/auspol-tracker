@@ -1006,14 +1006,28 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const text = fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8");
     eq(popBuild(), text, "group-pop-shares.json rebuilds from the cached counts");
     const P = JSON.parse(text), at = (g, i) => P.series[g][i][1];
-    for (const set of [["18–34", "35–54", "55+"], ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], ["Inner metro", "Outer metro", "Provincial", "Rural"]]) {
-      /* the age counts begin with the 2004 election's (none in 2005–06); electorates' totals, so states and seats, in 2002 */
-      const from = set[0] === "18–34" ? 2004 : 2002, years = [...new Set(P.series[set[0]].map((p) => Math.floor(p[0])))];
-      ok(set.every((g) => P.series[g].length === P.series[set[0]].length) && years[0] === from && years.at(-1) >= 2026 && years.every((y, i) => y === from + i + (from === 2004 && i > 0 ? 2 : 0)), `${set[0]}…: a count every year from ${from}`);
-      ok(P.series[set[0]].every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares of the roll add to 100 every year`);
+    /* the roll's counts: House elections from 1949 and the counts between (state), from 1983 (seat type), every year from 2002; each set adds to 100 */
+    const years = (g) => P.series[g].map((p) => p[0]);
+    for (const [set, from] of [[["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], 1950], [["Inner metro", "Outer metro", "Provincial", "Rural"], 1983.25], [["18–34", "35–54", "55+"], 1982.5]]) {
+      ok(set.every((g) => P.series[g].length === P.series[set[0]].length && years(g).every((x, i) => x === years(set[0])[i])) && years(set[0])[0] === from && years(set[0]).at(-1) > 2026 && years(set[0]).every((x, i) => !i || x > years(set[0])[i - 1]), `${set[0]}…: the same dates in each, from ${from}, in order, to now`);
+      ok(P.series[set[0]].every((_, i) => Math.abs(set.reduce((a, g) => a + at(g, i), 0) - 100) <= 0.2), `${set[0]}…: the shares add to 100 at every count`);
     }
-    /* the roll files a few voters as neither, so the two genders may fall just short */
-    ok(P.series.Women.every((_, i) => { const t = at("Women", i) + at("Men", i); return t > 99 && t <= 100.1; }), "women and men are all but the whole roll");
+    ok(P.series["Non-NSW/Vic/Qld"].every((p, i) => Math.abs(p[1] - (at("SA", i) + at("WA", i) + at("ACT/NT/Tas", i))) <= 0.2), "Non-NSW/Vic/Qld is the other three");
+    /* the roll before 2002, read once from its sources: each count's divisions add to the printed national total */
+    const pre = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "roll-pre2002.json"), "utf8")), tot = (c) => Object.values(c.divisions).reduce((a, d) => a + d.n, 0);
+    const printed = { "1984-12": 9869217, "1987-07": 10353229, "1993-03": 11384638, "1996-03": 11740568, "1997-10": 11989682, "1998-09": 12056625, "1999-11": 12392040, "2001-11": 12708837 };
+    ok(Object.entries(printed).every(([w, n]) => tot(pre.counts.find((c) => c.when === w)) === n), "the pre-2002 counts add to the AEC's printed national totals");
+    ok(pre.counts.every((c) => Object.values(c.divisions).every((d) => ["NSW", "VIC", "QLD", "SA", "WA", "TAS", "ACT", "NT"].includes(d.s) && d.n > 20000 && (d.f == null || d.f + d.m === d.n))) && pre.counts.every((c, i) => !i || c.when > pre.counts[i - 1].when), "each division has a state, a plausible enrolment and (1998) women and men adding to it; counts in order");
+    ok(pre.states.length === 14 && pre.states[0].when === "1949-12" && pre.states.at(-1).when === "1980-10" && pre.states.every((e, i) => e.counts.NSW > 1.9e6 && Object.keys(e.counts).length === (i < 7 ? 6 : 8) && (!i || e.when > pre.states[i - 1].when)), "the 1949–1980 elections' state enrolments are all there");
+    /* before the roll counts ages (2004) and genders (1998, 2007) the lines are the ABS's residents aged 18 and over, scaled to the roll where it begins */
+    const roll04 = P.series["18–34"].find((p) => p[0] > 2004.7)[0];
+    ok(roll04 === 2004.8333 && P.series["18–34"].some((p) => p[0] === 2004.5), "age: the 2004 election's count follows the residents' June 2004 figure");
+    ok(["18–34", "35–54", "55+", "Boomers", "Gen X", "Millennials"].every((g) => { const a = P.series[g].find((p) => p[0] === 2004.5)[1], b = P.series[g].find((p) => p[0] === roll04)[1]; return Math.abs(a - b) < 0.7; }), "age: no jump where the roll's own count takes over from the residents' figure (the fastest-growing generation moves about 0.5 point in the four months between)");
+    { const w = P.series.Women, real = w.find((p) => p[0] === 1998.75), a = w.find((p) => p[0] === 1997.5), b = w.find((p) => p[0] === 1999.5);
+      ok(real && real[1] === 51.8 && Math.abs(real[1] - (a[1] + b[1]) / 2) < 0.3, "gender: the residents' figure runs through the 1998 close of rolls' own count of women (51.8%)");
+      ok(P.series.Women.every((q, i) => { const t = q[1] + at("Men", i); return t > 99 && t <= 100.1; }) && P.series.Women.length === P.series.Men.length, "women and men are all but the whole roll"); }
+    ok(Object.keys(P.series).every((g) => P.notes[g] && /^this group’s share of enrolled voters aged 18 and over \(the AEC’s electoral roll/.test(P.notes[g])), "every roll line has its own note");
+    ok(["18–34", "Gen X", "Women"].every((g) => /scaled to the roll/.test(P.notes[g])) && !/scaled to the roll/.test(P.notes.NSW) && /1996 namesake/.test(P.notes.Rural), "the notes say where a line stands in for the roll or borrows a class");
     ok(P.estimated.join() === "Gen Z,Millennials,Gen X,Boomers", "the generations are marked as estimates");
     for (const g of P.estimated) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of the roll`);
     /* language: citizens, four censuses, TableBuilder's own counts */
@@ -1039,23 +1053,34 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const cen = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-2021.json"), "utf8"));
     ok(!P.fixed["English only"] && P.fixed["Other language"].share > 15 && P.fixed["Other language"].share < 20, "English only (82%) has no line, as it would flatten the chart; Other language does");
     const edu = ["University", "TAFE or trade", "Year 12 or less"], work = ["Full time", "Part time"];
-    for (const g of [...edu, ...work]) {
+    for (const g of edu) {
       const F = P.fixed[g], yrs = F.pts.map((p) => Math.floor(p[0]));
-      ok(F.basis === "census" && yrs.join() === "2006,2011,2016,2021" && F.from === F.pts[0][0] && F.share === F.pts.at(-1)[1] && F.note.includes("2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: the four censuses, joined and held after the last, with its own note and unit`);
-      ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 10 && p[1] < 60), `${g}: dated in order, each a share between 10 and 60`);
+      ok(F.basis === "census" && yrs.join() === "2001,2006,2011,2016,2021" && F.from === F.pts[0][0] && F.share === F.pts.at(-1)[1] && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: the five censuses, joined and held after the last, with its own note and unit`);
+      ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 10 && p[1] < 70), `${g}: dated in order, each a share between 10 and 70`);
     }
-    for (let i = 0; i < 4; i++) ok(Math.abs(edu.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `education: the three shares add to 100 at census ${i + 1}`);
+    /* full and part time ride the Labour Force survey's quarters, set to the census's share at every census night */
+    const lf = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "labour-force.json"), "utf8"));
+    ok(lf.quarters[0] === "1978-Q2" && lf.quarters.length > 190 && ["ft1599", "ft1519", "pt1599", "pt1519", "pop1599", "pop1519"].every((k) => lf[k].length === lf.quarters.length && lf[k].every((v) => v > 0)), "labour force: every quarter since 1978 has all six series");
+    for (const g of work) {
+      const F = P.fixed[g];
+      ok(F.basis === "census" && F.pts.length === lf.quarters.length && F.from === F.pts[0][0] && F.from < 1978.5 && F.share === F.pts.at(-1)[1] && /Labour Force survey/.test(F.note) && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: a line for every labour force quarter, benchmarked to the five censuses`);
+      ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 5 && p[1] < 60), `${g}: dated in order, each a share between 5 and 60`);
+    }
+    ok(P.fixed["Full time"].pts[0][1] > P.fixed["Full time"].pts.find((p) => p[0] > 2021.6)[1] + 3 && P.fixed["Part time"].pts[0][1] < P.fixed["Part time"].pts.find((p) => p[0] > 2021.6)[1] - 8, "work: fewer full time and many more part time than in 1978");
+    for (let i = 0; i < 5; i++) ok(Math.abs(edu.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `education: the three shares add to 100 at census ${i + 1}`);
     ok(P.fixed.University.pts.every((p, i) => !i || p[1] > P.fixed.University.pts[i - 1][1]) && P.fixed["Year 12 or less"].pts.every((p, i) => !i || p[1] < P.fixed["Year 12 or less"].pts[i - 1][1]), "each census has more graduates and fewer who left at school than the last");
     const E = cen.education.counts, share = (n, d) => 100 * n / d;
     ok(Math.abs(P.fixed.University.share - share(E["Postgraduate Degree Level"] + E["Graduate Diploma and Graduate Certificate Level"] + E["Bachelor Degree Level"], Object.entries(E).filter(([k]) => k !== "Not stated" && k !== "Supplementary Codes").reduce((a, [, v]) => a + v, 0))) < 0.1, "University 2021 is degrees over everyone with a stated level, as TableBuilder counts them");
     const W = cen.work.counts, answered = Object.entries(W).filter(([k]) => k !== "Not stated").reduce((a, [, v]) => a + v, 0);
-    ok(Math.abs(P.fixed["Full time"].share - share(W["Employed, worked full-time"], answered)) < 0.1 && Math.abs(P.fixed["Part time"].share - share(W["Employed, worked part-time"], answered)) < 0.1, "work 2021 is TableBuilder's full and part time over adults who gave a status");
-    ok(P.fixed["Full time"].share + P.fixed["Part time"].share < 60 && P.fixed["Full time"].share > P.fixed["Part time"].share, "full time and part time are shares of all adults, not of workers");
+    ok(["Full time", "Part time"].every((g, i) => Math.abs(P.fixed[g].pts.find((p) => p[0] === 2021.625)[1] - share(W[i ? "Employed, worked part-time" : "Employed, worked full-time"], answered)) < 0.1), "work at the 2021 census quarter is TableBuilder's full and part time over adults who gave a status");
+    ok(P.fixed["Full time"].pts.every((p, i) => p[1] + P.fixed["Part time"].pts[i][1] < 70) && P.fixed["Full time"].share > P.fixed["Part time"].share, "full time and part time are shares of all adults, not of workers");
     /* retirees: the ABS's retirement survey, those retired aged 45+ over adults 18+, from November 1997 */
     const ret = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "retired.json"), "utf8")), R = P.fixed.Retired;
-    ok(R && R.basis === "survey" && R.pts.length === ret.surveys.length && ret.surveys[0].label === "1997 Nov" && R.from === 1997.875 && R.share === R.pts.at(-1)[1] && R.unit === "% of adults", "Retired: a line from the November 1997 survey, held after the last");
-    ok(R.pts.every((p, i) => p[1] === +(100 * ret.surveys[i].retired * 1000 / ret.surveys[i].adults).toFixed(1) && p[1] > 15 && p[1] < 25 && (!i || p[0] > R.pts[i - 1][0])), "Retired: each survey's retirees over its quarter's adults, between 15% and 25%");
-    ok(ret.surveys.every((s) => s.adults > 13e6 && s.adults < 23e6 && s.retired > 2000 && s.retired < 5000), "Retired: the cached surveys are of the right size");
+    const early = ret.earlier.filter((e) => e.label !== "1997 Nov"), k = ret.surveys[0].retired / ret.earlier.find((e) => e.label === "1997 Nov").retired;
+    ok(R && R.basis === "survey" && R.pts.length === early.length + ret.surveys.length && ret.surveys[0].label === "1997 Nov" && early[0].label === "1983 Sep" && R.from === early[0].x && R.share === R.pts.at(-1)[1] && R.unit === "% of adults" && /scaled to the other measure/.test(R.note), "Retired: a line from the September 1983 survey, the full-time-work surveys scaled to the labour-force measure, held after the last");
+    ok(k > 0.8 && k < 0.9 && early.every((e, i) => R.pts[i][1] === +(100 * e.retired * k * 1000 / e.adults).toFixed(1)), "Retired: the surveys before 1997 are scaled by the two measures' ratio in November 1997 (0.86)");
+    ok(ret.surveys.every((s, i) => R.pts[early.length + i][1] === +(100 * s.retired * 1000 / s.adults).toFixed(1)) && R.pts.every((p, i) => p[1] > 15 && p[1] < 25 && (!i || p[0] > R.pts[i - 1][0])), "Retired: each survey's retirees over its quarter's adults, between 15% and 25%");
+    ok([...ret.earlier, ...ret.surveys].every((s) => s.adults > 8e6 && s.adults < 23e6 && s.retired > 1500 && s.retired < 5000), "Retired: the cached surveys are of the right size");
     ok(P.fixed["Other language"].unit === "% of citizens" && P.fixed.University.unit === "% of adults" && P.fixed["Lower earners (bottom 50%)"].from === undefined, "units: the language line is of citizens, the others adults; income is held across the window");
     /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
     const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));
@@ -1063,7 +1088,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(nat.length === 1 && nat[0].when === "2004-10" && nat[0].national.reduce((a, b) => a + b, 0) === 13021230 - 13803 && nat[0].national[5] === 1306927 + 4995, "2004's count is the printed total less its 17-year-olds, the mistyped 40–44 cell put back");
     ok(src.rolls.filter((r) => !r.national).every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { if (!v.b) return v.n > 0; const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
-    ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()"), "the shares travel with the group figures the page loads");
+    ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()") && named.includes("notes: p.notes"), "the shares travel with the group figures the page loads");
   }
   /* a generation's reading, clicked: the page's own helpers lining each generation up by age */
   {

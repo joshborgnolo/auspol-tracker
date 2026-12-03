@@ -242,25 +242,33 @@ other pages' `<nav class="tabs">`.
   leader in 2004–06 and Essential's prime minister in early 2008.
 
 - **Each vote group's share of voters** – the faint long-dashed line on the
-  Dawn page's group chart. `node .build/extract-group-pop-shares.mjs --fetch`
-  reads the AEC's yearly enrolment counts (needs `pdftotext`; the pre-2010
-  ones from the Internet Archive, so slow; set `AUSPOL_ROLL_CACHE` to keep
-  downloads) and builds `data/group-pop-shares.json`: age and generation
-  (estimated from the roll's age bands) from the 2004 election and yearly from
-  2007, gender from 2007, state and seat type from 2002, the income groups by
-  definition. The roll doesn't record the rest, so they come from the ABS
-  (`--fetch-census` re-reads only these, no login): education and work status
-  from the 2006–2021 censuses (the census time-series tables on the ABS data
-  API, 2021 matching TableBuilder's count in `.build/group-pop-src/census-2021.json`);
-  language at home from TableBuilder's counts of citizens at each census
+  Dawn page's group chart, going back as far as its data does.
+  `node .build/extract-group-pop-shares.mjs --fetch` reads the AEC's yearly
+  enrolment counts (needs `pdftotext`; the pre-2010 ones from the Internet
+  Archive, so slow; set `AUSPOL_ROLL_CACHE` to keep downloads) and builds
+  `data/group-pop-shares.json`. The roll gives state (every House election
+  since 1949), seat type (since 1983: the AEC's class lists begin in 1996, so
+  earlier divisions take their 1996 namesake's class), gender (the 1998 close
+  of rolls, then 2007) and age and generation (the 2004 election, then
+  yearly from 2007). Before the roll has an age or gender count the line is
+  the ABS's residents aged 18 and over, scaled to the roll where it begins.
+  The pre-2002 roll counts are in `.build/group-pop-src/roll-pre2002.json`
+  (read once; each count's source is in it). The income groups are by
+  definition. The rest come from the ABS (`--fetch-census` re-reads only
+  these, no login): education from the 2001–2021 censuses (the census
+  time-series tables on the ABS data API, 2021 matching TableBuilder's count
+  in `census-2021.json`); full and part time from the Labour Force survey
+  (monthly since 1978), benchmarked to those censuses; language at home from
+  TableBuilder's counts of citizens at each census 2006–2021
   (`census-language.json`, read by hand: it needs a login); retired from the
-  retirement survey (1997 on); own outright, mortgage and renting from the
-  Survey of Income and Housing (1994–95 to 2019–20, households), moved to
-  adults by 2011's persons-by-tenure count (`census-2011-tenure.json`, the only
-  census TableBuilder Basic counts adults by tenure). English only (82%) is left
-  off because it would flatten the party lines. A new roll count: add its file
-  to `SNAPSHOTS` and rerun with `--fetch`; a new census: add its counts to the
-  two TableBuilder files and its year to `NIGHT`.
+  retirement survey (1983 on; the 1983–94 surveys' full-time-work measure
+  scaled to the later one at 1997); own outright, mortgage and renting from
+  the Survey of Income and Housing (1994–95 to 2019–20, households), moved to
+  adults by 2011's persons-by-tenure count (`census-2011-tenure.json`, the
+  only census TableBuilder Basic counts adults by tenure). English only (82%)
+  is left off because it would flatten the party lines. A new roll count: add
+  its file to `SNAPSHOTS` and rerun with `--fetch`; a new census: add its
+  counts to the two TableBuilder files and its year to `NIGHT`.
 
 - **The Bulletin's Morgan Gallup Poll (leader ratings, 1973–1984)** – the
   pre-1987 terms' approval lines. The column printed fortnightly trend
