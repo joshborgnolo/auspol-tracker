@@ -544,6 +544,48 @@
     "GBR": 3.6,
     "USA": 3.7
    }
+  },
+  "2026-10": {
+   "release": "2026-12",
+   "url": "https://www.oecd.org/content/dam/oecd/en/data/insights/statistical-releases/2026/12/consumer-prices-oecd-12-2026.pdf",
+   "oecd": null,
+   "median": 3.7,
+   "figures": {
+    "AUS": 4.9,
+    "BEL": 5.3,
+    "CAN": 3.1,
+    "CHL": 4.5,
+    "COL": 6.3,
+    "CRI": 0.5,
+    "CZE": 2.4,
+    "DNK": 2.2,
+    "EST": 4.2,
+    "FIN": 3.1,
+    "FRA": 3.4,
+    "DEU": 2.8,
+    "GRC": 5.7,
+    "HUN": 2,
+    "ISL": 5.9,
+    "IRL": 4.3,
+    "ISR": 1.1,
+    "ITA": 5.5,
+    "JPN": 2.3,
+    "KOR": 2.8,
+    "LVA": 3.1,
+    "LTU": 6.7,
+    "LUX": 2.7,
+    "MEX": 3.8,
+    "NLD": 3.7,
+    "NZL": 3.7,
+    "NOR": 3.6,
+    "PRT": 3.8,
+    "SVN": 3.3,
+    "ESP": 4.9,
+    "SWE": 0.9,
+    "CHE": 1.5,
+    "TUR": 29.8,
+    "GBR": 3.7
+   }
   }
  }
 }

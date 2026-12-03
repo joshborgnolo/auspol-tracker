@@ -9329,9 +9329,12 @@ function infoTerms(D) {
         member median computed here. Productivity: GDP per hour worked — the ABS's index as a
         yearly rate beside the OECD members' median output-per-worker growth; its switch swaps
         the rate for the index itself. Earnings: the real change in full-time adult
-        ordinary-time weekly earnings (the ABS's nominal print deflated here by its own CPI),
-        beside the median of the OECD countries' real-wage year changes. Unemployment: the ABS's
-        monthly seasonally adjusted rate, a level rather than an annual change, beside the members'
+        ordinary-time weekly earnings (the ABS's seasonally adjusted nominal print deflated
+        here by its own CPI, quarterly from August 1994 to May 2012 in the archived May 2012
+        workbook and half-yearly thereafter, so annual changes begin August 1995; the current
+        print takes the May 2012 overlap), beside the median of the OECD countries' real-wage
+        year changes. Unemployment: the ABS's monthly seasonally adjusted rate, a level rather
+        than an annual change, beside the members'
         median harmonised rate. Income inequality: the Gini coefficient of household income
         after tax, adjusted for household size (0 would be everyone on the same income, 1 one
         household holding it all), from the HILDA survey every year since 2002–03 and from the

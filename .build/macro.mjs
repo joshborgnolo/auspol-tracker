@@ -109,11 +109,14 @@
                   so the flat post-2016 decade reads as a level, not a wiggle
                   (2026-11-16, user: the rate line hid the stagnation).
      aweReal    – real full-time adult ordinary-time weekly earnings,
-                  Australia, annual change, semi-annual. The ABS's nominal
-                  seasonally adjusted AWE (May/November since 2012) deflated
-                  by the CPI index of each print's quarter (May → Q2,
-                  November → Q4): realAweLevels → the ordinary y/y
-                  derivation (added 2026-11-16).
+                  Australia, annual change. The ABS's nominal seasonally
+                  adjusted AWE deflated by the CPI index of each print's
+                  quarter: quarterly February/May/August/November in the
+                  archived era (August 1994–May 2012, committed extract of
+                  the May 2012 Table 2 workbook), May/November thereafter.
+                  The eras share their May 2012 point (current print wins)
+                  and use one 12-month y/y derivation (archive extended
+                  2026-12-04).
      oecdGdpMed – OECD member MEDIAN GDP per capita growth, quarterly —
                   computed: per member per quarter, (1 + DF_KEI GDP y/y) ÷
                   (1 + DF_POP_HIST population y/y, annual — the OECD's
@@ -133,8 +136,9 @@
                   y/y change of the constant-price 2023-ppp average-wage
                   level (AV_AN_WAGE WG/USD_PPP/Q), then the median ≥
                   MED_MIN — a different measure from Australia's AWE lane
-                  (annual gross wages per employee vs semi-annual full-time
-                  adult ordinary-time earnings; the page says so).
+                  (annual gross wages per employee vs full-time adult
+                  ordinary-time earnings, quarterly to May 2012 then
+                  half-yearly; the page says so).
      oecdGiniMed – OECD MEDIAN Gini coefficient of disposable household
                   income, annual: the median of DF_IDD INC_DISP_GINI (2012
                   methodology, current definitions, whole population) ≥
@@ -159,9 +163,9 @@
      of the live APIs: abs-cpi-index.csv, abs-cpi-yoy.csv, abs-gdppc.csv,
      abs-rnndi.csv, abs-gdp.csv, abs-hfce.csv, abs-hh-gdi.csv
      (TIME_PERIOD,OBS_VALUE), abs-mwm-gini.html, abs-sih-gini.html,
-     abs-unemp.csv, abs-prod.csv, abs-awe.csv, oecd-cpi.csv, oecd-gdppc.csv,
-     oecd-gdp-growth.csv, oecd-pop.csv, oecd-unemp.csv, oecd-prod.csv,
-     oecd-wage.csv, oecd-gini.csv (test seam;
+     abs-unemp.csv, abs-prod.csv, abs-awe.csv, abs-awe-archive.json,
+     oecd-cpi.csv, oecd-gdppc.csv, oecd-gdp-growth.csv, oecd-pop.csv,
+     oecd-unemp.csv, oecd-prod.csv, oecd-wage.csv, oecd-gini.csv (test seam;
      every file must be present, the run never falls back to live fetches
      in fixture mode; in fixture mode the release-PDF probe is skipped and
      the median lane's release era reads the committed store only) */
@@ -660,7 +664,7 @@ const MED_DAM = (ry, rm) =>
 // The unemployment band is measured on its live series too (2026-11-10):
 // 3.4 (Oct 2022) to 11.2 (Dec 1992) — the band pads both tails.
 const BAND = { cpi: [-5, 30], cpiMonthly: [-5, 30], ausGap: [-5, 10], gdppc: [-12, 15], rnndi: [-12, 25], unemp: [0, 20], oecdCpi: [-5, 30], oecdCpiMed: [-5, 30], oecdCpiGap: [-5, 15], oecdGdppc: [-15, 15], gdppcLevel: [5000, 60000], rnndiLevel: [5000, 60000], hhdi: [-12, 15], hhdiLevel: [3000, 40000], giniHilda: [0.2, 0.45], giniSih: [0.2, 0.45], prod: [-12, 15], prodLevel: [40, 150], aweReal: [-10, 12], oecdGdpMed: [-20, 20], oecdUnempMed: [0, 20], oecdProdMed: [-20, 25], oecdWageMed: [-10, 12], oecdGiniMed: [0.2, 0.45] };
-const MIN_ROWS = { cpi: 250, cpiMonthly: 6, ausGap: 125, gdppc: 200, rnndi: 200, unemp: 550, oecdCpi: 60, oecdCpiMed: 600, oecdCpiGap: 310, oecdGdppc: 60, gdppcLevel: 200, rnndiLevel: 200, hhdi: 200, hhdiLevel: 200, giniHilda: 20, giniSih: 16, prod: 170, prodLevel: 180, aweReal: 20, oecdGdpMed: 110, oecdUnempMed: 330, oecdProdMed: 110, oecdWageMed: 30, oecdGiniMed: 12 };
+const MIN_ROWS = { cpi: 250, cpiMonthly: 6, ausGap: 125, gdppc: 200, rnndi: 200, unemp: 550, oecdCpi: 60, oecdCpiMed: 600, oecdCpiGap: 310, oecdGdppc: 60, gdppcLevel: 200, rnndiLevel: 200, hhdi: 200, hhdiLevel: 200, giniHilda: 20, giniSih: 16, prod: 170, prodLevel: 180, aweReal: 90, oecdGdpMed: 110, oecdUnempMed: 330, oecdProdMed: 110, oecdWageMed: 30, oecdGiniMed: 12 };
 /* the median/gap lanes' newest reference month trails the others by the
    release lag (~2 months) plus the daily run's day: ~75d steady state,
    ~90d across a slow December/January stretch — 110d trips only when the
@@ -936,22 +940,62 @@ function medianYoyLane(rows, dp = 1) {
   return out.filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/* Semi-annual AWE nominal → real levels: deflate each print by the CPI
-   index of its reference quarter (ABS AWE prints at May and November,
-   so S1 → Q2's index, S2 → Q4's). Returns SDMX-shaped level rows for
-   the ordinary y/y derivation. */
+const AWE_STORE = ".build/macro-src/abs-awe-archive.json";
+
+/* The current ABS API series starts in May 2012; its May 2012 release's
+   Table 2 carries the same seasonally adjusted series quarterly from
+   August 1994. That release is frozen, so a provenance-bearing extract
+   rides in the repo and needs no XLS reader on the daily CI runner. */
+function readAweArchive() {
+  const p = FIXTURE_DIR ? `${FIXTURE_DIR}/abs-awe-archive.json` : AWE_STORE;
+  const doc = JSON.parse(readFileSync(p, "utf8"));
+  const rows = doc.rows || [];
+  if ((doc.source || {}).seriesId !== "A2772123T") throw new Error(`${p}: wrong AWE archive series`);
+  if (rows.length < 4) throw new Error(`${p}: only ${rows.length} AWE archive rows`);
+  let previous = -Infinity;
+  for (const r of rows) {
+    const o = periodOrd(r.TIME_PERIOD), v = parseFloat(r.OBS_VALUE);
+    if (!/^(\d{4})-Q[1-4]$/.test(r.TIME_PERIOD) || !Number.isFinite(v) || v <= 0 || o <= previous) {
+      throw new Error(`${p}: invalid or unordered AWE archive row ${r.TIME_PERIOD}`);
+    }
+    previous = o;
+  }
+  return rows;
+}
+
+/* Nominal AWE → real levels: deflate each print by the CPI index of its
+   reference quarter. The archived era prints quarterly in February, May,
+   August and November (Q1–Q4); the current era's S1/S2 are May/November. */
 function realAweLevels(aweRows, cpiLevels) {
   const idx = new Map(cpiLevels.map((r) => [r.TIME_PERIOD, parseFloat(r.OBS_VALUE)]));
   const out = [];
   for (const r of aweRows) {
-    const m = /^(\d{4})-S([12])$/.exec(r.TIME_PERIOD);
+    const q = /^(\d{4})-Q([1-4])$/.exec(r.TIME_PERIOD);
+    const s = /^(\d{4})-S([12])$/.exec(r.TIME_PERIOD);
     const v = parseFloat(r.OBS_VALUE);
-    if (!m || !Number.isFinite(v) || v <= 0) continue;
-    const ix = idx.get(`${m[1]}-Q${m[2] === "1" ? 2 : 4}`);
+    if ((!q && !s) || !Number.isFinite(v) || v <= 0) continue;
+    const cpiPeriod = q ? r.TIME_PERIOD : `${s[1]}-Q${s[2] === "1" ? 2 : 4}`;
+    const ix = idx.get(cpiPeriod);
     if (!Number.isFinite(ix) || ix <= 0) continue;
     out.push({ TIME_PERIOD: r.TIME_PERIOD, OBS_VALUE: String(v / (ix / 100)) });
   }
   return out;
+}
+
+/* Put both cadences on the reference-month ordinal before the ordinary
+   12-month y/y derivation. The current series wins their May 2012
+   overlap (the archive prints $1,351.20, the current API $1,349.20). */
+function spliceAweLevels(archiveRows, currentRows, cpiLevels) {
+  const byMonth = new Map();
+  for (const r of [...realAweLevels(archiveRows, cpiLevels), ...realAweLevels(currentRows, cpiLevels)]) {
+    const q = /^(\d{4})-Q([1-4])$/.exec(r.TIME_PERIOD);
+    const s = /^(\d{4})-S([12])$/.exec(r.TIME_PERIOD);
+    const month = q ? +q[2] * 3 - 1 : s ? (s[2] === "1" ? 5 : 11) : null;
+    if (!month) continue;
+    const period = `${(q || s)[1]}-${String(month).padStart(2, "0")}`;
+    byMonth.set(period, { TIME_PERIOD: period, OBS_VALUE: r.OBS_VALUE });
+  }
+  return [...byMonth.values()].sort((a, b) => periodOrd(a.TIME_PERIOD) - periodOrd(b.TIME_PERIOD));
 }
 
 /* The OECD member-country median lane from the all-areas DF_PRICES_ALL
@@ -1288,7 +1332,7 @@ function guard(msg) {
 }
 
 // ------------------------------------------------------------------- main
-export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS };
+export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, spliceAweLevels, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS };
 
 if (!process.env.MACRO_LIB) {
   // Serial, with a breath between hosts: the OECD's NSI gates parallel
@@ -1401,12 +1445,15 @@ if (!process.env.MACRO_LIB) {
   const prod = yoyFromLevels(prodLevels, 4);
   const prodLevel = printedRows(prodLevels);
 
-  // aweReal — real full-time adult ordinary-time weekly earnings: the
-  // ABS's nominal seasonally adjusted semi-annual prints (May/November
-  // since 2012) deflated by the CPI index of each print's reference
-  // quarter, then the year-on-year derivation the other level lanes take.
+  // aweReal — the archived quarterly era (August 1994–May 2012) plus
+  // the current semi-annual era, both seasonally adjusted and deflated
+  // by their reference quarter's CPI before the annual derivation.
   const aweNom = absFiltered(parseSdmxCsv(texts.absAwe), { MEASURE: 3, ESTIMATE_TYPE: 1, SEX: 3, SECTOR: 7, INDUSTRY: "TOT", TSEST: 20, REGION: "AUS" });
-  const aweRealLvls = realAweLevels(aweNom, cpiLevels);
+  const aweArchive = readAweArchive();
+  if (!FIXTURE_DIR && (aweArchive.length !== 72 || aweArchive[0].TIME_PERIOD !== "1994-Q3" || aweArchive.at(-1).TIME_PERIOD !== "2012-Q2")) {
+    throw guard(`awe archive: expected 72 rows, 1994-Q3→2012-Q2; got ${aweArchive.length}, ${aweArchive[0]?.TIME_PERIOD}→${aweArchive.at(-1)?.TIME_PERIOD}`);
+  }
+  const aweRealLvls = spliceAweLevels(aweArchive, aweNom, cpiLevels);
   if (aweRealLvls.length < 18) throw guard(`awe real levels: ${aweRealLvls.length} rows — the AWE key/basis changed upstream?`);
   const aweReal = yoyFromLevels(aweRealLvls, 12);
 
@@ -1450,7 +1497,7 @@ if (!process.env.MACRO_LIB) {
 
   const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   const doc = {
-    _about: "Official price and output series behind the Economic sentiment panel's 'Inflation & growth' view. cpi: all-groups CPI Australia, annual change, quarterly — derived here from the ABS's published quarterly index numbers (1949→; v = idx_t/idx_{t−4}−1, rounded to 1dp). cpiMonthly: the ABS's printed monthly all-items y/y measure, complete monthly CPI era (1dp as printed). ausGap: Australia's own deviation from the inflation target — the headline figure minus the RBA's 2–3% band at its midpoint (2.5), computed here from the same rows, from the band's adoption quarter (Q3 1996, the August 1996 Statement on the Conduct of Monetary Policy) and riding the monthly series from the complete-monthly CPI era. gdppc: real GDP per capita Australia, annual change, quarterly — derived from the ABS's SA chain-volume per-capita levels (v = lvl_t/lvl_{t−4}−1, rounded to 1dp). rnndi: real net national disposable income per capita Australia, annual change, quarterly — derived from the ABS's SA chain-volume per-capita levels (NNDI_PCA), the same derivation. unemp: unemployment rate Australia, monthly, seasonally adjusted, persons aged 15+ — the ABS's printed labour-force measure (LF dataflow measure M13), rounded to the publication's 1dp; the only lane drawn as a level rather than an annual change. oecdCpi: OECD total all-items CPI y/y, OECD's printed monthly measure (values carry the OECD's own decimals; the page rounds to 1dp). oecdCpiMed: the median of the OECD member countries' all-items CPI y/y prints, computed here (rounded to 1dp; not an OECD-published aggregate — a month files only when ≥25 members report; ≤ Dec 2025 from the OECD's DF_PRICES_ALL member series, Jan 2026→ from the member panel of the OECD's monthly 'Consumer Prices, OECD' release PDF, committed per reference month in .build/macro-src/oecd-member-inflation.json). oecdCpiGap: the MEDIAN DEVIATION FROM INFLATION TARGET across the OECD, computed here — per month, the median of (member CPI print minus that member's own central-bank target midpoint), over members carrying both that month (the hand-entered CB_TARGETS table in .build/macro.mjs records each bank's target history; band targets at midpoint, a member absent before its first formal target; from 1999-01; rounded to 1dp; the same era splice as oecdCpiMed). oecdGdppc: OECD total real GDP per capita, annual change, quarterly 2008→ — derived from the OECD's printed per-capita index (household dashboard DF_HHDASH_INDIC, B1GQ_R_POP, 2007-Q1 = 100; the same y/y derivation, rounded to 1dp). gdppcLevel / rnndiLevel: the ABS's printed SA chain-volume per-capita levels behind gdppc and rnndi, dollars per person per quarter (whole dollars as printed). hhdi / hhdiLevel: real household disposable income per capita Australia — computed here, as the ABS prints no real per-capita household series: household gross disposable income (5206.0 Table 20, series A2302939L, current prices, SA) divided by the household consumption deflator (HFCE current prices over chain volume, SA) and by the ABS's population (GDP chain volume over GDP per capita chain volume); hhdiLevel in whole dollars per person per quarter at the deflator's 2023–24 reference prices, hhdi its annual change (same derivation as gdppc). Cross-checked 2026-11-16 against the OECD's own print of the same measure for Australia (household dashboard, B6GS1M_R_POP, 2008→): annual changes agree to 0.02pt on average, 0.2pt at most. giniHilda / giniSih: the Gini coefficient of equivalised disposable household income (0 = every household the same income, 1 = one household holds it all), as the ABS prints it, read off the charts on its own pages — giniHilda the HILDA survey's annual series (2002–03 →, the Melbourne Institute's custom analysis for the ABS's Measuring What Matters indicator), giniSih the ABS Survey of Income and Housing's (1994–95 → 2019–20, roughly every second year; the 2007–08 cycle changed the income standards); two surveys, never spliced (the ABS's runs about 0.02 above HILDA's); dated at each financial year's end, 3dp as printed. prod: real GDP per hour worked Australia, annual change, quarterly — derived from the ABS's SA chain-volume labour-productivity index (GPM_PHW, the same y/y derivation, 1dp). aweReal: real full-time adult ordinary-time weekly earnings Australia, annual change, semi-annual — the ABS's nominal seasonally adjusted AWE prints (May/November since 2012) deflated by the CPI index of each print's reference quarter (S1 → Q2, S2 → Q4; computed here, v = (AWE_t/IDX_t) ÷ (AWE_{t−2}/IDX_{t−2}) − 1, 1dp; never a real-dollar print — the ABS publishes none). oecdGdpMed: OECD member-country MEDIAN GDP per capita growth, quarterly — computed here: per member per quarter, (1 + the OECD's printed GDP y/y, DF_KEI) ÷ (1 + population y/y from the OECD's historical population file, annual — its quarterly population archive stalls years behind, so a year's growth divides out across its four quarters, the national accounts' annual-average-population convention), then the median of every member filing both (≥25 members or the quarter doesn't file; 1dp; not an OECD-published aggregate). oecdUnempMed: MEDIAN harmonised unemployment rate across the members, monthly — median of the OECD's DF_IALFS_UNE_M prints (15+, seasonally adjusted; ≥25 members; 1dp). oecdProdMed: MEDIAN output per person employed growth, quarterly — median of the OECD's DF_PDB_ULC_Q prints (≥25 members; 1dp; per WORKER — the ABS lane above is per HOUR, the different bases printed in the page's copy). oecdWageMed: MEDIAN real-wage growth, annual — per member, the y/y change of the OECD's constant-price 2023-ppp average-wage level (AV_AN_WAGE WG/USD_PPP/Q), then the median ≥25 members — a different measure than the ABS's AWE lane (annual gross wages per employee vs semi-annual full-time adult ordinary-time earnings; the page's copy says so). oecdGiniMed: MEDIAN Gini coefficient of disposable household income, annual — median of members' DF_IDD INC_DISP_GINI (2012 methodology, current definitions, whole population; ≥25 members or the year doesn't file; filed at 3dp like the surveys'). Rows: {date: ISO period end, v: percent, dollars on the two level lanes, or the 0–1 coefficient on the Gini lanes}. Sources in .build/macro.mjs (ABS Cat. 6401.0 CPI, 5204.0/06 National Accounts and 6302.0 AWE via data.api.abs.gov.au, Table 20 of 5206.0 from the release's spreadsheet; OECD DF_PRICES_ALL, DF_HHDASH_INDIC, DF_KEI, DF_POP_HIST, DF_IALFS_UNE_M, DF_PDB_ULC_Q, DSD_EARNINGS@AV_AN_WAGE and DF_IDD via sdmx.oecd.org). Built by .build/macro.mjs — never hand-edit.",
+    _about: "Official price and output series behind the Economic sentiment panel's 'Inflation & growth' view. cpi: all-groups CPI Australia, annual change, quarterly — derived here from the ABS's published quarterly index numbers (1949→; v = idx_t/idx_{t−4}−1, rounded to 1dp). cpiMonthly: the ABS's printed monthly all-items y/y measure, complete monthly CPI era (1dp as printed). ausGap: Australia's own deviation from the inflation target — the headline figure minus the RBA's 2–3% band at its midpoint (2.5), computed here from the same rows, from the band's adoption quarter (Q3 1996, the August 1996 Statement on the Conduct of Monetary Policy) and riding the monthly series from the complete-monthly CPI era. gdppc: real GDP per capita Australia, annual change, quarterly — derived from the ABS's SA chain-volume per-capita levels (v = lvl_t/lvl_{t−4}−1, rounded to 1dp). rnndi: real net national disposable income per capita Australia, annual change, quarterly — derived from the ABS's SA chain-volume per-capita levels (NNDI_PCA), the same derivation. unemp: unemployment rate Australia, monthly, seasonally adjusted, persons aged 15+ — the ABS's printed labour-force measure (LF dataflow measure M13), rounded to the publication's 1dp; the only lane drawn as a level rather than an annual change. oecdCpi: OECD total all-items CPI y/y, OECD's printed monthly measure (values carry the OECD's own decimals; the page rounds to 1dp). oecdCpiMed: the median of the OECD member countries' all-items CPI y/y prints, computed here (rounded to 1dp; not an OECD-published aggregate — a month files only when ≥25 members report; ≤ Dec 2025 from the OECD's DF_PRICES_ALL member series, Jan 2026→ from the member panel of the OECD's monthly 'Consumer Prices, OECD' release PDF, committed per reference month in .build/macro-src/oecd-member-inflation.json). oecdCpiGap: the MEDIAN DEVIATION FROM INFLATION TARGET across the OECD, computed here — per month, the median of (member CPI print minus that member's own central-bank target midpoint), over members carrying both that month (the hand-entered CB_TARGETS table in .build/macro.mjs records each bank's target history; band targets at midpoint, a member absent before its first formal target; from 1999-01; rounded to 1dp; the same era splice as oecdCpiMed). oecdGdppc: OECD total real GDP per capita, annual change, quarterly 2008→ — derived from the OECD's printed per-capita index (household dashboard DF_HHDASH_INDIC, B1GQ_R_POP, 2007-Q1 = 100; the same y/y derivation, rounded to 1dp). gdppcLevel / rnndiLevel: the ABS's printed SA chain-volume per-capita levels behind gdppc and rnndi, dollars per person per quarter (whole dollars as printed). hhdi / hhdiLevel: real household disposable income per capita Australia — computed here, as the ABS prints no real per-capita household series: household gross disposable income (5206.0 Table 20, series A2302939L, current prices, SA) divided by the household consumption deflator (HFCE current prices over chain volume, SA) and by the ABS's population (GDP chain volume over GDP per capita chain volume); hhdiLevel in whole dollars per person per quarter at the deflator's 2023–24 reference prices, hhdi its annual change (same derivation as gdppc). Cross-checked 2026-11-16 against the OECD's own print of the same measure for Australia (household dashboard, B6GS1M_R_POP, 2008→): annual changes agree to 0.02pt on average, 0.2pt at most. giniHilda / giniSih: the Gini coefficient of equivalised disposable household income (0 = every household the same income, 1 = one household holds it all), as the ABS prints it, read off the charts on its own pages — giniHilda the HILDA survey's annual series (2002–03 →, the Melbourne Institute's custom analysis for the ABS's Measuring What Matters indicator), giniSih the ABS Survey of Income and Housing's (1994–95 → 2019–20, roughly every second year; the 2007–08 cycle changed the income standards); two surveys, never spliced (the ABS's runs about 0.02 above HILDA's); dated at each financial year's end, 3dp as printed. prod: real GDP per hour worked Australia, annual change, quarterly — derived from the ABS's SA chain-volume labour-productivity index (GPM_PHW, the same y/y derivation, 1dp). aweReal: real full-time adult ordinary-time weekly earnings Australia, annual change — the ABS's nominal seasonally adjusted AWE deflated by each print's reference-quarter CPI, quarterly February/May/August/November from August 1994 to May 2012 (committed extract of the May 2012 Table 2 workbook, series A2772123T) then half-yearly May/November from the current API; the current print wins May 2012, the eras' one overlap ($1,349.20 vs the archive's $1,351.20). Computed here as each real print over its same-reference-month print a year earlier, rounded to 1dp; never a real-dollar print — the ABS publishes none. oecdGdpMed: OECD member-country MEDIAN GDP per capita growth, quarterly — computed here: per member per quarter, (1 + the OECD's printed GDP y/y, DF_KEI) ÷ (1 + population y/y from the OECD's historical population file, annual — its quarterly population archive stalls years behind, so a year's growth divides out across its four quarters, the national accounts' annual-average-population convention), then the median of every member filing both (≥25 members or the quarter doesn't file; 1dp; not an OECD-published aggregate). oecdUnempMed: MEDIAN harmonised unemployment rate across the members, monthly — median of the OECD's DF_IALFS_UNE_M prints (15+, seasonally adjusted; ≥25 members; 1dp). oecdProdMed: MEDIAN output per person employed growth, quarterly — median of the OECD's DF_PDB_ULC_Q prints (≥25 members; 1dp; per WORKER — the ABS lane above is per HOUR, the different bases printed in the page's copy). oecdWageMed: MEDIAN real-wage growth, annual — per member, the y/y change of the OECD's constant-price 2023-ppp average-wage level (AV_AN_WAGE WG/USD_PPP/Q), then the median ≥25 members — a different measure than the ABS's AWE lane (annual gross wages per employee vs full-time adult ordinary-time earnings, quarterly to May 2012 then half-yearly; the page's copy says so). oecdGiniMed: MEDIAN Gini coefficient of disposable household income, annual — median of members' DF_IDD INC_DISP_GINI (2012 methodology, current definitions, whole population; ≥25 members or the year doesn't file; filed at 3dp like the surveys'). Rows: {date: ISO period end, v: percent, dollars on the two level lanes, or the 0–1 coefficient on the Gini lanes}. Sources in .build/macro.mjs (ABS Cat. 6401.0 CPI, 5204.0/06 National Accounts and 6302.0 AWE via data.api.abs.gov.au, Table 20 of 5206.0 from the release's spreadsheet; OECD DF_PRICES_ALL, DF_HHDASH_INDIC, DF_KEI, DF_POP_HIST, DF_IALFS_UNE_M, DF_PDB_ULC_Q, DSD_EARNINGS@AV_AN_WAGE and DF_IDD via sdmx.oecd.org). Built by .build/macro.mjs — never hand-edit.",
     cpi: { label: "Inflation (headline CPI)", basis: "derived from ABS index numbers", rows: cpi },
     cpiMonthly: { label: "Inflation (monthly CPI)", basis: "ABS printed measure", rows: cpiMonthly },
     ausGap: { label: "Australia over its target", basis: "headline CPI minus the RBA's 2–3% band midpoint (computed)", rows: ausGap },
@@ -1469,7 +1516,7 @@ if (!process.env.MACRO_LIB) {
     giniSih: { label: "Gini coefficient of equivalised disposable household income (ABS Survey of Income and Housing)", basis: "ABS printed measure, survey years, financial years", rows: giniSih },
     prod: { label: "GDP per hour worked (annual change)", basis: "derived from ABS levels (chain volume, seasonally adjusted)", rows: prod },
     prodLevel: { label: "GDP per hour worked (index)", basis: "ABS printed chain-volume index numbers (seasonally adjusted)", rows: prodLevel },
-    aweReal: { label: "Real full-time adult ordinary-time weekly earnings (annual change)", basis: "nominal ABS prints deflated by the CPI index (computed; seasonally adjusted, semi-annual May/November)", rows: aweReal },
+    aweReal: { label: "Real full-time adult ordinary-time weekly earnings (annual change)", basis: "nominal ABS prints deflated by the CPI index (computed; seasonally adjusted; quarterly to May 2012, then half-yearly May/November)", rows: aweReal },
     oecdGdpMed: { label: "OECD median GDP per capita (annual change)", basis: "median of the 38 member countries' GDP growth over population growth, per quarter (computed — not an OECD-published aggregate)", rows: oecdGdpMed },
     oecdUnempMed: { label: "OECD median unemployment rate", basis: "median of the member countries' harmonised monthly rates (computed)", rows: oecdUnempMed },
     oecdProdMed: { label: "OECD median GDP per person employed (annual change)", basis: "median of the member countries' printed quarterly growth (computed)", rows: oecdProdMed },

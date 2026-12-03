@@ -19,7 +19,7 @@ const MACRO = path.join(ROOT, ".build", "macro.mjs");
 
 process.env.MACRO_LIB = "1";
 const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, medianOf, medianCpiLane,
-        parseReleaseTable1, spliceMedianLane, monthAdd, absFiltered, ausGapLane,
+        parseReleaseTable1, spliceMedianLane, spliceAweLevels, monthAdd, absFiltered, ausGapLane,
         OECD_MEMBERS, MEMBER_NAMES, MED_MIN, targetOf, medianGapFor, spliceGapLane, DEV_MIN,
         MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS } = await import("./macro.mjs");
 
@@ -275,6 +275,19 @@ assert.equal(parseReleaseTable1("no table anywhere"), null, "no Table 1 → null
   assert.throws(() => absPageChart(html, GINI.hilda.caption, /^Nope$/), /no column/);
   assert.throws(() => absPageChart(block("Gini coefficient for income", ["", "HILDA"], [["2002"], [[0.3]]]), GINI.hilda.caption, GINI.hilda.column), /not a financial year/);
 }
+/* AWE's quarterly archive and half-year current era join by REFERENCE
+   month, not by counting observations; the current print owns May 2012 */
+{
+  const cpi = [];
+  for (let y = 2011; y <= 2012; y++) for (let q = 1; q <= 4; q++) cpi.push({ TIME_PERIOD: `${y}-Q${q}`, OBS_VALUE: "100" });
+  const archive = [[1, 100], [2, 110], [3, 120], [4, 130]].map(([q, v]) => ({ TIME_PERIOD: `2011-Q${q}`, OBS_VALUE: String(v) }))
+    .concat([[1, 140], [2, 150]].map(([q, v]) => ({ TIME_PERIOD: `2012-Q${q}`, OBS_VALUE: String(v) })));
+  const current = [{ TIME_PERIOD: "2012-S1", OBS_VALUE: "151" }, { TIME_PERIOD: "2012-S2", OBS_VALUE: "160" }];
+  const levels = spliceAweLevels(archive, current, cpi);
+  assert.deepEqual(levels.map((r) => r.TIME_PERIOD), ["2011-02", "2011-05", "2011-08", "2011-11", "2012-02", "2012-05", "2012-11"]);
+  assert.equal(levels.find((r) => r.TIME_PERIOD === "2012-05").OBS_VALUE, "151", "the current May 2012 print wins the archive overlap");
+  assert.deepEqual(yoyFromLevels(levels, 12)[1], { date: "2012-05-31", v: 37.3 }, "May's annual change pairs with the archived May 2011 print");
+}
 console.log("1. pure helpers: OK");
 
 /* ------------------------------------------------------- 2. full pipeline */
@@ -422,6 +435,18 @@ const absAweCsv = (() => {
   }
   return rows.join("\n") + "\n";
 })();
+/* The archived quarterly era runs 1989-Q1→2010-Q2 (86 quarters) at
+   1.02-quarter growth, meeting the current 1.04-half-year series on its
+   final point. Merging the 26 current halves yields 111 levels, 107 y/y.
+   Extra precision keeps rounding noise out of the small early levels. */
+const absAweArchiveJson = (() => {
+  const rows = [];
+  for (let qi = 0; qi < 86; qi++) {
+    const t = `${1989 + Math.floor(qi / 4)}-Q${(qi % 4) + 1}`;
+    rows.push({ TIME_PERIOD: t, OBS_VALUE: (1000 * Math.pow(1.02, qi - 85)).toFixed(6) });
+  }
+  return JSON.stringify({ source: { seriesId: "A2772123T" }, rows }, null, 1) + "\n";
+})();
 /* OECD member GDP growth: 26 members × 260 quarters 1961-Q1 → 2025-Q4;
    member i prints 2.0+0.08i every quarter — with the pop fixture's steady
    0.7%/y, the per-capita median pins at 2.3 every quarter */
@@ -497,6 +522,7 @@ const writeFixtures = (dir, { cpiMonthly = CPI_MONTHLY, oecdCpi = OECD_CPI } = {
   fs.writeFileSync(path.join(dir, "oecd-gdppc.csv"), oecdGdppcCsv(77));
   fs.writeFileSync(path.join(dir, "abs-prod.csv"), absProdCsv);
   fs.writeFileSync(path.join(dir, "abs-awe.csv"), absAweCsv);
+  fs.writeFileSync(path.join(dir, "abs-awe-archive.json"), absAweArchiveJson);
   fs.writeFileSync(path.join(dir, "oecd-gdp-growth.csv"), oecdGdpGrowthCsv);
   fs.writeFileSync(path.join(dir, "oecd-pop.csv"), oecdPopCsv);
   fs.writeFileSync(path.join(dir, "oecd-unemp.csv"), oecdUnempCsv);
@@ -573,14 +599,14 @@ assert.equal(doc.g20Cpi, undefined, "the G20 lane is gone from the panel (user c
 /* the added lanes (2026-11-16), each pinned to its fixture's own
    arithmetic: sizes ride the grids' spans, values the grids' constants */
 assert.equal(st.rows.prod, 186, "190 quarterly index levels → 186 y/y prints");
-assert.equal(st.rows.aweReal, 24, "26 semi-annual halves → 24 season-matched y/y prints");
+assert.equal(st.rows.aweReal, 107, "86 archived quarters + 25 new half-year points → 107 annual prints");
 assert.equal(st.rows.oecdGdpMed, 260, "26 members × quarters 1961→2025, all above the 25-member floor");
 assert.equal(st.rows.oecdUnempMed, 360);
 assert.equal(st.rows.oecdProdMed, 120);
 assert.equal(st.rows.oecdWageMed, 35, "years 1991→2025 with a predecessor each");
 assert.equal(st.rows.oecdGiniMed, 13);
 assert.deepEqual(doc.prod.rows[0], { date: "1981-03-31", v: 1.4 }, "1.0035^4 index growth is y/y 1.4");
-assert.deepEqual(doc.aweReal.rows[0], { date: "2011-05-31", v: 3.5 }, "nominal 8.16%/y ÷ CPI 4.49%/y is real 3.5%/y");
+assert.deepEqual(doc.aweReal.rows[0], { date: "1990-02-28", v: 3.6 }, "the first archived annual change, nominal 8.2432%/y ÷ CPI 4.49%/y");
 assert.equal(st.rows.prodLevel, 190, "the printed index files alongside the derived rate lane");
 assert.deepEqual(doc.prodLevel.rows[0], { date: "1980-03-31", v: 55 }, "the ABS's printed index, untouched");
 assert.deepEqual(doc.prodLevel.rows.at(-1).date, "2027-06-30");
@@ -718,7 +744,7 @@ assert.ok(live.giniSih.rows[0].date <= "1995-06-30", "the ABS income survey's Gi
 assert.ok(live.giniSih.rows.every((r) => r.v > live.giniHilda.rows.find((h) => h.date === r.date)?.v - 0.005 || !live.giniHilda.rows.some((h) => h.date === r.date)), "the ABS survey runs at or above HILDA in shared years (why they stay two lines)");
 assert.equal(live.oecdGdp, undefined, "the total-GDP lane gave way to per person (2026-11-16)");
 assert.ok(live.prod.rows[0].date <= "1982-01-01", "GDP per hour worked reaches its 1979 first y/y");
-assert.ok(live.aweReal.rows[0].date <= "2016-01-01", "real weekly earnings reaches its semi-annual era's opening years");
+assert.equal(live.aweReal.rows[0].date, "1995-08-31", "real weekly earnings opens a year after the archive's August 1994 level");
 assert.ok(live.oecdGdpMed.rows[0].date <= "2000-01-01", "OECD median GDP per person reaches the 90s");
 assert.ok(live.oecdUnempMed.rows[0].date <= "2000-01-01", "OECD median unemployment reaches the 90s");
 assert.ok(live.oecdProdMed.rows[0].date <= "2000-01-01", "OECD median output per worker reaches the 90s");
