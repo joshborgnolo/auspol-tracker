@@ -1340,7 +1340,10 @@ function noteFor(id,c){
     if(cur)s+=' Asked once: '+listOf(DATA.und[0].houses)+'. After a follow-up on which way they lean: '+listOf(DATA.und[1].houses)+'. After preferences (between Labor and the Coalition): '+listOf(DATA.und[2].houses)+'.';
     const g=DATA.gaps[0];if(cur&&g)s+=' '+g.an+' runs '+f1(Math.abs(g.v))+' points '+(g.v>=0?'above':'below')+' '+g.bn.toLowerCase()+', '+(g.sig?'a significant gap':'not a significant gap')+'.'}
   else s+=' Shares of those who named a party. Resolve and RedBridge ask different questions with different answers to choose from, so compare each line with itself, not with the other.';
-  if(dots)s+=' Dots are polls'+(cur?'; tap one to open it':'')+'.';
+  /* a past stretch the lines cover with no poll in it says so, rather than leaving a bare line */
+  const spec=SPEC[id],bare=dots&&!cur&&spec.past.some(q=>q.m.some(r=>r[0]>=a-.05&&r[0]<=b+.05))&&!spec.pastPolls.some(p=>p[0]>=a&&p[0]<=b);
+  if(bare)s+=' No poll in this stretch asked this question, so there are no dots: the line carries the model’s estimate on from the polls either side.';
+  else if(dots)s+=' Dots are polls'+(cur?'; tap one to open it':'')+'.';
   $('#'+id+'-src').textContent=s;
 }
 const charts=['undecided','soft'].map(id=>{const spec=SPEC[id],lo=Math.min(...spec.past.map(s=>s.m[0]?s.m[0][0]:ELX),...spec.pastPolls.map(p=>p[0]),ELX);

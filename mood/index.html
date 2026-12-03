@@ -485,7 +485,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="now" id="now">
     <h1 class="sr">auspol tracker: the national mood</h1>
     <h2>Mood</h2>
-    <p class="now-d">Estimated shares at <span id="now-date">1 Dec 2026</span> who say the country is heading in the right direction, and who say it is on the wrong track. <span id="now-latest">Latest poll is Roy Morgan’s, published three days ago.</span></p>
+    <p class="now-d">Estimated shares at <span id="now-date">1 Dec 2026</span> who say the country is heading in the right direction, and who say it is on the wrong track. <span id="now-latest">Latest poll is Roy Morgan’s, published four days ago.</span></p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="md" id="pv">
@@ -1648,9 +1648,12 @@ function dirSrc(){
 }
 function trustSrc(){
   useWindow(wTrust);
-  const [a]=winRange(WIN),early=a<isoX(T.firstOn+'-15');
+  const [a,b]=winRange(WIN),early=a<isoX(T.firstOn+'-15');
+  /* a stretch the line covers with no survey in it says so, rather than leaving a bare line */
+  const bare=b-a<=4.6&&T.months.some(m=>m[0]>=a-.05&&m[0]<=b+.05)&&!T.dots.some(d=>d.x>=a&&d.x<=b);
   $('#trust-src').textContent='The line is a model of every survey of trust in government, on the Australian Election Study’s terms, with its 95% band'+(early?'; dashed where the estimate is less certain':'')
-    +'. Dots are each survey’s readings moved onto the same terms. Surveys come a few times a year; the latest was '+ymWords(T.now.ym)+'.';
+    +(bare?'. No survey of trust in government fell in this stretch, so there are no dots: the line carries the model’s estimate on from the surveys either side.'
+      :'. Dots are each survey’s readings moved onto the same terms. Surveys come a few times a year; the latest was '+ymWords(T.now.ym)+'.');
 }
 function lifeSrc(){
   useWindow(wLife);

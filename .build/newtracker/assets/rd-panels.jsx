@@ -746,6 +746,21 @@ function RdPrimary({ rangeId, setRangeId }) {
     }
     return out;
   }, [vhDotsOn, xDomain[0], xDomain[1], srcTick, vhHideKey, G, ghTick, supportMeasured]);
+  /* a group's past window with no poll dots: say why (Dawn's grpPastDots) - no poll in the
+     term cut the group, so the line rests on the election readings at its ends, or none in
+     this stretch, so it carries the gap on from either side */
+  const grpDotsNote = (() => {
+    if (!G || !histOn || curIn || !vhDotsOn || !VHuse) return "";
+    const ts = VHuse.terms.filter((t) => t.lanes.length && t.b > xDomain[0] + 0.01 && t.a < xDomain[1] - 0.01);
+    if (!ts.length) return "";
+    const n = ts.reduce((c, t) => c + (t.dots || []).filter((r) => { const x = confIsoX(r[0]); return x > t.a && x <= t.b && x >= xDomain[0] && x <= xDomain[1]; }).length, 0);
+    if (n) return "";
+    const srcs = [...(["gender", "age", "generation", "education", "housing", "working", "state"].includes(sel.setId) ? ["the Australian Election Study"] : []),
+      ...(sel.setId === "state" || sel.setId === "location" ? ["the AEC count where it cuts the group"] : [])];
+    return ts.every((t) => !(t.dots || []).length)
+      ? "No poll in " + (ts.length > 1 ? "these terms" : "this term") + " published figures for " + sel.label + ", so there are no dots: " + (srcs.length ? "the line rests on the election readings at " + (ts.length > 1 ? "their" : "its") + " ends (" + srcs.join(", and ") + "), joined by the model." : "the line is the model’s alone.")
+      : "No poll in this stretch published figures for " + sel.label + ", so there are no dots here: the line carries the group’s gap on from the readings either side.";
+  })();
   const yTopH = !histOn ? yTop : Math.max(40, Math.ceil(Math.max(0,
     ...vhL.series.filter((sr) => sr.opacity !== 0).flatMap((sr) => sr.points.filter((q) => q.x >= xDomain[0] - 0.1 && q.x <= xDomain[1] + 0.1).map((q) => q.y + (q.ci || 0))),
     ...vhL.marks.filter((m) => !m.hidden && m.x >= xDomain[0] - 0.1 && m.x <= xDomain[1] + 0.1).map((m) => m.y),
@@ -1177,6 +1192,7 @@ function RdPrimary({ rangeId, setRangeId }) {
           : supportMeasured ? <p className="rd-note">Past terms keep the polls’ own figures before the election-result adjustment. Shaded bands retain the polling and model uncertainty without that adjustment’s extra calibration doubt. Rings stay at the official results, above or below a party’s line where the polls over- or underestimated support. {vhDotsOn ? "The dots are the polls as published. " : ""}{curIn ? "This term is unchanged: no election has measured it yet. " : ""}</p>
           : <p className="rd-note">Past terms are drawn through the election results at both ends. By polling day the polls typically miss Labor’s result by about {VH.rms.alp.toFixed(1)} points and the Coalition’s by {VH.rms.lnp.toFixed(1)}, so every month of a past term is moved by part of its closing election’s miss: two-fifths of it from the first month, rising evenly to all of it on polling day. {vhLong ? "Over a dozen years or more the bands are left off; a shorter window shows them, with the doubt about when the miss arose. " : "The shaded band includes the doubt about when the miss arose. "}{vhDotsOn ? "The dots are the polls as published. " : ""}{curIn ? "This term is the polls alone: no election has measured it yet. " : ""}{H.unmeasured.length ? "No dated poll fell in the final three weeks before the " + rdList(H.unmeasured.map((t) => String(t.src))) + " elections, so " + (H.unmeasured.length === 1 ? "that term is" : "those terms are") + " the polls alone." : ""}</p>
         )}
+        {H && G && grpDotsNote && <p className="rd-note">{grpDotsNote}</p>}
         {/* the lift mapping, where the dots are read - the glossary's "The
             group views" paragraph is the deep version; a dot's tooltip
             tips the printed figure and the Demographics facet lists them */}

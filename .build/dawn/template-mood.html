@@ -405,9 +405,12 @@ function dirSrc(){
 }
 function trustSrc(){
   useWindow(wTrust);
-  const [a]=winRange(WIN),early=a<isoX(T.firstOn+'-15');
+  const [a,b]=winRange(WIN),early=a<isoX(T.firstOn+'-15');
+  /* a stretch the line covers with no survey in it says so, rather than leaving a bare line */
+  const bare=b-a<=4.6&&T.months.some(m=>m[0]>=a-.05&&m[0]<=b+.05)&&!T.dots.some(d=>d.x>=a&&d.x<=b);
   $('#trust-src').textContent='The line is a model of every survey of trust in government, on the Australian Election Study’s terms, with its 95% band'+(early?'; dashed where the estimate is less certain':'')
-    +'. Dots are each survey’s readings moved onto the same terms. Surveys come a few times a year; the latest was '+ymWords(T.now.ym)+'.';
+    +(bare?'. No survey of trust in government fell in this stretch, so there are no dots: the line carries the model’s estimate on from the surveys either side.'
+      :'. Dots are each survey’s readings moved onto the same terms. Surveys come a few times a year; the latest was '+ymWords(T.now.ym)+'.');
 }
 function lifeSrc(){
   useWindow(wLife);

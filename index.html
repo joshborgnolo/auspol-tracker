@@ -1290,7 +1290,7 @@ function paintWinBars(els=winBars){
 function setWin(w){
   WIN=w;paintWinBars();paintKeys();tppSrc();votesSrc();paintMeasured();
   if(!inCur(w)&&!HIST)loadHist().then(()=>{paintWinBars();charts.forEach(c=>c.draw())});
-  if(!inCur(w)&&GRP&&!GHIST)loadGHist().then(()=>votes.draw());
+  if(!inCur(w)&&GRP&&!GHIST)loadGHist().then(()=>{votesSrc();votes.draw()});
   charts.forEach(c=>{c.clear();c.draw()});
 }
 
@@ -2142,9 +2142,23 @@ const tppSrc=()=>{
     :'Dots are polls, each one’s primary votes run through the site’s flows for Labor against One Nation (no election has counted that pair); the band adds the doubt about those flows to the model’s.')
     :(MEASURED?'Past terms are the polls’ own monthly figures, Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are monthly, Labor against the Coalition, drawn through the election results at both ends.')+wk)+(dotsOn('')?' Tap a dot for its poll.':'');
 };
+/* a group's past window: the dots (each poll's reading of the group), or why there are none. Lines the
+   model draws with no poll cut behind them say so, in the words the data allows: no poll in the term
+   cut the group (the line rests on the election readings at its ends), or none in this stretch (it
+   carries the gap on from either side). Empty where a current-term stretch is in view or dots are off. */
+function grpPastDots(label){
+  const [a,b]=winRange(WIN);if(b-a>4.6||b>CUR.a+1e-3)return '';
+  const V=groupVH(label);if(!V)return '';
+  const ts=V.terms.filter(t=>t.lanes.length&&t.b>a+.01&&t.a<b-.01);if(!ts.length)return '';
+  const inWin=ts.reduce((n,t)=>n+t.dots.filter(r=>{const x=isoX(r[0]);return x>t.a&&x<=t.b&&x>=a&&x<=b}).length,0);
+  if(inWin)return ' Dots are each poll’s reading of the group, set against that term’s line for all voters. Tap a dot for its poll.';
+  const none=ts.every(t=>!t.dots.length),sid=GIDX[label]&&GIDX[label].setId,srcs=[].concat(['gender','age','generation','education','housing','working','state'].includes(sid)?['the Australian Election Study']:[],sid==='state'||sid==='location'?['the AEC count where it cuts the group']:[]);
+  return none?' No poll in '+(ts.length>1?'these terms':'this term')+' published figures for '+label+', so there are no dots: '+(srcs.length?'the line rests on the election readings at '+(ts.length>1?'their':'its')+' ends ('+srcs.join(', and ')+'), joined by the model.':'the line is the model’s alone.')
+    :' No poll in this stretch published figures for '+label+', so there are no dots here: the line carries the group’s gap on from the readings either side.';
+}
 const votesSrc=()=>{
   const cur=inCur(WIN);
-  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.')+popSaid(GRP);return}
+  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.'+grpPastDots(GRP))+popSaid(GRP);return}
   if(PVSEL.size){const hs=[...PVSEL],list=hs.length<2?hs[0]:hs.slice(0,-1).join(', ')+' and '+hs[hs.length-1];$('#votes-src').textContent='Lines are the model re-run on '+list+' alone, week by week, with 95% bands; dots are their polls. Rings are the 2025 count.';return}
   const wk=reachesNow()?' This term is weekly.':'',tap=dotsOn()?' Tap a dot for its poll.':'';
   if(!cur&&MEASURED){$('#votes-src').textContent='Past terms are the polls’ own monthly figures, before the election adjustment; the rings are the election results.'+wk+tap;return}
