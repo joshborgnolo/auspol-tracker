@@ -612,6 +612,9 @@ assert.deepEqual(doc.prodLevel.rows[0], { date: "1980-03-31", v: 55 }, "the ABS'
 assert.deepEqual(doc.prodLevel.rows.at(-1).date, "2027-06-30");
 assert.ok(Math.abs(doc.prodLevel.rows.at(-1).v - 55 * 1.0035 ** 189) < 0.001, "the printed index passed through");
 assert.deepEqual(doc.aweReal.rows.at(-1), { date: "2022-11-30", v: 3.5 });
+assert.equal(st.rows.aweRealLevel, 111, "86 archived quarters + 25 new half-year points file the full real level span");
+assert.equal(doc.aweRealLevel.rows[0].date, "1989-02-28", "Actual opens at the first level, a year before the annual-change series");
+assert.equal(doc.aweRealLevel.rows.at(-1).date, "2022-11-30");
 assert.deepEqual(doc.oecdGdpMed.rows[0], { date: "1961-03-31", v: 2.3 }, "median member 3.0 − population 0.7");
 assert.deepEqual(doc.oecdGdpMed.rows.at(-1), { date: "2025-12-31", v: 2.3 });
 assert.deepEqual(doc.oecdUnempMed.rows[0], { date: "1996-01-31", v: 4.6 }, "the 4.6/4.65 member pair's mean at 1dp");
@@ -711,7 +714,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -745,6 +748,8 @@ assert.ok(live.giniSih.rows.every((r) => r.v > live.giniHilda.rows.find((h) => h
 assert.equal(live.oecdGdp, undefined, "the total-GDP lane gave way to per person (2026-11-16)");
 assert.ok(live.prod.rows[0].date <= "1982-01-01", "GDP per hour worked reaches its 1979 first y/y");
 assert.equal(live.aweReal.rows[0].date, "1995-08-31", "real weekly earnings opens a year after the archive's August 1994 level");
+assert.equal(live.aweRealLevel.rows[0].date, "1994-08-31", "the Actual earnings lane opens at the archive's first quarterly level");
+assert.equal(live.aweRealLevel.rows.at(-1).date, live.aweReal.rows.at(-1).date, "both earnings modes end on the same real print");
 assert.ok(live.oecdGdpMed.rows[0].date <= "2000-01-01", "OECD median GDP per person reaches the 90s");
 assert.ok(live.oecdUnempMed.rows[0].date <= "2000-01-01", "OECD median unemployment reaches the 90s");
 assert.ok(live.oecdProdMed.rows[0].date <= "2000-01-01", "OECD median output per worker reaches the 90s");

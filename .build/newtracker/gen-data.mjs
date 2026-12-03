@@ -10052,7 +10052,9 @@ const confDeep = (() => {
    coefficient from the HILDA survey and the ABS's income survey (read
    off the ABS's pages). prod real GDP per hour worked and aweReal
    real full-time weekly earnings (computed by the extractor from ABS
-   figures, 2026-11-16) join the Australian lanes; oecdGdpMed,
+   figures, 2026-11-16) join the Australian lanes; aweRealLevel is the
+   same joined real print in dollars a week, for the earnings panel's
+   Actual switch. oecdGdpMed,
    oecdUnempMed, oecdProdMed, oecdWageMed and oecdGiniMed are their
    OECD member-country medians, all computed by the extractor. The
    view reads the raw {date, v} rows and
@@ -10061,7 +10063,7 @@ const confDeep = (() => {
 const macro = (() => {
   if (!MACRO_FILE) return null;
   const out = {};
-  for (const k of ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"]) {
+  for (const k of ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"]) {
     const lane = MACRO_FILE[k];
     if (lane && Array.isArray(lane.rows) && lane.rows.length)
       out[k] = { label: lane.label, basis: lane.basis, rows: lane.rows.map((r) => ({ date: r.date, v: r.v })) };

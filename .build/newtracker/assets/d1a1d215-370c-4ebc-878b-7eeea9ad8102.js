@@ -9332,8 +9332,10 @@ function infoTerms(D) {
         ordinary-time weekly earnings (the ABS's seasonally adjusted nominal print deflated
         here by its own CPI, quarterly from August 1994 to May 2012 in the archived May 2012
         workbook and half-yearly thereafter, so annual changes begin August 1995; the current
-        print takes the May 2012 overlap), beside the median of the OECD countries' real-wage
-        year changes. Unemployment: the ABS's monthly seasonally adjusted rate, a level rather
+        print takes the May 2012 overlap). Its Increase/Actual switch swaps the annual change
+        for real dollars a week from August 1994, a view that leaves the OECD comparator out.
+        The annual-change view sits beside the OECD countries' median real-wage year change.
+        Unemployment: the ABS's monthly seasonally adjusted rate, a level rather
         than an annual change, beside the members'
         median harmonised rate. Income inequality: the Gini coefficient of household income
         after tax, adjusted for household size (0 would be everyone on the same income, 1 one
