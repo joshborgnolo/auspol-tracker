@@ -1714,7 +1714,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const POPHIST = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "population-history.json"), "utf8"));
   const PEERDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "homes-peers.json"), "utf8"));
   const PRICEDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "house-prices.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA);
+  const TAXDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "tax-burden.json"), "utf8"));
+  const DEBTDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "public-debt.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA);
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -1915,6 +1917,95 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(ab(150, 120, 130, 180), "Since 2000 real house prices have risen more in Australia than in 2 of 3 other countries", "prices: most rose less, the euro area aside");
     eq(ab(110, 120, 130, 105), "Since 2000 real house prices have risen less in Australia than in 2 of 3 other countries", "prices: most rose more");
     for (const [, code] of fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8").matchAll(/id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/g)) ok(JSON.parse(code).prices.countries.length > 50, "prices: the built page carries the countries"); }
+  /* tax: the OECD's tax-to-GDP and tax wedge */
+  { const TB = await import("./tax-burden.mjs"), T = EC.tax;
+    eq(TB.guard(TAXDATA).length, 0, "tax: the filed series pass the guard");
+    ok(TB.guard({ ...TAXDATA, share: { ...TAXDATA.share, AUS: { from: 1990, v: TAXDATA.share.AUS.v.slice(25) } } }, TAXDATA).length > 0, "tax: a series that loses its start is refused");
+    ok(TB.guard({ ...TAXDATA, kinds: { ...TAXDATA.kinds, goods: { ...TAXDATA.kinds.goods, v: TAXDATA.kinds.goods.v.map((v) => v + 1) } } }).length > 0, "tax: kinds that stop adding to the total are refused");
+    const csv = 'REF_AREA,TIME_PERIOD,OBS_VALUE,X\nAUS,2000,1.234,a\nAUS,2001,2,a\nAUS,2001,9,b\nNZL,2000,,a';
+    eq(JSON.stringify(Object.fromEntries(Object.entries(TB.yearly(csv, "REF_AREA", { X: "a" })).map(([k, m]) => [k, [...m]]))), JSON.stringify({ AUS: [[2000, 1.23], [2001, 2]] }), "tax: years in order, the rows asked for alone");
+    eq(JSON.stringify(TB.run(new Map([[2000, 1], [2002, 2], [2003, 3]]))), JSON.stringify({ from: 2002, v: [2, 3] }), "tax: a gap ends a series");
+    eq(TB.staleSeries({ share: 2021, wedge: 2023 }, 2027).join(), "", "tax: Australia's file runs behind by years and isn't stale for it");
+    eq(TB.staleSeries({ share: 2021, wedge: 2023 }, 2028).join(), "share", "tax: past six years it is");
+    ok(Object.keys(T.head).every((k) => T.head[k] && T.note[k]), "tax: every view has a head and a note");
+    const [au, avg] = T.share, sh = TAXDATA.share;
+    eq(au.line.at(-1)[1], sh.AUS.v.at(-1), "tax: Australia's line ends on the filed figure");
+    eq(au.dates.at(-1), (sh.AUS.from + sh.AUS.v.length - 1) + "-07-01", "tax: a year is drawn at its 1 July");
+    ok(T.share.concat(T.kinds, T.wedge, T.abroad, T.wedgeAbroad).every((L) => L.annual), "tax: every line is yearly, so nothing is read between two years");
+    eq(T.abroad.filter((L) => L.id === "au").length, 1, "tax: Australia is on the countries chart once");
+    eq(T.abroad.length, Object.keys(TB.AREAS).length + 1, "tax: every member country and the average");
+    ok(T.abroad.concat(T.wedgeAbroad).every((L) => L.id === "oecd" || L.id === "au" || TB.AREAS[L.id.toUpperCase()] === L.name), "tax: every country is named");
+    for (let i = 0; i < au.dates.length; i++) { const total = sh.AUS.v[i], parts = T.kinds.reduce((t, L) => t + L.line[i][1], 0); ok(Math.abs(parts - total) < 0.3, "tax: " + au.dates[i] + " kinds add to the total"); }
+    const yr = (L, y) => L.line[L.dates.indexOf(y + "-07-01")][1].toFixed(1);
+    eq(E.taxShareHead({ from: 2000, v: [30, 28] }, { from: 2000, v: [33, 34] }), "Tax was 28.0% of Australia’s GDP in 2001, 6.0 points below the OECD average of 34.0% that year", "tax: below the average");
+    eq(E.taxShareHead({ from: 2000, v: [34.5] }, { from: 2000, v: [34] }), "Tax was 34.5% of Australia’s GDP in 2000, about the same as the OECD average of 34.0% that year", "tax: within a point is the same");
+    eq(E.taxShareHead({ from: 2000, v: [30, 36] }, { from: 2000, v: [33] }), "Tax was 30.0% of Australia’s GDP in 2000, 3.0 points below the OECD average of 33.0% that year", "tax: the newest year both have");
+    eq(E.taxKindsHead({ income: { from: 1, v: [6] }, goods: { from: 1, v: [3] }, property: { from: 1, v: [1] }, payroll: { from: 1, v: [0] } }, { from: 1, v: [10] }), "In 1 taxes on income and profits raised 60% of Australia’s tax, and on goods and services 30%", "tax: the two biggest kinds");
+    const ab = (au, ...o) => E.taxShareAbroadHead({ AUS: { from: 2000, v: [au] }, OECD_REP: { from: 2000, v: [99] }, ...Object.fromEntries(o.map((v, i) => ["C" + i, { from: 2000, v: [v] }])) });
+    eq(ab(30, 20, 40, 41), "In 2000 Australia’s tax was a smaller share of GDP than in 2 of 3 other OECD countries", "tax: most are above");
+    eq(ab(30, 20, 21, 41), "In 2000 Australia’s tax was a larger share of GDP than in 2 of 3 other OECD countries", "tax: most are below, the average aside");
+    eq(ab(10, 20, 21), "In 2000 Australia’s tax was the smallest share of GDP among the 3 OECD countries here", "tax: the lowest of all");
+    eq(E.taxWedgeAbroadHead({ AUS: { from: 2000, v: [30] }, C: { from: 2000, v: [20] }, D: { from: 2000, v: [21] }, F: { from: 2000, v: [40] } }), "In 2000 a single average worker’s tax wedge was larger in Australia than in 2 of 3 other OECD countries", "tax: the wedge says it in its own words");
+    /* the events quote the chart's own figures: reword them if the OECD revises */
+    const ev = (c, d) => EC.events[c].find((e) => e.d === d).t;
+    eq([yr(au, 2000), yr(au, 2001)].join(), "30.4,28.8", "tax: the GST event's share of GDP");
+    ok(ev("taxShare", "2000-07-01").includes("30.4% of GDP in 2000") && ev("taxShare", "2000-07-01").includes("28.8% in 2001") && yr(au, 2000) === Math.max(...au.line.map((p) => p[1])).toFixed(1), "tax: the GST sentence quotes its figures, and 2000 is the highest");
+    const k = Object.fromEntries(T.kinds.map((L) => [L.id, L]));
+    eq([yr(k.goods, 1999), yr(k.goods, 2001), yr(k.income, 1999), yr(k.income, 2001)].join(), "7.8,8.8,17.8,16.2", "tax: the GST event's kinds");
+    eq([yr(au, 2007), yr(au, 2010), yr(avg, 2007), yr(avg, 2010), yr(k.income, 2007), yr(k.income, 2010), yr(k.goods, 2007), yr(k.goods, 2010)].join(), "29.4,25.1,32.9,31.5,17.5,14.3,7.9,7.2", "tax: the GFC event's share and kinds");
+    ok(ev("taxShare", "2008-09-15").includes("29.4% of GDP in 2007 to 25.1% in 2010, against 32.9% to 31.5%") && ev("taxKinds", "2008-09-15").includes("17.5% of GDP in 2007 to 14.3% in 2010") && ev("taxKinds", "2008-09-15").includes("7.9% to 7.2%"), "tax: the GFC sentences carry them");
+    const lane = (set, id) => set.find((L) => L.id === id);
+    eq(["au", "nzl", "usa", "gbr"].map((id) => yr(lane(T.abroad, id), 2007) + "," + yr(lane(T.abroad, id), 2010)).join(" "), "29.4,25.1 33.9,30.2 26.7,23.4 33.0,32.0", "tax: the GFC event's countries");
+    ok(ev("taxAbroad", "2008-09-15").includes("29.4% to 25.1% of GDP in Australia, 33.9% to 30.2% in New Zealand, 26.7% to 23.4% in the US and 33.0% to 32.0% in the UK"), "tax: the countries sentence carries them");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => yr(lane(T.wedgeAbroad, id), 2007) + "," + yr(lane(T.wedgeAbroad, id), 2010)).join(" "), "27.7,26.8 21.1,17.0 30.9,30.8 34.1,32.6", "tax: the wedge countries");
+    eq([yr(T.wedge[0], 2000), yr(T.wedge[0], 2001)].join(), "31.0,27.6", "tax: the wedge at the GST");
+    const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
+    ok(page.includes(T.head.share) && page.includes('id="tax-btn"'), "tax: the built page carries the tax chart and its head"); }
+  /* debt: the IMF's government debt as a share of GDP */
+  { const PD = await import("./public-debt.mjs"), Dt = EC.debt, last = DEBTDATA.projectFrom - 1;
+    eq(PD.guard(DEBTDATA, null, DEBTDATA.projectFrom).length, 0, "debt: the filed series pass the guard");
+    ok(PD.guard({ ...DEBTDATA, long: { AUS: { from: 1900, v: DEBTDATA.long.AUS.v.slice(39) } } }, DEBTDATA, DEBTDATA.projectFrom).length > 0, "debt: a long record that loses its start is refused");
+    ok(PD.guard({ ...DEBTDATA, net: { ...DEBTDATA.net, AUS: { ...DEBTDATA.net.AUS, v: DEBTDATA.net.AUS.v.map((v) => v + 99) } } }, null, DEBTDATA.projectFrom).length > 0, "debt: net debt above gross is refused");
+    ok(PD.guard({ ...DEBTDATA, projectFrom: 2019 }, null, 2026).length > 0, "debt: a projection year that isn't this year's or last is refused");
+    const js = { values: { X: { AUS: { 1990: 1.04, 1991: 2, 1993: 3, 1994: 4 }, NZL: { 1990: null } } } };
+    eq(JSON.stringify(PD.series(js, "X", ["AUS", "NZL", "ZZZ"])), JSON.stringify({ AUS: { from: 1993, v: [3, 4] } }), "debt: a gap ends a series, an empty or missing country is left out");
+    eq(PD.staleSeries({ long: 2024, gross: 2031, net: 2031 }, 2027).join(), "", "debt: the long record may be three years old");
+    eq(PD.staleSeries({ long: 2024, gross: 2031, net: 2031 }, 2028).join(), "long", "debt: older, it is stale");
+    eq(PD.staleSeries({ long: 2027, gross: 2026, net: 2027 }, 2027).join(), "gross", "debt: the Fiscal Monitor must reach the present, as it projects");
+    ok(Object.keys(Dt.head).every((k) => Dt.head[k] && Dt.note[k]), "debt: every view has a head and a note");
+    ok(Dt.long.concat(Dt.recent, Dt.abroad, Dt.netAbroad).every((L) => L.annual), "debt: every line is yearly");
+    const [gross, net] = Dt.recent, at = (L, y) => L.line[L.dates.indexOf(y + "-07-01")][1];
+    eq(gross.line.length, DEBTDATA.gross.AUS.v.length, "debt: gross runs through its projections");
+    eq(Dt.recent[0].projX, Math.round(E.isoX(DEBTDATA.projectFrom + "-07-01") * 1e4) / 1e4, "debt: projections are marked from the vintage's year");
+    ok(Dt.abroad.concat(Dt.netAbroad).filter((L) => L.id !== "oecd").every((L) => +L.dates.at(-1).slice(0, 4) <= last), "debt: the countries stop before the projections");
+    ok(Dt.abroad.concat(Dt.netAbroad).filter((L) => L.id !== "oecd").every((L) => L.id === "au" || PD.AREAS[L.id.toUpperCase()] === L.name), "debt: every country is named");
+    eq(Dt.abroad.find((L) => L.id === "oecd").name, "Advanced economies", "debt: the IMF's group is named as the IMF has it");
+    eq(E.debtLongHead({ from: 2000, v: [10, 40, 30] }), "Australia’s gross public debt was 30.0% of GDP in 2002, against a record of 40.0% in 2001", "debt: below the record");
+    eq(E.debtLongHead({ from: 2000, v: [10, 40, 50] }), "Australia’s gross public debt was 50.0% of GDP in 2002, a record high", "debt: at the record");
+    eq(E.debtRecentHead({ from: 2000, v: [10, 20] }, { from: 2000, v: [-1, 5] }, 2001), "In 2001 Australian government gross debt was 20.0% of GDP and net debt 5.0%", "debt: gross and net");
+    const ab = (au, ...o) => E.debtAbroadHead({ AUS: { from: 2000, v: [au] }, ...Object.fromEntries(o.map((v, i) => ["C" + i, { from: 2000, v: [v] }])) }, "gross");
+    eq(ab(30, 20, 40, 41), "In 2000 Australia’s gross debt was a smaller share of GDP than in 2 of 3 other OECD countries", "debt: most are above");
+    eq(ab(30, 20, 21, 41), "In 2000 Australia’s gross debt was a larger share of GDP than in 2 of 3 other OECD countries", "debt: most are below");
+    eq(ab(10, 20, 21), "In 2000 Australia’s gross debt was the smallest share of GDP among the 3 OECD countries here", "debt: the smallest of all");
+    /* the events quote the chart's own figures: reword them if the IMF revises */
+    const ev = (c, d) => EC.events[c].find((e) => e.d === d).t, lg = Dt.long[0], f = (v) => v.toFixed(1);
+    eq([1914, 1918, 1929, 1932, 1939, 1946, 1990, 1995, 2007, 2011, 2019, 2020].map((y) => f(at(lg, y))).join(), "38.1,61.6,63.8,98.2,71.2,92.5,16.4,31.1,9.7,24.0,46.7,57.1", "debt: the long-run events' figures");
+    ok(f(Math.max(...lg.line.map((p) => p[1]))) === "98.2" && lg.line.filter((p) => p[1] <= at(lg, 2007) + 1e-9).map((p) => Math.floor(p[0])).join() === "1861,1862,1863,2007", "debt: 2007 is the lowest since 1863 and 1932 the record");
+    ok(ev("debtLong", "1914-07-28").includes("38.1% of GDP in 1914 to 61.6% in 1918") && ev("debtLong", "1930-01-01").includes("63.8% of GDP in 1929 to a record 98.2% in 1932") && ev("debtLong", "1939-09-03").includes("71.2% of GDP in 1939 to 92.5% in 1946")
+      && ev("debtLong", "1991-03-01").includes("16.4% of GDP in 1990 to 31.1% in 1995") && ev("debtLong", "2008-09-15").includes("9.7% of GDP in 2007, its lowest since 1863, to 24.0% in 2011") && ev("debtLong", "2020-03-20").includes("46.7% of GDP in 2019 to 57.1% in 2020"), "debt: the long-run sentences carry them");
+    const ng = (L, y) => (L.line[L.dates.indexOf(y + "-07-01")][1]).toFixed(1).replace("-", "−");
+    eq([gross, net].map((L) => [1990, 1994, 2007, 2012, 2019, 2020].map((y) => ng(L, y)).join(" ")).join(" | "), "16.4 31.7 9.6 27.4 46.5 56.9 | 9.6 23.2 −7.2 13.7 27.8 36.0", "debt: gross and net at the events");
+    ok(ev("debtRecent", "1991-03-01").includes("16.4% of GDP in 1990 to 31.7% in 1994") && ev("debtRecent", "2008-09-15").includes("9.6% of GDP in 2007 to 27.4% in 2012") && ev("debtRecent", "2008-09-15").includes("from −7.2%") && ev("debtRecent", "2008-09-15").includes("to 13.7%")
+      && ev("debtRecent", "2020-03-20").includes("46.5% of GDP in 2019 to 56.9% in 2020") && ev("debtRecent", "2020-03-20").includes("27.8% to 36.0%"), "debt: the gross-and-net sentences carry them");
+    const pair = (set, id, a, b) => ng(set.find((L) => L.id === id), a) + " to " + ng(set.find((L) => L.id === id), b);
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Dt.abroad, id, 2007, 2012)).join(", "), "9.6 to 27.4, 16.3 to 35.7, 65.0 to 103.7, 43.1 to 84.0", "debt: the countries' gross debt through the GFC");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Dt.abroad, id, 2019, 2020)).join(", "), "46.5 to 56.9, 31.8 to 43.2, 108.8 to 132.6, 84.5 to 104.4", "debt: the countries' gross debt through COVID");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Dt.netAbroad, id, 2007, 2012)).join(", "), "−7.2 to 13.7, −0.7 to 8.5, 44.1 to 77.8, 38.0 to 75.6", "debt: the countries' net debt through the GFC");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Dt.netAbroad, id, 2019, 2020)).join(", "), "27.8 to 36.0, 6.9 to 10.3, 81.6 to 96.0, 74.8 to 91.9", "debt: the countries' net debt through COVID");
+    ok(ev("debtAbroad", "2008-09-15").includes("9.6% to 27.4% of GDP in Australia, 16.3% to 35.7% in New Zealand, 65.0% to 103.7% in the US and 43.1% to 84.0% in the UK") && ev("debtAbroad", "2020-03-20").includes("46.5% to 56.9% of GDP in Australia, 31.8% to 43.2% in New Zealand, 108.8% to 132.6% in the US and 84.5% to 104.4% in the UK")
+      && ev("debtNetAbroad", "2008-09-15").includes("−7.2% to 13.7% of GDP in Australia, −0.7% to 8.5% in New Zealand, 44.1% to 77.8% in the US and 38.0% to 75.6% in the UK") && ev("debtNetAbroad", "2020-03-20").includes("27.8% to 36.0% of GDP in Australia, 6.9% to 10.3% in New Zealand, 81.6% to 96.0% in the US and 74.8% to 91.9% in the UK"), "debt: the countries' sentences carry them");
+    const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
+    ok(page.includes(Dt.head.long) && page.includes('id="debt-btn"'), "debt: the built page carries the debt chart and its head"); }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
   ok(["hpReal", "hpIncomes"].every((c) => EC.events[c].some((e) => e.d === "1999-09-21" && e.rank === 1) && EC.events[c].some((e) => e.d === "2026-05-12")), "economy: house prices mark the capital gains discount, and the budget that changed it");

@@ -48,6 +48,7 @@
 import { econEvents } from "./econ-events.mjs";
 import { EUROPE, euPer1000 } from "../homes-peers.mjs";
 import { AREAS, rowsOf } from "../house-prices.mjs";
+import { AREAS as AREAS_TAX } from "../tax-burden.mjs";
 
 export const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = MONF.map((m) => m.slice(0, 3));
@@ -753,6 +754,156 @@ export function priceData(prices) {
   };
 }
 
+/* ---------- tax ---------- */
+/* The tax chart (data/tax-burden.json, tax-burden.mjs), all the OECD's:
+   - Share of GDP: all tax collected by every level of government, social security contributions
+     included, over GDP (Revenue Statistics). Australia's beside the OECD's unweighted average.
+   - What's taxed: the same total split by kind (Australia has no social security contributions in
+     these counts: compulsory super is saved, not taxed).
+   - A worker's tax: the average tax wedge (Taxing Wages), income tax and both sides' social security
+     contributions less cash benefits, as a % of what the employer pays, for a single worker on the
+     average wage with no children.
+   - Other countries: each of the first two, every member country, grey until the reader colours it.
+   A year is the OECD's label and a point is drawn at its 1 July, as Australia's tax year ends in June.
+   Heads: Australia v the OECD average in the newest year both have, and its place among the countries
+   that have it; a gap under TAX_GAP points is "about" the same, not above or below. */
+export const TAX_GAP = 1;
+const TAX_COUNTRY = { NZL: "NZ", USA: "US", GBR: "UK" };
+const taxLane = (s, o) => ({ ...o, annual: true, ...lane(yearsOfTax(s).map(([y, v]) => ({ date: y + "-07-01", v })), {}) });
+const yearsOfTax = (s) => s.v.map((v, i) => [s.from + i, v]);
+const at = (s, y) => (y >= s.from && y < s.from + s.v.length ? s.v[y - s.from] : null);
+const newestOf = (s) => s.from + s.v.length - 1;
+/* the newest year Australia and the OECD average both have */
+const commonYear = (a, b) => Math.min(newestOf(a), newestOf(b));
+export function taxVsAverage(au, avg, what, where) {
+  const y = commonYear(au, avg), a = at(au, y), o = at(avg, y), gap = r1(Math.abs(a - o));
+  const rel = gap < TAX_GAP ? "about the same as" : f1(gap) + " points " + (a < o ? "below" : "above");
+  return what(f1(a), y) + ", " + rel + " the OECD average of " + f1(o) + "%" + (where ? " " + where : "");
+}
+export const taxShareHead = (au, avg) => taxVsAverage(au, avg, (v, y) => "Tax was " + v + "% of Australia’s GDP in " + y, "that year");
+export const taxWedgeHead = (au, avg) => taxVsAverage(au, avg, (v, y) => "In " + y + " tax took " + v + "% of the labour cost of a single Australian on the average wage", "");
+/* each kind's share of the total, the two biggest named */
+export function taxKindsHead(kinds, share) {
+  const y = newestOf(share), tot = at(share, y), part = (k) => at(kinds[k], y) / tot * 100;
+  const names = { income: "income and profits", goods: "goods and services", property: "property", payroll: "payroll" };
+  const top = Object.keys(names).sort((p, q) => part(q) - part(p));
+  return "In " + y + " taxes on " + names[top[0]] + " raised " + Math.round(part(top[0])) + "% of Australia’s tax, and on " + names[top[1]] + " " + Math.round(part(top[1])) + "%";
+}
+/* Australia's place among the countries with the newest year it and half of them share: the side
+   most are on, a tie counted for neither. said(bigger, n, total, year) writes it */
+export function taxAbroadHead(all, said) {
+  const au = all.AUS, others = Object.entries(all).filter(([k]) => k !== "AUS" && k !== "OECD_REP").map(([, s]) => s);
+  const y = [...Array(newestOf(au) - au.from + 1).keys()].map((i) => newestOf(au) - i).find((yr) => others.filter((s) => at(s, yr) != null).length * 2 >= others.length);
+  const a = at(au, y), set = others.map((s) => at(s, y)).filter((v) => v != null), n = set.length;
+  const below = set.filter((v) => v < a).length, above = set.filter((v) => v > a).length;
+  if (below === n) return said("the largest", null, n + 1, y, true);
+  if (above === n) return said("the smallest", null, n + 1, y, true);
+  return below > above ? said("larger", below, n, y) : said("smaller", above, n, y);
+}
+export const taxShareAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge) => edge
+  ? "In " + y + " Australia’s tax was " + w + " share of GDP among the " + n + " OECD countries here"
+  : "In " + y + " Australia’s tax was a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries");
+export const taxWedgeAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge) => edge
+  ? "In " + y + " a single average worker’s tax wedge was " + w + " among the " + n + " OECD countries here, Australia’s"
+  : "In " + y + " a single average worker’s tax wedge was " + w + " in Australia than in " + k + " of " + n + " other OECD countries");
+export function taxData(tax) {
+  const sh = tax.share, wg = tax.wedge;
+  const au = (s, name, abbr, o = {}) => taxLane(s, { id: "au", name, abbr, color: "var(--kb)", ...o });
+  const avgLane = (s, name) => taxLane(s, { id: "oecd", name, abbr: "OECD", color: "var(--mute)", dash: "4 3" });
+  const KIND_LANES = [["income", "Income and profits", "Income", "var(--cy1)"], ["goods", "Goods and services", "Goods", "var(--cy2)"],
+    ["property", "Property", "Property", "var(--cy3)"], ["payroll", "Payroll", "Payroll", "var(--cy4)"]];
+  const countries = (set) => Object.keys(AREAS_TAX).filter((k) => set[k]).map((k) => taxLane(set[k], { id: k === "AUS" ? "au" : k.toLowerCase(), name: AREAS_TAX[k], abbr: TAX_COUNTRY[k] || AREAS_TAX[k] }));
+  const shareAbroad = [...countries(sh), avgLane(sh.OECD_REP, "OECD average")];
+  const wedgeAbroad = [...countries(wg), avgLane(wg.OECD_REP, "OECD average")];
+  const note = (what) => "OECD, " + what;
+  return {
+    share: [au(sh.AUS, "Australia", "Australia"), avgLane(sh.OECD_REP, "OECD average")],
+    kinds: KIND_LANES.map(([k, name, abbr, color]) => taxLane(tax.kinds[k], { id: k, name, abbr, color })),
+    abroad: shareAbroad,
+    wedge: [au(wg.AUS, "Australia", "Australia"), avgLane(wg.OECD_REP, "OECD average")],
+    wedgeAbroad,
+    head: {
+      share: taxShareHead(sh.AUS, sh.OECD_REP),
+      kinds: taxKindsHead(tax.kinds, sh.AUS),
+      abroad: taxShareAbroadHead(sh),
+      wedge: taxWedgeHead(wg.AUS, wg.OECD_REP),
+      wedgeAbroad: taxWedgeAbroadHead(wg),
+    },
+    note: {
+      share: "All tax collected by every level of government, including social security contributions, as a % of GDP (OECD Revenue Statistics). Years are the OECD’s: Australia’s tax year ends in June. The OECD average is its members’ simple average. Compulsory superannuation isn’t counted as tax, and neither is what governments raise by other means. Australia’s newest year is "
+        + newestOf(sh.AUS) + "; the OECD’s other members run to " + newestOf(sh.OECD_REP) + ".",
+      kinds: "Australia’s tax as a % of GDP, by what is taxed (OECD Revenue Statistics). Income taxes cover company profits as well as people’s pay. Australia has no social security contributions in these counts, and its other taxes are too small to show. The four lines add to the total on the first view.",
+      abroad: "Tax as a % of GDP for every OECD country on file, grey until you colour it. A high share isn’t a heavier burden by itself: it reflects what a government does, what it pays for through tax rather than saving or insurance, and how large GDP is. GDP also counts company profits and income earned by overseas owners, which a country taxes only in part. Countries’ years are their own; some begin later.",
+      wedge: "The average tax wedge (OECD Taxing Wages): for a single person with no children on the average wage, income tax plus employee and employer social security contributions, less cash benefits, as a % of total labour cost. It says what a typical worker loses to tax, not what a household or a business pays, and it leaves out sales taxes and everything paid out of savings or property.",
+      wedgeAbroad: "The average tax wedge for a single person on the average wage, as a % of labour cost, for every OECD country on file, grey until you colour it. Countries that fund pensions or health through payroll contributions show a larger wedge than those that use general taxes. Years are the OECD’s.",
+    },
+  };
+}
+
+/* ---------- debt ---------- */
+/* The debt chart (data/public-debt.json, public-debt.mjs), all the IMF's, as a % of GDP:
+   - Long run: Australia's gross public debt from 1861 (Public Finances in Modern History). What it
+     counts changes over the century, so it is the long record, not one definition.
+   - Gross and net: general government debt, and what is left of it after its financial assets
+     (Fiscal Monitor), from 1990. The IMF's figures from the year of its vintage on are projections,
+     drawn dashed (projX marks the join).
+   - Other countries: each of gross and net, every OECD member the IMF has, grey until the reader
+     colours it, with the IMF's advanced economies as the dashed line. The countries stop at the year
+     before the projections. Gross is the whole of what is owed; net takes off what the government
+     holds, which is why a country with big public funds (Norway, Australia in 2007) can be far lower.
+   Heads: the long run says where the newest year stands against the record; Gross and net says both
+   newest actual figures; the countries say which side most are on, as the tax chart's do. */
+const debtLane = (s, o, upTo) => {
+  const v = upTo == null ? s.v : s.v.slice(0, Math.max(0, upTo - s.from + 1));
+  return { ...o, annual: true, ...lane(v.map((x, i) => ({ date: s.from + i + "-07-01", v: x })), {}) };
+};
+const upToYear = (s, y) => ({ from: s.from, v: s.v.slice(0, Math.max(0, y - s.from + 1)) });
+export function debtLongHead(s) {
+  const y = newestOf(s), v = at(s, y), peak = Math.max(...s.v), py = s.from + s.v.indexOf(peak);
+  const say = v >= peak ? "a record high" : "against a record of " + f1(peak) + "% in " + py;
+  return "Australia’s gross public debt was " + f1(v) + "% of GDP in " + y + ", " + say;
+}
+export function debtRecentHead(gross, net, last) {
+  return "In " + last + " Australian government gross debt was " + f1(at(gross, last)) + "% of GDP and net debt " + f1(at(net, last)) + "%";
+}
+const debtAbroadWord = (kind) => (w, k, n, y, edge) => edge
+  ? "In " + y + " Australia’s " + kind + " debt was " + w + " share of GDP among the " + n + " OECD countries here"
+  : "In " + y + " Australia’s " + kind + " debt was a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries";
+export const debtAbroadHead = (all, kind) => taxAbroadHead(all, debtAbroadWord(kind));
+export function debtData(debt) {
+  const last = debt.projectFrom - 1;
+  const AUS = (s, name, abbr, o) => debtLane(s, { id: "au", name, abbr, color: "var(--kb)", ...o });
+  const withProj = (s, o) => {
+    const L = debtLane(s, o);
+    return { ...L, projX: r4(isoX(last + 1 + "-07-01")) };
+  };
+  const countriesOf = (set) => Object.keys(AREAS_TAX).filter((k) => set[k]).map((k) => debtLane(upToYear(set[k], last), { id: k === "AUS" ? "au" : k.toLowerCase(), name: AREAS_TAX[k], abbr: TAX_COUNTRY[k] || AREAS_TAX[k] }));
+  const avg = (set) => debtLane(upToYear(set.ADVEC, last), { id: "oecd", name: "Advanced economies", abbr: "Adv.", color: "var(--mute)", dash: "4 3" });
+  const gross = debt.gross, net = debt.net;
+  const grossAbroad = [...countriesOf(gross), avg(gross)], netAbroad = [...countriesOf(net), avg(net)];
+  const cut = (set) => Object.fromEntries(Object.entries(set).map(([k, s]) => [k, upToYear(s, last)]));
+  const before = (set) => { const c = cut(set); delete c.ADVEC; return c; };
+  return {
+    projectFrom: debt.projectFrom,
+    long: [AUS(debt.long.AUS, "Australia", "Australia")],
+    recent: [withProj(gross.AUS, { id: "gross", name: "Gross debt", abbr: "Gross", color: "var(--kb)" }), withProj(net.AUS, { id: "net", name: "Net debt", abbr: "Net", color: "var(--cy2)" })],
+    abroad: grossAbroad,
+    netAbroad,
+    head: {
+      long: debtLongHead(debt.long.AUS),
+      recent: debtRecentHead(gross.AUS, net.AUS, last),
+      abroad: debtAbroadHead(before(gross), "gross"),
+      netAbroad: debtAbroadHead(before(net), "net"),
+    },
+    note: {
+      long: "Australia’s gross public debt as a % of GDP, yearly (IMF, Public Finances in Modern History). What counts as public debt, and whose, changes over a century, so read the shape and the big moves, not small gaps between years. Years are the IMF’s.",
+      recent: "General government debt as a % of GDP (IMF Fiscal Monitor). Gross is everything owed; net takes off the financial assets the government holds, such as the Future Fund’s, so it is lower, and below zero in 2007. Dashed lines from " + debt.projectFrom + " are the IMF’s projections, not readings.",
+      abroad: "General government gross debt as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies, as it groups them. Stops at " + last + ": later years are projections. Debt is a stock set against a year’s output, and says nothing about what it paid for or what it costs to carry: interest rates, the assets held and who holds the debt all differ. Countries’ series begin when the IMF’s do, some after 2000.",
+      netAbroad: "General government net debt as a % of GDP, gross debt less the financial assets the government holds (IMF Fiscal Monitor), for the OECD countries the IMF has net figures for: fewer than for gross. Grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last + ": later years are projections. Countries value their assets differently, so small gaps mean little.",
+    },
+  };
+}
+
 /* ---------- the opening screen's context lines ---------- */
 const MON_YEAR = (iso) => MON[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const signed = (v) => (v > 0 ? "+" : "") + f1(v) + "%";
@@ -797,7 +948,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers, prices) {
+export function economyData(D, base, population, history, peers, prices, tax, debt) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -865,6 +1016,8 @@ export function economyData(D, base, population, history, peers, prices) {
     population: populationData(population, history),
     housing: housingData(population, history, peers),
     prices: priceData(prices),
+    tax: taxData(tax),
+    debt: debtData(debt),
     asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

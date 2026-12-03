@@ -11,16 +11,19 @@
    Charts: consumers, businesses, inflation, jobs, hhdi, earn, gdppc, prod, gini, population, and
    the homes chart's four: housing (its People per home view), homes (Homes per person and
    Counts), as an event that lifts one measure can lower the other, mix (What's built) and compare
-   (Other countries); and house prices' three: hpIncomes, hpReal and hpCountries. This term's rate rises, budget and fuel crisis are the main site's own events
+   (Other countries); and house prices' three: hpIncomes, hpReal and hpCountries; and the tax chart’s five, taxShare, taxKinds, taxAbroad, taxWedge and taxWedgeAbroad (a tax year sits at 1 July of its OECD year); and the debt chart's four, debtLong, debtRecent, debtAbroad and debtNetAbroad (a year sits at its 1 July). This term's rate rises, budget and fuel crisis are the main site's own events
    (economy-data.mjs adds them from there: SITE_EVENTS). */
 export const ECON_EVENTS = [
   /* ---------- before the 1950s: population alone reaches back here ---------- */
   { d: "1883-01-01", s: "1880s boom", l: "The 1880s boom", t: "A land and building boom drew migrants: net migration reached about 70,000 in 1883.", on: { population: 2 } },
   { d: "1893-04-01", s: "1890s depression", l: "Depression and bank crash", t: "After banks failed in 1893, more people left than arrived, and growth slowed.", on: { population: 1 } },
+  { d: "1914-07-28", s: "WWI", l: "The First World War", t: "Borrowing for the war took debt from 38.1% of GDP in 1914 to 61.6% in 1918.", on: { debtLong: 2 } },
   { d: "1915-01-01", s: "WWI: troops sail", l: "Troops leave for the First World War", t: "Troops sailing overseas left the count, so the population shrank in 1916.", on: { population: 1 } },
   { d: "1919-01-01", s: "Flu; troops return", l: "Influenza pandemic and the troops’ return", t: "Returning troops lifted net migration to about 166,000 in 1919, while the influenza pandemic helped cut natural increase to 1.1%, the dip drawn by 1920.", on: { population: 1 } },
-  { d: "1930-01-01", s: "Great Depression", l: "The Great Depression", t: "More people left than arrived from 1930, and births fell: natural increase dropped below 0.8% a year.", on: { population: 1 } },
-  { d: "1939-09-03", s: "WWII", l: "The Second World War", t: "Migration all but stopped during the war, while births began to rise.", on: { population: 2 } },
+  { d: "1930-01-01", s: "Great Depression", l: "The Great Depression", t: "More people left than arrived from 1930, and births fell: natural increase dropped below 0.8% a year.", on: { population: 1, debtLong: 1 },
+    for: { debtLong: { t: "Output fell while borrowing grew: debt rose from 63.8% of GDP in 1929 to a record 98.2% in 1932." } } },
+  { d: "1939-09-03", s: "WWII", l: "The Second World War", t: "Migration all but stopped during the war, while births began to rise.", on: { population: 2, debtLong: 1 },
+    for: { debtLong: { t: "War borrowing took debt from 71.2% of GDP in 1939 to 92.5% in 1946." } } },
   { d: "1945-08-01", s: "Postwar migration", l: "The postwar migration program", t: "The government began mass migration: net migration was about 150,000 a year by 1949 and 1950.", on: { population: 1 } },
   { d: "1950-07-01", s: "Korean War boom", l: "Korean War wool boom", t: "Wool prices soared and inflation reached 25% in 1951.", on: { inflation: 1 } },
 
@@ -50,17 +53,28 @@ export const ECON_EVENTS = [
       jobs: { t: "Unemployment passed 11% in 1992." } } },
 
   /* ---------- 1997 to 2019 ---------- */
+  { d: "1991-03-01", s: "1990s recession", l: "The early-1990s recession", t: "Tax fell and payments rose: gross debt went from 16.4% of GDP in 1990 to 31.7% in 1994.", on: { debtRecent: 2, debtLong: 2 },
+    for: { debtLong: { t: "Tax fell and payments rose: debt went from 16.4% of GDP in 1990 to 31.1% in 1995." } } },
   { d: "1999-09-21", s: "CGT discount", l: "The capital gains tax discount begins", t: "Only half of a capital gain on an asset held a year was now taxed, in place of an allowance for inflation. Real prices rose 55% from September 1999 to the end of 2003; the timing alone doesn’t show how much the discount did.", on: { hpIncomes: 1, hpReal: 1 } },
-  { d: "2000-07-01", s: "GST", l: "The GST begins", t: "A new 10% goods and services tax.", on: { homes: 1, inflation: 1, housing: 2, consumers: 2, businesses: 2, hhdi: 2 },
-    for: { homes: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001, or 6.3 per 1,000 residents." }, inflation: { t: "The new 10% tax added a one-off jump: annual inflation was about 6% for a year." },
+  { d: "2000-07-01", s: "GST", l: "The GST begins", t: "A new 10% goods and services tax.", on: { homes: 1, inflation: 1, housing: 2, consumers: 2, businesses: 2, hhdi: 2, taxShare: 1, taxKinds: 1, taxWedge: 1 },
+    for: { taxShare: { t: "The GST came with income tax cuts: tax was 30.4% of GDP in 2000, its highest, and 28.8% in 2001." },
+      taxKinds: { t: "Goods and services taxes rose from 7.8% of GDP in 1999 to 8.8% in 2001, while income taxes fell from 17.8% to 16.2%." },
+      taxWedge: { t: "Income tax cuts came with the GST: a single average worker’s tax wedge fell from 31.0% of labour cost in 2000 to 27.6% in 2001." },
+      homes: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001, or 6.3 per 1,000 residents." }, inflation: { t: "The new 10% tax added a one-off jump: annual inflation was about 6% for a year." },
       housing: { t: "Building was brought forward to beat the tax, then slumped: completions fell to about 123,000 in 2001 and the ratio jumped." },
       hhdi: { t: "The tax raised prices, while income tax cuts and higher payments came with it." } } },
   { d: "2000-07-01", s: "First home grant", l: "The First Home Owner Grant begins", t: "A grant for first buyers began with the GST. Real prices rose by nearly half from mid-2000 to the end of 2003.", on: { hpReal: 2 } },
   { d: "2006-09-30", s: "New count", l: "The ABS changes how it counts migrants", t: "Arrivals now count after 12 months in any 16, which raises net migration and so people added per new home.", on: { housing: 2 } },
   { d: "2007-01-01", s: "Resources boom", l: "The resources boom draws migrants", t: "Net migration climbed to about 316,000 in 2008, then a record.", on: { homes: 1, population: 1, housing: 1 },
     for: { homes: { t: "Migration surged while completions stayed near 145,000 to 155,000 a year. The faster-growing population is much of why homes per person run low through the Rudd–Gillard–Rudd years, 6.8 per 1,000 on average." }, housing: { t: "Net migration climbed to a then-record 316,000 in 2008 while completions stayed near 145,000. It began under Howard and is much of why the Rudd–Gillard–Rudd years run high." } } },
-  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { hpIncomes: 2, hpReal: 1, hpCountries: 1, compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1 },
-    for: { hpReal: { t: "Real prices fell 7% from March 2008 to March 2009, and were past their old level by mid-2010." }, hpCountries: { t: "From late 2007 to early 2009 real prices fell 21% in the UK, 20% in the US, 13% in New Zealand and 8% in Canada and Australia." },
+  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { hpIncomes: 2, hpReal: 1, hpCountries: 1, compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1, taxShare: 1, taxKinds: 1, taxAbroad: 1, taxWedgeAbroad: 2, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1 },
+    for: { debtLong: { t: "Stimulus spending and falling tax took debt from 9.7% of GDP in 2007, its lowest since 1863, to 24.0% in 2011." },
+      debtRecent: { t: "Gross debt went from 9.6% of GDP in 2007 to 27.4% in 2012. Net debt went from −7.2%, with more financial assets than debt, to 13.7%." },
+      debtAbroad: { t: "From 2007 to 2012 gross debt rose from 9.6% to 27.4% of GDP in Australia, 16.3% to 35.7% in New Zealand, 65.0% to 103.7% in the US and 43.1% to 84.0% in the UK." },
+      debtNetAbroad: { t: "From 2007 to 2012 net debt rose from −7.2% to 13.7% of GDP in Australia, −0.7% to 8.5% in New Zealand, 44.1% to 77.8% in the US and 38.0% to 75.6% in the UK." }, taxShare: { t: "Company and personal income tax fell away: tax dropped from 29.4% of GDP in 2007 to 25.1% in 2010, against 32.9% to 31.5% across the OECD." },
+      taxKinds: { t: "Income taxes fell from 17.5% of GDP in 2007 to 14.3% in 2010; goods and services taxes fell from 7.9% to 7.2%." },
+      taxWedgeAbroad: { t: "A single average worker’s tax wedge barely moved in Australia (27.7% of labour cost in 2007, 26.8% in 2010), the US (30.9% to 30.8%) and the UK (34.1% to 32.6%), and fell from 21.1% to 17.0% in New Zealand." },
+      taxAbroad: { t: "From 2007 to 2010 tax fell from 29.4% to 25.1% of GDP in Australia, 33.9% to 30.2% in New Zealand, 26.7% to 23.4% in the US and 33.0% to 32.0% in the UK." }, hpReal: { t: "Real prices fell 7% from March 2008 to March 2009, and were past their old level by mid-2010." }, hpCountries: { t: "From late 2007 to early 2009 real prices fell 21% in the UK, 20% in the US, 13% in New Zealand and 8% in Canada and Australia." },
       compare: { t: "US approvals per 1,000 residents fell from 6.1 in 2006 to 1.9 in 2009, and New Zealand’s from 6.2 to 3.4. Australia’s were back to 8.2 by 2010." },
       homes: { t: "Credit tightened, and completions stayed flat as the population grew quickly: 6.7 per 1,000 residents in 2009." }, housing: { t: "Credit tightened and completions stayed flat just as migration peaked: 3.2 people were added per home completed in 2008." },
       inflation: { t: "Inflation fell from about 5% to near 1% in 2009." },
@@ -75,8 +89,12 @@ export const ECON_EVENTS = [
 
   /* ---------- 2020 on ---------- */
   { d: "2017-12-01", s: "2017–19 fall", l: "Prices turn down", t: "Real prices fell 11% from December 2017 to June 2019.", on: { hpReal: 2 } },
-  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1 },
-    for: { hpReal: { t: "Real prices rose 23% from September 2020 to March 2022." }, hpCountries: { t: "From late 2019 to late 2021 real prices rose 36% in New Zealand, 23% in Australia, 18% in the US, 17% in Canada and 8% in the UK." },
+  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1 },
+    for: { debtLong: { t: "Lockdown support and lost tax took debt from 46.7% of GDP in 2019 to 57.1% in 2020." },
+      debtRecent: { t: "Gross debt jumped from 46.5% of GDP in 2019 to 56.9% in 2020, and net debt from 27.8% to 36.0%." },
+      debtAbroad: { t: "From 2019 to 2020 gross debt rose from 46.5% to 56.9% of GDP in Australia, 31.8% to 43.2% in New Zealand, 108.8% to 132.6% in the US and 84.5% to 104.4% in the UK." },
+      debtNetAbroad: { t: "From 2019 to 2020 net debt rose from 27.8% to 36.0% of GDP in Australia, 6.9% to 10.3% in New Zealand, 81.6% to 96.0% in the US and 74.8% to 91.9% in the UK." },
+      hpReal: { t: "Real prices rose 23% from September 2020 to March 2022." }, hpCountries: { t: "From late 2019 to late 2021 real prices rose 36% in New Zealand, 23% in Australia, 18% in the US, 17% in Canada and 8% in the UK." },
       compare: { t: "Building was approved faster in the next year or so: in 2021, 8.9 homes per 1,000 residents in Australia, 9.6 in New Zealand and 5.2 in the US." },
       homes: { t: "Building carried on through lockdowns, with completions near 180,000 in 2020, while borders closed." }, population: { t: "Borders closed: net migration was negative, about −85,000 in the year to June 2021." },
       housing: { t: "Borders closed while building carried on: people added per home completed fell to about 0.1 in the year to March 2021." },
@@ -111,7 +129,7 @@ export const SITE_EVENTS = {
 };
 
 /* one list per chart: [{ d, s, l, t, rank }], oldest first */
-export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries"];
+export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries", "taxShare", "taxKinds", "taxAbroad", "taxWedge", "taxWedgeAbroad", "debtLong", "debtRecent", "debtAbroad", "debtNetAbroad"];
 export function econEvents(site) {
   const own = Object.entries(SITE_EVENTS).map(([d, on]) => {
     const e = site.find((q) => q.d === d);
