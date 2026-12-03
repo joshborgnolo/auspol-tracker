@@ -19,7 +19,7 @@
       site's styles and component carried whole, and the built page.
    Run: node .build/test-dawn.mjs */
 import fs from "node:fs";
-import { build as popBuild } from "./extract-group-pop-shares.mjs";
+import { build as popBuild, tenureShares } from "./extract-group-pop-shares.mjs";
 import { splitsTable } from "./extract-leader-splits.mjs";
 import { ratingSeries, DEFF } from "./newtracker/leader-model.mjs";
 import os from "node:os";
@@ -1016,18 +1016,46 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(P.series.Women.every((_, i) => { const t = at("Women", i) + at("Men", i); return t > 99 && t <= 100.1; }), "women and men are all but the whole roll");
     ok(P.estimated.join() === "Gen Z,Millennials,Gen X,Boomers", "the generations are marked as estimates");
     for (const g of P.estimated) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of the roll`);
-    for (const g of ["Renting", "Mortgage", "Own outright", "Retired"])
-      ok(!P.series[g] && !P.fixed[g], `${g}: neither the roll nor the census gives it, so no line is drawn`);
-    /* the census's shares: from the counts in census-2021.json, among those who answered, one set adding to 100 */
+    /* language: citizens, four censuses, TableBuilder's own counts */
+    const lang = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-language.json"), "utf8")), OL = P.fixed["Other language"];
+    ok(OL.pts.length === 4 && OL.unit === "% of citizens" && OL.from === OL.pts[0][0] && OL.share === OL.pts.at(-1)[1] && OL.note.includes("2006, 2011, 2016 and 2021 censuses"), "Other language: the four censuses, of citizens");
+    ok(Object.entries(lang.years).every(([y, v], i) => { const other = v.other.reduce((a, b) => a + b, 0) + v.otherNoProficiency; return OL.pts[i][1] === +(100 * other / (other + v.english)).toFixed(1) && Math.abs(other + v.english + v.bothNotStated - v.printedTotal) < 100; }), "Other language: each census's other-language citizens over everyone who gave a language, the counts adding to their printed total");
+    ok(OL.pts.every((p, i) => !i || p[1] > OL.pts[i - 1][1]), "Other language: more with each census");
+    /* housing: households by tenure from the ABS survey, moved to adults by the 2011 census's persons aged 18+ */
+    const sih = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "sih-tenure.json"), "utf8")), c11 = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-2011-tenure.json"), "utf8"));
+    const H = ["Own outright", "Mortgage", "Renting"];
+    ok(H.every((g) => P.fixed[g] && P.fixed[g].basis === "survey" && P.fixed[g].pts.length === sih.surveys.length && P.fixed[g].from === 1995 && P.fixed[g].share === P.fixed[g].pts.at(-1)[1] && P.fixed[g].unit === "% of adults" && /Survey of Income and Housing/.test(P.fixed[g].note) && /2011 census/.test(P.fixed[g].note)), "housing: each tenure has a line from 1994–95's survey to the last, held after it");
+    ok(sih.surveys.length >= 16 && sih.surveys[0].label === "1994–95" && sih.surveys.at(-1).label === "2019–20" && sih.surveys.every((x, i) => !i || x.x > sih.surveys[i - 1].x), "housing: the survey runs 1994–95 to 2019–20, dated in order");
+    for (let i = 0; i < sih.surveys.length; i++) ok(Math.abs(H.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `housing: the three shares add to 100 at survey ${i + 1}`);
+    ok(P.fixed["Own outright"].pts[0][1] > P.fixed["Own outright"].pts.at(-1)[1] + 10 && P.fixed.Mortgage.pts.at(-1)[1] > P.fixed.Mortgage.pts[0][1] + 5 && P.fixed.Renting.pts.at(-1)[1] > P.fixed.Renting.pts[0][1] + 3, "housing: fewer own outright, more with a mortgage and more renting since 1995");
+    { /* a survey that found exactly 2011's households by tenure comes out as 2011's adults by tenure */
+      const hh = sih.households2011, T = hh.outright + hh.mortgage + hh.rent, o = tenureShares({ households2011: hh, surveys: [{ label: "2010–11", x: 2011, outright: 100 * hh.outright / T, mortgage: 100 * hh.mortgage / T, rent: 100 * hh.rent / T }] }, c11);
+      const c = c11.counts, adults = { "Own outright": c["Owned outright"], Mortgage: c["Owned with a mortgage"], Renting: c11.groups.Renting.reduce((a, k) => a + c[k], 0) }, N = adults["Own outright"] + adults.Mortgage + adults.Renting;
+      ok(H.every((g) => Math.abs(o[g].share - 100 * adults[g] / N) <= 0.06), "housing: households as 2011 counted them come out as its adults, 32.9 / 38.4 / 28.7");
+      ok(Math.abs(o["Own outright"].share - 32.9) < 0.1 && Math.abs(o.Mortgage.share - 38.4) < 0.1 && Math.abs(o.Renting.share - 28.7) < 0.1, "housing: those 2011 shares"); }
+    ok(Object.values(c11.counts).reduce((a, b) => a + b, 0) - c11.printedTotal < 100 && sih.households2011.outright > 2e6 && sih.households2011.mortgage > 2e6 && sih.households2011.rent > 2e6, "housing: the 2011 counts add to their printed total");
+    /* the census's shares: the 2006–2021 censuses (census-series.json, the ABS's time-series tables) among those who answered; each
+       census's three education shares add to 100, and 2021 matches TableBuilder's own count in census-2021.json */
     const cen = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-2021.json"), "utf8"));
     ok(!P.fixed["English only"] && P.fixed["Other language"].share > 15 && P.fixed["Other language"].share < 20, "English only (82%) has no line, as it would flatten the chart; Other language does");
-    for (const set of [["University", "TAFE or trade", "Year 12 or less"], ["Other language"]]) {
-      ok(set.every((g) => P.fixed[g] && P.fixed[g].basis === "census" && P.fixed[g].from > 2021.5 && P.fixed[g].from < 2021.7 && P.fixed[g].note && P.fixed[g].unit), `${set[0]}…: a census line from August 2021, with its own note and unit`);
-      ok(set.length < 2 || Math.abs(set.reduce((a, g) => a + P.fixed[g].share, 0) - 100) <= 0.2, `${set[0]}…: the census shares add to 100`);
+    const edu = ["University", "TAFE or trade", "Year 12 or less"], work = ["Full time", "Part time"];
+    for (const g of [...edu, ...work]) {
+      const F = P.fixed[g], yrs = F.pts.map((p) => Math.floor(p[0]));
+      ok(F.basis === "census" && yrs.join() === "2006,2011,2016,2021" && F.from === F.pts[0][0] && F.share === F.pts.at(-1)[1] && F.note.includes("2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: the four censuses, joined and held after the last, with its own note and unit`);
+      ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 10 && p[1] < 60), `${g}: dated in order, each a share between 10 and 60`);
     }
-    const E = cen.education.counts, share = (n, d) => +(100 * n / d).toFixed(1);
-    ok(P.fixed.University.share === share(E["Postgraduate Degree Level"] + E["Graduate Diploma and Graduate Certificate Level"] + E["Bachelor Degree Level"], Object.entries(E).filter(([k]) => k !== "Not stated" && k !== "Supplementary Codes").reduce((a, [, v]) => a + v, 0)), "University is degrees over everyone with a stated level");
+    for (let i = 0; i < 4; i++) ok(Math.abs(edu.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `education: the three shares add to 100 at census ${i + 1}`);
+    ok(P.fixed.University.pts.every((p, i) => !i || p[1] > P.fixed.University.pts[i - 1][1]) && P.fixed["Year 12 or less"].pts.every((p, i) => !i || p[1] < P.fixed["Year 12 or less"].pts[i - 1][1]), "each census has more graduates and fewer who left at school than the last");
+    const E = cen.education.counts, share = (n, d) => 100 * n / d;
+    ok(Math.abs(P.fixed.University.share - share(E["Postgraduate Degree Level"] + E["Graduate Diploma and Graduate Certificate Level"] + E["Bachelor Degree Level"], Object.entries(E).filter(([k]) => k !== "Not stated" && k !== "Supplementary Codes").reduce((a, [, v]) => a + v, 0))) < 0.1, "University 2021 is degrees over everyone with a stated level, as TableBuilder counts them");
+    const W = cen.work.counts, answered = Object.entries(W).filter(([k]) => k !== "Not stated").reduce((a, [, v]) => a + v, 0);
+    ok(Math.abs(P.fixed["Full time"].share - share(W["Employed, worked full-time"], answered)) < 0.1 && Math.abs(P.fixed["Part time"].share - share(W["Employed, worked part-time"], answered)) < 0.1, "work 2021 is TableBuilder's full and part time over adults who gave a status");
     ok(P.fixed["Full time"].share + P.fixed["Part time"].share < 60 && P.fixed["Full time"].share > P.fixed["Part time"].share, "full time and part time are shares of all adults, not of workers");
+    /* retirees: the ABS's retirement survey, those retired aged 45+ over adults 18+, from November 1997 */
+    const ret = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "retired.json"), "utf8")), R = P.fixed.Retired;
+    ok(R && R.basis === "survey" && R.pts.length === ret.surveys.length && ret.surveys[0].label === "1997 Nov" && R.from === 1997.875 && R.share === R.pts.at(-1)[1] && R.unit === "% of adults", "Retired: a line from the November 1997 survey, held after the last");
+    ok(R.pts.every((p, i) => p[1] === +(100 * ret.surveys[i].retired * 1000 / ret.surveys[i].adults).toFixed(1) && p[1] > 15 && p[1] < 25 && (!i || p[0] > R.pts[i - 1][0])), "Retired: each survey's retirees over its quarter's adults, between 15% and 25%");
+    ok(ret.surveys.every((s) => s.adults > 13e6 && s.adults < 23e6 && s.retired > 2000 && s.retired < 5000), "Retired: the cached surveys are of the right size");
     ok(P.fixed["Other language"].unit === "% of citizens" && P.fixed.University.unit === "% of adults" && P.fixed["Lower earners (bottom 50%)"].from === undefined, "units: the language line is of citizens, the others adults; income is held across the window");
     /* each cached count re-adds: 150-odd divisions, every state's sum its printed row (checked at fetch) */
     const src = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "rolls.json"), "utf8"));

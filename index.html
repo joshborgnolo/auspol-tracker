@@ -30,7 +30,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/commissioner-latin.737ec8f2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="prefetch" href="hist.d49f119b.json" as="fetch" crossorigin data-hist>
-<link rel="alternate" type="application/json" href="groups.a180cd35.json" data-groups>
+<link rel="alternate" type="application/json" href="groups.2476715c.json" data-groups>
 <link rel="alternate" type="application/json" href="ghist.647a6036.json" data-ghist>
 <style>
 /*@shared css*/
@@ -1744,22 +1744,25 @@ const agesAt=(label,x)=>{const [first,last]=BORN[label];return Math.max(0,Math.f
 /* the primary vote: every voter week by week, a group month by month (the Who-votes model), or the model
    re-run on the ticked pollsters week by week */
 const ymX2=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
-/* what share of enrolled voters aged 18 and over a group makes up at x (GROUPS.pop,
-   data/group-pop-shares.json): the electoral roll's yearly counts, read between them and held after the
-   latest; nothing before the first. An income group's share is its definition. Null where the roll
-   doesn't record the group. */
+/* what share of voters aged 18 and over a group makes up at x (GROUPS.pop, data/group-pop-shares.json):
+   the electoral roll's yearly counts, or a census's, a survey's (pts), read between them and held after
+   the latest; nothing before the first. An income group's share is its definition. Null where nothing
+   counts the group (English only is left off: at 82% it would flatten the party lines). */
 function popAt(label,x){
   const P=GROUPS&&GROUPS.pop;if(!P)return null;
   const s=P.series[label];
   if(s)return x<s[0][0]-1e-6?null:along(s.map(p=>({x:p[0],y:p[1]})),Math.min(x,s[s.length-1][0]));
   const F=P.fixed[label];
-  return F?(F.from&&x<F.from-1e-6?null:F.share):null;
+  if(!F)return null;
+  /* census and survey lines: straight between the dated counts, held flat after the last */
+  if(F.pts)return x<F.pts[0][0]-1e-6?null:along(F.pts.map(p=>({x:p[0],y:p[1]})),Math.min(x,F.pts[F.pts.length-1][0]));
+  return F.from&&x<F.from-1e-6?null:F.share;
 }
 function popLine(label,lo,hi){
   const P=GROUPS&&GROUPS.pop,s=P&&P.series[label];
-  const F=P&&P.fixed[label],from=s?Math.max(lo,s[0][0]):F&&F.from?Math.max(lo,F.from):lo;
+  const F=P&&P.fixed[label],kn=s||(F&&F.pts),from=kn?Math.max(lo,kn[0][0]):F&&F.from?Math.max(lo,F.from):lo;
   if(from>=hi)return [];
-  const xs=[from,...(s?s.map(p=>p[0]).filter(v=>v>from&&v<hi):[]),hi];
+  const xs=[from,...(kn?kn.map(p=>p[0]).filter(v=>v>from&&v<hi):[]),hi];
   return xs.map(x=>({x,y:popAt(label,x)})).filter(p=>p.y!=null);
 }
 const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';

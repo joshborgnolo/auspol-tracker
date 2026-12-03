@@ -1,5 +1,5 @@
 {
-  "_about": "ABS 2021 Census counts, read off TableBuilder on 2 December 2026 (data © Commonwealth of Australia, CC BY 4.0; TableBuilder adds small random adjustments, so a table's rows can miss its total by a few dozen people). Persons by place of usual residence, aged 18 and over (AGEP 18–115 summed). education and work: 'Census TableBuilder Basic' > '2021 Census - employment, income and education', AGEP in columns, HEAP (1-digit level) or LFSP in rows – every resident, because that dataset has no citizenship. language: '2021 Census - cultural diversity', AGEP in columns, LANP × CITP in rows, Australian citizens only (English from the 2-digit level of Northern European Languages; the rest from the 1-digit families). Nothing here for housing tenure (its only variable, TEND, sits in the dwelling dataset, which counts households and has no ages) or retirement (the census doesn't ask).",
+  "_about": "ABS 2021 Census counts, read off TableBuilder on 2 December 2026 (data © Commonwealth of Australia, CC BY 4.0; TableBuilder adds small random adjustments, so a table's rows can miss its total by a few dozen people). Persons by place of usual residence, aged 18 and over (AGEP 18–115 summed). education and work: 'Census TableBuilder Basic' > '2021 Census - employment, income and education', AGEP in columns, HEAP (1-digit level) or LFSP in rows – every resident, because that dataset has no citizenship.",
   "when": "2021-08",
   "education": {
     "universe": "residents aged 18 and over",
@@ -38,25 +38,5 @@
       "Full time": ["Employed, worked full-time"],
       "Part time": ["Employed, worked part-time"]
     }
-  },
-  "language": {
-    "universe": "Australian citizens aged 18 and over",
-    "counts": {
-      "English": 13275106,
-      "Northern European Languages (all, English included)": 13369318,
-      "Southern European Languages": 558862,
-      "Eastern European Languages": 289736,
-      "Southwest and Central Asian Languages": 394982,
-      "Southern Asian Languages": 475537,
-      "Southeast Asian Languages": 460565,
-      "Eastern Asian Languages": 505531,
-      "Australian Indigenous Languages": 51578,
-      "Other Languages": 101914,
-      "Supplementary codes": 20977,
-      "Not stated": 141971
-    },
-    "printedTotal": 16370997,
-    "english": "English",
-    "families": ["Northern European Languages (all, English included)", "Southern European Languages", "Eastern European Languages", "Southwest and Central Asian Languages", "Southern Asian Languages", "Southeast Asian Languages", "Eastern Asian Languages", "Australian Indigenous Languages", "Other Languages"]
   }
 }
