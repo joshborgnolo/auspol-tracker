@@ -153,7 +153,7 @@ function RdPrimary({ rangeId, setRangeId }) {
       });
       const inc = c.inc || [null, null];
       return { year: t.year, src: t.src, a: t.a, b: t.b, lanes: Object.keys(series), open, close, openCi, closeCi,
-               est: [!c.counted[0], !c.counted[1]], series, miss: {},
+               est: [!c.counted[0], !c.counted[1]], series, miss: {}, dots: c.dots || [],
                otherIncludes: { open: Object.keys(inc[0] || {}), close: Object.keys(inc[1] || {}) },
                otherIncludedVotes: { open: inc[0] || {}, close: inc[1] || {} } };
     }).filter(Boolean);
@@ -676,12 +676,50 @@ function RdPrimary({ rangeId, setRangeId }) {
   const vhStyle = (k) => ({ label: k === "oth" ? "Others & independents" : D.PARTIES[k].name, color: D.PARTIES[k].color,
     width: vhLong ? (k === "oth" ? 1.4 : 1.6) : k === "oth" ? 2 : 2.5, opacity: hideC[k] ? 0 : 1 });
   const vhL = histOn ? rdVhLines(VHuse, ["alp", "lnp", "grn", "onp", "oth"], xDomain[0], xDomain[1], vhStyle, { long: vhLong, measured: supportMeasured }) : null;
-  const vhDotsOn = histOn && !G && vhSpan <= 4.6;
+  const vhDotsOn = histOn && vhSpan <= 4.6;
   const vhHideKey = Object.keys(hideC).filter((k) => hideC[k]).sort().join("|");
   const vhScatter = React.useMemo(() => {
     if (!vhDotsOn) return [];
     const src = D.cycleSource || {};
     const out = [];
+    /* a group's past polls: each crosstab's own reading of the group, lifted
+       onto the term's all-voters line at the poll's month by the group's gap
+       from that poll's own all-voters figure (the build keeps the gap), as
+       this term's dots are; one meta per poll, so the tip reads the poll's
+       other parties with the one hovered, and the tip quotes the printed
+       share. Like any past term's dot it reads out and opens nothing -
+       these polls aren't in the All polls table. */
+    if (G) {
+      const KEY5 = ["alp", "lnp", "onp", "grn", "oth"], vi = supportMeasured ? 2 : 1;
+      const lineAt = (t, k, x) => {
+        const rows = t.series[k] || [];
+        if (rows.length < 2 || x < rows[0][0] || x > rows[rows.length - 1][0]) return null;
+        let i = 1;
+        while (i < rows.length - 1 && rows[i][0] < x) i++;
+        const a = rows[i - 1], b = rows[i], f = b[0] > a[0] ? (x - a[0]) / (b[0] - a[0]) : 0;
+        return a[vi] + (b[vi] - a[vi]) * f;
+      };
+      const base = new Map(VH.terms.map((t) => [t.year, t]));
+      for (const gt of VHuse.terms) {
+        const t = base.get(gt.year);
+        if (!t || gt.b < xDomain[0] || gt.a > xDomain[1]) continue;
+        for (const r of gt.dots || []) {
+          const x = confIsoX(r[0]);
+          if (x <= gt.a || x > gt.b || x < xDomain[0] || x > xDomain[1]) continue;
+          const field = r[1] ? rdDate(r[1], true) + " to " + rdDate(r[0], true) : rdDate(r[0], true);
+          const meta = { pollster: r[2], dateLabel: field, pre: true };
+          const sub = [(r[4] ? "Pooled release, " : "") + "the group’s own reading" + (r[3] ? ", whole-poll n = " : ""), r[3] ? r[3].toLocaleString("en-AU") : null];
+          KEY5.forEach((k, q) => {
+            if (r[5 + q] == null || !gt.lanes.includes(k)) return;
+            const ln = lineAt(t, k, x);
+            if (ln == null) return;
+            out.push({ x, y: +(ln + r[5 + q]).toFixed(2), gv: r[10 + q], color: D.PARTIES[k].color, label: k === "oth" ? "Others & independents" : D.PARTIES[k].name,
+                       meta, party: k, op: hideC[k] ? 0 : undefined, sub });
+          });
+        }
+      }
+      return out;
+    }
     for (const t of VH.terms) {
       if (t.b < xDomain[0] || t.a > xDomain[1]) continue;
       const rows = (src[t.year] && src[t.year].polls) || [];
@@ -707,7 +745,7 @@ function RdPrimary({ rangeId, setRangeId }) {
       }
     }
     return out;
-  }, [vhDotsOn, xDomain[0], xDomain[1], srcTick, vhHideKey]);
+  }, [vhDotsOn, xDomain[0], xDomain[1], srcTick, vhHideKey, G, ghTick, supportMeasured]);
   const yTopH = !histOn ? yTop : Math.max(40, Math.ceil(Math.max(0,
     ...vhL.series.filter((sr) => sr.opacity !== 0).flatMap((sr) => sr.points.filter((q) => q.x >= xDomain[0] - 0.1 && q.x <= xDomain[1] + 0.1).map((q) => q.y + (q.ci || 0))),
     ...vhL.marks.filter((m) => !m.hidden && m.x >= xDomain[0] - 0.1 && m.x <= xDomain[1] + 0.1).map((m) => m.y),

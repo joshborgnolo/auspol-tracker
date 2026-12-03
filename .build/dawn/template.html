@@ -1153,7 +1153,7 @@ function groupVH(label=GRP){
       if(c.open&&c.open[i]!=null){open[k]=c.open[i];openCi[k]=c.open[5+i]}
       if(c.close&&c.close[i]!=null){close[k]=c.close[i];closeCi[k]=c.close[5+i]}
       if(rows.length+(open[k]!=null?1:0)+(close[k]!=null?1:0)>=2)series[k]=rows});
-    return {year:t.year,src:t.src,a:t.a,b:t.b,lanes:Object.keys(series),open,close,openCi,closeCi,est:[!c.counted[0],!c.counted[1]],series}}).filter(Boolean);
+    return {year:t.year,src:t.src,a:t.a,b:t.b,lanes:Object.keys(series),open,close,openCi,closeCi,est:[!c.counted[0],!c.counted[1]],series,dots:c.dots||[]}}).filter(Boolean);
   return ghCache[label]={terms};
 }
 let GIDX={};
@@ -1282,6 +1282,23 @@ function primScene(narrow){
     const st=[...P.stops.values()].filter(t=>t.x>=a-1e-6&&t.x<=b+1e-6&&t.x<CUR.a-1e-4);
     S.stops=st.concat(S.stops).sort((p,q)=>p.x-q.x);
     if(span<=4.6&&!g)pastPolls(a,b,(r,x,t,out)=>{const poll={who:r[1],when:r[2]?xMonth(x,true):fdate(r[0])};PK.forEach((k,j)=>{const v=r[3+j];if(v!=null)S.dots.push({x,y:v,color:COLOR(k),poll,txt:ABBR[k]+' '+f1(v)})})});
+    /* a group's past polls: each crosstab's reading of the group, lifted onto the term's all-voters line at the
+       poll's month by the group's gap from that poll's own all-voters figure (gen-data keeps the gap), as this term's
+       dots are. One poll object per poll, the printed share in the tip; no k, so like any past term's dot it reads out
+       and opens nothing (these polls aren't in the polls table) */
+    if(span<=4.6&&g&&HIST){
+      const KEY5=['alp','lnp','onp','grn','oth'];
+      const lineAt=(t,k,x)=>{const rows=t.series[k]||[];if(rows.length<2||x<rows[0][0]||x>rows[rows.length-1][0])return null;
+        let i=1;while(i<rows.length-1&&rows[i][0]<x)i++;
+        const p=rows[i-1],q=rows[i],f=q[0]>p[0]?(x-p[0])/(q[0]-p[0]):0;return p[1]+(q[1]-p[1])*f};
+      for(const gt of VH.terms){
+        const bt=HIST.terms.find(t=>t.year===gt.year);if(!bt||gt.b<=a||gt.a>=b)continue;
+        for(const r of gt.dots||[]){
+          const x=isoX(r[0]);if(x<=gt.a||x>gt.b||x<a||x>b)continue;
+          const poll={who:r[2],when:r[1]?fdate(r[1])+' to '+fdate(r[0]):fdate(r[0]),n:r[3]?'n = '+Number(r[3]).toLocaleString('en-AU')+' in all':''};
+          PK.forEach(k=>{const q=KEY5.indexOf(k);if(q<0||r[5+q]==null||!gt.lanes.includes(k))return;
+            const ln=lineAt(bt,k,x);if(ln==null)return;
+            S.dots.push({x,y:ln+r[5+q],color:COLOR(k),poll,txt:ABBR[k]+' '+f1(r[10+q])})})}}}
     if(!cur)S.ends=[];
   }
   /* government fills stay under long-window event labels, not in place of them */
