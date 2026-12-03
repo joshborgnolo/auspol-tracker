@@ -1600,8 +1600,8 @@ function paintKeys(){
   const items=[];
   if(CMP_PUB&&cur)items.push(`<span><i class="sw dash" style="--c:${RCOL[rival]}"></i> Pollsters’ published figures</span>`);
   if(CMP_EXT&&cur){
-    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>BludgerTrack ${last(EXT.bt)} ↗</a>`)}
-    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗</a>`);
+    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗︎</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>BludgerTrack ${last(EXT.bt)} ↗︎</a>`)}
+    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗︎</a>`);
   }
   extKey.innerHTML=items.join('');extKey.hidden=!items.length;
 }
@@ -1783,7 +1783,7 @@ function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
   if(header){
     const lead=lab-50;
     header.hidden=false;
-    const margin=lead===0?'level':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
+    const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
     header.innerHTML=`<span data-party="alp" style="color:var(--alp)">Labor</span> is ${margin} against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV==='lnp'?'the ':''}${FNAME[RIV]}</span>`;
     header.style.color='var(--mute)';
   }

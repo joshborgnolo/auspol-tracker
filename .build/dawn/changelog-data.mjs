@@ -27,7 +27,7 @@ const lit = (s) => esc(s).replace(/([+−-]?\d[\d,]*(?:\.\d+)?[%×]?)\s→\s([+�
 
 const linksOf = (e) => {
   const ls = e.links && e.links.length ? e.links : e.url ? [{ url: e.url, name: "Release" }] : [];
-  return ls.length ? '<p class="lg-src">' + ls.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("") + "</p>" : "";
+  return ls.length ? '<p class="lg-src">' + ls.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗︎</a>`).join("") + "</p>" : "";
 };
 
 export function entryParts(e, gist) {

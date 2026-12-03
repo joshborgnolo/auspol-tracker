@@ -1502,7 +1502,7 @@ ${npProjectSrc()}
       if (it.site) {
         var a = mk("a", "sh-tn-link", it.firm);
         a.href = it.site; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = "Where " + it.firm + " publishes";
-        var mark = mk("span", "sh-plink", "↗"); mark.setAttribute("aria-hidden", "true");
+        var mark = mk("span", "sh-plink", "↗︎"); mark.setAttribute("aria-hidden", "true");
         a.appendChild(mark); firm.appendChild(a);
       } else firm.textContent = it.firm;
       var when = mk("span", "sh-tn-when" + (it.overdue ? " sh-tn-overdue" : ""), it.when);

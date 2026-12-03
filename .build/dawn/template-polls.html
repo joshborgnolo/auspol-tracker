@@ -578,7 +578,7 @@ function render(){
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+pollHeading(p)+'</p>');
-  if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗'}</a>`).join('')+'</div>');
+  if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs?'; '+p.conf.vs+' is neutral':''}.</p>`]);
   if(p.p&&Object.keys(p.p).length){

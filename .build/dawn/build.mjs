@@ -124,7 +124,7 @@ export function lifeGuide(main, history) {
       readings: [...new Set(entries.map(s => s.scale))].map(scale =>
         list(scale, entries.filter(s => s.scale === scale).flatMap(s => s.readings))),
       links: entries.map(s => ({ url: s.source, label: s.readings[0][0].slice(0, 4) +
-        (s.readings.length > 1 ? "–" + s.readings.at(-1)[0].slice(0, 4) : "") + " source ↗" })) };
+        (s.readings.length > 1 ? "–" + s.readings.at(-1)[0].slice(0, 4) : "") + " source ↗︎" })) };
   })];
 }
 
@@ -156,7 +156,7 @@ function moodQuestionPanels() {
   return Object.entries(groups).map(([id, entries]) => {
     const rows = entries.map(q => {
       const url = q.url || q.source;
-      const links = q.links || (url ? [{ url, label: "Source ↗" }] : []);
+      const links = q.links || (url ? [{ url, label: "Source ↗︎" }] : []);
       const sources = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(" · ");
       return `<section class="q-survey"><h3>${esc(q.house)}</h3><p>${esc(q.question)}</p>
         ${[q.answers, q.status, ...(q.readings || [])].filter(Boolean).map(t => `<p class="q-answers">${esc(t)}</p>`).join("")}

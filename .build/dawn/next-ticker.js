@@ -92,7 +92,7 @@
     for (const it of items) {
       const item = el("span", "dnx-item"), firm = el("span", "dnx-firm");
       if (it.site) {
-        const a = el("a", null, it.firm), mark = el("span", "dnx-mark", "↗");
+        const a = el("a", null, it.firm), mark = el("span", "dnx-mark", "↗︎");
         a.href = it.site; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = it.title || "Where " + it.firm + " publishes";
         mark.setAttribute("aria-hidden", "true");
         a.appendChild(mark); firm.appendChild(a);

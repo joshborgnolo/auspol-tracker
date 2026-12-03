@@ -290,7 +290,7 @@ body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text
 .dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
 .dnx-item{display:inline-flex;align-items:baseline;gap:6px}
 .dnx-firm{font-weight:600}
-.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-mark{font-size:.85em;margin-left:1px;font-variant-emoji:text}
 .dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
 .nav.over .dnx-when.dnx-late{color:#ff9d8f}
 .dnx-item.dnx-park{display:none}
@@ -929,7 +929,7 @@ return {pollHeading,houseName,sampleBase};})();
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+pollHeading(p)+'</p>');
-  if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗'}</a>`).join('')+'</div>');
+  if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs?'; '+p.conf.vs+' is neutral':''}.</p>`]);
   if(p.p&&Object.keys(p.p).length){
@@ -1034,7 +1034,7 @@ burger.addEventListener('click',()=>setMenu(menu.hidden));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
 </script>
-<script defer src="../ticker.c46c7938.js"></script>
+<script defer src="../ticker.7400b89c.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */

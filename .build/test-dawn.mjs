@@ -790,9 +790,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const before = barAt(first.date + "T09:30:00+11:00", "economy");
   const after = barAt(first.date + "T12:00:00+11:00", "economy");
   eq(before.label, "Next releases", "the economy bar's label");
-  ok(before.items.some((t) => t === first.name + "↗ | 2 hours"), `an ABS release counts down to 11.30 on its day: ${before.items.slice(0, 3)}`);
-  ok(!after.items.includes(first.name + "↗ | 2 hours") && !after.items.some((t) => t.startsWith(first.name + "↗ | today")), `and leaves once it is out: ${after.items.slice(0, 3)}`);
-  const ns = new Set(before.items.map((t) => t.split("↗")[0]));
+  ok(before.items.some((t) => t === first.name + "↗︎ | 2 hours"), `an ABS release counts down to 11.30 on its day: ${before.items.slice(0, 3)}`);
+  ok(!after.items.includes(first.name + "↗︎ | 2 hours") && !after.items.some((t) => t.startsWith(first.name + "↗︎ | today")), `and leaves once it is out: ${after.items.slice(0, 3)}`);
+  const ns = new Set(before.items.map((t) => t.split("↗︎")[0]));
   ok(ns.size === before.items.length, "one date a series");
   ok(abs.filter((p) => p.releases.some((r) => r.date >= first.date)).every((p) => ns.has(p.name)), "every ABS publication on the bar");
   ok([...ns].some((x) => /confidence|sentiment|business/.test(x)), "with the confidence surveys among them");

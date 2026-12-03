@@ -423,7 +423,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
 .dnx-item{display:inline-flex;align-items:baseline;gap:6px}
 .dnx-firm{font-weight:600}
-.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-mark{font-size:.85em;margin-left:1px;font-variant-emoji:text}
 .dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
 .nav.over .dnx-when.dnx-late{color:#ff9d8f}
 .dnx-item.dnx-park{display:none}
@@ -476,7 +476,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <h2>Primaries</h2>
-    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published yesterday.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
+    <p class="now-d">Estimated first preferences at <span id="now-date">1 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published two days ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
@@ -2145,8 +2145,8 @@ function paintKeys(){
   const items=[];
   if(CMP_PUB&&cur)items.push(`<span><i class="sw dash" style="--c:${RCOL[rival]}"></i> Pollsters’ published figures</span>`);
   if(CMP_EXT&&cur){
-    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>BludgerTrack ${last(EXT.bt)} ↗</a>`)}
-    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗</a>`);
+    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗︎</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>BludgerTrack ${last(EXT.bt)} ↗︎</a>`)}
+    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗︎</a>`);
   }
   extKey.innerHTML=items.join('');extKey.hidden=!items.length;
 }
@@ -2328,7 +2328,7 @@ function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
   if(header){
     const lead=lab-50;
     header.hidden=false;
-    const margin=lead===0?'level':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
+    const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
     header.innerHTML=`<span data-party="alp" style="color:var(--alp)">Labor</span> is ${margin} against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV==='lnp'?'the ':''}${FNAME[RIV]}</span>`;
     header.style.color='var(--mute)';
   }
@@ -2437,7 +2437,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 /*@end nav*/
 }
 </script>
-<script defer src="ticker.c46c7938.js"></script>
+<script defer src="ticker.7400b89c.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */

@@ -14,7 +14,7 @@
 .dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
 .dnx-item{display:inline-flex;align-items:baseline;gap:6px}
 .dnx-firm{font-weight:600}
-.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-mark{font-size:.85em;margin-left:1px;font-variant-emoji:text}
 .dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
 .nav.over .dnx-when.dnx-late{color:#ff9d8f}
 .dnx-item.dnx-park{display:none}

@@ -118,7 +118,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .rw .tg:focus-visible::after{outline:2px solid var(--ink2);outline-offset:-2px}
 /* a pollster's name goes to where it publishes; in a row it sits above the button's cover */
 a.pn{color:inherit;text-decoration:none;position:relative;z-index:1;border-radius:3px}
-a.pn i{font-style:normal;font-weight:400;font-size:.78em;color:var(--mute);margin-left:2px}
+a.pn i{font-variant-emoji:text;font-style:normal;font-weight:400;font-size:.78em;color:var(--mute);margin-left:2px}
 a.pn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .rw .nm{grid-area:nm;min-width:0}
@@ -189,7 +189,7 @@ a.pn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
 .dnx-lab,.dnx-when,.dnx-mark{opacity:.72}
 .dnx-item{display:inline-flex;align-items:baseline;gap:6px}
 .dnx-firm{font-weight:600}
-.dnx-mark{font-size:.85em;margin-left:1px}
+.dnx-mark{font-size:.85em;margin-left:1px;font-variant-emoji:text}
 .dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
 .nav.over .dnx-when.dnx-late{color:#ff9d8f}
 .dnx-item.dnx-park{display:none}
@@ -1218,7 +1218,7 @@ const isLate=r=>r.loose?r.missed:(r.overdue&&r.inDays<0);
 const siteOf=h=>{const m=SUB_RE.exec(h),own=CAD.get(h),up=m&&CAD.get(m[1]);return (own&&own.site)||(up&&up.site)||''};
 /* a pollster's name, linked to that page wherever the page names one as an entry (not in its prose).
    The word joiner keeps the arrow on the name's line */
-const named=h=>{const u=siteOf(h),m=SUB_RE.exec(h);return u?`<a class="pn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Where ${esc(m?m[1]:h)} publishes">${esc(h)}\u2060<i aria-hidden="true">↗</i></a>`:esc(h)};
+const named=h=>{const u=siteOf(h),m=SUB_RE.exec(h);return u?`<a class="pn" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="Where ${esc(m?m[1]:h)} publishes">${esc(h)}\u2060<i aria-hidden="true">↗︎</i></a>`:esc(h)};
 const rhythmOf=r=>SUB_RE.test(r.pollster)?W.subRhythm(r,relN(r.pollster)):W.rhythm(r);
 
 /* ---- the weeks ahead: late slots first, then each day's, then the windows, then anyone further out ---- */
@@ -1343,14 +1343,14 @@ function detail(h,rows,c,pr,sub){
   else{const hw=W.hourWords(next);if(hw&&c.releaseTimed)b.push(`<p>Out ${esc(hw)}, Sydney time, going by the ${c.releaseTimed} releases with a recorded hour.</p>`)}
   const more=rows.filter(r=>r.ahead>0&&!r.overdue);
   if(more.length)b.push(`<p>After that: ${more.map(r=>r.loose?W.span(r.release-r.spread*DAY,r.release+r.spread*DAY):W.wdm(r.release)).join(', ')}, each a looser bet than the one before.</p>`);
-  if(c.recent&&c.recent.length)b.push('<h3>Its last releases</h3><ul class="rl">'+c.recent.slice().reverse().map(q=>{const d=W.wdm(Date.parse(q.pub));return `<li>${q.url?`<a href="${esc(q.url)}" target="_blank" rel="noopener">${d} ↗</a>`:d}${q.gap?` <span>${q.gap} days after the one before</span>`:''}</li>`}).join('')+'</ul>');
+  if(c.recent&&c.recent.length)b.push('<h3>Its last releases</h3><ul class="rl">'+c.recent.slice().reverse().map(q=>{const d=W.wdm(Date.parse(q.pub));return `<li>${q.url?`<a href="${esc(q.url)}" target="_blank" rel="noopener">${d} ↗︎</a>`:d}${q.gap?` <span>${q.gap} days after the one before</span>`:''}</li>`}).join('')+'</ul>');
   const conf=(c.skipped||[]).filter(d=>Date.parse(d)>=pr.t0-180*DAY),assumed=next.missedSlots||[];
   if(conf.length)b.push(`<p>Skips the pollster confirmed: ${conf.map(d=>W.wdm(Date.parse(d))).join(', ')}.</p>`);
   if(assumed.length)b.push(`<p>Passed with no poll on record: ${assumed.map(W.wdm).join(', ')}. Two days on, a missed date counts as skipped and the next takes over.</p>`);
   const L=ND.score&&ND.score.ledger&&ND.score.ledger[h];
   if(L&&L.length){const sc=L.filter(e=>e.verdict==='hit'||e.verdict==='miss'),hit=sc.filter(e=>e.verdict==='hit').length;
     b.push(`<h3>How its dates have done</h3><p>${sc.length?`${hit} of ${sc.length} landed inside their window${ND.score.sinceLabel?' since '+esc(ND.score.sinceLabel):''}.`:'None scored yet.'}</p><ul class="rl">`+L.slice().reverse().filter((e,i,a)=>!i||e.slot!==a[i-1].slot||e.verdict!==a[i-1].verdict).slice(0,6).map(e=>`<li>${esc(slotLab(e.slot))} <span>${esc(verdictWords(e))}</span></li>`).join('')+'</ul>')}
-  if(c.site)b.push(`<p><a href="${esc(c.site)}" target="_blank" rel="noopener">Where ${esc(sub?SUB_RE.exec(h)[1]:h)} publishes first ↗</a></p>`);
+  if(c.site)b.push(`<p><a href="${esc(c.site)}" target="_blank" rel="noopener">Where ${esc(sub?SUB_RE.exec(h)[1]:h)} publishes first ↗︎</a></p>`);
   return b.join('');
 }
 
@@ -1391,7 +1391,7 @@ burger.addEventListener('click',()=>setMenu(menu.hidden));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){setMenu(false);burger.focus()}});
 }
 </script>
-<script defer src="../ticker.c46c7938.js"></script>
+<script defer src="../ticker.7400b89c.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
    plain inline script, just as it does the filter controls. */
