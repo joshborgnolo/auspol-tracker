@@ -611,16 +611,33 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  /* the AES trends page: its question index is built, the figures stay in data/aes-all/ for the browser */
+  /* the AES trends page: a chart for each topic, opening on its default question; the figures stay in data/aes-all/ for the browser */
   {
     const aes = fs.readFileSync(path.join(tmp, "aes-trends", "index.html"), "utf8");
-    const idx = JSON.parse(aes.match(/<script id="aes-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-    ok(idx.n > 300 && idx.topics.length >= 12, "AES trends: the index holds the questions, grouped by topic");
-    ok(idx.topics.every((t) => t.qs.length), "AES trends: no empty topic");
-    const all = idx.topics.flatMap((t) => t.qs.map((q) => q.v));
+    const P = JSON.parse(aes.match(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    ok(P.n > 300 && P.topics.length >= 12 && P.topics.every((t) => t.def && !("qs" in t)), "AES trends: the page carries its topics and defaults, not the question lists");
+    ok(!/\/Users\/|_dir/.test(aes), "AES trends: no local path in the page");
+    const secs = [...aes.matchAll(/<section class="sec" id="([a-z]+)" data-sec="aes"/g)].map((m) => m[1]);
+    ok(secs.join() === P.topics.map((t) => t.id).join(), "AES trends: one chart section per topic, in the page's order");
+    const opts = secs.map((id) => [...aes.match(new RegExp(`<select id="${id}-q"[^>]*>([\\s\\S]*?)</select>`))[1].matchAll(/<option value="([^"]+)"( selected)?>/g)]);
+    const all = opts.flatMap((o) => o.map((m) => m[1]));
     ok(new Set(all).size === all.length, "AES trends: no question under two topics");
     ok(!all.includes("vthor") && !all.includes("age") && all.includes("vtcrdhor"), "AES trends: the vote and group variables other pages chart are out, the rest are in");
-    ok(/id="at-svg"/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: the chart is on the page and every placeholder is filled");
+    ok(opts.every((o, k) => o.some((m) => m[1] === P.topics[k].def && m[2])), "AES trends: each chart opens on its default question");
+    eq((aes.match(/<div class="st">(.*?)<\/div>/s)[1].match(/<a href="#/g) || []).length, 6, "AES trends: six figures on the opening screen");
+    ok(/data-sec="aes"/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: every placeholder is filled");
+  }
+  /* what the figures become: lines, the answer that moved furthest, the sentence */
+  {
+    const { aesSeries, aesBest, aesFinding, aesLabel } = await import("./dawn/aes-lib.mjs");
+    const Q = { label: "Q", codes: [1, 2, 3], names: ["Yes", "No", "Late"], waves: {
+      1990: { all: { n: 100, d: [60, 40, 0] } }, 1993: { all: { n: 100, d: [50, 47, 3] } }, 1996: { all: { n: 100, d: [40, 55, 5] } } } };
+    const V = aesSeries(Q, "all", 0);
+    eq(V.lines.find((l) => l.name === "Late").pts.length, 2, "AES lines: an exact 0% (an answer not offered) is left out, not drawn as a collapse");
+    ok(V.trimmed, "AES lines: and the page can say so");
+    eq(aesBest(V).name, "Yes", "AES lines: a tie in movement goes to the answer listed first");
+    eq(aesFinding(Q, V, "all", 0), "Q: “Yes” 60% in 1990, 40% in 1996.", "AES finding: only the two ends");
+    eq(aesLabel("Statement describes [ALP LEADER] - Honest"), "Statement describes the Labor leader: Honest", "AES labels: the codebook's placeholders are named");
   }
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "downloads", "aes-trends", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");

@@ -29,7 +29,7 @@ import { changelogData } from "./changelog-data.mjs";
 import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
-import { aesTrendsData } from "./aes-trends-data.mjs";
+import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
 import { resultsData, resultsMarkup } from "./results-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
@@ -411,9 +411,12 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
   /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
   const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
-  /* the AES trends page (template-aes-trends.html): the question index is built here, the figures are read in the browser from data/aes-all/ */
-  const aesTrends = sunPage({ data: () => aesTrendsData(root, D.asOf), dir: "aes-trends", template: "template-aes-trends.html",
-    fill: { aesDek: (P) => `${P.n} questions, ${P.first}–${P.last}` } });
+  /* the AES trends page (template-aes-trends.html): a chart for each topic, its question index and opening figures written here from data/aes-all/;
+     the figures behind a chart are read in the browser as it nears the screen */
+  const AES = aesTrendsData(root, D), AESM = aesTrendsMarkup(AES);
+  const aesTrends = sunPage({ data: () => AES, dir: "aes-trends", template: "template-aes-trends.html",
+    fill: { aesFirst: (P) => P.first, aesCount: (P) => P.n },
+    markup: { stats: () => AESM.stats, sections: () => AESM.sections, aesLib: () => AESM.lib } });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
