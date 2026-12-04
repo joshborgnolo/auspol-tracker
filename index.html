@@ -105,6 +105,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .bgl.on{opacity:1}
 .bgl path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
 .bgl circle{opacity:.7}
+.bgl path.bd{stroke:none;opacity:.16}
 @media (prefers-reduced-motion:reduce){.bgl{transition:none}}
 .stars canvas{position:absolute;inset:0;display:block}
 .sun{--d:min(72vw,38vh);position:absolute;left:50%;width:var(--d);height:var(--d);bottom:calc(var(--d)*-.5 + var(--hz,calc(var(--tbd) + var(--ext))));transform:translate(-50%,var(--ty));border-radius:50%;will-change:transform}
@@ -2027,9 +2028,9 @@ function tweenTo(j,ms,then){
   rpRaf=requestAnimationFrame(f);
 }
 /* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
-const BGL=$('#bgl'),SVGNS='http://www.w3.org/2000/svg',bgP={},bgC={};let bgX=0,bgW=0,bgH=0,bgT=0,bgLo=0,bgHi=1;
-PK.forEach(k=>{const p=document.createElementNS(SVGNS,'path'),c=document.createElementNS(SVGNS,'circle');p.style.stroke=c.style.fill='var(--h-'+CV[k]+')';c.setAttribute('r','3.4');c.style.display='none';BGL.append(p,c);bgP[k]=p;bgC[k]=c});
-{const all=PK.flatMap(k=>TEN[k]);bgLo=Math.min(...all)/10-1;bgHi=Math.max(...all)/10+1}
+const BGL=$('#bgl'),SVGNS='http://www.w3.org/2000/svg',bgP={},bgC={},bgB={};let bgX=0,bgW=0,bgH=0,bgT=0,bgLo=0,bgHi=1;
+PK.forEach(k=>{const b=document.createElementNS(SVGNS,'path'),p=document.createElementNS(SVGNS,'path'),c=document.createElementNS(SVGNS,'circle');b.setAttribute('class','bd');b.style.fill='var(--h-'+CV[k]+')';p.style.stroke=c.style.fill='var(--h-'+CV[k]+')';c.setAttribute('r','3.4');c.style.display='none';BGL.append(b,p,c);bgB[k]=b;bgP[k]=p;bgC[k]=c});
+{const all=PK.flatMap(k=>[...LOW[k],...HIGH[k]]);bgLo=Math.min(...all)/10-.5;bgHi=Math.max(...all)/10+.5}
 /* with room beside the figures the lines keep to the open sky on their right; on a phone they cross the whole sky */
 function bgSize(){const W=sky.clientWidth,r=nowEl.getBoundingClientRect().right;bgX=W>=900?Math.min(W*.6,r+48):0;bgW=W-bgX-(bgX?48:0);bgH=sky.clientHeight}
 addEventListener('resize',bgSize);
@@ -2040,12 +2041,19 @@ function bgDraw(fi){
     let d='';for(let i=0;i<=i0;i++)d+=(i?'L':'M')+(bgX+i*sx).toFixed(1)+' '+bgY(TEN[k][i]/10);
     const hx=(bgX+Math.min(LAST,fi)*sx).toFixed(1),hy=bgY(curW[k]/10);
     if(fi>i0)d+='L'+hx+' '+hy;
+    let bd='';
+    if(ciMode){
+      let up='',dn='';for(let i=0;i<=i0;i++){const x=(bgX+i*sx).toFixed(1);up+=(i?'L':'M')+x+' '+bgY(HIGH[k][i]/10);dn='L'+x+' '+bgY(LOW[k][i]/10)+dn}
+      if(fi>i0){up+='L'+hx+' '+bgY(curHi[k]/10);dn='L'+hx+' '+bgY(curLo[k]/10)+dn}
+      bd=up+dn+'Z';
+    }
+    if(bd)bgB[k].setAttribute('d',bd);else bgB[k].removeAttribute('d');
     bgP[k].setAttribute('d',d);bgC[k].setAttribute('cx',hx);bgC[k].setAttribute('cy',hy);bgC[k].style.display='';
   });
 }
-function bgStart(){clearTimeout(bgT);bgSize();PK.forEach(k=>{bgP[k].removeAttribute('d');bgC[k].style.display='none'});BGL.classList.add('on')}
+function bgStart(){clearTimeout(bgT);bgSize();PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'});BGL.classList.add('on')}
 /* the finished lines hold a moment, then fade into the sky */
-function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(()=>PK.forEach(k=>{bgP[k].removeAttribute('d');bgC[k].style.display='none'}),1400)},1800)}
+function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(()=>PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'}),1400)},1800)}
 function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;bgEnd();rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week since the 2025 election');paintNow()}
 function stopReplay(){cancelAnimationFrame(rpRaf);tweenTo(LAST,reduce?0:700,finish)}
 rpBtn.addEventListener('click',e=>{
