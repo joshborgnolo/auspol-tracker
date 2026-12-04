@@ -435,6 +435,18 @@ const absAweCsv = (() => {
   }
   return rows.join("\n") + "\n";
 })();
+/* ABS Wage Price Index (cat 6345): 117 quarters 1997-Q3 → 2026-Q3 at
+   70·1.0125^q against the CPI fixture's 1.011^q climb, so the real index
+   gains (1.0125/1.011)^4 − 1 = 0.6% a year in every quarter */
+const absWpiCsv = (() => {
+  const rows = ["DATAFLOW,MEASURE,INDEX,SECTOR,INDUSTRY,TSEST,REGION,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,BASE_PERIOD,OBS_STATUS,OBS_COMMENT"];
+  let y = 1997, q = 3;
+  for (let i = 0; i < 117; i++) {
+    rows.push(`ABS:WPI(1.2.0),1,THRPEB,7,TOT,10,AUS,Q,${qIso(y, q)},${(70 * Math.pow(1.0125, i)).toFixed(3)},IN,,,`);
+    if (++q === 5) { q = 1; y++; }
+  }
+  return rows.join("\n") + "\n";
+})();
 /* The archived quarterly era runs 1989-Q1→2010-Q2 (86 quarters) at
    1.02-quarter growth, meeting the current 1.04-half-year series on its
    final point. Merging the 26 current halves yields 111 levels, 107 y/y.
@@ -522,6 +534,7 @@ const writeFixtures = (dir, { cpiMonthly = CPI_MONTHLY, oecdCpi = OECD_CPI } = {
   fs.writeFileSync(path.join(dir, "oecd-gdppc.csv"), oecdGdppcCsv(77));
   fs.writeFileSync(path.join(dir, "abs-prod.csv"), absProdCsv);
   fs.writeFileSync(path.join(dir, "abs-awe.csv"), absAweCsv);
+  fs.writeFileSync(path.join(dir, "abs-wpi.csv"), absWpiCsv);
   fs.writeFileSync(path.join(dir, "abs-awe-archive.json"), absAweArchiveJson);
   fs.writeFileSync(path.join(dir, "oecd-gdp-growth.csv"), oecdGdpGrowthCsv);
   fs.writeFileSync(path.join(dir, "oecd-pop.csv"), oecdPopCsv);
@@ -615,6 +628,12 @@ assert.deepEqual(doc.aweReal.rows.at(-1), { date: "2022-11-30", v: 3.5 });
 assert.equal(st.rows.aweRealLevel, 111, "86 archived quarters + 25 new half-year points file the full real level span");
 assert.equal(doc.aweRealLevel.rows[0].date, "1989-02-28", "Actual opens at the first level, a year before the annual-change series");
 assert.equal(doc.aweRealLevel.rows.at(-1).date, "2022-11-30");
+assert.equal(st.rows.wpiRealLevel, 117, "117 quarterly WPI prints over the CPI index file one real level each");
+assert.equal(st.rows.wpiReal, 113, "each level with a year-earlier level files an annual change");
+assert.equal(doc.wpiReal.rows[0].date, "1998-09-30", "the annual change opens a year after the first level");
+assert.equal(doc.wpiReal.rows[0].v, 0.6, "(1.0125/1.011)^4 − 1");
+assert.equal(doc.wpiRealLevel.rows.find((r) => r.date === "2012-06-30").v, 100, "the June quarter 2012 reads 100");
+assert.equal(doc.wpiRealLevel.rows.at(-1).date, "2026-09-30");
 assert.deepEqual(doc.oecdGdpMed.rows[0], { date: "1961-03-31", v: 2.3 }, "median member 3.0 − population 0.7");
 assert.deepEqual(doc.oecdGdpMed.rows.at(-1), { date: "2025-12-31", v: 2.3 });
 assert.deepEqual(doc.oecdUnempMed.rows[0], { date: "1996-01-31", v: 4.6 }, "the 4.6/4.65 member pair's mean at 1dp");
@@ -714,7 +733,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -750,6 +769,9 @@ assert.ok(live.prod.rows[0].date <= "1982-01-01", "GDP per hour worked reaches i
 assert.equal(live.aweReal.rows[0].date, "1995-08-31", "real weekly earnings opens a year after the archive's August 1994 level");
 assert.equal(live.aweRealLevel.rows[0].date, "1994-08-31", "the Actual earnings lane opens at the archive's first quarterly level");
 assert.equal(live.aweRealLevel.rows.at(-1).date, live.aweReal.rows.at(-1).date, "both earnings modes end on the same real print");
+assert.equal(live.wpiRealLevel.rows[0].date, "1997-09-30", "the real Wage Price Index opens with the ABS series, September 1997");
+assert.equal(live.wpiRealLevel.rows.find((r) => r.date === "2012-06-30").v, 100, "the real index is rebased to the June quarter 2012");
+assert.equal(live.wpiRealLevel.rows.at(-1).date, live.wpiReal.rows.at(-1).date, "both rates-of-pay modes end on the same quarter");
 assert.ok(live.oecdGdpMed.rows[0].date <= "2000-01-01", "OECD median GDP per person reaches the 90s");
 assert.ok(live.oecdUnempMed.rows[0].date <= "2000-01-01", "OECD median unemployment reaches the 90s");
 assert.ok(live.oecdProdMed.rows[0].date <= "2000-01-01", "OECD median output per worker reaches the 90s");

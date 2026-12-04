@@ -2108,12 +2108,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.unempHead(yr(5.4, 4.9)), "Unemployment has fallen to 4.9%, from 5.4% a year earlier", "economy: a fall");
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
   const earnActual = EC.livingActual.earn;
-  const earnLatest = M.macro.aweRealLevel.rows.at(-1);
-  eq(earnActual.unit, "aud", "economy: Earnings Actual is dollars a week, not an annual change");
-  eq(earnActual.lanes.length, 1, "economy: Actual leaves out the differently based OECD annual-wage comparator");
-  eq(earnActual.lanes[0].dates[0], M.macro.aweRealLevel.rows[0].date, "economy: Actual starts at the first real level, August 1994");
-  eq(earnActual.lanes[0].line.at(-1)[1], earnLatest.v, "economy: Actual ends on the latest real-weekly print");
-  eq(earnActual.head, "Real full-time weekly earnings are $" + Math.round(earnLatest.v).toLocaleString("en-AU") + " a week", "economy: Actual headlines the real-dollar value");
+  const wpiLatest = M.macro.wpiRealLevel.rows.at(-1);
+  eq(earnActual.unit, "idx", "economy: Earnings Actual is an index, not an annual change");
+  eq(earnActual.lanes.length, 2, "economy: Actual holds rates of pay and weekly earnings, not the differently based OECD annual-wage comparator");
+  eq(earnActual.lanes[0].dates[0], M.macro.wpiRealLevel.rows[0].date, "economy: Actual starts at the first real rates-of-pay level, September 1997");
+  eq(earnActual.lanes[0].line.at(-1)[1], wpiLatest.v, "economy: Actual ends on the latest real rates-of-pay level");
+  ok(Math.abs(earnActual.lanes[1].line.find((p) => p[0] > 2012.3 && p[0] < 2012.5)[1] - 100) < 0.05, "economy: weekly earnings start level at 100 in May 2012");
+  eq(earnActual.when, EC.living.find((m) => m.id === "earn").when, "economy: both Earnings views date to the same quarter");
+  const wrows = (a, b) => [{ date: "2019-12-31", v: a }, { date: "2026-09-30", v: b }];
+  eq(E.realWageHead(wrows(102.8, 98.3)), "Real hourly wage rates are 4.4% below their level at the end of 2019", "economy: below the end-2019 level");
+  eq(E.realWageHead(wrows(100, 103)), "Real hourly wage rates are 3.0% above their level at the end of 2019", "economy: above it");
+  eq(E.realWageHead(wrows(100, 99.7)), "Real hourly wage rates are about where they were at the end of 2019", "economy: under half a percent is about the same");
+  eq(E.livingHead("Real hourly wage rates", -0.4), "Real hourly wage rates are down 0.4% on a year earlier", "economy: wage rates are plural");
 
   /* preference flows */
   const P = await import("./dawn/prefs-data.mjs");

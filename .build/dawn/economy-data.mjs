@@ -143,14 +143,28 @@ export function inflationHead(v) {
 }
 export const LIVING = [
   { id: "hhdi", chip: "Household income", the: "Real household income per person", k: "hhdi", oecd: [], q: true },
-  { id: "earn", chip: "Earnings", the: "Real full-time weekly earnings", k: "aweReal", oecd: [["oecdWageMed", "OECD median wage"]] },
+  /* Earnings leads with hourly rates of pay (the Wage Price Index), what the press and the RBA mean
+     by real wages; full-time weekly earnings ride beside it as the second line. The two part company
+     because weekly earnings also move with hours and with who holds a full-time job: from 2012 to
+     2026 they climbed about 7 points further. */
+  { id: "earn", chip: "Earnings", the: "Real hourly wage rates", k: "wpiReal", q: true, oecd: [["oecdWageMed", "OECD median wage"]] },
   { id: "gdppc", chip: "GDP per person", the: "Real GDP per person", k: "gdppc", oecd: [["oecdGdppc", "OECD"]], q: true },
   { id: "prod", chip: "Productivity", the: "Productivity, GDP per hour worked,", k: "prod", oecd: [["oecdProdMed", "OECD median per worker"]], q: true },
 ];
 export function livingHead(the, v) {
-  const pl = /earnings/.test(the);
+  const pl = /earnings|rates/.test(the);
   if (Math.abs(v) < 0.05) return the + (pl ? " are" : " is") + " unchanged on a year earlier";
   return the + (pl ? " are " : " is ") + (v > 0 ? "up " : "down ") + f1(Math.abs(v)) + "% on a year earlier";
+}
+/* where real hourly wage rates stand against the end of 2019, the pre-pandemic level the debate
+   measures recovery by; under half a percent is "about" it */
+export const REAL_WAGE_REF = "2019-12-31";
+export function realWageHead(rows) {
+  const ref = rows.find((r) => r.date === REAL_WAGE_REF), now = rows.at(-1);
+  if (!ref) return "Real hourly wage rates are " + f1(now.v) + " on an index of 100 in mid-2012";
+  const d = (now.v / ref.v - 1) * 100;
+  if (Math.abs(d) < 0.5) return "Real hourly wage rates are about where they were at the end of 2019";
+  return "Real hourly wage rates are " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " their level at the end of 2019";
 }
 export const giniHead = (r) => "Income inequality was " + r.v.toFixed(3) + " on HILDA’s latest reading, for " + fy(r.date);
 export const UNEMP_MOVE = 0.4;
@@ -1001,9 +1015,11 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const living = LIVING.filter((m) => X[m.k]).map((m) => {
     const rows = X[m.k].rows, now = rows.at(-1);
     return { id: m.id, chip: m.chip, head: livingHead(m.the, now.v),
-      dek: "% change on a year earlier, after inflation" + (m.q ? ", quarterly" : m.id === "earn" ? "" : ""),
-      when: m.id === "earn" ? MON_YEAR(now.date) : quarterWords(now.date),
-      unit: "pct", lanes: [au(rows, "Australia"), ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
+      dek: "% change on a year earlier, after inflation" + (m.q ? ", quarterly" : ""),
+      when: quarterWords(now.date),
+      unit: "pct", lanes: [au(rows, m.id === "earn" ? "Hourly rates of pay" : "Australia", m.id === "earn" ? { abbr: "Rates" } : {}),
+        ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })] : []),
+        ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });
   if (X.giniHilda) living.push({ id: "gini", chip: "Inequality", head: giniHead(X.giniHilda.rows.at(-1)),
     dek: "Gini coefficient of household income after tax, adjusted for household size; higher is less equal",
@@ -1011,15 +1027,19 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       lane(X.giniSih && X.giniSih.rows, { id: "sih", name: "ABS income survey", abbr: "ABS", color: "var(--bt)", everyPrint: true }),
       oecd("oecdGiniMed", "OECD median country", { everyPrint: true })].filter(Boolean) });
 
-  /* Earnings' Actual view uses the level on the same reference-date cadence,
-     not the differently based OECD average-wage annual-change comparator. */
+  /* Earnings' Actual view: both lines as an index, level at 100 in the June quarter 2012 (weekly
+     earnings divided by their May 2012 print), not the differently based OECD average-wage
+     comparator. The head sets the rates of pay against the end of 2019. */
   const livingActual = {};
-  if (X.aweRealLevel && X.aweRealLevel.rows.length) {
-    const rows = X.aweRealLevel.rows, now = rows.at(-1);
-    livingActual.earn = { id: "earn", chip: "Earnings",
-      head: "Real full-time weekly earnings are $" + Math.round(now.v).toLocaleString("en-AU") + " a week",
-      dek: "Real dollars a week, seasonally adjusted",
-      when: MON_YEAR(now.date), unit: "aud", lanes: [au(rows, "Australia")] };
+  if (X.wpiRealLevel && X.wpiRealLevel.rows.length && X.aweRealLevel && X.aweRealLevel.rows.length) {
+    const rows = X.wpiRealLevel.rows, now = rows.at(-1);
+    const b = X.aweRealLevel.rows.find((r) => r.date.slice(0, 7) === "2012-05");
+    const aweIdx = b ? X.aweRealLevel.rows.map((r) => ({ date: r.date, v: r.v / b.v * 100 })) : null;
+    livingActual.earn = { id: "earn", chip: "Earnings", head: realWageHead(rows),
+      dek: "Real index, June quarter 2012 = 100 for both lines",
+      when: quarterWords(now.date), unit: "idx",
+      lanes: [au(rows, "Hourly rates of pay", { abbr: "Rates" }),
+        lane(aweIdx, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })].filter(Boolean) };
   }
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
