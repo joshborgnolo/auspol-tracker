@@ -611,7 +611,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(shiftHead(pair(1.09, 0.92, "lnp")), "Gen Z have lost ground to Boomers in backing the Coalition", "shifts: across 1× says who gained");
     ok(shiftDek(pair(0.21, 0.39), "2025-05-03").startsWith("Gen Z were 0.21× as likely as Boomers to back One Nation at the May 2025 election, and are 0.39× now."), "shifts: the dek quotes both ends");
   }
-  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "downloads", "vote-switching", "preference-flows", "economy", "changelog"]) {
+  /* the AES trends page: its question index is built, the figures stay in data/aes-all/ for the browser */
+  {
+    const aes = fs.readFileSync(path.join(tmp, "aes-trends", "index.html"), "utf8");
+    const idx = JSON.parse(aes.match(/<script id="aes-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    ok(idx.n > 300 && idx.topics.length >= 12, "AES trends: the index holds the questions, grouped by topic");
+    ok(idx.topics.every((t) => t.qs.length), "AES trends: no empty topic");
+    const all = idx.topics.flatMap((t) => t.qs.map((q) => q.v));
+    ok(new Set(all).size === all.length, "AES trends: no question under two topics");
+    ok(!all.includes("vthor") && !all.includes("age") && all.includes("vtcrdhor"), "AES trends: the vote and group variables other pages chart are out, the rest are in");
+    ok(/id="at-svg"/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: the chart is on the page and every placeholder is filled");
+  }
+  for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "downloads", "aes-trends", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
     /* two menus once linked a feedback page that was never built: every menu lists it, and every
@@ -619,6 +630,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const menu = (page.match(/<div class="menu" id="menu"[\s\S]*?<\/ul>/) || [""])[0];
     ok(/>feedback<\/a>/.test(menu), `the ${dir || "votes"} menu lists feedback`);
     ok(/>downloads<\/a>/.test(menu), `the ${dir || "votes"} menu lists downloads`);
+    ok(/>AES trends<\/a>/.test(menu), `the ${dir || "votes"} menu lists AES trends`);
+    ok(/white-space:nowrap;min-width:max-content/.test(fs.readFileSync(path.join(tmp, dir, "index.html"), "utf8")), `the ${dir || "votes"} menu keeps each title on one line`);
     for (const [, href] of menu.matchAll(/href="([^"#]+)/g))
       ok(fs.existsSync(path.join(path.dirname(r.file), dir, href, "index.html")), `the ${dir || "votes"} menu's link ${href} is a page`);
   }

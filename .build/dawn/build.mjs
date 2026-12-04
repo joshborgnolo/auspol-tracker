@@ -29,6 +29,7 @@ import { changelogData } from "./changelog-data.mjs";
 import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
+import { aesTrendsData } from "./aes-trends-data.mjs";
 import { resultsData, resultsMarkup } from "./results-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
@@ -198,6 +199,7 @@ export const PAGE_DESC = {
   decidedness: "How many Australian voters say they are undecided or might change their vote.",
   "electoral-map": "Every federal electorate's results, election by election, on a map.",
   feedback: "Report an error or send feedback about auspol tracker.",
+  "aes-trends": "Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.",
   downloads: "Every poll and series on auspol tracker, and the poll archives' files, as CSV downloads.",
   "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
   "preference-flows": "Where Australian federal preferences are flowing, from the polls and from the count.",
@@ -409,6 +411,9 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
   /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
   const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
+  /* the AES trends page (template-aes-trends.html): the question index is built here, the figures are read in the browser from data/aes-all/ */
+  const aesTrends = sunPage({ data: () => aesTrendsData(root, D.asOf), dir: "aes-trends", template: "template-aes-trends.html",
+    fill: { aesDek: (P) => `${P.n} questions, ${P.first}–${P.last}` } });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
@@ -605,7 +610,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

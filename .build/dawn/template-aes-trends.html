@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<title>downloads · auspol tracker</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* a short sunrise, then the form on paper: the other pages' hero fills the screen and snaps, which would
+   put the form a swipe away and could pull a reader typing in it back to the top. The band takes the small
+   viewport's height, so neither Safari's toolbar nor the keyboard resizes it, and it needs no allowance
+   for the toolbar under it */
+:root{scroll-snap-type:none;--ext:0px;--tbd:0px;--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34vh,330px))}
+@supports (height:100svh){:root{--fbh:calc(var(--navh) + env(safe-area-inset-top) + clamp(210px,34svh,330px))}}
+.hero.band,.band .tsky,.tsky{height:var(--fbh)}
+.sun{--d:clamp(140px,min(40vw,27vh),250px)}
+.now{top:calc(var(--navh) + env(safe-area-inset-top) + clamp(6px,2vh,28px))}
+@media (min-width:900px){.now-d{max-width:46ch}}
+/* the mark emerges as this shorter band leaves */
+@supports (animation-timeline:scroll()){
+  .logo,.mark .mk{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 98px) calc(var(--fbh) - env(safe-area-inset-top) - 8px)}
+  .mk>span{animation-range:calc(var(--fbh) - env(safe-area-inset-top) - 40px) calc(var(--fbh) - env(safe-area-inset-top) - 12px)}
+}
+/* the files, on paper: a screen tall so the band always scrolls right off and the bar lands in its paper state */
+.fbk{position:relative;background:var(--bg);padding:clamp(22px,4vh,40px) max(18px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) var(--g);min-height:100vh;min-height:100lvh}
+.fbk .wrap{display:block}
+.at{max-width:60rem}
+.at [hidden]{display:none!important}
+.at a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.at .at-err{min-height:1.4em;margin:8px 0 0;color:var(--alp);font-weight:500}
+.at .ctls{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 6px}
+.at .ctl-g{display:flex;flex-direction:column;gap:5px;min-width:0}
+.at .ctl-l{font:600 12.5px/1 var(--sans);color:var(--mute)}
+.at .pick{display:block}
+.at .ctl-g .fd-trigger{max-width:min(100%,34rem)}
+.at .qh{margin:26px 0 0;font:400 clamp(24px,5.4vw,34px)/1.12 var(--serif);text-wrap:balance}
+.at .qd{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--ink2);text-wrap:pretty;min-height:1.5em}
+.at .at-fig{position:relative;margin:14px 0 0}
+.at #at-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.at .at-ax{font:400 11.5px var(--sans);fill:var(--mute)}
+.at .at-gl{stroke:var(--rule);stroke-width:1}
+.at .at-gv{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 3}
+.at .at-ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.at .at-cur{stroke:var(--ink);stroke-width:1;opacity:.5}
+.at .at-tip{position:absolute;top:0;left:0;z-index:5;pointer-events:none;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;padding:8px 11px;font:400 13px/1.45 var(--sans);color:var(--ink);box-shadow:0 6px 22px rgba(20,16,40,.14);white-space:nowrap}
+.at .at-tip[hidden]{display:none}
+.at .at-tip b{font-weight:600}
+.at .at-tip .at-tn{color:var(--mute);font-size:12px}
+.at .at-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none}
+.at .at-key li{display:flex;align-items:center;gap:7px;font:500 13.5px/1.3 var(--sans);color:var(--ink)}
+.at .at-key i{width:14px;height:3px;border-radius:2px;flex:none}
+.at .at-key span{color:var(--mute);font-weight:400}
+.at .at-note{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--mute);text-wrap:pretty}
+.at .at-empty{padding:36px 0;color:var(--mute);font-size:15px}
+.at details{margin:14px 0 0}
+.at summary{cursor:pointer;font:500 13.5px/1.4 var(--sans);color:var(--ink2)}
+.at table{border-collapse:collapse;margin-top:10px;font:400 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;display:block;overflow:auto;max-width:100%}
+.at th,.at td{padding:4px 12px 4px 0;text-align:right;white-space:nowrap}
+.at th:first-child,.at td:first-child{text-align:left}
+.at thead th{font-weight:600;border-bottom:1px solid var(--rule2)}
+.at tbody td{border-bottom:1px solid var(--rule)}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="#top" aria-current="page">AES trends</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../polls-vs-results/">polls vs results</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../downloads/">downloads</a></li>
+    <li><a href="../feedback/">feedback</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero band" id="top" aria-label="AES trends">
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1 class="sr">auspol tracker: AES trends</h1>
+    <h2>AES trends</h2>
+    <p class="now-d">{{aesDek}}</p>
+  </div>
+</section>
+
+<div class="fbk">
+  <div class="wrap">
+    <div class="at">
+      <div class="ctls">
+        <div class="ctl-g"><span class="ctl-l">Topic</span><div class="pick"><select id="at-topic" aria-label="Topic"></select></div></div>
+        <div class="ctl-g"><span class="ctl-l">Question</span><div class="pick"><select id="at-q" aria-label="Question"></select></div></div>
+        <div class="ctl-g"><span class="ctl-l">Compare</span><div class="pick"><select id="at-cut" aria-label="Compare"></select></div></div>
+        <div class="ctl-g" id="at-ans-box" hidden><span class="ctl-l">Answer</span><div class="pick"><select id="at-ans" aria-label="Answer"></select></div></div>
+      </div>
+      <h3 class="qh" id="at-h"></h3>
+      <p class="qd" id="at-d" aria-live="polite"></p>
+      <div class="at-fig" id="at-fig"><div class="at-tip" id="at-tip" hidden></div><svg id="at-svg" tabindex="0" role="img"></svg><p class="at-empty" id="at-empty" hidden>No group has enough respondents to chart this question.</p></div>
+      <ul class="at-key" id="at-key"></ul>
+      <p class="at-note"><span id="at-n"></span><span id="at-n2" hidden>Each line is the share of that group answering as shown. </span><span id="at-n3" hidden>Vote is the House first preference the respondent reported at that election. </span>Shares are of valid answers, weighted. A point rests on at least 30 respondents. Source: <a href="https://ada.edu.au/australian-election-study/">Australian Election Study</a>, integrated file 1967&ndash;2025.</p>
+      <p class="at-err" id="at-err"></p>
+      <details><summary>Show the figures</summary><table id="at-table"></table></details>
+    </div>
+    <noscript><style>.hero.band .sky{background:linear-gradient(#0a1640,#23498f)}</style></noscript>
+  </div>
+</div>
+</main>
+<script id="aes-data" type="application/json">{{DATA}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/*{{SHARED:sky}}*/
+
+/*{{SHARED:nav}}*/
+
+/*{{FILTERSJS}}*/
+
+/* ---------- the trends ---------- */
+(function () {
+  "use strict";
+  var A = JSON.parse(document.getElementById("aes-data").textContent);
+  var MIN = 30;                                   // respondents a plotted point rests on
+  var PAL = ["#1d1b33", "#cf3a2f", "#2a5cb4", "#dc6a16", "#1d7a52", "#7e52a8", "#10998d", "#8d8799"];
+  var CUTS = [
+    { id: "all", label: "Everyone" },
+    { id: "vote", label: "Vote at that election", g: [["vote:alp", "Labor", "var(--alp)"], ["vote:lnp", "Coalition", "var(--lnp)"], ["vote:onp", "One Nation", "var(--on)"], ["vote:grn", "Greens", "var(--grn)"], ["vote:oth", "Others", "var(--oth)"]] },
+    { id: "gender", label: "Gender", g: [["gender:Men", "Men"], ["gender:Women", "Women"]] },
+    { id: "age", label: "Age group", g: [["age:18–34", "18–34"], ["age:35–54", "35–54"], ["age:55+", "55+"]] },
+    { id: "generation", label: "Generation", g: [["generation:Gen Z", "Gen Z"], ["generation:Millennials", "Millennials"], ["generation:Gen X", "Gen X"], ["generation:Boomers", "Boomers"]] },
+    { id: "education", label: "Education", g: [["education:Year 12 or less", "Year 12 or less"], ["education:TAFE or trade", "TAFE or trade"], ["education:University", "University"]] },
+    { id: "housing", label: "Home", g: [["housing:Own outright", "Own outright"], ["housing:Mortgage", "Mortgage"], ["housing:Renting", "Renting"]] },
+    { id: "working", label: "Work status", g: [["working:Full time", "Full time"], ["working:Part time", "Part time"], ["working:Retired", "Retired"]] },
+    { id: "state", label: "State", g: [["state:NSW", "NSW"], ["state:Vic", "Vic"], ["state:Qld", "Qld"], ["state:SA", "SA"], ["state:WA", "WA"], ["state:ACT/NT/Tas", "ACT, NT and Tas"]] }
+  ];
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var topicSel = $("#at-topic"), qSel = $("#at-q"), cutSel = $("#at-cut"), ansSel = $("#at-ans"), ansBox = $("#at-ans-box");
+  var fig = $("#at-fig"), svg = $("#at-svg"), tip = $("#at-tip"), key = $("#at-key");
+  var st = { topic: A.topics[0].id, q: null, cut: "all", ans: 0, D: null, view: null };
+  var cache = {};
+  function load(v) {
+    return cache[v] || (cache[v] = fetch("/data/aes-all/" + v + ".json").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status); return r.json();
+    }));
+  }
+  function topicOf(id) { return A.topics.filter(function (t) { return t.id === id; })[0]; }
+  function setOptions(sel, items, value) {
+    sel.innerHTML = items.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("");
+    sel.value = value; sel.dispatchEvent(new Event("input"));
+  }
+  var menus = {
+    topic: filterSelect({ select: topicSel, label: "Topic" }),
+    q: filterSelect({ select: qSel, label: "Question" }),
+    cut: filterSelect({ select: cutSel, label: "Compare" }),
+    ans: filterSelect({ select: ansSel, label: "Answer" })
+  };
+  topicSel.addEventListener("input", function () { menus.topic.refresh(); });
+  qSel.addEventListener("input", function () { menus.q.refresh(); });
+  cutSel.addEventListener("input", function () { menus.cut.refresh(); });
+  ansSel.addEventListener("input", function () { menus.ans.refresh(); });
+
+  /* ---- figures ---- */
+  function cell(D, w, id) { var c = D.waves[String(w)] && D.waves[String(w)][id]; return c && c.n >= MIN && c.d ? c : null; }
+  function hasCut(D, set) {
+    return set.g.some(function (g) { return Object.keys(D.waves).some(function (w) { return cell(D, w, g[0]); }); });
+  }
+  function build(D) {
+    var ws = Object.keys(D.waves).map(Number).sort(function (a, b) { return a - b; });
+    var lines;
+    if (st.cut === "all") {
+      var mean = D.codes.map(function (c, i) {
+        var s = 0, k = 0; ws.forEach(function (w) { var c0 = cell(D, w, "all"); if (c0) { s += c0.d[i]; k++; } }); return k ? s / k : 0;
+      });
+      var order = mean.map(function (m, i) { return i; }).sort(function (a, b) { return mean[b] - mean[a]; }).slice(0, 8);
+      lines = order.map(function (i, k) {
+        return { name: D.names[i] || "Answer " + D.codes[i], color: PAL[k % PAL.length], pts: ws.map(function (w) { var c0 = cell(D, w, "all"); return c0 ? { x: w, y: c0.d[i], n: c0.n } : null; }) };
+      });
+    } else {
+      var set = CUTS.filter(function (c) { return c.id === st.cut; })[0];
+      lines = set.g.map(function (g, k) {
+        return { name: g[1], color: g[2] || PAL[(k + 1) % PAL.length], pts: ws.map(function (w) { var c0 = cell(D, w, g[0]); return c0 ? { x: w, y: c0.d[st.ans], n: c0.n } : null; }) };
+      });
+    }
+    lines = lines.filter(function (l) { return l.pts.some(Boolean); });
+    var used = ws.filter(function (w, j) { return lines.some(function (l) { return l.pts[j]; }); });
+    var keep = ws.map(function (w) { return used.indexOf(w) >= 0; });
+    lines.forEach(function (l) { l.pts = l.pts.filter(function (p, j) { return keep[j] && p; }); });
+    return { ws: used, lines: lines };
+  }
+  function niceMax(m) { var s = m > 60 ? 20 : m > 30 ? 10 : m > 12 ? 5 : 2; return { max: Math.max(s, Math.ceil(m * 1.05 / s) * s), step: s }; }
+  var fmt = function (v) { return Math.round(v) + "%"; };
+
+  function words(V, D) {
+    var ws = V.ws; if (!V.lines.length || ws.length < 1) return "";
+    if (st.cut === "all") {
+      var best = V.lines.slice().sort(function (a, b) { return last(b).y - last(a).y; })[0];
+      var f = best.pts[0], l = last(best);
+      return f.x === l.x ? best.name + ": " + fmt(l.y) + " in " + l.x + "." : "“" + best.name + "”: " + fmt(f.y) + " in " + f.x + ", " + fmt(l.y) + " in " + l.x + ".";
+    }
+    for (var j = ws.length - 1; j >= 0; j--) {
+      var at = V.lines.map(function (l) { return { n: l.name, p: l.pts.filter(function (p) { return p.x === ws[j]; })[0] }; }).filter(function (o) { return o.p; });
+      if (at.length < 2) continue;
+      at.sort(function (a, b) { return b.p.y - a.p.y; });
+      return "Answering “" + D.names[st.ans] + "” in " + ws[j] + ": " + at[0].n + " " + fmt(at[0].p.y) + ", " + at[at.length - 1].n + " " + fmt(at[at.length - 1].p.y) + ".";
+    }
+    return "";
+  }
+  function last(l) { return l.pts[l.pts.length - 1]; }
+
+  /* ---- chart ---- */
+  var geo = null, cur = -1;
+  function draw() {
+    var D = st.D, V = st.view;
+    if (!D || !V) return;
+    if (!V.lines.length) { svg.innerHTML = ""; key.innerHTML = ""; $("#at-empty").hidden = false; return; }
+    $("#at-empty").hidden = true;
+    var W = Math.max(280, fig.clientWidth || 600), H = Math.round(Math.max(230, Math.min(380, W * 0.5)));
+    var m = { l: 40, r: 12, t: 10, b: 30 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    var ws = V.ws, x0 = ws[0], x1 = ws[ws.length - 1], span = Math.max(1, x1 - x0);
+    var top = 0; V.lines.forEach(function (l) { l.pts.forEach(function (p) { if (p.y > top) top = p.y; }); });
+    var ny = niceMax(top);
+    var X = function (x) { return ws.length === 1 ? m.l + iw / 2 : m.l + (x - x0) / span * iw; };
+    var Y = function (y) { return m.t + ih - y / ny.max * ih; };
+    var o = "";
+    for (var v = 0; v <= ny.max + 0.001; v += ny.step) o += '<line class="at-gl" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="at-ax" x="' + (m.l - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + (v === ny.max ? "%" : "") + "</text>";
+    var every = iw / ws.length < 38 ? 2 : 1;
+    ws.forEach(function (w, j) {
+      o += '<line class="at-gv" x1="' + X(w) + '" x2="' + X(w) + '" y1="' + m.t + '" y2="' + (m.t + ih) + '"/>';
+      if (j % every === (ws.length - 1) % every) o += '<text class="at-ax" x="' + X(w) + '" y="' + (H - 8) + '" text-anchor="middle">' + w + "</text>";
+    });
+    V.lines.forEach(function (l) {
+      var d = "", prev = -2;
+      l.pts.forEach(function (p) { var j = ws.indexOf(p.x); d += (j === prev + 1 ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); prev = j; });
+      o += '<path class="at-ln" d="' + d + '" style="stroke:' + l.color + '"/>';
+      l.pts.forEach(function (p) { o += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="3" style="fill:' + l.color + '"/>'; });
+    });
+    o += '<line class="at-cur" id="at-cur" y1="' + m.t + '" y2="' + (m.t + ih) + '" hidden/>';
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = o;
+    geo = { W: W, H: H, m: m, X: X, Y: Y, ws: ws };
+    var lg = "";
+    V.lines.forEach(function (l) { var e = last(l); lg += '<li><i style="background:' + l.color + '"></i>' + esc(l.name) + " <span>" + fmt(e.y) + " in " + e.x + "</span></li>"; });
+    key.innerHTML = lg;
+    cur = -1;
+  }
+  function show(j) {
+    var V = st.view; if (!geo || !V) return;
+    var ws = geo.ws; j = Math.max(0, Math.min(ws.length - 1, j)); cur = j;
+    var c = $("#at-cur"), x = geo.X(ws[j]);
+    c.setAttribute("x1", x); c.setAttribute("x2", x); c.removeAttribute("hidden");
+    var rows = "";
+    V.lines.forEach(function (l) {
+      var p = l.pts.filter(function (q) { return q.x === ws[j]; })[0];
+      if (p) rows += '<div><i style="display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:' + l.color + '"></i>' + esc(l.name) + " <b>" + p.y.toFixed(1) + '%</b> <span class="at-tn">n=' + p.n.toLocaleString("en-AU") + "</span></div>";
+    });
+    tip.innerHTML = "<b>" + ws[j] + "</b>" + rows; tip.hidden = false;
+    var fw = fig.clientWidth, tw = tip.offsetWidth, px = x / geo.W * fw;
+    tip.style.left = Math.max(0, Math.min(fw - tw, px + 14 > fw - tw ? px - tw - 14 : px + 14)) + "px";
+    tip.style.top = "6px";
+  }
+  function hide() { tip.hidden = true; var c = $("#at-cur"); if (c) c.setAttribute("hidden", ""); cur = -1; }
+  svg.addEventListener("pointermove", function (e) {
+    if (!geo) return;
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * geo.W, best = 0, bd = 1e9;
+    geo.ws.forEach(function (w, j) { var d = Math.abs(geo.X(w) - x); if (d < bd) { bd = d; best = j; } });
+    show(best);
+  });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(cur < 0 ? (e.key === "ArrowLeft" ? geo.ws.length - 1 : 0) : cur + (e.key === "ArrowLeft" ? -1 : 1)); }
+    else if (e.key === "Escape") hide();
+  });
+  svg.addEventListener("blur", hide);
+  if (window.ResizeObserver) new ResizeObserver(function () { if (st.view) draw(); }).observe(fig);
+
+  /* ---- page ---- */
+  function refresh() {
+    var D = st.D, q = topicOf(st.topic).qs.filter(function (x) { return x.v === st.q; })[0];
+    var avail = CUTS.filter(function (c) { return c.id === "all" || hasCut(D, c); });
+    if (!avail.some(function (c) { return c.id === st.cut; })) st.cut = "all";
+    setOptions(cutSel, avail.map(function (c) { return [c.id, c.label]; }), st.cut);
+    var multi = D.codes.length > 1;
+    ansBox.hidden = st.cut === "all";
+    if (st.ans >= D.codes.length) st.ans = 0;
+    setOptions(ansSel, D.names.map(function (n, i) { return [String(i), n || "Answer " + D.codes[i]]; }), String(st.ans));
+    st.view = build(D);
+    $("#at-h").textContent = D.label;
+    $("#at-d").textContent = words(st.view, D);
+    var ws = st.view.ws;
+    $("#at-n").textContent = ws.length ? "Asked at " + ws.length + " elections, " + ws[0] + " to " + ws[ws.length - 1] + ". " : "";
+    $("#at-n2").hidden = st.cut === "all";
+    $("#at-n3").hidden = st.cut !== "vote";
+    var t = "<caption class=\"sr\">" + esc(D.label) + "</caption><thead><tr><th>Election</th>" + st.view.lines.map(function (l) { return "<th>" + esc(l.name) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    ws.forEach(function (w) {
+      t += "<tr><td>" + w + "</td>" + st.view.lines.map(function (l) { var p = l.pts.filter(function (x) { return x.x === w; })[0]; return "<td>" + (p ? p.y.toFixed(1) + "%" : "") + "</td>"; }).join("") + "</tr>";
+    });
+    $("#at-table").innerHTML = t + "</tbody>";
+    svg.setAttribute("aria-label", D.label + ". " + words(st.view, D) + " Use the left and right arrow keys to read each election.");
+    hide(); draw();
+  }
+  function pick(v) {
+    st.q = v; $("#at-err").textContent = "";
+    try { history.replaceState(null, "", "#" + v); } catch (e) { /* file: pages */ }
+    load(v).then(function (D) { if (st.q !== v) return; st.D = D; refresh(); }).catch(function (e) {
+      $("#at-err").textContent = "That question didn’t load (" + (e && e.message || e) + "). Try again in a moment.";
+    });
+  }
+  function pickTopic(id, v) {
+    st.topic = id; var t = topicOf(id);
+    setOptions(topicSel, A.topics.map(function (x) { return [x.id, x.label + " (" + x.qs.length + ")"]; }), id);
+    setOptions(qSel, t.qs.map(function (x) { return [x.v, x.l]; }), v || t.qs[0].v);
+    pick(v || t.qs[0].v);
+  }
+  topicSel.addEventListener("change", function () { pickTopic(topicSel.value); });
+  qSel.addEventListener("change", function () { pick(qSel.value); });
+  cutSel.addEventListener("change", function () { st.cut = cutSel.value; if (st.D) refresh(); });
+  ansSel.addEventListener("change", function () { st.ans = +ansSel.value; if (st.D) refresh(); });
+  var h = decodeURIComponent((location.hash || "").slice(1)), start = null;
+  A.topics.forEach(function (t) { t.qs.forEach(function (q) { if (q.v === h) start = [t.id, q.v]; }); });
+  if (!start) start = ["vote", "vtcrdhor"];
+  pickTopic(start[0], start[1]);
+  window.__aes = { st: st, pick: pick, pickTopic: pickTopic, build: build };
+})();
+}
+</script>
+</body>
+</html>
