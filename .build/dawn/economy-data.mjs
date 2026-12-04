@@ -159,13 +159,14 @@ export function livingHead(the, v) {
 /* where the real Wage Price Index stands against the end of 2019, the pre-pandemic level the debate
    measures recovery by; under half a percent is "about" it */
 export const REAL_WAGE_REF = "2019-12-31";
-export function realWageHead(rows) {
+export function levelHead(the, rows, fallback) {
   const ref = rows.find((r) => r.date === REAL_WAGE_REF), now = rows.at(-1);
-  if (!ref) return "The real Wage Price Index is " + f1(now.v) + ", against 100 in mid-2012";
+  if (!ref) return fallback;
   const d = (now.v / ref.v - 1) * 100;
-  if (Math.abs(d) < 0.5) return "The real Wage Price Index is about where it was at the end of 2019";
-  return "The real Wage Price Index is " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " its level at the end of 2019";
+  if (Math.abs(d) < 0.5) return the + " is about where it was at the end of 2019";
+  return the + " is " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " its level at the end of 2019";
 }
+export const realWageHead = (rows) => levelHead("The real Wage Price Index", rows, "The real Wage Price Index is " + f1(rows.at(-1).v) + ", against 100 in mid-2012");
 export const giniHead = (r) => "Income inequality was " + r.v.toFixed(3) + " on HILDA’s latest reading, for " + fy(r.date);
 export const UNEMP_MOVE = 0.4;
 export function unempHead(rows) {
@@ -1031,6 +1032,20 @@ export function economyData(D, base, population, history, peers, prices, tax, de
      earnings divided by their May 2012 print), not the differently based OECD average-wage
      comparator. The head sets the rates of pay against the end of 2019. */
   const livingActual = {};
+  /* the per-person measures' Actual views: the ABS's own levels behind each rate, as a yearly rate in
+     real dollars (a quarter's figure x4) for the two incomes, the index numbers for productivity;
+     the head sets each against the end of 2019, as Earnings does. No OECD line: the OECD's
+     figures are indexes on another base. */
+  const actual = (id, chip, the, key, mul, dek, unit) => {
+    const rows = X[key] && X[key].rows.length ? X[key].rows.map((r) => ({ date: r.date, v: r.v * mul })) : null;
+    if (!rows) return;
+    const now = rows.at(-1);
+    livingActual[id] = { id, chip, head: levelHead(the, rows, the + " is " + (unit === "aud" ? "$" + Math.round(now.v).toLocaleString("en-AU") + " a year" : f1(now.v))),
+      dek, when: quarterWords(now.date), unit, lanes: [au(rows, "Australia")] };
+  };
+  actual("hhdi", "Household income", "Real household income per person", "hhdiLevel", 4, "Real dollars a person a year (a quarter\u2019s figure times four), in 2023\u201324 prices, seasonally adjusted", "aud");
+  actual("gdppc", "GDP per person", "Real GDP per person", "gdppcLevel", 4, "Real dollars a person a year (a quarter\u2019s figure times four), chain volume, seasonally adjusted", "aud");
+  actual("prod", "Productivity", "GDP per hour worked", "prodLevel", 1, "ABS index numbers, seasonally adjusted", "idx");
   if (X.wpiRealLevel && X.wpiRealLevel.rows.length && X.aweRealLevel && X.aweRealLevel.rows.length) {
     const rows = X.wpiRealLevel.rows, now = rows.at(-1);
     const b = X.aweRealLevel.rows.find((r) => r.date.slice(0, 7) === "2012-05");

@@ -2119,6 +2119,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.realWageHead(wrows(102.8, 98.3)), "The real Wage Price Index is 4.4% below its level at the end of 2019", "economy: below the end-2019 level");
   eq(E.realWageHead(wrows(100, 103)), "The real Wage Price Index is 3.0% above its level at the end of 2019", "economy: above it");
   eq(E.realWageHead(wrows(100, 99.7)), "The real Wage Price Index is about where it was at the end of 2019", "economy: under half a percent is about the same");
+  /* the other three measures' Actual views: the ABS levels behind each rate */
+  for (const [id, key, mul, unit] of [["hhdi", "hhdiLevel", 4, "aud"], ["gdppc", "gdppcLevel", 4, "aud"], ["prod", "prodLevel", 1, "idx"]]) {
+    const A_ = EC.livingActual[id], src = M.macro[key].rows;
+    eq(A_.unit, unit, "economy: " + id + " Actual unit");
+    eq(A_.lanes.length, 1, "economy: " + id + " Actual is the one Australian line");
+    eq(A_.lanes[0].dates[0], src[0].date, "economy: " + id + " Actual opens at the first printed level");
+    ok(Math.abs(A_.lanes[0].line.at(-1)[1] - src.at(-1).v * mul) < 0.01, "economy: " + id + " Actual ends on the latest level (x" + mul + ")");
+    eq(A_.when, EC.living.find((m) => m.id === id).when, "economy: " + id + " both views date to the same quarter");
+    ok(/ (is about where it was|is \d+\.\d% (below|above) its level) at the end of 2019$/.test(A_.head), "economy: " + id + " Actual head sets it against the end of 2019: " + A_.head);
+  }
+  eq(E.levelHead("Real GDP per person", [{ date: "2019-12-31", v: 100 }, { date: "2026-09-30", v: 104 }], "x"), "Real GDP per person is 4.0% above its level at the end of 2019", "economy: level head above");
+  eq(E.levelHead("Real GDP per person", [{ date: "2020-03-31", v: 100 }, { date: "2026-09-30", v: 104 }], "no reference"), "no reference", "economy: no end-2019 level files the fallback");
   eq(E.livingHead("The real Wage Price Index", -0.4), "The real Wage Price Index is down 0.4% on a year earlier", "economy: the index is singular");
 
   /* preference flows */
