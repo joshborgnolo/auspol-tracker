@@ -2150,7 +2150,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.realWageHead(wrows(100, 103)), "The real Wage Price Index is 3.0% above its level at the end of 2019", "economy: above it");
   eq(E.realWageHead(wrows(100, 99.7)), "The real Wage Price Index is about where it was at the end of 2019", "economy: under half a percent is about the same");
   /* the other three measures' Actual views: the ABS levels behind each rate */
-  for (const [id, key, mul, unit] of [["hhdi", "hhdiLevel", 4, "aud"], ["gdppc", "gdppcLevel", 4, "aud"], ["prod", "prodLevel", 1, "idx"]]) {
+  for (const [id, key, mul, unit] of [["hhdi", "hhdiLevel", 4, "aud"], ["gdppc", "gdppcLevel", 4, "aud"]]) {
     const A_ = EC.livingActual[id], src = M.macro[key].rows;
     eq(A_.unit, unit, "economy: " + id + " Actual unit");
     eq(A_.lanes.length, 1, "economy: " + id + " Actual is the one Australian line");
@@ -2158,6 +2158,34 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(Math.abs(A_.lanes[0].line.at(-1)[1] - src.at(-1).v * mul) < 0.01, "economy: " + id + " Actual ends on the latest level (x" + mul + ")");
     eq(A_.when, EC.living.find((m) => m.id === id).when, "economy: " + id + " both views date to the same quarter");
     ok(/ (is about where it was|is \d+\.\d% (below|above) its level) at the end of 2019$/.test(A_.head), "economy: " + id + " Actual head sets it against the end of 2019: " + A_.head);
+  }
+  /* Productivity: Australia beside the euro area, the United States, Japan and Korea */
+  {
+    const pa = EC.livingActual.prod, pi = EC.living.find((m) => m.id === "prod");
+    const ids = ["au", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel"];
+    eq(pa.lanes.map((l) => l.id).join(), ids.join(), "economy: productivity Actual draws all five economies");
+    eq(pa.unit, "idx", "economy: productivity Actual is an index");
+    for (const l of pa.lanes) eq(l.line[l.dates.indexOf("2019-12-31")][1], 100, "economy: " + l.id + " is 100 at the end of 2019");
+    eq(pi.lanes.map((l) => l.id).join(), "au," + ids.slice(1).join() + ",oecdProdMed", "economy: productivity Increase adds the four to the OECD median");
+    const us = pi.lanes.find((l) => l.id === "prodUsLevel"), usRows = M.macro.prodUsLevel.rows, n = usRows.length - 1;
+    eq(us.line.at(-1)[1], Math.round((usRows[n].v / usRows[n - 4].v - 1) * 1000) / 10, "economy: the US line ends on its year-on-year change");
+    eq(JSON.stringify(E.yoyRows([{ date: "2025-06-30", v: 100 }, { date: "2026-06-30", v: 102 }])), JSON.stringify([{ date: "2026-06-30", v: 2 }]), "economy: a year-on-year change needs its year-ago quarter");
+    eq(JSON.stringify(E.rebaseRows([{ date: "2019-12-31", v: 50 }, { date: "2020-03-31", v: 55 }], "2019-12-31")), JSON.stringify([{ date: "2019-12-31", v: 100 }, { date: "2020-03-31", v: 110.00000000000001 }]), "economy: rebase puts the chosen quarter at 100");
+    eq(E.rebaseRows([{ date: "2020-03-31", v: 55 }], "2019-12-31"), null, "economy: no base quarter, no rebased lane");
+  }
+  /* the sector view of Productivity */
+  {
+    const sp = EC.livingSplit.prod;
+    eq(sp.rate.lanes.map((l) => l.id).join(), "au,market,nonmarket", "economy: the sector view draws whole economy, market, non-market");
+    eq(sp.actual.lanes.map((l) => l.id).join(), "au,market,nonmarket");
+    for (const l of sp.actual.lanes) eq(l.line[l.dates.indexOf("2019-12-31")][1], 100, "economy: " + l.id + " is 100 at the end of 2019 in the sector view");
+    const mk = M.macro.prodMarketLevel.rows, n = mk.length - 1;
+    eq(sp.rate.lanes[1].line.at(-1)[1], Math.round((mk[n].v / mk[n - 4].v - 1) * 1000) / 10, "economy: the market line ends on its year-on-year change");
+    eq(sp.rate.when, sp.actual.when, "economy: both sector views date to the same quarter");
+    eq(E.sectorRateHead(2.5, -0.6), "Market productivity is up 2.5% on a year earlier; non-market productivity is down 0.6%", "economy: sector rate head");
+    eq(E.sectorRateHead(0.02, -1), "Market productivity is unchanged on a year earlier; non-market productivity is down 1.0%", "economy: an unchanged group says so");
+    eq(E.sectorLevelHead(3, -1.8), "Market productivity is 3.0% above its end-2019 level; non-market productivity is 1.8% below its end-2019 level", "economy: sector level head");
+    eq(E.sectorLevelHead(0.2, -0.4), "Market productivity is about at its end-2019 level; non-market productivity is about at its end-2019 level", "economy: under half a percent is about at it");
   }
   eq(E.levelHead("Real GDP per person", [{ date: "2019-12-31", v: 100 }, { date: "2026-09-30", v: 104 }], "x"), "Real GDP per person is 4.0% above its level at the end of 2019", "economy: level head above");
   eq(E.levelHead("Real GDP per person", [{ date: "2020-03-31", v: 100 }, { date: "2026-09-30", v: 104 }], "no reference"), "no reference", "economy: no end-2019 level files the fallback");

@@ -149,7 +149,13 @@ export const LIVING = [
      2026 they climbed about 7 points further. */
   { id: "earn", chip: "Earnings", the: "The real Wage Price Index", k: "wpiReal", q: true, oecd: [["oecdWageMed", "OECD median wage"]] },
   { id: "gdppc", chip: "GDP per person", the: "Real GDP per person", k: "gdppc", oecd: [["oecdGdppc", "OECD"]], q: true },
-  { id: "prod", chip: "Productivity", the: "Productivity, GDP per hour worked,", k: "prod", oecd: [["oecdProdMed", "OECD median per worker"]], q: true },
+  /* Productivity sets Australia's GDP per hour beside the euro area's (Eurostat, per hour), the
+     United States' (BLS output per hour, nonfarm business sector) and two Asian economies (OECD,
+     per worker: it files no quarterly per-hour figure). Each is that feed's own index, put to a
+     year-on-year change here the way Australia's is; none is rebased until the Actual view. */
+  { id: "prod", chip: "Productivity", the: "Productivity, GDP per hour worked,", k: "prod", oecd: [["oecdProdMed", "OECD median per worker"]], q: true,
+    abroad: [["prodEaLevel", "Euro area", "Euro", "var(--cy4)"], ["prodUsLevel", "United States", "US", "var(--cy0)"],
+      ["prodJpLevel", "Japan", "Japan", "var(--cy3)"], ["prodKrLevel", "South Korea", "Korea", "var(--cy2)"]] },
 ];
 export function livingHead(the, v) {
   const pl = /earnings/.test(the);
@@ -167,6 +173,29 @@ export function levelHead(the, rows, fallback) {
   return the + " is " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " its level at the end of 2019";
 }
 export const realWageHead = (rows) => levelHead("The real Wage Price Index", rows, "The real Wage Price Index is " + f1(rows.at(-1).v) + ", against 100 in mid-2012");
+/* a quarterly index as its change on the same quarter a year earlier, 1dp, and as an index put to
+   100 at one quarter */
+export function yoyRows(rows) {
+  if (!rows || !rows.length) return null;
+  const by = new Map(rows.map((r) => [r.date, r.v]));
+  return rows.map((r) => ({ date: r.date, p: by.get((+r.date.slice(0, 4) - 1) + r.date.slice(4)), v: r.v }))
+    .filter((r) => r.p > 0).map((r) => ({ date: r.date, v: Math.round((r.v / r.p - 1) * 1000) / 10 }));
+}
+export function rebaseRows(rows, date) {
+  const b = rows && rows.find((r) => r.date === date);
+  return b ? rows.map((r) => ({ date: r.date, v: r.v / b.v * 100 })) : null;
+}
+/* Australia's productivity split into market and non-market industries (the Productivity chart's
+   sector view). Non-market: public administration and safety, education and training, health care
+   and social assistance, the industries whose output the national accounts largely measure by its
+   inputs, so their measured productivity moves little by construction. Heads say each group's own
+   figure, never the gap between them. */
+export const SECTOR_LINES = [["prodMarketLevel", "market", "Market industries", "Market", "var(--cy2)"],
+  ["prodNonMarketLevel", "nonmarket", "Non-market industries", "Non-market", "var(--cy3)"]];
+const movePhrase = (v) => (Math.abs(v) < 0.05 ? "unchanged" : (v > 0 ? "up " : "down ") + f1(Math.abs(v)) + "%");
+export const sectorRateHead = (mk, nm) => "Market productivity is " + movePhrase(mk) + " on a year earlier; non-market productivity is " + movePhrase(nm);
+const levelPhrase = (d) => (Math.abs(d) < 0.5 ? "about at" : f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above"));
+export const sectorLevelHead = (mk, nm) => "Market productivity is " + levelPhrase(mk) + " its end-2019 level; non-market productivity is " + levelPhrase(nm) + " its end-2019 level";
 export const giniHead = (r) => "Income inequality was " + r.v.toFixed(3) + " on HILDA’s latest reading, for " + fy(r.date);
 export const UNEMP_MOVE = 0.4;
 export function unempHead(rows) {
@@ -1020,6 +1049,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       when: quarterWords(now.date),
       unit: "pct", lanes: [au(rows, m.id === "earn" ? "Wage Price Index" : "Australia", m.id === "earn" ? { abbr: "WPI" } : {}),
         ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })] : []),
+        ...(m.abroad || []).map(([k, name, abbr, color]) => lane(yoyRows(X[k] && X[k].rows), { id: k, name, abbr, color })),
         ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });
   if (X.giniHilda) living.push({ id: "gini", chip: "Inequality", head: giniHead(X.giniHilda.rows.at(-1)),
@@ -1045,7 +1075,38 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   };
   actual("hhdi", "Household income", "Real household income per person", "hhdiLevel", 4, "Real dollars a person a year (a quarter\u2019s figure times four), in 2023\u201324 prices, seasonally adjusted", "aud");
   actual("gdppc", "GDP per person", "Real GDP per person", "gdppcLevel", 4, "Real dollars a person a year (a quarter\u2019s figure times four), chain volume, seasonally adjusted", "aud");
-  actual("prod", "Productivity", "GDP per hour worked", "prodLevel", 1, "ABS index numbers, seasonally adjusted", "idx");
+  if (X.prodLevel && X.prodLevel.rows.length) {
+    const rows = rebaseRows(X.prodLevel.rows, REAL_WAGE_REF);
+    if (rows) {
+      const now = rows.at(-1), the = "GDP per hour worked";
+      livingActual.prod = { id: "prod", chip: "Productivity", head: levelHead(the, rows, the + " is " + f1(now.v) + ", against 100 at the end of 2019"),
+        dek: "Index, December quarter 2019 = 100. Japan and Korea are per worker, and the United States is the nonfarm business sector",
+        when: quarterWords(now.date), unit: "idx",
+        lanes: [au(rows, "Australia"),
+          ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(rebaseRows(X[k] && X[k].rows, REAL_WAGE_REF), { id: k, name, abbr, color }))].filter(Boolean) };
+    }
+  }
+  /* the sector view of Productivity: whole-economy line (ABS) beside the market and non-market ones */
+  const livingSplit = {};
+  if (X.prodMarketLevel && X.prodMarketLevel.rows.length && X.prodNonMarketLevel && X.prodNonMarketLevel.rows.length && X.prod && X.prodLevel) {
+    const au_ = () => au(X.prod.rows, "Whole economy", { abbr: "All" });
+    const rate = SECTOR_LINES.map(([k, id, name, abbr, color]) => lane(yoyRows(X[k].rows), { id, name, abbr, color }));
+    const last = (l) => l.line.at(-1)[1];
+    const base = rebaseRows(X.prodLevel.rows, REAL_WAGE_REF);
+    const lvl = SECTOR_LINES.map(([k, id, name, abbr, color]) => lane(rebaseRows(X[k].rows, REAL_WAGE_REF), { id, name, abbr, color }));
+    if (base && rate.every(Boolean) && lvl.every(Boolean)) {
+      const dek0 = "Non-market: public administration, education and health. Market: every other industry";
+      livingSplit.prod = {
+        rate: { id: "prod", chip: "Productivity", head: sectorRateHead(last(rate[0]), last(rate[1])),
+          dek: "% change on a year earlier, quarterly. " + dek0,
+          when: quarterWords(X.prodMarketLevel.rows.at(-1).date), unit: "pct", lanes: [au_(), ...rate] },
+        actual: { id: "prod", chip: "Productivity", head: sectorLevelHead(last(lvl[0]) - 100, last(lvl[1]) - 100),
+          dek: "Index, December quarter 2019 = 100. " + dek0,
+          when: quarterWords(X.prodMarketLevel.rows.at(-1).date), unit: "idx",
+          lanes: [au(base, "Whole economy", { abbr: "All" }), ...lvl] },
+      };
+    }
+  }
   if (X.wpiRealLevel && X.wpiRealLevel.rows.length && X.aweRealLevel && X.aweRealLevel.rows.length) {
     const rows = X.wpiRealLevel.rows, now = rows.at(-1);
     const b = X.aweRealLevel.rows.find((r) => r.date.slice(0, 7) === "2012-05");
@@ -1059,7 +1120,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
-    livingActual,
+    livingActual, livingSplit,
     population: populationData(population, history),
     housing: housingData(population, history, peers),
     prices: priceData(prices),

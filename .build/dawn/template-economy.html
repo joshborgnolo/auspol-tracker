@@ -45,7 +45,7 @@
 @media(max-width:720px) and (max-height:600px){.ec-hero .now-d{display:none}.st{gap:7px 12px;margin-top:8px}}
 .ecp .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
 .ecp .ctl .opts{margin-top:0}
-#living-view[hidden]{display:none}
+#living-view[hidden],#living-split[hidden]{display:none}
 @media (min-width:900px){.ecp .ctl{margin-top:16px}.ecp .fig{margin-top:8px}}
 #tax [data-win],#tax .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
 .ec-reads{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
@@ -161,7 +161,8 @@
     <header class="hd"><h2 id="living-h">{{livingHead}}</h2><p class="dek" id="living-dek">{{livingDek}}</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="living-btn" aria-haspopup="true" aria-expanded="false" aria-controls="living-pop"><b id="living-name"></b></button><div class="pop" id="living-pop" role="group" aria-label="Measure" hidden></div></div>
-        <div class="seg" id="living-view" role="radiogroup" aria-label="Chart view" hidden><button type="button" role="radio" data-v="rate" aria-checked="true">Increase</button><button type="button" role="radio" data-v="actual" aria-checked="false">Actual</button></div></div></div>
+        <div class="seg" id="living-view" role="radiogroup" aria-label="Chart view" hidden><button type="button" role="radio" data-v="rate" aria-checked="true">Increase</button><button type="button" role="radio" data-v="actual" aria-checked="false">Actual</button></div>
+        <div class="seg" id="living-split" role="radiogroup" aria-label="Productivity comparison" hidden><button type="button" role="radio" data-v="countries" aria-checked="true">Countries</button><button type="button" role="radio" data-v="sectors" aria-checked="false">Market and non-market</button></div></div></div>
     <div class="ec-reads" id="living-reads"></div>
     <div class="fig" id="living-fig"><div class="tip" aria-live="polite"></div><svg id="living-svg" tabindex="0" aria-label="Line chart of living standards measures. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="living-src"></p>
@@ -408,7 +409,7 @@ const BANDS={consumers:true,businesses:true};
 const dotsNote=c=>{useWindow(c);const [a,b]=winRange(WIN);return b-a<=4.6};
 const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consumers'?'consumer':'business'].bandTerms;return WIN.kind==='term'&&a>=CUR.a-1e-6&&BANDS[id]?' The grey band is the middle half of the '+n+' earlier terms on file, at the same point after their elections; their average is dashed.':''};
 const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
-let INFL='rate',LIVE=DATA.living[0].id,LV='rate',POP='change',HOME_V='person';
+let INFL='rate',LIVE=DATA.living[0].id,LV='rate',SPLIT='countries',POP='change',HOME_V='person';
 /* the housing chart's views: [name in the menu, unit, events, dek, the table's caption] */
 const HOME_VIEWS={person:['Homes per person','ratio','homes','New homes a year per 1,000 residents; the dashed line is average completions','New homes per 1,000 residents'],
   ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, the ringed line is household size','People added per new home'],
@@ -484,7 +485,7 @@ const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE
 const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():standingOn()?standingView().lanes:homeKey()==='stock'?DATA.housing.stock.lanes:DATA.housing[HOME_V];
 const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
-const liveM=()=>LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE);
+const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV==='actual'?'actual':'rate'];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
 const specs={
   prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
     const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
@@ -509,7 +510,7 @@ const notes={
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
   businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
   inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note},
-  living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:LV==='actual'?'GDP per hour worked from the ABS national accounts, as the ABS prints it.':'GDP per hour worked from the ABS national accounts; the grey line is the median OECD country’s GDP per worker.',gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
+  living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:SPLIT==='sectors'?'Whole economy: GDP per hour worked, ABS national accounts. Market and non-market: gross value added by industry (chain volume) over hours actually worked by industry (Labour Account), both ABS. Non-market is public administration and safety, education and training, and health care and social assistance; market is every other industry except ownership of dwellings. Output in the non-market industries is largely measured by what goes into it, so its productivity moves little by construction.':'Australia: GDP per hour worked, ABS national accounts. Euro area: GDP per hour worked, Eurostat. United States: output per hour in the nonfarm business sector, Bureau of Labor Statistics. Japan and Korea: GDP per person employed, OECD.'+(LV==='actual'?'':' The grey line is the median OECD country’s GDP per worker.'),gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
   jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note},
 };
 const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
@@ -636,10 +637,14 @@ $('#infl-view').addEventListener('click',e=>{const b=e.target.closest('button');
 {const btn=$('#living-btn'),pop=$('#living-pop'),name=$('#living-name');
   const paint=()=>{const m=liveM();name.textContent=m.chip;$('#living-h').textContent=m.head;$('#living-dek').textContent=m.dek;
     $('#living-view').hidden=!DATA.livingActual[LIVE];
+    $('#living-split').hidden=!DATA.livingSplit[LIVE];
+    $$('#living-split button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===SPLIT)));
     $$('#living-view button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===LV)))};
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
     options:()=>DATA.living.map(m=>({label:m.chip,value:m.id,data:{h:m.id}})),selected:()=>new Set([LIVE]),summary:()=>liveM().chip,
     onPick:v=>{if(v&&v!==LIVE){LIVE=v;paint();redraw('living')}}});
+  $('#living-split').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===SPLIT)return;
+    SPLIT=b.dataset.v;paint();redraw('living')});
   $('#living-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===LV)return;
     LV=b.dataset.v;paint();redraw('living')});
   paint();

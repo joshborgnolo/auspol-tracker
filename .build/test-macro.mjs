@@ -19,7 +19,7 @@ const MACRO = path.join(ROOT, ".build", "macro.mjs");
 
 process.env.MACRO_LIB = "1";
 const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, medianOf, medianCpiLane,
-        parseReleaseTable1, spliceMedianLane, spliceAweLevels, monthAdd, absFiltered, ausGapLane,
+        parseReleaseTable1, spliceMedianLane, spliceAweLevels, sectorProductivity, monthAdd, absFiltered, ausGapLane,
         OECD_MEMBERS, MEMBER_NAMES, MED_MIN, targetOf, medianGapFor, spliceGapLane, DEV_MIN,
         MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS } = await import("./macro.mjs");
 
@@ -288,6 +288,15 @@ assert.equal(parseReleaseTable1("no table anywhere"), null, "no Table 1 → null
   assert.equal(levels.find((r) => r.TIME_PERIOD === "2012-05").OBS_VALUE, "151", "the current May 2012 print wins the archive overlap");
   assert.deepEqual(yoyFromLevels(levels, 12)[1], { date: "2012-05-31", v: 37.3 }, "May's annual change pairs with the archived May 2011 print");
 }
+/* sector productivity: dollars an hour, only quarters holding every industry in both feeds, hours in thousands */
+{
+  const g = (q, c, v) => ({ TIME_PERIOD: q, INDUSTRY: c, OBS_VALUE: String(v) });
+  const h = (q, c, v, m = "3") => ({ TIME_PERIOD: q, LABOURACCT_IND: c, OBS_VALUE: String(v), UNIT_MULT: m });
+  const gva = [g("2026-Q1", "O", 600), g("2026-Q1", "P", 400), g("2026-Q2", "O", 700)];
+  const hrs = [h("2026-Q1", "O", 5000), h("2026-Q1", "P", 5000), h("2026-Q2", "O", 5000), h("2026-Q2", "P", 5000)];
+  assert.deepEqual(sectorProductivity(gva, hrs, ["O", "P"]), [{ TIME_PERIOD: "2026-Q1", OBS_VALUE: "100" }], "$1,000m over 10m hours is $100 an hour; a quarter missing an industry drops out");
+  assert.throws(() => sectorProductivity(gva, [h("2026-Q1", "O", 5000, "0")], ["O"]), /thousands/, "hours not in thousands trips the guard");
+}
 console.log("1. pure helpers: OK");
 
 /* ------------------------------------------------------- 2. full pipeline */
@@ -447,6 +456,53 @@ const absWpiCsv = (() => {
   }
   return rows.join("\n") + "\n";
 })();
+/* Productivity abroad. Eurostat: 126 quarters 1995-Q1 → 2026-Q2 as the JSON-stat answer's one
+   series, 70·1.004^q. BLS: 319 quarters 1947-Q1 → 2026-Q3 as ONE ten-year-window response (the
+   fixture seam reads a single file) with an annual-average row to be left out, 20·1.005^q.
+   OECD: Japan 186 quarters from 1980-Q1 and Korea 174 from 1983-Q1 at 60·1.003^q. */
+const eurostatProdJson = (() => {
+  const index = {}, value = {};
+  for (let i = 0; i < 126; i++) { const t = `${1995 + Math.floor(i / 4)}-Q${(i % 4) + 1}`; index[t] = i; value[String(i)] = +(70 * Math.pow(1.004, i)).toFixed(3); }
+  return JSON.stringify({ version: "2.0", class: "dataset", id: ["freq", "unit", "s_adj", "na_item", "geo", "time"], size: [1, 1, 1, 1, 1, 126], value,
+    dimension: { time: { category: { index } }, geo: { category: { index: { EA21: 0 } } } } });
+})();
+const blsProdJson = (() => {
+  const data = [];
+  for (let i = 318; i >= 0; i--) {
+    const year = 1947 + Math.floor(i / 4);
+    data.push({ year: String(year), period: `Q0${(i % 4) + 1}`, value: (20 * Math.pow(1.005, i)).toFixed(3) });
+    if (i % 4 === 0) data.push({ year: String(year), period: "Q05", value: "50.000" });
+  }
+  return JSON.stringify({ status: "REQUEST_SUCCEEDED", message: [], Results: { series: [{ seriesID: "PRS85006093", data }] } });
+})();
+const oecdProdIdxCsv = (() => {
+  const rows = ["DATAFLOW,REF_AREA,FREQ,MEASURE,ACTIVITY,UNIT_MEASURE,PRICE_BASE,TRANSFORMATION,ADJUSTMENT,CONVERSION_TYPE,TIME_PERIOD,OBS_VALUE,OBS_STATUS,UNIT_MULT,BASE_PER,DECIMALS"];
+  for (const [c, y0, n] of [["JPN", 1980, 186], ["KOR", 1983, 174]]) for (let i = 0; i < n; i++) {
+    rows.push(`OECD.SDD.TPS:DSD_PDB@DF_PDB_ULC_Q(1.0),${c},Q,GDPEMP,_T,IX,Q,_Z,S,NC,${y0 + Math.floor(i / 4)}-Q${(i % 4) + 1},${(60 * Math.pow(1.003, i)).toFixed(5)},A,0,2015,0`);
+  }
+  return rows.join("\n") + "\n";
+})();
+/* Australia's market and non-market output per hour: 19 industries (A to S) × 129 quarters from
+   1994-Q3, value added 100·1.005^q ($ million) over 1000·1.002^q thousand hours, so every group
+   reads 100·(1.005/1.002)^q dollars an hour — 100 in the first quarter. Distractor rows (the
+   whole-economy code, another measure) must not count. */
+const absGvaIndCsv = (() => {
+  const rows = ["DATAFLOW,MEASURE,DATA_ITEM,SECTOR,TSEST,INDUSTRY,REGION,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,UNIT_MULT,OBS_STATUS,OBS_COMMENT"];
+  for (const c of "ABCDEFGHIJKLMNOPQRS".split("").concat(["TOTAL"])) for (let i = 0; i < 129; i++) {
+    const t = `${1994 + Math.floor((i + 2) / 4)}-Q${((i + 2) % 4) + 1}`;
+    rows.push(`ABS:ANA_IND_GVA(1.0.0),VCH,GPM,SSS,20,${c},AUS,Q,${t},${(100 * Math.pow(1.005, i)).toFixed(3)},NA,0,,`);
+    if (i === 0) rows.push(`ABS:ANA_IND_GVA(1.0.0),PCT_VCH,GPM,SSS,20,${c},AUS,Q,${t},9999,PCT,0,,`);
+  }
+  return rows.join("\n") + "\n";
+})();
+const absHoursIndCsv = (() => {
+  const rows = ["DATAFLOW,MEASURE,ASGS_2016,LABOURACCT_IND,TSEST,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,UNIT_MULT,OBS_STATUS,OBS_COMMENT,DECIMALS"];
+  for (const c of "ABCDEFGHIJKLMNOPQRS".split("").concat(["TOTAL"])) for (let i = 0; i < 129; i++) {
+    const t = `${1994 + Math.floor((i + 2) / 4)}-Q${((i + 2) % 4) + 1}`;
+    rows.push(`ABS:LABOUR_ACCT_Q(1.0.0),M28,AUS,${c},20,Q,${t},${(1000 * Math.pow(1.002, i)).toFixed(3)},HR,3,,,1`);
+  }
+  return rows.join("\n") + "\n";
+})();
 /* The archived quarterly era runs 1989-Q1→2010-Q2 (86 quarters) at
    1.02-quarter growth, meeting the current 1.04-half-year series on its
    final point. Merging the 26 current halves yields 111 levels, 107 y/y.
@@ -535,6 +591,11 @@ const writeFixtures = (dir, { cpiMonthly = CPI_MONTHLY, oecdCpi = OECD_CPI } = {
   fs.writeFileSync(path.join(dir, "abs-prod.csv"), absProdCsv);
   fs.writeFileSync(path.join(dir, "abs-awe.csv"), absAweCsv);
   fs.writeFileSync(path.join(dir, "abs-wpi.csv"), absWpiCsv);
+  fs.writeFileSync(path.join(dir, "eurostat-prod.json"), eurostatProdJson);
+  fs.writeFileSync(path.join(dir, "bls-prod.json"), blsProdJson);
+  fs.writeFileSync(path.join(dir, "oecd-prod-idx.csv"), oecdProdIdxCsv);
+  fs.writeFileSync(path.join(dir, "abs-gva-ind.csv"), absGvaIndCsv);
+  fs.writeFileSync(path.join(dir, "abs-hours-ind.csv"), absHoursIndCsv);
   fs.writeFileSync(path.join(dir, "abs-awe-archive.json"), absAweArchiveJson);
   fs.writeFileSync(path.join(dir, "oecd-gdp-growth.csv"), oecdGdpGrowthCsv);
   fs.writeFileSync(path.join(dir, "oecd-pop.csv"), oecdPopCsv);
@@ -630,6 +691,21 @@ assert.equal(doc.aweRealLevel.rows[0].date, "1989-02-28", "Actual opens at the f
 assert.equal(doc.aweRealLevel.rows.at(-1).date, "2022-11-30");
 assert.equal(st.rows.wpiRealLevel, 117, "117 quarterly WPI prints over the CPI index file one real level each");
 assert.equal(st.rows.wpiReal, 113, "each level with a year-earlier level files an annual change");
+assert.equal(st.rows.prodEaLevel, 126, "Eurostat's one series files every quarter");
+assert.deepEqual(doc.prodEaLevel.rows[0], { date: "1995-03-31", v: 70 }, "the first printed index, as printed");
+assert.equal(doc.prodEaLevel.rows.at(-1).date, "2026-06-30");
+assert.equal(st.rows.prodUsLevel, 319, "the BLS's quarters file and its annual-average rows stay out");
+assert.deepEqual(doc.prodUsLevel.rows[0], { date: "1947-03-31", v: 20 });
+assert.equal(doc.prodUsLevel.rows.at(-1).date, "2026-09-30");
+assert.equal(st.rows.prodJpLevel, 186, "Japan from the OECD's country-keyed CSV");
+assert.equal(st.rows.prodKrLevel, 174, "Korea from the same CSV");
+assert.equal(doc.prodKrLevel.rows[0].date, "1983-03-31", "each country opens with its own first quarter");
+assert.equal(st.rows.prodMarketLevel, 129, "market output per hour files every quarter the industries and hours share");
+assert.equal(st.rows.prodNonMarketLevel, 129);
+assert.deepEqual(doc.prodMarketLevel.rows[0], { date: "1994-09-30", v: 100 }, "value added over hours, dollars an hour");
+assert.deepEqual(doc.prodNonMarketLevel.rows[0], { date: "1994-09-30", v: 100 });
+assert.equal(doc.prodMarketLevel.rows.at(-1).date, "2026-09-30");
+assert.ok(Math.abs(doc.prodMarketLevel.rows.at(-1).v - 100 * Math.pow(1.005 / 1.002, 128)) < 0.01, "the last quarter's ratio, no other measure or the whole-economy code counted");
 assert.equal(doc.wpiReal.rows[0].date, "1998-09-30", "the annual change opens a year after the first level");
 assert.equal(doc.wpiReal.rows[0].v, 0.6, "(1.0125/1.011)^4 − 1");
 assert.equal(doc.wpiRealLevel.rows.find((r) => r.date === "2012-06-30").v, 100, "the June quarter 2012 reads 100");
@@ -733,7 +809,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -769,6 +845,11 @@ assert.ok(live.prod.rows[0].date <= "1982-01-01", "GDP per hour worked reaches i
 assert.equal(live.aweReal.rows[0].date, "1995-08-31", "real weekly earnings opens a year after the archive's August 1994 level");
 assert.equal(live.aweRealLevel.rows[0].date, "1994-08-31", "the Actual earnings lane opens at the archive's first quarterly level");
 assert.equal(live.aweRealLevel.rows.at(-1).date, live.aweReal.rows.at(-1).date, "both earnings modes end on the same real print");
+assert.equal(live.prodUsLevel.rows[0].date, "1947-03-31", "the BLS series opens in 1947");
+assert.ok(live.prodEaLevel.rows[0].date <= "1995-03-31", "Eurostat's euro-area series opens in 1995");
+assert.ok(live.prodJpLevel.rows[0].date <= "1980-03-31" && live.prodKrLevel.rows[0].date <= "1983-03-31", "the OECD's two Asian series open with their first quarters");
+assert.equal(live.prodMarketLevel.rows[0].date, "1994-09-30", "market and non-market productivity open with the Labour Account's first quarter");
+assert.equal(live.prodNonMarketLevel.rows.at(-1).date, live.prodMarketLevel.rows.at(-1).date, "both sector lines end on the same quarter");
 assert.equal(live.wpiRealLevel.rows[0].date, "1997-09-30", "the real Wage Price Index opens with the ABS series, September 1997");
 assert.equal(live.wpiRealLevel.rows.find((r) => r.date === "2012-06-30").v, 100, "the real index is rebased to the June quarter 2012");
 assert.equal(live.wpiRealLevel.rows.at(-1).date, live.wpiReal.rows.at(-1).date, "both rates-of-pay modes end on the same quarter");
