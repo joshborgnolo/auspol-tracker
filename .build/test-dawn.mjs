@@ -1523,7 +1523,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
-  ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the miss is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
+  ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
+  /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
+  {
+    const h = M.headHtml("In 2025 all ten final polls understated Labor, by 2.7 points on average", "x");
+    ok(/^In 2025 all ten final polls understated<sup class="fn"><button[^>]*aria-controls="x"[^>]*>1<\/button><\/sup> Labor,/.test(h), "footnote: the marker follows the word that makes the comparison");
+    eq(M.headHtml("nothing to compare", "x"), "nothing to compare", "footnote: no marker where no comparison is made");
+    ok(M.headHtml("In 1946 A’s final poll put 4.6% of the vote with the wrong party", "x").includes("the wrong party<sup"), "footnote: the single-poll error head carries one too");
+    ok(/understated<sup class="fn">/.test(built) && /pv-caveat-p/.test(built) && /pv-caveat-e/.test(built), "footnote: built page has both markers and both cards");
+    ok(/Read a final poll against the result with caution/.test(built) && /not the count/.test(built) && /does not make a poll wrong/.test(built), "footnote: the caution is on the page");
+    for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
+    ok(/% undecided, shared out/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row says how they are treated, and the note explains");
+    ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
+  }
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
   ok(!/Roy Morgan.{0,80}±\s*NaN|NaN/.test(built.split("<script id=\"dawn-data\"")[0]), "results: no NaN in the markup");
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "results: every placeholder filled");

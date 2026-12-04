@@ -63,6 +63,15 @@
 .pv-tbl .res th{padding-left:4px}
 .pv-tbl .tp{border-left:1px solid var(--rule2)}
 #primaries .pick,#errors .pick{position:relative}
+/* the footnote after a headline: a marker, and the caution as a card over the table, so opening it moves nothing */
+#primaries .hd,#errors .hd{position:relative}
+.fn{line-height:0}
+.fn-b{margin-left:0;padding:4px 3px;border:0;background:none;color:var(--mute);font:600 .45em/1 var(--sans);vertical-align:top;position:relative;top:.1em;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fn-b[aria-expanded=true]{color:var(--ink)}
+.pv-caveat{position:absolute;z-index:5;left:0;right:0;top:100%;margin-top:4px;padding:10px 12px 4px;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;box-shadow:0 8px 24px rgba(20,19,42,.18);font:400 13px/1.4 var(--sans);color:var(--ink2);max-width:640px}
+.pv-caveat p{margin:0 0 8px}
+.pv-caveat[hidden]{display:none}
+@media(max-width:599px){.pv-caveat{font-size:12px;line-height:1.35;padding:8px 10px 2px}.pv-caveat p{margin-bottom:6px}}
 /* the five measures: the lowest in each column is tinted, and a column's name sorts by it */
 .pv-err thead th{color:var(--mute);line-height:1.15;vertical-align:bottom}
 .pv-err thead button{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
@@ -76,9 +85,10 @@
 @media(max-width:599px){#primaries .dek,#errors .dek{font-size:13.5px}#primaries .src,#errors .src{font-size:11.5px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}.pv-err thead th{font-size:11px}}
 .pv-err .sm{display:none}
 @media(max-width:430px){.pv-err .sm{display:inline}.pv-err col.nm{width:23%}}
-@media(max-width:599px) and (max-height:760px){.pv-tbl tbody tr{height:30px}}
+@media(max-width:599px) and (max-height:760px){.pv-tbl tbody tr{height:26px}}
+@media(max-width:599px) and (max-height:700px){#primaries .src,#errors .src{font-size:11px;line-height:1.3}}
 @media(max-width:359px){.pv-err thead th{font-size:8.5px}.pv-err col.nm{width:21%}.pv-tbl tbody th{font-size:11.5px}.pv-tbl thead th{font-size:10.5px}.pv-tbl td b{font-size:12px}.pv-tbl td small{font-size:10px}}
-@media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:29px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2,#errors h2{font-size:23px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}}
+@media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:26px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2,#errors h2{font-size:23px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}}
 
 /* one row a pollster */
 .pv-lhead,.pv-rows li{display:grid;grid-template-columns:minmax(0,138px) minmax(0,1fr) 26px 74px;column-gap:8px;align-items:center}
@@ -175,7 +185,7 @@
 <section class="sec" id="primaries" data-sec="results" aria-labelledby="primaries-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes">
-    <header class="hd"><h2 id="primaries-h">{{primaryHead}}</h2><p class="dek" id="primaries-dek">{{primaryDek}}</p></header>
+    <header class="hd"><h2 id="primaries-h">{{primaryHead}}</h2><p class="dek" id="primaries-dek">{{primaryDek}}</p><div class="pv-caveat" id="pv-caveat-p" role="note" hidden>{{caveat}}</div></header>
     <div class="pv-ctl"><div class="pick"><select id="pv-year" aria-label="Election">{{yearOptions}}</select></div><div class="seg pv-view" role="radiogroup" aria-label="Beneath each figure"><button type="button" role="radio" aria-checked="true" data-v="miss">Miss</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="moe">± margin</button></div></div>
     <div class="pv-tbl"><table id="primaries-table"></table></div>
     <p class="src" id="primaries-src"></p>
@@ -185,7 +195,7 @@
 <section class="sec" id="errors" data-sec="results" aria-labelledby="errors-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes">
-    <header class="hd"><h2 id="errors-h">{{errorHead}}</h2><p class="dek" id="errors-dek">{{errorDek}}</p></header>
+    <header class="hd"><h2 id="errors-h">{{errorHead}}</h2><p class="dek" id="errors-dek">{{errorDek}}</p><div class="pv-caveat" id="pv-caveat-e" role="note" hidden>{{caveat}}</div></header>
     <div class="pv-ctl"><div class="pick"><select id="pv-err-year" aria-label="Election">{{yearOptions}}</select></div></div>
     <div class="pv-tbl pv-err"><table id="errors-table"></table></div>
     <p class="src" id="errors-src"></p>
@@ -293,22 +303,22 @@ function primaryTable(){
   const sel=$('#pv-year');
   function paint(){
     const c=PRIMS.find(q=>String(q.year)===sel.value)||PRIMS[0],P=c.parties;
-    $('#primaries-h').textContent=c.head;$('#primaries-dek').textContent=c.dek;
+    $('#primaries-h').innerHTML=c.headHtml;$('#primaries-dek').textContent=c.dek;
     /* beneath a figure: its miss, or the poll's own 95% sampling margin on it; a miss bigger than that margin is shaded */
     const side=(m,e)=>m==null||e==null?'':Math.round(Math.abs(m)*10)/10>Math.round(e*10)/10?'out':'in';
-    const cell=(v,m,cls='',e)=>{const o=side(m,e),c=o?(cls?cls.slice(0,-1)+' '+o+'"':' class="'+o+'"'):cls;
-      return `<td${c}>${v==null?'<b>–</b><small>&nbsp;</small>':`<b>${f1(v)}</b><small>${pview==='moe'?(e==null?'–':'±'+f1(e)):m===undefined?'&nbsp;':m==null?'<span class="sr">not scored</span>&nbsp;':SIGN(m)}</small>`}</td>`};
+    const cell=(v,m,cls='',e,hint='')=>{const o=side(m,e),c=o?(cls?cls.slice(0,-1)+' '+o+'"':' class="'+o+'"'):cls;
+      return `<td${c}>${v==null?`<b>–</b><small>${hint||'&nbsp;'}</small>`:`<b>${f1(v)}</b><small>${pview==='moe'?(e==null?'–':'±'+f1(e)):m===undefined?'&nbsp;':m==null?'not scored':SIGN(m)}</small>`}</td>`};
     const res=`<tr class="res"><th scope="row">Result</th>${P.map(k=>cell(c.result[k])).join('')}${cell(c.tpp,undefined,' class="tp"')}</tr>`;
     const ag=c.agg,aggRow=ag?`<tr class="agg"><th scope="row">Aggregate<small>site, on polling day</small></th>${P.map(k=>cell(ag.v[k],pview==='moe'?undefined:ag.miss[k])).join('')}${ag.tpp?cell(ag.tpp[0],pview==='moe'?undefined:ag.tpp[1],' class="tp"'):'<td class="tp"><b>–</b><small>&nbsp;</small></td>'}</tr>`:'';
-    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th></tr></thead><tbody>${res}${aggRow}${c.rows.map(r=>`<tr><th scope="row">${esc(r.firm)}${pview==='moe'?`<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:r.und?`<small>${Math.round(r.und)}% undecided</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k])).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}</tr>`).join('')}</tbody>`;
+    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th></tr></thead><tbody>${res}${aggRow}${c.rows.map(r=>`<tr><th scope="row">${esc(r.firm)}${pview==='moe'?`<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:r.und?`<small>${Math.round(r.und)}% undecided, shared out</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k],c.result[k]!=null?'in Other':'')).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}</tr>`).join('')}</tbody>`;
     /* only the notes this election's rows call for */
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
-    note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the miss is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
+    note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the gap to the result is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
     if(ag0(c))note.push('Aggregate: the site’s own estimate going into polling day, before the count; its 2PP is on last-election flows.');
-    if(c.rows.some(r=>r.und))note.push('Undecided are shared out before scoring.');
+    if(c.rows.some(r=>r.und))note.push('Shared out: undecided voters kept in a poll’s figures are spread across the parties pro rata before scoring.');
     if(c.year<1993)note.push('“Other” includes the DLP and the Australian Democrats, as the count’s does.');
     const folded=['grn','onp'].filter(k=>P.includes(k)&&c.rows.some(r=>(r.v[k]==null)!==(c.result[k]==null)));
-    if(folded.length)note.push(`Where only the poll or only the count gives ${folded.map(k=>k==='grn'?'the Greens':'One Nation').join(' or ')} separately, that vote joins the other side’s Others for scoring.`);
+    if(folded.length)note.push(`In Other: ${folded.map(k=>k==='grn'?'the Greens':'One Nation').join(' or ')} not given separately; the vote sits in the poll’s Other and the count’s Other is widened to match.<span class="pv-more"> Not scored: only the poll gives it, so it joins the count’s Other.</span>`);
     const unnamed=['grn','onp'].filter(k=>!P.includes(k)&&c.result[k]!=null);
     if(unnamed.length)note.push(`No final poll gave ${unnamed.map(k=>k==='grn'?'the Greens':'One Nation').join(' or ')} separately.`);
     $('#primaries-src').innerHTML=note.join(' ')+(c.rows.some(r=>r.n)?'<span class="pv-more"> The margin comes from the poll’s own sample and the share it found, and is for simple random sampling: weighting widens a real poll’s.</span>':'');
@@ -328,13 +338,13 @@ function errorTable(){
   const year=()=>PRIMS.find(q=>String(q.year)===sel.value)||PRIMS[0];
   function paint(){
     const c=year(),one=c.rows.length===1;
-    $('#errors-h').textContent=c.errHead;$('#errors-dek').textContent=c.errDek;
+    $('#errors-h').innerHTML=c.errHeadHtml;$('#errors-dek').textContent=c.errDek;
     const shown=(r,m,d)=>r.err[m]==null?null:r.err[m].toFixed(d);
     const low=Object.fromEntries(ERRS.map(([m,,d])=>[m,Math.min(...c.rows.map(r=>shown(r,m,d)).filter(v=>v!=null).map(Number))]));
     const rows=[...c.rows].sort((a,b)=>by==='firm'?a.firm.localeCompare(b.firm):(a.err[by]??1/0)-(b.err[by]??1/0)||a.firm.localeCompare(b.firm));
     const th=(m,label)=>`<th scope="col"${by===m?' aria-sort="ascending"':''}>${one?label:`<button type="button" data-by="${m}">${label}</button>`}</th>`;
     table.innerHTML=`<caption class="sr">${c.year}: five measures of each final poll’s error on the primary vote. Smaller is closer.</caption><colgroup><col class="nm">${'<col>'.repeat(ERRS.length+1)}</colgroup><thead><tr>${th('firm','Pollster')}${ERRS.map(([m,l])=>th(m,l)).join('')}${th(OUT[0],OUT[1])}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.firm)}<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small></th>${ERRS.map(([m,,d])=>{const v=shown(r,m,d);return `<td${!one&&v!=null&&+v===low[m]?' class="low"':''}><b>${v??'–'}</b>${m==='max'?`<small>${PFULL[r.err.maxAt]}</small>`:''}</td>`}).join('')}<td class="tp"><b>${r.err.out==null?'–':r.err.out+'/'+c.errParties.length}</b></td></tr>`).join('')}</tbody>`;
-    $('#errors-src').innerHTML=`Misallocated: % of vote on the wrong party. MAE: average miss a party; RMSE: big misses count more. Largest: worst single miss. KL × 100: Kullback–Leibler divergence; weighs small parties more. Past margin: parties missed by more than the poll’s own sampling margin. Parties: ${c.errParties.map(k=>PFULL[k]).join(', ')}; each total scaled to 100.${one?'':'<span class="pv-more"> The lowest in each column is shaded. The margin is 95%, from the poll’s sample and the share it found, so one party in twenty would pass it by chance; weighting widens a real poll’s.</span>'}`;
+    $('#errors-src').innerHTML=`Misallocated: % of vote on the wrong party. MAE: average miss a party; RMSE: big misses count more. Largest: worst single miss. KL × 100: Kullback–Leibler divergence; weighs small parties more. Past margin: parties missed by more than the poll’s own sampling margin.${c.rows.some(r=>r.und)?' An undecided share kept in a poll’s figures is shared out first.':''} Parties: ${c.errParties.map(k=>PFULL[k]).join(', ')}; each total scaled to 100.${one?'':'<span class="pv-more"> The lowest in each column is shaded. The margin is 95%, from the poll’s sample and the share it found, so one party in twenty would pass it by chance; weighting widens a real poll’s.</span>'}`;
   }
   table.addEventListener('click',e=>{const b=e.target.closest('button[data-by]');if(!b)return;by=b.dataset.by;paint();$(`button[data-by="${by}"]`,table).focus({preventScroll:true})});
   sel.addEventListener('change',paint);
@@ -381,6 +391,16 @@ function radios(cls,attr,pick){
 radios('pv-basis','b',v=>{if(v===basis)return;basis=v;elections.paint();prims.paint();pollsters.paint()});
 radios('pv-set','s',v=>{if(v===set)return;set=v;pollsters.paint()});
 radios('pv-view','v',v=>{if(v===pview)return;pview=v;prims.paint()});
+/* the footnote markers open and close their section's caution; Escape or a tap elsewhere closes it */
+{
+  const shut=sec=>{const c=$('.pv-caveat',sec);if(c)c.hidden=true;$$('.fn-b',sec).forEach(b=>b.setAttribute('aria-expanded','false'))};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.fn-b');
+    if(b){const sec=b.closest('.sec'),c=$('.pv-caveat',sec),open=c.hidden;shut(sec);if(open){c.hidden=false;$$('.fn-b',sec).forEach(x=>x.setAttribute('aria-expanded','true'))}return}
+    if(!e.target.closest('.pv-caveat'))$$('.sec').forEach(shut);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.sec').forEach(shut)});
+}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>elections.draw());
 
 /*{{SHARED:nav}}*/

@@ -133,6 +133,18 @@ export function primaryHead(year, rows) {
   if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}, by ${pts(top.avg)} on average`;
   return `In ${year} the final polls’ biggest primary miss was on ${WHOM[top.k]}: ${pts(top.avg)} too ${top.avg > 0 ? "high" : "low"} on average`;
 }
+/* the caution every poll-against-result comparison on the page carries (the footnote after the headline) */
+export const CAVEAT = [
+  "Read a final poll against the result with caution. A poll estimates opinion when its fieldwork ran, not the count. Setting one against the other assumes that voters had not since changed their minds, switched parties or already voted; that undecided voters, where a poll left them out, split between parties just as the decided did; and that the people polled were those whose votes were counted. None of that is quite true.",
+  "A poll’s figures are also imprecise. Random sampling alone gives them a margin of error, and weighting widens it. That margin describes opinion at fieldwork, not the result: a gap bigger than it does not make a poll wrong, and one inside it does not make it right. One party in twenty would pass its margin by chance. A poll can also land close by luck."];
+const FN_AT = /(?:over|under)stated|missed most|primary miss|within a point|nearest|closest|the wrong party/;
+/* a headline as markup, with the footnote marker after the word that makes the comparison */
+export function headHtml(head, controls) {
+  const html = String(head).replace(/&/g, "&amp;").replace(/</g, "&lt;"), m = FN_AT.exec(html);
+  if (!m) return html;
+  const at = m.index + m[0].length;
+  return html.slice(0, at) + '<sup class="fn"><button type="button" class="fn-b" aria-expanded="false" aria-controls="' + controls + '" aria-label="Caveat on comparing polls with the result">1</button></sup>' + html.slice(at);
+}
 export function primaryDek(rows) {
   const one = rows.length === 1;
   return one ? "The one final poll’s primary votes, with its miss in points beneath." : "Each final poll’s primary votes, with the miss in points beneath. Closest first.";
@@ -251,8 +263,10 @@ export function primaries(D, source, sizes = {}) {
       /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
       r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
     }
-    return { year: c.year, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
+    const out = { year: c.year, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
       rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
+    out.headHtml = headHtml(out.head, "pv-caveat-p"); out.errHeadHtml = headHtml(out.errHead, "pv-caveat-e");
+    return out;
   });
 }
 

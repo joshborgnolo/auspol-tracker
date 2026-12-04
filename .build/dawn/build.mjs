@@ -30,7 +30,7 @@ import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
 import { decidedData } from "./decided-data.mjs";
 import { emapData } from "./emap-data.mjs";
 import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
-import { resultsData, resultsMarkup } from "./results-data.mjs";
+import { resultsData, resultsMarkup, headHtml, CAVEAT } from "./results-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 
@@ -574,10 +574,10 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
       pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
-      primaryHead: (P) => P.primaries[0].head, primaryDek: (P) => P.primaries[0].dek,
-      errorHead: (P) => P.primaries[0].errHead, errorDek: (P) => P.primaries[0].errDek,
+      primaryDek: (P) => P.primaries[0].dek, errorDek: (P) => P.primaries[0].errDek,
       lastYear: (P) => P.readings.pub.cycles[0].year },
-    markup: { stats: (P) => resultsMarkup(P).stats, yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
+    markup: { stats: (P) => resultsMarkup(P).stats, primaryHead: (P) => P.primaries[0].headHtml, errorHead: (P) => P.primaries[0].errHeadHtml,
+      caveat: () => CAVEAT.map((t) => "<p>" + esc(t) + "</p>").join(""), yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
   /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under
      a sunrise of its findings. Its script and data are sidecars of this page's own, hashed */
   let opinionFile = null;
