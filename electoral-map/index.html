@@ -114,7 +114,9 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* the copy goes clear, never hidden, with the menu open and at the top (where the hero itself is
    behind the bar): WebKit lets a hidden copy fall out of step with the scroll, and out of step it
    leaves the page's pale ground in the bar */
-.menu-on .twin,.attop .twin{opacity:0}
+.attop .twin{opacity:0}
+/* with the menu open the bar is the menu's own ground, so the list scrolls up under it like the page does under the bar */
+.menu-on .twin{opacity:1;background:#0b1433}.menu-on .tsky{opacity:0}
 .sunk .tsky{opacity:0}
 .tsky{position:absolute;top:0;left:0;width:100%;overflow:hidden;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:linear-gradient(to bottom,var(--z) 0%,var(--m) 42%,var(--l) 74%,var(--h) 100%)}
 /* one px of scroll is one px of slide; over 8192px the progress (scroll/8192) is exact in binary, so the copy never lands between pixels */

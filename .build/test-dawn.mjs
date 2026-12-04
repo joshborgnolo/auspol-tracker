@@ -425,7 +425,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
      is, slid one px per px of scroll; this term's lines open on the 2025 count; lines stop at the plot's edges */
   ok(/<div class="sky"[\s\S]*?<div class="twin"><div class="tsky"[\s\S]*?<\/div>\s*<div class="grain" id="grain"/.test(html), "the bar's sky sits inside the hero's sky");
   ok(/\.tsky\{[^}]*overflow:hidden/.test(html) && /translateY\(-8192px\)/.test(html) && /animation-range:0px 8192px/.test(html), "the bar's sky is clipped like the hero and slides with the scroll");
-  ok(/\.menu-on \.twin,\.attop \.twin\{opacity:0\}/.test(html) && !/\.nav\{[^}]*background:var\(--bg\)/.test(html), "the open menu shows through the bar; the bar itself has no fill");
+  ok(/\.attop \.twin\{opacity:0\}/.test(html) && html.includes('.menu-on .twin{opacity:1;background:#0b1433}') && !/\.nav\{[^}]*background:var\(--bg\)/.test(html), "the open menu's bar is the menu's own ground; the bar itself has no fill");
   /* every page's menu numbers its actual links, and one shared key handler works open or closed */
   {
     const timers = new Map(); let nextTimer = 0, keydown = null, capture = null, selector = null, hint = null;
@@ -766,7 +766,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(pages.every((f) => /<style>\n\/\* the next-polls countdown[\s\S]*?<\/style>\n<\/head>/.test(fs.readFileSync(f, "utf8"))) && !tk.includes('createElement("style")') && !tk.includes('el("style")'),
     "the countdown's styles are in each page's head, none added by its script");
   const sunPages = pages.map((f) => fs.readFileSync(f, "utf8")).filter((h) => h.includes('id="tsky"'));
-  ok(sunPages.length > 3 && sunPages.every((h) => h.includes(".menu-on .twin,.attop .twin{opacity:0}") && !/\.twin[^{}]*\{visibility:hidden\}|\.tsky\{visibility:hidden\}/.test(h) && h.includes("toggle('attop',scrollY<1)")), "at the top, no copy of the sky behind the bar; the copy goes clear, never hidden");
+  ok(sunPages.length > 3 && sunPages.every((h) => h.includes(".attop .twin{opacity:0}") && h.includes(".menu-on .twin{opacity:1;background:#0b1433}") && !/\.twin[^{}]*\{visibility:hidden\}|\.tsky\{visibility:hidden\}/.test(h) && h.includes("toggle('attop',scrollY<1)")), "at the top, no copy of the sky behind the bar; the copy goes clear, never hidden");
   eq(pages.filter((f) => fs.readFileSync(f, "utf8").includes('data-ticker="economy"')).map((f) => path.basename(path.dirname(f))).join(), "economy",
     "the economy page alone counts down economic releases");
   /* the bar's words as the script writes them, on a bare stand-in for the page with the clock held
