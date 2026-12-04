@@ -82,6 +82,12 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .wash.rise{background:radial-gradient(120% 55% at 50% var(--sy),rgba(255,138,72,calc(var(--wa1)*.8)) 0%,rgba(255,110,80,calc(var(--wa1)*.36)) 32%,rgba(170,110,170,calc(var(--wa1)*.15)) 55%,transparent 75%),linear-gradient(to top,rgba(255,150,110,calc(var(--ba1)*.8)) 0%,rgba(230,140,160,calc(var(--ba1)*.4)) 12%,transparent 30%)}
 .wash.set{background:radial-gradient(120% 55% at 50% var(--sy),rgba(255,120,50,var(--wa2)) 0%,rgba(250,80,90,calc(var(--wa2)*.5)) 30%,rgba(180,80,160,calc(var(--wa2)*.25)) 55%,transparent 80%),linear-gradient(to top,rgba(255,110,70,var(--ba2)) 0%,rgba(225,90,140,calc(var(--ba2)*.6)) 14%,rgba(140,80,170,calc(var(--ba2)*.25)) 28%,transparent 42%)}
 .stars{position:absolute;inset:0;opacity:var(--st)}
+/* the replay's lines: each party's primary vote drawn across the sky, far behind the sun and the figures */
+.bgl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.3s ease}
+.bgl.on{opacity:1}
+.bgl path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
+.bgl circle{opacity:.7}
+@media (prefers-reduced-motion:reduce){.bgl{transition:none}}
 .stars canvas{position:absolute;inset:0;display:block}
 .sun{--d:min(72vw,38vh);position:absolute;left:50%;width:var(--d);height:var(--d);bottom:calc(var(--d)*-.5 + var(--hz,calc(var(--tbd) + var(--ext))));transform:translate(-50%,var(--ty));border-radius:50%;will-change:transform}
 .halo{position:absolute;inset:-110%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(255,150,70,.5) 0%,rgba(255,120,60,.26) 24%,rgba(255,110,90,.09) 46%,transparent 70%)}
@@ -417,6 +423,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <div class="stars" id="stars"></div>
     <div class="wash rise"></div>
     <div class="wash set"></div>
+    <svg class="bgl" id="bgl" aria-hidden="true" focusable="false"></svg>
     <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
     <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
   </div>
@@ -1471,12 +1478,32 @@ function tweenTo(j,ms,then){
   const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
   rpRaf=requestAnimationFrame(f);
 }
-function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week since the 2025 election');paintNow()}
+/* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
+const BGL=$('#bgl'),SVGNS='http://www.w3.org/2000/svg',bgP={},bgC={};let bgX=0,bgW=0,bgH=0,bgT=0,bgLo=0,bgHi=1;
+PK.forEach(k=>{const p=document.createElementNS(SVGNS,'path'),c=document.createElementNS(SVGNS,'circle');p.style.stroke=c.style.fill='var(--h-'+CV[k]+')';c.setAttribute('r','3.4');c.style.display='none';BGL.append(p,c);bgP[k]=p;bgC[k]=c});
+{const all=PK.flatMap(k=>TEN[k]);bgLo=Math.min(...all)/10-1;bgHi=Math.max(...all)/10+1}
+/* with room beside the figures the lines keep to the open sky on their right; on a phone they cross the whole sky */
+function bgSize(){const W=sky.clientWidth,r=nowEl.getBoundingClientRect().right;bgX=W>=900?Math.min(W*.6,r+48):0;bgW=W-bgX-(bgX?48:0);bgH=sky.clientHeight}
+addEventListener('resize',bgSize);
+const bgY=v=>(bgH*(.66-.46*(v-bgLo)/(bgHi-bgLo))).toFixed(1);
+function bgDraw(fi){
+  const i0=Math.min(LAST,Math.floor(fi)),sx=bgW/LAST;
+  PK.forEach(k=>{
+    let d='';for(let i=0;i<=i0;i++)d+=(i?'L':'M')+(bgX+i*sx).toFixed(1)+' '+bgY(TEN[k][i]/10);
+    const hx=(bgX+Math.min(LAST,fi)*sx).toFixed(1),hy=bgY(curW[k]/10);
+    if(fi>i0)d+='L'+hx+' '+hy;
+    bgP[k].setAttribute('d',d);bgC[k].setAttribute('cx',hx);bgC[k].setAttribute('cy',hy);bgC[k].style.display='';
+  });
+}
+function bgStart(){clearTimeout(bgT);bgSize();PK.forEach(k=>{bgP[k].removeAttribute('d');bgC[k].style.display='none'});BGL.classList.add('on')}
+/* the finished lines hold a moment, then fade into the sky */
+function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(()=>PK.forEach(k=>{bgP[k].removeAttribute('d');bgC[k].style.display='none'}),1400)},1800)}
+function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;bgEnd();rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week since the 2025 election');paintNow()}
 function stopReplay(){cancelAnimationFrame(rpRaf);tweenTo(LAST,reduce?0:700,finish)}
 rpBtn.addEventListener('click',e=>{
   e.stopPropagation();if(rpOn){stopReplay();return}
   rpOn=true;rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
-  pv.classList.add('live');
+  pv.classList.add('live');bgStart();
   const f0=dayFrac();
   tweenTo(0,reduce?0:700,()=>{
     const T=LAST*STEP;let t0=null,last=0;
@@ -1484,6 +1511,7 @@ rpBtn.addEventListener('click',e=>{
       if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/T),fi=t*LAST,i0=Math.min(LAST,Math.floor(fi)),u=reduce?0:fi-i0;
       PK.forEach(k=>{for(const [dest,src] of [[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]){const A=src[k],q=n=>A[Math.max(0,Math.min(LAST,n))],p0=q(i0-1),p1=q(i0),p2=q(i0+1),p3=q(i0+2);dest[k]=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)))}});renderW();
       const j=Math.min(LAST,Math.round(fi));if(j!==last){setWeek(j);last=j}
+      bgDraw(fi);
       if(!reduce)paintCycle(f0+4*t);
       if(t<1)rpRaf=requestAnimationFrame(step);else finish();
     };
