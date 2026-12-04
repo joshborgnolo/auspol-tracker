@@ -1,0 +1,118 @@
+"""extract-all.py – every question in the Australian Election Study
+integrated file 1967–2025 (v1, general release), as weighted distributions by
+wave, by House first-preference vote and by the site's standard groups.
+
+Input: 2_aes67to25_integrated_general_v1.dta (ADA, licensed – NOT committed;
+only these derived tables are). Needs pandas (/usr/bin/python3, no -I) and
+inventory.json (run inventory.py first, it carries the value labels):
+
+    /usr/bin/python3 extract-all.py <integrated .dta>
+
+Output: data/aes-all/index.json + data/aes-all/<variable>.json.
+
+Rules
+  - Valid answers are the positive codes. Negative codes (-9 not asked, -8
+    changed format, -7 does not apply, -4 blank … -1 missing) are out of every
+    base; a wave counts as "asked" only if it has valid answers.
+  - Weight is `weight` (> 0), exactly as aes-groups/extract-aes-groups.py:
+    waves where the release carries 1.0 for everyone are unweighted.
+  - Categorical (≤ 30 distinct valid codes or value-labelled): percent of
+    valid answers per code, one decimal, in `codes` order. Continuous: weighted
+    mean and quartiles. `n` is the unweighted valid respondents in the cut.
+  - Vote = vthor coded as extract-aes-groups (lnp = Liberal+National). Cuts use
+    that script's groupings (age, generation, education, housing, working,
+    state); a cut a wave cannot support is absent, never empty.
+  - No cell is suppressed: read the n.
+"""
+import importlib.util, json, os, sys
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+spec = importlib.util.spec_from_file_location("g", os.path.join(REPO, ".build/analysis/primary-bayes/history/aes-groups/extract-aes-groups.py"))
+g = importlib.util.module_from_spec(spec)
+sys.argv_backup, sys.argv = sys.argv, [sys.argv[0]]
+spec.loader.exec_module(g)
+sys.argv = sys.argv_backup
+
+inv = json.load(open(os.path.join(HERE, "inventory.json")))
+df = pd.read_stata(sys.argv[1], convert_categoricals=False)
+df["aeswave"] = df.aeswave.astype(int)
+df = df[df.weight > 0].copy()
+
+# ---- cut membership --------------------------------------------------------
+y = df.aeswave.values
+age = np.where((df.age >= 18) & (df.age <= 110), df.age, np.where((df.yrbth > 1880) & (df.yrbth <= y - 17), y - df.yrbth, np.nan))
+by = np.where((df.yrbth > 1880) & (df.yrbth <= y - 17), df.yrbth, np.where((df.age >= 18) & (df.age <= 110), y - df.age, np.nan))
+cut = {"all": np.ones(len(df), bool)}
+vote = df.vthor.map(lambda v: g.VOTE.get(int(v)) if v == v else None)
+for k in g.KEYS:
+    cut[f"vote:{k}"] = (vote == k).values
+cut["vote:any"] = vote.notna().values
+def cat(name, series, groups):
+    for gname in groups:
+        cut[f"{name}:{gname}"] = (series == gname).values
+cat("gender", df.sex.map({1: "Men", 2: "Women"}), g.ORDER["gender"])
+cat("age", pd.Series([g.age_band(a) for a in age], index=df.index), g.ORDER["age"])
+cat("generation", pd.Series([g.generation(b) for b in by], index=df.index), g.ORDER["generation"])
+edu = np.where(df.aeswave == 2001, df.hiqual.map(g.EDU_2001), df.hiqual.map(g.EDU))
+cat("education", pd.Series(edu, index=df.index), g.ORDER["education"])
+cat("housing", df.ownhome.map({1: "Own outright", 2: "Mortgage", 3: "Renting", 4: "Renting"}), g.ORDER["housing"])
+cat("working", df.mainstat.map({1: "Full time", 2: "Part time", 11: "Retired"}), g.ORDER["working"])
+st = df.state.map(g.STATE)
+cat("state", st, g.ORDER["state"][:-1])
+cut["state:Non-NSW/Vic/Qld"] = st.isin(["SA", "WA", "ACT/NT/Tas"]).values
+# 1996 has no state, 1967–79 have no education/housing/working/state: those cuts are empty there, dropped below.
+CUTS = list(cut)
+
+SKIP = {"ID", "aeswave", "weight", "wtcdvdbt"}
+W = df.weight.values.astype(float)
+WAVES = sorted(df.aeswave.unique())
+idx = {w: np.where(y == w)[0] for w in WAVES}
+os.makedirs(os.path.join(REPO, "data/aes-all"), exist_ok=True)
+index = {}
+
+def wq(v, w, q):
+    o = np.argsort(v); v, w = v[o], w[o]
+    c = np.cumsum(w) / w.sum()
+    return float(v[np.searchsorted(c, q)])
+
+for name, meta in inv["vars"].items():
+    if name in SKIP:
+        continue
+    vals = pd.to_numeric(df[name], errors="coerce").values
+    labels = {float(k): v for k, v in meta["values"].items() if float(k) > 0}
+    valid = vals > 0
+    codes_present = np.unique(vals[valid]) if valid.any() else []
+    continuous = len(codes_present) > 30 or (not labels and len(codes_present) > 12)
+    if not valid.any():
+        continue
+    codes = [] if continuous else sorted(set(labels) | set(float(c) for c in codes_present))
+    out = {"label": meta["label"], "kind": "num" if continuous else "cat", "waves": {}}
+    if not continuous:
+        out["codes"] = [int(c) if c == int(c) else c for c in codes]
+        out["names"] = [labels.get(c, "") for c in codes]
+    for w in WAVES:
+        ii = idx[w]
+        if not valid[ii].any():
+            continue
+        wb = {}
+        for cn in CUTS:
+            m = ii[valid[ii] & cut[cn][ii]]
+            if len(m) == 0:
+                continue
+            ww = W[m]; vv = vals[m]
+            cell = {"n": int(len(m))}
+            if continuous:
+                cell["mean"] = round(float((vv * ww).sum() / ww.sum()), 2)
+                cell["q"] = [round(wq(vv, ww, q), 2) for q in (0.25, 0.5, 0.75)]
+            else:
+                tot = ww.sum()
+                cell["d"] = [round(100 * float(ww[vv == c].sum() / tot), 1) for c in codes]
+            wb[cn] = cell
+        out["waves"][str(w)] = wb
+    json.dump(out, open(os.path.join(REPO, "data/aes-all", name + ".json"), "w"), separators=(",", ":"), ensure_ascii=False)
+    index[name] = {"label": meta["label"], "kind": out["kind"], "waves": [int(k) for k in out["waves"]]}
+json.dump({"_about": "Every question in the Australian Election Study integrated file 1967–2025 (v1 general release): weighted distributions by wave, vote and standard group. See .build/analysis/aes-all/extract-all.py for the rules.", "cuts": CUTS, "waves": [int(w) for w in WAVES], "vars": index}, open(os.path.join(REPO, "data/aes-all/index.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(index), "variables written")
