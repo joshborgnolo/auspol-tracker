@@ -1465,6 +1465,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
+  ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the miss is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
   ok(!/Roy Morgan.{0,80}±\s*NaN|NaN/.test(built.split("<script id=\"dawn-data\"")[0]), "results: no NaN in the markup");
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "results: every placeholder filled");

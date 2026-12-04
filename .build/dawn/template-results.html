@@ -66,7 +66,10 @@
 .pv-err thead button{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
 .pv-err thead th[aria-sort] button{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pv-err thead th:last-child{border-left:1px solid var(--rule2)}
-.pv-err td.low,.pv-tbl td.out{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pv-err td.low{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* a miss inside the poll's own margin is a soft green, one beyond it a soft red; see through on light and dark */
+.pv-tbl td.in{background:rgba(46,157,91,.16)}
+.pv-tbl td.out{background:rgba(214,69,58,.15)}
 @media(min-width:900px){.pv-tbl col.nm{width:22%}.pv-tbl thead th{font-size:13px}.pv-tbl td b{font-size:16px}.pv-tbl td small{font-size:12px}.pv-tbl tbody th{font-size:15px}.pv-tbl tbody tr{height:42px}}
 @media(max-width:599px){#primaries .dek,#errors .dek{font-size:13.5px}#primaries .src,#errors .src{font-size:11.5px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}.pv-err thead th{font-size:11px}}
 .pv-err .sm{display:none}
@@ -287,14 +290,14 @@ function primaryTable(){
     const c=PRIMS.find(q=>String(q.year)===sel.value)||PRIMS[0],P=c.parties;
     $('#primaries-h').textContent=c.head;$('#primaries-dek').textContent=c.dek;
     /* beneath a figure: its miss, or the poll's own 95% sampling margin on it; a miss bigger than that margin is shaded */
-    const out=(m,e)=>m!=null&&e!=null&&Math.round(Math.abs(m)*10)/10>Math.round(e*10)/10;
-    const cell=(v,m,cls='',e)=>{const o=out(m,e),c=o?(cls?cls.slice(0,-1)+' out"':' class="out"'):cls;
+    const side=(m,e)=>m==null||e==null?'':Math.round(Math.abs(m)*10)/10>Math.round(e*10)/10?'out':'in';
+    const cell=(v,m,cls='',e)=>{const o=side(m,e),c=o?(cls?cls.slice(0,-1)+' '+o+'"':' class="'+o+'"'):cls;
       return `<td${c}>${v==null?'<b>–</b><small>&nbsp;</small>':`<b>${f1(v)}</b><small>${pview==='moe'?(e==null?'–':'±'+f1(e)):m===undefined?'&nbsp;':m==null?'<span class="sr">not scored</span>&nbsp;':SIGN(m)}</small>`}</td>`};
     const res=`<tr class="res"><th scope="row">Result</th>${P.map(k=>cell(c.result[k])).join('')}${cell(c.tpp,undefined,' class="tp"')}</tr>`;
     $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th></tr></thead><tbody>${res}${c.rows.map(r=>`<tr><th scope="row">${esc(r.firm)}${pview==='moe'?`<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:r.und?`<small>${Math.round(r.und)}% undecided</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k])).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}</tr>`).join('')}</tbody>`;
     /* only the notes this election's rows call for */
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
-    note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure; a bigger miss is shaded.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
+    note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the miss is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
     if(c.rows.some(r=>r.und))note.push('Undecided are shared out before scoring.');
     if(c.year<1993)note.push('“Other” includes the DLP and the Australian Democrats, as the count’s does.');
     const folded=['grn','onp'].filter(k=>P.includes(k)&&c.rows.some(r=>(r.v[k]==null)!==(c.result[k]==null)));
