@@ -2169,6 +2169,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(pi.lanes.map((l) => l.id).join(), "au," + ids.slice(1).join() + ",oecdProdMed", "economy: productivity Increase adds the four to the OECD median");
     const us = pi.lanes.find((l) => l.id === "prodUsLevel"), usRows = M.macro.prodUsLevel.rows, n = usRows.length - 1;
     eq(us.line.at(-1)[1], Math.round((usRows[n].v / usRows[n - 4].v - 1) * 1000) / 10, "economy: the US line ends on its year-on-year change");
+    for (const view of [pi, pa]) {
+      const aus = view.lanes.find((l) => l.id === "au");
+      for (const l of view.lanes.filter((x) => ids.includes(x.id) && x.id !== "au")) ok(l.dates[0] >= aus.dates[0], "economy: " + l.id + " starts no earlier than Australia's line (" + l.dates[0] + " v " + aus.dates[0] + ")");
+    }
+    ok(pi.lanes.find((l) => l.id === "prodUsLevel").dates[0] > M.macro.prodUsLevel.rows[0].date, "economy: the US line is trimmed to Australia's start, the data is not");
+    eq(JSON.stringify(E.since([{ date: "1950-03-31", v: 1 }, { date: "1980-03-31", v: 2 }], "1979-09-30")), JSON.stringify([{ date: "1980-03-31", v: 2 }]), "economy: since drops the earlier rows");
     eq(JSON.stringify(E.yoyRows([{ date: "2025-06-30", v: 100 }, { date: "2026-06-30", v: 102 }])), JSON.stringify([{ date: "2026-06-30", v: 2 }]), "economy: a year-on-year change needs its year-ago quarter");
     eq(JSON.stringify(E.rebaseRows([{ date: "2019-12-31", v: 50 }, { date: "2020-03-31", v: 55 }], "2019-12-31")), JSON.stringify([{ date: "2019-12-31", v: 100 }, { date: "2020-03-31", v: 110.00000000000001 }]), "economy: rebase puts the chosen quarter at 100");
     eq(E.rebaseRows([{ date: "2020-03-31", v: 55 }], "2019-12-31"), null, "economy: no base quarter, no rebased lane");

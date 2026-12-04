@@ -181,6 +181,9 @@ export function yoyRows(rows) {
   return rows.map((r) => ({ date: r.date, p: by.get((+r.date.slice(0, 4) - 1) + r.date.slice(4)), v: r.v }))
     .filter((r) => r.p > 0).map((r) => ({ date: r.date, v: Math.round((r.v / r.p - 1) * 1000) / 10 }));
 }
+/* a comparison line never starts before the Australian line it is set beside (the BLS series opens
+   in 1947, Australia's in 1978); the data keeps every row, the chart drops the early ones */
+export const since = (rows, first) => (rows && first ? rows.filter((r) => r.date >= first) : rows);
 export function rebaseRows(rows, date) {
   const b = rows && rows.find((r) => r.date === date);
   return b ? rows.map((r) => ({ date: r.date, v: r.v / b.v * 100 })) : null;
@@ -1049,7 +1052,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       when: quarterWords(now.date),
       unit: "pct", lanes: [au(rows, m.id === "earn" ? "Wage Price Index" : "Australia", m.id === "earn" ? { abbr: "WPI" } : {}),
         ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })] : []),
-        ...(m.abroad || []).map(([k, name, abbr, color]) => lane(yoyRows(X[k] && X[k].rows), { id: k, name, abbr, color })),
+        ...(m.abroad || []).map(([k, name, abbr, color]) => lane(since(yoyRows(X[k] && X[k].rows), rows[0].date), { id: k, name, abbr, color })),
         ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });
   if (X.giniHilda) living.push({ id: "gini", chip: "Inequality", head: giniHead(X.giniHilda.rows.at(-1)),
@@ -1083,7 +1086,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
         dek: "Index, December quarter 2019 = 100. Japan and Korea are per worker, and the United States is the nonfarm business sector",
         when: quarterWords(now.date), unit: "idx",
         lanes: [au(rows, "Australia"),
-          ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(rebaseRows(X[k] && X[k].rows, REAL_WAGE_REF), { id: k, name, abbr, color }))].filter(Boolean) };
+          ...LIVING.find((m) => m.id === "prod").abroad.map(([k, name, abbr, color]) => lane(since(rebaseRows(X[k] && X[k].rows, REAL_WAGE_REF), X.prodLevel.rows[0].date), { id: k, name, abbr, color }))].filter(Boolean) };
     }
   }
   /* the sector view of Productivity: whole-economy line (ABS) beside the market and non-market ones */
