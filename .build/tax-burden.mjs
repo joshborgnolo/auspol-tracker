@@ -16,6 +16,8 @@
    Run by the daily crosstabs pass (.build/crosstabs-updater.sh). The series are revised, so every
    run reads them whole and writes only on a change.
    - exit 0 success; last line `TAXBURDEN_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
+   - The OECD's server fails at times: a fetch failure leaves the filed figures standing with a
+     warning, and the stale check still applies
    - The OECD keeps old editions of each dataflow beside the newest, and the unversioned URLs and
      version 1.0 are old ones: Revenue Statistics 2.0 (the 2025 edition) runs to 2023 for Australia
      and 2024 for most members, Taxing Wages 2.1 to 2024. Pin the version, check for a newer one
@@ -107,22 +109,31 @@ async function pull(id) {
       return await res.text();
     } catch (e) { last = e; await new Promise((r) => setTimeout(r, 8000 * (n + 1))); }
   }
-  throw new Error(id + ": " + last.message);
+  const err = new Error(id + ": " + last.message);
+  err.fetchFailed = true;
+  throw err;
 }
 
-async function main() {
+export async function main() {
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   const names = new Set([...Object.keys(AREAS), AVERAGE]);
-  const share = yearly(await pull("share"), "REF_AREA");
-  const kinds = yearly(await pull("kinds"), "STANDARD_REVENUE", { REF_AREA: "AUS", SECTOR: "S13" });
-  const wedge = yearly(await pull("wedge"), "REF_AREA");
-  const unknown = [...new Set([...Object.keys(share), ...Object.keys(wedge)])].filter((k) => !names.has(k) && !/OECD/.test(k) && !["EU27_2020", "EA20"].includes(k));
-  const pick = (all, ks) => Object.fromEntries(ks.filter((k) => all[k]?.size).map((k) => [k, run(all[k])]));
-  const next = {
-    share: pick(share, [...Object.keys(AREAS), AVERAGE]),
-    kinds: Object.fromEntries(Object.entries(KINDS).filter(([c]) => kinds[c]?.size).map(([c, n]) => [n, run(kinds[c])])),
-    wedge: pick(wedge, [...Object.keys(AREAS), AVERAGE]),
-  };
+  let unknown = [], next;
+  try {
+    const share = yearly(await pull("share"), "REF_AREA");
+    const kinds = yearly(await pull("kinds"), "STANDARD_REVENUE", { REF_AREA: "AUS", SECTOR: "S13" });
+    const wedge = yearly(await pull("wedge"), "REF_AREA");
+    unknown = [...new Set([...Object.keys(share), ...Object.keys(wedge)])].filter((k) => !names.has(k) && !/OECD/.test(k) && !["EU27_2020", "EA20"].includes(k));
+    const pick = (all, ks) => Object.fromEntries(ks.filter((k) => all[k]?.size).map((k) => [k, run(all[k])]));
+    next = {
+      share: pick(share, [...Object.keys(AREAS), AVERAGE]),
+      kinds: Object.fromEntries(Object.entries(KINDS).filter(([c]) => kinds[c]?.size).map(([c, n]) => [n, run(kinds[c])])),
+      wedge: pick(wedge, [...Object.keys(AREAS), AVERAGE]),
+    };
+  } catch (e) {
+    if (!old || !e.fetchFailed) throw e;
+    console.log("warning OECD not read (" + e.message + "); the figures on file stand");
+    next = { share: old.share, kinds: old.kinds, wedge: old.wedge };
+  }
   const bad = guard(next, old);
   if (bad.length) { console.error(bad.slice(0, 8).join("\n")); process.exit(2); }
   const about = "Behind the tax chart on Dawn’s economy page, all from the OECD. Each series: from, its first year, and v, a value for every year after. share: total tax revenue of general government as a % of GDP, by OECD country code, and OECD_REP, the OECD’s unweighted average (Revenue Statistics, DF_RSOECD). kinds: Australia’s share split by income, goods, social, payroll, property and other taxes, as a % of GDP. wedge: Taxing Wages’ average tax wedge for a single worker on the average wage, % of labour cost (DF_TW_COMP, AV_TW). Built by .build/tax-burden.mjs, never hand-edit.";

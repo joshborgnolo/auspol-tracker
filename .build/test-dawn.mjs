@@ -1985,7 +1985,30 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(["au", "nzl", "usa", "gbr"].map((id) => yr(lane(T.wedgeAbroad, id), 2007) + "," + yr(lane(T.wedgeAbroad, id), 2010)).join(" "), "27.7,26.8 21.1,17.0 30.9,30.8 34.1,32.6", "tax: the wedge countries");
     eq([yr(T.wedge[0], 2000), yr(T.wedge[0], 2001)].join(), "31.0,27.6", "tax: the wedge at the GST");
     const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
-    ok(page.includes(T.head.share) && page.includes('id="tax-btn"'), "tax: the built page carries the tax chart and its head"); }
+    ok(page.includes(T.head.share) && page.includes('id="tax-btn"'), "tax: the built page carries the tax chart and its head");
+    const taxPath = path.join(ROOT, "data", "tax-burden.json"), filed = fs.readFileSync(taxPath, "utf8");
+    const realFetch = globalThis.fetch, realTimeout = globalThis.setTimeout, realLog = console.log, lines = [];
+    try {
+      console.log = (line) => lines.push(line);
+      globalThis.fetch = async () => new Response("Internal server error", { status: 500 });
+      globalThis.setTimeout = (fn) => { fn(); };
+      await TB.main();
+    } finally {
+      console.log = realLog;
+      globalThis.fetch = realFetch;
+      globalThis.setTimeout = realTimeout;
+    }
+    eq(lines[0], "warning OECD not read (share: HTTP 500); the figures on file stand", "tax: an OECD outage keeps the filed figures with a warning");
+    ok(lines.at(-1).startsWith('TAXBURDEN_STATUS {"changed":false'), "tax: an OECD outage leaves the series unchanged");
+    try {
+      console.log = (line) => lines.push(line);
+      globalThis.fetch = async () => new Response("not csv", { status: 200 });
+      await assert.rejects(TB.main(), /no column REF_AREA/);
+    } finally {
+      console.log = realLog;
+      globalThis.fetch = realFetch;
+    }
+    eq(fs.readFileSync(taxPath, "utf8"), filed, "tax: failed reads never rewrite the file"); }
   /* debt: the IMF's government debt as a share of GDP */
   { const PD = await import("./public-debt.mjs"), Dt = EC.debt, last = DEBTDATA.projectFrom - 1;
     eq(PD.guard(DEBTDATA, null, DEBTDATA.projectFrom).length, 0, "debt: the filed series pass the guard");
