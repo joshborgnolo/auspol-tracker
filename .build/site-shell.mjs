@@ -96,6 +96,7 @@ export const SHELL_PAGES = [
   { file: "model/index.html", menu: "model" },              // the Election model: built by .build/model/assemble.mjs (+ export.mjs), a ☰ menu page outside the main build (TABS' ext entry "model")
   { file: "map/index.html", menu: "map" },                  // Electoral map: built by .build/map/assemble.mjs, a ☰ menu page outside the main build (TABS' ext entry); /maps/ is a redirect stub (2026-11-07, from the same-day /map/ → /maps/ → /map/ rename dance)
   { file: "old/feedback/index.html", page: "feedback" },
+  { file: "downloads/index.html", page: "downloads" },        // hand-maintained: every dataset as CSV (poll CSVs built in the browser from data/*.json; archive files link to /data/)
   { file: "provenance/index.html", page: "archives" },        // hand-maintained: the Provenance hub (moved from /archives/ 2026-10-24, which reverted to a redirect stub)
   { file: "archives/newspoll/index.html", page: "archives" },
   { file: "archives/acnielsen/index.html", page: "archives" },

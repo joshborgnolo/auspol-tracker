@@ -2499,6 +2499,10 @@ ${FRONT_DIRS.map((dir) => `  <url>
     <lastmod>${ARCHIVE_STAMP}</lastmod>
   </url>
   <url>
+    <loc>${SITE_URL}downloads/</loc>
+    <lastmod>${dataStamp}</lastmod>
+  </url>
+  <url>
     <loc>${SITE_URL}archives/newspoll/</loc>
     <lastmod>${ARCHIVE_STAMP}</lastmod>
   </url>
