@@ -41,6 +41,7 @@ jobs:
           mkdir pagesite
           rsync -a \
             --exclude=/.git \
+            --exclude=/pagesite \
             --exclude=/.build \
             --exclude=/.claude \
             --exclude=/.github \
