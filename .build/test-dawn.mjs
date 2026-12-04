@@ -1449,6 +1449,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(r && Number.isInteger(s.n) && s.n >= 500 && s.source.length > 0, `sizes ${s.year} ${s.firm}: a final poll in the table, an integer n, a source`);
     if (r) eq(r.n, s.n, `sizes ${s.year} ${s.firm}: carried to the row`);
   }
+  /* the site's aggregate going into each election: the history's polling-day estimate, the count plus its miss */
+  const VT = D.voteHistory.terms;
+  for (const c of PR) {
+    const t = VT.find((q) => q.src === c.year), usable = t && t.miss.alp != null && t.miss.lnp != null && t.miss.oth != null;
+    eq(!!c.agg, !!usable, `aggregate ${c.year}: a row exactly where the history measured a polling-day estimate`);
+    if (!c.agg) continue;
+    const vs = M.PRIM.map((k) => c.agg.v[k]).filter((x) => x != null);
+    near(vs.reduce((s, x) => s + x, 0), 100, 0.1, `aggregate ${c.year}: shares total 100`);
+    for (const k of ["alp", "lnp"]) near(c.agg.v[k] - c.result[k], c.agg.miss[k], 0.011, `aggregate ${c.year} ${k}: the miss is the aggregate less the count`);
+    if (c.agg.tpp) near(c.agg.tpp[0] - c.tpp, c.agg.tpp[1], 0.011, `aggregate ${c.year}: the 2PP miss is the aggregate less the count`);
+  }
+  ok(PR.find((q) => q.year === 2025).agg && PR.find((q) => q.year === 2025).agg.tpp, "aggregate: present for 2025, with its 2PP");
   eq(PR.find((q) => q.year === 2019).rows.find((x) => x.firm === "Roy Morgan").n, 1265, "sizes: Roy Morgan 2019 from its release");
   eq(PR.find((q) => q.year === 2019).rows.find((x) => x.firm === "Newspoll").n, 3008, "sizes: Newspoll 2019 is 3,008, not the repo’s 3,038");
   for (const c of PR) for (const x of c.rows) {

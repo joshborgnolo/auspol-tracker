@@ -219,6 +219,18 @@ export function errorDek(rows) {
   return errorGate(rows) === "unknown" ? base + " A poll’s sample size is missing, so whether the lead beats sampling error can’t be tested." : base;
 }
 
+/* the site's own aggregate going into an election: the vote history's polling-day estimate (its term's
+   readings less house leans, 21-day window, recency weights), which is the count plus the miss the
+   history records. The count-corrected line is not this; an election with no dated final poll in its
+   last three weeks has none. Parties the history folds into Others are scored as the polls' are. */
+export function aggregate(D, year, result) {
+  const t = ((D.voteHistory && D.voteHistory.terms) || []).find((q) => q.src === year);
+  if (!t || t.miss.alp == null || t.miss.lnp == null || t.miss.oth == null) return null;
+  const at = (k) => (t.lanes.includes(k) && t.miss[k] != null ? r2(t.close[k] + t.miss[k]) : null);
+  const row = primaryRow({ alp: at("alp"), lnp: at("lnp"), grn: at("grn"), onp: at("onp"), oth: at("oth") }, result);
+  return { v: row.v, miss: row.miss, tpp: t.miss.tpp == null ? null : [r2(t.close.tpp + t.miss.tpp), r2(t.miss.tpp)] };
+}
+
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
 export function primaries(D, source, sizes = {}) {
   const sizeOf = (year, firm) => { const q = (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.n : null; };
@@ -239,7 +251,7 @@ export function primaries(D, source, sizes = {}) {
       /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
       r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
     }
-    return { year: c.year, result, tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
+    return { year: c.year, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
       rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
   });
 }

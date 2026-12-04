@@ -58,6 +58,8 @@
 .pv-tbl .res th,.pv-tbl .res td b{font-weight:700}
 .pv-tbl td small{display:block;font-size:11px;color:var(--mute)}
 .pv-tbl .res{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pv-tbl .agg{border-bottom:1px solid var(--rule2);font-style:italic}
+.pv-tbl .agg th,.pv-tbl .agg td b,.pv-tbl .agg td small,.pv-tbl .agg th small{font-style:italic}
 .pv-tbl .res th{padding-left:4px}
 .pv-tbl .tp{border-left:1px solid var(--rule2)}
 #primaries .pick,#errors .pick{position:relative}
@@ -74,7 +76,7 @@
 @media(max-width:599px){#primaries .dek,#errors .dek{font-size:13.5px}#primaries .src,#errors .src{font-size:11.5px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}.pv-err thead th{font-size:11px}}
 .pv-err .sm{display:none}
 @media(max-width:430px){.pv-err .sm{display:inline}.pv-err col.nm{width:23%}}
-@media(max-width:599px) and (max-height:760px){.pv-tbl tbody tr{height:32px}}
+@media(max-width:599px) and (max-height:760px){.pv-tbl tbody tr{height:30px}}
 @media(max-width:359px){.pv-err thead th{font-size:8.5px}.pv-err col.nm{width:21%}.pv-tbl tbody th{font-size:11.5px}.pv-tbl thead th{font-size:10.5px}.pv-tbl td b{font-size:12px}.pv-tbl td small{font-size:10px}}
 @media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:29px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2,#errors h2{font-size:23px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}}
 
@@ -285,6 +287,7 @@ function electionChart(onPick){
 /* ---------- each final poll's primary votes, an election at a time ---------- */
 const PRIMS=DATA.primaries,PNAMES={alp:['Labor','var(--alp)'],lnp:['L/NP','var(--lnp)'],grn:['Greens','var(--grn)'],onp:['ON','var(--on)'],oth:['Other','var(--mute)']};
 let pview='miss';
+const ag0=c=>!!c.agg;
 function primaryTable(){
   const sel=$('#pv-year');
   function paint(){
@@ -295,10 +298,12 @@ function primaryTable(){
     const cell=(v,m,cls='',e)=>{const o=side(m,e),c=o?(cls?cls.slice(0,-1)+' '+o+'"':' class="'+o+'"'):cls;
       return `<td${c}>${v==null?'<b>–</b><small>&nbsp;</small>':`<b>${f1(v)}</b><small>${pview==='moe'?(e==null?'–':'±'+f1(e)):m===undefined?'&nbsp;':m==null?'<span class="sr">not scored</span>&nbsp;':SIGN(m)}</small>`}</td>`};
     const res=`<tr class="res"><th scope="row">Result</th>${P.map(k=>cell(c.result[k])).join('')}${cell(c.tpp,undefined,' class="tp"')}</tr>`;
-    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th></tr></thead><tbody>${res}${c.rows.map(r=>`<tr><th scope="row">${esc(r.firm)}${pview==='moe'?`<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:r.und?`<small>${Math.round(r.und)}% undecided</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k])).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}</tr>`).join('')}</tbody>`;
+    const ag=c.agg,aggRow=ag?`<tr class="agg"><th scope="row">Aggregate<small>site, on polling day</small></th>${P.map(k=>cell(ag.v[k],pview==='moe'?undefined:ag.miss[k])).join('')}${ag.tpp?cell(ag.tpp[0],pview==='moe'?undefined:ag.tpp[1],' class="tp"'):'<td class="tp"><b>–</b><small>&nbsp;</small></td>'}</tr>`:'';
+    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th></tr></thead><tbody>${res}${aggRow}${c.rows.map(r=>`<tr><th scope="row">${esc(r.firm)}${pview==='moe'?`<small>${r.n?'n '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:r.und?`<small>${Math.round(r.und)}% undecided</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k])).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}</tr>`).join('')}</tbody>`;
     /* only the notes this election's rows call for */
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
     note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the miss is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
+    if(ag0(c))note.push('Aggregate: the site’s own estimate going into polling day, before the count; its 2PP is on last-election flows.');
     if(c.rows.some(r=>r.und))note.push('Undecided are shared out before scoring.');
     if(c.year<1993)note.push('“Other” includes the DLP and the Australian Democrats, as the count’s does.');
     const folded=['grn','onp'].filter(k=>P.includes(k)&&c.rows.some(r=>(r.v[k]==null)!==(c.result[k]==null)));
