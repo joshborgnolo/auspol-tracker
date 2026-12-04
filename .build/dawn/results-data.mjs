@@ -111,7 +111,8 @@ export function primaryRow(p, result) {
     if (v[k] == null || result[k] == null) return [k, null];
     return [k, r2(k === "oth" ? (v.oth + lone(v, result)) * scale - (result.oth + lone(result, v)) : v[k] * scale - result[k])];
   }));
-  return { v, miss, und, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
+  const share = Object.fromEntries(PRIM.map((k) => [k, v[k] == null ? null : (k === "oth" ? v.oth + lone(v, result) : v[k]) * scale]));
+  return { v, miss, share, und, avg: r2(mean(Object.values(miss).filter((m) => m != null).map(Math.abs))) };
 }
 
 /* the count as the primaries panel reads it: a party with no vote recorded had none to poll */
@@ -148,24 +149,40 @@ export function errorParties(rows, result) {
   return PRIM.filter((k) => k === "oth" || (result[k] != null && rows.every((r) => r.v[k] != null)));
 }
 
-export function errorsOf(v, result, parties) {
-  const shares = (o) => {
-    const a = parties.map((k) => (k === "oth" ? PRIM.filter((q) => q === "oth" || !parties.includes(q)).reduce((t, q) => t + (o[q] || 0), 0) : o[k]));
-    const sum = a.reduce((t, x) => t + x, 0);
-    return a.map((x) => (100 * x) / sum);
-  };
-  const p = shares(v), c = shares(result), e = p.map((x, i) => x - c[i]), abs = e.map(Math.abs), top = abs.indexOf(Math.max(...abs));
+const sharesOf = (o, parties) => {
+  const a = parties.map((k) => (k === "oth" ? PRIM.filter((q) => q === "oth" || !parties.includes(q)).reduce((t, q) => t + (o[q] || 0), 0) : o[k]));
+  const sum = a.reduce((t, x) => t + x, 0);
+  return a.map((x) => (100 * x) / sum);
+};
+
+/* ---- sampling error, from the poll's own sample size ----
+   A party's 95% margin is 1.96 x sqrt(p(1-p)/n) with n the poll's respondents and p the share it found
+   for that party. It is the margin of a simple random sample: weighting and panel designs widen a real
+   poll's, so a miss inside it is not proof of a good poll. */
+export const Z95 = 1.96;
+export const moeOf = (shareP, n) => (n > 0 && shareP != null ? Z95 * Math.sqrt((shareP / 100) * (1 - shareP / 100) / n) * 100 : null);
+const r1 = (x) => Math.round(x * 10) / 10;
+/* the average miss across parties has sampling noise of its own. With the count as the truth, each
+   party's miss is about normal with its standard error, and an absolute normal has variance
+   (1 - 2/pi) of its square; treating the parties as independent, the average's sd follows. */
+export function maeNoise(result, parties, n) {
+  if (!(n > 0)) return null;
+  const c = sharesOf(result, parties);
+  return Math.sqrt(c.reduce((t, x) => t + (1 - 2 / Math.PI) * (x * (100 - x)) / n, 0)) / parties.length;
+}
+
+export function errorsOf(v, result, parties, n) {
+  const p = sharesOf(v, parties), c = sharesOf(result, parties), e = p.map((x, i) => x - c[i]), abs = e.map(Math.abs), top = abs.indexOf(Math.max(...abs));
   /* Kullback-Leibler of the count from the poll, natural log, times 100; a party the poll gave
      nothing and the count gave something has no finite value */
   const kl = p.some((x, i) => x <= 0 && c[i] > 0) ? null : 100 * c.reduce((t, x, i) => t + (x > 0 ? (x / 100) * Math.log(x / p[i]) : 0), 0);
   const r4 = (x) => Math.round(x * 1e4) / 1e4;
   return { mis: r4(abs.reduce((t, x) => t + x, 0) / 2), mae: r4(mean(abs)), rmse: r4(Math.sqrt(mean(e.map((x) => x * x)))),
-    max: r4(abs[top]), maxAt: parties[top], kl: kl == null ? null : r4(kl) };
+    max: r4(abs[top]), maxAt: parties[top], kl: kl == null ? null : r4(kl), maeSd: maeNoise(result, parties, n) };
 }
 
 /* who came closest on most of the five. A measure level at the precision printed counts for each */
-export function errorHead(year, rows) {
-  if (rows.length === 1) return `In ${year} ${rows[0].firm}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
+export function errorLeaders(rows) {
   const wins = new Map(rows.map((r) => [r.firm, 0])), shared = new Set();
   for (const [m, d] of MEASURES) {
     const shown = rows.filter((r) => r.err[m] != null).map((r) => [r.firm, +r.err[m].toFixed(d)]), low = Math.min(...shown.map((q) => q[1]));
@@ -173,40 +190,68 @@ export function errorHead(year, rows) {
     for (const firm of at) { wins.set(firm, wins.get(firm) + 1); if (at.length > 1) shared.add(firm); }
   }
   const top = Math.max(...wins.values()), lead = [...wins].filter(([, k]) => k === top).map(([f]) => f);
+  return { top, lead, level: lead.some((f) => shared.has(f)) };
+}
+/* a lead on most measures is only called "closest" when the leaders' average miss beats the best of
+   the rest by more than sampling noise could produce (95%, from the two polls' own sample sizes).
+   "clear": it does; "within": it does not; "unknown": a sample size is missing so it can't be tested */
+export function errorGate(rows) {
+  const { top, lead } = errorLeaders(rows);
+  if (rows.length === 1 || top < 3 || lead.length > 2) return null;
+  const rest = rows.filter((r) => !lead.includes(r.firm));
+  if (!rest.length) return "clear";
+  const L = rows.filter((r) => lead.includes(r.firm)), worst = L.reduce((a, b) => (b.err.mae > a.err.mae ? b : a)), best = rest.reduce((a, b) => (b.err.mae < a.err.mae ? b : a));
+  if (worst.err.maeSd == null || best.err.maeSd == null) return "unknown";
+  return best.err.mae - worst.err.mae > Z95 * Math.hypot(worst.err.maeSd, best.err.maeSd) ? "clear" : "within";
+}
+export function errorHead(year, rows) {
+  if (rows.length === 1) return `In ${year} ${rows[0].firm}’s final poll put ${f1(rows[0].err.mis)}% of the vote with the wrong party`;
+  const { top, lead, level } = errorLeaders(rows);
   if (top < 3 || lead.length > 2) return `In ${year} no one final poll came closest on most measures`;
-  const on = top === 5 ? "all five measures" : `${nw(top)} of the five measures`;
-  const level = lead.some((f) => shared.has(f));
-  return `In ${year} ${list(lead)} ${lead.length > 1 ? "were each" : "was"} closest${level ? ", or joint closest," : ""} on ${on}`;
+  const on = top === 5 ? "all five measures" : `${nw(top)} of the five measures`, gate = errorGate(rows);
+  if (gate === "clear") return `In ${year} ${list(lead)} ${lead.length > 1 ? "were each" : "was"} closest${level ? ", or joint closest," : ""} on ${on}`;
+  const who = `${list(lead)} ${lead.length > 1 ? "were each" : "was"} nearest`;
+  return gate === "within" ? `In ${year} ${who} on ${on}, but not by more than sampling error` : `In ${year} ${who}${level ? ", or level for nearest," : ""} on ${on}`;
 }
 export function errorDek(rows) {
-  return rows.length === 1 ? "How far the one final poll’s primary votes were from the count. Smaller is closer."
-    : "Each final poll’s primaries against the result. Smaller is closer; sort by any column.";
+  if (rows.length === 1) return "How far the one final poll’s primary votes were from the count. Smaller is closer.";
+  const base = "Each final poll’s primaries against the result. Smaller is closer; sort by any column.";
+  return errorGate(rows) === "unknown" ? base + " A poll’s sample size is missing, so whether the lead beats sampling error can’t be tested." : base;
 }
 
-export function primaries(D, source) {
+const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
+export function primaries(D, source, sizes = {}) {
+  const sizeOf = (year, firm) => { const q = (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.n : null; };
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      return { firm: h.firm, date: h.date, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+      const n = sizeOf(c.year, h.firm), row = { firm: h.firm, date: h.date, n, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+      row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
+      row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
+      return row;
     }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
     const errParties = errorParties(rows, result);
-    for (const r of rows) r.err = errorsOf(r.v, result, errParties);
+    for (const r of rows) {
+      r.err = errorsOf(r.v, result, errParties, r.n);
+      /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
+      r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
+    }
     return { year: c.year, result, tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
       rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
   });
 }
 
-export function resultsData(D, source) {
+export function resultsData(D, source, sizes) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source) };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes) };
 }
 
 /* the opening panel, as published */

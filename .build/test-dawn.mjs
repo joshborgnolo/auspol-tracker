@@ -52,6 +52,8 @@ const r1 = (v) => Math.round(v * 10) / 10;
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; };
 const eq = (a, b, m) => { assert.equal(a, b, m); n++; };
+const near = (a, b, tol, m) => { assert.ok(Math.abs(a - b) <= tol, `${m}: ${a} v ${b}`); n++; };
+const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 
 /* demographics' comparison sentences name every party in its Dawn colour */
 {
@@ -1365,7 +1367,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
   const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
-  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC), R = P.readings.pub, S = D.accuracy;
+  const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-sizes.json"), "utf8"));
+  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
   eq(R.cycles.length, S.cycles.length, "results: every election");
@@ -1424,12 +1427,36 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const e = x.err;
     ok(e.mae <= e.rmse + 1e-3 && e.rmse <= e.max + 1e-3 && e.max <= e.mis + 1e-3 && Math.abs(e.mis - (e.mae * c.errParties.length) / 2) < 1e-3 && e.kl >= -1e-9, `errors ${c.year} ${x.firm}: the measures keep their order`);
   }
-  const er = (firm, mis, mae, rmse, max, kl) => ({ firm, err: { mis, mae, rmse, max, kl } });
+  const er = (firm, mis, mae, rmse, max, kl, maeSd = 0.05) => ({ firm, err: { mis, mae, rmse, max, kl, maeSd } });
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on all five measures", "errors: one poll leads");
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 2, 2, 2, 2)]), "In 2000 A was closest, or joint closest, on all five measures", "errors: level as printed is joint");
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 3, 3), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on three of the five measures", "errors: most measures");
   eq(M.errorHead(2000, [er("A", 1, 1, 3, 3, 3), er("B", 2, 2, 1, 1, 3), er("C", 3, 3, 3, 3, 1)]), "In 2000 no one final poll came closest on most measures", "errors: split");
   eq(M.errorHead(2000, [er("A", 3.44, 1, 1, 1, 1)]), "In 2000 A’s final poll put 3.4% of the vote with the wrong party", "errors: a lone poll");
+  /* sampling error: each poll's own sample and the share it found */
+  near(M.moeOf(50, 1000), 3.0996, 1e-3, "moe: 50% on 1,000 is the familiar 3.1");
+  near(M.moeOf(6.5, 1368), 1.3064, 1e-3, "moe: a small share on its own poll's sample");
+  ok(M.moeOf(33, 4100) < M.moeOf(33, 1000) && M.moeOf(6, 1500) < M.moeOf(30, 1500), "moe: shrinks with the sample, grows with the share");
+  eq(M.moeOf(33, null), null, "moe: no sample size, no margin");
+  eq(M.moeOf(null, 1000), null, "moe: no share, no margin");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, 0.5), er("B", 2, 2, 2, 2, 2, 0.5)]), "In 2000 A was nearest on all five measures, but not by more than sampling error", "errors: a lead inside the noise is not closest");
+  eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1, null), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was nearest on all five measures", "errors: untestable lead is only nearest");
+  ok(/can’t be tested/.test(M.errorDek([er("A", 1, 1, 1, 1, 1, null), er("B", 2, 2, 2, 2, 2)])) && !/can’t be tested/.test(M.errorDek([er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)])), "errors: the dek says when the test could not be run");
+  /* the sizes file: every entry is a real final poll, with a source */
+  for (const s of SIZES.polls) {
+    const c = PR.find((q) => q.year === s.year), r = c && c.rows.find((x) => x.firm.toLowerCase().replace(/[^a-z]/g, "") === s.firm.toLowerCase().replace(/[^a-z]/g, ""));
+    ok(r && Number.isInteger(s.n) && s.n >= 500 && s.source.length > 0, `sizes ${s.year} ${s.firm}: a final poll in the table, an integer n, a source`);
+    if (r) eq(r.n, s.n, `sizes ${s.year} ${s.firm}: carried to the row`);
+  }
+  eq(PR.find((q) => q.year === 2019).rows.find((x) => x.firm === "Roy Morgan").n, 1265, "sizes: Roy Morgan 2019 from its release");
+  eq(PR.find((q) => q.year === 2019).rows.find((x) => x.firm === "Newspoll").n, 3008, "sizes: Newspoll 2019 is 3,008, not the repo’s 3,038");
+  for (const c of PR) for (const x of c.rows) {
+    if (!x.n) { ok(x.err.out == null && x.err.maeSd == null && PRIM_.every((k) => x.moe[k] == null), `margins ${c.year} ${x.firm}: no size, no margin or count`); continue; }
+    const again = c.errParties.filter((k) => Math.round(Math.abs(x.miss[k]) * 10) / 10 > Math.round(x.moe[k] * 10) / 10).length;
+    eq(x.err.out, again, `margins ${c.year} ${x.firm}: past-margin count as the cells shade it`);
+    ok(x.err.out >= 0 && x.err.out <= c.errParties.length, `margins ${c.year} ${x.firm}: count within the parties scored`);
+    for (const k of PRIM_) if (x.share[k] != null) near(x.moe[k], 1.96 * Math.sqrt((x.share[k] / 100) * (1 - x.share[k] / 100) / x.n) * 100, 1e-9, `margins ${c.year} ${x.firm} ${k}: from its own share and sample`);
+  }
   /* the built page */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-pvr-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
@@ -1438,6 +1465,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
+  ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
+  ok(!/Roy Morgan.{0,80}±\s*NaN|NaN/.test(built.split("<script id=\"dawn-data\"")[0]), "results: no NaN in the markup");
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "results: every placeholder filled");
   new vm.Script(built.slice(built.lastIndexOf("<script>", built.indexOf("function electionChart")) + 8, built.indexOf("</script>", built.indexOf("function electionChart")))); n++;
   const E = P.heads.pub;
