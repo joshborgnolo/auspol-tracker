@@ -15532,6 +15532,11 @@ function dawnTheme(T) {
 /* the key's rows, dealt to the page: the basis's own settings over the map, with the
    State, Seat type and city chips, Draw under the map, and the notes down with the seat's figures. The rows
    move as they are, so the map's own clicks and menus still work on them */
+// the Election menu's wording: federal keeps "2025 election" / "Today"; a state's frame says whose it is
+function dawnYearLabel(y, name) {
+  if (!STATE_YEARS.has(y)) return y === "now" ? "Today" : y + " election";
+  return isNowY(y) ? name + " today" : name + " 20" + String(y).slice(-2) + " election";
+}
 function dawnSync() {
   if (!dawnOn()) return;
   const el = $("#legend"), m = M(); if (!el || !m) return;
@@ -15552,7 +15557,7 @@ function dawnSync() {
   slot("#dm-notes", notes);
   const s = S.sel;
   document.dispatchEvent(new CustomEvent("dawn-map", { detail: {
-    year: S.year, years: YEARS_FED, lens: S.lens === "senpref" ? "flow" : S.lens, lenses: yearLenses(S.year),
+    year: S.year, years: YEARS_FED, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name)]) })), lens: S.lens === "senpref" ? "flow" : S.lens, lenses: yearLenses(S.year),
     level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
   } }));
 }

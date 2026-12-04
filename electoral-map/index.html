@@ -855,7 +855,7 @@ rpBtn.addEventListener('click',e=>{
 const mapSec=$('#map'),seatSec=$('#seat'),yearSel=$('#dm-year'),basisSel=$('#dm-basis');
 const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth'});
 const BASIS={informal:'Informality'};
-const yv=v=>v==='now'?v:+v;
+const yv=v=>/^\d+$/.test(v)?+v:v;
 /* on a big screen the seat's figures sit in the column left of the map, not on the page below
    (the same question the stylesheet asks); they move whole, so the map's clicks still work on them */
 const big=matchMedia('(min-width:1100px) and (min-height:600px)'),side=$('#dm-side'),info=$('#dm-info');
@@ -868,7 +868,7 @@ let shown=null;
 document.addEventListener('dawn-map',e=>{
   const was=shown,d=shown=e.detail;
   if(big.matches&&was&&(was.level!==d.level||was.seat!==d.seat))sideUp();
-  const yh=d.years.join();if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=[...d.years].reverse().map(y=>`<option value="${y}">${y==='now'?'Today':y+' election'}</option>`).join('')}
+  const yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map((l,i)=>{const o=l.ys.map(([y,t])=>`<option value="${y}">${esc(t)}</option>`).join('');return i?`<optgroup label="${esc(l.name)}">${o}</optgroup>`:o}).join('')}
   yearSel.value=String(d.year);
   const bh=d.lenses.map(l=>l.id).filter(i=>i!=='senpref').join();
   if(basisSel.dataset.k!==bh){basisSel.dataset.k=bh;basisSel.innerHTML=d.lenses.filter(l=>l.id!=='senpref').map(l=>`<option value="${l.id}">${BASIS[l.id]||l.label}</option>`).join('')}
@@ -942,7 +942,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 </script>
 <script src="/map/vendor/d3-7.9.0.min.js"></script>
 <script src="/map/vendor/topojson-client-3.1.0.min.js"></script>
-<script src="/map/map.js?v=530854e8"></script>
+<script src="/map/map.js?v=fef2c017"></script>
 <script defer src="../ticker.7400b89c.js"></script>
 <script>
 const clearPageNumber=(()=>{/* Shared page-number shortcuts for the Dawn menu. The build turns this into a
