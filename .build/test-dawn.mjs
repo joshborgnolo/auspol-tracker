@@ -2116,10 +2116,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(Math.abs(earnActual.lanes[1].line.find((p) => p[0] > 2012.3 && p[0] < 2012.5)[1] - 100) < 0.05, "economy: weekly earnings start level at 100 in May 2012");
   eq(earnActual.when, EC.living.find((m) => m.id === "earn").when, "economy: both Earnings views date to the same quarter");
   const wrows = (a, b) => [{ date: "2019-12-31", v: a }, { date: "2026-09-30", v: b }];
-  eq(E.realWageHead(wrows(102.8, 98.3)), "Real hourly wage rates are 4.4% below their level at the end of 2019", "economy: below the end-2019 level");
-  eq(E.realWageHead(wrows(100, 103)), "Real hourly wage rates are 3.0% above their level at the end of 2019", "economy: above it");
-  eq(E.realWageHead(wrows(100, 99.7)), "Real hourly wage rates are about where they were at the end of 2019", "economy: under half a percent is about the same");
-  eq(E.livingHead("Real hourly wage rates", -0.4), "Real hourly wage rates are down 0.4% on a year earlier", "economy: wage rates are plural");
+  eq(E.realWageHead(wrows(102.8, 98.3)), "The real Wage Price Index is 4.4% below its level at the end of 2019", "economy: below the end-2019 level");
+  eq(E.realWageHead(wrows(100, 103)), "The real Wage Price Index is 3.0% above its level at the end of 2019", "economy: above it");
+  eq(E.realWageHead(wrows(100, 99.7)), "The real Wage Price Index is about where it was at the end of 2019", "economy: under half a percent is about the same");
+  eq(E.livingHead("The real Wage Price Index", -0.4), "The real Wage Price Index is down 0.4% on a year earlier", "economy: the index is singular");
 
   /* preference flows */
   const P = await import("./dawn/prefs-data.mjs");

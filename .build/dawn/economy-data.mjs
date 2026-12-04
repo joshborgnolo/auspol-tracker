@@ -143,28 +143,28 @@ export function inflationHead(v) {
 }
 export const LIVING = [
   { id: "hhdi", chip: "Household income", the: "Real household income per person", k: "hhdi", oecd: [], q: true },
-  /* Earnings leads with hourly rates of pay (the Wage Price Index), what the press and the RBA mean
+  /* Earnings leads with the Wage Price Index (pay for the same jobs), what the press and the RBA mean
      by real wages; full-time weekly earnings ride beside it as the second line. The two part company
      because weekly earnings also move with hours and with who holds a full-time job: from 2012 to
      2026 they climbed about 7 points further. */
-  { id: "earn", chip: "Earnings", the: "Real hourly wage rates", k: "wpiReal", q: true, oecd: [["oecdWageMed", "OECD median wage"]] },
+  { id: "earn", chip: "Earnings", the: "The real Wage Price Index", k: "wpiReal", q: true, oecd: [["oecdWageMed", "OECD median wage"]] },
   { id: "gdppc", chip: "GDP per person", the: "Real GDP per person", k: "gdppc", oecd: [["oecdGdppc", "OECD"]], q: true },
   { id: "prod", chip: "Productivity", the: "Productivity, GDP per hour worked,", k: "prod", oecd: [["oecdProdMed", "OECD median per worker"]], q: true },
 ];
 export function livingHead(the, v) {
-  const pl = /earnings|rates/.test(the);
+  const pl = /earnings/.test(the);
   if (Math.abs(v) < 0.05) return the + (pl ? " are" : " is") + " unchanged on a year earlier";
   return the + (pl ? " are " : " is ") + (v > 0 ? "up " : "down ") + f1(Math.abs(v)) + "% on a year earlier";
 }
-/* where real hourly wage rates stand against the end of 2019, the pre-pandemic level the debate
+/* where the real Wage Price Index stands against the end of 2019, the pre-pandemic level the debate
    measures recovery by; under half a percent is "about" it */
 export const REAL_WAGE_REF = "2019-12-31";
 export function realWageHead(rows) {
   const ref = rows.find((r) => r.date === REAL_WAGE_REF), now = rows.at(-1);
-  if (!ref) return "Real hourly wage rates are " + f1(now.v) + " on an index of 100 in mid-2012";
+  if (!ref) return "The real Wage Price Index is " + f1(now.v) + ", against 100 in mid-2012";
   const d = (now.v / ref.v - 1) * 100;
-  if (Math.abs(d) < 0.5) return "Real hourly wage rates are about where they were at the end of 2019";
-  return "Real hourly wage rates are " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " their level at the end of 2019";
+  if (Math.abs(d) < 0.5) return "The real Wage Price Index is about where it was at the end of 2019";
+  return "The real Wage Price Index is " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " its level at the end of 2019";
 }
 export const giniHead = (r) => "Income inequality was " + r.v.toFixed(3) + " on HILDA’s latest reading, for " + fy(r.date);
 export const UNEMP_MOVE = 0.4;
@@ -1017,7 +1017,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     return { id: m.id, chip: m.chip, head: livingHead(m.the, now.v),
       dek: "% change on a year earlier, after inflation" + (m.q ? ", quarterly" : ""),
       when: quarterWords(now.date),
-      unit: "pct", lanes: [au(rows, m.id === "earn" ? "Hourly rates of pay" : "Australia", m.id === "earn" ? { abbr: "Rates" } : {}),
+      unit: "pct", lanes: [au(rows, m.id === "earn" ? "Wage Price Index" : "Australia", m.id === "earn" ? { abbr: "WPI" } : {}),
         ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })] : []),
         ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });
@@ -1038,7 +1038,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     livingActual.earn = { id: "earn", chip: "Earnings", head: realWageHead(rows),
       dek: "Real index, June quarter 2012 = 100 for both lines",
       when: quarterWords(now.date), unit: "idx",
-      lanes: [au(rows, "Hourly rates of pay", { abbr: "Rates" }),
+      lanes: [au(rows, "Wage Price Index", { abbr: "WPI" }),
         lane(aweIdx, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })].filter(Boolean) };
   }
 
