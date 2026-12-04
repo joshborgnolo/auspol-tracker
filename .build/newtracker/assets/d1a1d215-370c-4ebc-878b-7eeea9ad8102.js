@@ -9339,7 +9339,7 @@ function infoTerms(D) {
         than an annual change, beside the members'
         median harmonised rate. Income inequality: the Gini coefficient of household income
         after tax, adjusted for household size (0 would be everyone on the same income, 1 one
-        household holding it all), from the HILDA survey every year since 2002–03 and from the
+        household holding it all), from the HILDA survey every year since 2003–04 and from the
         ABS's own income survey, the official measure, about every second year from 1994–95 to
         2019–20 (no next release is scheduled), beside the OECD members' median coefficient.
         Their levels differ, so they stay two lines, and both run years behind the other charts.

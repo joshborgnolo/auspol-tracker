@@ -742,7 +742,7 @@ assert.ok(live.oecdCpiMed.rows[0].date <= "1975-01-01", "OECD member median reac
 assert.ok(live.oecdCpiGap.rows[0].date <= "1999-03-31", "the target-deviation lane opens 1999");
 assert.equal(live.g20Cpi, undefined, "the G20 lane is gone from the file");
 assert.ok(live.oecdGdppc.rows[0].date <= "2008-03-31", "OECD GDP per person opens with its index's first year-on-year, 2008");
-assert.ok(live.giniHilda.rows[0].date <= "2003-06-30", "HILDA's Gini opens with 2002-03");
+assert.equal(live.giniHilda.rows[0].date, "2004-06-30", "HILDA's Gini opens with the ABS page's current 2003-04 start");
 assert.ok(live.giniSih.rows[0].date <= "1995-06-30", "the ABS income survey's Gini opens with 1994-95");
 assert.ok(live.giniSih.rows.every((r) => r.v > live.giniHilda.rows.find((h) => h.date === r.date)?.v - 0.005 || !live.giniHilda.rows.some((h) => h.date === r.date)), "the ABS survey runs at or above HILDA in shared years (why they stay two lines)");
 assert.equal(live.oecdGdp, undefined, "the total-GDP lane gave way to per person (2026-11-16)");
