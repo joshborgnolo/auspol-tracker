@@ -318,9 +318,16 @@ async function legYouGov(needDates) {
     if (rec.na) { console.log("  note: house marks eff-size n/a for " + title.slice(0, 60)); continue; }
     if (!rec.end) { console.log("  warn: no fieldwork end in " + title.slice(0, 60)); continue; }
     const series = ygSeries(title);
+    const statementText = readFileSync(join(SRC_DIR, slug + ".txt"), "utf8");
+    // A cache-busted second URL can serve the same upload. Only text-identical
+    // duplicates collapse; differing revisions still reach the guards below.
+    if (out.some((r) => r.series === series && r.statementText === statementText)) {
+      console.log("  note: identical duplicate statement URL skipped for " + title.slice(0, 60));
+      continue;
+    }
     // href travels with the record: the statement URL is stamped onto the
     // row as methodUrl even where the statement's eff-size is already known
-    out.push({ pollster: series === "mrp" ? "YouGov (MRP)" : "YouGov", series, ...rec, href, src: title.slice(0, 70) });
+    out.push({ pollster: series === "mrp" ? "YouGov (MRP)" : "YouGov", series, ...rec, href, src: title.slice(0, 70), statementText });
   }
   return out;
 }
