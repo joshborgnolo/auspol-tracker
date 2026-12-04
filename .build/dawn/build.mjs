@@ -198,6 +198,7 @@ export const PAGE_DESC = {
   decidedness: "How many Australian voters say they are undecided or might change their vote.",
   "electoral-map": "Every federal electorate's results, election by election, on a map.",
   feedback: "Report an error or send feedback about auspol tracker.",
+  downloads: "Every poll and series on auspol tracker, and the poll archives' files, as CSV downloads.",
   "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
   "preference-flows": "Where Australian federal preferences are flowing, from the polls and from the count.",
   economy: "Australia's economy in charts: confidence, prices, wages, housing, tax, debt and population.",
@@ -406,6 +407,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */
   const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
+  /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
+  const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
   const issueHist = side("issues-history.json", "issueshist");
   const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
     fill: { issuesHist: () => "/" + issueHist },
@@ -602,7 +605,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
     opinionFile = path.join(out, "public-opinion", "index.html");
     write(opinionFile, h);
   }
-  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

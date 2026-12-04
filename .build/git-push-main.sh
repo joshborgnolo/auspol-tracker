@@ -447,7 +447,7 @@ refresh_site() {
 # build from the one-off stores, and the essential updater's one-offs sidecar
 # (same day) is the first wrapper lane that can move it on a quiet slot — a
 # commit that missed it left the tree dirty for the next launchd slot.
-SITE_PAGE_DIRS="index.html polls/ next/ leadership-ratings/ mood/ public-opinion/ issues/ demographics/ past-cycles/ poll-disagreement/ polls-vs-results/ decidedness/ electoral-map/ feedback/ vote-switching/ preference-flows/ economy/ changelog/"
+SITE_PAGE_DIRS="index.html polls/ next/ leadership-ratings/ mood/ public-opinion/ issues/ demographics/ past-cycles/ poll-disagreement/ polls-vs-results/ decidedness/ electoral-map/ feedback/ downloads/ vote-switching/ preference-flows/ economy/ changelog/"
 GEN_DATASET=".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js .build/newtracker/assets/cycle-source.json .build/newtracker/assets/oneoffs-source.json"
 stage_dataset() {
   # shellcheck disable=SC2086 # three fixed paths, split on purpose
