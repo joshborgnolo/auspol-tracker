@@ -244,15 +244,18 @@ export function aggregate(D, year, result) {
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
-export function primaries(D, source, sizes = {}) {
+/* what a poll's published shares are OF (data/final-poll-bases.json): the site's base letters */
+export const BASES = [["D", "undecided set aside"], ["D+L", "undecided asked which way they lean, the rest set aside"], ["A", "undecided kept in the figures"], ["F", "forced choice"], ["R", "redistributed by the pollster"]];
+export function primaries(D, source, sizes = {}, bases = {}) {
   const sizeOf = (year, firm) => { const q = (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.n : null; };
+  const baseOf = (year, firm) => { const q = (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.code : null; };
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      const n = sizeOf(c.year, h.firm), row = { firm: h.firm, date: h.date, n, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+      const n = sizeOf(c.year, h.firm), row = { firm: h.firm, date: h.date, n, base: baseOf(c.year, h.firm), ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;
@@ -270,14 +273,14 @@ export function primaries(D, source, sizes = {}) {
   });
 }
 
-export function resultsData(D, source, sizes) {
+export function resultsData(D, source, sizes, bases) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes) };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases) };
 }
 
 /* the opening panel, as published */

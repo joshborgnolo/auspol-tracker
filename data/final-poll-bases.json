@@ -1,0 +1,412 @@
+{
+ "_note": "What each final poll's published primary-vote shares are OF (the site's base letters): D = decided voters, undecided set aside; D+L = undecided asked which party they lean to, the rest set aside; A = undecided kept in the figures; F = forced choice; R = the pollster redistributed its undecided by its own rule. A letter is given only where a source states the method for that poll (stated) or the same pollster's releases before and after print the same wording with no change documented (bracketed). Polls with no source have no letter. Checked 2026-12-06.",
+ "polls": [
+  {
+   "year": 2025,
+   "firm": "DemosAU",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf (Goot, Table 20.3, 'Excluded after leaner'); .build/analysis/primary-bayes/history/undecided/src/demosau/pdf/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf"
+   ]
+  },
+  {
+   "year": 2025,
+   "firm": "RedBridge",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.accent-research.com/projects/federal-election-campaign-final-week"
+   ]
+  },
+  {
+   "year": 2025,
+   "firm": "YouGov",
+   "code": "F",
+   "tier": "stated",
+   "source": [
+    "https://d3nkl3psvxxpe9.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425.pdf",
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
+   ],
+   "note": "Its 28 Mar to 3 Apr statement said 10% excluded; from 11 to 15 Apr it is a forced choice. The final poll's own statement was not found."
+  },
+  {
+   "year": 2025,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    ".build/analysis/primary-bayes/history/undecided/src/pyxis/pdf/newspoll-methodology-statement-2-may-2025.pdf"
+   ]
+  },
+  {
+   "year": 2025,
+   "firm": "Ipsos",
+   "code": "A",
+   "tier": "stated",
+   "source": [
+    "https://www.ipsos.com/en-au/daily-mail-ipsos-national-poll-3-report ; https://www.ipsos.com/sites/default/files/2025-05/Ipsos%20-%20APC%20Long%20Methodology%20Disclosure%20Statement_Poll%20%233.pdf"
+   ]
+  },
+  {
+   "year": 2025,
+   "firm": "Resolve",
+   "code": "F",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
+   ]
+  },
+  {
+   "year": 2025,
+   "firm": "Essential",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://kevinbonham.blogspot.com/2025/04/over-horizons-2025-final-week-rolling.html",
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
+   ],
+   "note": "The table uses Essential's undecided-redistributed set; its other set kept 5% undecided in."
+  },
+  {
+   "year": 2025,
+   "firm": "Spectre",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf ; https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/04/Spectre-Pre-Election-Political-Release-Vote.pdf",
+    "Goot 2025 ch.20 Table 20.3 (sources incl. Spectre 2025 and personal communications); Spectre release https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/04/Spectre-Pre-Election-Political-Release-Vote.pdf"
+   ]
+  },
+  {
+   "year": 2022,
+   "firm": "Resolve",
+   "code": "F",
+   "tier": "stated",
+   "source": [
+    "https://www.pollbludger.net/2022/04/17/resolve-strategic-coalition-35-labor-34-greens-11/comment-page-1/ ; https://resolvestrategic.com/__static/aaa0ec644eb8ffe0a546db117e410f56/federalelection-2022-accuracyevery-90-count(6).pdf"
+   ]
+  },
+  {
+   "year": 2022,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf"
+   ]
+  },
+  {
+   "year": 2022,
+   "firm": "Ipsos",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.ipsos.com/en-au/ipsos-national-poll-report-1 ; https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf"
+   ]
+  },
+  {
+   "year": 2022,
+   "firm": "Essential",
+   "code": "A",
+   "tier": "stated",
+   "source": [
+    "https://kevinbonham.blogspot.com/2022/07/federal-election-2022-pollster.html ; https://resolvestrategic.com/__static/aaa0ec644eb8ffe0a546db117e410f56/federalelection-2022-accuracyevery-90-count(6).pdf ; https://www.pollbludger.net/2022/05/1"
+   ]
+  },
+  {
+   "year": 2019,
+   "firm": "Ipsos",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf"
+   ]
+  },
+  {
+   "year": 2019,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf"
+   ]
+  },
+  {
+   "year": 2019,
+   "firm": "Essential",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf"
+   ]
+  },
+  {
+   "year": 2019,
+   "firm": "YouGov-Galaxy",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf"
+   ],
+   "note": "The inquiry's table was current as of August 2019 and may not describe the election poll."
+  },
+  {
+   "year": 2016,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://web.archive.org/web/20160630102126id_/http://www.galaxyresearch.com.au:80/newspoll-june-2-5/"
+   ],
+   "note": "Bracketed: the final sheet is not archived; the nearest archived release is 2 to 5 June 2016."
+  },
+  {
+   "year": 2016,
+   "firm": "ReachTEL",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "ReachTEL blog '7 News - National Poll - 30 June 2016' via Wayback https://web.archive.org/web/2016/http://www.reachtel.com.au/blog/7-news-national-poll-30june16 ; Goot ch.5 Table 5.1 (https://press-files.anu.edu.au/downloads/press/n4149/pdf"
+   ]
+  },
+  {
+   "year": 2016,
+   "firm": "Essential",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "http://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf"
+   ]
+  },
+  {
+   "year": 2016,
+   "firm": "Galaxy",
+   "code": "D",
+   "tier": "bracketed",
+   "source": [
+    "https://web.archive.org/web/20160619005629id_/http://www.galaxyresearch.com.au:80/46-may-2016/"
+   ],
+   "note": "Bracketed by Galaxy's own May 2016 and 2013 releases."
+  },
+  {
+   "year": 2013,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://web.archive.org/web/2/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf"
+   ]
+  },
+  {
+   "year": 2013,
+   "firm": "Galaxy",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/"
+   ]
+  },
+  {
+   "year": 2013,
+   "firm": "ReachTEL",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://web.archive.org/web/20130907161748/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13"
+   ]
+  },
+  {
+   "year": 2013,
+   "firm": "Essential",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://essentialvision.com.au/federal-politics-voting-intention-7"
+   ]
+  },
+  {
+   "year": 2010,
+   "firm": "Essential",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-25"
+   ]
+  },
+  {
+   "year": 2010,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Stated for Newspoll in the Parliamentary Library's 2011 paper; its 13 to 15 Aug release prints the lean question."
+  },
+  {
+   "year": 2010,
+   "firm": "Roy Morgan",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Bracketed by the Parliamentary Library's 2004 and 2011 statements about Morgan."
+  },
+  {
+   "year": 2007,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://kevinbonham.blogspot.com/2013/06/newspoll-upfront-exclusion-rates-since.html"
+   ],
+   "note": "Bracketed by Newspoll's own 2003 to 2007 releases and Bonham."
+  },
+  {
+   "year": 2007,
+   "firm": "ACNielsen",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+  },
+  {
+   "year": 2007,
+   "firm": "Roy Morgan",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Bracketed by the Parliamentary Library's 2004 and 2011 statements about Morgan."
+  },
+  {
+   "year": 2004,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "https://web.archive.org/web/2020/https://apo.org.au/sites/default/files/resource-files/2004-05/apo-nid8880.pdf"
+   ]
+  },
+  {
+   "year": 2004,
+   "firm": "ACNielsen",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): 'Both Newspoll and Morgan try to limit the number of those excluded by asking those who say they are uncommitted to name the party they lean towards'; ACNielsen redistributes the",
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+  },
+  {
+   "year": 2004,
+   "firm": "Roy Morgan",
+   "code": "D+L",
+   "tier": "stated",
+   "source": [
+    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): 'Both Newspoll and Morgan try to limit the number of those excluded by asking those who say they are uncommitted to name the party they lean towards'; ACNielsen redistributes the"
+   ]
+  },
+  {
+   "year": 2001,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "Newspoll PDFs: 31 Aug-21 Oct 2001 http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf ; Nov 2003-Feb 2004 http://web.archive.org/web/20040212065036if_/http://newspoll.com.au:80/i"
+   ],
+   "note": "Bracketed by Newspoll's own 2001 and 2003 to 2007 releases."
+  },
+  {
+   "year": 2001,
+   "firm": "ACNielsen",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+   ],
+   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+  },
+  {
+   "year": 1998,
+   "firm": "ACNielsen",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    ".build/acnielsen-src/ACNielsenPoll1998.pdf (repo, footnote under the year's table; no separate rule stated)"
+   ],
+   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+  },
+  {
+   "year": 1984,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "data/undecided-history.json wave end 1984-11-18 (Bulletin 27 Nov 1984, nla.obj-1505859240)"
+   ]
+  },
+  {
+   "year": 1977,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "data/undecided-history.json wave end 1977-11-27 (Bulletin 10 Dec 1977, nla.obj-1732983853); polls.json cyclePollBases 1977|Morgan"
+   ]
+  },
+  {
+   "year": 1972,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "data/undecided-history.json wave end 1972-11-26 (Morgan Gallup, basis first); Canberra Times 2 Dec 1972, Trove 110623427"
+   ]
+  },
+  {
+   "year": 1954,
+   "firm": "Roy Morgan",
+   "code": "A",
+   "tier": "stated",
+   "source": [
+    "data/trove-primary-vote.csv row 1954-05-23; Trove 230779504 (data/trove-text.jsonl)"
+   ]
+  },
+  {
+   "year": 1951,
+   "firm": "Roy Morgan",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "Trove 45695923 (Herald, April 1951): raw figures 49/43/1 with 7% undecided; the allocated estimate 52/47/1 is the one filed"
+   ],
+   "note": "Gallup allocated its undecided by past vote; the raw figures had 7% undecided."
+  },
+  {
+   "year": 1949,
+   "firm": "Roy Morgan",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "Trove 230739749 (Gallup, December 1949): raw figures 48/44/2 with 6% undecided; the allocated estimate 50/48/2 is the one filed"
+   ],
+   "note": "Gallup allocated its undecided by past vote; the raw figures had 6% undecided."
+  },
+  {
+   "year": 1946,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "data/trove-primary-vote.csv row 1946-09-27 (note field); Trove 78267350 (https://trove.nla.gov.au/newspaper/article/78267350)"
+   ]
+  }
+ ]
+}

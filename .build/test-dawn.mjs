@@ -1414,7 +1414,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
   const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
   const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-sizes.json"), "utf8"));
-  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES), R = P.readings.pub, S = D.accuracy;
+  const BASES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-bases.json"), "utf8"));
+  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
   eq(R.cycles.length, S.cycles.length, "results: every election");
@@ -1524,6 +1525,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
+  /* the base letters: what each poll's shares are of, only where a source says so */
+  {
+    const codes = new Set(M.BASES.map((b) => b[0]));
+    for (const s of BASES.polls) {
+      const c = P.primaries.find((q) => q.year === s.year), r = c && c.rows.find((x) => x.firm.toLowerCase().replace(/[^a-z]/g, "") === s.firm.toLowerCase().replace(/[^a-z]/g, ""));
+      ok(r && codes.has(s.code) && ["stated", "bracketed"].includes(s.tier) && s.source.length > 0, `bases ${s.year} ${s.firm}: a final poll in the table, a known code and tier, a source`);
+      if (r) eq(r.base, s.code, `bases ${s.year} ${s.firm}: carried to the row`);
+    }
+    const base = (y, f) => P.primaries.find((q) => q.year === y).rows.find((x) => x.firm === f).base;
+    eq(base(2025, "YouGov"), "F", "bases: YouGov 2025 is a forced choice, not the site's earlier D");
+    eq(base(2025, "Ipsos"), "A", "bases: Ipsos 2025 kept undecided in");
+    eq(base(2025, "Essential"), "R", "bases: Essential's final 2025 set is redistributed");
+    eq(base(2019, "Ipsos"), "D+L", "bases: Ipsos 2019 asked a leaner (the inquiry's Table 8)");
+    ok(P.primaries.every((c) => c.rows.every((r) => r.base == null || r.base !== "A" || r.und || c.year < 2000 || r.firm === "Essential")), "bases: an A poll's figures add to under 100 where the table can see it");
+    ok(P.primaries.find((q) => q.year === 2025).rows.find((r) => r.firm === "Roy Morgan").base == null, "bases: Roy Morgan 2025 has no letter, since nothing states its method");
+  }
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {
     const h = M.headHtml("In 2025 all ten final polls understated Labor, by 2.7 points on average", "x");
