@@ -641,8 +641,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(aesFinding(Q, V, "all", 0), "Q: “Yes” 60% in 1990, 40% in 1996.", "AES finding: only the two ends");
     eq(aesLabel("Statement describes [ALP LEADER] - Honest"), "Statement describes the Labor leader: Honest", "AES labels: the codebook's placeholders are named");
   }
+  const titles = {
+    "": "auspol tracker – Australian federal election polling",
+    polls: "auspol tracker – polls", next: "auspol tracker – next polls", "leadership-ratings": "auspol tracker – Leadership ratings",
+    mood: "auspol tracker – Mood", "public-opinion": "auspol tracker – Public opinion", issues: "auspol tracker – Issues",
+    demographics: "auspol tracker – Demographics", "past-cycles": "auspol tracker – Past cycles", "poll-disagreement": "auspol tracker – Poll disagreement",
+    "polls-vs-results": "auspol tracker – Polls vs results", decidedness: "auspol tracker – Decidedness", "electoral-map": "auspol tracker – Electoral map",
+    feedback: "auspol tracker – feedback", downloads: "auspol tracker – downloads", "aes-trends": "auspol tracker – AES trends",
+    "vote-switching": "auspol tracker – Vote switching", "preference-flows": "auspol tracker – Preference flows",
+    economy: "auspol tracker – Economy", changelog: "auspol tracker – Changelog",
+  };
   for (const dir of ["", "polls", "next", "leadership-ratings", "mood", "public-opinion", "issues", "demographics", "past-cycles", "poll-disagreement", "polls-vs-results", "decidedness", "electoral-map", "feedback", "downloads", "aes-trends", "vote-switching", "preference-flows", "economy", "changelog"]) {
     const page = fs.readFileSync(path.join(path.dirname(r.file), dir, "index.html"), "utf8");
+    const title = page.match(/<title>([^<]*)<\/title>/)[1];
+    eq(title, titles[dir], `${dir || "votes"}: the brand leads the document title`);
+    eq(page.match(/<meta property="og:title" content="([^"]*)">/)[1], title, `${dir || "votes"}: the Open Graph title matches the document title`);
     eq((page.match(/function menuPageShortcuts\(menu\)/g) || []).length, 1, `menu shortcuts embedded exactly once in ${dir || "votes"}`);
     /* two menus once linked a feedback page that was never built: every menu lists it, and every
        menu link lands on a page this build wrote */
