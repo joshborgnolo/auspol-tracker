@@ -393,8 +393,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 }
 /* the note under the diagram */
 {
-  const D = clone();
-  ok(/^Preferences (widen|narrow) Labor’s lead over the Coalition from \d+\.\d points on first preferences to \d+\.\d/.test(flowNote(D, "lnp", flowTotals(D).lnp)), "today's note");
+  const D = clone(), two = flowTotals(D).lnp, note = flowNote(D, "lnp", two);
+  const leadStill = /^Preferences (widen|narrow) Labor’s lead over the Coalition from \d+\.\d points on first preferences to \d+\.\d/;
+  const leadGone = /^Preferences turn Labor’s \d+\.\d-point lead over the Coalition on first preferences into a \d+\.\d-point deficit/;
+  ok((two >= 50 ? leadStill : leadGone).test(note), "today's note follows the two-party share on either side of 50");
   D.nowShares = { ...D.nowShares, alp: 24, lnp: 26 };
   ok(/^Preferences turn Labor’s 2\.0-point deficit against the Coalition on first preferences into a/.test(flowNote(D, "lnp", 52)), "a deficit turned: " + flowNote(D, "lnp", 52));
   ok(/inside the ±/.test(flowNote(D0, "lnp", 50.6)) === (verdicts(D0).lnp.who === null), "inside the margin exactly when the verdict is level");
