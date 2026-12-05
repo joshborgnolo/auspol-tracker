@@ -1,0 +1,748 @@
+{
+ "events": {
+  "2011": {
+   "atl": 3984596,
+   "atlByFamily": {
+    "ALP": 953417,
+    "COAL": 1923914,
+    "GRN": 440758,
+    "OTHER": 666507,
+    "PHON": 0
+   },
+   "atlOneOnly": 3349050,
+   "btl": 91428,
+   "counts": {
+    "ALP": {
+     "neither": 0,
+     "toALP": 953417,
+     "toCOAL": 0
+    },
+    "COAL": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 1923914
+    },
+    "GRN": {
+     "neither": 366847,
+     "toALP": 56913,
+     "toCOAL": 16998
+    },
+    "OTHER": {
+     "neither": 575518,
+     "toALP": 27298,
+     "toCOAL": 63691
+    },
+    "PHON": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 0
+    }
+   },
+   "formal": 4076024,
+   "groupFirst": {
+    "A": 1923914,
+    "B": 48315,
+    "C": 44376,
+    "D": 30662,
+    "E": 13122,
+    "F": 123794,
+    "G": 58132,
+    "H": 953417,
+    "I": 440758,
+    "J": 77926,
+    "K": 10008,
+    "L": 32440,
+    "M": 8773,
+    "N": 17289,
+    "O": 53401,
+    "P": 148269,
+    "UNG": 0
+   },
+   "groupRatl": {
+    "A": 313299,
+    "B": 11344,
+    "C": 7856,
+    "D": 6686,
+    "E": 2391,
+    "F": 37862,
+    "G": 11544,
+    "H": 96595,
+    "I": 89153,
+    "J": 11047,
+    "K": 2991,
+    "L": 6389,
+    "M": 1552,
+    "N": 3127,
+    "O": 9896,
+    "P": 23814,
+    "UNG": 0
+   },
+   "groupSatl": {
+    "A": 1610615,
+    "B": 36971,
+    "C": 36520,
+    "D": 23976,
+    "E": 10731,
+    "F": 85932,
+    "G": 46588,
+    "H": 856822,
+    "I": 351605,
+    "J": 66879,
+    "K": 7017,
+    "L": 26051,
+    "M": 7221,
+    "N": 14162,
+    "O": 43505,
+    "P": 124455,
+    "UNG": 0
+   },
+   "officialFormal": 4076024,
+   "officialGroupAtl": {
+    "A": 1923914,
+    "B": 48315,
+    "C": 44376,
+    "D": 30662,
+    "E": 13122,
+    "F": 123794,
+    "G": 58132,
+    "H": 953417,
+    "I": 440758,
+    "J": 77926,
+    "K": 10008,
+    "L": 32440,
+    "M": 8773,
+    "N": 17289,
+    "O": 53401,
+    "P": 148269,
+    "UNG": 0
+   },
+   "officialGroupRatl": {
+    "A": 313299,
+    "B": 11344,
+    "C": 7856,
+    "D": 6686,
+    "E": 2391,
+    "F": 37862,
+    "G": 11544,
+    "H": 96595,
+    "I": 89153,
+    "J": 11047,
+    "K": 2991,
+    "L": 6389,
+    "M": 1552,
+    "N": 3127,
+    "O": 9896,
+    "P": 23814,
+    "UNG": 0
+   },
+   "officialGroupSatl": {
+    "A": 1610615,
+    "B": 36971,
+    "C": 36520,
+    "D": 23976,
+    "E": 10731,
+    "F": 85932,
+    "G": 46588,
+    "H": 856822,
+    "I": 351605,
+    "J": 66879,
+    "K": 7017,
+    "L": 26051,
+    "M": 7221,
+    "N": 14162,
+    "O": 43505,
+    "P": 124455,
+    "UNG": 0
+   },
+   "oneOnly": {
+    "ALP": 856822,
+    "COAL": 1610615,
+    "GRN": 351605,
+    "OTHER": 530008,
+    "PHON": 0
+   },
+   "pa": {
+    "ALP": {
+     "ALP_first": 0,
+     "ALP_only": 953417,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "COAL": {
+     "ALP_first": 0,
+     "ALP_only": 53509,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 1870405
+    },
+    "GRN": {
+     "ALP_first": 0,
+     "ALP_only": 64693,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 376065
+    },
+    "OTHER": {
+     "ALP_first": 0,
+     "ALP_only": 44419,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 622088
+    },
+    "PHON": {
+     "ALP_first": 0,
+     "ALP_only": 0,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    }
+   },
+   "pc": {
+    "ALP": {
+     "COAL_first": 0,
+     "COAL_only": 28890,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 924527
+    },
+    "COAL": {
+     "COAL_first": 0,
+     "COAL_only": 1923914,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "GRN": {
+     "COAL_first": 0,
+     "COAL_only": 36009,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 404749
+    },
+    "OTHER": {
+     "COAL_first": 0,
+     "COAL_only": 76260,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 590247
+    },
+    "PHON": {
+     "COAL_first": 0,
+     "COAL_only": 0,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    }
+   }
+  },
+  "2015": {
+   "atl": 4243629,
+   "atlByFamily": {
+    "ALP": 1325759,
+    "COAL": 1825480,
+    "GRN": 412660,
+    "OTHER": 679730,
+    "PHON": 0
+   },
+   "atlOneOnly": 3581554,
+   "btl": 72869,
+   "counts": {
+    "ALP": {
+     "neither": 0,
+     "toALP": 1325759,
+     "toCOAL": 0
+    },
+    "COAL": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 1825480
+    },
+    "GRN": {
+     "neither": 309198,
+     "toALP": 94062,
+     "toCOAL": 9400
+    },
+    "OTHER": {
+     "neither": 592577,
+     "toALP": 36082,
+     "toCOAL": 51071
+    },
+    "PHON": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 0
+    }
+   },
+   "formal": 4316498,
+   "groupFirst": {
+    "A": 77328,
+    "B": 30399,
+    "C": 74562,
+    "D": 5959,
+    "E": 1825480,
+    "F": 27031,
+    "G": 12046,
+    "H": 2867,
+    "I": 34106,
+    "J": 4191,
+    "K": 1325759,
+    "L": 38923,
+    "M": 2520,
+    "N": 164330,
+    "O": 7864,
+    "P": 2514,
+    "Q": 121555,
+    "R": 31226,
+    "S": 412660,
+    "T": 22324,
+    "U": 0,
+    "V": 0,
+    "W": 0,
+    "X": 19985
+   },
+   "officialFormal": 4316498,
+   "officialGroupAtl": {
+    "A": 77328,
+    "B": 30399,
+    "C": 74562,
+    "D": 5959,
+    "E": 1825480,
+    "F": 27031,
+    "G": 12046,
+    "H": 2867,
+    "I": 34106,
+    "J": 4191,
+    "K": 1325759,
+    "L": 38923,
+    "M": 2520,
+    "N": 164330,
+    "O": 7864,
+    "P": 2514,
+    "Q": 121555,
+    "R": 31226,
+    "S": 412660,
+    "T": 22324,
+    "U": 0,
+    "V": 0,
+    "W": 0,
+    "X": 19985
+   },
+   "oneOnly": {
+    "ALP": 1122913,
+    "COAL": 1625238,
+    "GRN": 286981,
+    "OTHER": 546422,
+    "PHON": 0
+   },
+   "pa": {
+    "ALP": {
+     "ALP_first": 0,
+     "ALP_only": 1325759,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "COAL": {
+     "ALP_first": 0,
+     "ALP_only": 41248,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 1784232
+    },
+    "GRN": {
+     "ALP_first": 0,
+     "ALP_only": 98675,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 313985
+    },
+    "OTHER": {
+     "ALP_first": 0,
+     "ALP_only": 52456,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 627274
+    },
+    "PHON": {
+     "ALP_first": 0,
+     "ALP_only": 0,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    }
+   },
+   "pc": {
+    "ALP": {
+     "COAL_first": 0,
+     "COAL_only": 43213,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 1282546
+    },
+    "COAL": {
+     "COAL_first": 0,
+     "COAL_only": 1825480,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "GRN": {
+     "COAL_first": 0,
+     "COAL_only": 30107,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 382553
+    },
+    "OTHER": {
+     "COAL_first": 0,
+     "COAL_only": 64774,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 614956
+    },
+    "PHON": {
+     "COAL_first": 0,
+     "COAL_only": 0,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    }
+   }
+  },
+  "2019": {
+   "atl": 4332312,
+   "atlByFamily": {
+    "ALP": 1296768,
+    "COAL": 1530542,
+    "GRN": 416266,
+    "OTHER": 800585,
+    "PHON": 288151
+   },
+   "atlOneOnly": 3102054,
+   "btl": 118834,
+   "counts": {
+    "ALP": {
+     "neither": 0,
+     "toALP": 1296768,
+     "toCOAL": 0
+    },
+    "COAL": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 1530542
+    },
+    "GRN": {
+     "neither": 266732,
+     "toALP": 137078,
+     "toCOAL": 12456
+    },
+    "OTHER": {
+     "neither": 652192,
+     "toALP": 80867,
+     "toCOAL": 67526
+    },
+    "PHON": {
+     "neither": 258094,
+     "toALP": 10017,
+     "toCOAL": 20040
+    }
+   },
+   "formal": 4451146,
+   "groupFirst": {
+    "A": 237624,
+    "B": 12934,
+    "C": 62337,
+    "D": 416266,
+    "E": 83665,
+    "F": 3703,
+    "G": 6174,
+    "H": 0,
+    "I": 15473,
+    "J": 1296768,
+    "K": 1530542,
+    "L": 9478,
+    "M": 24545,
+    "N": 77920,
+    "O": 93760,
+    "P": 44744,
+    "Q": 96565,
+    "R": 29011,
+    "S": 2652,
+    "T": 288151
+   },
+   "officialFormal": 4451146,
+   "officialGroupAtl": {
+    "A": 237624,
+    "B": 12934,
+    "C": 62337,
+    "D": 416266,
+    "E": 83665,
+    "F": 3703,
+    "G": 6174,
+    "H": 0,
+    "I": 15473,
+    "J": 1296768,
+    "K": 1530542,
+    "L": 9478,
+    "M": 24545,
+    "N": 77920,
+    "O": 93760,
+    "P": 44744,
+    "Q": 96565,
+    "R": 29011,
+    "S": 2652,
+    "T": 288151
+   },
+   "oneOnly": {
+    "ALP": 947127,
+    "COAL": 1126177,
+    "GRN": 229768,
+    "OTHER": 558961,
+    "PHON": 240021
+   },
+   "pa": {
+    "ALP": {
+     "ALP_first": 46084,
+     "ALP_only": 1250684,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "COAL": {
+     "ALP_first": 10000,
+     "ALP_only": 35774,
+     "PHON_first": 9106,
+     "PHON_only": 44069,
+     "neither": 1431593
+    },
+    "GRN": {
+     "ALP_first": 17859,
+     "ALP_only": 123584,
+     "PHON_first": 1418,
+     "PHON_only": 2138,
+     "neither": 271267
+    },
+    "OTHER": {
+     "ALP_first": 21988,
+     "ALP_only": 64996,
+     "PHON_first": 12971,
+     "PHON_only": 36324,
+     "neither": 664306
+    },
+    "PHON": {
+     "ALP_first": 0,
+     "ALP_only": 0,
+     "PHON_first": 14966,
+     "PHON_only": 273185,
+     "neither": 0
+    }
+   },
+   "pc": {
+    "ALP": {
+     "COAL_first": 18937,
+     "COAL_only": 43423,
+     "PHON_first": 8934,
+     "PHON_only": 18213,
+     "neither": 1207261
+    },
+    "COAL": {
+     "COAL_first": 63175,
+     "COAL_only": 1467367,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "GRN": {
+     "COAL_first": 14581,
+     "COAL_only": 20799,
+     "PHON_first": 3382,
+     "PHON_only": 3452,
+     "neither": 374052
+    },
+    "OTHER": {
+     "COAL_first": 24337,
+     "COAL_only": 53131,
+     "PHON_first": 16828,
+     "PHON_only": 30118,
+     "neither": 676171
+    },
+    "PHON": {
+     "COAL_first": 0,
+     "COAL_only": 0,
+     "PHON_first": 23701,
+     "PHON_only": 264450,
+     "neither": 0
+    }
+   }
+  },
+  "2023": {
+   "atl": 4510268,
+   "atlByFamily": {
+    "ALP": 1666891,
+    "COAL": 1361663,
+    "GRN": 407352,
+    "OTHER": 813450,
+    "PHON": 260912
+   },
+   "atlOneOnly": 2810897,
+   "btl": 106590,
+   "counts": {
+    "ALP": {
+     "neither": 0,
+     "toALP": 1666891,
+     "toCOAL": 0
+    },
+    "COAL": {
+     "neither": 0,
+     "toALP": 0,
+     "toCOAL": 1361663
+    },
+    "GRN": {
+     "neither": 182555,
+     "toALP": 212414,
+     "toCOAL": 12383
+    },
+    "OTHER": {
+     "neither": 626912,
+     "toALP": 113261,
+     "toCOAL": 73277
+    },
+    "PHON": {
+     "neither": 216076,
+     "toALP": 9033,
+     "toCOAL": 35803
+    }
+   },
+   "formal": 4616858,
+   "groupFirst": {
+    "A": 50244,
+    "B": 0,
+    "C": 97895,
+    "D": 1666891,
+    "E": 0,
+    "F": 16213,
+    "G": 0,
+    "H": 57873,
+    "I": 1361663,
+    "J": 159394,
+    "K": 0,
+    "L": 33111,
+    "M": 20283,
+    "N": 140530,
+    "O": 163432,
+    "P": 0,
+    "Q": 260912,
+    "R": 407352,
+    "S": 41391,
+    "T": 0,
+    "U": 33084
+   },
+   "officialFormal": 4616858,
+   "officialGroupAtl": {
+    "A": 50244,
+    "B": 0,
+    "C": 97895,
+    "D": 1666891,
+    "E": 0,
+    "F": 16213,
+    "G": 0,
+    "H": 57873,
+    "I": 1361663,
+    "J": 159394,
+    "K": 0,
+    "L": 33111,
+    "M": 20283,
+    "N": 140530,
+    "O": 163432,
+    "P": 0,
+    "Q": 260912,
+    "R": 407352,
+    "S": 41391,
+    "T": 0,
+    "U": 33084
+   },
+   "oneOnly": {
+    "ALP": 1018955,
+    "COAL": 950124,
+    "GRN": 150046,
+    "OTHER": 500391,
+    "PHON": 191381
+   },
+   "pa": {
+    "ALP": {
+     "ALP_first": 88318,
+     "ALP_only": 1578573,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "COAL": {
+     "ALP_first": 17133,
+     "ALP_only": 59785,
+     "PHON_first": 15856,
+     "PHON_only": 43491,
+     "neither": 1225398
+    },
+    "GRN": {
+     "ALP_first": 24653,
+     "ALP_only": 192262,
+     "PHON_first": 2242,
+     "PHON_only": 2199,
+     "neither": 185996
+    },
+    "OTHER": {
+     "ALP_first": 29095,
+     "ALP_only": 91869,
+     "PHON_first": 20284,
+     "PHON_only": 52230,
+     "neither": 619972
+    },
+    "PHON": {
+     "ALP_first": 0,
+     "ALP_only": 0,
+     "PHON_first": 17862,
+     "PHON_only": 243050,
+     "neither": 0
+    }
+   },
+   "pc": {
+    "ALP": {
+     "COAL_first": 40644,
+     "COAL_only": 88014,
+     "PHON_first": 22605,
+     "PHON_only": 25069,
+     "neither": 1490559
+    },
+    "COAL": {
+     "COAL_first": 76480,
+     "COAL_only": 1285183,
+     "PHON_first": 0,
+     "PHON_only": 0,
+     "neither": 0
+    },
+    "GRN": {
+     "COAL_first": 19820,
+     "COAL_only": 22055,
+     "PHON_first": 6101,
+     "PHON_only": 3173,
+     "neither": 356203
+    },
+    "OTHER": {
+     "COAL_first": 30006,
+     "COAL_only": 53617,
+     "PHON_first": 25320,
+     "PHON_only": 46283,
+     "neither": 658224
+    },
+    "PHON": {
+     "COAL_first": 0,
+     "COAL_only": 0,
+     "PHON_first": 39360,
+     "PHON_only": 221552,
+     "neither": 0
+    }
+   }
+  }
+ }
+}

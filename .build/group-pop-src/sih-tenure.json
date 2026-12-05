@@ -1,0 +1,122 @@
+{
+ "_about": "Built by .build/extract-group-pop-shares.mjs --fetch. surveys: the ABS's Survey of Income and Housing, Housing Occupancy and Costs 2019–20, Table 1.3 (https://www.abs.gov.au/statistics/people/housing/housing-occupancy-and-costs/2019-20/1.%20Housing%20occupancy%20and%20costs%2C%20Australia%2C%201994%E2%80%9395%20to%202019%E2%80%9320.xlsx): the % of households that own without a mortgage, own with a mortgage and rent (total renters), each survey year (July to June; x = its middle, 1 January of the second year). Each survey's 95% margin of error on these is about 1 point. households2011: the 2011 census's occupied and unoccupied private dwellings by tenure, nation (the ABS's census time-series table T18 on data.api.abs.gov.au, ABS_CENSUS2011_T18): outright, mortgage and rented (all landlord types).",
+ "surveys": [
+  {
+   "label": "1994–95",
+   "x": 1995,
+   "outright": 41.8,
+   "mortgage": 29.6,
+   "rent": 25.7
+  },
+  {
+   "label": "1995–96",
+   "x": 1996,
+   "outright": 42.8,
+   "mortgage": 28.1,
+   "rent": 26.9
+  },
+  {
+   "label": "1996–97",
+   "x": 1997,
+   "outright": 41.3,
+   "mortgage": 28.3,
+   "rent": 27.9
+  },
+  {
+   "label": "1997–98",
+   "x": 1998,
+   "outright": 39.5,
+   "mortgage": 30.9,
+   "rent": 27.2
+  },
+  {
+   "label": "1999–00",
+   "x": 2000,
+   "outright": 38.6,
+   "mortgage": 32.1,
+   "rent": 27.2
+  },
+  {
+   "label": "2000–01",
+   "x": 2001,
+   "outright": 38.2,
+   "mortgage": 32.1,
+   "rent": 27.4
+  },
+  {
+   "label": "2002–03",
+   "x": 2003,
+   "outright": 36.4,
+   "mortgage": 33.1,
+   "rent": 28.2
+  },
+  {
+   "label": "2003–04",
+   "x": 2004,
+   "outright": 34.9,
+   "mortgage": 35.1,
+   "rent": 27.6
+  },
+  {
+   "label": "2005–06",
+   "x": 2006,
+   "outright": 34.3,
+   "mortgage": 35,
+   "rent": 28.5
+  },
+  {
+   "label": "2007–08",
+   "x": 2008,
+   "outright": 33.2,
+   "mortgage": 35.1,
+   "rent": 29.7
+  },
+  {
+   "label": "2009–10",
+   "x": 2010,
+   "outright": 32.6,
+   "mortgage": 36.2,
+   "rent": 28.7
+  },
+  {
+   "label": "2011–12",
+   "x": 2012,
+   "outright": 30.9,
+   "mortgage": 36.6,
+   "rent": 30.3
+  },
+  {
+   "label": "2013–14",
+   "x": 2014,
+   "outright": 31.4,
+   "mortgage": 35.8,
+   "rent": 31
+  },
+  {
+   "label": "2015–16",
+   "x": 2016,
+   "outright": 30.4,
+   "mortgage": 37.1,
+   "rent": 30.3
+  },
+  {
+   "label": "2017–18",
+   "x": 2018,
+   "outright": 29.5,
+   "mortgage": 36.7,
+   "rent": 32
+  },
+  {
+   "label": "2019–20",
+   "x": 2020,
+   "outright": 29.5,
+   "mortgage": 36.8,
+   "rent": 31.4
+  }
+ ],
+ "households2011": {
+  "outright": 2539432,
+  "mortgage": 2723626,
+  "rent": 2349338
+ }
+}

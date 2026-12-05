@@ -1,0 +1,622 @@
+import { issuesMarkup, issueHeads } from "./issues.mjs";
+import { demographicsMarkup, shiftsData } from "./demographics.mjs";
+/* The site's front pages, written at the root (the owner's "auspol.html"
+   mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
+   the design before it moved to /old/), wired to the site's own data.
+
+   Four screens: the primaries (the mock-up's sunrise, as drawn), the primary
+   vote week by week, Labor's two-party vote week by week, and where
+   preferences flow. Its data is gen-data §13 (assets/dawn-data.json, and the
+   past terms in dawn-hist.json, fetched when a window first reaches behind
+   this term). newtracker/build.mjs calls buildDawn after the federal page;
+   `node .build/dawn/build.mjs` rebuilds the page alone from the last data.
+
+   The template keeps the mock-up's markup, styles and scripts; its words
+   come from copy.mjs, which writes every head by rule. */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { immigrationModel } from "./immigration-model.mjs";
+import { trumpModel } from "./trump-model.mjs";
+import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
+import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
+import { latestPollLine } from "./poll-meta.mjs";
+import { economyData, economyMarkup } from "./economy-data.mjs";
+import { prefsData } from "./prefs-data.mjs";
+import { changelogData } from "./changelog-data.mjs";
+import { disagreeData, engine as siteEngine } from "./disagree-data.mjs";
+import { decidedData } from "./decided-data.mjs";
+import { emapData } from "./emap-data.mjs";
+import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
+import { resultsData, resultsMarkup } from "./results-data.mjs";
+import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
+import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hash8 = (buf) => crypto.createHash("sha256").update(buf).digest("hex").slice(0, 8);
+
+/* the flow diagram's totals, as the page sums them: today's unrounded
+   shares through each table, the three-cornered term in the Coalition's */
+export function flowTotals(D) {
+  const s = D.nowShares, F = D.flows;
+  return {
+    lnp: s.alp + s.grn * F.lnp.grn + s.onp * F.lnp.onp + s.oth * F.lnp.oth + F.cnr,
+    on: s.alp + s.grn * F.on.grn + s.lnp * F.on.lnp + s.oth * F.on.oth,
+  };
+}
+
+/* a block template.html marks for the other pages to share: its styles, the sky,
+   the mark, the chart and its time window, the rolling figures, the nav */
+export function sharedBlock(template, name) {
+  const html = name === "logo";
+  const open = html ? `<!--@shared ${name}-->` : `/*@shared ${name}*/`, close = html ? `<!--@end ${name}-->` : `/*@end ${name}*/`;
+  const a = template.indexOf(open), b = template.indexOf(close);
+  if (a < 0 || b < a || template.indexOf(open, a + 1) >= 0) throw new Error(`dawn: template.html must mark the shared block "${name}" once`);
+  return template.slice(a + open.length, b).replace(/^\n|\n$/g, "");
+}
+
+/* the past terms' events, the list the main site's charts mark on a past term (Past cycles'
+   CYC_EVENTS), read from its script so the two pages can't differ */
+export function pastEvents(file) {
+  const src = fs.readFileSync(file, "utf8"), at = src.indexOf("const CYC_EVENTS = {"), end = src.indexOf("\n};", at);
+  if (at < 0 || end < 0) throw new Error("dawn: CYC_EVENTS not found in " + file);
+  const table = vm.runInNewContext("(" + src.slice(src.indexOf("{", at), end + 2) + ")");
+  return Object.values(table).flat().map((e) => ({ d: e.date, s: e.short, l: e.label, t: e.desc })).sort((x, y) => (x.d < y.d ? -1 : 1));
+}
+
+/* np-score's record of the projection, read from the report it regenerates every day
+   (data/np-report.md). Importing the scorer is no way in: loading it runs its CLI, which appends
+   to the ledger it reads. Returns null when the report is missing or its overall line has
+   changed shape, and the page then leaves its record out (test-dawn notices first). */
+export function readScore(file) {
+  if (!fs.existsSync(file)) return null;
+  const md = fs.readFileSync(file, "utf8");
+  const ov = md.match(/\*\*Overall: (\d+)\/(\d+) \((\d+)%\) primary · median midpoint error ([\d.]+)d · (\d+)\/(\d+) rolled · (\d+) skip · (\d+) void · (\d+) pending\*\*/);
+  if (!ov) return null;
+  const sect = (h) => ((md.split("\n## " + h)[1] || "").split("\n## ")[0]);
+  const cells = (line) => line.split("|").slice(1, -1).map((c) => c.trim());
+  const frac = (c) => { const m = /^(\d+)\/(\d+)/.exec(c); return m ? [+m[1], +m[2]] : null; };
+  const n0 = (c) => (c === "–" || c === "" ? 0 : +c);
+  const houses = {};
+  for (const line of sect("Hit rate").split("\n")) {
+    if (!line.startsWith("|")) continue;
+    const c = cells(line);
+    if (c.length !== 6 || c[0] === "house" || /^-+$/.test(c[0])) continue;
+    houses[c[0]] = { prim: frac(c[1]), err: c[2] === "–" ? null : parseFloat(c[2]), rolled: frac(c[3]), skip: n0(c[4]), void: n0(c[5]) };
+  }
+  const ledger = {};
+  let since = null;
+  for (const line of sect("Ledger").split("\n")) {
+    if (!line.startsWith("|")) continue;
+    const c = cells(line);
+    if (c.length !== 6 || c[0].startsWith("logged") || /^-+$/.test(c[0])) continue;
+    const i = c[5].indexOf(" - ");
+    (ledger[c[1]] ||= []).push({ logged: c[0], slot: c[2], window: c[3], rolled: c[4] === "yes",
+      verdict: (i < 0 ? c[5] : c[5].slice(0, i)).trim(), note: i < 0 ? "" : c[5].slice(i + 3).trim() });
+    const d = c[0].slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d) && (!since || d < since)) since = d;
+  }
+  const [, sm, sd] = (since || "").split("-").map(Number);
+  return {
+    overall: { h: +ov[1], n: +ov[2], rate: +ov[3], err: +ov[4], rolledH: +ov[5], rolledN: +ov[6], skip: +ov[7], void: +ov[8], pending: +ov[9] },
+    houses, ledger, since, sinceLabel: since ? sd + " " + MONF[sm - 1] : null,
+    lastRun: (md.match(/^Last run: (.+)$/m) || [])[1] || null,
+  };
+}
+
+/* the life chart draws only its line, the readings moved onto it and HILDA; every other survey's
+   readings are listed here */
+export function lifeGuide(main, history) {
+  const when = d => d.length === 4 ? d : MONF[+d.slice(5, 7) - 1] + " " + d.slice(0, 4);
+  const list = (scale, rows) => "Published on a " + scale + " scale: " +
+    rows.map(([d, v, out]) => when(d) + ", " + v + (out == null ? "" : " (" + out.toFixed(2) + " out of 10)")).join("; ") + ".";
+  const OUT = "Not in the line.", drawn = ["anupoll", "abs-gss"];
+  const current = main.series.map(s => drawn.includes(s.id) ? { ...s, status: "In the line.", readings: [] }
+    : { ...s, status: OUT + (s.id === "hilda" ? " The chart can show it beside the line." : ""),
+      readings: [list("0–10", s.readings.map(r => [r.date, r.v]))] });
+  const older = history.series;
+  return [...current, ...Array.from(new Set(older.map(s => s.house)), house => {
+    const entries = older.filter(s => s.house === house);
+    return { house, question: entries[0].question, status: OUT +
+        (entries.some(s => s.readings.some(r => r[2] != null)) ? " The figures out of 10 are the World Database of Happiness’s conversions." : ""),
+      readings: [...new Set(entries.map(s => s.scale))].map(scale =>
+        list(scale, entries.filter(s => s.scale === scale).flatMap(s => s.readings))),
+      links: entries.map(s => ({ url: s.source, label: s.readings[0][0].slice(0, 4) +
+        (s.readings.length > 1 ? "–" + s.readings.at(-1)[0].slice(0, 4) : "") + " source ↗︎" })) };
+  })];
+}
+
+function moodQuestionPanels() {
+  const panelSource = fs.readFileSync(path.resolve(HERE, "../newtracker/assets/rd-panels.jsx"), "utf8");
+  // These are the same literal question guides rendered by National mood.
+  const notes = name => {
+    const start = panelSource.indexOf("const " + name + " = {");
+    const end = panelSource.indexOf("\n};", start);
+    if (start < 0 || end < 0) throw new Error("Missing Mood question guide: " + name);
+    return vm.runInNewContext("(" + panelSource.slice(panelSource.indexOf("{", start), end + 2) + ")");
+  };
+  const read = file => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", file), "utf8"));
+  const trustNotes = notes("TRUST_HOUSE_NOTES");
+  const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
+  const groups = {
+    direction: Object.entries(notes("DIRECTION_HOUSE_NOTES")).map(([house, q]) => ({ house, ...q })),
+    trust: read("trust-government.json").series.filter(s => trustNotes[s.id])
+      .map(s => ({ ...s, url: s.source, ...trustNotes[s.id] })),
+    life: lifeGuide(read("life-satisfaction.json"), read("life-satisfaction-history.json")),
+    cohesion: [
+      { house: "SEC Newgate", question: "Thinking about social cohesion – by that we mean the way in which different people and groups in society get along and feel connected to one another. How would you rate the level of social cohesion in Australia at the current time?",
+        answers: "Excellent, very good, good, fair, poor or very poor. The chart groups the first three and the last two responses.", url: cohesion.secSource },
+      { house: "Scanlon Foundation Research Institute", question: "To what extent do you have a sense of belonging in Australia?",
+        answers: "This is one question in the belonging domain. The index combines responses across belonging, worth, social inclusion and justice, participation, and acceptance.", url: cohesion.scanlonSource },
+    ],
+  };
+  const titles = { direction: "National direction", trust: "Trust in government", life: "Life satisfaction", cohesion: "Social cohesion" };
+  return Object.entries(groups).map(([id, entries]) => {
+    const rows = entries.map(q => {
+      const url = q.url || q.source;
+      const links = q.links || (url ? [{ url, label: "Source ↗︎" }] : []);
+      const sources = links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join(" · ");
+      return `<section class="q-survey"><h3>${esc(q.house)}</h3><p>${esc(q.question)}</p>
+        ${[q.answers, q.status, ...(q.readings || [])].filter(Boolean).map(t => `<p class="q-answers">${esc(t)}</p>`).join("")}
+        ${sources}</section>`;
+    }).join("");
+    return `<dialog class="q-panel" id="questions-${id}" aria-labelledby="questions-${id}-title">
+      <header><h2 id="questions-${id}-title">${titles[id]} questions</h2><form method="dialog"><button class="pbtn" autofocus>Close</button></form></header>
+      <div class="q-list">${rows}</div></dialog>`;
+  }).join("\n");
+}
+
+/* the countdown's sidecar (the economy page's counts down economic releases instead). The projection and the ticker run with `window` bound to a private
+   object, so neither can overwrite a page's own window.AP; the page is reached as `doc` */
+export function tickerSource(projection, pollCadence, tickerJs, abs = []) {
+  return `/* written by .build/dawn/build.mjs from np-project.js and next-ticker.js; edit those */
+(function (doc, home, kind) {
+(function (window) {
+${projection}
+const abs = ${JSON.stringify(abs)};
+${tickerJs}
+})({ AP: { D: { pollCadence: ${JSON.stringify(pollCadence)} } } });
+})(document, new URL(".", document.currentScript.src).href, document.currentScript.getAttribute("data-ticker"));
+`;
+}
+
+/* what each page says of itself to a search engine or a shared link */
+export const PAGE_DESC = {
+  "": "Australian federal opinion polls in one place: the primary vote, the two-party preferred vote and where preferences flow, week by week.",
+  polls: "Every published Australian federal opinion poll since the May 2025 election, newest first, with each release's figures and links.",
+  next: "When each Australian pollster's next federal poll is expected, from its release pattern.",
+  "leadership-ratings": "Job approval, preferred prime minister and favourability for Australia's federal leaders.",
+  mood: "Whether Australians think the country is heading the right way, with trust in government, life satisfaction and social cohesion.",
+  "public-opinion": "What Australians tell the pollsters beyond their vote, charted across pollsters, with every figure and source.",
+  issues: "The issues Australians rank first, and which party they back to handle them.",
+  demographics: "How the federal vote differs by age, gender, education, language and kind of seat.",
+  "past-cycles": "This federal term's polls set against past terms at the same point.",
+  "poll-disagreement": "How far the Australian federal polls sit from one another, against what sampling error alone would leave.",
+  "polls-vs-results": "How the final polls compared with Australian federal election results.",
+  decidedness: "How many Australian voters say they are undecided or might change their vote.",
+  "electoral-map": "Every federal electorate's results, election by election, on a map.",
+  feedback: "Report an error or send feedback about auspol tracker.",
+  "aes-trends": "Every other question the Australian Election Study has asked at federal elections, charted by election, vote and group.",
+  downloads: "Every poll and series on auspol tracker, and the poll archives' files, as CSV downloads.",
+  "vote-switching": "Where each party's voters came from since the last federal election, and where they are going.",
+  "preference-flows": "Where Australian federal preferences are flowing, from the polls and from the count.",
+  economy: "Australia's economy in charts: confidence, prices, wages, housing, tax, debt and population.",
+  changelog: "What has moved auspol tracker's estimates, entry by entry.",
+};
+/* the head every page shares: its own address and words, with the share card the build drew
+   (read off /old/'s head, which stamps it) and the feed */
+export function headMeta(html, dir, root) {
+  const site = "https://auspoltracker.com/", url = site + (dir ? dir + "/" : "");
+  const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "auspol tracker";
+  const desc = PAGE_DESC[dir];
+  if (!desc) throw new Error("dawn: no description for the page at /" + dir);
+  let built = "";
+  try { built = fs.readFileSync(path.join(root, "old", "index.html"), "utf8"); } catch { /* a scratch root: no card */ }
+  const card = (built.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
+  const alt = (built.match(/<meta property="og:image:alt" content="([^"]*)">/) || [])[1];
+  return [
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="auspoltracker.com">`,
+    `<meta property="og:locale" content="en_AU">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    ...(card ? [`<meta property="og:image" content="${card}">`, `<meta property="og:image:width" content="1200">`, `<meta property="og:image:height" content="630">`,
+      `<meta property="og:image:alt" content="${alt || ""}">`, `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:image" content="${card}">`] : []),
+    ...(dir ? [] : [`<meta name="google-site-verification" content="sUMvJK3smMtuRAQNZiu9yW3FPS5rD4XI_eod7Dc6k5g">`]),
+    `<link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="${site}feed.xml">`,
+    `<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">`,
+    `<link rel="apple-touch-icon" href="/assets/favicon-192.png">`,
+  ].join("\n") + "\n";
+}
+
+export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
+                            keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
+  const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
+  let ticker = "";   // dawn/ticker.<hash>.js, once it is written
+  const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
+  const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
+    ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), root)) : content);
+  const write = (file, raw, content = withHead(file, raw)) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
+    ? content.replace("</head>", () => (ticker ? tickerStyle : "") + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
+const clearPageNumber=(()=>{${menuShortcuts}
+return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+</body>`)
+    : content);
+  const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
+  const out = root;
+  /* the sidecars, hashed so a browser keeps each until it changes: the past
+     terms (read once the page is idle) and the vote by group (read when a
+     group is first picked) */
+  const side = (src, stem, edit) => {
+    const raw = fs.readFileSync(path.join(assets, src));
+    const buf = edit ? Buffer.from(JSON.stringify(edit(JSON.parse(raw)))) : raw, name = `${stem}.${hash8(buf)}.json`;
+    if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
+    for (const f of fs.readdirSync(out))
+      if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.json$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
+    return name;
+  };
+  const modelContext = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), modelContext);
+  const mainData = modelContext.window.AUSPOL;
+  /* the bar's next-polls countdown, one script for every page (next-ticker.js) */
+  const nextData = path.join(assets, "dawn-next.json"), projPath = path.join(assets, "np-project.js");
+  if (fs.existsSync(nextData) && fs.existsSync(projPath)) {
+    /* the polls' cadence, with the confidence surveys' for the economy page: the poll roll leaves
+       tracked series out, so the other pages are as before */
+    const surveys = (mainData.pollCadence || []).filter((c) => c.tracked === "confidence");
+    const absFile = path.resolve(HERE, "../../data/abs-releases.json");
+    const abs = fs.existsSync(absFile) ? JSON.parse(fs.readFileSync(absFile, "utf8")).publications : [];
+    const src = tickerSource(fs.readFileSync(projPath, "utf8"), JSON.parse(fs.readFileSync(nextData, "utf8")).pollCadence.concat(surveys),
+      fs.readFileSync(path.join(HERE, "next-ticker.js"), "utf8"), abs);
+    ticker = `ticker.${hash8(Buffer.from(src))}.js`;
+    const file = path.join(out, ticker);
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== src) write(file, src);
+    for (const f of fs.readdirSync(out))
+      if (/^ticker\.[0-9a-f]{8}\.js$/.test(f) && f !== ticker && !keep(f)) fs.unlinkSync(path.join(out, f));
+  }
+  const histName = side("dawn-hist.json", "hist");
+  /* each group's share of enrolled voters travels with the group figures, drawn faint on the group chart */
+  const popShares = () => { const p = JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")); return { latest: p.latest, series: p.series, fixed: p.fixed, estimated: p.estimated, notes: p.notes }; };
+  const groupsName = fs.existsSync(path.join(assets, "dawn-groups.json")) ? side("dawn-groups.json", "groups", (g) => g && { ...g, pop: popShares() }) : "";
+  /* a group's past terms: gen-data's group-history.json, the file the site's
+     own pages fetch, in a sidecar of this page's own. Pointing at the site's
+     copy tore the tree whenever a commit made without this page renamed it
+     (about ten times a month): the page's references stay inside dawn/,
+     bar the favicon and the font */
+  const ghPath = path.join(assets, "group-history.json");
+  const ghUrl = fs.existsSync(ghPath) && fs.readFileSync(ghPath, "utf8").trim() !== "null" ? side("group-history.json", "ghist") : "";
+  /* the browser copy of the primary model, for the pollster menu */
+  const enginePath = path.join(assets, "pm-engine.js");
+  const engine = fs.existsSync(enginePath) ? fs.readFileSync(enginePath, "utf8").replace(/<\/script/gi, "<\\/script") : "";
+  /* the mock-up's face, Commissioner, is the one the map page already serves */
+  const font = fs.readdirSync(path.join(root, "assets", "fonts")).find((f) => /^commissioner-latin\.[0-9a-f]+\.woff2$/.test(f));
+  if (!font) throw new Error("dawn: assets/fonts has no commissioner-latin face");
+  const C = copyFor(D), T = flowTotals(D);
+  const notes = { lnp: flowNote(D, "lnp", T.lnp), on: flowNote(D, "on", T.on) };
+  const json = JSON.stringify(D).replace(/</g, "\\u003c");
+  let html = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
+  const fill = { HIST: histName, GROUPS: groupsName, GHIST: ghUrl, FONT: "/assets/fonts/" + font, asOf: esc(C.asOf), latestPoll: esc(latestPollLine(D)), votesHead: esc(C.votesHead), votesDek: esc(C.votesDek),
+                 tppHead: esc(C.tppHead), tppDek: esc(C.tppDek), flowsHead: esc(C.flowsHead) };
+  html = html.replace(/\{\{(HIST|GROUPS|GHIST|FONT|asOf|latestPoll|votesHead|votesDek|tppHead|tppDek|flowsHead)\}\}/g, (m, k) => fill[k]);
+  const filterStyle = fs.readFileSync(path.join(HERE, "filter-select.css"), "utf8");
+  const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
+  html = html.replace("/*{{PMENGINE}}*/", () => engine);
+  html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));
+  html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
+  html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+  html = html.replace("{{FLOWNOTES}}", () => JSON.stringify(notes).replace(/</g, "\\u003c"));
+  const past = pastEvents(path.join(HERE, "..", "newtracker", "assets", "d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"));
+  html = html.replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"));
+  html = html.replace("{{DATA}}", () => json);
+  html = html.replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+  const left = html.match(/\{\{[A-Za-z]+\}\}/);
+  if (left) throw new Error("dawn: template placeholder left unfilled: " + left[0]);
+  write(path.join(out, "index.html"), html);
+  /* the polls page (template-polls.html): every poll this term, newest first, the parties in today's order */
+  const pollsPath = path.join(assets, "dawn-polls.json");
+  let pollsFile = null;
+  if (fs.existsSync(pollsPath)) {
+    const PD = JSON.parse(fs.readFileSync(pollsPath, "utf8")), PL = PD.polls, L = D.weeks.length - 1;
+    PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
+    /* the releases that asked the public opinion page's questions too: each row's way there */
+    const asked = path.join(assets, "oneoffs-source.json");
+    if (fs.existsSync(asked)) {
+      const by = rowQuestions(JSON.parse(fs.readFileSync(asked, "utf8")));
+      for (const p of PL) if (by.has(p.k)) p.po = by.get(p.k);
+    }
+    const order = [...D.parties].sort((a, b) => D.prim[b].v[L] - D.prim[a].v[L]);
+    const fillP = { FONT: "/assets/fonts/" + font, pollsHead: "Federal opinion polls",
+                    pollsDek: "From 13 pollsters, with the newest first. Open a poll for details." };
+    let ph = fs.readFileSync(path.join(HERE, "template-polls.html"), "utf8");
+    ph = ph.replace(/\{\{(FONT|pollsHead|pollsDek)\}\}/g, (m, k) => fillP[k]).replace("{{ORDER}}", () => JSON.stringify(order))
+      .replace("{{POLLS}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
+      .replace("/*{{SIGTRIANGLE}}*/", () => fs.readFileSync(path.join(HERE, "sig-triangle.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replaceAll("export function", "function") + "return {pollHeading,houseName,sampleBase};})();")
+      .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+    const leftP = ph.match(/\{\{[A-Za-z]+\}\}/);
+    if (leftP) throw new Error("dawn: polls template placeholder left unfilled: " + leftP[0]);
+    fs.mkdirSync(path.join(out, "polls"), { recursive: true });
+    pollsFile = path.join(out, "polls", "index.html");
+    write(pollsFile, ph);
+  }
+  /* the next-polls page (template-next.html): the site's projection, np-project.js, runs in the
+     page on the reader's own Sydney clock and next-copy.js words it; the page carries the cadence
+     table, the houses' release dates and np-score's record of how the dates have done */
+  const nextPath = path.join(assets, "dawn-next.json"), npPath = path.join(assets, "np-project.js");
+  let nextFile = null;
+  if (fs.existsSync(nextPath) && fs.existsSync(npPath)) {
+    const ND = JSON.parse(fs.readFileSync(nextPath, "utf8"));
+    ND.score = readScore(path.join(root, "data", "np-report.md"));
+    const js = (f) => fs.readFileSync(f, "utf8").replace(/<\/script/gi, "<\\/script");
+    let nh = fs.readFileSync(path.join(HERE, "template-next.html"), "utf8")
+      .replace(/\{\{FONT\}\}/g, "/assets/fonts/" + font)
+      .replace("{{NEXT}}", () => JSON.stringify(ND).replace(/</g, "\\u003c"));
+    const leftN = nh.replace("/*{{NPPROJECT}}*/", "").replace("/*{{NEXTCOPY}}*/", "").match(/\{\{[A-Za-z]+\}\}/);
+    if (leftN) throw new Error("dawn: next template placeholder left unfilled: " + leftN[0]);
+    nh = nh.replace("/*{{NPPROJECT}}*/", () => js(npPath)).replace("/*{{NEXTCOPY}}*/", () => js(path.join(HERE, "next-copy.js")));
+    fs.mkdirSync(path.join(out, "next"), { recursive: true });
+    nextFile = path.join(out, "next", "index.html");
+    write(nextFile, nh);
+  }
+  /* the leadership ratings and mood pages (template-leaders.html, template-mood.html): the sunrise
+     and long charts of the votes page, drawn from the leader, direction and trust models; what the
+     pages share is read out of template.html, and chart-windows.js gives each chart its own window */
+  const base = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
+  const sunPage = ({ asset, data, template, dir, fill, markup = {}, extra = () => ({}) }) => {
+    const src = asset && path.join(assets, asset);
+    if (src && !fs.existsSync(src)) return null;
+    const raw = data ? data() : JSON.parse(fs.readFileSync(src, "utf8"));
+    const PG = { ...raw, ...extra(raw) };
+    const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(PG.asOf)), latestPoll: esc(latestPollLine(PG)),
+                    ...Object.fromEntries(Object.entries(fill).map(([k, f]) => [k, esc(f(PG))])),
+                    ...Object.fromEntries(Object.entries(markup).map(([k, f]) => [k, f(PG)])) };
+    let h = fs.readFileSync(path.join(HERE, template), "utf8")
+      .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
+      .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
+      .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
+      .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => JSON.stringify(PG).replace(/</g, "\\u003c"))
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+    const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
+    if (unfilled) throw new Error("dawn: " + template + " placeholder left unfilled: " + unfilled[0]);
+    fs.mkdirSync(path.join(out, dir), { recursive: true });
+    const file = path.join(out, dir, "index.html");
+    write(file, h);
+    return file;
+  };
+  /* the shifts chart's figures, with its heads and deks written here by rule */
+  const shiftSets = shiftsData(mainData).map((set) => ({ ...set, pairs: set.pairs.map((p) => ({ ...p,
+    head: shiftHead(p), dek: shiftDek(p, D.election.date), who: [groupWords(p.a), groupWords(p.b)] })) }));
+  const firstShift = shiftSets[0] && shiftSets[0].pairs[0];
+  const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
+    fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
+            shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
+    markup: { ...demographicsMarkup(mainData.demographics, D.asOf),
+      shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
+      shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
+  /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */
+  const feedback = sunPage({ asset: "dawn-data.json", dir: "feedback", template: "template-feedback.html", fill: {} });
+  /* the downloads page (template-downloads.html): every dataset as CSV; the poll files are built in the browser from data/*.json when pressed */
+  const downloads = sunPage({ asset: "dawn-data.json", dir: "downloads", template: "template-downloads.html", fill: {} });
+  /* the AES trends page (template-aes-trends.html): a chart for each topic, its question index and opening figures written here from data/aes-all/;
+     the figures behind a chart are read in the browser as it nears the screen */
+  const AES = aesTrendsData(root, D), AESM = aesTrendsMarkup(AES);
+  const aesTrends = sunPage({ data: () => AES, dir: "aes-trends", template: "template-aes-trends.html",
+    fill: { aesFirst: (P) => P.first, aesCount: (P) => P.n },
+    markup: { stats: () => AESM.stats, sections: () => AESM.sections, aesLib: () => AESM.lib } });
+  const issueHist = side("issues-history.json", "issueshist");
+  const issues = sunPage({ asset: "dawn-data.json", dir: "issues", template: "template-issues.html",
+    fill: { issuesHist: () => "/" + issueHist },
+    markup: { ...issuesMarkup(mainData.issues), issueData: () => JSON.stringify(issueHeads(mainData.issues)).replace(/</g, "\\u003c") } });
+  const leadFile = sunPage({ asset: "dawn-leaders.json", template: "template-leaders.html", dir: "leadership-ratings",
+    fill: { leadersHead: (L) => leadersHead(L).head, leadersDek, ppmHead, ppmDek, favHead: (L) => favHead(L).head, favDek },
+    markup: { viewHeads: (L) => JSON.stringify({
+      ratings: Object.fromEntries(["net", "approval", "disapproval"].map((m) => [m, leadersHead(L, m).head])),
+      fav: Object.fromEntries(["net", "favourability", "unfavourability"].map((m) => [m, favHead(L, m).head])),
+    }).replace(/</g, "\\u003c"), viewDeks: (L) => JSON.stringify({
+      ratings: { net: leadersDek(L), approval: leadersDek(L, "approval"), disapproval: leadersDek(L, "disapproval") },
+      fav: { net: favDek(L), favourability: favDek(L, "favourability"), unfavourability: favDek(L, "unfavourability") },
+    }).replace(/</g, "\\u003c") } });
+  const moodFile = sunPage({ asset: "dawn-mood.json", template: "template-mood.html", dir: "mood",
+    extra: (raw) => {
+      const read = name => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
+      const cohesion = cohesionData(read("social-cohesion.json"), read("sec-social-cohesion.json"), read("scanlon-cohesion.json"));
+      const polls = read("polls.json").direction.filter(r => r.pollster === "SEC Newgate");
+      const waves = cohesion.sec.map(([date, good, poor]) => {
+        const poll = polls.find(r => r.date.startsWith(date));
+        return [date, good, poor, poll?.sampleEff || (poll?.sample || 1500) / 1.6];
+      });
+      const months = cohesionMonths(waves);
+      const col = (i) => cohesion.scanlon.map((r) => [r[0], r[i + 1]]);
+      const heads = { sec: cohesionHead(months, raw.election.date), secDek: cohesionDek(months),
+        index: cohesion.domains.map((d, i) => cohesionIndexHead(d, col(i))),
+        indexDek: cohesion.domains.map((d, i) => cohesionIndexDek(d, col(i))) };
+      return { cohesion: { ...cohesion, months, heads } };
+    },
+    markup: { questionPanels: moodQuestionPanels },
+    fill: { dirHead: moodHead, dirDek: moodDek, trustHead, trustDek, lifeHead, lifeDek,
+      cohesionHead: (M) => M.cohesion.heads.sec, cohesionDek: (M) => M.cohesion.heads.secDek } });
+  /* the vote switching page (template-switching.html): the switching model's rows, rates and table
+     (gen-data §13, dawn-switching.json); its words from copy.mjs's switching rules. The flow
+     diagram's totals are set against today's primary estimate */
+  const primNow = Object.fromEntries(D.parties.map((k) => [k, D.prim[k].v[D.weeks.length - 1]]));
+  const switchFile = !fs.existsSync(path.join(assets, "dawn-switching.json")) ? null : sunPage({
+    asset: "dawn-switching.json", dir: "vote-switching", template: "template-switching.html",
+    extra: (S) => ({ copy: {
+      flowHead: switchGainStory(S).head, onHead: switchOnHead(S), onDek: switchOnDek(S), gainDek: switchGainDek(S),
+      onNote: switchOnNote(S), keptNote: switchKeptNote(S),
+      gone: Object.fromEntries(["lnp", "alp", "grn"].map((c) => [c, { head: switchGoHead(S, c), dek: switchGoDek(S, c), note: switchGoNote(S, c) }])),
+    } }),
+    fill: { latestTable: (S) => switchLatest(S, latestPollLine(S)), flowHead: (S) => switchGainStory(S).head, flowDek: switchFlowDek,
+      totalsNote: (S) => switchTotalsNote(S, primNow), onHead: switchOnHead, onDek: switchOnDek, keptHead: switchKeptHead, keptDek: switchKeptDek,
+      goneHead: (S) => switchGoHead(S, "lnp"), goneDek: (S) => switchGoDek(S, "lnp") } });
+  /* the economy page (template-economy.html): the main site's Economic sentiment figures
+     (economy-data.mjs), its opening screen written here */
+  const dataFile = (name) => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
+  const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"), dataFile("tax-burden.json"), dataFile("public-debt.json"));
+  const ecMarkup = economyMarkup(EC);
+  const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
+    markup: { stats: () => ecMarkup.stats },
+    fill: { consumerHead: (E) => E.consumer.head, inflationHead: (E) => E.inflation.head,
+      livingHead: (E) => E.living[0].head, livingDek: (E) => E.living[0].dek, jobsHead: (E) => E.jobs.head, businessHead: (E) => E.business.head,
+      populationHead: (E) => E.population.head, pricesHead: (E) => E.prices.head[E.prices.first], pricesDek: (E) => (E.prices.first === "incomes" ? "House prices against incomes, where 100 is the long-run average" : "House prices after inflation, where 100 is 1970"), housingHead: (E) => E.housing.head.person,
+      taxHead: (E) => E.tax.head.share, debtHead: (E) => E.debt.head.long } });
+  /* the preference flows page (template-prefs.html): what voters say they would do with their
+     preferences, beside the site's assumptions and the counts (prefs-data.mjs) */
+  const PF = prefsData(assets, path.join(HERE, "..", "newtracker", "assets"), D);
+  const prefsFile = !PF ? null : sunPage({ data: () => PF, dir: "preference-flows", template: "template-prefs.html",
+    fill: { newest: (P) => P.newest, driftHead: (P) => P.driftHead, recordHead: (P) => P.record.head, overHead: (P) => P.contests.find((c) => c.id === P.lead).head,
+      countsHead: (P) => P.contests.find((c) => c.id === P.lead).countsHead } });
+  /* the change log (template-changelog.html): data/changelog.json drawn day by day (changelog-data.mjs),
+     each entry's first line cut the way the main site's menu cuts it */
+  const logPath = path.resolve(HERE, "../../data/changelog.json");
+  const CL = changelogData(fs.existsSync(logPath) ? JSON.parse(fs.readFileSync(logPath, "utf8")) : null,
+    siteEngine(assets, path.join(HERE, "..", "newtracker", "assets")).AP.changelogGist);
+  const changelogFile = sunPage({ data: () => ({ asOf: D.asOf }), dir: "changelog", template: "template-changelog.html",
+    markup: { filters: () => CL.filters, log: () => CL.markup }, fill: { lede: () => CL.lede } });
+  const cyclesFile = sunPage({ asset: "dawn-cycles.json", template: "template-cycles.html", dir: "past-cycles",
+    fill: { chapeau: cycleChapeau, primaryHead: (C) => cycleHead(C, "primary"), primaryDek: (C) => cycleDek(C, "primary"), netHead: (C) => cycleHead(C, "net"), netDek: (C) => cycleDek(C, "net"),
+            ppmHead: (C) => cycleHead(C, "ppmm"), ppmDek: (C) => cycleDek(C, "ppmm"), opprHead: (C) => cycleHead(C, "oppr"), opprDek: (C) => cycleDek(C, "oppr"),
+            oppnetHead: (C) => cycleHead(C, "oppnet"), oppnetDek: (C) => cycleDek(C, "oppnet") },
+    markup: { cyStats: cycleStatsHtml },
+    /* which terms each chart opens with brought out */
+    extra: (C) => ({ lit: Object.fromEntries(["primary", "net", "ppmm", "oppr", "oppnet"].map((k) => [k, cycleLit(C, k)])),
+      /* the primary charts' two readings: each one's head, dek and terms brought out */
+      views: Object.fromEntries(SHARE_KEYS.map((k) => [k, Object.fromEntries(["share", "points"].map((m) => [m, { head: cycleHead(C, k, m), dek: cycleDek(C, k, m), lit: cycleLit(C, k, m) }]))])) }) });
+  /* the electoral map page: the main map's own 2025 results and boundaries (emap-data.mjs) */
+  let emapFile = null;
+  const mapRoot = path.resolve(HERE, "..", "..");
+  if (fs.existsSync(path.join(mapRoot, "map", "data", "core-2025.json"))) {
+    const EM = emapData(mapRoot);
+    EM.closest = closestSeats(EM).map((s) => s.n);
+    /* the map panel's heading for each election in its menu */
+    const heads = Object.fromEntries(EM.history.map((h) => [h.y, emapHead({ history: [h] })]));
+    heads.now = emapHead({ history: [EM.today] }).replace(/ won a majority/, " holds a majority").replace(/^No party won a majority in the House$/, "No party holds a majority in the House");
+    EM.heads = heads;
+    EM.lastYear = EM.history.at(-1).y;
+    /* the full map's script and styles, by content, so a cached copy never outlives a change */
+    const asset = (f) => "/map/" + f + "?v=" + crypto.createHash("sha256").update(fs.readFileSync(path.join(mapRoot, "map", f))).digest("hex").slice(0, 8);
+    const words = { MAPCSS: asset("map.css"), MAPJS: asset("map.js"), LASTY: EM.lastYear, FONT: "/assets/fonts/" + font, chapeau: esc(emapChapeau(EM)), senateChapeau: esc(emapSenateChapeau(EM)), mapHead: esc(heads[EM.lastYear]), closestHead: esc(closestHead(EM)) };
+    let h = fs.readFileSync(path.join(HERE, "template-emap.html"), "utf8")
+      .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "");
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
+      .replace("{{PASTEVENTS}}", () => "[]")
+      .replace("{{DATA}}", () => JSON.stringify(EM).replace(/</g, "\\u003c"))
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+    const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
+    if (unfilled) throw new Error("dawn: template-emap.html placeholder left unfilled: " + unfilled[0]);
+    fs.mkdirSync(path.join(out, "electoral-map"), { recursive: true });
+    emapFile = path.join(out, "electoral-map", "index.html");
+    write(emapFile, h);
+  }
+  /* the decidedness page: the main site's Decidedness figures (decided-data.mjs); a dot opens its
+     poll where the polls page has a row for it */
+  let decidedFile = null;
+  if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
+    const source = path.join(HERE, "..", "newtracker", "assets");
+    const rows = pollsPath && fs.existsSync(pollsPath) ? new Set(JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k)) : new Set();
+    const DC = decidedData(assets, source, { keys: rows, key: (h, released) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + released });
+    DC.terms = (JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8")).terms);
+    DC.events = D.events;
+    const words = { FONT: "/assets/fonts/" + font, asOf: esc(fdate(DC.asOf)), latestPoll: esc(latestPollLine(DC)),
+      undecidedHead: esc(DC.story.head), undecidedDek: esc(DC.story.dek), softHead: "Voters who named a party but might change their mind", softDek: "% of those who named a party calling their vote soft, as two pollsters ask it",
+      partyHead: esc(DC.party ? DC.party.head : ""), partyDek: esc(DC.party ? DC.party.dek : ""), partyNote: esc(DC.party ? DC.party.note : ""),
+      ageHead: esc(DC.age ? DC.age.head : ""), ageDek: esc(DC.age ? DC.age.dek : ""), ageNote: esc(DC.age ? DC.age.note : "") };
+    let h = fs.readFileSync(path.join(HERE, "template-decided.html"), "utf8")
+      .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "");
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
+      .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
+      .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
+      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => JSON.stringify(DC).replace(/</g, "\\u003c"))
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+    const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
+    if (unfilled) throw new Error("dawn: template-decided.html placeholder left unfilled: " + unfilled[0]);
+    fs.mkdirSync(path.join(out, "decidedness"), { recursive: true });
+    decidedFile = path.join(out, "decidedness", "index.html");
+    write(decidedFile, h);
+  }
+  /* the poll disagreement page: the main site's own figures, its engine run here (disagree-data.mjs) */
+  let disagreeFile = null;
+  if (fs.existsSync(path.join(assets, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"))) {
+    const source = path.join(HERE, "..", "newtracker", "assets");
+    const PD = disagreeData(assets, source);
+    const tmpl = fs.readFileSync(path.join(HERE, "template-disagree.html"), "utf8");
+    const words = { FONT: "/assets/fonts/" + font, chapeau: esc(splitChapeau(PD)), splitHead: esc(splitHead(PD)), splitDek: esc(splitDek(PD)), spreadHead: esc(spreadHead(PD)), spreadDek: esc(spreadDek(PD)),
+                    leansHead: esc(PD.leans["tpp-lnp-imp"].head), leansDek: esc(PD.leans["tpp-lnp-imp"].dek) };
+    let h = tmpl.replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "");
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
+      .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
+      .replace("{{DATA}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+    const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
+    if (unfilled) throw new Error("dawn: template-disagree.html placeholder left unfilled: " + unfilled[0]);
+    fs.mkdirSync(path.join(out, "poll-disagreement"), { recursive: true });
+    disagreeFile = path.join(out, "poll-disagreement", "index.html");
+    write(disagreeFile, h);
+  }
+  /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
+  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8"))) : null;
+  const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
+    fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
+      recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,
+      pollsterHead: (P) => P.heads.pub.pollsters.current.head, pollsterDek: (P) => P.heads.pub.pollsters.current.dek,
+      primaryHead: (P) => P.primaries[0].head, primaryDek: (P) => P.primaries[0].dek,
+      errorHead: (P) => P.primaries[0].errHead, errorDek: (P) => P.primaries[0].errDek,
+      lastYear: (P) => P.readings.pub.cycles[0].year },
+    markup: { stats: (P) => resultsMarkup(P).stats, yearOptions: (P) => P.primaries.map((c) => `<option value="${c.year}">${c.year}</option>`).join("") } });
+  /* the public opinion page (po-data.mjs): the site's own catalogue component, styles and sidecar under
+     a sunrise of its findings. Its script and data are sidecars of this page's own, hashed */
+  let opinionFile = null;
+  const oneOffsPath = path.join(assets, "oneoffs-source.json");
+  if (fs.existsSync(oneOffsPath)) {
+    const newtracker = path.join(HERE, "..", "newtracker");
+    const src = JSON.parse(fs.readFileSync(oneOffsPath, "utf8"));
+    const hashed = (stem, ext, body) => {
+      const buf = Buffer.from(body), name = `${stem}.${hash8(buf)}.${ext}`;
+      if (!fs.existsSync(path.join(out, name)) || !fs.readFileSync(path.join(out, name)).equals(buf)) write(path.join(out, name), buf);
+      for (const f of fs.readdirSync(out))
+        if (new RegExp(`^${stem}\\.[0-9a-f]{8}\\.${ext}$`).test(f) && f !== name && !keep(f)) fs.unlinkSync(path.join(out, f));
+      return name;
+    };
+    const poJson = hashed("po", "json", fs.readFileSync(oneOffsPath, "utf8"));
+    const poApp = hashed("po-app", "js", pubopApp(newtracker));
+    const rows = fs.existsSync(pollsPath) ? JSON.parse(fs.readFileSync(pollsPath, "utf8")).polls.map((p) => p.k) : [];
+    const linked = new Set(src.topics.flatMap((t) => t.blocks.flatMap((b) => (b.panels || []).flatMap((p) => p.points.filter((q) => q.rk)
+      .map((q) => rowKey(q.rk))))));
+    const immigration = src.topics.find(t=>t.id==="immigration")?.blocks.find(b=>b.id==="immigration-less");
+    const trump = src.topics.find(t=>t.id==="trump-us")?.blocks.find(b=>b.id==="trump");
+    const PO = { immigration: immigration ? immigrationModel(immigration) : null, trump: trump ? trumpModel(trump) : null, asOf: D.asOf, terms: D.terms, slides: heroSlides(src), rows: rows.filter((k) => linked.has(k)) };
+    const words = { FONT: "/assets/fonts/" + font, lede: esc(opinionLede(src, newestPublished(src))), POJSON: poJson, POAPP: poApp };
+    let h = fs.readFileSync(path.join(HERE, "template-public-opinion.html"), "utf8")
+      .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k)).replace("/*{{FILTERSCSS}}*/", "")
+      .replace("/*{{PUBOPCSS}}*/", () => pubopCss(fs.readFileSync(path.join(newtracker, "template.html"), "utf8")));
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
+      .replace("{{DATA}}", () => JSON.stringify(PO).replace(/</g, "\\u003c"))
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+    const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
+    if (unfilled) throw new Error("dawn: template-public-opinion.html placeholder left unfilled: " + unfilled[0]);
+    fs.mkdirSync(path.join(out, "public-opinion"), { recursive: true });
+    opinionFile = path.join(out, "public-opinion", "index.html");
+    write(opinionFile, h);
+  }
+  return { results: resultsFile, changelog: changelogFile, prefs: prefsFile, economy: economyFile, switching: switchFile, feedback, downloads, aesTrends, issues, issuesHist: issueHist, demographics, opinion: opinionFile, emap: emapFile, decided: decidedFile, disagree: disagreeFile, cycles: cyclesFile, leaders: leadFile, mood: moodFile, polls: pollsFile, next: nextFile, file: path.join(out, "index.html"), bytes: Buffer.byteLength(html), hist: histName, groups: groupsName, ghist: ghUrl, weeks: D.weeks.length };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const r = buildDawn();
+  console.log(`built index.html · ${(r.bytes / 1024).toFixed(0)} KB · ${r.weeks} weeks · ${r.hist}`);
+}

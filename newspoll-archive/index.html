@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive moved · auspol tracker</title>
+<!-- Redirect stub: the Newspoll archive moved to /archives/newspoll/ and the
+     AC Nielsen archive to /archives/acnielsen/. A JS redirect preserves old
+     hash links (#acnielsen); the meta refresh covers no-JS agents. Hand-
+     maintained stub, like the satellite pages it points to. -->
+<meta http-equiv="refresh" content="0; url=/archives/newspoll/">
+<meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1612" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://auspoltracker.com/archives/newspoll/">
+<style>
+:root {
+  --bg: oklch(0.975 0.009 80);
+  --ink: oklch(0.27 0.012 55);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(0.205 0.010 65);
+    --ink: oklch(0.940 0.008 80);
+  }
+}
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 16px;
+  display: flex; min-height: 100vh; align-items: center; justify-content: center;
+  margin: 0;
+}
+a { color: var(--ink); }
+</style>
+</head>
+<body>
+<p>This page has moved: <a href="/archives/newspoll/">Newspoll archive</a> · <a href="/archives/acnielsen/">AC Nielsen archive</a>.</p>
+<script>
+var dest = location.hash === "#acnielsen"
+  ? "/archives/acnielsen/"
+  : "/archives/newspoll/";
+location.replace(dest);
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<title>Demographics · auspol tracker</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+
+.now h1{font:400 clamp(32px,6vh,52px)/1.04 var(--serif);margin:0}
+.facets{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+.facets button{font:600 14px var(--sans);padding:7px 11px;border:1px solid #ffffff75;color:inherit;border-radius:24px;background:#0b193755;cursor:pointer}
+.facets button[aria-pressed=true]{color:#101b38;background:#f6f4ff}
+.finding{max-width:540px}
+.takeaway{margin-top:clamp(10px,2vh,20px)}
+.takeaway-context{margin:0 0 5px;max-width:54ch;font:500 clamp(14px,1.9vh,16px)/1.35 var(--sans);text-wrap:pretty}
+.takeaway ul{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.takeaway li{font:400 clamp(18px,min(5.2vw,2.9vh),25px)/1.2 var(--serif)}
+.takeaway strong{font-weight:600;white-space:nowrap}
+.takeaway .party-name{display:inline-block;white-space:nowrap;color:#fff;text-shadow:none;padding:.06em .3em .1em;border-radius:.2em;font-weight:600;line-height:1.1}
+.finding .party-name.alp{background:#a72f39}
+.finding .party-name.onp{background:#934200}
+.finding .party-name.lnp{background:#2556a4}
+.finding .party-name.grn{background:#14643f}
+.bar-key{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
+.bar-key span{display:inline-flex;align-items:center;gap:6px}
+.bar-key i{width:18px;height:8px;--bar:#fff}
+.solid{background:var(--bar)}
+.hatched{border:1px solid var(--bar);background:repeating-linear-gradient(135deg,transparent 0 2px,var(--bar) 2px 3px)}
+.party-plot{margin-top:8px}
+.party-row{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff40}
+.party-row.alp{--bar:#ff8991}.party-row.onp{--bar:#ffad65}.party-row.lnp{--bar:#82caff}.party-row.grn{--bar:#83dfae}
+.party-label{font-size:14px;font-weight:600}
+.bar-pair{padding-right:48px;border-left:1px solid #ffffff65}
+.bar-line{display:flex;align-items:center;height:16px}
+.bar{height:8px;flex-shrink:0}
+.bar-line b{margin-left:5px;font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:1000px){
+.finding{max-width:760px}
+.party-row{gap:10px;padding:8px 0}
+.party-label{font-size:16px}
+.bar-line{height:20px}
+.bar-line b{font-size:15px}
+}
+@media(max-height:650px){.facets{margin:6px 0}.party-row{padding:3px 0}.takeaway{margin-top:6px}}
+@media(max-height:520px){.hero{height:auto;min-height:100lvh;padding:calc(var(--navh) + 12px) var(--g) 32px}.hero .now{position:relative;inset:auto;width:auto}}
+.chart-panel{height:auto;min-height:100svh;overflow:visible}
+.gg-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;margin:20px 0}
+.gg-party{display:block;width:100%;height:auto}
+.gg-party text{font:400 27px var(--sans);fill:var(--ink2);stroke:none}
+.gg-party .gg-name{font-size:29px;font-weight:700;fill:var(--ink)}
+.chart-panel .src{margin:4px 0}
+/* a short laptop screen: each plot is held to half of what the heading and notes leave, so both rows show */
+@media(min-width:721px) and (min-height:601px){.gg-party{max-height:calc((100svh - 300px)/2)}.gg-plots{row-gap:12px;margin:14px 0}}
+.gm,span.gm-short,p.gm-short{display:none}
+/* a phone: the two-abreast grid (demographics.mjs phoneGrid), the panel exactly one screen tall */
+@media(max-width:720px){
+.gg-plots,span.gm-full{display:none}
+span.gm-short{display:inline}
+p.gm-short{display:block}
+.chart-panel{height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));min-height:0;overflow:clip}
+.chart-panel .wrap{height:100%}
+/* opened, the table lengthens the panel; the plots keep the height they had (the script holds it) */
+.chart-panel:has(details[open]){height:auto;min-height:calc(100lvh + var(--ext));overflow:visible}
+.chart-panel:has(details[open]) .wrap{height:auto}
+.gm{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-height:calc(2*(31px + var(--n)*14px) + 12px);max-height:calc(2*(31px + var(--n)*34px) + 12px);margin:12px 0 8px}
+.gm-band{flex:1 1 0;min-height:0;display:grid;grid-template-columns:max-content repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);column-gap:7px}
+.gm-col{display:grid;grid-template-rows:18px 13px minmax(0,1fr);min-height:0}
+.gm-col>b{font:700 13.5px/18px var(--sans);color:var(--ink);white-space:nowrap}
+.gm-party>b{padding-left:15px}
+.gm-col>s{position:relative;margin-left:15px;text-decoration:none}
+.gm-col>s i{position:absolute;top:0;transform:translateX(-50%);font:400 10.5px/12px var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.gm-col>s i:first-child{transform:none}
+.gm-rows{display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));min-height:0}
+.gm-names>.gm-rows span{align-self:center;font:400 12.5px/1.1 var(--sans);color:var(--ink2);white-space:nowrap}
+.gm-names>s{margin:0}
+.gm-plot{display:grid;grid-template-columns:13px minmax(0,1fr);grid-template-rows:minmax(0,1fr);column-gap:2px;min-height:0}
+.gm-plot svg{width:13px;height:100%;overflow:visible}
+.gm-plot path{fill:none;stroke:var(--c);stroke-width:1.7;vector-effect:non-scaling-stroke}
+.gm-plot .gm-rows{position:relative}
+.gm-plot .gm-rows span{position:relative;margin:1.5px 0;background:#e9dcd2;box-shadow:inset 0 1px #69625f,inset 0 -1px #69625f}
+/* the gridlines, over the grey tracks and under the bars */
+.gm-plot .gm-rows::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(to right,rgb(83 71 63/.24) 0 1px,transparent 1px var(--grid))}
+.gm-plot u{position:absolute;inset:0 auto 0 0;z-index:2;background:var(--c);border:solid #69625f;border-width:1px 1px 1px 0;text-decoration:none}
+.gm-plot em{position:absolute;top:50%;z-index:3;height:7px;margin-top:-3.5px;border:solid #352e2b;border-width:0 1.4px;background:linear-gradient(#352e2b,#352e2b) center/100% 1.4px no-repeat}
+.chart-panel .src{font-size:12px;line-height:1.35;margin:3px 0}
+.chart-panel summary{padding:3px 0}
+}
+@media(max-width:720px) and (max-height:700px){.chart-panel h2{font-size:25px}.chart-panel .dek{margin-top:3px;font-size:14px;line-height:1.3}}
+@media(max-width:720px) and (max-height:600px){
+#demographic-shifts h2{font-size:21px;line-height:1.1}
+#demographic-shifts .dek{margin-top:4px;font-size:13px;line-height:1.3}
+#demographic-shifts .shift-ctl{margin-top:7px}
+#demographic-shifts .fig{min-height:185px;margin-top:2px}
+#demographic-shifts .src{font-size:11.5px;line-height:1.3;margin-top:3px}
+}
+.chart-panel details{font-size:14px;width:fit-content;max-width:100%}
+.chart-panel summary{cursor:pointer;color:var(--ink2);padding:5px 0}
+.chart-panel table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.chart-panel th,.chart-panel td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+.chart-panel th:first-child{text-align:left}
+@media(max-width:650px){.chart-panel th,.chart-panel td{padding:5px 3px}.chart-panel table{font-size:12px}}
+.shift-ctl .pick select{width:auto}
+@media(max-width:560px){.votes .ctl.shift-ctl{flex-wrap:nowrap;gap:8px}.shift-ctl .opts{min-width:0}.shift-ctl .pl{display:none}.shift-ctl .fd-text{max-width:52vw}}
+.shift-ctl .pick[hidden],.shift-ctl .win[hidden]{display:none}
+#demographic-shifts .src{max-width:none}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="../economy/">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../aes-trends/">AES trends</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="#top" aria-current="page">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../polls-vs-results/">polls vs results</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../downloads/">downloads</a></li>
+    <li><a href="../feedback/">feedback</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero" id="top" aria-label="Demographics">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1>Demographics</h1>
+    <p class="now-d">Estimated first preferences · {{demoMonth}}</p>
+    <div class="facets" role="group" aria-label="Compare voters by demographic">{{buttons}}</div>
+    <div aria-live="polite">{{findings}}</div>
+  </div>
+</section>
+{{panels}}
+<section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes">
+    <header class="hd"><h2 id="shifts-heading">{{shiftHead}}</h2><p class="dek" id="shifts-dek">{{shiftDek}}</p></header>
+    <div class="ctl shift-ctl"><div class="win" id="shift-steps" role="group" aria-label="Step through the shifts"></div><div class="opts"><div class="pick"><span class="pl">Comparing&nbsp;</span><select id="shift-pick" aria-label="Groups compared">{{shiftOptions}}</select></div></div></div>
+    <div class="fig" id="shifts-fig"><div class="tip" aria-live="polite"></div><svg id="shifts-svg" tabindex="0" aria-label="How one group’s support for a party has moved against another’s since the election. Use the left and right arrow keys to read months."></svg></div>
+    <p class="src" id="shifts-src"></p>
+    <div class="sr"><table id="shifts-table"></table></div>
+  </div>
+</section>
+</main>
+<script id="dawn-data" type="application/json">{{shiftData}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}};
+/*{{SHARED:sky}}*/
+/*{{FILTERSJS}}*/
+/* ---------- the shifts: the votes charts' engine on this term, one pair of groups at a time ---------- */
+/*{{SHARED:dates}}*/
+const DATA=JSON.parse($('#dawn-data').textContent);
+const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
+const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:CUR.a}]},PVSEL=new Set();
+const NOWX=isoX(DATA.asOf),ELX=isoX(DATA.election.date);
+/*{{SHARED:window}}*/
+const POLLS_HREF='../polls/';
+/*{{SHARED:chart}}*/
+/*{{SHARED:events}}*/
+{
+const PAIRS=DATA.sets.flatMap(s=>s.pairs.map(p=>({...p,set:s.label})));
+const section=$('#demographic-shifts');
+if(!PAIRS.length){$('.shift-ctl').hidden=true;$('#shifts-fig').hidden=true}
+else{
+const NAME={alp:'Labor',lnp:'Coalition',onp:'One Nation',grn:'Greens',oth:'Others'},ABBR={alp:'ALP',lnp:'L/NP',onp:'ON',grn:'GRN',oth:'OTH'};
+const COL=k=>`var(--${k==='onp'?'on':k})`;
+const x2=v=>v.toFixed(2)+'×';
+const ymX=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
+const ymWords=ym=>MON[+ym.slice(5)-1]+' '+ym.slice(0,4);
+let at=0;
+function scene(){
+  const P=PAIRS[at];
+  const S={x0:ELX-.01,x1:0,lines:[],bands:[],dots:[],rings:[],stops:[],ends:[],refs:[{y:1,up:'▲ Likelier among '+P.who[0],dn:'▼ Likelier among '+P.who[1]}]};
+  const ys=[1],stops=new Map();
+  for(const l of P.lines){
+    /* the first month is polling day's estimate, drawn at the election */
+    const pts=l.points.map(([ym,v,lo,hi,ga,gb],i)=>({x:i?ymX(ym):ELX,ym,y:v,lo,hi,ga,gb}));
+    const color=COL(l.party);
+    S.lines.push({color,pts,w:2.25,smooth:true});S.bands.push({color,pts,smooth:true});
+    for(const p of pts){ys.push(p.lo,p.hi);
+      const st=stops.get(p.ym)||{x:p.x,label:p.ym===DATA.election.date.slice(0,7)?'Polling day':ymWords(p.ym),sub:[],items:[]};
+      st.sub.push(NAME[l.party]+': '+P.a+' '+f1(p.ga)+'%, '+P.b+' '+f1(p.gb)+'%');
+      st.items.push({y:p.y,v:p.y,color,tc:color,txt:(P.lines.length>1?ABBR[l.party]+' ':'')+x2(p.y)});stops.set(p.ym,st)}
+    const last=pts[pts.length-1];
+    S.ends.push({name:NAME[l.party],abbr:ABBR[l.party],color,y:last.y,v:last.y});S.x1=Math.max(S.x1,last.x);
+  }
+  S.stops=[...stops.values()].sort((p,q)=>p.x-q.x).map(st=>({...st,sub:st.sub.join(' · ')}));
+  S.endX=S.x1;S.x1=Math.max(S.x1,NOWX)+.02;
+  const lo=Math.min(...ys),hi=Math.max(...ys),step=[.1,.2,.25,.5,1,2].find(s=>(hi-lo)/s<=6)||2;
+  S.ys=step;S.y0=Math.max(0,Math.floor(lo/step-1e-9)*step);S.y1=Math.ceil(hi/step+1e-9)*step;
+  /* the unit on the top tick alone, as the votes charts' % */
+  const tick=v=>String(Math.round(v*100)/100);
+  S.tick=v=>Math.abs(v-S.y1)<1e-6?tick(v)+'×':tick(v);S.fmt=x2;
+  S.events=winEvents(S.x0,S.x1,true);
+  return S;
+}
+const shifts=chart({fig:$('#shifts-fig'),svg:$('#shifts-svg'),scene,use:()=>{WIN={kind:'term',year:CUR.year}},words:()=>({head:PAIRS[at].set,sub:'since the 2025 election'})});
+const pick=$('#shift-pick'),steps=$('#shift-steps');
+steps.innerHTML=`<button type="button" class="step" data-d="-1" aria-label="Previous shift">${chev('M10 3.5L5.5 8L10 12.5')}</button><button type="button" class="step" data-d="1" aria-label="Next shift">${chev('M6 3.5L10.5 8L6 12.5')}</button>`;
+function show(i){
+  at=i;const P=PAIRS[at];
+  pick.value=P.id;pick.dispatchEvent(new Event('input'));
+  $('#shifts-heading').textContent=P.head;$('#shifts-dek').textContent=P.dek;
+  $('#shifts-src').innerHTML='<span class="gm-full">Each line divides a party’s vote share among '+esc(P.who[0])+' by its share among '+esc(P.who[1])+', month by month from the group model, with a 95% band; at 1× the two back it equally. Only changes since the election that pass a 5% test are charted, adjusted for every party and pair of groups in the demographic (Holm).</span><span class="gm-short">One group’s share for a party divided by the other’s, with a 95% band; 1× is equal. Only changes since the election that pass a 5% test.</span>';
+  $('#shifts-table').innerHTML='<caption>'+esc(P.a+' v '+P.b)+', ratio of vote shares by month</caption><tr><th>Month</th>'+P.lines.map(l=>'<th>'+NAME[l.party]+'</th>').join('')+'</tr>'+
+    P.lines[0].points.map(([ym],j)=>'<tr><td>'+ymWords(ym)+'</td>'+P.lines.map(l=>'<td>'+(l.points[j]?x2(l.points[j][1]):'')+'</td>').join('')+'</tr>').join('');
+  const [prev,next]=$$('.step',steps);prev.disabled=at===0;next.disabled=at===PAIRS.length-1;
+  shifts.clear();shifts.draw();
+}
+steps.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)show(at+(+b.dataset.d))});
+const menu=filterSelect({select:pick,label:'Groups compared'});
+pick.addEventListener('change',()=>show(Math.max(0,PAIRS.findIndex(p=>p.id===pick.value))));
+pick.addEventListener('input',()=>menu.refresh());
+show(0);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.draw());
+}
+}
+/*{{SHARED:nav}}*/
+/* a phone panel's table opens below its plots without squeezing them */
+for(const summary of $$('.chart-panel summary')){
+  summary.addEventListener('click',()=>{
+    const grid=$('.gm',summary.closest('.chart-panel'));
+    const open=!summary.parentElement.open;
+    grid.style.flex=open&&grid.offsetHeight?'0 0 '+grid.offsetHeight+'px':'';
+  });
+}
+for(const button of $$('.facets button')){
+  button.addEventListener('click',()=>{
+    for(const tab of $$('.facets button')){
+      const selected=tab===button;
+      tab.setAttribute('aria-pressed',String(selected));
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+    }
+    paintNow();
+  });
+}
+}
+</script>
+</body>
+</html>

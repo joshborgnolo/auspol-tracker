@@ -1,0 +1,47 @@
+{
+  "source": "Lowy Institute Poll — satisfaction with the direction of Australia",
+  "sourceUrl": "https://www.lowyinstitute.org/publications/2018-lowy-institute-poll",
+  "lastAsked": 2018,
+  "waves": [
+    {
+      "year": 2017,
+      "start": "2017-03-01",
+      "end": "2017-03-21",
+      "field": "1–21 March 2017",
+      "satisfied": 47,
+      "dissatisfied": 48,
+      "other": 5,
+      "otherLabel": "Don’t know / no view / neither",
+      "otherDerived": true,
+      "net": -1,
+      "sample": 1200,
+      "method": "Nationally representative fixed-line and mobile telephone survey by Social Research Centre, with state/territory quotas and call-back/appointment procedures to reach people away from home.",
+      "sampleNote": "A nationally representative sample of 1,200 Australian adults aged 18 and over.",
+      "question": "Overall, are you satisfied or dissatisfied with the way things are going in Australia today?",
+      "modeChange": false,
+      "url": "https://www.lowyinstitute.org/publications/2017-lowy-institute-poll",
+      "sourceLabel": "The 2017 Lowy Institute Poll: Overall, are you satisfied or dissatisfied with the way things are going in Australia today? Satisfied 47%; Dissatisfied 48%."
+    },
+    {
+      "year": 2018,
+      "start": "2018-03-05",
+      "end": "2018-03-25",
+      "field": "5–25 March 2018",
+      "satisfied": 49,
+      "dissatisfied": 46,
+      "other": 5,
+      "otherLabel": "Don’t know / no view / neither",
+      "otherDerived": true,
+      "net": 3,
+      "sample": 1200,
+      "method": "Blended method: 600 online responses from Life in Australia (5–19 March) and 600 telephone responses (7–25 March), weighted and blended to preserve comparability with earlier telephone polls.",
+      "sampleNote": "600 online respondents plus 600 telephone respondents, with dual-frame landline and mobile sampling and state/territory location quotas.",
+      "modeDetail": "600 online + 600 telephone, weighted and blended",
+      "question": "Overall, are you satisfied or dissatisfied with the way things are going in Australia today?",
+      "modeChange": true,
+      "url": "https://www.lowyinstitute.org/publications/2018-lowy-institute-poll",
+      "sourceLabel": "The 2018 Lowy Institute Poll: Overall, are you satisfied or dissatisfied with the way things are going in Australia today? Satisfied 49%; Dissatisfied 46%."
+    }
+  ],
+  "$comment": "National satisfaction by Lowy Institute, grouped with McKinnon's separately worded Satisfaction with the way Australia is heading and kept separate from Morgan's right-direction series and Ipsos' Global Average. 'Overall' and 'All things considered' are not identical wordings, so this is a separately labelled source, not a pooled observation. Other is the derived remainder for the combined Don't know / no view / neither category, never an independently measured neutral or Unsure share."
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<!-- held hidden on the sky's navy until the script has placed the sun, as on the votes page -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';document.documentElement.classList.add('wait');setTimeout(function(){document.documentElement.classList.remove('wait')},3000)</script>
+<title>Economy · auspol tracker</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="{{FONT}}" as="font" type="font/woff2" crossorigin>
+<style>
+/*{{SHARED:css}}*/
+/* other countries: every one a grey line until it is coloured, as on Past cycles; the coloured ones
+   are keyed by removable chips, with a menu for the rest */
+:root{--cy0:#cf3a2f;--cy1:#7e52a8;--cy2:#10998d;--cy3:#b9770a;--cy4:#2a5cb4;--cy5:#b0306b;--cy6:#4f7d1f;--cy7:#7a5230}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}}
+:root[data-theme=dark]{--cy0:#ff6a5c;--cy1:#b892e0;--cy2:#35c3b5;--cy3:#e0a33a;--cy4:#7aa2ff;--cy5:#e66aa2;--cy6:#8fc25a;--cy7:#c49a73}
+.cy-chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;font:500 13px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.cy-chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.cy-chip b{font-variant-numeric:tabular-nums}
+.cy-chip small{color:var(--mute);font-size:12px}
+.cy-chip em{font-style:normal;color:var(--mute);font-size:14px;line-height:1}
+.cy-chip[disabled]{cursor:default;color:var(--ink);opacity:1}
+.cy-pick{font:500 13px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:30px;padding:0 10px;max-width:11em}
+.ec-reads.keys-row{gap:6px 8px;align-items:center}
+.ec-reads.keys-row .cy-chip i{height:9px;width:9px;border-radius:50%}
+/* on a phone the countries keep to one row, swiped sideways, the menu first */
+@media(max-width:720px){.ec-reads.keys-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;touch-action:pan-x pan-y}.ec-reads.keys-row>*{flex:none;order:1}.ec-reads.keys-row>.cy-pick{order:0}.ec-reads.keys-row::-webkit-scrollbar{display:none}}
+/* three views in one row on a narrow phone */
+@media(max-width:420px){#price-view button{padding-left:9px;padding-right:9px;font-size:12.5px}}
+/* the public sector's own colour, on the housing chart */
+:root{--pub:#c2417f}
+/* the hero: six figures, three across, two on a phone */
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.6vh,28px) 14px;margin-top:clamp(14px,3vh,30px)}
+.st a{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none;border-top:1px solid rgb(238 238 255/.35);padding-top:8px}
+.st b{font-weight:600;font-size:clamp(24px,min(7.4vw,4.4vh),40px);line-height:1;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.st span{margin-top:2px;font-size:clamp(13px,3.5vw,14.5px);line-height:1.25;color:#f6f4ff}
+.st small{font-size:12px;line-height:1.3;color:rgb(238 238 255/.62)}
+.st em{margin-top:3px;font-style:normal;font-size:12.5px;line-height:1.3;color:rgb(238 238 255/.9);text-wrap:balance}
+.st em+em{margin-top:1px}
+@media(max-width:720px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:700px){.ec-hero .now-d{font-size:13px}.st{gap:9px 12px;margin-top:10px}.st a{gap:1px;padding-top:5px}.st b{font-size:22px}.st span{margin-top:0;font-size:12.5px}.st small{font-size:11px}.st em{margin-top:1px;font-size:11.5px;line-height:1.22}}
+/* the shortest phones: the line naming the six goes, so the figures stay clear of the sun */
+@media(max-width:720px) and (max-height:600px){.ec-hero .now-d{display:none}.st{gap:7px 12px;margin-top:8px}}
+.ecp .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px}
+.ecp .ctl .opts{margin-top:0}
+#living-view[hidden],#living-split[hidden]{display:none}
+@media (min-width:900px){.ecp .ctl{margin-top:16px}.ecp .fig{margin-top:8px}}
+#tax [data-win],#tax .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
+.ec-reads{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
+.ec-reads span{display:inline-flex;align-items:baseline;gap:6px}
+.ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
+.ec-reads i.dash{background:linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px,var(--c) 7px 11px,transparent 11px)}
+.ec-reads i.rings{height:8px;border-radius:0;background:radial-gradient(circle,var(--bg) 1.6px,var(--c) 2.1px 3.5px,transparent 4px),linear-gradient(var(--c),var(--c)) 0 50%/100% 1.5px no-repeat}
+.ec-reads b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ec-reads small{color:var(--mute);font-size:12px}
+.ec-keys{margin-top:6px}
+/* an event's sentence wraps, over the chart, on a card of its own */
+.ecp .tip.evw{white-space:normal;width:max-content;max-width:min(440px,100%);padding:7px 11px 8px;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;box-shadow:0 6px 22px rgb(0 0 0/.16);z-index:4}
+.ec-reads em{font-style:normal}.ec-reads em.ab{display:none}
+.ec-about{display:none}
+@media(max-width:720px){
+  .ecp{position:relative}
+  .ec-about{display:inline-flex;align-self:flex-start;align-items:center;margin-top:4px;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .ecp .src{display:none}
+  .ecp .src.open{display:block;position:absolute;left:0;right:0;bottom:34px;z-index:3;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--rule2);border-radius:12px;box-shadow:0 8px 28px rgb(0 0 0/.18);color:var(--ink2)}
+  .ec-reads.tri{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 10px;margin-top:6px}
+  .ec-reads.tri span{display:block;line-height:1.25;min-width:0}
+  .ec-reads.tri em.full{display:none}.ec-reads.tri em.ab{display:inline;font-size:12.5px}
+  .ec-reads.tri i{display:inline-block;vertical-align:middle;width:10px;margin-right:5px}
+  .ec-reads.tri em.ab::after{content:"";display:block}
+  .ec-reads.tri b{font-size:15px;margin-right:4px}
+  .ec-reads.tri small{font-size:10.5px;white-space:nowrap}
+}
+@media(max-width:360px){.ec-reads.tri small{white-space:normal}}
+@media(max-width:720px) and (min-height:601px) and (max-height:700px){[data-sec=economy] h2{font-size:22px;line-height:1.1}[data-sec=economy] .dek{margin-top:4px;font-size:13.5px;line-height:1.32}[data-sec=economy] .ctl{margin-top:8px}[data-sec=economy] .src{font-size:11.5px;line-height:1.3}[data-sec=economy] .fig{min-height:140px}.ec-reads{margin-top:5px;gap:1px 12px;font-size:12.5px}.ec-reads b{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="nav over" id="nav">
+  <a class="mark" href="../">/*{{SHARED:logo}}*/<span class="mk"><span class="mk-l">auspol tracker</span><span class="mk-d" aria-hidden="true">auspol tracker</span></span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="../#votes">votes</a>
+    <a href="../polls/">polls</a>
+  </nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="More"><b><i></i><i></i><i></i></b></button>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="More" hidden>
+  <ul>
+    <li><a href="../#votes">votes</a></li>
+    <li><a href="../polls/">polls</a></li>
+    <li><a href="../vote-switching/">vote switching</a></li>
+    <li><a href="../preference-flows/">preference flows</a></li>
+    <li><a href="../leadership-ratings/">leadership ratings</a></li>
+    <li><a href="../mood/">mood</a></li>
+    <li><a href="#top" aria-current="page">economy</a></li>
+    <li><a href="../public-opinion/">public opinion</a></li>
+    <li><a href="../aes-trends/">AES trends</a></li>
+    <li><a href="../issues/">issues</a></li>
+    <li><a href="../demographics/">demographics</a></li>
+    <li><a href="../past-cycles/">past cycles</a></li>
+    <li><a href="../poll-disagreement/">poll disagreement</a></li>
+    <li><a href="../polls-vs-results/">polls vs results</a></li>
+    <li><a href="../decidedness/">decidedness</a></li>
+    <li><a href="../electoral-map/">electoral map</a></li>
+    <li><span class="soon">method <small>soon</small></span></li>
+    <li><a href="../changelog/">changelog</a></li>
+    <li><a href="../downloads/">downloads</a></li>
+    <li><a href="../feedback/">feedback</a></li>
+  </ul>
+</div>
+
+<main>
+<section class="hero ec-hero" id="top" aria-label="The economy">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="sky" id="sky" data-mode="rise" aria-hidden="true">
+    <div class="stars" id="stars"></div>
+    <div class="wash rise"></div>
+    <div class="wash set"></div>
+    <div class="tbd" id="tbd" aria-hidden="true"></div><div class="sun" id="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div>
+    <div class="twin"><div class="tsky" id="tsky"><div class="stars"><canvas id="twin-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="twin-grain"></div></div></div>
+  </div>
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <div class="now" id="now">
+    <h1 class="sr">auspol tracker: Australia’s economy, confidence and the official figures</h1>
+    <h2>Economy</h2>
+    <p class="now-d">Prices, jobs, incomes, migration, housing and consumer confidence.</p>
+    <div class="st">{{stats}}</div>
+  </div>
+</section>
+
+<section class="sec" id="consumers" data-sec="economy" aria-labelledby="consumers-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="consumers-h">{{consumerHead}}</h2><p class="dek">Consumer confidence, where 100 means optimists and pessimists balance</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <div class="ec-reads" id="consumers-reads"></div>
+    <div class="fig" id="consumers-fig"><div class="tip" aria-live="polite"></div><svg id="consumers-svg" tabindex="0" aria-label="Line chart of consumer confidence surveys. Use the left and right arrow keys to read values."></svg></div>
+    <div class="keys ec-keys"><button type="button" class="chk" role="checkbox" aria-checked="true" data-band="consumers"><i></i>Past terms at this stage</button></div>
+    <p class="src" id="consumers-src"></p>
+    <div class="sr"><table id="consumers-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="inflation" data-sec="economy" aria-labelledby="inflation-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="inflation-h">{{inflationHead}}</h2><p class="dek" id="inflation-dek">% change in consumer prices on a year earlier</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="infl-view"><button type="button" role="radio" data-v="rate" aria-checked="true">Rate</button><button type="button" role="radio" data-v="gap" aria-checked="false">Against target</button></div></div></div>
+    <div class="ec-reads" id="inflation-reads"></div>
+    <div class="fig" id="inflation-fig"><div class="tip" aria-live="polite"></div><svg id="inflation-svg" tabindex="0" aria-label="Line chart of inflation in Australia and the median OECD country. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="inflation-src"></p>
+    <div class="sr"><table id="inflation-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="living" data-sec="economy" aria-labelledby="living-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="living-h">{{livingHead}}</h2><p class="dek" id="living-dek">{{livingDek}}</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="living-btn" aria-haspopup="true" aria-expanded="false" aria-controls="living-pop"><b id="living-name"></b></button><div class="pop" id="living-pop" role="group" aria-label="Measure" hidden></div></div>
+        <div class="seg" id="living-view" role="radiogroup" aria-label="Chart view" hidden><button type="button" role="radio" data-v="rate" aria-checked="true">Increase</button><button type="button" role="radio" data-v="actual" aria-checked="false">Actual</button></div>
+        <div class="seg" id="living-split" role="radiogroup" aria-label="Productivity comparison" hidden><button type="button" role="radio" data-v="countries" aria-checked="true">Countries</button><button type="button" role="radio" data-v="sectors" aria-checked="false">Market and non-market</button></div></div></div>
+    <div class="ec-reads" id="living-reads"></div>
+    <div class="fig" id="living-fig"><div class="tip" aria-live="polite"></div><svg id="living-svg" tabindex="0" aria-label="Line chart of living standards measures. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="living-src"></p>
+    <div class="sr"><table id="living-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="jobs" data-sec="economy" aria-labelledby="jobs-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="jobs-h">{{jobsHead}}</h2><p class="dek">% of the labour force unemployed, seasonally adjusted</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <div class="ec-reads" id="jobs-reads"></div>
+    <div class="fig" id="jobs-fig"><div class="tip" aria-live="polite"></div><svg id="jobs-svg" tabindex="0" aria-label="Line chart of unemployment in Australia and the median OECD country. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="jobs-src"></p>
+    <div class="sr"><table id="jobs-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="businesses" data-sec="economy" aria-labelledby="businesses-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="businesses-h">{{businessHead}}</h2><p class="dek">Business confidence, where 100 means optimists and pessimists balance</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <div class="ec-reads" id="businesses-reads"></div>
+    <div class="fig" id="businesses-fig"><div class="tip" aria-live="polite"></div><svg id="businesses-svg" tabindex="0" aria-label="Line chart of business confidence surveys. Use the left and right arrow keys to read values."></svg></div>
+    <div class="keys ec-keys"><button type="button" class="chk" role="checkbox" aria-checked="true" data-band="businesses"><i></i>Past terms at this stage</button></div>
+    <p class="src" id="businesses-src"></p>
+    <div class="sr"><table id="businesses-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="population" data-sec="economy" aria-labelledby="population-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth over a year and from each source; the dashed line is average growth</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="pop-view"><button type="button" role="radio" data-v="change" aria-checked="true">Growth</button><button type="button" role="radio" data-v="sums" aria-checked="false">Totals</button></div></div></div>
+    <div class="ec-reads tri" id="population-reads"></div>
+    <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of Australia’s population, natural increase and net overseas migration, over time. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="population-src"></p>
+    <div class="sr"><table id="population-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="prices" data-sec="economy" aria-labelledby="prices-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="prices-h">{{pricesHead}}</h2><p class="dek" id="prices-dek">{{pricesDek}}</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="price-view"><button type="button" role="radio" data-v="incomes" aria-checked="true">Against incomes</button><button type="button" role="radio" data-v="real" aria-checked="false">After inflation</button><button type="button" role="radio" data-v="countries" aria-checked="false">Other countries</button></div></div></div>
+    <div class="ec-reads" id="prices-reads"></div>
+    <div class="fig" id="prices-fig"><div class="tip" aria-live="polite"></div><svg id="prices-svg" tabindex="0" aria-label="Line chart of house prices, quarter by quarter. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="prices-src"></p>
+    <div class="sr"><table id="prices-table"></table></div>
+  </div>
+</section>
+
+<section class="sec" id="housing" data-sec="economy" aria-labelledby="housing-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="housing-h">{{housingHead}}</h2><p class="dek" id="housing-dek">New homes a year per 1,000 residents; the dashed line is average completions</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="home-btn" aria-haspopup="true" aria-expanded="false" aria-controls="home-pop"><b id="home-name"></b></button><div class="pop" id="home-pop" role="group" aria-label="Measure" hidden></div></div><div class="seg" role="radiogroup" aria-label="Which homes" id="mix-stage" hidden><button type="button" role="radio" data-v="new" aria-checked="true">New homes</button><button type="button" role="radio" data-v="stock" aria-checked="false">All homes</button></div><div class="seg" role="radiogroup" aria-label="Homes counted" id="cmp-stage" hidden><button type="button" role="radio" data-v="approved" aria-checked="true">Approved</button><button type="button" role="radio" data-v="completed" aria-checked="false">Completed</button></div></div></div>
+    <div class="ec-reads tri" id="housing-reads"></div>
+    <div class="fig" id="housing-fig"><div class="tip" aria-live="polite"></div><svg id="housing-svg" tabindex="0" aria-label="Line chart of new homes, year by year. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="housing-src"></p>
+    <div class="sr"><table id="housing-table"></table></div>
+  </div>
+</section>
+<section class="sec" id="tax" data-sec="economy" aria-labelledby="tax-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="tax-h">{{taxHead}}</h2><p class="dek" id="tax-dek">Tax as a % of GDP, every level of government; the dashed line is the OECD average</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="tax-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tax-pop"><b id="tax-name"></b></button><div class="pop" id="tax-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
+    <div class="ec-reads" id="tax-reads"></div>
+    <div class="fig" id="tax-fig"><div class="tip" aria-live="polite"></div><svg id="tax-svg" tabindex="0" aria-label="Line chart of tax, year by year. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="tax-src"></p>
+    <div class="sr"><table id="tax-table"></table></div>
+  </div>
+</section>
+<section class="sec" id="debt" data-sec="economy" aria-labelledby="debt-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="debt-h">{{debtHead}}</h2><p class="dek" id="debt-dek">Gross public debt as a % of GDP, back to 1861</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="debt-btn" aria-haspopup="true" aria-expanded="false" aria-controls="debt-pop"><b id="debt-name"></b></button><div class="pop" id="debt-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
+    <div class="ec-reads" id="debt-reads"></div>
+    <div class="fig" id="debt-fig"><div class="tip" aria-live="polite"></div><svg id="debt-svg" tabindex="0" aria-label="Line chart of government debt as a share of GDP, year by year. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="debt-src"></p>
+    <div class="sr"><table id="debt-table"></table></div>
+  </div>
+</section>
+</main>
+
+<script id="dawn-data" type="application/json">{{DATA}}</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/*{{FILTERSJS}}*/
+const DATA=JSON.parse($('#dawn-data').textContent);
+
+/*{{SHARED:sky}}*/
+
+/*{{SHARED:dates}}*/
+const ELX=isoX(DATA.election.date),NOWX=isoX(DATA.asOf),YR=+DATA.asOf.slice(0,4);
+/* the shared window code lists the votes page's events; these charts carry their own (DATA.events) */
+const EVENTS=[];
+const ALL_TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
+/* every term any chart on the page reaches: each chart's window stops at its own first reading,
+   but its government shading needs the terms back to there (inflation starts in 1949) */
+const FIRSTX=Math.min(...[DATA.prices.real,DATA.tax.share,DATA.debt.long,DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,DATA.population.lanes,DATA.housing.counts,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
+const TERMS=ALL_TERMS.filter(t=>t.b==null||t.b>Math.floor(FIRSTX));
+/* before the 1943 election (where the terms begin) governments mostly changed between elections, so
+   these are dated by the day each prime minister took office, from Federation. Hughes appears twice:
+   he left Labor on 14 November 1916 and stayed in office. Non-Labor governments take the blue; where
+   a name won't fit, they are "Non-Labor", there being no Coalition to name */
+const OLD_GOVS=[['1901-01-01','lnp','Barton → Deakin'],['1904-04-27','alp','Watson'],['1904-08-18','lnp','Reid → Deakin'],['1908-11-13','alp','Fisher'],['1909-06-02','lnp','Deakin'],['1910-04-29','alp','Fisher'],['1913-06-24','lnp','Cook'],['1914-09-17','alp','Fisher → Hughes'],['1916-11-14','lnp','Hughes → Bruce'],['1929-10-22','alp','Scullin'],['1932-01-06','lnp','Lyons → Page → Menzies → Fadden'],['1941-10-07','alp','Curtin']]
+  .map(([e,gov,pm],i,a)=>({gov,pm,old:true,a:isoX(e),b:isoX(a[i+1]?a[i+1][0]:DATA.terms[0].e)}));
+const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
+const HIST={terms:[{a:0}]},PVSEL=new Set();
+
+/*{{SHARED:window}}*/
+/*{{CHARTWINDOWS}}*/
+
+const POLLS_HREF='../polls/';
+/*{{SHARED:chart}}*/
+
+/*{{SHARED:events}}*/
+
+/* ---------- one scene for every chart ---------- */
+const LONG=12;
+const ymd=x=>{const y=Math.floor(x+1e-9);return xMonth(x)};
+const neg=v=>(v<0?'−':'')+Math.abs(v).toFixed(1);
+const pct=v=>neg(v)+'%';
+const UNIT={idx:{fmt:v=>f1(v),tick:v=>String(v)},pct:{fmt:pct,tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'%':'')},
+  aud:{fmt:v=>'$'+Math.round(v).toLocaleString('en-AU'),tick:v=>'$'+Math.round(v).toLocaleString('en-AU')},
+  people:{fmt:v=>(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+'m',tick:v=>v+(v?'m':'')},
+  count:{fmt:v=>neg(v)+'k',tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'k':'')},
+  ratio:{fmt:v=>neg(v),tick:v=>(v<0?'−':'')+Math.abs(v)},whole:{fmt:v=>String(Math.round(v)),tick:v=>String(v)},two:{fmt:v=>v.toFixed(2),tick:v=>String(v)},
+  pts:{fmt:v=>(v>0?'+':'')+neg(v),tick:v=>(v>0?'+':v<0?'−':'')+Math.abs(v)},gini:{fmt:v=>(v/1).toFixed(3),tick:v=>v.toFixed(2)}};
+const niceStep=(span,steps,most=6)=>steps.find(s=>span/s<=most)||steps[steps.length-1];
+/* spec: {lanes, unit, neutral?, zero?, rbaFrom?, band?, dots:'conf'|'prints', ends:'names'|'values'} */
+function ecScene(spec,narrow){
+  const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
+  const lastX=Math.max(...spec.lanes.map(l=>l.line[l.line.length-1][0]));
+  const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=spec.endAtData?(b>=NOWX?lastX+.02:Math.min(b,lastX+.02)):b>=NOWX?Math.max(NOWX,lastX)+.02:b;
+  const U=UNIT[spec.unit],S={x0,x1,ys:5,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],tags:[],fmt:U.fmt,tick:U.tick};
+  const dotsOn=span<=4.6;
+  const seen=[];
+  /* past terms at this stage: the middle half of earlier terms, month by month after their elections */
+  if(spec.band&&WIN.kind==='term'&&curOnly){
+    const rows=spec.band.map(r=>({x:ELX+r[0]/12,mean:r[1],lo:r[2],hi:r[3]})).filter(r=>r.x<=x1+.02);
+    S.bands.push({color:'var(--ink)',op:.075,pts:rows,smooth:true});
+    S.lines.push({color:'var(--mute)',pts:rows.map(r=>({x:r.x,y:r.mean})),smooth:true,w:1.4,dash:'2 4'});
+    S.band=rows;
+  }
+  if(spec.split)S.split=spec.split;
+  if(spec.rbaFrom!=null&&x1>spec.rbaFrom){const from=Math.max(spec.rbaFrom,x0);
+    S.bands.push({color:'var(--ink)',op:.075,pts:[{x:from,lo:2,hi:3},{x:x1,lo:2,hi:3}]});seen.push(2,3);S.rba=true}
+  for(const L of spec.lanes){
+    let i0=L.line.findIndex(p=>p[0]>=x0);if(i0<0)continue;let i1=L.line.length-1;while(i1>=0&&L.line[i1][0]>x1)i1--;
+    const pts=L.line.slice(Math.max(0,i0-1),Math.min(L.line.length,i1+2)).map(p=>({x:p[0],y:p[1]}));
+    /* a part of a total is drawn fainter than the total */
+    if(pts.length>1){const ln={color:L.color,smooth:spec.dots==='conf'&&!long,w:L.w?(long?L.w*.7:L.w):L.census?(long?1.2:1.5):L.faint?(long?1:1.4):long?(L.dash?1.2:1.5):(L.dash?1.6:2.4),dash:L.dash,op:L.faint?.55:undefined};
+      /* a projection is drawn dashed from the last reading */
+      const k=L.projX!=null?pts.findIndex(p=>p.x>=L.projX):-1;
+      if(k>0){if(k>1)S.lines.push({...ln,pts:pts.slice(0,k)});S.lines.push({...ln,pts:pts.slice(k-1),dash:'4 3',w:ln.w*.8})}else S.lines.push({...ln,pts})}
+    seen.push(...pts.filter(p=>p.x>=x0&&p.x<=x1).map(p=>p.y));
+    /* household size: a ring on each census, at any window; the readout says its figure */
+    if(L.census){for(const p of L.line)if(p[0]>=x0&&p[0]<=x1)S.rings.push({x:p[0],y:p[1],color:L.color,r:3});continue}
+    const src=L.dots||L.line.map((p,i)=>[p[0],p[1],p[1],L.dates?L.dates[i]:null,'']);
+    if(!spec.quarters&&((dotsOn&&spec.dots==='conf'&&L.dots)||(L.everyPrint&&spec.dots==='prints')||(dotsOn&&spec.dots==='prints'&&!L.dash&&!L.faint))){
+      for(const d of src){if(d[0]<x0||d[0]>x1)continue;
+        const when=spec.census?d[3].slice(0,4)+' census':spec.years?String(Math.floor(d[0])):spec.dots==='conf'?'released '+fdate(d[3]):spec.yearly?'year to '+xMonth(d[0]):spec.unit==='gini'?(L.id==='oecdGiniMed'?d[3].slice(0,4):(+d[3].slice(0,4)-1)+'–'+d[3].slice(2,4)):xMonth(d[0]);
+        const printed=spec.dots==='conf'?(L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])):U.fmt(d[1]);
+        S.dots.push({x:d[0],y:d[1],color:L.color,r:spec.unit==='gini'?3.2:undefined,poll:{who:L.name,when},txt:L.abbr+' '+printed});seen.push(d[1])}
+    }
+  }
+  if(spec.grey){
+    S.peers=[];S.coloured=S.lines.map(l=>l.pts);
+    for(const L of spec.grey){
+      const pts=L.line.map((p,i)=>({x:p[0],y:p[1],said:(L.annual?L.dates[i].slice(0,4):'year to '+xMonth(p[0]))+': '+U.fmt(p[1])})).filter(p=>p.x>=x0-1e-6&&p.x<=x1+1e-6);
+      if(pts.length<2)continue;
+      S.peers.push({key:L.id,name:L.name,pts});
+    }
+    S.lines.unshift(...S.peers.map(p=>({color:'var(--mute)',pts:p.pts,w:1,op:.3})));
+  }
+  /* the readout's stops: each month the longest line in the window reaches, with every line read there;
+     where another line runs on before or after it, that line's months too */
+  let spine=[];
+  for(const l of spec.lanes.filter(L=>!L.census).map(L=>L.line.map(p=>p[0]).filter(x=>x>=x0-1e-6&&x<=x1+1e-6)).sort((p,q)=>q.length-p.length)){
+    const from=spine[0],to=spine[spine.length-1];
+    spine=spine.length?[...l.filter(x=>x<from-1/24),...spine,...l.filter(x=>x>to+1/24)]:l;
+  }
+  if(spine.length>220){const byM=new Map();spine.forEach(x=>byM.set(Math.floor(x*12),x));spine=[...byM.values()]}
+  const asLines=spec.lanes.map(L=>({...L,pts:L.line.map(p=>({x:p[0],y:p[1]}))}));
+  S.stops=spine.map(x=>{const items=asLines.map(L=>{
+    /* a census figure is read only in the year that holds its census, never between two */
+    if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
+    if(L.points){const i=L.line.findIndex(p=>Math.abs(p[0]-x)<.5);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+')'}}
+    if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+(L.projX!=null&&L.line[i][0]>=L.projX?', IMF projection':'')+')'}}
+    const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
+    if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
+    items.sort((p,q)=>q.v-p.v);return {x,label:spec.census?Math.floor(x)+' census':spec.unit==='gini'||spec.years?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
+  if(cur&&(!long||spec.allEnds)&&x1>=lastX){
+    S.ends=asLines.filter(L=>!L.census&&!L.noEnd&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(L.pick?{key:L.id,pressed:true}:{}),...(spec.ends==='values'&&L.projX==null?{v:L.pts[L.pts.length-1].y}:{})}));
+    S.endX=lastX;
+  }
+  if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
+  /* the economy's own events (econ-events.mjs), on every window. A phone numbers them in one row,
+     and where they outrun it the second-ranked go first */
+  S.events=(DATA.events[spec.ev]||[]).map(e=>({...e,x:isoX(e.d),date:MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)})).filter(e=>e.x>=x0-.02&&e.x<=x1+.02);
+  if(narrow){const room=Math.floor((Math.min(innerWidth,560)-60)/17);
+    if(S.events.length>room){const first=S.events.filter(e=>e.rank===1);S.events=first.length<=room?S.events.filter(e=>e.rank===1||S.events.filter(q=>q.rank!==1).slice(0,room-first.length).includes(e)):first.slice(-room)}}
+  S.events=S.events.map((e,i)=>({...e,n:i+1}));
+  S.evRich=S.events.length>0;
+  if(spec.neutral!=null){seen.push(spec.neutral);S.refs.push({y:spec.neutral,up:'▲ Optimists lead',dn:'▼ Pessimists lead'})}
+  if(S.band&&S.band.length)seen.push(...S.band.flatMap(r=>[r.lo,r.hi]));
+  let lo=Math.min(...seen),hi=Math.max(...seen);
+  if(spec.avg!=null){S.refs.push({y:spec.avg});seen.push(spec.avg);lo=Math.min(lo,spec.avg);hi=Math.max(hi,spec.avg)}
+  if(spec.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}
+  if(spec.unit==='pct'&&lo>=0&&spec.fromZero)lo=0;
+  const st=spec.unit==='gini'?niceStep(hi-lo,[.01,.02,.05,.1]):niceStep(hi-lo,[.5,1,2,5,10,20,25,50,100,200,500,1000,2000,5000,10000,20000,50000],spec.few&&narrow?(long?5:3):6);
+  S.ys=st;S.y0=Math.floor((lo-st*.15)/st)*st;S.y1=Math.ceil((hi+st*.15)/st)*st;
+  if(spec.fromZero&&S.y0<0&&Math.min(...seen)>=0)S.y0=0;
+  if(spec.zero&&S.y0<0)S.refs.push({y:0,...(spec.zeroWords||{})});
+  if(S.rba&&!narrow&&!long)S.tags.push({x:Math.max(spec.rbaFrom,x0)+(x1-Math.max(spec.rbaFrom,x0))*.2,y:3,s:'RBA target 2–3%',color:'var(--mute)'});
+  return S;
+}
+
+/* ---------- reads: where each series stands, as printed ---------- */
+const lastOf=L=>L.line[L.line.length-1];
+const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
+const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
+const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:UNIT[unit].fmt(p[1])]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?String(r[1]).slice(0,4):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
+
+/* ---------- the charts ---------- */
+const BANDS={consumers:true,businesses:true};
+const dotsNote=c=>{useWindow(c);const [a,b]=winRange(WIN);return b-a<=4.6};
+const bandNote=(c,id)=>{useWindow(c);const [a]=winRange(WIN),n=DATA[id==='consumers'?'consumer':'business'].bandTerms;return WIN.kind==='term'&&a>=CUR.a-1e-6&&BANDS[id]?' The grey band is the middle half of the '+n+' earlier terms on file, at the same point after their elections; their average is dashed.':''};
+const confNote=(c,id,extra)=>{const d=dotsNote(c);$('#'+id+'-src').textContent='Lines are each survey’s releases smoothed, with its monthly history before them.'+(d?' Dots are releases as printed.':'')+bandNote(c,id)+extra};
+let INFL='rate',LIVE=DATA.living[0].id,LV='rate',SPLIT='countries',POP='change',HOME_V='person';
+/* the housing chart's views: [name in the menu, unit, events, dek, the table's caption] */
+const HOME_VIEWS={person:['Homes per person','ratio','homes','New homes a year per 1,000 residents; the dashed line is average completions','New homes per 1,000 residents'],
+  ratio:['People per home','ratio','housing','People added in a year for each new home; dashed is the average, the ringed line is household size','People added per new home'],
+  counts:['Counts','count','homes','Thousands a year: people added, and new homes; the dashed line is average completions','Population growth and new homes'],
+  mix:['What’s built','pct','mix','Apartments as a % of homes approved, and public-sector homes as a % of homes completed','Apartment and public-sector shares of new homes'],
+  compare:['Other countries','ratio','compare','New homes approved in a year per 1,000 residents (Canada: started); grey lines are other countries','New homes approved per 1,000 residents']};
+/* Other countries counts homes approved, or completed, where far fewer countries publish them */
+const STOCK_DEK='Flats and apartments, and social housing, as a % of all occupied homes at each census';
+/* What's built counts each year's new homes, or all the homes standing at each census */
+let MIX='new';
+const DONE_VIEW=['compareDone','New homes completed in a year per 1,000 residents','New homes completed per 1,000 residents'];
+/* the countries brought out, each with a colour it keeps; Australia always, in its own */
+const COLOURS=8,LITS={approved:new Map([['au',1],['nz',2],['ca',0],['us',3],['eu',4]]),completed:new Map([['au',1],['us',3],['ca',0],['eng',5]])};
+let STAGE='approved',LIT=LITS[STAGE];
+const cmpKey=()=>STAGE==='completed'?'compareDone':'compare',cmpLanes=()=>DATA.housing[cmpKey()];
+/* what the housing chart is showing: its data's key, its dek and its table's caption */
+/* the same switch, All homes, in Homes per person and People per home counts every home standing */
+const standingOn=()=>MIX==='stock'&&(HOME_V==='person'||HOME_V==='ratio'),standingView=()=>DATA.housing.standing[HOME_V];
+const STANDING_DEK={person:'All homes for every 1,000 residents, estimated before September 2011, with the OECD median',ratio:'All residents for each home, estimated before September 2011'};
+const homeKey=()=>HOME_V==='compare'?cmpKey():HOME_V==='mix'&&MIX==='stock'?'stock':HOME_V,homeDek=()=>standingOn()?STANDING_DEK[HOME_V]:homeKey()==='compareDone'?DONE_VIEW[1]:homeKey()==='stock'?STOCK_DEK:HOME_VIEWS[HOME_V][3];
+const homeHead=()=>standingOn()?standingView().head:homeKey()==='stock'?DATA.housing.stock.head:DATA.housing.head[homeKey()];
+const freeColour=()=>[0,2,3,4,5,6,7].find(i=>![...LIT.values()].includes(i));
+const paint=L=>({...L,color:'var(--cy'+LIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au',dash:undefined});
+const litLanes=()=>[...LIT.keys()].map(id=>cmpLanes().find(L=>L.id===id)).map(paint);
+const greyLanes=()=>cmpLanes().filter(L=>!LIT.has(L.id));
+/* tax: [name in the menu, events, dek, the table's caption]; the countries are coloured as the housing chart's are */
+const TAX_VIEWS={share:['Share of GDP','taxShare','Tax as a % of GDP, every level of government; the dashed line is the OECD average','Tax as a share of GDP'],
+  kinds:['What’s taxed','taxKinds','Australia’s tax as a % of GDP, by what is taxed','Australia’s tax by kind, as a share of GDP'],
+  abroad:['Other countries','taxAbroad','Tax as a % of GDP; grey lines are other OECD countries','Tax as a share of GDP by country'],
+  wedge:['A worker’s tax','taxWedge','Tax and contributions on a single average worker, as a % of labour cost; the dashed line is the OECD average','A single average worker’s tax wedge'],
+  wedgeAbroad:['Workers abroad','taxWedgeAbroad','A single average worker’s tax wedge, as a % of labour cost; grey lines are other OECD countries','Average tax wedge by country']};
+let TAX_V='share';
+const TAXLIT=new Map([['au',1],['nzl',2],['usa',3],['gbr',4],['can',0]]);
+const taxAbroadOn=()=>TAX_V==='abroad'||TAX_V==='wedgeAbroad';
+const taxAll=()=>DATA.tax[TAX_V];
+const taxLit=all=>[...TAXLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+TAXLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'})).concat(all.filter(L=>L.id==='oecd'));
+const taxGrey=all=>all.filter(L=>!TAXLIT.has(L.id)&&L.id!=='oecd');
+const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
+/* debt: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
+const DEBT_VIEWS={long:['Long run','debtLong','Australia’s gross public debt as a % of GDP, back to 1861','Australia’s gross public debt'],
+  recent:['Gross and net','debtRecent','General government debt as a % of GDP; dashed lines are the IMF’s projections','Australia’s gross and net debt'],
+  abroad:['Other countries','debtAbroad','Gross debt as a % of GDP; grey lines are other OECD countries','Gross debt by country'],
+  netAbroad:['Net debt abroad','debtNetAbroad','Net debt as a % of GDP; grey lines are other OECD countries','Net debt by country']};
+let DEBT_V='long';
+const DEBTLIT=new Map([['au',1],['nzl',2],['usa',3],['gbr',4],['can',0]]);
+const debtAbroadOn=()=>DEBT_V==='abroad'||DEBT_V==='netAbroad';
+const debtAll=()=>DATA.debt[DEBT_V];
+const debtLit=all=>[...DEBTLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+DEBTLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'})).concat(all.filter(L=>L.id==='oecd'));
+const debtGrey=all=>all.filter(L=>!DEBTLIT.has(L.id)&&L.id!=='oecd');
+const debtLanes=()=>debtAbroadOn()?debtLit(debtAll()):DATA.debt[DEBT_V];
+/* the readings alone: the projections beyond them are drawn, not read out or tabled */
+const actualOf=L=>{if(L.projX==null)return L;const n=L.line.filter(p=>p[0]<L.projX).length;return {...L,line:L.line.slice(0,n),dates:L.dates.slice(0,n)}};
+/* house prices: [dek, events, the table's caption]; its countries are coloured and sent back as the
+   housing chart's are, with colours of their own */
+const PRICE_VIEWS={incomes:['House prices against incomes, where 100 is the long-run average','hpIncomes','House prices against incomes'],
+  real:['House prices after inflation, where 100 is 1970','hpReal','House prices after inflation'],
+  countries:['House prices after inflation, 100 at the start of the time shown; grey lines are other countries','hpCountries','House prices after inflation by country']};
+let PRICE_V=DATA.prices.first;
+$$('#price-view button').forEach(b=>{if(b.dataset.v==='incomes'&&!DATA.prices.incomes)b.remove();else b.setAttribute('aria-checked',String(b.dataset.v===PRICE_V))});
+const HPLIT=new Map([['au',1],['nz',2],['ca',0],['us',3],['gb',4]]);
+const QEND=['03-31','06-30','09-30','12-31'];
+const PRICES_ABROAD=DATA.prices.countries.map(c=>{const y=+c.from.slice(0,4),q=(+c.from.slice(5,7))/3-1;
+  const dates=c.v.map((v,i)=>{const n=y*4+q+i;return Math.floor(n/4)+'-'+QEND[n%4]});
+  return {id:c.id,name:c.name,abbr:c.abbr,dates,line:c.v.map((v,i)=>[isoX(dates[i]),v])}});
+/* the countries on one footing for the window shown: each at 100 in the window's first quarter (never
+   before Australia's first), those without that quarter, or stopped before it, left out */
+const priceBase=()=>{const au=PRICES_ABROAD.find(L=>L.id==='au');const [a]=winRange(CH.prices?CH.prices.win:WIN);
+  const i=au.line.findIndex(p=>p[0]>=a-1e-6);return au.dates[Math.max(0,i)]};
+const rebased=()=>{const at=priceBase();return PRICES_ABROAD.map(L=>{const i=L.dates.indexOf(at);if(i<0||i>=L.dates.length-1)return null;const k=100/L.line[i][1];
+  return {...L,since:at,line:L.line.slice(i).map(p=>[p[0],Math.round(p[1]*k*10)/10]),dates:L.dates.slice(i)}}).filter(Boolean)};
+const priceLit=all=>[...HPLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+HPLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'}));
+const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE_V];
+const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():standingOn()?standingView().lanes:homeKey()==='stock'?DATA.housing.stock.lanes:DATA.housing[HOME_V];
+const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
+const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
+const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV==='actual'?'actual':'rate'];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
+const specs={
+  prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
+    const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
+  tax:()=>({ev:TAX_VIEWS[TAX_V][1],lanes:taxLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(taxAbroadOn()?{grey:taxGrey(taxAll())}:{})}),
+  debt:()=>({ev:DEBT_VIEWS[DEBT_V][1],lanes:debtLanes(),unit:'pct',fromZero:true,zero:DEBT_V==='recent'||DEBT_V==='netAbroad',years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(debtAbroadOn()?{grey:debtGrey(debtAll())}:{})}),
+  consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
+  inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
+    :{ev:'inflation',lanes:DATA.inflation.gap,unit:'pts',zero:true,zeroWords:{up:'▲ Above target',dn:'▼ Below target'},dots:'prints',ends:'values'},
+  living:()=>{const m=liveM();return {ev:m.id,lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
+  jobs:()=>({ev:'jobs',lanes:DATA.jobs.lanes,unit:'pct',fromZero:false,dots:'prints',ends:'values'}),
+  businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
+  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
+    :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
+  housing:()=>standingOn()?{ev:'standing',lanes:homeLanes(),unit:homeUnit(),few:true,dots:'prints',ends:'values',split:standingView().split}:homeKey()==='stock'?{ev:'stock',lanes:homeLanes(),unit:'pct',zero:true,fromZero:true,few:true,census:true,split:DATA.housing.stock.split,dots:'prints',ends:'values',allEnds:true}:({ev:homeKey()==='compareDone'?'compareDone':HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values',...(HOME_V==='compare'?{grey:greyLanes(),allEnds:true}:{})}),
+};
+const notes={
+  prices:c=>{$('#prices-src').textContent=DATA.prices.note[PRICE_V]},
+  tax:c=>{$('#tax-src').textContent=DATA.tax.note[TAX_V]},
+  debt:c=>{$('#debt-src').textContent=DATA.debt.note[DEBT_V]},
+  housing:c=>{$('#housing-src').textContent=standingOn()?standingView().note:homeKey()==='stock'?DATA.housing.stock.note:DATA.housing.note[homeKey()]},
+  population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
+  consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
+  businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
+  inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note},
+  living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:SPLIT==='sectors'?'Whole economy: GDP per hour worked, ABS national accounts. Market and non-market: gross value added by industry (chain volume) over hours actually worked by industry (Labour Account), both ABS. Non-market is public administration and safety, education and training, and health care and social assistance; market is every other industry except ownership of dwellings. Output in the non-market industries is largely measured by what goes into it, so its productivity moves little by construction.':'Australia: GDP per hour worked, ABS national accounts. Euro area: GDP per hour worked, Eurostat. United States: output per hour in the nonfarm business sector, Bureau of Labor Statistics. Japan and Korea: GDP per person employed, OECD.'+(LV==='actual'?'':' The grey line is the median OECD country’s GDP per worker.'),gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
+  jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note},
+};
+const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
+/* each coloured country with its latest figure and when it was, removable; and the rest to add */
+const countryKeys=()=>{const rest=greyLanes().sort((a,b)=>a.name.localeCompare(b.name));
+  return litLanes().map(L=>{const iso=L.dates.at(-1);return `<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.ratio.fmt(lastOf(L)[1])}</b><small>${L.annual?iso.slice(0,4):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`}).join('')
+    +(LIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const priceKeys=()=>{const all=rebased(),lit=priceLit(all),rest=all.filter(L=>!HPLIT.has(L.id)).sort((a,b)=>a.name.localeCompare(b.name));
+  const gone=[...HPLIT.keys()].filter(id=>!all.some(L=>L.id===id)).map(id=>PRICES_ABROAD.find(L=>L.id===id));
+  const chip=(L,figure,pick)=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:var(--cy${HPLIT.get(L.id)})"${pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} ${figure}${pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.map(L=>chip(L,`<b>${f1(lastOf(L)[1])}</b><small>${qtr(L.dates.at(-1))}</small>`,L.pick)).join('')
+    +gone.map(L=>chip(L,`<small>from ${qtr(L.dates[0])}</small>`,L.id!=='au')).join('')
+    +(HPLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const taxKeys=()=>{const all=taxAll(),lit=taxLit(all),rest=taxGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+    +(TAXLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const debtKeys=()=>{const all=debtAll(),lit=debtLit(all),rest=debtGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+    +(DEBTLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const readsFor={
+  debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
+  tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
+  prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
+  housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>L.id==='stockEstimate'?{...L,line:L.line.slice(0,1),dates:L.dates.slice(0,1)}:L).map(L=>printRead(L,homeUnit(),homeKey()==='stock'?iso=>iso.slice(0,4)+' census':L.id==='oecdStock'?iso=>'around '+iso.slice(0,4):standingOn()?iso=>MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4):yearTo)).join(''),
+  population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
+  consumers:()=>DATA.consumer.lanes.map(confRead).join(''),
+  businesses:()=>DATA.business.lanes.map(confRead).join(''),
+  inflation:()=>(INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap).map(L=>printRead(L,INFL==='rate'?'pct':'pts')).join(''),
+  living:()=>{const m=liveM();return m.lanes.map(L=>printRead(L,m.unit,m.unit==='gini'?iso=>L.id==='oecdGiniMed'?iso.slice(0,4):(+iso.slice(0,4)-1)+'–'+iso.slice(2,4):null)).join('')},
+  jobs:()=>DATA.jobs.lanes.map(L=>printRead(L,'pct')).join(''),
+};
+const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],businesses:()=>[DATA.business.lanes,'idx','Business confidence'],
+  inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
+  prices:()=>[priceLanes(),'idx',PRICE_VIEWS[PRICE_V][2]],
+  tax:()=>[taxLanes(),'pct',TAX_VIEWS[TAX_V][3]],
+  debt:()=>[debtLanes().map(actualOf),'pct',DEBT_VIEWS[DEBT_V][3]],
+  housing:()=>[homeLanes(),homeUnit(),standingOn()?STANDING_DEK[HOME_V]:homeKey()==='compareDone'?DONE_VIEW[2]:homeKey()==='stock'?'Flats and social housing among all homes':HOME_VIEWS[HOME_V][4]]};
+const paintExtra=id=>{if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt');
+  const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
+  el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
+$$('.ecp .src').forEach(src=>{
+  const b=document.createElement('button');b.type='button';b.className='ec-about';b.textContent='About these figures';
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',src.id);src.after(b);
+  const set=on=>{src.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'About these figures'};
+  b.addEventListener('click',()=>set(!src.classList.contains('open')));
+  document.addEventListener('pointerdown',e=>{if(src.classList.contains('open')&&!src.contains(e.target)&&e.target!==b)set(false)});
+});
+const CH={};
+/* this term for confidence, set beside past terms; ten years for the official series, whose quarters
+   leave a term only a handful of points */
+/* population from its first quarter: the long run is its story */
+const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',prices:'all',housing:'all',tax:'all',debt:'all'};
+['consumers','inflation','living','jobs','businesses','population','prices','housing','tax','debt'].forEach(id=>{
+  /* the countries' lines start where the window does, so its reach is Australia's own */
+  const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
+  const c={};
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):undefined,
+    words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'?()=>{const L=specs.debt().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:id==='tax'?()=>{const L=specs.tax().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
+  c.w=w;CH[id]=w;
+  if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
+  notes[id](w);paintExtra(id);
+});
+const redraw=id=>{paintWindow(CH[id]);notes[id](CH[id]);paintExtra(id);CH[id].chart.clear();CH[id].chart.draw()};
+function togglePrice(id){if(id==='au'||PRICE_V!=='countries')return;if(HPLIT.has(id))HPLIT.delete(id);else{if(HPLIT.size>=COLOURS)return;HPLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...HPLIT.values()].includes(i)))}redraw('prices')}
+$('#prices-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)togglePrice(b.dataset.c)});
+$('#prices-reads').addEventListener('change',e=>{if(e.target.value)togglePrice(e.target.value)});
+$('#price-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===PRICE_V)return;PRICE_V=b.dataset.v;$$('#price-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
+  $('#prices-h').textContent=DATA.prices.head[PRICE_V];$('#prices-dek').textContent=PRICE_VIEWS[PRICE_V][0];redraw('prices')});
+/* a new window is a new starting point: the countries' figures follow it */
+document.addEventListener('click',e=>{if(PRICE_V==='countries'&&e.target.closest&&e.target.closest('#prices [data-win],#prices .ctl>button'))paintExtra('prices')});
+function toggleDebt(id){if(id==='au'||id==='oecd'||!debtAbroadOn())return;if(DEBTLIT.has(id))DEBTLIT.delete(id);else{if(DEBTLIT.size>=COLOURS)return;DEBTLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...DEBTLIT.values()].includes(i)))}redraw('debt')}
+$('#debt-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleDebt(b.dataset.c)});
+$('#debt-reads').addEventListener('change',e=>{if(e.target.value)toggleDebt(e.target.value)});
+{const btn=$('#debt-btn'),pop=$('#debt-pop'),name=$('#debt-name');
+  const paint=()=>{name.textContent=DEBT_VIEWS[DEBT_V][0];$('#debt-h').textContent=DATA.debt.head[DEBT_V];$('#debt-dek').textContent=DEBT_VIEWS[DEBT_V][2]};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>Object.entries(DEBT_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([DEBT_V]),summary:()=>DEBT_VIEWS[DEBT_V][0],
+    onPick:v=>{if(v&&v!==DEBT_V){DEBT_V=v;paint();redraw('debt')}}});
+  paint();
+}
+function toggleTax(id){if(id==='au'||id==='oecd'||!taxAbroadOn())return;if(TAXLIT.has(id))TAXLIT.delete(id);else{if(TAXLIT.size>=COLOURS)return;TAXLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...TAXLIT.values()].includes(i)))}redraw('tax')}
+$('#tax-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleTax(b.dataset.c)});
+$('#tax-reads').addEventListener('change',e=>{if(e.target.value)toggleTax(e.target.value)});
+{const btn=$('#tax-btn'),pop=$('#tax-pop'),name=$('#tax-name');
+  const paint=()=>{name.textContent=TAX_VIEWS[TAX_V][0];$('#tax-h').textContent=DATA.tax.head[TAX_V];$('#tax-dek').textContent=TAX_VIEWS[TAX_V][2]};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>Object.entries(TAX_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([TAX_V]),summary:()=>TAX_VIEWS[TAX_V][0],
+    onPick:v=>{if(v&&v!==TAX_V){TAX_V=v;paint();redraw('tax')}}});
+  paint();
+}
+function toggleCountry(id){if(id==='au'||HOME_V!=='compare')return;if(LIT.has(id))LIT.delete(id);else{if(LIT.size>=COLOURS)return;LIT.set(id,freeColour())}redraw('housing')}
+$('#housing-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleCountry(b.dataset.c)});
+$('#housing-reads').addEventListener('change',e=>{if(e.target.value)toggleCountry(e.target.value)});
+$$('[data-band]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.band;BANDS[id]=!BANDS[id];b.setAttribute('aria-checked',String(BANDS[id]));redraw(id)}));
+/* the past-terms switch is about this term's window alone */
+const paintBandKeys=()=>$$('[data-band]').forEach(b=>{const w=CH[b.dataset.band].win;b.parentElement.style.visibility=w.kind==='term'&&w.year===CUR.year?'':'hidden'});
+document.addEventListener('click',()=>paintBandKeys());
+$('#pop-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===POP)return;POP=b.dataset.v;$$('#pop-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
+  $('#population-h').textContent=DATA.population[POP==='change'?'head':'sumHead'];
+  $('#population-dek').textContent=POP_DEK[POP];redraw('population')});
+{const btn=$('#home-btn'),pop=$('#home-pop'),name=$('#home-name');
+  /* five censuses only fit the whole span: the window bar goes while they're shown, and the reader's window comes back after */
+  let kept=null;
+  const fit=()=>{const w=CH.housing,on=homeKey()==='stock';
+    if(on&&!kept){kept=w.win;w.win={kind:'all'}}else if(!on&&kept){w.win=kept;kept=null}
+    /* the bar and its arrows leave the row altogether, so no gap stands where they were */
+    [$('#housing [data-win]'),...$$('#housing .ctl>button')].forEach(b=>b.style.display=on?'none':'')};
+  const paint=()=>{name.textContent=HOME_VIEWS[HOME_V][0];$('#cmp-stage').hidden=HOME_V!=='compare';$('#mix-stage').hidden=!(HOME_V==='mix'||HOME_V==='person'||HOME_V==='ratio');$('#housing-h').textContent=homeHead();$('#housing-dek').textContent=homeDek();if(CH.housing)fit()};
+  const pick=v=>{if(v&&v!==HOME_V){HOME_V=v;paint();redraw('housing')}};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>Object.entries(HOME_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([HOME_V]),summary:()=>HOME_VIEWS[HOME_V][0],onPick:pick});
+  paint();
+  $('#mix-stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===MIX)return;MIX=b.dataset.v;
+    $$('#mix-stage button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));paint();redraw('housing')});
+  $('#cmp-stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===STAGE)return;STAGE=b.dataset.v;LIT=LITS[STAGE];
+    $$('#cmp-stage button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));paint();redraw('housing')});
+  /* an opening figure that a chart prints only on another measure opens that measure */
+  $$('.st a[data-view]').forEach(a=>a.addEventListener('click',()=>{if(MIX!=='new')$('#mix-stage [data-v="new"]').click();pick(a.dataset.view)}));
+}
+$('#infl-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===INFL)return;INFL=b.dataset.v;$$('#infl-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
+  $('#inflation-dek').textContent=INFL==='rate'?'% change in consumer prices on a year earlier':'Points above or below the central bank’s inflation target';redraw('inflation')});
+{const btn=$('#living-btn'),pop=$('#living-pop'),name=$('#living-name');
+  const paint=()=>{const m=liveM();name.textContent=m.chip;$('#living-h').textContent=m.head;$('#living-dek').textContent=m.dek;
+    $('#living-view').hidden=!DATA.livingActual[LIVE];
+    $('#living-split').hidden=!DATA.livingSplit[LIVE];
+    $$('#living-split button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===SPLIT)));
+    $$('#living-view button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===LV)))};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>DATA.living.map(m=>({label:m.chip,value:m.id,data:{h:m.id}})),selected:()=>new Set([LIVE]),summary:()=>liveM().chip,
+    onPick:v=>{if(v&&v!==LIVE){LIVE=v;paint();redraw('living')}}});
+  $('#living-split').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===SPLIT)return;
+    SPLIT=b.dataset.v;paint();redraw('living')});
+  $('#living-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===LV)return;
+    LV=b.dataset.v;paint();redraw('living')});
+  paint();
+}
+paintBandKeys();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>Object.values(CH).forEach(w=>w.chart.draw()));
+
+/*{{SHARED:nav}}*/
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,900 @@
+page,date,firm,leader,approve,disapprove
+2013,2013-09-05,Newspoll,Rudd,33,58
+2013,2013-09-05,Newspoll,Abbott,44,50
+2013,2013-08-05,Nielsen,Rudd,43,52
+2013,2013-08-05,Nielsen,Abbott,46,51
+2013,2013-09-01,Newspoll,Rudd,32,58
+2013,2013-09-01,Newspoll,Abbott,41,51
+2013,2013-08-25,Newspoll,Rudd,36,52
+2013,2013-08-25,Newspoll,Abbott,42,49
+2013,2013-08-22,Nielsen,Rudd,43,51
+2013,2013-08-22,Nielsen,Abbott,44,52
+2013,2013-08-18,Newspoll,Rudd,35,54
+2013,2013-08-18,Newspoll,Abbott,41,51
+2013,2013-08-11,Newspoll,Rudd,39,48
+2013,2013-08-11,Newspoll,Abbott,38,52
+2013,2013-08-08,Nielsen,Rudd,48,47
+2013,2013-08-08,Nielsen,Abbott,45,52
+2013,2013-08-04,Newspoll,Rudd,38,47
+2013,2013-08-04,Newspoll,Abbott,34,56
+2013,2013-07-21,Newspoll,Rudd,42,41
+2013,2013-07-21,Newspoll,Abbott,35,56
+2013,2013-07-13,Nielsen,Rudd,51,43
+2013,2013-07-13,Nielsen,Abbott,35,56
+2013,2013-07-07,Newspoll,Rudd,43,36
+2013,2013-07-07,Newspoll,Abbott,41,56
+2013,2013-06-30,Newspoll,Rudd,36,36
+2013,2013-06-30,Newspoll,Abbott,35,56
+2013,2013-06-23,Newspoll,Gillard,28,62
+2013,2013-06-23,Newspoll,Abbott,36,53
+2013,2013-06-15,Nielsen,Gillard,36,61
+2013,2013-06-15,Nielsen,Abbott,44,53
+2013,2013-06-02,Newspoll,Gillard,28,62
+2013,2013-06-02,Newspoll,Abbott,37,53
+2013,2013-05-19,Newspoll,Gillard,31,59
+2013,2013-05-19,Newspoll,Abbott,37,54
+2013,2013-05-18,Nielsen,Gillard,40,56
+2013,2013-05-18,Nielsen,Abbott,42,54
+2013,2013-05-05,Newspoll,Gillard,29,61
+2013,2013-05-05,Newspoll,Abbott,36,51
+2013,2013-04-21,Newspoll,Gillard,30,60
+2013,2013-04-21,Newspoll,Abbott,36,53
+2013,2013-04-14,Nielsen,Gillard,37,59
+2013,2013-04-14,Nielsen,Abbott,43,53
+2013,2013-04-07,Newspoll,Gillard,28,62
+2013,2013-04-07,Newspoll,Abbott,35,54
+2013,2013-03-24,Newspoll,Gillard,26,65
+2013,2013-03-24,Newspoll,Abbott,39,50
+2013,2013-03-16,Nielsen,Gillard,38,58
+2013,2013-03-16,Nielsen,Abbott,43,53
+2013,2013-03-10,Newspoll,Gillard,32,57
+2013,2013-03-10,Newspoll,Abbott,36,55
+2013,2013-02-24,Newspoll,Gillard,30,58
+2013,2013-02-24,Newspoll,Abbott,33,55
+2013,2013-02-16,Nielsen,Gillard,40,56
+2013,2013-02-16,Nielsen,Abbott,42,55
+2013,2013-02-03,Newspoll,Gillard,36,52
+2013,2013-02-03,Newspoll,Abbott,33,56
+2013,2013-01-13,Newspoll,Gillard,38,49
+2013,2013-01-13,Newspoll,Abbott,29,58
+2013,2012-12-15,Nielsen,Gillard,46,50
+2013,2012-12-15,Nielsen,Abbott,34,63
+2013,2012-12-09,Newspoll,Gillard,36,52
+2013,2012-12-09,Newspoll,Abbott,28,59
+2013,2012-11-25,Newspoll,Gillard,37,52
+2013,2012-11-25,Newspoll,Abbott,30,61
+2013,2012-11-17,Nielsen,Gillard,47,48
+2013,2012-11-17,Nielsen,Abbott,36,60
+2013,2012-11-11,Newspoll,Gillard,37,52
+2013,2012-11-11,Newspoll,Abbott,27,63
+2013,2012-10-28,Newspoll,Gillard,35,51
+2013,2012-10-28,Newspoll,Abbott,30,58
+2013,2012-10-20,Nielsen,Gillard,47,48
+2013,2012-10-20,Nielsen,Abbott,37,60
+2013,2012-10-07,Newspoll,Gillard,36,50
+2013,2012-10-07,Newspoll,Abbott,33,55
+2013,2012-09-16,Newspoll,Gillard,36,52
+2013,2012-09-16,Newspoll,Abbott,30,60
+2013,2012-09-15,Nielsen,Gillard,42,53
+2013,2012-09-15,Nielsen,Abbott,36,59
+2013,2012-09-04,Newspoll,Gillard,31,57
+2013,2012-09-04,Newspoll,Abbott,31,59
+2013,2012-08-25,Nielsen,Gillard,39,57
+2013,2012-08-25,Nielsen,Abbott,39,57
+2013,2012-08-19,Newspoll,Gillard,27,60
+2013,2012-08-19,Newspoll,Abbott,34,54
+2013,2012-08-05,Newspoll,Gillard,29,59
+2013,2012-08-05,Newspoll,Abbott,32,56
+2013,2012-07-28,Nielsen,Gillard,37,58
+2013,2012-07-28,Nielsen,Abbott,39,56
+2013,2012-07-22,Newspoll,Gillard,29,62
+2013,2012-07-22,Newspoll,Abbott,30,61
+2013,2012-07-08,Newspoll,Gillard,27,61
+2013,2012-07-08,Newspoll,Abbott,32,57
+2013,2012-06-24,Newspoll,Gillard,30,59
+2013,2012-06-24,Newspoll,Abbott,31,58
+2013,2012-06-10,Newspoll,Gillard,32,58
+2013,2012-06-10,Newspoll,Abbott,32,59
+2013,2012-06-02,Nielsen,Gillard,36,60
+2013,2012-06-02,Nielsen,Abbott,39,57
+2013,2012-05-27,Newspoll,Gillard,30,60
+2013,2012-05-27,Newspoll,Abbott,31,60
+2013,2012-05-13,Newspoll,Gillard,27,63
+2013,2012-05-13,Newspoll,Abbott,34,56
+2013,2012-05-10,Nielsen,Gillard,35,60
+2013,2012-05-10,Nielsen,Abbott,44,52
+2013,2012-04-29,Newspoll,Gillard,28,63
+2013,2012-04-29,Newspoll,Abbott,33,55
+2013,2012-04-15,Newspoll,Gillard,28,62
+2013,2012-04-15,Newspoll,Abbott,35,54
+2013,2012-03-31,Nielsen,Gillard,36,59
+2013,2012-03-31,Nielsen,Abbott,39,56
+2013,2012-03-25,Newspoll,Gillard,31,58
+2013,2012-03-25,Newspoll,Abbott,32,58
+2013,2012-03-11,Newspoll,Gillard,28,62
+2013,2012-03-11,Newspoll,Abbott,32,58
+2013,2012-02-26,Newspoll,Gillard,26,64
+2013,2012-02-26,Newspoll,Abbott,31,57
+2013,2012-02-23,Nielsen,Gillard,36,60
+2013,2012-02-23,Nielsen,Abbott,41,56
+2013,2012-02-12,Newspoll,Gillard,32,57
+2013,2012-02-12,Newspoll,Abbott,36,52
+2013,2012-02-04,Nielsen,Gillard,40,55
+2013,2012-02-04,Nielsen,Abbott,41,54
+2013,2012-01-29,Newspoll,Gillard,33,55
+2013,2012-01-29,Newspoll,Abbott,32,55
+2013,2011-12-10,Nielsen,Gillard,35,58
+2013,2011-12-10,Nielsen,Abbott,41,53
+2013,2011-12-04,Newspoll,Gillard,36,56
+2013,2011-12-04,Newspoll,Abbott,33,57
+2013,2011-11-20,Newspoll,Gillard,34,55
+2013,2011-11-20,Newspoll,Abbott,34,55
+2013,2011-11-12,Nielsen,Gillard,39,57
+2013,2011-11-12,Nielsen,Abbott,41,54
+2013,2011-11-06,Newspoll,Gillard,30,60
+2013,2011-11-06,Newspoll,Abbott,34,57
+2013,2011-10-23,Newspoll,Gillard,31,61
+2013,2011-10-23,Newspoll,Abbott,34,55
+2013,2011-10-15,Nielsen,Gillard,33,62
+2013,2011-10-15,Nielsen,Abbott,41,54
+2013,2011-10-09,Newspoll,Gillard,28,60
+2013,2011-10-09,Newspoll,Abbott,36,53
+2013,2011-09-18,Newspoll,Gillard,27,61
+2013,2011-09-18,Newspoll,Abbott,34,54
+2013,2011-09-10,Nielsen,Gillard,32,62
+2013,2011-09-10,Nielsen,Abbott,43,52
+2013,2011-09-04,Newspoll,Gillard,23,68
+2013,2011-09-04,Newspoll,Abbott,39,52
+2013,2011-08-21,Newspoll,Gillard,29,61
+2013,2011-08-21,Newspoll,Abbott,36,55
+2013,2011-08-13,Nielsen,Gillard,38,57
+2013,2011-08-13,Nielsen,Abbott,43,52
+2013,2011-08-07,Newspoll,Gillard,33,58
+2013,2011-08-07,Newspoll,Abbott,39,52
+2013,2011-07-24,Newspoll,Gillard,32,59
+2013,2011-07-24,Newspoll,Abbott,39,52
+2013,2011-07-16,Nielsen,Gillard,34,62
+2013,2011-07-16,Nielsen,Abbott,47,48
+2013,2011-07-10,Newspoll,Gillard,30,59
+2013,2011-07-10,Newspoll,Abbott,42,49
+2013,2011-06-26,Newspoll,Gillard,28,62
+2013,2011-06-26,Newspoll,Abbott,39,52
+2013,2011-06-16,Nielsen,Gillard,37,59
+2013,2011-06-16,Nielsen,Abbott,46,50
+2013,2011-06-12,Newspoll,Gillard,30,55
+2013,2011-06-12,Newspoll,Abbott,35,52
+2013,2011-05-29,Newspoll,Gillard,35,54
+2013,2011-05-29,Newspoll,Abbott,37,53
+2013,2011-05-15,Newspoll,Gillard,34,55
+2013,2011-05-15,Newspoll,Abbott,38,51
+2013,2011-05-14,Nielsen,Gillard,43,52
+2013,2011-05-14,Nielsen,Abbott,45,50
+2013,2011-05-01,Newspoll,Gillard,38,49
+2013,2011-05-01,Newspoll,Abbott,42,48
+2013,2011-04-16,Nielsen,Gillard,45,50
+2013,2011-04-16,Nielsen,Abbott,42,51
+2013,2011-04-03,Newspoll,Gillard,39,49
+2013,2011-04-03,Newspoll,Abbott,36,53
+2013,2011-03-20,Newspoll,Gillard,40,47
+2013,2011-03-20,Newspoll,Abbott,33,54
+2013,2011-03-12,Nielsen,Gillard,47,47
+2013,2011-03-12,Nielsen,Abbott,43,52
+2013,2011-03-06,Newspoll,Gillard,39,51
+2013,2011-03-06,Newspoll,Abbott,39,51
+2013,2011-02-20,Newspoll,Gillard,50,39
+2013,2011-02-20,Newspoll,Abbott,38,49
+2013,2011-02-12,Nielsen,Gillard,52,43
+2013,2011-02-12,Nielsen,Abbott,46,49
+2013,2011-02-06,Newspoll,Gillard,45,42
+2013,2011-02-06,Newspoll,Abbott,42,44
+2013,2010-12-05,Newspoll,Gillard,45,38
+2013,2010-12-05,Newspoll,Abbott,42,43
+2013,2010-11-21,Newspoll,Gillard,46,37
+2013,2010-11-21,Newspoll,Abbott,42,45
+2013,2010-11-20,Nielsen,Gillard,54,39
+2013,2010-11-20,Nielsen,Abbott,47,48
+2013,2010-11-07,Newspoll,Gillard,41,41
+2013,2010-11-07,Newspoll,Abbott,44,42
+2013,2010-10-24,Newspoll,Gillard,44,37
+2013,2010-10-24,Newspoll,Abbott,41,46
+2013,2010-10-23,Nielsen,Gillard,54,39
+2013,2010-10-23,Nielsen,Abbott,45,50
+2013,2010-10-10,Newspoll,Gillard,48,33
+2013,2010-10-10,Newspoll,Abbott,39,47
+2013,2010-09-12,Newspoll,Gillard,44,36
+2013,2010-09-12,Newspoll,Abbott,48,38
+2013,2010-08-19,Newspoll,Gillard,44,43
+2013,2010-08-19,Newspoll,Abbott,42,50
+2016,2016-07-01,Newspoll,Turnbull,40,47
+2016,2016-07-01,Newspoll,Shorten,36,51
+2016,2016-06-29,Ipsos,Turnbull,49,41
+2016,2016-06-29,Ipsos,Shorten,42,50
+2016,2016-06-26,Essential,Turnbull,40,40
+2016,2016-06-26,Essential,Shorten,37,39
+2016,2016-06-26,Newspoll,Turnbull,37,51
+2016,2016-06-26,Newspoll,Shorten,35,50
+2016,2016-06-19,Newspoll,Turnbull,36,51
+2016,2016-06-19,Newspoll,Shorten,35,51
+2016,2016-06-16,Ipsos,Turnbull,47,42
+2016,2016-06-16,Ipsos,Shorten,43,47
+2016,2016-06-12,Essential,Turnbull,38,40
+2016,2016-06-12,Essential,Shorten,34,40
+2016,2016-06-05,Newspoll,Turnbull,37,51
+2016,2016-06-05,Newspoll,Shorten,33,52
+2016,2016-06-02,Ipsos,Turnbull,45,42
+2016,2016-06-02,Ipsos,Shorten,41,47
+2016,2016-05-29,Essential,Turnbull,41,39
+2016,2016-05-29,Essential,Shorten,34,44
+2016,2016-05-22,Newspoll,Turnbull,38,50
+2016,2016-05-22,Newspoll,Shorten,37,49
+2016,2016-05-19,Ipsos,Turnbull,48,38
+2016,2016-05-19,Ipsos,Shorten,40,46
+2016,2016-05-15,Essential,Turnbull,40,42
+2016,2016-05-15,Essential,Shorten,34,43
+2016,2016-05-08,Newspoll,Turnbull,38,49
+2016,2016-05-08,Newspoll,Shorten,33,52
+2016,2016-05-07,Ipsos,Turnbull,48,40
+2016,2016-05-07,Ipsos,Shorten,38,49
+2016,2016-05-05,Morgan,Turnbull,43,41
+2016,2016-05-05,Morgan,Shorten,34,49
+2016,2016-04-17,Newspoll,Turnbull,36,49
+2016,2016-04-17,Newspoll,Shorten,31,52
+2016,2016-04-16,Ipsos,Turnbull,51,38
+2016,2016-04-16,Ipsos,Shorten,33,55
+2016,2016-04-03,Newspoll,Turnbull,38,48
+2016,2016-04-03,Newspoll,Shorten,32,53
+2016,2016-03-12,Ipsos,Turnbull,55,32
+2016,2016-03-12,Ipsos,Shorten,33,52
+2016,2016-03-06,Newspoll,Turnbull,44,41
+2016,2016-03-06,Newspoll,Shorten,30,55
+2016,2016-02-21,Newspoll,Turnbull,48,38
+2016,2016-02-21,Newspoll,Shorten,28,57
+2016,2016-02-13,Ipsos,Turnbull,62,24
+2016,2016-02-13,Ipsos,Shorten,30,55
+2016,2016-01-31,Newspoll,Turnbull,53,31
+2016,2016-01-31,Newspoll,Shorten,25,60
+2016,2015-12-06,Newspoll,Turnbull,52,30
+2016,2015-12-06,Newspoll,Shorten,23,61
+2016,2015-11-22,Newspoll,Turnbull,60,22
+2016,2015-11-22,Newspoll,Shorten,26,57
+2016,2015-11-14,Ipsos,Turnbull,69,16
+2016,2015-11-14,Ipsos,Shorten,29,57
+2016,2015-11-08,Newspoll,Turnbull,56,20
+2016,2015-11-08,Newspoll,Shorten,27,47
+2016,2015-10-25,Newspoll,Turnbull,58,23
+2016,2015-10-25,Newspoll,Shorten,26,58
+2016,2015-10-22,Morgan,Turnbull,66,18
+2016,2015-10-22,Morgan,Shorten,25,62
+2016,2015-10-17,Ipsos,Turnbull,68,17
+2016,2015-10-17,Ipsos,Shorten,32,56
+2016,2015-10-11,Newspoll,Turnbull,50,25
+2016,2015-10-11,Newspoll,Shorten,28,53
+2016,2015-09-20,Newspoll,Turnbull,42,24
+2016,2015-09-20,Newspoll,Shorten,29,54
+2016,2015-09-06,Newspoll,Abbott,30,63
+2016,2015-09-06,Newspoll,Shorten,30,58
+2016,2015-08-23,Newspoll,Abbott,30,63
+2016,2015-08-23,Newspoll,Shorten,34,52
+2016,2015-08-15,Ipsos,Abbott,35,59
+2016,2015-08-15,Ipsos,Shorten,39,49
+2016,2015-08-11,Essential,Abbott,38,53
+2016,2015-08-11,Essential,Shorten,29,52
+2016,2015-08-09,Newspoll,Abbott,33,61
+2016,2015-08-09,Newspoll,Shorten,29,57
+2016,2015-07-19,Newspoll,Abbott,33,60
+2016,2015-07-19,Newspoll,Shorten,27,59
+2016,2015-07-07,Essential,Abbott,37,53
+2016,2015-07-07,Essential,Shorten,27,52
+2016,2015-07-06,Newspoll,Abbott,33,60
+2016,2015-07-06,Newspoll,Shorten,28,56
+2016,2015-06-13,Newspoll,Abbott,34,56
+2016,2015-06-13,Newspoll,Shorten,28,54
+2016,2015-06-02,Essential,Abbott,39,50
+2016,2015-06-02,Essential,Shorten,32,45
+2016,2015-06-02,Newspoll,Abbott,38,53
+2016,2015-06-02,Newspoll,Shorten,32,50
+2016,2015-05-17,Ipsos,Abbott,42,50
+2016,2015-05-17,Ipsos,Shorten,41,45
+2016,2015-05-17,Newspoll,Abbott,39,52
+2016,2015-05-17,Newspoll,Shorten,35,46
+2016,2015-04-12,Essential,Abbott,36,54
+2016,2015-04-12,Essential,Shorten,32,41
+2016,2015-04-05,Newspoll,Abbott,37,56
+2016,2015-04-05,Newspoll,Shorten,34,50
+2016,2015-04-27,Morgan,Abbott,37,53
+2016,2015-04-27,Morgan,Shorten,34,48
+2016,2015-04-14,Essential,Abbott,33,58
+2016,2015-04-14,Essential,Shorten,33,42
+2016,2015-04-12,Newspoll,Abbott,33,59
+2016,2015-04-12,Newspoll,Shorten,33,51
+2016,2015-04-11,Ipsos,Abbott,34,60
+2016,2015-04-11,Ipsos,Shorten,42,44
+2016,2015-03-22,Newspoll,Abbott,29,61
+2016,2015-03-22,Newspoll,Shorten,36,47
+2016,2015-03-08,Newspoll,Abbott,28,63
+2016,2015-03-08,Newspoll,Shorten,39,42
+2016,2015-02-28,Ipsos,Abbott,32,62
+2016,2015-02-28,Ipsos,Shorten,43,43
+2016,2015-02-22,Newspoll,Abbott,25,68
+2016,2015-02-22,Newspoll,Shorten,35,49
+2016,2015-02-08,Newspoll,Abbott,24,68
+2016,2015-02-08,Newspoll,Shorten,42,40
+2016,2015-01-14,Morgan,Abbott,37,52
+2016,2015-01-14,Morgan,Shorten,37,40
+2016,2015-01-13,Essential,Abbott,37,53
+2016,2015-01-13,Essential,Shorten,39,33
+2016,2014-11-30,Newspoll,Abbott,33,58
+2016,2014-11-30,Newspoll,Shorten,37,43
+2016,2014-11-30,Newspoll,Abbott,33,57
+2016,2014-11-30,Newspoll,Shorten,39,43
+2016,2014-11-18,Newspoll,Abbott,36,55
+2016,2014-11-18,Newspoll,Shorten,39,41
+2016,2014-11-11,Essential,Abbott,39,50
+2016,2014-11-11,Essential,Shorten,37,38
+2016,2014-11-04,Newspoll,Abbott,37,52
+2016,2014-11-04,Newspoll,Shorten,37,45
+2016,2014-11-01,Ipsos,Abbott,42,49
+2016,2014-11-01,Ipsos,Shorten,43,40
+2016,2014-10-21,Newspoll,Abbott,38,53
+2016,2014-10-21,Newspoll,Shorten,35,46
+2016,2014-10-14,Essential,Abbott,40,48
+2016,2014-10-14,Essential,Shorten,35,36
+2016,2014-09-23,Newspoll,Abbott,41,52
+2016,2014-09-23,Newspoll,Shorten,38,43
+2016,2014-09-07,Newspoll,Abbott,35,54
+2016,2014-09-07,Newspoll,Shorten,36,43
+2016,2014-08-24,Newspoll,Abbott,36,55
+2016,2014-08-24,Newspoll,Shorten,40,39
+2016,2014-08-10,Newspoll,Abbott,36,54
+2016,2014-08-10,Newspoll,Shorten,36,44
+2016,2014-07-27,Newspoll,Abbott,36,53
+2016,2014-07-27,Newspoll,Shorten,38,41
+2016,2014-07-13,Newspoll,Abbott,31,60
+2016,2014-07-13,Newspoll,Shorten,34,43
+2016,2014-06-29,Newspoll,Abbott,31,62
+2016,2014-06-29,Newspoll,Shorten,34,41
+2016,2014-06-15,Newspoll,Abbott,30,61
+2016,2014-06-15,Newspoll,Shorten,34,45
+2016,2014-06-01,Newspoll,Abbott,33,59
+2016,2014-06-01,Newspoll,Shorten,38,43
+2016,2014-05-18,Newspoll,Abbott,30,60
+2016,2014-05-18,Newspoll,Shorten,42,39
+2016,2014-05-17,Nielsen,Abbott,34,62
+2016,2014-05-17,Nielsen,Shorten,47,39
+2016,2014-05-04,Newspoll,Abbott,35,56
+2016,2014-05-04,Newspoll,Shorten,35,41
+2016,2014-04-13,Nielsen,Abbott,43,50
+2016,2014-04-13,Nielsen,Shorten,43,41
+2016,2014-04-08,Essential,Abbott,41,47
+2016,2014-04-08,Essential,Shorten,34,38
+2016,2014-04-06,Newspoll,Abbott,40,47
+2016,2014-04-06,Newspoll,Shorten,31,42
+2016,2014-03-23,Newspoll,Abbott,40,50
+2016,2014-03-23,Newspoll,Shorten,36,43
+2016,2014-03-15,Nielsen,Abbott,45,49
+2016,2014-03-15,Nielsen,Shorten,42,42
+2016,2014-03-09,Newspoll,Abbott,38,50
+2016,2014-03-09,Newspoll,Shorten,33,43
+2016,2014-02-23,Newspoll,Abbott,36,52
+2016,2014-02-23,Newspoll,Shorten,35,39
+2016,2014-02-15,Nielsen,Abbott,45,47
+2016,2014-02-15,Nielsen,Shorten,40,40
+2016,2014-02-09,Newspoll,Abbott,40,45
+2016,2014-02-09,Newspoll,Shorten,35,35
+2016,2013-12-08,Newspoll,Abbott,40,45
+2016,2013-12-08,Newspoll,Shorten,44,27
+2016,2013-11-24,Newspoll,Abbott,42,42
+2016,2013-11-24,Newspoll,Shorten,39,27
+2016,2013-11-23,Nielsen,Abbott,47,46
+2016,2013-11-23,Nielsen,Shorten,51,30
+2016,2013-11-10,Newspoll,Abbott,45,38
+2016,2013-11-10,Newspoll,Shorten,37,24
+2016,2013-10-27,Newspoll,Abbott,47,34
+2016,2013-10-27,Newspoll,Shorten,32,24
+2016,2013-09-05,Newspoll,Abbott,44,50
+2019,2019-05-16,Newspoll,Morrison,46,45
+2019,2019-05-16,Newspoll,Shorten,41,49
+2019,2019-05-15,Ipsos,Morrison,48,43
+2019,2019-05-15,Ipsos,Shorten,43,48
+2019,2019-04-04,Ipsos,Morrison,47,44
+2019,2019-04-04,Ipsos,Shorten,40,51
+2019,2019-04-06,Ipsos,Morrison,48,39
+2019,2019-04-06,Ipsos,Shorten,36,51
+2019,2019-02-17,Ipsos,Morrison,49,40
+2019,2019-02-17,Ipsos,Shorten,40,52
+2019,2019-02-10,Newspoll,Morrison,43,45
+2019,2019-02-10,Newspoll,Shorten,36,51
+2019,2018-12-15,Ipsos,Morrison,47,39
+2019,2018-12-15,Ipsos,Shorten,41,50
+2019,2018-11-11,Newspoll,Morrison,39,47
+2019,2018-11-11,Newspoll,Shorten,35,50
+2019,2018-10-28,Newspoll,Morrison,41,44
+2019,2018-10-28,Newspoll,Shorten,37,50
+2019,2018-10-21,Essential,Morrison,43,28
+2019,2018-10-21,Essential,Shorten,33,28
+2019,2018-09-24,Essential,Morrison,37,31
+2019,2018-09-24,Essential,Shorten,35,31
+2019,2018-09-23,Newspoll,Morrison,44,39
+2019,2018-09-23,Newspoll,Shorten,32,54
+2019,2018-09-10,Essential,Morrison,37,31
+2019,2018-09-10,Essential,Shorten,35,43
+2019,2018-09-09,Newspoll,Morrison,41,39
+2019,2018-09-09,Newspoll,Shorten,37,51
+2019,2018-08-12,Newspoll,Turnbull,36,55
+2019,2018-08-12,Newspoll,Shorten,32,56
+2019,2018-07-29,Newspoll,Turnbull,42,48
+2019,2018-07-29,Newspoll,Shorten,32,57
+2019,2018-07-21,Ipsos,Turnbull,55,38
+2019,2018-07-21,Ipsos,Shorten,38,54
+2019,2018-07-16,Newspoll,Turnbull,39,50
+2019,2018-07-16,Newspoll,Shorten,33,55
+2019,2018-05-13,Newspoll,Turnbull,41,49
+2019,2018-05-13,Newspoll,Shorten,32,56
+2019,2018-05-06,Essential,Turnbull,40,42
+2019,2018-05-06,Essential,Shorten,37,41
+2019,2017-04-30,Essential,Turnbull,35,47
+2019,2017-04-30,Essential,Shorten,33,47
+2019,2017-04-23,Newspoll,Turnbull,32,57
+2019,2017-04-23,Newspoll,Shorten,33,53
+2019,2017-04-02,Newspoll,Turnbull,30,59
+2019,2017-04-02,Newspoll,Shorten,32,54
+2019,2017-03-19,Newspoll,Turnbull,30,57
+2019,2017-03-19,Newspoll,Shorten,29,57
+2019,2017-03-13,Essential,Turnbull,33,50
+2019,2017-03-13,Essential,Shorten,30,49
+2019,2017-02-26,Newspoll,Turnbull,29,59
+2019,2017-02-26,Newspoll,Shorten,30,56
+2019,2017-02-05,Newspoll,Turnbull,35,54
+2019,2017-02-05,Newspoll,Shorten,32,54
+2019,2016-12-04,Newspoll,Turnbull,32,55
+2019,2016-12-04,Newspoll,Shorten,34,51
+2019,2016-11-26,Ipsos,Turnbull,45,45
+2019,2016-11-26,Ipsos,Shorten,37,53
+2019,2016-11-20,Newspoll,Turnbull,34,54
+2019,2016-11-20,Newspoll,Shorten,36,51
+2019,2016-11-06,Newspoll,Turnbull,30,58
+2019,2016-11-06,Newspoll,Shorten,36,51
+2019,2016-10-23,Newspoll,Turnbull,29,57
+2019,2016-10-23,Newspoll,Shorten,36,51
+2019,2016-10-09,Newspoll,Turnbull,31,56
+2019,2016-10-09,Newspoll,Shorten,35,51
+2019,2016-09-12,Essential,Turnbull,35,43
+2019,2016-09-12,Essential,Shorten,36,41
+2019,2016-09-11,Newspoll,Turnbull,34,53
+2019,2016-09-11,Newspoll,Shorten,35,52
+2019,2016-08-28,Newspoll,Turnbull,34,52
+2019,2016-08-28,Newspoll,Shorten,36,50
+2019,2016-08-08,Essential,Turnbull,38,43
+2019,2016-08-08,Essential,Shorten,37,41
+2019,2016-07-10,Essential,Turnbull,37,48
+2019,2016-07-10,Essential,Shorten,39,41
+2019,2016-07-01,Newspoll,Turnbull,40,47
+2019,2016-07-01,Newspoll,Shorten,36,51
+2019,2016-06-29,Ipsos,Turnbull,49,41
+2019,2016-06-29,Ipsos,Shorten,42,50
+2019,2016-06-26,Essential,Turnbull,40,40
+2019,2016-06-26,Essential,Shorten,37,39
+2022,2022-05-19,Newspoll-YouGov,Morrison,41,54
+2022,2022-05-19,Newspoll-YouGov,Albanese,41,46
+2022,2022-05-18,Ipsos,Morrison,34,51
+2022,2022-05-18,Ipsos,Albanese,33,37
+2022,2022-05-13,Newspoll-YouGov,Morrison,42,53
+2022,2022-05-13,Newspoll-YouGov,Albanese,38,49
+2022,2022-05-07,Newspoll-YouGov,Morrison,41,55
+2022,2022-05-07,Newspoll-YouGov,Albanese,41,47
+2022,2022-05-07,Ipsos,Morrison,32,51
+2022,2022-05-07,Ipsos,Albanese,30,36
+2022,2022-04-30,Newspoll-YouGov,Morrison,44,51
+2022,2022-04-30,Newspoll-YouGov,Albanese,40,49
+2022,2022-04-23,Newspoll-YouGov,Morrison,42,54
+2022,2022-04-23,Newspoll-YouGov,Albanese,38,50
+2022,2022-04-23,Ipsos,Morrison,34,48
+2022,2022-04-23,Ipsos,Albanese,31,35
+2022,2022-04-20,Essential,Morrison,44,48
+2022,2022-04-20,Essential,Albanese,41,41
+2022,2022-04-16,Resolve Political Monitor,Morrison,44,47
+2022,2022-04-16,Resolve Political Monitor,Albanese,35,44
+2022,2022-04-09,Newspoll-YouGov,Morrison,42,54
+2022,2022-04-09,Newspoll-YouGov,Albanese,42,45
+2022,2022-04-03,Resolve Political Monitor,Morrison,39,53
+2022,2022-04-03,Resolve Political Monitor,Albanese,38,42
+2022,2022-04-03,Newspoll,Morrison,42,54
+2022,2022-04-03,Newspoll,Albanese,43,44
+2022,2022-04-02,Ipsos,Morrison,33,48
+2022,2022-04-02,Ipsos,Albanese,30,32
+2022,2022-03-12,Newspoll-YouGov,Morrison,41,55
+2022,2022-03-12,Newspoll-YouGov,Albanese,44,42
+2022,2022-02-26,Newspoll-YouGov,Morrison,43,55
+2022,2022-02-26,Newspoll-YouGov,Albanese,44,43
+2022,2022-02-20,Essential,Morrison,44,49
+2022,2022-02-20,Essential,Albanese,43,40
+2022,2022-02-12,Newspoll-YouGov,Morrison,40,56
+2022,2022-02-12,Newspoll-YouGov,Albanese,40,46
+2022,2022-01-30,Newspoll-YouGov,Morrison,39,58
+2022,2022-01-30,Newspoll-YouGov,Albanese,43,43
+2022,2022-01-23,Essential,Morrison,46,46
+2022,2022-01-23,Essential,Albanese,39,39
+2022,2022-01-15,Resolve Political Monitor,Morrison,41,50
+2022,2022-01-15,Resolve Political Monitor,Albanese,34,41
+2022,2021-12-04,Newspoll-YouGov,Morrison,44,52
+2022,2021-12-04,Newspoll-YouGov,Albanese,39,45
+2022,2021-11-13,Newspoll-YouGov,Morrison,44,52
+2022,2021-11-13,Newspoll-YouGov,Albanese,37,48
+2022,2021-10-23,Newspoll-YouGov,Morrison,46,50
+2022,2021-10-23,Newspoll-YouGov,Albanese,37,46
+2022,2021-10-02,Newspoll-YouGov,Morrison,48,49
+2022,2021-10-02,Newspoll-YouGov,Albanese,37,47
+2022,2021-09-18,Newspoll-YouGov,Morrison,46,50
+2022,2021-09-18,Newspoll-YouGov,Albanese,37,48
+2022,2021-08-28,Newspoll-YouGov,Morrison,49,47
+2022,2021-08-28,Newspoll-YouGov,Albanese,40,47
+2022,2021-08-07,Newspoll-YouGov,Morrison,47,49
+2022,2021-08-07,Newspoll-YouGov,Albanese,38,46
+2022,2021-07-17,Resolve Political Monitor,Morrison,45,46
+2022,2021-07-17,Resolve Political Monitor,Albanese,30,46
+2022,2021-07-17,Newspoll-YouGov,Morrison,51,45
+2022,2021-07-17,Newspoll-YouGov,Albanese,38,46
+2022,2021-07-06,Essential,Morrison,51,40
+2022,2021-07-06,Essential,Albanese,41,35
+2022,2021-06-26,Newspoll-YouGov,Morrison,55,41
+2022,2021-06-26,Newspoll-YouGov,Albanese,40,45
+2022,2021-06-13,Resolve Political Monitor,Morrison,48,41
+2022,2021-06-13,Resolve Political Monitor,Albanese,31,44
+2022,2021-06-08,Essential,Morrison,57,36
+2022,2021-06-08,Essential,Albanese,39,36
+2022,2021-06-05,Newspoll-YouGov,Morrison,54,43
+2022,2021-06-05,Newspoll-YouGov,Albanese,38,47
+2022,2021-05-15,Newspoll-YouGov,Morrison,58,38
+2022,2021-05-15,Newspoll-YouGov,Albanese,39,46
+2022,2021-04-24,Newspoll-YouGov,Morrison,59,37
+2022,2021-04-24,Newspoll-YouGov,Albanese,40,43
+2022,2021-04-12,Essential,Morrison,54,37
+2022,2021-04-12,Essential,Albanese,39,34
+2022,2021-03-27,Newspoll-YouGov,Morrison,55,40
+2022,2021-03-27,Newspoll-YouGov,Albanese,42,40
+2022,2021-03-30,Essential,Morrison,57,35
+2022,2021-03-30,Essential,Albanese,41,32
+2022,2021-03-13,Newspoll-YouGov,Morrison,62,34
+2022,2021-03-13,Newspoll-YouGov,Albanese,42,41
+2022,2021-02-20,Newspoll-YouGov,Morrison,64,32
+2022,2021-02-20,Newspoll-YouGov,Albanese,38,45
+2022,2021-01-30,Newspoll-YouGov,Morrison,63,33
+2022,2021-01-30,Newspoll-YouGov,Albanese,41,43
+2022,2020-12-15,Essential,Morrison,62,28
+2022,2020-12-15,Essential,Albanese,43,29
+2022,2020-11-28,Newspoll-YouGov,Morrison,66,30
+2022,2020-11-28,Newspoll-YouGov,Albanese,44,41
+2022,2020-11-06,Newspoll-YouGov,Morrison,64,31
+2022,2020-11-06,Newspoll-YouGov,Albanese,43,39
+2022,2020-10-10,Newspoll-YouGov,Morrison,65,31
+2022,2020-10-10,Newspoll-YouGov,Albanese,39,43
+2022,2020-09-19,Newspoll-YouGov,Morrison,65,31
+2022,2020-09-19,Newspoll-YouGov,Albanese,39,40
+2022,2020-08-29,Newspoll-YouGov,Morrison,64,32
+2022,2020-08-29,Newspoll-YouGov,Albanese,43,41
+2022,2020-08-09,Essential,Morrison,66,23
+2022,2020-08-09,Essential,Albanese,44,30
+2022,2020-08-08,Newspoll-YouGov,Morrison,68,29
+2022,2020-08-08,Newspoll-YouGov,Albanese,41,38
+2022,2020-07-18,Newspoll-YouGov,Morrison,68,27
+2022,2020-07-18,Newspoll-YouGov,Albanese,41,40
+2022,2020-07-12,Essential,Morrison,63,27
+2022,2020-07-12,Essential,Albanese,44,28
+2022,2020-06-27,Newspoll-YouGov,Morrison,68,27
+2022,2020-06-27,Newspoll-YouGov,Albanese,42,40
+2022,2020-06-06,Newspoll-YouGov,Morrison,66,29
+2022,2020-06-06,Newspoll-YouGov,Albanese,41,38
+2022,2020-06-02,Essential,Morrison,65,26
+2022,2020-06-02,Essential,Albanese,43,30
+2022,2020-05-16,Newspoll-YouGov,Morrison,66,30
+2022,2020-05-16,Newspoll-YouGov,Albanese,44,37
+2022,2020-05-05,Essential,Morrison,64,27
+2022,2020-05-05,Essential,Albanese,42,27
+2022,2020-04-25,Newspoll-YouGov,Morrison,68,28
+2022,2020-04-25,Newspoll-YouGov,Albanese,45,34
+2025,2025-05-02,Ipsos,Albanese,36,42
+2025,2025-05-02,Ipsos,Dutton,27,51
+2025,2025-05-01,Freshwater Strategy,Albanese,41,44
+2025,2025-05-01,Freshwater Strategy,Dutton,35,51
+2025,2025-05-01,Newspoll,Albanese,42,52
+2025,2025-05-01,Newspoll,Dutton,32,60
+2025,2025-05-01,YouGov,Albanese,43,49
+2025,2025-05-01,YouGov,Dutton,33,57
+2025,2025-04-28,Resolve Strategic,Albanese,45,44
+2025,2025-04-28,Resolve Strategic,Dutton,33,57
+2025,2025-04-27,Essential,Albanese,44,47
+2025,2025-04-27,Essential,Dutton,39,51
+2025,2025-04-24,Newspoll,Albanese,43,52
+2025,2025-04-24,Newspoll,Dutton,35,59
+2025,2025-04-22,YouGov,Albanese,42,49
+2025,2025-04-22,YouGov,Dutton,36,54
+2025,2025-04-17,Newspoll,Albanese,43,52
+2025,2025-04-17,Newspoll,Dutton,35,57
+2025,2025-04-16,Freshwater Strategy,Albanese,37,48
+2025,2025-04-16,Freshwater Strategy,Dutton,37,47
+2025,2025-04-15,YouGov,Albanese,43,49
+2025,2025-04-15,YouGov,Dutton,40,50
+2025,2025-04-14,Essential,Albanese,44,47
+2025,2025-04-14,Essential,Dutton,40,48
+2025,2025-04-13,Resolve Strategic,Albanese,45,43
+2025,2025-04-13,Resolve Strategic,Dutton,34,53
+2025,2025-04-10,Newspoll,Albanese,45,49
+2025,2025-04-10,Newspoll,Dutton,37,56
+2025,2025-04-10,YouGov,Albanese,45,47
+2025,2025-04-10,YouGov,Dutton,38,53
+2025,2025-04-04,Newspoll,Albanese,42,53
+2025,2025-04-04,Newspoll,Dutton,38,55
+2025,2025-04-03,YouGov,Albanese,44,50
+2025,2025-04-03,YouGov,Dutton,38,53
+2025,2025-03-30,Freshwater Strategy,Albanese,37,49
+2025,2025-03-30,Freshwater Strategy,Dutton,37,47
+2025,2025-03-30,Resolve Strategic,Albanese,39,49
+2025,2025-03-30,Resolve Strategic,Dutton,37,47
+2025,2025-03-30,Essential,Albanese,41,47
+2025,2025-03-30,Essential,Dutton,44,46
+2025,2025-03-29,Newspoll,Albanese,43,52
+2025,2025-03-29,Newspoll,Dutton,37,55
+2025,2025-03-19,YouGov,Albanese,41,50
+2025,2025-03-19,YouGov,Dutton,42,47
+2025,2025-03-16,Essential,Albanese,46,45
+2025,2025-03-16,Essential,Dutton,41,46
+2025,2025-03-15,Freshwater Strategy,Albanese,37,47
+2025,2025-03-15,Freshwater Strategy,Dutton,35,46
+2025,2025-03-13,YouGov,Albanese,43,49
+2025,2025-03-13,YouGov,Dutton,42,48
+2025,2025-03-07,Newspoll,Albanese,41,53
+2025,2025-03-07,Newspoll,Dutton,39,53
+2025,2025-03-06,YouGov,Albanese,42,51
+2025,2025-03-06,YouGov,Dutton,43,47
+2025,2025-03-02,Essential,Albanese,41,49
+2025,2025-03-02,Essential,Dutton,41,44
+2025,2025-02-27,YouGov,Albanese,40,52
+2025,2025-02-27,YouGov,Dutton,44,46
+2025,2025-02-25,RedBridge/Accent,Albanese,30,43
+2025,2025-02-25,RedBridge/Accent,Dutton,39,43
+2025,2025-02-23,Freshwater Strategy,Albanese,35,46
+2025,2025-02-23,Freshwater Strategy,Dutton,36,44
+2025,2025-02-23,Resolve Strategic,Albanese,34,56
+2025,2025-02-23,Resolve Strategic,Dutton,45,40
+2025,2025-02-16,Essential,Albanese,42,48
+2025,2025-02-16,Essential,Dutton,41,45
+2025,2025-02-14,Newspoll,Albanese,37,58
+2025,2025-02-14,Newspoll,Dutton,41,51
+2025,2025-02-11,RedBridge/Accent,Albanese,29,45
+2025,2025-02-11,RedBridge/Accent,Dutton,31,42
+2025,2025-01-24,Newspoll,Albanese,37,57
+2025,2025-01-24,Newspoll,Dutton,40,51
+2025,2025-01-21,Resolve Strategic,Albanese,33,55
+2025,2025-01-21,Resolve Strategic,Dutton,44,38
+2025,2025-01-19,Freshwater Strategy,Albanese,32,50
+2025,2025-01-19,Freshwater Strategy,Dutton,36,40
+2025,2025-01-19,Essential,Albanese,45,45
+2025,2025-01-19,Essential,Dutton,42,43
+2025,2025-01-15,YouGov,Albanese,40,55
+2025,2025-01-15,YouGov,Dutton,43,49
+2025,2024-12-15,Freshwater Strategy,Albanese,34,51
+2025,2024-12-15,Freshwater Strategy,Dutton,37,40
+2025,2024-12-15,Essential,Albanese,39,50
+2025,2024-12-15,Essential,Dutton,44,41
+2025,2024-12-08,Resolve Strategic,Albanese,31,57
+2025,2024-12-08,Resolve Strategic,Dutton,40,42
+2025,2024-12-06,Newspoll,Albanese,40,54
+2025,2024-12-06,Newspoll,Dutton,39,51
+2025,2024-11-21,YouGov,Albanese,36,56
+2025,2024-11-21,YouGov,Dutton,40,48
+2025,2024-11-18,Essential,Albanese,43,48
+2025,2024-11-18,Essential,Dutton,42,41
+2025,2024-11-17,Freshwater Strategy,Albanese,33,50
+2025,2024-11-17,Freshwater Strategy,Dutton,37,41
+2025,2024-11-10,Resolve Strategic,Albanese,37,51
+2025,2024-11-10,Resolve Strategic,Dutton,45,40
+2025,2024-11-08,Newspoll,Albanese,40,55
+2025,2024-11-08,Newspoll,Dutton,40,51
+2025,2024-10-20,Freshwater Strategy,Albanese,35,49
+2025,2024-10-20,Freshwater Strategy,Dutton,37,39
+2025,2024-10-20,Essential,Albanese,44,48
+2025,2024-10-20,Essential,Dutton,45,39
+2025,2024-10-16,RedBridge Group,Albanese,34,53
+2025,2024-10-16,RedBridge Group,Dutton,39,42
+2025,2024-10-11,Newspoll,Albanese,40,54
+2025,2024-10-11,Newspoll,Dutton,38,52
+2025,2024-10-05,Resolve Strategic,Albanese,35,52
+2025,2024-10-05,Resolve Strategic,Dutton,41,41
+2025,2024-09-22,Essential,Albanese,42,47
+2025,2024-09-22,Essential,Dutton,42,42
+2025,2024-09-20,Newspoll,Albanese,43,51
+2025,2024-09-20,Newspoll,Dutton,37,52
+2025,2024-09-19,YouGov,Albanese,36,58
+2025,2024-09-19,YouGov,Dutton,40,50
+2025,2024-09-15,Freshwater Strategy,Albanese,34,49
+2025,2024-09-15,Freshwater Strategy,Dutton,34,38
+2025,2024-09-07,Resolve Strategic,Albanese,35,53
+2025,2024-09-07,Resolve Strategic,Dutton,41,42
+2025,2024-08-30,Newspoll,Albanese,41,54
+2025,2024-08-30,Newspoll,Dutton,39,52
+2025,2024-08-28,YouGov,Albanese,41,52
+2025,2024-08-28,YouGov,Dutton,42,47
+2025,2024-08-24,Essential,Albanese,40,50
+2025,2024-08-24,Essential,Dutton,42,41
+2025,2024-08-18,Freshwater Strategy,Albanese,35,45
+2025,2024-08-18,Freshwater Strategy,Dutton,37,40
+2025,2024-08-11,Resolve Strategic,Albanese,34,51
+2025,2024-08-11,Resolve Strategic,Dutton,41,38
+2025,2024-08-09,Newspoll,Albanese,43,51
+2025,2024-08-09,Newspoll,Dutton,40,50
+2025,2024-07-28,Essential,Albanese,43,46
+2025,2024-07-28,Essential,Dutton,42,41
+2025,2024-07-21,Freshwater Strategy,Albanese,34,48
+2025,2024-07-21,Freshwater Strategy,Dutton,36,39
+2025,2024-07-19,Newspoll,Albanese,44,51
+2025,2024-07-19,Newspoll,Dutton,41,49
+2025,2024-07-17,YouGov,Albanese,42,52
+2025,2024-07-17,YouGov,Dutton,42,46
+2025,2024-07-13,Resolve Strategic,Albanese,32,54
+2025,2024-07-13,Resolve Strategic,Dutton,39,40
+2025,2024-06-30,Essential,Albanese,40,49
+2025,2024-06-30,Essential,Dutton,41,42
+2025,2024-06-28,Newspoll,Albanese,42,53
+2025,2024-06-28,Newspoll,Dutton,38,54
+2025,2024-06-16,Freshwater Strategy,Albanese,34,46
+2025,2024-06-16,Freshwater Strategy,Dutton,35,40
+2025,2024-06-15,Resolve Strategic,Albanese,36,50
+2025,2024-06-15,Resolve Strategic,Dutton,42,40
+2025,2024-06-07,Newspoll,Albanese,43,50
+2025,2024-06-07,Newspoll,Dutton,39,49
+2025,2024-06-04,YouGov,Albanese,41,53
+2025,2024-06-04,YouGov,Dutton,38,51
+2025,2024-06-02,Essential,Albanese,43,47
+2025,2024-06-02,Essential,Dutton,41,42
+2025,2024-05-19,Freshwater Strategy,Albanese,37,46
+2025,2024-05-19,Freshwater Strategy,Dutton,31,40
+2025,2024-05-19,Resolve Strategic,Albanese,39,49
+2025,2024-05-19,Resolve Strategic,Dutton,39,42
+2025,2024-05-18,Newspoll,Albanese,47,47
+2025,2024-05-18,Newspoll,Dutton,38,50
+2025,2024-05-14,YouGov,Albanese,41,53
+2025,2024-05-14,YouGov,Dutton,42,48
+2025,2024-04-21,Essential,Albanese,43,48
+2025,2024-04-21,Essential,Dutton,44,41
+2025,2024-04-21,Resolve Strategic,Albanese,43,45
+2025,2024-04-21,Resolve Strategic,Dutton,40,42
+2025,2024-04-18,Newspoll,Albanese,44,50
+2025,2024-04-18,Newspoll,Dutton,36,51
+2025,2024-04-14,Freshwater Strategy,Albanese,38,45
+2025,2024-04-14,Freshwater Strategy,Dutton,32,41
+2025,2024-03-27,YouGov,Albanese,41,52
+2025,2024-03-27,YouGov,Dutton,38,49
+2025,2024-03-24,Resolve Strategic,Albanese,38,49
+2025,2024-03-24,Resolve Strategic,Dutton,36,44
+2025,2024-03-22,Newspoll,Albanese,44,51
+2025,2024-03-22,Newspoll,Dutton,37,52
+2025,2024-03-10,Freshwater Strategy,Albanese,37,45
+2025,2024-03-10,Freshwater Strategy,Dutton,30,43
+2025,2024-03-05,YouGov,Albanese,44,50
+2025,2024-03-05,YouGov,Dutton,39,49
+2025,2024-02-25,Essential,Albanese,42,47
+2025,2024-02-25,Essential,Dutton,40,44
+2025,2024-02-24,Resolve Strategic,Albanese,41,47
+2025,2024-02-24,Resolve Strategic,Dutton,35,45
+2025,2024-02-23,Newspoll,Albanese,43,51
+2025,2024-02-23,Newspoll,Dutton,37,51
+2025,2024-02-18,Freshwater Strategy,Albanese,38,45
+2025,2024-02-18,Freshwater Strategy,Dutton,32,41
+2025,2024-02-03,Newspoll,Albanese,42,51
+2025,2024-02-03,Newspoll,Dutton,37,50
+2025,2024-01-28,Essential,Albanese,41,47
+2025,2024-01-28,Essential,Dutton,38,43
+2025,2024-01-11,Freshwater Strategy,Albanese,38,43
+2025,2024-01-11,Freshwater Strategy,Dutton,31,40
+2025,2023-12-17,Freshwater Strategy,Albanese,37,42
+2025,2023-12-17,Freshwater Strategy,Dutton,34,36
+2025,2023-12-15,Newspoll,Albanese,42,50
+2025,2023-12-15,Newspoll,Dutton,39,48
+2025,2023-12-05,YouGov,Albanese,39,55
+2025,2023-12-05,YouGov,Dutton,39,48
+2025,2023-12-03,Resolve Strategic,Albanese,37,48
+2025,2023-12-03,Resolve Strategic,Dutton,34,42
+2025,2023-11-26,Essential,Albanese,42,47
+2025,2023-11-26,Essential,Dutton,39,42
+2025,2023-11-24,Newspoll,Albanese,40,53
+2025,2023-11-24,Newspoll,Dutton,37,50
+2025,2023-11-14,YouGov,Albanese,43,50
+2025,2023-11-14,YouGov,Dutton,40,47
+2025,2023-11-05,Resolve Strategic,Albanese,39,46
+2025,2023-11-05,Resolve Strategic,Dutton,36,40
+2025,2023-11-03,Newspoll,Albanese,42,52
+2025,2023-11-03,Newspoll,Dutton,37,50
+2025,2023-10-14,Essential,Albanese,46,43
+2025,2023-10-14,Essential,Dutton,36,43
+2025,2023-10-12,Newspoll,Albanese,46,46
+2025,2023-10-12,Newspoll,Dutton,35,53
+2025,2023-10-10,YouGov,Albanese,45,48
+2025,2023-10-10,YouGov,Dutton,38,50
+2025,2023-10-06,Newspoll,Albanese,45,46
+2025,2023-10-06,Newspoll,Dutton,37,50
+2025,2023-10-04,Resolve Strategic,Albanese,43,43
+2025,2023-10-04,Resolve Strategic,Dutton,30,45
+2025,2023-09-24,Freshwater Strategy,Albanese,38,41
+2025,2023-09-24,Freshwater Strategy,Dutton,30,40
+2025,2023-09-22,Newspoll,Albanese,47,44
+2025,2023-09-22,Newspoll,Dutton,32,52
+2025,2023-09-09,Resolve Strategic,Albanese,40,47
+2025,2023-09-09,Resolve Strategic,Dutton,35,43
+2025,2023-09-03,Essential,Albanese,46,43
+2025,2023-09-03,Essential,Dutton,38,43
+2025,2023-09-01,Newspoll,Albanese,46,47
+2025,2023-09-01,Newspoll,Dutton,38,49
+2025,2023-08-13,Resolve Strategic,Albanese,44,42
+2025,2023-08-13,Resolve Strategic,Dutton,31,44
+2025,2023-07-23,Essential,Albanese,48,41
+2025,2023-07-23,Essential,Dutton,37,43
+2025,2023-07-15,Resolve Strategic,Albanese,51,34
+2025,2023-07-15,Resolve Strategic,Dutton,31,47
+2025,2023-07-15,Newspoll,Albanese,52,41
+2025,2023-07-15,Newspoll,Dutton,36,49
+2025,2023-06-24,Newspoll,Albanese,52,42
+2025,2023-06-24,Newspoll,Dutton,38,49
+2025,2023-06-12,CT Group,Albanese,42,36
+2025,2023-06-11,Resolve Strategic,Albanese,53,35
+2025,2023-06-11,Resolve Strategic,Dutton,28,48
+2025,2023-06-03,Newspoll,Albanese,55,37
+2025,2023-06-03,Newspoll,Dutton,36,50
+2025,2023-05-17,Freshwater Strategy,Albanese,42,37
+2025,2023-05-17,Freshwater Strategy,Dutton,30,42
+2025,2023-05-14,Essential,Albanese,54,35
+2025,2023-05-14,Essential,Dutton,36,45
+2025,2023-05-13,Newspoll,Albanese,57,38
+2025,2023-05-13,Newspoll,Dutton,36,51
+2025,2023-05-13,Resolve Strategic,Albanese,56,29
+2025,2023-05-13,Resolve Strategic,Dutton,28,49
+2025,2023-04-22,Newspoll,Albanese,53,37
+2025,2023-04-22,Newspoll,Dutton,33,52
+2025,2023-04-16,Essential,Albanese,51,36
+2025,2023-04-16,Essential,Dutton,36,44
+2025,2023-04-16,Resolve Strategic,Albanese,56,29
+2025,2023-04-16,Resolve Strategic,Dutton,26,54
+2025,2023-04-02,Essential,Albanese,52,35
+2025,2023-04-01,Newspoll,Albanese,56,35
+2025,2023-04-01,Newspoll,Dutton,35,48
+2025,2023-03-16,Resolve Strategic,Albanese,55,31
+2025,2023-03-16,Resolve Strategic,Dutton,32,44
+2025,2023-03-04,Newspoll,Albanese,55,38
+2025,2023-03-04,Newspoll,Dutton,37,48
+2025,2023-02-21,Morning Consult,Albanese,57,31
+2025,2023-02-19,Essential,Albanese,53,34
+2025,2023-02-19,Resolve Strategic,Albanese,56,30
+2025,2023-02-19,Resolve Strategic,Dutton,29,45
+2025,2023-02-04,Newspoll,Albanese,57,33
+2025,2023-02-04,Newspoll,Dutton,36,46
+2025,2023-01-22,Essential,Albanese,55,31
+2025,2023-01-22,Resolve Strategic,Albanese,60,25
+2025,2023-01-22,Resolve Strategic,Dutton,28,46
+2025,2022-12-11,Essential,Albanese,60,27
+2025,2022-12-04,Resolve Strategic,Albanese,60,24
+2025,2022-12-04,Resolve Strategic,Dutton,28,43
+2025,2022-12-03,Newspoll,Albanese,62,29
+2025,2022-12-03,Newspoll,Dutton,36,45
+2025,2022-11-22,Morning Consult,Albanese,56,31
+2025,2022-11-14,Essential,Albanese,60,27
+2025,2022-10-30,Newspoll,Albanese,59,33
+2025,2022-10-30,Newspoll,Dutton,39,46
+2025,2022-10-30,Resolve Strategic,Albanese,57,28
+2025,2022-10-30,Resolve Strategic,Dutton,29,41
+2025,2022-10-16,Freshwater Strategic,Albanese,50,26
+2025,2022-10-16,Freshwater Strategic,Dutton,33,34
+2025,2022-10-16,Essential,Albanese,58,26
+2025,2022-10-09,Resolve Strategic,Albanese,60,25
+2025,2022-10-09,Resolve Strategic,Dutton,30,41
+2025,2022-09-18,Resolve Strategic,Albanese,60,24
+2025,2022-09-18,Resolve Strategic,Dutton,28,40
+2025,2022-09-04,Essential,Albanese,59,25
+2025,2022-09-03,Newspoll,Albanese,61,29
+2025,2022-09-03,Newspoll,Dutton,35,43
+2025,2022-08-21,Resolve Strategic,Albanese,61,22
+2025,2022-08-21,Resolve Strategic,Dutton,30,37
+2025,2022-08-07,Essential,Albanese,55,28
+2025,2022-07-30,[Newspoll],Albanese,61,26
+2025,2022-07-30,[Newspoll],Dutton,37,41
+2025,2022-07-11,Essential,Albanese,56,24
+2025,2022-06-12,Essential,Albanese,59,18
+2025,2022-05-31,Morning Consult,Albanese,51,24

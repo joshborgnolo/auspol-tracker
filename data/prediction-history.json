@@ -1,0 +1,2400 @@
+{
+  "model": "reelect-snapshot-hazard (5-feature fit, 2026-09-08 feature audit) + reelect-term-ridge cross-check",
+  "generatedBy": ".build/refresh-prediction.mjs",
+  "election": "2025-05-03",
+  "spanMonths": 36.5,
+  "records": [
+    {
+      "asOf": "2026-09-05",
+      "age": 16.1,
+      "ousted": {
+        "median": 0.2749,
+        "lo": 0.108,
+        "hi": 0.523,
+        "shareOuster": 0.12
+      },
+      "inSample": 0.2804,
+      "features": {
+        "pmNet": -18.913,
+        "ppm": 14.4737,
+        "primSw": -6.5324,
+        "tppSw": -2.9308,
+        "govAge": 2,
+        "ageFrac": 0.4411
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-06",
+      "age": 16.1,
+      "ousted": {
+        "median": 0.2749,
+        "lo": 0.108,
+        "hi": 0.523,
+        "shareOuster": 0.12
+      },
+      "inSample": 0.2804,
+      "features": {
+        "pmNet": -18.913,
+        "ppm": 14.4737,
+        "primSw": -6.5324,
+        "tppSw": -2.9308,
+        "govAge": 2,
+        "ageFrac": 0.4411
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-07",
+      "age": 16.2,
+      "ousted": {
+        "median": 0.277,
+        "lo": 0.1102,
+        "hi": 0.5276,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2843,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4438
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-08",
+      "age": 16.2,
+      "ousted": {
+        "median": 0.277,
+        "lo": 0.1102,
+        "hi": 0.5276,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2843,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4438
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-09",
+      "age": 16.2,
+      "ousted": {
+        "median": 0.277,
+        "lo": 0.1102,
+        "hi": 0.5276,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2843,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4438
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-10",
+      "age": 16.3,
+      "ousted": {
+        "median": 0.2765,
+        "lo": 0.1105,
+        "hi": 0.5277,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2842,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4466
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-11",
+      "age": 16.3,
+      "ousted": {
+        "median": 0.2765,
+        "lo": 0.1105,
+        "hi": 0.5277,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2842,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4466
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-12",
+      "age": 16.3,
+      "ousted": {
+        "median": 0.2765,
+        "lo": 0.1105,
+        "hi": 0.5277,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2842,
+      "features": {
+        "pmNet": -19.0833,
+        "ppm": 13.95,
+        "primSw": -6.5605,
+        "tppSw": -3.0519,
+        "govAge": 2,
+        "ageFrac": 0.4466
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-13",
+      "age": 16.4,
+      "ousted": {
+        "median": 0.275,
+        "lo": 0.1141,
+        "hi": 0.5247,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2864,
+      "features": {
+        "pmNet": -19,
+        "ppm": 13.7,
+        "primSw": -6.5595,
+        "tppSw": -3.1423,
+        "govAge": 2,
+        "ageFrac": 0.4493
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-14",
+      "age": 16.4,
+      "ousted": {
+        "median": 0.275,
+        "lo": 0.1141,
+        "hi": 0.5247,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2864,
+      "features": {
+        "pmNet": -19,
+        "ppm": 13.7,
+        "primSw": -6.5595,
+        "tppSw": -3.1423,
+        "govAge": 2,
+        "ageFrac": 0.4493
+      },
+      "ridge": {
+        "liveP": 0.2455,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-15",
+      "age": 16.4,
+      "ousted": {
+        "median": 0.2783,
+        "lo": 0.1124,
+        "hi": 0.5332,
+        "shareOuster": 0.1267
+      },
+      "inSample": 0.2864,
+      "features": {
+        "pmNet": -19,
+        "ppm": 13.7,
+        "primSw": -6.6395,
+        "tppSw": -3.0333,
+        "govAge": 2,
+        "ageFrac": 0.4493
+      },
+      "ridge": {
+        "liveP": 0.2451,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-16",
+      "age": 16.5,
+      "ousted": {
+        "median": 0.2757,
+        "lo": 0.1116,
+        "hi": 0.5287,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2845,
+      "features": {
+        "pmNet": -18.7391,
+        "ppm": 14.1579,
+        "primSw": -6.5865,
+        "tppSw": -3.0269,
+        "govAge": 2,
+        "ageFrac": 0.4521
+      },
+      "ridge": {
+        "liveP": 0.2451,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-17",
+      "age": 16.5,
+      "ousted": {
+        "median": 0.2757,
+        "lo": 0.1117,
+        "hi": 0.5287,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2845,
+      "features": {
+        "pmNet": -18.7391,
+        "ppm": 14.1579,
+        "primSw": -6.5868,
+        "tppSw": -3.0269,
+        "govAge": 2,
+        "ageFrac": 0.4521
+      },
+      "ridge": {
+        "liveP": 0.2452,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-18",
+      "age": 16.5,
+      "ousted": {
+        "median": 0.2757,
+        "lo": 0.1117,
+        "hi": 0.5287,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2845,
+      "features": {
+        "pmNet": -18.625,
+        "ppm": 14.2,
+        "primSw": -6.5868,
+        "tppSw": -3.0269,
+        "govAge": 2,
+        "ageFrac": 0.4521
+      },
+      "ridge": {
+        "liveP": 0.2454,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-19",
+      "age": 16.6,
+      "ousted": {
+        "median": 0.2739,
+        "lo": 0.1117,
+        "hi": 0.5262,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2835,
+      "features": {
+        "pmNet": -18.4348,
+        "ppm": 14.1053,
+        "primSw": -6.5595,
+        "tppSw": -3.0269,
+        "govAge": 2,
+        "ageFrac": 0.4548
+      },
+      "ridge": {
+        "liveP": 0.2454,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-20",
+      "age": 16.6,
+      "ousted": {
+        "median": 0.2739,
+        "lo": 0.1117,
+        "hi": 0.5262,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2835,
+      "features": {
+        "pmNet": -18.4348,
+        "ppm": 14.1053,
+        "primSw": -6.5595,
+        "tppSw": -3.0269,
+        "govAge": 2,
+        "ageFrac": 0.4548
+      },
+      "ridge": {
+        "liveP": 0.2454,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-21",
+      "age": 16.6,
+      "ousted": {
+        "median": 0.2776,
+        "lo": 0.1131,
+        "hi": 0.5317,
+        "shareOuster": 0.1267
+      },
+      "inSample": 0.2863,
+      "features": {
+        "pmNet": -18.7917,
+        "ppm": 14.4,
+        "primSw": -6.6641,
+        "tppSw": -2.9963,
+        "govAge": 2,
+        "ageFrac": 0.4548
+      },
+      "ridge": {
+        "liveP": 0.2465,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-22",
+      "age": 16.7,
+      "ousted": {
+        "median": 0.2781,
+        "lo": 0.1154,
+        "hi": 0.5323,
+        "shareOuster": 0.1267
+      },
+      "inSample": 0.2872,
+      "features": {
+        "pmNet": -18.7917,
+        "ppm": 14.4,
+        "primSw": -6.6395,
+        "tppSw": -3.0654,
+        "govAge": 2,
+        "ageFrac": 0.4575
+      },
+      "ridge": {
+        "liveP": 0.276,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-23",
+      "age": 16.7,
+      "ousted": {
+        "median": 0.2793,
+        "lo": 0.1165,
+        "hi": 0.5352,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.289,
+      "features": {
+        "pmNet": -19.2,
+        "ppm": 13.9048,
+        "primSw": -6.6897,
+        "tppSw": -3.0704,
+        "govAge": 2,
+        "ageFrac": 0.4575
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-24",
+      "age": 16.7,
+      "ousted": {
+        "median": 0.2793,
+        "lo": 0.1165,
+        "hi": 0.5352,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.289,
+      "features": {
+        "pmNet": -19.2,
+        "ppm": 13.9048,
+        "primSw": -6.6897,
+        "tppSw": -3.0704,
+        "govAge": 2,
+        "ageFrac": 0.4575
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-25",
+      "age": 16.8,
+      "ousted": {
+        "median": 0.2844,
+        "lo": 0.1195,
+        "hi": 0.5448,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.2974,
+      "features": {
+        "pmNet": -19.3478,
+        "ppm": 12.6842,
+        "primSw": -6.8838,
+        "tppSw": -3.1423,
+        "govAge": 2,
+        "ageFrac": 0.4603
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-26",
+      "age": 16.8,
+      "ousted": {
+        "median": 0.2844,
+        "lo": 0.1195,
+        "hi": 0.5448,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.2974,
+      "features": {
+        "pmNet": -19.3478,
+        "ppm": 12.6842,
+        "primSw": -6.8838,
+        "tppSw": -3.1423,
+        "govAge": 2,
+        "ageFrac": 0.4603
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-27",
+      "age": 16.8,
+      "ousted": {
+        "median": 0.2844,
+        "lo": 0.1195,
+        "hi": 0.5448,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.2974,
+      "features": {
+        "pmNet": -19.3478,
+        "ppm": 12.6842,
+        "primSw": -6.8838,
+        "tppSw": -3.1423,
+        "govAge": 2,
+        "ageFrac": 0.4603
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-28",
+      "age": 16.9,
+      "ousted": {
+        "median": 0.2859,
+        "lo": 0.1205,
+        "hi": 0.5522,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.2983,
+      "features": {
+        "pmNet": -19.5714,
+        "ppm": 12.8889,
+        "primSw": -6.9971,
+        "tppSw": -3.0261,
+        "govAge": 2,
+        "ageFrac": 0.463
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-29",
+      "age": 16.9,
+      "ousted": {
+        "median": 0.2859,
+        "lo": 0.1205,
+        "hi": 0.5522,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.2983,
+      "features": {
+        "pmNet": -19.5714,
+        "ppm": 12.8889,
+        "primSw": -6.9971,
+        "tppSw": -3.0261,
+        "govAge": 2,
+        "ageFrac": 0.463
+      },
+      "ridge": {
+        "liveP": 0.2765,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-09-30",
+      "age": 16.9,
+      "ousted": {
+        "median": 0.2881,
+        "lo": 0.1217,
+        "hi": 0.5508,
+        "shareOuster": 0.1467
+      },
+      "inSample": 0.3024,
+      "features": {
+        "pmNet": -19.4545,
+        "ppm": 12.8889,
+        "primSw": -7.0028,
+        "tppSw": -3.18,
+        "govAge": 2,
+        "ageFrac": 0.463
+      },
+      "ridge": {
+        "liveP": 0.2803,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-01",
+      "age": 17,
+      "ousted": {
+        "median": 0.2873,
+        "lo": 0.1214,
+        "hi": 0.5509,
+        "shareOuster": 0.1467
+      },
+      "inSample": 0.3024,
+      "features": {
+        "pmNet": -19.4545,
+        "ppm": 12.8889,
+        "primSw": -7.0028,
+        "tppSw": -3.18,
+        "govAge": 2,
+        "ageFrac": 0.4658
+      },
+      "ridge": {
+        "liveP": 0.2803,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-02",
+      "age": 17,
+      "ousted": {
+        "median": 0.2831,
+        "lo": 0.1175,
+        "hi": 0.5395,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.2983,
+      "features": {
+        "pmNet": -19.4545,
+        "ppm": 12.8889,
+        "primSw": -6.9628,
+        "tppSw": -3.18,
+        "govAge": 2,
+        "ageFrac": 0.4658
+      },
+      "ridge": {
+        "liveP": 0.277,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-03",
+      "age": 17,
+      "ousted": {
+        "median": 0.2831,
+        "lo": 0.1175,
+        "hi": 0.5395,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.2983,
+      "features": {
+        "pmNet": -19.4545,
+        "ppm": 12.8889,
+        "primSw": -6.9628,
+        "tppSw": -3.18,
+        "govAge": 2,
+        "ageFrac": 0.4658
+      },
+      "ridge": {
+        "liveP": 0.277,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-04",
+      "age": 17.1,
+      "ousted": {
+        "median": 0.2863,
+        "lo": 0.1197,
+        "hi": 0.5386,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.302,
+      "features": {
+        "pmNet": -19.4545,
+        "ppm": 12.8889,
+        "primSw": -6.9743,
+        "tppSw": -3.3042,
+        "govAge": 2,
+        "ageFrac": 0.4685
+      },
+      "ridge": {
+        "liveP": 0.277,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-05",
+      "age": 17.1,
+      "ousted": {
+        "median": 0.2908,
+        "lo": 0.1239,
+        "hi": 0.5464,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.3079,
+      "features": {
+        "pmNet": -19.7826,
+        "ppm": 13.0526,
+        "primSw": -6.9628,
+        "tppSw": -3.54,
+        "govAge": 2,
+        "ageFrac": 0.4685
+      },
+      "ridge": {
+        "liveP": 0.2819,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-06",
+      "age": 17.1,
+      "ousted": {
+        "median": 0.2908,
+        "lo": 0.1239,
+        "hi": 0.5464,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.3079,
+      "features": {
+        "pmNet": -19.7826,
+        "ppm": 13.0526,
+        "primSw": -6.9628,
+        "tppSw": -3.54,
+        "govAge": 2,
+        "ageFrac": 0.4685
+      },
+      "ridge": {
+        "liveP": 0.2819,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-07",
+      "age": 17.1,
+      "ousted": {
+        "median": 0.2908,
+        "lo": 0.1239,
+        "hi": 0.5464,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.3079,
+      "features": {
+        "pmNet": -19.7826,
+        "ppm": 13.0526,
+        "primSw": -6.9628,
+        "tppSw": -3.54,
+        "govAge": 2,
+        "ageFrac": 0.4685
+      },
+      "ridge": {
+        "liveP": 0.2824,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-08",
+      "age": 17.2,
+      "ousted": {
+        "median": 0.2902,
+        "lo": 0.1235,
+        "hi": 0.546,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.3085,
+      "features": {
+        "pmNet": -20,
+        "ppm": 12.4211,
+        "primSw": -6.9906,
+        "tppSw": -3.5269,
+        "govAge": 2,
+        "ageFrac": 0.4712
+      },
+      "ridge": {
+        "liveP": 0.2824,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-09",
+      "age": 17.2,
+      "ousted": {
+        "median": 0.2868,
+        "lo": 0.1219,
+        "hi": 0.5404,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3025,
+      "features": {
+        "pmNet": -20,
+        "ppm": 12.4211,
+        "primSw": -6.8168,
+        "tppSw": -3.5269,
+        "govAge": 2,
+        "ageFrac": 0.4712
+      },
+      "ridge": {
+        "liveP": 0.2799,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-10",
+      "age": 17.2,
+      "ousted": {
+        "median": 0.2804,
+        "lo": 0.1174,
+        "hi": 0.5289,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.2951,
+      "features": {
+        "pmNet": -20,
+        "ppm": 12.4211,
+        "primSw": -6.7523,
+        "tppSw": -3.3296,
+        "govAge": 2,
+        "ageFrac": 0.4712
+      },
+      "ridge": {
+        "liveP": 0.2746,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-11",
+      "age": 17.3,
+      "ousted": {
+        "median": 0.2807,
+        "lo": 0.1176,
+        "hi": 0.5284,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2955,
+      "features": {
+        "pmNet": -20.2727,
+        "ppm": 12.4444,
+        "primSw": -6.6989,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.474
+      },
+      "ridge": {
+        "liveP": 0.2746,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-12",
+      "age": 17.3,
+      "ousted": {
+        "median": 0.28,
+        "lo": 0.1175,
+        "hi": 0.5272,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.2942,
+      "features": {
+        "pmNet": -20.3333,
+        "ppm": 11.95,
+        "primSw": -6.6626,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.474
+      },
+      "ridge": {
+        "liveP": 0.2738,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-13",
+      "age": 17.3,
+      "ousted": {
+        "median": 0.2798,
+        "lo": 0.1173,
+        "hi": 0.5264,
+        "shareOuster": 0.1267
+      },
+      "inSample": 0.2947,
+      "features": {
+        "pmNet": -20.3333,
+        "ppm": 11.95,
+        "primSw": -6.71,
+        "tppSw": -3.3667,
+        "govAge": 2,
+        "ageFrac": 0.474
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-14",
+      "age": 17.4,
+      "ousted": {
+        "median": 0.2802,
+        "lo": 0.1184,
+        "hi": 0.5285,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.296,
+      "features": {
+        "pmNet": -20.4348,
+        "ppm": 12,
+        "primSw": -6.7138,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4767
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-15",
+      "age": 17.4,
+      "ousted": {
+        "median": 0.2802,
+        "lo": 0.1184,
+        "hi": 0.5285,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.296,
+      "features": {
+        "pmNet": -20.4348,
+        "ppm": 12,
+        "primSw": -6.7138,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4767
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-16",
+      "age": 17.4,
+      "ousted": {
+        "median": 0.2802,
+        "lo": 0.1184,
+        "hi": 0.5285,
+        "shareOuster": 0.1233
+      },
+      "inSample": 0.296,
+      "features": {
+        "pmNet": -20.4348,
+        "ppm": 12,
+        "primSw": -6.7138,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4767
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-17",
+      "age": 17.5,
+      "ousted": {
+        "median": 0.2805,
+        "lo": 0.1201,
+        "hi": 0.5301,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.2979,
+      "features": {
+        "pmNet": -20.5455,
+        "ppm": 11.3333,
+        "primSw": -6.7705,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4795
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-18",
+      "age": 17.5,
+      "ousted": {
+        "median": 0.2805,
+        "lo": 0.1201,
+        "hi": 0.5301,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.2979,
+      "features": {
+        "pmNet": -20.5455,
+        "ppm": 11.3333,
+        "primSw": -6.7705,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4795
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-19",
+      "age": 17.5,
+      "ousted": {
+        "median": 0.2805,
+        "lo": 0.1201,
+        "hi": 0.5301,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.2979,
+      "features": {
+        "pmNet": -20.5455,
+        "ppm": 11.3333,
+        "primSw": -6.7705,
+        "tppSw": -3.4115,
+        "govAge": 2,
+        "ageFrac": 0.4795
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-20",
+      "age": 17.6,
+      "ousted": {
+        "median": 0.2848,
+        "lo": 0.1228,
+        "hi": 0.5339,
+        "shareOuster": 0.13
+      },
+      "inSample": 0.3021,
+      "features": {
+        "pmNet": -20.5455,
+        "ppm": 11.3333,
+        "primSw": -6.7627,
+        "tppSw": -3.58,
+        "govAge": 2,
+        "ageFrac": 0.4822
+      },
+      "ridge": {
+        "liveP": 0.2742,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-21",
+      "age": 17.6,
+      "ousted": {
+        "median": 0.2887,
+        "lo": 0.1237,
+        "hi": 0.5416,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.3071,
+      "features": {
+        "pmNet": -20.9565,
+        "ppm": 10.8421,
+        "primSw": -6.8626,
+        "tppSw": -3.6423,
+        "govAge": 2,
+        "ageFrac": 0.4822
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-22",
+      "age": 17.6,
+      "ousted": {
+        "median": 0.2887,
+        "lo": 0.1237,
+        "hi": 0.5416,
+        "shareOuster": 0.14
+      },
+      "inSample": 0.3071,
+      "features": {
+        "pmNet": -20.9565,
+        "ppm": 10.8421,
+        "primSw": -6.8626,
+        "tppSw": -3.6423,
+        "govAge": 2,
+        "ageFrac": 0.4822
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-23",
+      "age": 17.7,
+      "ousted": {
+        "median": 0.2877,
+        "lo": 0.1233,
+        "hi": 0.5405,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3068,
+      "features": {
+        "pmNet": -21.2727,
+        "ppm": 10.8421,
+        "primSw": -6.8708,
+        "tppSw": -3.62,
+        "govAge": 2,
+        "ageFrac": 0.4849
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-24",
+      "age": 17.7,
+      "ousted": {
+        "median": 0.2876,
+        "lo": 0.1233,
+        "hi": 0.5408,
+        "shareOuster": 0.1367
+      },
+      "inSample": 0.307,
+      "features": {
+        "pmNet": -21.2727,
+        "ppm": 10.8421,
+        "primSw": -6.8708,
+        "tppSw": -3.62,
+        "govAge": 2,
+        "ageFrac": 0.4849
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-25",
+      "age": 17.7,
+      "ousted": {
+        "median": 0.2876,
+        "lo": 0.1233,
+        "hi": 0.5408,
+        "shareOuster": 0.1367
+      },
+      "inSample": 0.307,
+      "features": {
+        "pmNet": -21.2727,
+        "ppm": 10.8421,
+        "primSw": -6.8708,
+        "tppSw": -3.62,
+        "govAge": 2,
+        "ageFrac": 0.4849
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-26",
+      "age": 17.8,
+      "ousted": {
+        "median": 0.2881,
+        "lo": 0.1232,
+        "hi": 0.5459,
+        "shareOuster": 0.1467
+      },
+      "inSample": 0.3087,
+      "features": {
+        "pmNet": -21.619,
+        "ppm": 10.8421,
+        "primSw": -6.96,
+        "tppSw": -3.5696,
+        "govAge": 2,
+        "ageFrac": 0.4877
+      },
+      "ridge": {
+        "liveP": 0.2764,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-27",
+      "age": 17.8,
+      "ousted": {
+        "median": 0.2894,
+        "lo": 0.1222,
+        "hi": 0.5449,
+        "shareOuster": 0.1433
+      },
+      "inSample": 0.3093,
+      "features": {
+        "pmNet": -21.619,
+        "ppm": 10.8421,
+        "primSw": -7.0044,
+        "tppSw": -3.5333,
+        "govAge": 2,
+        "ageFrac": 0.4877
+      },
+      "ridge": {
+        "liveP": 0.277,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-28",
+      "age": 17.8,
+      "ousted": {
+        "median": 0.2894,
+        "lo": 0.1222,
+        "hi": 0.5449,
+        "shareOuster": 0.1433
+      },
+      "inSample": 0.3093,
+      "features": {
+        "pmNet": -21.619,
+        "ppm": 10.8421,
+        "primSw": -7.0044,
+        "tppSw": -3.5333,
+        "govAge": 2,
+        "ageFrac": 0.4877
+      },
+      "ridge": {
+        "liveP": 0.2825,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-29",
+      "age": 17.9,
+      "ousted": {
+        "median": 0.2997,
+        "lo": 0.1266,
+        "hi": 0.5504,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.317,
+      "features": {
+        "pmNet": -21.8,
+        "ppm": 10.7647,
+        "primSw": -7.0457,
+        "tppSw": -3.7652,
+        "govAge": 2,
+        "ageFrac": 0.4904
+      },
+      "ridge": {
+        "liveP": 0.2825,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-30",
+      "age": 17.9,
+      "ousted": {
+        "median": 0.2997,
+        "lo": 0.1266,
+        "hi": 0.5504,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.317,
+      "features": {
+        "pmNet": -21.8,
+        "ppm": 10.7647,
+        "primSw": -7.0457,
+        "tppSw": -3.7652,
+        "govAge": 2,
+        "ageFrac": 0.4904
+      },
+      "ridge": {
+        "liveP": 0.2825,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-10-31",
+      "age": 17.9,
+      "ousted": {
+        "median": 0.2997,
+        "lo": 0.1266,
+        "hi": 0.5504,
+        "shareOuster": 0.15
+      },
+      "inSample": 0.317,
+      "features": {
+        "pmNet": -21.8,
+        "ppm": 10.7647,
+        "primSw": -7.0457,
+        "tppSw": -3.7652,
+        "govAge": 2,
+        "ageFrac": 0.4904
+      },
+      "ridge": {
+        "liveP": 0.2825,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-01",
+      "age": 18,
+      "ousted": {
+        "median": 0.3097,
+        "lo": 0.1267,
+        "hi": 0.5639,
+        "shareOuster": 0.16
+      },
+      "inSample": 0.3246,
+      "features": {
+        "pmNet": -21.8,
+        "ppm": 10.7647,
+        "primSw": -7.2418,
+        "tppSw": -3.7909,
+        "govAge": 2,
+        "ageFrac": 0.4932
+      },
+      "ridge": {
+        "liveP": 0.2825,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-02",
+      "age": 18,
+      "ousted": {
+        "median": 0.3115,
+        "lo": 0.1273,
+        "hi": 0.5675,
+        "shareOuster": 0.1633
+      },
+      "inSample": 0.3262,
+      "features": {
+        "pmNet": -21.7727,
+        "ppm": 10.4737,
+        "primSw": -7.2886,
+        "tppSw": -3.7909,
+        "govAge": 2,
+        "ageFrac": 0.4932
+      },
+      "ridge": {
+        "liveP": 0.2833,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-03",
+      "age": 18,
+      "ousted": {
+        "median": 0.3115,
+        "lo": 0.1273,
+        "hi": 0.5675,
+        "shareOuster": 0.1633
+      },
+      "inSample": 0.3262,
+      "features": {
+        "pmNet": -21.7727,
+        "ppm": 10.4737,
+        "primSw": -7.2886,
+        "tppSw": -3.7909,
+        "govAge": 2,
+        "ageFrac": 0.4932
+      },
+      "ridge": {
+        "liveP": 0.2833,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-04",
+      "age": 18.1,
+      "ousted": {
+        "median": 0.3167,
+        "lo": 0.1297,
+        "hi": 0.5704,
+        "shareOuster": 0.1667
+      },
+      "inSample": 0.3302,
+      "features": {
+        "pmNet": -22.087,
+        "ppm": 9.85,
+        "primSw": -7.3517,
+        "tppSw": -3.8522,
+        "govAge": 2,
+        "ageFrac": 0.4959
+      },
+      "ridge": {
+        "liveP": 0.2833,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-05",
+      "age": 18.1,
+      "ousted": {
+        "median": 0.2932,
+        "lo": 0.1244,
+        "hi": 0.5252,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3019,
+      "features": {
+        "pmNet": -22.087,
+        "ppm": 9.85,
+        "primSw": -7.3517,
+        "tppSw": -3.8522,
+        "govAge": 2,
+        "ageFrac": 0.4959
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-06",
+      "age": 18.1,
+      "ousted": {
+        "median": 0.2932,
+        "lo": 0.1244,
+        "hi": 0.5252,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3019,
+      "features": {
+        "pmNet": -22.087,
+        "ppm": 9.85,
+        "primSw": -7.3517,
+        "tppSw": -3.8522,
+        "govAge": 2,
+        "ageFrac": 0.4959
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-07",
+      "age": 18.2,
+      "ousted": {
+        "median": 0.2949,
+        "lo": 0.1261,
+        "hi": 0.5306,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3034,
+      "features": {
+        "pmNet": -22.0909,
+        "ppm": 9.1579,
+        "primSw": -7.4029,
+        "tppSw": -3.8522,
+        "govAge": 2,
+        "ageFrac": 0.4986
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-08",
+      "age": 18.2,
+      "ousted": {
+        "median": 0.2949,
+        "lo": 0.1261,
+        "hi": 0.5306,
+        "shareOuster": 0.1333
+      },
+      "inSample": 0.3034,
+      "features": {
+        "pmNet": -22.0909,
+        "ppm": 9.1579,
+        "primSw": -7.4029,
+        "tppSw": -3.8522,
+        "govAge": 2,
+        "ageFrac": 0.4986
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-09",
+      "age": 18.2,
+      "ousted": {
+        "median": 0.3105,
+        "lo": 0.1319,
+        "hi": 0.5385,
+        "shareOuster": 0.1433
+      },
+      "inSample": 0.3173,
+      "features": {
+        "pmNet": -22.24,
+        "ppm": 9.2727,
+        "primSw": -7.4679,
+        "tppSw": -4.2,
+        "govAge": 2,
+        "ageFrac": 0.4986
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-10",
+      "age": 18.3,
+      "ousted": {
+        "median": 0.3173,
+        "lo": 0.1324,
+        "hi": 0.5443,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3225,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5014
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-11",
+      "age": 18.3,
+      "ousted": {
+        "median": 0.3173,
+        "lo": 0.1324,
+        "hi": 0.5443,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3225,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5014
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-12",
+      "age": 18.3,
+      "ousted": {
+        "median": 0.3173,
+        "lo": 0.1324,
+        "hi": 0.5443,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3225,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5014
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-13",
+      "age": 18.4,
+      "ousted": {
+        "median": 0.3175,
+        "lo": 0.1318,
+        "hi": 0.5441,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3226,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5041
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-14",
+      "age": 18.4,
+      "ousted": {
+        "median": 0.3175,
+        "lo": 0.1318,
+        "hi": 0.5441,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3226,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5041
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-15",
+      "age": 18.4,
+      "ousted": {
+        "median": 0.3175,
+        "lo": 0.1318,
+        "hi": 0.5441,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3226,
+      "features": {
+        "pmNet": -22.2917,
+        "ppm": 9.5238,
+        "primSw": -7.4924,
+        "tppSw": -4.325,
+        "govAge": 2,
+        "ageFrac": 0.5041
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-16",
+      "age": 18.5,
+      "ousted": {
+        "median": 0.3197,
+        "lo": 0.1322,
+        "hi": 0.5491,
+        "shareOuster": 0.1567
+      },
+      "inSample": 0.3264,
+      "features": {
+        "pmNet": -22.5652,
+        "ppm": 9.35,
+        "primSw": -7.56,
+        "tppSw": -4.3739,
+        "govAge": 2,
+        "ageFrac": 0.5068
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-17",
+      "age": 18.5,
+      "ousted": {
+        "median": 0.3273,
+        "lo": 0.1347,
+        "hi": 0.5572,
+        "shareOuster": 0.1733
+      },
+      "inSample": 0.3326,
+      "features": {
+        "pmNet": -22.5652,
+        "ppm": 9.35,
+        "primSw": -7.6294,
+        "tppSw": -4.4917,
+        "govAge": 2,
+        "ageFrac": 0.5068
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-18",
+      "age": 18.5,
+      "ousted": {
+        "median": 0.3293,
+        "lo": 0.1353,
+        "hi": 0.5607,
+        "shareOuster": 0.1767
+      },
+      "inSample": 0.3346,
+      "features": {
+        "pmNet": -22.875,
+        "ppm": 8.8571,
+        "primSw": -7.7086,
+        "tppSw": -4.48,
+        "govAge": 2,
+        "ageFrac": 0.5068
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-19",
+      "age": 18.6,
+      "ousted": {
+        "median": 0.3443,
+        "lo": 0.1422,
+        "hi": 0.5699,
+        "shareOuster": 0.1967
+      },
+      "inSample": 0.3453,
+      "features": {
+        "pmNet": -23.0435,
+        "ppm": 8.7,
+        "primSw": -7.7457,
+        "tppSw": -4.7417,
+        "govAge": 2,
+        "ageFrac": 0.5096
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-20",
+      "age": 18.6,
+      "ousted": {
+        "median": 0.3443,
+        "lo": 0.1422,
+        "hi": 0.5699,
+        "shareOuster": 0.1967
+      },
+      "inSample": 0.3453,
+      "features": {
+        "pmNet": -23.0435,
+        "ppm": 8.7,
+        "primSw": -7.7457,
+        "tppSw": -4.7417,
+        "govAge": 2,
+        "ageFrac": 0.5096
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-21",
+      "age": 18.6,
+      "ousted": {
+        "median": 0.3443,
+        "lo": 0.1422,
+        "hi": 0.5699,
+        "shareOuster": 0.1967
+      },
+      "inSample": 0.3453,
+      "features": {
+        "pmNet": -23.0435,
+        "ppm": 8.7,
+        "primSw": -7.7457,
+        "tppSw": -4.7417,
+        "govAge": 2,
+        "ageFrac": 0.5096
+      },
+      "ridge": {
+        "liveP": 0.2775,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-22",
+      "age": 18.7,
+      "ousted": {
+        "median": 0.3469,
+        "lo": 0.1447,
+        "hi": 0.5718,
+        "shareOuster": 0.1933
+      },
+      "inSample": 0.348,
+      "features": {
+        "pmNet": -23.0435,
+        "ppm": 10.25,
+        "primSw": -7.7512,
+        "tppSw": -4.8087,
+        "govAge": 2,
+        "ageFrac": 0.5123
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-23",
+      "age": 18.7,
+      "ousted": {
+        "median": 0.3428,
+        "lo": 0.1418,
+        "hi": 0.572,
+        "shareOuster": 0.1967
+      },
+      "inSample": 0.3453,
+      "features": {
+        "pmNet": -23.375,
+        "ppm": 10.5238,
+        "primSw": -7.7961,
+        "tppSw": -4.7,
+        "govAge": 2,
+        "ageFrac": 0.5123
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-24",
+      "age": 18.7,
+      "ousted": {
+        "median": 0.3426,
+        "lo": 0.1421,
+        "hi": 0.5717,
+        "shareOuster": 0.2
+      },
+      "inSample": 0.3455,
+      "features": {
+        "pmNet": -23.375,
+        "ppm": 10,
+        "primSw": -7.7897,
+        "tppSw": -4.7,
+        "govAge": 2,
+        "ageFrac": 0.5123
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-25",
+      "age": 18.8,
+      "ousted": {
+        "median": 0.352,
+        "lo": 0.1449,
+        "hi": 0.5795,
+        "shareOuster": 0.2
+      },
+      "inSample": 0.3515,
+      "features": {
+        "pmNet": -23.5417,
+        "ppm": 10.1429,
+        "primSw": -7.8517,
+        "tppSw": -4.8087,
+        "govAge": 2,
+        "ageFrac": 0.5151
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-26",
+      "age": 18.8,
+      "ousted": {
+        "median": 0.3618,
+        "lo": 0.1468,
+        "hi": 0.5866,
+        "shareOuster": 0.2133
+      },
+      "inSample": 0.3605,
+      "features": {
+        "pmNet": -23.5417,
+        "ppm": 10.1429,
+        "primSw": -7.8708,
+        "tppSw": -5.0333,
+        "govAge": 2,
+        "ageFrac": 0.5151
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-27",
+      "age": 18.8,
+      "ousted": {
+        "median": 0.3618,
+        "lo": 0.1468,
+        "hi": 0.5866,
+        "shareOuster": 0.2133
+      },
+      "inSample": 0.3605,
+      "features": {
+        "pmNet": -23.2,
+        "ppm": 10.1429,
+        "primSw": -7.8708,
+        "tppSw": -5.0333,
+        "govAge": 2,
+        "ageFrac": 0.5151
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-28",
+      "age": 18.9,
+      "ousted": {
+        "median": 0.3616,
+        "lo": 0.1458,
+        "hi": 0.5919,
+        "shareOuster": 0.22
+      },
+      "inSample": 0.361,
+      "features": {
+        "pmNet": -23.5652,
+        "ppm": 9.1579,
+        "primSw": -8.0029,
+        "tppSw": -4.9391,
+        "govAge": 2,
+        "ageFrac": 0.5178
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-29",
+      "age": 18.9,
+      "ousted": {
+        "median": 0.3616,
+        "lo": 0.1458,
+        "hi": 0.5919,
+        "shareOuster": 0.22
+      },
+      "inSample": 0.361,
+      "features": {
+        "pmNet": -23.5652,
+        "ppm": 9.1579,
+        "primSw": -8.0029,
+        "tppSw": -4.9391,
+        "govAge": 2,
+        "ageFrac": 0.5178
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-11-30",
+      "age": 18.9,
+      "ousted": {
+        "median": 0.3616,
+        "lo": 0.1458,
+        "hi": 0.5919,
+        "shareOuster": 0.22
+      },
+      "inSample": 0.361,
+      "features": {
+        "pmNet": -23.5652,
+        "ppm": 9.1579,
+        "primSw": -8.0029,
+        "tppSw": -4.9391,
+        "govAge": 2,
+        "ageFrac": 0.5178
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-12-01",
+      "age": 19,
+      "ousted": {
+        "median": 0.3744,
+        "lo": 0.1482,
+        "hi": 0.6038,
+        "shareOuster": 0.2433
+      },
+      "inSample": 0.3716,
+      "features": {
+        "pmNet": -23.6818,
+        "ppm": 9.1579,
+        "primSw": -8.1629,
+        "tppSw": -5.0864,
+        "govAge": 2,
+        "ageFrac": 0.5205
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-12-02",
+      "age": 19,
+      "ousted": {
+        "median": 0.3773,
+        "lo": 0.1496,
+        "hi": 0.6068,
+        "shareOuster": 0.2433
+      },
+      "inSample": 0.3739,
+      "features": {
+        "pmNet": -24.087,
+        "ppm": 8.3,
+        "primSw": -8.2314,
+        "tppSw": -5.0913,
+        "govAge": 2,
+        "ageFrac": 0.5205
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-12-03",
+      "age": 19,
+      "ousted": {
+        "median": 0.3773,
+        "lo": 0.1496,
+        "hi": 0.6068,
+        "shareOuster": 0.2433
+      },
+      "inSample": 0.3739,
+      "features": {
+        "pmNet": -24.087,
+        "ppm": 8.3,
+        "primSw": -8.2314,
+        "tppSw": -5.0913,
+        "govAge": 2,
+        "ageFrac": 0.5205
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-12-04",
+      "age": 19.1,
+      "ousted": {
+        "median": 0.3772,
+        "lo": 0.1492,
+        "hi": 0.607,
+        "shareOuster": 0.2433
+      },
+      "inSample": 0.374,
+      "features": {
+        "pmNet": -24.087,
+        "ppm": 8.3,
+        "primSw": -8.2314,
+        "tppSw": -5.0913,
+        "govAge": 2,
+        "ageFrac": 0.5233
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    },
+    {
+      "asOf": "2026-12-05",
+      "age": 19.1,
+      "ousted": {
+        "median": 0.3772,
+        "lo": 0.1492,
+        "hi": 0.607,
+        "shareOuster": 0.2433
+      },
+      "inSample": 0.374,
+      "features": {
+        "pmNet": -24.087,
+        "ppm": 8.3,
+        "primSw": -8.2314,
+        "tppSw": -5.0913,
+        "govAge": 2,
+        "ageFrac": 0.5233
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
+    }
+  ]
+}

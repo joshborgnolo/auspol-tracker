@@ -1,0 +1,14 @@
+{
+  "house": "pollbludger",
+  "generated": "2026-12-04T22:09:04.499Z",
+  "cases": [
+    "pending:1844"
+  ],
+  "decisions": [
+    {
+      "case": "pending:1844",
+      "action": "never_file",
+      "reason": "The identical sample and primary figures match the canonical 22 November DemosAU wave, so this is the same wave on a different date basis."
+    }
+  ]
+}

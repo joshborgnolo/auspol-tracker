@@ -1,0 +1,733 @@
+{
+ "_about": "RedBridge/Accent's national-direction demographic breakdowns, banked by .build/extract-redbridge-direction.mjs from the committed APC-statement texts (.build/redbridge-src/<slug>.txt; the council-accepted methodology PDFs behind the poll rows' methodUrl). The question is Roy Morgan-style all-voters: 'Generally headed in the right direction / wrong direction / not sure' – cells {r,w,u} per printed row. A statement that prints no national-direction section files no wave; machine-filed waves are re-parsed from the cached text every run and must reproduce the stored entry figure for figure (drift is a guard, never a rewrite), and the wave's printed all-voters total must equal the polls.json direction[] row's right/wrong/unsure. The headline direction[] rows themselves are filed by the same extractor from the same tables (hand-entry retired 2026-10-23). gen-data surfaces only the vote/softness/generation/gender/location/education/ownership dims on the direction panel's group select. The June-2025 direction row's provenance is the November statement's trend figure, not a table, so it has no wave here.",
+ "waves": {
+  "2025-11-13": {
+   "src": {
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_abdcc3923bde4644b76c7f976a0f0034.pdf",
+    "tables": "Tables 47–48"
+   },
+   "total": {
+    "r": 34,
+    "w": 49,
+    "u": 17
+   },
+   "dims": {
+    "vote": {
+     "Labor": {
+      "r": 62,
+      "w": 19,
+      "u": 19
+     },
+     "Coalition": {
+      "r": 20,
+      "w": 67,
+      "u": 13
+     },
+     "One Nation": {
+      "r": 4,
+      "w": 91,
+      "u": 5
+     },
+     "Greens": {
+      "r": 38,
+      "w": 39,
+      "u": 23
+     },
+     "Other parties and candidates": {
+      "r": 25,
+      "w": 59,
+      "u": 16
+     }
+    },
+    "softness": {
+     "Solid": {
+      "r": 38,
+      "w": 51,
+      "u": 11
+     },
+     "Soft": {
+      "r": 36,
+      "w": 46,
+      "u": 18
+     },
+     "Very soft": {
+      "r": 20,
+      "w": 58,
+      "u": 22
+     }
+    },
+    "income": {
+     "$3,000 or more per week": {
+      "r": 42,
+      "w": 44,
+      "u": 14
+     },
+     "$2,000 to $2,999 per week": {
+      "r": 33,
+      "w": 49,
+      "u": 18
+     },
+     "$1,000 to $1,999 per week": {
+      "r": 34,
+      "w": 51,
+      "u": 15
+     },
+     "Less than $1,000 per week": {
+      "r": 37,
+      "w": 46,
+      "u": 17
+     },
+     "Prefer not to say": {
+      "r": 22,
+      "w": 55,
+      "u": 23
+     }
+    },
+    "ownership": {
+     "Owned outright": {
+      "r": 36,
+      "w": 49,
+      "u": 15
+     },
+     "Owned with a mortgage": {
+      "r": 33,
+      "w": 48,
+      "u": 19
+     },
+     "Renting and other": {
+      "r": 34,
+      "w": 51,
+      "u": 15
+     }
+    },
+    "stress": {
+     "A great deal of stress": {
+      "r": 18,
+      "w": 65,
+      "u": 17
+     },
+     "Some stress": {
+      "r": 34,
+      "w": 49,
+      "u": 17
+     },
+     "Not much stress": {
+      "r": 43,
+      "w": 40,
+      "u": 17
+     },
+     "No stress at all": {
+      "r": 47,
+      "w": 37,
+      "u": 16
+     }
+    },
+    "generation": {
+     "Gen-Z": {
+      "r": 48,
+      "w": 36,
+      "u": 16
+     },
+     "Millennials": {
+      "r": 25,
+      "w": 54,
+      "u": 21
+     },
+     "Gen-X": {
+      "r": 37,
+      "w": 48,
+      "u": 15
+     },
+     "Baby Boomers": {
+      "r": 32,
+      "w": 53,
+      "u": 15
+     }
+    },
+    "gender": {
+     "Women": {
+      "r": 29,
+      "w": 49,
+      "u": 22
+     },
+     "Men": {
+      "r": 40,
+      "w": 49,
+      "u": 11
+     }
+    },
+    "location": {
+     "Inner Metropolitan": {
+      "r": 38,
+      "w": 45,
+      "u": 17
+     },
+     "Outer Metropolitan": {
+      "r": 35,
+      "w": 46,
+      "u": 19
+     },
+     "Provincial": {
+      "r": 30,
+      "w": 55,
+      "u": 15
+     },
+     "Rural": {
+      "r": 31,
+      "w": 53,
+      "u": 16
+     }
+    },
+    "religion": {
+     "Protestant": {
+      "r": 31,
+      "w": 54,
+      "u": 15
+     },
+     "Catholic": {
+      "r": 32,
+      "w": 52,
+      "u": 16
+     },
+     "Other religions": {
+      "r": 36,
+      "w": 44,
+      "u": 20
+     },
+     "No religion": {
+      "r": 37,
+      "w": 45,
+      "u": 18
+     }
+    },
+    "education": {
+     "Less than year 12": {
+      "r": 31,
+      "w": 53,
+      "u": 16
+     },
+     "Year 12 or equivalent": {
+      "r": 38,
+      "w": 47,
+      "u": 15
+     },
+     "TAFE, trade or vocational": {
+      "r": 31,
+      "w": 50,
+      "u": 19
+     },
+     "University degree": {
+      "r": 36,
+      "w": 47,
+      "u": 17
+     }
+    },
+    "language": {
+     "English only": {
+      "r": 34,
+      "w": 49,
+      "u": 17
+     },
+     "Other languages": {
+      "r": 38,
+      "w": 45,
+      "u": 17
+     }
+    },
+    "birthplace": {
+     "Australia": {
+      "r": 33,
+      "w": 49,
+      "u": 18
+     },
+     "Another country": {
+      "r": 39,
+      "w": 48,
+      "u": 13
+     }
+    }
+   }
+  },
+  "2026-01-29": {
+   "src": {
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_a04c3282929c4378a2f96d0134bfd344.pdf",
+    "tables": "Table 27"
+   },
+   "total": {
+    "r": 29,
+    "w": 55,
+    "u": 16
+   },
+   "dims": {
+    "vote": {
+     "Labor": {
+      "r": 62,
+      "w": 19,
+      "u": 19
+     },
+     "Liberal": {
+      "r": 21,
+      "w": 61,
+      "u": 18
+     },
+     "CLP/LNP/Nat": {
+      "r": 11,
+      "w": 79,
+      "u": 10
+     },
+     "One Nation": {
+      "r": 6,
+      "w": 88,
+      "u": 6
+     },
+     "Greens": {
+      "r": 19,
+      "w": 55,
+      "u": 26
+     },
+     "Other parties and candidates": {
+      "r": 25,
+      "w": 65,
+      "u": 10
+     },
+     "Undecided / will not vote": {
+      "r": 6,
+      "w": 56,
+      "u": 38
+     }
+    },
+    "softness": {
+     "Solid": {
+      "r": 30,
+      "w": 58,
+      "u": 12
+     },
+     "Soft": {
+      "r": 32,
+      "w": 52,
+      "u": 16
+     },
+     "Very soft": {
+      "r": 27,
+      "w": 54,
+      "u": 19
+     }
+    },
+    "generation": {
+     "Gen-Z": {
+      "r": 35,
+      "w": 47,
+      "u": 18
+     },
+     "Millennials": {
+      "r": 25,
+      "w": 56,
+      "u": 19
+     },
+     "Gen-X": {
+      "r": 28,
+      "w": 59,
+      "u": 13
+     },
+     "Baby Boomers": {
+      "r": 29,
+      "w": 55,
+      "u": 16
+     }
+    },
+    "gender": {
+     "Women": {
+      "r": 28,
+      "w": 51,
+      "u": 21
+     },
+     "Men": {
+      "r": 30,
+      "w": 59,
+      "u": 11
+     }
+    },
+    "location": {
+     "Inner Metropolitan": {
+      "r": 37,
+      "w": 42,
+      "u": 21
+     },
+     "Outer Metropolitan": {
+      "r": 25,
+      "w": 61,
+      "u": 14
+     },
+     "Provincial": {
+      "r": 32,
+      "w": 55,
+      "u": 13
+     },
+     "Rural": {
+      "r": 23,
+      "w": 62,
+      "u": 15
+     }
+    },
+    "education": {
+     "Less than year 12": {
+      "r": 22,
+      "w": 59,
+      "u": 19
+     },
+     "Year 12 or equivalent": {
+      "r": 27,
+      "w": 58,
+      "u": 15
+     },
+     "TAFE, trade or vocational": {
+      "r": 28,
+      "w": 59,
+      "u": 13
+     },
+     "University degree": {
+      "r": 34,
+      "w": 45,
+      "u": 21
+     }
+    },
+    "ownership": {
+     "Owned outright": {
+      "r": 33,
+      "w": 54,
+      "u": 13
+     },
+     "Owned with a mortgage": {
+      "r": 30,
+      "w": 55,
+      "u": 15
+     },
+     "Renting and other": {
+      "r": 23,
+      "w": 56,
+      "u": 21
+     }
+    }
+   }
+  },
+  "2026-05-28": {
+   "src": {
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_c99eef2ffb4242f3b2d0da6311abf61e.pdf",
+    "tables": "Table 38"
+   },
+   "total": {
+    "r": 25,
+    "w": 63,
+    "u": 12
+   },
+   "dims": {
+    "vote": {
+     "Labor": {
+      "r": 62,
+      "w": 23,
+      "u": 15
+     },
+     "Liberal": {
+      "r": 11,
+      "w": 78,
+      "u": 11
+     },
+     "CLP/LNP/Nat": {
+      "r": 13,
+      "w": 81,
+      "u": 6
+     },
+     "One Nation": {
+      "r": 5,
+      "w": 90,
+      "u": 5
+     },
+     "Greens": {
+      "r": 32,
+      "w": 56,
+      "u": 12
+     },
+     "Other parties and candidates": {
+      "r": 16,
+      "w": 67,
+      "u": 17
+     },
+     "Undecided / will not vote": {
+      "r": 12,
+      "w": 61,
+      "u": 27
+     }
+    },
+    "softness": {
+     "Solid": {
+      "r": 29,
+      "w": 61,
+      "u": 10
+     },
+     "Soft": {
+      "r": 25,
+      "w": 65,
+      "u": 10
+     },
+     "Very soft": {
+      "r": 21,
+      "w": 63,
+      "u": 16
+     }
+    },
+    "generation": {
+     "Gen-Z": {
+      "r": 28,
+      "w": 58,
+      "u": 14
+     },
+     "Millennials": {
+      "r": 25,
+      "w": 59,
+      "u": 16
+     },
+     "Gen-X": {
+      "r": 21,
+      "w": 68,
+      "u": 11
+     },
+     "Baby Boomers": {
+      "r": 27,
+      "w": 64,
+      "u": 9
+     }
+    },
+    "gender": {
+     "Women": {
+      "r": 23,
+      "w": 63,
+      "u": 14
+     },
+     "Men": {
+      "r": 27,
+      "w": 63,
+      "u": 10
+     }
+    },
+    "location": {
+     "Inner Metropolitan": {
+      "r": 27,
+      "w": 63,
+      "u": 10
+     },
+     "Outer Metropolitan": {
+      "r": 22,
+      "w": 62,
+      "u": 16
+     },
+     "Provincial": {
+      "r": 29,
+      "w": 60,
+      "u": 11
+     },
+     "Rural": {
+      "r": 24,
+      "w": 65,
+      "u": 11
+     }
+    },
+    "education": {
+     "Less than year 12": {
+      "r": 19,
+      "w": 72,
+      "u": 9
+     },
+     "Year 12 or equivalent": {
+      "r": 28,
+      "w": 58,
+      "u": 14
+     },
+     "TAFE, trade or vocational": {
+      "r": 20,
+      "w": 67,
+      "u": 13
+     },
+     "University degree": {
+      "r": 32,
+      "w": 57,
+      "u": 11
+     }
+    },
+    "ownership": {
+     "Owned outright": {
+      "r": 27,
+      "w": 63,
+      "u": 10
+     },
+     "Owned with a mortgage": {
+      "r": 22,
+      "w": 64,
+      "u": 14
+     },
+     "Renting and other": {
+      "r": 27,
+      "w": 61,
+      "u": 12
+     }
+    }
+   }
+  },
+  "2026-11-06": {
+   "src": {
+    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf",
+    "tables": "Table 42"
+   },
+   "total": {
+    "r": 19,
+    "w": 67,
+    "u": 14
+   },
+   "dims": {
+    "vote": {
+     "Labor": {
+      "r": 48,
+      "w": 33,
+      "u": 19
+     },
+     "Coalition": {
+      "r": 8,
+      "w": 79,
+      "u": 13
+     },
+     "One Nation": {
+      "r": 4,
+      "w": 92,
+      "u": 4
+     },
+     "Greens": {
+      "r": 21,
+      "w": 62,
+      "u": 17
+     },
+     "Other parties and candidates": {
+      "r": 16,
+      "w": 65,
+      "u": 19
+     },
+     "Undecided / will not vote": {
+      "r": 10,
+      "w": 61,
+      "u": 29
+     }
+    },
+    "softness": {
+     "Solid": {
+      "r": 22,
+      "w": 68,
+      "u": 10
+     },
+     "Soft": {
+      "r": 19,
+      "w": 64,
+      "u": 17
+     },
+     "Very soft": {
+      "r": 6,
+      "w": 75,
+      "u": 19
+     }
+    },
+    "generation": {
+     "Gen-Z": {
+      "r": 22,
+      "w": 56,
+      "u": 22
+     },
+     "Millennials": {
+      "r": 18,
+      "w": 69,
+      "u": 13
+     },
+     "Gen-X": {
+      "r": 16,
+      "w": 67,
+      "u": 17
+     },
+     "Baby Boomers": {
+      "r": 20,
+      "w": 71,
+      "u": 9
+     }
+    },
+    "gender": {
+     "Women": {
+      "r": 16,
+      "w": 67,
+      "u": 17
+     },
+     "Men": {
+      "r": 21,
+      "w": 67,
+      "u": 12
+     }
+    },
+    "location": {
+     "Inner Metropolitan": {
+      "r": 22,
+      "w": 62,
+      "u": 16
+     },
+     "Outer Metropolitan": {
+      "r": 16,
+      "w": 68,
+      "u": 16
+     },
+     "Provincial": {
+      "r": 20,
+      "w": 69,
+      "u": 11
+     },
+     "Rural": {
+      "r": 18,
+      "w": 71,
+      "u": 11
+     }
+    },
+    "education": {
+     "Less than year 12": {
+      "r": 15,
+      "w": 70,
+      "u": 15
+     },
+     "Year 12 or equivalent": {
+      "r": 23,
+      "w": 62,
+      "u": 15
+     },
+     "TAFE, trade or vocational": {
+      "r": 16,
+      "w": 71,
+      "u": 13
+     },
+     "University degree": {
+      "r": 22,
+      "w": 63,
+      "u": 15
+     }
+    },
+    "ownership": {
+     "Owned outright": {
+      "r": 20,
+      "w": 70,
+      "u": 10
+     },
+     "Owned with a mortgage": {
+      "r": 20,
+      "w": 68,
+      "u": 12
+     },
+     "Renting and other": {
+      "r": 17,
+      "w": 63,
+      "u": 20
+     }
+    }
+   }
+  }
+ }
+}

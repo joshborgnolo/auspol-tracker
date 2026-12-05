@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "auspol canonical dataset",
+  "description": "Single source of truth for the auspol tracker. Edit this file to add a poll, then run: node .build/newtracker/build.mjs (which validates before it builds).",
+  "type": "object",
+  "required": ["metricRules", "elections", "events", "direction", "polls", "ppm", "approval", "ppmHeadToHead", "altTpp", "cyclePolls", "cycleApproval"],
+  "properties": {
+    "metricRules": {
+      "description": "Which question a house asks about a leader. Approval = approve minus disapprove; favourability = positive minus negative. Never blended, because they are different questions.",
+      "type": "object",
+      "properties": {
+        "favFirms": { "type": "array", "items": { "type": "string" }, "description": "Canonical lower-case firm names that publish favourability for every leader." },
+        "overrides": {
+          "type": "object",
+          "description": "Keyed 'firm|leaderKey'. Date-bounded, because what a house asks can change mid-cycle.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": { "metric": { "enum": ["fav", "approval"] }, "before": { "type": "string", "format": "date" } }
+          }
+        }
+      }
+    },
+    "pollsterRules": {
+      "description": "House facts the build must know about: a deliberate oddity the validator would otherwise report every run, and a release schedule that is known rather than inferred.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "tppIncludesUndecided": { "type": "boolean", "description": "The house's published 2PP pair sums to under 100 because undecideds are included." },
+          "release": {
+            "type": "object",
+            "description": "A DECLARED publication schedule, for a house whose rhythm is known but whose recorded releases do not measure it - too few of them, or dated from something other than the post. It overrides the measured habit in \"Next expected polls\" and is labelled there as stated rather than measured, so a reader can tell the two apart. Delete it once enough `published` values exist to measure the same thing.",
+            "properties": {
+              "dow": { "type": "integer", "minimum": 0, "maximum": 6, "description": "Weekday the house publishes on, 0 = Sunday, matching Date#getDay()." },
+              "time": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$", "description": "Hour it files, 24-hour, eastern - the same frame as a `published` clock time." },
+              "month": { "type": "boolean", "description": "The house's rhythm is the calendar month, not an interval: one wave each month on an unspecified day, so the window in \"Next expected polls\" is the month itself - the day-of-month range the house has actually filed on (gen-data measures it as calDays from the published sequence; 1st-to-last is the fallback) - rather than median interval ± spread, which always spills past the month's ends. Implies no weekday habit." },
+              "monthEnd": { "type": "boolean", "description": "The house's rhythm is the MONTH-END: one wave a month, published on its weekday nearest the month's last day (RedBridge/Accent: the Sunday). \"Next expected polls\" then steps month-end to month-end (npMonthEndSlot in np-project.js) instead of by median interval, which drifts against the calendar. Only the rule is declared: the weekday is the measured habit (or `dow`), and the window is measured from the rule's own record (gen-data replays it along the published sequence; misses of two weeks or more are breaks, set aside, and more than two in the last eight revert the house to the interval projection)." },
+              "note": { "type": "string", "description": "Where the claim comes from, and why the measurement is not trusted instead." }
+            }
+          },
+          "releaseHub": { "type": "string", "description": "The house's ROLLING report collection page (Essential: /reports/federal-political-insights, under which every wave's row.url/releaseUrl points; Resolve: SMH's Resolve Political Monitor page), as distinct from each wave's dated release page. gen-data stamps it onto every row of that house's polls as the build-level releaseHub, the expanded poll shows both addresses under the one 'Pollster's release' pointer, and the redesign's poll links list it beside the dated release as \"Running data series\". House-level, declared by hand like `site`; absent-not-zero — only houses with a living collection page carry it." },
+          "overviewUrl": { "type": "string", "description": "The publisher's standing overview of a house's polling coverage (Newspoll: The Australian's /topics/newspoll landing page), distinct from releaseHub's pollster-owned rolling report collection. The redesign's poll links emit it as \"Newspoll landing-page overview\" immediately after the wave's press-report link. House-level and inherited by parenthesised sub-series; absent-not-zero." },
+          "stopped": { "type": "boolean", "description": "The house has stopped publishing, declared by hand. It drops the house out of \"Next expected polls\" entirely - a silent house otherwise KEEPS its place there, marked overdue (a dated slot rolls on to the next plausible date two days past; a window slot holds its seat) until a release is recorded, so there is no other way a dead house leaves the list. Delete the flag if it resumes." },
+          "skippedSlots": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }, "description": "Release-slot dates (YYYY-MM-DD) that are confirmed absent at the publisher, written by the house's skip-confirm agent (e.g. .build/essential-confirm-skip.mjs) after it has checked the publisher index the morning after a slot passed. Each entry rolls the house's \"Next expected polls\" slot one cadence on, so a skipped slot stops showing as (or N days ago) instead of hanging around waiting for a release that was verified not to exist. Observational, not declared-by-hand: do not add entries without the agent's evidence checks." },
+          "skippedMonths": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }, "description": "The month-grain counterpart of skippedSlots, for a house on a calendar-month rhythm (release.month): slot months (YYYY-MM, the month a wave was expected, not a fieldwork date) confirmed absent at the publisher by the house's skip-confirm agent (.build/demosau-confirm-skip.mjs) the morning after the slot's measured day-of-month window closed. Each entry rolls the \"Next expected polls\" month slot one month on. Same rule as skippedSlots: observational, written only on the agent's evidence, never by hand." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "elections": { "type": "object", "description": "Keyed e2010, e2013, ... Each holds the election-day result used as a series baseline." },
+    "events": { "type": "array", "description": "Cycle events annotated on the charts.", "items": { "type": "object", "required": ["date", "label"] } },
+    "direction": {
+      "type": "array",
+      "description": "Right-direction / wrong-track readings, one row per poll wave. unsure is the remainder and the three must sum to 100.",
+      "items": {
+        "type": "object",
+        "required": ["date", "pollster", "right", "wrong", "unsure"],
+        "properties": {
+          "date": { "type": "string", "description": "Fieldwork END date. Essential publishes by report date — re-key it onto the matching wave's fieldwork end." },
+          "dateStart": { "type": "string" },
+          "pollster": { "type": "string" },
+          "right": { "type": "number" }, "wrong": { "type": "number" }, "unsure": { "type": "number" }
+        }
+      }
+    },
+    "polls": {
+      "type": "array",
+      "description": "Voting-intention polls, oldest first. One row per published national poll, plus the election baseline (isElection).",
+      "items": {
+        "type": "object",
+        "required": ["date", "pollster"],
+        "properties": {
+          "date": { "type": "string", "description": "Fieldwork END date (ISO). The join key for every other dataset, together with pollster." },
+          "dateStart": { "type": "string", "description": "Fieldwork start date." },
+          "pollster": { "type": "string" },
+          "client": { "type": ["string", "null"], "description": "Commissioning outlet. Resolve = 'SMH/Age', Newspoll = 'The Australian', YouGov = 'Sky News', Roy Morgan = '—'." },
+          "published": { "type": "string", "description": "ISO date the poll was PUBLISHED, read off the cited source (a release header, an article's published_time). Distinct from `date`, which is the last day of fieldwork - the two differ by a day or more for most houses. Optional: where it isn't recorded the table falls back to the fieldwork end and says so. May carry a clock time as '2026-07-15T05:00' (house local time, i.e. eastern). Both halves are used: the date measures the house's publication lag, and enough timed releases let \"Next expected polls\" state the hour it files as well as the day. Never hand the whole string to Date.parse beside a bare date - a datetime parses as local and a date as UTC." },
+          "sample": { "type": ["number", "null"] },
+          "sampleTotal": { "type": ["number", "null"], "description": "EMRS (Tas) only: the overall survey n printed in the methodology, kept separate from `sample` (the federal vote-preference base). The extractor derives `undecidedLeaner` from these two printed counts, rounded to one decimal; it does not infer an undecided rate from the figures that land in 2PP, whose unsure base differs." },
+          "undecidedLeaner": { "type": ["number", "null"], "description": "Respondents still undecided after the leaner, excluded from the reported party shares. DemosAU, Newspoll, RedBridge/Accent and Fox & Hedgehog print this value beside their primaries; EMRS (Tas) values are derived from the report's whole-survey `sampleTotal` and `sample` vote-preference base (`(total−base)/total × 100`, one decimal). Display-only for per-poll ledger and UND cells: Tasmanian-only EMRS stays out of the national after-leaner series." },
+          "sampleEff": { "type": ["number", "null"], "description": "The house's published effective sample size for THIS wave, from its Australian Polling Council methodology statement (Newspoll, YouGov, Essential, DemosAU) or its disclosure table. Filled by .build/extract-sampleeff.mjs for the houses it has legs for; Fox & Hedgehog is hand-entered like the rest of its waves (each wave's per-wave APC statement prints 'Effective sample size post-weighting' — Jan's report PDF doubles as the statement). The figure already carries the house's design-effect deflation, so gen-data's rowN() scales it back up by HL_DEFF to sit on the same scale as raw `sample`. Absent, not zero: Resolve files no per-poll figure, DemosAU/YouGov print \"n/a for MRP\" on MRP statements, and older statements can vanish from pollster sites — those rows stay on the derived convention (sample ÷ 1.6). Never exceeds `sample`, and a value below 200 is a misparse." },
+          "undecided": { "type": ["number", "null"], "description": "Share who can't say who they'd vote for, where the house publishes one. It sits BESIDE the primaries, not inside them - Roy Morgan sets these electors aside before reporting shares, which is why its shares still sum to 100. Record only a figure the release prints for THAT wave: a combined release covering several waves prints one figure belonging to no single wave, and those rows carry none." },
+          "alp": { "type": ["number", "null"] }, "lnp": { "type": ["number", "null"] },
+          "grn": { "type": ["number", "null"] }, "onp": { "type": ["number", "null"] },
+          "ind": { "type": ["number", "null"], "description": "Some houses (Roy Morgan) publish one combined Independent/Other figure — put it here and leave oth null." },
+          "oth": { "type": ["number", "null"] },
+          "undecidedIn": { "type": ["number", "null"], "description": "The printed undecided share of a house that keeps its undecided IN the base (Essential): its party shares are of all respondents, and they add to 100 only with this figure. The build rescales the parties to 100 for every aggregate (gen-data poolPrim); the tables show the shares as printed. Not the same as `undecided`, which sits outside a base that already adds to 100." },
+          "tpp_alp": { "type": ["number", "null"], "description": "Headline 2PP. Null where the house published none (Newspoll and Resolve often do not). For Roy Morgan store the RESPONDENT-ALLOCATED figure; the pair allocated on 2025-election preference flows goes in tpp_flows." },
+          "tpp_lnp": { "type": ["number", "null"] },
+          "tpp_undecided": { "type": "object", "properties": { "lnponp": { "type": "number" }, "alponp": { "type": "number" } }, "description": "Spectre Strategy only: the share still undecided before each higher-preference contest was apportioned, in the contests' printed order (ALP v Coalition, ALP v One Nation). It is beside the apportioned pairs, which sum to 100 — not a 2PP residue left inside them, and not the separate first-preference undecided in `undecided`. Capture both contests so the pair's detail does not pretend only one figure exists. `lnponp` is a legacy key name: it holds the ALP v Coalition contest (printed first), not L/NP v ON; `alponp` (ALP v One Nation) is absent before April 2026, when Spectre printed only the ALP v Coalition contest. Optional, absent when the wave's report does not print the pair." },
+          "tpp_flows": { "type": ["number", "null"], "description": "Roy Morgan only: ALP's 2PP share allocated on the preference flows of the 2025 Federal Election — the second 2PP Roy Morgan prints beside the respondent-allocated one in tpp_alp. The ALP share is stored alone; the L-NP share is its complement. Absent, not zero: early releases print no flows pair, and a combined release's single figure belongs to no single wave — both conventions match `undecided`." },
+          "tpp_split": { "type": "object", "properties": { "grn": { "type": "number" }, "onp": { "type": "number" }, "oth": { "type": "number" } }, "description": "RedBridge/Accent only: the wave's PUBLISHED respondent-allocated preference split — each first-preference cohort's share flowing to Labor — from the report's 'Table 1: Federal two-party vote intention, by party of first preference' (the Labor column of the Greens / One Nation / Other parties and candidates rows; the Coalition share is each figure's complement). Written by .build/extract-redbridge.mjs straight out of the report PDF's live text, never by hand; the extractor's --check mode reports a missing or drifting split instead of editing. It complements rather than duplicates tpp_alp: that field is the headline respondent-allocated 2PP these splits produce, while this one stores the allocation itself so the flow-drift table can show the house's own published allocation instead of a fitted constant. Absent, not zero: reports dated Jan 2026 and earlier print no Table 1, so their rows omit the field (the extractor's cache records a table1Error there instead)." },
+          "tpp_split_on": { "type": "object", "properties": { "lnp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } }, "description": "RedBridge/Accent only: tpp_split's sibling for the OTHER contest Table 1 prints — 'Labor vs. One Nation'. Each first-preference cohort's share flowing to Labor when the final pairing is ALP-v-ONP: the Labor column of the Coalition / Greens / Other parties and candidates rows (the One Nation share is each figure's complement). Feeds the ALP-vs-ON flow-drift table; implied totals from the wave's primaries must reproduce Table 2's printed ALP-vs-ON figure to ~1pt (the extractor drops the split otherwise). Feb–Jun 2026 reports print the Coalition cohort split as CLP/LNP/Nat + Liberal (4 rows); for those waves `lnp` is the two published sub-flows combined with the wave's own published Coalition sub-primaries (Liberal vs CLP+LNP+Nat, read from the same report's tables), else the field is omitted. Jun 2026 prints the 4-row block (CLP/LNP/Nat 34, Liberal 37) but no Coalition sub-primaries anywhere in the report, so the extractor omits the field; its row here is hand-derived 2026-10-10 on user sign-off: every printed-era Coalition composition (Liberal 65–78% of the Coalition vote) rounds the weighted 34/37 combination to 36 Labor, and the implied wave total 30 + 18·36% + 14·92% + 9·70% = 55.7 reconciles with Table 2's printed 56 within the extractor's own ±1pt guard. Written by .build/extract-redbridge.mjs, never by hand, that one June lnp aside (grn 92 / oth 70 in the same wave are the extractor's own printed rows); absent-not-zero exactly as tpp_split (Dec 2025/Jan 2026 reports print no Labor-vs-One-Nation block at all — the extractor's cache records a table1OnError there)." },
+          "pref_flows": { "type": "object", "properties": { "onp_alp_lnp": { "type": "number" }, "alp_onp": { "type": "object", "properties": { "inner": { "type": "object", "properties": { "lnp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } }, "outer": { "type": "object", "properties": { "lnp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } }, "regional": { "type": "object", "properties": { "lnp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } } } }, "lnp_onp": { "type": "object", "properties": { "inner": { "type": "object", "properties": { "alp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } }, "outer": { "type": "object", "properties": { "alp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } }, "regional": { "type": "object", "properties": { "alp": { "type": "number" }, "grn": { "type": "number" }, "oth": { "type": "number" } } } } } }, "description": "DemosAU (MRP) only, from Feb–Mar 2026: the preference flows the MRP report prints, which DemosAU reads off respondents ranking all five options (ALP, L/NP, Grn, ONP, Oth) over the full MRP sample. onp_alp_lnp = the national share of One Nation preferences reaching Labor in Labor-v-Coalition contests (the report prints the Coalition share: 82 → 18). alp_onp = each cohort’s share reaching LABOR in Labor-v-One Nation contests, by DemosAU region (Inner Metro / Outer Metro / Regional/Rural); lnp_onp = each cohort’s share reaching the COALITION in Coalition-v-One Nation contests. Verbatim from the report text; a cell the report prints as One Nation’s share is stored as the major’s (May–Jul Regional Others ‘52-48 ON’ → 48), and May–Jul’s misprinted Regional ‘ALP 72-38 L/NP’ is 72. The Oth-v-One Nation and Greens-v-One Nation contest tables are not stored. Hand-entered 2026-10-12." },
+          "tpp3": { "type": "object", "properties": { "alp": { "type": "number" }, "lnp": { "type": "number" }, "onp": { "type": "number" } }, "description": "Fox & Hedgehog (every wave) and Roy Morgan (SMS) (its 13–14 May 2026 post-budget special, finding 10221): the house's three-cornered preferred ('3PP') shares for the wave — ALP, Coalition and One Nation each with a slice, summing to ~100 — printed in the wave's full report (Fox & Hedgehog's in the matchups page's pie, not always in the news-den post; Roy Morgan's in the release prose). Sits BESIDE the canonical tpp_alp/tpp_lnp pair, which stays filled and keeps feeding the 2PP aggregate; the 3-cornered figures are passthrough display data only and enter no series. Absent, not zero: a wave whose report printed no 3-cornered figure omits the field (all four 2026 Fox & Hedgehog waves print one)." },
+          "lnpSplit": { "type": "object", "properties": { "Lib": { "type": "number" }, "Nat": { "type": "number" } } },
+          "consideration": { "type": "object", "properties": { "alp": { "type": "number" }, "lnp": { "type": "number" }, "grn": { "type": "number" }, "onp": { "type": "number" }, "oth": { "type": "number" }, "none": { "type": "number" } }, "description": "Voting CONSIDERATION: each party's share of voters who would consider voting for it — a multi-select, so the figures sum past 100 and compete with no primary column. YouGov's News24 waves carry it three ways: the fortnightly 'serious…consideration' question (all five parties), the Feb 2026 'would vote for One Nation / open to it' one-off (onp only), and the Climate Council MRP wave (all parties; oth = independent/other); Essential's waves that reran its consideration module (Fig B of the report) carry the definitely+open sum per party — June 2026's included Other parties ('oth'). none = the share who would consider none of the listed parties, when printed. Passthrough display data only: it enters no aggregate and no series. Absent, not zero: a wave that asked no consideration question omits the field." },
+          "url": { "type": "string", "description": "The published release this row was taken from. Link the article, not a paywall wrapper." },
+          "releaseUrl": { "type": "string", "description": "The pollster's OWN release page for this wave, when it lives somewhere other than `url`. RedBridge/Accent's waves are the worked example: `url` cites the AFR article the row was read from, `releaseUrl` points at the wave's page on accent-research.com. Same deal for YouGov / News24 (`url` the media write-up, `releaseUrl` the wave's self-release on yougov.com), Essential (`url` the Guardian write-up, `releaseUrl` the wave's dated page on essentialreport.com.au — the Essential VI assimilator stamps new rows from the extractor's report index) and DemosAU (`url` the Capital Brief article/newsletter, `releaseUrl` the wave's report PDF on demosau.com — which for those waves is also the APC methodology statement, so `releaseUrl` == `methodUrl` and the expanded poll merges the two links into one). Optional, absent-not-zero: a wave with no pollster release page simply omits it (some old waves never had one; Accent's sitemap can lag a wave's publication by days). The expanded poll shows it as 'Pollster's release'." },
+          "methodUrl": { "type": "string", "description": "The wave's APC methodology statement link, stamped by .build/extract-sampleeff.mjs, never by hand: YouGov's statement PDF (its CloudFront document host — the listing at yougov.com/about/methodology/australian-polling-council is a rolling window, so pre-window waves stay unlinked, as do commissioned waves with no statement), Newspoll's statement on pyxispolling.com — a statement PAGE for waves through the 2026-01-16 publication (the old CMS kept pages), the statement PDF under /api.php/images/document/… for later waves (the new CMS has no statement pages; sitemap.xml froze at 2026-01 and is never enumerated — the live collection JSON API is) — or the RedBridge/Accent wave's methodology-report PDF on usrfiles.com, re-read from the extract-redbridge.mjs caches in .build/redbridge-src/ (its Chrome-click resolver is the only way an Accent project page yields the URL), or DemosAU's statement PDF under demosau.com/wp-content/uploads, read off the house's plain-HTML methodology-statements index (MRP waves link their statement too — it prints 'n/a for MRP' for effective sample, so those rows gain a methodUrl with no sampleEff). Essential is the odd one out: ONE living disclosure-statement PDF (the house appends each wave and re-uploads it, the /methodology page always links the current one), shared as the methodUrl of every wave the statement's survey-details table covers — the extractor refreshes the link across all covered rows when the PDF's URL moves (the only field value it ever overwrites), and the newest wave stays unlinked until the house appends it. Absent-not-zero: only YouGov, Newspoll, RedBridge/Accent (MRP wave included), DemosAU and Essential have a source to link; every other pollster omits the field, as do Accent waves whose release never got an Accent project page (the 2025 AFR-only releases, Mar + Aug 2026), the commissioned Australia-Institute Redbridge wave, and DemosAU waves with no statement reachable by the extractor (2026-01-06 — its release URL is a Capital Brief article page, not a demosau.com PDF). An MRP report that never reaches the index (the 2026-07-11 MRP's, posted only to the site's media library) is linked by extract-demosau.mjs's media-library pass instead. The polls tables show it beside the release link as 'APC methodology'." },
+          "isElection": { "type": "boolean" },
+          "assimilated": { "type": "boolean", "description": "Row was added by an updater's assimilator from the house's own published dataset (see .build/assimilate-*.mjs), not hand-curated from a release. Such rows carry sample:null and no url — the feeds don't publish either — and are exempt from the sample-size check. Any later hand-edit that fills in the missing metadata should drop the flag with them." },
+          "sumNote": { "type": "string", "description": "Documents a deliberate reason this row's shares do not sum to ~100. Presence exempts the row from the sum checks, so only use it for an adjudicated case." }
+        }
+      }
+    },
+    "fallbackPolls": {
+      "type": "array",
+      "description": "PROVISIONAL voting-intention rows filed by the Poll Bludger fallback agent (.build/extract-pollbludger.mjs) for waves a house's own extractor has not landed - mirrored from BludgerTrack's poll-data feed after the wave has sat there, missing from polls[], for a grace period. Same row shape as polls[] with three differences: no `published` (the feed carries no clock), `ind` holds the Independents/Other REMAINDER with `oth: null` (the feed carries no split), and a `provisional` stamp {source, feedId, feedDate, filed} records where the row came from. Never enters polls[]: every extractor dedupes against that array and never overwrites, so a fallback row there would block the real one. gen-data merges these into the page only where no polls[] row of the same house sits within a few days of the fieldwork end (labelled provisional in the views); the moment the house's extractor lands the real row the fallback is shadowed, and the agent prunes it on its next run. Absent (not empty) when nothing is provisional. Never hand-edit: to keep a feed wave out, list its feedId in .build/pollbludger-src/ignore.json with a reason.",
+      "items": { "type": "object" }
+    },
+    "fallbackApproval": {
+      "type": "array",
+      "description": "PROVISIONAL leader-satisfaction rows from the same Poll Bludger fallback agent: approval[] row shape (alb/opp nets with their {app,dis} splits, oppName from the opposition-leader era table, han null) plus the `provisional` stamp. Filed from the feed's <leaders> table for a wave that has no approval[] row of that firm within a few days - INDEPENDENTLY of the voting-intention row, because a house's own extractor can land the VI without its leadership (the cloud YouGov run has no Chrome for the News24 article). gen-data joins these to the wave's poll row (canonical or provisional) only while no canonical approval row exists, and the row's expanded view says the ratings are mirrored. Never for houses in metricRules.favFirms (the feed cannot tell satisfaction from favourability), and never preferred-PM (the feed pairs it differently from the tracker for Newspoll and DemosAU). Never hand-edit.",
+      "items": { "type": "object" }
+    },
+    "ppm": {
+      "type": "array",
+      "description": "Preferred prime minister. alb vs opp is the main contest; han only in a genuine three-way.",
+      "items": {
+        "type": "object",
+        "required": ["date", "firm"],
+        "properties": {
+          "date": { "type": "string" }, "firm": { "type": "string" },
+          "alb": { "type": ["number", "null"] }, "opp": { "type": ["number", "null"] },
+          "oppName": { "type": ["string", "null"], "description": "Opposition leader at the time — Ley before the 12 Feb 2026 handover, Taylor after." },
+          "han": { "type": ["number", "null"], "description": "Hanson's share in a THREE-way question only. A two-way Alb-v-Hanson goes in ppmHeadToHead." },
+          "extra": { "type": ["array", "null"], "description": "Additional preferred-PM contests polled the same wave. An entry with kind `2pmp` is Newspoll's forced-choice Two-PM-preferred question (no uncommitted remainder), not the traditional two-way better-PM contest; gen-data labels it \"Two-PM preferred\" and never pools it with the latter.", "items": { "type": "object", "properties": { "alb": { "type": "number" }, "opp": { "type": "number" }, "han": { "type": ["number", "null"] }, "hanson": { "type": ["number", "null"] }, "kind": { "enum": ["2pmp"] } } } }
+        }
+      }
+    },
+    "approval": {
+      "type": "array",
+      "description": "Leader net ratings. Each net is that leader's PRIMARY metric at that firm (see metricRules).",
+      "items": {
+        "type": "object",
+        "required": ["date", "firm"],
+        "properties": {
+          "date": { "type": "string" }, "firm": { "type": "string" },
+          "alb": { "type": ["number", "null"] }, "opp": { "type": ["number", "null"] },
+          "oppName": { "type": ["string", "null"] }, "han": { "type": ["number", "null"] },
+          "detail": {
+            "type": ["object", "null"],
+            "description": "Optional. { alb|opp|han: {app,dis} } = the published split behind the primary net — always record it when the pollster gave one; net must equal app − dis. An optional `unsure` beside them is the rest of the sample, so the three sum to ~100 (Spectre publishes it as two categories, \"never heard of\" and \"neutral / unsure\", stored as their sum). { fav: {...} } = a SECOND measure, when a firm published both for one leader."
+          }
+        }
+      }
+    },
+    "ppmHeadToHead": {
+      "type": "array",
+      "description": "Two-way Albanese-v-Hanson preferred-PM matchups, kept apart from the main contest because a two-way share is not comparable with a three-way one.",
+      "items": { "type": "object", "required": ["date", "firm", "alb", "han"] }
+    },
+    "altTpp": {
+      "type": "array",
+      "description": "Two-party head-to-heads other than ALP v L/NP.",
+      "items": {
+        "type": "object",
+        "required": ["date", "firm"],
+        "properties": {
+          "date": { "type": "string" }, "firm": { "type": "string" },
+          "alpVsOnp_alp": { "type": ["number", "null"], "description": "Labor's share against One Nation." },
+          "lnpVsOnp_lnp": { "type": ["number", "null"], "description": "Coalition's share against One Nation. Null where the house did not ask it (Roy Morgan does not)." }
+        }
+      }
+    },
+    "cyclePolls": {
+      "type": "object",
+      "description": "Past-cycle voting intention, keyed by the year of the election that ENDED the term. Frozen history; not hand-edited.",
+      "additionalProperties": { "type": "array", "items": { "type": "object" } }
+    },
+    "cycleApproval": {
+      "type": "object",
+      "description": "Past-cycle leader ratings, keyed by the year the term BEGAN. One row per wave that rated the leaders. Rows may name their metric; absent, metricRules decides. Preferred PM rides on the same row because it is the same wave asking a second question — a wave that published one and not the other simply leaves the other pair null.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["date", "firm"],
+          "properties": {
+            "date": { "type": "string" }, "firm": { "type": "string" },
+            "pmNet": { "type": ["number", "null"] }, "oppNet": { "type": ["number", "null"] },
+            "metric": { "enum": ["fav", "approval"] },
+            "pmPpm": { "type": ["number", "null"], "description": "Preferred-PM share for the sitting PM. Shares only — the uncommitted remainder is not stored, matching ppm[] for the current term. No past cycle is charted on this yet; it is stored so one can be." },
+            "oppPpm": { "type": ["number", "null"], "description": "Preferred-PM share for the opposition leader." }
+          }
+        }
+      }
+    }
+  }
+}
