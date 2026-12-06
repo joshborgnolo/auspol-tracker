@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { CUTS, aesSeries, aesFinding, aesLabel, aesRun } from "./aes-lib.mjs";
+import { CUTS, aesSeries, aesFinding, aesLabel, aesQuestion, aesRun } from "./aes-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..", "..");
@@ -36,7 +36,7 @@ export const TOPICS = [
 
 /* the six figures on the opening screen: [question, the answer, what it counts, the chart it opens] */
 const HERO = [
-  ["vtcrdhor", "Followed a How to Vote card", "followed a How to Vote card", "vote"],
+  ["vtcrdhor", "Followed a how-to-vote card", "followed a how-to-vote card", "vote"],
   ["stfaudem", "Very satisfied", "are very satisfied with how democracy works", "trust"],
   ["imphlth", "Extremely important", "call health and Medicare extremely important", "issues"],
   ["unionmem", "Yes", "belong to a trade union or staff association", "participation"],
@@ -50,7 +50,7 @@ export const AES_DATES = { 1987: "1987-07-11", 1990: "1990-03-24", 1993: "1993-0
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const dataDir = (root) => [root, REPO].map((r) => path.join(r, "data", "aes-all")).find((d) => fs.existsSync(path.join(d, "index.json")));
-const readQ = (dir, v) => { const Q = JSON.parse(fs.readFileSync(path.join(dir, v + ".json"), "utf8")); Q.label = aesLabel(Q.label); return Q; };
+const readQ = (dir, v) => aesQuestion(JSON.parse(fs.readFileSync(path.join(dir, v + ".json"), "utf8")));
 
 export function aesTrendsData(root, D) {
   const dir = dataDir(root), idx = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));

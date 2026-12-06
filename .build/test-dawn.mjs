@@ -628,10 +628,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(opts.every((o, k) => o.some((m) => m[1] === P.topics[k].def && m[2])), "AES trends: each chart opens on its default question");
     eq((aes.match(/<div class="st">(.*?)<\/div>/s)[1].match(/<a href="#/g) || []).length, 6, "AES trends: six figures on the opening screen");
     ok(/data-sec="aes"/.test(aes) && !/\{\{[A-Za-z]+\}\}/.test(aes), "AES trends: every placeholder is filled");
+    const rendered = aes.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+    ok(rendered.includes("Followed a how-to-vote card") && rendered.includes("Follow how-to-vote card for the House of Representatives"), "AES trends: vote-card wording is hyphenated in the summary and question");
+    ok(!rendered.includes("How to Vote card"), "AES trends: the old vote-card capitalisation is absent from rendered copy");
   }
   /* what the figures become: lines, the answer that moved furthest, the sentence */
   {
-    const { aesSeries, aesBest, aesFinding, aesLabel } = await import("./dawn/aes-lib.mjs");
+    const { aesSeries, aesBest, aesFinding, aesLabel, aesQuestion } = await import("./dawn/aes-lib.mjs");
     const Q = { label: "Q", codes: [1, 2, 3], names: ["Yes", "No", "Late"], waves: {
       1990: { all: { n: 100, d: [60, 40, 0] } }, 1993: { all: { n: 100, d: [50, 47, 3] } }, 1996: { all: { n: 100, d: [40, 55, 5] } } } };
     const V = aesSeries(Q, "all", 0);
@@ -640,6 +643,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(aesBest(V).name, "Yes", "AES lines: a tie in movement goes to the answer listed first");
     eq(aesFinding(Q, V, "all", 0), "Q: “Yes” 60% in 1990, 40% in 1996.", "AES finding: only the two ends");
     eq(aesLabel("Statement describes [ALP LEADER] - Honest"), "Statement describes the Labor leader: Honest", "AES labels: the codebook's placeholders are named");
+    for (const [before, after] of [
+      ["Importance of Industrial Relations", "Importance of industrial relations"],
+      ["Importance of Health and Medicare", "Importance of health and Medicare"],
+      ["Importance of Management of the economy", "Importance of management of the economy"],
+      ["Party closest to own view on Government debt", "Party closest to own view on government debt"],
+      ["Party closest to own view on Superannuation", "Party closest to own view on superannuation"],
+    ]) eq(aesLabel(before), after, `AES labels: descriptor, not sentence-initial capitals, comes down in ${after}`);
+    eq(aesLabel("Importance of GST"), "Importance of GST", "AES labels: acronyms and proper nouns stay intact");
+    const voteQ = aesQuestion({ label: "Follow How to Vote card for H of R", names: ["Followed a How to Vote card"] });
+    eq(voteQ.label, "Follow how-to-vote card for the House of Representatives", "AES questions: the how-to-vote label is hyphenated");
+    eq(voteQ.names[0], "Followed a how-to-vote card", "AES answers: the same wording applies to the quoted answer");
   }
   const titles = {
     "": "auspol tracker – Australian federal election polling",

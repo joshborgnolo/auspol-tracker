@@ -17,12 +17,30 @@ export const aesCell = (D, w, id) => { const c = D.waves[String(w)] && D.waves[S
 export const aesHasCut = (D, cut) => cut.id === "all" || cut.g.some((g) => Object.keys(D.waves).some((w) => aesCell(D, w, g[0])));
 const PAL = ["var(--a1)", "var(--a2)", "var(--a3)", "var(--a4)", "var(--a5)", "var(--a6)"];
 /* the codebook's labels, as a reader would say them: its [LEADER] placeholders named, its jargon dropped */
+const AES_SENTENCE_NOUNS = new Map([
+  ["Industrial Relations", "industrial relations"],
+  ["Health and Medicare", "health and Medicare"],
+  ["Management of the economy", "management of the economy"],
+  ["Government debt", "government debt"],
+  ["Superannuation", "superannuation"],
+]);
 export function aesLabel(s) {
-  return s.replace(/\[PREVIOUS ALP LEADER\]/g, "the previous Labor leader").replace(/\[PREVIOUS LIBERAL LEADER\]/g, "the previous Liberal leader")
+  let label = s.replace(/\[PREVIOUS ALP LEADER\]/g, "the previous Labor leader").replace(/\[PREVIOUS LIBERAL LEADER\]/g, "the previous Liberal leader")
     .replace(/\[ALP LEADER\]/g, "the Labor leader").replace(/\[LIBERAL LEADER\]/g, "the Liberal leader").replace(/\[PRIME MINISTER\]/g, "the prime minister")
     .replace(/\[ONE NATION PARTY LEADER\]/g, "the One Nation leader").replace(/\[DEMOCRATS LEADER\]/g, "the Democrats leader").replace(/\[GREENS LEADER\]/g, "the Greens leader")
     .replace(/ - ASCRG ver 3$/, "").replace(/\bH of R\b/g, "the House of Representatives").replace(/^Statement describes (.+?) - /, "Statement describes $1: ")
-    .replace(/ - Over past 5 yrs have you done to express views$/, ", in the past five years").replace(/^Quiz /, "Quiz: ");
+    .replace(/ - Over past 5 yrs have you done to express views$/, ", in the past five years").replace(/^Quiz /, "Quiz: ")
+    .replace(/\bHow to Vote card\b/g, "how-to-vote card");
+  for (const [formal, sentence] of AES_SENTENCE_NOUNS) label = label.replaceAll(formal, sentence);
+  return label;
+}
+
+/* Both the build and browser readers use this, so a question change keeps
+   its label and answer text on the same wording. Raw survey labels stay intact. */
+export function aesQuestion(Q) {
+  Q.label = aesLabel(Q.label);
+  if (Q.names) Q.names = Q.names.map(aesLabel);
+  return Q;
 }
 const short = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 

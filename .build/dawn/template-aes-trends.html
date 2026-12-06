@@ -122,7 +122,7 @@ const POLLS_HREF='../polls/';
 const AESX=w=>isoX(DATA.dates[w]);
 const f0=v=>Math.round(v)+'%';
 const cache={};
-const loadQ=v=>cache[v]||(cache[v]=fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(D=>{D.label=aesLabel(D.label);return D}));
+const loadQ=v=>cache[v]||(cache[v]=fetch('/data/aes-all/'+v+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(aesQuestion));
 const charts=[];
 function topic(t){
   const sec=$('#'+t.id),qs=$('#'+t.id+'-q'),cs=$('#'+t.id+'-cut'),as=$('#'+t.id+'-ans'),fig=$('#'+t.id+'-fig'),svg=$('#'+t.id+'-svg');
