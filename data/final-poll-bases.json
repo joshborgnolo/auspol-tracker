@@ -84,9 +84,9 @@
    "code": "R",
    "tier": "stated",
    "source": [
-    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf (Goot, Table 20.3, 'Like to see win')"
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf (Goot, Table 20.3, 'Like to see win'); https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/05/02093140/9886-Federal-Voting-Intention-Final-Pre-Election-May-2-2025.pdf (5% can't say; primaries sum to 100)"
    ],
-   "note": "Undecided were asked which side they would like to see win, and allocated on that answer."
+   "note": "The release reports 5% 'can't say' and primaries that add to 100, so the undecided are allocated. Goot's table gives the rule: asked which side they would like to see win."
   },
   {
    "year": 2022,
