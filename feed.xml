@@ -6,7 +6,14 @@
     <atom:link href="https://auspoltracker.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Every national polling release as it enters the tracker – voting intention, leader ratings, national direction, the issues and vote breakdowns included. Items link to the pollster's own release.</description>
     <language>en-AU</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>RedBridge/Accent, 23 Nov – 3 Dec 2026 – 2PP ALP 44 – L/NP 56</title>
+      <link>https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l</link>
+      <guid isPermaLink="false">auspol-tracker:2026-12-03|RedBridge/Accent</guid>
+      <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Primary vote: ALP 25, L/NP 25, GRN 14, ON 28, Ind/Oth 8. Two-party preferred: ALP 44 – L/NP 56. Other two-party contests: ALP 52 – ON 48. Preferred PM: Albanese 29 – Taylor 19 – Hanson 23. Satisfaction: Albanese -24 net; Taylor +0 net; Hanson -12 net. Sample 3,007. Fieldwork 23 Nov – 3 Dec 2026.</description>
+    </item>
     <item>
       <title>YouGov, 24 Nov – 1 Dec 2026 – 2PP ALP 50 – L/NP 50</title>
       <link>https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8</link>
@@ -279,13 +286,6 @@
       <guid isPermaLink="false">auspol-tracker:2026-09-13|Roy Morgan</guid>
       <pubDate>Sun, 13 Sep 2026 12:00:00 GMT</pubDate>
       <description>Primary vote: ALP 25, L/NP 21.5, GRN 16, ON 25, Ind/Oth 12.5. Two-party preferred: ALP 55 – L/NP 45. Undecided 6.5%. Other two-party contests: ALP 54.5 – ON 45.5. National direction: right direction 23% · wrong track 64% · unsure 13%. Sample 1,583. Fieldwork 7–13 Sep 2026.</description>
-    </item>
-    <item>
-      <title>Resolve, 6–12 Sep 2026 – ALP 28, L/NP 24, GRN 11, ON 27, Ind/Oth 9</title>
-      <link>https://www.smh.com.au/politics/federal/debt-fears-grip-voters-as-albanese-s-approval-rating-slides-20260913-p60wv8.html</link>
-      <guid isPermaLink="false">auspol-tracker:2026-09-12|Resolve</guid>
-      <pubDate>Sat, 12 Sep 2026 12:00:00 GMT</pubDate>
-      <description>Primary vote: ALP 28, L/NP 24, GRN 11, ON 27, Ind/Oth 9. No two-party figure published. Soft vote 26% by age (18-34: 38%, 35-54: 27%, 55+: 17%). Preferred PM: Albanese 29 – Taylor 21 – Hanson 25. Satisfaction: Albanese -18 net (35% approve, 53% disapprove); Taylor +9 net (39% approve, 30% disapprove); Hanson +10 net (47% approve, 37% disapprove). And the party voters see as best on each: Economic management: L/NP 27.3% · ALP 22.8% · other 8.2% · unsure 20.8% · ON 20.9%; National security: L/NP 24.3% · ALP 24.4% · other 7% · unsure 20.4% · ON 24%; Health: L/NP 20.2% · ALP 28.5% · other 8.7% · unsure 22.4% · ON 20.2%; Education: L/NP 20.9% · ALP 26.2% · other 8.7% · unsure 23.1% · ON 21.1%; Transport: L/NP 22.8% · ALP 25.9% · other 8.1% · unsure 24.4% · ON 18.9%; Industrial relations: L/NP 21.4% · ALP 25.8% · other 8.2% · unsure 23.8% · ON 20.8%; Managing the finances: L/NP 26.2% · ALP 22.5% · other 7.1% · unsure 22.5% · ON 21.6%; Indigenous affairs: L/NP 14.8% · ALP 23.9% · other 12% · unsure 27.2% · ON 22.1%; Climate change: L/NP 16.7% · ALP 24.2% · other 14.2% · unsure 24.3% · ON 20.6%; Jobs and wages: L/NP 21.4% · ALP 27.6% · other 8.4% · unsure 20.3% · ON 22.3%; Welfare: L/NP 18.6% · ALP 29% · other 9.4% · unsure 20.3% · ON 22.7%; Energy: L/NP 18.9% · ALP 24.9% · other 10.5% · unsure 22% · ON 23.8%; Immigration: L/NP 16.6% · ALP 21.9% · other 8.2% · unsure 17.5% · ON 35.8%; Cost of living: L/NP 22.2% · ALP 21.1% · other 10% · unsure 23.2% · ON 23.6%; Foreign affairs: L/NP 21% · ALP 27.3% · other 7.7% · unsure 20.4% · ON 23.7%; Natural disasters: L/NP 16.5% · ALP 25.9% · other 8.7% · unsure 31.1% · ON 17.8%; Crime: L/NP 20.9% · ALP 22.2% · other 7.6% · unsure 21.5% · ON 27.8%; Housing: L/NP 18.1% · ALP 24.6% · other 9.2% · unsure 24% · ON 24.2%. Sample 2,250. Fieldwork 6–12 Sep 2026.</description>
     </item>
   </channel>
 </rss>

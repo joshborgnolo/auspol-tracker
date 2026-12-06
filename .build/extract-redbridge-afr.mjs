@@ -376,7 +376,7 @@ for (const url of urls) {
     alp: ok.alp, lnp: ok.lnp, grn: ok.grn, onp: ok.onp, ind: ok.oth, tppResp: ok.tpp_resp_alp,
     oppName: oppName || "?",
   };
-  const errs = guardNewWave(w, pubDay);
+  const errs = guardNewWave(w, pubDay, { leanerLater: true });
   const missing = ["alp", "lnp", "grn", "onp", "oth", "tpp_resp_alp"].filter((k) => ok[k] == null);
   if (missing.length) errs.unshift(`unverified headline figure(s): ${missing.join(", ")}`);
   if (errs.length) { rec.result = "not-filed"; rec.errors = errs; }

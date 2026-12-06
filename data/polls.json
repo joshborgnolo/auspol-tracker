@@ -6874,6 +6874,24 @@
       "tpp_lnp": 50,
       "published": "2026-12-02T05:00",
       "url": "https://www.news24.com.au/politics/australian-politics/rock-bottom-albanese-government-crashes-as-labor-reels-from-victorian-wipeout-pms-popularity-hits-new-low/news-story/3bf86c6f6bca62f3cce464e44db0ede8"
+    },
+    {
+      "date": "2026-12-03",
+      "published": "2026-12-06T18:00",
+      "dateStart": "2026-11-23",
+      "pollster": "RedBridge/Accent",
+      "client": "AFR",
+      "sample": 3007,
+      "alp": 25,
+      "lnp": 25,
+      "grn": 14,
+      "onp": 28,
+      "ind": 8,
+      "oth": null,
+      "tpp_alp": 44,
+      "tpp_lnp": 56,
+      "tpp_flows": 48,
+      "url": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l"
     }
   ],
   "ppm": [
@@ -7808,6 +7826,15 @@
       "opp": 45,
       "oppName": "Taylor",
       "han": null,
+      "extra": null
+    },
+    {
+      "date": "2026-12-03",
+      "firm": "RedBridge/Accent",
+      "alb": 29,
+      "opp": 19,
+      "oppName": "Taylor",
+      "han": 23,
       "extra": null
     }
   ],
@@ -10018,6 +10045,15 @@
           "dis": 42
         }
       }
+    },
+    {
+      "date": "2026-12-03",
+      "firm": "RedBridge/Accent",
+      "alb": -24,
+      "opp": 0,
+      "oppName": "Taylor",
+      "han": -12,
+      "detail": null
     }
   ],
   "ppmHeadToHead": [
@@ -10596,6 +10632,12 @@
     {
       "date": "2026-12-01",
       "firm": "YouGov",
+      "alpVsOnp_alp": 52,
+      "lnpVsOnp_lnp": null
+    },
+    {
+      "date": "2026-12-03",
+      "firm": "RedBridge/Accent",
       "alpVsOnp_alp": 52,
       "lnpVsOnp_lnp": null
     }

@@ -741,7 +741,7 @@ function parsePdf(txt, slug, notes) {
 }
 
 // ------------------------------------------------------------------ guards
-function guardNewWave(w, pubIso) {
+function guardNewWave(w, pubIso, opts = {}) {
   const errs = [];
   const need = (name, v) => { if (v == null) errs.push(`${name} missing`); };
   need("date", w.date); need("dateStart", w.dateStart); need("sample", w.sample);
@@ -750,7 +750,9 @@ function guardNewWave(w, pubIso) {
   if (w.ppmError) errs.push(`ppm: ${w.ppmError}`);
   if (w.favError) errs.push(`favourability: ${w.favError}`);
   if (w.fwError) errs.push(`methodology: ${w.fwError}`);
-  need("leaner-excluded share", w.undecidedLeaner);
+  // AFR-chart filings come before Accent's methodology PDF, the only place the share is printed;
+  // the PDF release fills it in later (filledLeaner below)
+  if (!opts.leanerLater) need("leaner-excluded share", w.undecidedLeaner);
   for (const k of ["alp", "lnp", "grn", "onp", "ind"]) need(k, w[k]);
   need("tppResp", w.tppResp);
   if (!w.oppName) errs.push("opposition leader name missing");
