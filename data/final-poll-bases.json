@@ -79,6 +79,16 @@
    ]
   },
   {
+   "year": 2025,
+   "firm": "Roy Morgan",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf (Goot, Table 20.3, 'Like to see win')"
+   ],
+   "note": "Undecided were asked which side they would like to see win, and allocated on that answer."
+  },
+  {
    "year": 2022,
    "firm": "Resolve",
    "code": "F",

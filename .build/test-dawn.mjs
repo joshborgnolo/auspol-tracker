@@ -1558,7 +1558,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(base(2025, "Essential"), "R", "bases: Essential's final 2025 set is redistributed");
     eq(base(2019, "Ipsos"), "D+L", "bases: Ipsos 2019 asked a leaner (the inquiry's Table 8)");
     ok(P.primaries.every((c) => c.rows.every((r) => r.base == null || r.base !== "A" || r.und || c.year < 2000 || r.firm === "Essential")), "bases: an A poll's figures add to under 100 where the table can see it");
-    ok(P.primaries.find((q) => q.year === 2025).rows.find((r) => r.firm === "Roy Morgan").base == null, "bases: Roy Morgan 2025 has no letter, since nothing states its method");
+    eq(base(2025, "Roy Morgan"), "R", "bases: Roy Morgan 2025 allocated its undecided on 'like to see win' (Goot, Table 20.3)");
   }
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {
