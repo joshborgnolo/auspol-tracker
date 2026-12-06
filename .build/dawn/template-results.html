@@ -317,7 +317,7 @@ function primaryTable(){
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
     note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the gap to the result is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
     if(ag0(c))note.push('Aggregate: the site’s own estimate going into polling day, before the count; its 2PP is on last-election flows.');
-    if(c.rows.some(r=>r.base))note.push(BASEKEY);
+    if(c.rows.some(r=>r.base))note.push(BASEKEY+(c.rows.some(r=>r.base==='R(L)')?' R(L): redistributed by which side they like to see win.':''));
     if(c.rows.some(r=>r.und))note.push('Shared out: undecided voters kept in a poll’s figures are spread across the parties pro rata before scoring.');
     if(c.year<1993)note.push('“Other” includes the DLP and the Australian Democrats, as the count’s does.');
     const folded=['grn','onp'].filter(k=>P.includes(k)&&c.rows.some(r=>(r.v[k]==null)!==(c.result[k]==null)));

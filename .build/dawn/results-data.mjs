@@ -245,7 +245,7 @@ export function aggregate(D, year, result) {
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
 /* what a poll's published shares are OF (data/final-poll-bases.json): the site's base letters */
-export const BASES = [["D", "undecided set aside"], ["D+L", "undecided asked which way they lean, the rest set aside"], ["A", "undecided kept in the figures"], ["F", "forced choice"], ["R", "redistributed by the pollster"]];
+export const BASES = [["D", "undecided set aside"], ["D+L", "undecided asked which way they lean, the rest set aside"], ["A", "undecided kept in the figures"], ["F", "forced choice"], ["R", "redistributed by the pollster"], ["R(L)", "redistributed by the pollster, on which side the undecided would like to see win"]];
 export function primaries(D, source, sizes = {}, bases = {}) {
   const sizeOf = (year, firm) => { const q = (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.n : null; };
   const baseOf = (year, firm) => { const q = (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.code : null; };
