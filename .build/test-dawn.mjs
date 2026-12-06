@@ -299,9 +299,10 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 {
   const E = { h: "Essential", c: "The Guardian", d: "2026-11-24", f: "19–24 Nov", pub: "2026-11-25", n: 1017, b: "A", se: 793 };
   eq(pollHeading(E), 'Conducted on 19–24 Nov from a sample of <span class="nocaps">1,017 (<span class="sample-base">A</span>) (eff. 793)</span>, published by The Guardian on Wed 25 Nov.');
-  for (const eb of [null, "TBC", "missing", "~790"]) {
-    ok(pollHeading({ ...E, se: null, eb }).includes("(eff. undisclosed)"), "an unfiled effective sample is undisclosed, including " + eb);
+  for (const eb of [null, "missing", "~790"]) {
+    ok(pollHeading({ ...E, se: null, eb }).includes("(eff. undisclosed)"), "a sample with no pending effective-sample badge stays undisclosed, including " + eb);
   }
+  ok(pollHeading({ ...E, se: null, eb: "TBC" }).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
   ok(pollHeading({ ...E, se: null, eb: null, h: "Roy Morgan", c: "Self-published", n: 1500 }, 1.5).includes("(eff. undisclosed)"), "a design-effect estimate is not presented as the house's figure");
   ok(pollHeading({ ...E, c: "Self-published" }).includes("published by Essential"), "a self-published wave names its house, not Self-published");
@@ -772,7 +773,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("<h1>Federal opinion polls</h1>"), "the polls-page heading survives regeneration");
   ok(ph.includes('<p class="dek">From 13 pollsters, with the newest first. Open a poll for details.</p>'), "the polls-page dek survives regeneration");
   ok(ph.includes("@media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}"), "phone search is full-width above the compact pollster and date filters");
-  ok(ph.includes("const effTxt=p=>p.se != null?") && ph.includes(":'eff. undisclosed';"), "unfiled row-level effective samples read undisclosed");
+  const effFor = vm.runInNewContext(ph.slice(ph.indexOf("const effTxt="), ph.indexOf("const tabs=")) + ";effTxt", {});
+  eq(effFor({ se: null, eb: "TBC" }), "eff. TBC", "the row marks a pending effective sample TBC");
+  eq(effFor({ se: null, eb: "missing" }), "eff. undisclosed", "a sample beyond pending grace still reads undisclosed");
+  eq(effFor({ se: 802, eb: "missing" }), "eff. 802", "a house-filed effective sample takes precedence");
   ok(ph.includes('<div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode"'), "the primary measure heading carries the voting-mode toggle");
   const filterMarkup = ph.slice(ph.indexOf('<div class="ctl">'), ph.indexOf('<div class="measure-line">'));
   ok(!filterMarkup.includes('id="vote-mode"'), "the filters do not duplicate the primary heading's toggle");
@@ -785,6 +789,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "0%, forced choice", "Resolve shows its forced-choice zero");
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
+  eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
   const PL = JSON.parse(ph.match(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).polls;
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");

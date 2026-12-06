@@ -12846,11 +12846,17 @@ if (!JUR && PRIMM && TPM) {
       if (q.sample && APPROX_EFF.has(q.pollster)) return "~" + Math.round(q.sample / HL_DEFF / 10) * 10;
       return null;
     };
+    const undPending = (q) => {
+      if (q.conf || baseOf(q, "primary") === "F" || !q.published) return false;
+      if (nowMs - Date.parse(q.published.slice(0, 10)) >= 21 * 86400000) return false;
+      return effPool.some((o) => o.pollster === q.pollster && o.released < q.released && Date.parse(o.released) >= Date.parse(q.released) - 90 * 86400000
+        && (typeof o.undIn === "number" || typeof o.undecidedLeaner === "number" || typeof o.undecided === "number"));
+    };
     const undCell = (q) => {
       const base = baseOf(q, "primary");
       if (base === "F") return { v: 0, label: "not allowed" };
       const v = typeof q.undIn === "number" ? q.undIn : q.undecidedLeaner != null ? q.undecidedLeaner : q.undecidedBasis === "soft" ? null : q.undecided;
-      if (v == null) return q.pollster === "DemosAU (MRP)" && base === "D+L" ? { v: null, label: "excluded" } : null;
+      if (v == null) return undPending(q) ? { label: "TBC" } : q.pollster === "DemosAU (MRP)" && base === "D+L" ? { v: null, label: "excluded" } : null;
       const inc = base === "A" || typeof q.undIn === "number";
       return { v: Math.round(v * 2) / 2, label: inc ? "included" : "excluded" };
     };

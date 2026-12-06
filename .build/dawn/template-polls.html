@@ -474,7 +474,7 @@ function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
   return p.n?Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
-const effTxt=p=>p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):'eff. undisclosed';
+const effTxt=p=>p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
 tabs.innerHTML=Object.entries(FACETS).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
@@ -487,6 +487,7 @@ function hayOf(p){
   return [p.h,p.c||'',p.f||'',...dates,FACETS[F].hay(p)].join(' ').toLowerCase();
 }
 function undecided(p){
+  if(p.u?.label==='TBC')return 'TBC';
   if(p.u?.label==='not allowed'||p.b==='F')return p.h==='Resolve'?'0%, forced choice':'Forced choice';
   if(!p.u)return 'Unreported';
   const share=p.u.v==null?'Share unreported · ':num(p.u.v)+'% ';

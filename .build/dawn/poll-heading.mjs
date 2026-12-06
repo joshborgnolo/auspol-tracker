@@ -27,7 +27,7 @@ export function sampleBase(code) {
 export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
-    const efficiency = p.se != null ? "(eff. " + N(p.se) + ")" : "(eff. undisclosed)";
+    const efficiency = p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));
