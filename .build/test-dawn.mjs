@@ -1551,6 +1551,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(/Read a final poll against the result with caution/.test(built) && /not the count/.test(built) && /does not make a poll wrong/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
     ok(/% undecided, shared out/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row says how they are treated, and the note explains");
+  ok(/r\.base\|\|r\.und\?`<small>\$\{\[r\.base,/.test(built) && /if\(c\.rows\.some\(r=>r\.base\)\)note\.push\(BASEKEY\)/.test(built), "bases: the letter and its key show in the Miss view as well as the margin view");
     ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
