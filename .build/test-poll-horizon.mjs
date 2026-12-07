@@ -61,7 +61,7 @@ eq(note(A, A.date).lead, "The election is today.", "polling day");
 eq(note(A, A.date).band, "close", "polling day: the final-month figures");
 eq(note(A, shift(A.date, 1)), null, "after polling day: no note");
 eq(note(null, "2027-01-01"), null, "no data: no note");
-ok(/^I tested this on the \d+ federal elections from 1972 to \d{4}, using the polls’ implied two-party-preferred \(2PP\) vote/.test(far.how) && /, the correlation was (weak|moderate|strong)( negative)? (and|but)( not)? statistically significant \(r = -?\d\.\d\d, p [=<] [\d.]+; n = \d+\)\.$/.test(far.how), "the working: the test and this month's r");
+ok(/^On the \d+ federal elections from 1972 to \d{4}, this was tested using the polls’ implied two-party-preferred \(2PP\) vote/.test(far.how) && /, the correlation was (weak|moderate|strong)( negative)? (and|but)( not)? statistically significant \(r = -?\d\.\d\d, p [=<] [\d.]+; n = \d+\)\.$/.test(far.how), "the working: the test and this month's r");
 ok(near.how.includes("In the final month, the correlation was ") || near.how.includes(" months out, the correlation was ") || near.how.includes(" month out, the correlation was "), "the working: the month in words");
 /* the correlation's words follow its r and p */
 const withRow = (o) => ({ ...H, months: H.months.map((r) => ({ ...r, ...o })) });

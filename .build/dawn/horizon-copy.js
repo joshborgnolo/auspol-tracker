@@ -64,8 +64,8 @@ function horizonNote(H, E, today) {
   var ar = Math.abs(row.rSwing), sig = row.pSwing < 0.05;
   var strength = (ar < 0.3 ? "weak" : ar < 0.5 ? "moderate" : "strong") + (row.rSwing < 0 ? " negative" : "");
   var verdict = strength + (sig ? (ar < 0.3 ? " but" : " and") + " statistically significant" : (ar < 0.3 ? " and" : " but") + " not statistically significant");
-  var how = "I tested this on the " + H.elections + " federal elections from " + H.firstYear + " to " + H.lastYear + ", using the polls’ implied two-party-preferred (2PP) vote, calculated from primary votes and the preference flows at the previous election."
-    + " For each month before election day, I averaged polls dated within a month either side and compared the resulting estimate with the eventual result."
+  var how = "On the " + H.elections + " federal elections from " + H.firstYear + " to " + H.lastYear + ", this was tested using the polls’ implied two-party-preferred (2PP) vote, calculated from primary votes and the preference flows at the previous election."
+    + " For each month before election day, polls dated within a month either side were averaged, and the resulting estimate was compared with the eventual result."
     + " The polls’ swing from the previous election was significantly correlated with the swing recorded at the subsequent election (p < 0.05) only within " + H.signal + " months of election day."
     + " However, the polls’ 2PP estimates consistently outperformed a baseline forecast of no change from the previous election only in the final " + (H.raw === 1 ? "month" : (words[H.raw] || H.raw) + " months") + "."
     + (row.m === 0 ? " In the final month" : " At " + plural(row.m, "month") + " out") + ", the correlation was " + verdict + " (r = " + fmt(row.rSwing, 2) + ", " + pTxt + "; n = " + row.n + ").";
