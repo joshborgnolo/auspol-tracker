@@ -55,6 +55,17 @@ export const THEMES = [
 
 export const THEME_OF = {
 
+  /* spectre (Spectre Strategy) */
+  "economy-outlook-12m": "cost-of-living",
+  "personal-finances-outlook-12m": "cost-of-living",
+  "cost-of-living-pressure-priority": "cost-of-living",
+  "wealth-gap-growing": "cost-of-living",
+  "immigration-priority-area": "immigration",
+  "class-identity": "one-nation",
+  "government-reform-view": "trust-democracy",
+  "party-leader-favourability": "trust-democracy",
+  "state-premier-favourability": "cut",
+
   /* trump-us */
   // demosau
   "trump-democracy-statements-2026-07": "trump-us",

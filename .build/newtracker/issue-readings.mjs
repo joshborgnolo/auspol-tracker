@@ -7,7 +7,7 @@
 
    WHAT MATTERS: { day, date, house, fmt, issue, p, n, step, avg? }
      fmt  "top3"  pick or rank three of a fixed list (RedBridge, Ipsos,
-                  What Worries the World, Freshwater)
+                  What Worries the World, Freshwater, Spectre Strategy)
           "top5"  pick five (JWS Research)
           "first" the one most important (AES, ANUpoll's open question)
           "open"  open question, any number of mentions (SEC Newgate)
@@ -62,6 +62,10 @@ const FW_IMP = { "Cost of & standard of living": "col", "The cost & standard of 
   "Housing & accommodation": "housing", "Health & social care": "health", "Managing the economy": "economy",
   "The environment & climate change": "climate", "Crime & social order": "crime", "Defence and national security": "security",
   "Defence & national security": "security", "Immigration & asylum": "immigration" };
+const SPECTRE = { "The cost & standard of living": "col", "Cost of Living": "col", "Housing affordability & availability": "housing", Housing: "housing",
+  "Health & aged care": "health", "Managing the economy": "economy", "Economic Management": "economy",
+  "Immigration & population growth": "immigration", Immigration: "immigration", "Climate change & the environment": "climate", Climate: "climate",
+  "Crime & public safety": "crime", Crime: "crime", "Defence & national security": "security" };
 const SEC_B1 = { "Cost of living": "col", "Housing affordability": "housing", Healthcare: "health", Economy: "economy",
   "Immigration & population": "immigration", Crime: "crime", "Climate change": "climate" };
 const LOWY = { "Ensuring Australia’s national security is maintained": "security", "Managing Australia’s immigration policy": "immigration",
@@ -222,6 +226,15 @@ export function buildReadings({ root, issuesFile, pollOf = () => null, rowN, key
         const k = FW_IMP[r.issue]; if (!k || !r.shares) continue;
         O({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Freshwater Strategy", issue: k, alp: r.shares[ia], lnp: r.shares[il], onp: null, n: w.sample || 1000, step: 1, onOffered: false });
       }
+    }
+  }
+  /* ---- Spectre Strategy: up to three of fifteen (a wave with no fieldwork end is filed, not read) ---- */
+  const SP = rd("spectre-issues.json");
+  if (SP) for (const w of SP.waves) {
+    if (!w.fieldworkEnd) continue;
+    for (const r of w.rows || []) {
+      const k = SPECTRE[r.issue]; if (!k || r.share == null) continue;
+      S({ day: midDay(w.fieldworkStart, w.fieldworkEnd), date: w.fieldworkEnd, house: "Spectre Strategy", fmt: "top3", issue: k, p: r.share, n: w.sample || 1000, step: 1 });
     }
   }
   /* ---- SEC Newgate: open question, any number of mentions ---- */

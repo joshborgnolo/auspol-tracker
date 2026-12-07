@@ -81,7 +81,7 @@ export function readStores(root) {
   /* Essential, Resolve, Freshwater, Australia Institute (via YouGov),
      Scanlon Institute, WOLF+SMITH (for AMPLIFY), Australian Election Study:
      .entries, tables already [label, ...values], with optional prose */
-  for (const [house, file] of [["essential", "essential-one-offs.json"], ["resolve", "resolve-one-offs.json"], ["freshwater", "freshwater-one-offs.json"], ["ausinst", "ausinst-one-offs.json"], ["scanlon", "scanlon-one-offs.json"], ["wolfsmith", "wolfsmith-one-offs.json"], ["aes", "aes-one-offs.json"]]) {
+  for (const [house, file] of [["essential", "essential-one-offs.json"], ["resolve", "resolve-one-offs.json"], ["freshwater", "freshwater-one-offs.json"], ["ausinst", "ausinst-one-offs.json"], ["scanlon", "scanlon-one-offs.json"], ["wolfsmith", "wolfsmith-one-offs.json"], ["aes", "aes-one-offs.json"], ["spectre", "spectre-one-offs.json"]]) {
     for (const e of read(file, (j) => j.entries || [])) {
       entries.push({ house, id: e.id, waveDate: e.waveDate, dateStart: e.dateStart || null, dateEnd: e.dateEnd || null,
         sample: e.sample ?? null, sampleEff: e.sampleEff ?? null, published: e.published || null,
@@ -107,6 +107,7 @@ export const HOUSES = {
   ausinst: { short: "Australia Inst", full: "YouGov for The Australia Institute" },
   scanlon: { short: "Scanlon", full: "Scanlon Institute" },
   wolfsmith: { short: "Wolf+Smith", full: "WOLF+SMITH for AMPLIFY" },
+  spectre: { short: "Spectre", full: "Spectre Strategy" },
   aes: { short: "AES", full: "Australian Election Study" },
 };
 
@@ -2033,6 +2034,15 @@ const TITLES = {
   "investment-income-tax-preference": "Should investment income be taxed at a lower rate than work?",
   "budget-2026-tax-statements": "Views on the budget’s tax changes",
   "cgt-negative-gearing-housing-verdict": "Will the housing tax changes make homes more affordable?",
+  "economy-outlook-12m": "Will the economy improve or worsen over the next year?",
+  "personal-finances-outlook-12m": "Will your own finances improve or worsen over the next year?",
+  "cost-of-living-pressure-priority": "Which living cost matters most to bring down?",
+  "wealth-gap-growing": "Is the gap between the wealthiest and everyone else growing?",
+  "immigration-priority-area": "What matters most on immigration, for those who rank it a top issue?",
+  "class-identity": "Which class do Australians see themselves in?",
+  "government-reform-view": "Does the system need reform, or rebuilding?",
+  "party-leader-favourability": "Favourable or unfavourable: the parties and leaders",
+  "state-premier-favourability": "Favourable or unfavourable: the premiers",
   "cgt-discount-removal|wolfsmith": "Do voters back replacing the CGT discount with indexation?",
   "negative-gearing-restriction|wolfsmith": "Do voters back ending negative gearing on existing homes?",
   "post-budget-housing-verdict": "Are Labor’s housing measures a step in the right direction?",

@@ -1,0 +1,707 @@
+{
+ "_about": "Spectre Strategy's issue-importance question ('which of the following issues are most important for Australia to address at this time? [Select up to three]', 15 issues plus other and unsure), per wave, hand-entered from Spectre's federal political update reports (PDFs linked from each blog post) and the November 2025 post's chart image. The issues model (issue-readings.mjs) reads it as a pick-three house with its own lean; waves with no fieldwork end are filed but not read. Labels are kept as printed: the full list where a wave's own chart prints it, the six short labels of the April 2026 report's trend chart for the waves known only from it (April, July and December 2025). The chart pages are images: figures were read off them and checked against each later report's printed change column. byVote is the report's table by vote (the question wording on that page says 'for the Federal Government to prioritise'); nothing reads it yet. Built 2026-12-07.",
+ "house": "Spectre Strategy",
+ "waves": [
+  {
+   "month": "2025-04",
+   "fieldworkStart": null,
+   "fieldworkEnd": "2025-04-28",
+   "sample": null,
+   "published": null,
+   "url": null,
+   "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 10, 'Priority issues' trend chart)",
+   "coverage": "six issues, as the April 2026 report's trend chart prints them",
+   "note": "No report for this wave is posted. The fieldwork end is the date of the site's Spectre direction row for the wave (data/polls.json); the start is unknown.",
+   "rows": [
+    {
+     "issue": "Cost of Living",
+     "share": 67
+    },
+    {
+     "issue": "Housing",
+     "share": 43
+    },
+    {
+     "issue": "Crime",
+     "share": 27
+    },
+    {
+     "issue": "Immigration",
+     "share": 24
+    },
+    {
+     "issue": "Economic Management",
+     "share": 21
+    },
+    {
+     "issue": "Climate",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "month": "2025-07",
+   "fieldworkStart": "2025-06-27",
+   "fieldworkEnd": "2025-07-01",
+   "sample": 1001,
+   "published": "2025-07-08T11:15",
+   "url": "https://www.spectrestrategy.com/blog-3-1/austalian-federal-polling-update-july-2025",
+   "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 10, 'Priority issues' trend chart)",
+   "coverage": "six issues, as the April 2026 report's trend chart prints them",
+   "note": "The July 2025 post carries no issues chart. All six agree with the November 2025 chart's 'change since Jul 25' column.",
+   "rows": [
+    {
+     "issue": "Cost of Living",
+     "share": 64
+    },
+    {
+     "issue": "Housing",
+     "share": 42
+    },
+    {
+     "issue": "Crime",
+     "share": 25
+    },
+    {
+     "issue": "Immigration",
+     "share": 19
+    },
+    {
+     "issue": "Economic Management",
+     "share": 22
+    },
+    {
+     "issue": "Climate",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "month": "2025-11",
+   "fieldworkStart": "2025-11-04",
+   "fieldworkEnd": "2025-11-17",
+   "sample": 1007,
+   "published": "2025-11-20T10:30",
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-polling-update-november-2025",
+   "source": "https://images.squarespace-cdn.com/content/v1/67cd0be72bb18b3c88b9af04/25a45e8b-e372-4d79-b3cc-589a0a5ad1dc/IssueAgendaNov25.png",
+   "coverage": "complete chart as printed",
+   "question": "In your view, which of the following issues are most important for Australia to address at this time? [Select up to three]",
+   "rows": [
+    {
+     "issue": "The cost & standard of living",
+     "share": 68
+    },
+    {
+     "issue": "Housing affordability & availability",
+     "share": 44
+    },
+    {
+     "issue": "Immigration & population growth",
+     "share": 27
+    },
+    {
+     "issue": "Crime & public safety",
+     "share": 33
+    },
+    {
+     "issue": "Managing the economy",
+     "share": 16
+    },
+    {
+     "issue": "Health & aged care",
+     "share": 24
+    },
+    {
+     "issue": "Climate change & the environment",
+     "share": 18
+    },
+    {
+     "issue": "Taxation & government spending",
+     "share": 13
+    },
+    {
+     "issue": "Job security & employment",
+     "share": 9
+    },
+    {
+     "issue": "Welfare & social support",
+     "share": 9
+    },
+    {
+     "issue": "Defence & national security",
+     "share": 8
+    },
+    {
+     "issue": "Education & training",
+     "share": 5
+    },
+    {
+     "issue": "Foreign relations & diplomacy",
+     "share": 3
+    },
+    {
+     "issue": "Transport & infrastructure",
+     "share": 4
+    },
+    {
+     "issue": "Other (Please specify)",
+     "share": 1
+    },
+    {
+     "issue": "Unsure",
+     "share": 0
+    }
+   ]
+  },
+  {
+   "month": "2025-12",
+   "fieldworkStart": null,
+   "fieldworkEnd": null,
+   "sample": null,
+   "published": null,
+   "url": null,
+   "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 10, 'Priority issues' trend chart)",
+   "coverage": "six issues, as the April 2026 report's trend chart prints them",
+   "note": "No report or fieldwork dates for this wave are published, so the issues model does not read it. All six agree with the April 2026 chart's 'change since Dec 25' column.",
+   "rows": [
+    {
+     "issue": "Cost of Living",
+     "share": 70
+    },
+    {
+     "issue": "Housing",
+     "share": 43
+    },
+    {
+     "issue": "Crime",
+     "share": 32
+    },
+    {
+     "issue": "Immigration",
+     "share": 28
+    },
+    {
+     "issue": "Economic Management",
+     "share": 19
+    },
+    {
+     "issue": "Climate",
+     "share": 17
+    }
+   ]
+  },
+  {
+   "month": "2026-04",
+   "fieldworkStart": "2026-04-02",
+   "fieldworkEnd": "2026-04-08",
+   "sample": 1002,
+   "published": "2026-04-19T12:25",
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 9; by vote page 11)",
+   "coverage": "complete chart as printed",
+   "question": "In your view, which of the following issues are most important for Australia to address at this time? [Select up to three]",
+   "rows": [
+    {
+     "issue": "The cost & standard of living",
+     "share": 69
+    },
+    {
+     "issue": "Housing affordability & availability",
+     "share": 40
+    },
+    {
+     "issue": "Immigration & population growth",
+     "share": 27
+    },
+    {
+     "issue": "Crime & public safety",
+     "share": 22
+    },
+    {
+     "issue": "Managing the economy",
+     "share": 24
+    },
+    {
+     "issue": "Health & aged care",
+     "share": 18
+    },
+    {
+     "issue": "Climate change & the environment",
+     "share": 16
+    },
+    {
+     "issue": "Taxation & government spending",
+     "share": 13
+    },
+    {
+     "issue": "Job security & employment",
+     "share": 11
+    },
+    {
+     "issue": "Welfare & social support",
+     "share": 9
+    },
+    {
+     "issue": "Defence & national security",
+     "share": 11
+    },
+    {
+     "issue": "Education & training",
+     "share": 6
+    },
+    {
+     "issue": "Foreign relations & diplomacy",
+     "share": 6
+    },
+    {
+     "issue": "Transport & infrastructure",
+     "share": 5
+    },
+    {
+     "issue": "Other (Please specify)",
+     "share": 2
+    },
+    {
+     "issue": "Unsure",
+     "share": 1
+    }
+   ],
+   "byVote": {
+    "question": "In your view, which of the following issues are most important for the Federal Government to prioritise at this time? [Select up to three]",
+    "headers": [
+     "Issue",
+     "Coalition",
+     "Labor",
+     "One Nation",
+     "Greens",
+     "Another party"
+    ],
+    "rows": [
+     [
+      "The cost & standard of living",
+      67,
+      63,
+      72,
+      71,
+      68
+     ],
+     [
+      "Housing affordability & availability",
+      32,
+      44,
+      35,
+      55,
+      39
+     ],
+     [
+      "Immigration & population growth",
+      33,
+      13,
+      51,
+      5,
+      23
+     ],
+     [
+      "Managing the economy",
+      32,
+      28,
+      21,
+      16,
+      17
+     ],
+     [
+      "Crime & public safety",
+      21,
+      21,
+      30,
+      17,
+      18
+     ],
+     [
+      "Health & aged care",
+      16,
+      23,
+      14,
+      14,
+      23
+     ],
+     [
+      "Climate change & the environment",
+      10,
+      21,
+      4,
+      37,
+      31
+     ],
+     [
+      "Taxation & government spending",
+      20,
+      8,
+      15,
+      6,
+      14
+     ],
+     [
+      "Defence & national security",
+      14,
+      10,
+      13,
+      4,
+      12
+     ],
+     [
+      "Job security & employment",
+      12,
+      14,
+      7,
+      21,
+      1
+     ],
+     [
+      "Welfare & social support",
+      9,
+      12,
+      9,
+      5,
+      13
+     ],
+     [
+      "Foreign relations & diplomacy",
+      3,
+      7,
+      4,
+      10,
+      11
+     ],
+     [
+      "Education & training",
+      6,
+      6,
+      3,
+      17,
+      0
+     ],
+     [
+      "Transport & infrastructure",
+      7,
+      4,
+      4,
+      2,
+      7
+     ],
+     [
+      "Other (Please specify)",
+      2,
+      2,
+      4,
+      2,
+      4
+     ],
+     [
+      "Unsure",
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "month": "2026-07",
+   "fieldworkStart": "2026-07-11",
+   "fieldworkEnd": "2026-07-23",
+   "sample": 1434,
+   "published": "2026-07-27T10:33",
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026-lrxjw",
+   "source": "https://www.spectrestrategy.com/s/Political-Update-July-26-Spectre-Strategy.pdf (page 7; by vote page 9)",
+   "coverage": "complete chart as printed",
+   "question": "In your view, which of the following issues are most important for Australia to address at this time? [Select up to three]",
+   "rows": [
+    {
+     "issue": "The cost & standard of living",
+     "share": 65
+    },
+    {
+     "issue": "Housing affordability & availability",
+     "share": 39
+    },
+    {
+     "issue": "Immigration & population growth",
+     "share": 30
+    },
+    {
+     "issue": "Crime & public safety",
+     "share": 24
+    },
+    {
+     "issue": "Managing the economy",
+     "share": 21
+    },
+    {
+     "issue": "Health & aged care",
+     "share": 20
+    },
+    {
+     "issue": "Climate change & the environment",
+     "share": 18
+    },
+    {
+     "issue": "Taxation & government spending",
+     "share": 14
+    },
+    {
+     "issue": "Job security & employment",
+     "share": 12
+    },
+    {
+     "issue": "Welfare & social support",
+     "share": 9
+    },
+    {
+     "issue": "Defence & national security",
+     "share": 8
+    },
+    {
+     "issue": "Education & training",
+     "share": 7
+    },
+    {
+     "issue": "Foreign relations & diplomacy",
+     "share": 4
+    },
+    {
+     "issue": "Transport & infrastructure",
+     "share": 4
+    },
+    {
+     "issue": "Other (Please specify)",
+     "share": 1
+    },
+    {
+     "issue": "Unsure",
+     "share": 1
+    }
+   ],
+   "byVote": {
+    "question": "In your view, which of the following issues are most important for the Federal Government to prioritise at this time? [Select up to three]",
+    "headers": [
+     "Issue",
+     "Coalition",
+     "Labor",
+     "One Nation",
+     "Greens",
+     "Other"
+    ],
+    "rows": [
+     [
+      "The cost & standard of living",
+      54,
+      67,
+      72,
+      70,
+      63
+     ],
+     [
+      "Housing affordability & availability",
+      27,
+      46,
+      34,
+      47,
+      39
+     ],
+     [
+      "Immigration & population growth",
+      36,
+      12,
+      58,
+      7,
+      28
+     ],
+     [
+      "Crime & public safety",
+      24,
+      19,
+      33,
+      20,
+      18
+     ],
+     [
+      "Managing the economy",
+      26,
+      19,
+      22,
+      14,
+      24
+     ],
+     [
+      "Health & aged care",
+      24,
+      23,
+      16,
+      16,
+      15
+     ],
+     [
+      "Climate change & the environment",
+      14,
+      26,
+      6,
+      35,
+      20
+     ],
+     [
+      "Taxation & government spending",
+      21,
+      8,
+      17,
+      8,
+      19
+     ],
+     [
+      "Job security & employment",
+      12,
+      13,
+      2,
+      28,
+      17
+     ],
+     [
+      "Welfare & social support",
+      7,
+      10,
+      6,
+      16,
+      12
+     ],
+     [
+      "Defence & national security",
+      8,
+      7,
+      11,
+      4,
+      12
+     ],
+     [
+      "Education & training",
+      10,
+      7,
+      3,
+      7,
+      9
+     ],
+     [
+      "Transport & infrastructure",
+      4,
+      7,
+      2,
+      5,
+      2
+     ],
+     [
+      "Foreign relations & diplomacy",
+      5,
+      5,
+      2,
+      1,
+      7
+     ],
+     [
+      "Other (Please specify)",
+      1,
+      1,
+      0,
+      1,
+      2
+     ],
+     [
+      "Unsure",
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "month": "2026-11",
+   "fieldworkStart": "2026-10-28",
+   "fieldworkEnd": "2026-11-03",
+   "sample": 2093,
+   "published": "2026-11-09T09:13",
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-november-2026-lrxjw-682xb",
+   "source": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf (page 7)",
+   "coverage": "complete chart as printed",
+   "question": "In your view, which of the following issues are MOST important for Australia to address at this time? [Select up to three]",
+   "rows": [
+    {
+     "issue": "The cost & standard of living",
+     "share": 66
+    },
+    {
+     "issue": "Housing affordability & availability",
+     "share": 39
+    },
+    {
+     "issue": "Immigration & population growth",
+     "share": 28
+    },
+    {
+     "issue": "Crime & public safety",
+     "share": 29
+    },
+    {
+     "issue": "Managing the economy",
+     "share": 24
+    },
+    {
+     "issue": "Health & aged care",
+     "share": 22
+    },
+    {
+     "issue": "Climate change & the environment",
+     "share": 15
+    },
+    {
+     "issue": "Taxation & government spending",
+     "share": 21
+    },
+    {
+     "issue": "Job security & employment",
+     "share": 11
+    },
+    {
+     "issue": "Welfare & social support",
+     "share": 8
+    },
+    {
+     "issue": "Defence & national security",
+     "share": 7
+    },
+    {
+     "issue": "Education & training",
+     "share": 4
+    },
+    {
+     "issue": "Foreign relations & diplomacy",
+     "share": 2
+    },
+    {
+     "issue": "Transport & infrastructure",
+     "share": 4
+    },
+    {
+     "issue": "Other (Please specify)",
+     "share": 1
+    },
+    {
+     "issue": "Unsure",
+     "share": 2
+    }
+   ]
+  }
+ ]
+}

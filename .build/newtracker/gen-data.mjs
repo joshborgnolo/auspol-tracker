@@ -8516,7 +8516,7 @@ const issueGroupShare = (set, g, p) => {
    and Ipsos, each counting once). Every other way of asking – the one most
    important issue (AES, ANUpoll), pick five (JWS Research), an open question
    (SEC Newgate), Ipsos's other list (What Worries the World), Freshwater's
-   up-to-three – reads the same line through a lean of its own per issue. The
+   and Spectre Strategy's up-to-three – reads the same line through a lean of its own per issue. The
    line follows Ipsos's question through time (Ipsos's "environment" for
    climate change: Ipsos asks no climate item), and today's level is the two
    regular pollsters' average: the line moved by half the gap between them

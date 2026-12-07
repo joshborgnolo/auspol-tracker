@@ -1,0 +1,1294 @@
+{
+ "_about": "One-off and topical questions from Spectre Strategy's federal political updates, hand-entered from the report PDFs linked from each post on spectrestrategy.com. Voting intention, preferred PM and direction live in data/polls.json; the issue-importance question lives in data/spectre-issues.json (the Issues panel reads it). Not filed: the 'how sure are you' vote-certainty chart (voting-intention material) and the April report's reform-by-wealth-gap crosstab (page 33, labels ambiguous).",
+ "generated": "2026-12-07",
+ "_readme": "Every figure was read off the reports' chart images (the PDFs' text layers scramble stacked-bar segments) and checked against each chart's printed totals, nets and change columns. Figures are kept as printed: rows that round to 99 or 101 are not adjusted, and nothing is inferred. The July and November 2025 posts carry no topical questions beyond issues.",
+ "entries": [
+  {
+   "id": "economy-outlook-12m",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Do you think the overall economic situation in Australia will improve or worsen in the next 12 months?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 7)",
+     "rows": [
+      [
+       "Improve a lot",
+       5
+      ],
+      [
+       "Improve a little",
+       13
+      ],
+      [
+       "Stay about the same",
+       14
+      ],
+      [
+       "Worsen a little",
+       32
+      ],
+      [
+       "Worsen a lot",
+       33
+      ],
+      [
+       "Unsure",
+       3
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 7)"
+    }
+   ]
+  },
+  {
+   "id": "economy-outlook-12m",
+   "waveDate": "2026-11-03",
+   "dateStart": "2026-10-28",
+   "dateEnd": "2026-11-03",
+   "published": "2026-11-09T09:13",
+   "sample": 2093,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-november-2026-lrxjw-682xb",
+   "question": "Do you think the overall economic situation in Australia will improve or worsen in the next 12 months?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 8)",
+     "rows": [
+      [
+       "Improve a lot",
+       3
+      ],
+      [
+       "Improve a little",
+       10
+      ],
+      [
+       "Stay about the same",
+       23
+      ],
+      [
+       "Worsen a little",
+       35
+      ],
+      [
+       "Worsen a lot",
+       26
+      ],
+      [
+       "Unsure",
+       4
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf (page 8)"
+    }
+   ]
+  },
+  {
+   "id": "personal-finances-outlook-12m",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Do you think your own PERSONAL financial outlook will improve or worsen in the next 12 months?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 8)",
+     "rows": [
+      [
+       "Improve a lot",
+       5
+      ],
+      [
+       "Improve a little",
+       20
+      ],
+      [
+       "Stay about the same",
+       29
+      ],
+      [
+       "Worsen a little",
+       24
+      ],
+      [
+       "Worsen a lot",
+       19
+      ],
+      [
+       "Unsure",
+       2
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 8)"
+    }
+   ]
+  },
+  {
+   "id": "personal-finances-outlook-12m",
+   "waveDate": "2026-11-03",
+   "dateStart": "2026-10-28",
+   "dateEnd": "2026-11-03",
+   "published": "2026-11-09T09:13",
+   "sample": 2093,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-november-2026-lrxjw-682xb",
+   "question": "Do you think your own PERSONAL financial outlook will improve or worsen in the next 12 months?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 9)",
+     "rows": [
+      [
+       "Improve a lot",
+       4
+      ],
+      [
+       "Improve a little",
+       16
+      ],
+      [
+       "Stay about the same",
+       39
+      ],
+      [
+       "Worsen a little",
+       25
+      ],
+      [
+       "Worsen a lot",
+       14
+      ],
+      [
+       "Unsure",
+       3
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf (page 9)"
+    }
+   ]
+  },
+  {
+   "id": "cost-of-living-pressure-priority",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Thinking about the cost & Standard of living specifically, which of the following is most important in your view? [Select up to three]",
+   "notes": "The question says 'select up to three' but the printed shares sum to 100.",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 12)",
+     "rows": [
+      [
+       "Reducing the cost of groceries & household goods",
+       34
+      ],
+      [
+       "Reducing the cost of energy & utilities",
+       22
+      ],
+      [
+       "Reducing the cost of rent & mortgage payments",
+       19
+      ],
+      [
+       "Reducing the cost of fuel & transportation",
+       14
+      ],
+      [
+       "Reducing the cost of health & aged care",
+       5
+      ],
+      [
+       "Reducing the cost of school & tertiary education fees",
+       3
+      ],
+      [
+       "Unsure",
+       3
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 12)"
+    }
+   ]
+  },
+  {
+   "id": "immigration-priority-area",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Thinking about the immigration & population growth specifically, which of the following is most important in your view? [Select up to three]",
+   "notes": "Asked only of those who picked immigration among their top issues (27% of the sample); the base count is not printed.",
+   "tables": [
+    {
+     "title": "Voters who chose immigration as a priority issue",
+     "page": " (page 13)",
+     "rows": [
+      [
+       "Lowering the total number of people arriving each year",
+       51
+      ],
+      [
+       "Ensuring migrants integrate and respect Australian values",
+       23
+      ],
+      [
+       "Prioritising skilled workers for the jobs we actually need",
+       9
+      ],
+      [
+       "Easing the pressure on rent and house prices",
+       9
+      ],
+      [
+       "Making sure hospitals and roads can cope with growth",
+       4
+      ],
+      [
+       "Shifting growth to regional areas and away from big cities",
+       3
+      ],
+      [
+       "Unsure",
+       1
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 13)"
+    }
+   ]
+  },
+  {
+   "id": "class-identity",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "When you think about your place in Australian society, which of the following best describes how you identify?",
+   "notes": "The by-vote chart prints no 'prefer not to say' segment for One Nation or Greens voters; those cells are left empty.",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 26)",
+     "rows": [
+      [
+       "Upper class",
+       2
+      ],
+      [
+       "Upper middle class",
+       12
+      ],
+      [
+       "Middle class",
+       34
+      ],
+      [
+       "Lower middle class",
+       12
+      ],
+      [
+       "Working class",
+       20
+      ],
+      [
+       "I don't think of myself in terms of class",
+       19
+      ],
+      [
+       "Prefer not to say",
+       1
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 26)"
+    },
+    {
+     "title": "By vote",
+     "page": " (page 27)",
+     "headers": [
+      "Vote",
+      "Upper class",
+      "Upper middle class",
+      "Middle class",
+      "Lower middle class",
+      "Working class",
+      "I don't think of myself in terms of class",
+      "Prefer not to say"
+     ],
+     "rows": [
+      [
+       "Coalition",
+       1,
+       18,
+       45,
+       7,
+       12,
+       16,
+       1
+      ],
+      [
+       "Labor",
+       4,
+       13,
+       35,
+       14,
+       20,
+       14,
+       0
+      ],
+      [
+       "One Nation",
+       1,
+       10,
+       34,
+       14,
+       21,
+       19,
+       null
+      ],
+      [
+       "Greens",
+       0,
+       10,
+       18,
+       17,
+       39,
+       15,
+       null
+      ],
+      [
+       "Another party",
+       2,
+       4,
+       39,
+       7,
+       18,
+       29,
+       2
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 27)"
+    },
+    {
+     "title": "Major-party voters moving to One Nation",
+     "page": " (page 28)",
+     "headers": [
+      "Group",
+      "Upper class",
+      "Upper middle class",
+      "Middle class",
+      "Lower middle class",
+      "Working class",
+      "I don't think of myself in terms of class",
+      "Prefer not to say"
+     ],
+     "rows": [
+      [
+       "Major party to One Nation",
+       1,
+       8,
+       35,
+       14,
+       20,
+       22,
+       0
+      ],
+      [
+       "Liberal to One Nation",
+       1,
+       11,
+       37,
+       14,
+       16,
+       20,
+       0
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 28)"
+    }
+   ]
+  },
+  {
+   "id": "government-reform-view",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Which of the following best describes your view on Government reform and structure?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 29)",
+     "rows": [
+      [
+       "The current system is working well - nothing needs to be done",
+       8
+      ],
+      [
+       "Reform is needed but can be done from inside the system",
+       48
+      ],
+      [
+       "Institutions and laws need to be completely rebuilt",
+       30
+      ],
+      [
+       "Unsure",
+       13
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 29)"
+    },
+    {
+     "title": "By vote",
+     "page": " (page 30)",
+     "headers": [
+      "Vote",
+      "The current system is working well - nothing needs to be done",
+      "Reform is needed but can be done from inside the system",
+      "Institutions and laws need to be completely rebuilt",
+      "Unsure"
+     ],
+     "rows": [
+      [
+       "Coalition",
+       11,
+       48,
+       27,
+       14
+      ],
+      [
+       "Labor",
+       16,
+       61,
+       12,
+       11
+      ],
+      [
+       "One Nation",
+       4,
+       35,
+       49,
+       12
+      ],
+      [
+       "Greens",
+       5,
+       60,
+       27,
+       9
+      ],
+      [
+       "Another party",
+       0,
+       44,
+       45,
+       11
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 30)"
+    },
+    {
+     "title": "By class",
+     "page": " (page 31)",
+     "headers": [
+      "Class",
+      "The current system is working well - nothing needs to be done",
+      "Reform is needed but can be done from inside the system",
+      "Institutions and laws need to be completely rebuilt",
+      "Unsure"
+     ],
+     "rows": [
+      [
+       "Upper / upper middle class",
+       18,
+       51,
+       20,
+       10
+      ],
+      [
+       "Middle class",
+       11,
+       55,
+       25,
+       10
+      ],
+      [
+       "Lower middle class",
+       6,
+       51,
+       37,
+       6
+      ],
+      [
+       "Working class",
+       5,
+       45,
+       37,
+       13
+      ],
+      [
+       "I don't think of myself in terms of class",
+       2,
+       37,
+       34,
+       27
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 31)"
+    }
+   ]
+  },
+  {
+   "id": "wealth-gap-growing",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Do you feel like the gap between the wealthiest Australians and everyday people is growing?",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 32)",
+     "rows": [
+      [
+       "The wealth gap is growing a lot",
+       47
+      ],
+      [
+       "The wealth gap is growing a little",
+       26
+      ],
+      [
+       "The wealth gap is about the same",
+       15
+      ],
+      [
+       "The wealth gap is shrinking a little",
+       3
+      ],
+      [
+       "The wealth gap is shrinking a lot",
+       2
+      ],
+      [
+       "Unsure",
+       7
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 32)"
+    }
+   ]
+  },
+  {
+   "id": "party-leader-favourability",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Below are a number of figures and organisation in political and popular culture. For each, can you say whether you have heard of them, and if so, if you have a favourable or unfavourable view of them?",
+   "notes": "Read off the report's stacked-bar chart; segments as printed, with the chart's own net column (favourable minus unfavourable, which Spectre computes before rounding, so a row's printed segments can differ from its net by a point).",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 21)",
+     "headers": [
+      "Figure",
+      "Strongly favourable",
+      "Slightly favourable",
+      "Never heard of",
+      "Neutral / unsure",
+      "Slightly unfavourable",
+      "Strongly unfavourable",
+      "Net (printed)"
+     ],
+     "rows": [
+      [
+       "One Nation",
+       26,
+       19,
+       4,
+       15,
+       9,
+       27,
+       9
+      ],
+      [
+       "Pauline Hanson",
+       26,
+       17,
+       3,
+       14,
+       9,
+       31,
+       4
+      ],
+      [
+       "The Federal Labor Party",
+       14,
+       18,
+       2,
+       19,
+       14,
+       32,
+       -14
+      ],
+      [
+       "The Federal Liberal Party",
+       11,
+       20,
+       2,
+       25,
+       18,
+       24,
+       -11
+      ],
+      [
+       "Anthony Albanese",
+       14,
+       17,
+       2,
+       15,
+       16,
+       36,
+       -22
+      ],
+      [
+       "The Greens",
+       13,
+       16,
+       2,
+       23,
+       13,
+       32,
+       -16
+      ],
+      [
+       "Angus Taylor",
+       11,
+       17,
+       15,
+       32,
+       9,
+       16,
+       3
+      ],
+      [
+       "Jim Chalmers",
+       11,
+       11,
+       14,
+       29,
+       11,
+       23,
+       -12
+      ],
+      [
+       "Matt Canavan",
+       9,
+       12,
+       22,
+       35,
+       9,
+       14,
+       -2
+      ],
+      [
+       "The ‘Teal’ Independents",
+       7,
+       13,
+       15,
+       33,
+       12,
+       21,
+       -13
+      ],
+      [
+       "Chris Bowen",
+       7,
+       10,
+       17,
+       33,
+       9,
+       25,
+       -17
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 21)"
+    },
+    {
+     "title": "Net favourability by vote",
+     "page": " (page 23)",
+     "headers": [
+      "Figure",
+      "Coalition",
+      "Labor",
+      "One Nation",
+      "Greens",
+      "Another party"
+     ],
+     "rows": [
+      [
+       "One Nation",
+       21,
+       -42,
+       91,
+       -46,
+       -18
+      ],
+      [
+       "Pauline Hanson",
+       12,
+       -38,
+       91,
+       -77,
+       -18
+      ],
+      [
+       "Angus Taylor",
+       52,
+       -20,
+       11,
+       -37,
+       -33
+      ],
+      [
+       "Matt Canavan",
+       28,
+       -19,
+       11,
+       -24,
+       -30
+      ],
+      [
+       "The Federal Liberal Party",
+       60,
+       -39,
+       -5,
+       -69,
+       -65
+      ],
+      [
+       "The ‘Teal’ Independents",
+       -29,
+       13,
+       -37,
+       4,
+       13
+      ],
+      [
+       "Jim Chalmers",
+       -33,
+       38,
+       -43,
+       -1,
+       -14
+      ],
+      [
+       "The Federal Labor Party",
+       -42,
+       73,
+       -71,
+       -4,
+       -26
+      ],
+      [
+       "Chris Bowen",
+       -38,
+       33,
+       -50,
+       -7,
+       -13
+      ],
+      [
+       "The Greens",
+       -43,
+       11,
+       -64,
+       83,
+       -17
+      ],
+      [
+       "Anthony Albanese",
+       -48,
+       61,
+       -76,
+       -9,
+       -29
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 23)"
+    }
+   ]
+  },
+  {
+   "id": "party-leader-favourability",
+   "waveDate": "2026-07-23",
+   "dateStart": "2026-07-11",
+   "dateEnd": "2026-07-23",
+   "published": "2026-07-27T10:33",
+   "sample": 1434,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026-lrxjw",
+   "question": "Below are a number of figures and organisation in political and popular culture. For each, can you say whether you have heard of them, and if so, if you have a favourable or unfavourable view of them?",
+   "notes": "Read off the report's stacked-bar chart; segments as printed, with the chart's own net column (favourable minus unfavourable, which Spectre computes before rounding, so a row's printed segments can differ from its net by a point).",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 15)",
+     "headers": [
+      "Figure",
+      "Strongly favourable",
+      "Slightly favourable",
+      "Never heard of",
+      "Neutral / unsure",
+      "Slightly unfavourable",
+      "Strongly unfavourable",
+      "Net (printed)"
+     ],
+     "rows": [
+      [
+       "One Nation",
+       22,
+       19,
+       2,
+       19,
+       7,
+       31,
+       2
+      ],
+      [
+       "Pauline Hanson",
+       23,
+       18,
+       1,
+       16,
+       10,
+       32,
+       -1
+      ],
+      [
+       "The Federal Labor Party",
+       18,
+       20,
+       1,
+       20,
+       13,
+       29,
+       -4
+      ],
+      [
+       "The Federal Liberal Party",
+       12,
+       20,
+       1,
+       27,
+       17,
+       22,
+       -7
+      ],
+      [
+       "Anthony Albanese",
+       16,
+       17,
+       1,
+       19,
+       15,
+       32,
+       -14
+      ],
+      [
+       "The Greens",
+       13,
+       19,
+       1,
+       25,
+       13,
+       29,
+       -10
+      ],
+      [
+       "Angus Taylor",
+       11,
+       15,
+       8,
+       34,
+       14,
+       19,
+       -7
+      ],
+      [
+       "Jim Chalmers",
+       10,
+       14,
+       9,
+       33,
+       13,
+       22,
+       -11
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-July-26-Spectre-Strategy.pdf (page 15)"
+    },
+    {
+     "title": "Net favourability by vote",
+     "page": " (page 17)",
+     "headers": [
+      "Figure",
+      "Coalition",
+      "Labor",
+      "One Nation",
+      "Greens",
+      "Other"
+     ],
+     "rows": [
+      [
+       "One Nation",
+       18,
+       -37,
+       84,
+       -60,
+       -37
+      ],
+      [
+       "Pauline Hanson",
+       11,
+       -43,
+       89,
+       -67,
+       -44
+      ],
+      [
+       "The Federal Liberal Party",
+       69,
+       -39,
+       -9,
+       -33,
+       -51
+      ],
+      [
+       "Angus Taylor",
+       49,
+       -26,
+       -4,
+       -26,
+       -52
+      ],
+      [
+       "The Federal Labor Party",
+       -36,
+       82,
+       -65,
+       6,
+       -22
+      ],
+      [
+       "The Greens",
+       -32,
+       18,
+       -58,
+       89,
+       -20
+      ],
+      [
+       "Jim Chalmers",
+       -25,
+       42,
+       -50,
+       -11,
+       -31
+      ],
+      [
+       "Anthony Albanese",
+       -45,
+       68,
+       -67,
+       -6,
+       -31
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-July-26-Spectre-Strategy.pdf (page 17)"
+    }
+   ]
+  },
+  {
+   "id": "party-leader-favourability",
+   "waveDate": "2026-11-03",
+   "dateStart": "2026-10-28",
+   "dateEnd": "2026-11-03",
+   "published": "2026-11-09T09:13",
+   "sample": 2093,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-november-2026-lrxjw-682xb",
+   "question": "Below are a number of figures and organisation in political and popular culture. For each, can you say whether you have heard of them, and if so, if you have a favourable or unfavourable view of them?",
+   "notes": "Read off the report's stacked-bar chart; segments as printed, with the chart's own net column (favourable minus unfavourable, which Spectre computes before rounding, so a row's printed segments can differ from its net by a point). From November the chart folds 'unsure' into 'never heard of' rather than 'neutral'. The tracker's April, July and December 2025 nets come from waves Spectre posted no favourability chart for.",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 15)",
+     "headers": [
+      "Figure",
+      "Strongly favourable",
+      "Slightly favourable",
+      "Never heard of / unsure",
+      "Neutral",
+      "Slightly unfavourable",
+      "Strongly unfavourable",
+      "Net (printed)"
+     ],
+     "rows": [
+      [
+       "One Nation",
+       23,
+       18,
+       3,
+       14,
+       9,
+       34,
+       -1
+      ],
+      [
+       "The Federal Liberal Party",
+       13,
+       20,
+       5,
+       23,
+       19,
+       19,
+       -5
+      ],
+      [
+       "The Greens",
+       11,
+       21,
+       4,
+       21,
+       13,
+       30,
+       -11
+      ],
+      [
+       "The Federal Labor Party",
+       12,
+       18,
+       4,
+       17,
+       15,
+       34,
+       -18
+      ],
+      [
+       "Angus Taylor",
+       9,
+       18,
+       17,
+       27,
+       15,
+       14,
+       -2
+      ],
+      [
+       "Pauline Hanson",
+       24,
+       17,
+       3,
+       12,
+       9,
+       35,
+       -4
+      ],
+      [
+       "Jim Chalmers",
+       6,
+       13,
+       18,
+       25,
+       13,
+       25,
+       -19
+      ],
+      [
+       "Anthony Albanese",
+       12,
+       17,
+       3,
+       14,
+       16,
+       38,
+       -25
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf (page 15)"
+    },
+    {
+     "title": "Net favourability, each wave (the report's approval tracker)",
+     "page": " (page 16)",
+     "headers": [
+      "Figure",
+      "Apr 2025",
+      "Jul 2025",
+      "Dec 2025",
+      "Apr 2026",
+      "Jul 2026",
+      "Nov 2026"
+     ],
+     "rows": [
+      [
+       "Anthony Albanese",
+       -6,
+       4,
+       -9,
+       -22,
+       -14,
+       -25
+      ],
+      [
+       "Pauline Hanson",
+       -8,
+       -15,
+       -6,
+       4,
+       -1,
+       -4
+      ],
+      [
+       "Federal Labor",
+       0,
+       9,
+       -4,
+       -14,
+       -4,
+       -18
+      ],
+      [
+       "Federal Liberals",
+       -2,
+       -3,
+       -9,
+       -11,
+       -7,
+       -5
+      ],
+      [
+       "One Nation",
+       -11,
+       -15,
+       -7,
+       9,
+       2,
+       -1
+      ],
+      [
+       "Greens",
+       -14,
+       -10,
+       -21,
+       -16,
+       -10,
+       -11
+      ],
+      [
+       "Angus Taylor",
+       null,
+       null,
+       null,
+       3,
+       -7,
+       -2
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf (page 16)"
+    }
+   ]
+  },
+  {
+   "id": "state-premier-favourability",
+   "waveDate": "2026-04-08",
+   "dateStart": "2026-04-02",
+   "dateEnd": "2026-04-08",
+   "published": "2026-04-19T12:25",
+   "sample": 1002,
+   "url": "https://www.spectrestrategy.com/blog-3-1/australian-federal-political-update-april-2026",
+   "question": "Below are a number of figures and organisation in political and popular culture. For each, can you say whether you have heard of them, and if so, if you have a favourable or unfavourable view of them?",
+   "notes": "Read off the report's stacked-bar chart; segments as printed, with the chart's own net column (favourable minus unfavourable, which Spectre computes before rounding, so a row's printed segments can differ from its net by a point).",
+   "tables": [
+    {
+     "title": "All voters",
+     "page": " (page 24)",
+     "headers": [
+      "Figure",
+      "Strongly favourable",
+      "Slightly favourable",
+      "Never heard of",
+      "Neutral / unsure",
+      "Slightly unfavourable",
+      "Strongly unfavourable",
+      "Net (printed)"
+     ],
+     "rows": [
+      [
+       "David Crisafulli",
+       24,
+       21,
+       7,
+       19,
+       11,
+       17,
+       18
+      ],
+      [
+       "Chris Minns",
+       17,
+       22,
+       11,
+       29,
+       14,
+       7,
+       18
+      ],
+      [
+       "Roger Cook",
+       11,
+       21,
+       7,
+       24,
+       13,
+       25,
+       -6
+      ],
+      [
+       "Jacinta Allan",
+       8,
+       16,
+       8,
+       18,
+       13,
+       36,
+       -25
+      ]
+     ],
+     "source": "https://www.spectrestrategy.com/s/Political-Update-April-26-Spectre-Strategy.pdf (page 24)"
+    }
+   ]
+  }
+ ]
+}
