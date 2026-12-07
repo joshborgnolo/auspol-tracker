@@ -240,7 +240,10 @@ export function aggregate(D, year, result) {
   if (!t || t.miss.alp == null || t.miss.lnp == null || t.miss.oth == null) return null;
   const at = (k) => (t.lanes.includes(k) && t.miss[k] != null ? r2(t.close[k] + t.miss[k]) : null);
   const row = primaryRow({ alp: at("alp"), lnp: at("lnp"), grn: at("grn"), onp: at("onp"), oth: at("oth") }, result);
-  return { v: row.v, miss: row.miss, tpp: t.miss.tpp == null ? null : [r2(t.close.tpp + t.miss.tpp), r2(t.miss.tpp)] };
+  /* the model's own 95% margin on each line: the half-width of its last point (1.96 x the month's standard error), which is the estimate the row prints */
+  const half = (k) => { const m = t.series && t.series[k] && t.series[k].at(-1); return m && m[5] != null ? r2(m[5]) : null; };
+  const moe = Object.fromEntries([...PRIM, "tpp"].map((k) => [k, half(k)]));
+  return { v: row.v, miss: row.miss, moe, tpp: t.miss.tpp == null ? null : [r2(t.close.tpp + t.miss.tpp), r2(t.miss.tpp)] };
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
