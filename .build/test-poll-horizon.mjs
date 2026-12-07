@@ -61,7 +61,7 @@ eq(note(A, A.date).lead, "The election is today.", "polling day");
 eq(note(A, A.date).band, "close", "polling day: the final-month figures");
 eq(note(A, shift(A.date, 1)), null, "after polling day: no note");
 eq(note(null, "2027-01-01"), null, "no data: no note");
-ok(/^Tested on the \d+ federal elections from 1972 to \d{4}: /.test(far.how) && / r = 0\.\d\d \(p [=<] [\d.]+, \d+ elections\)\.$/.test(far.how), "the working: the test and this month's r");
+ok(/^Tested on the \d+ federal elections from 1972 to \d{4}, setting the polls’ implied two-party-preferred vote /.test(far.how) && / r = 0\.\d\d \(p [=<] [\d.]+, \d+ elections\)\.$/.test(far.how), "the working: the test and this month's r");
 ok(near.how.includes("In the final month, r = ") || near.how.includes(" months out, r = ") || near.how.includes(" month out, r = "), "the working: the month in words");
 
 /* 3. the words follow the figures */
