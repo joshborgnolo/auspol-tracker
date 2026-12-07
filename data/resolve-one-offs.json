@@ -1,6 +1,6 @@
 {
-  "_about": "Resolve Political Monitor (Resolve Strategic, for The Sydney Morning Herald and The Age) one-off and occasional survey questions that do NOT channel into the auspol-tracker data model (voting intention, leader performance ratings, preferred prime minister, who-will-win expectations, party attributes and descriptors – the standing battery sits in polls.json and data/resolve-political-monitor.csv). Scope: the 48th parliament – waves of 2025-07-18 onward, the 18 Resolve waves on file in polls.json (latest: 2026-11-07; the 2025-08-16 and 2025-09-13 articles carried no topical questions). The Monitor publishes no questionnaire and no machine-readable one-off feed, so every wave's SMH/Age article (the url on the polls.json row) is the source: figures are the article's printed numbers verbatim (verbal figures like 'two in three' are noted in the entry's notes, never converted to numerals), question texts are our concise labels, and earlier readings cited only as trend references ride the notes rather than becoming entries of their own. Hand-curated like data/newspoll-one-offs.json; checked by .build/resolve-oneoffs.mjs – hand-edit the entries, never the generated field or key order.",
-  "generated": "2026-11-07",
+  "_about": "Resolve Political Monitor (Resolve Strategic, for The Sydney Morning Herald and The Age) one-off and occasional survey questions that do NOT channel into the auspol-tracker data model (voting intention, leader performance ratings, preferred prime minister, who-will-win expectations, party attributes and descriptors – the standing battery sits in polls.json and data/resolve-political-monitor.csv). Scope: the 48th parliament – waves of 2025-07-18 onward, the 19 Resolve waves on file in polls.json (latest: 2026-12-05; the 2025-08-16 and 2025-09-13 articles carried no topical questions). The Monitor publishes no questionnaire and no machine-readable one-off feed, so every wave's SMH/Age article (the url on the polls.json row) is the source: figures are the article's printed numbers verbatim (verbal figures like 'two in three' are noted in the entry's notes, never converted to numerals), question texts are our concise labels, and earlier readings cited only as trend references ride the notes rather than becoming entries of their own. Hand-curated like data/newspoll-one-offs.json; checked by .build/resolve-oneoffs.mjs – hand-edit the entries, never the generated field or key order.",
+  "generated": "2026-12-05",
   "_readme": "Emission rules:\n- Scope: topical/occasional questions only. Excluded standing battery (channeled elsewhere): primary vote (incl. leadership-scenario primaries), leaders' good/poor performance, net likeability, preferred PM (two- and three-way), who-will-win, party attributes/descriptors, personal well-being index, vote firmness.\n- One entry per question per wave. A question asked in several waves shares one id and becomes a series (most-important-issue, cgt-discount-removal, negative-gearing-restriction, trust-tax-increase, lower-house-prices, cost-of-living-blame, immigration-level, preferred-coalition-leader).\n- Six ids are shared with the other houses' stores where the construct is the same question: immigration-level (SEC Newgate), gender-quotas-coalition, liberal-direction, economy-outlook-6m, preferred-coalition-leader (Essential), most-important-issue (News24).\n- All figures are all-voters percentages printed in the wave's article; cells a wave never printed are null – never inferred from complements or trend sentences. Verbal-only figures ('two in three', 'almost a third', 'the third opposed', 'one in five') are covered by notes; the bar stays blank unless a numeral was also printed.\n- Trend history printed in a later article (e.g. 'up from 48 per cent in December') lives in the entry's notes as printed context, not as a new wave entry.\n- tables: the page's row shape – [label, ...values] with optional headers on crosstabbed reads; the first table is always the all-voters headline read. source repeats the wave article url for provenance.",
   "entries": [
     {
@@ -2212,6 +2212,172 @@
               30,
               18,
               17
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lower-house-prices",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Do you support or oppose lower house prices?",
+      "notes": "The chart labels the middle group undecided/neutral. The article says support was 54 per cent when the question was first asked in June. Figures from the wave's sister story (the tables' source), published 5:41pm on 7 December.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.smh.com.au/politics/federal/voters-cheer-housing-cooldown-as-rba-prepares-to-keep-rates-on-hold-20261207-p61kap.html",
+          "headers": null,
+          "rows": [
+            [
+              "Support",
+              62
+            ],
+            [
+              "Oppose",
+              9
+            ],
+            [
+              "Neutral or undecided",
+              29
+            ]
+          ]
+        },
+        {
+          "title": "By vote",
+          "source": "https://www.smh.com.au/politics/federal/voters-cheer-housing-cooldown-as-rba-prepares-to-keep-rates-on-hold-20261207-p61kap.html",
+          "headers": [
+            "",
+            "Labor voters",
+            "Coalition voters",
+            "Greens voters",
+            "ONP voters"
+          ],
+          "rows": [
+            [
+              "Support",
+              78,
+              57,
+              71,
+              53
+            ],
+            [
+              "Undecided/neutral",
+              18,
+              32,
+              26,
+              32
+            ],
+            [
+              "Oppose",
+              3,
+              10,
+              3,
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cgt-discount-removal",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Do you support or oppose removing the 50 per cent capital gains tax discount?",
+      "notes": "Chart wording: stopping the current 50% discount on capital gains tax payable on investments and investment properties from July 2027, and replacing it with an inflation-adjusted gains tax model. The undecided group was described as undecided or neutral. Figures from the wave's sister story (the tables' source), published 5:41pm on 7 December.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.smh.com.au/politics/federal/voters-cheer-housing-cooldown-as-rba-prepares-to-keep-rates-on-hold-20261207-p61kap.html",
+          "headers": null,
+          "rows": [
+            [
+              "Support",
+              35
+            ],
+            [
+              "Oppose",
+              18
+            ],
+            [
+              "Undecided",
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "negative-gearing-restriction",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Do you support or oppose restricting negative gearing?",
+      "notes": "Chart wording: restricting the negative gearing discount that allows those making a loss on investment property rental income to new homes only from July 2027. The undecided group was described as undecided or neutral. Figures from the wave's sister story (the tables' source), published 5:41pm on 7 December.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.smh.com.au/politics/federal/voters-cheer-housing-cooldown-as-rba-prepares-to-keep-rates-on-hold-20261207-p61kap.html",
+          "headers": null,
+          "rows": [
+            [
+              "Support",
+              32
+            ],
+            [
+              "Oppose",
+              21
+            ],
+            [
+              "Undecided",
+              47
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trust-tax-increase",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Do you support or oppose increasing tax rates on trusts?",
+      "notes": "Framed as a minimum 30 per cent tax on income from family trusts (chart wording: a change to family trusts so that any income derived from them is taxed at minimum of 30%). The undecided group was described as undecided or neutral. Figures from the wave's sister story (the tables' source), published 5:41pm on 7 December.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.smh.com.au/politics/federal/voters-cheer-housing-cooldown-as-rba-prepares-to-keep-rates-on-hold-20261207-p61kap.html",
+          "headers": null,
+          "rows": [
+            [
+              "Support",
+              32
+            ],
+            [
+              "Oppose",
+              24
+            ],
+            [
+              "Undecided",
+              44
             ]
           ]
         }

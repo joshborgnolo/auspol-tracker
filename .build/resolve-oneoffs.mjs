@@ -38,9 +38,7 @@ const REVIEW_GRACE_DAYS = 7;
 
 /* Waves whose articles were read and carried NO topical questions – the
    tripwire's whitelist. Extend only after reading the wave's article. */
-export const NO_TOPICALS = new Set(["2025-08-16", "2025-09-13",
-  "2026-12-05", // both 7 Dec stories embed only standard monitor charts (q5, q19, q22)
-]);
+export const NO_TOPICALS = new Set(["2025-08-16", "2025-09-13"]);
 
 const ENTRY_KEYS = ["id", "waveDate", "dateStart", "dateEnd", "published", "sample",
   "sampleEff", "url", "question", "notes", "tables"];
@@ -100,7 +98,13 @@ for (const e of entries) {
     const tkeys = Object.keys(t);
     if (tkeys.join("|") !== TABLE_KEYS.join("|")) bad(`${tag} table ${ti}: key set/order drift (${tkeys.join("|")})`);
     if (t.title !== null && typeof t.title !== "string") bad(`${tag} table ${ti}: title must be a string or null`);
-    if (t.source !== e.url) bad(`${tag} table ${ti}: source must repeat the entry url`);
+    // a sister story of the same release may carry the wave's charts (7 Dec
+    // 2026: the housing story, slugged the release day, holds them all)
+    const sister = (u) => {
+      const m = /^https:\/\/www\.(?:smh|theage)\.com\.au\/.+-(\d{4})(\d{2})(\d{2})-p[0-9a-z]+\.html$/.exec(u || "");
+      return !!m && e.published && Math.abs(Date.parse(`${m[1]}-${m[2]}-${m[3]}`) - Date.parse(e.published.slice(0, 10))) <= 3 * 86400000;
+    };
+    if (t.source !== e.url && !sister(t.source)) bad(`${tag} table ${ti}: source must repeat the entry url or be a sister story of the release`);
     if (t.headers !== null && (!Array.isArray(t.headers) || t.headers[0] !== "")) {
       bad(`${tag} table ${ti}: headers must be null or start with ""`);
     }

@@ -123,6 +123,8 @@ export function sampleOf(text) {
     /\bsurveyed\s+(\d,?\d{3})\s+(?:voters|respondents|Australians|people)/i,
     /\bsample\s+of\s+(\d,?\d{3})\b/i,
     /\bsurvey\s+of\s+(?!more than |over |about |around |almost |nearly )(\d,?\d{3})\s+(?:voters|respondents|Australians|people)\b/i,
+    // "62 per cent of 2250 respondents supported" (7 Dec 2026 sister story)
+    /\bper\s+cent\s+of\s+(?<![\d,])(\d,?\d{3})\s+(?:voters|respondents)\b/i,
   ];
   for (const p of pats) {
     const m = text.match(p);
@@ -258,7 +260,9 @@ async function main() {
     && Date.now() - Date.parse(lastP.published ?? lastP.date) < 14 * DAY
     && !(lastA.detail?.han && ["alb", "opp", "han"].every((k) => lastA.detail?.fav?.[k] != null)) ? lastA : null;
   const status = { stamped: [], pending: [], leaders: [], warnings: [] };
-  if (!todo.length && !lead) { console.log("RESOLVE_READ_STATUS " + JSON.stringify(status)); return; }
+  const sampleDue = D.polls.some((p) => p.pollster === "Resolve" && p.assimilated && p.dateStart && p.published
+    && (p.sample == null || p.sampleNotStated) && Date.now() - Date.parse(p.published.slice(0, 10)) <= 14 * DAY);
+  if (!todo.length && !lead && !sampleDue) { console.log("RESOLVE_READ_STATUS " + JSON.stringify(status)); return; }
 
   const stories = storiesOf(await get(TOPIC));
   const dwCache = new Map();
@@ -308,12 +312,40 @@ async function main() {
     const { date, published, fieldworkPending, dateStart, ...rest } = row;
     const stamped = { date, published: sydney(first.pub), dateStart: src.win.dateStart, ...rest };
     stamped.url = src.url;
-    if (src.n) stamped.sample = src.n;
+    const n = src.n ?? read.find((r) => r.n)?.n;
+    if (n) stamped.sample = n;
     for (const k of Object.keys(row)) delete row[k];
     Object.assign(row, stamped);
     changed = true;
     status.stamped.push({ date: row.date, was: shift ? was : undefined, dateStart: row.dateStart, published: row.published,
-      sample: src.n, url: src.url, phrase: src.win.phrase });
+      sample: n, url: src.url, phrase: src.win.phrase });
+  }
+  /* The sample, for a fortnight after release: the window story may not
+     state it while a sister story does (7 Dec 2026: "62 per cent of 2250
+     respondents", a later housing story). A stated count replaces a
+     placeholder; with none stated two days on, the row takes the house's
+     last stated count marked sampleNotStated ("~2,250", "sample
+     undisclosed"; user call 2026-12-07). */
+  const resolveRows = D.polls.filter((p) => p.pollster === "Resolve");
+  for (const row of resolveRows) {
+    if (!row.assimilated || !row.dateStart || !row.published || (row.sample != null && !row.sampleNotStated)) continue;
+    const pubDay = row.published.slice(0, 10), age = Date.now() - Date.parse(pubDay);
+    if (age > 14 * DAY) continue;
+    const read = (await readDay(pubDay)).sort((a, b) => (a.pub || "").localeCompare(b.pub || ""));
+    const n = read.find((r) => r.n)?.n;
+    const usual = resolveRows.filter((p) => p.date < row.date && p.sample && !p.sampleNotStated).at(-1)?.sample;
+    const next = n ? { sample: n } : row.sample == null && usual && age > 2 * DAY ? { sample: usual, sampleNotStated: true } : null;
+    if (!next || (next.sample === row.sample && !!next.sampleNotStated === !!row.sampleNotStated)) continue;
+    const out = {};
+    for (const [k, v] of Object.entries(row)) {
+      if (k === "sampleNotStated") continue;
+      out[k] = k === "sample" ? next.sample : v;
+      if (k === "sample" && next.sampleNotStated) out.sampleNotStated = true;
+    }
+    for (const k of Object.keys(row)) delete row[k];
+    Object.assign(row, out);
+    changed = true;
+    (status.samples ??= []).push({ date: row.date, ...next, url: n ? read.find((r) => r.n).url : undefined });
   }
   if (lead) {
     const vi = D.polls.find((p) => p.pollster === "Resolve" && p.date === lead.date);

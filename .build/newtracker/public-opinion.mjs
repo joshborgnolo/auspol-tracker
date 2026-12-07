@@ -921,6 +921,7 @@ export const FEATURES = {
     { kind: "stack", mode: "compare", key: "cgt", title: "Do voters back cutting the capital gains tax discount?", names: ["support", "oppose"],
       tally: ["support leads", "opposition leads"],
       items: [
+        { ref: R("cgt-discount-removal", "resolve", "2026-12-05"), wording: "Replacing the 50% discount with indexation from July 2027" },
         { ref: R("cgt-discount-removal", "resolve", "2026-08-15"), wording: "Removing the 50% discount" },
         { ref: R("cgt-changes-support", "secnewgate"), wording: "The budget’s changes, described in full" },
         { ref: R("tax-measures-tracker-2026-06", "demosau"), wideRow: 1, wording: "Scrapping the 50% discount for indexation" },
@@ -934,6 +935,7 @@ export const FEATURES = {
     { kind: "stack", mode: "compare", key: "negative-gearing", title: "Do voters back limiting negative gearing?", names: ["support", "oppose"],
       tally: ["support leads", "opposition leads"],
       items: [
+        { ref: R("negative-gearing-restriction", "resolve", "2026-12-05"), wording: "Restricting it to new homes from July 2027" },
         { ref: R("negative-gearing-restriction", "resolve", "2026-08-15"), wording: "Restricting it to new homes" },
         { ref: R("tax-measures-tracker-2026-06", "demosau"), wideRow: 0, wording: "Ending it for existing homes bought from 12 May" },
         { ref: R("negative-gearing-restriction", "resolve", "2026-06-13"), wording: "Restricting it to new homes" },
@@ -960,7 +962,7 @@ export const FEATURES = {
       items: [
         { ref: R("house-prices-direction", "newspoll"), wording: "Prices staying the same or rising, or falling?",
           sides: { a: ["Decrease"], b: ["Stay the same or increase"] } },
-        { ref: R("lower-house-prices", "resolve", "2026-09-12"), wording: "Support or oppose lower house prices?",
+        { ref: R("lower-house-prices", "resolve", "2026-12-05"), wording: "Support or oppose lower house prices?",
           sides: { a: ["Support"], b: ["Oppose"] } },
       ],
       note: "Asked as a choice between steady prices and falling ones, most pick steady; asked about ‘lower house prices’ alone, most say yes." },

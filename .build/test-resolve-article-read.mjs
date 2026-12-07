@@ -34,6 +34,8 @@ const decPerf = "In contrast, Taylor’s total “good” score was steady on 42
 eq("Dec 2026: performance from the prose", perfProseOf(decPerf), { opp: { app: 42, dis: 31 }, han: { app: 47, dis: 40 } });
 eq("a stated net that disagrees refuses", perfProseOf("Hanson’s total “good” score was 47 per cent and her total “poor” score was 40 per cent, a net score of plus 9."), {});
 eq("two leaders in one sentence refuse", perfProseOf("Hanson’s total “good” score was 47 per cent, above Taylor, and her total “poor” score was 40 per cent."), {});
+eq("Dec 2026 sister story: '62 per cent of 2250 respondents'", sampleOf("found 62 per cent of 2250 respondents supported policies to bring down house prices"), 2250);
+eq("'an extra 60,000 Australians' is not a sample", sampleOf("will forecast an extra 60,000 Australians will be out of a job"), null);
 eq("window across a month end", win("conducted from September 30 to October 4", "2026-10-05"), ["2026-09-30", "2026-10-04"]);
 eq("day-first window", win("surveyed between 4 and 10 October", "2026-10-11"), ["2026-10-04", "2026-10-10"]);
 eq("window across a year end", win("conducted from December 28 to January 3", "2027-01-04"), ["2026-12-28", "2027-01-03"]);

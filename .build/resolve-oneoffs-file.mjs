@@ -241,13 +241,17 @@ async function main() {
     const pubDay = (row.published ?? new Date(Date.parse(row.date) + DAY).toISOString()).slice(0, 10);
     const cands = stories.filter((s) => storyOnDay(s, pubDay));
     let story = null, text = "", dwIds = [];
+    const chartStory = new Map(); // chart "ID/VERSION" -> the story that embeds it
     for (const s of cands) {
       try {
         const html = await get(s.url);
         const t = textOf(html);
         if (!/Resolve Political Monitor/i.test(t)) continue;
         if (!story) { story = { ...s, html }; text = t; } else text += " " + t;
-        dwIds.push(...(html.match(/datawrapper\.dwcdn\.net\/[A-Za-z0-9]+\/\d+/g) || []));
+        // "ID/VERSION": the match carries the host, which the fetches below add
+        // themselves (with it they asked datawrapper.dwcdn.net/datawrapper.dwcdn.net/…, 404)
+        dwIds.push(...(html.match(/datawrapper\.dwcdn\.net\/[A-Za-z0-9]+\/\d+/g) || []).map((m) => m.replace(/^datawrapper\.dwcdn\.net\//, "")));
+        for (const id of dwIds) if (!chartStory.has(id)) chartStory.set(id, s.url);
       } catch (e) { status.warnings.push(`${s.url}: ${e.message}`); }
     }
     dwIds = [...new Set(dwIds)];
@@ -322,7 +326,8 @@ async function main() {
         url: row.url ?? story.url,
         question: meta.question,
         notes: notesBits.filter(Boolean).join(" ") || null,
-        tables: [{ title: null, source: row.url ?? story.url, headers, rows: rowsOut }],
+        // the table cites the story that embeds the chart (a sister story may)
+        tables: [{ title: null, source: chartStory.get(idp) ?? row.url ?? story.url, headers, rows: rowsOut }],
       };
       store.entries.push(entry);
       storeIds.add(entry.id);

@@ -6900,7 +6900,6 @@
       "pollster": "Resolve",
       "client": "SMH/Age",
       "sample": 2250,
-      "sampleNotStated": true,
       "alp": 25,
       "lnp": 26,
       "grn": 12,
