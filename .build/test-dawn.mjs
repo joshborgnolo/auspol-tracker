@@ -796,6 +796,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undecidedFor({ h: "Another house", b: "F", u: { v: 0, label: "not allowed" } }), "Forced choice", "the Resolve wording change does not leak to other houses");
   eq(undecidedFor({}), "Unreported", "an unreported undecided value is unchanged");
   eq(undecidedFor({ u: { label: "TBC" } }), "TBC", "a pending undecided value says TBC");
+  const phraseFor = vm.runInNewContext(ph.slice(ph.indexOf("function undecidedPhrase(p){"), ph.indexOf("function resultCells(p){")) + ";undecidedPhrase", { num: String });
+  eq(phraseFor({ u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: an excluded share reads as one phrase");
+  eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
+  eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
+  eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
+  eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included", "phones: an included share reads as one phrase");
+  eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");
+  eq(phraseFor({}), "Undecided share unreported", "phones: an unreported share");
+  eq(phraseFor({ u: { v: null, label: "excluded" } }), "Undecided excluded, share unreported", "phones: excluded, size unreported");
+  eq(phraseFor({ u: { label: "TBC" } }), "Undecided TBC", "phones: pending");
+  ok(!ph.includes("Undecided · "), "no 'Undecided ·' label is left on the polls page");
   const PL = JSON.parse(ph.match(/<script id="polls-data" type="application\/json">([\s\S]*?)<\/script>/)[1]).polls;
   const keys = new Set(PL.map((q) => q.k));
   eq(keys.size, PL.length, "each poll's address is its own");

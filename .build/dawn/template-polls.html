@@ -164,7 +164,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .headings th{text-align:right;font-size:12px;font-weight:500;color:var(--ink2);vertical-align:bottom;border-bottom:1px solid var(--rule2);padding:4px 6px 8px}
 .headings th:nth-child(-n+2),.basis{text-align:left}
 .headings th:first-child{padding-left:0}
-.measure-head abbr,.short-date,.short-sample,.basis-label{display:none}
+.measure-head abbr,.short-date,.short-sample,.basis-long{display:none}
 .poll>th,.poll>td{padding:10px 6px;vertical-align:top;border-bottom:1px solid var(--rule)}
 .poll>th{padding-left:0;text-align:left;font-weight:400}
 .poll{cursor:pointer}
@@ -223,7 +223,7 @@ body[data-f=primary] .headings th{display:none}
 body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
 .measure-head abbr{display:inline;text-decoration:none}.measure-head>span{display:none}
 .poll>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
-.basis-label{display:inline}.basis em{display:inline;margin-left:5px}
+.basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
 }
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
@@ -493,6 +493,15 @@ function undecided(p){
   const share=p.u.v==null?'Share unreported · ':num(p.u.v)+'% ';
   return share+p.u.label;
 }
+/* the same, read on its own (phones, where no column heading names it, and the opened poll) */
+function undecidedPhrase(p){
+  if(p.u?.label==='TBC')return 'Undecided TBC';
+  if(p.u?.label==='not allowed'||p.b==='F')return 'No undecided (choice forced)';
+  if(!p.u)return 'Undecided share unreported';
+  const how=p.u.label+(p.u.label==='excluded'&&p.b==='D+L'?' after leaner':'');
+  if(p.u.v==null)return 'Undecided '+how+', share unreported';
+  return num(p.u.v)+'% undecided '+how;
+}
 function resultCells(p){
   if(F==='primary'){
     const tier=consideration&&ranges(p)[0],shares=tier?tier[0]:p.p;
@@ -502,7 +511,7 @@ function resultCells(p){
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci?'<em>'+ci+'</em>':''}</td>`;
     });
     if(consideration)cells.push('<td class="basis">'+esc(tier?tier[1]:'Voting intention')+'</td>');
-    else cells.push(`<td class="basis"><span class="basis-label">Undecided · </span>${esc(undecided(p))}${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}</td>`);
+    else cells.push(`<td class="basis"><span class="basis-short">${esc(undecided(p))}</span><span class="basis-long">${esc(undecidedPhrase(p))}</span>${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}</td>`);
     return cells.join('');
   }
   return FACETS[F].fig(p).map(cell=>'<td class="value other-cell">'+cell+'</td>').join('');
@@ -590,7 +599,7 @@ function detail(p){
       s+='<div class="key"><span><i></i>This poll</span><span><s></s>Tracker that week</span></div><div class="vs">'+ORDER.map(k=>{const j=PK.indexOf(k),v=p.p[k],m=p.mw[j];if(v==null)return '';return `<span class="nm">${NAME[k]}</span><span class="tr" style="--c:var(--${CV[k]})"><s style="left:${pc(m)}"></s><i style="left:${pc(v)}"></i></span><span class="vl"><b>${num(v)}</b> <span>v ${f1(m)}</span></span>`}).join('')+'</div>'}
     else s+='<p>'+ORDER.map(k=>p.p[k]!=null?NAME[k]+' '+num(p.p[k]):'').filter(Boolean).join(', ')+'.</p>';
     s+=changeSummary(p);
-    s+='<p>Undecided · '+esc(undecided(p))+'.</p>';
+    s+='<p>'+esc(undecidedPhrase(p))+'.</p>';
     const intervals=ORDER.filter(k=>p.p[k]!=null).map(k=>{
       const ci=intervalText(p,p.p[k]);
       return ci?NAME[k]+' '+ci+'%':'';
