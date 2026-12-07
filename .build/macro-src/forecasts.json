@@ -2,11 +2,15 @@
   "_about": "Official forecasts drawn as dashed extensions on the Economy page's inflation and unemployment charts (.build/dawn/economy-data.mjs). Hand-entered from the printed tables; replace each block when a new Statement or budget update lands. Dates are quarter ends.",
   "rba": {
     "name": "RBA forecast",
-    "source": "RBA Statement on Monetary Policy, November 2026, Table 'Output Growth, Unemployment and Inflation Forecasts' (forecasts finalised 28 October 2026)",
+    "source": "RBA Statement on Monetary Policy, November 2026, Table 'Output Growth, Unemployment and Inflation Forecasts' (forecasts finalised 28 October 2026); realWpi is Table 3.1's memo row 'Real Wage Price Index', year-ended, the Wage Price Index deflated by the CPI (read from the forecast-table PDF, forecast-table-2026-11.pdf)",
     "url": "https://www.rba.gov.au/publications/smp/2026/nov/overview.html",
     "unemployment": [
       { "date": "2026-12-31", "v": 4.7 }, { "date": "2027-06-30", "v": 4.8 }, { "date": "2027-12-31", "v": 4.9 },
       { "date": "2028-06-30", "v": 5.0 }, { "date": "2028-12-31", "v": 5.1 }
+    ],
+    "realWpi": [
+      { "date": "2026-12-31", "v": -1.0 }, { "date": "2027-06-30", "v": -0.3 }, { "date": "2027-12-31", "v": 0.6 },
+      { "date": "2028-06-30", "v": 0.6 }, { "date": "2028-12-31", "v": 0.5 }
     ],
     "cpi": [
       { "date": "2026-12-31", "v": 4.5 }, { "date": "2027-06-30", "v": 3.7 }, { "date": "2027-12-31", "v": 2.7 },

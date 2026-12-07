@@ -1138,7 +1138,8 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       dek: "% change on a year earlier, after inflation" + (m.q ? ", quarterly" : ""),
       when: quarterWords(now.date),
       unit: "pct", lanes: [au(rows, m.id === "earn" ? "Wage Price Index" : "Australia", m.id === "earn" ? { abbr: "WPI" } : {}),
-        ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })] : []),
+        ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" }),
+          fcLane(FORECASTS.rba.realWpi, rows.at(-1), FORECASTS.rba, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })] : []),
         ...(m.abroad || []).map(([k, name, abbr, color]) => lane(since(yoyRows(X[k] && X[k].rows), rows[0].date), { id: k, name, abbr, color })),
         ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });

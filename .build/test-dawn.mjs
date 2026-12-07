@@ -2327,6 +2327,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(jr.line.at(-1)[1] + "," + jr.dates.at(-1), "5.1,2028-12-31", "economy: the RBA's unemployment forecast ends at 5.1 in December 2028");
     eq(jr.dates[jr.dates.indexOf("2028-06-30")] && jr.line[jr.dates.indexOf("2028-06-30")][1], 5, "economy: the RBA has 5.0 by June 2028");
     eq(jt.line.at(-1)[1] + "," + jt.dates.at(-1), "5.25,2028-06-30", "economy: Treasury's forecast is 5.25 in June 2028");
+    const er = fc(EC.living.find((m) => m.id === "earn").lanes, "rbaFc");
+    eq(er.line.at(-1)[1] + "," + er.line[1][1] + "," + er.dates.at(-1), "0.5,-1,2028-12-31", "economy: the RBA's real wage forecast opens at -1.0 and ends at 0.5 in December 2028");
     eq(ir.line.at(-1)[1], 2.4, "economy: the RBA's inflation forecast ends at 2.4");
     eq(ig.line.at(-1)[1], -0.1, "economy: its gap from the 2.5 midpoint is -0.1");
     eq([jr, jt, ir, ig].every((l) => l.dash && l.fc > l.line[0][0] && l.dates[0] === EC.jobs.lanes[0].dates.at(-1) || l.dates[0] === EC.inflation.rate[0].dates.at(-1) || l.dates[0] === EC.inflation.gap[0].dates.at(-1)), true, "economy: each forecast is dashed and joins the latest print");
