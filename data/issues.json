@@ -1644,6 +1644,75 @@
      "top3": 8
     }
    }
+  },
+  {
+   "pollster": "Ipsos",
+   "date": "2026-11-17",
+   "dateStart": "2026-11-04",
+   "sample": 1000,
+   "sampleEff": null,
+   "source": "https://www.ipsos.com/sites/default/files/IM_Nat_Nov26_v5.pdf",
+   "read": "report",
+   "question": "pick 3 of 19",
+   "issues": {
+    "col": {
+     "top3": 68
+    },
+    "housing": {
+     "top3": 37
+    },
+    "economy": {
+     "top3": 28
+    },
+    "crime": {
+     "top3": 24
+    },
+    "petrol": {
+     "top3": 24
+    },
+    "health": {
+     "top3": 21
+    },
+    "immigration": {
+     "top3": 19
+    },
+    "poverty": {
+     "top3": 12
+    },
+    "tax": {
+     "top3": 11
+    },
+    "environment": {
+     "top3": 9
+    },
+    "unemployment": {
+     "top3": 8
+    },
+    "personaldebt": {
+     "top3": 8
+    },
+    "population": {
+     "top3": 7
+    },
+    "education": {
+     "top3": 5
+    },
+    "racism": {
+     "top3": 5
+    },
+    "drugs": {
+     "top3": 5
+    },
+    "security": {
+     "top3": 4
+    },
+    "transport": {
+     "top3": 3
+    },
+    "indigenous": {
+     "top3": 3
+    }
+   }
   }
  ],
  "salienceGroups": [
@@ -21598,6 +21667,72 @@
      "oth": 11.43,
      "unsure": 20.28,
      "onp": 25.04
+    }
+   }
+  },
+  {
+   "pollster": "Ipsos",
+   "date": "2026-11-17",
+   "dateStart": "2026-11-04",
+   "sample": 1000,
+   "sampleEff": null,
+   "source": "https://www.ipsos.com/sites/default/files/IM_Nat_Nov26_v5.pdf",
+   "read": "report",
+   "question": "most capable of managing",
+   "options": [
+    "alp",
+    "lnp",
+    "onp",
+    "grn",
+    "oth",
+    "unsure",
+    "none"
+   ],
+   "issues": {
+    "col": {
+     "lnp": 21,
+     "alp": 22,
+     "grn": 9,
+     "onp": 16,
+     "oth": 2,
+     "unsure": 20,
+     "none": 9
+    },
+    "housing": {
+     "lnp": 17,
+     "alp": 22,
+     "grn": 10,
+     "onp": 16,
+     "oth": 3,
+     "unsure": 21,
+     "none": 11
+    },
+    "economy": {
+     "lnp": 25,
+     "alp": 25,
+     "grn": 7,
+     "onp": 15,
+     "oth": 2,
+     "unsure": 19,
+     "none": 7
+    },
+    "crime": {
+     "lnp": 19,
+     "alp": 21,
+     "grn": 7,
+     "onp": 21,
+     "oth": 3,
+     "unsure": 21,
+     "none": 8
+    },
+    "petrol": {
+     "lnp": 19,
+     "alp": 21,
+     "grn": 9,
+     "onp": 16,
+     "oth": 2,
+     "unsure": 21,
+     "none": 12
     }
    }
   },
