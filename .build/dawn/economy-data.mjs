@@ -1013,10 +1013,13 @@ export function fedAverage(f, [a, b] = FED_AVG) {
   if (a < f.from || v.length !== b - a + 1) throw new Error("federal average: " + v.length + " years");
   return v.reduce((s, x) => s + x, 0) / v.length;
 }
-/* the newest actual year, and the Budget's estimate for the one after, when it has one */
-export function spendFederalHead(f) {
-  const last = f.est - 1, a = at(f, last), e = at(f, f.est);
-  return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + (e == null ? "" : "; the Budget expects " + f1(e) + "% in " + fyName(f.est));
+/* the newest actual year against the 1990–2019 average (FED_AVG), in points; a gap under TAX_GAP is
+   "about the same", as the tax chart's heads have it */
+export const fedAvgName = ([a, b] = FED_AVG) => a - 1 + "–" + b;
+export function spendFederalHead(f, avg = fedAverage(f)) {
+  const last = f.est - 1, a = at(f, last), gap = r1(a - avg);
+  const rel = Math.abs(gap) < TAX_GAP ? "about the same as the " + fedAvgName() + " average of " + f1(avg) + "%" : f1(Math.abs(gap)) + " points " + (gap > 0 ? "higher" : "lower") + " than the " + fedAvgName() + " average";
+  return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + ", " + rel;
 }
 export function spendData(sp, brk) {
   const last = sp.projectFrom - 1, R = sp.recent, L = sp.long.AUS;

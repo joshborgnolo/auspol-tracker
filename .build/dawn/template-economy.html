@@ -250,7 +250,7 @@
 <section class="sec" id="spend" data-sec="economy" aria-labelledby="spend-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="spend-h">{{spendHead}}</h2><p class="dek" id="spend-dek">Government spending as a % of GDP, back to 1901</p></header>
+    <header class="hd"><h2 id="spend-h">{{spendHead}}</h2><p class="dek" id="spend-dek">Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1990–91 to 2018–19 average</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="spend-btn" aria-haspopup="true" aria-expanded="false" aria-controls="spend-pop"><b id="spend-name"></b></button><div class="pop" id="spend-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
     <div class="ec-reads" id="spend-reads"></div>
@@ -468,11 +468,11 @@ const taxLit=all=>[...TAXLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Bool
 const taxGrey=all=>all.filter(L=>!TAXLIT.has(L.id)&&L.id!=='oecd');
 const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
 /* spending: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
-const SPEND_VIEWS={long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
+const SPEND_VIEWS={federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1990–91 to 2018–19 average','Australian Government payments'],
+  long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
   recent:['Since 1990','spendRecent','General government spending as a % of GDP; Australia is dashed where the IMF projects','Government spending, Australia and advanced economies'],
-  abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country'],
-  federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1990–91 to 2018–19 average','Australian Government payments']};
-let SPEND_V='long';
+  abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country']};
+let SPEND_V='federal';
 const SPENDLIT=new Map([['au',1],['nzl',2],['usa',3],['gbr',4],['can',0]]);
 const spendAbroadOn=()=>SPEND_V==='abroad';
 const spendAll=()=>DATA.spend[SPEND_V];
