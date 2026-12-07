@@ -135,8 +135,8 @@ export function primaryHead(year, rows) {
 }
 /* the caution every poll-against-result comparison on the page carries (the footnote after the headline) */
 export const CAVEAT = [
-  "Read a final poll against the result with caution. A poll estimates opinion when its fieldwork ran, not the count. Setting one against the other assumes that voters had not since changed their minds, switched parties or already voted; that undecided voters, where a poll left them out, split between parties just as the decided did; and that the people polled were those whose votes were counted. None of that is quite true.",
-  "A poll’s figures are also imprecise. Random sampling alone gives them a margin of error, and weighting widens it. That margin describes opinion at fieldwork, not the result: a gap bigger than it does not make a poll wrong, and one inside it does not make it right. One party in twenty would pass its margin by chance. A poll can also land close by luck."];
+  "A final poll’s estimate should be compared with the election result only with caution. Comparison makes two bold assumptions: (1) that voters do not materially change their voting intentions between responding to pollsters and casting their votes; and (2) that undecided voters ultimately distribute their votes between the parties in the same proportions as decided voters.",
+  "A poll’s estimates are also subject to several sources of uncertainty and error. These include statistical sampling error (the random variation inherent in probability sampling), nonresponse bias, selection bias arising from non-probability sampling, and other sources of survey error, including measurement and weighting error. The conventional statistical margin of error does not capture all these sources of uncertainty and is not strictly applicable to non-probability samples."];
 const FN_AT = /(?:over|under)stated|missed most|primary miss|within a point|nearest|closest|the wrong party/;
 /* a headline as markup, with the footnote marker after the word that makes the comparison */
 export function headHtml(head, controls) {
