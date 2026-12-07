@@ -147,6 +147,7 @@ const NEWS24_FILE = process.env.N24_NEWS24_FILE ?? null;
 // cited by a YouGov row are read each run (~1s each; no ledger, so a run
 // leaves nothing behind to dirty the runner clone).
 const PULSE_TOPIC = "https://www.news24.com.au/topics/news24-pulse";
+const POLITICS_SECTION = "https://www.news24.com.au/politics/australian-politics";
 const PULSE_MAX = 6;
 
 // Candidate-title pre-screen (cheap; the methodology sentence is the gate).
@@ -1639,6 +1640,8 @@ try {
       const audit = await auditN24OneOffs({
         waveEnd, store,
         fetchTopic: async () => (await fetchWithCookies(PULSE_TOPIC)).text,
+        // Pulse stories filed only under Australian politics (6 Dec 2026)
+        fetchMore: [async () => (await fetchWithCookies(POLITICS_SECTION)).text],
         fetchArticle: async (url) => (await fetchNews24Article(url)).html,
         idsOf: n24IdsOf,
         classify: (ids) => n24InfogramFetch(fetchIgEmbed, ids),

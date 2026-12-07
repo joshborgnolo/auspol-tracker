@@ -18,6 +18,9 @@
 export const STANDING_KINDS = new Set(["crosstab", "approvals", "ppm", "tpp", "horserace"]);
 export const MAX_STORIES = 10; // read cap per run; a wave has had 1-4 stories
 const OLDER_RUN = 2; // stop after this many consecutive pre-wave stories
+// the politics section mixes in older features out of date order (the 6 Dec
+// 2026 Chalmers story sat 12th), so it is read deeper and never cut short
+export const MAX_MORE_STORIES = 20;
 
 const storyId = (u) => (String(u ?? "").match(/news-story\/([0-9a-f]{32})/) || [])[1] ?? null;
 
@@ -46,8 +49,12 @@ export function filedSets(store) {
  * @param {(url: string) => Promise<string|null>} o.fetchArticle  article HTML or null
  * @param {(html: string) => string[]} o.idsOf                   Infogram ids in an article
  * @param {(ids: string[]) => Promise<object[]>} o.classify     n24InfogramFetch over the ids
+ * @param {(() => Promise<string>)[]} [o.fetchMore]            further listings (the politics
+ *   section): a Pulse story isn't always tagged Pulse — the 6 Dec 2026 Chalmers story carried
+ *   the wave's economic report card and sat only under Australian politics. A story from
+ *   these counts only when its text names the Pulse.
  */
-export async function auditN24OneOffs({ waveEnd, store, fetchTopic, fetchArticle, idsOf, classify }) {
+export async function auditN24OneOffs({ waveEnd, store, fetchTopic, fetchArticle, idsOf, classify, fetchMore = [] }) {
   const out = { waveEnd, stories: [], unfiled: [], notes: [] };
   if (!waveEnd) { out.notes.push("no YouGov wave to audit against"); return out; }
   const since = Date.parse(`${waveEnd}T00:00:00Z`);
@@ -56,14 +63,24 @@ export async function auditN24OneOffs({ waveEnd, store, fetchTopic, fetchArticle
   try { urls = topicStoryUrls(await fetchTopic()); }
   catch (e) { out.notes.push(`topic page unavailable (${e?.message ?? e})`); return out; }
   if (!urls.length) { out.notes.push("topic page listed no stories"); return out; }
+  const seen = new Set();
+  const listings = [{ urls, pulseOnly: false }];
+  for (const f of fetchMore) {
+    try { listings.push({ urls: topicStoryUrls(await f()), pulseOnly: true }); }
+    catch (e) { out.notes.push(`extra listing unavailable (${e?.message ?? e})`); }
+  }
+  for (const { urls: list, pulseOnly } of listings) {
   let older = 0;
-  for (const url of urls.slice(0, MAX_STORIES)) {
+  for (const url of list.slice(0, pulseOnly ? MAX_MORE_STORIES : MAX_STORIES)) {
+    if (seen.has(url)) continue;
+    seen.add(url);
     const html = await fetchArticle(url);
     if (!html) { out.notes.push(`story ${storyId(url)?.slice(0, 8)} unreadable`); continue; }
     const published = publishedOf(html);
     if (!published) { out.notes.push(`story ${storyId(url)?.slice(0, 8)} has no datePublished`); continue; }
-    if (Date.parse(published) < since) { if (++older >= OLDER_RUN) break; continue; }
+    if (Date.parse(published) < since) { if (++older >= OLDER_RUN && !pulseOnly) break; continue; }
     older = 0;
+    if (pulseOnly && !/News24(?:\.com\.au)?\s+Pulse/i.test(html)) continue;
     const ids = idsOf(html);
     const projects = ids.length ? await classify(ids) : [];
     const oneOffs = projects.filter((p) => !STANDING_KINDS.has(p.kind) && p.state !== "note");
@@ -72,6 +89,7 @@ export async function auditN24OneOffs({ waveEnd, store, fetchTopic, fetchArticle
       if (filed.has(p.id) || skipped.has(p.id) || out.unfiled.some((u) => u.id === p.id)) continue;
       out.unfiled.push({ id: p.id, title: p.title ?? null, kind: p.kind, story: url });
     }
+  }
   }
   return out;
 }

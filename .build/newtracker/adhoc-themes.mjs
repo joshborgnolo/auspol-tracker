@@ -303,6 +303,7 @@ export const THEME_OF = {
   "cost-of-living-blame": "cost-of-living",
   "unexpected-expense-struggle": "cost-of-living",
   "christmas-spending-cutback": "cost-of-living",
+  "government-cost-of-living-performance": "cost-of-living",
   // secnewgate
   "standard-of-living-parents": "cost-of-living",
   "interest-rate-expectations": "cost-of-living",

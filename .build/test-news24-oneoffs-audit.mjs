@@ -74,4 +74,20 @@ await auditN24OneOffs(deps({ one_offs: [] }, {
 assert.equal(read.length, MAX_STORIES);
 console.log("5. read cap: OK");
 
+// 6. the politics section (fetchMore): a Pulse story tagged only there pages
+//    even behind older features; a story not naming the Pulse never counts
+const sec = { pulse: story("chalmers", "f1"), news: story("other-news", "f2"), feat1: story("feature-1", "f3"), feat2: story("feature-2", "f4") };
+const secPages = {
+  [sec.feat1]: article("2026-10-01T00:00:00.000Z", []), [sec.feat2]: article("2026-10-02T00:00:00.000Z", []),
+  [sec.news]: article("2026-10-22T00:00:00.000Z", ["_/newsq"]),
+  [sec.pulse]: article("2026-10-23T00:00:00.000Z", ["_/report"]) + "<p>The News24.com.au Pulse poll, conducted by YouGov</p>",
+};
+a = await auditN24OneOffs(deps({ one_offs: [] }, {
+  fetchMore: [async () => [sec.feat1, sec.feat2, sec.news, sec.pulse, S.main].map((u) => `<a href="${u}">`).join("")],
+  fetchArticle: async (u) => secPages[u] ?? pages[u] ?? null,
+  classify: async (ids) => ids.map((id) => ({ id, title: `T ${id}`, kind: KIND[id] ?? "unmodelled", ...(id === "_/note" ? { state: "note" } : {}) })),
+}));
+assert.deepEqual(a.unfiled.map((u) => u.id), ["_/ext", "_/anti", "_/unemp", "_/report"]);
+console.log("6. politics-section Pulse story: OK");
+
 console.log("test-news24-oneoffs-audit: all pass");
