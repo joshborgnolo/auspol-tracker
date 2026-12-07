@@ -2272,9 +2272,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(fd.fy && fd.annual, "spend: the federal line is read by financial year");
     ok(GS.guard({ ...SPENDDATA, federal: { ...F, v: F.v.map((v) => v + 30) } }, null, SPENDDATA.projectFrom).some((m) => /not below all governments/.test(m)), "spend: federal payments above all governments' spending are refused");
     ok(GS.guard({ ...SPENDDATA, federal: { ...F, est: 2019 } }, null, SPENDDATA.projectFrom).some((m) => /estimates/.test(m)), "spend: estimates that don't start near the present are refused");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 26.2, 26.6], est: 2026 }, 24.7), "Federal government payments were 26.2% of GDP in 2024–25, 1.5 points higher than the 1990–2019 average", "spend: the federal head, against the average in points");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 23.1, 26.6], est: 2026 }, 24.7), "Federal government payments were 23.1% of GDP in 2024–25, 1.6 points lower than the 1990–2019 average", "spend: below the average");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 25.3, 26.6], est: 2026 }, 24.7), "Federal government payments were 25.3% of GDP in 2024–25, about the same as the 1990–2019 average of 24.7%", "spend: within a point is about the same");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 26.2, 26.6], est: 2026 }, 24.7), "Federal government payments were 26.2% of GDP in 2024–25, 1.5 points higher than the 1975–2019 average", "spend: the federal head, against the average in points");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 23.1, 26.6], est: 2026 }, 24.7), "Federal government payments were 23.1% of GDP in 2024–25, 1.6 points lower than the 1975–2019 average", "spend: below the average");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 25.3, 26.6], est: 2026 }, 24.7), "Federal government payments were 25.3% of GDP in 2024–25, about the same as the 1975–2019 average of 24.7%", "spend: within a point is about the same");
     ok(EC.spend.head.federal === E.spendFederalHead(SPENDDATA.federal), "spend: the federal head");
     const row = (y, p, e) => `<w:tr><w:tc><w:t>${y}${e ? " (e)" : ""}</w:t></w:tc>` + ["1", "2", "", "3", "4", String(p), "", "5", "", "6", "7"].map((c) => `<w:tc><w:t>${c}</w:t></w:tc>`).join("") + "</w:tr>";
     const xml = "<w:t>Table 11.1: Australian Government general government sector receipts, payments, net Future Fund earnings</w:t><w:tbl>" + row("1970-71", 18.3) + row("1971-72", 18.5) + "</w:tbl><w:tbl>" + row("1970-71", 18.3) + row("1972-73", 18.8, true) + "</w:tbl><w:t>Table 11.2: other</w:t><w:tbl>" + row("1973-74", 99) + "</w:tbl>";
@@ -2284,9 +2284,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const fy = (y) => fd.line[fd.dates.indexOf(y - 1 + "-07-01")][1].toFixed(1);
     eq([1973, 1976, 1990, 1994, 2008, 2010, 2019, 2021].map(fy).join(), "18.8,24.2,22.9,26.1,23.0,25.7,24.5,31.3", "spend: the federal events' figures");
     eq(Math.max(...F.v).toFixed(1), "31.3", "spend: 2020–21 is the federal record");
-    eq(E.fedAverage(F).toFixed(1), "24.7", "spend: the 1990–91 to 2018–19 federal average");
+    eq(E.fedAverage(F).toFixed(1), "24.7", "spend: the 1975–76 to 2018–19 federal average");
     eq(E.fedAverage({ from: 2000, v: [1, 2, 3, 6] }, [2001, 2003]).toFixed(2), "3.67", "spend: the average takes exactly its years");
-    ok(Sp.federalAvg.label === "1990–91 to 2018–19 average" && Math.abs(Sp.federalAvg.v - E.fedAverage(F)) < 0.01 && Sp.note.federal.includes("1990–91 to 2018–19, 24.7%"), "spend: the federal view's rule is named and in the note");
+    ok(Sp.federalAvg.label === "1975–76 to 2018–19 average" && Math.abs(Sp.federalAvg.v - E.fedAverage(F)) < 0.01 && Sp.note.federal.includes("1975–76 to 2018–19, 24.7%"), "spend: the federal view's rule is named and in the note");
     ok(ev("spendFederal", "1972-12-05").includes("18.8% of GDP in 1972–73 to 24.2% in 1975–76") && ev("spendFederal", "1991-03-01").includes("22.9% of GDP in 1989–90 to 26.1% in 1993–94")
       && ev("spendFederal", "2008-09-15").includes("23.0% of GDP in 2007–08 to 25.7% in 2009–10") && ev("spendFederal", "2020-03-20").includes("24.5% of GDP in 2018–19 to 31.3% in 2020–21, the most on the Budget’s record"), "spend: the federal sentences carry them");
     const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");

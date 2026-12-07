@@ -1005,15 +1005,16 @@ export const spendAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge) =>
   ? "In " + y + " Australian governments spent " + w + " share of GDP among the " + n + " OECD countries here"
   : "In " + y + " Australian governments spent a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries");
 const fyName = (y) => y - 1 + "–" + String(y).slice(2);
-/* the federal view's reference line: the mean of 1990–91 to 2018–19, the financial years from the
-   early-1990s recession to the last before COVID (years named by their end) */
-export const FED_AVG = [1991, 2019];
+/* the federal view's reference line: the mean of 1975–76 to 2018–19, from the first year at today's
+   size (payments rose from 18% of GDP in 1973–74 to 24% in 1975–76) to the last before COVID (years
+   named by their end) */
+export const FED_AVG = [1976, 2019];
 export function fedAverage(f, [a, b] = FED_AVG) {
   const v = f.v.slice(a - f.from, b - f.from + 1);
   if (a < f.from || v.length !== b - a + 1) throw new Error("federal average: " + v.length + " years");
   return v.reduce((s, x) => s + x, 0) / v.length;
 }
-/* the newest actual year against the 1990–2019 average (FED_AVG), in points; a gap under TAX_GAP is
+/* the newest actual year against the 1975–2019 average (FED_AVG), in points; a gap under TAX_GAP is
    "about the same", as the tax chart's heads have it */
 export const fedAvgName = ([a, b] = FED_AVG) => a - 1 + "–" + b;
 export function spendFederalHead(f, avg = fedAverage(f)) {
@@ -1049,7 +1050,7 @@ export function spendData(sp, brk) {
         + sp.projectFrom + " are the IMF’s projections for Australia, not readings.",
       abroad: "General government total expenditure as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last
         + ": later years are projections. A larger share isn’t by itself more waste or more service: countries that pay pensions and health care from the budget, rather than through compulsory private saving or insurance as Australia does in part with superannuation, show more spending. Countries’ series begin when the IMF’s do, some after 2000.",
-      ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year (Budget Paper No. 1, its table of historical data). Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are the Budget’s estimates, not results. The grey rule is the average of " + fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + ", " + f1(fedAverage(sp.federal)) + "%: the years from the early-1990s recession to the last before COVID. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
+      ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year (Budget Paper No. 1, its table of historical data). Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are the Budget’s estimates, not results. The grey rule is the average of " + fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + ", " + f1(fedAverage(sp.federal)) + "%: from the first year federal spending reached roughly today’s size, after its rise under Whitlam, to the last before COVID. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
     },
   };
 }
