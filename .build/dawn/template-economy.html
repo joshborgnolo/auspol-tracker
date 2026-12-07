@@ -326,7 +326,7 @@ const niceStep=(span,steps,most=6)=>steps.find(s=>span/s<=most)||steps[steps.len
 /* spec: {lanes, unit, neutral?, zero?, rbaFrom?, band?, dots:'conf'|'prints', ends:'names'|'values'} */
 function ecScene(spec,narrow){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
-  const lastX=Math.max(...spec.lanes.map(l=>l.line[l.line.length-1][0]));
+  const lastX=Math.max(...spec.lanes.map(l=>l.line[l.line.length-1][0])),hasFc=spec.lanes.some(l=>l.fc!=null);
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=spec.endAtData?(b>=NOWX?lastX+.02:Math.min(b,lastX+.02)):b>=NOWX?Math.max(NOWX,lastX)+.02:b;
   const U=UNIT[spec.unit],S={x0,x1,ys:5,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[],ends:[],tags:[],fmt:U.fmt,tick:U.tick};
   const dotsOn=span<=4.6;
@@ -385,11 +385,11 @@ function ecScene(spec,narrow){
     if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
     if(L.points){const i=L.line.findIndex(p=>Math.abs(p[0]-x)<.5);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+')'}}
     if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+yrOf(L,L.dates[i])+(L.projX!=null&&L.line[i][0]>=L.projX?(L.fy?', Budget estimate':', IMF projection'):'')+')'}}
-    const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+U.fmt(y)}}).filter(Boolean);
+    if(L.fc!=null&&x<L.fc-1e-6)return null;const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+(L.two?y.toFixed(2)+'%':U.fmt(y))+(L.fc!=null?' (forecast)':'')}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
     items.sort((p,q)=>q.v-p.v);return {x,label:spec.census?Math.floor(x)+' census':spec.unit==='gini'||spec.years?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
   if(cur&&(!long||spec.allEnds)&&x1>=lastX){
-    S.ends=asLines.filter(L=>!L.census&&!L.noEnd&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(L.pick?{key:L.id,pressed:true}:{}),...(spec.ends==='values'&&L.projX==null?{v:L.pts[L.pts.length-1].y}:{})}));
+    S.ends=asLines.filter(L=>!L.census&&!L.noEnd&&L.pts.length&&L.pts[L.pts.length-1].x>=x0).map(L=>({color:L.color,y:L.pts[L.pts.length-1].y,dot:!hasFc&&lastX-L.pts[L.pts.length-1].x<.1,name:L.name,abbr:L.abbr,...(L.pick?{key:L.id,pressed:true}:{}),...(spec.ends==='values'&&L.projX==null&&L.fc==null?{v:L.pts[L.pts.length-1].y}:{})}));
     S.endX=lastX;
   }
   if(span>8){S.govs=govBlocks(a,b);S.govShade=1}
@@ -419,8 +419,8 @@ const lastOf=L=>L.line[L.line.length-1];
 const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
 /* a financial-year line (L.fy) sits at its year's 1 July and is named 2025–26, not 2025 */
 const yrOf=(L,iso)=>L&&L.fy?iso.slice(0,4)+'–'+String(+iso.slice(0,4)+1).slice(2):String(iso).slice(0,4);
-const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
-const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:UNIT[unit].fmt(p[1]),L]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?yrOf(r[3],r[1]):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
+const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):L.two?p[1].toFixed(2)+'%':UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
+const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:L.two?p[1].toFixed(2)+'%':UNIT[unit].fmt(p[1]),L]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?yrOf(r[3],r[1]):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
 
 /* ---------- the charts ---------- */
 const BANDS={consumers:true,businesses:true};
@@ -541,9 +541,9 @@ const notes={
   population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
   businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
-  inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note},
+  inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note+' '+DATA.inflation.forecastNote},
   living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:SPLIT==='sectors'?'Whole economy: GDP per hour worked, ABS national accounts. Market and non-market: gross value added by industry (chain volume) over hours actually worked by industry (Labour Account), both ABS. Non-market is public administration and safety, education and training, and health care and social assistance; market is every other industry except ownership of dwellings. Output in the non-market industries is largely measured by what goes into it, so its productivity moves little by construction.':'Australia: GDP per hour worked, ABS national accounts. Euro area: GDP per hour worked, Eurostat. United States: output per hour in the nonfarm business sector, Bureau of Labor Statistics. Japan and Korea: GDP per person employed, OECD.'+(LV==='actual'?'':' The grey line is the median OECD country’s GDP per worker.'),gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
-  jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note},
+  jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note+' '+DATA.jobs.forecastNote},
 };
 const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
 /* each coloured country with its latest figure and when it was, removable; and the rest to add */

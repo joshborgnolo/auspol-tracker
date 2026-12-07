@@ -45,6 +45,7 @@
    - Unemployment: risen or fallen when the rate is 0.4 points or more from a year earlier (it is a
      sample estimate, and a smaller gap is not read as a move), else about where it was. */
 
+import { readFileSync } from "node:fs";
 import { econEvents } from "./econ-events.mjs";
 import { EUROPE, euPer1000 } from "../homes-peers.mjs";
 import { AREAS, rowsOf } from "../house-prices.mjs";
@@ -60,6 +61,8 @@ export const isoX = (iso) => {
 };
 const r1 = (v) => Math.round(v * 10) / 10;
 const r2 = (v) => Math.round(v * 100) / 100;
+/* the RBA's and Treasury's forecasts (.build/macro-src/forecasts.json) */
+const FORECASTS = JSON.parse(readFileSync(new URL("../macro-src/forecasts.json", import.meta.url), "utf8"));
 const r4 = (v) => Math.round(v * 10000) / 10000;
 const f1 = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
 const monthYear = (ym) => MONF[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4);
@@ -1119,9 +1122,14 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const cpiRows = X.cpi.rows.filter((r) => isoX(r.date) < cut).concat(mo);
   const au = (rows, name, o = {}) => lane(rows, { id: "au", name, abbr: o.abbr || "Aus.", color: o.color || "var(--kb)", ...o });
   const oecd = (key, name, o = {}) => lane(X[key] && X[key].rows, { id: key, name, abbr: "OECD", color: "var(--mute)", dash: "4 3", ...o });
+  /* a forecast is a dashed line from the latest print to the forecaster's own points (fc says where
+     its own points begin). The RBA's CPI is year-ended, like the line; its gap is that less 2.5 */
+  const fcLane = (rows, last, f, o) => rows && rows.length && last ? lane([last, ...rows], { ...o, name: f.name, dash: "4 3", fc: r4(isoX(rows[0].date)), src: f.source }) : null;
+  const RBA = FORECASTS.rba, TSY = FORECASTS.treasury;
+  const rbaCpi = RBA.cpi, rbaGap = RBA.cpi.map((r) => ({ date: r.date, v: Math.round((r.v - 2.5) * 10) / 10 }));
   const inflation = {
-    rate: [au(cpiRows, "Australia"), oecd("oecdCpiMed", "OECD median")].filter(Boolean),
-    gap: [au(X.ausGap && X.ausGap.rows, "Australia"), oecd("oecdCpiGap", "OECD median")].filter(Boolean),
+    rate: [au(cpiRows, "Australia"), oecd("oecdCpiMed", "OECD median"), fcLane(rbaCpi, cpiRows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })].filter(Boolean),
+    gap: [au(X.ausGap && X.ausGap.rows, "Australia"), oecd("oecdCpiGap", "OECD median"), fcLane(rbaGap, X.ausGap && X.ausGap.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })].filter(Boolean),
     rbaFrom: r4(RBA_FROM),
   };
   const living = LIVING.filter((m) => X[m.k]).map((m) => {
@@ -1215,9 +1223,12 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },
     business: { lanes: lanes("business"), band: band("business"), bandTerms: bandTerms("business"), head: businessHead(M.business.latest.v, M.nabBusiness.latest.v) },
     inflation: { ...inflation, head: inflationHead(cpiLatest.v),
+      forecastNote: "The RBA’s forecast is its November Statement’s, for inflation over the year to each quarter.",
       note: med ? "The median OECD country’s was " + f1(med.v) + "% in the year to " + monthYear(med.date.slice(0, 7)) + "." : "" },
     living,
-    jobs: { lanes: [au(X.unemp.rows, "Australia"), oecd("oecdUnempMed", "OECD median")].filter(Boolean), head: unempHead(X.unemp.rows),
+    jobs: { lanes: [au(X.unemp.rows, "Australia"), oecd("oecdUnempMed", "OECD median"),
+      fcLane(RBA.unemployment, X.unemp.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
+      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December budget update’s, as the ABC reported it, for the June quarter of each year.", head: unempHead(X.unemp.rows),
       note: umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "" },
   };
 }

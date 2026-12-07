@@ -2320,6 +2320,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.unempHead(yr(4.6, 4.9)), "Unemployment is 4.9%, about where it was a year earlier", "economy: a gap under 0.4 is not a move");
   eq(E.unempHead(yr(4.5, 4.9)), "Unemployment has risen to 4.9%, from 4.5% a year earlier", "economy: 0.4 or more is");
   eq(E.unempHead(yr(5.4, 4.9)), "Unemployment has fallen to 4.9%, from 5.4% a year earlier", "economy: a fall");
+  /* forecasts: dashed lanes that start at the latest print and carry the forecasters' own figures */
+  {
+    const fc = (lanes, id) => lanes.find((l) => l.id === id);
+    const jr = fc(EC.jobs.lanes, "rbaFc"), jt = fc(EC.jobs.lanes, "tsyFc"), ir = fc(EC.inflation.rate, "rbaFc"), ig = fc(EC.inflation.gap, "rbaFc");
+    eq(jr.line.at(-1)[1] + "," + jr.dates.at(-1), "5.1,2028-12-31", "economy: the RBA's unemployment forecast ends at 5.1 in December 2028");
+    eq(jr.dates[jr.dates.indexOf("2028-06-30")] && jr.line[jr.dates.indexOf("2028-06-30")][1], 5, "economy: the RBA has 5.0 by June 2028");
+    eq(jt.line.at(-1)[1] + "," + jt.dates.at(-1), "5.25,2028-06-30", "economy: Treasury's forecast is 5.25 in June 2028");
+    eq(ir.line.at(-1)[1], 2.4, "economy: the RBA's inflation forecast ends at 2.4");
+    eq(ig.line.at(-1)[1], -0.1, "economy: its gap from the 2.5 midpoint is -0.1");
+    eq([jr, jt, ir, ig].every((l) => l.dash && l.fc > l.line[0][0] && l.dates[0] === EC.jobs.lanes[0].dates.at(-1) || l.dates[0] === EC.inflation.rate[0].dates.at(-1) || l.dates[0] === EC.inflation.gap[0].dates.at(-1)), true, "economy: each forecast is dashed and joins the latest print");
+  }
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
   const earnActual = EC.livingActual.earn;
   const wpiLatest = M.macro.wpiRealLevel.rows.at(-1);
