@@ -379,9 +379,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
 /* the two-party story's curated heading (owner's wording, 25 Nov 2026) */
 {
   const st = (onLast, coLast, ciOn = 1, ciCo = 1) => { const D = clone(); const m = D.months; m.on[m.on.length - 1] = [m.on[m.on.length - 1][0], onLast, ciOn]; m.imp[m.imp.length - 1] = [m.imp[m.imp.length - 1][0], coLast, ciCo]; return tppStory(D).head; };
-  eq(st(51, 51.5), "Labor retains a narrow 2PP lead over both rivals", "the heading stays curated inside a point");
-  eq(st(50, 53, 1, 1), "Labor retains a narrow 2PP lead over both rivals", "and when the rivals pull apart");
-  eq(st(54, 51, 1, 1), "Labor retains a narrow 2PP lead over both rivals", "whichever rival runs closer");
+  const LOST = "Labor has lost its clear 2PP lead", KEPT = "Labor retains a narrow 2PP lead over both rivals";
+  eq(st(51, 51.5), LOST, "inside the interval Labor's lead is no longer clear");
+  eq(st(50, 53, 1, 1), LOST, "not clear against One Nation");
+  eq(st(54, 51, 1, 1), LOST, "not clear against the Coalition");
+  eq(st(52.5, 52.5, 1, 1), KEPT, "clear over both rivals");
   ok(/The two contests have run within .+ of each other since [A-Z][a-z]+(?: \d{4})?\.$/.test(tppStory(D0).dek), "the comparison ends with its dynamic starting month");
 }
 /* the flow diagram's curated heading; its numerical verdicts stay live */

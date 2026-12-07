@@ -99,9 +99,11 @@ export function tppStory(D) {
   if (both.length < 3) return { head: "Labor’s two-party vote against each rival", dek: "" };
   const f = both[0], l = both[both.length - 1];
   const on0 = f.a, on1 = l.a, co0 = coBy[f.ym].a, co1 = coBy[l.ym].a, gap = on1 - co1;
-  /* Hand-curated headline (owner's wording, 25 Nov 2026), kept separate
-     from the data-led comparison in the dek below. */
-  const head = "Labor retains a narrow 2PP lead over both rivals";
+  /* Owner's wording (25 Nov 2026 / 7 Dec 2026), kept separate from the
+     data-led comparison in the dek below. The lead is "clear" on the site's
+     margin rule: Labor's share clears 50 by more than its 95% interval. */
+  const clear = (d) => d.a - 50 > d.ci95;
+  const head = clear(l) && clear(coBy[l.ym]) ? "Labor retains a narrow 2PP lead over both rivals" : "Labor has lost its clear 2PP lead";
   const verb = (a, b) => (b < a ? (a - b >= 10 ? "plunged" : "fallen") : "risen");
   const pc = (v) => Math.round(v) + "%";
   let dek = "Labor’s 2PP against One Nation has " + (Math.round(on0) === Math.round(on1) ? "held near " + pc(on1) + " since " + monthYear(f.ym)
