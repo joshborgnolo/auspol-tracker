@@ -1,10 +1,10 @@
 {
  "_about": "W4 of .build/analysis/seat-model-plan.md — vote layer: national nowcast ΔV (gen-data §7e primaryNow vs certified 2025), per-state swing deviations (self-centred per house, DL-pooled, shrunk toward 0), and differential-swing β for age/gender (Resolve difference-in-differences vs its 2025-05-03 baseline wave, self-centred so Σ w_g β_g = 0). lnp = combined Coalition. Deviations/β are pp. NOT ESTIMABLE: education/income/location/housing/generation — no May-2025 baseline wave carries them (the polling-day Resolve wave carries age/gender/state only). Tas/NT/ACT are composition-only. Marginals, not joints; no interaction terms exist for layer 3. Structural uncertainty exceeds everything these SEs express — intervals are floor, not ceiling.",
  "_provenance": {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "inputs": {
    "data/polls.json": "177b008aac83ac55",
-   "data/demographics.json": "8a81de4a2eeb2508",
+   "data/demographics.json": "56fb71fef5858f54",
    "data/census-2021-divisions.json": "0131bfe18529aefe",
    "data/seats-2025-baseline.json": "a076ea5a2877dfa0",
    "data/aes-2025-groups.json": "00823a6ddedb8345"
@@ -111,401 +111,401 @@
   "dev": {
    "NSW": {
     "alp": {
-     "dev": 0.36,
-     "se": 0.56,
+     "dev": 0.5,
+     "se": 0.59,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -1.72,
-     "se": 0.6,
+     "dev": -1.77,
+     "se": 0.64,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": 1.48,
+     "dev": 1.23,
      "se": 0.61,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.22,
-     "se": 0.55,
+     "dev": -0.06,
+     "se": 0.47,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": 0.02,
-     "se": 0.45,
+     "dev": 0.19,
+     "se": 0.47,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     }
    },
    "VIC": {
     "alp": {
-     "dev": -1.06,
-     "se": 0.61,
+     "dev": -0.96,
+     "se": 0.76,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": 4.34,
-     "se": 0.72,
+     "dev": 4.52,
+     "se": 0.76,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -1.83,
-     "se": 1.08,
+     "dev": -1.33,
+     "se": 1.05,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.1,
-     "se": 0.56,
+     "dev": 0.07,
+     "se": 0.65,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": -0.16,
-     "se": 0.7,
+     "dev": -0.27,
+     "se": 0.74,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     }
    },
    "QLD": {
     "alp": {
-     "dev": 0.87,
-     "se": 0.63,
+     "dev": 0.86,
+     "se": 0.74,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -4.1,
-     "se": 0.76,
+     "dev": -4.18,
+     "se": 0.79,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": 1.46,
-     "se": 1.41,
+     "dev": 1.18,
+     "se": 1.17,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": -0.25,
-     "se": 0.53,
+     "dev": -0.04,
+     "se": 0.56,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": -0.23,
-     "se": 0.69,
+     "dev": -0.14,
+     "se": 0.7,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     }
    },
    "SA": {
     "alp": {
-     "dev": -0.51,
-     "se": 0.8,
+     "dev": -1.04,
+     "se": 0.85,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": 1.36,
-     "se": 2.13,
+     "dev": 1.1,
+     "se": 2.2,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -0.65,
-     "se": 1.79,
+     "dev": -0.19,
+     "se": 1.5,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": 0.1,
-     "se": 0.87,
+     "dev": 0.38,
+     "se": 0.81,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": 0.09,
-     "se": 0.68,
+     "dev": 0.08,
+     "se": 0.7,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     }
    },
    "WA": {
     "alp": {
-     "dev": 0.17,
-     "se": 0.8,
+     "dev": 0.19,
+     "se": 0.96,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "lnp": {
-     "dev": -0.68,
-     "se": 1.97,
+     "dev": -0.52,
+     "se": 2.14,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "on": {
-     "dev": -0.32,
-     "se": 1.41,
+     "dev": -0.19,
+     "se": 1.22,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "grn": {
-     "dev": -0.76,
-     "se": 0.65,
+     "dev": -0.45,
+     "se": 0.8,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     },
     "oth": {
-     "dev": 0.36,
-     "se": 0.62,
+     "dev": 0.08,
+     "se": 0.64,
      "houses": [
-      "YouGov",
       "Resolve",
-      "Roy Morgan"
+      "Roy Morgan",
+      "YouGov"
      ],
      "compositionOnly": false
     }
    },
    "TAS": {
     "alp": {
-     "dev": 0.2,
-     "se": 0.93,
+     "dev": 0.1,
+     "se": 0.99,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 3.02,
-     "se": 2.42,
+     "dev": 2.29,
+     "se": 2.62,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "on": {
-     "dev": -0.9,
-     "se": 1.97,
+     "dev": -0.47,
+     "se": 1.57,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "grn": {
-     "dev": -0.23,
-     "se": 0.87,
+     "dev": 0.02,
+     "se": 0.88,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "oth": {
-     "dev": 0.34,
-     "se": 0.89,
+     "dev": 0.29,
+     "se": 0.9,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     }
    },
    "NT": {
     "alp": {
-     "dev": 0.2,
-     "se": 0.93,
+     "dev": 0.1,
+     "se": 0.99,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 3.02,
-     "se": 2.42,
+     "dev": 2.29,
+     "se": 2.62,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "on": {
-     "dev": -0.9,
-     "se": 1.97,
+     "dev": -0.47,
+     "se": 1.57,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "grn": {
-     "dev": -0.23,
-     "se": 0.87,
+     "dev": 0.02,
+     "se": 0.88,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "oth": {
-     "dev": 0.34,
-     "se": 0.89,
+     "dev": 0.29,
+     "se": 0.9,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     }
    },
    "ACT": {
     "alp": {
-     "dev": 0.2,
-     "se": 0.93,
+     "dev": 0.1,
+     "se": 0.99,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "lnp": {
-     "dev": 3.02,
-     "se": 2.42,
+     "dev": 2.29,
+     "se": 2.62,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "on": {
-     "dev": -0.9,
-     "se": 1.97,
+     "dev": -0.47,
+     "se": 1.57,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "grn": {
-     "dev": -0.23,
-     "se": 0.87,
+     "dev": 0.02,
+     "se": 0.88,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     },
     "oth": {
-     "dev": 0.34,
-     "se": 0.89,
+     "dev": 0.29,
+     "se": 0.9,
      "houses": [
-      "YouGov",
-      "Resolve"
+      "Resolve",
+      "YouGov"
      ],
      "compositionOnly": true
     }
@@ -518,114 +518,114 @@
    "age": {
     "18–34": {
      "alp": {
-      "beta": 1.85,
-      "se": 2.07
+      "beta": 2.39,
+      "se": 1.99
      },
      "lnp": {
-      "beta": 3.22,
-      "se": 1.81
+      "beta": 3.14,
+      "se": 1.75
      },
      "on": {
-      "beta": -8.97,
-      "se": 1.19
+      "beta": -8.14,
+      "se": 1.1
      },
      "grn": {
-      "beta": -2.96,
-      "se": 1.69
+      "beta": -3.03,
+      "se": 1.62
      },
      "oth": {
-      "beta": 5.65,
-      "se": 1.44
+      "beta": 4.41,
+      "se": 1.37
      }
     },
     "35–54": {
      "alp": {
-      "beta": 0.23,
-      "se": 1.83
+      "beta": 0.07,
+      "se": 1.75
      },
      "lnp": {
-      "beta": 1.2,
-      "se": 1.73
+      "beta": 0.41,
+      "se": 1.67
      },
      "on": {
-      "beta": 0.43,
-      "se": 1.22
+      "beta": 0.62,
+      "se": 1.12
      },
      "grn": {
-      "beta": 1.65,
-      "se": 1.18
+      "beta": 1.74,
+      "se": 1.13
      },
      "oth": {
-      "beta": -2.83,
-      "se": 1.39
+      "beta": -2.05,
+      "se": 1.35
      }
     },
     "55+": {
      "alp": {
-      "beta": -1.66,
-      "se": 1.68
+      "beta": -1.94,
+      "se": 1.61
      },
      "lnp": {
-      "beta": -3.62,
-      "se": 1.66
+      "beta": -2.83,
+      "se": 1.61
      },
      "on": {
-      "beta": 6.63,
-      "se": 1.14
+      "beta": 5.81,
+      "se": 1.05
      },
      "grn": {
-      "beta": 0.82,
-      "se": 0.96
+      "beta": 0.79,
+      "se": 0.92
      },
      "oth": {
-      "beta": -1.84,
-      "se": 1.28
+      "beta": -1.59,
+      "se": 1.24
      }
     }
    },
    "gender": {
     "Men": {
      "alp": {
-      "beta": -2.16,
-      "se": 1.32
+      "beta": -2.59,
+      "se": 1.27
      },
      "lnp": {
-      "beta": 1.55,
-      "se": 1.28
+      "beta": 1.14,
+      "se": 1.23
      },
      "on": {
-      "beta": -1.18,
-      "se": 0.88
+      "beta": -0.53,
+      "se": 0.81
      },
      "grn": {
-      "beta": 2.05,
-      "se": 0.91
+      "beta": 2.16,
+      "se": 0.87
      },
      "oth": {
-      "beta": -2.23,
-      "se": 0.97
+      "beta": -2.24,
+      "se": 0.94
      }
     },
     "Women": {
      "alp": {
-      "beta": 2.1,
-      "se": 1.29
+      "beta": 2.52,
+      "se": 1.23
      },
      "lnp": {
-      "beta": -1.51,
-      "se": 1.24
+      "beta": -1.11,
+      "se": 1.2
      },
      "on": {
-      "beta": 1.15,
-      "se": 0.86
+      "beta": 0.52,
+      "se": 0.79
      },
      "grn": {
-      "beta": -2,
-      "se": 0.88
+      "beta": -2.1,
+      "se": 0.84
      },
      "oth": {
-      "beta": 2.17,
-      "se": 0.95
+      "beta": 2.19,
+      "se": 0.92
      }
     }
    }
@@ -649,7 +649,8 @@
   },
   "recentWaves": [
    "2026-10-11",
-   "2026-11-08"
+   "2026-11-08",
+   "2026-12-06"
   ],
   "notEstimable": [
    "education",
@@ -662,11 +663,9 @@
  },
  "diagnostics": {
   "recentWindow": {
-   "from": "2026-10-02",
-   "to": "2026-12-01",
+   "from": "2026-10-07",
+   "to": "2026-12-06",
    "waves": [
-    "RedBridge/Accent 2026-10-02",
-    "YouGov 2026-10-06",
     "Resolve 2026-10-11",
     "Roy Morgan 2026-10-11",
     "YouGov 2026-10-20",
@@ -679,23 +678,24 @@
     "YouGov 2026-11-17",
     "DemosAU 2026-11-22",
     "Essential 2026-11-24",
-    "YouGov 2026-12-01"
+    "YouGov 2026-12-01",
+    "Resolve 2026-12-06"
    ]
   },
   "resolveImpliedNational": {
    "age": {
-    "alp": -6.39,
-    "lnp": -8.27,
-    "on": 18.98,
-    "grn": 0.63,
-    "oth": -4.66
+    "alp": -7.4,
+    "lnp": -7.59,
+    "on": 19.04,
+    "grn": 0.68,
+    "oth": -4.54
    },
    "gender": {
-    "alp": -6.12,
-    "lnp": -8.83,
-    "on": 18.89,
-    "grn": 0.96,
-    "oth": -4.06
+    "alp": -7.14,
+    "lnp": -8.1,
+    "on": 18.9,
+    "grn": 0.94,
+    "oth": -3.8
    }
   },
   "aesBaseline": {
@@ -875,207 +875,207 @@
   "cellDetail": {
    "age": {
     "impliedNational": {
-     "alp": -6.39,
-     "lnp": -8.27,
-     "on": 18.98,
-     "grn": 0.63,
-     "oth": -4.66
+     "alp": -7.4,
+     "lnp": -7.59,
+     "on": 19.04,
+     "grn": 0.68,
+     "oth": -4.54
     },
     "cells": {
      "18–34": {
       "alp": {
-       "yNow": 33.47,
+       "yNow": 32.99,
        "yBase": 38,
-       "vNow": 1.7,
+       "vNow": 1.21,
        "vBase": 4.5,
-       "nWaves": 2
+       "nWaves": 3
       },
       "lnp": {
-       "yNow": 15.95,
+       "yNow": 16.55,
        "yBase": 21,
-       "vNow": 1.02,
+       "vNow": 0.75,
        "vBase": 3.17,
-       "nWaves": 2
+       "nWaves": 3
       },
       "on": {
-       "yNow": 14.01,
+       "yNow": 14.89,
        "yBase": 4,
-       "vNow": 0.91,
+       "vNow": 0.69,
        "vBase": 0.73,
-       "nWaves": 2
+       "nWaves": 3
       },
       "grn": {
-       "yNow": 23.67,
+       "yNow": 23.65,
        "yBase": 26,
-       "vNow": 1.38,
+       "vNow": 0.99,
        "vBase": 3.67,
-       "nWaves": 2
+       "nWaves": 3
       },
       "oth": {
-       "yNow": 11.99,
+       "yNow": 10.88,
        "yBase": 11,
-       "vNow": 0.81,
+       "vNow": 0.53,
        "vBase": 1.87,
-       "nWaves": 2
+       "nWaves": 3
       }
      },
      "35–54": {
       "alp": {
-       "yNow": 28.84,
+       "yNow": 27.67,
        "yBase": 35,
-       "vNow": 1.35,
+       "vNow": 0.94,
        "vBase": 3.73,
-       "nWaves": 2
+       "nWaves": 3
       },
       "lnp": {
-       "yNow": 21.94,
+       "yNow": 21.82,
        "yBase": 29,
-       "vNow": 1.12,
+       "vNow": 0.8,
        "vBase": 3.38,
-       "nWaves": 2
+       "nWaves": 3
       },
       "on": {
-       "yNow": 26.41,
+       "yNow": 26.65,
        "yBase": 7,
-       "vNow": 1.28,
+       "vNow": 0.92,
        "vBase": 1.07,
-       "nWaves": 2
+       "nWaves": 3
       },
       "grn": {
-       "yNow": 11.28,
+       "yNow": 11.42,
        "yBase": 9,
-       "vNow": 0.65,
+       "vNow": 0.47,
        "vBase": 1.34,
-       "nWaves": 2
+       "nWaves": 3
       },
       "oth": {
-       "yNow": 10.5,
+       "yNow": 11.41,
        "yBase": 18,
-       "vNow": 0.62,
+       "vNow": 0.47,
        "vBase": 2.42,
-       "nWaves": 2
+       "nWaves": 3
       }
      },
      "55+": {
       "alp": {
-       "yNow": 23.95,
+       "yNow": 22.66,
        "yBase": 32,
-       "vNow": 1.09,
+       "vNow": 0.75,
        "vBase": 3.25,
-       "nWaves": 2
+       "nWaves": 3
       },
       "lnp": {
-       "yNow": 28.12,
+       "yNow": 29.58,
        "yBase": 40,
-       "vNow": 1.21,
+       "vNow": 0.89,
        "vBase": 3.59,
-       "nWaves": 2
+       "nWaves": 3
       },
       "on": {
-       "yNow": 32.61,
+       "yNow": 31.85,
        "yBase": 7,
-       "vNow": 1.31,
+       "vNow": 0.92,
        "vBase": 0.97,
-       "nWaves": 2
+       "nWaves": 3
       },
       "grn": {
-       "yNow": 4.45,
+       "yNow": 4.47,
        "yBase": 3,
-       "vNow": 0.25,
+       "vNow": 0.18,
        "vBase": 0.43,
-       "nWaves": 2
+       "nWaves": 3
       },
       "oth": {
-       "yNow": 10.49,
+       "yNow": 10.87,
        "yBase": 17,
-       "vNow": 0.56,
+       "vNow": 0.41,
        "vBase": 2.11,
-       "nWaves": 2
+       "nWaves": 3
       }
      }
     }
    },
    "gender": {
     "impliedNational": {
-     "alp": -6.12,
-     "lnp": -8.83,
-     "on": 18.89,
-     "grn": 0.96,
-     "oth": -4.06
+     "alp": -7.14,
+     "lnp": -8.1,
+     "on": 18.9,
+     "grn": 0.94,
+     "oth": -3.8
     },
     "cells": {
      "Men": {
       "alp": {
-       "yNow": 28.72,
+       "yNow": 27.27,
        "yBase": 37,
-       "vNow": 0.92,
+       "vNow": 0.64,
        "vBase": 2.62,
-       "nWaves": 2
+       "nWaves": 3
       },
       "lnp": {
-       "yNow": 24.72,
+       "yNow": 25.04,
        "yBase": 32,
-       "vNow": 0.84,
+       "vNow": 0.6,
        "vBase": 2.45,
-       "nWaves": 2
+       "nWaves": 3
       },
       "on": {
-       "yNow": 24.71,
+       "yNow": 25.37,
        "yBase": 7,
-       "vNow": 0.84,
+       "vNow": 0.61,
        "vBase": 0.73,
-       "nWaves": 2
+       "nWaves": 3
       },
       "grn": {
-       "yNow": 12.01,
+       "yNow": 12.1,
        "yBase": 9,
-       "vNow": 0.48,
+       "vNow": 0.34,
        "vBase": 0.92,
-       "nWaves": 2
+       "nWaves": 3
       },
       "oth": {
-       "yNow": 9.71,
+       "yNow": 9.95,
        "yBase": 16,
-       "vNow": 0.39,
+       "vNow": 0.29,
        "vBase": 1.51,
-       "nWaves": 2
+       "nWaves": 3
       }
      },
      "Women": {
       "alp": {
-       "yNow": 27.98,
+       "yNow": 27.37,
        "yBase": 32,
-       "vNow": 0.88,
+       "vNow": 0.62,
        "vBase": 2.38,
-       "nWaves": 2
+       "nWaves": 3
       },
       "lnp": {
-       "yNow": 20.66,
+       "yNow": 21.79,
        "yBase": 31,
-       "vNow": 0.72,
+       "vNow": 0.53,
        "vBase": 2.34,
-       "nWaves": 2
+       "nWaves": 3
       },
       "on": {
-       "yNow": 26.03,
+       "yNow": 25.42,
        "yBase": 6,
-       "vNow": 0.84,
+       "vNow": 0.59,
        "vBase": 0.62,
-       "nWaves": 2
+       "nWaves": 3
       },
       "grn": {
-       "yNow": 12.97,
+       "yNow": 12.84,
        "yBase": 14,
-       "vNow": 0.49,
+       "vNow": 0.35,
        "vBase": 1.32,
-       "nWaves": 2
+       "nWaves": 3
       },
       "oth": {
-       "yNow": 12.11,
+       "yNow": 12.38,
        "yBase": 14,
-       "vNow": 0.47,
+       "vNow": 0.34,
        "vBase": 1.32,
-       "nWaves": 2
+       "nWaves": 3
       }
      }
     }
@@ -1084,362 +1084,362 @@
   "stateDetail": {
    "NSW": {
     "alp": {
-     "rawDev": 0.52,
-     "rawSe": 0.67,
+     "rawDev": 0.72,
+     "rawSe": 0.71,
      "obs": [
-      "YouGov:NSW 0.34±0.9",
-      "Resolve:NSW -1.48±2.35",
-      "Roy Morgan:NSW 1.24±1.11"
+      "Resolve:NSW -0.48±2.26",
+      "Roy Morgan:NSW 1.24±1.11",
+      "YouGov:NSW 0.52±1"
      ]
     },
     "lnp": {
-     "rawDev": -1.76,
-     "rawSe": 0.61,
+     "rawDev": -1.82,
+     "rawSe": 0.65,
      "obs": [
-      "YouGov:NSW -2.06±0.83",
-      "Resolve:NSW -3.13±2.25",
-      "Roy Morgan:NSW -1.05±1"
+      "Resolve:NSW -2.3±2.19",
+      "Roy Morgan:NSW -1.05±1",
+      "YouGov:NSW -2.39±0.92"
      ]
     },
     "on": {
-     "rawDev": 1.62,
-     "rawSe": 0.64,
+     "rawDev": 1.43,
+     "rawSe": 0.66,
      "obs": [
-      "YouGov:NSW 1.37±0.92",
-      "Resolve:NSW 2.74±1.57",
-      "Roy Morgan:NSW 1.42±1.08"
+      "Resolve:NSW 1.58±1.42",
+      "Roy Morgan:NSW 1.42±1.08",
+      "YouGov:NSW 1.37±1.03"
      ]
     },
     "grn": {
-     "rawDev": 0.31,
-     "rawSe": 0.66,
+     "rawDev": -0.08,
+     "rawSe": 0.53,
      "obs": [
-      "YouGov:NSW 0.96±0.7",
-      "Resolve:NSW 1.18±1.59",
-      "Roy Morgan:NSW -0.8±0.83"
+      "Resolve:NSW 0.65±1.51",
+      "Roy Morgan:NSW -0.8±0.83",
+      "YouGov:NSW 0.36±0.77"
      ]
     },
     "oth": {
-     "rawDev": 0.02,
-     "rawSe": 0.51,
+     "rawDev": 0.24,
+     "rawSe": 0.54,
      "obs": [
-      "YouGov:NSW 0.27±0.68",
-      "Resolve:NSW 0.35±1.77",
-      "Roy Morgan:NSW -0.44±0.84"
+      "Resolve:NSW 0.18±1.71",
+      "Roy Morgan:NSW -0.44±0.84",
+      "YouGov:NSW 0.84±0.78"
      ]
     }
    },
    "VIC": {
     "alp": {
-     "rawDev": -1.66,
-     "rawSe": 0.76,
+     "rawDev": -1.96,
+     "rawSe": 1.09,
      "obs": [
-      "YouGov:Vic -2.39±0.92",
-      "Resolve:Vic -2.86±2.52",
-      "Roy Morgan:Vic -0.29±1.17"
+      "Resolve:Vic -2.43±2.43",
+      "Roy Morgan:Vic -0.29±1.17",
+      "YouGov:Vic -3.27±1.01"
      ]
     },
     "lnp": {
-     "rawDev": 4.49,
-     "rawSe": 0.73,
+     "rawDev": 4.69,
+     "rawSe": 0.77,
      "obs": [
-      "YouGov:Vic 3.85±0.99",
-      "Resolve:Vic 6.7±2.43",
-      "Roy Morgan:Vic 4.91±1.2"
+      "Resolve:Vic 7.27±2.34",
+      "Roy Morgan:Vic 4.91±1.2",
+      "YouGov:Vic 3.92±1.11"
      ]
     },
     "on": {
-     "rawDev": -2.48,
-     "rawSe": 1.26,
+     "rawDev": -2.27,
+     "rawSe": 1.37,
      "obs": [
-      "YouGov:Vic -1.75±0.96",
-      "Resolve:Vic -0.37±1.66",
-      "Roy Morgan:Vic -4.77±1.06"
+      "Resolve:Vic -0.32±1.52",
+      "Roy Morgan:Vic -4.77±1.06",
+      "YouGov:Vic -1.36±1.07"
      ]
     },
     "grn": {
-     "rawDev": 0.15,
-     "rawSe": 0.68,
+     "rawDev": 0.13,
+     "rawSe": 0.86,
      "obs": [
-      "YouGov:Vic 1.07±0.82",
-      "Resolve:Vic -0.36±1.89",
-      "Roy Morgan:Vic -0.86±0.97"
+      "Resolve:Vic -0.77±1.8",
+      "Roy Morgan:Vic -0.86±0.97",
+      "YouGov:Vic 1.47±0.93"
      ]
     },
     "oth": {
-     "rawDev": -0.32,
-     "rawSe": 0.98,
+     "rawDev": -0.6,
+     "rawSe": 1.12,
      "obs": [
-      "YouGov:Vic -0.26±0.68",
-      "Resolve:Vic -3.69±1.96",
-      "Roy Morgan:Vic 1.13±0.91"
+      "Resolve:Vic -4.13±1.91",
+      "Roy Morgan:Vic 1.13±0.91",
+      "YouGov:Vic -0.42±0.76"
      ]
     }
    },
    "QLD": {
     "alp": {
-     "rawDev": 1.43,
-     "rawSe": 0.81,
+     "rawDev": 1.64,
+     "rawSe": 1.02,
      "obs": [
-      "YouGov:Qld 2.14±1.07",
-      "Resolve:Qld 3.35±2.84",
-      "Roy Morgan:Qld 0.05±1.28"
+      "Resolve:Qld 3.9±2.72",
+      "Roy Morgan:Qld 0.05±1.28",
+      "YouGov:Qld 2.48±1.2"
      ]
     },
     "lnp": {
-     "rawDev": -4.25,
-     "rawSe": 0.77,
+     "rawDev": -4.35,
+     "rawSe": 0.81,
      "obs": [
-      "YouGov:Qld -3.88±1.05",
-      "Resolve:Qld -5.43±2.83",
-      "Roy Morgan:Qld -4.55±1.24"
+      "Resolve:Qld -6.37±2.74",
+      "Roy Morgan:Qld -4.55±1.24",
+      "YouGov:Qld -3.79±1.18"
      ]
     },
     "on": {
-     "rawDev": 2.63,
-     "rawSe": 1.89,
+     "rawDev": 2.47,
+     "rawSe": 1.7,
      "obs": [
-      "YouGov:Qld 3.73±1.18",
-      "Resolve:Qld -2.09±2.01",
-      "Roy Morgan:Qld 5.41±1.42"
+      "Resolve:Qld -1.01±1.87",
+      "Roy Morgan:Qld 5.41±1.42",
+      "YouGov:Qld 2.48±1.3"
      ]
     },
     "grn": {
-     "rawDev": -0.35,
-     "rawSe": 0.63,
+     "rawDev": -0.06,
+     "rawSe": 0.67,
      "obs": [
-      "YouGov:Qld -1.06±0.83",
-      "Resolve:Qld 0.03±2.01",
-      "Roy Morgan:Qld 0.76±1.09"
+      "Resolve:Qld -0.11±1.92",
+      "Roy Morgan:Qld 0.76±1.09",
+      "YouGov:Qld -0.65±0.94"
      ]
     },
     "oth": {
-     "rawDev": -0.43,
-     "rawSe": 0.95,
+     "rawDev": -0.27,
+     "rawSe": 0.98,
      "obs": [
-      "YouGov:Qld -0.75±0.76",
-      "Resolve:Qld 3.32±2.11",
-      "Roy Morgan:Qld -1.53±0.94"
+      "Resolve:Qld 3.08±2.03",
+      "Roy Morgan:Qld -1.53±0.94",
+      "YouGov:Qld -0.42±0.87"
      ]
     }
    },
    "SA": {
     "alp": {
-     "rawDev": -1.45,
-     "rawSe": 1.35,
+     "rawDev": -2.82,
+     "rawSe": 1.4,
      "obs": [
-      "YouGov:SA -2.02±1.85",
-      "Resolve:Rest of Australia 2.34±3.93",
-      "Roy Morgan:SA -1.86±2.29"
+      "Resolve:Rest of Australia -0.04±3.74",
+      "Roy Morgan:SA -1.86±2.29",
+      "YouGov:SA -4.37±2.02"
      ]
     },
     "lnp": {
-     "rawDev": 1.92,
-     "rawSe": 2.53,
+     "rawDev": 1.57,
+     "rawSe": 2.63,
      "obs": [
-      "YouGov:SA -1.26±1.62",
-      "Resolve:Rest of Australia 1.42±3.67",
-      "Roy Morgan:SA 5.9±2.2"
+      "Resolve:Rest of Australia 0.46±3.54",
+      "Roy Morgan:SA 5.9±2.2",
+      "YouGov:SA -1.66±1.8"
      ]
     },
     "on": {
-     "rawDev": -2.31,
-     "rawSe": 3.38,
+     "rawDev": -1.32,
+     "rawSe": 3.94,
      "obs": [
-      "YouGov:SA 2.67±1.92",
-      "Resolve:Rest of Australia -1.46±2.4",
-      "Roy Morgan:SA -8.07±1.88"
+      "Resolve:Rest of Australia -0.88±2.2",
+      "Roy Morgan:SA -8.07±1.88",
+      "YouGov:SA 5.18±2.19"
      ]
     },
     "grn": {
-     "rawDev": 0.41,
-     "rawSe": 1.75,
+     "rawDev": 1.13,
+     "rawSe": 1.4,
      "obs": [
-      "YouGov:SA -1.31±1.45",
-      "Resolve:Rest of Australia -1.23±2.67",
-      "Roy Morgan:SA 3.86±2.04"
+      "Resolve:Rest of Australia 0.11±2.59",
+      "Roy Morgan:SA 3.86±2.04",
+      "YouGov:SA -0.41±1.66"
      ]
     },
     "oth": {
-     "rawDev": 0.16,
-     "rawSe": 0.93,
+     "rawDev": 0.15,
+     "rawSe": 0.99,
      "obs": [
-      "YouGov:SA -0.17±1.24",
-      "Resolve:Rest of Australia 0.8±2.86",
-      "Roy Morgan:SA 0.52±1.64"
+      "Resolve:Rest of Australia 1.76±2.78",
+      "Roy Morgan:SA 0.52±1.64",
+      "YouGov:SA -0.51±1.38"
      ]
     }
    },
    "WA": {
     "alp": {
-     "rawDev": 0.47,
-     "rawSe": 1.32,
+     "rawDev": 0.99,
+     "rawSe": 2.2,
      "obs": [
-      "YouGov:WA 1.82±1.58",
-      "Resolve:Rest of Australia 2.34±3.93",
-      "Roy Morgan:WA -1.77±1.86"
+      "Resolve:Rest of Australia -0.04±3.74",
+      "Roy Morgan:WA -1.77±1.86",
+      "YouGov:WA 4.26±1.82"
      ]
     },
     "lnp": {
-     "rawDev": -0.91,
-     "rawSe": 2.27,
+     "rawDev": -0.73,
+     "rawSe": 2.53,
      "obs": [
-      "YouGov:WA 1.34±1.51",
-      "Resolve:Rest of Australia 1.42±3.67",
-      "Roy Morgan:WA -4.49±1.62"
+      "Resolve:Rest of Australia 0.46±3.54",
+      "Roy Morgan:WA -4.49±1.62",
+      "YouGov:WA 2.34±1.72"
      ]
     },
     "on": {
-     "rawDev": -0.58,
-     "rawSe": 1.88,
+     "rawDev": -0.43,
+     "rawSe": 1.85,
      "obs": [
-      "YouGov:WA -2.95±1.54",
-      "Resolve:Rest of Australia -1.46±2.4",
-      "Roy Morgan:WA 2.9±1.94"
+      "Resolve:Rest of Australia -0.88±2.2",
+      "Roy Morgan:WA 2.9±1.94",
+      "YouGov:WA -3.11±1.71"
      ]
     },
     "grn": {
-     "rawDev": -1.31,
-     "rawSe": 0.85,
+     "rawDev": -1.28,
+     "rawSe": 1.35,
      "obs": [
-      "YouGov:WA -2.22±1.12",
-      "Resolve:Rest of Australia -1.23±2.67",
-      "Roy Morgan:WA 0.36±1.52"
+      "Resolve:Rest of Australia 0.11±2.59",
+      "Roy Morgan:WA 0.36±1.52",
+      "YouGov:WA -3.25±1.19"
      ]
     },
     "oth": {
-     "rawDev": 0.6,
-     "rawSe": 0.8,
+     "rawDev": 0.13,
+     "rawSe": 0.83,
      "obs": [
-      "YouGov:WA 0.28±1.05",
-      "Resolve:Rest of Australia 0.8±2.86",
-      "Roy Morgan:WA 1.11±1.38"
+      "Resolve:Rest of Australia 1.76±2.78",
+      "Roy Morgan:WA 1.11±1.38",
+      "YouGov:WA -0.8±1.13"
      ]
     }
    },
    "TAS": {
     "alp": {
-     "rawDev": 1.52,
-     "rawSe": 2.57,
+     "rawDev": 0.69,
+     "rawSe": 2.66,
      "obs": [
-      "YouGov:ACT/NT/Tas 0.91±3.39",
-      "Resolve:Rest of Australia 2.34±3.93"
+      "Resolve:Rest of Australia -0.04±3.74",
+      "YouGov:ACT/NT/Tas 1.44±3.8"
      ]
     },
     "lnp": {
-     "rawDev": 4.82,
-     "rawSe": 3.05,
+     "rawDev": 3.98,
+     "rawSe": 3.46,
      "obs": [
-      "YouGov:ACT/NT/Tas 7.56±3.06",
-      "Resolve:Rest of Australia 1.42±3.67"
+      "Resolve:Rest of Australia 0.46±3.54",
+      "YouGov:ACT/NT/Tas 7.38±3.42"
      ]
     },
     "on": {
-     "rawDev": -6.97,
-     "rawSe": 5.5,
+     "rawDev": -6.75,
+     "rawSe": 5.94,
      "obs": [
-      "YouGov:ACT/NT/Tas -12.46±2.34",
-      "Resolve:Rest of Australia -1.46±2.4"
+      "Resolve:Rest of Australia -0.88±2.2",
+      "YouGov:ACT/NT/Tas -12.76±2.55"
      ]
     },
     "grn": {
-     "rawDev": -0.97,
-     "rawSe": 1.81,
+     "rawDev": 0.07,
+     "rawSe": 1.9,
      "obs": [
-      "YouGov:ACT/NT/Tas -0.74±2.47",
-      "Resolve:Rest of Australia -1.23±2.67"
+      "Resolve:Rest of Australia 0.11±2.59",
+      "YouGov:ACT/NT/Tas 0.02±2.82"
      ]
     },
     "oth": {
-     "rawDev": 1.65,
-     "rawSe": 1.96,
+     "rawDev": 1.47,
+     "rawSe": 2.02,
      "obs": [
-      "YouGov:ACT/NT/Tas 2.41±2.69",
-      "Resolve:Rest of Australia 0.8±2.86"
+      "Resolve:Rest of Australia 1.76±2.78",
+      "YouGov:ACT/NT/Tas 1.15±2.92"
      ]
     }
    },
    "NT": {
     "alp": {
-     "rawDev": 1.52,
-     "rawSe": 2.57,
+     "rawDev": 0.69,
+     "rawSe": 2.66,
      "obs": [
-      "YouGov:ACT/NT/Tas 0.91±3.39",
-      "Resolve:Rest of Australia 2.34±3.93"
+      "Resolve:Rest of Australia -0.04±3.74",
+      "YouGov:ACT/NT/Tas 1.44±3.8"
      ]
     },
     "lnp": {
-     "rawDev": 4.82,
-     "rawSe": 3.05,
+     "rawDev": 3.98,
+     "rawSe": 3.46,
      "obs": [
-      "YouGov:ACT/NT/Tas 7.56±3.06",
-      "Resolve:Rest of Australia 1.42±3.67"
+      "Resolve:Rest of Australia 0.46±3.54",
+      "YouGov:ACT/NT/Tas 7.38±3.42"
      ]
     },
     "on": {
-     "rawDev": -6.97,
-     "rawSe": 5.5,
+     "rawDev": -6.75,
+     "rawSe": 5.94,
      "obs": [
-      "YouGov:ACT/NT/Tas -12.46±2.34",
-      "Resolve:Rest of Australia -1.46±2.4"
+      "Resolve:Rest of Australia -0.88±2.2",
+      "YouGov:ACT/NT/Tas -12.76±2.55"
      ]
     },
     "grn": {
-     "rawDev": -0.97,
-     "rawSe": 1.81,
+     "rawDev": 0.07,
+     "rawSe": 1.9,
      "obs": [
-      "YouGov:ACT/NT/Tas -0.74±2.47",
-      "Resolve:Rest of Australia -1.23±2.67"
+      "Resolve:Rest of Australia 0.11±2.59",
+      "YouGov:ACT/NT/Tas 0.02±2.82"
      ]
     },
     "oth": {
-     "rawDev": 1.65,
-     "rawSe": 1.96,
+     "rawDev": 1.47,
+     "rawSe": 2.02,
      "obs": [
-      "YouGov:ACT/NT/Tas 2.41±2.69",
-      "Resolve:Rest of Australia 0.8±2.86"
+      "Resolve:Rest of Australia 1.76±2.78",
+      "YouGov:ACT/NT/Tas 1.15±2.92"
      ]
     }
    },
    "ACT": {
     "alp": {
-     "rawDev": 1.52,
-     "rawSe": 2.57,
+     "rawDev": 0.69,
+     "rawSe": 2.66,
      "obs": [
-      "YouGov:ACT/NT/Tas 0.91±3.39",
-      "Resolve:Rest of Australia 2.34±3.93"
+      "Resolve:Rest of Australia -0.04±3.74",
+      "YouGov:ACT/NT/Tas 1.44±3.8"
      ]
     },
     "lnp": {
-     "rawDev": 4.82,
-     "rawSe": 3.05,
+     "rawDev": 3.98,
+     "rawSe": 3.46,
      "obs": [
-      "YouGov:ACT/NT/Tas 7.56±3.06",
-      "Resolve:Rest of Australia 1.42±3.67"
+      "Resolve:Rest of Australia 0.46±3.54",
+      "YouGov:ACT/NT/Tas 7.38±3.42"
      ]
     },
     "on": {
-     "rawDev": -6.97,
-     "rawSe": 5.5,
+     "rawDev": -6.75,
+     "rawSe": 5.94,
      "obs": [
-      "YouGov:ACT/NT/Tas -12.46±2.34",
-      "Resolve:Rest of Australia -1.46±2.4"
+      "Resolve:Rest of Australia -0.88±2.2",
+      "YouGov:ACT/NT/Tas -12.76±2.55"
      ]
     },
     "grn": {
-     "rawDev": -0.97,
-     "rawSe": 1.81,
+     "rawDev": 0.07,
+     "rawSe": 1.9,
      "obs": [
-      "YouGov:ACT/NT/Tas -0.74±2.47",
-      "Resolve:Rest of Australia -1.23±2.67"
+      "Resolve:Rest of Australia 0.11±2.59",
+      "YouGov:ACT/NT/Tas 0.02±2.82"
      ]
     },
     "oth": {
-     "rawDev": 1.65,
-     "rawSe": 1.96,
+     "rawDev": 1.47,
+     "rawSe": 2.02,
      "obs": [
-      "YouGov:ACT/NT/Tas 2.41±2.69",
-      "Resolve:Rest of Australia 0.8±2.86"
+      "Resolve:Rest of Australia 1.76±2.78",
+      "YouGov:ACT/NT/Tas 1.15±2.92"
      ]
     }
    }
