@@ -1576,6 +1576,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(base(2019, "Ipsos"), "D+L", "bases: Ipsos 2019 asked a leaner (the inquiry's Table 8)");
     ok(P.primaries.every((c) => c.rows.every((r) => r.base == null || r.base !== "A" || r.und || c.year < 2000 || r.firm === "Essential")), "bases: an A poll's figures add to under 100 where the table can see it");
     eq(base(2025, "Roy Morgan"), "R", "bases: Roy Morgan 2025 allocated its undecided on 'like to see win' (Goot, Table 20.3)");
+    eq(M.BASES.find(([k]) => k === "D")[1], "undecided excluded", "bases: decided-only wording matches /polls/");
+    eq(M.BASES.find(([k]) => k === "D+L")[1], "undecided excluded after leaner", "bases: leaner wording matches /polls/");
+    eq(M.BASES.find(([k]) => k === "A")[1], "undecided included", "bases: included wording matches /polls/");
+    eq(M.BASES.find(([k]) => k === "F")[1], "No undecided (choice forced)", "bases: forced-choice wording matches /polls/");
+    eq(M.BASES.find(([k]) => k === "R")[1], "undecided redistributed by the pollster", "bases: redistribution is named in words");
+    ok(P.primaries.every((c) => c.rows.every((r) => r.basePhrase === (M.BASES.find(([k]) => k === r.base)?.[1] || null))), "bases: every displayed phrase follows its row's code");
   }
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {
@@ -1587,7 +1593,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(/A final poll’s estimate should be compared with the election result only with caution/.test(built) && /measurement and weighting error/.test(built) && /not strictly applicable to non-probability samples/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
     ok(/% undecided, shared out/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row says how they are treated, and the note explains");
-  ok(/r\.base\|\|r\.und\?`<small>\$\{\[r\.base,/.test(built) && /if\(c\.rows\.some\(r=>r\.base\)\)note\.push\(BASEKEY\)/.test(built), "bases: the letter and its key show in the Miss view as well as the margin view");
+    ok(built.includes("r.basePhrase||r.und") && built.includes("r.base==='A'&&r.und") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
     ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");
