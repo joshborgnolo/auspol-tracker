@@ -61,8 +61,18 @@ eq(note(A, A.date).lead, "The election is today.", "polling day");
 eq(note(A, A.date).band, "close", "polling day: the final-month figures");
 eq(note(A, shift(A.date, 1)), null, "after polling day: no note");
 eq(note(null, "2027-01-01"), null, "no data: no note");
-ok(/^Tested on the \d+ federal elections from 1972 to \d{4}, setting the polls’ implied two-party-preferred vote /.test(far.how) && / r = 0\.\d\d \(p [=<] [\d.]+, \d+ elections\)\.$/.test(far.how), "the working: the test and this month's r");
-ok(near.how.includes("In the final month, r = ") || near.how.includes(" months out, r = ") || near.how.includes(" month out, r = "), "the working: the month in words");
+ok(/^I tested this on the \d+ federal elections from 1972 to \d{4}, using the polls’ implied two-party-preferred \(2PP\) vote/.test(far.how) && /, the correlation was (weak|moderate|strong)( negative)? (and|but)( not)? statistically significant \(r = -?\d\.\d\d, p [=<] [\d.]+; n = \d+\)\.$/.test(far.how), "the working: the test and this month's r");
+ok(near.how.includes("In the final month, the correlation was ") || near.how.includes(" months out, the correlation was ") || near.how.includes(" month out, the correlation was "), "the working: the month in words");
+/* the correlation's words follow its r and p */
+const withRow = (o) => ({ ...H, months: H.months.map((r) => ({ ...r, ...o })) });
+const rWords = (o) => note(U, at(U, H.signal + 2), withRow(o)).how.match(/the correlation was ([^(]+) \(/)[1];
+eq(rWords({ rSwing: 0.36, pSwing: 0.12 }), "moderate but not statistically significant", "words: moderate, not significant");
+eq(rWords({ rSwing: 0.62, pSwing: 0.003 }), "strong and statistically significant", "words: strong, significant");
+eq(rWords({ rSwing: 0.2, pSwing: 0.4 }), "weak and not statistically significant", "words: weak, not significant");
+eq(rWords({ rSwing: 0.28, pSwing: 0.04 }), "weak but statistically significant", "words: weak, significant");
+eq(rWords({ rSwing: 0.55, pSwing: 0.08 }), "strong but not statistically significant", "words: strong, not significant");
+eq(rWords({ rSwing: -0.35, pSwing: 0.2 }), "moderate negative but not statistically significant", "words: negative r");
+eq(rWords({ rSwing: 0.5, pSwing: 0.02 }), "strong and statistically significant", "words: 0.5 is strong");
 
 /* 3. the words follow the figures */
 const mut = (o) => ({ ...H, ...o });

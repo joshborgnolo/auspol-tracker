@@ -58,9 +58,17 @@ function horizonNote(H, E, today) {
   var row = H.months[Math.min(m, H.months.length - 1)];
   var fmt = function (x, d) { return x.toFixed(d); };
   var pTxt = row.pSwing < 0.001 ? "p < 0.001" : "p = " + fmt(row.pSwing, row.pSwing < 0.01 ? 3 : 2);
-  var how = "Tested on the " + H.elections + " federal elections from " + H.firstYear + " to " + H.lastYear + ", setting the polls’ implied two-party-preferred vote against the result in each month before the election."
-    + " The polls’ swing from the last election is significantly correlated with the swing recorded at the next election (p < 0.05) only within " + H.signal + " months of polling day. But the polls’ two-party-preferred vote itself beats a forecast of no change since the last election only in the final " + (H.raw === 1 ? "month" : (["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine"][H.raw] || H.raw) + " months") + "."
-    + (row.m === 0 ? " In the final month, r = " : " At " + plural(row.m, "month") + " out, r = ") + fmt(row.rSwing, 2) + " (" + pTxt + ", " + row.n + " elections).";
+  /* the correlation in words: strength by |r| (under 0.3 weak, under 0.5 moderate, else strong),
+     significance by p < .05, joined by "but" where they pull apart */
+  var words = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+  var ar = Math.abs(row.rSwing), sig = row.pSwing < 0.05;
+  var strength = (ar < 0.3 ? "weak" : ar < 0.5 ? "moderate" : "strong") + (row.rSwing < 0 ? " negative" : "");
+  var verdict = strength + (sig ? (ar < 0.3 ? " but" : " and") + " statistically significant" : (ar < 0.3 ? " and" : " but") + " not statistically significant");
+  var how = "I tested this on the " + H.elections + " federal elections from " + H.firstYear + " to " + H.lastYear + ", using the polls’ implied two-party-preferred (2PP) vote, calculated from primary votes and the preference flows at the previous election."
+    + " For each month before election day, I averaged polls dated within a month either side and compared the resulting estimate with the eventual result."
+    + " The polls’ swing from the previous election was significantly correlated with the swing recorded at the subsequent election (p < 0.05) only within " + H.signal + " months of election day."
+    + " However, the polls’ 2PP estimates consistently outperformed a baseline forecast of no change from the previous election only in the final " + (H.raw === 1 ? "month" : (words[H.raw] || H.raw) + " months") + "."
+    + (row.m === 0 ? " In the final month" : " At " + plural(row.m, "month") + " out") + ", the correlation was " + verdict + " (r = " + fmt(row.rSwing, 2) + ", " + pTxt + "; n = " + row.n + ").";
   return { band: band, days: days, lead: lead, body: body, how: how };
 }
 if (typeof module !== "undefined") module.exports = { horizonNote: horizonNote };
