@@ -88,6 +88,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { writeAtomic } from "./atomic-write.mjs";
 import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
 import { correctMorganUpstream } from "./morgan-final-corrections.mjs";
+import { correctOtherUpstream } from "./historical-final-corrections.mjs";
 
 const APPLY = process.argv.includes("--apply");
 const DAY = 86400000;
@@ -211,7 +212,7 @@ for (const l of lines) {
     ? Math.round((minorsSum + (othRaw ?? 0)) * 10) / 10
     : null;
   const glApp = num(l[col.GLApp]), glDis = num(l[col.GLDis]);
-  candidates.push(correctMorganUpstream({
+  candidates.push(correctOtherUpstream(correctMorganUpstream({
     remote: l[col.Firm],
     date: l[col.MidDate],
     dateApprox: monthPlaceholder(l),
@@ -222,7 +223,7 @@ for (const l of lines) {
     tpp_lnp: tpp == null ? null : Math.round((100 - tpp) * 10) / 10,
     glApp,
     glDis,
-  }));
+  })));
 }
 
 /* ---------- dedupe helpers ---------- */

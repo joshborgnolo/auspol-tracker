@@ -1,0 +1,80 @@
+{
+  "corrections": [
+    {
+      "target": "2013-09-05|ReachTEL",
+      "before": {
+        "date": "2013-09-05",
+        "firm": "ReachTEL",
+        "lnp": 43.5,
+        "alp": 33.7,
+        "grn": 10.2,
+        "onp": null,
+        "oth": 12.6,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      "after": {
+        "date": "2013-09-05",
+        "firm": "ReachTEL",
+        "lnp": 43.5,
+        "alp": 33.7,
+        "grn": 10.2,
+        "onp": null,
+        "oth": 12.7,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      "reason": "ReachTEL's Other is PUP 7.0 + KAP 1.1 + Other 4.6 = 12.7. Its rounding note says tables need not total 100; 12.6 is only a residual forced by adjusting Other to make 100.",
+      "sources": [
+        "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13"
+      ]
+    },
+    {
+      "target": "2013-09-01|AMR",
+      "before": {
+        "date": "2013-09-01",
+        "firm": "AMR",
+        "lnp": 44,
+        "alp": 34,
+        "grn": 10,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
+      },
+      "after": {
+        "date": "2013-09-01",
+        "firm": "AMR",
+        "lnp": 44,
+        "alp": 34,
+        "grn": 10,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      "reason": "User accepted two independent corroborating accounts for this wave. ANU's table gives Coalition 53 and Kevin Bonham's contemporaneous report says AMR 53:47. AMR's own final tweet/report was not recovered, so this is a documented secondary-source adjudication, not a claim of reading AMR directly.",
+      "sources": [
+        "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+        "https://kevinbonham.blogspot.com/2013/09/poll-roundup-and-seat-betting-watch-all.html"
+      ]
+    },
+    {
+      "target": "history-polls-2004-2025|2010-08-21",
+      "before": {
+        "alp": 39,
+        "lnp": 42.5,
+        "grn": 11.5
+      },
+      "after": {
+        "alp": 38.5,
+        "lnp": 41.5,
+        "grn": 13
+      },
+      "reason": "The auxiliary download row mixed 20 August recontact figures into the election-day n=1,220 record. Morgan's 21 August table is the 4571 figure set.",
+      "sources": [
+        "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/"
+      ]
+    }
+  ]
+}

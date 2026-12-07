@@ -434,6 +434,17 @@
   },
   {
    "year": 1998,
+   "firm": "Newspoll",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA39",
+    "https://library.bsl.org.au/jspui/bitstream/1/474/1/Interpreting_opinion_polls.pdf"
+   ],
+   "note": "Goot's Howard's Agenda account, p39, supports first-preference figures based only on respondents indicating a preference. The 2004 Parliamentary Library note documents Newspoll's leaner-then-exclusion as house practice; the final-wave text does not prove that step, and no exact residual undecided share is known."
+  },
+  {
+   "year": 1998,
    "firm": "ACNielsen",
    "code": "R",
    "tier": "stated",

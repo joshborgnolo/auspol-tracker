@@ -32074,17 +32074,6 @@
       },
       {
         "date": "2010-09-05",
-        "firm": "Morgan",
-        "lnp": 39.5,
-        "alp": 40.5,
-        "grn": 15,
-        "onp": null,
-        "oth": 5,
-        "tpp_lnp": 45.5,
-        "tpp_alp": 54.5
-      },
-      {
-        "date": "2010-09-05",
         "firm": "Essential",
         "lnp": 43,
         "alp": 39,
@@ -32095,15 +32084,15 @@
         "tpp_alp": 51
       },
       {
-        "date": "2010-09-12",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 34,
-        "grn": 14,
+        "date": "2010-09-05",
+        "firm": "Morgan",
+        "lnp": 39.5,
+        "alp": 40.5,
+        "grn": 15,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 5,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5
       },
       {
         "date": "2010-09-12",
@@ -32113,6 +32102,17 @@
         "grn": 10,
         "onp": null,
         "oth": 6,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "2010-09-12",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 34,
+        "grn": 14,
+        "onp": null,
+        "oth": 11,
         "tpp_lnp": 50,
         "tpp_alp": 50
       },
@@ -32129,17 +32129,6 @@
       },
       {
         "date": "2010-09-19",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 40.5,
-        "grn": 13,
-        "onp": null,
-        "oth": 5.5,
-        "tpp_lnp": 46.5,
-        "tpp_alp": 53.5
-      },
-      {
-        "date": "2010-09-19",
         "firm": "Essential",
         "lnp": 45,
         "alp": 40,
@@ -32148,6 +32137,17 @@
         "oth": 6,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "2010-09-19",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 40.5,
+        "grn": 13,
+        "onp": null,
+        "oth": 5.5,
+        "tpp_lnp": 46.5,
+        "tpp_alp": 53.5
       },
       {
         "date": "2010-09-26",
@@ -32184,6 +32184,17 @@
       },
       {
         "date": "2010-10-10",
+        "firm": "Essential",
+        "lnp": 44,
+        "alp": 41,
+        "grn": 8,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "2010-10-10",
         "firm": "Newspoll",
         "lnp": 42,
         "alp": 35,
@@ -32194,11 +32205,11 @@
         "tpp_alp": 50
       },
       {
-        "date": "2010-10-10",
+        "date": "2010-10-17",
         "firm": "Essential",
         "lnp": 44,
-        "alp": 41,
-        "grn": 8,
+        "alp": 40,
+        "grn": 9,
         "onp": null,
         "oth": 7,
         "tpp_lnp": 50,
@@ -32214,17 +32225,6 @@
         "oth": 6,
         "tpp_lnp": 46,
         "tpp_alp": 54
-      },
-      {
-        "date": "2010-10-17",
-        "firm": "Essential",
-        "lnp": 44,
-        "alp": 40,
-        "grn": 9,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
       },
       {
         "date": "2010-10-23",
@@ -32272,17 +32272,6 @@
       },
       {
         "date": "2010-10-31",
-        "firm": "Morgan",
-        "lnp": 40.5,
-        "alp": 43,
-        "grn": 10.5,
-        "onp": null,
-        "oth": 6,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
-      },
-      {
-        "date": "2010-10-31",
         "firm": "Essential",
         "lnp": 44,
         "alp": 41,
@@ -32291,6 +32280,17 @@
         "oth": 7,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "2010-10-31",
+        "firm": "Morgan",
+        "lnp": 40.5,
+        "alp": 43,
+        "grn": 10.5,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 46,
+        "tpp_alp": 54
       },
       {
         "date": "2010-11-07",
@@ -32316,17 +32316,6 @@
       },
       {
         "date": "2010-11-14",
-        "firm": "Morgan",
-        "lnp": 40,
-        "alp": 41,
-        "grn": 12,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
-      },
-      {
-        "date": "2010-11-14",
         "firm": "Essential",
         "lnp": 45,
         "alp": 39,
@@ -32335,6 +32324,17 @@
         "oth": 7,
         "tpp_lnp": 51,
         "tpp_alp": 49
+      },
+      {
+        "date": "2010-11-14",
+        "firm": "Morgan",
+        "lnp": 40,
+        "alp": 41,
+        "grn": 12,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 46,
+        "tpp_alp": 54
       },
       {
         "date": "2010-11-20",
@@ -32371,17 +32371,6 @@
       },
       {
         "date": "2010-11-28",
-        "firm": "Morgan",
-        "lnp": 42,
-        "alp": 40.5,
-        "grn": 12,
-        "onp": null,
-        "oth": 5.5,
-        "tpp_lnp": 47.5,
-        "tpp_alp": 52.5
-      },
-      {
-        "date": "2010-11-28",
         "firm": "Essential",
         "lnp": 44,
         "alp": 38,
@@ -32390,6 +32379,17 @@
         "oth": 7,
         "tpp_lnp": 51,
         "tpp_alp": 49
+      },
+      {
+        "date": "2010-11-28",
+        "firm": "Morgan",
+        "lnp": 42,
+        "alp": 40.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 5.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5
       },
       {
         "date": "2010-12-05",
@@ -32404,17 +32404,6 @@
       },
       {
         "date": "2010-12-05",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 34,
-        "grn": 14,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2010-12-05",
         "firm": "Morgan",
         "lnp": 40.5,
         "alp": 40.5,
@@ -32425,13 +32414,13 @@
         "tpp_alp": 53
       },
       {
-        "date": "2010-12-12",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 38,
-        "grn": 13.5,
+        "date": "2010-12-05",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 34,
+        "grn": 14,
         "onp": null,
-        "oth": 5.5,
+        "oth": 11,
         "tpp_lnp": 50,
         "tpp_alp": 50
       },
@@ -32445,6 +32434,17 @@
         "oth": 7,
         "tpp_lnp": 52,
         "tpp_alp": 48
+      },
+      {
+        "date": "2010-12-12",
+        "firm": "Morgan",
+        "lnp": 43,
+        "alp": 38,
+        "grn": 13.5,
+        "onp": null,
+        "oth": 5.5,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2010-12-19",
@@ -32481,17 +32481,6 @@
       },
       {
         "date": "2011-01-23",
-        "firm": "Morgan",
-        "lnp": 41.5,
-        "alp": 40.5,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 6.5,
-        "tpp_lnp": 47.5,
-        "tpp_alp": 52.5
-      },
-      {
-        "date": "2011-01-23",
         "firm": "Essential",
         "lnp": 45,
         "alp": 37,
@@ -32502,11 +32491,33 @@
         "tpp_alp": 49
       },
       {
+        "date": "2011-01-23",
+        "firm": "Morgan",
+        "lnp": 41.5,
+        "alp": 40.5,
+        "grn": 11.5,
+        "onp": null,
+        "oth": 6.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5
+      },
+      {
         "date": "2011-01-30",
         "firm": "Essential",
         "lnp": 45,
         "alp": 37,
         "grn": 11,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
+      },
+      {
+        "date": "2011-02-06",
+        "firm": "Essential",
+        "lnp": 46,
+        "alp": 38,
+        "grn": 10,
         "onp": null,
         "oth": 7,
         "tpp_lnp": 51,
@@ -32522,17 +32533,6 @@
         "oth": 5.5,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
-      },
-      {
-        "date": "2011-02-06",
-        "firm": "Essential",
-        "lnp": 46,
-        "alp": 38,
-        "grn": 10,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
       },
       {
         "date": "2011-02-06",
@@ -32569,17 +32569,6 @@
       },
       {
         "date": "2011-02-20",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 39.5,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 6,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2011-02-20",
         "firm": "Essential",
         "lnp": 43,
         "alp": 39,
@@ -32588,6 +32577,17 @@
         "oth": 7,
         "tpp_lnp": 51,
         "tpp_alp": 49
+      },
+      {
+        "date": "2011-02-20",
+        "firm": "Morgan",
+        "lnp": 43,
+        "alp": 39.5,
+        "grn": 11.5,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2011-02-20",
@@ -32602,17 +32602,6 @@
       },
       {
         "date": "2011-02-27",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 41,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 6.5,
-        "tpp_lnp": 46.5,
-        "tpp_alp": 53.5
-      },
-      {
-        "date": "2011-02-27",
         "firm": "Essential",
         "lnp": 45,
         "alp": 37,
@@ -32623,15 +32612,15 @@
         "tpp_alp": 48
       },
       {
-        "date": "2011-03-06",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 30,
-        "grn": 15,
+        "date": "2011-02-27",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 11.5,
         "onp": null,
-        "oth": 10,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 6.5,
+        "tpp_lnp": 46.5,
+        "tpp_alp": 53.5
       },
       {
         "date": "2011-03-06",
@@ -32656,6 +32645,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "2011-03-06",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 30,
+        "grn": 15,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
         "date": "2011-03-12",
         "firm": "Nielsen",
         "lnp": 45,
@@ -32663,6 +32663,17 @@
         "grn": 12,
         "onp": null,
         "oth": 10,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
+        "date": "2011-03-13",
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 35,
+        "grn": 10,
+        "onp": null,
+        "oth": 8,
         "tpp_lnp": 54,
         "tpp_alp": 46
       },
@@ -32678,26 +32689,15 @@
         "tpp_alp": 49.5
       },
       {
-        "date": "2011-03-13",
+        "date": "2011-03-20",
         "firm": "Essential",
-        "lnp": 47,
-        "alp": 35,
+        "lnp": 46,
+        "alp": 36,
         "grn": 10,
         "onp": null,
         "oth": 8,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
-      },
-      {
-        "date": "2011-03-20",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 36,
-        "grn": 12,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2011-03-20",
@@ -32712,25 +32712,14 @@
       },
       {
         "date": "2011-03-20",
-        "firm": "Essential",
-        "lnp": 46,
+        "firm": "Newspoll",
+        "lnp": 40,
         "alp": 36,
-        "grn": 10,
+        "grn": 12,
         "onp": null,
-        "oth": 8,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2011-03-27",
-        "firm": "Morgan",
-        "lnp": 47,
-        "alp": 35.5,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 6,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 12,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2011-03-27",
@@ -32744,15 +32733,15 @@
         "tpp_alp": 48
       },
       {
-        "date": "2011-04-03",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 32,
-        "grn": 12,
+        "date": "2011-03-27",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 35.5,
+        "grn": 11.5,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 6,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2011-04-03",
@@ -32775,6 +32764,17 @@
         "oth": 6,
         "tpp_lnp": 53.5,
         "tpp_alp": 46.5
+      },
+      {
+        "date": "2011-04-03",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 32,
+        "grn": 12,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2011-04-10",
@@ -32800,17 +32800,6 @@
       },
       {
         "date": "2011-04-17",
-        "firm": "Morgan",
-        "lnp": 46,
-        "alp": 35,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2011-04-17",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -32819,6 +32808,17 @@
         "oth": 8,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2011-04-17",
+        "firm": "Morgan",
+        "lnp": 46,
+        "alp": 35,
+        "grn": 11.5,
+        "onp": null,
+        "oth": 7.5,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2011-04-26",
@@ -32833,14 +32833,14 @@
       },
       {
         "date": "2011-05-01",
-        "firm": "Newspoll",
-        "lnp": 44,
-        "alp": 33,
-        "grn": 12,
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 35,
+        "grn": 9,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 9,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2011-05-01",
@@ -32855,14 +32855,14 @@
       },
       {
         "date": "2011-05-01",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 35,
-        "grn": 9,
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 33,
+        "grn": 12,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 11,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2011-05-04",
@@ -32877,17 +32877,6 @@
       },
       {
         "date": "2011-05-08",
-        "firm": "Morgan",
-        "lnp": 48,
-        "alp": 34,
-        "grn": 11,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 54.5,
-        "tpp_alp": 45.5
-      },
-      {
-        "date": "2011-05-08",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -32896,6 +32885,17 @@
         "oth": 8,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2011-05-08",
+        "firm": "Morgan",
+        "lnp": 48,
+        "alp": 34,
+        "grn": 11,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 54.5,
+        "tpp_alp": 45.5
       },
       {
         "date": "2011-05-14",
@@ -32907,17 +32907,6 @@
         "oth": 13,
         "tpp_lnp": 56,
         "tpp_alp": 44
-      },
-      {
-        "date": "2011-05-15",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 10,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
       },
       {
         "date": "2011-05-15",
@@ -32942,9 +32931,31 @@
         "tpp_alp": 48.5
       },
       {
+        "date": "2011-05-15",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 33,
+        "grn": 10,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
         "date": "2011-05-22",
         "firm": "Essential",
         "lnp": 46,
+        "alp": 34,
+        "grn": 12,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      {
+        "date": "2011-05-29",
+        "firm": "Essential",
+        "lnp": 47,
         "alp": 34,
         "grn": 12,
         "onp": null,
@@ -32962,17 +32973,6 @@
         "oth": 6.5,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5
-      },
-      {
-        "date": "2011-05-29",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 34,
-        "grn": 12,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
       },
       {
         "date": "2011-05-29",
@@ -33053,6 +33053,17 @@
       },
       {
         "date": "2011-06-19",
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 32,
+        "grn": 12,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2011-06-19",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 35,
@@ -33063,11 +33074,11 @@
         "tpp_alp": 46.5
       },
       {
-        "date": "2011-06-19",
+        "date": "2011-06-26",
         "firm": "Essential",
-        "lnp": 47,
+        "lnp": 48,
         "alp": 32,
-        "grn": 12,
+        "grn": 11,
         "onp": null,
         "oth": 9,
         "tpp_lnp": 55,
@@ -33081,17 +33092,6 @@
         "grn": 11,
         "onp": null,
         "oth": 13,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
-        "date": "2011-06-26",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 32,
-        "grn": 11,
-        "onp": null,
-        "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -33119,17 +33119,6 @@
       },
       {
         "date": "2011-07-10",
-        "firm": "Newspoll",
-        "lnp": 49,
-        "alp": 27,
-        "grn": 12,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 58,
-        "tpp_alp": 42
-      },
-      {
-        "date": "2011-07-10",
         "firm": "Essential",
         "lnp": 50,
         "alp": 30,
@@ -33149,6 +33138,17 @@
         "oth": 7,
         "tpp_lnp": 54.5,
         "tpp_alp": 45.5
+      },
+      {
+        "date": "2011-07-10",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 27,
+        "grn": 12,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 58,
+        "tpp_alp": 42
       },
       {
         "date": "2011-07-14",
@@ -33185,6 +33185,17 @@
       },
       {
         "date": "2011-07-24",
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 32,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2011-07-24",
         "firm": "Morgan",
         "lnp": 47,
         "alp": 34.5,
@@ -33204,17 +33215,6 @@
         "oth": 11,
         "tpp_lnp": 56,
         "tpp_alp": 44
-      },
-      {
-        "date": "2011-07-24",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 32,
-        "grn": 11,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
       },
       {
         "date": "2011-07-31",
@@ -33240,6 +33240,17 @@
       },
       {
         "date": "2011-08-07",
+        "firm": "Essential",
+        "lnp": 50,
+        "alp": 31,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
+      },
+      {
+        "date": "2011-08-07",
         "firm": "Morgan",
         "lnp": 47.5,
         "alp": 34.5,
@@ -33259,17 +33270,6 @@
         "oth": 12,
         "tpp_lnp": 56,
         "tpp_alp": 44
-      },
-      {
-        "date": "2011-08-07",
-        "firm": "Essential",
-        "lnp": 50,
-        "alp": 31,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
       },
       {
         "date": "2011-08-10",
@@ -33306,6 +33306,17 @@
       },
       {
         "date": "2011-08-21",
+        "firm": "Essential",
+        "lnp": 50,
+        "alp": 32,
+        "grn": 10,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
+        "date": "2011-08-21",
         "firm": "Morgan",
         "lnp": 49.5,
         "alp": 32.5,
@@ -33327,17 +33338,6 @@
         "tpp_alp": 43
       },
       {
-        "date": "2011-08-21",
-        "firm": "Essential",
-        "lnp": 50,
-        "alp": 32,
-        "grn": 10,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
         "date": "2011-08-28",
         "firm": "Essential",
         "lnp": 49,
@@ -33347,6 +33347,17 @@
         "oth": 8,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "2011-09-04",
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 30,
+        "grn": 11,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2011-09-04",
@@ -33371,17 +33382,6 @@
         "tpp_alp": 41
       },
       {
-        "date": "2011-09-04",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 30,
-        "grn": 11,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
-      },
-      {
         "date": "2011-09-10",
         "firm": "Nielsen",
         "lnp": 48,
@@ -33400,6 +33400,17 @@
         "grn": 10,
         "onp": null,
         "oth": 10,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
+        "date": "2011-09-18",
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 32,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -33426,17 +33437,6 @@
         "tpp_alp": 42
       },
       {
-        "date": "2011-09-18",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 32,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
         "date": "2011-09-25",
         "firm": "Essential",
         "lnp": 49,
@@ -33446,6 +33446,17 @@
         "oth": 8,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "2011-10-02",
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 33,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2011-10-02",
@@ -33459,11 +33470,11 @@
         "tpp_alp": 46.5
       },
       {
-        "date": "2011-10-02",
+        "date": "2011-10-09",
         "firm": "Essential",
         "lnp": 48,
         "alp": 33,
-        "grn": 11,
+        "grn": 10,
         "onp": null,
         "oth": 9,
         "tpp_lnp": 55,
@@ -33492,17 +33503,6 @@
         "tpp_alp": 43
       },
       {
-        "date": "2011-10-09",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 33,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
         "date": "2011-10-15",
         "firm": "Nielsen",
         "lnp": 48,
@@ -33512,6 +33512,17 @@
         "oth": 10,
         "tpp_lnp": 57,
         "tpp_alp": 43
+      },
+      {
+        "date": "2011-10-16",
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 33,
+        "grn": 11,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2011-10-16",
@@ -33536,26 +33547,15 @@
         "tpp_alp": 48.5
       },
       {
-        "date": "2011-10-16",
+        "date": "2011-10-23",
         "firm": "Essential",
         "lnp": 48,
-        "alp": 33,
+        "alp": 32,
         "grn": 11,
         "onp": null,
-        "oth": 8,
+        "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
-      },
-      {
-        "date": "2011-10-23",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 29,
-        "grn": 15,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
       },
       {
         "date": "2011-10-23",
@@ -33570,14 +33570,14 @@
       },
       {
         "date": "2011-10-23",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 32,
-        "grn": 11,
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 29,
+        "grn": 15,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 11,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2011-10-26",
@@ -33587,6 +33587,17 @@
         "grn": 12.5,
         "onp": null,
         "oth": 9.6,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2011-10-30",
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 34,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -33602,17 +33613,6 @@
         "tpp_alp": 47
       },
       {
-        "date": "2011-10-30",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 34,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
         "date": "2011-11-03",
         "firm": "Morgan",
         "lnp": 45,
@@ -33625,17 +33625,6 @@
       },
       {
         "date": "2011-11-06",
-        "firm": "Newspoll",
-        "lnp": 44,
-        "alp": 32,
-        "grn": 12,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2011-11-06",
         "firm": "Essential",
         "lnp": 46,
         "alp": 35,
@@ -33644,6 +33633,17 @@
         "oth": 9,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2011-11-06",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 32,
+        "grn": 12,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2011-11-12",
@@ -33658,17 +33658,6 @@
       },
       {
         "date": "2011-11-13",
-        "firm": "Morgan",
-        "lnp": 47,
-        "alp": 34.5,
-        "grn": 11.5,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
-      },
-      {
-        "date": "2011-11-13",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -33679,15 +33668,26 @@
         "tpp_alp": 46
       },
       {
+        "date": "2011-11-13",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 34.5,
+        "grn": 11.5,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
+      },
+      {
         "date": "2011-11-20",
-        "firm": "Newspoll",
+        "firm": "Essential",
         "lnp": 48,
-        "alp": 30,
+        "alp": 34,
         "grn": 10,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "oth": 7,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2011-11-20",
@@ -33702,14 +33702,14 @@
       },
       {
         "date": "2011-11-20",
-        "firm": "Essential",
+        "firm": "Newspoll",
         "lnp": 48,
-        "alp": 34,
+        "alp": 30,
         "grn": 10,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 12,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2011-11-27",
@@ -33724,12 +33724,12 @@
       },
       {
         "date": "2011-12-04",
-        "firm": "Newspoll",
-        "lnp": 44,
-        "alp": 31,
-        "grn": 13,
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 34,
+        "grn": 10,
         "onp": null,
-        "oth": 12,
+        "oth": 9,
         "tpp_lnp": 54,
         "tpp_alp": 46
       },
@@ -33746,12 +33746,12 @@
       },
       {
         "date": "2011-12-04",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 34,
-        "grn": 10,
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 31,
+        "grn": 13,
         "onp": null,
-        "oth": 9,
+        "oth": 12,
         "tpp_lnp": 54,
         "tpp_alp": 46
       },
@@ -33779,17 +33779,6 @@
       },
       {
         "date": "2011-12-18",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 36.5,
-        "grn": 13,
-        "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2011-12-18",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -33798,6 +33787,17 @@
         "oth": 8,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2011-12-18",
+        "firm": "Morgan",
+        "lnp": 43,
+        "alp": 36.5,
+        "grn": 13,
+        "onp": null,
+        "oth": 7.5,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2012-01-08",
@@ -33834,17 +33834,6 @@
       },
       {
         "date": "2012-01-22",
-        "firm": "Morgan",
-        "lnp": 42.5,
-        "alp": 38.5,
-        "grn": 12,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2012-01-22",
         "firm": "Essential",
         "lnp": 48,
         "alp": 35,
@@ -33855,6 +33844,17 @@
         "tpp_alp": 46
       },
       {
+        "date": "2012-01-22",
+        "firm": "Morgan",
+        "lnp": 42.5,
+        "alp": 38.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
+      },
+      {
         "date": "2012-01-28",
         "firm": "Galaxy",
         "lnp": 48,
@@ -33862,17 +33862,6 @@
         "grn": 12,
         "onp": null,
         "oth": 6,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
-      },
-      {
-        "date": "2012-01-29",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 30,
-        "grn": 12,
-        "onp": null,
-        "oth": 13,
         "tpp_lnp": 54,
         "tpp_alp": 46
       },
@@ -33897,6 +33886,17 @@
         "oth": 9,
         "tpp_lnp": 49,
         "tpp_alp": 51
+      },
+      {
+        "date": "2012-01-29",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 30,
+        "grn": 12,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2012-02-04",
@@ -33966,17 +33966,6 @@
       },
       {
         "date": "2012-02-19",
-        "firm": "Morgan",
-        "lnp": 41.5,
-        "alp": 37,
-        "grn": 14.5,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
-      },
-      {
-        "date": "2012-02-19",
         "firm": "Essential",
         "lnp": 48,
         "alp": 33,
@@ -33985,6 +33974,17 @@
         "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "2012-02-19",
+        "firm": "Morgan",
+        "lnp": 41.5,
+        "alp": 37,
+        "grn": 14.5,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 48.5,
+        "tpp_alp": 51.5
       },
       {
         "date": "2012-02-23",
@@ -34010,17 +34010,6 @@
       },
       {
         "date": "2012-02-26",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 35,
-        "grn": 11,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2012-02-26",
         "firm": "Essential",
         "lnp": 49,
         "alp": 32,
@@ -34042,15 +34031,15 @@
         "tpp_alp": 50
       },
       {
-        "date": "2012-03-04",
-        "firm": "Morgan",
-        "lnp": 43.5,
-        "alp": 39,
-        "grn": 10,
+        "date": "2012-02-26",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 35,
+        "grn": 11,
         "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 9,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2012-03-04",
@@ -34064,15 +34053,26 @@
         "tpp_alp": 44
       },
       {
-        "date": "2012-03-11",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 31,
-        "grn": 12,
+        "date": "2012-03-04",
+        "firm": "Morgan",
+        "lnp": 43.5,
+        "alp": 39,
+        "grn": 10,
         "onp": null,
-        "oth": 14,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 7.5,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "2012-03-11",
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 31,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2012-03-11",
@@ -34087,14 +34087,14 @@
       },
       {
         "date": "2012-03-11",
-        "firm": "Essential",
-        "lnp": 49,
+        "firm": "Newspoll",
+        "lnp": 43,
         "alp": 31,
-        "grn": 10,
+        "grn": 12,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "oth": 14,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2012-03-18",
@@ -34109,14 +34109,14 @@
       },
       {
         "date": "2012-03-25",
-        "firm": "Newspoll",
+        "firm": "Essential",
         "lnp": 47,
-        "alp": 28,
-        "grn": 11,
+        "alp": 34,
+        "grn": 10,
         "onp": null,
-        "oth": 14,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "oth": 9,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2012-03-25",
@@ -34131,14 +34131,14 @@
       },
       {
         "date": "2012-03-25",
-        "firm": "Essential",
+        "firm": "Newspoll",
         "lnp": 47,
-        "alp": 34,
-        "grn": 10,
+        "alp": 28,
+        "grn": 11,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 14,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2012-03-31",
@@ -34153,17 +34153,6 @@
       },
       {
         "date": "2012-04-01",
-        "firm": "Morgan",
-        "lnp": 45.5,
-        "alp": 32,
-        "grn": 13,
-        "onp": null,
-        "oth": 10.5,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
-      },
-      {
-        "date": "2012-04-01",
         "firm": "Essential",
         "lnp": 48,
         "alp": 33,
@@ -34172,6 +34161,17 @@
         "oth": 8,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "2012-04-01",
+        "firm": "Morgan",
+        "lnp": 45.5,
+        "alp": 32,
+        "grn": 13,
+        "onp": null,
+        "oth": 10.5,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
       },
       {
         "date": "2012-04-09",
@@ -34186,17 +34186,6 @@
       },
       {
         "date": "2012-04-15",
-        "firm": "Morgan",
-        "lnp": 46.5,
-        "alp": 31,
-        "grn": 12.5,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
-        "date": "2012-04-15",
         "firm": "Essential",
         "lnp": 48,
         "alp": 31,
@@ -34205,6 +34194,17 @@
         "oth": 9,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "2012-04-15",
+        "firm": "Morgan",
+        "lnp": 46.5,
+        "alp": 31,
+        "grn": 12.5,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2012-04-15",
@@ -34230,23 +34230,23 @@
       },
       {
         "date": "2012-04-22",
-        "firm": "Morgan",
-        "lnp": 47.5,
-        "alp": 30,
-        "grn": 12,
-        "onp": null,
-        "oth": 10.5,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2012-04-22",
         "firm": "Essential",
         "lnp": 49,
         "alp": 31,
         "grn": 11,
         "onp": null,
         "oth": 9,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
+        "date": "2012-04-22",
+        "firm": "Morgan",
+        "lnp": 47.5,
+        "alp": 30,
+        "grn": 12,
+        "onp": null,
+        "oth": 10.5,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -34285,17 +34285,6 @@
       },
       {
         "date": "2012-05-06",
-        "firm": "Morgan",
-        "lnp": 45.5,
-        "alp": 29.5,
-        "grn": 12,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 55.5,
-        "tpp_alp": 44.5
-      },
-      {
-        "date": "2012-05-06",
         "firm": "Essential",
         "lnp": 50,
         "alp": 29,
@@ -34304,6 +34293,17 @@
         "oth": 9,
         "tpp_lnp": 58,
         "tpp_alp": 42
+      },
+      {
+        "date": "2012-05-06",
+        "firm": "Morgan",
+        "lnp": 45.5,
+        "alp": 29.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": 55.5,
+        "tpp_alp": 44.5
       },
       {
         "date": "2012-05-10",
@@ -34329,14 +34329,14 @@
       },
       {
         "date": "2012-05-13",
-        "firm": "Newspoll",
-        "lnp": 45,
+        "firm": "Essential",
+        "lnp": 50,
         "alp": 30,
-        "grn": 12,
+        "grn": 11,
         "onp": null,
-        "oth": 13,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 9,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2012-05-13",
@@ -34351,23 +34351,12 @@
       },
       {
         "date": "2012-05-13",
-        "firm": "Essential",
-        "lnp": 50,
+        "firm": "Newspoll",
+        "lnp": 45,
         "alp": 30,
-        "grn": 11,
+        "grn": 12,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
-      },
-      {
-        "date": "2012-05-20",
-        "firm": "Morgan",
-        "lnp": 45.5,
-        "alp": 32,
-        "grn": 10.5,
-        "onp": null,
-        "oth": 12,
+        "oth": 13,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -34383,15 +34372,26 @@
         "tpp_alp": 44
       },
       {
-        "date": "2012-05-27",
-        "firm": "Newspoll",
-        "lnp": 46,
+        "date": "2012-05-20",
+        "firm": "Morgan",
+        "lnp": 45.5,
         "alp": 32,
-        "grn": 12,
+        "grn": 10.5,
         "onp": null,
-        "oth": 10,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 12,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2012-05-27",
+        "firm": "Essential",
+        "lnp": 50,
+        "alp": 33,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2012-05-27",
@@ -34406,14 +34406,14 @@
       },
       {
         "date": "2012-05-27",
-        "firm": "Essential",
-        "lnp": 50,
-        "alp": 33,
-        "grn": 10,
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 32,
+        "grn": 12,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "oth": 10,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2012-06-02",
@@ -34428,17 +34428,6 @@
       },
       {
         "date": "2012-06-03",
-        "firm": "Morgan",
-        "lnp": 45,
-        "alp": 32.5,
-        "grn": 10.5,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 55.5,
-        "tpp_alp": 44.5
-      },
-      {
-        "date": "2012-06-03",
         "firm": "Essential",
         "lnp": 50,
         "alp": 33,
@@ -34447,6 +34436,17 @@
         "oth": 7,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "2012-06-03",
+        "firm": "Morgan",
+        "lnp": 45,
+        "alp": 32.5,
+        "grn": 10.5,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 55.5,
+        "tpp_alp": 44.5
       },
       {
         "date": "2012-06-10",
@@ -34483,17 +34483,6 @@
       },
       {
         "date": "2012-06-17",
-        "firm": "Galaxy",
-        "lnp": 49,
-        "alp": 31,
-        "grn": 12,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2012-06-17",
         "firm": "Essential",
         "lnp": 49,
         "alp": 33,
@@ -34504,15 +34493,26 @@
         "tpp_alp": 44
       },
       {
-        "date": "2012-06-24",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 30,
+        "date": "2012-06-17",
+        "firm": "Galaxy",
+        "lnp": 49,
+        "alp": 31,
         "grn": 12,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 8,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
+        "date": "2012-06-24",
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 33,
+        "grn": 10,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2012-06-24",
@@ -34527,14 +34527,14 @@
       },
       {
         "date": "2012-06-24",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 33,
-        "grn": 10,
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 30,
+        "grn": 12,
         "onp": null,
-        "oth": 8,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
+        "oth": 12,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2012-07-01",
@@ -34549,12 +34549,12 @@
       },
       {
         "date": "2012-07-08",
-        "firm": "Newspoll",
-        "lnp": 48,
+        "firm": "Essential",
+        "lnp": 49,
         "alp": 31,
         "grn": 11,
         "onp": null,
-        "oth": 10,
+        "oth": 9,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -34571,12 +34571,12 @@
       },
       {
         "date": "2012-07-08",
-        "firm": "Essential",
-        "lnp": 49,
+        "firm": "Newspoll",
+        "lnp": 48,
         "alp": 31,
         "grn": 11,
         "onp": null,
-        "oth": 9,
+        "oth": 10,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -34590,6 +34590,17 @@
         "oth": 9,
         "tpp_lnp": 57,
         "tpp_alp": 43
+      },
+      {
+        "date": "2012-07-22",
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 33,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2012-07-22",
@@ -34610,17 +34621,6 @@
         "grn": 11,
         "onp": null,
         "oth": 15,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2012-07-22",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 33,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -34648,14 +34648,14 @@
       },
       {
         "date": "2012-08-05",
-        "firm": "Newspoll",
-        "lnp": 45,
+        "firm": "Essential",
+        "lnp": 49,
         "alp": 33,
         "grn": 10,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 8,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2012-08-05",
@@ -34670,14 +34670,14 @@
       },
       {
         "date": "2012-08-05",
-        "firm": "Essential",
-        "lnp": 49,
+        "firm": "Newspoll",
+        "lnp": 45,
         "alp": 33,
         "grn": 10,
         "onp": null,
-        "oth": 8,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
+        "oth": 12,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2012-08-12",
@@ -34692,14 +34692,14 @@
       },
       {
         "date": "2012-08-19",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 35,
-        "grn": 11,
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 32,
+        "grn": 10,
         "onp": null,
         "oth": 9,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2012-08-19",
@@ -34714,14 +34714,14 @@
       },
       {
         "date": "2012-08-19",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 32,
-        "grn": 10,
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 35,
+        "grn": 11,
         "onp": null,
         "oth": 9,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2012-08-25",
@@ -34747,12 +34747,12 @@
       },
       {
         "date": "2012-09-02",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 8,
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 34,
+        "grn": 9,
         "onp": null,
-        "oth": 13,
+        "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -34769,12 +34769,12 @@
       },
       {
         "date": "2012-09-02",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 34,
-        "grn": 9,
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 33,
+        "grn": 8,
         "onp": null,
-        "oth": 9,
+        "oth": 13,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -34802,6 +34802,17 @@
       },
       {
         "date": "2012-09-16",
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 34,
+        "grn": 9,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2012-09-16",
         "firm": "Morgan",
         "lnp": 40.5,
         "alp": 35,
@@ -34821,17 +34832,6 @@
         "oth": 11,
         "tpp_lnp": 50,
         "tpp_alp": 50
-      },
-      {
-        "date": "2012-09-16",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 34,
-        "grn": 9,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
       },
       {
         "date": "2012-09-23",
@@ -34868,14 +34868,14 @@
       },
       {
         "date": "2012-10-07",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 33,
-        "grn": 10,
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 37,
+        "grn": 9,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 7,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2012-10-07",
@@ -34890,14 +34890,14 @@
       },
       {
         "date": "2012-10-07",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 37,
-        "grn": 9,
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 33,
+        "grn": 10,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 12,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2012-10-14",
@@ -34945,17 +34945,6 @@
       },
       {
         "date": "2012-10-28",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 36,
-        "grn": 10,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2012-10-28",
         "firm": "Essential",
         "lnp": 48,
         "alp": 36,
@@ -34966,15 +34955,26 @@
         "tpp_alp": 46
       },
       {
-        "date": "2012-11-04",
-        "firm": "Morgan",
-        "lnp": 43,
-        "alp": 35.5,
+        "date": "2012-10-28",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 36,
         "grn": 10,
         "onp": null,
-        "oth": 11.5,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "oth": 13,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "2012-11-04",
+        "firm": "Essential",
+        "lnp": 46,
+        "alp": 37,
+        "grn": 9,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2012-11-04",
@@ -34989,25 +34989,14 @@
       },
       {
         "date": "2012-11-04",
-        "firm": "Essential",
-        "lnp": 46,
-        "alp": 37,
-        "grn": 9,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2012-11-11",
-        "firm": "Newspoll",
+        "firm": "Morgan",
         "lnp": 43,
-        "alp": 36,
+        "alp": 35.5,
         "grn": 10,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "oth": 11.5,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2012-11-11",
@@ -35021,6 +35010,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "2012-11-11",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 36,
+        "grn": 10,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
+      },
+      {
         "date": "2012-11-17",
         "firm": "Nielsen",
         "lnp": 45,
@@ -35028,6 +35028,17 @@
         "grn": 12,
         "onp": null,
         "oth": 10,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      {
+        "date": "2012-11-18",
+        "firm": "Essential",
+        "lnp": 46,
+        "alp": 36,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
         "tpp_lnp": 53,
         "tpp_alp": 47
       },
@@ -35043,13 +35054,13 @@
         "tpp_alp": 49
       },
       {
-        "date": "2012-11-18",
+        "date": "2012-11-25",
         "firm": "Essential",
-        "lnp": 46,
+        "lnp": 47,
         "alp": 36,
         "grn": 10,
         "onp": null,
-        "oth": 9,
+        "oth": 8,
         "tpp_lnp": 53,
         "tpp_alp": 47
       },
@@ -35063,17 +35074,6 @@
         "oth": 10,
         "tpp_lnp": 51,
         "tpp_alp": 49
-      },
-      {
-        "date": "2012-11-25",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 36,
-        "grn": 10,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
       },
       {
         "date": "2012-11-29",
@@ -35099,17 +35099,6 @@
       },
       {
         "date": "2012-12-02",
-        "firm": "Morgan",
-        "lnp": 40.5,
-        "alp": 36,
-        "grn": 10.5,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
-      },
-      {
-        "date": "2012-12-02",
         "firm": "Essential",
         "lnp": 47,
         "alp": 37,
@@ -35120,15 +35109,15 @@
         "tpp_alp": 47
       },
       {
-        "date": "2012-12-09",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 32,
-        "grn": 11,
+        "date": "2012-12-02",
+        "firm": "Morgan",
+        "lnp": 40.5,
+        "alp": 36,
+        "grn": 10.5,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 13,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5
       },
       {
         "date": "2012-12-09",
@@ -35138,6 +35127,17 @@
         "grn": 8,
         "onp": null,
         "oth": 8,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
+        "date": "2012-12-09",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 32,
+        "grn": 11,
+        "onp": null,
+        "oth": 11,
         "tpp_lnp": 54,
         "tpp_alp": 46
       },
@@ -35154,6 +35154,17 @@
       },
       {
         "date": "2012-12-16",
+        "firm": "Essential",
+        "lnp": 48,
+        "alp": 36,
+        "grn": 8,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2012-12-16",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 40,
@@ -35164,15 +35175,15 @@
         "tpp_alp": 53.5
       },
       {
-        "date": "2012-12-16",
+        "date": "2013-01-13",
         "firm": "Essential",
         "lnp": 48,
         "alp": 36,
         "grn": 8,
         "onp": null,
         "oth": 8,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2013-01-13",
@@ -35195,17 +35206,6 @@
         "oth": 9,
         "tpp_lnp": 51,
         "tpp_alp": 49
-      },
-      {
-        "date": "2013-01-13",
-        "firm": "Essential",
-        "lnp": 48,
-        "alp": 36,
-        "grn": 8,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
       },
       {
         "date": "2013-01-20",
@@ -35242,17 +35242,6 @@
       },
       {
         "date": "2013-02-03",
-        "firm": "Newspoll",
-        "lnp": 48,
-        "alp": 32,
-        "grn": 9,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2013-02-03",
         "firm": "Galaxy",
         "lnp": 48,
         "alp": 35,
@@ -35274,6 +35263,17 @@
         "tpp_alp": 48.5
       },
       {
+        "date": "2013-02-03",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 32,
+        "grn": 9,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
         "date": "2013-02-04",
         "firm": "Essential",
         "lnp": 48,
@@ -35286,17 +35286,6 @@
       },
       {
         "date": "2013-02-10",
-        "firm": "Morgan",
-        "lnp": 45,
-        "alp": 33.5,
-        "grn": 9,
-        "onp": null,
-        "oth": 12.5,
-        "tpp_lnp": 54.5,
-        "tpp_alp": 45.5
-      },
-      {
-        "date": "2013-02-10",
         "firm": "Essential",
         "lnp": 48,
         "alp": 34,
@@ -35305,6 +35294,17 @@
         "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "2013-02-10",
+        "firm": "Morgan",
+        "lnp": 45,
+        "alp": 33.5,
+        "grn": 9,
+        "onp": null,
+        "oth": 12.5,
+        "tpp_lnp": 54.5,
+        "tpp_alp": 45.5
       },
       {
         "date": "2013-02-16",
@@ -35330,14 +35330,14 @@
       },
       {
         "date": "2013-02-24",
-        "firm": "Newspoll",
-        "lnp": 47,
-        "alp": 31,
-        "grn": 11,
+        "firm": "Essential",
+        "lnp": 49,
+        "alp": 32,
+        "grn": 10,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 8,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2013-02-24",
@@ -35352,6 +35352,17 @@
       },
       {
         "date": "2013-02-24",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 31,
+        "grn": 11,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2013-03-03",
         "firm": "Essential",
         "lnp": 49,
         "alp": 32,
@@ -35373,17 +35384,6 @@
         "tpp_alp": 46
       },
       {
-        "date": "2013-03-03",
-        "firm": "Essential",
-        "lnp": 49,
-        "alp": 32,
-        "grn": 10,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
         "date": "2013-03-07",
         "firm": "Galaxy",
         "lnp": 48,
@@ -35396,14 +35396,14 @@
       },
       {
         "date": "2013-03-10",
-        "firm": "Newspoll",
-        "lnp": 44,
+        "firm": "Essential",
+        "lnp": 48,
         "alp": 34,
-        "grn": 11,
+        "grn": 9,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "oth": 9,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2013-03-10",
@@ -35418,14 +35418,14 @@
       },
       {
         "date": "2013-03-10",
-        "firm": "Essential",
-        "lnp": 48,
+        "firm": "Newspoll",
+        "lnp": 44,
         "alp": 34,
-        "grn": 9,
+        "grn": 11,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
+        "oth": 11,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2013-03-16",
@@ -35440,17 +35440,6 @@
       },
       {
         "date": "2013-03-17",
-        "firm": "Morgan",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 11,
-        "onp": null,
-        "oth": 10.5,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
-      },
-      {
-        "date": "2013-03-17",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -35461,26 +35450,37 @@
         "tpp_alp": 46
       },
       {
-        "date": "2013-03-24",
-        "firm": "Newspoll",
-        "lnp": 50,
-        "alp": 30,
-        "grn": 10,
+        "date": "2013-03-17",
+        "firm": "Morgan",
+        "lnp": 46,
+        "alp": 33,
+        "grn": 11,
         "onp": null,
-        "oth": 10,
-        "tpp_lnp": 58,
-        "tpp_alp": 42
+        "oth": 10.5,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2013-03-24",
-        "firm": "Morgan",
-        "lnp": 46.5,
-        "alp": 30.5,
-        "grn": 10.5,
+        "firm": "AMR",
+        "lnp": 49,
+        "alp": 33,
+        "grn": 9,
         "onp": null,
-        "oth": 12.5,
+        "oth": 9,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "2013-03-24",
+        "firm": "Essential",
+        "lnp": 47,
+        "alp": 33,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2013-03-24",
@@ -35495,25 +35495,25 @@
       },
       {
         "date": "2013-03-24",
-        "firm": "Essential",
-        "lnp": 47,
-        "alp": 33,
-        "grn": 11,
+        "firm": "Morgan",
+        "lnp": 46.5,
+        "alp": 30.5,
+        "grn": 10.5,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 12.5,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2013-03-24",
-        "firm": "AMR",
-        "lnp": 49,
-        "alp": 33,
-        "grn": 9,
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 30,
+        "grn": 10,
         "onp": null,
-        "oth": 9,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
+        "oth": 10,
+        "tpp_lnp": 58,
+        "tpp_alp": 42
       },
       {
         "date": "2013-04-01",
@@ -35605,17 +35605,6 @@
       },
       {
         "date": "2013-04-14",
-        "firm": "Morgan",
-        "lnp": 47.5,
-        "alp": 32,
-        "grn": 10.5,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2013-04-14",
         "firm": "Essential",
         "lnp": 48,
         "alp": 34,
@@ -35624,6 +35613,17 @@
         "oth": 9,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "2013-04-14",
+        "firm": "Morgan",
+        "lnp": 47.5,
+        "alp": 32,
+        "grn": 10.5,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2013-04-21",
@@ -35704,23 +35704,23 @@
       },
       {
         "date": "2013-05-05",
-        "firm": "Newspoll",
-        "lnp": 47,
-        "alp": 31,
-        "grn": 10,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2013-05-05",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 32,
         "grn": 8.5,
         "onp": null,
         "oth": 13.5,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
+      },
+      {
+        "date": "2013-05-05",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 31,
+        "grn": 10,
+        "onp": null,
+        "oth": 12,
         "tpp_lnp": 56,
         "tpp_alp": 44
       },
@@ -35781,17 +35781,6 @@
       },
       {
         "date": "2013-05-19",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 31,
-        "grn": 9,
-        "onp": null,
-        "oth": 14,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
-      },
-      {
-        "date": "2013-05-19",
         "firm": "Morgan",
         "lnp": 45.5,
         "alp": 32,
@@ -35800,6 +35789,17 @@
         "oth": 12.5,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "2013-05-19",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 31,
+        "grn": 9,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2013-05-26",
@@ -35825,17 +35825,6 @@
       },
       {
         "date": "2013-06-02",
-        "firm": "Newspoll",
-        "lnp": 49,
-        "alp": 30,
-        "grn": 9,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 58,
-        "tpp_alp": 42
-      },
-      {
-        "date": "2013-06-02",
         "firm": "Essential",
         "lnp": 48,
         "alp": 35,
@@ -35857,15 +35846,15 @@
         "tpp_alp": 44.5
       },
       {
-        "date": "2013-06-10",
-        "firm": "Morgan",
-        "lnp": 46,
-        "alp": 31,
-        "grn": 9.5,
+        "date": "2013-06-02",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 30,
+        "grn": 9,
         "onp": null,
-        "oth": 13.5,
-        "tpp_lnp": 56,
-        "tpp_alp": 44
+        "oth": 12,
+        "tpp_lnp": 58,
+        "tpp_alp": 42
       },
       {
         "date": "2013-06-10",
@@ -35877,6 +35866,17 @@
         "oth": 9,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2013-06-10",
+        "firm": "Morgan",
+        "lnp": 46,
+        "alp": 31,
+        "grn": 9.5,
+        "onp": null,
+        "oth": 13.5,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "2013-06-13",
@@ -35902,17 +35902,6 @@
       },
       {
         "date": "2013-06-16",
-        "firm": "Morgan",
-        "lnp": 44.5,
-        "alp": 33,
-        "grn": 9,
-        "onp": null,
-        "oth": 13.5,
-        "tpp_lnp": 54.5,
-        "tpp_alp": 45.5
-      },
-      {
-        "date": "2013-06-16",
         "firm": "Essential",
         "lnp": 47,
         "alp": 35,
@@ -35923,15 +35912,15 @@
         "tpp_alp": 46
       },
       {
-        "date": "2013-06-23",
-        "firm": "Newspoll",
-        "lnp": 48,
-        "alp": 29,
+        "date": "2013-06-16",
+        "firm": "Morgan",
+        "lnp": 44.5,
+        "alp": 33,
         "grn": 9,
         "onp": null,
-        "oth": 14,
-        "tpp_lnp": 57,
-        "tpp_alp": 43
+        "oth": 13.5,
+        "tpp_lnp": 54.5,
+        "tpp_alp": 45.5
       },
       {
         "date": "2013-06-23",
@@ -35954,6 +35943,17 @@
         "oth": 13.5,
         "tpp_lnp": 56.5,
         "tpp_alp": 43.5
+      },
+      {
+        "date": "2013-06-23",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 29,
+        "grn": 9,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": 57,
+        "tpp_alp": 43
       },
       {
         "date": "2013-06-27",
@@ -36012,14 +36012,14 @@
       },
       {
         "date": "2013-07-07",
-        "firm": "Newspoll",
-        "lnp": 42,
+        "firm": "Essential",
+        "lnp": 46,
         "alp": 38,
-        "grn": 9,
+        "grn": 8,
         "onp": null,
-        "oth": 11,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 7,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2013-07-07",
@@ -36034,14 +36034,14 @@
       },
       {
         "date": "2013-07-07",
-        "firm": "Essential",
-        "lnp": 46,
+        "firm": "Newspoll",
+        "lnp": 42,
         "alp": 38,
-        "grn": 8,
+        "grn": 9,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "oth": 11,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2013-07-08",
@@ -36100,17 +36100,6 @@
       },
       {
         "date": "2013-07-21",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 37,
-        "grn": 10,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
-      },
-      {
-        "date": "2013-07-21",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 41.5,
@@ -36119,6 +36108,17 @@
         "oth": 8.5,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "2013-07-21",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 37,
+        "grn": 10,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2013-07-22",
@@ -36166,14 +36166,14 @@
       },
       {
         "date": "2013-08-04",
-        "firm": "Newspoll",
-        "lnp": 44,
-        "alp": 37,
+        "firm": "Essential",
+        "lnp": 43,
+        "alp": 38,
         "grn": 9,
         "onp": null,
         "oth": 10,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2013-08-04",
@@ -36188,14 +36188,14 @@
       },
       {
         "date": "2013-08-04",
-        "firm": "Essential",
-        "lnp": 43,
-        "alp": 38,
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 37,
         "grn": 9,
         "onp": null,
         "oth": 10,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2013-08-04",
@@ -36243,17 +36243,6 @@
       },
       {
         "date": "2013-08-11",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 35,
-        "grn": 11,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
-      },
-      {
-        "date": "2013-08-11",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 36.5,
@@ -36262,6 +36251,17 @@
         "oth": 9,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5
+      },
+      {
+        "date": "2013-08-11",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 35,
+        "grn": 11,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2013-08-12",
@@ -36309,23 +36309,23 @@
       },
       {
         "date": "2013-08-18",
-        "firm": "Essential",
-        "lnp": 44,
-        "alp": 40,
-        "grn": 8,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2013-08-18",
         "firm": "AMR",
         "lnp": 41,
         "alp": 38,
         "grn": 10,
         "onp": null,
         "oth": 11,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "2013-08-18",
+        "firm": "Essential",
+        "lnp": 44,
+        "alp": 40,
+        "grn": 8,
+        "onp": null,
+        "oth": 8,
         "tpp_lnp": 50,
         "tpp_alp": 50
       },
@@ -36375,17 +36375,6 @@
       },
       {
         "date": "2013-08-25",
-        "firm": "Newspoll",
-        "lnp": 47,
-        "alp": 37,
-        "grn": 9,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2013-08-25",
         "firm": "Morgan",
         "lnp": 45,
         "alp": 34.5,
@@ -36394,6 +36383,17 @@
         "oth": 9.5,
         "tpp_lnp": 52.5,
         "tpp_alp": 47.5
+      },
+      {
+        "date": "2013-08-25",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 37,
+        "grn": 9,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2013-08-26",
@@ -36430,6 +36430,17 @@
       },
       {
         "date": "2013-09-01",
+        "firm": "AMR",
+        "lnp": 44,
+        "alp": 34,
+        "grn": 10,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      {
+        "date": "2013-09-01",
         "firm": "Essential",
         "lnp": 44,
         "alp": 35,
@@ -36438,17 +36449,6 @@
         "oth": 10,
         "tpp_lnp": 52,
         "tpp_alp": 48
-      },
-      {
-        "date": "2013-09-01",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 10,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
       },
       {
         "date": "2013-09-01",
@@ -36463,14 +36463,14 @@
       },
       {
         "date": "2013-09-01",
-        "firm": "AMR",
-        "lnp": 44,
-        "alp": 34,
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 33,
         "grn": 10,
         "onp": null,
-        "oth": 12,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "oth": 11,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2013-09-03",
@@ -36556,7 +36556,7 @@
         "alp": 33.7,
         "grn": 10.2,
         "onp": null,
-        "oth": 12.6,
+        "oth": 12.7,
         "tpp_lnp": 53,
         "tpp_alp": 47
       },

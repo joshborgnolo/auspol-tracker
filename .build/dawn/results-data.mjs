@@ -272,6 +272,7 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}) {
         url: cleanLink(link?.url) || cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null,
         field: fieldworkOf(link || {}), published: link?.published || null, undText: link?.undText || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       if (link?.und != null) { row.und = link.und; row.sourcedUnd = true; }
+      if (row.field && row.field.endsWith(" " + c.year)) row.field = row.field.slice(0, -5);
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;

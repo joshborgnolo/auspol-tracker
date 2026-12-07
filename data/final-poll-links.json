@@ -81,15 +81,15 @@
   {
    "year": 1998,
    "firm": "Newspoll",
-   "url": "https://www.afr.com/politics/newspoll-surge-tips-beazley-for-lodge-19981003-k8egc",
-   "title": "Newspoll surge tips Beazley for Lodge",
-   "publisher": "Australian Financial Review",
+   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "title": "Federal Newspoll Archive",
+   "publisher": "The Australian / Newspoll",
    "published": "1998-10-03",
    "fieldStart": "1998-09-30",
    "fieldEnd": "1998-10-01",
    "n": 2618,
-   "corroboration": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
-   "evidence": "The AFR reports Labor 44 and Coalition 40. Morgan's exact-wave comparison gives 30 Sep–1 Oct and Goot's 1998 review reports n=2,618; contemporaneous corroboration supplies Labor 53 / Coalition 47 on 2PP. No exact-wave undecided share was found."
+   "corroboration": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+   "evidence": "The Newspoll archive gives Coalition 40, ALP 44, Greens 2, One Nation 7, Democrats 5 and Independents/Other 2, totaling Other 14; and 53:47 on 2PP. Morgan's comparison confirms the fieldwork, 30 Sep–1 Oct. Goot gives n=2,618 and explains first-preference exclusion. The 1998 AFR article reports the same leading primaries on 3 October but cannot be used to set separate release timing; The Weekend Australian's 3–4 Oct issue is not the available direct source here. No exact undecided share is printed."
   },
   {
    "year": 1993,
@@ -100,6 +100,17 @@
    "published": "1993-03-12",
    "corroboration": "https://www.independent.co.uk/news/world/cliffhanger-as-australia-goes-to-polls-1497325.html",
    "evidence": "The named Morgan report after the second debate gives ALP 51 / Coalition 49 on 2PP, the whole-point rounding of the table's 50.5–49.5. Contemporaneous Independent coverage gives ALP 44.5 and Coalition 45 but does not name the pollster. Neither source supplies fieldwork, sample size or an undecided share."
+  },
+  {
+   "year": 1993,
+   "firm": "AGB McNair",
+   "url": "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz",
+   "title": "Pilloried Mackerras proved the poll star",
+   "publisher": "Australian Financial Review",
+   "published": "1993-03-16",
+   "fieldStart": "1993-03-10",
+   "fieldEnd": "1993-03-11",
+   "evidence": "Goot's contemporaneous analysis identifies AGB McNair's final Channel 9 Wednesday/Thursday-evening poll: a five-point ALP primary deficit and ALP 49.5 / Coalition 50.5 on 2PP, matching this row. It does not print a full minor-party or undecided breakdown."
   },
   {
    "year": 1993,
