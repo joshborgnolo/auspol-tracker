@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
+<script>try{var t=localStorage.getItem('apt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a1230">
@@ -446,6 +447,19 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .dnx-when.dnx-late{opacity:1;font-weight:600;color:var(--alp)}
 .nav.over .dnx-when.dnx-late{color:#ff9d8f}
 .dnx-item.dnx-park{display:none}
+</style>
+<style>
+/* the menu's colour theme switch: Auto follows the device; Light or Dark is kept in localStorage
+   (apt-theme) and set on <html data-theme> by the head script before the first paint */
+.menu-theme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0}
+.menu-theme-l{font:500 14px/1 var(--sans);color:#a9b1d3}
+.menu-theme-g{display:inline-flex;gap:2px;padding:3px;border:1px solid #39416d;border-radius:99px}
+.menu-theme button{font:500 14px/1 var(--sans);letter-spacing:0;color:#c3c8e4;background:none;border:0;border-radius:99px;padding:8px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.menu-theme button:hover{color:#fff}
+.menu-theme button[aria-pressed=true]{background:#f3f0ff;color:#0b1433}
+.menu-theme button:focus-visible{outline:2px solid #ffb24e;outline-offset:2px}
+/* the links are sized by the screen's height on a phone: leave room for this row */
+@media(max-width:899px){.menu a,.menu .soon{font-size:clamp(18px,min(8.6vw,calc((100vh - 200px)/23.6)),44px)}}
 </style>
 </head>
 <body>
@@ -1476,6 +1490,53 @@ function menuPageShortcuts(menu) {
 }
 
 return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+<script>
+(()=>{/* The Dawn menu's colour theme switch. The build turns this into a plain
+   inline script, as it does the page-number shortcuts. "auto" follows the
+   device (the pages' prefers-color-scheme rules); "light" and "dark" set
+   <html data-theme>, which those rules defer to. */
+function menuThemeSwitch(menu) {
+  const doc = menu.ownerDocument, win = doc.defaultView, root = doc.documentElement;
+  const read = () => { try { const t = win.localStorage.getItem('apt-theme'); return t === 'light' || t === 'dark' ? t : 'auto'; } catch (e) { return 'auto'; } };
+  const box = doc.createElement('div');
+  box.className = 'menu-theme';
+  const label = doc.createElement('span');
+  label.className = 'menu-theme-l';
+  label.id = 'menu-theme-l';
+  label.textContent = 'Theme';
+  const group = doc.createElement('div');
+  group.className = 'menu-theme-g';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-labelledby', 'menu-theme-l');
+  const buttons = [['auto', 'Auto', "Follow your device's setting"], ['light', 'Light'], ['dark', 'Dark']].map(([value, text, title]) => {
+    const b = doc.createElement('button');
+    b.type = 'button';
+    b.dataset.theme = value;
+    b.textContent = text;
+    if (title) b.title = title;
+    b.addEventListener('click', () => set(value, true));
+    group.append(b);
+    return b;
+  });
+  box.append(label, group);
+  const list = menu.querySelector('ul');
+  if (list) list.after(box); else menu.append(box);
+
+  function set(value, keep) {
+    if (value === 'auto') delete root.dataset.theme; else root.dataset.theme = value;
+    if (keep) { try { if (value === 'auto') win.localStorage.removeItem('apt-theme'); else win.localStorage.setItem('apt-theme', value); } catch (e) {} }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === value)));
+    /* the browser's bar takes the page colour, unless the hero has tinted it */
+    const meta = keep && doc.querySelector('meta[name=theme-color]');
+    if (meta && !root.style.backgroundColor) meta.content = win.getComputedStyle(root).getPropertyValue('--bg').trim() || meta.content;
+  }
+  set(read(), false);
+  /* another tab changed it */
+  win.addEventListener('storage', (e) => { if (e.key === 'apt-theme' || e.key === null) set(read(), false); });
+}
+
+menuThemeSwitch(document.getElementById("menu"));})();
 </script>
 </body>
 </html>

@@ -34,6 +34,7 @@ import { aesTrendsData, aesTrendsMarkup } from "./aes-trends-data.mjs";
 import { resultsData, resultsMarkup, headHtml, CAVEAT } from "./results-data.mjs";
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
+import { themeHeadScript } from "./theme-toggle.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -239,14 +240,20 @@ export function headMeta(html, dir, root) {
 export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path.join(root, ".build", "newtracker", "assets"),
                             keep = () => false, write: writeFile = (f, s) => fs.writeFileSync(f, s) } = {}) {
   const menuShortcuts = fs.readFileSync(path.join(HERE, "menu-shortcuts.mjs"), "utf8").replaceAll("export function", "function");
+  const themeSwitch = fs.readFileSync(path.join(HERE, "theme-toggle.mjs"), "utf8").replace(/^export const .*\n/gm, "").replaceAll("export function", "function");
+  const themeStyle = `<style>\n${fs.readFileSync(path.join(HERE, "theme-toggle.css"), "utf8")}</style>\n`;
   let ticker = "";   // dawn/ticker.<hash>.js, once it is written
   const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
   const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
     ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), root)) : content);
   const write = (file, raw, content = withHead(file, raw)) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
-    ? content.replace("</head>", () => (ticker ? tickerStyle : "") + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
+    ? content.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => (ticker ? tickerStyle : "") + themeStyle + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
 const clearPageNumber=(()=>{${menuShortcuts}
 return menuPageShortcuts(document.getElementById("menu"));})();
+</script>
+<script>
+(()=>{${themeSwitch}
+menuThemeSwitch(document.getElementById("menu"));})();
 </script>
 </body>`)
     : content);

@@ -1869,8 +1869,8 @@ function themeChanged() {
   if (S.view === "list") renderList(true);
   schedule();
 }
-// the site's theme switch sets sh-light / sh-dark on <html> (site-shell.js); "auto" follows the system
-new MutationObserver(() => { if (TH && TH.dark !== isDark()) themeChanged(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+// the site's theme switch sets sh-light / sh-dark on <html> (site-shell.js), Dawn's menu sets data-theme; "auto" follows the system
+new MutationObserver(() => { if (TH && TH.dark !== isDark()) themeChanged(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (TH && TH.dark !== isDark()) themeChanged(); });
 new ResizeObserver(() => resize()).observe($("#stage"));
 new ResizeObserver(() => { renderTimeline(); }).observe($("#time"));
