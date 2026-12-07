@@ -16485,6 +16485,83 @@
     "grn": 14,
     "oth": 12
    }
+  },
+  {
+   "pollster": "Resolve",
+   "date": "2026-12-06",
+   "source": "https://www.smh.com.au/national/resolve-political-monitor-20210322-p57cvx.html",
+   "read": "published series",
+   "dims": {
+    "age": {
+     "18–34": {
+      "lnp": 18.22,
+      "alp": 31.82,
+      "grn": 23.61,
+      "onp": 17.55,
+      "oth": 8.77
+     },
+     "35–54": {
+      "lnp": 21.52,
+      "alp": 25,
+      "grn": 11.79,
+      "onp": 27.27,
+      "oth": 14.4
+     },
+     "55+": {
+      "lnp": 33.63,
+      "alp": 19.85,
+      "grn": 4.54,
+      "onp": 30.02,
+      "oth": 11.93
+     }
+    },
+    "gender": {
+     "Men": {
+      "lnp": 25.88,
+      "alp": 24.04,
+      "grn": 12.32,
+      "onp": 27.14,
+      "oth": 10.6
+     },
+     "Women": {
+      "lnp": 25,
+      "alp": 25.93,
+      "grn": 12.52,
+      "onp": 23.97,
+      "oth": 13.1
+     }
+    },
+    "state": {
+     "NSW": {
+      "lnp": 26.42,
+      "alp": 27.62,
+      "grn": 10.36,
+      "onp": 24.1,
+      "oth": 11.47
+     },
+     "Vic": {
+      "lnp": 30.94,
+      "alp": 23.31,
+      "grn": 12.17,
+      "onp": 25.01,
+      "oth": 8.54
+     },
+     "Qld": {
+      "lnp": 20.26,
+      "alp": 26.92,
+      "grn": 11.38,
+      "onp": 29.2,
+      "oth": 12.21
+     },
+     "Rest of Australia": {
+      "lnp": 21.06,
+      "alp": 21.45,
+      "grn": 16.6,
+      "onp": 24.88,
+      "oth": 15.98
+     }
+    }
+   }
   }
  ],
  "skipped": [
