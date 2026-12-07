@@ -71,6 +71,28 @@ try {
   assert.ok(state.width <= 390, `Phone document overflows: ${state.width}px`);
   assert.deepEqual(errors, []);
   console.log("PASS: both All-polls count modes, visible and pinned counts, desktop and phone", state);
+
+  await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle2" });
+  await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("with primary votes"));
+  const countText = () => page.$eval("#count", (el) => el.textContent.trim());
+  assert.equal(await countText(), "201 polls with primary votes");
+  await page.click("#vote-mode");
+  await page.waitForFunction(() => document.querySelector("#count")?.textContent === "9 polls with voting consideration");
+  const dawn = await page.evaluate(() => ({
+    count: document.querySelector("#count").textContent.trim(),
+    measure: document.querySelector("#measure").textContent.trim(),
+    visible: document.querySelector("#count").getClientRects().length > 0,
+    width: document.documentElement.scrollWidth,
+  }));
+  assert.equal(dawn.count, "9 polls with voting consideration");
+  assert.equal(dawn.measure, "Voting consideration (%)");
+  assert.ok(dawn.visible, "The /polls/ count is not rendered");
+  assert.ok(dawn.width <= 390, `/polls/ overflows its phone viewport: ${dawn.width}px`);
+  await page.click("#vote-mode");
+  await page.waitForFunction(() => document.querySelector("#count")?.textContent === "201 polls with primary votes");
+  assert.equal(await countText(), "201 polls with primary votes");
+  assert.deepEqual(errors, []);
+  console.log("PASS: the /polls/ count names voting consideration and switches back correctly", dawn);
 } finally {
   if (browser) await browser.close();
   server.close();

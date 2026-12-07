@@ -869,7 +869,7 @@ function render(){
   $('#measure-plain').hidden=F==='primary';
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length+' of '+all.length:rows.length;
-  $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'&&!consideration?' with primary votes':'');
+  $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const months=new Map();
   for(const p of rows){
     const month=sortDate(p).slice(0,7);
