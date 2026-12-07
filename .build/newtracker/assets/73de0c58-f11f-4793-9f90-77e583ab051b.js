@@ -397,9 +397,10 @@ function Header({ isDark, onToggleTheme, rd }) {
     if (!m) return null;
     const t = Date.parse(m[1] + " " + m[2] + " " + m[3] + " UTC");
     if (isNaN(t)) return null;
-    /* a fixed-date election (Victoria's last Saturday in November) counts
-       the days to it; the federal one, a deadline, the months before it */
-    if (J && J.nextElection && J.nextElection.fixed) {
+    /* a set date (Victoria's last Saturday in November, or a federal
+       election once announced: gen-data NEXT_ELECTION_FED) counts the days
+       to it; an uncalled federal one, a deadline, the months before it */
+    if (D.latest.nextElectionFixed || (J && J.nextElection && J.nextElection.fixed)) {
       const days = Math.round((t - easternNow().day) / 86400000);
       return days > 1 ? "in " + days + " days" : days === 1 ? "tomorrow" : days === 0 ? "today" : null;
     }

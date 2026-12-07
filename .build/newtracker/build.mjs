@@ -736,7 +736,7 @@ const shellNow = (() => {
      names (gen-data's latest.newest; its url is already releaseUrl over a
      media citation), with the same "TBC" for fieldwork not yet published */
   const newest = L.newest || null;
-  return { latest: { published: L.published, publishedISO: L.publishedISO, nextElectionDue: L.nextElectionDue,
+  return { latest: { published: L.published, publishedISO: L.publishedISO, nextElectionDue: L.nextElectionDue, nextElectionFixed: !!L.nextElectionFixed,
                      pollsTracked: L.pollsTracked, housesTracked: L.housesTracked,
                      fact: newest ? newest.pollster + ", " + (newest.fieldPending ? "TBC" : newest.field) : null,
                      factUrl: newest ? newest.url : null,
@@ -1093,7 +1093,7 @@ function buildStaticSummary() {
       <h1>auspol tracker</h1>
       <p class="ss-sub">Aggregated opinion polling for the next Australian federal election, and for all since ${pastCycleFirst()}.
         ${raceLine(L)} two-party preferred${basisClause(L)} (&#177;${L.alp2ppCi95}) &#8211; updated <time datetime="${esc(L.updatedISO)}">${esc(L.updated)}</time> from
-        ${L.pollsTracked} published polls across ${L.housesTracked} polling houses. Next election due ${esc(L.nextElectionDue[0].toLowerCase() + L.nextElectionDue.slice(1))}.</p>
+        ${L.pollsTracked} published polls across ${L.housesTracked} polling houses. ${L.nextElectionFixed ? `Election day: ${esc(L.nextElectionDue)}` : `Next election due ${esc(L.nextElectionDue[0].toLowerCase() + L.nextElectionDue.slice(1))}`}.</p>
 
       <h2>Two-party preferred</h2>
       <p class="ss-lead"><b>Labor ${L.alp2pp.toFixed(1)}%</b>, <b>Coalition ${L.lnp2pp.toFixed(1)}%</b>${L.basis === "imp" ? `

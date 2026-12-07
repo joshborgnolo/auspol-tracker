@@ -1721,8 +1721,14 @@ ${npProjectSrc()}
     var duein = "", dm = /(\\d{1,2}) (\\w+) (\\d{4})/.exec(L.nextElectionDue || "");
     if (dm) {
       var dt = Date.parse(dm[1] + " " + dm[2] + " " + dm[3] + " UTC");
-      var months = isNaN(dt) ? 0 : Math.round((dt - easternNow().day) / (86400000 * 30.44));
-      if (months > 1) duein = months + " " + wMonths;
+      /* a set date (an announced election, or one fixed by law) counts days, as rdDue does */
+      if (L.nextElectionFixed && !isNaN(dt)) {
+        var dueDays = Math.round((dt - easternNow().day) / 86400000);
+        duein = dueDays > 1 ? "in " + dueDays + " days" : dueDays === 1 ? "tomorrow" : dueDays === 0 ? "today" : "";
+      } else {
+        var months = isNaN(dt) ? 0 : Math.round((dt - easternNow().day) / (86400000 * 30.44));
+        if (months > 1) duein = months + " " + wMonths;
+      }
     }
     var dueEls = document.querySelectorAll(".sh-duein");
     for (var di = 0; di < dueEls.length; di++) { dueEls[di].textContent = duein; dueEls[di].hidden = !duein; }

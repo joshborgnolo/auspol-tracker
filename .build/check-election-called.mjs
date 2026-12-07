@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/* check-election-called.mjs – has the next federal election been called while
+   the site still counts to the latest legal date?
+
+   The site's one setting is NEXT_ELECTION_FED in .build/newtracker/gen-data.mjs
+   ({ date, announced }). Setting it is a manual edit, made once a term, so a
+   wrong automatic flip can never put a false date on the masthead. This check
+   is the reminder: the AEC adds each federal election to its list,
+   https://www.aec.gov.au/Elections/federal_elections/, as
+   "2028 federal election – Saturday 20 May 2028", once it is called.
+
+   Exit 0  nothing to do: no election newer than the last one held is listed and
+           the setting says announced: false, or the listed date is the one set.
+   Exit 2  the AEC lists a newer election that the setting does not match
+           (announced still false, or a different date). The workflow files a
+           ci-alert issue.
+   Exit 1  blind: the page could not be fetched, or no longer lists the last
+           election held (a redesign would otherwise read as "not called" for ever).
+
+   --html <file> reads a saved copy of the page instead of fetching it (tests). */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const AEC = "https://www.aec.gov.au/Elections/federal_elections/";
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
+export function readSetting(src) {
+  const m = /const NEXT_ELECTION_FED = \{\s*date:\s*"(\d{4}-\d{2}-\d{2})",\s*announced:\s*(true|false)\s*\}/.exec(src);
+  if (!m) throw new Error("gen-data.mjs: NEXT_ELECTION_FED not found in its expected form");
+  return { date: m[1], announced: m[2] === "true" };
+}
+
+/* every "<year> federal election – <weekday> <d> <Month>[ <year>]" entry, as ISO dates */
+export function listedElections(html) {
+  const text = html.replace(/&ndash;|&#8211;|–/g, "-").replace(/&nbsp;|\s+/g, " ");
+  const out = [];
+  const re = /(\d{4}) federal election ?- ?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d{1,2}) ([A-Za-z]+)(?: (\d{4}))?/g;
+  for (let m; (m = re.exec(text)); ) {
+    const mo = MONTHS.indexOf(m[3].toLowerCase());
+    if (mo < 0) continue;
+    const y = m[4] || m[1];
+    out.push({ year: +m[1], date: `${y}-${String(mo + 1).padStart(2, "0")}-${String(+m[2]).padStart(2, "0")}` });
+  }
+  return out;
+}
+
+export function verdict(setting, listed, lastHeld) {
+  if (!listed.some((e) => e.date === lastHeld)) return { code: 1, msg: `the AEC list no longer shows the last election held (${lastHeld}); the check is blind` };
+  const next = listed.filter((e) => e.date > lastHeld).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+  if (!next) return { code: 0, msg: setting.announced ? `set as announced for ${setting.date}, but the AEC lists no election after ${lastHeld} yet` : `not called: the AEC lists no election after ${lastHeld}` };
+  if (setting.announced && setting.date === next.date) return { code: 0, msg: `called for ${next.date}, and the site counts down to it` };
+  return { code: 2, next, msg: `the AEC lists the ${next.year} federal election for ${next.date}, but NEXT_ELECTION_FED says ${JSON.stringify(setting)}. Set it to { date: "${next.date}", announced: true } in .build/newtracker/gen-data.mjs and rebuild.` };
+}
+
+async function main() {
+  const arg = process.argv.indexOf("--html");
+  let html;
+  try {
+    html = arg > 0 ? fs.readFileSync(process.argv[arg + 1], "utf8")
+      : await (await fetch(AEC, { headers: { "user-agent": "Mozilla/5.0 (auspol tracker election check)" }, signal: AbortSignal.timeout(30000) })).text();
+  } catch (e) { console.log(`blind: could not read ${AEC}: ${e.message}`); process.exit(1); }
+  const setting = readSetting(fs.readFileSync(path.join(HERE, "newtracker", "gen-data.mjs"), "utf8"));
+  const P = JSON.parse(fs.readFileSync(path.join(HERE, "..", "data", "polls.json"), "utf8"));
+  const lastHeld = Object.values(P.elections).map((e) => e.date).sort().pop();
+  const v = verdict(setting, listedElections(html), lastHeld);
+  console.log(v.msg);
+  process.exit(v.code);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

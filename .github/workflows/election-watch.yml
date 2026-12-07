@@ -1,0 +1,58 @@
+# Election watch — has the next federal election been called while the site
+# still counts to the latest legal date? (shipped 2026-12-07)
+#
+# The date is one manual setting, NEXT_ELECTION_FED in
+# .build/newtracker/gen-data.mjs, so a wrong automatic flip can never put a
+# false date on the masthead. This daily check reads the AEC's federal
+# elections list (.build/check-election-called.mjs). If the AEC lists a newer
+# election than the last one held and the setting doesn't match it, the check
+# files a ci-alert issue saying what to set. If the page can't be read, or no
+# longer shows the last election, the run goes red.
+
+name: election-watch
+
+on:
+  schedule:
+    - cron: '30 21 * * *' # daily 08:30 Sydney (AEDT)
+  workflow_dispatch:
+
+concurrency:
+  group: election-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write # the ci-alert
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Pin Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Read the AEC's federal elections list
+        id: ck
+        run: |
+          set +e
+          OUT="$(node .build/check-election-called.mjs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          echo "$OUT" > ck-out.txt
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          # exit 1 is blindness (fetch failed or the page changed): a red run.
+          # exit 2 is a called election the setting doesn't match: alerted below.
+          [ "$CODE" -ne 1 ]
+
+      - name: File a ci-alert to set the election date
+        if: always() && steps.ck.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BODY="$(cat ck-out.txt) [workflow run](https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          bash .build/alert-issue.sh \
+            "Federal election called: set NEXT_ELECTION_FED" \
+            "$BODY" || echo "::warning::could not file the ci-alert issue"

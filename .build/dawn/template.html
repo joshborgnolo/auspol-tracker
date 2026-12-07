@@ -364,6 +364,20 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 @media (prefers-reduced-motion:reduce){.logo,.mark .mk,.mk>span{animation:none}}
 /*{{FILTERSCSS}}*/
 /*@end css*/
+/* the corner note: how far off the election is and what polls that far out have said about results
+   (horizon-copy.js). Large screens only, in the sky right of the figures, top-aligned with the title */
+.hz{display:none}
+@media (min-width:1100px) and (min-height:600px){
+.hz:not([hidden]){display:block;position:absolute;z-index:2;right:var(--col);top:calc(var(--navh) + env(safe-area-inset-top) + clamp(8px,2.4vh,40px) + 10px);width:min(300px,calc(100vw - 2*var(--col) - 640px));color:rgb(238 238 255/.82);font-size:14px;line-height:1.45;text-shadow:0 1px 12px rgb(4 10 40/.38);text-wrap:pretty}
+.hz p{margin:0}
+.hz b{font-weight:600;color:#f6f4ff}
+.hz details{margin-top:6px;font-size:13px}
+.hz summary{display:inline-flex;align-items:center;min-height:28px;cursor:pointer;list-style:none;color:rgb(238 238 255/.72)}
+.hz summary::-webkit-details-marker{display:none}
+.hz summary:hover{text-decoration:underline;text-underline-offset:3px}
+.hz summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.hz details p{margin-top:2px}
+}
 .fig.cmp-on>svg,.fig.cmp-on>.tip{opacity:0;pointer-events:none}
 .cmp{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--bg)}
 .cmp[hidden]{display:none}
@@ -440,6 +454,10 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
   </div>
+  <aside class="hz" id="hz" aria-label="What polls this far out say" hidden>
+    <p><b id="hz-lead"></b> <span id="hz-body"></span></p>
+    <details><summary>How this was tested</summary><p id="hz-how"></p></details>
+  </aside>
 </section>
 
 <section class="sec" id="votes" data-sec="votes" aria-labelledby="votes-h">
@@ -519,6 +537,10 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
 const DATA=JSON.parse($('#dawn-data').textContent);
 const paintLatestPoll=()=>{$('#now-latest').textContent=latestPollLine(DATA)};
 paintLatestPoll();setInterval(paintLatestPoll,60000);
+/*{{HZCOPY}}*/
+/* the corner note, on the reader's Sydney date (en-CA writes YYYY-MM-DD) */
+const paintHorizon=()=>{const el=$('#hz');const n=horizonNote(DATA.horizon,DATA.nextElection,new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney'}).format(new Date()));el.hidden=!n;if(!n)return;el.dataset.band=n.band;$('#hz-lead').textContent=n.lead;$('#hz-body').textContent=n.body;$('#hz-how').textContent=n.how};
+paintHorizon();setInterval(paintHorizon,60000);
 
 /*@shared sky*/
 /* ---------- hero: the sky at the reader's hour ---------- */

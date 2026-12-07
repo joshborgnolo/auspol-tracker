@@ -53,6 +53,24 @@ const FLOW = JUR ? JUR.flows : FLOW_FED;
 const impliedAlp2pp = JUR ? makeImpliedAlp2pp(JUR.flows, JUR.flows.threeCorner || 0) : impliedAlp2ppFed;
 const FLOW_TABLE = JUR ? (JUR.flowsLabel || "the jurisdiction's flow table") : FLOW_TABLE_FED;
 
+/* ---- the next federal election -------------------------------------------
+   THE one place to set it. Until the election is called, `date` is the
+   latest legal polling day and `announced` is false: the mastheads count
+   "N months at most" and the hero's note says "at most". When the date is
+   announced, set it here with announced: true. Every page then counts down
+   to the day (weeks, then days) and the masthead reads "Saturday 25 March
+   2028". check-election-called.mjs warns daily if the AEC has posted an
+   election timetable while this still says false. Another jurisdiction's
+   election comes from its own block (Victoria's is fixed by law). */
+const NEXT_ELECTION_FED = { date: "2028-05-20", announced: false };
+const NEXT_ELECTION = (() => {
+  if (JUR) return { date: JUR.nextElection.date, announced: !!JUR.nextElection.fixed, label: JUR.nextElection.label };
+  const d = new Date(NEXT_ELECTION_FED.date + "T00:00:00Z");
+  const dm = d.getUTCDate() + " " + d.toLocaleString("en-AU", { month: "long", timeZone: "UTC" }) + " " + d.getUTCFullYear();
+  const wd = d.toLocaleString("en-AU", { weekday: "long", timeZone: "UTC" });
+  return { ...NEXT_ELECTION_FED, label: NEXT_ELECTION_FED.announced ? wd + " " + dm : "By " + dm };
+})();
+
 /* ---- one house, one name ----------------------------------------------
    A pollster that changes its letterhead is still the same pollster. Left
    apart, RedBridge was two houses that each looked like a fraction of one:
@@ -9182,8 +9200,8 @@ const latest = {
   primaryOrder,
   /* the masthead's "Next election" fact: the federal term's latest legal
      date, or another jurisdiction's own (Victoria's is fixed by law) */
-  nextElectionDue: JUR ? JUR.nextElection.label : "By 20 May 2028",
-  ...(JUR ? { nextElectionISO: JUR.nextElection.date, nextElectionFixed: !!JUR.nextElection.fixed } : {}),
+  nextElectionDue: NEXT_ELECTION.label,
+  nextElectionISO: NEXT_ELECTION.date, nextElectionFixed: NEXT_ELECTION.announced,
   pollsTracked: individualPolls.length, housesTracked: houses.size,
   /* deff rides in the payload so the page's discord engine reads the SAME
      constant the node estimator used (it lives in an untransformed asset and
@@ -12751,6 +12769,8 @@ if (!JUR && PRIMM && TPM) {
       v: 1, asOf: isoD(t1), updated: latest.updated, published: latest.publishedISO,
       latestPoll: NEWEST_PUB && { h: NEWEST_PUB.pollster, ...(NEWEST_PUB.published ? { pub: NEWEST_PUB.published } : {}) },
       election: { date: ELECTION.date, tpp: ELECTION.tpp_alp },
+      /* the hero's corner note counts down to it (dawn/horizon-copy.js) */
+      nextElection: { date: NEXT_ELECTION.date, announced: NEXT_ELECTION.announced },
       parties: PM_PARTIES, weeks: [ELECTION.date, ...weeks.map(isoD)], prim, rank,
       pAhead: PRIMM.pAhead,
       tpp: { imp, on, pub },

@@ -23,6 +23,7 @@ import { trumpModel } from "./trump-model.mjs";
 import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
 import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
+import { pollHorizon } from "./poll-horizon.mjs";
 import { economyData, economyMarkup } from "./economy-data.mjs";
 import { prefsData } from "./prefs-data.mjs";
 import { changelogData } from "./changelog-data.mjs";
@@ -250,6 +251,8 @@ return menuPageShortcuts(document.getElementById("menu"));})();
 </body>`)
     : content);
   const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
+  /* the hero's corner note: the poll-horizon backtest over the record's past terms */
+  D.horizon = pollHorizon(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")));
   const out = root;
   /* the sidecars, hashed so a browser keeps each until it changes: the past
      terms (read once the page is idle) and the vote by group (read when a
@@ -308,6 +311,7 @@ return menuPageShortcuts(document.getElementById("menu"));})();
   const filterStyle = fs.readFileSync(path.join(HERE, "filter-select.css"), "utf8");
   const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
+  html = html.replace("/*{{HZCOPY}}*/", () => fs.readFileSync(path.join(HERE, "horizon-copy.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
   html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));
   html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
   html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
