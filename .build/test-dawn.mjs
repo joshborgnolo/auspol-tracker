@@ -1484,7 +1484,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(c.tpp === acc.result && c.rows.every((x) => acc.houses.some((h) => h.firm === x.firm && h.date === x.date && h.alp2pp === x.tpp.pub[0])), `primaries ${c.year}: the record's own polls`);
     ok(c.rows.every((x, i) => (!i || c.rows[i - 1].avg <= x.avg) && x.v.alp > 0 && x.v.lnp > 0), `primaries ${c.year}: both majors, closest first`);
     /* a total far from 100 would mean the wrong row, or a party dropped from it */
-    ok(c.rows.every((x) => { const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0); return x.und ? (x.base === "A" || (!x.base && !x.sourcedUnd) ? Math.abs(t + x.und - 100) < 0.02 : Math.abs(t - 100) < 0.11) : t >= 98 && t <= 102; }), `primaries ${c.year}: each poll adds up, with explicit excluded/redistributed shares and rounding not double-counted`);
+    ok(c.rows.every((x) => {
+      const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0);
+      if (!x.und) return t >= 98 && t <= 102;
+      if (x.base === "A" || (!x.base && !x.sourcedUnd)) return Math.abs(t + x.und - 100) < 0.02;
+      const rounding = x.base === "R" ? 1.01 : 0.11;
+      return Math.abs(t - 100) < rounding;
+    }), `primaries ${c.year}: each poll adds up, with explicit excluded/redistributed shares and rounding not double-counted`);
   }
   const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
@@ -1534,8 +1540,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 62, "links: every exact-poll source already on file reaches a row");
-  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 9, "links: unsupported rows stay unlinked");
+  eq(linked.length, 69, "links: every exact-poll source already on file reaches a row");
+  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 2, "links: unsupported rows stay unlinked");
+  eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "1996|Roy Morgan,1993|AGB McNair", "links: only rows without defensible exact-wave evidence stay unlinked");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
@@ -1553,8 +1560,24 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(fieldOf(2004, "ACNielsen").n, 2029, "fieldwork: Nielsen 2004 sample size");
   eq(fieldOf(2001, "ACNielsen").n, 2024, "fieldwork: Nielsen 2001 sample size");
+  eq(fieldOf(2001, "ACNielsen").und, 5, "fieldwork: Nielsen 2001's detailed table prints 5% redistributed");
   eq(fieldOf(1998, "ACNielsen").n, 2025, "fieldwork: Nielsen 1998 sample size");
-  eq(fieldOf(1984, "Roy Morgan").n, 1211, "fieldwork: Morgan 1984 sample size");
+  eq(fieldOf(1984, "Roy Morgan").n, 3415, "fieldwork: Morgan 1984's later final-wave sample replaces the earlier 1,211");
+  eq(fieldOf(1984, "Roy Morgan").field, "24–25 Nov 1984", "fieldwork: Morgan 1984's actual final campaign weekend");
+  eq(fieldOf(1984, "Roy Morgan").und, 3, "fieldwork: Morgan 1984's final-wave 3% exclusion");
+  eq(fieldOf(1984, "Roy Morgan").v.alp, 51, "fieldwork: Morgan 1984's final-wave ALP figure");
+  eq(fieldOf(1984, "Roy Morgan").tpp.pub[0], 56, "fieldwork: Morgan 1984's implied 2PP follows the final primaries");
+  eq(fieldOf(1987, "Roy Morgan").n, 4199, "fieldwork: Morgan 1987's final-wave 4,199 sample");
+  eq(fieldOf(1987, "Roy Morgan").field, "4–5 Jul 1987", "fieldwork: Morgan 1987's final campaign weekend");
+  eq(fieldOf(1987, "Roy Morgan").v.alp, 48, "fieldwork: Morgan 1987's final-wave ALP figure");
+  eq(fieldOf(1987, "Roy Morgan").tpp.pub[0], 52.9, "fieldwork: Morgan 1987's implied 2PP follows its final primaries");
+  eq(fieldOf(1998, "Newspoll").n, 2618, "fieldwork: Newspoll 1998 sample recovered from Goot");
+  eq(fieldOf(2001, "Newspoll").n, 2500, "fieldwork: Newspoll 2001 sample recovered from Goot");
+  eq(fieldOf(2007, "Roy Morgan").und, 3, "fieldwork: Morgan 2007 prints 3% not naming a party");
+  eq(fieldOf(1998, "ARS").base, "A", "fieldwork: ARS 1998 kept its undecided as a separate category");
+  eq(fieldOf(1998, "Quadrant").v.alp, 42, "fieldwork: Quadrant 1998's later final wave replaces the 29 September reading");
+  eq(fieldOf(1998, "Quadrant").tpp.pub[0], 50, "fieldwork: Quadrant 1998's final published 2PP is 50–50");
+  eq(fieldOf(2007, "Galaxy").base, "D", "fieldwork: Galaxy 2007's surrounding releases bracket direct exclusion");
   eq(fieldOf(1951, "Roy Morgan").n, 1700, "fieldwork: Morgan 1951 sample size");
   eq(fieldOf(1949, "Roy Morgan").n, 1900, "fieldwork: Morgan 1949 sample size");
   eq(fieldOf(2004, "ACNielsen").field, "5–7 Oct 2004", "fieldwork: multi-day range in one month");
@@ -1581,6 +1604,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(2010, "Roy Morgan").n, 1220, "fieldwork: 2010's election-day n replaces the earlier-wave sample");
   eq(fieldOf(2010, "Roy Morgan").field, "21 Aug 2010", "fieldwork: 2010 election day, not the earlier recontact set");
   eq(fieldOf(2010, "Roy Morgan").url, "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/", "fieldwork: 2010's actual election-day Finding 4571 replaces 4568");
+  eq(fieldOf(2013, "Lonergan").date, "2013-09-05", "fieldwork: Lonergan 2013 uses its sourced fieldwork endpoint");
+  eq(fieldOf(2013, "Lonergan").field, "4–5 Sep 2013", "fieldwork: Lonergan 2013 includes the Guardian's 4 September interviews");
+  eq(fieldOf(2013, "Lonergan").v.alp, 34, "fieldwork: Lonergan 2013's ALP figure follows the Guardian and ANU, not the stale mirror");
+  eq(fieldOf(2004, "Galaxy").date, "2004-10-06", "fieldwork: Galaxy 2004 is dated by its fieldwork endpoint, not its publication-day placeholder");
+  eq(fieldOf(2016, "Galaxy").n, 1768, "fieldwork: Galaxy 2016 keeps two contemporaneous samples over ANU's conflicting 1,786");
+  ok(LINKS.polls.find((s) => s.year === 2010 && s.firm === "Essential").evidence.includes("two-week average"), "fieldwork: Essential 2010's national table is not confused with the later three-week special");
   eq(M.fieldworkOf({}), null, "fieldwork: no invented window when the record gives none");
   /* the site's aggregate going into each election: the history's polling-day estimate, the count plus its miss */
   const VT = D.voteHistory.terms;

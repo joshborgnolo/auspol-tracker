@@ -10,10 +10,14 @@ const fixture = () => ({ cyclePolls: {
 } });
 const D = fixture();
 const changes = applyMorganFinalCorrections(D);
-assert.equal(changes.length, 3);
+assert.equal(changes.length, 5);
 assert.equal(changes[0].sources.length, 2);
 assert.equal(changes[1].before.lnp, 57);
 assert.equal(changes[1].before.dlp, 1);
+assert.equal(changes.find((c) => c.target.startsWith("1984-")).restored, true, "1984's actual final wave is restored when the mirror deduper omitted it");
+assert.equal(changes.find((c) => c.target.startsWith("1987-")).restored, true, "1987's actual final wave is restored independently of the previous weekend");
+assert.equal(D.cyclePolls["1984"][0].tpp_alp, 56);
+assert.equal(D.cyclePolls["1987"][0].tpp_alp, 52.9);
 
 const actual = JSON.parse(readFileSync("data/polls.json", "utf8"));
 for (const [target, fix] of Object.entries(MORGAN_FINAL_CORRECTIONS)) {
@@ -47,4 +51,4 @@ for (const [target, expected] of Object.entries(MORGAN_FINAL_CORRECTIONS)) {
   assert.equal(c.rawOth, expected.oth);
   assert.equal(c.oth, (expected.dlp ?? 0) + (expected.oth ?? 0), "the non-era candidate fold contains its itemised DLP once");
 }
-console.log("PASS: Morgan 1974, 1975 and 2013 source-backed corrections, published/implied 2PP and importer idempotence");
+console.log("PASS: Morgan corrections and 1984/1987 final-wave restoration, published/implied 2PP and importer idempotence");

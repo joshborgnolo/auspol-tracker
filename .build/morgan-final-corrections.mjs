@@ -25,6 +25,18 @@ export const MORGAN_FINAL_CORRECTIONS = Object.freeze({
       "https://nla.gov.au/nla.obj-1649048002",
     ],
   }),
+  "1984-11-25|F2F Morgan": Object.freeze({
+    bucket: "1984", restore: true,
+    alp: 51, lnp: 40, dem: 7, oth: 2, tppEra: "1983",
+    reason: "The 24–25 November Bulletin table is the final campaign wave, after the distinct 17–18 November poll. It prints ALP 51, L-NP 40, Democrats 7 and Others 2.",
+    sources: ["https://nla.gov.au/nla.obj-1715928272"],
+  }),
+  "1987-07-05|F2F Morgan": Object.freeze({
+    bucket: "1987", restore: true,
+    alp: 48, lnp: 44, dem: 7, oth: 1, tppEra: "1984",
+    reason: "The 4–5 July final campaign wave follows the distinct 27–28 June poll. The contemporaneous report prints ALP 48, Coalition 44, Democrats 7 and a 4,199-person sample.",
+    sources: ["https://trove.nla.gov.au/newspaper/article/118142424"],
+  }),
   "2013-09-06|Morgan Phone": Object.freeze({
     bucket: "2013",
     alp: 31.5, lnp: 44, grn: 10.5, oth: 14, tpp_alp: 46.5, tpp_lnp: 53.5,
@@ -49,10 +61,19 @@ export function correctMorganUpstream(c) {
 export function applyMorganFinalCorrections(D) {
   const changes = [];
   for (const [target, fix] of Object.entries(MORGAN_FINAL_CORRECTIONS)) {
-    const date = target.split("|")[0], row = D.cyclePolls[fix.bucket]?.find((p) => p.firm === "Morgan" && p.date === date);
-    if (!row) throw new Error("missing Morgan correction target: " + target);
-    const before = Object.fromEntries(["alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
-    for (const k of ["alp", "lnp", "grn", "dlp", "oth"]) if (fix[k] !== undefined) row[k] = fix[k];
+    const date = target.split("|")[0];
+    let row = D.cyclePolls[fix.bucket]?.find((p) => p.firm === "Morgan" && p.date === date), restored = false;
+    if (!row) {
+      if (!fix.restore) throw new Error("missing Morgan correction target: " + target);
+      row = { date, firm: "Morgan", lnp: fix.lnp, alp: fix.alp, grn: fix.grn ?? null, onp: fix.onp ?? null,
+        dem: fix.dem ?? null, dlp: fix.dlp ?? null, oth: fix.oth ?? null, tpp_lnp: null, tpp_alp: null, tppEra: fix.tppEra };
+      (D.cyclePolls[fix.bucket] ||= []).push(row);
+      D.cyclePolls[fix.bucket].sort((a, b) => a.date.localeCompare(b.date));
+      restored = true;
+    }
+    const before = restored ? null : Object.fromEntries(["dem", "alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
+    for (const k of ["dem", "alp", "lnp", "grn", "dlp", "oth"]) if (fix[k] !== undefined) row[k] = fix[k];
+    if (fix.tppEra) row.tppEra = fix.tppEra;
     if (fix.tpp_alp != null && fix.tpp_lnp != null) {
       row.tpp_alp = fix.tpp_alp; row.tpp_lnp = fix.tpp_lnp;
     } else {
@@ -60,8 +81,8 @@ export function applyMorganFinalCorrections(D) {
       const alp = r1(impliedEraAlp2pp(FLOW_ERAS[row.tppEra], row));
       row.tpp_alp = alp; row.tpp_lnp = r1(100 - alp);
     }
-    const after = Object.fromEntries(["alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
-    if (JSON.stringify(before) !== JSON.stringify(after)) changes.push({ target, before, after, reason: fix.reason, sources: fix.sources });
+    const after = Object.fromEntries(["dem", "alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
+    if (restored || JSON.stringify(before) !== JSON.stringify(after)) changes.push({ target, restored, before, after, reason: fix.reason, sources: fix.sources });
   }
   return changes;
 }

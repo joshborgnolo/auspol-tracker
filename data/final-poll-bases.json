@@ -1,5 +1,5 @@
 {
- "_note": "What each final poll's published primary-vote shares are OF (the site's base letters): D = decided voters, undecided set aside; D+L = undecided asked which party they lean to, the rest set aside; A = undecided kept in the figures; F = forced choice; R = the pollster redistributed its undecided by its own rule. A letter is given only where a source states the method for that poll (stated) or the same pollster's releases before and after print the same wording with no change documented (bracketed). Polls with no source have no letter. An optional phrase replaces the generic display label where a poll needs its own explanation. Checked 2026-12-07.",
+ "_note": "What each final poll's published primary-vote shares are OF (the site's base letters): D = decided voters, undecided set aside; D+L = undecided asked which party they lean to, the rest set aside; A = undecided kept in the figures; F = forced choice; R = the pollster redistributed its undecided by its own rule. A letter is given only where a source states the method for that poll (stated) or the same pollster's releases before and after print the same wording with no change documented (bracketed). Polls with no source have no letter. An optional phrase replaces the generic display label where a poll needs its own explanation. Checked 2026-12-08.",
  "polls": [
   {
    "year": 2025,
@@ -329,13 +329,25 @@
   },
   {
    "year": 2007,
+   "firm": "Galaxy",
+   "code": "D",
+   "tier": "bracketed",
+   "source": [
+    "http://media01.couriermail.com.au/multimedia/2007/11/071104-galaxy/071101galaxypoll.pdf",
+    "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+    "https://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/"
+   ],
+   "note": "Bracketed by Galaxy's own surrounding releases, which exclude uncommitted/refused respondents without an allocation step. The 7% belongs to 2–4 November and is not carried into the final 20–21 November wave."
+  },
+  {
+   "year": 2007,
    "firm": "ACNielsen",
    "code": "R",
    "tier": "stated",
    "source": [
-    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+    "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf"
    ],
-   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+   "note": "The exact-wave table footer says uncommitted voters were redistributed; the allocation rule and numeric share are not stated."
   },
   {
    "year": 2007,
@@ -362,10 +374,11 @@
    "code": "R",
    "tier": "stated",
    "source": [
-    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): 'Both Newspoll and Morgan try to limit the number of those excluded by asking those who say they are uncommitted to name the party they lean towards'; ACNielsen redistributes the",
-    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): https://apo.org.au/sites/default/files/resource-files/2004-05/apo-nid8880.pdf",
+    "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+    "https://www.theage.com.au/national/poll-tips-fourth-term-for-pm-20041009-gdyrs8.html"
    ],
-   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+   "note": "ACNielsen's table says uncommitted voters were redistributed; The Age reports 6% undecided excluded. The processing sequence and allocation rule are not established."
   },
   {
    "year": 2004,
@@ -373,7 +386,7 @@
    "code": "D+L",
    "tier": "stated",
    "source": [
-    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): 'Both Newspoll and Morgan try to limit the number of those excluded by asking those who say they are uncommitted to name the party they lean towards'; ACNielsen redistributes the"
+    "Parliamentary Library Research Note 52 2003-04 (24 May 2004): https://apo.org.au/sites/default/files/resource-files/2004-05/apo-nid8880.pdf"
    ]
   },
   {
@@ -382,7 +395,8 @@
    "code": "D+L",
    "tier": "bracketed",
    "source": [
-    "Newspoll PDFs: 31 Aug-21 Oct 2001 http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf ; Nov 2003-Feb 2004 http://web.archive.org/web/20040212065036if_/http://newspoll.com.au:80/i"
+    "Newspoll, 19–21 Oct 2001: http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf",
+    "https://kevinbonham.blogspot.com/2013/06/newspoll-upfront-exclusion-rates-since.html"
    ],
    "note": "Bracketed by Newspoll's own 2001 and 2003 to 2007 releases."
   },
@@ -392,9 +406,9 @@
    "code": "R",
    "tier": "stated",
    "source": [
-    "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
+    "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF"
    ],
-   "note": "Redistributed by ACNielsen's own rule, which is not stated."
+   "note": "The exact-wave footer says uncommitted voters (5%) were redistributed; the allocation rule is not stated."
   },
   {
    "year": 2001,
@@ -406,6 +420,17 @@
     "https://library.bsl.org.au/jspui/bitstream/1/474/1/Interpreting_opinion_polls.pdf"
    ],
    "note": "Finding 3467: n=1,710 on 3–4 November; 2.5% did not name a party. Morgan's documented method asks uncommitted respondents a leaner and excludes remaining non-namers."
+  },
+  {
+   "year": 1998,
+   "firm": "ARS",
+   "code": "A",
+   "tier": "stated",
+   "source": [
+    "Murray Goot, 'The Performance of the Polls', Howard's Agenda: The 1998 Australian Election, pp. 38–39: https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
+    "Roy Morgan finding 3134, exact-wave primary table: http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html"
+   ],
+   "note": "Goot says ARS reported the undecided vote and left it at that. Its undecided therefore remain a separate published category; no exact numeric share was recovered."
   },
   {
    "year": 1998,
@@ -423,8 +448,9 @@
    "code": "D",
    "tier": "stated",
    "source": [
-    "data/undecided-history.json wave end 1984-11-18 (Bulletin 27 Nov 1984, nla.obj-1505859240)"
-   ]
+    "data/undecided-history.json wave end 1984-11-25 (Bulletin 4 Dec 1984, https://nla.gov.au/nla.obj-1715928272)"
+   ],
+   "note": "The actual final 24–25 November table covers decided respondents: 3% did not state a preference and were set aside."
   },
   {
    "year": 1977,

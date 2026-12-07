@@ -1,5 +1,5 @@
 {
- "_note": "Supplementary exact-wave sources and fieldwork evidence for final polls on /polls-vs-results/. Each url identifies the poll's own report or contemporaneous coverage, not merely its pollster or the election generally. published is the linked document's date, not an inferred poll-release date. fieldStart and fieldEnd are printed or calendar-resolved fieldwork dates; unknown fields stay absent, and n is exact only, never derived from an approximate count. undecided preserves treatment detail, while final-poll-bases.json holds the display basis and its sources. Checked 2026-12-07.",
+ "_note": "Supplementary exact-wave sources and fieldwork evidence for final polls on /polls-vs-results/. Each url identifies the poll's own report or contemporaneous coverage, not merely its pollster or the election generally. published is the linked document's date, not an inferred poll-release date. fieldStart and fieldEnd are printed or calendar-resolved fieldwork dates; unknown fields stay absent, and n is exact only, never derived from an approximate count. undecided preserves treatment detail, while final-poll-bases.json holds the display basis and its sources. Checked 2026-12-08.",
  "polls": [
   {
    "year": 2004,
@@ -18,13 +18,16 @@
   {
    "year": 2001,
    "firm": "ACNielsen",
-   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
-   "title": "2001 Estimates of Federal Voting Intention & Leadership Approval",
+   "url": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
+   "title": "Federal Voting Intention & Leadership Approval, 7–8 November 2001",
    "publisher": "ACNielsen",
+   "published": "2001-11-09",
    "fieldStart": "2001-11-07",
    "fieldEnd": "2001-11-08",
    "n": 2024,
-   "undecided": "The table's footer says uncommitted voters were redistributed.",
+   "und": 5,
+   "corroboration": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "undecided": "The detailed exact-wave footer says 'Uncommitted voters (5%) were redistributed'; no separate allocation rule is stated.",
    "evidence": "Column 7–8 Nov 2001: n=2,024, Labor 38, Coalition 46, 2PP Labor 48 / Coalition 52."
   },
   {
@@ -33,7 +36,35 @@
    "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
    "title": "Federal Newspoll Archive",
    "publisher": "The Australian / Newspoll",
-   "evidence": "The 8/11/2001 observation gives ALP 38.5, Coalition 46 and 2PP ALP 47 / Coalition 53. The archive supplies no separate fieldwork window or sample size; its 2020 creation date is not the poll's publication date."
+   "fieldStart": "2001-11-07",
+   "fieldEnd": "2001-11-08",
+   "n": 2500,
+   "corroboration": "https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67",
+   "evidence": "Goot's 2001-election table gives 7–8 Nov and n=2,500 for Coalition 46, ALP 38.5, Democrats 5.5, Greens 4, One Nation 3 and Others 3, with ALP 47 / Coalition 53 on 2PP. The archive gives the same figures; the surviving final release supplies no undecided share."
+  },
+  {
+   "year": 1998,
+   "firm": "ARS",
+   "url": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+   "title": "Face-to-Face Morgan Poll Most Accurate",
+   "publisher": "Roy Morgan Research",
+   "published": "1998-10-05",
+   "fieldStart": "1998-09-30",
+   "fieldEnd": "1998-10-01",
+   "corroboration": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
+   "evidence": "Morgan's exact-wave table gives ARS on 30 Sep–1 Oct: Coalition 40, ALP 38, Democrats 9, One Nation 7, Greens 3, Independents/Other 3. Goot notes ARS reported its undecided vote rather than removing it; no exact sample or numeric undecided share is printed."
+  },
+  {
+   "year": 1998,
+   "firm": "Quadrant",
+   "url": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+   "title": "Face-to-Face Morgan Poll Most Accurate",
+   "publisher": "Roy Morgan Research",
+   "published": "1998-10-05",
+   "fieldStart": "1998-09-30",
+   "fieldEnd": "1998-10-01",
+   "corroboration": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA40",
+   "evidence": "The later final wave, 30 Sep–1 Oct, prints Coalition 42, ALP 42, Democrats 5, One Nation 7, Greens 2, Independents/Other 4 and 50–50 on 2PP. Its printed Total Other 16 conflicts with those named components summing to 18; the table keeps the explicit party cells, including their 102-point published total. Sample and undecided treatment are not stated."
   },
   {
    "year": 1998,
@@ -54,21 +85,74 @@
    "title": "Newspoll surge tips Beazley for Lodge",
    "publisher": "Australian Financial Review",
    "published": "1998-10-03",
-   "corroboration": "https://australianpolitics.com/1998/09/27/vcepolitics-1998-week-5.html/",
-   "evidence": "The AFR reports Labor 44 and Coalition 40 in the latest Newspoll, out on Friday. The contemporaneous corroboration supplies Labor 53 / Coalition 47 on 2PP. Neither supplies the fieldwork window or sample size."
+   "fieldStart": "1998-09-30",
+   "fieldEnd": "1998-10-01",
+   "n": 2618,
+   "corroboration": "http://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
+   "evidence": "The AFR reports Labor 44 and Coalition 40. Morgan's exact-wave comparison gives 30 Sep–1 Oct and Goot's 1998 review reports n=2,618; contemporaneous corroboration supplies Labor 53 / Coalition 47 on 2PP. No exact-wave undecided share was found."
+  },
+  {
+   "year": 1993,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/127201301",
+   "title": "Polls",
+   "publisher": "The Canberra Times",
+   "published": "1993-03-12",
+   "corroboration": "https://www.independent.co.uk/news/world/cliffhanger-as-australia-goes-to-polls-1497325.html",
+   "evidence": "The named Morgan report after the second debate gives ALP 51 / Coalition 49 on 2PP, the whole-point rounding of the table's 50.5–49.5. Contemporaneous Independent coverage gives ALP 44.5 and Coalition 45 but does not name the pollster. Neither source supplies fieldwork, sample size or an undecided share."
+  },
+  {
+   "year": 1993,
+   "firm": "Newspoll",
+   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "title": "Federal Newspoll Archive",
+   "publisher": "The Australian / Newspoll",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/127201301",
+   "evidence": "The archive's 11/3/1993 observation gives ALP 44, Coalition 45, Democrats 5 and Others 6, with ALP 49.5 / Coalition 50.5 on 2PP. The Canberra Times identifies the same latest Newspoll but supplies no fieldwork window, sample size or undecided share."
+  },
+  {
+   "year": 1993,
+   "firm": "Saulwick",
+   "url": "https://archives.library.unimelb.edu.au/nodes/view/327612",
+   "title": "Saulwick Age Poll Final Election Poll 12 March, 1993",
+   "publisher": "University of Melbourne Archives",
+   "published": "1993-03-12",
+   "evidence": "Archive record SAUL00777 identifies the unpublished final-poll tables and enclosed questionnaire, but those documents are not digitised. Its scope note says February 1993 while its title says the final 12 March poll; no fieldwork, exact sample or undecided treatment can be read from the catalogue record."
+  },
+  {
+   "year": 1996,
+   "firm": "Newspoll",
+   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "title": "Federal Newspoll Archive",
+   "publisher": "The Australian / Newspoll",
+   "corroboration": "https://kevinbonham.blogspot.com/2021/03/the-howard-aggregation-1993-1996.html",
+   "evidence": "The archive's 29/2/1996 observation gives ALP 40.5, Coalition 48, Greens 2, Democrats 6.5 and Others 3, with ALP 46.5 / Coalition 53.5 on 2PP. It supplies no separate fieldwork window, exact sample or undecided share."
+  },
+  {
+   "year": 1987,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/118142424",
+   "title": "Latest poll still tips Labor",
+   "publisher": "The Canberra Times",
+   "published": "1987-07-08",
+   "fieldStart": "1987-07-04",
+   "fieldEnd": "1987-07-05",
+   "n": 4199,
+   "evidence": "The 8 July report calls this the final 1987-election Morgan Gallup poll, conducted last weekend with 4,199 voters: ALP 48, Coalition 44, Democrats 7. It supersedes the distinct 27–28 June wave; no undecided share or treatment is stated."
   },
   {
    "year": 1984,
    "firm": "Roy Morgan",
-   "url": "https://nla.gov.au/nla.obj-1716034511",
-   "title": "Public Opinion: A small swing back to the coalition emerges",
+   "url": "https://nla.gov.au/nla.obj-1715928272",
+   "title": "Final poll: it’s Labor with a wildcat Senate",
    "publisher": "The Bulletin",
-   "published": "1984-11-27",
-   "fieldStart": "1984-11-17",
-   "fieldEnd": "1984-11-18",
-   "n": 1211,
-   "undecided": "Four percent did not state a preference; the party table covers decided respondents.",
-   "evidence": "1,211 electors interviewed 17–18 Nov: ALP 50, L-NP 41, Democrats 7, Others 2. This is not the later 24–25 Nov final campaign wave."
+   "published": "1984-12-04",
+   "fieldStart": "1984-11-24",
+   "fieldEnd": "1984-11-25",
+   "n": 3415,
+   "und": 3,
+   "undecided": "Three percent did not state a preference; the party table covers decided respondents.",
+   "evidence": "3,415 electors interviewed 24–25 Nov: ALP 51, L-NP 40, Democrats 7, Others 2. This later final campaign wave supersedes the 17–18 Nov poll (50/41/7/2, n=1,211, 4% not stating a preference) for the final-poll comparison."
   },
   {
    "year": 1983,
@@ -122,7 +206,8 @@
    "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
    "title": "Election Predictions by the Australian Gallup Poll (1946–1972) & Morgan Gallup Poll (1973–1974)",
    "publisher": "Roy Morgan Research Centre",
-   "evidence": "Morgan's House-of-Representatives final was L-CP 46, DLP 1, ALP 49 and Others 4. The mirror had filed the Senate final, L-CP 44, DLP 4, ALP 47 and Others 5. The source does not support making up an exact fieldwork window or sample size."
+   "corroboration": "https://nla.gov.au/nla.obj-1619223573",
+   "evidence": "Morgan's House-of-Representatives final was L-CP 46, DLP 1, ALP 49, Australia Party 3 and Others 1. The Bulletin's contemporaneous table independently confirms 46/1/49/3/1. The mirror had filed the Senate final instead. Neither source supplies an exact final-wave fieldwork window, sample size or undecided treatment."
   },
   {
    "year": 1972,
@@ -219,7 +304,9 @@
    "url": "https://yougov.com/articles/52103-labor-on-track-for-victory-as-dutton-records-lowest-satisfaction-rating-on-record",
    "fieldStart": "2025-04-24",
    "fieldEnd": "2025-05-01",
-   "evidence": "The methodology states fieldwork 24 April–1 May and an exact sample of 3,003; voting intention is a forced choice."
+   "corroboration": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "undecided": "Undecided was not a response option in the ballot-style forced choice; the missing numeric share does not mean 0% undecided.",
+   "evidence": "Fieldwork 24 April–1 May and an exact sample of 3,003; YouGov changed this poll to a ballot-style forced choice. Goot marks undecided 'not an option'."
   },
   {
    "year": 2025,
@@ -246,6 +333,8 @@
    "url": "https://www.pollbludger.net/2025/04/30/resolve-strategic-53-47-to-labor-open-thread/",
    "fieldStart": "2025-04-23",
    "fieldEnd": "2025-04-28",
+   "corroboration": "https://www.smh.com.au/politics/federal/labor-holds-its-lead-as-time-runs-short-for-a-liberal-rebound-poll-reveals-20250429-p5luz8.html",
+   "undecided": "Undecided was not a primary-vote response option. The separate 19% 'uncommitted' commitment measure is not an undecided share.",
    "evidence": "Contemporaneous reporting gives Wednesday–Monday, 23–28 April, n=2,010; this is a forced-choice poll."
   },
   {
@@ -266,7 +355,8 @@
    "published": "2025-05-01",
    "fieldStart": "2025-04-29",
    "fieldEnd": "2025-05-01",
-   "evidence": "The AFR/Freshwater report gives n=2,055, fieldwork Tuesday–Thursday (29 April–1 May), a 51.5–48.5 Labor 2PP and Coalition 37 / Labor 33 on primary vote. It separately says 7% of the yet-to-vote cohort were undecided, not 7% of the whole sample. The overall treatment is not stated."
+   "corroboration": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "evidence": "The AFR/Freshwater report gives n=2,055, fieldwork Tuesday–Thursday (29 April–1 May), a 51.5–48.5 Labor 2PP and Coalition 37 / Labor 33 on primary vote. It separately says 7% of the yet-to-vote cohort were undecided, not 7% of the whole sample. Goot records the whole-sample share and treatment as not stated; Freshwater did not respond to his requests."
   },
   {
    "year": 2025,
@@ -283,7 +373,9 @@
    "url": "https://www.pollbludger.net/2022/05/17/resolve-strategic-coalition-34-labor-31-greens-14/",
    "fieldStart": "2022-05-12",
    "fieldEnd": "2022-05-17",
-   "evidence": "Fieldwork 12–17 May, n=2,049; forced choice."
+   "corroboration": "https://www.theage.com.au/politics/federal/race-tightens-poll-shows-coalition-lifting-support-and-labor-dropping-20220517-p5am44.html",
+   "undecided": "The ballot-style primary choice has no undecided category in its results. The separate 14% 'uncommitted' commitment measure is not an undecided share.",
+   "evidence": "Fieldwork 12–17 May, n=2,049; forced choice. The Age states that Resolve has no undecided category because voters nominate a ballot-style primary choice."
   },
   {
    "year": 2022,
@@ -400,17 +492,21 @@
    "fieldStart": "2016-06-28",
    "fieldEnd": "2016-06-29",
    "und": 6,
-   "evidence": "ANU reports 28–29 June and DK 6%. Its 1,786 sample conflicts with Poll Bludger's contemporaneous 1,768, which remains the site's current n and is not silently overwritten."
+   "corroboration": "https://www.nine.com.au/australia-news/polls-still-tight-but-gov-t-likely-to-win-20160701-p5ui9o.html",
+   "evidence": "ANU reports 28–29 June and DK 6% but n=1,786. Poll Bludger and Nine/AAP both independently reported 1,768 contemporaneously; that figure remains the site's n, with the retrospective discrepancy retained rather than silently resolved."
   },
   {
    "year": 2016,
    "firm": "Ipsos",
-   "url": "https://www.ipsos.com/en/australian-federal-election-results",
+   "url": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+   "title": "Election race neck and neck – but Coalition edges forward",
+   "publisher": "Ipsos",
+   "published": "2016-07-01",
    "fieldStart": "2016-06-26",
    "fieldEnd": "2016-06-29",
    "und": 8,
    "corroboration": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
-   "evidence": "26–29 June, n=1,377; ANU's table reports an 8% primary don't-know share. No distinction between D and D+L is established by the selected texts."
+   "evidence": "The Ipsos release gives 26–29 June and n=1,377. ANU places DK 8% outside the published primary array, establishing exclusion but not whether leaners had already been included; the treatment therefore remains unclassified between D and D+L."
   },
   {
    "year": 2013,
@@ -467,18 +563,28 @@
   {
    "year": 2013,
    "firm": "Lonergan",
-   "url": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
-   "fieldStart": "2013-09-05",
+   "url": "https://www.theguardian.com/world/2013/sep/06/two-party-preferred-vote-narrows",
+   "title": "Labor gains ground on Coalition, says new mobile-only poll",
+   "publisher": "The Guardian",
+   "published": "2013-09-06",
+   "fieldStart": "2013-09-04",
    "fieldEnd": "2013-09-05",
-   "evidence": "ANU records the final Lonergan poll on 5 September with n=862. It supplies no undecided share or treatment."
+   "n": 862,
+   "corroboration": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "evidence": "The Guardian gives n=862, fieldwork primarily on 5 September with some interviews on 4 September, and ALP 34, Coalition 42, Greens 14 and Others 10. ANU independently gives ALP 34 on 5 September. This corrects the inherited 3 September / ALP 35 row; undecided treatment is not stated."
   },
   {
    "year": 2010,
    "firm": "Essential",
-   "url": "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html",
+   "url": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-25",
+   "title": "Federal politics – voting intention",
+   "publisher": "Essential Research",
+   "published": "2010-08-16",
    "fieldStart": "2010-08-10",
    "fieldEnd": "2010-08-15",
-   "evidence": "Fieldwork 10–15 August; the displayed VI set is a three-week average, n=2,160 (not the weekly n=1,001), with leaners included and remaining don't know respondents excluded."
+   "n": 2160,
+   "corroboration": "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html",
+   "evidence": "Essential's own 16 August release describes a two-week average behind the displayed 44/39 table, n=2,160 (not the weekly n=1,001), with leaners included and remaining don't know respondents excluded. The separate 17 August special report is a different three-week average with different figures; no overall undecided share is printed here."
   },
   {
    "year": 2010,
@@ -500,10 +606,16 @@
   {
    "year": 2007,
    "firm": "Roy Morgan",
-   "url": "https://www.crikey.com.au/2007/11/27/polling-lessons-from-election-07/",
+   "url": "https://web.archive.org/web/20071124000000id_/http://www.roymorgan.com/news/polls/2007/4251/",
+   "title": "Final Morgan Poll: ALP 53.5% cf. L-NP 46.5%",
+   "publisher": "Roy Morgan",
+   "published": "2007-11-24",
    "fieldStart": "2007-11-23",
    "fieldEnd": "2007-11-23",
-   "evidence": "Crikey's contemporaneous table explicitly records Morgan's 2,115 sample on 23 November. No undecided treatment is given."
+   "n": 2115,
+   "und": 3,
+   "corroboration": "https://www.crikey.com.au/2007/11/27/polling-lessons-from-election-07/",
+   "evidence": "Finding 4251 explicitly gives 23 November, n=2,115 and 3% not naming a party. It does not explain the residual handling, so the existing bracketed treatment is not promoted to exact-wave-stated."
   },
   {
    "year": 2007,
@@ -511,7 +623,8 @@
    "url": "https://www.crikey.com.au/2007/11/27/polling-lessons-from-election-07/",
    "fieldStart": "2007-11-20",
    "fieldEnd": "2007-11-21",
-   "evidence": "Contemporaneous table records Galaxy, n=1,200, on 20–21 November."
+   "corroboration": "https://web.archive.org/web/20071124101530id_/http://www.news.com.au/couriermail/story/0,23739,22806358-5013650,00.html",
+   "evidence": "Contemporaneous reports record Galaxy n=1,200 on 20–21 November. Neither prints an exact-wave undecided share; the earlier 2–4 November report's 7% uncommitted/refused is not carried into this poll."
   },
   {
    "year": 2007,
@@ -519,15 +632,21 @@
    "url": "https://www.pollbludger.net/2007/11/24/newspoll-and-acnielsen-state-by-state/",
    "fieldStart": "2007-11-20",
    "fieldEnd": "2007-11-22",
-   "evidence": "Contemporaneous report states Newspoll n=2,615 conducted Tuesday–Thursday; dated 24 November, that is 20–22 November."
+   "corroboration": "https://web.archive.org/web/20071124101530id_/http://www.theaustralian.news.com.au/story/0,25197,22808891-601,00.html",
+   "evidence": "Poll Bludger and Crikey report n=2,615 on 20–22 November; The Australian's archived exact-wave report instead prints 2,614. The current 2,615 stays with this unresolved one-person discrepancy documented."
   },
   {
    "year": 2007,
    "firm": "ACNielsen",
-   "url": "https://www.pollbludger.net/2007/11/24/newspoll-and-acnielsen-state-by-state/",
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "title": "2007 Estimates of Federal Voting Intention & Leadership Approval",
+   "publisher": "ACNielsen",
    "fieldStart": "2007-11-19",
    "fieldEnd": "2007-11-21",
-   "evidence": "Contemporaneous report gives n=2,071 Monday–Wednesday, 19–21 November. No exact non-naming share is printed."
+   "n": 2071,
+   "corroboration": "https://www.pollbludger.net/2007/11/24/newspoll-and-acnielsen-state-by-state/",
+   "undecided": "The exact-wave table says uncommitted voters were redistributed but prints no voting-intention non-naming share.",
+   "evidence": "The final 19–21 November column gives n=2,071 and states 'Uncommitted voters were redistributed'. Poll Bludger independently corroborates the fieldwork and sample."
   },
   {
    "year": 2004,

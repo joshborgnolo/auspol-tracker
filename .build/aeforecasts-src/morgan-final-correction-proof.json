@@ -1,26 +1,41 @@
 {
   "corrections": [
     {
-      "target": "2013-09-06|Morgan Phone",
-      "before": {
-        "alp": 31.5,
-        "lnp": 45,
-        "grn": 9.5,
-        "oth": 14,
-        "tpp_alp": 45.5,
-        "tpp_lnp": 54.5
-      },
+      "target": "1984-11-25|F2F Morgan",
+      "restored": true,
+      "before": null,
       "after": {
-        "alp": 31.5,
-        "lnp": 44,
-        "grn": 10.5,
-        "oth": 14,
-        "tpp_alp": 46.5,
-        "tpp_lnp": 53.5
+        "dem": 7,
+        "alp": 51,
+        "lnp": 40,
+        "grn": null,
+        "dlp": null,
+        "oth": 2,
+        "tpp_alp": 56,
+        "tpp_lnp": 44
       },
-      "reason": "Morgan's final table prints Coalition 44 and Greens 10.5. Its headline respondent-allocated 2PP is ALP 46.5; its separately printed last-election-flows alternative (ALP 45.5) is a different measure. Other includes PUP 6.5 and independents/other 7.5.",
+      "reason": "The 24–25 November Bulletin table is the final campaign wave, after the distinct 17–18 November poll. It prints ALP 51, L-NP 40, Democrats 7 and Others 2.",
       "sources": [
-        "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457"
+        "https://nla.gov.au/nla.obj-1715928272"
+      ]
+    },
+    {
+      "target": "1987-07-05|F2F Morgan",
+      "restored": true,
+      "before": null,
+      "after": {
+        "dem": 7,
+        "alp": 48,
+        "lnp": 44,
+        "grn": null,
+        "dlp": null,
+        "oth": 1,
+        "tpp_alp": 52.9,
+        "tpp_lnp": 47.1
+      },
+      "reason": "The 4–5 July final campaign wave follows the distinct 27–28 June poll. The contemporaneous report prints ALP 48, Coalition 44, Democrats 7 and a 4,199-person sample.",
+      "sources": [
+        "https://trove.nla.gov.au/newspaper/article/118142424"
       ]
     }
   ]

@@ -15831,6 +15831,20 @@
         "tppEra": "1983"
       },
       {
+        "date": "1984-11-25",
+        "firm": "Morgan",
+        "lnp": 40,
+        "alp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tppEra": "1983"
+      },
+      {
         "date": "1984-12-01",
         "firm": "Election",
         "lnp": 45,
@@ -16569,6 +16583,20 @@
         "oth": 1,
         "tpp_lnp": 46.6,
         "tpp_alp": 53.4,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-05",
+        "firm": "Morgan",
+        "lnp": 44,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 47.1,
+        "tpp_alp": 52.9,
         "tppEra": "1984"
       },
       {
@@ -22939,6 +22967,17 @@
       },
       {
         "date": "1998-10-01",
+        "firm": "Quadrant",
+        "lnp": 42,
+        "alp": 42,
+        "grn": 2,
+        "onp": 7,
+        "oth": 9,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
+        "date": "1998-10-01",
         "firm": "Newspoll",
         "lnp": 40,
         "alp": 44,
@@ -25890,7 +25929,7 @@
         "tpp_alp": 51.5
       },
       {
-        "date": "2004-10-04",
+        "date": "2004-10-06",
         "firm": "Galaxy",
         "lnp": 46,
         "alp": 39,
@@ -36434,17 +36473,6 @@
         "tpp_alp": 48
       },
       {
-        "date": "2013-09-03",
-        "firm": "Lonergan",
-        "lnp": 42,
-        "alp": 35,
-        "grn": 14,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 50.8,
-        "tpp_alp": 49.2
-      },
-      {
         "date": "2013-09-04",
         "firm": "Essential",
         "lnp": 43,
@@ -36476,6 +36504,17 @@
         "oth": 13.7,
         "tpp_lnp": 53,
         "tpp_alp": 47
+      },
+      {
+        "date": "2013-09-05",
+        "firm": "Lonergan",
+        "lnp": 42,
+        "alp": 34,
+        "grn": 14,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 50.8,
+        "tpp_alp": 49.2
       },
       {
         "date": "2013-09-05",

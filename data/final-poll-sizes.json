@@ -1,5 +1,5 @@
 {
- "_note": "Sample size (respondents) of each final poll in the Dawn 'polls vs results' tables, each stated for that exact poll by a page other than our own filed data (or, where source is a repo file, by that file and a second check). Polls with no confirmed size are left out. Checked 2026-12-04.",
+ "_note": "Sample size (respondents) of each final poll in the Dawn 'polls vs results' tables, each stated for that exact poll by a page other than our own filed data (or, where source is a repo file, by that file and a second check). Polls with no confirmed size are left out. Checked 2026-12-08.",
  "polls": [
   {
    "year": 2025,
@@ -213,8 +213,10 @@
    "firm": "Galaxy",
    "n": 1768,
    "source": [
-    "https://www.pollbludger.net/2016/06/30/fairfax-ipsos-50-50-3/"
-   ]
+    "https://www.pollbludger.net/2016/06/30/fairfax-ipsos-50-50-3/",
+    "https://www.nine.com.au/australia-news/polls-still-tight-but-gov-t-likely-to-win-20160701-p5ui9o.html"
+   ],
+   "note": "Two contemporaneous reports give 1,768; ANU's later 1,786 remains an unresolved discrepancy."
   },
   {
    "year": 2016,
@@ -291,10 +293,10 @@
    "firm": "Lonergan",
    "n": 862,
    "source": [
-    "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
-    "https://www.pollbludger.net/2013/09/06/galaxy-and-reachtel-53-47-essential-research-52-48/"
+    "https://www.theguardian.com/world/2013/sep/06/two-party-preferred-vote-narrows",
+    "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf"
    ],
-   "note": "The last national Lonergan poll, 5 September; filed with a 3 September date."
+   "note": "The Guardian reports n=862 and fieldwork primarily on 5 September, with some interviews on 4 September; ANU corroborates the 5 September endpoint and ALP 34."
   },
   {
    "year": 2010,
@@ -309,9 +311,9 @@
    "firm": "Essential",
    "n": 2160,
    "source": [
-    "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html"
+    "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-25"
    ],
-   "note": "Three-week average behind the published voting-intention table; a separate weekly sample was 1,001."
+   "note": "Two-week average behind the displayed 44/39 table; a separate weekly sample was 1,001 and the later three-week special had different figures."
   },
   {
    "year": 2010,
