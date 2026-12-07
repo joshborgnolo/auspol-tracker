@@ -1014,14 +1014,20 @@ export function fedAverage(f, [a, b] = FED_AVG) {
   if (a < f.from || v.length !== b - a + 1) throw new Error("federal average: " + v.length + " years");
   return v.reduce((s, x) => s + x, 0) / v.length;
 }
+export function fedStdDev(f, [a, b] = FED_AVG) {
+  const v = f.v.slice(a - f.from, b - f.from + 1);
+  if (a < f.from || v.length !== b - a + 1) throw new Error("federal standard deviation: " + v.length + " years");
+  const m = fedAverage(f, [a, b]);
+  return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (v.length - 1));
+}
 /* the newest actual year against the 1975–2019 average (FED_AVG), in points; a gap under TAX_GAP is
    "about the same", as the tax chart's heads have it; then the outlook's estimate for the year after
    (the current year from September, when the Final Budget Outcome closes the last) */
 export const OUTLOOK_NAME = { budget: "the Budget", myefo: "the mid-year update" };
 export const fedAvgName = ([a, b] = FED_AVG) => a - 1 + "–" + b;
-export function spendFederalHead(f, avg = fedAverage(f)) {
+export function spendFederalHead(f, avg = fedAverage(f), sd = fedStdDev(f)) {
   const last = f.est - 1, a = at(f, last), gap = r1(a - avg);
-  const rel = Math.abs(gap) < TAX_GAP ? "about the same as the " + fedAvgName() + " average of " + f1(avg) + "%" : f1(Math.abs(gap)) + " points " + (gap > 0 ? "higher" : "lower") + " than the " + fedAvgName() + " average";
+  const rel = (Math.abs(gap) < TAX_GAP ? "about the same as the " + fedAvgName() + " average of " + f1(avg) + "%" : f1(Math.abs(gap)) + " points " + (gap > 0 ? "higher" : "lower") + " than the " + fedAvgName() + " average") + " (std dev " + sd.toFixed(2) + " points)";
   const e = at(f, f.est), by = OUTLOOK_NAME[f.by] || OUTLOOK_NAME.budget;
   return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + ", " + rel + (e == null ? "" : "; " + by + " expects " + f1(e) + "% in " + fyName(f.est));
 }
