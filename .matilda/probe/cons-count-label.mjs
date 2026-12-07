@@ -75,6 +75,11 @@ try {
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle2" });
   await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("with primary votes"));
   assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
+  assert.deepEqual(await page.$$eval("#sort option", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
+  await page.click(".fd-trigger[aria-label='Sort by']");
+  await page.waitForSelector("#sort-pop .fd-opt", { visible: true });
+  assert.deepEqual(await page.$$eval("#sort-pop .fd-opt", (els) => els.map((el) => el.textContent)), ["publication date", "fieldwork date"]);
+  await page.keyboard.press("Escape");
   assert.equal(await page.$eval("table.ledger thead tr.headings th:nth-child(2)", (el) => el.textContent), "Published");
   await page.select("#sort", "fieldwork");
   await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Fieldwork");
