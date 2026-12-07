@@ -59,6 +59,16 @@ on:
         required: false
         type: string
         default: ''
+      pending_probe:
+        description: "Optional read-only extractor used to check for an unlanded source wave before suppressing the cron backup"
+        required: false
+        type: string
+        default: ''
+      pending_data:
+        description: "Canonical data snapshot read by pending_probe"
+        required: false
+        type: string
+        default: ''
       runner:
         description: "The update job's runner. ubuntu-24.04 for every house; macos-15 only for a step that needs macOS (RedBridge's AFR chart is read with Vision OCR)"
         required: false
@@ -81,10 +91,30 @@ jobs:
       actions: read # this workflow's dispatched runs
     outputs:
       served: ${{ steps.gate.outputs.served }}
+      pending: ${{ steps.pending.outputs.pending }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          sparse-checkout: .build/dispatch-clock
+          sparse-checkout: |
+            .build/dispatch-clock
+            .build/extract-common.mjs
+            ${{ inputs.pending_probe }}
+            ${{ inputs.pending_data }}
+      # A completed dispatch is not proof that new source data has arrived
+      # since its fetch. An opted-in house checks once before it is suppressed.
+      - name: Check for an unlanded wave before suppressing the backup
+        id: pending
+        if: inputs.pending_probe != ''
+        env:
+          PENDING_CHECK: ${{ inputs.pending_probe }}
+        run: |
+          out="$(node "$PENDING_CHECK" --check 2>&1)" || true
+          echo "$out"
+          last="$(echo "$out" | tail -1)"
+          case "$last" in
+            RPM_STATUS*'"new_dates":[]'*) ;;
+            *) echo 'new data pending; the backup update must run'; echo "pending=true" >> "$GITHUB_OUTPUT" ;;
+          esac
       # the image's own node: served.mjs has no dependencies
       - name: Did the dispatch clock already serve this slot?
         id: gate
@@ -95,9 +125,9 @@ jobs:
 
   update:
     needs: clock
-    # Runs unless the clock job positively found the slot served: a skipped
-    # clock job (any trigger but cron) and a failed one both run it.
-    if: ${{ !cancelled() && needs.clock.outputs.served != 'true' }}
+    # A pending probe overrides the duplicate-run skip: the last successful
+    # dispatch cannot guarantee that a wave later appeared at the pollster.
+    if: ${{ !cancelled() && (needs.clock.outputs.pending == 'true' || needs.clock.outputs.served != 'true') }}
     # Pinned, not ubuntu-latest: the label moves to Ubuntu 26 from
     # 2026-10-19, and these jobs lean on the image's apt, poppler and
     # /usr/bin/google-chrome. Move deliberately, all workflows at once.

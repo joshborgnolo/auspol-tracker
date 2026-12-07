@@ -3,11 +3,11 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 49.7
+      "alp": 49.2
     },
-    "imp": 49.7,
+    "imp": 49.2,
     "pub": 47.1,
-    "on": 50.4,
+    "on": 49.7,
     "momSig": false,
     "flows": {
       "grn": 88.2,
@@ -225,7 +225,8 @@
       "2026-11-24|Essential",
       "2026-11-29|Roy Morgan",
       "2026-12-01|YouGov",
-      "2026-12-03|RedBridge/Accent"
+      "2026-12-03|RedBridge/Accent",
+      "2026-12-05|Resolve"
     ],
     "moves": {
       "lnp|education|University": 1,
@@ -234,6 +235,7 @@
       "onp|education|TAFE or trade": -1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
+      "onp|location|Provincial": -1,
       "onp|state|WA": -1,
       "oth|age|18–34": 1,
       "oth|generation|Gen Z": 1
@@ -261,7 +263,7 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.01,
-        "r1": 1.19
+        "r1": 1.2
       },
       "onp|education|TAFE or trade": {
         "party": "onp",
@@ -277,7 +279,7 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.28,
-        "r1": 0.46
+        "r1": 0.47
       },
       "onp|location|Inner metro": {
         "party": "onp",
@@ -286,6 +288,14 @@
         "model": true,
         "r0": 0.55,
         "r1": 0.69
+      },
+      "onp|location|Provincial": {
+        "party": "onp",
+        "group": "Provincial",
+        "setLabel": "By location",
+        "model": true,
+        "r0": 1.25,
+        "r1": 1.05
       },
       "onp|state|WA": {
         "party": "onp",
@@ -309,48 +319,48 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.71,
-        "r1": 1.14
+        "r1": 1.15
       }
     },
     "prim": {
-      "alp": 25.8,
-      "grn": 13.5,
-      "lnp": 25.3,
-      "onp": 25.6,
-      "oth": 9.9
+      "alp": 25.3,
+      "grn": 13.4,
+      "lnp": 25.4,
+      "onp": 26.1,
+      "oth": 9.8
     },
     "leaders": {
-      "alb_fav": -25.4,
-      "alb_net": -25.4,
-      "hanson_fav": -2.9,
+      "alb_fav": -25.1,
+      "alb_net": -25,
+      "hanson_fav": -3,
       "hanson_net": 0.6,
-      "taylor_fav": 7.8,
-      "taylor_net": 2.6
+      "taylor_fav": 6.6,
+      "taylor_net": 1
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
         "Essential": -0.4,
-        "Fox & Hedgehog": -0.8,
+        "Fox & Hedgehog": -0.9,
         "Freshwater": -0.4,
         "Newspoll": 1.7,
-        "RedBridge/Accent": -0.6,
-        "Resolve": 0.7,
-        "Roy Morgan": 0.7,
+        "RedBridge/Accent": -0.4,
+        "Resolve": 0.3,
+        "Roy Morgan": 0.8,
         "Spectre Strategy": -1.2,
-        "YouGov": 0.2
+        "YouGov": 0.3
       }
     },
     "dir": {
       "right": 23.2,
-      "wrong": 62.2,
+      "wrong": 62.1,
       "net": -39
     },
     "issLead": {
-      "climate": "alp",
+      "climate": "",
       "col": "",
-      "crime": "",
+      "crime": "onp",
       "economy": "",
       "health": "alp",
       "housing": "",
@@ -367,14 +377,8 @@
       "immigration": "Immigration",
       "security": "National security"
     },
-    "sig": {
-      "lead|taylor_fav": 1,
-      "lead|taylor_net": 1
-    },
-    "sigMeta": {
-      "lead|taylor_fav": "Taylor’s net favourability",
-      "lead|taylor_net": "Taylor’s net approval"
-    },
+    "sig": {},
+    "sigMeta": {},
     "conf": {
       "business": 81.7,
       "consumer": 69.5,
@@ -1322,6 +1326,42 @@
       "kind": "poll",
       "text": "RedBridge/Accent (fieldwork 23 Nov–3 Dec, n=3,007) added — the two-party preferred estimate moved 50.0 → 49.7 (Labor v the Coalition, implied flows). Primary votes: Labor 26.2 → 25.8, the Coalition 25.0 → 25.3, One Nation 25.5 → 25.6, the Greens 13.4 → 13.5, others 10.0 → 9.9. Leader ratings: Albanese’s net approval −26.2 → −25.4, Albanese’s net favourability −26.3 → −25.4, Taylor’s net approval +2.7 → +2.6, Hanson’s net approval +1.4 → +0.6, Hanson’s net favourability −2.2 → −2.9. National direction: right track 23.1 → 23.2, wrong track held at 62.2 (net −39.1 → −39.0). House effect (Labor v the Coalition, implied flows; positive leans Labor): RedBridge/Accent −0.2 → −0.6.",
       "url": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l"
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "poll",
+      "text": "Resolve (fieldwork dates TBC) added — the two-party preferred estimate moved 49.7 → 49.2 (Labor v the Coalition, implied flows). Primary votes: Labor 25.8 → 25.3, the Coalition 25.3 → 25.4, One Nation 25.6 → 26.1, the Greens 13.5 → 13.4, others 9.9 → 9.8. Leader ratings: Albanese’s net approval −25.4 → −25.0, Albanese’s net favourability −25.4 → −25.1, Taylor’s net approval +2.6 → +1.0, Taylor’s net favourability +7.8 → +6.6, Hanson’s net favourability −2.9 → −3.0. National direction: right track held at 23.2, wrong track 62.2 → 62.1 (net −39.0 → −39.0). House effect (Labor v the Coalition, implied flows; positive leans Labor): Resolve +0.7 → +0.3."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month rise in Taylor’s net favourability is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month rise in Taylor’s net approval is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "No party leads significantly as the best party on climate change any more (Labor did)."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "One Nation now leads significantly as the best party on crime."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "Provincial voters (by location) now show a significant move away from One Nation relative to all voters since polling day (1.25× → 1.05× the national share)."
     }
   ]
 }

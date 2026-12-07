@@ -21628,6 +21628,152 @@
      "oth": 27
     }
    }
+  },
+  {
+   "pollster": "Resolve",
+   "date": "2026-12-05",
+   "dateStart": null,
+   "sample": null,
+   "sampleEff": null,
+   "source": null,
+   "seriesDate": "2026-12-06",
+   "read": "published series",
+   "question": "perform best in each of these areas",
+   "options": [
+    "alp",
+    "lnp",
+    "onp",
+    "oth",
+    "unsure"
+   ],
+   "issues": {
+    "economy": {
+     "lnp": 22.37,
+     "alp": 29.51,
+     "oth": 9.46,
+     "unsure": 17.6,
+     "onp": 21.04
+    },
+    "security": {
+     "lnp": 23.32,
+     "alp": 27.52,
+     "oth": 8.62,
+     "unsure": 17.62,
+     "onp": 22.89
+    },
+    "health": {
+     "lnp": 25.69,
+     "alp": 22.57,
+     "oth": 12.4,
+     "unsure": 16.38,
+     "onp": 22.94
+    },
+    "education": {
+     "lnp": 25.25,
+     "alp": 21.97,
+     "oth": 10.4,
+     "unsure": 19.35,
+     "onp": 23
+    },
+    "transport": {
+     "lnp": 26.21,
+     "alp": 23.86,
+     "oth": 9.76,
+     "unsure": 20.3,
+     "onp": 19.85
+    },
+    "ir": {
+     "lnp": 27.01,
+     "alp": 22.88,
+     "oth": 10.19,
+     "unsure": 19.67,
+     "onp": 20.22
+    },
+    "finances": {
+     "lnp": 21.94,
+     "alp": 29.22,
+     "oth": 9.33,
+     "unsure": 17.93,
+     "onp": 21.55
+    },
+    "indigenous": {
+     "lnp": 23.93,
+     "alp": 15.69,
+     "oth": 14.42,
+     "unsure": 22.8,
+     "onp": 23.13
+    },
+    "climate": {
+     "lnp": 22.2,
+     "alp": 18.48,
+     "oth": 17.77,
+     "unsure": 20.6,
+     "onp": 20.92
+    },
+    "jobs": {
+     "lnp": 26.51,
+     "alp": 23.87,
+     "oth": 9.58,
+     "unsure": 17.03,
+     "onp": 22.99
+    },
+    "welfare": {
+     "lnp": 28.51,
+     "alp": 18.96,
+     "oth": 10.02,
+     "unsure": 17.21,
+     "onp": 25.28
+    },
+    "energy": {
+     "lnp": 22.67,
+     "alp": 22.47,
+     "oth": 11.92,
+     "unsure": 20.34,
+     "onp": 22.59
+    },
+    "immigration": {
+     "lnp": 21.81,
+     "alp": 18.5,
+     "oth": 10.57,
+     "unsure": 14.84,
+     "onp": 34.26
+    },
+    "col": {
+     "lnp": 22.08,
+     "alp": 24.86,
+     "oth": 9.49,
+     "unsure": 18.35,
+     "onp": 25.19
+    },
+    "foreign": {
+     "lnp": 24.85,
+     "alp": 25.31,
+     "oth": 9.52,
+     "unsure": 18.22,
+     "onp": 22.08
+    },
+    "disasters": {
+     "lnp": 22.33,
+     "alp": 21.16,
+     "oth": 10.97,
+     "unsure": 25.89,
+     "onp": 19.62
+    },
+    "crime": {
+     "lnp": 20.18,
+     "alp": 23.38,
+     "oth": 9.85,
+     "unsure": 16.07,
+     "onp": 30.5
+    },
+    "housing": {
+     "lnp": 22.09,
+     "alp": 23.67,
+     "oth": 10.63,
+     "unsure": 19.29,
+     "onp": 24.3
+    }
+   }
   }
  ],
  "dropped": [

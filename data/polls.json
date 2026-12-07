@@ -6892,6 +6892,29 @@
       "tpp_lnp": 56,
       "tpp_flows": 48,
       "url": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l"
+    },
+    {
+      "date": "2026-12-05",
+      "published": "2026-12-06",
+      "fieldworkPending": true,
+      "pollster": "Resolve",
+      "client": "SMH/Age",
+      "sample": null,
+      "alp": 25,
+      "lnp": 26,
+      "grn": 12,
+      "onp": 26,
+      "ind": 6,
+      "oth": 5,
+      "tpp_alp": null,
+      "tpp_lnp": null,
+      "soft": 25,
+      "softAge": {
+        "18-34": 30,
+        "35-54": 27,
+        "55+": 19
+      },
+      "assimilated": true
     }
   ],
   "ppm": [
@@ -7836,6 +7859,16 @@
       "oppName": "Taylor",
       "han": 23,
       "extra": null
+    },
+    {
+      "date": "2026-12-05",
+      "firm": "Resolve",
+      "alb": 28,
+      "opp": 23,
+      "oppName": "Taylor",
+      "han": 26,
+      "extra": null,
+      "assimilated": true
     }
   ],
   "approval": [
@@ -10054,6 +10087,25 @@
       "oppName": "Taylor",
       "han": -12,
       "detail": null
+    },
+    {
+      "date": "2026-12-05",
+      "firm": "Resolve",
+      "alb": -24,
+      "opp": 11,
+      "oppName": "Taylor",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 33,
+          "dis": 57
+        },
+        "opp": {
+          "app": 42,
+          "dis": 31
+        }
+      },
+      "assimilated": true
     }
   ],
   "ppmHeadToHead": [

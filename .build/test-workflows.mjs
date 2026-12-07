@@ -118,4 +118,23 @@ assert.ok(!healerList.includes("healer"), "healer must not watch itself");
   for (const w of watched) assert.ok(real.has(w), `pages-after-bot.yml watches "${w}", which names no workflow`);
 }
 
+/* Resolve's pre-skip check: a successful dispatch does not prove no newer
+   pollster data exists. The probe only suppresses the backup for an empty
+   new_dates list; a new date or unreadable payload forces the run. */
+{
+  const agent = text["poll-agent.yml"];
+  assert.ok(text["resolve-update.yml"].includes("pending_probe: .build/extract-resolve-rpm.mjs"),
+    "Resolve opts its own extractor into the pre-skip probe");
+  assert.ok(text["resolve-update.yml"].includes("pending_data: data/resolve-political-monitor.csv"),
+    "the backup probe gets Resolve's committed data snapshot");
+  assert.ok(agent.includes('pending: ${{ steps.pending.outputs.pending }}'),
+    "the clock job exports the pending-wave verdict");
+  assert.ok(agent.includes('(needs.clock.outputs.pending == \'true\' || needs.clock.outputs.served != \'true\')'),
+    "pending data overrides the duplicate-run skip, while other houses retain it");
+  const probe = agent.slice(agent.indexOf("- name: Check for an unlanded wave"), agent.indexOf("# the image's own node:"));
+  assert.ok(probe.includes('node "$PENDING_CHECK" --check') && probe.includes('RPM_STATUS*\'"new_dates":[]\''));
+  assert.ok(probe.includes('*) echo \'new data pending; the backup update must run\''),
+    "a new date or unreadable payload fails open to the updater");
+}
+
 console.log(`test-workflows: ok (${files.length} workflows, ${callers.length} poll-agent callers)`);

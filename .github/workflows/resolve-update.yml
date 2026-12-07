@@ -44,5 +44,7 @@ jobs:
     with:
       house: resolve
       wrapper: .build/resolve-rpm-updater.sh
+      pending_probe: .build/extract-resolve-rpm.mjs
+      pending_data: data/resolve-political-monitor.csv
       simulate_failure: ${{ inputs.simulate_failure }}
     secrets: inherit

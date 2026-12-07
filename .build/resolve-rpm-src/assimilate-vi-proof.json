@@ -1,7 +1,34 @@
 {
-  "generatedAt": "2026-11-24T20:01:39.063Z",
+  "generatedAt": "2026-12-07T05:02:56.313Z",
   "vi": {
-    "added": [],
+    "added": [
+      {
+        "csvWave": "2026-12-06",
+        "row": {
+          "date": "2026-12-05",
+          "published": "2026-12-06",
+          "fieldworkPending": true,
+          "pollster": "Resolve",
+          "client": "SMH/Age",
+          "sample": null,
+          "alp": 25,
+          "lnp": 26,
+          "grn": 12,
+          "onp": 26,
+          "ind": 6,
+          "oth": 5,
+          "tpp_alp": null,
+          "tpp_lnp": null,
+          "soft": 25,
+          "softAge": {
+            "18-34": 30,
+            "35-54": 27,
+            "55+": 19
+          },
+          "assimilated": true
+        }
+      }
+    ],
     "skipped": {
       "preHorizon": 52,
       "dateDup": 17,
@@ -10,7 +37,21 @@
     }
   },
   "ppm": {
-    "added": [],
+    "added": [
+      {
+        "csvWave": "2026-12-06",
+        "row": {
+          "date": "2026-12-05",
+          "firm": "Resolve",
+          "alb": 28,
+          "opp": 23,
+          "oppName": "Taylor",
+          "han": 26,
+          "extra": null,
+          "assimilated": true
+        }
+      }
+    ],
     "skipped": {
       "preHorizon": 49,
       "dateOrFigureDup": 17,
@@ -18,7 +59,30 @@
     }
   },
   "approval": {
-    "added": [],
+    "added": [
+      {
+        "csvWave": "2026-12-06",
+        "row": {
+          "date": "2026-12-05",
+          "firm": "Resolve",
+          "alb": -24,
+          "opp": 11,
+          "oppName": "Taylor",
+          "han": null,
+          "detail": {
+            "alb": {
+              "app": 33,
+              "dis": 57
+            },
+            "opp": {
+              "app": 42,
+              "dis": 31
+            }
+          },
+          "assimilated": true
+        }
+      }
+    ],
     "skipped": null
   }
 }
