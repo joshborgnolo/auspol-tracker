@@ -1660,7 +1660,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
   const basisFor = vm.runInNewContext(built.slice(built.indexOf("function basisText(r){"), built.indexOf("function primaryTable(){")) + ";basisText", {});
   eq(basisFor({ basePhrase: "undecided excluded after leaner", und: 2.5 }), "2.5% undecided excluded after leaner", "bases: an explicit undecided share is named with that wave's method");
-  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated", "bases: a known non-naming share without a method never implies one");
+  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated; shared out for scoring", "bases: a non-naming share without a method does not acquire one from scoring");
+  eq(basisFor({ base: "A", basePhrase: "undecided included", und: 5 }), "5% undecided included; shared out for scoring", "bases: included undecided and scoring normalisation are explained once, not twice");
+  eq(basisFor(fieldOf(2025, "Ipsos")), "5% undecided included; shared out for scoring", "Ipsos 2025: its published primary figures include the 5%; scoring shares them out");
+  eq(basisFor(fieldOf(1998, "Roy Morgan")), "5% treatment not stated; shared out for scoring", "Morgan 1998: treatment remains unknown; only the site's scoring step shares it out");
   eq(basisFor({ basePhrase: "No undecided (choice forced)", und: null }), "No undecided (choice forced)", "bases: forced choice has no share to add");
   eq(basisFor({ basePhrase: "undecided excluded after leaner", undText: "3% uncommitted + 1% refused" }), "3% uncommitted + 1% refused undecided excluded after leaner", "bases: distinct non-response components are preserved");
   eq(basisFor({}), "", "bases: no basis and no share leaves no fragment");
@@ -1710,7 +1713,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(/understated<sup class="fn">/.test(built) && /pv-caveat-p/.test(built) && /pv-caveat-e/.test(built), "footnote: built page has both markers and both cards");
     ok(/A final poll’s estimate should be compared with the election result only with caution/.test(built) && /measurement and weighting error/.test(built) && /not strictly applicable to non-probability samples/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
-    ok(/% undecided, shared out/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row says how they are treated, and the note explains");
+    ok(/shared out for scoring/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row distinguishes the poll from scoring, and the note explains the latter");
     ok(built.includes("basisText(r)") && built.includes("r.und&&(!r.base||r.base==='A')") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
     ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
