@@ -470,7 +470,7 @@ const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
 const SPEND_VIEWS={long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
   recent:['Since 1990','spendRecent','General government spending as a % of GDP; Australia is dashed where the IMF projects','Government spending, Australia and advanced economies'],
   abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country'],
-  federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed lines are the Budget’s estimates','Australian Government payments']};
+  federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1990–91 to 2018–19 average','Australian Government payments']};
 let SPEND_V='long';
 const SPENDLIT=new Map([['au',1],['nzl',2],['usa',3],['gbr',4],['can',0]]);
 const spendAbroadOn=()=>SPEND_V==='abroad';
@@ -520,7 +520,7 @@ const specs={
   prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
     const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
   tax:()=>({ev:TAX_VIEWS[TAX_V][1],lanes:taxLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(taxAbroadOn()?{grey:taxGrey(taxAll())}:{})}),
-  spend:()=>({ev:SPEND_VIEWS[SPEND_V][1],lanes:spendLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(spendAbroadOn()?{grey:spendGrey(spendAll()),greyScale:true}:{})}),
+  spend:()=>({ev:SPEND_VIEWS[SPEND_V][1],lanes:spendLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(spendAbroadOn()?{grey:spendGrey(spendAll()),greyScale:true}:{}),...(SPEND_V==='federal'&&DATA.spend.federalAvg?{avg:DATA.spend.federalAvg.v}:{})}),
   debt:()=>({ev:DEBT_VIEWS[DEBT_V][1],lanes:debtLanes(),unit:'pct',fromZero:true,zero:DEBT_V==='recent'||DEBT_V==='netAbroad',years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(debtAbroadOn()?{grey:debtGrey(debtAll())}:{})}),
   consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
   inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
@@ -569,7 +569,9 @@ const debtKeys=()=>{const all=debtAll(),lit=debtLit(all),rest=debtGrey(all).sort
   return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
     +(DEBTLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
-  spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join(''),
+  spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join('')
+    /* the federal view's grey rule, keyed beside the line it is read against */
+    +(SPEND_V==='federal'&&DATA.spend.federalAvg?`<span style="--c:var(--mute)"><i class="dash"></i><em class="full">${esc(DATA.spend.federalAvg.label)}</em><em class="ab">${esc(DATA.spend.federalAvg.label.replace(/–\d\d/g,''))}</em> <b>${UNIT.pct.fmt(DATA.spend.federalAvg.v)}</b></span>`:''),
   debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
   tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
