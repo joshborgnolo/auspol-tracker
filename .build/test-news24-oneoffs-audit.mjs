@@ -26,7 +26,8 @@ const deps = (store, extra = {}) => ({
   fetchTopic: async () => topic,
   fetchArticle: async (u) => { read.push(u); return pages[u] ?? null; },
   idsOf: (h) => [...h.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]),
-  classify: async (ids) => ids.map((id) => ({ id, title: `T ${id}`, kind: KIND[id], ...(id === "_/note" ? { state: "note" } : {}) })),
+  classify: async (ids) => ids.map((id) => ({ id, title: id === "_/note" ? "N24P PPM 20102026" : id === "_/widget" ? "MP security views N24P" : `T ${id}`,
+    kind: KIND[id], ...(id === "_/note" || id === "_/widget" ? { state: "note" } : {}) })),
   ...extra,
 });
 
@@ -85,9 +86,17 @@ const secPages = {
 a = await auditN24OneOffs(deps({ one_offs: [] }, {
   fetchMore: [async () => [sec.feat1, sec.feat2, sec.news, sec.pulse, S.main].map((u) => `<a href="${u}">`).join("")],
   fetchArticle: async (u) => secPages[u] ?? pages[u] ?? null,
-  classify: async (ids) => ids.map((id) => ({ id, title: `T ${id}`, kind: KIND[id] ?? "unmodelled", ...(id === "_/note" ? { state: "note" } : {}) })),
+  classify: async (ids) => ids.map((id) => ({ id, title: id === "_/note" ? "N24P PPM 20102026" : `T ${id}`, kind: KIND[id] ?? "unmodelled", ...(id === "_/note" ? { state: "note" } : {}) })),
 }));
 assert.deepEqual(a.unfiled.map((u) => u.id), ["_/ext", "_/anti", "_/unemp", "_/report"]);
 console.log("6. politics-section Pulse story: OK");
+
+// 7. an unreadable embed (state "note") pages unless its title names the
+//    standing battery (the 3 Nov 2026 MP-security progress widgets)
+a = await auditN24OneOffs(deps({ one_offs: [] }, {
+  fetchArticle: async (u) => (u === S.companion ? article("2026-10-20T18:00:00.000Z", ["_/widget", "_/note"]) : pages[u] ?? null),
+}));
+assert.deepEqual(a.unfiled.map((u) => u.id), ["_/widget", "_/unemp"]);
+console.log("7. unreadable topical embed pages, unreadable battery embed doesn't: OK");
 
 console.log("test-news24-oneoffs-audit: all pass");

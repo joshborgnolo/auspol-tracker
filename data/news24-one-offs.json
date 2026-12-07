@@ -5134,6 +5134,79 @@
    "note": "Companion story. The chart caption reads \"October 27-November 3, 2026\" — the wave's filed window (2026-10-27 to 2026-11-03), so the polls.json row supplies the window here."
   },
   {
+   "id": "mp-security-spending",
+   "waveDate": "2026-11-03",
+   "fieldwork": {
+    "start": "2026-10-27",
+    "end": "2026-11-03"
+   },
+   "sample": 1500,
+   "published": "2026-11-05T05:00",
+   "question": "In the wake of the attack on Helen Haines, there have been calls for increased security for members of parliament. Should more taxpayer money be spent protecting members of parliament, even if it means significantly higher costs?",
+   "questionWordingSource": "infogram-question-caption",
+   "responseOptions": [
+    "Supports more taxpayer-funded security for MPs",
+    "Opposes more taxpayer-funded security for MPs",
+    "Unsure"
+   ],
+   "articleUrl": "https://www.news24.com.au/politics/australian-politics/security-backlash-australians-reject-spending-more-taxpayer-money-to-protect-politicians-amid-safety-fears/news-story/c2a04610b0e3b63837609df3b1d25a03",
+   "embed": {
+    "id": "_/oUKupazYrCbHPJnZwPcY",
+    "title": "MP security views N24P 11082026"
+   },
+   "note": "Companion story. The embed draws each figure as a progress widget (no chart sheet), read by position under its group heading. Its All voters middle bar is captioned \"Support more taxpayer-funded security for MPs\" (sic); the article prints that 51 as opposed, and the four voter groups' captions read Opposes, so it is filed as Opposes. The One Nation (101) and Greens (99) columns sum off 100 from rounding.",
+   "data": {
+    "tables": [
+     {
+      "headers": [
+       "Column %",
+       "All voters",
+       "Labor voters",
+       "Coalition voters",
+       "Greens voters",
+       "One Nation voters"
+      ],
+      "rows": [
+       [
+        "Supports more taxpayer-funded security for MPs",
+        "25",
+        "38",
+        "24",
+        "26",
+        "18"
+       ],
+       [
+        "Opposes more taxpayer-funded security for MPs",
+        "51",
+        "39",
+        "50",
+        "50",
+        "67"
+       ],
+       [
+        "Unsure",
+        "24",
+        "23",
+        "26",
+        "23",
+        "16"
+       ]
+      ]
+     }
+    ],
+    "prose": [
+     "The poll showed 51 per cent of voters opposed, compared with just 25 per cent who supported additional spending.",
+     "Support for increased security was strongest among Labor voters, with 38 per cent backing greater spending – compared to 25 per cent of all voters.",
+     "Just 24 per cent of Coalition voters and 18 per cent of One Nation voters endorsed greater spending on MPs’ safety.",
+     "By contrast, 39 per cent of Labor voters, 50 per cent of Coalition, and 67 per cent of One Nation voters said they did not support more spending on political security."
+    ],
+    "embedTextLeaves": [
+     "Source: News24 Pulse / YouGov (Oct 27- Nov 3, 2026)",
+     "'In the wake of the attack on Helen Haines, there have been calls for increased security for members of parliament. Should more taxpayer money be spent protecting members of parliament, even if it means significantly higher costs? by Banner"
+    ]
+   }
+  },
+  {
    "id": "most-important-issue",
    "waveDate": "2026-11-17",
    "fieldwork": {
@@ -6477,6 +6550,12 @@
    "title": "SRL N24HSMP 23112026",
    "story": "https://www.news24.com.au/politics/australian-politics/one-nation-set-to-storm-victorian-upper-house-as-labor-support-collapses-but-coalition-left-without-majority/news-story/7aef9f4029e434b4193b9945be94fb87",
    "why": "Whether Victoria's Suburban Rail Loop is a transport-investment priority, a state-politics question outside this federal News24 Pulse one-off store."
+  },
+  {
+   "embed": "_/NfYLUDbY6aeoVz2jHTd5",
+   "title": "vic leaders projections N24 HS 23112026",
+   "story": "https://www.news24.com.au/politics/australian-politics/victorian-premier-ben-carroll-set-to-lose-seat-as-one-nation-leader-warren-pickering-faces-election-nailbiter/news-story/4df2aa4471a8374bda867f1fc909307a",
+   "why": "Victorian state seat projections for the party leaders' seats (a model output from the Victorian poll), not a federal survey question."
   }
  ]
 }

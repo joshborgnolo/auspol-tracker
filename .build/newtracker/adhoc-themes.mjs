@@ -452,6 +452,7 @@ export const THEME_OF = {
   "working-from-home": "tech-society",
 
   /* trust-democracy */
+  "mp-security-spending": "trust-democracy",
   // demosau
   "trustwatch-institutions": "trust-democracy",
   "politician-ratings-2026-07": "trust-democracy",

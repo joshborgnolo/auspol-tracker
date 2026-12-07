@@ -16,7 +16,11 @@
 // Pure apart from the injected fetchers, so the test drives it offline.
 
 export const STANDING_KINDS = new Set(["crosstab", "approvals", "ppm", "tpp", "horserace"]);
-export const MAX_STORIES = 10; // read cap per run; a wave has had 1-4 stories
+export const MAX_STORIES = 10;
+// titles of the battery's own embeds ("N24P voting intention", "PPM", "2PP",
+// "satisfaction", "voter issues"); an unreadable one of these is the
+// extractor's business, not a missing one-off
+const STANDING_TITLE = /voting intention|primary|\b2\s?pp\b|two[- ]party|preferred|\bppm\b|satisf|approval|issues|horse ?race|\bvi\b/i; // read cap per run; a wave has had 1-4 stories
 const OLDER_RUN = 2; // stop after this many consecutive pre-wave stories
 // the politics section mixes in older features out of date order (the 6 Dec
 // 2026 Chalmers story sat 12th), so it is read deeper and never cut short
@@ -83,7 +87,11 @@ export async function auditN24OneOffs({ waveEnd, store, fetchTopic, fetchArticle
     if (pulseOnly && !/News24(?:\.com\.au)?\s+Pulse/i.test(html)) continue;
     const ids = idsOf(html);
     const projects = ids.length ? await classify(ids) : [];
-    const oneOffs = projects.filter((p) => !STANDING_KINDS.has(p.kind) && p.state !== "note");
+    // an embed the classifier can't read (state "note") used to drop out
+    // silently: the 3 Nov 2026 MP-security chart (progress widgets, no
+    // sheet) sat unfiled behind it. It pages unless its title names the
+    // standing battery.
+    const oneOffs = projects.filter((p) => !STANDING_KINDS.has(p.kind) && (p.state !== "note" || !STANDING_TITLE.test(p.title ?? "")));
     out.stories.push({ url, published, embeds: ids.length, oneOffs: oneOffs.map((p) => p.id) });
     for (const p of oneOffs) {
       if (filed.has(p.id) || skipped.has(p.id) || out.unfiled.some((u) => u.id === p.id)) continue;
