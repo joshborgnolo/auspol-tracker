@@ -21624,13 +21624,24 @@
       {
         "date": "1996-02-29",
         "firm": "Morgan",
-        "lnp": 43,
+        "lnp": 45,
         "alp": 42,
         "grn": 2.5,
         "onp": null,
         "oth": 12.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1996-03-01",
+        "firm": "Morgan",
+        "lnp": 45,
+        "alp": 38,
+        "grn": 2.5,
+        "onp": null,
+        "oth": 14.5,
+        "tpp_lnp": 52.5,
+        "tpp_alp": 47.5
       },
       {
         "date": "1996-03-02",

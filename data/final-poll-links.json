@@ -129,6 +129,17 @@
    "evidence": "The archive's 29/2/1996 observation gives ALP 40.5, Coalition 48, Greens 2, Democrats 6.5 and Others 3, with ALP 46.5 / Coalition 53.5 on 2PP. It supplies no separate fieldwork window, exact sample or undecided share."
   },
   {
+   "year": 1996,
+   "firm": "Roy Morgan",
+   "url": "https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html",
+   "title": "Public Opinion Polls Only Measure The Vote When Taken",
+   "publisher": "Roy Morgan Research",
+   "fieldStart": "1996-03-01",
+   "fieldEnd": "1996-03-01",
+   "n": 1535,
+   "evidence": "Morgan's own Table 3 identifies the final pre-election 1 March telephone wave: n=1,535, ALP 38, Coalition 45, Democrats 10, Greens 2.5, Others 4.5; its 2PP table gives ALP 47.5 / Coalition 52.5. The next row is an election-day face-to-face survey and is excluded. The preceding 28–29 February wave (n=1,657, 50–50) remains in the archive, with its own printed Coalition 45 replacing the mirror's 43 and its published 102-point primary total noted."
+  },
+  {
    "year": 1987,
    "firm": "Roy Morgan",
    "url": "https://trove.nla.gov.au/newspaper/article/118142424",

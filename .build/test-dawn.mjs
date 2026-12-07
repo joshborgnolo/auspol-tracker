@@ -1540,9 +1540,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 69, "links: every exact-poll source already on file reaches a row");
-  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 2, "links: unsupported rows stay unlinked");
-  eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "1996|Roy Morgan,1993|AGB McNair", "links: only rows without defensible exact-wave evidence stay unlinked");
+  eq(linked.length, 70, "links: every exact-poll source already on file reaches a row");
+  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 1, "links: unsupported rows stay unlinked");
+  eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "1993|AGB McNair", "links: only rows without defensible exact-wave evidence stay unlinked");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
@@ -1571,6 +1571,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").field, "4–5 Jul 1987", "fieldwork: Morgan 1987's final campaign weekend");
   eq(fieldOf(1987, "Roy Morgan").v.alp, 48, "fieldwork: Morgan 1987's final-wave ALP figure");
   eq(fieldOf(1987, "Roy Morgan").tpp.pub[0], 52.9, "fieldwork: Morgan 1987's implied 2PP follows its final primaries");
+  eq(fieldOf(1996, "Roy Morgan").n, 1535, "fieldwork: Morgan 1996's actual final-wave sample");
+  eq(fieldOf(1996, "Roy Morgan").field, "1 Mar 1996", "fieldwork: Morgan 1996's later pre-election phone wave");
+  eq(fieldOf(1996, "Roy Morgan").date, "1996-03-01", "fieldwork: Morgan 1996's final-wave date supersedes 29 February");
+  eq(fieldOf(1996, "Roy Morgan").v.alp, 38, "fieldwork: Morgan 1996's final-wave ALP primary");
+  eq(fieldOf(1996, "Roy Morgan").v.lnp, 45, "fieldwork: Morgan 1996's final-wave Coalition primary");
+  eq(fieldOf(1996, "Roy Morgan").tpp.pub[0], 47.5, "fieldwork: Morgan 1996's final-wave published 2PP");
   eq(fieldOf(1998, "Newspoll").n, 2618, "fieldwork: Newspoll 1998 sample recovered from Goot");
   eq(fieldOf(2001, "Newspoll").n, 2500, "fieldwork: Newspoll 2001 sample recovered from Goot");
   eq(fieldOf(2007, "Roy Morgan").und, 3, "fieldwork: Morgan 2007 prints 3% not naming a party");

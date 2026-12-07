@@ -37,6 +37,18 @@ export const MORGAN_FINAL_CORRECTIONS = Object.freeze({
     reason: "The 4–5 July final campaign wave follows the distinct 27–28 June poll. The contemporaneous report prints ALP 48, Coalition 44, Democrats 7 and a 4,199-person sample.",
     sources: ["https://trove.nla.gov.au/newspaper/article/118142424"],
   }),
+  "1996-02-29|Morgan Phone": Object.freeze({
+    bucket: "1996",
+    alp: 42, lnp: 45, grn: 2.5, oth: 12.5, tpp_alp: 50, tpp_lnp: 50,
+    reason: "Morgan's own Table 3 prints Coalition 45, not the mirror's 43, for the 28–29 February telephone poll (n=1,657). The two-party table gives 50–50 and separates it from the preceding 24–25 February 49–51 wave.",
+    sources: ["https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html"],
+  }),
+  "1996-03-01|Morgan Phone": Object.freeze({
+    bucket: "1996", restore: true,
+    alp: 38, lnp: 45, grn: 2.5, oth: 14.5, tpp_alp: 47.5, tpp_lnp: 52.5,
+    reason: "Morgan's Table 3 has a later 1 March telephone poll (n=1,535) before the 2 March election: ALP 38, L-NP 45, Democrats 10, Greens 2.5, Others 4.5. Its 2PP table gives ALP 47.5 / L-NP 52.5. The subsequent 2–3 March face-to-face wave was taken on election day and is not a pre-election final poll.",
+    sources: ["https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html"],
+  }),
   "2013-09-06|Morgan Phone": Object.freeze({
     bucket: "2013",
     alp: 31.5, lnp: 44, grn: 10.5, oth: 14, tpp_alp: 46.5, tpp_lnp: 53.5,
@@ -66,7 +78,9 @@ export function applyMorganFinalCorrections(D) {
     if (!row) {
       if (!fix.restore) throw new Error("missing Morgan correction target: " + target);
       row = { date, firm: "Morgan", lnp: fix.lnp, alp: fix.alp, grn: fix.grn ?? null, onp: fix.onp ?? null,
-        dem: fix.dem ?? null, dlp: fix.dlp ?? null, oth: fix.oth ?? null, tpp_lnp: null, tpp_alp: null, tppEra: fix.tppEra };
+        oth: fix.oth ?? null, tpp_lnp: null, tpp_alp: null };
+      if (fix.dem !== undefined || fix.dlp !== undefined) { row.dem = fix.dem ?? null; row.dlp = fix.dlp ?? null; }
+      if (fix.tppEra) row.tppEra = fix.tppEra;
       (D.cyclePolls[fix.bucket] ||= []).push(row);
       D.cyclePolls[fix.bucket].sort((a, b) => a.date.localeCompare(b.date));
       restored = true;
