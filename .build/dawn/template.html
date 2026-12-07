@@ -377,6 +377,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .hz summary:hover{text-decoration:underline;text-underline-offset:3px}
 .hz summary:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 .hz details p{margin-top:2px}
+/* the replay draws its lines across this corner of the sky: the note steps aside while they show */
+.hz{transition:opacity .6s ease}
+.hero:has(.bgl.on) .hz{opacity:0;pointer-events:none}
 }
 .fig.cmp-on>svg,.fig.cmp-on>.tip{opacity:0;pointer-events:none}
 .cmp{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--bg)}
@@ -1519,13 +1522,10 @@ function bgDraw(fi){
     let d='';for(let i=0;i<=i0;i++)d+=(i?'L':'M')+(bgX+i*sx).toFixed(1)+' '+bgY(TEN[k][i]/10);
     const hx=(bgX+Math.min(LAST,fi)*sx).toFixed(1),hy=bgY(curW[k]/10);
     if(fi>i0)d+='L'+hx+' '+hy;
-    let bd='';
-    if(ciMode){
-      let up='',dn='';for(let i=0;i<=i0;i++){const x=(bgX+i*sx).toFixed(1);up+=(i?'L':'M')+x+' '+bgY(HIGH[k][i]/10);dn='L'+x+' '+bgY(LOW[k][i]/10)+dn}
-      if(fi>i0){up+='L'+hx+' '+bgY(curHi[k]/10);dn='L'+hx+' '+bgY(curLo[k]/10)+dn}
-      bd=up+dn+'Z';
-    }
-    if(bd)bgB[k].setAttribute('d',bd);else bgB[k].removeAttribute('d');
+    /* each line's 95% credible interval, drawn whichever reading the whiskers show */
+    let up='',dn='';for(let i=0;i<=i0;i++){const x=(bgX+i*sx).toFixed(1);up+=(i?'L':'M')+x+' '+bgY(HIGH[k][i]/10);dn='L'+x+' '+bgY(LOW[k][i]/10)+dn}
+    if(fi>i0){up+='L'+hx+' '+bgY(curHi[k]/10);dn='L'+hx+' '+bgY(curLo[k]/10)+dn}
+    bgB[k].setAttribute('d',up+dn+'Z');
     bgP[k].setAttribute('d',d);bgC[k].setAttribute('cx',hx);bgC[k].setAttribute('cy',hy);bgC[k].style.display='';
   });
 }
