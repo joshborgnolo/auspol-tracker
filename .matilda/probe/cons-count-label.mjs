@@ -74,6 +74,15 @@ try {
 
   await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle2" });
   await page.waitForFunction(() => document.querySelector("#count")?.textContent.includes("with primary votes"));
+  assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
+  assert.equal(await page.$eval("table.ledger thead tr.headings th:nth-child(2)", (el) => el.textContent), "Published");
+  await page.select("#sort", "fieldwork");
+  await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Fieldwork");
+  assert.equal(await page.$eval("#sort", (el) => el.value), "fieldwork");
+  await page.select("#sort", "publication");
+  await page.waitForFunction(() => document.querySelector("table.ledger thead tr.headings th:nth-child(2)")?.textContent === "Published");
+  assert.equal(await page.$eval("#sort", (el) => el.value), "publication");
+  console.log("PASS: /polls/ defaults to publication date and fieldwork remains selectable");
   const countText = () => page.$eval("#count", (el) => el.textContent.trim());
   assert.equal(await countText(), "201 polls with primary votes");
   await page.click("#vote-mode");
