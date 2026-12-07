@@ -238,7 +238,7 @@
 <section class="sec" id="tax" data-sec="economy" aria-labelledby="tax-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="tax-h">{{taxHead}}</h2><p class="dek" id="tax-dek">Tax as a % of GDP, every level of government; the dashed line is the OECD average</p></header>
+    <header class="hd"><h2 id="tax-h">{{taxHead}}</h2><p class="dek" id="tax-dek">Tax as a % of GDP, every level of government, by financial year; the dashed line is the OECD average</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="tax-btn" aria-haspopup="true" aria-expanded="false" aria-controls="tax-pop"><b id="tax-name"></b></button><div class="pop" id="tax-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
     <div class="ec-reads" id="tax-reads"></div>
@@ -454,7 +454,8 @@ const paint=L=>({...L,color:'var(--cy'+LIT.get(L.id)+')',w:L.id==='au'?3.2:2,pic
 const litLanes=()=>[...LIT.keys()].map(id=>cmpLanes().find(L=>L.id===id)).map(paint);
 const greyLanes=()=>cmpLanes().filter(L=>!LIT.has(L.id));
 /* tax: [name in the menu, events, dek, the table's caption]; the countries are coloured as the housing chart's are */
-const TAX_VIEWS={share:['Share of GDP','taxShare','Tax as a % of GDP, every level of government; the dashed line is the OECD average','Tax as a share of GDP'],
+const TAX_VIEWS={share:['Share of GDP','taxShare','Tax as a % of GDP, every level of government, by financial year; the dashed line is the OECD average','Tax as a share of GDP'],
+  levels:['By government','taxLevels','Tax collected as a % of GDP, by level of government and financial year (ABS)','Tax by level of government'],
   kinds:['What’s taxed','taxKinds','Australia’s tax as a % of GDP, by what is taxed','Australia’s tax by kind, as a share of GDP'],
   abroad:['Other countries','taxAbroad','Tax as a % of GDP; grey lines are other OECD countries','Tax as a share of GDP by country'],
   wedge:['A worker’s tax','taxWedge','Tax and contributions on a single average worker, as a % of labour cost; the dashed line is the OECD average','A single average worker’s tax wedge'],
@@ -573,7 +574,7 @@ const readsFor={
     /* the federal view's grey rule, keyed beside the line it is read against */
     +(SPEND_V==='federal'&&DATA.spend.federalAvg?`<span style="--c:var(--mute)"><i class="dash"></i><em class="full">${esc(DATA.spend.federalAvg.label)}</em><em class="ab">${esc(DATA.spend.federalAvg.label.replace(/–\d\d/g,''))}</em> <b>${UNIT.pct.fmt(DATA.spend.federalAvg.v)}</b></span>`:''),
   debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
-  tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
+  tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join(''),
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
   housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>L.id==='stockEstimate'?{...L,line:L.line.slice(0,1),dates:L.dates.slice(0,1)}:L).map(L=>printRead(L,homeUnit(),homeKey()==='stock'?iso=>iso.slice(0,4)+' census':L.id==='oecdStock'?iso=>'around '+iso.slice(0,4):standingOn()?iso=>MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4):yearTo)).join(''),
   population:()=>popLanes().map(L=>printRead(L,popUnit(),POP==='change'?yearTo:qtr)).join(''),
@@ -610,7 +611,7 @@ const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,p
   const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
   const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
-    words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'||id==='spend'?()=>{const L=specs[id]().lanes;if(L.every(l=>l.fy))return {head:'Every year on file',sub:yrOf(L[0],L[0].dates[0])+' to '+yrOf(L[0],L[0].dates.at(-1))};return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:id==='tax'?()=>{const L=specs.tax().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
+    words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'||id==='spend'||id==='tax'?()=>{const L=specs[id]().lanes;if(L.every(l=>l.fy))return {head:'Every year on file',sub:yrOf(L[0],L[0].dates[0])+' to '+yrOf(L[0],L[0].dates.at(-1))};return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
@@ -649,7 +650,7 @@ $('#tax-reads').addEventListener('change',e=>{if(e.target.value)toggleTax(e.targ
 {const btn=$('#tax-btn'),pop=$('#tax-pop'),name=$('#tax-name');
   const paint=()=>{name.textContent=TAX_VIEWS[TAX_V][0];$('#tax-h').textContent=DATA.tax.head[TAX_V];$('#tax-dek').textContent=TAX_VIEWS[TAX_V][2]};
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
-    options:()=>Object.entries(TAX_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([TAX_V]),summary:()=>TAX_VIEWS[TAX_V][0],
+    options:()=>Object.entries(TAX_VIEWS).filter(([v])=>DATA.tax[v]).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([TAX_V]),summary:()=>TAX_VIEWS[TAX_V][0],
     onPick:v=>{if(v&&v!==TAX_V){TAX_V=v;paint();redraw('tax')}}});
   paint();
 }

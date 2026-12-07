@@ -2106,7 +2106,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(TB.staleSeries({ share: 2021, wedge: 2023 }, 2027).join(), "", "tax: Australia's file runs behind by years and isn't stale for it");
     eq(TB.staleSeries({ share: 2021, wedge: 2023 }, 2028).join(), "share", "tax: past six years it is");
     ok(Object.keys(T.head).every((k) => T.head[k] && T.note[k]), "tax: every view has a head and a note");
-    const [au, avg] = T.share, sh = TAXDATA.share;
+    const au = T.share.find((L) => L.id === "au"), avg = T.share.find((L) => L.id === "oecd"), sh = TAXDATA.share;
     eq(au.line.at(-1)[1], sh.AUS.v.at(-1), "tax: Australia's line ends on the filed figure");
     eq(au.dates.at(-1), (sh.AUS.from + sh.AUS.v.length - 1) + "-07-01", "tax: a year is drawn at its 1 July");
     ok(T.share.concat(T.kinds, T.wedge, T.abroad, T.wedgeAbroad).every((L) => L.annual), "tax: every line is yearly, so nothing is read between two years");
@@ -2115,23 +2115,41 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(T.abroad.concat(T.wedgeAbroad).every((L) => L.id === "oecd" || L.id === "au" || TB.AREAS[L.id.toUpperCase()] === L.name), "tax: every country is named");
     for (let i = 0; i < au.dates.length; i++) { const total = sh.AUS.v[i], parts = T.kinds.reduce((t, L) => t + L.line[i][1], 0); ok(Math.abs(parts - total) < 0.3, "tax: " + au.dates[i] + " kinds add to the total"); }
     const yr = (L, y) => L.line[L.dates.indexOf(y + "-07-01")][1].toFixed(1);
-    eq(E.taxShareHead({ from: 2000, v: [30, 28] }, { from: 2000, v: [33, 34] }), "Tax was 28.0% of Australia’s GDP in 2001, 6.0 points below the OECD average of 34.0% that year", "tax: below the average");
-    eq(E.taxShareHead({ from: 2000, v: [34.5] }, { from: 2000, v: [34] }), "Tax was 34.5% of Australia’s GDP in 2000, about the same as the OECD average of 34.0% that year", "tax: within a point is the same");
-    eq(E.taxShareHead({ from: 2000, v: [30, 36] }, { from: 2000, v: [33] }), "Tax was 30.0% of Australia’s GDP in 2000, 3.0 points below the OECD average of 33.0% that year", "tax: the newest year both have");
-    eq(E.taxKindsHead({ income: { from: 1, v: [6] }, goods: { from: 1, v: [3] }, property: { from: 1, v: [1] }, payroll: { from: 1, v: [0] } }, { from: 1, v: [10] }), "In 1 taxes on income and profits raised 60% of Australia’s tax, and on goods and services 30%", "tax: the two biggest kinds");
+    eq(E.taxShareHead({ from: 2000, v: [30, 28] }, { from: 2000, v: [33, 34] }), "Tax was 28.0% of Australia’s GDP in 2001–02, 6.0 points below the OECD average of 34.0% for 2001", "tax: below the average");
+    eq(E.taxShareHead({ from: 2000, v: [34.5] }, { from: 2000, v: [34] }), "Tax was 34.5% of Australia’s GDP in 2000–01, about the same as the OECD average of 34.0% for 2000", "tax: within a point is the same");
+    eq(E.taxShareHead({ from: 2000, v: [30, 36] }, { from: 2000, v: [33] }), "Tax was 30.0% of Australia’s GDP in 2000–01, 3.0 points below the OECD average of 33.0% for 2000", "tax: the newest year both have");
+    eq(E.taxKindsHead({ income: { from: 2001, v: [6] }, goods: { from: 2001, v: [3] }, property: { from: 2001, v: [1] }, payroll: { from: 2001, v: [0] } }, { from: 2001, v: [10] }), "In 2001–02 taxes on income and profits raised 60% of Australia’s tax, and on goods and services 30%", "tax: the two biggest kinds");
     const ab = (au, ...o) => E.taxShareAbroadHead({ AUS: { from: 2000, v: [au] }, OECD_REP: { from: 2000, v: [99] }, ...Object.fromEntries(o.map((v, i) => ["C" + i, { from: 2000, v: [v] }])) });
     eq(ab(30, 20, 40, 41), "In 2000 Australia’s tax was a smaller share of GDP than in 2 of 3 other OECD countries", "tax: most are above");
     eq(ab(30, 20, 21, 41), "In 2000 Australia’s tax was a larger share of GDP than in 2 of 3 other OECD countries", "tax: most are below, the average aside");
     eq(ab(10, 20, 21), "In 2000 Australia’s tax was the smallest share of GDP among the 3 OECD countries here", "tax: the lowest of all");
     eq(E.taxWedgeAbroadHead({ AUS: { from: 2000, v: [30] }, C: { from: 2000, v: [20] }, D: { from: 2000, v: [21] }, F: { from: 2000, v: [40] } }), "In 2000 a single average worker’s tax wedge was larger in Australia than in 2 of 3 other OECD countries", "tax: the wedge says it in its own words");
+    /* financial years, the newest OECD edition, and the ABS's count */
+    ok(au.fy && T.kinds.every((L) => L.fy) && T.abroad.every((L) => !L.fy) && T.wedge.every((L) => !L.fy), "tax: Australia's share and kinds are named by financial year; the countries and the wedge keep the OECD's labels");
+    eq(E.fyOf(2023), "2023–24", "tax: the OECD's 2023 for Australia is 2023–24");
+    ok(T.head.share.includes(E.fyOf(sh.AUS.from + sh.AUS.v.length - 1)), "tax: the share head names Australia's financial year");
+    eq(TB.newestVersion('<structure:Dataflow id="X" version="2.9"/><structure:Dataflow id="X" version="2.10"/><structure:Dataflow id="X" version="1.0"/>'), "2.10", "tax: the newest edition is the highest version, 2.10 above 2.9");
+    eq(TB.newestVersion("<html>busy</html>"), null, "tax: no listing, no version (the pinned one stands)");
+    ok(TB.urlFor("share", { rs: "3.0" }).includes("DF_RSOECD,3.0/") && TB.urlFor("wedge").includes("DF_TW_COMP," + TB.FLOWS.tw[1] + "/"), "tax: the edition read is the newest found, else the pin");
+    const AB = TAXDATA.abs;
+    ok(AB && T.levels && T.levels.length === 4 && T.levels.every((L) => L.fy), "tax: the ABS's four levels are drawn by financial year");
+    eq(T.share.find((L) => L.id === "abs").line.at(-1)[1], AB.all.v.at(-1), "tax: the ABS's line on Share of GDP ends on its newest figure");
+    ok(AB.all.from + AB.all.v.length - 1 > sh.AUS.from + sh.AUS.v.length - 1, "tax: the ABS reaches past the OECD's Australia");
+    eq(E.taxLevelsHead({ all: { from: 2024, v: [30.21] }, federal: { from: 2024, v: [24.31] } }), "In 2024–25 tax was 30.2% of GDP across all governments, and 24.3% for the federal government alone", "tax: the levels head");
+    ok(TB.guard({ ...TAXDATA, abs: { ...AB, state: { ...AB.state, v: AB.state.v.map((v) => v + 2) } } }).some((m) => /levels sum/.test(m)), "tax: levels that stop adding to the whole are refused");
+    ok(TB.guard({ ...TAXDATA, abs: { ...AB, all: { ...AB.all, v: AB.all.v.map((v) => v + 2) }, federal: { ...AB.federal, v: AB.federal.v.map((v) => v + 2) } } }).some((m) => /the OECD's/.test(m)), "tax: an ABS figure far from the OECD's for the same year is refused");
+    eq(JSON.stringify(TB.mergeYears({ from: 2013, v: [1, 2, 3] }, new Map([[2014, 9], [2015, 4], [2016, 5]]))), JSON.stringify({ from: 2013, v: [1, 9, 4, 5] }), "tax: the release's years replace the filed ones, older filed years stay");
+    const t6 = [["Table 6"], [null, "2023-24", "2024-25"], ["Commonwealth government"], ["1. Taxation revenue collected", "1", "2"], ["As % of GDP", "0.24", "0.2431"], ["6. Adjusted", "1", "1"], ["As % of GDP", "0.18", "0.18"],
+      ["Total state government"], ["As % of GDP", "0.05", "0.0506"], ["Total local government"], ["As % of GDP", "0.009", "0.0088"], ["Total all levels of government"], ["Gross Domestic Product", "2", "3"], ["As % of GDP", "0.299", "0.3021"]];
+    eq(JSON.stringify(Object.fromEntries(Object.entries(TB.absTable6(t6)).map(([k2, m]) => [k2, [...m]]))), JSON.stringify({ federal: [[2023, 24], [2024, 24.31]], state: [[2023, 5], [2024, 5.06]], local: [[2023, 0.9], [2024, 0.88]], all: [[2023, 29.9], [2024, 30.21]] }), "tax: Table 6's first % of GDP under each level, keyed by the year a financial year starts");
     /* the events quote the chart's own figures: reword them if the OECD revises */
     const ev = (c, d) => EC.events[c].find((e) => e.d === d).t;
     eq([yr(au, 2000), yr(au, 2001)].join(), "30.4,28.8", "tax: the GST event's share of GDP");
-    ok(ev("taxShare", "2000-07-01").includes("30.4% of GDP in 2000") && ev("taxShare", "2000-07-01").includes("28.8% in 2001") && yr(au, 2000) === Math.max(...au.line.map((p) => p[1])).toFixed(1), "tax: the GST sentence quotes its figures, and 2000 is the highest");
+    ok(ev("taxShare", "2000-07-01").includes("30.4% of GDP in 2000–01, its highest") && ev("taxShare", "2000-07-01").includes("28.8% in 2001–02") && yr(au, 2000) === Math.max(...au.line.map((p) => p[1])).toFixed(1), "tax: the GST sentence quotes its figures, and 2000 is the highest");
     const k = Object.fromEntries(T.kinds.map((L) => [L.id, L]));
     eq([yr(k.goods, 1999), yr(k.goods, 2001), yr(k.income, 1999), yr(k.income, 2001)].join(), "7.8,8.8,17.8,16.2", "tax: the GST event's kinds");
     eq([yr(au, 2007), yr(au, 2010), yr(avg, 2007), yr(avg, 2010), yr(k.income, 2007), yr(k.income, 2010), yr(k.goods, 2007), yr(k.goods, 2010)].join(), "29.4,25.1,32.9,31.5,17.5,14.3,7.9,7.2", "tax: the GFC event's share and kinds");
-    ok(ev("taxShare", "2008-09-15").includes("29.4% of GDP in 2007 to 25.1% in 2010, against 32.9% to 31.5%") && ev("taxKinds", "2008-09-15").includes("17.5% of GDP in 2007 to 14.3% in 2010") && ev("taxKinds", "2008-09-15").includes("7.9% to 7.2%"), "tax: the GFC sentences carry them");
+    ok(ev("taxShare", "2008-09-15").includes("29.4% of GDP in 2007–08 to 25.1% in 2010–11, against 32.9% to 31.5% across the OECD from 2007 to 2010") && ev("taxKinds", "2008-09-15").includes("17.5% of GDP in 2007–08 to 14.3% in 2010–11") && ev("taxKinds", "2008-09-15").includes("7.9% to 7.2%"), "tax: the GFC sentences carry them");
     const lane = (set, id) => set.find((L) => L.id === id);
     eq(["au", "nzl", "usa", "gbr"].map((id) => yr(lane(T.abroad, id), 2007) + "," + yr(lane(T.abroad, id), 2010)).join(" "), "29.4,25.1 33.9,30.2 26.7,23.4 33.0,32.0", "tax: the GFC event's countries");
     ok(ev("taxAbroad", "2008-09-15").includes("29.4% to 25.1% of GDP in Australia, 33.9% to 30.2% in New Zealand, 26.7% to 23.4% in the US and 33.0% to 32.0% in the UK"), "tax: the countries sentence carries them");
@@ -2151,7 +2169,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       globalThis.fetch = realFetch;
       globalThis.setTimeout = realTimeout;
     }
-    eq(lines[0], "warning OECD not read (share: HTTP 500); the figures on file stand", "tax: an OECD outage keeps the filed figures with a warning");
+    ok(lines.includes("warning DSD_REV_COMP_OECD@DF_RSOECD versions not read (HTTP 500); reading " + TB.FLOWS.rs[1]), "tax: an unreadable edition list falls back to the pinned edition, with a warning");
+    ok(lines.includes("warning OECD not read (share: HTTP 500); the figures on file stand"), "tax: an OECD outage keeps the filed figures with a warning");
+    ok(lines.some((l) => /^warning ABS not read \(.*HTTP 500\); its filed years stand$/.test(l)), "tax: an ABS outage keeps its filed years with a warning");
     ok(lines.at(-1).startsWith('TAXBURDEN_STATUS {"changed":false'), "tax: an OECD outage leaves the series unchanged");
     try {
       console.log = (line) => lines.push(line);

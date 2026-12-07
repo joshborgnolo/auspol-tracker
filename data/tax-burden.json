@@ -1,5 +1,6 @@
 {
- "_about": "Behind the tax chart on Dawn’s economy page, all from the OECD. Each series: from, its first year, and v, a value for every year after. share: total tax revenue of general government as a % of GDP, by OECD country code, and OECD_REP, the OECD’s unweighted average (Revenue Statistics, DF_RSOECD). kinds: Australia’s share split by income, goods, social, payroll, property and other taxes, as a % of GDP. wedge: Taxing Wages’ average tax wedge for a single worker on the average wage, % of labour cost (DF_TW_COMP, AV_TW). Built by .build/tax-burden.mjs, never hand-edit.",
+ "_about": "Behind the tax chart on Dawn’s economy page, from the OECD, and abs from the ABS. Each series: from, its first year, and v, a value for every year after. share: total tax revenue of general government as a % of GDP, by OECD country code, and OECD_REP, the OECD’s unweighted average (Revenue Statistics, DF_RSOECD). kinds: Australia’s share split by income, goods, social, payroll, property and other taxes, as a % of GDP. wedge: Taxing Wages’ average tax wedge for a single worker on the average wage, % of labour cost (DF_TW_COMP, AV_TW). abs: the ABS’s Taxation Revenue, Australia, Table 6: tax collected as a % of GDP by all levels of government and by the Commonwealth, states and local government, each year keyed by the year its financial year starts, as the OECD’s Australian years are. sources: the OECD editions and the ABS workbook read. Built by .build/tax-burden.mjs, never hand-edit.",
+ "sources": {"rs":"2.0","tw":"2.1","abs":"https://www.abs.gov.au/statistics/economy/government/taxation-revenue-australia/2024-25/55060DO002_202425.xlsx"},
  "share": {
   "AUS": {"from":1965,"v":[20.6,19.83,20.4,20.34,20.68,21.07,21.82,21.38,22.46,24.6,25.34,25.52,25.39,24.49,25.11,26.17,26.35,26.82,26.07,27.64,27.69,28.47,28.58,28.24,27.96,28.05,26.61,26.08,26.55,27.44,28.21,28.85,28.61,29.35,29.78,30.36,28.84,29.72,29.82,30.12,29.82,29.26,29.4,26.72,25.4,25.15,25.78,26.81,26.96,27.16,27.79,27.54,28.56,28.61,27.7,28.29,29.2,29.31,29.87]},
   "AUT": {"from":1965,"v":[33.64,34.34,34.23,34.28,34.74,33.72,34.39,34.81,34.99,35.97,36.48,36.35,36.69,38.84,38.24,38.72,39.8,38.57,38.26,39.93,40.59,40.5,40.12,40.12,39.1,39.48,39.93,41.47,41.89,41.92,41.42,42.87,43.65,43.67,43.23,42.51,44.11,43.01,42.67,42.24,41.25,40.66,40.85,41.66,41.25,41.27,41.44,42.13,43.14,43.3,43.65,42.25,42.31,42.66,42.91,42.38,43.52,42.95,42.61,43.37]},
@@ -89,5 +90,11 @@
   "TUR": {"from":2000,"v":[40.36,43.6,42.48,42.19,42.76,42.8,42.69,42.22,38.72,36.74,36.98,37.03,37.13,37.36,38.09,38.19,38.24,38.9,39.24,39.57,39.47,39.88,38.16,38.12,39.58,40.33]},
   "USA": {"from":2000,"v":[30.84,30.74,30.58,30.46,30.48,30.42,30.55,30.92,30.06,30.28,30.75,29.91,29.84,31.45,31.64,31.44,31.58,31.78,29.6,29.66,27.21,28.27,30.46,30.01,30.07,29.98]},
   "OECD_REP": {"from":2000,"v":[36.15,35.86,35.7,35.55,35.63,35.44,35.39,35.35,34.89,34.4,34.45,34.9,35.03,35.14,35.16,35.18,35.12,35,34.85,34.79,34.58,34.52,34.66,34.82,34.93,35.08]}
+ },
+ "abs": {
+  "federal": {"from":2015,"v":[22.19,22.02,23.12,23.31,22.51,23,23.57,23.98,24.22,24.31]},
+  "state": {"from":2015,"v":[4.72,4.63,4.56,4.42,4.3,4.45,4.82,4.54,4.87,5.06]},
+  "local": {"from":2015,"v":[1,0.99,0.98,0.97,0.98,0.96,0.89,0.85,0.86,0.88]},
+  "all": {"from":2015,"v":[27.86,27.59,28.6,28.64,27.74,28.36,29.24,29.32,29.91,30.21]}
  }
 }

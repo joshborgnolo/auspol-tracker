@@ -806,7 +806,7 @@ export function priceData(prices) {
 }
 
 /* ---------- tax ---------- */
-/* The tax chart (data/tax-burden.json, tax-burden.mjs), all the OECD's:
+/* The tax chart (data/tax-burden.json, tax-burden.mjs), the OECD's and the ABS's:
    - Share of GDP: all tax collected by every level of government, social security contributions
      included, over GDP (Revenue Statistics). Australia's beside the OECD's unweighted average.
    - What's taxed: the same total split by kind (Australia has no social security contributions in
@@ -815,7 +815,12 @@ export function priceData(prices) {
      contributions less cash benefits, as a % of what the employer pays, for a single worker on the
      average wage with no children.
    - Other countries: each of the first two, every member country, grey until the reader colours it.
-   A year is the OECD's label and a point is drawn at its 1 July, as Australia's tax year ends in June.
+   - By government: the ABS's own count (Taxation Revenue, Australia), all levels and the
+     Commonwealth, states and local government each, a year past the OECD's. The ABS's all-levels
+     line is also drawn beside the OECD's on Share of GDP, as a line of its own, never joined to it.
+   A year is the OECD's label and a point is drawn at its 1 July. For Australia the OECD's year is the
+   financial year that starts then (its 2023 is 2023–24, which the ABS's figure confirms), so
+   Australia's lines are named as financial years (fy); the other countries' keep the OECD's labels.
    Heads: Australia v the OECD average in the newest year both have, and its place among the countries
    that have it; a gap under TAX_GAP points is "about" the same, not above or below. */
 export const TAX_GAP = 1;
@@ -829,16 +834,23 @@ const commonYear = (a, b) => Math.min(newestOf(a), newestOf(b));
 export function taxVsAverage(au, avg, what, where) {
   const y = commonYear(au, avg), a = at(au, y), o = at(avg, y), gap = r1(Math.abs(a - o));
   const rel = gap < TAX_GAP ? "about the same as" : f1(gap) + " points " + (a < o ? "below" : "above");
-  return what(f1(a), y) + ", " + rel + " the OECD average of " + f1(o) + "%" + (where ? " " + where : "");
+  return what(f1(a), y) + ", " + rel + " the OECD average of " + f1(o) + "%" + (where === "" ? " for " + y : where ? " " + where : "");
 }
-export const taxShareHead = (au, avg) => taxVsAverage(au, avg, (v, y) => "Tax was " + v + "% of Australia’s GDP in " + y, "that year");
+/* the OECD's year for Australia → its financial year: 2023 → "2023–24" */
+export const fyOf = (y) => y + "–" + String(y + 1).slice(2);
+export const taxShareHead = (au, avg) => taxVsAverage(au, avg, (v, y) => "Tax was " + v + "% of Australia’s GDP in " + fyOf(y), "");
+/* the ABS's newest year: all governments, and the federal government alone */
+export function taxLevelsHead(abs) {
+  const y = newestOf(abs.all), f = at(abs.federal, y);
+  return "In " + fyOf(y) + " tax was " + f1(at(abs.all, y)) + "% of GDP across all governments" + (f == null ? "" : ", and " + f1(f) + "% for the federal government alone");
+}
 export const taxWedgeHead = (au, avg) => taxVsAverage(au, avg, (v, y) => "In " + y + " tax took " + v + "% of the labour cost of a single Australian on the average wage", "");
 /* each kind's share of the total, the two biggest named */
 export function taxKindsHead(kinds, share) {
   const y = newestOf(share), tot = at(share, y), part = (k) => at(kinds[k], y) / tot * 100;
   const names = { income: "income and profits", goods: "goods and services", property: "property", payroll: "payroll" };
   const top = Object.keys(names).sort((p, q) => part(q) - part(p));
-  return "In " + y + " taxes on " + names[top[0]] + " raised " + Math.round(part(top[0])) + "% of Australia’s tax, and on " + names[top[1]] + " " + Math.round(part(top[1])) + "%";
+  return "In " + fyOf(y) + " taxes on " + names[top[0]] + " raised " + Math.round(part(top[0])) + "% of Australia’s tax, and on " + names[top[1]] + " " + Math.round(part(top[1])) + "%";
 }
 /* Australia's place among the countries with the newest year it and half of them share: the side
    most are on, a tie counted for neither. said(bigger, n, total, year) writes it */
@@ -860,6 +872,8 @@ export const taxWedgeAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge)
 export function taxData(tax) {
   const sh = tax.share, wg = tax.wedge;
   const au = (s, name, abbr, o = {}) => taxLane(s, { id: "au", name, abbr, color: "var(--kb)", ...o });
+  const A = tax.abs;
+  const LEVEL_LANES = [["all", "All governments", "All", "var(--kb)"], ["federal", "Federal government", "Federal", "var(--cy4)"], ["state", "State governments", "States", "var(--cy2)"], ["local", "Local government", "Local", "var(--cy3)"]];
   const avgLane = (s, name) => taxLane(s, { id: "oecd", name, abbr: "OECD", color: "var(--mute)", dash: "4 3" });
   const KIND_LANES = [["income", "Income and profits", "Income", "var(--cy1)"], ["goods", "Goods and services", "Goods", "var(--cy2)"],
     ["property", "Property", "Property", "var(--cy3)"], ["payroll", "Payroll", "Payroll", "var(--cy4)"]];
@@ -868,23 +882,27 @@ export function taxData(tax) {
   const wedgeAbroad = [...countries(wg), avgLane(wg.OECD_REP, "OECD average")];
   const note = (what) => "OECD, " + what;
   return {
-    share: [au(sh.AUS, "Australia", "Australia"), avgLane(sh.OECD_REP, "OECD average")],
-    kinds: KIND_LANES.map(([k, name, abbr, color]) => taxLane(tax.kinds[k], { id: k, name, abbr, color })),
+    /* the ABS's line first, so the OECD's is drawn over it where the two agree and the ABS's shows past it */
+    share: [...(A ? [taxLane(A.all, { id: "abs", name: "Australia, ABS", abbr: "ABS", color: "var(--bt)", fy: true })] : []), au(sh.AUS, "Australia, OECD", "Australia", { fy: true }), avgLane(sh.OECD_REP, "OECD average")],
+    ...(A ? { levels: LEVEL_LANES.map(([k, name, abbr, color]) => taxLane(A[k], { id: k, name, abbr, color, fy: true })) } : {}),
+    kinds: KIND_LANES.map(([k, name, abbr, color]) => taxLane(tax.kinds[k], { id: k, name, abbr, color, fy: true })),
     abroad: shareAbroad,
     wedge: [au(wg.AUS, "Australia", "Australia"), avgLane(wg.OECD_REP, "OECD average")],
     wedgeAbroad,
     head: {
       share: taxShareHead(sh.AUS, sh.OECD_REP),
+      ...(A ? { levels: taxLevelsHead(A) } : {}),
       kinds: taxKindsHead(tax.kinds, sh.AUS),
       abroad: taxShareAbroadHead(sh),
       wedge: taxWedgeHead(wg.AUS, wg.OECD_REP),
       wedgeAbroad: taxWedgeAbroadHead(wg),
     },
     note: {
-      share: "All tax collected by every level of government, including social security contributions, as a % of GDP (OECD Revenue Statistics). Years are the OECD’s: Australia’s tax year ends in June. The OECD average is its members’ simple average. Compulsory superannuation isn’t counted as tax, and neither is what governments raise by other means. Australia’s newest year is "
-        + newestOf(sh.AUS) + "; the OECD’s other members run to " + newestOf(sh.OECD_REP) + ".",
+      share: "All tax collected by every level of government, including social security contributions, as a % of GDP (OECD Revenue Statistics). Australia’s years are financial years: the OECD’s " + newestOf(sh.AUS) + " is " + fyOf(newestOf(sh.AUS)) + ". The OECD average is its members’ simple average, and its years are its own. Compulsory superannuation isn’t counted as tax, and neither is what governments raise by other means. The OECD publishes Australia a year after most members"
+        + (A ? "; the ABS’s own count (Taxation Revenue, Australia) runs to " + fyOf(newestOf(A.all)) + " and is drawn beside it, not joined to it. The two agree to a tenth of a point where both have a year" : ": Australia’s newest year is " + fyOf(newestOf(sh.AUS)) + ", the other members’ " + newestOf(sh.OECD_REP)) + ".",
+      ...(A ? { levels: "Tax collected by each level of government as a % of GDP, by financial year (ABS, Taxation Revenue, Australia, Table 6). Each level is the tax it collects, before any money passes between governments: federal tax includes the GST, which goes in full to the states; the state line is only the taxes states levy themselves, such as payroll tax and stamp duty; and local government’s is council rates. The levels add to the whole, less a little that governments tax one another. Years before " + fyOf(A.all.from) + " aren’t in the ABS’s current workbook; each release adds a year, and the years it drops stay on file." } : {}),
       kinds: "Australia’s tax as a % of GDP, by what is taxed (OECD Revenue Statistics). Income taxes cover company profits as well as people’s pay. Australia has no social security contributions in these counts, and its other taxes are too small to show. The four lines add to the total on the first view.",
-      abroad: "Tax as a % of GDP for every OECD country on file, grey until you colour it. A high share isn’t a heavier burden by itself: it reflects what a government does, what it pays for through tax rather than saving or insurance, and how large GDP is. GDP also counts company profits and income earned by overseas owners, which a country taxes only in part. Countries’ years are their own; some begin later.",
+      abroad: "Tax as a % of GDP for every OECD country on file, grey until you colour it. Years are the OECD’s labels: Australia’s " + newestOf(sh.AUS) + " is its " + fyOf(newestOf(sh.AUS)) + " financial year. A high share isn’t a heavier burden by itself: it reflects what a government does, what it pays for through tax rather than saving or insurance, and how large GDP is. GDP also counts company profits and income earned by overseas owners, which a country taxes only in part. Countries’ years are their own; some begin later.",
       wedge: "The average tax wedge (OECD Taxing Wages): for a single person with no children on the average wage, income tax plus employee and employer social security contributions, less cash benefits, as a % of total labour cost. It says what a typical worker loses to tax, not what a household or a business pays, and it leaves out sales taxes and everything paid out of savings or property.",
       wedgeAbroad: "The average tax wedge for a single person on the average wage, as a % of labour cost, for every OECD country on file, grey until you colour it. Countries that fund pensions or health through payroll contributions show a larger wedge than those that use general taxes. Years are the OECD’s.",
     },
