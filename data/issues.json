@@ -21632,10 +21632,10 @@
   {
    "pollster": "Resolve",
    "date": "2026-12-05",
-   "dateStart": null,
-   "sample": null,
+   "dateStart": "2026-12-01",
+   "sample": 2250,
    "sampleEff": null,
-   "source": null,
+   "source": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
    "seriesDate": "2026-12-06",
    "read": "published series",
    "question": "perform best in each of these areas",
