@@ -96,5 +96,7 @@ ok(html.includes('<aside class="hz" id="hz"') && html.includes("function horizon
 const D = JSON.parse(/<script id="dawn-data" type="application\/json">([\s\S]*?)<\/script>/.exec(html)[1]);
 eq(D.nextElection, { date: setting.date, announced: setting.announced }, "built page: the election from the setting");
 eq(D.horizon.signal, H.signal, "built page: the backtest's bands");
+/* every poll the hero places has a date: a TBC wave without one blanked the page (da3bc1b2) */
+for (const p of D.polls) ok(/^\d{4}-\d{2}-\d{2}$/.test(p.m), `built page: poll ${p.k} has a date to place it at`);
 
 console.log(`test-poll-horizon: ${n} checks passed`);

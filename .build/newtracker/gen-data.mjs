@@ -12747,8 +12747,12 @@ if (!JUR && PRIMM && TPM) {
       const b = pollBases[q.pollster];
       return !b ? null : typeof b === "string" ? b : (b[facet] || b.primary);
     };
+    /* m: the fieldwork's middle, or the release day for a row with no
+       dateStart (a wave filed before its fieldwork dates are out), as the
+       site's own rows read it. Left undefined, the hero's isoX threw on
+       Resolve's TBC wave (da3bc1b2) and the page stayed blank */
     const polls = individualPolls.filter((q) => !q.noAgg && (q.p || q.alpN != null)).map((q) => {
-      const o = { k: dawnKey(q), h: q.pollster, m: q.fmid, f: q.field };
+      const o = { k: dawnKey(q), h: q.pollster, m: q.fmid || q.released, f: q.field };
       /* primaries only where the model reads them, so the dots are its polls */
       if (q.p && PRIMM.byKey.has(q.released + "|" + q.pollster)) o.p = PM_PARTIES.map((k) => (q.p[k] != null ? q.p[k] : null));
       if (q.sample != null) o.n = q.sample;
@@ -12888,7 +12892,7 @@ if (!JUR && PRIMM && TPM) {
       return Object.keys(o).length ? o : null;
     };
     const trim = (q) => {
-      const o = { k: dawnKey(q), h: q.pollster, f: q.field, d: q.released, m: q.fmid };
+      const o = { k: dawnKey(q), h: q.pollster, f: q.field, d: q.released, m: q.fmid || q.released };
       if (q.mid != null) o.fieldStart = new Date(2 * q.mid - Date.parse(q.released)).toISOString().slice(0, 10);
       if (q.client) o.c = q.client;
       if (q.published) o.pub = q.published;
@@ -12927,7 +12931,7 @@ if (!JUR && PRIMM && TPM) {
     all.sort((x, y) => (x.d === y.d ? (x.h < y.h ? -1 : 1) : x.d < y.d ? 1 : -1));
     const confRel = (confidenceOnlyPolls || []).map((q) => {
       const wave = CONF_FILE[q.conf.k].rows.find((r) => r.date === q.released);
-      return { k: dawnKey(q) + "-" + q.conf.k, h: q.pollster, f: q.field, d: q.released, m: q.fmid,
+      return { k: dawnKey(q) + "-" + q.conf.k, h: q.pollster, f: q.field, d: q.released, m: q.fmid || q.released,
         fieldEnd: wave.fwEnd || wave.fwm || null, ...(q.client ? { c: q.client } : {}),
         ...(q.published ? { pub: q.published } : {}), ...(q.sample != null ? { n: q.sample } : {}), ...(baseOf(q, "primary") ? { b: baseOf(q, "primary") } : {}),
         conf: { k: q.conf.k, lab: q.conf.lab, v: q.conf.v, chg: q.conf.chg != null ? q.conf.chg : q.conf.chgCalc != null ? q.conf.chgCalc : null, vs: q.conf.vs },
