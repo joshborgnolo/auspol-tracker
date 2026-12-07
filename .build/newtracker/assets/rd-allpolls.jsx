@@ -2862,6 +2862,7 @@ function RdAllPolls(P) {
      a poll total, so its count lines say what they number */
   const noun1 = facet === "confidence" ? "release" : "poll";
   const noun = noun1 + "s";
+  const countScope = facet === "primary" ? (consM ? " with voting consideration" : " with primary votes") : "";
   const phone = useNarrow("(max-width: 760px)");
   /* at or under 1240px vote intention's ±s drop under their figures and
      the primary strip keeps its full track (rd.css); above, the strip is
@@ -4181,8 +4182,8 @@ function RdAllPolls(P) {
      the longest noun this page's facet set can use (releases exists only
      where Confidence does, not on /vic/) — and the live count right-aligns
      inside it. Pinned by .matilda/probe/ap-pin-steady.mjs */
-  const pinnWNoun = FACETS.some((f) => f.id === "confidence") ? "releases" : "polls";
-  const pinCount = <span className="rd-ap-pinn"><span className="rd-ap-pinnw" aria-hidden="true">{total} of {total} {pinnWNoun}</span><span className="rd-ap-pinnl"><b>{sorted.length}</b>{sorted.length !== total ? " of " + (ofT || total) : ofTxt} {noun}</span></span>;
+  const pinnWNoun = facet === "primary" ? "polls with voting consideration" : FACETS.some((f) => f.id === "confidence") ? "releases" : "polls";
+  const pinCount = <span className="rd-ap-pinn"><span className="rd-ap-pinnw" aria-hidden="true">{total} of {total} {pinnWNoun}</span><span className="rd-ap-pinnl"><b>{sorted.length}</b>{sorted.length !== total ? " of " + (ofT || total) : ofTxt} {noun}{countScope}</span></span>;
   const pinBar = (
     <div className={"rd-ap-pinbar" + (pinned ? " on" : "")} aria-hidden={!pinned}>
       {/* the section links (Disagree, Lean, Flows) left with their
@@ -4311,7 +4312,7 @@ function RdAllPolls(P) {
           </FilterPop>
         </div>
         <span className="rd-grow"></span>
-        <span className="rd-ap-count"><b>{sorted.length}</b>{sorted.length !== total ? " of " + (ofT || total) : ofTxt} {noun}</span>
+        <span className="rd-ap-count"><b>{sorted.length}</b>{sorted.length !== total ? " of " + (ofT || total) : ofTxt} {noun}{countScope}</span>
         <button type="button" className={phone ? "rd-link rd-ap-csv" : "rd-chip rd-ap-csv"} onClick={exportCsv} aria-label={"Download these " + sorted.length + " " + noun + " as a CSV file"}>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
           Download CSV
