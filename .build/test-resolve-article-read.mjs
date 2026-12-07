@@ -2,7 +2,7 @@
 // Offline checks for resolve-article-read.mjs: the fieldwork and sample
 // phrasings of the Aug–Oct 2026 SMH/Age Resolve stories (quoted verbatim),
 // and the phrasings that must not file.
-import { windowOf, sampleOf, publishedOf, storiesOf } from "./resolve-article-read.mjs";
+import { windowOf, sampleOf, publishedOf, storiesOf, perfProseOf } from "./resolve-article-read.mjs";
 
 let fails = 0;
 const eq = (name, got, want) => {
@@ -26,6 +26,14 @@ eq("Nov 2026: 'survey of 2250 voters was conducted'", sampleOf(nov), 2250);
 eq("Nov 2026: month window from the same sentence", win(nov, "2026-11-08"), ["2026-11-02", "2026-11-07"]);
 eq("Nov 2026: comma form 'survey of 2,250 voters'", sampleOf("This survey of 2,250 voters, conducted between November 2 and 7, …"), 2250);
 eq("'a survey of more than 2200 voters' is still not a sample", sampleOf("a survey of more than 2200 voters conducted last week"), null);
+const dec = "The Resolve Political Monitor poll, conducted for this masthead from December 1-5, had a margin of error of plus or minus 2.1 per cent.";
+eq("Dec 2026: 'from December 1-5', no spaces round the dash", win(dec, "2026-12-07"), ["2026-12-01", "2026-12-05"]);
+eq("Dec 2026: a margin of error alone is not a sample", sampleOf(dec), null);
+eq("day-first window with a dash", win("conducted from 1–5 December", "2026-12-07"), ["2026-12-01", "2026-12-05"]);
+const decPerf = "In contrast, Taylor’s total “good” score was steady on 42 per cent, while his total “poor” score fell 2 points to 31 per cent, delivering a net score of plus 11 percentage points. Hanson’s total “good” score was 47 per cent and her total “poor” score was 40 per cent, an overall 4 percentage point improvement that gave Hanson a net score of plus 7 percentage points.";
+eq("Dec 2026: performance from the prose", perfProseOf(decPerf), { opp: { app: 42, dis: 31 }, han: { app: 47, dis: 40 } });
+eq("a stated net that disagrees refuses", perfProseOf("Hanson’s total “good” score was 47 per cent and her total “poor” score was 40 per cent, a net score of plus 9."), {});
+eq("two leaders in one sentence refuse", perfProseOf("Hanson’s total “good” score was 47 per cent, above Taylor, and her total “poor” score was 40 per cent."), {});
 eq("window across a month end", win("conducted from September 30 to October 4", "2026-10-05"), ["2026-09-30", "2026-10-04"]);
 eq("day-first window", win("surveyed between 4 and 10 October", "2026-10-11"), ["2026-10-04", "2026-10-10"]);
 eq("window across a year end", win("conducted from December 28 to January 3", "2027-01-04"), ["2026-12-28", "2027-01-03"]);

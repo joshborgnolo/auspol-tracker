@@ -38,7 +38,9 @@ const REVIEW_GRACE_DAYS = 7;
 
 /* Waves whose articles were read and carried NO topical questions – the
    tripwire's whitelist. Extend only after reading the wave's article. */
-export const NO_TOPICALS = new Set(["2025-08-16", "2025-09-13"]);
+export const NO_TOPICALS = new Set(["2025-08-16", "2025-09-13",
+  "2026-12-05", // both 7 Dec stories embed only standard monitor charts (q5, q19, q22)
+]);
 
 const ENTRY_KEYS = ["id", "waveDate", "dateStart", "dateEnd", "published", "sample",
   "sampleEff", "url", "question", "notes", "tables"];

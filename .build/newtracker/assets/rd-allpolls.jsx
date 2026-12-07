@@ -3482,7 +3482,8 @@ function RdAllPolls(P) {
   const sampleCell = (p) => {
     const effEst = rdEffEstimate(p);
     return (
-      <span role="cell" className="rd-ap-n"><span>{p.sample != null ? window.AUSPOL.sampleEl(p, facet === "twopp" && pub ? "twoppPub" : facet) : "—"}</span>{p.sampleEff != null ? <span className="rd-ap-sub">eff. {p.sampleEff.toLocaleString()}</span>
+      <span role="cell" className="rd-ap-n"><span>{p.sample != null ? window.AUSPOL.sampleEl(p, facet === "twopp" && pub ? "twoppPub" : facet, true) : "—"}</span>{p.sample != null && window.AUSPOL.notStated(p) ? <span className="rd-ap-sub" title={"Not stated in the release: " + p.pollster + "’s usual sample"}>not stated</span>
+        : p.sampleEff != null ? <span className="rd-ap-sub">eff. {p.sampleEff.toLocaleString()}</span>
         : rdEffTbc(p) || rdEffMissing(p) ? <span className="rd-ap-sub">{rdEffNote(p)}</span>
         /* an MRP files no effective sample (its APC statement prints "n/a for
            MRP"), so say so rather than leave the sub-line empty */

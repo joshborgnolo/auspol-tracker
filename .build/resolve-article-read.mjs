@@ -15,7 +15,7 @@
 // How: the topic page (plain fetch, no paywall wall for the HTML) lists the
 // federal Resolve stories. For each Resolve row missing its window, the
 // stories whose URL slug date is the row's published day (= csv wave date)
-// are read; published = the earliest of their JSON-LD datePublished in
+// or the day after are read; published = the earliest of their JSON-LD datePublished in
 // Sydney time; the window, sample and url come from the earliest story that
 // states the window. Window phrasings seen: "from August 9 to 15",
 // "from September 6 to 12", "surveyed from Tuesday to Saturday of last week"
@@ -80,8 +80,9 @@ export function windowOf(text, articleDay) {
   const yr = +articleDay.slice(0, 4);
   const M = MONTHS.join("|"), W = WEEKDAYS.join("|");
   const day = (y, m, d) => { let t = Date.UTC(y, m, d); if (t > t0) t = Date.UTC(y - 1, m, d); return t; };
-  // "from August 9 to 15", "from September 30 to October 4", "between October 4 and 10"
-  let m = text.match(new RegExp(`(?:from|between)\\s+(${M})\\s+(\\d{1,2})\\s+(?:to|and|–|-)\\s+(?:(${M})\\s+)?(\\d{1,2})\\b`, "i"));
+  // "from August 9 to 15", "from September 30 to October 4", "between October 4 and 10",
+  // "from December 1-5" (7 Dec 2026: no spaces round the dash)
+  let m = text.match(new RegExp(`(?:from|between)\\s+(${M})\\s+(\\d{1,2})(?:\\s+(?:to|and)\\s+|\\s*[–-]\\s*)(?:(${M})\\s+)?(\\d{1,2})\\b`, "i"));
   if (m) {
     const m1 = MONTHS.indexOf(m[1].toLowerCase()), m2 = m[3] ? MONTHS.indexOf(m[3].toLowerCase()) : m1;
     const end = day(yr, m2, +m[4]);
@@ -90,7 +91,7 @@ export function windowOf(text, articleDay) {
     return { dateStart: iso(start), date: iso(end), phrase: m[0] };
   }
   // "from 4 to 10 October"
-  m = text.match(new RegExp(`(?:from|between)\\s+(\\d{1,2})\\s+(?:(${M})\\s+)?(?:to|and|–|-)\\s+(\\d{1,2})\\s+(${M})\\b`, "i"));
+  m = text.match(new RegExp(`(?:from|between)\\s+(\\d{1,2})(?:\\s+(${M}))?(?:\\s+(?:to|and)\\s+|\\s*[–-]\\s*)(\\d{1,2})\\s+(${M})\\b`, "i"));
   if (m) {
     const m2 = MONTHS.indexOf(m[4].toLowerCase()), m1 = m[2] ? MONTHS.indexOf(m[2].toLowerCase()) : m2;
     const end = day(yr, m2, +m[3]);
@@ -167,6 +168,28 @@ export function perfOf(t) {
   return out;
 }
 
+// prose performance, for a story with no Datawrapper table (7 Dec 2026):
+// "Hanson’s total “good” score was 47 per cent and her total “poor” score was
+// 40 per cent, … a net score of plus 7 percentage points". Only a sentence
+// naming exactly one tracked leader files, and a net it states must equal
+// good − poor.
+export function perfProseOf(text) {
+  const out = {};
+  const Q = String.raw`\W{0,3}`, PC = String.raw`(\d{1,2})\s+per\s+cent`;
+  for (const sent of text.split(/(?<=[.”])\s+(?=[A-Z])/)) {
+    const who = Object.entries(LEADERS).filter(([, re]) => re.test(sent)).map(([lk]) => lk);
+    if (who.length !== 1 || out[who[0]]) continue;
+    const g = sent.match(new RegExp(String.raw`total${Q}good${Q}\s*score[^%]*?\b${PC}`, "i"));
+    const p = sent.match(new RegExp(String.raw`total${Q}poor${Q}\s*score[^%]*?\b${PC}`, "i"));
+    if (!g || !p) continue;
+    const app = +g[1], dis = +p[1];
+    const n = sent.match(/net\s+score\s+of\s+(plus|minus|[-−–+])?\s*(\d{1,2})\b/i);
+    if (n && (/^(minus|[-−–])/i.test(n[1] || "") ? -n[2] : +n[2]) !== app - dis) continue;
+    out[who[0]] = { app, dis };
+  }
+  return out;
+}
+
 // a NET LIKEABILITY table, leaders as rows, months as columns: the last column
 // is this wave, and only when its header names the wave's month
 export function likeTableOf(t, waveDay) {
@@ -218,6 +241,11 @@ export function storiesOf(topicHtml) {
   return out;
 }
 
+// a story's slug day is the release day or the morning after: the 2026-12-05
+// wave's interactive dated 6 Dec but its story went up at 5am on 7 Dec (slug
+// 20261207), and a same-day-only match left the row TBC and its one-offs unfiled
+export const storyOnDay = (s, pubDay) => s.day === pubDay || s.day === iso(Date.parse(pubDay) + DAY);
+
 async function main() {
   const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
   const todo = D.polls.filter((p) => p.pollster === "Resolve" && p.assimilated && (p.fieldworkPending || !p.dateStart)
@@ -236,14 +264,14 @@ async function main() {
   const dwCache = new Map();
   const readDay = async (pubDay) => {
     const read = [];
-    for (const s of stories.filter((x) => x.day === pubDay)) {
+    for (const s of stories.filter((x) => storyOnDay(x, pubDay))) {
       try {
         const html = await get(s.url);
         const text = textOf(html);
         if (!/Resolve Political Monitor/i.test(text)) continue;
         const pub = publishedOf(html);
         const dws = [...new Set(html.match(/datawrapper\.dwcdn\.net\/[A-Za-z0-9]+\/\d+/g) || [])];
-        read.push({ ...s, pub, text, dws, win: windowOf(text, pubDay), n: sampleOf(text) });
+        read.push({ ...s, pub, text, dws, win: windowOf(text, s.day), n: sampleOf(text) });
       } catch (e) { status.warnings.push(`${s.url}: ${e.message}`); }
     }
     return read;
@@ -252,7 +280,7 @@ async function main() {
   for (const row of todo) {
     // the published day: the row's own stamp, else the csv day (date + 1)
     const pubDay = (row.published ?? iso(Date.parse(row.date) + DAY)).slice(0, 10);
-    const cands = stories.filter((s) => s.day === pubDay);
+    const cands = stories.filter((s) => storyOnDay(s, pubDay));
     const read = await readDay(pubDay);
     const withWin = read.filter((r) => r.win && r.pub).sort((a, b) => a.pub.localeCompare(b.pub));
     if (!withWin.length) {
@@ -305,6 +333,7 @@ async function main() {
     const prev = Object.fromEntries(["alb", "opp", "han"].map((k) => [k,
       prevA?.detail?.fav?.[k] ?? (k === "han" && prevA && prevA.date < "2026-07-06" ? prevA.han : null)]));
     if (prevA && prevA.oppName !== lead.oppName) prev.opp = null;
+    for (const r of read) for (const [k, v] of Object.entries(perfProseOf(r.text))) perf[k] ??= v;
     const prose = {};
     for (const r of read) {
       const { ok, refused } = likeProseOf(r.text, prev);

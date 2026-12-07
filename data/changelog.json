@@ -3,12 +3,12 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 49.2
+      "alp": 49.1
     },
-    "imp": 49.2,
+    "imp": 49.1,
     "pub": 47.1,
     "on": 49.7,
-    "momSig": false,
+    "momSig": true,
     "flows": {
       "grn": 88.2,
       "onp": 25.5,
@@ -231,8 +231,10 @@
     "moves": {
       "lnp|education|University": 1,
       "lnp|housing|Renting": -1,
+      "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
+      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|location|Provincial": -1,
@@ -257,6 +259,14 @@
         "r0": 0.69,
         "r1": 0.59
       },
+      "lnp|state|Qld": {
+        "party": "lnp",
+        "group": "Qld",
+        "setLabel": "By state",
+        "model": true,
+        "r0": 1.1,
+        "r1": 0.93
+      },
       "lnp|state|Vic": {
         "party": "lnp",
         "group": "Vic",
@@ -272,6 +282,14 @@
         "model": true,
         "r0": 1.31,
         "r1": 1.12
+      },
+      "onp|education|University": {
+        "party": "onp",
+        "group": "University",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 0.54,
+        "r1": 0.64
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -311,7 +329,7 @@
         "setLabel": "By age",
         "model": true,
         "r0": 0.82,
-        "r1": 1
+        "r1": 0.99
       },
       "oth|generation|Gen Z": {
         "party": "oth",
@@ -319,37 +337,37 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.71,
-        "r1": 1.15
+        "r1": 1.16
       }
     },
     "prim": {
       "alp": 25.3,
-      "grn": 13.4,
+      "grn": 13.3,
       "lnp": 25.4,
-      "onp": 26.1,
+      "onp": 26.3,
       "oth": 9.8
     },
     "leaders": {
-      "alb_fav": -25.1,
+      "alb_fav": -25,
       "alb_net": -25,
-      "hanson_fav": -3,
-      "hanson_net": 0.6,
-      "taylor_fav": 6.6,
-      "taylor_net": 1
+      "hanson_fav": -2.1,
+      "hanson_net": 1.5,
+      "taylor_fav": 6.2,
+      "taylor_net": 0.6
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
         "Essential": -0.4,
-        "Fox & Hedgehog": -0.9,
-        "Freshwater": -0.4,
+        "Fox & Hedgehog": -0.8,
+        "Freshwater": -0.5,
         "Newspoll": 1.7,
-        "RedBridge/Accent": -0.4,
-        "Resolve": 0.3,
+        "RedBridge/Accent": -0.3,
+        "Resolve": 0.1,
         "Roy Morgan": 0.8,
-        "Spectre Strategy": -1.2,
-        "YouGov": 0.3
+        "Spectre Strategy": -1.1,
+        "YouGov": 0.4
       }
     },
     "dir": {
@@ -377,8 +395,18 @@
       "immigration": "Immigration",
       "security": "National security"
     },
-    "sig": {},
-    "sigMeta": {},
+    "sig": {
+      "iss|climate|alp": -1,
+      "iss|economy|alp": 1,
+      "iss|health|alp": -1,
+      "prim|alp": -1
+    },
+    "sigMeta": {
+      "iss|climate|alp": "Labor’s share as the best party on climate change",
+      "iss|economy|alp": "Labor’s share as the best party on economic management",
+      "iss|health|alp": "Labor’s share as the best party on health",
+      "prim|alp": "Labor’s primary vote"
+    },
     "conf": {
       "business": 81.7,
       "consumer": 69.5,
@@ -1362,6 +1390,48 @@
       "label": "7 Dec 2026",
       "kind": "finding",
       "text": "Provincial voters (by location) now show a significant move away from One Nation relative to all voters since polling day (1.25× → 1.05× the national share)."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The two-party preferred’s move over the past month is now statistically significant (implied basis)."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The fall in Labor’s primary vote over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The fall in Labor’s share as the best party on climate change over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The rise in Labor’s share as the best party on economic management over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "The fall in Labor’s share as the best party on health over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "Qld voters (by state) now show a significant move away from the Coalition relative to all voters since polling day (1.10× → 0.93× the national share)."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) now show a significant move toward One Nation relative to all voters since polling day (0.54× → 0.64× the national share)."
     }
   ]
 }

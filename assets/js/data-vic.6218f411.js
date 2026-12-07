@@ -3480,6 +3480,8 @@ window.AUSPOL = function () {
     "Freshwater": "D+L",
     "YouGov (MRP)": "D"
   };
+  const sampleNotStated = new Set([]);
+  const notStated = p => !!p && (p.sampleNotStated || sampleNotStated.has((p.released ?? p.date) + "|" + p.pollster));
   const pollBaseOf = (house, facet, p) => {
     if (house === "DemosAU" && p?.undecided != null) return "D";
     const b = house && pollBases[house];
@@ -3490,17 +3492,21 @@ window.AUSPOL = function () {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p);
-    return (+v).toLocaleString() + (b ? " " + b : "");
+    return (+v).toLocaleString() + (b ? " " + b : "") + (notStated(p) ? " (not stated)" : "");
   };
-  const sampleEl = (p, facet) => {
+  const sampleEl = (p, facet, noMark) => {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p),
       R = window.React;
     const n = (+v).toLocaleString();
-    return b ? R.createElement(R.Fragment, null, n + " ", R.createElement("span", {
+    const ns = !noMark && notStated(p) ? R.createElement("span", {
+      className: "rd-ns",
+      title: "Not stated in the release: " + p.pollster + "’s usual sample"
+    }, " not stated") : null;
+    return b || ns ? R.createElement(R.Fragment, null, n, b ? " " : null, b ? R.createElement("span", {
       className: "rd-smc"
-    }, b)) : n;
+    }, b) : null, ns) : n;
   };
   const pollsterTable = [];
   const effTbcUrls = {
@@ -4627,6 +4633,7 @@ window.AUSPOL = function () {
     pollBaseOf,
     sampleTxt,
     sampleEl,
+    notStated,
     pollsterTable,
     effTbcUrls,
     latest,

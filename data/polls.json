@@ -6895,11 +6895,12 @@
     },
     {
       "date": "2026-12-05",
-      "published": "2026-12-06",
-      "fieldworkPending": true,
+      "published": "2026-12-07T05:00",
+      "dateStart": "2026-12-01",
       "pollster": "Resolve",
       "client": "SMH/Age",
-      "sample": null,
+      "sample": 2250,
+      "sampleNotStated": true,
       "alp": 25,
       "lnp": 26,
       "grn": 12,
@@ -6914,7 +6915,8 @@
         "35-54": 27,
         "55+": 19
       },
-      "assimilated": true
+      "assimilated": true,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html"
     }
   ],
   "ppm": [
@@ -10094,7 +10096,7 @@
       "alb": -24,
       "opp": 11,
       "oppName": "Taylor",
-      "han": null,
+      "han": 7,
       "detail": {
         "alb": {
           "app": 33,
@@ -10103,6 +10105,10 @@
         "opp": {
           "app": 42,
           "dis": 31
+        },
+        "han": {
+          "app": 47,
+          "dis": 40
         }
       },
       "assimilated": true

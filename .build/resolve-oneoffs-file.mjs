@@ -44,7 +44,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { writeAtomic } from "./atomic-write.mjs";
-import { storiesOf, textOf, dwTable } from "./resolve-article-read.mjs";
+import { storiesOf, storyOnDay, textOf, dwTable } from "./resolve-article-read.mjs";
 import { NO_TOPICALS } from "./resolve-oneoffs.mjs";
 import { THEMES } from "./newtracker/adhoc-themes.mjs";
 import { matildaCli, askMatildaJson } from "./matilda-json.mjs";
@@ -239,7 +239,7 @@ async function main() {
 
   for (const row of pending) {
     const pubDay = (row.published ?? new Date(Date.parse(row.date) + DAY).toISOString()).slice(0, 10);
-    const cands = stories.filter((s) => s.day === pubDay);
+    const cands = stories.filter((s) => storyOnDay(s, pubDay));
     let story = null, text = "", dwIds = [];
     for (const s of cands) {
       try {

@@ -39,6 +39,8 @@ const ROOT = path.resolve(HERE, "..", "..");
    and GEN_DATA_OUT writes the two assets into another directory, so a replay
    never touches the shared working tree's files. Unset in every real build. */
 const D = JSON.parse(fs.readFileSync(process.env.GEN_DATA_POLLS || path.join(ROOT, "data", "polls.json"), "utf8"));
+// samples the release didn't state, filed at the house's usual count (polls.json sampleNotStated)
+const SAMPLE_NOT_STATED = new Set(D.polls.filter((p) => p.sampleNotStated).map((p) => p.date + "|" + p.pollster));
 
 /* ---- jurisdiction -------------------------------------------------------
    The same pipeline builds /vic/ (2026-10-05): .build/vic/to-main-schema.mjs
@@ -12398,6 +12400,11 @@ window.AUSPOL = (function () {
   const individualPolls = ${JSON.stringify(individualPolls)};
   // what each house's primary shares are of: D / D+L / A (POLL_BASES)
   const pollBases = ${JSON.stringify(pollBases)};
+  /* samples the release didn't state, filed at the house's usual count
+     (polls.json sampleNotStated): "date|pollster" keys; the tables print
+     "not stated" beside them */
+  const sampleNotStated = new Set(${JSON.stringify([...SAMPLE_NOT_STATED])});
+  const notStated = (p) => !!p && (p.sampleNotStated || sampleNotStated.has((p.released ?? p.date) + "|" + p.pollster));
   /* a sample as the tables print it: "1,500 D" - the count, then what the
      house's primary shares are of (pollBases); a house with no declared
      base prints the count alone. n overrides the count (an eff. sample). */
@@ -12412,17 +12419,18 @@ window.AUSPOL = (function () {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p);
-    return (+v).toLocaleString() + (b ? "\u00a0" + b : "");
+    return (+v).toLocaleString() + (b ? "\u00a0" + b : "") + (notStated(p) ? " (not stated)" : "");
   };
   /* the rendered form: the letters set in small caps (.rd-smc, user call
      2026-11-20). facet "twopp" picks a house's two-party base where it has
      its own (Essential); anything else reads the primaries' base. */
-  const sampleEl = (p, facet) => {
+  const sampleEl = (p, facet, noMark) => {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p), R = window.React;
     const n = (+v).toLocaleString();
-    return b ? R.createElement(R.Fragment, null, n + "\u00a0", R.createElement("span", { className: "rd-smc" }, b)) : n;
+    const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "Not stated in the release: " + p.pollster + "’s usual sample" }, " not stated") : null;
+    return b || ns ? R.createElement(R.Fragment, null, n, b ? "\u00a0" : null, b ? R.createElement("span", { className: "rd-smc" }, b) : null, ns) : n;
   };
   const pollsterTable = ${JSON.stringify(pollsterTable)};
   // where each eff-filing house posts its APC statements (the "eff. TBC"
@@ -12589,7 +12597,7 @@ window.AUSPOL = (function () {
     PARTIES, MONTHS, mx, monthName, monthNameFull,
     agg2pp, aggPrimary, tppLin, pubLine, LEADERS, leaderMonths, alt2pp, altLatest, synth2pp, synthLatest, synthOn, yardLine, ldYardLine, ldYardBreaks, flowSens, rivalWalk, lefTables, lefPollMiss, flowTables, flowHistory, primaryHistory, twoPPHistory, informalHistory, adjusted, houseEffects, houseLean, flowDrift, flowDriftOn, flowForced, direction, directionStates, directionGroups, directionStateNote, trustGov, lifeSat, directionAvailable, directionHouseEffects, directionHouses, directionHousesAll, directionStoppedSince, dirHistory, directionPre, directionWorld, directionWorldAdj, directionLowy, favHouses, apprHouses, directionPolls, directionOnlyPolls, issuesOnlyPolls, confidenceOnlyPolls, directionNow, leaderNow, leaderLead, leaderModel, undecided, confidence, confHistory, voteHistory, confDeep, macro, firmness, decidednessHistory, onSources, switchFlows, demographics, demoIncome, demoTrend, demoGaps, demoStateElection, demoLocElection, demoAes, demoElection, demoVote, demoGroups, issues, accuracy, electionLean,
     extAgg,
-    individualPolls, pollBases, pollBaseOf, sampleTxt, sampleEl, pollsterTable, effTbcUrls, latest, cycles, events, showWorking, changelog, aggSpec, primModel, pvHouses,
+    individualPolls, pollBases, pollBaseOf, sampleTxt, sampleEl, notStated, pollsterTable, effTbcUrls, latest, cycles, events, showWorking, changelog, aggSpec, primModel, pvHouses,
     undecidedCellOf: (p) => {
       const base = pollBaseOf(p.pollster, "primary");
       if (base === "F") return { v: 0, included: null, label: "not allowed" };
@@ -12897,6 +12905,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.client) o.c = q.client;
       if (q.published) o.pub = q.published;
       if (q.sample != null) o.n = q.sample;
+      if (q.sample != null && SAMPLE_NOT_STATED.has(q.released + "|" + q.pollster)) o.ns = 1;
       if (q.sampleEff != null) o.se = q.sampleEff;
       const et = effTag(q); if (et) o.eb = et;
       const b1 = baseOf(q, "primary"), b2 = baseOf(q, "twopp");

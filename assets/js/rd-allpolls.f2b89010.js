@@ -4535,7 +4535,10 @@ function RdAllPolls(P) {
     return React.createElement("span", {
       role: "cell",
       className: "rd-ap-n"
-    }, React.createElement("span", null, p.sample != null ? window.AUSPOL.sampleEl(p, facet === "twopp" && pub ? "twoppPub" : facet) : "—"), p.sampleEff != null ? React.createElement("span", {
+    }, React.createElement("span", null, p.sample != null ? window.AUSPOL.sampleEl(p, facet === "twopp" && pub ? "twoppPub" : facet, true) : "—"), p.sample != null && window.AUSPOL.notStated(p) ? React.createElement("span", {
+      className: "rd-ap-sub",
+      title: "Not stated in the release: " + p.pollster + "’s usual sample"
+    }, "not stated") : p.sampleEff != null ? React.createElement("span", {
       className: "rd-ap-sub"
     }, "eff. ", p.sampleEff.toLocaleString()) : rdEffTbc(p) || rdEffMissing(p) ? React.createElement("span", {
       className: "rd-ap-sub"
