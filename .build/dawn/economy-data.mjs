@@ -1229,7 +1229,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     living,
     jobs: { lanes: [au(X.unemp.rows, "Australia"), oecd("oecdUnempMed", "OECD median"),
       fcLane(RBA.unemployment, X.unemp.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
-      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December budget update’s, as the ABC reported it, for the June quarter of each year.", head: unempHead(X.unemp.rows),
+      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December mid-year update’s, as the AFR and ABC reported it, for the June quarter of each year.", head: unempHead(X.unemp.rows),
       note: umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "" },
   };
 }

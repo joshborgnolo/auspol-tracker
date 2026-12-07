@@ -19,8 +19,8 @@
   },
   "treasury": {
     "name": "Treasury forecast",
-    "source": "Treasury's December 2026 budget update, as reported by the ABC on 7 December 2026: unemployment 5 per cent in 2026-27 and 5.25 per cent in 2027-28 (4.5 per cent each year at the May budget). Read as the June quarter of each year, Treasury's usual basis; the ABC does not say so.",
-    "url": "https://www.abc.net.au/news/2026-12-07/treasury-forecasts-high-unemployment-and-weaker-households/107470994",
+    "source": "Treasury's December 2026 mid-year update, ahead of its release on Friday 11 December, as reported on 7 December 2026 by the AFR (unemployment 5 per cent by June 2027 and a peak of 5.25 per cent in June 2028, against 4.5 per cent at the May budget) and the ABC (5 per cent in 2026-27, 5.25 per cent in 2027-28). Replace with Table 2.1 of the document when it is published.",
+    "url": "https://www.afr.com/policy/economy/chalmers-faces-six-year-high-unemployment-as-growth-slumps-20261207-p61kdq",
     "unemployment": [
       { "date": "2027-06-30", "v": 5 }, { "date": "2028-06-30", "v": 5.25 }
     ]
