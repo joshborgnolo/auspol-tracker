@@ -5697,6 +5697,7 @@ const pollsterTable = [...perHouse.values()].map((p) => {
   return {
     pollster: p.pollster, client: p.client && p.client !== "—" ? p.client : "Self-published",
     field: fwLabel(p.dateStart, p.date), released: p.date, releasedLabel: `${day} ${monthName(m)}`,
+    ...(p.sampleNotStated ? { sampleNotStated: true } : {}),
     // fieldwork not yet published: the views say TBC (see individualPolls)
     ...(p.fieldworkPending ? { fieldPending: true, fieldUrl: fieldTbcUrl(p.pollster) } : {}),
     /* When the poll was PUBLISHED, where the cited source says so. `released`
@@ -12402,7 +12403,7 @@ window.AUSPOL = (function () {
   const pollBases = ${JSON.stringify(pollBases)};
   /* samples the release didn't state, filed at the house's usual count
      (polls.json sampleNotStated): "date|pollster" keys; the tables print
-     "not stated" beside them */
+     "~" before them and "sample undisclosed" beside them (user call 2026-12-07) */
   const sampleNotStated = new Set(${JSON.stringify([...SAMPLE_NOT_STATED])});
   const notStated = (p) => !!p && (p.sampleNotStated || sampleNotStated.has((p.released ?? p.date) + "|" + p.pollster));
   /* a sample as the tables print it: "1,500 D" - the count, then what the
@@ -12419,7 +12420,8 @@ window.AUSPOL = (function () {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p);
-    return (+v).toLocaleString() + (b ? "\u00a0" + b : "") + (notStated(p) ? " (not stated)" : "");
+    const ns = notStated(p);
+    return (ns ? "~" : "") + (+v).toLocaleString() + (b ? "\u00a0" + b : "") + (ns ? " (sample undisclosed)" : "");
   };
   /* the rendered form: the letters set in small caps (.rd-smc, user call
      2026-11-20). facet "twopp" picks a house's two-party base where it has
@@ -12428,8 +12430,8 @@ window.AUSPOL = (function () {
     const v = p && p.sample;
     if (v == null) return null;
     const b = pollBaseOf(p.pollster, facet, p), R = window.React;
-    const n = (+v).toLocaleString();
-    const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "Not stated in the release: " + p.pollster + "’s usual sample" }, " not stated") : null;
+    const n = (notStated(p) ? "~" : "") + (+v).toLocaleString();
+    const ns = !noMark && notStated(p) ? R.createElement("span", { className: "rd-ns", title: "The release discloses no sample: " + p.pollster + "’s usual count" }, " sample undisclosed") : null;
     return b || ns ? R.createElement(R.Fragment, null, n, b ? "\u00a0" : null, b ? R.createElement("span", { className: "rd-smc" }, b) : null, ns) : n;
   };
   const pollsterTable = ${JSON.stringify(pollsterTable)};

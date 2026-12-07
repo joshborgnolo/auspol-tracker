@@ -1072,7 +1072,7 @@ function buildStaticSummary() {
         <tr>
           <th scope="row">${esc(r.pollster)}</th>
           <td>${esc(r.field)}</td>
-          <td>${r.sample ? r.sample.toLocaleString("en-AU") : "&#8211;"}</td>
+          <td>${r.sample ? (r.sampleNotStated ? "~" : "") + r.sample.toLocaleString("en-AU") + (r.sampleNotStated ? " (sample undisclosed)" : "") : "&#8211;"}</td>
           <td>${r.alpImp != null ? r.alpImp.toFixed(1) + "%" : "&#8211;"}</td>
           <td>${r.alpImp != null ? (100 - r.alpImp).toFixed(1) + "%" : "&#8211;"}</td>
         </tr>`).join("");
@@ -1188,7 +1188,7 @@ function buildStaticSummaryVic() {
         <tr>
           <th scope="row">${esc(r.pollster)}</th>
           <td>${esc(r.field)}</td>
-          <td>${r.sample ? r.sample.toLocaleString("en-AU") : "&#8211;"}</td>
+          <td>${r.sample ? (r.sampleNotStated ? "~" : "") + r.sample.toLocaleString("en-AU") + (r.sampleNotStated ? " (sample undisclosed)" : "") : "&#8211;"}</td>
           <td>${r.alpImp != null ? r.alpImp.toFixed(1) + "%" : "&#8211;"}</td>
           <td>${r.alpImp != null ? (100 - r.alpImp).toFixed(1) + "%" : "&#8211;"}</td>
         </tr>`).join("");
@@ -1289,7 +1289,7 @@ function tabSummaryFacts() {
         <tr>
           <th scope="row">${esc(r.pollster)}</th>
           <td>${esc(r.field)}</td>
-          <td>${r.sample ? r.sample.toLocaleString("en-AU") : "&#8211;"}</td>
+          <td>${r.sample ? (r.sampleNotStated ? "~" : "") + r.sample.toLocaleString("en-AU") + (r.sampleNotStated ? " (sample undisclosed)" : "") : "&#8211;"}</td>
           <td>${r.alpImp != null ? r.alpImp.toFixed(1) + "%" : "&#8211;"}</td>
           <td>${r.alpImp != null ? (100 - r.alpImp).toFixed(1) + "%" : "&#8211;"}</td>
         </tr>`).join("");

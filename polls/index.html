@@ -785,9 +785,9 @@ const FDEK={issues:'The party voters rate best on each issue, and its lead on th
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
-  return p.n?Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
+  return p.n?(p.ns?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
-const effTxt=p=>p.ns?'not stated':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':'eff. undisclosed';
+const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
 tabs.innerHTML=Object.entries(FACETS).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
@@ -850,7 +850,7 @@ function rowMarkup(p,colCount){
   const id=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
-  return `<tr class="poll" id="p-${id}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (not stated)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -920,8 +920,8 @@ function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(not stated in the release)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : "(eff. undisclosed)";
-    sample = `a sample of <span class="nocaps">${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
+    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : "(eff. undisclosed)";
+    sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));
   const by = (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h) : client(p.c));
