@@ -1880,7 +1880,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const PRICEDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "house-prices.json"), "utf8"));
   const TAXDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "tax-burden.json"), "utf8"));
   const DEBTDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "public-debt.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA);
+  const SPENDDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gov-spending.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA);
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -2202,6 +2203,45 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       && ev("debtNetAbroad", "2008-09-15").includes("−7.2% to 13.7% of GDP in Australia, −0.7% to 8.5% in New Zealand, 44.1% to 77.8% in the US and 38.0% to 75.6% in the UK") && ev("debtNetAbroad", "2020-03-20").includes("27.8% to 36.0% of GDP in Australia, 6.9% to 10.3% in New Zealand, 81.6% to 96.0% in the US and 74.8% to 91.9% in the UK"), "debt: the countries' sentences carry them");
     const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
     ok(page.includes(Dt.head.long) && page.includes('id="debt-btn"'), "debt: the built page carries the debt chart and its head"); }
+  /* spending: the IMF's government expenditure as a share of GDP */
+  { const GS = await import("./gov-spending.mjs"), Sp = EC.spend, last = SPENDDATA.projectFrom - 1, brk = GS.SPEND_BREAK;
+    eq(GS.guard(SPENDDATA, null, SPENDDATA.projectFrom).length, 0, "spend: the filed series pass the guard");
+    const L0 = SPENDDATA.long.AUS, smooth = { ...L0, v: L0.v.map((v, i) => (L0.from + i < brk ? v * 2 : v)) };
+    ok(GS.guard({ ...SPENDDATA, long: { AUS: smooth } }, null, SPENDDATA.projectFrom).some((m) => /no break/.test(m)), "spend: a long record without its 1960 break is refused, to be read again");
+    ok(GS.guard({ ...SPENDDATA, recent: { ...SPENDDATA.recent, AUS: { ...SPENDDATA.recent.AUS, v: SPENDDATA.recent.AUS.v.map((v) => v + 99) } } }, null, SPENDDATA.projectFrom).length > 0, "spend: a figure over 100% of GDP is refused");
+    ok(GS.guard({ ...SPENDDATA, projectFrom: 2019 }, null, 2026).length > 0, "spend: a projection year that isn't this year's or last is refused");
+    eq(GS.staleSeries({ long: 2024, recent: 2031 }, 2027).join(), "", "spend: the long record may be three years old");
+    eq(GS.staleSeries({ long: 2024, recent: 2026 }, 2027).join(), "recent", "spend: the Fiscal Monitor must reach the present");
+    ok(Object.keys(Sp.head).every((k) => Sp.head[k] && Sp.note[k]), "spend: every view has a head and a note");
+    ok(Sp.long.concat(Sp.recent, Sp.abroad).every((L) => L.annual), "spend: every line is yearly");
+    const au = Sp.long.find((L) => L.id === "au"), early = Sp.long.find((L) => L.id === "early");
+    ok(au.dates[0] === brk + "-07-01" && early.dates.at(-1) === brk - 1 + "-07-01" && early.noEnd, "spend: the long record is drawn apart at the break, the early part unlabelled at its end");
+    eq(Sp.recent[0].projX, Math.round(E.isoX(SPENDDATA.projectFrom + "-07-01") * 1e4) / 1e4, "spend: projections are marked from the vintage's year");
+    ok(Sp.abroad.concat(Sp.recent.slice(1)).every((L) => +L.dates.at(-1).slice(0, 4) <= last), "spend: the countries and the advanced economies stop before the projections");
+    ok(Sp.abroad.filter((L) => L.id !== "oecd").every((L) => L.id === "au" || GS.AREAS[L.id.toUpperCase()] === L.name), "spend: every country is named");
+    eq(E.spendLongHead({ from: 1958, v: [10, 11, 30, 40, 35] }, 1960), "Australian governments spent 35.0% of GDP in 1962, against a peak of 40.0% in 1961", "spend: below the peak since the break");
+    eq(E.spendLongHead({ from: 1958, v: [50, 11, 30, 40, 45] }, 1960), "Australian governments spent 45.0% of GDP in 1962, the most since the IMF’s count widened in 1960", "spend: the early count is never the record");
+    eq(E.spendRecentHead({ from: 2000, v: [39.6] }, { from: 2000, v: [40.9] }, 2000), "Australian governments spent 39.6% of GDP in 2000, 1.3 points below the advanced economies’ 40.9%", "spend: against the advanced economies");
+    eq(E.spendRecentHead({ from: 2000, v: [40.2] }, { from: 2000, v: [40.9] }, 2000), "Australian governments spent 40.2% of GDP in 2000, about the same as the advanced economies’ 40.9%", "spend: under a point is about the same");
+    const ab = (a, ...o) => E.spendAbroadHead({ AUS: { from: 2000, v: [a] }, ...Object.fromEntries(o.map((v, i) => ["C" + i, { from: 2000, v: [v] }])) });
+    eq(ab(30, 20, 40, 41), "In 2000 Australian governments spent a smaller share of GDP than in 2 of 3 other OECD countries", "spend: most are above");
+    eq(ab(50, 20, 40), "In 2000 Australian governments spent the largest share of GDP among the 3 OECD countries here", "spend: the largest of all");
+    /* the events quote the chart's own figures: reword them if the IMF revises */
+    const ev = (c, d) => EC.events[c].find((e) => e.d === d).t, f = (v) => v.toFixed(1);
+    const yr = (L, y) => f(L.line[L.dates.indexOf(y + "-07-01")][1]);
+    eq([1914, 1919, 1939, 1944].map((y) => yr(early, y)).concat([1973, 1975, 2007, 2010, 2019, 2020].map((y) => yr(au, y))).join(), "2.8,9.4,5.4,24.8,26.6,33.0,33.6,37.2,38.9,44.4", "spend: the long-run events' figures");
+    eq(f(Math.max(...au.line.map((p) => p[1]))), "44.4", "spend: 2020 is the peak since 1960");
+    ok(ev("spendLong", "1914-07-28").includes("2.8% of GDP in 1914 to 9.4% in 1919") && ev("spendLong", "1939-09-03").includes("5.4% of GDP in 1939 to 24.8% in 1944") && ev("spendLong", "1972-12-05").includes("26.6% of GDP in 1973 to 33.0% in 1975")
+      && ev("spendLong", "2008-09-15").includes("33.6% of GDP in 2007 to 37.2% in 2010") && ev("spendLong", "2020-03-20").includes("38.9% of GDP in 2019 to 44.4% in 2020, the peak since 1960"), "spend: the long-run sentences carry them");
+    const pair = (set, id, a, b) => yr(set.find((L) => L.id === id), a) + " to " + yr(set.find((L) => L.id === id), b);
+    eq([pair(Sp.recent, "au", 1990, 1993), pair(Sp.recent, "au", 2007, 2009), pair(Sp.recent, "oecd", 2007, 2009), pair(Sp.recent, "au", 2019, 2020)].join(", "), "30.4 to 34.1, 34.2 to 37.6, 38.3 to 43.9, 38.7 to 44.3", "spend: the since-1990 events' figures");
+    ok(ev("spendRecent", "1991-03-01").includes("30.4% of GDP in 1990 to 34.1% in 1993") && ev("spendRecent", "2008-09-15").includes("34.2% of GDP in 2007 to 37.6% in 2009, against 38.3% to 43.9%") && ev("spendRecent", "2020-03-20").includes("38.7% of GDP in 2019 to 44.3% in 2020"), "spend: the since-1990 sentences carry them");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Sp.abroad, id, 2007, 2009)).join(", "), "34.2 to 37.6, 37.0 to 40.3, 34.6 to 41.4, 38.5 to 44.3", "spend: the countries through the GFC");
+    eq(["au", "nzl", "usa", "gbr"].map((id) => pair(Sp.abroad, id, 2019, 2020)).join(", "), "38.7 to 44.3, 38.8 to 41.9, 35.8 to 44.7, 38.1 to 49.1", "spend: the countries through COVID");
+    ok(ev("spendAbroad", "2008-09-15").includes("34.2% to 37.6% of GDP in Australia, 37.0% to 40.3% in New Zealand, 34.6% to 41.4% in the US and 38.5% to 44.3% in the UK")
+      && ev("spendAbroad", "2020-03-20").includes("38.7% to 44.3% of GDP in Australia, 38.8% to 41.9% in New Zealand, 35.8% to 44.7% in the US and 38.1% to 49.1% in the UK"), "spend: the countries' sentences carry them");
+    const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
+    ok(page.includes(Sp.head.long) && page.includes('id="spend-btn"'), "spend: the built page carries the spending chart and its head"); }
   /* the charts' events */
   const EV = await import("./dawn/econ-events.mjs");
   ok(["hpReal", "hpIncomes"].every((c) => EC.events[c].some((e) => e.d === "1999-09-21" && e.rank === 1) && EC.events[c].some((e) => e.d === "2026-05-12")), "economy: house prices mark the capital gains discount, and the budget that changed it");

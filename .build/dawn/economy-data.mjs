@@ -49,6 +49,7 @@ import { econEvents } from "./econ-events.mjs";
 import { EUROPE, euPer1000 } from "../homes-peers.mjs";
 import { AREAS, rowsOf } from "../house-prices.mjs";
 import { AREAS as AREAS_TAX } from "../tax-burden.mjs";
+import { SPEND_BREAK } from "../gov-spending.mjs";
 
 export const MONF = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = MONF.map((m) => m.slice(0, 3));
@@ -951,6 +952,62 @@ export function debtData(debt) {
   };
 }
 
+/* ---------- spending ---------- */
+/* The spending chart (data/gov-spending.json, gov-spending.mjs), all the IMF's, as a % of GDP:
+   - Long run: Australia's government expenditure from 1901 (Public Finances in Modern History). It
+     nearly doubles between 1959 and 1960, a change in what it counts, so the years before
+     SPEND_BREAK are a line of their own (its read names it), never joined to the later one and
+     never set against it in a head.
+   - Since 1990: general government expenditure, every level (Fiscal Monitor), beside the IMF's
+     advanced economies. The IMF's figures from the year of its vintage on are projections, drawn
+     dashed for Australia (projX marks the join); the advanced economies stop the year before.
+   - Other countries: every OECD member the IMF has, grey until the reader colours it, stopping at
+     the year before the projections.
+   Heads: the long run sets the newest year against the peak since SPEND_BREAK; Since 1990 sets
+   Australia against the advanced economies in the newest actual year, a gap under TAX_GAP points
+   "about the same"; the countries say which side most are on, as the tax chart's do. */
+export function spendLongHead(s, brk) {
+  const y = newestOf(s), v = at(s, y), late = s.v.slice(Math.max(0, brk - s.from)), peak = Math.max(...late), py = s.from + s.v.lastIndexOf(peak);
+  const say = v >= peak ? "the most since the IMF’s count widened in " + brk : "against a peak of " + f1(peak) + "% in " + py;
+  return "Australian governments spent " + f1(v) + "% of GDP in " + y + ", " + say;
+}
+export function spendRecentHead(au, avg, last) {
+  const a = at(au, last), o = at(avg, last), gap = r1(Math.abs(a - o));
+  const rel = gap < TAX_GAP ? "about the same as" : f1(gap) + " points " + (a < o ? "below" : "above");
+  return "Australian governments spent " + f1(a) + "% of GDP in " + last + ", " + rel + " the advanced economies’ " + f1(o) + "%";
+}
+export const spendAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge) => edge
+  ? "In " + y + " Australian governments spent " + w + " share of GDP among the " + n + " OECD countries here"
+  : "In " + y + " Australian governments spent a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries");
+export function spendData(sp, brk) {
+  const last = sp.projectFrom - 1, R = sp.recent, L = sp.long.AUS;
+  const early = { from: L.from, v: L.v.slice(0, Math.max(0, brk - L.from)) }, late = { from: Math.max(L.from, brk), v: L.v.slice(Math.max(0, brk - L.from)) };
+  const countriesOf = (set) => Object.keys(AREAS_TAX).filter((k) => set[k]).map((k) => debtLane(upToYear(set[k], last), { id: k === "AUS" ? "au" : k.toLowerCase(), name: AREAS_TAX[k], abbr: TAX_COUNTRY[k] || AREAS_TAX[k] }));
+  const avg = debtLane(upToYear(R.ADVEC, last), { id: "oecd", name: "Advanced economies", abbr: "Adv.", color: "var(--mute)", dash: "4 3" });
+  const before = Object.fromEntries(Object.entries(R).filter(([k]) => k !== "ADVEC").map(([k, s]) => [k, upToYear(s, last)]));
+  return {
+    projectFrom: sp.projectFrom, breakYear: brk,
+    long: [debtLane(late, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }),
+      ...(early.v.length ? [debtLane(early, { id: "early", name: "Before " + brk + ", a narrower count", abbr: "To " + (brk - 1), color: "var(--bt)", noEnd: true })] : [])],
+    recent: [{ ...debtLane(R.AUS, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }), projX: r4(isoX(last + 1 + "-07-01")) }, avg],
+    abroad: [...countriesOf(R), avg],
+    head: {
+      long: spendLongHead(L, brk),
+      recent: spendRecentHead(R.AUS, R.ADVEC, last),
+      abroad: spendAbroadHead(before),
+    },
+    note: {
+      long: "Government expenditure as a % of GDP, yearly (IMF, Public Finances in Modern History). Between " + (brk - 1) + " and " + brk + " the series nearly doubles, from "
+        + f1(at(L, brk - 1)) + "% to " + f1(at(L, brk)) + "%, a change in what its sources count, not a leap in spending; the years before are drawn apart and should be read for their shape only. Even after " + brk
+        + " its definition is not the Fiscal Monitor’s: in 1990 it reads " + f1(at(L, 1990)) + "% where the Since 1990 view reads " + f1(at(R.AUS, 1990)) + "%. Years are the IMF’s.",
+      recent: "General government total expenditure, every level of government, as a % of GDP (IMF Fiscal Monitor), set beside the IMF’s advanced economies. Spending includes interest and payments such as pensions and benefits, not only what governments buy. Dashed from "
+        + sp.projectFrom + " are the IMF’s projections for Australia, not readings.",
+      abroad: "General government total expenditure as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last
+        + ": later years are projections. A larger share isn’t by itself more waste or more service: countries that pay pensions and health care from the budget, rather than through compulsory private saving or insurance as Australia does in part with superannuation, show more spending. Countries’ series begin when the IMF’s do, some after 2000.",
+    },
+  };
+}
+
 /* ---------- the opening screen's context lines ---------- */
 const MON_YEAR = (iso) => MON[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const signed = (v) => (v > 0 ? "+" : "") + f1(v) + "%";
@@ -995,7 +1052,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers, prices, tax, debt) {
+export function economyData(D, base, population, history, peers, prices, tax, debt, spend) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -1129,6 +1186,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     prices: priceData(prices),
     tax: taxData(tax),
     debt: debtData(debt),
+    spend: spendData(spend, SPEND_BREAK),
     asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
     hero,

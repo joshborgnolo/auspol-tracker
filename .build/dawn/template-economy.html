@@ -47,7 +47,7 @@
 .ecp .ctl .opts{margin-top:0}
 #living-view[hidden],#living-split[hidden]{display:none}
 @media (min-width:900px){.ecp .ctl{margin-top:16px}.ecp .fig{margin-top:8px}}
-#tax [data-win],#tax .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
+#tax [data-win],#tax .ctl>button,#spend [data-win],#spend .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
 .ec-reads{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
 .ec-reads span{display:inline-flex;align-items:baseline;gap:6px}
 .ec-reads i{align-self:center;width:14px;height:3px;border-radius:2px;background:var(--c)}
@@ -247,6 +247,18 @@
     <div class="sr"><table id="tax-table"></table></div>
   </div>
 </section>
+<section class="sec" id="spend" data-sec="economy" aria-labelledby="spend-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes ecp">
+    <header class="hd"><h2 id="spend-h">{{spendHead}}</h2><p class="dek" id="spend-dek">Government spending as a % of GDP, back to 1901</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="spend-btn" aria-haspopup="true" aria-expanded="false" aria-controls="spend-pop"><b id="spend-name"></b></button><div class="pop" id="spend-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
+    <div class="ec-reads" id="spend-reads"></div>
+    <div class="fig" id="spend-fig"><div class="tip" aria-live="polite"></div><svg id="spend-svg" tabindex="0" aria-label="Line chart of government spending as a share of GDP, year by year. Use the left and right arrow keys to read values."></svg></div>
+    <p class="src" id="spend-src"></p>
+    <div class="sr"><table id="spend-table"></table></div>
+  </div>
+</section>
 <section class="sec" id="debt" data-sec="economy" aria-labelledby="debt-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
@@ -280,7 +292,7 @@ const EVENTS=[];
 const ALL_TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):null}));
 /* every term any chart on the page reaches: each chart's window stops at its own first reading,
    but its government shading needs the terms back to there (inflation starts in 1949) */
-const FIRSTX=Math.min(...[DATA.prices.real,DATA.tax.share,DATA.debt.long,DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,DATA.population.lanes,DATA.housing.counts,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
+const FIRSTX=Math.min(...[DATA.prices.real,DATA.tax.share,DATA.spend.long,DATA.debt.long,DATA.consumer.lanes,DATA.business.lanes,DATA.inflation.rate,DATA.inflation.gap,DATA.jobs.lanes,DATA.population.lanes,DATA.housing.counts,...DATA.living.map(m=>m.lanes)].flat().map(l=>l.line[0][0]));
 const TERMS=ALL_TERMS.filter(t=>t.b==null||t.b>Math.floor(FIRSTX));
 /* before the 1943 election (where the terms begin) governments mostly changed between elections, so
    these are dated by the day each prime minister took office, from Federation. Hughes appears twice:
@@ -354,6 +366,8 @@ function ecScene(spec,narrow){
       const pts=L.line.map((p,i)=>({x:p[0],y:p[1],said:(L.annual?L.dates[i].slice(0,4):'year to '+xMonth(p[0]))+': '+U.fmt(p[1])})).filter(p=>p.x>=x0-1e-6&&p.x<=x1+1e-6);
       if(pts.length<2)continue;
       S.peers.push({key:L.id,name:L.name,pts});
+      /* the spending chart's countries all fit one scale, so the grey lines reach it too */
+      if(spec.greyScale)seen.push(...pts.map(p=>p.y));
     }
     S.lines.unshift(...S.peers.map(p=>({color:'var(--mute)',pts:p.pts,w:1,op:.3})));
   }
@@ -450,6 +464,17 @@ const taxAll=()=>DATA.tax[TAX_V];
 const taxLit=all=>[...TAXLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+TAXLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'})).concat(all.filter(L=>L.id==='oecd'));
 const taxGrey=all=>all.filter(L=>!TAXLIT.has(L.id)&&L.id!=='oecd');
 const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
+/* spending: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
+const SPEND_VIEWS={long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
+  recent:['Since 1990','spendRecent','General government spending as a % of GDP; Australia is dashed where the IMF projects','Government spending, Australia and advanced economies'],
+  abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country']};
+let SPEND_V='long';
+const SPENDLIT=new Map([['au',1],['nzl',2],['usa',3],['gbr',4],['can',0]]);
+const spendAbroadOn=()=>SPEND_V==='abroad';
+const spendAll=()=>DATA.spend[SPEND_V];
+const spendLit=all=>[...SPENDLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+SPENDLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'})).concat(all.filter(L=>L.id==='oecd'));
+const spendGrey=all=>all.filter(L=>!SPENDLIT.has(L.id)&&L.id!=='oecd');
+const spendLanes=()=>spendAbroadOn()?spendLit(spendAll()):DATA.spend[SPEND_V];
 /* debt: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
 const DEBT_VIEWS={long:['Long run','debtLong','Australia’s gross public debt as a % of GDP, back to 1861','Australia’s gross public debt'],
   recent:['Gross and net','debtRecent','General government debt as a % of GDP; dashed lines are the IMF’s projections','Australia’s gross and net debt'],
@@ -492,6 +517,7 @@ const specs={
   prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
     const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
   tax:()=>({ev:TAX_VIEWS[TAX_V][1],lanes:taxLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(taxAbroadOn()?{grey:taxGrey(taxAll())}:{})}),
+  spend:()=>({ev:SPEND_VIEWS[SPEND_V][1],lanes:spendLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(spendAbroadOn()?{grey:spendGrey(spendAll()),greyScale:true}:{})}),
   debt:()=>({ev:DEBT_VIEWS[DEBT_V][1],lanes:debtLanes(),unit:'pct',fromZero:true,zero:DEBT_V==='recent'||DEBT_V==='netAbroad',years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(debtAbroadOn()?{grey:debtGrey(debtAll())}:{})}),
   consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
   inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
@@ -506,6 +532,7 @@ const specs={
 const notes={
   prices:c=>{$('#prices-src').textContent=DATA.prices.note[PRICE_V]},
   tax:c=>{$('#tax-src').textContent=DATA.tax.note[TAX_V]},
+  spend:c=>{$('#spend-src').textContent=DATA.spend.note[SPEND_V]},
   debt:c=>{$('#debt-src').textContent=DATA.debt.note[DEBT_V]},
   housing:c=>{$('#housing-src').textContent=standingOn()?standingView().note:homeKey()==='stock'?DATA.housing.stock.note:DATA.housing.note[homeKey()]},
   population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
@@ -530,11 +557,16 @@ const taxKeys=()=>{const all=taxAll(),lit=taxLit(all),rest=taxGrey(all).sort((a,
   const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
   return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
     +(TAXLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
+const spendKeys=()=>{const all=spendAll(),lit=spendLit(all),rest=spendGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
+  const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
+  return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
+    +(SPENDLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const debtKeys=()=>{const all=debtAll(),lit=debtLit(all),rest=debtGrey(all).sort((a,b)=>a.name.localeCompare(b.name));
   const chip=L=>`<button type="button" class="cy-chip" data-c="${L.id}" style="--c:${L.color}"${L.pick?` aria-label="Send ${esc(L.name)} back to grey"`:' disabled'}><i></i>${esc(L.name)} <b>${UNIT.pct.fmt(lastOf(L)[1])}</b><small>${L.dates.at(-1).slice(0,4)}</small>${L.pick?'<em aria-hidden="true">×</em>':''}</button>`;
   return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
     +(DEBTLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
+  spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
   debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
   tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
@@ -550,9 +582,10 @@ const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],b
   inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
   prices:()=>[priceLanes(),'idx',PRICE_VIEWS[PRICE_V][2]],
   tax:()=>[taxLanes(),'pct',TAX_VIEWS[TAX_V][3]],
+  spend:()=>[spendLanes().map(actualOf),'pct',SPEND_VIEWS[SPEND_V][3]],
   debt:()=>[debtLanes().map(actualOf),'pct',DEBT_VIEWS[DEBT_V][3]],
   housing:()=>[homeLanes(),homeUnit(),standingOn()?STANDING_DEK[HOME_V]:homeKey()==='compareDone'?DONE_VIEW[2]:homeKey()==='stock'?'Flats and social housing among all homes':HOME_VIEWS[HOME_V][4]]};
-const paintExtra=id=>{if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt');
+const paintExtra=id=>{if(id==='spend')$('#spend-reads').classList.toggle('keys-row',spendAbroadOn());if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt'||id==='spend');
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
   el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
 $$('.ecp .src').forEach(src=>{
@@ -566,13 +599,13 @@ const CH={};
 /* this term for confidence, set beside past terms; ten years for the official series, whose quarters
    leave a term only a handful of points */
 /* population from its first quarter: the long run is its story */
-const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',prices:'all',housing:'all',tax:'all',debt:'all'};
-['consumers','inflation','living','jobs','businesses','population','prices','housing','tax','debt'].forEach(id=>{
+const START={consumers:'term',businesses:'term',inflation:10,living:10,jobs:10,population:'all',prices:'all',housing:'all',tax:'all',spend:'all',debt:'all'};
+['consumers','inflation','living','jobs','businesses','population','prices','housing','tax','spend','debt'].forEach(id=>{
   /* the countries' lines start where the window does, so its reach is Australia's own */
   const lo=()=>id==='prices'&&PRICE_V==='countries'?Math.floor(DATA.prices.real[0].line[0][0]):Math.floor(Math.min(...specs[id]().lanes.filter(l=>!l.census).map(l=>l.line[0][0])));
   const c={};
-  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):undefined,
-    words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'?()=>{const L=specs.debt().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:id==='tax'?()=>{const L=specs.tax().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
+  const w=windowedChart({section:$('#'+id),lo,src:()=>{if(c.w)notes[id](c.w)},make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ecScene(specs[id](),n),use,pick:id==='housing'?k=>toggleCountry(k):id==='prices'?k=>togglePrice(k):id==='tax'?k=>toggleTax(k):id==='debt'?k=>toggleDebt(k):id==='spend'?k=>toggleSpend(k):undefined,
+    words:id==='housing'?()=>homeKey()==='stock'?{head:'Every census here',sub:'2001 to 2021'}:winWords(WIN):id==='debt'||id==='spend'?()=>{const L=specs[id]().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:id==='tax'?()=>{const L=specs.tax().lanes;return {head:'Every year on file',sub:Math.floor(Math.min(...L.map(l=>l.line[0][0])))+' to '+Math.floor(Math.max(...L.map(l=>l.line.at(-1)[0])))}}:undefined})});
   c.w=w;CH[id]=w;
   if(START[id]!=='term'){w.use();w.win=START[id]==='all'?{kind:'all'}:{kind:'span',years:START[id],a:NOWX+.02-START[id],b:NOWX+.02};paintWindow(w)}
   notes[id](w);paintExtra(id);
@@ -585,6 +618,16 @@ $('#price-view').addEventListener('click',e=>{const b=e.target.closest('button')
   $('#prices-h').textContent=DATA.prices.head[PRICE_V];$('#prices-dek').textContent=PRICE_VIEWS[PRICE_V][0];redraw('prices')});
 /* a new window is a new starting point: the countries' figures follow it */
 document.addEventListener('click',e=>{if(PRICE_V==='countries'&&e.target.closest&&e.target.closest('#prices [data-win],#prices .ctl>button'))paintExtra('prices')});
+function toggleSpend(id){if(id==='au'||id==='oecd'||!spendAbroadOn())return;if(SPENDLIT.has(id))SPENDLIT.delete(id);else{if(SPENDLIT.size>=COLOURS)return;SPENDLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...SPENDLIT.values()].includes(i)))}redraw('spend')}
+$('#spend-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleSpend(b.dataset.c)});
+$('#spend-reads').addEventListener('change',e=>{if(e.target.value)toggleSpend(e.target.value)});
+{const btn=$('#spend-btn'),pop=$('#spend-pop'),name=$('#spend-name');
+  const paint=()=>{name.textContent=SPEND_VIEWS[SPEND_V][0];$('#spend-h').textContent=DATA.spend.head[SPEND_V];$('#spend-dek').textContent=SPEND_VIEWS[SPEND_V][2]};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>Object.entries(SPEND_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([SPEND_V]),summary:()=>SPEND_VIEWS[SPEND_V][0],
+    onPick:v=>{if(v&&v!==SPEND_V){SPEND_V=v;paint();redraw('spend')}}});
+  paint();
+}
 function toggleDebt(id){if(id==='au'||id==='oecd'||!debtAbroadOn())return;if(DEBTLIT.has(id))DEBTLIT.delete(id);else{if(DEBTLIT.size>=COLOURS)return;DEBTLIT.set(id,[0,2,3,4,5,6,7].find(i=>![...DEBTLIT.values()].includes(i)))}redraw('debt')}
 $('#debt-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleDebt(b.dataset.c)});
 $('#debt-reads').addEventListener('change',e=>{if(e.target.value)toggleDebt(e.target.value)});
