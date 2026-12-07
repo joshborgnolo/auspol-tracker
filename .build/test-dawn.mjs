@@ -2272,15 +2272,38 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(fd.fy && fd.annual, "spend: the federal line is read by financial year");
     ok(GS.guard({ ...SPENDDATA, federal: { ...F, v: F.v.map((v) => v + 30) } }, null, SPENDDATA.projectFrom).some((m) => /not below all governments/.test(m)), "spend: federal payments above all governments' spending are refused");
     ok(GS.guard({ ...SPENDDATA, federal: { ...F, est: 2019 } }, null, SPENDDATA.projectFrom).some((m) => /estimates/.test(m)), "spend: estimates that don't start near the present are refused");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 26.2, 26.6], est: 2026 }, 24.7), "Federal government payments were 26.2% of GDP in 2024–25, 1.5 points higher than the 1975–2019 average", "spend: the federal head, against the average in points");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 23.1, 26.6], est: 2026 }, 24.7), "Federal government payments were 23.1% of GDP in 2024–25, 1.6 points lower than the 1975–2019 average", "spend: below the average");
-    eq(E.spendFederalHead({ from: 2024, v: [25.1, 25.3, 26.6], est: 2026 }, 24.7), "Federal government payments were 25.3% of GDP in 2024–25, about the same as the 1975–2019 average of 24.7%", "spend: within a point is about the same");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 26.2, 26.6], est: 2026, by: "budget" }, 24.7), "Federal government payments were 26.2% of GDP in 2024–25, 1.5 points higher than the 1975–2019 average; the Budget expects 26.6% in 2025–26", "spend: the federal head, against the average in points, then the outlook's next year");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 26.2, 26.6], est: 2026, by: "myefo" }, 24.7).split("; ")[1], "the mid-year update expects 26.6% in 2025–26", "spend: a MYEFO outlook is named as the mid-year update");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 23.1, 26.6], est: 2026, by: "budget" }, 24.7), "Federal government payments were 23.1% of GDP in 2024–25, 1.6 points lower than the 1975–2019 average; the Budget expects 26.6% in 2025–26", "spend: below the average");
+    eq(E.spendFederalHead({ from: 2024, v: [25.1, 25.3, 26.6], est: 2026, by: "budget" }, 24.7), "Federal government payments were 25.3% of GDP in 2024–25, about the same as the 1975–2019 average of 24.7%; the Budget expects 26.6% in 2025–26", "spend: within a point is about the same");
     ok(EC.spend.head.federal === E.spendFederalHead(SPENDDATA.federal), "spend: the federal head");
     const row = (y, p, e) => `<w:tr><w:tc><w:t>${y}${e ? " (e)" : ""}</w:t></w:tc>` + ["1", "2", "", "3", "4", String(p), "", "5", "", "6", "7"].map((c) => `<w:tc><w:t>${c}</w:t></w:tc>`).join("") + "</w:tr>";
     const xml = "<w:t>Table 11.1: Australian Government general government sector receipts, payments, net Future Fund earnings</w:t><w:tbl>" + row("1970-71", 18.3) + row("1971-72", 18.5) + "</w:tbl><w:tbl>" + row("1970-71", 18.3) + row("1972-73", 18.8, true) + "</w:tbl><w:t>Table 11.2: other</w:t><w:tbl>" + row("1973-74", 99) + "</w:tbl>";
     eq(JSON.stringify(GS.federalRows(xml)), JSON.stringify({ from: 1971, v: [18.3, 18.5, 18.8], est: 1973 }), "spend: the table's rows, its continuation's repeats folded, the next table left out, the first (e) row as est");
     let threw = false; try { GS.federalRows(xml.replace("1971-72", "1971-73")); } catch { threw = true; }
     ok(threw, "spend: a row that isn't one financial year is refused");
+    /* Budget, Final Budget Outcome and MYEFO: ordered by release from their tables, the newest outlook
+       with any later outcome's actuals over it */
+    const xmlB = xml.replace(/Table 11\.(\d)/g, "Table B.$1");
+    eq(JSON.stringify(GS.federalRows(xmlB)), JSON.stringify({ from: 1971, v: [18.3, 18.5, 18.8], est: 1973 }), "spend: an appendix's lettered tables (B.1, B.2) end where the next begins");
+    const doc = (kind, from, v, est) => ({ kind, from, v, est, url: kind + from });
+    const bud26 = doc("budget", 2020, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2026), fbo26 = doc("fbo", 2020, [1, 2, 3, 4, 5, 6, 6.5], null), fbo25 = doc("fbo", 2020, [1, 2, 3, 4, 5, 5.5], null);
+    const myefo27 = doc("myefo", 2020, [1, 2, 3, 4, 5, 6, 6.5, 8.5, 9.5, 10.5], 2027), myefo26 = doc("myefo", 2020, [1, 2, 3, 4, 5, 6, 7, 8, 9], 2026);
+    eq([bud26, fbo26, myefo27, myefo26, fbo25].map((d) => GS.releaseKey(d).join(".")).join(), "2027.0,2027.1,2027.2,2026.2,2026.1", "spend: release order: MYEFO 2025–26, then the 2026–27 Budget, its year's outcome, its MYEFO");
+    const m1 = GS.mergeFederal([myefo26, bud26, fbo25]);
+    eq(JSON.stringify([m1.by, m1.est, m1.v]), JSON.stringify(["budget", 2026, bud26.v]), "spend: from May the Budget stands; an outcome released before it adds nothing");
+    const m2 = GS.mergeFederal([bud26, fbo26, myefo26]);
+    eq(JSON.stringify([m2.by, m2.est, m2.v.slice(5, 8), m2.urls.outcome]), JSON.stringify(["budget", 2027, [6, 6.5, 8], "fbo2020"]), "spend: from September the year just ended is the outcome, estimates start the year after");
+    const m3 = GS.mergeFederal([bud26, fbo26, myefo27]);
+    eq(JSON.stringify([m3.by, m3.est, m3.v.slice(6, 8), m3.urls.outcome]), JSON.stringify(["myefo", 2027, [6.5, 8.5], undefined]), "spend: from December the mid-year update's estimates replace the Budget's");
+    let threw2 = false; try { GS.mergeFederal([fbo26]); } catch { threw2 = true; }
+    ok(threw2, "spend: an outcome alone is no outlook");
+    const L1 = GS.editionLinks("fbo", '<a href="download/.docx">x</a><a href="https://archive.budget.gov.au/2024-25/">a</a><a href="https://archive.budget.gov.au/2025-26/">b</a>', GS.PAGES.fbo);
+    eq(JSON.stringify(L1), JSON.stringify({ direct: [], archive: "https://archive.budget.gov.au/2025-26/" }), "spend: a filed edition is found in the newest archive year the page links; an empty link is no document");
+    const L2 = GS.editionLinks("myefo", '<a href="download/12_App_E.docx">', GS.PAGES.myefo);
+    eq(JSON.stringify(L2), JSON.stringify({ direct: ["https://budget.gov.au/content/myefo/download/12_App_E.docx"], archive: null }), "spend: a current edition's documents are read from its page");
+    ok(GS.guard({ ...SPENDDATA, federal: { ...F, by: "fbo" } }, null, SPENDDATA.projectFrom).some((m) => /federal: from fbo/.test(m)), "spend: the outlook must be a Budget or MYEFO");
+    ok(["budget", "myefo"].includes(F.by) && SPENDDATA.sources.federal.outlook, "spend: the filed figures name their outlook");
     const fy = (y) => fd.line[fd.dates.indexOf(y - 1 + "-07-01")][1].toFixed(1);
     eq([1973, 1976, 1990, 1994, 2008, 2010, 2019, 2021].map(fy).join(), "18.8,24.2,22.9,26.1,23.0,25.7,24.5,31.3", "spend: the federal events' figures");
     eq(Math.max(...F.v).toFixed(1), "31.3", "spend: 2020–21 is the federal record");

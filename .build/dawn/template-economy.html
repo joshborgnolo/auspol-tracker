@@ -250,7 +250,7 @@
 <section class="sec" id="spend" data-sec="economy" aria-labelledby="spend-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="spend-h">{{spendHead}}</h2><p class="dek" id="spend-dek">Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1975–76 to 2018–19 average</p></header>
+    <header class="hd"><h2 id="spend-h">{{spendHead}}</h2><p class="dek" id="spend-dek">Australian Government payments as a % of GDP, by financial year; dashed is Treasury’s latest estimates; the grey rule is the 1975–76 to 2018–19 average</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="spend-btn" aria-haspopup="true" aria-expanded="false" aria-controls="spend-pop"><b id="spend-name"></b></button><div class="pop" id="spend-pop" role="group" aria-label="Measure" hidden></div></div></div></div>
     <div class="ec-reads" id="spend-reads"></div>
@@ -384,7 +384,7 @@ function ecScene(spec,narrow){
     /* a census figure is read only in the year that holds its census, never between two */
     if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
     if(L.points){const i=L.line.findIndex(p=>Math.abs(p[0]-x)<.5);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+')'}}
-    if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+yrOf(L,L.dates[i])+(L.projX!=null&&L.line[i][0]>=L.projX?(L.fy?', Budget estimate':', IMF projection'):'')+')'}}
+    if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+yrOf(L,L.dates[i])+(L.projX!=null&&L.line[i][0]>=L.projX?(L.fy?', '+(L.estName||'Budget estimate'):', IMF projection'):'')+')'}}
     if(L.fc!=null&&x<L.fc-1e-6)return null;const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+(L.two?y.toFixed(2)+'%':U.fmt(y))+(L.fc!=null?' (forecast)':'')}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
     items.sort((p,q)=>q.v-p.v);return {x,label:spec.census?Math.floor(x)+' census':spec.unit==='gini'||spec.years?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
@@ -468,7 +468,7 @@ const taxLit=all=>[...TAXLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Bool
 const taxGrey=all=>all.filter(L=>!TAXLIT.has(L.id)&&L.id!=='oecd');
 const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
 /* spending: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
-const SPEND_VIEWS={federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is the Budget’s estimates; the grey rule is the 1975–76 to 2018–19 average','Australian Government payments'],
+const SPEND_VIEWS={federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is Treasury’s latest estimates; the grey rule is the 1975–76 to 2018–19 average','Australian Government payments'],
   long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
   recent:['Since 1990','spendRecent','General government spending as a % of GDP; Australia is dashed where the IMF projects','Government spending, Australia and advanced economies'],
   abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country']};

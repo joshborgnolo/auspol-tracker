@@ -1015,12 +1015,15 @@ export function fedAverage(f, [a, b] = FED_AVG) {
   return v.reduce((s, x) => s + x, 0) / v.length;
 }
 /* the newest actual year against the 1975–2019 average (FED_AVG), in points; a gap under TAX_GAP is
-   "about the same", as the tax chart's heads have it */
+   "about the same", as the tax chart's heads have it; then the outlook's estimate for the year after
+   (the current year from September, when the Final Budget Outcome closes the last) */
+export const OUTLOOK_NAME = { budget: "the Budget", myefo: "the mid-year update" };
 export const fedAvgName = ([a, b] = FED_AVG) => a - 1 + "–" + b;
 export function spendFederalHead(f, avg = fedAverage(f)) {
   const last = f.est - 1, a = at(f, last), gap = r1(a - avg);
   const rel = Math.abs(gap) < TAX_GAP ? "about the same as the " + fedAvgName() + " average of " + f1(avg) + "%" : f1(Math.abs(gap)) + " points " + (gap > 0 ? "higher" : "lower") + " than the " + fedAvgName() + " average";
-  return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + ", " + rel;
+  const e = at(f, f.est), by = OUTLOOK_NAME[f.by] || OUTLOOK_NAME.budget;
+  return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + ", " + rel + (e == null ? "" : "; " + by + " expects " + f1(e) + "% in " + fyName(f.est));
 }
 export function spendData(sp, brk) {
   const last = sp.projectFrom - 1, R = sp.recent, L = sp.long.AUS;
@@ -1035,7 +1038,7 @@ export function spendData(sp, brk) {
     recent: [{ ...debtLane(R.AUS, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }), projX: r4(isoX(last + 1 + "-07-01")) }, avg],
     abroad: [...countriesOf(R), avg],
     federalAvg: sp.federal ? { v: r2(fedAverage(sp.federal)), label: fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + " average" } : null,
-    federal: sp.federal ? [{ ...debtLane({ from: sp.federal.from - 1, v: sp.federal.v }, { id: "au", name: "Australian Government", abbr: "Federal", color: "var(--kb)", fy: true }), projX: r4(isoX(sp.federal.est - 1 + "-07-01")) }] : [],
+    federal: sp.federal ? [{ ...debtLane({ from: sp.federal.from - 1, v: sp.federal.v }, { id: "au", name: "Australian Government", abbr: "Federal", color: "var(--kb)", fy: true }), projX: r4(isoX(sp.federal.est - 1 + "-07-01")), estName: sp.federal.by === "myefo" ? "mid-year estimate" : "Budget estimate" }] : [],
     head: {
       long: spendLongHead(L, brk),
       recent: spendRecentHead(R.AUS, R.ADVEC, last),
@@ -1050,7 +1053,7 @@ export function spendData(sp, brk) {
         + sp.projectFrom + " are the IMF’s projections for Australia, not readings.",
       abroad: "General government total expenditure as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last
         + ": later years are projections. A larger share isn’t by itself more waste or more service: countries that pay pensions and health care from the budget, rather than through compulsory private saving or insurance as Australia does in part with superannuation, show more spending. Countries’ series begin when the IMF’s do, some after 2000.",
-      ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year (Budget Paper No. 1, its table of historical data). Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are the Budget’s estimates, not results. The grey rule is the average of " + fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + ", " + f1(fedAverage(sp.federal)) + "%: from the first year federal spending reached roughly today’s size, after its rise under Whitlam, to the last before COVID. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
+      ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year, from Treasury’s historical table: the latest Budget or mid-year update (MYEFO), with the Final Budget Outcome’s result for the year just ended once it is out each September. Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are " + (OUTLOOK_NAME[sp.federal.by] || OUTLOOK_NAME.budget) + "’s estimates, not results. The grey rule is the average of " + fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + ", " + f1(fedAverage(sp.federal)) + "%: from the first year federal spending reached roughly today’s size, after its rise under Whitlam, to the last before COVID. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
     },
   };
 }

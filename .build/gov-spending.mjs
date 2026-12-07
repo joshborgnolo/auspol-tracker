@@ -9,13 +9,11 @@
               advanced economies, yearly from 1990 where they have it (Fiscal Monitor,
               G_X_G01_GDP_PT): every level of government, one definition throughout.
      federal – the Australian Government's own general government sector payments, % of GDP, by
-              financial year from 1970–71 (the Budget's historical table, Budget Paper No. 1's
-              statement of historical data, Table "receipts, payments, net Future Fund earnings and
-              underlying cash balance"), its estimates (the rows marked (e)) included, from `est`.
-              A year is the financial year's end: 2026 is 2025–26. It is cash, not the accrual
-              expenses the ABS's finance statistics count, and it is the Budget's latest edition:
-              the statement's number changes from Budget to Budget, so the page's statements are
-              read until the one holding the table.
+              financial year from 1970–71 (Treasury's historical table "receipts, payments, net
+              Future Fund earnings and underlying cash balance", in the Budget, the Final Budget
+              Outcome and MYEFO: see mergeFederal), its estimates included, from `est`; `by` names
+              the outlook (budget or myefo). A year is the financial year's end: 2026 is 2025–26.
+              It is cash, not the accrual expenses the ABS's finance statistics count.
    recent runs on past the present: the IMF's figures from its vintage's own year are projections
    (`projectFrom`, the year its file was last changed), drawn dashed for Australia; the other
    countries stop at the year before.
@@ -25,9 +23,9 @@
    Run by the daily crosstabs pass (.build/crosstabs-updater.sh). The IMF revises whole histories,
    so every run reads them whole and writes only on a change.
    - exit 0 success; last line `GOVSPEND_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
-   - The Budget's site failing leaves the filed federal figures standing, with a warning
-   - --check never writes; --fixture-dir <dir> reads exp.json, recent.json, indicators.json and
-     budget.xml (the statement's word/document.xml) */
+   - Treasury's sites failing leaves the filed federal figures standing, with a warning
+   - --check never writes; --fixture-dir <dir> reads exp.json, recent.json, indicators.json,
+     budget.xml and, when there, fbo.xml and myefo.xml (each document's word/document.xml) */
 import { readFileSync, existsSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -72,6 +70,7 @@ export function guard(next, before, now = new Date().getUTCFullYear()) {
   }
   const F = next.federal;
   check("federal", F, before?.federal, 1971, now);
+  if (F && !["budget", "myefo"].includes(F.by)) bad.push("federal: from " + F.by);
   if (F && !(Number.isInteger(F.est) && F.est > F.from && F.est <= newestYear(F) && F.est >= now - 1 && F.est <= now + 1)) bad.push("federal: estimates from " + F?.est);
   if (F && next.recent.AUS) for (let y = Math.max(F.from, next.recent.AUS.from); y < Math.min(F.est, newestYear(next.recent.AUS)); y++) if (F.v[y - F.from] >= next.recent.AUS.v[y - next.recent.AUS.from]) { bad.push(`federal ${y}: not below all governments`); break; }
   if (!Number.isInteger(next.projectFrom) || next.projectFrom < now - 1 || next.projectFrom > now + 1) bad.push("projectFrom " + next.projectFrom);
@@ -101,7 +100,7 @@ export function federalRows(xml) {
   const out = new Map();
   let est = null;
   /* the table and its continuation, until the next table's caption */
-  const stop = xml.slice(at + 200).search(/Table\s*(<[^>]+>\s*)*\d+\s*(<[^>]+>\s*)*\.\s*(<[^>]+>\s*)*2\b/);
+  const stop = xml.slice(at + 200).search(/Table\s*(<[^>]+>\s*)*(\d+|[A-Z])\s*(<[^>]+>\s*)*\.\s*(<[^>]+>\s*)*2\b/);
   const body = xml.slice(at, stop < 0 ? undefined : at + 200 + stop);
   for (const r of body.matchAll(/<w:tr[ >][\s\S]*?<\/w:tr>/g)) {
     const c = cells(r[0]), m = /^(\d{4})[–-](\d{2})(\s*\(e\))?$/.exec(c[0] || "");
@@ -134,21 +133,85 @@ async function get(url) {
   }
   throw new Error(url + ": " + last.message);
 }
-/* the Budget Paper No. 1 page's statements, the highest-numbered first (the historical data close
-   the paper), until one holds the table */
+/* Three Treasury documents carry the same historical table, each newer than the last:
+     budget – the Budget (May), Budget Paper No. 1's last statement: actuals to two years back, an
+              estimate for the year ending, the budget year and three forward years;
+     fbo    – the Final Budget Outcome (September): actuals to the year just ended, no estimates;
+     myefo  – the Mid-Year Economic and Fiscal Outlook (December), its last appendix: actuals as the
+              FBO's, then the current year and three on, re-estimated.
+   releaseKey orders them by release, from what each table holds, so no title or date is read: a
+   Budget whose first estimate is year e is for e+1; a MYEFO's first estimate is its own year; an
+   FBO's last row is the year it closes, released in the Budget year after. */
+const KIND_RANK = { budget: 0, fbo: 1, myefo: 2 };
+const lastYear = (d) => d.from + d.v.length - 1;
+export function releaseKey(d) {
+  if (d.kind === "fbo") { if (d.est != null) throw new Error("an FBO with estimates"); return [lastYear(d) + 1, 1]; }
+  if (d.est == null) throw new Error("a " + d.kind + " table without estimates");
+  return [d.kind === "budget" ? d.est + 1 : d.est, KIND_RANK[d.kind]];
+}
+const keyCmp = (a, b) => { const x = releaseKey(a), y = releaseKey(b); return x[0] - y[0] || x[1] - y[1]; };
+/* the newest outlook's series (Budget or MYEFO), with the actuals of any Final Budget Outcome
+   released after it laid over its years: so from September the year just ended is a result, and the
+   estimates start at the year after */
+export function mergeFederal(docs) {
+  const sorted = [...docs].sort(keyCmp), outlooks = sorted.filter((d) => d.kind !== "fbo");
+  if (!outlooks.length) throw new Error("no Budget or MYEFO table");
+  const o = outlooks.at(-1), after = sorted.slice(sorted.indexOf(o) + 1).filter((d) => d.kind === "fbo"), fbo = after.at(-1);
+  const out = { from: o.from, v: [...o.v], est: o.est, by: o.kind, urls: { outlook: o.url } };
+  if (fbo) {
+    if (fbo.from > o.from) throw new Error("the FBO starts after the outlook");
+    for (let y = fbo.from; y <= lastYear(fbo); y++) out.v[y - out.from] = fbo.v[y - fbo.from];
+    out.est = Math.max(out.est, lastYear(fbo) + 1);
+    out.urls.outcome = fbo.url;
+    for (let k = 0; k < out.v.length; k++) if (out.v[k] == null) throw new Error("a gap after the FBO's years");
+  }
+  return out;
+}
+const isDocx = (buf) => buf.subarray(0, 2).equals(Buffer.from("PK"));
+const docNum = (u) => +(/\/(?:bp1_bs-)?(\d+)[^/]*\.docx$/.exec(u)?.[1] ?? -1);
+/* a set of Word documents, the highest-numbered first (the historical data close each one), until one
+   holds the table; null when none does is an error, as the table moved */
+async function tableFrom(kind, urls) {
+  for (const url of [...urls].sort((a, b) => docNum(b) - docNum(a))) {
+    const buf = await get(url);
+    if (!isDocx(buf)) throw new Error(url + " is not a Word file");
+    const xml = docXml(buf);
+    if (TABLE.test(xml)) return { kind, ...federalRows(xml), url };
+  }
+  throw new Error(kind + ": no document holds the payments table");
+}
+const linked = (html, base, re) => [...new Set([...html.matchAll(re)].map((m) => new URL(m[1], base).href))];
+export const PAGES = { budget: BUDGET, fbo: "https://budget.gov.au/content/fbo/index.htm", myefo: "https://budget.gov.au/content/myefo/index.htm" };
+/* The FBO and MYEFO pages link their documents directly while they are current and point to the
+   Budget archive (archive.budget.gov.au/YYYY-YY/) once filed: both places are read, the archive's
+   newest year linked, so an edition is found either way. A page that links none is no error (there
+   may be no edition yet); a page that can't be read is. */
+export function editionLinks(kind, page, pageUrl) {
+  const direct = linked(page, pageUrl, kind === "budget" ? /href="([^"]*bp1_bs-\d+\.docx)"/g : /href="([^"]*download\/[^"/]+\.docx)"/g).filter((u) => !/\/\.docx$/.test(u));
+  const years = [...new Set([...page.matchAll(/href="(https:\/\/archive\.budget\.gov\.au\/(\d{4})-\d{2}\/?)"/g)].map((m) => m[1].replace(/\/?$/, "/")))].sort();
+  return { direct, archive: kind === "budget" ? null : years.at(-1) || null };
+}
 async function readFederal() {
   const i = process.argv.indexOf("--fixture-dir");
-  if (i >= 0) return { ...federalRows(readFileSync(process.argv[i + 1] + "/budget.xml", "utf8")), url: "fixture" };
-  const page = (await get(BUDGET)).toString("utf8");
-  const docs = [...new Set([...page.matchAll(/href="([^"]*bp1_bs-(\d+)\.docx)"/g)].map((m) => m[1]))].sort((a, b) => +b.match(/bs-(\d+)/)[1] - +a.match(/bs-(\d+)/)[1]);
-  if (!docs.length) throw new Error("the Budget page links no statements");
-  for (const d of docs) {
-    const url = new URL(d, BUDGET).href, buf = await get(url);
-    if (!buf.subarray(0, 2).equals(Buffer.from("PK"))) throw new Error(url + " is not a Word file");
-    const xml = docXml(buf);
-    if (TABLE.test(xml)) return { ...federalRows(xml), url };
+  if (i >= 0) {
+    const dir = process.argv[i + 1], docs = [];
+    for (const kind of ["budget", "fbo", "myefo"]) if (existsSync(dir + "/" + kind + ".xml")) docs.push({ kind, ...federalRows(readFileSync(dir + "/" + kind + ".xml", "utf8")), url: "fixture:" + kind });
+    return mergeFederal(docs);
   }
-  throw new Error("no statement holds the payments table");
+  const docs = [];
+  for (const kind of ["budget", "fbo", "myefo"]) {
+    const page = (await get(PAGES[kind])).toString("utf8"), { direct, archive } = editionLinks(kind, page, PAGES[kind]);
+    if (kind === "budget" && !direct.length) throw new Error("the Budget page links no statements");
+    const sets = direct.length ? [direct] : [];
+    if (archive) {
+      const filed = linked((await get(archive)).toString("utf8"), archive, new RegExp('href="(' + kind + '/download/[^"/]+\\.docx)"', "g"));
+      if (filed.length) sets.push(filed);
+    }
+    for (const set of sets) docs.push(await tableFrom(kind, set));
+  }
+  /* the same edition read twice (its page and the archive) counts once */
+  const seen = new Set();
+  return mergeFederal(docs.filter((d) => { const k = releaseKey(d).join(); return !seen.has(k) && seen.add(k); }));
 }
 
 async function main() {
@@ -158,16 +221,16 @@ async function main() {
   const stamp = src("recent")?.["last-modified"];
   const projectFrom = stamp ? +stamp.slice(0, 4) : NaN;
   let federal, federalUrl;
-  try { const f = await readFederal(); federalUrl = f.url; federal = { from: f.from, v: f.v, est: f.est }; } catch (e) {
+  try { const f = await readFederal(); federalUrl = f.urls; federal = { from: f.from, v: f.v, est: f.est, by: f.by }; } catch (e) {
     if (!old?.federal) throw e;
-    console.log("warning Budget not read (" + e.message + "); the filed federal figures stand");
+    console.log("warning Treasury's tables not read (" + e.message + "); the filed federal figures stand");
     federal = old.federal; federalUrl = old.sources?.federal;
   }
   const next = { long: series(exp, CODES.long, ["AUS"]), recent: series(recent, CODES.recent, [...Object.keys(AREAS), AVERAGE]), federal, projectFrom };
   const bad = guard(next, old);
   if (bad.length) { console.error(bad.slice(0, 8).join("\n")); process.exit(2); }
   const sources = { long: src("long")?.source, recent: src("recent")?.source, federal: federalUrl };
-  const about = "Behind the spending chart on Dawn’s economy page, all from the IMF DataMapper. Each series: from, its first year, and v, a value for every year after, as a % of GDP. long: Australia’s government expenditure (Public Finances in Modern History); its count widens in 1960. recent: general government total expenditure (Fiscal Monitor), by ISO code, and ADVEC, the IMF’s advanced economies. federal: the Australian Government general government sector's payments (cash) by financial year, labelled by the year it ends, from the Budget's historical table; est: its first estimate. projectFrom: the first year the Fiscal Monitor figures are projections (the year of its vintage). Built by .build/gov-spending.mjs, never hand-edit.";
+  const about = "Behind the spending chart on Dawn’s economy page, all from the IMF DataMapper. Each series: from, its first year, and v, a value for every year after, as a % of GDP. long: Australia’s government expenditure (Public Finances in Modern History); its count widens in 1960. recent: general government total expenditure (Fiscal Monitor), by ISO code, and ADVEC, the IMF’s advanced economies. federal: the Australian Government general government sector's payments (cash) by financial year, labelled by the year it ends, from Treasury's historical table: the newest Budget or MYEFO (by: which), with a later Final Budget Outcome's actuals over it; est: the first year that is an estimate. projectFrom: the first year the Fiscal Monitor figures are projections (the year of its vintage). Built by .build/gov-spending.mjs, never hand-edit.";
   const block = (o) => "{\n  " + Object.entries(o).map(([k, s]) => JSON.stringify(k) + ": " + JSON.stringify(s)).join(",\n  ") + "\n }";
   const text = '{\n "_about": ' + JSON.stringify(about) + ',\n "sources": ' + JSON.stringify(sources) + ',\n "projectFrom": ' + projectFrom + ',\n "long": ' + block(next.long) + ',\n "recent": ' + block(next.recent) + ',\n "federal": ' + JSON.stringify(next.federal) + "\n}\n";
   const cmp = (o) => JSON.stringify([o.long, o.recent, o.federal, o.projectFrom, o.sources]);
