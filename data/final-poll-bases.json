@@ -396,20 +396,22 @@
    "firm": "Roy Morgan",
    "code": "R",
    "tier": "stated",
+   "phrase": "undecided allocated on recalled 1949 vote",
    "source": [
-    "Trove 45695923 (Herald, April 1951): raw figures 49/43/1 with 7% undecided; the allocated estimate 52/47/1 is the one filed"
+    "https://trove.nla.gov.au/newspaper/article/45695923 (Advertiser, April 1951): raw figures 49/43/1 with 7% undecided; the allocated estimate 52/47/1 is the one filed"
    ],
-   "note": "Gallup allocated its undecided by past vote; the raw figures had 7% undecided."
+   "note": "Gallup allocated its undecided on the recalled 1949 vote; the raw figures had 7% undecided."
   },
   {
    "year": 1949,
    "firm": "Roy Morgan",
    "code": "R",
    "tier": "stated",
+   "phrase": "undecided allocated on recalled 1946 vote",
    "source": [
-    "Trove 230739749 (Gallup, December 1949): raw figures 48/44/2 with 6% undecided; the allocated estimate 50/48/2 is the one filed"
+    "https://trove.nla.gov.au/newspaper/article/230739836 (Sun, December 1949): raw figures 48/44/2 with 6% undecided; the allocated estimate 50/48/2 is the one filed"
    ],
-   "note": "Gallup allocated its undecided by past vote; the raw figures had 6% undecided."
+   "note": "Gallup allocated its undecided on the recalled 1946 vote; the raw figures had 6% undecided."
   },
   {
    "year": 1946,

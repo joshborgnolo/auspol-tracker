@@ -1451,7 +1451,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8"));
   const SIZES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-sizes.json"), "utf8"));
   const BASES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-bases.json"), "utf8"));
-  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES), R = P.readings.pub, S = D.accuracy;
+  const LINKS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-links.json"), "utf8"));
+  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES, LINKS), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
   eq(R.cycles.length, S.cycles.length, "results: every election");
@@ -1494,7 +1495,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(short.und === 10 && short.miss.alp === 0 && short.v.alp === 36, "primaries: undecided shared out to score, printed as published");
   const row = (firm, alp, lnp) => ({ firm, miss: { alp, lnp, grn: null, onp: null, oth: 0 } });
   eq(M.primaryHead(2000, [row("A", .5, -.5), row("B", .2, -.2)]), "In 2000 the final polls’ average was within a point on every primary vote", "primaries: all close");
-  eq(M.primaryHead(2000, [row("A", -3, 1), row("B", -2, -1)]), "In 2000 both final polls understated Labor, by 2.5 points on average", "primaries: one way");
+  eq(M.primaryHead(2000, [row("A", -3, 1), row("B", -2, -1)]), "In 2000 both final polls understated Labor’s vote, by 2.5 points on average", "primaries: one way");
   eq(M.primaryHead(2000, [row("A", 4, 1), row("B", -1, 0), row("C", 3, 0)]), "In 2000 the final polls’ biggest primary miss was on Labor: 2.0 points too high on average", "primaries: mixed");
   eq(M.primaryHead(2000, [row("A", 1, -3)]), "In 2000 A’s final poll missed most on the Coalition, by 3.0 points", "primaries: a lone poll");
   eq(M.primaryHead(2000, [row("A", .5, -.9)]), "In 2000 A’s final poll was within a point on every primary vote", "primaries: a lone poll close");
@@ -1533,11 +1534,31 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 46, "links: every exact-poll source already on file reaches a row");
+  eq(linked.length, 60, "links: every exact-poll source already on file reaches a row");
+  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 11, "links: unsupported or contradictory rows stay unlinked");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Essential").url, "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf", "links: an annotated first source is skipped for the clean URL");
+  const fieldOf = (y, f) => PR.find((c) => c.year === y).rows.find((r) => r.firm === f);
+  for (const s of LINKS.polls) {
+    const c = PR.find((q) => q.year === s.year), r = c && c.rows.find((x) => x.firm.toLowerCase().replace(/[^a-z]/g, "") === s.firm.toLowerCase().replace(/[^a-z]/g, ""));
+    ok(r && /^https?:\/\/\S+$/.test(s.url) && r.url === s.url && s.evidence, `fieldwork ${s.year} ${s.firm}: an exact-wave source and evidence`);
+    if (s.n != null) ok(Number.isInteger(s.n) && s.n >= 500 && r.n === s.n, `fieldwork ${s.year} ${s.firm}: exact sample size recovered`);
+    if (s.fieldStart && s.fieldEnd) ok(s.fieldStart <= s.fieldEnd && r.field, `fieldwork ${s.year} ${s.firm}: a coherent dated range`);
+  }
+  eq(fieldOf(2004, "ACNielsen").n, 2029, "fieldwork: Nielsen 2004 sample size");
+  eq(fieldOf(2001, "ACNielsen").n, 2024, "fieldwork: Nielsen 2001 sample size");
+  eq(fieldOf(1998, "ACNielsen").n, 2025, "fieldwork: Nielsen 1998 sample size");
+  eq(fieldOf(1984, "Roy Morgan").n, 1211, "fieldwork: Morgan 1984 sample size");
+  eq(fieldOf(1951, "Roy Morgan").n, 1700, "fieldwork: Morgan 1951 sample size");
+  eq(fieldOf(1949, "Roy Morgan").n, 1900, "fieldwork: Morgan 1949 sample size");
+  eq(fieldOf(2004, "ACNielsen").field, "5–7 Oct 2004", "fieldwork: multi-day range in one month");
+  eq(fieldOf(1998, "ACNielsen").field, "30 Sep–1 Oct 1998", "fieldwork: a range across month boundaries");
+  eq(fieldOf(1983, "Roy Morgan").field, "3 Mar 1983", "fieldwork: exact one-day poll");
+  eq(fieldOf(1951, "Roy Morgan").field, "ending 22 Apr 1951", "fieldwork: a documented endpoint without a separate start");
+  eq(fieldOf(1949, "Roy Morgan").field, "2–4 Dec 1949", "fieldwork: a range distinct from the row's midpoint date");
+  eq(M.fieldworkOf({}), null, "fieldwork: no invented window when the record gives none");
   /* the site's aggregate going into each election: the history's polling-day estimate, the count plus its miss */
   const VT = D.voteHistory.terms;
   for (const c of PR) {
@@ -1598,6 +1619,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(M.BASES.find(([k]) => k === "R")[1], "undecided redistributed by the pollster", "bases: redistribution is named in words");
     eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Roy Morgan").basePhrase, "undecided allocated to the side they wanted to win", "bases: Morgan's preferred-winner allocation is specific");
     eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Essential").basePhrase, "undecided redistributed; allocation rule not stated", "bases: Essential's unpublished allocation rule is not invented");
+    eq(fieldOf(1951, "Roy Morgan").basePhrase, "undecided allocated on recalled 1949 vote", "bases: Morgan 1951 allocated on recalled 1949 voting");
+    eq(fieldOf(1949, "Roy Morgan").basePhrase, "undecided allocated on recalled 1946 vote", "bases: Morgan 1949 allocated on recalled 1946 voting");
     ok(P.primaries.every((c) => c.rows.every((r) => {
       const s = BASES.polls.find((q) => q.year === c.year && q.firm.toLowerCase().replace(/[^a-z]/g, "") === r.firm.toLowerCase().replace(/[^a-z]/g, ""));
       return r.basePhrase === (s?.phrase || M.BASES.find(([k]) => k === r.base)?.[1] || null);
@@ -1605,8 +1628,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {
-    const h = M.headHtml("In 2025 all ten final polls understated Labor, by 2.7 points on average", "x");
-    ok(/^In 2025 all ten final polls understated<sup class="fn"><button[^>]*aria-controls="x"[^>]*>1<\/button><\/sup> Labor,/.test(h), "footnote: the marker follows the word that makes the comparison");
+    const h = M.headHtml("In 2025 all ten final polls understated Labor’s vote, by 2.7 points on average", "x");
+    ok(/^In 2025 all ten final polls understated<sup class="fn"><button[^>]*aria-controls="x"[^>]*>1<\/button><\/sup> Labor’s vote,/.test(h), "footnote: the marker follows the word that makes the comparison");
     eq(M.headHtml("nothing to compare", "x"), "nothing to compare", "footnote: no marker where no comparison is made");
     ok(M.headHtml("In 1946 A’s final poll put 4.6% of the vote with the wrong party", "x").includes("the wrong party<sup"), "footnote: the single-poll error head carries one too");
     ok(/understated<sup class="fn">/.test(built) && /pv-caveat-p/.test(built) && /pv-caveat-e/.test(built), "footnote: built page has both markers and both cards");

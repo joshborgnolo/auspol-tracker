@@ -130,7 +130,7 @@ export function primaryHead(year, rows) {
     : `In ${year} ${rows[0].firm}’s final poll missed most on ${WHOM[top.k]}, by ${pts(top.avg)}`;
   if (+f1(top.avg) < 1) return `In ${year} the final polls’ average was within a point on every primary vote`;
   const allOne = top.m.every((m) => m > 0) || top.m.every((m) => m < 0);
-  if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}, by ${pts(top.avg)} on average`;
+  if (allOne) return `In ${year} ${n === 2 ? "both" : "all " + nw(n)} final polls ${way(top.avg)} ${WHOM[top.k]}’s vote, by ${pts(top.avg)} on average`;
   return `In ${year} the final polls’ biggest primary miss was on ${WHOM[top.k]}: ${pts(top.avg)} too ${top.avg > 0 ? "high" : "low"} on average`;
 }
 /* the caution every poll-against-result comparison on the page carries (the footnote after the headline) */
@@ -245,20 +245,32 @@ export function aggregate(D, year, result) {
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
 const cleanLink = (v) => typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim()) ? v.trim() : null;
+const FIELD_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
+  const date = (iso) => Number(iso.slice(8)) + " " + FIELD_MONTHS[Number(iso.slice(5, 7)) - 1] + " " + iso.slice(0, 4);
+  if (!fieldStart && fieldEnd) return "ending " + date(fieldEnd);
+  if (!fieldStart || !fieldEnd) return null;
+  if (fieldStart === fieldEnd) return date(fieldStart);
+  const sameYear = fieldStart.slice(0, 4) === fieldEnd.slice(0, 4), sameMonth = sameYear && fieldStart.slice(0, 7) === fieldEnd.slice(0, 7);
+  const first = Number(fieldStart.slice(8)) + (sameMonth ? "" : " " + FIELD_MONTHS[Number(fieldStart.slice(5, 7)) - 1]) + (sameYear ? "" : " " + fieldStart.slice(0, 4));
+  return first + "–" + date(fieldEnd);
+}
 /* what a poll's published shares are OF (data/final-poll-bases.json): codes stay in the data, with /polls/' phrases for display */
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
-export function primaries(D, source, sizes = {}, bases = {}) {
+export function primaries(D, source, sizes = {}, bases = {}, links = {}) {
   const sizeOf = (year, firm) => (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const baseOf = (year, firm) => (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
+  const linkOf = (year, firm) => (links.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      const size = sizeOf(c.year, h.firm), n = size?.n || null, base = baseOf(c.year, h.firm);
+      const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), n = size?.n || link?.n || null;
       const row = { firm: h.firm, date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
-        url: cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+        url: cleanLink(p.releaseUrl) || cleanLink(p.url) || cleanLink(link?.url) || (size?.source || []).map(cleanLink).find(Boolean) || null,
+        field: fieldworkOf(link || {}), published: link?.published || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;
@@ -276,14 +288,14 @@ export function primaries(D, source, sizes = {}, bases = {}) {
   });
 }
 
-export function resultsData(D, source, sizes, bases) {
+export function resultsData(D, source, sizes, bases, links = {}) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases) };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases, links) };
 }
 
 /* the opening panel, as published */

@@ -1,0 +1,161 @@
+{
+ "_note": "Supplementary exact-wave sources and fieldwork evidence for final polls on /polls-vs-results/. Each url identifies the poll's own report or contemporaneous coverage, not merely its pollster or the election generally. published is the linked document's date, not an inferred poll-release date. fieldStart and fieldEnd are printed or calendar-resolved fieldwork dates; unknown fields stay absent, and n is exact only, never derived from an approximate count. undecided preserves treatment detail, while final-poll-bases.json holds the display basis and its sources. Checked 2026-12-07.",
+ "polls": [
+  {
+   "year": 2004,
+   "firm": "ACNielsen",
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "title": "2004 Estimates of Federal Voting Intention & Leadership Approval",
+   "publisher": "ACNielsen",
+   "fieldStart": "2004-10-05",
+   "fieldEnd": "2004-10-07",
+   "n": 2029,
+   "undecided": "The table's footer says uncommitted voters were redistributed. The Age's contemporaneous report instead describes 6% undecided as excluded; the conflicting descriptions are retained in the evidence record.",
+   "evidence": "Final pre-election column, 5–7 Oct 2004: n=2,029, Labor 37, Coalition 49, 2PP Labor 46 / Coalition 54."
+  },
+  {
+   "year": 2001,
+   "firm": "ACNielsen",
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "title": "2001 Estimates of Federal Voting Intention & Leadership Approval",
+   "publisher": "ACNielsen",
+   "fieldStart": "2001-11-07",
+   "fieldEnd": "2001-11-08",
+   "n": 2024,
+   "undecided": "The table's footer says uncommitted voters were redistributed.",
+   "evidence": "Column 7–8 Nov 2001: n=2,024, Labor 38, Coalition 46, 2PP Labor 48 / Coalition 52."
+  },
+  {
+   "year": 2001,
+   "firm": "Newspoll",
+   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "title": "Federal Newspoll Archive",
+   "publisher": "The Australian / Newspoll",
+   "evidence": "The 8/11/2001 observation gives ALP 38.5, Coalition 46 and 2PP ALP 47 / Coalition 53. The archive supplies no separate fieldwork window or sample size; its 2020 creation date is not the poll's publication date."
+  },
+  {
+   "year": 1998,
+   "firm": "ACNielsen",
+   "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "title": "1998 Estimates of Federal Voting Intention & Leadership Approval",
+   "publisher": "ACNielsen",
+   "fieldStart": "1998-09-30",
+   "fieldEnd": "1998-10-01",
+   "n": 2025,
+   "undecided": "The table's footer says uncommitted voters were redistributed.",
+   "evidence": "Final column, 30 Sep–1 Oct 1998: n=2,025, Labor 40, Coalition 42, 2PP 50–50."
+  },
+  {
+   "year": 1998,
+   "firm": "Newspoll",
+   "url": "https://www.afr.com/politics/newspoll-surge-tips-beazley-for-lodge-19981003-k8egc",
+   "title": "Newspoll surge tips Beazley for Lodge",
+   "publisher": "Australian Financial Review",
+   "published": "1998-10-03",
+   "corroboration": "https://australianpolitics.com/1998/09/27/vcepolitics-1998-week-5.html/",
+   "evidence": "The AFR reports Labor 44 and Coalition 40 in the latest Newspoll, out on Friday. The contemporaneous corroboration supplies Labor 53 / Coalition 47 on 2PP. Neither supplies the fieldwork window or sample size."
+  },
+  {
+   "year": 1984,
+   "firm": "Roy Morgan",
+   "url": "https://nla.gov.au/nla.obj-1716034511",
+   "title": "Public Opinion: A small swing back to the coalition emerges",
+   "publisher": "The Bulletin",
+   "published": "1984-11-27",
+   "fieldStart": "1984-11-17",
+   "fieldEnd": "1984-11-18",
+   "n": 1211,
+   "undecided": "Four percent did not state a preference; the party table covers decided respondents.",
+   "evidence": "1,211 electors interviewed 17–18 Nov: ALP 50, L-NP 41, Democrats 7, Others 2. This is not the later 24–25 Nov final campaign wave."
+  },
+  {
+   "year": 1983,
+   "firm": "Roy Morgan",
+   "url": "https://nla.gov.au/nla.obj-1604878659",
+   "title": "Public Opinion: We were right – Morgan Gallup Poll",
+   "publisher": "The Bulletin",
+   "published": "1983-03-15",
+   "fieldStart": "1983-03-03",
+   "fieldEnd": "1983-03-03",
+   "evidence": "The retrospective expressly identifies a special poll conducted on Thursday 3 March with ALP 50, L-NCP 43, Democrats 6 and Others 1. It gives no exact sample size or undecided rule."
+  },
+  {
+   "year": 1980,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/125628197",
+   "publisher": "The Canberra Times",
+   "published": "1980-10-18",
+   "fieldStart": "1980-10-11",
+   "fieldEnd": "1980-10-12",
+   "evidence": "The Morgan Gallup poll commissioned by The Australian and conducted 'last weekend' reports ALP 46.5 and Coalition 44.5, with ALP 51 after preferences. The cited article does not print all minor-party figures or an undecided-treatment rule."
+  },
+  {
+   "year": 1977,
+   "firm": "Roy Morgan",
+   "url": "https://nla.gov.au/nla.obj-1732983853",
+   "title": "Fraser to win",
+   "publisher": "The Bulletin",
+   "published": "1977-12-10",
+   "fieldStart": "1977-11-26",
+   "fieldEnd": "1977-11-27",
+   "undecided": "All except 5% answered the printed percentage table; non-answerers were set aside. A separate 1,000-person Sydney/Melbourne computation is not the national sample size.",
+   "evidence": "26–27 Nov: L-NCP 45, DLP 1, ALP 43, Australian Democrats 9, Others 2."
+  },
+  {
+   "year": 1972,
+   "firm": "Roy Morgan",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+   "title": "Election Predictions by the Australian Gallup Poll (1946–1972) & Morgan Gallup Poll (1973–1974)",
+   "publisher": "Roy Morgan Research Centre",
+   "evidence": "The 1972 final prediction was L-CP 42, DLP 5, ALP 50, Others 3, published on the day before the election. The document gives no exact sample or wave-specific fieldwork dates for this row."
+  },
+  {
+   "year": 1954,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/230779504",
+   "title": "Gallup Poll: 1 per cent swing to Labor in late canvass / Marginal Seats",
+   "publisher": "The Sun, Sydney",
+   "published": "1954-05-27",
+   "fieldStart": "1954-05-22",
+   "fieldEnd": "1954-05-23",
+   "undecided": "Five percent undecided remained as a separate line: Labor 48, Liberal-CP 46, Others 1, Undecided 5. The nearly 2,000 interviews across 114 contested seats are not an exact sample size.",
+   "evidence": "Published 27 May 1954, the table records the preceding 22–23 May weekend poll with Labor 48, Liberal-CP 46, Others 1 and 5% undecided."
+  },
+  {
+   "year": 1951,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/45695923",
+   "title": "Gallup Poll: Majority Favor L.C.P. In Both Houses",
+   "publisher": "The Advertiser, Adelaide",
+   "published": "1951-04-27",
+   "fieldEnd": "1951-04-22",
+   "n": 1700,
+   "undecided": "The raw figures were L-CP 49, Labor 43, Independents 1 and 7% undecided; Gallup redistributed them on recalled 1949 vote to L-CP 52, Labor 47, Independents 1.",
+   "evidence": "The 27 April 1951 report says 1,700 were interviewed and labels its final table 'Apl. 22'. It gives both the raw 49/43/1 plus 7% undecided and the allocated 52/47/1 forecast."
+  },
+  {
+   "year": 1949,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/230739836",
+   "title": "Gallup Poll gives Liberal-CP. 50p.c. of Federal vote: Labor 48 p.c.",
+   "publisher": "The Sun, Sydney",
+   "published": "1949-12-09",
+   "fieldStart": "1949-12-02",
+   "fieldEnd": "1949-12-04",
+   "n": 1900,
+   "undecided": "Raw intentions retained 6% undecided. Gallup redistributed them on recalled 1946 vote to Liberal-CP 50, Labor 48 and Independents 2.",
+   "evidence": "The 9 December 1949 report names 1,900 respondents and 2–4 December fieldwork, then gives the raw 48/44/2 plus 6% undecided and the allocated 50/48/2 forecast."
+  },
+  {
+   "year": 1946,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/78267350",
+   "title": "One Day To Federal Poll: Gallup Poll Tips Labour Victory",
+   "publisher": "Daily News, Perth",
+   "published": "1946-09-27",
+   "fieldEnd": "1946-09-21",
+   "undecided": "The 84 non-answerers were set aside: Labour 54, Liberal-Country 44 and Independents etc. 2 total 100. Nearly 2,000 is an approximate interview count, not an exact sample size.",
+   "evidence": "The 27 September 1946 report's historical table labels the poll 21 September and prints Labour 54, Liberal-Country 44 and Independents etc. 2; 84 people did not answer."
+  }
+ ]
+}
