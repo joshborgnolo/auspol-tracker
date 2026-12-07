@@ -12949,15 +12949,15 @@
       {
         "date": "1974-05-15",
         "firm": "Morgan",
-        "lnp": 44,
-        "alp": 47,
+        "lnp": 46,
+        "alp": 49,
         "grn": null,
         "onp": null,
         "dem": null,
-        "dlp": 4,
-        "oth": 5,
-        "tpp_lnp": 49.6,
-        "tpp_alp": 50.4,
+        "dlp": 1,
+        "oth": 4,
+        "tpp_lnp": 48.9,
+        "tpp_alp": 51.1,
         "tppEra": "1972"
       },
       {
@@ -13373,15 +13373,15 @@
       {
         "date": "1975-12-06",
         "firm": "Morgan",
-        "lnp": 57,
+        "lnp": 55,
         "alp": 41,
         "grn": null,
         "onp": null,
         "dem": null,
-        "dlp": 1,
-        "oth": 1,
-        "tpp_lnp": 58.2,
-        "tpp_alp": 41.8,
+        "dlp": 2,
+        "oth": 2,
+        "tpp_lnp": 57.5,
+        "tpp_alp": 42.5,
         "tppEra": "1974"
       },
       {
@@ -36513,13 +36513,13 @@
       {
         "date": "2013-09-06",
         "firm": "Morgan",
-        "lnp": 45,
+        "lnp": 44,
         "alp": 31.5,
-        "grn": 9.5,
+        "grn": 10.5,
         "onp": null,
         "oth": 14,
-        "tpp_lnp": 54.5,
-        "tpp_alp": 45.5
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
       },
       {
         "date": "2013-09-07",

@@ -1,0 +1,78 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { writeAtomic } from "./atomic-write.mjs";
+import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
+
+/* Morgan's contemporaneous tables settle two inherited mirror errors. oth is
+   the era's residual minor-party lane; its 1975 value here includes Australia
+   Party 1 plus Others 1, and is not an extra AP lane to be counted twice. */
+export const MORGAN_FINAL_CORRECTIONS = Object.freeze({
+  "1974-05-15|F2F Morgan": Object.freeze({
+    bucket: "1974",
+    alp: 49, lnp: 46, dlp: 1, oth: 4,
+    reason: "The mirror filed the Senate final; Morgan's House-of-Representatives final is ALP 49, L-CP 46, DLP 1, Others 4.",
+    sources: [
+      "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "https://nla.gov.au/nla.obj-1619223573",
+    ],
+  }),
+  "1975-12-06|F2F Morgan": Object.freeze({
+    bucket: "1975",
+    alp: 41, lnp: 55, dlp: 2, oth: 2,
+    reason: "Morgan prints Coalition 55, not 57, with DLP 2. Australia Party 1 and Others 1 form the residual oth lane.",
+    sources: [
+      "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf",
+      "https://nla.gov.au/nla.obj-1649048002",
+    ],
+  }),
+  "2013-09-06|Morgan Phone": Object.freeze({
+    bucket: "2013",
+    alp: 31.5, lnp: 44, grn: 10.5, oth: 14, tpp_alp: 46.5, tpp_lnp: 53.5,
+    reason: "Morgan's final table prints Coalition 44 and Greens 10.5. Its headline respondent-allocated 2PP is ALP 46.5; its separately printed last-election-flows alternative (ALP 45.5) is a different measure. Other includes PUP 6.5 and independents/other 7.5.",
+    sources: ["https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457"],
+  }),
+});
+
+const r1 = (v) => Math.round(v * 10) / 10;
+
+/* Apply the primary-source figures to a candidate about to be compared with
+   the curated rows, so a mirror refresh dedupes instead of restoring either
+   defective wave. The mirror CSV itself stays a byte-faithful record. */
+export function correctMorganUpstream(c) {
+  const fix = MORGAN_FINAL_CORRECTIONS[c.date + "|" + c.remote];
+  if (!fix) return c;
+  return { ...c, alp: fix.alp, lnp: fix.lnp, grn: fix.grn ?? null, onp: fix.onp ?? null,
+    rawDlp: fix.dlp ?? null, rawOth: fix.oth ?? null, oth: (c.dem ?? 0) + (fix.dlp ?? 0) + (fix.onp ?? 0) + (fix.oth ?? 0),
+    ...(fix.tpp_alp == null ? {} : { tpp_alp: fix.tpp_alp, tpp_lnp: fix.tpp_lnp }) };
+}
+
+export function applyMorganFinalCorrections(D) {
+  const changes = [];
+  for (const [target, fix] of Object.entries(MORGAN_FINAL_CORRECTIONS)) {
+    const date = target.split("|")[0], row = D.cyclePolls[fix.bucket]?.find((p) => p.firm === "Morgan" && p.date === date);
+    if (!row) throw new Error("missing Morgan correction target: " + target);
+    const before = Object.fromEntries(["alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
+    for (const k of ["alp", "lnp", "grn", "dlp", "oth"]) if (fix[k] !== undefined) row[k] = fix[k];
+    if (fix.tpp_alp != null && fix.tpp_lnp != null) {
+      row.tpp_alp = fix.tpp_alp; row.tpp_lnp = fix.tpp_lnp;
+    } else {
+      if (!FLOW_ERAS[row.tppEra]) throw new Error("missing implied-flow era on " + target);
+      const alp = r1(impliedEraAlp2pp(FLOW_ERAS[row.tppEra], row));
+      row.tpp_alp = alp; row.tpp_lnp = r1(100 - alp);
+    }
+    const after = Object.fromEntries(["alp", "lnp", "grn", "dlp", "oth", "tpp_alp", "tpp_lnp"].map((k) => [k, row[k]]));
+    if (JSON.stringify(before) !== JSON.stringify(after)) changes.push({ target, before, after, reason: fix.reason, sources: fix.sources });
+  }
+  return changes;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
+  const changes = applyMorganFinalCorrections(D);
+  console.log(JSON.stringify({ apply: process.argv.includes("--apply"), changed: Boolean(changes.length), corrections: changes }, null, 2));
+  if (changes.length && process.argv.includes("--apply")) {
+    writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
+    mkdirSync(".build/aeforecasts-src", { recursive: true });
+    writeFileSync(".build/aeforecasts-src/morgan-final-correction-proof.json", JSON.stringify({ corrections: changes }, null, 2) + "\n");
+  }
+}

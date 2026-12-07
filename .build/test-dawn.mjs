@@ -1484,7 +1484,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(c.tpp === acc.result && c.rows.every((x) => acc.houses.some((h) => h.firm === x.firm && h.date === x.date && h.alp2pp === x.tpp.pub[0])), `primaries ${c.year}: the record's own polls`);
     ok(c.rows.every((x, i) => (!i || c.rows[i - 1].avg <= x.avg) && x.v.alp > 0 && x.v.lnp > 0), `primaries ${c.year}: both majors, closest first`);
     /* a total far from 100 would mean the wrong row, or a party dropped from it */
-    ok(c.rows.every((x) => { const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0); return x.und ? Math.abs(t + x.und - 100) < 0.02 : t >= 98 && t <= 102; }), `primaries ${c.year}: each poll adds up`);
+    ok(c.rows.every((x) => { const t = M.PRIM.reduce((a, k) => a + (x.v[k] || 0), 0); return x.und ? (x.base === "A" || (!x.base && !x.sourcedUnd) ? Math.abs(t + x.und - 100) < 0.02 : Math.abs(t - 100) < 0.11) : t >= 98 && t <= 102; }), `primaries ${c.year}: each poll adds up, with explicit excluded/redistributed shares and rounding not double-counted`);
   }
   const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
@@ -1534,17 +1534,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 60, "links: every exact-poll source already on file reaches a row");
-  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 11, "links: unsupported or contradictory rows stay unlinked");
+  eq(linked.length, 62, "links: every exact-poll source already on file reaches a row");
+  eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 9, "links: unsupported rows stay unlinked");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Essential").url, "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf", "links: an annotated first source is skipped for the clean URL");
+  eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Freshwater").url, "https://www.afr.com/politics/federal/labor-fighting-to-retain-majority-government-20250501-p5lvkp", "links: Freshwater uses the AFR/Freshwater final report, not the syndicated copy");
   const fieldOf = (y, f) => PR.find((c) => c.year === y).rows.find((r) => r.firm === f);
+  eq(new Set(LINKS.polls.map((s) => `${s.year}|${s.firm.toLowerCase().replace(/[^a-z]/g, "")}`)).size, LINKS.polls.length, "fieldwork: one evidence record per election and house, never first duplicate wins");
   for (const s of LINKS.polls) {
     const c = PR.find((q) => q.year === s.year), r = c && c.rows.find((x) => x.firm.toLowerCase().replace(/[^a-z]/g, "") === s.firm.toLowerCase().replace(/[^a-z]/g, ""));
-    ok(r && /^https?:\/\/\S+$/.test(s.url) && r.url === s.url && s.evidence, `fieldwork ${s.year} ${s.firm}: an exact-wave source and evidence`);
+    ok(r && /^https?:\/\/\S+$/.test(s.url) && s.evidence, `fieldwork ${s.year} ${s.firm}: an exact-wave source and evidence`);
     if (s.n != null) ok(Number.isInteger(s.n) && s.n >= 500 && r.n === s.n, `fieldwork ${s.year} ${s.firm}: exact sample size recovered`);
+    if (s.und != null) eq(r.und, s.und, `fieldwork ${s.year} ${s.firm}: explicit undecided share reaches the row`);
+    if (s.undText) eq(r.undText, s.undText, `fieldwork ${s.year} ${s.firm}: explicit component wording reaches the row`);
     if (s.fieldStart && s.fieldEnd) ok(s.fieldStart <= s.fieldEnd && r.field, `fieldwork ${s.year} ${s.firm}: a coherent dated range`);
   }
   eq(fieldOf(2004, "ACNielsen").n, 2029, "fieldwork: Nielsen 2004 sample size");
@@ -1558,6 +1562,25 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1983, "Roy Morgan").field, "3 Mar 1983", "fieldwork: exact one-day poll");
   eq(fieldOf(1951, "Roy Morgan").field, "ending 22 Apr 1951", "fieldwork: a documented endpoint without a separate start");
   eq(fieldOf(1949, "Roy Morgan").field, "2–4 Dec 1949", "fieldwork: a range distinct from the row's midpoint date");
+  eq(fieldOf(2001, "Roy Morgan").und, 2.5, "fieldwork: Morgan 2001 is 2.5% non-namers, not 5%");
+  eq(fieldOf(2001, "Roy Morgan").field, "3–4 Nov 2001", "fieldwork: Morgan 2001's actual 3–4 November range");
+  eq(fieldOf(2001, "Roy Morgan").base, "D+L", "fieldwork: Morgan's leaner-then-exclusion treatment replaces the blank");
+  eq(fieldOf(2022, "Essential").n, 1599, "fieldwork: exact 2022 Essential sample, not the rounded secondary figure");
+  eq(fieldOf(1972, "Roy Morgan").n, 2836, "fieldwork: exact 1972 sample size");
+  eq(fieldOf(1972, "Roy Morgan").field, "25–26 Nov 1972", "fieldwork: exact 1972 weekend, not a retrospective's missing dates");
+  eq(fieldOf(1972, "Roy Morgan").und, 6, "fieldwork: explicit 1972 six-percent exclusion");
+  eq(fieldOf(1975, "Roy Morgan").field, "6–7 Dec 1975", "fieldwork: the 1975 pre-election weekend is not artificially one day");
+  eq(fieldOf(2013, "Newspoll").undText, "3% uncommitted + 1% refused", "fieldwork: 2013 Newspoll's two excluded components remain distinct");
+  eq(fieldOf(2016, "Essential").undText, "6% already voted / 7% not yet voted", "fieldwork: 2016 Essential cohorts are not forced into one undecided share");
+  eq(fieldOf(2019, "Newspoll").field, "ending 17 May 2019", "fieldwork: conflicting 2019 start dates are not resolved by guesswork");
+  eq(fieldOf(2013, "Roy Morgan").v.lnp, 44, "fieldwork: 2013 Morgan's Coalition figure is corrected to the final table");
+  eq(fieldOf(2013, "Roy Morgan").v.grn, 10.5, "fieldwork: 2013 Morgan's Greens figure is corrected to the final table");
+  eq(fieldOf(2013, "Roy Morgan").tpp.pub[0], 46.5, "fieldwork: respondent allocation is the published Morgan 2PP");
+  eq(fieldOf(2013, "Roy Morgan").und, 1.5, "fieldwork: 2013 Morgan's explicit excluded non-naming share");
+  eq(fieldOf(2013, "Roy Morgan").field, "4–6 Sep 2013", "fieldwork: 2013 Morgan's exact final weekend");
+  eq(fieldOf(2010, "Roy Morgan").n, 1220, "fieldwork: 2010's election-day n replaces the earlier-wave sample");
+  eq(fieldOf(2010, "Roy Morgan").field, "21 Aug 2010", "fieldwork: 2010 election day, not the earlier recontact set");
+  eq(fieldOf(2010, "Roy Morgan").url, "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/", "fieldwork: 2010's actual election-day Finding 4571 replaces 4568");
   eq(M.fieldworkOf({}), null, "fieldwork: no invented window when the record gives none");
   /* the site's aggregate going into each election: the history's polling-day estimate, the count plus its miss */
   const VT = D.voteHistory.terms;
@@ -1589,13 +1612,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
+  const basisFor = vm.runInNewContext(built.slice(built.indexOf("function basisText(r){"), built.indexOf("function primaryTable(){")) + ";basisText", {});
+  eq(basisFor({ basePhrase: "undecided excluded after leaner", und: 2.5 }), "2.5% undecided excluded after leaner", "bases: an explicit undecided share is named with that wave's method");
+  eq(basisFor({ basePhrase: null, und: 5 }), "5% treatment not stated", "bases: a known non-naming share without a method never implies one");
+  eq(basisFor({ basePhrase: "No undecided (choice forced)", und: null }), "No undecided (choice forced)", "bases: forced choice has no share to add");
+  eq(basisFor({ basePhrase: "undecided excluded after leaner", undText: "3% uncommitted + 1% refused" }), "3% uncommitted + 1% refused undecided excluded after leaner", "bases: distinct non-response components are preserved");
+  eq(basisFor({}), "", "bases: no basis and no share leaves no fragment");
   const anchor = nameFor({ firm: 'A&B <Local>', url: 'https://example.com/poll?a=1&b="two"' });
-  ok(anchor.startsWith('<a class="pn" href="https://example.com/poll?a=1&amp;b=&quot;two&quot;" target="_blank" rel="noopener noreferrer">') && anchor.includes("A&amp;B &lt;Local&gt;") && anchor.includes('aria-hidden="true">↗︎</i></a>'), "links: escaped name and URL, a safe new tab, decorative arrow");
+  ok(anchor.startsWith('<a class="poll-name" href="https://example.com/poll?a=1&amp;b=&quot;two&quot;" target="_blank" rel="noopener noreferrer">') && anchor.includes("A&amp;B &lt;Local&gt;") && anchor.includes('aria-hidden="true">↗︎</i></a>'), "links: escaped name and URL, a safe new tab, decorative arrow");
   eq(nameFor({ firm: "No link" }), "No link", "links: a missing URL leaves only the name");
   eq(nameFor({ firm: "<unsafe>", url: "javascript:alert(1)" }), "&lt;unsafe&gt;", "links: a non-HTTP URL cannot inject a link or markup");
   eq(nameFor({ firm: "Whitespace", url: "   " }), "Whitespace", "links: a blank URL is no link");
   eq(built.split("${pollsterName(r)}").length - 1, 2, "links: both per-poll tables use the shared helper");
-  ok(built.includes(".pv-tbl .pn{color:inherit;text-decoration:none}") && built.includes(".pv-tbl .pn:hover{text-decoration:underline"), "links: inherited colours and hover underlines");
+  ok(built.includes(".pv-tbl .poll-name{font:inherit;color:inherit;text-decoration:none}") && !built.includes('<a class="pn"'), "links: the generic .pn size cannot override the pre-link 13.5px phone/15px desktop type");
   ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
   /* the base letters: what each poll's shares are of, only where a source says so */
   {
@@ -1636,7 +1665,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(/A final poll’s estimate should be compared with the election result only with caution/.test(built) && /measurement and weighting error/.test(built) && /not strictly applicable to non-probability samples/.test(built), "footnote: the caution is on the page");
     for (const c of P.primaries) ok(!/<sup/.test(c.head) && (c.headHtml.match(/<sup/g) || []).length <= 1 && (c.errHeadHtml.match(/<sup/g) || []).length <= 1, `footnote ${c.year}: at most one marker a headline`);
     ok(/% undecided, shared out/.test(built) && /Shared out: undecided voters kept in a poll/.test(built), "undecided: the row says how they are treated, and the note explains");
-    ok(built.includes("r.basePhrase||r.und") && built.includes("r.base==='A'&&r.und") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
+    ok(built.includes("basisText(r)") && built.includes("r.und&&(!r.base||r.base==='A')") && !built.includes("BASEKEY") && !built.includes("D+L: leaners asked first"), "bases: words, not letters and a key, show in the primary and error views");
     ok(/In Other: /.test(built) && /not given separately/.test(built), "omissions: a party a poll leaves out is labelled in its cell and explained");
   }
   ok(/data-v="moe"[^>]*>± margin</.test(built) && /Past<br>margin/.test(built), "results: the margin view and the past-margin column are on the page");

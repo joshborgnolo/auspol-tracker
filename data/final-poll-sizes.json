@@ -82,7 +82,7 @@
    "firm": "Freshwater",
    "n": 2055,
    "source": [
-    "https://www.nationaltribune.com.au/final-polls-give-labor-a-clear-lead-before-the-election/",
+    "https://www.afr.com/politics/federal/labor-fighting-to-retain-majority-government-20250501-p5lvkp",
     "https://www.resolvestrategic.com/__static/jdj5jdewjddmd0vqrkxqnkprdlv3ammv/FEDElection2025Accuracy77COUNT.pdf"
    ]
   },
@@ -133,11 +133,12 @@
   {
    "year": 2022,
    "firm": "Essential",
-   "n": 1600,
+   "n": 1599,
    "source": [
-    "https://theconversation.com/labors-lead-narrows-in-three-new-national-polls-and-seat-polls-galore-183110",
-    "https://www.pollbludger.net/2022/05/18/essential-research-2pp-labor-48-liberal-46-undecided-7/"
-   ]
+    "https://www.pollbludger.net/2022/05/18/essential-research-2pp-labor-48-liberal-46-undecided-7/",
+    "https://theconversation.com/labors-lead-narrows-in-three-new-national-polls-and-seat-polls-galore-183110"
+   ],
+   "note": "The exact-wave figure is 1,599; The Conversation gives a rounded 1,600."
   },
   {
    "year": 2019,
@@ -310,16 +311,16 @@
    "source": [
     "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html"
    ],
-   "note": "Two-week pooled sample behind the published figures; one wave was 1,001."
+   "note": "Three-week average behind the published voting-intention table; a separate weekly sample was 1,001."
   },
   {
    "year": 2010,
    "firm": "Roy Morgan",
-   "n": 1872,
+   "n": 1220,
    "source": [
-    "https://web.archive.org/web/2012/http://www.roymorgan.com/news/polls/2010/4568/"
+    "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/"
    ],
-   "note": "Roy Morgan finding 4568, the 18–19 August phone poll. The repo’s earlier 1,220 was wrong."
+   "note": "Morgan finding 4571, the election-day telephone poll, 21 August, n=1,220. This is distinct from finding 4568, its earlier 18–19 August sample and its 20 August recontact figures."
   },
   {
    "year": 2010,

@@ -10,7 +10,9 @@
    "fieldStart": "2004-10-05",
    "fieldEnd": "2004-10-07",
    "n": 2029,
+   "und": 6,
    "undecided": "The table's footer says uncommitted voters were redistributed. The Age's contemporaneous report instead describes 6% undecided as excluded; the conflicting descriptions are retained in the evidence record.",
+   "corroboration": "https://www.theage.com.au/national/poll-tips-fourth-term-for-pm-20041009-gdyrs8.html",
    "evidence": "Final pre-election column, 5–7 Oct 2004: n=2,029, Labor 37, Coalition 49, 2PP Labor 46 / Coalition 54."
   },
   {
@@ -98,16 +100,40 @@
    "published": "1977-12-10",
    "fieldStart": "1977-11-26",
    "fieldEnd": "1977-11-27",
+   "und": 5,
    "undecided": "All except 5% answered the printed percentage table; non-answerers were set aside. A separate 1,000-person Sydney/Melbourne computation is not the national sample size.",
    "evidence": "26–27 Nov: L-NCP 45, DLP 1, ALP 43, Australian Democrats 9, Others 2."
   },
   {
-   "year": 1972,
+   "year": 1975,
+   "firm": "Roy Morgan",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf",
+   "title": "The Polls on the Federal Election, December 1975",
+   "publisher": "Roy Morgan Research Centre",
+   "fieldStart": "1975-12-06",
+   "fieldEnd": "1975-12-07",
+   "n": 2729,
+   "corroboration": "https://nla.gov.au/nla.obj-1649048002",
+   "evidence": "Morgan's final 6 December House row is L-NCP 55, DLP 2, ALP 41, Australia Party 1 and Others 1. The Bulletin's independent reprint gives n=2,729 and the same figures; both contradict the mirror's Coalition 57 and DLP 1."
+  },
+  {
+   "year": 1974,
    "firm": "Roy Morgan",
    "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
    "title": "Election Predictions by the Australian Gallup Poll (1946–1972) & Morgan Gallup Poll (1973–1974)",
    "publisher": "Roy Morgan Research Centre",
-   "evidence": "The 1972 final prediction was L-CP 42, DLP 5, ALP 50, Others 3, published on the day before the election. The document gives no exact sample or wave-specific fieldwork dates for this row."
+   "evidence": "Morgan's House-of-Representatives final was L-CP 46, DLP 1, ALP 49 and Others 4. The mirror had filed the Senate final, L-CP 44, DLP 4, ALP 47 and Others 5. The source does not support making up an exact fieldwork window or sample size."
+  },
+  {
+   "year": 1972,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/110623427",
+   "publisher": "The Canberra Times",
+   "fieldStart": "1972-11-25",
+   "fieldEnd": "1972-11-26",
+   "n": 2836,
+   "und": 6,
+   "evidence": "Last weekend, 2,836 electors were interviewed across the 125 federal electorates except the Northern Territory; all except 6% marked a ballot, so the party percentages are of marked ballots. No redistribution is stated."
   },
   {
    "year": 1954,
@@ -118,6 +144,7 @@
    "published": "1954-05-27",
    "fieldStart": "1954-05-22",
    "fieldEnd": "1954-05-23",
+   "und": 5,
    "undecided": "Five percent undecided remained as a separate line: Labor 48, Liberal-CP 46, Others 1, Undecided 5. The nearly 2,000 interviews across 114 contested seats are not an exact sample size.",
    "evidence": "Published 27 May 1954, the table records the preceding 22–23 May weekend poll with Labor 48, Liberal-CP 46, Others 1 and 5% undecided."
   },
@@ -130,6 +157,7 @@
    "published": "1951-04-27",
    "fieldEnd": "1951-04-22",
    "n": 1700,
+   "und": 7,
    "undecided": "The raw figures were L-CP 49, Labor 43, Independents 1 and 7% undecided; Gallup redistributed them on recalled 1949 vote to L-CP 52, Labor 47, Independents 1.",
    "evidence": "The 27 April 1951 report says 1,700 were interviewed and labels its final table 'Apl. 22'. It gives both the raw 49/43/1 plus 7% undecided and the allocated 52/47/1 forecast."
   },
@@ -143,6 +171,7 @@
    "fieldStart": "1949-12-02",
    "fieldEnd": "1949-12-04",
    "n": 1900,
+   "und": 6,
    "undecided": "Raw intentions retained 6% undecided. Gallup redistributed them on recalled 1946 vote to Liberal-CP 50, Labor 48 and Independents 2.",
    "evidence": "The 9 December 1949 report names 1,900 respondents and 2–4 December fieldwork, then gives the raw 48/44/2 plus 6% undecided and the allocated 50/48/2 forecast."
   },
@@ -156,6 +185,418 @@
    "fieldEnd": "1946-09-21",
    "undecided": "The 84 non-answerers were set aside: Labour 54, Liberal-Country 44 and Independents etc. 2 total 100. Nearly 2,000 is an approximate interview count, not an exact sample size.",
    "evidence": "The 27 September 1946 report's historical table labels the poll 21 September and prints Labour 54, Liberal-Country 44 and Independents etc. 2; 84 people did not answer."
+  },
+  {
+   "year": 2025,
+   "firm": "DemosAU",
+   "url": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
+   "fieldStart": "2025-04-27",
+   "fieldEnd": "2025-04-30",
+   "und": 6,
+   "evidence": "Fieldwork 27–30 April; 'Undecided voters after leaner question excluded from VI figures'; '6% Undecided excluded'."
+  },
+  {
+   "year": 2025,
+   "firm": "RedBridge",
+   "url": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
+   "fieldStart": "2025-04-24",
+   "fieldEnd": "2025-04-29",
+   "und": 8,
+   "evidence": "The final report gives fieldwork 24–29 April, N=1,011 and 8% still undecided after the leaner, excluded from published voting intention."
+  },
+  {
+   "year": 2025,
+   "firm": "Roy Morgan",
+   "url": "https://www.roymorgan.com/findings/alp-set-to-win-federal-election-with-an-expanded-majority-alp-53-cf-l-np-47",
+   "fieldStart": "2025-04-28",
+   "fieldEnd": "2025-05-02",
+   "und": 5,
+   "evidence": "1,368 electors interviewed 28 April–2 May; 'Of all electors surveyed, 5% (down 0.5%) can’t say who they would vote for'."
+  },
+  {
+   "year": 2025,
+   "firm": "YouGov",
+   "url": "https://yougov.com/articles/52103-labor-on-track-for-victory-as-dutton-records-lowest-satisfaction-rating-on-record",
+   "fieldStart": "2025-04-24",
+   "fieldEnd": "2025-05-01",
+   "evidence": "The methodology states fieldwork 24 April–1 May and an exact sample of 3,003; voting intention is a forced choice."
+  },
+  {
+   "year": 2025,
+   "firm": "Newspoll",
+   "url": "https://www.pollbludger.net/2025/05/02/final-polls-newspoll-and-demosau-open-thread/",
+   "fieldStart": "2025-04-28",
+   "fieldEnd": "2025-05-01",
+   "und": 4,
+   "corroboration": "https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
+   "evidence": "Methodology: fieldwork 28 April–1 May, n=1,270; 4% who answered don't know were excluded from published voting intention."
+  },
+  {
+   "year": 2025,
+   "firm": "Ipsos",
+   "url": "https://www.ipsos.com/en-au/daily-mail-ipsos-national-poll-3-report",
+   "fieldStart": "2025-04-28",
+   "fieldEnd": "2025-05-01",
+   "und": 5,
+   "evidence": "28 April–1 May, n=2,574; 5% 'do not know which party they will vote for'. Its 51% 2PP separately reallocates undecided on past voting."
+  },
+  {
+   "year": 2025,
+   "firm": "Resolve",
+   "url": "https://www.pollbludger.net/2025/04/30/resolve-strategic-53-47-to-labor-open-thread/",
+   "fieldStart": "2025-04-23",
+   "fieldEnd": "2025-04-28",
+   "evidence": "Contemporaneous reporting gives Wednesday–Monday, 23–28 April, n=2,010; this is a forced-choice poll."
+  },
+  {
+   "year": 2025,
+   "firm": "Essential",
+   "url": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+   "fieldStart": "2025-04-24",
+   "fieldEnd": "2025-04-27",
+   "und": 4.8,
+   "evidence": "Fieldwork 24–27 April, with a voting-intention base of 2,163 within the 2,241-person full survey. Guardian reports 4.8% undecided on the Essential two-party-plus measure; the primary redistribution rule remains unstated."
+  },
+  {
+   "year": 2025,
+   "firm": "Freshwater",
+   "url": "https://www.afr.com/politics/federal/labor-fighting-to-retain-majority-government-20250501-p5lvkp",
+   "title": "Final poll: Labor fighting to retain majority government",
+   "publisher": "The Australian Financial Review",
+   "published": "2025-05-01",
+   "fieldStart": "2025-04-29",
+   "fieldEnd": "2025-05-01",
+   "evidence": "The AFR/Freshwater report gives n=2,055, fieldwork Tuesday–Thursday (29 April–1 May), a 51.5–48.5 Labor 2PP and Coalition 37 / Labor 33 on primary vote. It separately says 7% of the yet-to-vote cohort were undecided, not 7% of the whole sample. The overall treatment is not stated."
+  },
+  {
+   "year": 2025,
+   "firm": "Spectre",
+   "url": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/04/Spectre-Pre-Election-Political-Release-Vote.pdf",
+   "fieldStart": "2025-04-24",
+   "fieldEnd": "2025-04-28",
+   "und": 5,
+   "evidence": "24–28 April, n=2,000; 5% were undecided before apportionment in the primary table. The separate 2PP table says 9%; these are distinct measures."
+  },
+  {
+   "year": 2022,
+   "firm": "Resolve",
+   "url": "https://www.pollbludger.net/2022/05/17/resolve-strategic-coalition-34-labor-31-greens-14/",
+   "fieldStart": "2022-05-12",
+   "fieldEnd": "2022-05-17",
+   "evidence": "Fieldwork 12–17 May, n=2,049; forced choice."
+  },
+  {
+   "year": 2022,
+   "firm": "Roy Morgan",
+   "url": "https://www.roymorgan.com/findings/8977-roy-morgan-poll-on-federal-voting-intention-may-2022-202205161214",
+   "fieldStart": "2022-05-09",
+   "fieldEnd": "2022-05-15",
+   "und": 6,
+   "evidence": "9–15 May, n=1,366; 6% wouldn't say who they support. The release contrasts that group with the decided-voter primary figures and states no allocation rule."
+  },
+  {
+   "year": 2022,
+   "firm": "Newspoll",
+   "url": "https://www.pollbludger.net/2022/05/20/newspoll-53-47-to-labor-15/",
+   "fieldStart": "2022-05-13",
+   "fieldEnd": "2022-05-19",
+   "und": 6,
+   "corroboration": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "evidence": "YouGov's methodology gives 13–19 May, n=2,188, and excludes the 6% who answered don't know from published voting intention."
+  },
+  {
+   "year": 2022,
+   "firm": "Ipsos",
+   "url": "https://www.ipsos.com/en-au/afr-ipsos-poll-mark-2022-federal-election",
+   "fieldStart": "2022-05-15",
+   "fieldEnd": "2022-05-18",
+   "und": 5,
+   "corroboration": "https://www.ipsos.com/en-au/ipsos-national-poll-report-1",
+   "evidence": "15–18 May, n=1,996; 5% 'do not know' and are excluded from the primary figures. The report separately reassigns undecided on recalled 2019 vote for its 53% Labor 2PP."
+  },
+  {
+   "year": 2022,
+   "firm": "Essential",
+   "url": "https://www.pollbludger.net/2022/05/18/essential-research-2pp-labor-48-liberal-46-undecided-7/",
+   "fieldStart": "2022-05-11",
+   "fieldEnd": "2022-05-17",
+   "evidence": "Poll Bludger reports 11–17 May and 7% undecided. The publisher's exact-wave disclosure has a 1,599-person voting-intention sample rather than the rounded 1,600 secondary estimate."
+  },
+  {
+   "year": 2019,
+   "firm": "Ipsos",
+   "url": "https://www.ipsos.com/en-au/labor-retains-lead-election-race-tightens",
+   "fieldStart": "2019-05-12",
+   "fieldEnd": "2019-05-15",
+   "und": 7,
+   "evidence": "12–15 May, n=1,842; 7% undecided were excluded from both primary and two-party stated-preference figures."
+  },
+  {
+   "year": 2019,
+   "firm": "Newspoll",
+   "url": "https://web.archive.org/web/20190518220253id_/https://www.theaustralian.com.au/nation/politics/election-2019-electioneve-newspoll-sees-labor-widen-lead/news-story/0a9d12394f20bb990606e3fa435e089d",
+   "fieldEnd": "2019-05-17",
+   "und": 4,
+   "evidence": "Most of the final 2,108 of 3,008 interviews were completed in the 24 hours to midday on Friday 17 May. Goot reports 4% hard undecided after the leaner. The inquiry gives 14–17 May in one table but 15–16 May in another, so no start date is asserted here."
+  },
+  {
+   "year": 2019,
+   "firm": "Essential",
+   "url": "https://www.essentialvision.com.au/wp-content/uploads/2019/05/Essential-Report-140519-D1.pdf",
+   "fieldStart": "2019-05-10",
+   "fieldEnd": "2019-05-14",
+   "und": 8,
+   "evidence": "10–14 May, n=1,201. Essential's director confirmed its final 8% undecided was removed from the sample; its report asks a leaner and excludes remaining don't know respondents."
+  },
+  {
+   "year": 2019,
+   "firm": "YouGov-Galaxy",
+   "url": "https://www.pollbludger.net/2019/05/17/election-minus-one-day/",
+   "fieldStart": "2019-05-13",
+   "fieldEnd": "2019-05-15",
+   "und": 7,
+   "corroboration": "https://insidestory.org.au/did-late-deciders-confound-the-polls/",
+   "evidence": "The final 13–15 May poll had n=1,004; Goot's review reports a 7% primary-vote non-response share."
+  },
+  {
+   "year": 2019,
+   "firm": "Roy Morgan",
+   "url": "https://abix.com.au/2019/05/13/alp-regains-initiative-with-a-week-to-go-alp-52-cf-l-np-48/",
+   "fieldEnd": "2019-05-12",
+   "und": 5,
+   "evidence": "1,265 face-to-face electors, concluding 12 May; 5% could not say whom they supported and were excluded from the decided table."
+  },
+  {
+   "year": 2016,
+   "firm": "Newspoll",
+   "url": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+   "fieldStart": "2016-06-28",
+   "fieldEnd": "2016-07-01",
+   "und": 4,
+   "evidence": "ANU's review prints fieldwork 28 June–1 July, DK 4% and N=4,135."
+  },
+  {
+   "year": 2016,
+   "firm": "ReachTEL",
+   "url": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "fieldStart": "2016-06-30",
+   "fieldEnd": "2016-06-30",
+   "und": 5.1,
+   "evidence": "2,084 respondents on 30 June; 5.1% initially undecided were asked a follow-up leaning question. The used primary figures are the forced/leaned set."
+  },
+  {
+   "year": 2016,
+   "firm": "Essential",
+   "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+   "fieldStart": "2016-06-27",
+   "fieldEnd": "2016-06-30",
+   "undText": "6% already voted / 7% not yet voted",
+   "evidence": "Fieldwork 27–30 June and n=1,212. The release has no single overall primary undecided share: 6% among those who had voted and 7% among those yet to vote; its separate 24% don't know concerns second preferences."
+  },
+  {
+   "year": 2016,
+   "firm": "Galaxy",
+   "url": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+   "fieldStart": "2016-06-28",
+   "fieldEnd": "2016-06-29",
+   "und": 6,
+   "evidence": "ANU reports 28–29 June and DK 6%. Its 1,786 sample conflicts with Poll Bludger's contemporaneous 1,768, which remains the site's current n and is not silently overwritten."
+  },
+  {
+   "year": 2016,
+   "firm": "Ipsos",
+   "url": "https://www.ipsos.com/en/australian-federal-election-results",
+   "fieldStart": "2016-06-26",
+   "fieldEnd": "2016-06-29",
+   "und": 8,
+   "corroboration": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+   "evidence": "26–29 June, n=1,377; ANU's table reports an 8% primary don't-know share. No distinction between D and D+L is established by the selected texts."
+  },
+  {
+   "year": 2013,
+   "firm": "Newspoll",
+   "url": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "fieldStart": "2013-09-03",
+   "fieldEnd": "2013-09-05",
+   "und": 3,
+   "undText": "3% uncommitted + 1% refused",
+   "evidence": "3–5 September, n=2,511: the primary-VI footnote explicitly excludes 3% 'uncommitted' and a separate 1% 'refused' after a lean question. The 2PP uses 2010 preferences."
+  },
+  {
+   "year": 2013,
+   "firm": "AMR",
+   "url": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "fieldStart": "2013-08-30",
+   "fieldEnd": "2013-09-02",
+   "und": 12,
+   "evidence": "ANU records 30 August–2 September, 12% undecided excluded and N=1,101. These are explicit last-week fieldwork and primary-residual details."
+  },
+  {
+   "year": 2013,
+   "firm": "Galaxy",
+   "url": "https://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/",
+   "fieldStart": "2013-09-02",
+   "fieldEnd": "2013-09-04",
+   "und": 6,
+   "evidence": "2–4 September, N=1,503; Galaxy's note says 6% uncommitted or refused were excluded."
+  },
+  {
+   "year": 2013,
+   "firm": "ReachTEL",
+   "url": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
+   "fieldStart": "2013-09-05",
+   "fieldEnd": "2013-09-05",
+   "evidence": "One-day survey on 5 September, N=3,512. Undecided respondents were asked for any slight leaning; no residual numeric don't-know share is printed."
+  },
+  {
+   "year": 2013,
+   "firm": "Nielsen",
+   "url": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "fieldStart": "2013-09-04",
+   "fieldEnd": "2013-09-05",
+   "evidence": "ANU lists 4–5 September and n=1,431. DK is not available there."
+  },
+  {
+   "year": 2013,
+   "firm": "Essential",
+   "url": "https://essentialvision.com.au/federal-politics-voting-intention-7",
+   "fieldStart": "2013-09-01",
+   "fieldEnd": "2013-09-04",
+   "evidence": "1–4 September, n=1,035. Its leaner-included, remaining-don't-know-excluded methodology and 2010-flows 2PP basis are explicit."
+  },
+  {
+   "year": 2013,
+   "firm": "Lonergan",
+   "url": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "fieldStart": "2013-09-05",
+   "fieldEnd": "2013-09-05",
+   "evidence": "ANU records the final Lonergan poll on 5 September with n=862. It supplies no undecided share or treatment."
+  },
+  {
+   "year": 2010,
+   "firm": "Essential",
+   "url": "https://northcoastvoices.blogspot.com/2010/08/latest-essential-research-poll-shows.html",
+   "fieldStart": "2010-08-10",
+   "fieldEnd": "2010-08-15",
+   "evidence": "Fieldwork 10–15 August; the displayed VI set is a three-week average, n=2,160 (not the weekly n=1,001), with leaners included and remaining don't know respondents excluded."
+  },
+  {
+   "year": 2010,
+   "firm": "Newspoll",
+   "url": "https://www.inkl.com/news/newspoll-talks-and-everyone-listens",
+   "fieldStart": "2010-08-17",
+   "fieldEnd": "2010-08-19",
+   "evidence": "Newspoll's 17–19 August final survey of 2,507 voters was read retrospectively alongside the contemporary source; its treatment code remains the existing bracketed D+L."
+  },
+  {
+   "year": 2010,
+   "firm": "Galaxy",
+   "url": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+   "fieldStart": "2010-08-17",
+   "fieldEnd": "2010-08-18",
+   "und": 5,
+   "evidence": "ANU's table gives 17–18 August, Excl 5%, and n=1,200. It gives no leaner or allocation rule."
+  },
+  {
+   "year": 2007,
+   "firm": "Roy Morgan",
+   "url": "https://www.crikey.com.au/2007/11/27/polling-lessons-from-election-07/",
+   "fieldStart": "2007-11-23",
+   "fieldEnd": "2007-11-23",
+   "evidence": "Crikey's contemporaneous table explicitly records Morgan's 2,115 sample on 23 November. No undecided treatment is given."
+  },
+  {
+   "year": 2007,
+   "firm": "Galaxy",
+   "url": "https://www.crikey.com.au/2007/11/27/polling-lessons-from-election-07/",
+   "fieldStart": "2007-11-20",
+   "fieldEnd": "2007-11-21",
+   "evidence": "Contemporaneous table records Galaxy, n=1,200, on 20–21 November."
+  },
+  {
+   "year": 2007,
+   "firm": "Newspoll",
+   "url": "https://www.pollbludger.net/2007/11/24/newspoll-and-acnielsen-state-by-state/",
+   "fieldStart": "2007-11-20",
+   "fieldEnd": "2007-11-22",
+   "evidence": "Contemporaneous report states Newspoll n=2,615 conducted Tuesday–Thursday; dated 24 November, that is 20–22 November."
+  },
+  {
+   "year": 2007,
+   "firm": "ACNielsen",
+   "url": "https://www.pollbludger.net/2007/11/24/newspoll-and-acnielsen-state-by-state/",
+   "fieldStart": "2007-11-19",
+   "fieldEnd": "2007-11-21",
+   "evidence": "Contemporaneous report gives n=2,071 Monday–Wednesday, 19–21 November. No exact non-naming share is printed."
+  },
+  {
+   "year": 2004,
+   "firm": "Galaxy",
+   "url": "http://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
+   "fieldStart": "2004-10-05",
+   "fieldEnd": "2004-10-06",
+   "evidence": "Morgan's accuracy paper identifies the final Galaxy poll as a telephone survey on 5–6 October, n=1,200."
+  },
+  {
+   "year": 2004,
+   "firm": "Newspoll",
+   "url": "http://web.archive.org/web/20120410172437/http://www.roymorgan.com/news/polls/2004/3796/",
+   "fieldStart": "2004-10-06",
+   "fieldEnd": "2004-10-07",
+   "evidence": "The accuracy paper explicitly records the final Newspoll fieldwork as 6–7 October, n=2,500."
+  },
+  {
+   "year": 2004,
+   "firm": "Roy Morgan",
+   "url": "http://web.archive.org/web/20050927062557/http://www.roymorgan.com:80/news/polls/2004/3795/",
+   "fieldStart": "2004-10-07",
+   "fieldEnd": "2004-10-08",
+   "und": 4,
+   "evidence": "Finding 3795 reports 1,311 respondents interviewed on the evenings of 7–8 October and 4% who did not name a party."
+  },
+  {
+   "year": 2001,
+   "firm": "Roy Morgan",
+   "url": "https://web.archive.org/web/20020720190918id_/http://www.roymorgan.com:80/polls/2001/3467/",
+   "fieldStart": "2001-11-03",
+   "fieldEnd": "2001-11-04",
+   "und": 2.5,
+   "n": 1710,
+   "corroboration": "https://web.archive.org/web/20190818043121id_/http://www.roymorgan.com/findings/finding-3467-201303060306",
+   "evidence": "Finding 3467 gives a face-to-face sample of 1,710 on 3–4 November and explicitly says 2.5% did not name a party, not 5%."
+  },
+  {
+   "year": 1998,
+   "firm": "Roy Morgan",
+   "url": "http://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+   "fieldStart": "1998-10-03",
+   "fieldEnd": "1998-10-03",
+   "und": 5,
+   "n": 1563,
+   "evidence": "Morgan's release has n=1,563 by telephone on 3 October and says 5% wouldn't state their voting intention, but does not state their allocation or exclusion treatment."
+  },
+  {
+   "year": 2013,
+   "firm": "Roy Morgan",
+   "url": "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457",
+   "title": "Morgan Poll: Federal Election 2013",
+   "fieldStart": "2013-09-04",
+   "fieldEnd": "2013-09-06",
+   "n": 4937,
+   "und": 1.5,
+   "evidence": "Morgan's final table, 4–6 September, n=4,937: ALP 31.5, Coalition 44, Greens 10.5, PUP 6.5 and Independent/Other 7.5 (14 in the site's consolidated Other), with 1.5% not naming a party. Its printed respondent-allocated 2PP is ALP 46.5; the separate last-election-flows alternative is ALP 45.5."
+  },
+  {
+   "year": 2010,
+   "firm": "Roy Morgan",
+   "url": "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/",
+   "title": "Election Day 7NEWS Morgan Poll – Too close to call – ALP (51.5%) cf. L-NP (48.5%)",
+   "publisher": "Roy Morgan",
+   "published": "2010-08-22",
+   "fieldStart": "2010-08-21",
+   "fieldEnd": "2010-08-21",
+   "n": 1220,
+   "evidence": "Finding 4571, a national election-day telephone poll: ALP 38.5, Coalition 41.5, Greens 13, Others 7; ALP 51.5 on 2PP. National telephone interviewing took place on 21 August and n=1,220. Finding 4568's earlier-wave n=1,872 and 4.5% post-recontact share are separate and are not used here."
   }
  ]
 }

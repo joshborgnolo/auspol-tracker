@@ -92,6 +92,16 @@
   },
   {
    "year": 2022,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://www.roymorgan.com/findings/8977-roy-morgan-poll-on-federal-voting-intention-may-2022-202205161214"
+   ],
+   "note": "9–15 May 2022, n=1,366. Six percent wouldn't say who they support; the decided-primary figures exclude them and the release gives no allocation rule."
+  },
+  {
+   "year": 2022,
    "firm": "Resolve",
    "code": "F",
    "tier": "stated",
@@ -125,6 +135,17 @@
    "source": [
     "https://kevinbonham.blogspot.com/2022/07/federal-election-2022-pollster.html ; https://resolvestrategic.com/__static/aaa0ec644eb8ffe0a546db117e410f56/federalelection-2022-accuracyevery-90-count(6).pdf ; https://www.pollbludger.net/2022/05/1"
    ]
+  },
+  {
+   "year": 2019,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://abix.com.au/2019/05/13/alp-regains-initiative-with-a-week-to-go-alp-52-cf-l-np-48/",
+    "https://insidestory.org.au/did-late-deciders-confound-the-polls/"
+   ],
+   "note": "Concluding 12 May, n=1,265, 5% can't say. Goot's review describes Morgan ignoring those respondents; no leaner is asserted."
   },
   {
    "year": 2019,
@@ -203,6 +224,26 @@
   },
   {
    "year": 2013,
+   "firm": "AMR",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf"
+   ],
+   "note": "30 August–2 September, n=1,101. The table's DK 12 is an excluded share."
+  },
+  {
+   "year": 2013,
+   "firm": "Roy Morgan",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457"
+   ],
+   "note": "4–6 September, n=4,937. The release says 1.5% did not name a party; published primaries exclude that group."
+  },
+  {
+   "year": 2013,
    "firm": "Newspoll",
    "code": "D+L",
    "tier": "stated",
@@ -236,6 +277,16 @@
    "source": [
     "https://essentialvision.com.au/federal-politics-voting-intention-7"
    ]
+  },
+  {
+   "year": 2010,
+   "firm": "Galaxy",
+   "code": "D",
+   "tier": "stated",
+   "source": [
+    "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf"
+   ],
+   "note": "17–18 August, n=1,200. ANU's table prints Excl 5, an explicit exclusion of the initial undecided share."
   },
   {
    "year": 2010,
@@ -344,6 +395,17 @@
     "https://apo.org.au/sites/default/files/resource-files/2011-09/apo-nid26371.pdf"
    ],
    "note": "Redistributed by ACNielsen's own rule, which is not stated."
+  },
+  {
+   "year": 2001,
+   "firm": "Roy Morgan",
+   "code": "D+L",
+   "tier": "bracketed",
+   "source": [
+    "https://web.archive.org/web/20020720190918id_/http://www.roymorgan.com:80/polls/2001/3467/",
+    "https://library.bsl.org.au/jspui/bitstream/1/474/1/Interpreting_opinion_polls.pdf"
+   ],
+   "note": "Finding 3467: n=1,710 on 3–4 November; 2.5% did not name a party. Morgan's documented method asks uncommitted respondents a leaner and excludes remaining non-namers."
   },
   {
    "year": 1998,

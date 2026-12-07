@@ -95,7 +95,8 @@ assert.equal(w.AUSPOL.sampleTxt(w.AUSPOL.individualPolls.find((p) => p.pollster 
 assert.equal(w.AUSPOL.sampleTxt(w.AUSPOL.individualPolls.find((p) => p.pollster === "DemosAU" && p.released === "2026-10-26")), "1,500\u00a0D+L");
 w.React = { Fragment: "Fragment", createElement: (type, props, ...children) => ({ type, props: { ...(props || {}), children } }) };
 const demosJulySample = w.AUSPOL.sampleEl(w.AUSPOL.individualPolls.find((p) => p.pollster === "DemosAU" && p.released === "2025-07-06"));
-assert.ok(demosJulySample.props.children[1].props.children.includes("D"), "the archive's JSX sample cell is first-preference based as well");
+const textOf = (v) => Array.isArray(v) ? v.map(textOf).join("") : v && typeof v === "object" ? textOf(v.props?.children) : String(v ?? "");
+assert.equal(textOf(demosJulySample).replace(/\s+/g, " "), "1,199 D", "the archive's JSX sample cell is first-preference based as well");
 
 process.env.RM_LIB = "1";
 const { parseRelease } = await import("../extract-roymorgan.mjs");
