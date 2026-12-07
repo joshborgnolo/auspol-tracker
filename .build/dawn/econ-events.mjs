@@ -11,7 +11,7 @@
    Charts: consumers, businesses, inflation, jobs, hhdi, earn, gdppc, prod, gini, population, and
    the homes chart's four: housing (its People per home view), homes (Homes per person and
    Counts), as an event that lifts one measure can lower the other, mix (What's built) and compare
-   (Other countries); and house prices' three: hpIncomes, hpReal and hpCountries; and the tax chart’s five, taxShare, taxKinds, taxAbroad, taxWedge and taxWedgeAbroad (a tax year sits at 1 July of its OECD year); and the debt chart's four, debtLong, debtRecent, debtAbroad and debtNetAbroad (a year sits at its 1 July); and the spending chart's three, spendLong, spendRecent and spendAbroad (likewise). This term's rate rises, budget and fuel crisis are the main site's own events
+   (Other countries); and house prices' three: hpIncomes, hpReal and hpCountries; and the tax chart’s five, taxShare, taxKinds, taxAbroad, taxWedge and taxWedgeAbroad (a tax year sits at 1 July of its OECD year); and the debt chart's four, debtLong, debtRecent, debtAbroad and debtNetAbroad (a year sits at its 1 July); and the spending chart's four, spendLong, spendRecent, spendAbroad (likewise) and spendFederal (a financial year at its 1 July). This term's rate rises, budget and fuel crisis are the main site's own events
    (economy-data.mjs adds them from there: SITE_EVENTS). */
 export const ECON_EVENTS = [
   /* ---------- before the 1950s: population alone reaches back here ---------- */
@@ -34,7 +34,8 @@ export const ECON_EVENTS = [
     for: { homes: { t: "The Menzies government tightened credit and raised sales tax: approvals fell from 10.5 per 1,000 residents in 1960 to 7.6 in 1961." }, housing: { t: "The Menzies government tightened credit and raised sales tax: approvals fell from about 109,000 in 1960 to 81,000 in 1961." },
       inflation: { t: "The Menzies government tightened credit and raised sales tax. Prices stopped rising by 1962." } } },
   { d: "1961-02-01", s: "The Pill", l: "The contraceptive pill goes on sale", t: "Births fell through the 1960s, and with them natural increase.", on: { population: 2 } },
-  { d: "1972-12-05", s: "Whitlam years", l: "Spending grows under Whitlam", t: "New programs, among them free university and Medibank, and the 1974–75 slump took spending from 26.6% of GDP in 1973 to 33.0% in 1975.", on: { spendLong: 2 } },
+  { d: "1972-12-05", s: "Whitlam years", l: "Spending grows under Whitlam", t: "New programs, among them free university and Medibank, and the 1974–75 slump took spending from 26.6% of GDP in 1973 to 33.0% in 1975.", on: { spendLong: 2, spendFederal: 2 },
+    for: { spendFederal: { t: "New programs, among them free university and Medibank, and the 1974–75 slump took federal payments from 18.8% of GDP in 1972–73 to 24.2% in 1975–76." } } },
   { d: "1973-10-01", s: "Oil shock", l: "First oil shock", t: "Oil prices jumped as wages were also surging; inflation passed 15%.", on: { inflation: 1 } },
   { d: "1974-07-01", s: "1974 squeeze", l: "The 1974 credit squeeze", t: "Approvals fell from about 201,000 in 1973 to 137,000 in 1974.", on: { mix: 2, compare: 2, homes: 1, housing: 2, consumers: 2 },
     for: { mix: { t: "The public sector’s share of completions rose from 8% in 1973 to 15% in 1975." }, compare: { t: "From 1973 to 1974, approvals per 1,000 residents fell from 14.8 to 9.9 in Australia, from 13.4 to 11.5 in New Zealand and from 8.5 to 5.0 in the US." },
@@ -56,9 +57,10 @@ export const ECON_EVENTS = [
       jobs: { t: "Unemployment passed 11% in 1992." } } },
 
   /* ---------- 1997 to 2019 ---------- */
-  { d: "1991-03-01", s: "1990s recession", l: "The early-1990s recession", t: "Tax fell and payments rose: gross debt went from 16.4% of GDP in 1990 to 31.7% in 1994.", on: { spendRecent: 2, debtRecent: 2, debtLong: 2 },
+  { d: "1991-03-01", s: "1990s recession", l: "The early-1990s recession", t: "Tax fell and payments rose: gross debt went from 16.4% of GDP in 1990 to 31.7% in 1994.", on: { spendRecent: 2, spendFederal: 2, debtRecent: 2, debtLong: 2 },
     for: { debtLong: { t: "Tax fell and payments rose: debt went from 16.4% of GDP in 1990 to 31.1% in 1995." },
-      spendRecent: { t: "Payments rose as output fell: spending went from 30.4% of GDP in 1990 to 34.1% in 1993." } } },
+      spendRecent: { t: "Payments rose as output fell: spending went from 30.4% of GDP in 1990 to 34.1% in 1993." },
+      spendFederal: { t: "Payments rose as output fell: federal payments went from 22.9% of GDP in 1989–90 to 26.1% in 1993–94." } } },
   { d: "1999-09-21", s: "CGT discount", l: "The capital gains tax discount begins", t: "Only half of a capital gain on an asset held a year was now taxed, in place of an allowance for inflation. Real prices rose 55% from September 1999 to the end of 2003; the timing alone doesn’t show how much the discount did.", on: { hpIncomes: 1, hpReal: 1 } },
   { d: "2000-07-01", s: "GST", l: "The GST begins", t: "A new 10% goods and services tax.", on: { homes: 1, inflation: 1, housing: 2, consumers: 2, businesses: 2, hhdi: 2, taxShare: 1, taxKinds: 1, taxWedge: 1 },
     for: { taxShare: { t: "The GST came with income tax cuts: tax was 30.4% of GDP in 2000, its highest, and 28.8% in 2001." },
@@ -71,8 +73,9 @@ export const ECON_EVENTS = [
   { d: "2006-09-30", s: "New count", l: "The ABS changes how it counts migrants", t: "Arrivals now count after 12 months in any 16, which raises net migration and so people added per new home.", on: { housing: 2 } },
   { d: "2007-01-01", s: "Resources boom", l: "The resources boom draws migrants", t: "Net migration climbed to about 316,000 in 2008, then a record.", on: { homes: 1, population: 1, housing: 1 },
     for: { homes: { t: "Migration surged while completions stayed near 145,000 to 155,000 a year. The faster-growing population is much of why homes per person run low through the Rudd–Gillard–Rudd years, 6.8 per 1,000 on average." }, housing: { t: "Net migration climbed to a then-record 316,000 in 2008 while completions stayed near 145,000. It began under Howard and is much of why the Rudd–Gillard–Rudd years run high." } } },
-  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { hpIncomes: 2, hpReal: 1, hpCountries: 1, compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1, taxShare: 1, taxKinds: 1, taxAbroad: 1, taxWedgeAbroad: 2, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1, spendLong: 1, spendRecent: 1, spendAbroad: 1 },
-    for: { spendLong: { t: "Stimulus took spending from 33.6% of GDP in 2007 to 37.2% in 2010." },
+  { d: "2008-09-15", s: "GFC", l: "Global financial crisis", t: "Lehman Brothers failed and credit froze worldwide.", on: { hpIncomes: 2, hpReal: 1, hpCountries: 1, compare: 1, homes: 2, housing: 1, consumers: 1, businesses: 1, inflation: 2, jobs: 1, gdppc: 1, gini: 1, taxShare: 1, taxKinds: 1, taxAbroad: 1, taxWedgeAbroad: 2, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1, spendLong: 1, spendRecent: 1, spendAbroad: 1, spendFederal: 1 },
+    for: { spendFederal: { t: "Stimulus took federal payments from 23.0% of GDP in 2007–08 to 25.7% in 2009–10." },
+      spendLong: { t: "Stimulus took spending from 33.6% of GDP in 2007 to 37.2% in 2010." },
       spendRecent: { t: "Stimulus took spending from 34.2% of GDP in 2007 to 37.6% in 2009, against 38.3% to 43.9% across advanced economies." },
       spendAbroad: { t: "From 2007 to 2009 spending rose from 34.2% to 37.6% of GDP in Australia, 37.0% to 40.3% in New Zealand, 34.6% to 41.4% in the US and 38.5% to 44.3% in the UK." },
       debtLong: { t: "Stimulus spending and falling tax took debt from 9.7% of GDP in 2007, its lowest since 1863, to 24.0% in 2011." },
@@ -96,8 +99,9 @@ export const ECON_EVENTS = [
 
   /* ---------- 2020 on ---------- */
   { d: "2017-12-01", s: "2017–19 fall", l: "Prices turn down", t: "Real prices fell 11% from December 2017 to June 2019.", on: { hpReal: 2 } },
-  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1, spendLong: 1, spendRecent: 1, spendAbroad: 1 },
-    for: { spendLong: { t: "JobKeeper and other lockdown support took spending from 38.9% of GDP in 2019 to 44.4% in 2020, the peak since 1960." },
+  { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1, spendLong: 1, spendRecent: 1, spendAbroad: 1, spendFederal: 1 },
+    for: { spendFederal: { t: "JobKeeper and other lockdown support took federal payments from 24.5% of GDP in 2018–19 to 31.3% in 2020–21, the most on the Budget’s record." },
+      spendLong: { t: "JobKeeper and other lockdown support took spending from 38.9% of GDP in 2019 to 44.4% in 2020, the peak since 1960." },
       spendRecent: { t: "JobKeeper and other lockdown support took spending from 38.7% of GDP in 2019 to 44.3% in 2020." },
       spendAbroad: { t: "From 2019 to 2020 spending rose from 38.7% to 44.3% of GDP in Australia, 38.8% to 41.9% in New Zealand, 35.8% to 44.7% in the US and 38.1% to 49.1% in the UK." },
       debtLong: { t: "Lockdown support and lost tax took debt from 46.7% of GDP in 2019 to 57.1% in 2020." },
@@ -139,7 +143,7 @@ export const SITE_EVENTS = {
 };
 
 /* one list per chart: [{ d, s, l, t, rank }], oldest first */
-export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries", "taxShare", "taxKinds", "taxAbroad", "taxWedge", "taxWedgeAbroad", "spendLong", "spendRecent", "spendAbroad", "debtLong", "debtRecent", "debtAbroad", "debtNetAbroad"];
+export const ECON_CHARTS = ["consumers", "businesses", "inflation", "jobs", "hhdi", "earn", "gdppc", "prod", "gini", "population", "housing", "homes", "mix", "compare", "hpIncomes", "hpReal", "hpCountries", "taxShare", "taxKinds", "taxAbroad", "taxWedge", "taxWedgeAbroad", "spendLong", "spendRecent", "spendAbroad", "spendFederal", "debtLong", "debtRecent", "debtAbroad", "debtNetAbroad"];
 export function econEvents(site) {
   const own = Object.entries(SITE_EVENTS).map(([d, on]) => {
     const e = site.find((q) => q.d === d);

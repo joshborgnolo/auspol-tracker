@@ -963,6 +963,10 @@ export function debtData(debt) {
      dashed for Australia (projX marks the join); the advanced economies stop the year before.
    - Other countries: every OECD member the IMF has, grey until the reader colours it, stopping at
      the year before the projections.
+   - Federal government: the Australian Government's own payments (Budget Paper No. 1's historical
+     table), cash, by financial year from 1970–71, each at its 1 July and named "1970–71"; the
+     Budget's estimates are dashed (projX). Grants to the states count here as the Commonwealth's
+     spending, so it is not the federal part of the all-government lines: they count a dollar once.
    Heads: the long run sets the newest year against the peak since SPEND_BREAK; Since 1990 sets
    Australia against the advanced economies in the newest actual year, a gap under TAX_GAP points
    "about the same"; the countries say which side most are on, as the tax chart's do. */
@@ -979,6 +983,12 @@ export function spendRecentHead(au, avg, last) {
 export const spendAbroadHead = (all) => taxAbroadHead(all, (w, k, n, y, edge) => edge
   ? "In " + y + " Australian governments spent " + w + " share of GDP among the " + n + " OECD countries here"
   : "In " + y + " Australian governments spent a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries");
+const fyName = (y) => y - 1 + "–" + String(y).slice(2);
+/* the newest actual year, and the Budget's estimate for the one after, when it has one */
+export function spendFederalHead(f) {
+  const last = f.est - 1, a = at(f, last), e = at(f, f.est);
+  return "Federal government payments were " + f1(a) + "% of GDP in " + fyName(last) + (e == null ? "" : "; the Budget expects " + f1(e) + "% in " + fyName(f.est));
+}
 export function spendData(sp, brk) {
   const last = sp.projectFrom - 1, R = sp.recent, L = sp.long.AUS;
   const early = { from: L.from, v: L.v.slice(0, Math.max(0, brk - L.from)) }, late = { from: Math.max(L.from, brk), v: L.v.slice(Math.max(0, brk - L.from)) };
@@ -991,10 +1001,12 @@ export function spendData(sp, brk) {
       ...(early.v.length ? [debtLane(early, { id: "early", name: "Before " + brk + ", a narrower count", abbr: "To " + (brk - 1), color: "var(--bt)", noEnd: true })] : [])],
     recent: [{ ...debtLane(R.AUS, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }), projX: r4(isoX(last + 1 + "-07-01")) }, avg],
     abroad: [...countriesOf(R), avg],
+    federal: sp.federal ? [{ ...debtLane({ from: sp.federal.from - 1, v: sp.federal.v }, { id: "au", name: "Australian Government", abbr: "Federal", color: "var(--kb)", fy: true }), projX: r4(isoX(sp.federal.est - 1 + "-07-01")) }] : [],
     head: {
       long: spendLongHead(L, brk),
       recent: spendRecentHead(R.AUS, R.ADVEC, last),
       abroad: spendAbroadHead(before),
+      ...(sp.federal ? { federal: spendFederalHead(sp.federal) } : {}),
     },
     note: {
       long: "Government expenditure as a % of GDP, yearly (IMF, Public Finances in Modern History). Between " + (brk - 1) + " and " + brk + " the series nearly doubles, from "
@@ -1004,6 +1016,7 @@ export function spendData(sp, brk) {
         + sp.projectFrom + " are the IMF’s projections for Australia, not readings.",
       abroad: "General government total expenditure as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last
         + ": later years are projections. A larger share isn’t by itself more waste or more service: countries that pay pensions and health care from the budget, rather than through compulsory private saving or insurance as Australia does in part with superannuation, show more spending. Countries’ series begin when the IMF’s do, some after 2000.",
+      ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year (Budget Paper No. 1, its table of historical data). Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are the Budget’s estimates, not results. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
     },
   };
 }
