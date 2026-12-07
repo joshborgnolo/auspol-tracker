@@ -1542,8 +1542,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
   eq(linked.length, 71, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
-  eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz", "links: AGB McNair's 1993 wave links to Goot's contemporaneous report");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
+  eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
+  eq(LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").corroboration, "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz", "links: AGB's AFR corroboration stays with the archived source");
   ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
   eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
@@ -1583,6 +1584,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1996, "Roy Morgan").v.alp, 38, "fieldwork: Morgan 1996's final-wave ALP primary");
   eq(fieldOf(1996, "Roy Morgan").v.lnp, 45, "fieldwork: Morgan 1996's final-wave Coalition primary");
   eq(fieldOf(1996, "Roy Morgan").tpp.pub[0], 47.5, "fieldwork: Morgan 1996's final-wave published 2PP");
+  eq(fieldOf(1993, "AGB McNair").field, "10–11 Mar", "fieldwork: AGB's named Wednesday–Thursday report resolves the fieldwork window");
+  ok(!LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").n, "fieldwork: AGB's partial front-page item supplies no invented sample");
   eq(fieldOf(1998, "Newspoll").n, 2618, "fieldwork: Newspoll 1998 sample recovered from Goot");
   eq(fieldOf(2001, "Newspoll").n, 2500, "fieldwork: Newspoll 2001 sample recovered from Goot");
   eq(fieldOf(2007, "Roy Morgan").und, 3, "fieldwork: Morgan 2007 prints 3% not naming a party");

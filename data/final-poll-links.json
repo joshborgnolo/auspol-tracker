@@ -104,13 +104,14 @@
   {
    "year": 1993,
    "firm": "AGB McNair",
-   "url": "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz",
-   "title": "Pilloried Mackerras proved the poll star",
-   "publisher": "Australian Financial Review",
-   "published": "1993-03-16",
+   "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+   "title": "Last poll puts Labor in lead — The Age, page 1",
+   "publisher": "The Age, via Newspapers.com",
+   "published": "1993-03-13",
    "fieldStart": "1993-03-10",
    "fieldEnd": "1993-03-11",
-   "evidence": "Goot's contemporaneous analysis identifies AGB McNair's final Channel 9 Wednesday/Thursday-evening poll: a five-point ALP primary deficit and ALP 49.5 / Coalition 50.5 on 2PP, matching this row. It does not print a full minor-party or undecided breakdown."
+   "corroboration": "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz",
+   "evidence": "Goot's contemporaneous AFR analysis identifies AGB McNair's final Channel 9 Wednesday/Thursday-evening poll: a five-point ALP primary deficit and ALP 49.5 / Coalition 50.5 on 2PP, matching this row. The 13 March Age front page's other-polls inset independently names AGB McNair, the Wednesday–Thursday fieldwork and Coalition 48%. The supplied first page's brief AGB item stops there: it does not print ALP 43, sample size or undecided treatment."
   },
   {
    "year": 1993,
