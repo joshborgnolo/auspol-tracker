@@ -244,18 +244,21 @@ export function aggregate(D, year, result) {
 }
 
 const key = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "");
+const cleanLink = (v) => typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim()) ? v.trim() : null;
 /* what a poll's published shares are OF (data/final-poll-bases.json): codes stay in the data, with /polls/' phrases for display */
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
 export function primaries(D, source, sizes = {}, bases = {}) {
-  const sizeOf = (year, firm) => { const q = (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.n : null; };
-  const baseOf = (year, firm) => { const q = (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)); return q ? q.code : null; };
+  const sizeOf = (year, firm) => (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
+  const baseOf = (year, firm) => (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      const n = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), row = { firm: h.firm, date: h.date, n, base, basePhrase: BASES.find(([k]) => k === base)?.[1] || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+      const size = sizeOf(c.year, h.firm), n = size?.n || null, base = baseOf(c.year, h.firm);
+      const row = { firm: h.firm, date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
+        url: cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;

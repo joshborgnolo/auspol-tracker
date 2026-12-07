@@ -1531,6 +1531,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(r && Number.isInteger(s.n) && s.n >= 500 && s.source.length > 0, `sizes ${s.year} ${s.firm}: a final poll in the table, an integer n, a source`);
     if (r) eq(r.n, s.n, `sizes ${s.year} ${s.firm}: carried to the row`);
   }
+  /* the pollster names: an exact-poll release or citation where the record has one */
+  const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
+  eq(linked.length, 46, "links: every exact-poll source already on file reaches a row");
+  ok(PR.every((c) => c.rows.every((r) => r.url == null || /^https?:\/\/\S+$/.test(r.url))), "links: annotated source notes never become a href");
+  eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "DemosAU").url, "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf", "links: DemosAU's final poll report, not its earlier-wave methodology");
+  eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "RedBridge").url, "https://www.accent-research.com/projects/federal-election-campaign-final-week", "links: the row's own release takes precedence over secondary sources");
+  eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Essential").url, "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf", "links: an annotated first source is skipped for the clean URL");
   /* the site's aggregate going into each election: the history's polling-day estimate, the count plus its miss */
   const VT = D.voteHistory.terms;
   for (const c of PR) {
@@ -1560,6 +1567,14 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   fs.copyFileSync(path.join(ROOT, "data", "np-report.md"), path.join(tmp, "data", "np-report.md"));
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).results, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
+  const nameFor = vm.runInNewContext(built.slice(built.indexOf("function pollsterName(r){"), built.indexOf("function primaryTable(){")) + ";pollsterName", { esc: (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]) });
+  const anchor = nameFor({ firm: 'A&B <Local>', url: 'https://example.com/poll?a=1&b="two"' });
+  ok(anchor.startsWith('<a class="pn" href="https://example.com/poll?a=1&amp;b=&quot;two&quot;" target="_blank" rel="noopener noreferrer">') && anchor.includes("A&amp;B &lt;Local&gt;") && anchor.includes('aria-hidden="true">↗︎</i></a>'), "links: escaped name and URL, a safe new tab, decorative arrow");
+  eq(nameFor({ firm: "No link" }), "No link", "links: a missing URL leaves only the name");
+  eq(nameFor({ firm: "<unsafe>", url: "javascript:alert(1)" }), "&lt;unsafe&gt;", "links: a non-HTTP URL cannot inject a link or markup");
+  eq(nameFor({ firm: "Whitespace", url: "   " }), "Whitespace", "links: a blank URL is no link");
+  eq(built.split("${pollsterName(r)}").length - 1, 2, "links: both per-poll tables use the shared helper");
+  ok(built.includes(".pv-tbl .pn{color:inherit;text-decoration:none}") && built.includes(".pv-tbl .pn:hover{text-decoration:underline"), "links: inherited colours and hover underlines");
   ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
   /* the base letters: what each poll's shares are of, only where a source says so */
   {
@@ -1581,7 +1596,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(M.BASES.find(([k]) => k === "A")[1], "undecided included", "bases: included wording matches /polls/");
     eq(M.BASES.find(([k]) => k === "F")[1], "No undecided (choice forced)", "bases: forced-choice wording matches /polls/");
     eq(M.BASES.find(([k]) => k === "R")[1], "undecided redistributed by the pollster", "bases: redistribution is named in words");
-    ok(P.primaries.every((c) => c.rows.every((r) => r.basePhrase === (M.BASES.find(([k]) => k === r.base)?.[1] || null))), "bases: every displayed phrase follows its row's code");
+    eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Roy Morgan").basePhrase, "undecided allocated to the side they wanted to win", "bases: Morgan's preferred-winner allocation is specific");
+    eq(PR.find((c) => c.year === 2025).rows.find((r) => r.firm === "Essential").basePhrase, "undecided redistributed; allocation rule not stated", "bases: Essential's unpublished allocation rule is not invented");
+    ok(P.primaries.every((c) => c.rows.every((r) => {
+      const s = BASES.polls.find((q) => q.year === c.year && q.firm.toLowerCase().replace(/[^a-z]/g, "") === r.firm.toLowerCase().replace(/[^a-z]/g, ""));
+      return r.basePhrase === (s?.phrase || M.BASES.find(([k]) => k === r.base)?.[1] || null);
+    })), "bases: row-specific methods override the generic phrase only where recorded");
   }
   /* the footnote after a headline, and how undecided voters and omitted parties are labelled */
   {

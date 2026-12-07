@@ -1,5 +1,5 @@
 {
- "_note": "What each final poll's published primary-vote shares are OF (the site's base letters): D = decided voters, undecided set aside; D+L = undecided asked which party they lean to, the rest set aside; A = undecided kept in the figures; F = forced choice; R = the pollster redistributed its undecided by its own rule. A letter is given only where a source states the method for that poll (stated) or the same pollster's releases before and after print the same wording with no change documented (bracketed). Polls with no source have no letter. Checked 2026-12-06.",
+ "_note": "What each final poll's published primary-vote shares are OF (the site's base letters): D = decided voters, undecided set aside; D+L = undecided asked which party they lean to, the rest set aside; A = undecided kept in the figures; F = forced choice; R = the pollster redistributed its undecided by its own rule. A letter is given only where a source states the method for that poll (stated) or the same pollster's releases before and after print the same wording with no change documented (bracketed). Polls with no source have no letter. An optional phrase replaces the generic display label where a poll needs its own explanation. Checked 2026-12-07.",
  "polls": [
   {
    "year": 2025,
@@ -62,11 +62,12 @@
    "firm": "Essential",
    "code": "R",
    "tier": "stated",
+   "phrase": "undecided redistributed; allocation rule not stated",
    "source": [
     "https://kevinbonham.blogspot.com/2025/04/over-horizons-2025-final-week-rolling.html",
     "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
    ],
-   "note": "The table uses Essential's undecided-redistributed set; its other set kept 5% undecided in."
+   "note": "The table uses Essential's undecided-redistributed set; its other set kept 5% undecided in. Its published material does not state the allocation rule."
   },
   {
    "year": 2025,
@@ -83,6 +84,7 @@
    "firm": "Roy Morgan",
    "code": "R",
    "tier": "stated",
+   "phrase": "undecided allocated to the side they wanted to win",
    "source": [
     "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf (Goot, Table 20.3, 'Like to see win'); https://roymorgan-cms-prod.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2025/05/02093140/9886-Federal-Voting-Intention-Final-Pre-Election-May-2-2025.pdf (5% can't say; primaries sum to 100)"
    ],
