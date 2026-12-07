@@ -1132,14 +1132,14 @@ function horizonNote(H, E, today) {
   var band, body;
   if (m > H.signal) {
     band = "none";
-    body = "Polls this far out don’t predict election results. " + since + "the swing they have shown has had no significant correlation with the swing at the election.";
+    body = "Polls this far out don’t predict election results. " + since + "the swing they’ve implied has had no significant correlation with the swing at the election.";
   } else if (m > H.raw) {
     band = "partial";
-    body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they have shown has lasted to the election.";
+    body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they’ve implied has lasted to the election.";
   } else {
     band = "close";
     var pts = Math.round(H.closeMiss);
-    body = "Polls this close to the election have missed the result by about " + plural(pts, "point") + " on average. Even so, " + fraction(1 - H.closeK) + " of the swing they have shown has faded by the election.";
+    body = "Polls this close to the election have missed the result by about " + plural(pts, "point") + " on average. Even so, " + fraction(1 - H.closeK) + " of the swing they’ve implied has faded by the election.";
   }
   /* the working: the test behind the claim, with this month's own figures */
   var row = H.months[Math.min(m, H.months.length - 1)];
