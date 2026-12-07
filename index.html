@@ -1129,21 +1129,21 @@ function horizonNote(H, E, today) {
   var band, body;
   if (m > H.signal) {
     band = "none";
-    body = "Polls this far out do not predict election results. " + since + "the swing they have shown has had no significant correlation with the swing on polling day.";
+    body = "Polls this far out do not predict election results. " + since + "the swing they have shown has had no significant correlation with the swing at the election.";
   } else if (m > H.raw) {
     band = "partial";
-    body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they have shown has lasted to polling day.";
+    body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they have shown has lasted to the election.";
   } else {
     band = "close";
     var pts = Math.round(H.closeMiss);
-    body = "Polls this close to the election have missed the result by about " + plural(pts, "point") + " on average. Even so, " + fraction(1 - H.closeK) + " of the swing they have shown has faded by polling day.";
+    body = "Polls this close to the election have missed the result by about " + plural(pts, "point") + " on average. Even so, " + fraction(1 - H.closeK) + " of the swing they have shown has faded by the election.";
   }
   /* the working: the test behind the claim, with this month's own figures */
   var row = H.months[Math.min(m, H.months.length - 1)];
   var fmt = function (x, d) { return x.toFixed(d); };
   var pTxt = row.pSwing < 0.001 ? "p < 0.001" : "p = " + fmt(row.pSwing, row.pSwing < 0.01 ? 3 : 2);
   var how = "Tested on the " + H.elections + " federal elections from " + H.firstYear + " to " + H.lastYear + ": the implied two-party vote of the polls around each month before polling day, set against the result."
-    + " Their swing from the last result has a significant correlation with the swing on polling day (p < 0.05) only within " + H.signal + " months of polling day, and taken as read they beat “no change since the last election” only in the final " + plural(H.raw, "month") + "."
+    + " Their swing from the last result has a significant correlation with the swing at the election (p < 0.05) only within " + H.signal + " months of polling day, and taken as read they beat “no change since the last election” only in the final " + plural(H.raw, "month") + "."
     + (row.m === 0 ? " In the final month, r = " : " At " + plural(row.m, "month") + " out, r = ") + fmt(row.rSwing, 2) + " (" + pTxt + ", " + row.n + " elections).";
   return { band: band, days: days, lead: lead, body: body, how: how };
 }
