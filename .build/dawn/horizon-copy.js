@@ -45,7 +45,7 @@ function horizonNote(H, E, today) {
   var band, body;
   if (m > H.signal) {
     band = "none";
-    body = "Polls this far out do not predict election results. " + since + "the swing they have shown has had no significant correlation with the swing at the election.";
+    body = "Polls this far out don’t predict election results. " + since + "the swing they have shown has had no significant correlation with the swing at the election.";
   } else if (m > H.raw) {
     band = "partial";
     body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they have shown has lasted to the election.";
