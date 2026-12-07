@@ -15,13 +15,13 @@
    - The OECD's server fails at times: the figures on file stand (none yet: `incomes` is null and the
      chart leaves that view out), with a `warning` line, and the BIS's still file. Stale
      fails the daily pass, so a series never yet read isn't stale until FIRST_READ_BY.
-   - --check never writes; --fixture-dir <dir> reads oecd.csv and bis.csv there instead */
+   - --check never writes; --fixture-dir <dir> reads oecd.xml and bis.csv there instead */
 import { readFileSync, existsSync } from "node:fs";
 import { TRACKER_UA, FETCH_TRIES, writeAtomic } from "./extract-common.mjs";
 
 const OUT = "data/house-prices.json";
 export const URLS = {
-  oecd: "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/AUS.Q.HPI_YDH.?format=csvfilewithlabels",
+  oecd: "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/AUS.Q.HPI_YDH.IX/all",
   bis: "https://stats.bis.org/api/v1/data/WS_SPP/Q..R.628?format=csv",
 };
 /* the BIS's code for each, and the name drawn */
@@ -66,6 +66,29 @@ export function quarterly(csv, want = {}) {
   return Object.fromEntries(Object.entries(by).map(([k, m]) => [k, [...m.keys()].sort().map((d) => [d, m.get(d)])]));
 }
 
+/* the OECD's native GenericData form, for when its CSV conversion fails */
+export function quarterlyXml(xml, want = {}) {
+  const by = {};
+  for (const [, series] of xml.matchAll(/<generic:Series\b([\s\S]*?)<\/generic:Series>/g)) {
+    const keyText = series.split("</generic:SeriesKey>")[0];
+    const key = Object.fromEntries([...keyText.matchAll(/<generic:Value\b[^>]*\bid="([^"]+)"[^>]*\bvalue="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+    if (Object.entries(want).some(([k, w]) => key[k] !== w)) continue;
+    for (const [, obs] of series.matchAll(/<generic:Obs\b([\s\S]*?)<\/generic:Obs>/g)) {
+      const t = /<generic:ObsDimension\b[^>]*\bvalue="([^"]+)"/.exec(obs)?.[1];
+      const v = /<generic:ObsValue\b[^>]*\bvalue="([^"]+)"/.exec(obs)?.[1];
+      if (v === undefined || v === "" || v === "NaN") continue;
+      const q = /^(\d{4})-(Q[1-4])$/.exec(t || "");
+      if (!q) throw new Error("not a quarter: " + t);
+      const date = q[1] + "-" + END[q[2]];
+      const a = key.REF_AREA;
+      (by[a] ||= new Map());
+      if (by[a].has(date)) throw new Error("two series for " + a + " at " + date);
+      by[a].set(date, Math.round(Number(v) * 100) / 100);
+    }
+  }
+  return Object.fromEntries(Object.entries(by).map(([k, m]) => [k, [...m.keys()].sort().map((d) => [d, m.get(d)])]));
+}
+
 const quarterNo = (d) => +d.slice(0, 4) * 4 + Math.ceil(+d.slice(5, 7) / 3) - 1;
 /* a series as it is filed: its first quarter and a value a quarter after it. A gap ends it: only
    the unbroken run up to the newest quarter is kept */
@@ -99,7 +122,7 @@ export function guard(next, before) {
 
 async function pull(id) {
   const i = process.argv.indexOf("--fixture-dir");
-  if (i >= 0) return readFileSync(process.argv[i + 1] + "/" + id + ".csv", "utf8");
+  if (i >= 0) return readFileSync(process.argv[i + 1] + "/" + id + (id === "oecd" ? ".xml" : ".csv"), "utf8");
   let last;
   for (let n = 0; n < FETCH_TRIES; n++) {
     try {
@@ -114,7 +137,7 @@ async function pull(id) {
 async function main() {
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
   let oecd = null;
-  try { oecd = quarterly(await pull("oecd"), { MEASURE: "HPI_YDH" }).AUS; }
+  try { oecd = quarterlyXml(await pull("oecd"), { MEASURE: "HPI_YDH" }).AUS; }
   catch (e) { console.log("warning OECD not read (" + e.message + "); the figures on file stand"); }
   const bis = quarterly(await pull("bis"));
   const unknown = Object.keys(bis).filter((k) => !AREAS[k] && !AGGREGATES.has(k));

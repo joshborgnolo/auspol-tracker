@@ -2059,6 +2059,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(HP.guard({ ...PRICEDATA, incomes: null }, { ...PRICEDATA, incomes: { from: "1970-03-31", v: [1] } }).length > 0, "prices: incomes, once read, may not be lost");
     const csv = 'REF_AREA,TIME_PERIOD,OBS_VALUE,MEASURE,Label\nAU,2000-Q2,2,X,"a, b"\nAU,2000-Q1,1,X,c\nAU,2000-Q1,9,Y,d\nNZ,2000-Q1,,X,e';
     eq(JSON.stringify(HP.quarterly(csv, { MEASURE: "X" })), JSON.stringify({ AU: [["2000-03-31", 1], ["2000-06-30", 2]] }), "prices: quarters in order, the measure asked for alone");
+    const oxml = '<message:GenericData xmlns:generic="urn:sdmx"><message:DataSet>'
+      + '<generic:Series><generic:SeriesKey><generic:Value id="REF_AREA" value="AU"/><generic:Value id="MEASURE" value="X"/></generic:SeriesKey>'
+      + '<generic:Obs><generic:ObsDimension id="TIME_PERIOD" value="2000-Q2"/><generic:ObsValue value="2"/></generic:Obs>'
+      + '<generic:Obs><generic:ObsDimension id="TIME_PERIOD" value="2000-Q1"/><generic:ObsValue value="1"/></generic:Obs>'
+      + '<generic:Obs><generic:ObsDimension id="TIME_PERIOD" value="2000-Q3"/><generic:ObsValue/></generic:Obs></generic:Series>'
+      + '<generic:Series><generic:SeriesKey><generic:Value id="REF_AREA" value="AU"/><generic:Value id="MEASURE" value="Y"/></generic:SeriesKey>'
+      + '<generic:Obs><generic:ObsDimension id="TIME_PERIOD" value="2000-Q1"/><generic:ObsValue value="9"/></generic:Obs></generic:Series>'
+      + '</message:DataSet></message:GenericData>';
+    eq(JSON.stringify(HP.quarterlyXml(oxml, { MEASURE: "X" })), JSON.stringify({ AU: [["2000-03-31", 1], ["2000-06-30", 2]] }), "prices: the OECD's native XML reads like its CSV");
     eq(JSON.stringify(HP.run([["2000-03-31", 1], ["2000-09-30", 2], ["2000-12-31", 3]])), JSON.stringify({ from: "2000-09-30", v: [2, 3] }), "prices: a gap ends a series");
     const unread = { incomes: null, real: "2026-06-30" };
     eq(HP.staleSeries(unread, Date.parse("2026-12-01")).join(), "", "prices: unread incomes don't fail the daily pass before their day");
