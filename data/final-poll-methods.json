@@ -615,7 +615,13 @@
    "evidence": "Goot's final-polls table identifies ARS as CATI, landline only; Morgan's contemporaneous comparison also places ARS among the telephone rivals. No sample-selection design is published.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+     "label": "Age, 5 Oct 1998"
+    }
+   ]
   },
   {
    "year": 1998,
@@ -658,7 +664,13 @@
    "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+     "label": "Age, 5 Oct 1998"
+    }
+   ]
   },
   {
    "year": 1998,
