@@ -3458,6 +3458,15 @@
     "slug": "10396-roy-morgan-business-confidence-october-2026",
     "fwm": "2026-10",
     "n": 1332
+   },
+   {
+    "date": "2026-12-08",
+    "v": 72.1,
+    "chg": -9.6,
+    "url": "https://www.roymorgan.com/findings/10426-roy-morgan-business-confidence-november-2026",
+    "slug": "10426-roy-morgan-business-confidence-november-2026",
+    "fwm": "2026-11",
+    "n": 1180
    }
   ]
  },
@@ -4126,6 +4135,19 @@
     "n": 296,
     "fwStart": "2026-10-24",
     "fwEnd": "2026-10-31"
+   },
+   {
+    "date": "2026-12-08",
+    "v": -19,
+    "chg": -4,
+    "cond": -11,
+    "condChg": -9,
+    "ym": "2026-11",
+    "url": "https://www.nab.com.au/news/economy-markets/nab-monthly-business-survey--business-conditions-hit-new-low-in-",
+    "slug": "nab-monthly-business-survey--business-conditions-hit-new-low-in-",
+    "n": 415,
+    "fwStart": "2026-11-21",
+    "fwEnd": "2026-11-28"
    }
   ]
  },

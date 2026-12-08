@@ -408,10 +408,10 @@
       "prim|alp": "Labor’s primary vote"
     },
     "conf": {
-      "business": 81.7,
+      "business": 72.1,
       "consumer": 67,
       "demosauConsumer": 38.7,
-      "nabBusiness": -15,
+      "nabBusiness": -19,
       "westpacConsumer": 78.2
     }
   },
@@ -1438,6 +1438,12 @@
       "label": "8 Dec 2026",
       "kind": "conf",
       "text": "Economic sentiment: ANZ–Roy Morgan consumer confidence 69.5 → 67.0."
+    },
+    {
+      "date": "2026-12-08",
+      "label": "8 Dec 2026",
+      "kind": "conf",
+      "text": "Economic sentiment: Roy Morgan business confidence 81.7 → 72.1; NAB business confidence −15 → −19."
     }
   ]
 }
