@@ -2735,6 +2735,16 @@
     "n": 1018,
     "fwStart": "2026-11-23",
     "fwEnd": "2026-11-29"
+   },
+   {
+    "date": "2026-12-08",
+    "v": 67,
+    "chg": -2.5,
+    "url": "https://www.roymorgan.com/findings/10125-anz-roy-morgan-consumer-confidence-december-8",
+    "slug": "10125-anz-roy-morgan-consumer-confidence-december-8",
+    "n": 1019,
+    "fwStart": "2026-11-30",
+    "fwEnd": "2026-12-06"
    }
   ]
  },
