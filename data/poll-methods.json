@@ -3,31 +3,31 @@
  "houses": {
   "YouGov": {
    "mode": "Online",
-   "sampling": "Online research panel, quotas on the weighting frame and past vote",
+   "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_25_APC_Methodology_Statement_03_12_26.pdf"
   },
   "Newspoll": {
    "mode": "Online",
-   "sampling": "Online research panel, quotas loosely based on the weighting frame",
+   "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://pyxispolling.com/api.php/images/document/29512003/NewspollMethodologyStatement23November2026byPyxis-WPUE81Z70vMWIidssO-lkw.pdf"
   },
   "Essential": {
    "mode": "Online",
-   "sampling": "Online panel supplied by Pureprofile, quotas on age, gender and location",
+   "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf"
   },
   "DemosAU": {
    "mode": "Online",
-   "sampling": "Internet panels",
+   "sampling": "Online panel",
    "tier": "stated",
    "url": "https://demosau.com/wp-content/uploads/2026/11/DemosAU_National_Poll_November_2026_Methodology_Statement.pdf"
   },
   "RedBridge/Accent": {
    "mode": "Online",
-   "sampling": "Online panel, quotas on age, gender, location, education and past vote",
+   "sampling": "Quota sample from an online panel",
    "tier": "stated",
    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf"
   },
@@ -39,7 +39,7 @@
   },
   "EMRS (Tas)": {
    "mode": "Telephone and online",
-   "sampling": "Quotas on age, gender and location",
+   "sampling": "Quota sample",
    "tier": "stated",
    "url": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20Nov%202026.pdf"
   },

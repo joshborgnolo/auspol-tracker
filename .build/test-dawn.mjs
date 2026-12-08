@@ -309,6 +309,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(!pollHeading({ ...E, h: "Ipsos", se: null, eb: "missing" }).includes("<a "), "a house with no filing page stays unlinked");
   {
     const MM = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "poll-methods.json"), "utf8")).houses, polls = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
+    ok(Object.values(MM).every((m) => m.sampling == null || /^(Quota sample|Online panel)/.test(m.sampling)) && Object.values(MM).every((m) => !/weight|pureprofile/i.test(m.sampling || "")), "sampling says how respondents were selected, never how the figures were weighted or who supplied the panel");
     ok(Object.values(MM).every((m) => /^(Online|Telephone|Face-to-face|SMS)(,| and |$)/.test(m.mode) && !/panel|CATI|CAWI/i.test(m.mode)), "modes use one plain vocabulary: panels are sampling, CATI and CAWI are jargon");
     ok(Object.values(MM).every((m) => m.mode && /^https:\/\//.test(m.url) && ["stated", "era"].includes(m.tier)), "every listed house names its interview mode, a tier and an https source");
     ok(polls.includes("function methodLine(p)") && polls.includes("b.push(methodLine(p));"), "the opened poll's Sources and fieldwork gives interview mode and sampling");
