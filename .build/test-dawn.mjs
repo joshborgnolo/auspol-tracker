@@ -312,6 +312,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(Object.values(MM).every((m) => m.sampling == null || /^(Quota sample|Online panel)/.test(m.sampling)) && Object.values(MM).every((m) => !/weight|pureprofile/i.test(m.sampling || "")), "sampling says how respondents were selected, never how the figures were weighted or who supplied the panel");
     ok(Object.values(MM).every((m) => /^(Online|Telephone|Face-to-face|SMS)(,| and |$)/.test(m.mode) && !/panel|CATI|CAWI/i.test(m.mode)), "modes use one plain vocabulary: panels are sampling, CATI and CAWI are jargon");
     ok(Object.values(MM).every((m) => m.mode && /^https:\/\//.test(m.url) && ["stated", "era"].includes(m.tier)), "every listed house names its interview mode, a tier and an https source");
+    ok(Object.values(MM).filter((m) => m.tier === "stated" && m.weighting === undefined).length === 0 && Object.values(MM).every((m) => m.weighting == null || /weight/i.test(m.weighting)), "each house's weighting is stated or explicitly null");
     ok(polls.includes("function methodLine(p)") && polls.includes("b.push(methodLine(p));"), "the opened poll's Sources and fieldwork gives interview mode and sampling");
     ok(polls.includes('"methods":{"YouGov"'), "the polls data carries the per-house methods");
   }
