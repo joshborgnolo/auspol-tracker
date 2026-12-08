@@ -172,7 +172,8 @@
    "fieldStart": "1987-07-04",
    "fieldEnd": "1987-07-05",
    "n": 4199,
-   "evidence": "The 8 July report calls this the final 1987-election Morgan Gallup poll, conducted last weekend with 4,199 voters: ALP 48, Coalition 44, Democrats 7. It supersedes the distinct 27–28 June wave; no undecided share or treatment is stated."
+   "evidence": "The 8 July report calls this the final 1987-election Morgan Gallup poll, conducted last weekend with 4,199 voters: ALP 48, Coalition 44, Democrats 7. It supersedes the distinct 27–28 June wave; no undecided share or treatment is stated. The Herald's election-day front page (hosted here) reports a later Morgan Gallup survey of 1,542 people interviewed across Australia on Wednesday and Thursday nights (8–9 July), with Labor's lead down to 2 points from 4 the weekend before. It prints no party primaries, so the row stays on the 4–5 July wave, whose full figures are published.",
+   "corroboration": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf"
   },
   {
    "year": 1984,

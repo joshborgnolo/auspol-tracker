@@ -764,7 +764,17 @@
    "methodUrl": "https://trove.nla.gov.au/newspaper/article/118142424",
    "evidence": "The exact final campaign wave is Morgan Gallup's 4–5 July face-to-face poll. Morgan's 1985 method review describes its era's probability clusters of 10 using randomly selected addresses and adjoining dwellings.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/118142424",
+     "label": "Canberra Times, 8 Jul 1987"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
+     "label": "Herald, 11 Jul 1987"
+    }
+   ]
   },
   {
    "year": 1984,
