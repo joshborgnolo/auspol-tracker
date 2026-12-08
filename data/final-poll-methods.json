@@ -695,11 +695,12 @@
    "firm": "Saulwick",
    "mode": "Telephone",
    "modeTier": "stated",
-   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot records Saulwick as CATI, landline only. His contemporaneous AFR review puts the last wave on Friday evening. The university catalogue does not expose a selection design.",
+   "methodUrl": "https://www.newspapers.com/image/120054210/",
+   "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "alternateMethodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party"
   },
   {
    "year": 1993,

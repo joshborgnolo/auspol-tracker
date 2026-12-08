@@ -132,7 +132,11 @@
    "publisher": "The Sydney Morning Herald, via Newspapers.com",
    "published": "1993-03-13",
    "corroboration": "https://archives.library.unimelb.edu.au/nodes/view/327612",
-   "evidence": "Primary source located by the user: contemporaneous SMH page 8, 13 March 1993. The page has not yet been captured in a readable PDF/JPEG, so its figures are not represented here as independently verified. SAUL00777, the university's unpublished final-poll tables and questionnaire, remains corroboration; fieldwork, sample and undecided details stay unfilled until the scan can be read."
+   "evidence": "Read from the scan: the Herald's 'About the poll' box gives date 12 March, sample 1,000, coverage national, method telephone. Primary shares (Labor 46, Coalition 44 = Liberal 40 + National 4, Democrat 5, Independent 2, Other 3) sum to 100. The question asked which party the respondent would probably vote for; those answering don't know were asked which party they were leaning towards. Denis Muller's companion piece says the undecided fell to about 8% after that pressing (earlier waves ran 15–20% before it). The box does not say whether the 8% are excluded from the table; the table's 100% total implies they are. SAUL00777 at the University of Melbourne remains corroboration.",
+   "fieldStart": "1993-03-12",
+   "fieldEnd": "1993-03-12",
+   "n": 1000,
+   "undText": "about 8% still undecided after being pressed for a lean"
   },
   {
    "year": 1996,
