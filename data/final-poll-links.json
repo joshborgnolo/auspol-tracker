@@ -932,7 +932,8 @@
    "n": 2000,
    "und": 7,
    "undecided": "Seven percent undecided is printed as its own line; the shares (Labor 49, Government 39, Democrats 4, others 1) sum to 93 and are not redistributed.",
-   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives Spectrum's 27 February wave, a sample of 2,000: Labor 49, Government 39, Democrats 4, others 1, undecided 7."
+   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives Spectrum's 27 February wave, a sample of 2,000: Labor 49, Government 39, Democrats 4, others 1, undecided 7. The Herald's 3 March 1983 page 10 ('Latest polls show Labor well ahead', hosted here) reports the same poll: 2,000 voters, published in The Australian, Opposition 49 to Government 39.",
+   "corroboration": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf"
   },
   {
    "year": 1983,
@@ -944,7 +945,8 @@
    "fieldStart": "1983-02-26",
    "fieldEnd": "1983-02-27",
    "n": 2183,
-   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives McNair Anderson's APOP Gallup wave of 26–27 February, sample 2,183: Labor 52, Government 41, Democrats 7. Others and undecided are blank in the table, which says they were distributed among the parties."
+   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives McNair Anderson's APOP Gallup wave of 26–27 February, sample 2,183: Labor 52, Government 41, Democrats 7. Others and undecided are blank in the table, which says they were distributed among the parties. The Herald's 3 March 1983 page 10 ('Latest polls show Labor well ahead', hosted here) reports the same poll: taken 'last weekend from a sample of more than 2,000 voters', Labor 52 to the coalition's 41, with an average swing of 5 per cent in 25 key seats.",
+   "corroboration": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf"
   }
  ]
 }
