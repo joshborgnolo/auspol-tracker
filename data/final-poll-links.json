@@ -330,7 +330,11 @@
    "published": "1946-09-27",
    "fieldEnd": "1946-09-21",
    "undecided": "The 84 non-answerers were set aside: Labour 54, Liberal-Country 44 and Independents etc. 2 total 100. Nearly 2,000 is an approximate interview count, not an exact sample size.",
-   "evidence": "The 27 September 1946 report's historical table labels the poll 21 September and prints Labour 54, Liberal-Country 44 and Independents etc. 2; 84 people did not answer."
+   "evidence": "The 27 September 1946 report's historical table labels the poll 21 September and prints Labour 54, Liberal-Country 44 and Independents etc. 2; 84 people did not answer. The Herald's 30 September 1946 follow-up, on how the poll compared with the count, says the Labor figure was based on 'the answers of 2000 people interviewed a week before the election' (54 against 54.9 counted, Labor and Communist combined), which fixes the sample at about 2,000.",
+   "n": 2000,
+   "nApprox": true,
+   "nText": "nearly 2,000",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/245526951"
   },
   {
    "year": 2025,
