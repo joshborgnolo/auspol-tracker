@@ -1,14 +1,20 @@
 {
   "house": "pollbludger",
-  "generated": "2026-12-04T22:09:04.499Z",
+  "generated": "2026-12-08T03:44:35.762Z",
   "cases": [
-    "pending:1844"
+    "pending:1845",
+    "pending:1846"
   ],
   "decisions": [
     {
-      "case": "pending:1844",
+      "case": "pending:1845",
       "action": "never_file",
-      "reason": "The identical sample and primary figures match the canonical 22 November DemosAU wave, so this is the same wave on a different date basis."
+      "reason": "The identical sample and all four primaries match the canonical 16–19 November Newspoll under a different feed date basis."
+    },
+    {
+      "case": "pending:1846",
+      "action": "never_file",
+      "reason": "The identical sample and all four primaries match the canonical 18–22 November DemosAU wave under a different feed date basis."
     }
   ]
 }

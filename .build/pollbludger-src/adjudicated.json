@@ -8,5 +8,15 @@
     "action": "never_file",
     "decided": "2026-12-04",
     "reason": "The identical sample and primary figures match the canonical 22 November DemosAU wave, so this is the same wave on a different date basis."
+  },
+  "1845": {
+    "action": "never_file",
+    "decided": "2026-12-08",
+    "reason": "The identical sample and all four primaries match the canonical 16–19 November Newspoll under a different feed date basis."
+  },
+  "1846": {
+    "action": "never_file",
+    "decided": "2026-12-08",
+    "reason": "The identical sample and all four primaries match the canonical 18–22 November DemosAU wave under a different feed date basis."
   }
 }
