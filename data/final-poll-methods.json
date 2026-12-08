@@ -1233,6 +1233,57 @@
      "label": "Herald, 4 Mar 1983"
     }
    ]
+  },
+  {
+   "year": 1977,
+   "firm": "ANOP",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "evidence": "The Age's 12 December 1977 round-up gives ANOP's fieldwork dates (1–2 December) but no interview mode, selection design or weighting.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+     "label": "Age, 12 Dec 1977"
+    }
+   ]
+  },
+  {
+   "year": 1977,
+   "firm": "McNair Anderson",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "evidence": "The Age's 12 December 1977 round-up says the Gallup Poll sampled the weekend before the election; it does not state the interview mode, selection design or weighting.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+     "label": "Age, 12 Dec 1977"
+    }
+   ]
+  },
+  {
+   "year": 1977,
+   "firm": "Saulwick",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+   "evidence": "The Age's 9 December 1977 report describes a weekend interview round and a Wednesday re-interview of 228 voters; it does not state the interview mode, selection design or weighting.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+     "label": "Age, 9 Dec 1977"
+    }
+   ]
   }
  ]
 }

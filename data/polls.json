@@ -14014,6 +14014,20 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-12-02",
+        "firm": "ANOP",
+        "lnp": 43,
+        "alp": 42.5,
+        "grn": null,
+        "onp": null,
+        "dem": 11,
+        "dlp": null,
+        "oth": 3.5,
+        "tpp_lnp": 50.4,
+        "tpp_alp": 49.6,
+        "tppEra": "1975"
+      },
+      {
         "date": "1977-12-04",
         "firm": "Morgan",
         "lnp": 46,
@@ -14025,6 +14039,34 @@
         "oth": 1,
         "tpp_lnp": 51.9,
         "tpp_alp": 48.1,
+        "tppEra": "1975"
+      },
+      {
+        "date": "1977-12-04",
+        "firm": "McNair Anderson",
+        "lnp": 46,
+        "alp": 41,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": 1,
+        "oth": 1,
+        "tpp_lnp": 53.4,
+        "tpp_alp": 46.6,
+        "tppEra": "1975"
+      },
+      {
+        "date": "1977-12-07",
+        "firm": "Saulwick",
+        "lnp": 47,
+        "alp": 39.7,
+        "grn": null,
+        "onp": null,
+        "dem": 10.8,
+        "dlp": 0.8,
+        "oth": 1.7,
+        "tpp_lnp": 54,
+        "tpp_alp": 46,
         "tppEra": "1975"
       },
       {
@@ -63960,7 +64002,10 @@
     "1990|Saulwick": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share.",
     "1983|McNair Anderson": "Last wave from the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb, 2,183); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none.",
     "1983|Spectrum": "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none.",
-    "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties."
+    "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties.",
+    "1977|ANOP": "Final ANOP wave from the Age's 12 December 1977 round-up (fieldwork 1-2 December, reported in the National Times): Liberal/NCP 43, Labor 42.5, Democrats 11, others 3.5 (DLP included). The Age says the other three houses showed a drift from Labor to the coalition after ANOP's fieldwork. 2PP is implied last-election-flows (FLOW_ERAS[1975]).",
+    "1977|McNair Anderson": "The Gallup Poll conducted by Australian Public Opinion Polls (the McNair Anderson house of the 1983 table), published in the Sun and the Herald on Friday 9 December 1977: Liberal/NCP 46, Labor 41, Democrats 10, DLP 1, others 1 (Age, 12 Dec 1977, p15). An earlier release, in the Herald of 8 December, had Labor 42 and others 2 from the same weekend, with the Herald's own two-party figure of 53-47. 2PP here is implied last-election-flows (FLOW_ERAS[1975]).",
+    "1977|Saulwick": "The Age Poll, conducted for the Age by Irving Saulwick and Associates (Age, 9 Dec 1977, p1; 12 Dec, p15): Liberal/NCP 47.0, Labor 39.7, Democrats 10.8, DLP 0.8, others 1.7. Sampled the weekend of 3-4 December and re-interviewed 228 voters on Wednesday 7 December, who had been interviewed the previous weekend. The date is the end of the re-interview. 2PP is implied last-election-flows (FLOW_ERAS[1975])."
   },
   "fallbackApproval": [
     {
