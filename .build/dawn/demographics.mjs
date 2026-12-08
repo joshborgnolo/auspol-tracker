@@ -74,6 +74,8 @@ export function demographicCharts(demographics) {
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
     const chart = { ...facet, houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+      samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
+      polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
       halfWidths: partyKeys.map((k) => groups.map((g) => g.ci[k])) };
     chart.pairs = partyKeys.map((_, p) => curves(chart, p));
@@ -188,8 +190,29 @@ function phoneGrid({ label, groups, votes, halfWidths, pairs }, top) {
   return `<div class="gm" style="--n:${n}">${[[0, 1], [2, 3]].map((band) => `<div class="gm-band">${names}${band.map(party).join("")}</div>`).join("")}</div>`;
 }
 
+
+/* The generation panel's line chart (drawn in the page by template-demographics.html's .gl script):
+   one line per party across the generations, a translucent 95% bar at each point, labelled at both
+   ends. What the page needs is data: the figures and which interior peaks are worth a label. A peak
+   is labelled only when it clears the same test as the curves, against both ends. */
+export function lineData(chart) {
+  const n = chart.groups.length;
+  const peaks = partyKeys.flatMap((_, p) => {
+    const v = chart.votes[p], i = v.indexOf(Math.max(...v));
+    return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
+  });
+  return { groups: chart.groups, peaks,
+    parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p] })) };
+}
+function lineFigure(chart, label) {
+  const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.groups.map((g, i) => `${g} ${chart.votes[p][i].toFixed(1)}%`).join(", ")}`).join(". ");
+  const data = JSON.stringify(lineData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between generations."></svg></figure>`;
+}
+
 function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
+  const lines = id === "generation" ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
   const axis = 237, track = 458, step = 61;
   const scale = value => value * track / top;
@@ -223,10 +246,12 @@ function panel(chart, { month, top }) {
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
-    <div class="gg-plots">${plots}</div>
-    ${phoneGrid(chart, top)}
-    <p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
-    <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>
+    ${lines ? lineFigure(chart, label) : `<div class="gg-plots">${plots}</div>
+    ${phoneGrid(chart, top)}`}
+    ${lines ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. This compares generations as they are today: it does not show people changing their vote as they age.</p>
+    <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents in all. The model’s data carries no field dates for them.</p>`
+    : `<p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
+    <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${["Labor","One Nation","Coalition","Greens"].map(p => `<th scope="col">${p}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
