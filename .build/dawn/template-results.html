@@ -53,7 +53,8 @@
 @media(min-width:1100px){.pv-tbl .un-s{display:none}.pv-tbl .un-b{display:inline}}
 .pv-tbl th.un,.pv-tbl td.un{text-align:left;padding-left:10px}
 .pv-tbl td.un small{line-height:1.15}
-@media(max-width:599px){.pv-tbl col.nm{width:24%}.pv-tbl col.un{width:11%}.pv-tbl table th,.pv-tbl table td{padding-right:1px}.pv-tbl td b{font-size:12.5px}.pv-tbl td small{font-size:10px}.pv-tbl thead th{font-size:9.5px;padding-left:0}.pv-tbl tbody th{font-size:11.5px}.pv-tbl .poll-name i{margin-left:1px;font-size:9px}.pv-tbl th.un,.pv-tbl td.un{padding-left:6px}.pv-tbl td.un small{font-size:9.5px}}
+@media(max-width:599px){.pv-tbl col.nm{width:27%}.pv-tbl col.un{width:8.5%}.pv-tbl table th,.pv-tbl table td{padding-right:1px}.pv-tbl td b{font-size:12.5px}.pv-tbl td small{font-size:10px}.pv-tbl thead th{font-size:9.5px;padding-left:0}.pv-tbl tbody th{font-size:11.5px}.pv-tbl .poll-name i{margin-left:1px;font-size:9px}.pv-tbl th.un,.pv-tbl td.un{padding-left:6px}.pv-tbl td.un small{font-size:9.5px}}
+@media(max-width:380px){.pv-tbl col.nm{width:31%}.pv-tbl .un{padding-left:0;padding-right:0;text-align:center}.pv-tbl table td{padding-left:0}.pv-tbl table th[scope=col]{padding-left:0;padding-right:4px;font-size:11.5px}}
 .pv-tbl th,.pv-tbl td{padding:0 0 0 2px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--rule);line-height:1.12}
 .pv-tbl thead th{font:600 12px/1.2 var(--sans);color:var(--c,var(--mute));padding-bottom:4px;border-bottom-color:var(--rule2)}
 .pv-tbl thead th:first-child{text-align:left}
@@ -355,7 +356,7 @@ function undTreatment(r){
 function undShare(r){return r.und!=null?(r.und%1?r.und.toFixed(1):Math.round(r.und))+'%':(r.base==='F'?'0%':null)}
 function undCell(r){
   const v=undShare(r);
-  return `<td class="un"><b${v?'':' title="Not published"'}>${v||'–'}</b></td>`;
+  return `<td class="un"><b${v?'':' title="Not published"'}>${v?v.replace('%',''):'–'}</b></td>`;
 }
 function undFact(r){
   const v=undShare(r),t=undTreatment(r);
