@@ -791,6 +791,10 @@
     {
      "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
      "label": "Herald, 11 Jul 1987"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
+     "label": "Herald, 10 Jul 1987"
     }
    ]
   },
@@ -824,6 +828,10 @@
     {
      "url": "https://nla.gov.au/nla.obj-1604878659",
      "label": "Bulletin, 15 Mar 1983"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1983-03-05_page-14.pdf",
+     "label": "The Age, 5 Mar 1983"
     }
    ]
   },

@@ -530,6 +530,16 @@
     "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf (SMH 13 March 1993, p8: 'About the poll' question wording; Muller: undecided fell to about 8% after pressing)"
    ],
    "note": "Undecided respondents were asked which party they were leaning towards; about 8% stayed undecided and the published primaries sum to 100, so they are set aside."
+  },
+  {
+   "year": 1987,
+   "firm": "Roy Morgan",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf (SMH 10 Jul 1987, p10 Poll Watch, Ernie Chaples: 'All surveys redistribute undecided votes to the parties')"
+   ],
+   "note": "The Herald's Poll Watch footnote covers every survey in its table, including Morgan-Gallup's 4–5 July face-to-face poll for the Bulletin."
   }
  ]
 }
