@@ -593,7 +593,7 @@ function methodLine(p){
   const m=(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')];
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
-  return '<p>Interview mode: '+esc(m.mode)+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
+  return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
 }
 function detail(p){
   const b=[],sec=[];

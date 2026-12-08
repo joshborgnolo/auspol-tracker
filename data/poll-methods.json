@@ -1,5 +1,5 @@
 {
- "_note": "Interview mode (how the interview was administered) and sampling (how respondents were selected, never how figures were weighted); weighting is what was done to the sample afterwards by house, for the polls table's 'Sources and fieldwork'. tier: stated = the house's own current methodology statement or release; era = its last disclosed method (not restated for each wave). A house not listed here has no method this site has read: the table says 'not stated'. Checked 2026-12-08 against the linked statements.",
+ "_note": "Interview mode (how the interview was administered) and sampling (how respondents were selected, never how figures were weighted); weighting is what was done to the sample afterwards by house, for the polls table's 'Sources and fieldwork'. tier: stated = the house's own current methodology statement or release; era = its last disclosed method (not restated for each wave). A house not listed here has no method this site has read: the table says 'not stated'. Gaps filled 2026-12-09 from the statements linked; a field with no source stays null and the page says 'not stated'. Checked 2026-12-08 against the linked statements.",
  "houses": {
   "YouGov": {
    "mode": "Online",
@@ -56,7 +56,7 @@
    "tier": "era",
    "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
    "note": "Polling manager Julian McCrann told The Guardian (May 2025) that Roy Morgan interviews about 1,500 Australians a week in three modes: online, telephone and face-to-face. Sampling design not stated.",
-   "weighting": null
+   "weighting": "Weighted on sex, age, area, and 2022 vote (method not stated)"
   },
   "Roy Morgan (SMS)": {
    "mode": "SMS",
@@ -67,17 +67,52 @@
   },
   "Resolve": {
    "mode": "Online and telephone",
-   "sampling": null,
+   "sampling": "Online panel and telephone (telephone selection not stated)",
    "tier": "era",
    "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
    "weighting": null
   },
   "Freshwater": {
    "mode": "Online",
+   "sampling": "Online panel",
+   "tier": "stated",
+   "url": "https://freshwaterstrategy.com/wp-content/uploads/Data-Tables-News-Australia-Freshwater-Strategy-Federal-Poll-300326.xlsx",
+   "weighting": "Weighted on age by sex, education, state, and 2025 federal election vote (method not stated)"
+  },
+  "Agenda C Synesis": {
+   "mode": "Online",
    "sampling": null,
+   "weighting": "Weighted on age, gender, and location (method not stated)",
+   "tier": "stated",
+   "url": "https://www.spectator.com.au/?p=10930215"
+  },
+  "Spectre Strategy": {
+   "mode": null,
+   "sampling": null,
+   "weighting": "Weighted (method not stated)",
    "tier": "era",
-   "url": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
-   "weighting": null
+   "url": "https://www.spectrestrategy.com/s/Political-Update-November-26-Spectre-Strategy.pdf"
+  },
+  "Fox & Hedgehog": {
+   "mode": "Online",
+   "sampling": "Online panel",
+   "weighting": "Rim weighting on age by gender by education, region, income, and state by 2025 federal vote",
+   "tier": "stated",
+   "url": "https://drive.google.com/file/d/1AqnfByNKcQKiRDKisB3PzFBivz6PE0Mb/view"
+  },
+  "SEC Newgate": {
+   "mode": "Online",
+   "sampling": "Online panel",
+   "weighting": "Weighted on age, gender, location, and occupation (method not stated)",
+   "tier": "stated",
+   "url": "https://www.secnewgate.com.au/wp-content/uploads/2026/09/NGR-2203003-MOTN-Methodology-Disclosure-Statement-September-2026.pdf"
+  },
+  "Morning Consult": {
+   "mode": "Online",
+   "sampling": null,
+   "weighting": "Weighted (method not stated)",
+   "tier": "era",
+   "url": "https://pro-assets.morningconsult.com/wp-uploads/2023/10/MCPI_MethodologyPrimer_Global.pdf"
   }
  }
 }

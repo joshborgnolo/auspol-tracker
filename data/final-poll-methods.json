@@ -22,8 +22,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
    "evidence": "The 1,011-person sample was recruited over online panel; quotas for age, gender, location, education and 2022 vote were used in recruitment.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Rim weighting on age, gender, education, religion, and location",
+   "weightingTier": "stated",
+   "weightingSource": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
+   "weightingQuote": "Rim weighting was used to apply interlocking weights for age, gender, education, religion and location. The efficiency of these weights was 79 per cent, providing an effective sample size of 801."
   },
   {
    "year": 2025,
@@ -33,8 +35,10 @@
    "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
    "evidence": "Goot's final-wave table records I+CATI+FtF, roughly one-third each: internet panels, computer-assisted telephone interviews and face-to-face. It does not disclose a probability, quota or blended sampling design.",
    "sampling": null,
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted on sex, age, area, and 2022 vote (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "weightingQuote": "Table 20.2 Variables used to weight data, by poll, 2025: Roy Morgan - Sex ✓, Age ✓, Area ✓, Education –, Housing –, Income –, Religion –, Vote 2022 election ✓ ... Sources: ... personal communications (others)."
   },
   {
    "year": 2025,
@@ -57,8 +61,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
    "evidence": "Exact 28 April–1 May methodology statement: online recruited from a research panel; previously recruited online participants selected to fill quotas loosely based on the weighting frame. Telephone interviews are not applicable.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
+   "weightingQuote": "Variables used in weighting & weighting method used: Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
   },
   {
    "year": 2025,
@@ -103,8 +109,10 @@
    "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
    "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure.",
    "sampling": null,
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "era",
+   "weightingSource": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
+   "weightingQuote": "Data are weighted to be representative Australian of voters."
   },
   {
    "year": 2025,
@@ -171,8 +179,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
    "evidence": "The combined disclosure's exact 18-May-22 row gives online panel sample supplied by Qualtrics, 100% online and quotas on age, gender and location. Rim weighting is separate.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Rim and cell weighting on age, gender, and location",
+   "weightingTier": "era",
+   "weightingSource": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+   "weightingQuote": "Weighting methodology RIM and cell weighting; Weighting variables Age/Gender/Location/Previous Vote (May 2022 Federal Election); Weighting target source ABS, AEC"
   },
   {
    "year": 2019,
@@ -195,8 +205,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://www.ipsos.com/en-au/labor-retains-lead-election-race-tightens",
    "evidence": "Exact release: telephone using random digit dialling, 46% mobile achieved. The 2019 inquiry documents interviewer CATI and ABS capital/rest-of-state, age and gender quotas with a 50% landline/mobile design target; selection of youngest in-scope respondents means this is not an unqualified full-probability sample. There is no online arm.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted on age, gender, location, and income (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "weightingQuote": "Weighting by age, sex, location and income; Results filtered on enrolled to vote and certain to vote"
   },
   {
    "year": 2019,
@@ -207,8 +219,10 @@
    "samplingTier": "era",
    "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
    "evidence": "The inquiry's exact row is YouGov Galaxy, Online, n=1,004. Its same-program method table identifies a non-probability online panel. The earlier 2016 online+IVR combination is not imported.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted on age by gender by region, education, and previous election voting intention (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "weightingQuote": "(1) age interlocked with gender and region (2) education (3) previous election voting intention"
   },
   {
    "year": 2019,
@@ -255,8 +269,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
    "evidence": "Exact release: automated telephone survey; 'Telephone numbers and the person within the household were selected at random'. Age and gender weighting is separate.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted on gender and age (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "weightingQuote": "This survey was conducted using an automated telephone based survey system among 2,084 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
   },
   {
    "year": 2016,
@@ -267,8 +283,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
    "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim. This is random invitation within a panel, not probability selection from the electorate.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
   },
   {
    "year": 2016,
@@ -291,8 +309,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
    "evidence": "Ipsos's exact release gives telephone using random digit dialling, with 30% mobile numbers; Goot adds live CATI interviewers and the 70% landline / 30% mobile split.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+   "weightingQuote": "The data has been weighted to reflect the population distribution."
   },
   {
    "year": 2013,
@@ -303,8 +323,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "Exact final table: telephone by trained interviewers in city and country, with 'Telephone numbers and the person within the household were selected at random'. Weighting follows separately.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "weightingQuote": "The data has been weighted to reflect the population distribution."
   },
   {
    "year": 2013,
@@ -338,8 +360,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
    "evidence": "Exact release: automated telephone survey, and 'Telephone numbers and the person within the household were selected at random'. Subsequent weighting does not change this selection statement.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted on gender and age (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
+   "weightingQuote": "This survey was conducted using an automated telephone based survey system among 3,512 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
   },
   {
    "year": 2013,
@@ -361,8 +385,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
    "evidence": "Exact report: online 1–4 September. Your Source randomly selects adults from its Australia-wide panel with a 50/50 male/female aim. This is a panel invitation draw, not population-wide probability sampling.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
+   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
   },
   {
    "year": 2013,
@@ -396,8 +422,10 @@
    "samplingTier": "stated",
    "methodUrl": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
    "evidence": "Exact 10–15 August report: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
+   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
   },
   {
    "year": 2010,
