@@ -1618,8 +1618,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1996, "Roy Morgan").v.alp, 38, "fieldwork: Morgan 1996's final-wave ALP primary");
   eq(fieldOf(1996, "Roy Morgan").v.lnp, 45, "fieldwork: Morgan 1996's final-wave Coalition primary");
   eq(fieldOf(1996, "Roy Morgan").tpp.pub[0], 47.5, "fieldwork: Morgan 1996's final-wave published 2PP");
+  eq(fieldOf(1996, "Newspoll").n, 4000, "fieldwork: Newspoll 1996 sample from contemporaneous Pollwatch, not a neighbouring wave");
+  eq(fieldOf(1996, "Newspoll").field, null, "fieldwork: 'several nights' is not promoted to an exact fieldwork window");
   eq(fieldOf(1993, "AGB McNair").field, "10–11 Mar", "fieldwork: AGB's named Wednesday–Thursday report resolves the fieldwork window");
-  ok(!LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").n, "fieldwork: AGB's partial front-page item supplies no invented sample");
+  eq(fieldOf(1993, "AGB McNair").undText, "about 7% reported undecided", "fieldwork: AGB's reported undecided share stays explicitly approximate");
+  eq(fieldOf(1993, "AGB McNair").und, null, "fieldwork: AGB's about-7% report is never converted to a precise numeric residual");
+  eq(fieldOf(1993, "AGB McNair").base, null, "fieldwork: AGB's undecided allocation rule remains unstated");
+  ok(!LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").n, "fieldwork: AGB's full contemporary accounting still supplies no exact sample");
+  eq(fieldOf(1993, "Roy Morgan").url, "https://trove.nla.gov.au/newspaper/article/127202080", "links: Morgan 1993 links the report explicitly naming its final poll and published 2PP");
+  eq(fieldOf(1993, "Roy Morgan").field, null, "fieldwork: Morgan 1993's 'final election eve' label does not create a 12 March sample window");
+  eq(fieldOf(2001, "Newspoll").url, "https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67", "links: Newspoll 2001 links the complete final-wave table, not only the aggregate archive");
+  eq(BASES.polls.find((s) => s.year === 2001 && s.firm === "Newspoll").tier, "stated", "fieldwork: Newspoll 2001's actual leaner wording is stated, not merely bracketed");
   eq(fieldOf(1998, "Newspoll").n, 2618, "fieldwork: Newspoll 1998 sample recovered from Goot");
   eq(fieldOf(2001, "Newspoll").n, 2500, "fieldwork: Newspoll 2001 sample recovered from Goot");
   eq(fieldOf(2007, "Roy Morgan").und, 3, "fieldwork: Morgan 2007 prints 3% not naming a party");

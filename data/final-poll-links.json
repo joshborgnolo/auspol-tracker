@@ -33,14 +33,14 @@
   {
    "year": 2001,
    "firm": "Newspoll",
-   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
-   "title": "Federal Newspoll Archive",
-   "publisher": "The Australian / Newspoll",
+   "url": "https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67",
+   "title": "Turning points: For whom the polls told",
+   "publisher": "Murray Goot / University of Queensland Press",
    "fieldStart": "2001-11-07",
    "fieldEnd": "2001-11-08",
    "n": 2500,
-   "corroboration": "https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67",
-   "evidence": "Goot's 2001-election table gives 7–8 Nov and n=2,500 for Coalition 46, ALP 38.5, Democrats 5.5, Greens 4, One Nation 3 and Others 3, with ALP 47 / Coalition 53 on 2PP. The archive gives the same figures; the surviving final release supplies no undecided share."
+   "corroboration": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "evidence": "Goot's Table 6.2 gives the complete exact final wave: 7–8 Nov, n=2,500, Coalition 46, ALP 38.5, Democrats 5.5, Greens 4, One Nation 3, Others 3, with ALP 47 / Coalition 53 on 2PP. The Infogram archive corroborates the same figures. Its leaner question is included in the table, but no numeric residual undecided share is printed."
   },
   {
    "year": 1998,
@@ -89,17 +89,18 @@
    "fieldEnd": "1998-10-01",
    "n": 2618,
    "corroboration": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
-   "evidence": "The Newspoll archive gives Coalition 40, ALP 44, Greens 2, One Nation 7, Democrats 5 and Independents/Other 2, totaling Other 14; and 53:47 on 2PP. Morgan's comparison confirms the fieldwork, 30 Sep–1 Oct. Goot gives n=2,618 and explains first-preference exclusion. The 1998 AFR article reports the same leading primaries on 3 October but cannot be used to set separate release timing; The Weekend Australian's 3–4 Oct issue is not the available direct source here. No exact undecided share is printed."
+   "retrospective": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
+   "evidence": "The Newspoll archive gives Coalition 40, ALP 44, Greens 2, One Nation 7, Democrats 5 and Independents/Other 2, totaling Other 14; and 53:47 on 2PP. Morgan's comparison confirms both the fieldwork and primary figures. Goot's contemporaneous review table independently gives 30 Sep–1 Oct, 40/44 (−4) and ALP 53 / Coalition 47 on 2PP, plus n=2,618 and first-preference exclusion. The 1998 AFR article repeats the 44–40 primary result, but does not supply an exact residual undecided share."
   },
   {
    "year": 1993,
    "firm": "Roy Morgan",
-   "url": "https://trove.nla.gov.au/newspaper/article/127201301",
-   "title": "Polls",
+   "url": "https://trove.nla.gov.au/newspaper/article/127202080",
+   "title": "Pollsters say result hard to predict",
    "publisher": "The Canberra Times",
-   "published": "1993-03-12",
-   "corroboration": "https://www.independent.co.uk/news/world/cliffhanger-as-australia-goes-to-polls-1497325.html",
-   "evidence": "The named Morgan report after the second debate gives ALP 51 / Coalition 49 on 2PP, the whole-point rounding of the table's 50.5–49.5. Contemporaneous Independent coverage gives ALP 44.5 and Coalition 45 but does not name the pollster. Neither source supplies fieldwork, sample size or an undecided share."
+   "published": "1993-03-15",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/126982078",
+   "evidence": "The 15 March report explicitly names Morgan Gallup's final poll and prints Labor 50.5 / Coalition 49.5 on two-party preferred. Its preceding sentence says the Coalition was ahead although those printed figures show Labor ahead by one point; the figures are retained as printed, not rewritten. April's retrospective independently calls this the final election-eve Morgan Poll. Fieldwork, exact sample and undecided treatment remain unknown: no 12 March fieldwork is inferred."
   },
   {
    "year": 1993,
@@ -111,7 +112,8 @@
    "fieldStart": "1993-03-10",
    "fieldEnd": "1993-03-11",
    "corroboration": "https://www.afr.com/politics/pilloried-mackerras-proved-the-poll-star-19930316-k5chz",
-   "evidence": "Goot's contemporaneous AFR analysis identifies AGB McNair's final Channel 9 Wednesday/Thursday-evening poll: a five-point ALP primary deficit and ALP 49.5 / Coalition 50.5 on 2PP, matching this row. The 13 March Age front page's other-polls inset independently names AGB McNair, the Wednesday–Thursday fieldwork and Coalition 48%. The supplied first page's brief AGB item stops there: it does not print ALP 43, sample size or undecided treatment."
+   "undText": "about 7% reported undecided",
+   "evidence": "AGB McNair's Wednesday–Thursday final poll is documented in two contemporaneous sources. The Age reports coalition 48% (up 2), ALP 43% (down 3), with coalition 50.5% to ALP 49.5% on 2PP. The same-day SMH analysis confirms Nine Network's AGB poll putting the Coalition at 50.5% to Labor's 49.5%, and says AGB in The Bulletin reported about 7% undecided. That approximate share does not establish an allocation rule or exact sample size; unlike AGB's separate exit poll and earlier 46–46 wave, this is the 10–11 March final."
   },
   {
    "year": 1993,
@@ -138,8 +140,10 @@
    "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
    "title": "Federal Newspoll Archive",
    "publisher": "The Australian / Newspoll",
-   "corroboration": "https://kevinbonham.blogspot.com/2021/03/the-howard-aggregation-1993-1996.html",
-   "evidence": "The archive's 29/2/1996 observation gives ALP 40.5, Coalition 48, Greens 2, Democrats 6.5 and Others 3, with ALP 46.5 / Coalition 53.5 on 2PP. It supplies no separate fieldwork window, exact sample or undecided share."
+   "n": 4000,
+   "corroboration": "https://web.archive.org.au/awa/19980809130000id_/http://www.smh.com.au/elect96/content/960305/poll-cockburn.html",
+   "retrospective": "https://kevinbonham.blogspot.com/2021/03/the-howard-aggregation-1993-1996.html",
+   "evidence": "The archive gives the exact final primaries and ALP 46.5 / Coalition 53.5 on 2PP. Cockburn's contemporaneous 4 March SMH Pollwatch says Newspoll's final poll had a 4,000 sample collected over several nights of the final week. That several-night description does not supply an exact fieldwork window; undecided and its treatment remain unstated."
   },
   {
    "year": 1996,

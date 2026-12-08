@@ -393,12 +393,12 @@
    "year": 2001,
    "firm": "Newspoll",
    "code": "D+L",
-   "tier": "bracketed",
+   "tier": "stated",
    "source": [
-    "Newspoll, 19–21 Oct 2001: http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf",
-    "https://kevinbonham.blogspot.com/2013/06/newspoll-upfront-exclusion-rates-since.html"
+    "Murray Goot, 'Turning points: For whom the polls told', 2001: The Centenary Election, Table 6.2, p. 67, https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67",
+    "Newspoll, 19–21 Oct 2001: http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf"
    ],
-   "note": "Bracketed by Newspoll's own 2001 and 2003 to 2007 releases."
+   "note": "The exact final-wave table includes 'IF “UNCOMMITTED”, TO WHICH ONE OF THESE DO YOU HAVE A LEANING?' and the published final primaries, with no remaining undecided in the reported numbers. Its numeric residual share is not given."
   },
   {
    "year": 2001,

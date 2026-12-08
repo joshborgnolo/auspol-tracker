@@ -505,8 +505,9 @@
    "firm": "AGB McNair",
    "mode": "Phone (live CATI)",
    "modeTier": "stated",
-   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only; this exact-wave exception overrides any generic face-to-face AGB house history. No selection design is published."
+   "methodUrl": "https://www.newspapers.com/image/120054210/",
+   "alternateMethodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only. The same-day SMH analysis identifies the Nine Network AGB poll as Coalition 50.5% to Labor 49.5% and its companion commentary reports about 7% undecided. Neither source establishes a numerical allocation rule or selection design for the primary figures."
   },
   {
    "year": 1987,
