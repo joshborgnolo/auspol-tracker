@@ -76,7 +76,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
   eq(findings.length, 6, "one comparison per facet");
   eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
-    "generation,age,education,state-territory,seat-type,language", "demographic facets and panels use strongest-contrast order");
+    "generation,age,seat-type,education,language,state-territory", "demographic facets and panels run from the strongest determinant of voting intention to the weakest");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];

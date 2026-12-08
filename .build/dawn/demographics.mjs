@@ -5,7 +5,7 @@ const parties = ["Labor", "One Nation", "the Coalition", "the Greens"];
 const partyKeys = ["alp", "onp", "lnp", "grn"];
 const partyShortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
 
-/* in strongest-contrast order, as first published. `set` is the model's set; `comparison` the two
+/* `set` is the model's set; `comparison` the two
    groups the sunrise bars set side by side (first and last unless named); `prefers` the claims the
    panel's head tries first, each only while the model carries it (panelHead) */
 const FACETS_SHOWN = [
@@ -61,19 +61,36 @@ export function curves(chart, p) {
   return out;
 }
 
-/* the model's figures for each facet */
+/* How much a facet determines voting intention: the share of the electorate's variation in first
+   preferences that lies between its groups, over the four parties (a multi-party eta-squared).
+   Each group's share of adults weights it (the model's DEMO_SHARE), and the groups' own sampling
+   variance, taken from their 95% intervals, is taken off so that a facet with many small groups
+   isn't ranked up for noise alone. 0 means the groups vote alike; 1 would mean a group fixes the vote. */
+export function determination(groups) {
+  const total = groups.reduce((t, g) => t + g.share, 0), w = groups.map((g) => g.share / total);
+  let between = 0, spread = 0;
+  for (const k of partyKeys) {
+    const v = groups.map((g) => g.v[k] / 100), mean = v.reduce((t, x, i) => t + w[i] * x, 0);
+    between += v.reduce((t, x, i) => t + w[i] * ((x - mean) ** 2 - (groups[i].ci[k] / 100 / 1.96) ** 2), 0);
+    spread += mean * (1 - mean);
+  }
+  return Math.max(0, between) / spread;
+}
+
+/* the model's figures for each facet, strongest determinant of voting intention first */
 export function demographicCharts(demographics) {
   const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
-  return FACETS_SHOWN.map((facet) => {
+  const charts = FACETS_SHOWN.map((facet) => {
     const groups = facet.groups.map((label) => {
       const g = sets.get(facet.set)?.groups.find((q) => q.label === label);
       if (!g || !partyKeys.every((k) => Number.isFinite(g.v?.[k]) && g.ci?.[k] > 0))
         throw new Error(`dawn demographics: the group model has no figures for ${facet.set} / ${label}`);
       return g;
     });
+    if (!groups.every((g) => g.share > 0)) throw new Error(`dawn demographics: ${facet.set} has a group with no share of adults`);
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
-    const chart = { ...facet, houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    const chart = { ...facet, rank: determination(groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
@@ -82,6 +99,7 @@ export function demographicCharts(demographics) {
     chart.headline = panelHead(chart);
     return chart;
   });
+  return charts.sort((a, b) => b.rank - a.rank);
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);

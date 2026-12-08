@@ -444,11 +444,18 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .gl svg .gl-x{font-size:13px;fill:var(--ink)}
 .gl svg .gl-y{font-size:11px}
 .gl .tip{z-index:2;white-space:normal;width:max-content;max-width:min(320px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
-.gl .tip>b{display:block;margin-bottom:3px}
-.gl .tip span{display:flex;align-items:flex-start;gap:6px}
-.gl .tip i{margin-top:4px}
-.gl .tip i{width:9px;height:9px;border-radius:50%;flex:none}
-.gl .tip em{font-style:normal;color:var(--ink2)}
+/* the chart readings (hover or tap): a heading, then rows on a grid so names, values and intervals line up */
+.gl .tip,.db .tip,.dp .tip{font-size:13px;line-height:1.35;font-variant-numeric:tabular-nums}
+.tip .th{display:block;margin-bottom:5px;font-weight:700;color:var(--ink)}
+.tip .tg{display:grid;grid-template-columns:auto auto auto auto;column-gap:8px;row-gap:2px;align-items:center;justify-items:start;white-space:nowrap}
+.tip .tr{display:contents}
+.tip .tr i{width:9px;height:9px;border-radius:50%;box-sizing:border-box}
+.tip .tr i.hollow{background:none!important;border:2px solid}
+.tip strong{justify-self:end;font-weight:700;color:var(--ink)}
+.tip em{font-style:normal;color:var(--ink2)}
+.tip small{grid-column:2/-1;margin:-1px 0 3px;font-size:11.5px;line-height:1.3;color:var(--ink2);white-space:normal}
+.tip small.all{grid-column:1/-1;margin:4px 0 0}
+.dp .tip .tv{display:block}
 @media(max-width:720px){.gl{flex:1 1 0;height:auto;min-height:300px;margin:8px 0 6px}}
 /* the language panel's dumbbell (drawn by the .db script below) */
 .db-key{display:flex;gap:18px;margin:12px 0 0;font:500 13px var(--sans);color:var(--ink2)}
@@ -463,11 +470,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .db .db-grid{stroke:var(--rule);stroke-width:1}
 .db .db-row{fill:var(--ink);fill-opacity:.05}
 .db .tip{z-index:2;white-space:normal;width:max-content;max-width:min(280px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
-.db .tip>b{display:block;margin-bottom:3px}
-.db .tip span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.db .tip i{width:9px;height:9px;border-radius:50%;flex:none;box-sizing:border-box}
-.db .tip i.hollow{background:none!important;border:2px solid}
-.db .tip em{font-style:normal;color:var(--ink2)}
 @media(max-width:720px){.db{flex:1 1 0;height:auto;min-height:260px}}
 /* the education panel's dot-and-interval blocks (drawn by the .dp script below) */
 .dp{position:relative;margin:12px 0 6px;height:clamp(340px,calc(100svh - 360px),520px)}
@@ -479,9 +481,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .dp .dp-grid{stroke:var(--rule);stroke-width:1}
 .dp .dp-row{fill:var(--ink);fill-opacity:.05}
 .dp .tip{z-index:2;white-space:normal;width:max-content;max-width:min(300px,100%);padding:8px 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 4px 14px #0000001f}
-.dp .tip>b{display:block;margin-bottom:3px}
-.dp .tip span{display:block}
-.dp .tip em{font-style:normal;color:var(--ink2)}
 @media(max-width:720px){.dp{flex:1 1 0;height:auto;min-height:340px}}
 /* the state panel: four dot-and-interval panels sharing one scale (drawn by the .st script below) */
 .st{position:relative;margin:12px 0 4px;height:clamp(380px,calc(100svh - 400px),560px)}
@@ -635,7 +634,7 @@ p.gm-short{display:block}
   <div class="now" id="now">
     <h1>Demographics</h1>
     <p class="now-d">Estimated first preferences · December 2026</p>
-    <div class="facets" role="group" aria-label="Compare voters by demographic"><button type="button" aria-pressed="true" aria-controls="finding-generation">Generation</button><button type="button" aria-pressed="false" aria-controls="finding-age">Age group</button><button type="button" aria-pressed="false" aria-controls="finding-education">Education</button><button type="button" aria-pressed="false" aria-controls="finding-state-territory">State/territory</button><button type="button" aria-pressed="false" aria-controls="finding-seat-type">Seat type</button><button type="button" aria-pressed="false" aria-controls="finding-language">Language at home</button></div>
+    <div class="facets" role="group" aria-label="Compare voters by demographic"><button type="button" aria-pressed="true" aria-controls="finding-generation">Generation</button><button type="button" aria-pressed="false" aria-controls="finding-age">Age group</button><button type="button" aria-pressed="false" aria-controls="finding-seat-type">Seat type</button><button type="button" aria-pressed="false" aria-controls="finding-education">Education</button><button type="button" aria-pressed="false" aria-controls="finding-language">Language at home</button><button type="button" aria-pressed="false" aria-controls="finding-state-territory">State/territory</button></div>
     <div aria-live="polite"><div id="finding-generation" class="finding">
     <div class="bar-key"><span><i class="hatched"></i>Gen Z</span><span><i class="solid"></i>Boomers</span></div>
     <div class="party-plot"><div class="party-row grn" role="img" aria-label="Greens. Gen Z: 34.1%. Boomers: 3.9%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:85.25%"></i><b>34.1%</b></span><span class="bar-line"><i class="bar solid" style="width:9.75%"></i><b>3.9%</b></span></span></div><div class="party-row onp" role="img" aria-label="One Nation. Gen Z: 12.3%. Boomers: 30.5%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:30.75%"></i><b>12.3%</b></span><span class="bar-line"><i class="bar solid" style="width:76.25%"></i><b>30.5%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. Gen Z: 15.5%. Boomers: 32.4%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:38.75%"></i><b>15.5%</b></span><span class="bar-line"><i class="bar solid" style="width:81%"></i><b>32.4%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. Gen Z: 27.0%. Boomers: 24.7%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:67.5%"></i><b>27.0%</b></span><span class="bar-line"><i class="bar solid" style="width:61.75%"></i><b>24.7%</b></span></span></div></div>
@@ -652,22 +651,6 @@ p.gm-short{display:block}
       <ul><li><strong>85% more likely</strong> to back <span class="party-name onp">ON</span></li><li><strong>81% less likely</strong> to back <span class="party-name grn">GRN</span></li></ul>
     </div>
   </div>
-<div id="finding-education" class="finding" hidden>
-    <div class="bar-key"><span><i class="hatched"></i>Year 12 or less</span><span><i class="solid"></i>University</span></div>
-    <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. Year 12 or less: 29.7%. University: 16.9%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:74.25%"></i><b>29.7%</b></span><span class="bar-line"><i class="bar solid" style="width:42.24999999999999%"></i><b>16.9%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. Year 12 or less: 23.5%. University: 29.6%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:58.75%"></i><b>23.5%</b></span><span class="bar-line"><i class="bar solid" style="width:74%"></i><b>29.6%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. Year 12 or less: 13.4%. University: 15.8%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:33.5%"></i><b>13.4%</b></span><span class="bar-line"><i class="bar solid" style="width:39.5%"></i><b>15.8%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. Year 12 or less: 25.1%. University: 27.4%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:62.75%"></i><b>25.1%</b></span><span class="bar-line"><i class="bar solid" style="width:68.5%"></i><b>27.4%</b></span></span></div></div>
-    <div class="takeaway">
-      <p class="takeaway-context">Compared with voters without post-school education, university graduates are</p>
-      <ul><li><strong>26% more likely</strong> to back <span class="party-name alp">ALP</span></li><li><strong>43% less likely</strong> to back <span class="party-name onp">ON</span></li></ul>
-    </div>
-  </div>
-<div id="finding-state-territory" class="finding" hidden>
-    <div class="bar-key"><span><i class="hatched"></i>ACT/NT/Tas</span><span><i class="solid"></i>Qld</span></div>
-    <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. ACT/NT/Tas: 19.5%. Qld: 31.3%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:48.75%"></i><b>19.5%</b></span><span class="bar-line"><i class="bar solid" style="width:78.25%"></i><b>31.3%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. ACT/NT/Tas: 30.8%. Qld: 23.1%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:77%"></i><b>30.8%</b></span><span class="bar-line"><i class="bar solid" style="width:57.75%"></i><b>23.1%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. ACT/NT/Tas: 21.1%. Qld: 23.8%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:52.75%"></i><b>21.1%</b></span><span class="bar-line"><i class="bar solid" style="width:59.5%"></i><b>23.8%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. ACT/NT/Tas: 13.6%. Qld: 12.6%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:34%"></i><b>13.6%</b></span><span class="bar-line"><i class="bar solid" style="width:31.5%"></i><b>12.6%</b></span></span></div></div>
-    <div class="takeaway">
-      <p class="takeaway-context">Compared with voters in the combined ACT, NT and Tasmania group, Queenslanders are</p>
-      <ul><li><strong>61% more likely</strong> to back <span class="party-name onp">ON</span></li><li><strong>25% less likely</strong> to back <span class="party-name alp">ALP</span></li></ul>
-    </div>
-  </div>
 <div id="finding-seat-type" class="finding" hidden>
     <div class="bar-key"><span><i class="hatched"></i>Inner metro</span><span><i class="solid"></i>Rural</span></div>
     <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. Inner metro: 18.2%. Rural: 33.2%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:45.5%"></i><b>18.2%</b></span><span class="bar-line"><i class="bar solid" style="width:83.00000000000001%"></i><b>33.2%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. Inner metro: 28.5%. Rural: 16.7%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:71.25%"></i><b>28.5%</b></span><span class="bar-line"><i class="bar solid" style="width:41.75%"></i><b>16.7%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. Inner metro: 18.4%. Rural: 9.1%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:45.99999999999999%"></i><b>18.4%</b></span><span class="bar-line"><i class="bar solid" style="width:22.75%"></i><b>9.1%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. Inner metro: 24.8%. Rural: 28.5%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:62%"></i><b>24.8%</b></span><span class="bar-line"><i class="bar solid" style="width:71.25%"></i><b>28.5%</b></span></span></div></div>
@@ -676,12 +659,28 @@ p.gm-short{display:block}
       <ul><li><strong>82% more likely</strong> to back <span class="party-name onp">ON</span></li><li><strong>41% less likely</strong> to back <span class="party-name alp">ALP</span></li></ul>
     </div>
   </div>
+<div id="finding-education" class="finding" hidden>
+    <div class="bar-key"><span><i class="hatched"></i>Year 12 or less</span><span><i class="solid"></i>University</span></div>
+    <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. Year 12 or less: 29.7%. University: 16.9%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:74.25%"></i><b>29.7%</b></span><span class="bar-line"><i class="bar solid" style="width:42.24999999999999%"></i><b>16.9%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. Year 12 or less: 23.5%. University: 29.6%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:58.75%"></i><b>23.5%</b></span><span class="bar-line"><i class="bar solid" style="width:74%"></i><b>29.6%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. Year 12 or less: 13.4%. University: 15.8%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:33.5%"></i><b>13.4%</b></span><span class="bar-line"><i class="bar solid" style="width:39.5%"></i><b>15.8%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. Year 12 or less: 25.1%. University: 27.4%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:62.75%"></i><b>25.1%</b></span><span class="bar-line"><i class="bar solid" style="width:68.5%"></i><b>27.4%</b></span></span></div></div>
+    <div class="takeaway">
+      <p class="takeaway-context">Compared with voters without post-school education, university graduates are</p>
+      <ul><li><strong>26% more likely</strong> to back <span class="party-name alp">ALP</span></li><li><strong>43% less likely</strong> to back <span class="party-name onp">ON</span></li></ul>
+    </div>
+  </div>
 <div id="finding-language" class="finding" hidden>
     <div class="bar-key"><span><i class="hatched"></i>English only</span><span><i class="solid"></i>Other language</span></div>
     <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. English only: 27.6%. Other language: 17.7%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:69%"></i><b>27.6%</b></span><span class="bar-line"><i class="bar solid" style="width:44.25%"></i><b>17.7%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. English only: 23.8%. Other language: 30.8%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:59.5%"></i><b>23.8%</b></span><span class="bar-line"><i class="bar solid" style="width:77%"></i><b>30.8%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. English only: 13.3%. Other language: 17.1%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:33.25%"></i><b>13.3%</b></span><span class="bar-line"><i class="bar solid" style="width:42.75000000000001%"></i><b>17.1%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. English only: 25.7%. Other language: 25.5%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:64.25%"></i><b>25.7%</b></span><span class="bar-line"><i class="bar solid" style="width:63.75%"></i><b>25.5%</b></span></span></div></div>
     <div class="takeaway">
       <p class="takeaway-context">Compared with voters who speak only English at home, those who speak another language are</p>
       <ul><li><strong>29% more likely</strong> to back <span class="party-name alp">ALP</span></li><li><strong>36% less likely</strong> to back <span class="party-name onp">ON</span></li></ul>
+    </div>
+  </div>
+<div id="finding-state-territory" class="finding" hidden>
+    <div class="bar-key"><span><i class="hatched"></i>ACT/NT/Tas</span><span><i class="solid"></i>Qld</span></div>
+    <div class="party-plot"><div class="party-row onp" role="img" aria-label="One Nation. ACT/NT/Tas: 19.5%. Qld: 31.3%."><span class="party-label">One Nation</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:48.75%"></i><b>19.5%</b></span><span class="bar-line"><i class="bar solid" style="width:78.25%"></i><b>31.3%</b></span></span></div><div class="party-row alp" role="img" aria-label="Labor. ACT/NT/Tas: 30.8%. Qld: 23.1%."><span class="party-label">Labor</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:77%"></i><b>30.8%</b></span><span class="bar-line"><i class="bar solid" style="width:57.75%"></i><b>23.1%</b></span></span></div><div class="party-row lnp" role="img" aria-label="Coalition. ACT/NT/Tas: 21.1%. Qld: 23.8%."><span class="party-label">Coalition</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:52.75%"></i><b>21.1%</b></span><span class="bar-line"><i class="bar solid" style="width:59.5%"></i><b>23.8%</b></span></span></div><div class="party-row grn" role="img" aria-label="Greens. ACT/NT/Tas: 13.6%. Qld: 12.6%."><span class="party-label">Greens</span><span class="bar-pair"><span class="bar-line"><i class="bar hatched" style="width:34%"></i><b>13.6%</b></span><span class="bar-line"><i class="bar solid" style="width:31.5%"></i><b>12.6%</b></span></span></div></div>
+    <div class="takeaway">
+      <p class="takeaway-context">Compared with voters in the combined ACT, NT and Tasmania group, Queenslanders are</p>
+      <ul><li><strong>61% more likely</strong> to back <span class="party-name onp">ON</span></li><li><strong>25% less likely</strong> to back <span class="party-name alp">ALP</span></li></ul>
     </div>
   </div></div>
   </div>
@@ -708,28 +707,6 @@ p.gm-short{display:block}
     <thead><tr><th scope="col">Age group</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
     <tbody><tr><th scope="row">18–34</th><td>28.0%</td><td>16.9%</td><td>18.7%</td><td>26.8%</td></tr><tr><th scope="row">35–54</th><td>26.0%</td><td>27.2%</td><td>23.4%</td><td>12.9%</td></tr><tr><th scope="row">55+</th><td>22.6%</td><td>31.2%</td><td>31.5%</td><td>5.1%</td></tr></tbody></table></details>
     </div></section>
-<section id="education" class="sec chart-panel" aria-labelledby="heading-education">
-    <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-education">Education</h2><p class="dek">One Nation support is lowest among university graduates</p></header>
-    <figure class="dp" data-dp="{&quot;groups&quot;:[&quot;Year 12 or less&quot;,&quot;TAFE or trade&quot;,&quot;University&quot;],&quot;story&quot;:2,&quot;blocks&quot;:[{&quot;key&quot;:&quot;onp&quot;,&quot;name&quot;:&quot;One Nation&quot;,&quot;v&quot;:[29.7,29.5,16.9],&quot;ci&quot;:[2.7,2.6,2.1],&quot;clear&quot;:[[2],[2],[0,1]]},{&quot;key&quot;:&quot;alp&quot;,&quot;name&quot;:&quot;Labor&quot;,&quot;v&quot;:[23.5,24.4,29.6],&quot;ci&quot;:[2.5,2.4,2.6],&quot;clear&quot;:[[2],[2],[0,1]]},{&quot;key&quot;:&quot;lnp&quot;,&quot;name&quot;:&quot;Coalition&quot;,&quot;v&quot;:[25.1,23.9,27.4],&quot;ci&quot;:[2.7,2.5,2.8],&quot;clear&quot;:[[],[],[]]},{&quot;key&quot;:&quot;grn&quot;,&quot;name&quot;:&quot;Greens&quot;,&quot;v&quot;:[13.4,11.5,15.8],&quot;ci&quot;:[1.7,1.5,1.8],&quot;clear&quot;:[[],[2],[1]]}]}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by education, a block for each party. One Nation: Year 12 or less 29.7%, TAFE or trade 29.5%, University 16.9%. Labor: Year 12 or less 23.5%, TAFE or trade 24.4%, University 29.6%. Coalition: Year 12 or less 25.1%, TAFE or trade 23.9%, University 27.4%. Greens: Year 12 or less 13.4%, TAFE or trade 11.5%, University 15.8%. Use the up and down arrow keys to move between rows."></svg></figure>
-    <p class="src">Estimated first preferences, December 2026, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. Clear differences, where a gap is wider than its 95% margin: Labor: university against each of the others. One Nation: university against each of the others. Greens: TAFE or trade and university. Coalition shows none.</p>
-    <p class="src">Recent polls from DemosAU, YouGov and RedBridge/Accent, the latest published 1 December 2026.</p>
-    <details><summary>View vote shares</summary><p class="src gm-short">Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p><table><caption class="sr">Estimated first preferences by education, December 2026</caption>
-    <thead><tr><th scope="col">Education</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
-    <tbody><tr><th scope="row">Year 12 or less</th><td>23.5%</td><td>29.7%</td><td>25.1%</td><td>13.4%</td></tr><tr><th scope="row">TAFE or trade</th><td>24.4%</td><td>29.5%</td><td>23.9%</td><td>11.5%</td></tr><tr><th scope="row">University</th><td>29.6%</td><td>16.9%</td><td>27.4%</td><td>15.8%</td></tr></tbody></table></details>
-    </div></section>
-<section id="state-territory" class="sec chart-panel" aria-labelledby="heading-state-territory">
-    <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-state-territory">State/territory</h2><p class="dek">One Nation polls highest in Queensland</p></header>
-    <figure class="st" data-st="{&quot;groups&quot;:[&quot;NSW&quot;,&quot;Vic&quot;,&quot;Qld&quot;,&quot;SA&quot;,&quot;WA&quot;,&quot;ACT/NT/Tas&quot;],&quot;panels&quot;:[{&quot;key&quot;:&quot;alp&quot;,&quot;name&quot;:&quot;Labor&quot;,&quot;v&quot;:[27.1,22.6,23.1,29.2,26.5,30.8],&quot;ci&quot;:[2.4,2.2,2.3,3.6,3.2,6.1],&quot;clear&quot;:[[1,2],[0,3,4,5],[0,3,5],[1,2],[1],[1,2]]},{&quot;key&quot;:&quot;onp&quot;,&quot;name&quot;:&quot;One Nation&quot;,&quot;v&quot;:[25.3,24.3,31.3,22.8,26.6,19.5],&quot;ci&quot;:[2.6,2.6,2.9,3.3,3.3,4.1],&quot;clear&quot;:[[2,5],[2],[0,1,3,4,5],[2],[2,5],[0,2,4]]},{&quot;key&quot;:&quot;lnp&quot;,&quot;name&quot;:&quot;Coalition&quot;,&quot;v&quot;:[24.2,30.4,23.8,22.9,25.5,21.1],&quot;ci&quot;:[2.5,2.9,2.7,3.3,3.4,4.9],&quot;clear&quot;:[[1],[0,2,3,4,5],[1],[1],[1],[1]]},{&quot;key&quot;:&quot;grn&quot;,&quot;name&quot;:&quot;Greens&quot;,&quot;v&quot;:[11,14.7,12.6,16.2,13.5,13.6],&quot;ci&quot;:[1.4,1.7,1.7,2.7,2.3,3.6],&quot;clear&quot;:[[1,3],[0],[3],[0,2],[],[]]}]}"><svg tabindex="0" role="img" aria-label="First preferences by state/territory, a panel for each party. Labor: NSW 27%, Vic 23%, Qld 23%, SA 29%, WA 27%, ACT/NT/Tas 31%. One Nation: NSW 25%, Vic 24%, Qld 31%, SA 23%, WA 27%, ACT/NT/Tas 20%. Coalition: NSW 24%, Vic 30%, Qld 24%, SA 23%, WA 26%, ACT/NT/Tas 21%. Greens: NSW 11%, Vic 15%, Qld 13%, SA 16%, WA 14%, ACT/NT/Tas 14%. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>
-    <p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
-    <p class="src">Tap a state and it becomes the reference, ringed in every panel. Another state’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
-    <p class="src">Estimated first preferences, December 2026, from AusPol Tracker’s group model, in whole numbers. Bars behind the dots are 95% intervals. The scale starts at 5%, not zero. ACT/NT/Tas pools three different places, so read it as a rough guide.</p>
-    <p class="src">Recent polls from YouGov, Roy Morgan and Resolve, the latest published 5 December 2026.</p>
-    <details><summary>View vote shares</summary><p class="src gm-short">Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p><table><caption class="sr">Estimated first preferences by state/territory, December 2026</caption>
-    <thead><tr><th scope="col">State/territory</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
-    <tbody><tr><th scope="row">NSW</th><td>27.1%</td><td>25.3%</td><td>24.2%</td><td>11.0%</td></tr><tr><th scope="row">Vic</th><td>22.6%</td><td>24.3%</td><td>30.4%</td><td>14.7%</td></tr><tr><th scope="row">Qld</th><td>23.1%</td><td>31.3%</td><td>23.8%</td><td>12.6%</td></tr><tr><th scope="row">SA</th><td>29.2%</td><td>22.8%</td><td>22.9%</td><td>16.2%</td></tr><tr><th scope="row">WA</th><td>26.5%</td><td>26.6%</td><td>25.5%</td><td>13.5%</td></tr><tr><th scope="row">ACT/NT/Tas</th><td>30.8%</td><td>19.5%</td><td>21.1%</td><td>13.6%</td></tr></tbody></table></details>
-    </div></section>
 <section id="seat-type" class="sec chart-panel" aria-labelledby="heading-seat-type">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-seat-type">Seat type</h2><p class="dek">One Nation polls at 18% in inner metro seats and 33% in rural seats</p></header>
@@ -742,6 +719,16 @@ p.gm-short{display:block}
     <thead><tr><th scope="col">Seat type</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
     <tbody><tr><th scope="row">Inner metro</th><td>28.5%</td><td>18.2%</td><td>24.8%</td><td>18.4%</td></tr><tr><th scope="row">Outer metro</th><td>28.7%</td><td>26.4%</td><td>24.1%</td><td>12.5%</td></tr><tr><th scope="row">Provincial</th><td>28.1%</td><td>27.5%</td><td>24.4%</td><td>12.9%</td></tr><tr><th scope="row">Rural</th><td>16.7%</td><td>33.2%</td><td>28.5%</td><td>9.1%</td></tr></tbody></table></details>
     </div></section>
+<section id="education" class="sec chart-panel" aria-labelledby="heading-education">
+    <i class="snap" aria-hidden="true"></i><div class="wrap">
+    <header class="hd"><h2 id="heading-education">Education</h2><p class="dek">One Nation support is lowest among university graduates</p></header>
+    <figure class="dp" data-dp="{&quot;groups&quot;:[&quot;Year 12 or less&quot;,&quot;TAFE or trade&quot;,&quot;University&quot;],&quot;story&quot;:2,&quot;blocks&quot;:[{&quot;key&quot;:&quot;onp&quot;,&quot;name&quot;:&quot;One Nation&quot;,&quot;v&quot;:[29.7,29.5,16.9],&quot;ci&quot;:[2.7,2.6,2.1],&quot;clear&quot;:[[2],[2],[0,1]]},{&quot;key&quot;:&quot;alp&quot;,&quot;name&quot;:&quot;Labor&quot;,&quot;v&quot;:[23.5,24.4,29.6],&quot;ci&quot;:[2.5,2.4,2.6],&quot;clear&quot;:[[2],[2],[0,1]]},{&quot;key&quot;:&quot;lnp&quot;,&quot;name&quot;:&quot;Coalition&quot;,&quot;v&quot;:[25.1,23.9,27.4],&quot;ci&quot;:[2.7,2.5,2.8],&quot;clear&quot;:[[],[],[]]},{&quot;key&quot;:&quot;grn&quot;,&quot;name&quot;:&quot;Greens&quot;,&quot;v&quot;:[13.4,11.5,15.8],&quot;ci&quot;:[1.7,1.5,1.8],&quot;clear&quot;:[[],[2],[1]]}]}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by education, a block for each party. One Nation: Year 12 or less 29.7%, TAFE or trade 29.5%, University 16.9%. Labor: Year 12 or less 23.5%, TAFE or trade 24.4%, University 29.6%. Coalition: Year 12 or less 25.1%, TAFE or trade 23.9%, University 27.4%. Greens: Year 12 or less 13.4%, TAFE or trade 11.5%, University 15.8%. Use the up and down arrow keys to move between rows."></svg></figure>
+    <p class="src">Estimated first preferences, December 2026, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. Clear differences, where a gap is wider than its 95% margin: Labor: university against each of the others. One Nation: university against each of the others. Greens: TAFE or trade and university. Coalition shows none.</p>
+    <p class="src">Recent polls from DemosAU, YouGov and RedBridge/Accent, the latest published 1 December 2026.</p>
+    <details><summary>View vote shares</summary><p class="src gm-short">Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p><table><caption class="sr">Estimated first preferences by education, December 2026</caption>
+    <thead><tr><th scope="col">Education</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
+    <tbody><tr><th scope="row">Year 12 or less</th><td>23.5%</td><td>29.7%</td><td>25.1%</td><td>13.4%</td></tr><tr><th scope="row">TAFE or trade</th><td>24.4%</td><td>29.5%</td><td>23.9%</td><td>11.5%</td></tr><tr><th scope="row">University</th><td>29.6%</td><td>16.9%</td><td>27.4%</td><td>15.8%</td></tr></tbody></table></details>
+    </div></section>
 <section id="language" class="sec chart-panel" aria-labelledby="heading-language">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-language">Language at home</h2><p class="dek">One Nation polls higher among voters who speak only English at home</p></header>
@@ -752,6 +739,18 @@ p.gm-short{display:block}
     <details><summary>View vote shares</summary><p class="src gm-short">Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p><table><caption class="sr">Estimated first preferences by language at home, December 2026</caption>
     <thead><tr><th scope="col">Language at home</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
     <tbody><tr><th scope="row">English only</th><td>23.8%</td><td>27.6%</td><td>25.7%</td><td>13.3%</td></tr><tr><th scope="row">Other language</th><td>30.8%</td><td>17.7%</td><td>25.5%</td><td>17.1%</td></tr></tbody></table></details>
+    </div></section>
+<section id="state-territory" class="sec chart-panel" aria-labelledby="heading-state-territory">
+    <i class="snap" aria-hidden="true"></i><div class="wrap">
+    <header class="hd"><h2 id="heading-state-territory">State/territory</h2><p class="dek">One Nation polls highest in Queensland</p></header>
+    <figure class="st" data-st="{&quot;groups&quot;:[&quot;NSW&quot;,&quot;Vic&quot;,&quot;Qld&quot;,&quot;SA&quot;,&quot;WA&quot;,&quot;ACT/NT/Tas&quot;],&quot;panels&quot;:[{&quot;key&quot;:&quot;alp&quot;,&quot;name&quot;:&quot;Labor&quot;,&quot;v&quot;:[27.1,22.6,23.1,29.2,26.5,30.8],&quot;ci&quot;:[2.4,2.2,2.3,3.6,3.2,6.1],&quot;clear&quot;:[[1,2],[0,3,4,5],[0,3,5],[1,2],[1],[1,2]]},{&quot;key&quot;:&quot;onp&quot;,&quot;name&quot;:&quot;One Nation&quot;,&quot;v&quot;:[25.3,24.3,31.3,22.8,26.6,19.5],&quot;ci&quot;:[2.6,2.6,2.9,3.3,3.3,4.1],&quot;clear&quot;:[[2,5],[2],[0,1,3,4,5],[2],[2,5],[0,2,4]]},{&quot;key&quot;:&quot;lnp&quot;,&quot;name&quot;:&quot;Coalition&quot;,&quot;v&quot;:[24.2,30.4,23.8,22.9,25.5,21.1],&quot;ci&quot;:[2.5,2.9,2.7,3.3,3.4,4.9],&quot;clear&quot;:[[1],[0,2,3,4,5],[1],[1],[1],[1]]},{&quot;key&quot;:&quot;grn&quot;,&quot;name&quot;:&quot;Greens&quot;,&quot;v&quot;:[11,14.7,12.6,16.2,13.5,13.6],&quot;ci&quot;:[1.4,1.7,1.7,2.7,2.3,3.6],&quot;clear&quot;:[[1,3],[0],[3],[0,2],[],[]]}]}"><svg tabindex="0" role="img" aria-label="First preferences by state/territory, a panel for each party. Labor: NSW 27%, Vic 23%, Qld 23%, SA 29%, WA 27%, ACT/NT/Tas 31%. One Nation: NSW 25%, Vic 24%, Qld 31%, SA 23%, WA 27%, ACT/NT/Tas 20%. Coalition: NSW 24%, Vic 30%, Qld 24%, SA 23%, WA 26%, ACT/NT/Tas 21%. Greens: NSW 11%, Vic 15%, Qld 13%, SA 16%, WA 14%, ACT/NT/Tas 14%. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>
+    <p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
+    <p class="src">Tap a state and it becomes the reference, ringed in every panel. Another state’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
+    <p class="src">Estimated first preferences, December 2026, from AusPol Tracker’s group model, in whole numbers. Bars behind the dots are 95% intervals. The scale starts at 5%, not zero. ACT/NT/Tas pools three different places, so read it as a rough guide.</p>
+    <p class="src">Recent polls from YouGov, Roy Morgan and Resolve, the latest published 5 December 2026.</p>
+    <details><summary>View vote shares</summary><p class="src gm-short">Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.</p><table><caption class="sr">Estimated first preferences by state/territory, December 2026</caption>
+    <thead><tr><th scope="col">State/territory</th><th scope="col">Labor</th><th scope="col">One Nation</th><th scope="col">Coalition</th><th scope="col">Greens</th></tr></thead>
+    <tbody><tr><th scope="row">NSW</th><td>27.1%</td><td>25.3%</td><td>24.2%</td><td>11.0%</td></tr><tr><th scope="row">Vic</th><td>22.6%</td><td>24.3%</td><td>30.4%</td><td>14.7%</td></tr><tr><th scope="row">Qld</th><td>23.1%</td><td>31.3%</td><td>23.8%</td><td>12.6%</td></tr><tr><th scope="row">SA</th><td>29.2%</td><td>22.8%</td><td>22.9%</td><td>16.2%</td></tr><tr><th scope="row">WA</th><td>26.5%</td><td>26.6%</td><td>25.5%</td><td>13.5%</td></tr><tr><th scope="row">ACT/NT/Tas</th><td>30.8%</td><td>19.5%</td><td>21.1%</td><td>13.6%</td></tr></tbody></table></details>
     </div></section>
 <section class="sec" id="demographic-shifts" aria-labelledby="shifts-heading">
   <i class="snap" aria-hidden="true"></i>
@@ -1586,7 +1585,7 @@ for(const fig of $$('.gl')){
   }
   function show(i){
     if(sel===i)return;sel=i;
-    tip.innerHTML=`<b>${esc(D.groups[i])}</b>`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span><i style="background:var(${VAR[p.key]})"></i>${esc(p.name)} <strong>${F(p.v[i])}%</strong> <em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)${ref===i?'':p.clear[i].length?' · clear v '+p.clear[i].map(j=>esc(D.groups[j])).join(', '):''}</em></span>`).join('');
+    tip.innerHTML=`<b class="th">${esc(D.groups[i])}</b><div class="tg">`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span class="tr"><i style="background:var(${VAR[p.key]})"></i><span>${esc(p.name)}</span><strong>${F(p.v[i])}%</strong><em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)</em>${ref===i||!p.clear[i].length?'':`<small>Clearly differs from ${p.clear[i].map(j=>esc(D.groups[j])).join(' and ')}</small>`}</span>`).join('')+'</div>';
     tip.style.display='block';draw();
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
@@ -1646,7 +1645,7 @@ for(const fig of $$('.db')){
   function show(k){
     if(sel===k)return;sel=k;const row=D.rows[k];
     const gap=row.v[1]-row.v[0];
-    tip.innerHTML=`<b>${esc(row.name)}</b>`+D.groups.map((g,i)=>`<span><i class="${i?'':'hollow'}" style="background:var(${VAR[row.key]});color:var(${VAR[row.key]})"></i>${esc(g)} <strong>${f1(row.v[i])}%</strong> <em>(${f1(row.v[i]-row.ci[i])}–${f1(row.v[i]+row.ci[i])}%)</em></span>`).join('')+`<span><em>${row.joined?'Clear difference':'No clear difference'}: ${gap>=0?'+':'−'}${f1(Math.abs(gap))} points</em></span>`;
+    tip.innerHTML=`<b class="th">${esc(row.name)}</b><div class="tg">`+D.groups.map((g,i)=>`<span class="tr"><i class="${i?'':'hollow'}" style="background:var(${VAR[row.key]});color:var(${VAR[row.key]})"></i><span>${esc(g)}</span><strong>${f1(row.v[i])}%</strong><em>(${f1(row.v[i]-row.ci[i])}–${f1(row.v[i]+row.ci[i])}%)</em></span>`).join('')+`<small class="all">${row.joined?'Clear difference':'No clear difference'}: ${gap>=0?'+':'−'}${f1(Math.abs(gap))} points</small></div>`;
     tip.style.display='block';draw();
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
@@ -1704,7 +1703,7 @@ for(const fig of $$('.dp')){
   }
   function show(k,i){
     if(sel&&sel.k===k&&sel.i===i)return;sel={k,i};const b=D.blocks[k];
-    tip.innerHTML=`<b>${esc(b.name)} · ${esc(D.groups[i])}</b><span>${f1(b.v[i])}% <em>(${f1(b.v[i]-b.ci[i])}–${f1(b.v[i]+b.ci[i])}%)</em></span><span><em>${b.clear[i].length?'Clear difference from '+b.clear[i].map(j=>esc(D.groups[j])).join(' and '):'No clear difference from the others'}</em></span>`;
+    tip.innerHTML=`<b class="th">${esc(b.name)} · ${esc(D.groups[i])}</b><span class="tv"><strong>${f1(b.v[i])}%</strong> <em>(${f1(b.v[i]-b.ci[i])}–${f1(b.v[i]+b.ci[i])}%)</em></span><div class="tg"><small class="all">${b.clear[i].length?'Clearly differs from '+b.clear[i].map(j=>esc(D.groups[j])).join(' and '):'No clear difference from the others'}</small></div>`;
     tip.style.display='block';draw();
   }
   function hide(){if(!sel)return;sel=null;tip.style.display='none';draw()}
