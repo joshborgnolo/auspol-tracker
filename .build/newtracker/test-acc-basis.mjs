@@ -70,7 +70,7 @@ const replayCycle = (src) => {
   const winDays = ACC_WINDOW_DAYS;
   const inWindow = (cyclePolls[src] || []).filter((p) => {
     if (p.firm === "Election" || /exit/i.test(p.firm)) return false;
-    if (p.tpp_alp == null) return false;
+    if (p.tpp_alp == null && p.primaryOnly !== true) return false;
     if (p.dateApprox) return false;
     const d = ddays(eMs, new Date(p.date).getTime());
     return d >= 0 && d <= winDays;
@@ -82,27 +82,31 @@ const replayCycle = (src) => {
   const raw = [...byHouse.entries()]
     .filter(([firm]) => !ACC_EXCLUDED.has(firm))
     .map(([firm, p]) => {
-      const alp = share2pp(p);
-      const imp = p.tppEra != null ? alp : impliedLefAlp2pp(t, p);
-      return { firm, date: p.date, alp, errRaw: alp - e.tpp_alp, imp };
+      const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
+      const alp = primaryOnly ? null : share2pp(p);
+      const imp = primaryOnly ? null : (p.tppEra != null ? alp : impliedLefAlp2pp(t, p));
+      return { firm, date: p.date, alp, errRaw: alp == null ? null : alp - e.tpp_alp, imp, primaryOnly };
     });
   if (!raw.length) return null;
   const houses = raw.map((h) => ({
-    firm: h.firm, date: h.date, alp2pp: r1(h.alp), err: r1(h.errRaw),
+    firm: h.firm, date: h.date, primaryOnly: h.primaryOnly,
+    alp2pp: h.alp == null ? null : r1(h.alp), err: h.errRaw == null ? null : r1(h.errRaw),
     alp2ppImp: h.imp == null ? null : r1(h.imp),
     errImp: h.imp == null ? null : r1(h.imp - e.tpp_alp),
-  })).sort((a, b) => Math.abs(a.err) - Math.abs(b.err));
-  const meanPoll = houses.reduce((s, h) => s + h.alp2pp, 0) / houses.length;
+  })).sort((a, b) => (a.err == null ? Infinity : Math.abs(a.err)) - (b.err == null ? Infinity : Math.abs(b.err)));
+  const meanPoll = raw.some((h) => h.alp == null) ? null : houses.reduce((s, h) => s + h.alp2pp, 0) / houses.length;
   const impHouses = houses.filter((h) => h.errImp != null);
   const impRaw = raw.filter((h) => h.imp != null).map((h) => h.imp - e.tpp_alp);
   const impMean = impHouses.length
     ? impHouses.reduce((s, h) => s + h.alp2ppImp, 0) / impHouses.length
     : null;
   return {
+    primaryOnly: raw.some((h) => h.primaryOnly),
     houses, n: houses.length,
-    err: r1(meanPoll - e.tpp_alp), absErr: r1(Math.abs(meanPoll - e.tpp_alp)),
-    sameSide: raw.length >= 2 && (raw.every((h) => h.errRaw > 0) || raw.every((h) => h.errRaw < 0)),
-    worst: r1(Math.max(...houses.map((h) => Math.abs(h.err)))),
+    err: meanPoll == null ? null : r1(meanPoll - e.tpp_alp),
+    absErr: meanPoll == null ? null : r1(Math.abs(meanPoll - e.tpp_alp)),
+    sameSide: raw.every((h) => h.errRaw != null) && raw.length >= 2 && (raw.every((h) => h.errRaw > 0) || raw.every((h) => h.errRaw < 0)),
+    worst: meanPoll == null ? null : r1(Math.max(...houses.map((h) => Math.abs(h.err)))),
     meanImp: impMean == null ? null : r1(impMean),
     errImp: impMean == null ? null : r1(impMean - e.tpp_alp),
     absErrImp: impMean == null ? null : r1(Math.abs(impMean - e.tpp_alp)),
@@ -126,21 +130,23 @@ for (const c of A.cycles) {
   if (c.houses.length === rep.houses.length) {
     for (let i = 0; i < rep.houses.length; i++) {
       const got = c.houses[i], want = rep.houses[i];
-      for (const k of ["firm", "date", "alp2pp", "err", "alp2ppImp", "errImp"])
+      for (const k of ["firm", "date", "primaryOnly", "alp2pp", "err", "alp2ppImp", "errImp"])
         if (!num(got[k], want[k]))
           mismatches.push(`house[${i}] ${want.firm} ${k}: asset ${got[k]} vs replay ${want[k]}`);
     }
   }
   ok(`${c.year}: house rows match the replay (firm/date/alp2pp/err/alp2ppImp/errImp)`,
     mismatches.length === 0, mismatches.slice(0, 4).join("; "));
-  for (const k of ["n", "err", "absErr", "sameSide", "worst", "meanImp", "errImp", "absErrImp", "sameSideImp", "worstImp"]) {
+  for (const k of ["n", "primaryOnly", "err", "absErr", "sameSide", "worst", "meanImp", "errImp", "absErrImp", "sameSideImp", "worstImp"]) {
     ok(`${c.year}: ${k} matches the replay`, num(c[k], rep[k]),
       `asset ${c[k]} vs replay ${rep[k]}`);
   }
-  /* no implied field may exist without its published twin */
+  /* An expressly primary-only row has neither figure. Every other row has both. */
   for (const h of c.houses)
-    ok(`${c.year} ${h.firm}: alp2ppImp present and errImp consistent with it`,
-      h.alp2ppImp != null && h.errImp != null && close(h.errImp, h.alp2ppImp - c.result),
+    ok(`${c.year} ${h.firm}: published and implied 2PP stay distinct`,
+      h.primaryOnly === true
+        ? [h.alp2pp, h.err, h.alp2ppImp, h.errImp].every((v) => v === null)
+        : h.alp2pp != null && h.alp2ppImp != null && h.errImp != null && close(h.errImp, h.alp2ppImp - c.result),
       JSON.stringify(h));
 }
 
@@ -150,7 +156,7 @@ for (const c of A.cycles) {
    equal impliedLefAlp2pp on the raw row's primaries (the replay above pins
    the value, this pins the mechanism). */
 {
-  const nonEraCycles = A.cycles.filter((c) => Number(c.year) >= 1993);
+  const nonEraCycles = A.cycles.filter((c) => Number(c.year) >= 1993 && !c.primaryOnly);
   ok("at least one post-1993 cycle exists to re-score", nonEraCycles.length >= 8,
     `${nonEraCycles.length} cycles`);
   const eraCycles = A.cycles.filter((c) => Number(c.year) < 1993);

@@ -1,5 +1,5 @@
 {
- "_note": "Supplementary exact-wave sources and fieldwork evidence for final polls on /polls-vs-results/. Each url identifies the poll's own report or contemporaneous coverage, not merely its pollster or the election generally. published is the linked document's date, not an inferred poll-release date. fieldStart and fieldEnd are printed or calendar-resolved fieldwork dates; unknown fields stay absent, and n is exact only, never derived from an approximate count. undecided preserves treatment detail, while final-poll-bases.json holds the display basis and its sources. Checked 2026-12-08.",
+ "_note": "Supplementary exact-wave sources and fieldwork evidence for final polls on /polls-vs-results/. Each url identifies the poll's own report or contemporaneous coverage, not merely its pollster or the election generally. published is the linked document's date, not an inferred poll-release date. fieldStart and fieldEnd are printed or calendar-resolved fieldwork dates; unknown fields stay absent, and n is exact only, never derived from an approximate count. undecided preserves treatment detail, while final-poll-bases.json holds the display basis and its sources. Checked 2026-12-09.",
  "polls": [
   {
    "year": 2004,
@@ -92,6 +92,54 @@
    "retrospective": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
    "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
    "evidence": "The 3 October AFR article by Louise Dodson identifies the latest Newspoll and reports Labor 44 / Coalition 40; it says the poll was 'out on Friday'. This is contemporary corroboration, not the Weekend Australian page itself. Newspoll's structured archive supplies the remaining figures: Greens 2, One Nation 7, Democrats 5, Independents/Other 2 and ALP 53 / Coalition 47 on 2PP. Morgan's comparison confirms the fieldwork and primary figures. Goot's review table independently gives 30 September–1 October, that primary lead and n=2,618, and explains first-preference exclusion. No exact undecided share is printed."
+  },
+  {
+   "year": 1990,
+   "firm": "Roy Morgan",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "title": "Accuracy of the Morgan Gallup Poll — Appendix B, Table 2: 1990 Federal Election",
+   "publisher": "The Roy Morgan Research Centre, 11 July 1990",
+   "published": "1990-07-11",
+   "fieldStart": "1990-03-23",
+   "fieldEnd": "1990-03-23",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/120889445",
+   "evidence": "Morgan's July 1990 retrospective records its final poll on Friday 23 March, released by the Nine Network: ALP 40, L-NP 42, Australian Democrats 14 and Others 4. Their resulting L-NP lead of two points is a primary-vote lead, not a national published 2PP. The contemporaneous 31 March Canberra Times instead reports this Nine wave as ALP 39.5, Coalition 42.5 and Democrats 13.5. Morgan's own table and the variant contemporaneous decimals are retained separately, not reconciled or renormalised. The source states no wave sample, mode, undecided share or treatment."
+  },
+  {
+   "year": 1990,
+   "firm": "Newspoll",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "title": "1990 final polls — Morgan retrospective, Appendix B, Table 2",
+   "publisher": "Newspoll / The Australian, table reproduced by Roy Morgan Research",
+   "published": "1990-07-11",
+   "fieldStart": "1990-03-20",
+   "fieldEnd": "1990-03-22",
+   "nText": "almost 2,000",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/120887629",
+   "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "evidence": "Morgan's July 1990 Appendix B, Table 2 reports Newspoll's final primaries as ALP 41.5, L-NP 39.5, Australian Democrats 14 and Others 5, with fieldwork 20–22 March. The contemporaneous 24 March Canberra Times report says a Newspoll published in The Australian the previous day polled almost 2,000 voters on Tuesday and Wednesday nights (20–21 March), giving rounded reports of ALP 42 and Coalition 39. The conflicting reported fieldwork end dates are retained rather than silently reconciled. The report gives anticipated second preferences of 60% to Labor and 40% to the Coalition among Democrats/others, not a published national 2PP. No undecided share or treatment is supplied."
+  },
+  {
+   "year": 1990,
+   "firm": "AGB McNair",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "title": "1990 final polls — Morgan retrospective, Appendix B, Table 2",
+   "publisher": "AGB McNair (Mirror / Melbourne Herald), table reproduced by Roy Morgan Research",
+   "published": "1990-07-11",
+   "fieldStart": "1990-03-22",
+   "fieldEnd": "1990-03-22",
+   "evidence": "Morgan's July 1990 Appendix B, Table 2 records AGB McNair's final Mirror/Melbourne Herald poll on 22 March: ALP 42, L-NP 41, Australian Democrats 13 and Others 4. The lead line is on primary votes, not a published national 2PP. No wave sample, interview mode, undecided share or treatment is stated in this table."
+  },
+  {
+   "year": 1990,
+   "firm": "Saulwick",
+   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "title": "1990 final polls — Morgan retrospective, Appendix B, Table 2",
+   "publisher": "Saulwick / SMH / The Age, table reproduced by Roy Morgan Research",
+   "published": "1990-07-11",
+   "fieldStart": "1990-03-23",
+   "fieldEnd": "1990-03-23",
+   "evidence": "Morgan's July 1990 Appendix B, Table 2 lists Saulwick's final poll on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; Morgan's footnote explicitly calls out that total. They are preserved verbatim, not renormalised by inventing an undecided point. The footnote also distinguishes the Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5). No national published 2PP, sample, mode or undecided treatment is supplied."
   },
   {
    "year": 1993,

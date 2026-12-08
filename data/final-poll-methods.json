@@ -1,5 +1,5 @@
 {
- "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-08.",
+ "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-09.",
  "polls": [
   {
    "year": 2025,
@@ -694,6 +694,98 @@
    "evidence": "The inquiry's final-poll table identifies CATI, landline only. The pre-2014 telephone interviewer methodology gives random numbers and random within-household respondent selection as an era match, not an exact-wave table design.",
    "weighting": null,
    "weightingTier": null
+  },
+  {
+   "year": 1990,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face and telephone",
+   "modeTier": "era",
+   "sampling": null,
+   "weighting": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5, so the discrepancy remains documented. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+     "label": "Morgan, 1990 final-poll table"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/120885810",
+     "label": "Canberra Times, 17 March 1990 (mixed-mode era evidence)"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/120887378",
+     "label": "Canberra Times, 24 March 1990"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/120889445",
+     "label": "Canberra Times, 31 March 1990 (documented discrepancy)"
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "firm": "Newspoll",
+   "mode": "Telephone",
+   "modeTier": "era",
+   "sampling": null,
+   "weighting": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "evidence": "The exact March wave did not state its interview mode. For period evidence, the 16 December 1989 Canberra Times methods panel explicitly lists national Newspoll fieldwork of 1–3 and 8–10 December: 'Method: telephone. Sample: 2288. Coverage:-National.' This supports telephone as an era characteristic, not an exact-wave claim; the 2,288 sample is not reused here. Morgan's Table 2 gives fieldwork 20–22 March while the contemporaneous Canberra Times gives Tuesday and Wednesday nights (20–21 March), and that discrepancy is retained. The March wave's 'almost 2,000' sample remains textual. Respondent selection, weighting and undecided treatment are unstated for this wave.",
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+     "label": "Morgan's 1990 final-poll table"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/120887629",
+     "label": "Canberra Times, 24 March 1990"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/120866974",
+     "label": "Canberra Times, 16 December 1989 (telephone mode, era evidence)"
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "firm": "AGB McNair",
+   "mode": "Telephone",
+   "modeTier": "era",
+   "sampling": null,
+   "weighting": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "evidence": "Morgan's Appendix B Table 2 gives AGB McNair's Mirror/Melbourne Herald final primaries on 22 March 1990 but no interview mode. The contemporaneous Canberra Times of 21 February describes that house's Melbourne Herald wave as 'conducted by phone last Saturday'. This is era-only evidence, not a documented March mode. Its different February figures and 11% undecided are not transferred to the final wave. The exact-wave sample, selection design, weighting and undecided treatment remain unstated.",
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+     "label": "Morgan, 1990 final-poll table"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/131180529",
+     "label": "Canberra Times, 21 February 1990 (telephone mode, era evidence)"
+    }
+   ]
+  },
+  {
+   "year": 1990,
+   "firm": "Saulwick",
+   "mode": "Telephone",
+   "modeTier": "era",
+   "sampling": null,
+   "weighting": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The 28 February Canberra Times describes the preceding same-campaign Saulwick wave in The Age and SMH as a 'national telephone poll of 1000 voters on Monday night', supporting telephone only as an era method. That wave's n=1,000 and reported 6% undecided are not transferred to this final poll. Its exact sample, mode, selection design, weighting and undecided treatment are unstated, and the printed 99 is not completed with a missing point.",
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+     "label": "Morgan, 1990 final-poll table"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/131182400",
+     "label": "Canberra Times, 28 February 1990 (telephone mode, era evidence)"
+    }
+   ]
   },
   {
    "year": 1993,

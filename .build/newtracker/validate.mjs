@@ -783,8 +783,10 @@ export function validate(D) {
       errors.push({ type: "cycle-basis", poll: `cyclePollBases.${k}`, detail: "a basis is a note string or {undecided: true, note}" });
   for (const [cycle, rows] of Object.entries(D.cyclePolls || {})) {
     rows.forEach((r, i) => {
-      // era rows: Σ over the lanes the era actually published
-      const lanes = r.tppEra != null ? ["alp", "lnp", "dem", "dlp", "oth"] : ALL;
+      // Era and source-qualified primary-only rows can itemise dem/dlp.
+      const lanes = r.tppEra != null || r.primaryOnly === true ? ["alp", "lnp", "dem", "dlp", "oth"] : ALL;
+      if (r.primaryOnly === true && (r.tpp_alp != null || r.tpp_lnp != null))
+        errors.push({ type: "primary-only", poll: `cyclePolls.${cycle} #${i} ${r.date} · ${r.firm}`, detail: "a primary-only row declares a published 2PP" });
       if (r.alp == null || r.lnp == null) return;
       if (r.tppEra == null && r.oth == null && !CORE.every((k) => r[k] != null)) return;
       const sum = lanes.reduce((s, k) => s + n0(r[k]), 0);

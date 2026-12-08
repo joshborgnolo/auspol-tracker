@@ -10210,7 +10210,8 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
   const winDays = ACC_WINDOW_DAYS;
   const inWindow = (cyclePolls[c.src] || []).filter((p) => {
     if (p.firm === "Election" || /exit/i.test(p.firm)) return false;
-    if (p.tpp_alp == null) return false;
+    // Only an explicitly sourced primary-only wave can join without 2PP.
+    if (p.tpp_alp == null && p.primaryOnly !== true) return false;
     // a mirror date that only names the month (dateApprox) can't be placed
     // inside a 14-day window: "May 1954" may have been fielded on the 2nd
     if (p.dateApprox) return false;
@@ -10232,18 +10233,20 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
   const raw = [...byHouse.entries()]
     .filter(([firm]) => !ACC_EXCLUDED.has(firm))
     .map(([firm, p]) => {
-      const alp = share2pp(p);
-      const imp = p.tppEra != null ? alp : impliedLefAlp2pp(FLOW_LEF[c.year], p);
-      return { firm, date: p.date, alp, errRaw: alp - e.tpp_alp, imp };
+      const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
+      const alp = primaryOnly ? null : share2pp(p);
+      const imp = primaryOnly ? null : (p.tppEra != null ? alp : impliedLefAlp2pp(FLOW_LEF[c.year], p));
+      return { firm, date: p.date, alp, imp, primaryOnly, errRaw: alp == null ? null : alp - e.tpp_alp };
     });
   if (!raw.length) return null;
   const houses = raw.map((h) => ({
-    firm: h.firm, date: h.date, alp2pp: r1(h.alp), err: r1(h.errRaw),
+    firm: h.firm, date: h.date, primaryOnly: h.primaryOnly,
+    alp2pp: h.alp == null ? null : r1(h.alp), err: h.errRaw == null ? null : r1(h.errRaw),
     alp2ppImp: h.imp == null ? null : r1(h.imp),
     errImp: h.imp == null ? null : r1(h.imp - e.tpp_alp),
-  })).sort((a, b) => Math.abs(a.err) - Math.abs(b.err));
-  const meanPoll = houses.reduce((t, h) => t + h.alp2pp, 0) / houses.length;
-  const err = meanPoll - e.tpp_alp;
+  })).sort((a, b) => (a.err == null ? Infinity : Math.abs(a.err)) - (b.err == null ? Infinity : Math.abs(b.err)));
+  const meanPoll = raw.some((h) => h.alp == null) ? null : houses.reduce((t, h) => t + h.alp2pp, 0) / houses.length;
+  const err = meanPoll == null ? null : meanPoll - e.tpp_alp;
   const impHouses = houses.filter((h) => h.errImp != null);
   const impRaw = raw.filter((h) => h.imp != null).map((h) => h.imp - e.tpp_alp);
   const impMean = impHouses.length
@@ -10253,14 +10256,16 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
     // labelled by the election being CALLED, which is the one a reader
     // remembers – not the election that started the term
     year: c.src, eDate: e.date, result: e.tpp_alp,
-    mean: r1(meanPoll), err: r1(err), absErr: r1(Math.abs(err)),
+    primaryOnly: raw.some((h) => h.primaryOnly),
+    mean: meanPoll == null ? null : r1(meanPoll),
+    err: err == null ? null : r1(err), absErr: err == null ? null : r1(Math.abs(err)),
     houses, n: houses.length,
     // did they all miss the same way? one-sided error is the signature of a
     // problem in the industry rather than noise in a house. It takes two
     // houses to agree: a lone house always "misses one way", which flagged
     // every single-poll election of the 1970s and 80s as an industry failure
-    sameSide: raw.length >= 2 && (raw.every((h) => h.errRaw > 0) || raw.every((h) => h.errRaw < 0)),
-    worst: r1(Math.max(...houses.map((h) => Math.abs(h.err)))),
+    sameSide: raw.every((h) => h.errRaw != null) && raw.length >= 2 && (raw.every((h) => h.errRaw > 0) || raw.every((h) => h.errRaw < 0)),
+    worst: meanPoll == null ? null : r1(Math.max(...houses.map((h) => Math.abs(h.err)))),
     // the implied-flows reckoning of the same row (see the raw note); the
     // mean mirrors the published side's arithmetic – a mean OF the rounded
     // display values – so the card and the dots never disagree
@@ -10288,7 +10293,7 @@ const accuracy = accuracyCycles.length ? (() => {
       meanAbs: r1(f.cycles.reduce((t, c) => t + Math.abs(c.err), 0) / f.cycles.length),
     })).sort((a, b) => b.n - a.n || a.meanAbs - b.meanAbs);
   };
-  const abs = accuracyCycles.map((c) => c.absErr);
+  const abs = accuracyCycles.filter((c) => c.absErr != null).map((c) => c.absErr);
   const absImp = accuracyCycles.filter((c) => c.absErrImp != null).map((c) => c.absErrImp);
   return {
     windowDays: ACC_WINDOW_DAYS, cycles: accuracyCycles,

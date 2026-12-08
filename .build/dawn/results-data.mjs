@@ -17,12 +17,12 @@ const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " a
 export function reading(A, basis) {
   const imp = basis === "imp";
   const cycles = [...A.cycles].sort((a, b) => b.year - a.year).map((c) => {
-    const houses = c.houses.filter((h) => !imp || h.errImp != null)
+    const houses = c.houses.filter((h) => h.alp2pp != null && (!imp || h.errImp != null))
       .map((h) => ({ firm: h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
       .sort((a, b) => b.err - a.err);
     return { year: c.year, date: c.eDate, result: c.result, mean: imp ? c.meanImp ?? c.mean : c.mean,
       err: r2(imp ? c.errImp ?? c.err : c.err), oneWay: !!(imp ? c.sameSideImp : c.sameSide) && houses.length > 1, houses };
-  });
+  }).filter((c) => c.houses.length);
   const all = cycles.flatMap((c) => c.houses.map((h) => ({ c, h })));
   const wrongSide = ({ c, h }) => (h.alp - 50) * (c.result - 50) < 0;
   /* best and worst rank only elections with more than one pollster: one poll on the result is
@@ -271,7 +271,7 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
-      const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
+      const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && (q.tpp_alp != null || q.primaryOnly === true)).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
       const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null;
       const row = { firm: h.firm, label: houseLabel(h.firm, c.year), date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
@@ -293,7 +293,7 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
       r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
     }
-    const out = { year: c.year, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
+    const out = { year: c.year, primaryOnly: c.primaryOnly === true, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
       rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
     out.headHtml = headHtml(out.head, "pv-caveat-p"); out.errHeadHtml = headHtml(out.errHead, "pv-caveat-e");
     return out;

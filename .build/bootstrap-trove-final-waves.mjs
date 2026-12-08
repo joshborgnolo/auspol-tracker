@@ -46,6 +46,35 @@ for (const n of NEW) {
   if (p.dateApprox) log.splice(0, 0, `WARN: ${w} carries dateApprox — real-week waves must not`);
 }
 
+// Morgan's 1990 retrospective, Appendix B Table 2, publishes these primaries
+// but no national two-party figure. Do not supply one from preference flows.
+const PRIMARY_ONLY_1990 = [
+  { date: "1990-03-23", firm: "Morgan", lnp: 42, alp: 40, dem: 14, oth: 4 },
+  { date: "1990-03-22", firm: "Newspoll", lnp: 39.5, alp: 41.5, dem: 14, oth: 5 },
+  { date: "1990-03-22", firm: "AGB McNair", lnp: 41, alp: 42, dem: 13, oth: 4 },
+  { date: "1990-03-23", firm: "Saulwick", lnp: 39, alp: 40, dem: 15, oth: 5 },
+];
+for (const n of PRIMARY_ONLY_1990) {
+  const rows = D.cyclePolls["1990"], e = D.elections.e1990;
+  if (!rows || !e || n.date >= e.date) throw new Error("no exact pre-election 1990 slot for " + n.date);
+  let p = rows.find((r) => r.firm === n.firm && r.date === n.date), inserted = false;
+  if (!p) {
+    p = { date: n.date, firm: n.firm, lnp: null, alp: null, grn: null, onp: null, dem: null, dlp: null, oth: null, tpp_lnp: null, tpp_alp: null };
+    const at = rows.findIndex((r) => r.firm === "Election");
+    rows.splice(at < 0 ? rows.length : at, 0, p);
+    inserted = true;
+  }
+  if (p.dateApprox) throw new Error(`dateApprox cannot be removed for a newly verified wave: ${n.firm}, ${n.date}`);
+  const w = `cyclePolls.1990[${n.firm}, ${n.date}]`;
+  if (inserted) log.push(w + " inserted");
+  for (const k of ["lnp", "alp", "dem", "oth"]) set(p, k, n[k], w);
+  set(p, "tpp_lnp", null, w);
+  set(p, "tpp_alp", null, w);
+  set(p, "primaryOnly", true, w);
+  set(D.cyclePollBases, `1990|${n.firm}`, "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here." + (n.firm === "Saulwick" ? " Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share." : ""), "cyclePollBases");
+}
+D.cyclePolls["1990"].sort((a, b) => a.date.localeCompare(b.date));
+
 const ADD = {
   "1946|Morgan": " The election-eve wave of 1946-09-27 (decided voters only) files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; the publication week is real, so no dateApprox.",
   "1951|Morgan": " The weekend-before wave of 1951-04-22 files Gallup's allocated estimate (LCP 52, Lab 47, 1 independent; the raw 49/43 with 7 undecided stays in data/trove-primary-vote.csv), from the Trove corpus (Trove article 45695923); a real publication week, so no dateApprox.",

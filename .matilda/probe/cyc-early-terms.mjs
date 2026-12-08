@@ -30,7 +30,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
 
-const ROOT = process.env.BASE || "/Users/joshuaborgnolo/auspol tracker";
+const ROOT = process.env.BASE || (await import("node:url")).fileURLToPath(new URL("../../", import.meta.url));
 const PORT = 8987;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml", ".xml": "application/xml", ".woff2": "font/woff2" };
@@ -87,7 +87,9 @@ for (const [b, date, alp, lnp, oth, era] of [
 
 const acc = grab("accuracy"), defs = grab("CYCLE_DEFS");
 const years = acc.cycles.map((c) => c.year);
-ok(acc.cycles.length === 26, `26 elections in the final-polls record (${acc.cycles.length}), including the two exact-day Morgan recoveries`);
+ok(acc.cycles.length === 28, `28 elections in the final-polls record (${acc.cycles.length}), including 1961 and primary-only 1990`);
+const primaryOnly = acc.cycles.find((c) => c.year === 1990);
+ok(primaryOnly?.primaryOnly && primaryOnly.houses.length === 4 && primaryOnly.houses.every((h) => h.alp2pp === null && h.err === null && h.alp2ppImp === null && h.errImp === null), "1990's sourced primaries do not invent a two-party score");
 for (const [year, date, err] of [[1966, "1966-11-20", -3.4], [1969, "1969-10-18", -1]]) {
   const c = acc.cycles.find((x) => x.year === year);
   ok(c?.houses[0]?.firm === "Roy Morgan" && c.houses[0].date === date && c.err === err,
@@ -101,12 +103,13 @@ for (const [y, date, err] of [[1946, "1946-09-27", 0.7], [1951, "1951-04-22", -1
 /* 1977's restored final wave: the aeforecasts mirror ends 1977-11-20, but
    The Bulletin's 10 Dec 1977 issue printed one more trend-table line for the
    26–27 Nov fieldwork (filed by hand, note on 1977|Morgan); that lands in the
-   standard 14-day window 13 days out, so the day-old 21-day override is gone */
+   standard 14-day window 13 days out, so the day-old 21-day override is gone.
+   The later 3–4 December wave (The Australian 8–9 December, reported by the Age, 12 December) is now the scored wave; the Bulletin wave remains in the series. */
 {
   const c = acc.cycles.find((x) => x.year === 1977);
-  ok(c && c.n === 1 && c.houses[0].firm === "Roy Morgan" && c.houses[0].date === "1977-11-27"
-       && c.houses[0].err === 3.2 && c.err === 3.2,
-     "1977 scores Morgan's restored 26–27 Nov wave at +3.2 on the standard window");
+  ok(c && c.n === 1 && c.houses[0].firm === "Roy Morgan" && c.houses[0].date === "1977-12-04"
+       && c.houses[0].err === 2.7 && c.err === 2.7,
+     "1977 scores Morgan's published 3–4 December final wave at +2.7 on the standard window");
 }
 ok(years.includes(1949) && acc.cycles.find((c) => c.year === 1949).houses[0].date === "1949-12-03", "1949 scores on its 1949-12-03 final");
 const datesScored = new Set(acc.cycles.flatMap((c) => c.houses.map((h) => c.year + "|" + h.date)));

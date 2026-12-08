@@ -3403,14 +3403,16 @@ function AccuracyPanel() {
   };
   /* How many dots are hidden behind another at this very moment - the number
      the reader cannot see, and the whole reason the control is offered. */
-  const stacked = A.cycles.reduce((n, c) => {
+  // A primary-only cycle has primary figures, not a zero two-party miss.
+  const scoredCycles = A.cycles.filter((c) => c.err != null);
+  const stacked = scoredCycles.reduce((n, c) => {
     const seen = {};
     return n + c.houses.filter((h) => {
       const k = h.err.toFixed(2); const had = seen[k]; seen[k] = 1; return had;
     }).length;
   }, 0);
   const col = (err) => (err > 0 ? "var(--alp)" : "var(--lnp)");
-  const oneSided = [...A.cycles].filter((c) => c.sameSide).sort((a, b) => a.year - b.year);
+  const oneSided = [...scoredCycles].filter((c) => c.sameSide).sort((a, b) => a.year - b.year);
   const numWord = (n) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? String(n);
   const listJoin = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1];
 
@@ -3435,7 +3437,7 @@ function AccuracyPanel() {
      remembers voting in get their own labelled run up top, and the longer
      historical record continues below. Splitting on position, never on year,
      so a newly added election slides in without touching this panel. */
-  const byRecency = [...A.cycles].sort((a, b) => b.year - a.year);
+  const byRecency = [...scoredCycles].sort((a, b) => b.year - a.year);
   const recent = byRecency.slice(0, 5);
   const earlier = byRecency.slice(5);
 
@@ -3459,11 +3461,11 @@ function AccuracyPanel() {
     const cSide = (c) => imp ? c.sameSideImp : c.sameSide;
     const firmsSrc = imp ? (A.firmsImp || A.firms) : A.firms;
     const meanAbsX = imp && A.meanAbsImp != null ? A.meanAbsImp : A.meanAbs;
-    const stackedX = A.cycles.reduce((n, c) => {
+    const stackedX = scoredCycles.reduce((n, c) => {
       const seen = {};
       return n + hh(c).filter((h) => { const k = errOf(h).toFixed(2); const had = seen[k]; seen[k] = 1; return had; }).length;
     }, 0);
-    const oneSidedX = [...A.cycles].filter((c) => cSide(c)).sort((a, b) => a.year - b.year);
+    const oneSidedX = [...scoredCycles].filter((c) => cSide(c)).sort((a, b) => a.year - b.year);
     const bothWaysX = oneSidedX.length > 1
       && oneSidedX.some((c) => cErr(c) > 0) && oneSidedX.some((c) => cErr(c) < 0);
     const last = byRecency[0];
@@ -7632,17 +7634,16 @@ function infoTerms(D) {
   ) : null;
   const onp = Math.round(prim.onp);
   const acc = D.accuracy;
-  /* The error record scores only elections with a final poll on file, so it
-     names the ones it skips rather than let "from 1974 to 2025" read as all
-     of them. And its example of a shared miss must have more than one house
-     in it: a lone poll is "all on one side" by default and shows nothing. */
-  const accFirst = acc && acc.cycles[0].year, accLast = acc && acc.cycles[acc.cycles.length - 1].year;
+  /* Only cycles with a final two-party figure are scored; primary-only
+     records belong in the primary comparison, never a zero-miss average. */
+  const accCycles = acc ? acc.cycles.filter((c) => c.err != null) : [];
+  const accFirst = accCycles.length ? accCycles[0].year : null, accLast = accCycles.length ? accCycles[accCycles.length - 1].year : null;
   const accGaps = acc ? (D.cycles || []).map((c) => c.year)
-    .filter((y) => y >= accFirst && y <= accLast && !acc.cycles.some((c) => c.year === y)) : [];
-  const accSpan = acc ? (
-    <>the {acc.cycles.length} elections from {accFirst} to {accLast} with final polls on
-    record{accGaps.length ? <> (none survive for {accGaps.length > 1 ? accGaps.slice(0, -1).join(", ") + " or " + accGaps[accGaps.length - 1] : accGaps[0]})</> : null}</>) : null;
-  const accShared = acc ? acc.cycles.filter((c) => c.n >= 2 && c.sameSide)
+    .filter((y) => y >= accFirst && y <= accLast && !accCycles.some((c) => c.year === y)) : [];
+  const accSpan = acc && accCycles.length ? (
+    <>the {accCycles.length} elections from {accFirst} to {accLast} with final two-party figures on
+    record{accGaps.length ? <> (no two-party figure is on record for {accGaps.length > 1 ? accGaps.slice(0, -1).join(", ") + " or " + accGaps[accGaps.length - 1] : accGaps[0]})</> : null}</>) : null;
+  const accShared = acc ? accCycles.filter((c) => c.n >= 2 && c.sameSide)
     .sort((a, b) => b.absErr - a.absErr)[0] : null;
   /* Term-to-term links: the same hi-term tap-to-define treatment the hero
      gets, only here the "back" label names the entry the reader came from. */

@@ -17732,9 +17732,11 @@
         "alp": 41.5,
         "grn": null,
         "onp": null,
-        "oth": 19,
+        "oth": 5,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "dem": 14,
+        "primaryOnly": true
       },
       {
         "date": "1990-03-22",
@@ -17746,6 +17748,48 @@
         "oth": 18.5,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1990-03-22",
+        "firm": "AGB McNair",
+        "lnp": 41,
+        "alp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 13,
+        "dlp": null,
+        "oth": 4,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
+        "date": "1990-03-23",
+        "firm": "Morgan",
+        "lnp": 42,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 14,
+        "dlp": null,
+        "oth": 4,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
+        "date": "1990-03-23",
+        "firm": "Saulwick",
+        "lnp": 39,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 15,
+        "dlp": null,
+        "oth": 5,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1990-03-24",
@@ -63867,7 +63911,11 @@
     "2019|YouGov-Galaxy Exit": "The 2019 election-day exit poll as filed: Labor 38, Coalition 39, Greens 10 and others 10, adding to 97, with no One Nation figure.",
     "1987|Newspoll": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
     "1987|McNair Anderson": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
-    "1987|Saulwick": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share."
+    "1987|Saulwick": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
+    "1990|Morgan": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here.",
+    "1990|Newspoll": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here.",
+    "1990|AGB McNair": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here.",
+    "1990|Saulwick": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share."
   },
   "fallbackApproval": [
     {

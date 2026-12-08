@@ -1508,8 +1508,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES, LINKS, METHODS), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
-  eq(R.cycles.length, S.cycles.length, "results: every election");
-  eq(R.polls, S.cycles.reduce((t, c) => t + c.houses.length, 0), "results: every final poll");
+  const measured = S.cycles.filter((c) => c.houses.some((h) => h.alp2pp != null));
+  eq(R.cycles.length, measured.length, "results: every election with a two-party figure");
+  eq(R.polls, measured.reduce((t, c) => t + c.houses.filter((h) => h.alp2pp != null).length, 0), "results: every final poll with a two-party figure");
   ok(R.high + R.low <= R.polls && R.cycles.every((c, i) => !i || c.year < R.cycles[i - 1].year), "results: newest first");
   ok(R.cycles.every((c) => !c.oneWay || c.houses.length > 1), "results: one poll is never all one way");
   ok(!R.current.some((f) => f.name === "Ipsos") && R.repeat.every((f) => f.n > 1), "results: who each list holds");
@@ -1531,7 +1532,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* each final poll's primaries: found for every poll the record scores, and the same poll */
   const PR = P.primaries;
   eq(PR.length, S.cycles.length, "primaries: every election");
-  eq(PR.reduce((t, c) => t + c.rows.length, 0), R.polls, "primaries: every final poll");
+  eq(PR.reduce((t, c) => t + c.rows.length, 0), S.cycles.reduce((t, c) => t + c.houses.length, 0), "primaries: every final poll, including primary-only waves");
   for (const c of PR) {
     const acc = S.cycles.find((q) => q.year === c.year);
     ok(c.tpp === acc.result && c.rows.every((x) => acc.houses.some((h) => h.firm === x.firm && h.date === x.date && h.alp2pp === x.tpp.pub[0])), `primaries ${c.year}: the record's own polls`);
@@ -1545,6 +1546,32 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       return Math.abs(t - 100) < rounding;
     }), `primaries ${c.year}: each poll adds up, with explicit excluded/redistributed shares and rounding not double-counted`);
   }
+  const primary90 = PR.find((c) => c.year === 1990);
+  eq(primary90.primaryOnly, true, "1990: explicitly primary-only");
+  eq(primary90.rows.length, 4, "1990: all four sourced final primary tables");
+  ok(primary90.rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: neither published nor implied 2PP is invented");
+  ok(primary90.rows.every((r) => r.und === null && /19900701-1\.pdf$/.test(r.url)), "1990: no invented undecided share, and each row points to the verified table");
+  ok(primary90.rows.every((r) => r.modeTier === "era"), "1990: methods are explicitly era evidence, not exact-wave invention");
+  eq(primary90.rows.find((r) => r.firm === "Roy Morgan").mode, "Face-to-face and telephone", "1990 Morgan: preserve the nearby wave's mixed mode rather than claim telephone only");
+  for (const [firm, alp, lnp, oth, field] of [
+    ["Roy Morgan", 40, 42, 18, "23 Mar"], ["AGB McNair", 42, 41, 17, "22 Mar"],
+    ["Saulwick", 40, 39, 20, "23 Mar"], ["Newspoll", 41.5, 39.5, 19, "20–22 Mar"],
+  ]) {
+    const r = primary90.rows.find((q) => q.firm === firm);
+    eq(r?.v.alp, alp, `1990 ${firm}: printed Labor primary`);
+    eq(r?.v.lnp, lnp, `1990 ${firm}: printed Coalition primary`);
+    eq(r?.v.oth, oth, `1990 ${firm}: Democrats plus Others retained in the comparison`);
+    eq(r?.field, field, `1990 ${firm}: sourced fieldwork dates`);
+    eq(r?.n, null, `1990 ${firm}: no exact sample invented`);
+  }
+  const newspaper90 = primary90.rows.find((r) => r.firm === "Newspoll");
+  eq(newspaper90.nText, "almost 2,000", "1990 Newspoll: approximate sample stays textual");
+  eq(newspaper90.n, null, "1990 Newspoll: almost 2,000 does not become a false exact n or margin");
+  const s = primary90.rows.find((r) => r.firm === "Saulwick");
+  eq(Object.values(s.v).reduce((t, v) => t + (v || 0), 0), 99, "1990 Saulwick: preserve its documented printed total, without inventing a missing point");
+  const score90 = S.cycles.find((c) => c.year === 1990);
+  ok(score90.houses.every((h) => h.alp2pp === null && h.err === null && h.alp2ppImp === null), "1990: all two-party score fields remain null");
+  ok(!R.cycles.some((c) => c.year === 1990), "1990: no fake zero enters the two-party scoreboard");
   const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: 3, oth: 7 }, { ...count, onp: null, oth: 10 }).miss.oth, 0, "primaries: and the other way round");
@@ -1635,7 +1662,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 78, "links: every final poll has a source");
+  eq(linked.length, 82, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");

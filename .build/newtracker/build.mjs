@@ -890,7 +890,7 @@ function ssAboutBlock(L, prim, acc) {
         ${L.alp2ppNEff} after weighting). It cannot cover error the whole industry shares: an
         aggregate has no way to see a lean every poll in it carries. Movement smaller than the
         interval is marked as such.</p>`}${acc ? `
-      <p>Across the ${acc.cycles.length} elections from
+      <p>Across the ${acc.cycles.filter((c) => c.err != null).length} elections from
         ${acc.cycles[0].year} to ${acc.cycles[acc.cycles.length - 1].year} the final polls missed
         the two-party result by ${acc.meanAbs} points on average &#8211; at ${accWorst(acc)}.
         Past cycles carries the full record, house by house.</p>` : ""}
@@ -1349,7 +1349,7 @@ function buildTabSummary(id) {
       </div>
 ${acc ? `
       <h2>How the final polls have done</h2>
-      <p>Measured against the ${acc.cycles.length} elections from ${acc.cycles[0].year} to
+      <p>Measured against the ${acc.cycles.filter((c) => c.err != null).length} elections from ${acc.cycles[0].year} to
         ${acc.cycles[acc.cycles.length - 1].year}, the final polls missed the two-party result by
         ${acc.meanAbs} points on average &#8211; at ${accWorst(acc)}. The full record, house by house and
         cycle by cycle, is tabled on the live page.</p>
