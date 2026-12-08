@@ -1540,6 +1540,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(r && /^https?:\/\/\S+$/.test(m.methodUrl) && m.evidence && (!m.modeTier || ["stated", "era"].includes(m.modeTier)) && (!m.samplingTier || ["stated", "era"].includes(m.samplingTier)), `methods ${m.year} ${m.firm}: located with evidence and finite evidence tiers`);
     if (r) {
       eq(r.mode, m.mode, `methods ${m.year} ${m.firm}: interview mode reaches the row`);
+      eq(r.weighting ?? null, m.weighting ?? null, `methods ${m.year} ${m.firm}: weighting reaches the row`);
+      ok(!/CATI|CAWI|IVR|panel/i.test(m.mode || ""), `methods ${m.year} ${m.firm}: the mode is in the polls table's plain vocabulary`);
       eq(r.sampling ?? null, m.sampling ?? null, `methods ${m.year} ${m.firm}: selection design reaches the row`);
       ok((!!r.modeTier) === !!r.mode, `methods ${m.year} ${m.firm}: the mode evidence tier matches discovery`);
       ok((!!r.samplingTier) === !!r.sampling, `methods ${m.year} ${m.firm}: the selection tier matches discovery`);
@@ -1547,19 +1549,19 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
   eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => r.firm).join(","), "Spectre", "methods: only Spectre has no sourced interview mode");
-  eq(methodOf(2013, "Roy Morgan").mode, "SMS + online + telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
+  eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
-  eq(methodOf(2019, "Ipsos").mode, "Phone (live CATI)", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
-  eq(methodOf(2019, "Ipsos").sampling, "Dual-frame RDD + quotas", "methods: Ipsos 2019 distinguishes RDD from its quota design");
+  eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
+  eq(methodOf(2019, "Ipsos").sampling, "Quota sample from random digit dialling of landline and mobile numbers", "methods: Ipsos 2019 distinguishes RDD from its quota design");
   eq(methodOf(1946, "Roy Morgan").samplingTier, "era", "methods: the early Gallup quota design is clearly named as era evidence");
-  eq(methodOf(2016, "Newspoll").sampling, "Online panel + RDD", "methods: Newspoll 2016 preserves the split between its panel and RDD sampling arms");
+  eq(methodOf(2016, "Newspoll").sampling, "Online panel and random digit dialling", "methods: Newspoll 2016 preserves the split between its panel and RDD sampling arms");
   eq(methodOf(2016, "ReachTEL").samplingTier, "stated", "methods: ReachTEL's exact-wave random number/respondent wording is not watered down to era");
   const templateSrc = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8"), methodScript = templateSrc.slice(templateSrc.indexOf("function pollMethod("), templateSrc.indexOf("function basisText("));
   const methodCtx = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]) };
   const oldLabel = vm.runInNewContext(`${methodScript}\npollMethod(PRIMER)` , { ...methodCtx, PRIMER: methodOf(1946, "Roy Morgan") });
-  ok(oldLabel.includes("Face-to-face (era) · Quota (era)") && oldLabel.includes("href="), "methods: early historical data is visibly qualified as era and linked to evidence");
+  ok(oldLabel.includes("Face-to-face (typical) · Quota sample (typical) · weighting not stated") && oldLabel.includes("href="), "methods: early historical data is visibly qualified as era and linked to evidence");
   const spectralLabel = vm.runInNewContext(`${methodScript}\npollMethod(PRIMER)`, { ...methodCtx, PRIMER: methodOf(2025, "Spectre") });
-  ok(spectralLabel.includes("mode not stated · selection not stated") && spectralLabel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
+  ok(spectralLabel.includes("mode not stated · sampling not stated · Weighted (method not stated)") && spectralLabel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
   const er = (firm, mis, mae, rmse, max, kl, maeSd = 0.05) => ({ firm, err: { mis, mae, rmse, max, kl, maeSd } });
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on all five measures", "errors: one poll leads");
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 1.01, 2, 2, 2, 2)]), "In 2000 A was closest, or joint closest, on all five measures", "errors: level as printed is joint");

@@ -57,6 +57,8 @@
 .pv-tbl thead th:first-child{text-align:left}
 .pv-tbl tbody th{text-align:left;font:400 13.5px/1.15 var(--sans);padding-left:0;overflow-wrap:anywhere}
 .pv-tbl tbody th small{display:block;font-weight:400;font-size:10.5px;color:var(--mute)}
+.pv-tbl tbody th small.poll-method a{color:inherit;text-decoration:none}.pv-tbl tbody th small.poll-method a:hover{text-decoration:underline}
+.sec.grow{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext));overflow:visible}
 .pv-tbl .poll-name{font:inherit;color:inherit;text-decoration:none}
 .pv-tbl .poll-name:hover{text-decoration:underline;text-underline-offset:3px}
 .pv-tbl .poll-name i{margin-left:3px;font:inherit;font-size:11px;color:var(--mute)}
@@ -312,9 +314,11 @@ function pollsterName(r){
   return u?`<a class="poll-name" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${name}<i aria-hidden="true">↗︎</i></a>`:name;
 }
 function pollMethod(r){
-  const mode=r.mode?r.mode+(r.modeTier==='era'?' (era)':''):'mode not stated';
-  const selection=r.sampling?r.sampling+(r.samplingTier==='era'?' (era)':''):'selection not stated';
-  const label=esc(mode+' · '+selection),evidence=r.methodEvidence?` title="${esc(r.methodEvidence)}"`:'';
+  /* the polls table's three facts in its words, on one quiet line: interview mode, sampling, weighting (method only; the variables are in the hover text) */
+  const era=(v,tier)=>esc(v)+(tier==='era'?' (typical)':'');
+  const wm=r.weighting?r.weighting.replace(/ on .*$/,''):null;
+  const label=[r.mode?era(r.mode,r.modeTier):'mode not stated',r.sampling?era(r.sampling,r.samplingTier):'sampling not stated',r.weighting?era(wm,r.weightingTier):'weighting not stated'].join(' · ');
+  const tip=[r.weighting&&r.weighting!==wm?'Weighting: '+r.weighting+'.':'',(r.modeTier==='era'||r.samplingTier==='era'||r.weightingTier==='era')?'“Typical” means the period’s usual method, not stated for this poll.':'',r.methodEvidence||''].filter(Boolean).join(' '),evidence=tip?` title="${esc(tip)}"`:'';
   return r.methodUrl?`<small class="poll-method"><a href="${esc(r.methodUrl)}" target="_blank" rel="noopener noreferrer"${evidence}>${label}<i aria-hidden="true">↗︎</i></a></small>`:`<small class="poll-method"${evidence}>${label}</small>`;
 }
 function basisText(r){
@@ -345,7 +349,7 @@ function primaryTable(){
     $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}${hasUnd?'<col class="un">':''}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th>${hasUnd?'<th scope="col" class="un">Undecided</th>':''}</tr></thead><tbody>${res}${aggRow}${c.rows.map(r=>`<tr><th scope="row">${pollsterName(r)}${pollMethod(r)}${pview==='moe'?`<small>${r.n?'n = '+r.n.toLocaleString('en-AU'):'n unknown'}${r.field?', '+r.field:''}</small>`:r.field?`<small>${r.field}</small>`:''}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k],c.result[k]!=null?'in Other':'')).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}${hasUnd?undCell(r):''}</tr>`).join('')}</tbody>`;
     /* only the notes this election's rows call for */
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
-    note.push('Poll methods: interview mode · selection. “era” = named-period method. “Selection not stated” = not documented in the cited source, not a probability/quota claim.');
+    note.push('Methods: interview mode · sampling · weighting. “Typical” = the period’s usual method, not stated for this poll; “not stated” = not in the cited source.');
     note.push(c.rows.some(r=>r.n)?'± is each poll’s 95% sampling margin on that figure. Green: the gap to the result is inside it; red: bigger.'+(c.rows.every(r=>r.n)?'':' Without a sample size, no ±.'):'No sample sizes are known for these polls, so no ± is shown.');
     if(ag0(c))note.push('Aggregate: the site’s own estimate going into polling day, before the count; its 2PP is on last-election flows.'+(pview==='moe'?' Its ± is the model’s own 95% margin on that estimate.':''));
     if(c.rows.some(r=>r.und&&(!r.base||r.base==='A')))note.push('Shared out: undecided voters kept in a poll’s figures are spread across the parties pro rata before scoring.');
@@ -435,6 +439,14 @@ radios('pv-view','v',v=>{if(v===pview)return;pview=v;prims.paint()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.sec').forEach(shut)});
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>elections.draw());
+/* a panel is one screen tall and clips; one whose content runs past that (a long note, a crowded table) grows to fit it instead of cutting it off, at any screen height */
+{
+  const panels=$$('#elections,#primaries,#errors,#pollsters');
+  const fit=s=>{s.classList.toggle('grow',false);s.classList.toggle('grow',s.scrollHeight>s.clientHeight+1)};
+  const run=()=>panels.forEach(fit);
+  if('ResizeObserver' in window){const ro=new ResizeObserver(run);panels.forEach(s=>{const w=s.querySelector('.wrap');if(w)ro.observe(w)})}
+  addEventListener('resize',run);run();
+}
 
 /*{{SHARED:nav}}*/
 }
