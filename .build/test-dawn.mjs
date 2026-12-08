@@ -135,6 +135,23 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12 } })) })) })) }, "2027-02-03");
   ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
   eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
+  /* each subtitle, by rule: a party is named only where it clearly differs in one direction from every group compared */
+  const { subtitle } = await import("./dawn/demographics.mjs");
+  const sub = (id, votes, ci = 2) => subtitle(made(id, votes, ci));
+  eq(sub("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]), "Only the Greens’ support holds steady across generations");
+  eq(sub("generation", flat(4)), null, "demographics: no party differs, so none is singled out as steady");
+  eq(sub("generation", [[27, 27, 27, 27], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]), null, "demographics: two steady parties, no 'only'");
+  eq(sub("age", [[28, 26, 22], [17, 27, 31], [19, 23, 32], [27, 13, 5]]), "Older voters: Less Labor and Green, more Coalition and One Nation");
+  eq(sub("age", [[28, 28, 28], [17, 27, 31], [19, 23, 32], [27, 13, 5]]), "Older voters: Less Green, more Coalition and One Nation", "demographics: a party that doesn't clearly move is left out");
+  eq(sub("age", flat(3)), null);
+  eq(sub("education", [[25, 25, 31], [22, 31, 21], [25, 24, 26], [13, 12, 15]]), "Graduates: More Labor", "demographics: graduates must clear every other group, so One Nation (clear of TAFE only) is left out");
+  eq(sub("education", [[23, 24, 29], [29, 29, 17], [25, 24, 25], [13, 11, 16]], 1), "Graduates: Less One Nation, more Labor and Green");
+  eq(sub("language", [[24, 31], [28, 18], [26, 26], [13, 17]]), "Other languages at home: Less One Nation, more Labor and Green");
+  eq(sub("seat-type", [[28, 28, 28, 17], [18, 26, 27, 33], [25, 25, 25, 26], [18, 12, 13, 9]], 1), "Rural seats: One Nation up, Labor and Greens down");
+  eq(sub("seat-type", [[28, 28, 28, 28], [18, 26, 27, 33], [25, 25, 25, 26], [18, 12, 13, 18]], 1), "Rural seats: One Nation up");
+  eq(sub("state-territory", [[27, 23, 23, 31, 27, 29], [25, 24, 31, 23, 26, 19], [24, 30, 23, 23, 25, 21], [11, 15, 12, 16, 13, 13]], 1), "One Nation leads in Queensland, the Coalition in Victoria, and Labor in South Australia");
+  eq(sub("state-territory", flat(6)), null, "demographics: no state leads when none stands clear");
+
   /* which demographic leads, and whether the lead can be trusted */
   const { rankFacets } = await import("./dawn/demographics.mjs");
   const grp = (share, alp, onp, lnp, grn, ci = 1) => ({ share, v: { alp, onp, lnp, grn }, ci: { alp: ci, onp: ci, lnp: ci, grn: ci } });

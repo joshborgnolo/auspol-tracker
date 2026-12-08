@@ -13,29 +13,34 @@ const FACETS_SHOWN = [
     subject: "Boomers", baseline: "Gen Z voters",
     groups: ["Gen Z", "Millennials", "Gen X", "Boomers"],
     where: ["among Gen Z", "among Millennials", "among Gen X", "among Boomers"],
-    prefers: [{ kind: "even" }, { kind: "varies" }] },
+    sub: { kind: "steady" }, prefers: [{ kind: "even" }, { kind: "varies" }] },
   { id: "age", set: "age", label: "Age group", noun: "age", appeal: "appeal across age groups",
     subject: "voters aged 55+", baseline: "18–34-year-olds",
     groups: ["18–34", "35–54", "55+"],
     where: ["among 18–34s", "among 35–54s", "among over-55s"],
+    sub: { kind: "shift", who: "Older voters", target: "55+", form: "moreless" },
     reference: true, tapNoun: "an age group", unit: "age group", prefers: [{ kind: "varies" }] },
   { id: "education", set: "education", label: "Education", noun: "education", appeal: "appeal across levels of education",
     subject: "university graduates", baseline: "voters without post-school education",
     groups: ["Year 12 or less", "TAFE or trade", "University"],
     where: ["among voters with Year 12 or less", "among TAFE- or trade-trained voters", "among university graduates"],
+    sub: { kind: "shift", who: "Graduates", target: "University", form: "moreless" },
     prefers: [{ kind: "lowest", party: "onp", group: "University" }] },
   { id: "state-territory", set: "state", label: "State/territory", noun: "state", appeal: "appeal across the states",
     subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
     groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
+    sub: { kind: "leaders", pooled: "ACT/NT/Tas" },
     where: ["in New South Wales", "in Victoria", "in Queensland", "in South Australia", "in Western Australia", "in the ACT, NT and Tasmania"],
     prefers: [{ kind: "highest", party: "onp", group: "Qld" }] },
   { id: "seat-type", set: "location", label: "Seat type", noun: "seat type", appeal: "appeal across seat types",
     subject: "voters in rural seats", baseline: "inner metro voters",
     groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
     where: ["in inner metro seats", "in outer metro seats", "in provincial seats", "in rural seats"],
+    sub: { kind: "shift", who: "Rural seats", target: "Rural", form: "updown" },
     whole: true, reference: true, tapNoun: "a seat type", unit: "seat type", prefers: [{ kind: "range", party: "onp" }] },
   { id: "language", set: "language", label: "Language at home", noun: "language spoken at home", appeal: "appeal across languages",
     subject: "those who speak another language", baseline: "voters who speak only English at home",
+    sub: { kind: "shift", who: "Other languages at home", target: "Other language", form: "moreless" },
     groups: ["English only", "Other language"],
     where: ["among voters who speak only English at home", "among voters who speak another language at home"],
     prefers: [] },
@@ -59,6 +64,49 @@ export function curves(chart, p) {
     out.push([i, j]);
   }
   return out;
+}
+
+/* The panel's subtitle, by rule, in the page's shorthand. Every clause needs the project's own test
+   (apart): a party is named only where it differs clearly from every group it is compared with,
+   and in the same direction. null when nothing passes, and the panel keeps its plain head. */
+const serial = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs.at(-1)}`);
+const PARTY_ORDER = [0, 2, 1, 3];
+export function subtitle(chart) {
+  const { sub } = chart;
+  if (!sub) return null;
+  const at = chart.groups.map((_, i) => i);
+  if (sub.kind === "steady") {
+    const steady = partyKeys.map((_, p) => p).filter((p) => !at.some((i) => at.some((j) => j > i && apart(chart, p, i, j))));
+    if (chart.groups.length < 3 || steady.length !== 1) return null;
+    const p = steady[0], poss = parties[p] + (plural(p) ? "’" : "’s");
+    return `Only ${poss} support holds steady across ${chart.noun}s`;
+  }
+  if (sub.kind === "shift") {
+    const t = chart.groups.indexOf(sub.target), others = at.filter((i) => i !== t);
+    const dir = (p) => {
+      const signs = others.map((i) => Math.sign(chart.votes[p][t] - chart.votes[p][i]));
+      return others.every((i) => apart(chart, p, t, i)) && signs.every((x) => x === signs[0]) ? signs[0] : 0;
+    };
+    const named = (p) => (sub.form === "updown" ? parties[p].replace(/^the /, "") : { 0: "Labor", 1: "One Nation", 2: "Coalition", 3: "Green" }[p]);
+    const up = PARTY_ORDER.filter((p) => dir(p) > 0).map(named), down = PARTY_ORDER.filter((p) => dir(p) < 0).map(named);
+    if (!up.length && !down.length) return null;
+    const bits = sub.form === "updown"
+      ? [up.length && `${serial(up)} up`, down.length && `${serial(down)} down`]
+      : [down.length && `Less ${serial(down)}`, up.length && `${down.length ? "more" : "More"} ${serial(up)}`];
+    return `${sub.who}: ${bits.filter(Boolean).join(", ")}`;
+  }
+  if (sub.kind === "leaders") {
+    const pooled = chart.groups.indexOf(sub.pooled);
+    const led = partyKeys.flatMap((_, p) => {
+      const g = chart.votes[p].indexOf(Math.max(...chart.votes[p]));
+      if (g === pooled || !at.every((i) => i === g || apart(chart, p, g, i))) return [];
+      return [{ p, g, lead: chart.votes[p][g] - Math.max(...chart.votes[p].filter((_, i) => i !== g)) }];
+    }).sort((a, b) => [1, 2, 0, 3].indexOf(a.p) - [1, 2, 0, 3].indexOf(b.p));
+    if (!led.length) return null;
+    const bits = led.map((e, k) => (k ? `${parties[e.p]} ${chart.where[e.g]}` : `${cap(parties[e.p])} ${plural(e.p) ? "lead" : "leads"} ${chart.where[e.g]}`));
+    return bits.length < 3 ? bits.join(", ") : `${bits.slice(0, -1).join(", ")}, and ${bits.at(-1)}`;
+  }
+  return null;
 }
 
 /* How much a facet determines voting intention: the share of the electorate's variation in first
@@ -385,7 +433,7 @@ function panel(chart, { month, top }) {
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${headline}</p></header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p></header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
