@@ -7,8 +7,9 @@
      lands 1958 exactly, and every era row's stored tpp is its set's figure;
    - the Trove corpus' final waves put 1946, 1951 and 1954 back into the
      accuracy record (.build/bootstrap-trove-final-waves.mjs: firm "Morgan",
-     tppEra-tagged, no dateApprox; 1966/1969 stay out on month-placeholder
-     finals) at err 1946 +0.7 / 1951 −1.5 / 1954 −1.9, 1949 scores on
+     tppEra-tagged, no dateApprox; exact-day Morgan waves now include
+     1966 and 1969, while dates known only by month remain ineligible)
+     at err 1946 +0.7 / 1951 −1.5 / 1954 −1.9, 1949 scores on
      its 1949-12-03 final, and 1977 scores Morgan's restored final 26–27
      Nov wave (the aeforecasts mirror dropped it; The Bulletin's 10 Dec
      1977 election-day trend table carries it – note on 1977|Morgan) at
@@ -86,8 +87,12 @@ for (const [b, date, alp, lnp, oth, era] of [
 
 const acc = grab("accuracy"), defs = grab("CYCLE_DEFS");
 const years = acc.cycles.map((c) => c.year);
-ok(acc.cycles.length === 24, `24 elections in the final-polls record (${acc.cycles.length})`);
-ok(![1966, 1969].some((y) => years.includes(y)), "1966/1969 month-placeholder finals are not scored");
+ok(acc.cycles.length === 26, `26 elections in the final-polls record (${acc.cycles.length}), including the two exact-day Morgan recoveries`);
+for (const [year, date, err] of [[1966, "1966-11-20", -3.4], [1969, "1969-10-18", -1]]) {
+  const c = acc.cycles.find((x) => x.year === year);
+  ok(c?.houses[0]?.firm === "Roy Morgan" && c.houses[0].date === date && c.err === err,
+   `${year}'s exact-day Morgan forecast scores at ${err}, not from a month placeholder`);
+}
 for (const [y, date, err] of [[1946, "1946-09-27", 0.7], [1951, "1951-04-22", -1.5], [1954, "1954-05-23", -1.9]]) {
   const c = acc.cycles.find((x) => x.year === y);
   ok(c && c.n === 1 && c.houses[0].firm === "Roy Morgan" && c.houses[0].date === date && c.houses[0].err === err,
@@ -124,7 +129,7 @@ const c1951 = defs.find((c) => c.year === 1951), c1949 = defs.find((c) => c.year
 ok(c1949.oppLead === "Chifley" && c1951.oppLead === "Chifley → Evatt", "Chifley → Evatt handover sits in the 1951 term");
 
 console.log("static copy");
-const html = readFileSync(join(ROOT, "cycles/index.html"), "utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
+const html = readFileSync(join(ROOT, "old", "cycles", "index.html"), "utf8").replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, "");
 const text = html.replace(/<[^>]+>/g, " ").replace(/&#8211;/g, "–").replace(/\s+/g, " ");
 for (const [y, who] of [[1951, "Coalition"], [1954, "Coalition"], [1961, "Coalition"], [1969, "Coalition"], [1990, "Labor"], [1998, "Coalition"], [2010, "Labor"]])
   ok(new RegExp(`\\b${y} ${who} `).test(text), `results table: ${y} won by ${who}`);
@@ -151,8 +156,11 @@ try {
     page.on("pageerror", (e) => errs.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
     await page.setViewport({ width: 1280, height: 900 });
-    await page.goto(`http://localhost:${PORT}/cycles/${design === "old" ? "?design=old" : ""}`, { waitUntil: "networkidle0", timeout: 60000 });
-    await new Promise((r) => setTimeout(r, 1200));
+    await page.goto(`http://localhost:${PORT}/old/cycles/${design === "old" ? "?design=old" : ""}`, { waitUntil: "networkidle0", timeout: 60000 });
+    await page.waitForSelector("button.fresh-toggle", { visible: true });
+    await page.click("button.fresh-toggle");
+    await page.waitForFunction(() => document.body.classList.contains("ss-view"));
+    await new Promise((r) => setTimeout(r, 400));
     const label = await page.evaluate(() => (typeof cycDotDate === "function" ? [cycDotDate("1954-05-15", "month"), cycDotDate("1972-11-25")] : null));
     if (design === "new") ok(label && /^May 1954$/.test(label[0]) && /^25 Nov/.test(label[1]), `dot date labels: ${JSON.stringify(label)}`);
     const hasCycles = await page.evaluate(() => document.body.innerText.includes("1943"));

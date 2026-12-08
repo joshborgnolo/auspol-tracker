@@ -906,6 +906,30 @@
    "weightingTier": null
   },
   {
+   "year": 1969,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": null,
+   "samplingTier": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. No wave-specific selection design or weighting is stated.",
+   "weighting": null,
+   "weightingTier": null
+  },
+  {
+   "year": 1966,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": null,
+   "samplingTier": null,
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. The exact 18–20 November period and 2,100-person sample come from the ADA record and the contemporaneous election report, but selection design and weighting are not specified for this wave.",
+   "weighting": null,
+   "weightingTier": null
+  },
+  {
    "year": 1954,
    "firm": "Roy Morgan",
    "mode": "Face-to-face",

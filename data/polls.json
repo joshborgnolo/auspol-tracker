@@ -12105,6 +12105,20 @@
         "dateApprox": "month"
       },
       {
+        "date": "1966-11-20",
+        "firm": "Morgan",
+        "lnp": 52,
+        "alp": 37,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 9,
+        "oth": 2,
+        "tpp_lnp": 60.3,
+        "tpp_alp": 39.7,
+        "tppEra": "1963"
+      },
+      {
         "date": "1966-11-26",
         "firm": "Election",
         "lnp": 49.98,
@@ -12341,6 +12355,20 @@
         "tpp_alp": 45,
         "tppEra": "1966",
         "dateApprox": "month"
+      },
+      {
+        "date": "1969-10-18",
+        "firm": "Morgan",
+        "lnp": 44,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 7,
+        "oth": 3,
+        "tpp_lnp": 50.8,
+        "tpp_alp": 49.2,
+        "tppEra": "1966"
       },
       {
         "date": "1969-10-25",
@@ -63728,8 +63756,8 @@
     "1987|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1984 election's calibrated constants (FLOW_ERAS[1984] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1972|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1969 election's calibrated constants (FLOW_ERAS[1969] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.07 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1963|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1961 election's calibrated constants (FLOW_ERAS[1961] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.27 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
-    "1966|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1963 election's calibrated constants (FLOW_ERAS[1963] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.47 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
-    "1969|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1966 election's calibrated constants (FLOW_ERAS[1966] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.02 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
+    "1966|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1963 election's calibrated constants (FLOW_ERAS[1963] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.47 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18–20 November 1966 comes from the 26 November Canberra Times (Trove article 106948605), contemporaneously reporting n=2,100, L-CP 52, ALP 37, DLP 9 and Others 2, with the ADA archive's collected period 18–20 November (doi:10.26193/1c8ptu) and Morgan's 1985 retrospective confirming those primary shares. The exact-day evidence replaces neither the month placeholder nor its vote lines; it supplies a distinct later national wave. The undecided share and treatment are unstated.",
+    "1969|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1966 election's calibrated constants (FLOW_ERAS[1966] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.02 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18 October 1969 comes from the 25 October Canberra Times (Trove article 107899871), reporting ALP 46 and Government 44, and Australian United Press's full table in the Sunraysia Daily (Trove article 293607209), supplying DLP 7 and Others 3. Morgan's 1985 retrospective confirms those primary shares. The series summary gives at least 2,000 personal in-home interviews, not an exact wave n. The undecided share and treatment are unstated.",
     "1946|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1943 election's calibrated constants (FLOW_ERAS[1943] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −1.59 vs the closing election's estimated 2PP, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections against an estimated close itself). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The election-eve wave of 1946-09-27 (decided voters only) files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; the publication week is real, so no dateApprox.",
     "1949|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1946 election's calibrated constants (FLOW_ERAS[1946] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −0.53 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\".",
     "1951|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1949 election's calibrated constants (FLOW_ERAS[1949] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1951-04-22 files Gallup's allocated estimate (LCP 52, Lab 47, 1 independent; the raw 49/43 with 7 undecided stays in data/trove-primary-vote.csv), from the Trove corpus (Trove article 45695923); a real publication week, so no dateApprox.",

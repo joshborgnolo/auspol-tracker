@@ -1603,6 +1603,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(old54.nApprox, true, "sample: the 2,000 value stays explicitly approximate, not a claim of an exact reported n");
   eq(old54.moe.alp, M.moeOf(old54.share.alp, 2000), "moe: Morgan 1954's approximately 2,000 interviewees give a numeric margin on the same normalised share used for scoring");
   ok(run("methodPanel", old54, 1954).includes("<b>Sample:</b> n ≈ 2,000"), "sample: Morgan 1954 displays n approximately 2,000");
+  eq(old54.nText, "nearly 2,000", "sample: the source's approximate interview-count wording remains in the evidence record");
   ok(run("undCell", { und: null, base: "F" }).includes("<b>0</b>") && run("undCell", { und: null, base: "D" }).includes("–") && run("undCell", { und: 5, base: "D+L" }).includes("<b>5</b>") && !run("undCell", { und: 5 }).includes("<small>"), "undecided column: a forced choice reads 0%, an unknown share stays a dash, the column holds only the share");
   ok(run("undFact", { und: null, base: "F", basePhrase: "No undecided (choice forced)" })[1].startsWith("0%") && run("undFact", { und: null })[1].startsWith("not published"), "undecided: its handling sits in the Details panel");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);
@@ -1634,7 +1635,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 71, "links: every final poll has a source");
+  eq(linked.length, 73, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
@@ -1662,7 +1663,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(BASES.polls.find((s) => s.year === 1998 && s.firm === "Newspoll").tier, "bracketed", "fieldwork: the leaner method is house evidence, not claimed from the missing wave text");
   eq(fieldOf(1998, "Newspoll").field, "30 Sep–1 Oct", "fieldwork: 1998 Newspoll's actual 30 September–1 October window");
   eq(fieldOf(1998, "Newspoll").und, null, "fieldwork: no 1998 undecided share is invented without an exact-wave publication");
-  eq(fieldOf(1998, "Newspoll").url, "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18", "fieldwork: 1998 Newspoll uses the original publisher's exact-wave archive, with AFR corroboration");
+  eq(fieldOf(1998, "Newspoll").url, "https://www.afr.com/politics/newspoll-surge-tips-beazley-for-lodge-19981003-k8egc", "fieldwork: 1998 Newspoll links the contemporaneous AFR report matching its 44–40 primary lead");
+  eq(LINKS.polls.find((r) => r.year === 1998 && r.firm === "Newspoll").publisherArchive, "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18", "fieldwork: the publisher archive remains in the source record beside the AFR article for the full 1998 release");
+  eq(fieldOf(1993, "Newspoll").url, "https://trove.nla.gov.au/newspaper/article/127201406", "fieldwork: 1993 Newspoll links the election-day report identifying the Weekend Australian release");
+  eq(fieldOf(1993, "Newspoll").field, "10–11 Mar", "fieldwork: 1993 Newspoll's Wednesday and Thursday nights, calendar-resolved");
+  eq(fieldOf(1993, "Newspoll").n, 3600, "fieldwork: 1993 Newspoll's reported 3,600-person sample");
+  eq(fieldOf(1993, "Newspoll").und, null, "fieldwork: the 1993 Saturday report does not supply an undecided share to invent");
+  eq(LINKS.polls.find((r) => r.year === 1993 && r.firm === "Newspoll").publisherArchive, "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18", "fieldwork: the 1993 national totals remain traceable to the publisher archive");
   eq(fieldOf(1984, "Roy Morgan").n, 3415, "fieldwork: Morgan 1984's later final-wave sample replaces the earlier 1,211");
   eq(fieldOf(1984, "Roy Morgan").field, "24–25 Nov", "fieldwork: Morgan 1984's actual final campaign weekend, without its selected view's redundant year");
   eq(fieldOf(1984, "Roy Morgan").und, 3, "fieldwork: Morgan 1984's final-wave 3% exclusion");
@@ -1687,6 +1694,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").n, "fieldwork: AGB's full contemporary accounting still supplies no exact sample");
   eq(fieldOf(1993, "Roy Morgan").url, "https://trove.nla.gov.au/newspaper/article/127202080", "links: Morgan 1993 links the report explicitly naming its final poll and published 2PP");
   eq(fieldOf(1993, "Roy Morgan").field, null, "fieldwork: Morgan 1993's 'final election eve' label does not create a 12 March sample window");
+  const morgan66 = fieldOf(1966, "Roy Morgan"), morgan69 = fieldOf(1969, "Roy Morgan");
+  eq(morgan66.field, "18–20 Nov", "fieldwork: Morgan 1966 has the collected 18–20 November window, not a month midpoint");
+  eq(morgan66.n, 2100, "sample: Morgan 1966 records the reported 2,100 interviews");
+  eq(morgan66.v.alp, 37, "Morgan 1966: ALP 37 from the contemporaneous table");
+  eq(morgan66.v.lnp, 52, "Morgan 1966: Liberal–Country 52 from the contemporaneous table");
+  eq(morgan66.v.oth, 11, "Morgan 1966: display Other folds DLP 9 and Others 2 without hiding the separate canonical dlp field");
+  const raw1966 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).cyclePolls["1966"].find((r) => r.date === "1966-11-20");
+  eq(raw1966.dlp, 9, "Morgan 1966: canonical source keeps DLP separately");
+  ok(!raw1966.dateApprox, "Morgan 1966: the sourced exact-day wave is not assigned a month approximation");
+  eq(morgan66.tmoe.pub, M.moeOf(morgan66.tpp.pub[0], 2100), "moe: the reported 1966 sample gives a nonblank margin");
+  eq(morgan69.field, "18 Oct", "fieldwork: Morgan 1969 keeps its exact 18 October date");
+  eq(morgan69.n, null, "sample: Morgan 1969's at-least-2,000 description is not treated as an exact n");
+  eq(morgan69.nText, "at least 2,000", "sample: Morgan 1969's series minimum is retained as the sample description");
+  eq(morgan69.tmoe.pub, null, "moe: Morgan 1969 gets no exact-sample margin from the minimum count");
+  ok(run("methodPanel", morgan69, 1969).includes("<b>Sample:</b> at least 2,000"), "details: Morgan 1969 shows its sourced minimum, without inventing an exact n");
   eq(fieldOf(2001, "Newspoll").url, "https://books.google.com/books?id=HRl9GyjSOB8C&pg=PA67", "links: Newspoll 2001 links the complete final-wave table, not only the aggregate archive");
   eq(BASES.polls.find((s) => s.year === 2001 && s.firm === "Newspoll").tier, "stated", "fieldwork: Newspoll 2001's actual leaner wording is stated, not merely bracketed");
   eq(fieldOf(1998, "Newspoll").n, 2618, "fieldwork: Newspoll 1998 sample recovered from Goot");

@@ -81,16 +81,17 @@
   {
    "year": 1998,
    "firm": "Newspoll",
-   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
-   "title": "Federal Newspoll Archive",
-   "publisher": "The Australian / Newspoll",
+   "url": "https://www.afr.com/politics/newspoll-surge-tips-beazley-for-lodge-19981003-k8egc",
+   "title": "Newspoll surge tips Beazley for Lodge",
+   "publisher": "Australian Financial Review",
    "published": "1998-10-03",
    "fieldStart": "1998-09-30",
    "fieldEnd": "1998-10-01",
    "n": 2618,
    "corroboration": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
    "retrospective": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
-   "evidence": "The Newspoll archive gives Coalition 40, ALP 44, Greens 2, One Nation 7, Democrats 5 and Independents/Other 2, totaling Other 14; and 53:47 on 2PP. Morgan's comparison confirms both the fieldwork and primary figures. Goot's contemporaneous review table independently gives 30 Sep–1 Oct, 40/44 (−4) and ALP 53 / Coalition 47 on 2PP, plus n=2,618 and first-preference exclusion. The 1998 AFR article repeats the 44–40 primary result, but does not supply an exact residual undecided share."
+   "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "evidence": "The 3 October AFR article by Louise Dodson identifies the latest Newspoll and reports Labor 44 / Coalition 40; it says the poll was 'out on Friday'. This is contemporary corroboration, not the Weekend Australian page itself. Newspoll's structured archive supplies the remaining figures: Greens 2, One Nation 7, Democrats 5, Independents/Other 2 and ALP 53 / Coalition 47 on 2PP. Morgan's comparison confirms the fieldwork and primary figures. Goot's review table independently gives 30 September–1 October, that primary lead and n=2,618, and explains first-preference exclusion. No exact undecided share is printed."
   },
   {
    "year": 1993,
@@ -119,13 +120,16 @@
   {
    "year": 1993,
    "firm": "Newspoll",
-   "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
-   "title": "Federal Newspoll Archive",
-   "publisher": "The Australian / Newspoll",
-   "corroboration": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
-   "evidence": "The archive's 11/3/1993 observation gives ALP 44, Coalition 45, Democrats 5 and Others 6, with ALP 49.5 / Coalition 50.5 on 2PP. The Canberra Times identifies the same latest Newspoll but supplies no fieldwork window, sample size or undecided share. The Herald's 15 March review of the polls (page 10, hosted here) says Newspoll carried out its interviews on Wednesday and Thursday nights, i.e. 10 and 11 March, and tracked stronger pro-Labor sentiment on the Thursday; it also says Saulwick polled on Friday night. Sample size and undecided share are still not published.",
+   "url": "https://trove.nla.gov.au/newspaper/article/127201406",
+   "title": "It's close, say latest polls",
+   "publisher": "The Canberra Times",
+   "published": "1993-03-13",
    "fieldStart": "1993-03-10",
-   "fieldEnd": "1993-03-11"
+   "fieldEnd": "1993-03-11",
+   "n": 3600,
+   "corroboration": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+   "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+   "evidence": "The contemporaneous 13 March Canberra Times report says a Newspoll was to be published that day in The Weekend Australian, based on 3,600 people on Wednesday and Thursday nights (10–11 March). The Herald's 15 March review (page 10, hosted here) independently confirms Wednesday and Thursday fieldwork. Newspoll's publisher archive supplies the national ALP 44, Coalition 45, Democrats 5, Others 6 and 2PP ALP 49.5 / Coalition 50.5 figures; neither secondary report supplies a national undecided share or treatment."
   },
   {
    "year": 1993,
@@ -258,6 +262,36 @@
    "n": 2836,
    "und": 6,
    "evidence": "Last weekend, 2,836 electors were interviewed across the 125 federal electorates except the Northern Territory; all except 6% marked a ballot, so the party percentages are of marked ballots. No redistribution is stated."
+  },
+  {
+   "year": 1969,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/107899871",
+   "title": "Liberals just favoured",
+   "publisher": "The Canberra Times",
+   "published": "1969-10-25",
+   "fieldStart": "1969-10-18",
+   "fieldEnd": "1969-10-18",
+   "nText": "at least 2,000",
+   "corroboration": "https://trove.nla.gov.au/newspaper/article/293607209",
+   "retrospective": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "undecided": "The contemporaneous report dates the poll to 18 October and says it was published on 24 October. It gives ALP 46 and Government 44; the Australian United Press table supplies DLP 7 and Others 3, matching Morgan's retrospective table. Morgan's series summary provides at least 2,000 personal in-home interviews, not an exact n. No undecided or published 2PP is stated.",
+   "evidence": "The contemporaneous Canberra Times identifies a national poll taken on 18 October and published on 24 October, with ALP 46 and Government 44. The Sunraysia Daily's AUP report supplies DLP 7 and Others 3. The sample is a series-wide minimum, not an exact-wave n. No undecided share or published 2PP is stated."
+  },
+  {
+   "year": 1966,
+   "firm": "Roy Morgan",
+   "url": "https://trove.nla.gov.au/newspaper/article/106948605",
+   "title": "Opinions favour Holt",
+   "publisher": "The Canberra Times",
+   "published": "1966-11-26",
+   "fieldStart": "1966-11-18",
+   "fieldEnd": "1966-11-20",
+   "n": 2100,
+   "corroboration": "https://doi.org/10.26193/1c8ptu",
+   "retrospective": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "undecided": "The contemporaneous article reports 2,100 interviewees and Liberal–Country 52, Labor 37, DLP 9 and Others 2. The ADA record gives 18–20 November as the collection period. No undecided share or national 2PP is printed.",
+   "evidence": "The 26 November report describes the latest poll of 2,100 people, published the previous day, and prints Liberal–Country 52, Labor 37, DLP 9 and Others 2. The ADA archive independently records 18–20 November fieldwork. Morgan's 1985 table confirms those primary shares and its 61-point Coalition+DLP total is not a 2PP. Undecided treatment is not stated."
   },
   {
    "year": 1954,
