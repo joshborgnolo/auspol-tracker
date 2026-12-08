@@ -684,7 +684,17 @@
    "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. It does not publish a separate selection design for the final row.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+     "label": "Morgan, 1993"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+     "label": "The Age, 13 Mar 1993"
+    }
+   ]
   },
   {
    "year": 1993,
@@ -726,6 +736,10 @@
     {
      "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
      "label": "Herald, 15 Mar 1993"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+     "label": "The Age, 13 Mar 1993 (p16)"
     }
    ]
   },
@@ -751,6 +765,10 @@
     {
      "url": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
      "label": "Goot, Table 2"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+     "label": "The Age, 13 Mar 1993 (p16)"
     }
    ]
   },
