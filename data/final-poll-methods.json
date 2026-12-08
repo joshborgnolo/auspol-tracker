@@ -849,7 +849,17 @@
    "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
    "evidence": "The 26–27 November wave belongs to Morgan Gallup's face-to-face in-home, probability-cluster-of-10 period method. The separate Sydney/Melbourne computation of 1,000 is not treated as the national sample or design.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+     "label": "Morgan, 1985 review"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+     "label": "The Age, 12 Dec 1977"
+    }
+   ]
   },
   {
    "year": 1975,
