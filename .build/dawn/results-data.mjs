@@ -275,6 +275,8 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       const row = { firm: h.firm, date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
         mode: method?.mode || null, modeTier: method?.modeTier || null, sampling: method?.sampling || null, samplingTier: method?.samplingTier || null, weighting: method?.weighting || null, weightingTier: method?.weightingTier || null,
         methodUrl: cleanLink(method?.methodUrl), methodEvidence: method?.evidence || null,
+        /* every document the Details panel cites: the method's own sources (url + short label), else the method URL and its alternate */
+        methodLinks: ((method?.sources || [{ url: method?.methodUrl }, { url: method?.alternateMethodUrl }]).map((q) => ({ url: cleanLink(q.url), label: typeof q.label === "string" ? q.label.trim() : "" })).filter((q) => q.url)),
         url: cleanLink(link?.url) || cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null,
         field: fieldworkOf(link || {}), published: link?.published || null, undText: link?.undText || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       if (link?.und != null) { row.und = link.und; row.sourcedUnd = true; }

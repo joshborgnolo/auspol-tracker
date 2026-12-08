@@ -693,10 +693,20 @@
    "modeTier": "stated",
    "sampling": "Random sample",
    "samplingTier": "era",
-   "methodUrl": "https://trove.nla.gov.au/newspaper/article/127204689",
+   "methodUrl": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
    "evidence": "The 2019 inquiry identifies 1993-final Newspoll as CATI, landline only. A 27 March 1993 report describes telephone interviews with random subjects, supporting only an era design label for the final wave.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+     "label": "Herald, 15 Mar 1993"
+    },
+    {
+     "url": "https://trove.nla.gov.au/newspaper/article/127204689",
+     "label": "Trove, 27 Mar 1993"
+    }
+   ]
   },
   {
    "year": 1993,
@@ -708,19 +718,41 @@
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
-   "alternateMethodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party"
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+     "label": "Herald, 13 Mar 1993"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+     "label": "Herald, 15 Mar 1993"
+    }
+   ]
   },
   {
    "year": 1993,
    "firm": "AGB McNair",
    "mode": "Telephone",
    "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
-   "alternateMethodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "methodUrl": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
    "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only. The same-day SMH analysis identifies the Nine Network AGB poll as Coalition 50.5% to Labor 49.5% and its companion commentary reports about 7% undecided. Neither source establishes a numerical allocation rule or selection design for the primary figures.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+     "label": "The Age, 13 Mar 1993"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+     "label": "Herald, 13 Mar 1993"
+    },
+    {
+     "url": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+     "label": "Goot, Table 2"
+    }
+   ]
   },
   {
    "year": 1987,
@@ -756,7 +788,16 @@
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
-   "alternateMethodUrl": "https://nla.gov.au/nla.obj-1604878659"
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+     "label": "Herald, 5 Mar 1983"
+    },
+    {
+     "url": "https://nla.gov.au/nla.obj-1604878659",
+     "label": "Bulletin, 15 Mar 1983"
+    }
+   ]
   },
   {
    "year": 1980,

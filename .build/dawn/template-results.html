@@ -113,7 +113,7 @@
 .pm-card h4{margin:0 0 6px;font:600 15px/1.2 var(--sans)}
 .pm-card span{display:block;margin-top:3px}.pm-card b{font-weight:600;color:var(--mute)}
 .pm-card .pm-n{margin:8px 0 0;font-size:11.5px;line-height:1.35;color:var(--mute)}
-.pm-card .pm-src{display:inline-block;margin-top:8px;font-size:12.5px}
+.pm-card .pm-src{display:inline-block;margin:8px 14px 0 0;font-size:12.5px}
 .pm-card .pm-x{margin:10px 0 0;font-size:11px;color:var(--mute)}
 @media(max-height:700px){.pv-tbl{margin-top:5px}.pv-tbl tbody tr{height:26px}.pv-tbl td b{font-size:13px}.pv-tbl td small{font-size:10.5px}.pv-tbl tbody th{font-size:12.5px}#primaries h2,#errors h2{font-size:23px}#primaries .pv-ctl,#errors .pv-ctl{margin-top:8px}}
 
@@ -335,7 +335,7 @@ function methodFacts(r){
   const t=(v,tier)=>v?esc(v)+(tier==='era'?' (typical)':''):'not stated';
   return [['Interview mode',t(r.mode,r.modeTier)],['Sampling',t(r.sampling,r.samplingTier)],['Weighting',t(r.weighting,r.weightingTier)]];
 }
-function methodSource(r){return r.methodUrl?`<a class="pm-src" href="${esc(r.methodUrl)}" target="_blank" rel="noopener noreferrer">Source<i aria-hidden="true">↗︎</i></a>`:''}
+function methodSource(r){const L=r.methodLinks||(r.methodUrl?[{url:r.methodUrl,label:''}]:[]);return L.map((q,i)=>`<a class="pm-src" href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.label||(L.length>1?'Source '+(i+1):'Source'))}<i aria-hidden="true">↗︎</i></a>`).join('')}
 /* under the pollster: a Details button; the panel itself opens on the screen (see the poll-details block below) */
 function detailsButton(r,year){const k=year+"|"+r.firm;pvIndex[k]=r;return `<button type="button" class="poll-det-b" data-k="${esc(k)}" aria-haspopup="dialog"><span class="pd-s">Details</span><span class="pd-b">More details</span></button>`}
 function methodPanel(r,year){
