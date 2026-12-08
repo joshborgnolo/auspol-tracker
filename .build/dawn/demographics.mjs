@@ -18,7 +18,7 @@ const FACETS_SHOWN = [
     subject: "voters aged 55+", baseline: "18–34-year-olds",
     groups: ["18–34", "35–54", "55+"],
     where: ["among 18–34s", "among 35–54s", "among over-55s"],
-    prefers: [{ kind: "varies" }] },
+    reference: true, tapNoun: "an age group", unit: "age group", prefers: [{ kind: "varies" }] },
   { id: "education", set: "education", label: "Education", noun: "education", appeal: "appeal across levels of education",
     subject: "university graduates", baseline: "voters without post-school education",
     groups: ["Year 12 or less", "TAFE or trade", "University"],
@@ -33,7 +33,7 @@ const FACETS_SHOWN = [
     subject: "voters in rural seats", baseline: "inner metro voters",
     groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
     where: ["in inner metro seats", "in outer metro seats", "in provincial seats", "in rural seats"],
-    whole: true, prefers: [{ kind: "range", party: "onp" }] },
+    whole: true, reference: true, tapNoun: "a seat type", unit: "seat type", prefers: [{ kind: "range", party: "onp" }] },
   { id: "language", set: "language", label: "Language at home", noun: "language spoken at home", appeal: "appeal across languages",
     subject: "those who speak another language", baseline: "voters who speak only English at home",
     groups: ["English only", "Other language"],
@@ -203,7 +203,7 @@ export function lineData(chart) {
     return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
   });
   /* clear[i]: the groups a point's party differs from clearly, for the hover */
-  return { groups: chart.groups, peaks, whole: !!chart.whole,
+  return { groups: chart.groups, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
     parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -264,10 +264,26 @@ function dotFigure(chart, label) {
   return `<figure class="dp" data-dp="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to move between rows."></svg></figure>`;
 }
 
+/* The state panel's four dot-and-interval panels (drawn by the .st script in template-demographics.html).
+   clear[i] lists the states a state differs from for that party, tested for every pair by apart
+   (the model's rule: the gap against its 95% margin, never interval overlap). */
+export function stateData(chart) {
+  return { groups: chart.groups,
+    panels: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
+}
+/* where the state panels' shared scale starts: the lowest interval end, down to a multiple of 5 (the page's script does the same) */
+const stateStart = (chart) => Math.max(0, Math.floor((Math.min(...chart.votes.flatMap((v, p) => v.map((x, i) => x - chart.halfWidths[p][i]))) - 1) / 5) * 5);
+function stateFigure(chart, label) {
+  const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.groups.map((g, i) => `${g} ${Math.round(chart.votes[p][i])}%`).join(", ")}`).join(". ");
+  const data = JSON.stringify(stateData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>`;
+}
+
 function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
-  const dumbbell = id === "language", dots = id === "education";
-  const lines = id === "generation" || id === "seat-type" ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
+  const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
+  const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
   const axis = 237, track = 458, step = 61;
   const scale = value => value * track / top;
@@ -301,13 +317,19 @@ function panel(chart, { month, top }) {
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
-    ${lines ? lineFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
+    ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
-    ${dots ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. ${clearNote(chart)}</p>
+    ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
+    <p class="src">Tap a state and it becomes the reference, ringed in every panel. Another state’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
+    <p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model, in whole numbers. Bars behind the dots are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT/NT/Tas pools three different places, so read it as a rough guide.</p>
+    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
+    : dots ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. ${clearNote(chart)}</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
     : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. A line joins a party’s two dots only where the groups clearly differ: where the gap is wider than its 95% margin, the two intervals combined. No line means the polls don’t show a clear difference.</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : lines && id === "seat-type" ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. ${clearNote(chart)}</p>
+    : lines && chart.reference ? `<p class="src st-key" aria-live="polite">Tap ${chart.tapNoun} to compare the others with it.</p>
+    <p class="src">Tap ${chart.tapNoun} and it becomes the reference, ringed on every line. Another ${chart.unit}’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
+    <p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""}</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
     : lines ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. This compares generations as they are today: it does not show people changing their vote as they age.</p>
     <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents in all. The model’s data carries no field dates for them.</p>`

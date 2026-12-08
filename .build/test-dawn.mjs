@@ -80,12 +80,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
-  eq(widths.length, 36, "one whisker per estimate in the two bar panels");
+  eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");
   const lineFig = JSON.parse(panels.match(/class="gl" data-line="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
   eq(lineFig.parties.length * lineFig.groups.length, 16, "the generation line chart carries every party and generation");
   ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point has its 95% interval");
   ok(widths.every(match => Number(match[2]) > Number(match[1])), "every plotted interval has positive width");
-  eq((panels.match(/<svg class="gg-party"/g) || []).length, 8, "four inline ggplot panels per bar facet (generation, education, seat type, language are other charts)");
+  eq((panels.match(/<svg class="gg-party"/g) || []).length, 0, "no ggplot bar panels remain: every facet has its own chart");
   ok(!/<(?:img|image)\b/.test(panels), "plots are drawn directly in the page");
   const shortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
   for (const [i, finding] of findings.entries()) {
@@ -135,7 +135,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12 } })) })) })) }, "2027-02-03");
   ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
   eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
-  ok(none.panels().includes("Estimated first preferences, February 2027."), "demographics: and so do the footnotes");
+  ok(none.panels().includes("Estimated first preferences, February 2027, from"), "demographics: and so do the footnotes");
   eq(monthWords("2026-11-29"), "November 2026");
   ok(!/halfWidths: \[|votes: \[\[|November 2026\./.test(fs.readFileSync(path.join(HERE, "dawn", "demographics.mjs"), "utf8")), "demographics: no typed figures left");
 }

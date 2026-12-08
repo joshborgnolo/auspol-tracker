@@ -106,6 +106,20 @@
 .dp .tip span{display:block}
 .dp .tip em{font-style:normal;color:var(--ink2)}
 @media(max-width:720px){.dp{flex:1 1 0;height:auto;min-height:340px}}
+/* the state panel: four dot-and-interval panels sharing one scale (drawn by the .st script below) */
+.st{position:relative;margin:12px 0 4px;height:clamp(380px,calc(100svh - 400px),560px)}
+.st svg{display:block;width:100%;height:100%;overflow:visible;outline:none;-webkit-tap-highlight-color:transparent}
+.st svg text{font:400 12.5px var(--sans);fill:var(--ink2);font-variant-numeric:tabular-nums}
+.st .st-name{font-size:14px;font-weight:700;fill:var(--ink)}
+.st .st-tick{font-size:11px}
+.st .st-g.st-sel{font-weight:700;fill:var(--ink)}
+.st .st-val{font-weight:500}
+.st .st-val.st-solid{font-weight:700;fill:var(--ink)}
+.st .st-grid{stroke:var(--rule);stroke-width:1}
+.st .st-row{fill:var(--ink);fill-opacity:.06}
+.st-key{margin:2px 0 0;min-height:1.4em}
+@media(max-width:720px){.st-key{min-height:2.75em}}
+@media(max-width:720px){.st{flex:1 1 0;height:auto;min-height:380px}}
 .gm,span.gm-short,p.gm-short{display:none}
 /* a phone: the two-abreast grid (demographics.mjs phoneGrid), the panel exactly one screen tall */
 @media(max-width:720px){
@@ -310,7 +324,7 @@ for(const fig of $$('.gl')){
   const N=D.groups.length,VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'};
   const top=Math.ceil(Math.max(...D.parties.flatMap(p=>p.v.map((v,i)=>v+p.ci[i])))/10)*10;
   const F=v=>D.whole?String(Math.round(v)):f1(v);
-  let sel=-1,W=0,H=0,X=[],off=[],PB=34;
+  let sel=-1,ref=-1,W=0,H=0,X=[],off=[],PB=34;const key=D.reference?fig.parentNode.querySelector('.st-key'):null;
   /* labels that would overlap are pushed apart, keeping their order, then held inside the plot */
   function spread(items,gap,lo,hi){
     items.sort((a,b)=>a.y-b.y);
@@ -335,7 +349,9 @@ for(const fig of $$('.gl')){
         s+=`<rect x="${(X[i]+off[pi]-step*.42).toFixed(1)}" y="${hi.toFixed(1)}" width="${(step*.84).toFixed(1)}" height="${(lo-hi).toFixed(1)}" rx="1.5" fill="${c}" fill-opacity=".24"/>`})});
     D.parties.forEach((p,pi)=>{const c=`var(${VAR[p.key]})`;
       s+=`<polyline points="${p.v.map((v,i)=>`${(X[i]+off[pi]).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
-      p.v.forEach((v,i)=>{s+=`<circle cx="${(X[i]+off[pi]).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i===sel?4.6:3.4}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`})});
+      p.v.forEach((v,i)=>{const cx=(X[i]+off[pi]).toFixed(1),cy=Y(v).toFixed(1),open=ref>=0&&i!==ref&&!p.clear[ref].includes(i);
+        if(i===ref)s+=`<circle cx="${cx}" cy="${cy}" r="7.4" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+        s+=open?`<circle cx="${cx}" cy="${cy}" r="3.6" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`:`<circle cx="${cx}" cy="${cy}" r="${i===sel?4.6:3.4}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`})});
     /* the right end names the party, the left end gives the starting value */
     const gap=14,ends=D.parties.map((p,pi)=>({p,pi,y:Y(p.v[N-1])}));spread(ends,gap,T+6,T+ph);
     for(const e of ends){const c=`var(${VAR[e.p.key]})`,x0=X[N-1]+off[e.pi]+5;
@@ -355,24 +371,27 @@ for(const fig of $$('.gl')){
     D.groups.forEach((g,i)=>{s+=`<rect data-i="${i}" x="${(X[i]-w/2).toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${ph}" fill="transparent"/>`});
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
     if(sel>=0)place();
+    if(key)key.textContent=ref<0?'Tap '+(D.tap||'a group')+' to compare the others with it.':D.groups[ref]+' is the reference. Solid dots clearly differ from it for that party; open dots don’t. Tap it again to clear.';
   }
   function place(){
     const tw=tip.offsetWidth,th=tip.offsetHeight;
-    tip.style.left=Math.max(0,Math.min(W-tw,X[sel]-tw/2))+'px';
+    /* a column in the right half puts the reading over the left, clear of the end labels */
+    tip.style.left=(W<520&&X[sel]>W*.5?0:Math.max(0,Math.min(W-tw,X[sel]-tw/2)))+'px';
     tip.style.top=Math.max(0,H-PB-th-4)+'px';
   }
   function show(i){
     if(sel===i)return;sel=i;
-    tip.innerHTML=`<b>${esc(D.groups[i])}</b>`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span><i style="background:var(${VAR[p.key]})"></i>${esc(p.name)} <strong>${F(p.v[i])}%</strong> <em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)${p.clear[i].length?' · clear v '+p.clear[i].map(j=>esc(D.groups[j])).join(', '):''}</em></span>`).join('');
+    tip.innerHTML=`<b>${esc(D.groups[i])}</b>`+D.parties.slice().sort((a,b)=>b.v[i]-a.v[i]).map(p=>`<span><i style="background:var(${VAR[p.key]})"></i>${esc(p.name)} <strong>${F(p.v[i])}%</strong> <em>(${F(p.v[i]-p.ci[i])}–${F(p.v[i]+p.ci[i])}%)${ref===i?'':p.clear[i].length?' · clear v '+p.clear[i].map(j=>esc(D.groups[j])).join(', '):''}</em></span>`).join('');
     tip.style.display='block';draw();
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
+  function tap(i){if(ref===i){ref=-1;sel=-1;tip.style.display='none';draw()}else{ref=i;sel=-1;show(i)}}
   svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
   svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;i===sel&&e.pointerType==='touch'?hide():show(i)});
+  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;D.reference?tap(i):i===sel&&e.pointerType==='touch'?hide():show(i)});
   svg.addEventListener('keydown',e=>{
     const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
-    if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if(e.key==='Escape')hide();
+    if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if((e.key==='Enter'||e.key===' ')&&D.reference&&sel>=0){e.preventDefault();tap(sel)}else if(e.key==='Escape'){ref=-1;hide();draw()}
   });
   svg.addEventListener('blur',hide);
   document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
@@ -498,11 +517,57 @@ for(const fig of $$('.dp')){
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
+/* ---------- the state panel: four dot-and-interval panels, tap a state to make it the reference ---------- */
+for(const fig of $$('.st')){
+  const D=JSON.parse(fig.dataset.st),svg=$('svg',fig),key=$('.st-key',fig.parentNode);
+  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},NG=D.groups.length;
+  const lo=Math.min(...D.panels.flatMap(p=>p.v.map((v,i)=>v-p.ci[i]))),hi=Math.max(...D.panels.flatMap(p=>p.v.map((v,i)=>v+p.ci[i])));
+  const start=Math.max(0,Math.floor((lo-1)/5)*5),top=Math.ceil(hi/10)*10;
+  let sel=-1;
+  function draw(){
+    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const phone=W<520,NW=phone?68:96,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24;
+    const PW=(W-NW-GAP)/2,plot=PW-VW-4,bandH=(H-2*(HD+AX)-8)/2,RW=bandH/NG,r=Math.max(3.5,Math.min(5.5,RW*.28));
+    const x=(pi,v)=>NW+pi*(PW+GAP)+plot*(v-start)/(top-start);
+    let s='';
+    for(let b=0;b<2;b++){
+      const y0=b*(HD+bandH+AX+8),ty=y0+HD,by=ty+bandH;
+      D.groups.forEach((g,i)=>{const y=ty+RW*i;
+        if(i===sel)s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
+        s+=`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}</text>`});
+      for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi],c=`var(${VAR[P.key]})`;
+        s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
+        for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v===top?'%':''}</text>`;
+        P.v.forEach((v,i)=>{const cy=ty+RW*i+RW/2,l=Math.max(start,v-P.ci[i]);
+          const open=sel>=0&&i!==sel&&!P.clear[sel].includes(i);
+          s+=`<g><title>${esc(D.groups[i])} · ${esc(P.name)} ${Math.round(v)}% (95% interval ${Math.round(v-P.ci[i])}–${Math.round(v+P.ci[i])}%)</title>`;
+          s+=`<rect x="${x(k,l).toFixed(1)}" y="${(cy-4).toFixed(1)}" width="${(x(k,v+P.ci[i])-x(k,l)).toFixed(1)}" height="8" rx="4" fill="${c}" fill-opacity=".2"/>`;
+          if(i===sel)s+=`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r+3.2}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+          s+=open?`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2"/>`
+            :`<circle cx="${x(k,v).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.2"/>`;
+          s+=`<text class="st-val${open?'':' st-solid'}" x="${x(k,top)+VW+4}" y="${cy+4}" text-anchor="end">${Math.round(v)}</text></g>`});
+      }
+      D.groups.forEach((g,i)=>{s+=`<rect data-i="${i}" x="0" y="${ty+RW*i}" width="${W}" height="${RW}" fill="transparent" style="cursor:pointer"/>`});
+    }
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+    if(key)key.textContent=sel<0?'Tap a state to compare the others with it.':D.groups[sel]+' is the reference. Solid dots clearly differ from it for that party; open dots don’t. Tap it again to clear.';
+  }
+  function pick(i){sel=i===sel?-1:i;draw()}
+  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
+  svg.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
+    if(d){e.preventDefault();sel=Math.max(0,Math.min(NG-1,sel<0?(d>0?0:NG-1):sel+d));draw()}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(sel>=0){sel=-1;draw()}}
+    else if(e.key==='Escape'&&sel>=0){sel=-1;draw()}
+  });
+  new ResizeObserver(draw).observe(fig);draw();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+}
 /*{{SHARED:nav}}*/
 /* a phone panel's table opens below its plots without squeezing them */
 for(const summary of $$('.chart-panel summary')){
   summary.addEventListener('click',()=>{
-    const grid=$('.gm,.gl,.db,.dp',summary.closest('.chart-panel'));
+    const grid=$('.gm,.gl,.db,.dp,.st',summary.closest('.chart-panel'));
     const open=!summary.parentElement.open;
     grid.style.flex=open&&grid.offsetHeight?'0 0 '+grid.offsetHeight+'px':'';
   });
