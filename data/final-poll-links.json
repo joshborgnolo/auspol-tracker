@@ -828,6 +828,20 @@
    "fieldEnd": "1987-07-10",
    "n": 1586,
    "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists Saulwick, 10 July, 1,586 respondents, weighted results: ALP 46, Lib/Nat 42, Dem/Other 12. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here."
+  },
+  {
+   "year": 1961,
+   "firm": "Roy Morgan",
+   "url": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+   "title": "Gallup Poll forecasts swing of 3 per cent to Labour — The Sydney Morning Herald, 8 December 1961, page 1",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1961-12-08",
+   "fieldStart": "1961-12-02",
+   "fieldEnd": "1961-12-03",
+   "n": 1700,
+   "und": 6,
+   "undText": "6% undecided in the raw count, then allocated by the poll",
+   "evidence": "The Herald's front page, the day before polling, reports an Australia-wide Gallup Poll 'taken last weekend' with 1,700 people interviewed in all States, statement issued by Roy Morgan. Allocated first preferences: L-CP 47, DLP 6, ALP 47. The raw count in its trend table, headed 2 December, is L-CP 45, DLP 5, ALP 44, undecided 6 (others under 1). The paper says the undecided are allocated as people said they voted at the last federal election, the normal Gallup practice, and that the results average men's and women's answers."
   }
  ]
 }
