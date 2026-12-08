@@ -1597,7 +1597,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const methodCtx = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]) };
   const run = (fn, row, year) => vm.runInNewContext(`${methodScript}\n${fn}(ROW, YEAR)`, { ...methodCtx, ROW: row, YEAR: year });
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
-  ok(oldPanel.includes("<h4>Roy Morgan, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
+  ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");
   eq(old54.n, 2000, "sample: Morgan 1954's nearly-2,000 count is represented as 2,000 for calculation");
   eq(old54.nApprox, true, "sample: the 2,000 value stays explicitly approximate, not a claim of an exact reported n");
@@ -1635,7 +1635,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 73, "links: every final poll has a source");
+  eq(linked.length, 76, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
@@ -1675,10 +1675,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1984, "Roy Morgan").und, 3, "fieldwork: Morgan 1984's final-wave 3% exclusion");
   eq(fieldOf(1984, "Roy Morgan").v.alp, 51, "fieldwork: Morgan 1984's final-wave ALP figure");
   eq(fieldOf(1984, "Roy Morgan").tpp.pub[0], 56, "fieldwork: Morgan 1984's implied 2PP follows the final primaries");
-  eq(fieldOf(1987, "Roy Morgan").n, 4199, "fieldwork: Morgan 1987's final-wave 4,199 sample");
-  eq(fieldOf(1987, "Roy Morgan").field, "4–5 Jul", "fieldwork: Morgan 1987's final campaign weekend");
-  eq(fieldOf(1987, "Roy Morgan").v.alp, 48, "fieldwork: Morgan 1987's final-wave ALP figure");
-  eq(fieldOf(1987, "Roy Morgan").tpp.pub[0], 52.9, "fieldwork: Morgan 1987's implied 2PP follows its final primaries");
+  eq(fieldOf(1987, "Roy Morgan").n, 1542, "fieldwork: Morgan 1987's last wave (the Herald's 13 July table) is 1,542 phone respondents");
+  eq(fieldOf(1987, "Roy Morgan").field, "8–9 Jul", "fieldwork: Morgan 1987's last wave is Wednesday and Thursday night, 8–9 July");
+  eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
+  eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
+  eq(fieldOf(1946, "Roy Morgan").label, "Gallup", "labels: Morgan's 1946 row was the Gallup Poll");
+  eq(fieldOf(1998, "Roy Morgan").label, null, "labels: later rows keep the house name");
+  eq(["Newspoll", "McNair Anderson", "Saulwick"].map((f) => fieldOf(1987, f).n).join(","), "1884,1882,1586", "fieldwork: the Herald's 13 July table supplies every 1987 house's final wave and sample");
   eq(fieldOf(1996, "Roy Morgan").n, 1535, "fieldwork: Morgan 1996's actual final-wave sample");
   eq(fieldOf(1996, "Roy Morgan").field, "1 Mar", "fieldwork: Morgan 1996's later pre-election phone wave, with the selected year omitted");
   eq(fieldOf(1996, "Roy Morgan").date, "1996-03-01", "fieldwork: Morgan 1996's final-wave date supersedes 29 February");

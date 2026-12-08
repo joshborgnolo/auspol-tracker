@@ -168,19 +168,6 @@
    "evidence": "Morgan's own Table 3 identifies the final pre-election 1 March telephone wave: n=1,535, ALP 38, Coalition 45, Democrats 10, Greens 2.5, Others 4.5; its 2PP table gives ALP 47.5 / Coalition 52.5. The next row is an election-day face-to-face survey and is excluded. The preceding 28–29 February wave (n=1,657, 50–50) remains in the archive, with its own printed Coalition 45 replacing the mirror's 43 and its published 102-point primary total noted."
   },
   {
-   "year": 1987,
-   "firm": "Roy Morgan",
-   "url": "https://trove.nla.gov.au/newspaper/article/118142424",
-   "title": "Latest poll still tips Labor",
-   "publisher": "The Canberra Times",
-   "published": "1987-07-08",
-   "fieldStart": "1987-07-04",
-   "fieldEnd": "1987-07-05",
-   "n": 4199,
-   "evidence": "The 8 July report calls this the final 1987-election Morgan Gallup poll, conducted last weekend with 4,199 voters: ALP 48, Coalition 44, Democrats 7. It supersedes the distinct 27–28 June wave; no undecided share or treatment is stated. The Herald's election-day front page (hosted here) reports a later Morgan Gallup survey of 1,542 people interviewed across Australia on Wednesday and Thursday nights (8–9 July), with Labor's lead down to 2 points from 4 the weekend before. It prints no party primaries, so the row stays on the 4–5 July wave, whose full figures are published. The Herald's 10 July 'Poll Watch' (page 10, hosted here) lists this wave: Morgan-Gallup for the Bulletin, 4–5 July, 4,199 respondents face to face (ALP 48), and a separate 1,519-respondent phone survey that combined Liberal and National. Its footnote says all surveys redistribute undecided votes to the parties.",
-   "corroboration": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf"
-  },
-  {
    "year": 1984,
    "firm": "Roy Morgan",
    "url": "https://nla.gov.au/nla.obj-1715928272",
@@ -792,6 +779,55 @@
    "fieldEnd": "2010-08-21",
    "n": 1220,
    "evidence": "Finding 4571, a national election-day telephone poll: ALP 38.5, Coalition 41.5, Greens 13, Others 7; ALP 51.5 on 2PP. National telephone interviewing took place on 21 August and n=1,220. Finding 4568's earlier-wave n=1,872 and 4.5% post-recontact share are separate and are not used here."
+  },
+  {
+   "year": 1987,
+   "firm": "Roy Morgan",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1987-07-13",
+   "fieldStart": "1987-07-08",
+   "fieldEnd": "1987-07-09",
+   "n": 1542,
+   "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists Morgan-Gallup, 8–9 July, 1,542 respondents: ALP 46, Lib/Nat 44, Dem/Other 10. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here. The 4–5 July Bulletin wave (4,199 face to face, ALP 48, Coalition 44, Democrats 7) and its 1,519-respondent phone twin are in the Herald's 10 July table (page 10, hosted here); this later wave replaces them as Morgan's final, and Canberra Times of 8 July names the earlier one as 'final' only as of that week. The Herald's 11 July front page gave the 1,542 sample and Labor's lead down to 2 points. No undecided share is printed.",
+   "corroboration": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf"
+  },
+  {
+   "year": 1987,
+   "firm": "Newspoll",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1987-07-13",
+   "fieldStart": "1987-07-08",
+   "fieldEnd": "1987-07-09",
+   "n": 1884,
+   "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists Newspoll, 8–9 July, 1,884 respondents, weighted results: ALP 48.5, Lib/Nat 43, Dem/Other 8. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here."
+  },
+  {
+   "year": 1987,
+   "firm": "McNair Anderson",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1987-07-13",
+   "fieldStart": "1987-07-09",
+   "fieldEnd": "1987-07-09",
+   "n": 1882,
+   "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists McNair Anderson, 9 July, 1,882 respondents: ALP 47, Lib/Nat 41, Dem/Other 12. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here."
+  },
+  {
+   "year": 1987,
+   "firm": "Saulwick",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "title": "What the last polls said — The Sydney Morning Herald, 13 July 1987, page 11",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1987-07-13",
+   "fieldStart": "1987-07-10",
+   "fieldEnd": "1987-07-10",
+   "n": 1586,
+   "evidence": "The Herald's 13 July 1987 'What the last polls said' table (page 11, hosted here) lists Saulwick, 10 July, 1,586 respondents, weighted results: ALP 46, Lib/Nat 42, Dem/Other 12. Its footnote says all final surveys were by phone except McNair Anderson's election-day exit poll, which is not scored here."
   }
  ]
 }

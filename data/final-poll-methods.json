@@ -773,32 +773,6 @@
    ]
   },
   {
-   "year": 1987,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "stated",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://trove.nla.gov.au/newspaper/article/118142424",
-   "evidence": "The exact final campaign wave is Morgan Gallup's 4–5 July face-to-face poll. Morgan's 1985 method review describes its era's probability clusters of 10 using randomly selected addresses and adjoining dwellings.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/118142424",
-     "label": "Canberra Times, 8 Jul 1987"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
-     "label": "Herald, 11 Jul 1987"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
-     "label": "Herald, 10 Jul 1987"
-    }
-   ]
-  },
-  {
    "year": 1984,
    "firm": "Roy Morgan",
    "mode": "Face-to-face",
@@ -976,6 +950,82 @@
    "evidence": "The historical method review gives personal interviewing under interviewer quotas by economic type, age and sex, pre-1964. Nonresponses and six-State coverage do not supply a probability selection rule.",
    "weighting": null,
    "weightingTier": null
+  },
+  {
+   "year": 1987,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+     "label": "Herald, 13 Jul 1987"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
+     "label": "Herald, 11 Jul 1987"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
+     "label": "Herald, 10 Jul 1987"
+    }
+   ]
+  },
+  {
+   "year": 1987,
+   "firm": "Newspoll",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "sampling": null,
+   "weighting": "Weighted",
+   "weightingTier": "stated",
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+     "label": "Herald, 13 Jul 1987"
+    }
+   ]
+  },
+  {
+   "year": 1987,
+   "firm": "McNair Anderson",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+     "label": "Herald, 13 Jul 1987"
+    }
+   ]
+  },
+  {
+   "year": 1987,
+   "firm": "Saulwick",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "sampling": null,
+   "weighting": "Weighted",
+   "weightingTier": "stated",
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+     "label": "Herald, 13 Jul 1987"
+    }
+   ]
   }
  ]
 }

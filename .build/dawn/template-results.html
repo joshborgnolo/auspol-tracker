@@ -327,7 +327,7 @@ const PRIMS=DATA.primaries,PNAMES={alp:['Labor','var(--alp)'],lnp:['L/NP','var(-
 let pview='miss';
 const ag0=c=>!!c.agg;
 function pollsterName(r){
-  const name=esc(r.firm),u=typeof r.url==='string'&&/^https?:\/\/\S+$/.test(r.url.trim())?r.url.trim():null;
+  const name=esc(r.label||r.firm),u=typeof r.url==='string'&&/^https?:\/\/\S+$/.test(r.url.trim())?r.url.trim():null;
   return u?`<a class="poll-name" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${name}<i aria-hidden="true">↗︎</i></a>`:name;
 }
 const pvIndex={};
@@ -342,7 +342,7 @@ function methodPanel(r,year){
   const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat([['Sample',r.n?(r.nApprox?'n ≈ ':'n = ')+r.n.toLocaleString('en-AU'):r.nText?esc(r.nText):'not stated']],methodFacts(r),[undFact(r)]);
   const era=(r.modeTier==='era'||r.samplingTier==='era'||r.weightingTier==='era')?'<p class="pm-n">“Typical” means the period’s usual method, not stated for this poll.</p>':'';
   const ev=r.methodEvidence?`<p class="pm-n">${esc(r.methodEvidence)}</p>`:'';
-  return `<h4>${esc(r.firm)}, ${year}</h4>${rows.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}${era}${ev}${methodSource(r)}<p class="pm-x">Tap anywhere to close</p>`;
+  return `<h4>${esc(r.label||r.firm)}, ${year}</h4>${rows.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}${era}${ev}${methodSource(r)}<p class="pm-x">Tap anywhere to close</p>`;
 }
 function basisText(r){
   const prefix=r.undText||(r.und!=null?(r.und%1?r.und.toFixed(1):Math.round(r.und))+'%':'');

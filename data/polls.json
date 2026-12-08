@@ -16628,6 +16628,62 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-07-09",
+        "firm": "Morgan",
+        "lnp": 44,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 10,
+        "tpp_lnp": 49.5,
+        "tpp_alp": 50.5,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-09",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 48.5,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 8,
+        "tpp_lnp": 47.9,
+        "tpp_alp": 52.1,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-09",
+        "firm": "McNair Anderson",
+        "lnp": 41,
+        "alp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 12,
+        "tpp_lnp": 47.6,
+        "tpp_alp": 52.4,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-10",
+        "firm": "Saulwick",
+        "lnp": 42,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 12,
+        "tpp_lnp": 48.6,
+        "tpp_alp": 51.4,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-07-11",
         "firm": "Election",
         "lnp": 45.7,
@@ -63753,7 +63809,7 @@
     "1980|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1977 election's calibrated constants (FLOW_ERAS[1977] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1983|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1980 election's calibrated constants (FLOW_ERAS[1980] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1984|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1983 election's calibrated constants (FLOW_ERAS[1983] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
-    "1987|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1984 election's calibrated constants (FLOW_ERAS[1984] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
+    "1987|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1984 election's calibrated constants (FLOW_ERAS[1984] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04…−0.35 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections).  Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The scored final wave is the 8–9 July phone survey (n 1,542; ALP 46, Lib/Nat 44, Dem/Other 10) from the Herald's 13 July table, held with Dem/Other in oth; the 4–5 July face-to-face wave stays in the series.",
     "1972|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1969 election's calibrated constants (FLOW_ERAS[1969] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.07 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1963|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1961 election's calibrated constants (FLOW_ERAS[1961] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.27 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1966|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1963 election's calibrated constants (FLOW_ERAS[1963] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.47 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18–20 November 1966 comes from the 26 November Canberra Times (Trove article 106948605), contemporaneously reporting n=2,100, L-CP 52, ALP 37, DLP 9 and Others 2, with the ADA archive's collected period 18–20 November (doi:10.26193/1c8ptu) and Morgan's 1985 retrospective confirming those primary shares. The exact-day evidence replaces neither the month placeholder nor its vote lines; it supplies a distinct later national wave. The undecided share and treatment are unstated.",
@@ -63767,7 +63823,10 @@
     "1961|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1958 election's calibrated constants (FLOW_ERAS[1958] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.33 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1996|Morgan": "Morgan's face-to-face waves from May 1993 to mid-1994 (aeforecasts mirror) print no Greens column and fold the Democrats into others, so 13 of them add to only 91–97. The rest of 100 is not in the source: the mirror doesn't say whether it is the Greens and independents or undecideds left in the base.",
     "1990|Quadrant": "Quadrant's 5 November 1988 poll, as the aeforecasts mirror holds it: Labor 38, Coalition 36, Democrats 5 and nothing else, so its shares add to 79. The source doesn't say what the other 21 points are; undecideds left in the base is the likeliest reading, but it is unconfirmed.",
-    "2019|YouGov-Galaxy Exit": "The 2019 election-day exit poll as filed: Labor 38, Coalition 39, Greens 10 and others 10, adding to 97, with no One Nation figure."
+    "2019|YouGov-Galaxy Exit": "The 2019 election-day exit poll as filed: Labor 38, Coalition 39, Greens 10 and others 10, adding to 97, with no One Nation figure.",
+    "1987|Newspoll": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
+    "1987|McNair Anderson": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
+    "1987|Saulwick": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share."
   },
   "fallbackApproval": [
     {
