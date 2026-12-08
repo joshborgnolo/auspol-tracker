@@ -123,6 +123,15 @@
 .st-key{margin:2px 0 0;min-height:1.4em}
 @media(max-width:720px){.st-key{min-height:2.75em}}
 @media(max-width:720px){.st{flex:1 1 0;height:auto;min-height:380px}}
+/* the replay button, after each panel's subtitle: the votes page's glyph, with its words */
+.rpl{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:26px}
+.rp-d{display:inline-flex;align-items:center;gap:7px;padding:3px 0;border:0;background:none;color:var(--ink2);font:500 13px var(--sans);cursor:pointer}
+.rp-d:hover,.rp-d:focus-visible,.rp-d[aria-pressed=true]{color:var(--ink)}
+.rp-d svg{width:13px;height:13px;flex:none}
+.rp-d .i2,.rp-d[aria-pressed=true] .i1{display:none}
+.rp-d[aria-pressed=true] .i2{display:block}
+.rp-date{font:600 13px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:720px){.rpl{margin-top:4px}}
 .gm,span.gm-short,p.gm-short{display:none}
 /* a phone: the two-abreast grid (demographics.mjs phoneGrid), the panel exactly one screen tall */
 @media(max-width:720px){
@@ -321,11 +330,45 @@ show(0);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>shifts.draw());
 }
 }
+/* ---------- the replay: every chart's figures run month by month from polling day, then settle on today's ---------- */
+/* targets: [{p, v, ci}], arrays the chart reads and this writes in place; redraw repaints; before/after bracket a run */
+/* while a replay runs the axis follows the figures on show, and glides back to the static chart's as it ends */
+const liveTop=(fig,s)=>{if(!fig._hi||!fig.classList.contains('rpl-on'))return s;const h=Math.max(10,fig._hi()+3);return h+(s-h)*(fig._k||0)};
+const liveStart=(fig,s)=>{if(!fig._lo||!fig.classList.contains('rpl-on'))return s;const l=Math.max(0,fig._lo()-2);return l+(s-l)*(fig._k||0)};
+function replayInit(fig,frames,targets,redraw,before,after){
+  const btn=$('.rp-d',fig.closest('.chart-panel')),date=$('.rp-date',fig.closest('.chart-panel'));
+  if(!btn||!frames||frames.length<2)return;
+  fig._hi=()=>Math.max(...targets.flatMap(t=>t.v.map((v,i)=>v+t.ci[i])));fig._lo=()=>Math.min(...targets.flatMap(t=>t.v.map((v,i)=>v-t.ci[i])));
+  const txt=$('.rp-t',btn),idle=txt.textContent;
+  const orig=targets.map(t=>({v:t.v.slice(),ci:t.ci.slice()})),MS=reduce?40:420,N=frames.length-1,ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+  let raf=0,on=false;
+  const label=fi=>{const f=frames[Math.min(N,Math.round(fi))];return MON[+f.ym.slice(5)-1]+' '+f.ym.slice(0,4)};
+  const put=fi=>{const a=Math.min(N,Math.floor(fi)),b=Math.min(N,a+1),u=fi-a;
+    targets.forEach(t=>t.v.forEach((_,i)=>{t.v[i]=frames[a].v[t.p][i]+(frames[b].v[t.p][i]-frames[a].v[t.p][i])*u;t.ci[i]=frames[a].ci[t.p][i]+(frames[b].ci[t.p][i]-frames[a].ci[t.p][i])*u}));
+    date.textContent=label(fi);redraw()};
+  const finish=()=>{cancelAnimationFrame(raf);on=false;fig.classList.remove('rpl-on');btn.setAttribute('aria-pressed','false');txt.textContent=idle;
+    targets.forEach((t,k)=>{t.v.splice(0,t.v.length,...orig[k].v);t.ci.splice(0,t.ci.length,...orig[k].ci)});
+    date.textContent='';after();redraw()};
+  /* stopping glides back to today's figures rather than snapping */
+  const stop=()=>{cancelAnimationFrame(raf);if(reduce)return finish();
+    const from=targets.map(t=>({v:t.v.slice(),ci:t.ci.slice()}));let t0=null;
+    const f=ts=>{if(t0===null)t0=ts;const u=Math.min(1,(ts-t0)/500),e=ease(u);fig._k=e;
+      targets.forEach((t,k)=>t.v.forEach((_,i)=>{t.v[i]=from[k].v[i]+(orig[k].v[i]-from[k].v[i])*e;t.ci[i]=from[k].ci[i]+(orig[k].ci[i]-from[k].ci[i])*e}));redraw();
+      u<1?raf=requestAnimationFrame(f):finish()};
+    raf=requestAnimationFrame(f)};
+  btn.addEventListener('click',()=>{
+    if(on){on=false;stop();return}
+    on=true;fig._k=0;fig.classList.add('rpl-on');btn.setAttribute('aria-pressed','true');txt.textContent='Stop the replay';before();
+    const T=N*MS;let t0=null;
+    const step=ts=>{if(!on)return;if(t0===null)t0=ts;const u=Math.min(1,(ts-t0)/T);put(u*N);
+      if(u<1)raf=requestAnimationFrame(step);else{raf=setTimeout(()=>{if(on){on=false;stop()}},900)}};
+    raf=requestAnimationFrame(step)});
+}
 /* ---------- the generation panel: one line per party, a 95% bar at each point ---------- */
 for(const fig of $$('.gl')){
   const D=JSON.parse(fig.dataset.line),svg=$('svg',fig),tip=$('.tip',fig);
   const N=D.groups.length,VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'};
-  const top=Math.ceil(Math.max(...D.parties.flatMap(p=>p.v.map((v,i)=>v+p.ci[i])))/10)*10;
+  let top=D.top;
   const F=v=>D.whole?String(Math.round(v)):f1(v);
   let sel=-1,ref=-1,W=0,H=0,X=[],off=[],PB=40;const key=D.reference?fig.parentNode.querySelector('.st-key'):null;
   /* labels that would overlap are pushed apart, keeping their order, then held inside the plot */
@@ -336,13 +379,13 @@ for(const fig of $$('.gl')){
     if(over>0)for(let i=items.length-1;i>=0;i--)items[i].t=Math.min(items[i].t-over,i<items.length-1?items[i+1].t-gap:hi);
   }
   function draw(){
-    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;
+    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
     const phone=W<520,L=phone?58:68,R=phone?124:132,T=14;PB=phone?52:40;
     const pw=W-L-R,ph=H-T-PB,step=phone?5:7;
     const x=i=>L+(N>1?pw*i/(N-1):pw/2),Y=v=>T+ph*(1-v/top);
     X=D.groups.map((_,i)=>x(i));off=D.parties.map((_,p)=>(p-(D.parties.length-1)/2)*step);
     let s='';
-    for(let v=0;v<=top;v+=10)s+=`<line class="gl-grid" x1="0" x2="${L+pw+4}" y1="${Y(v)}" y2="${Y(v)}"/><text class="gl-y" x="0" y="${Y(v)-4}">${v}${v===top?'%':''}</text>`;
+    for(let v=0;v<=top;v+=10)s+=`<line class="gl-grid" x1="0" x2="${L+pw+4}" y1="${Y(v)}" y2="${Y(v)}"/><text class="gl-y" x="0" y="${Y(v)-4}">${v}${v+10>top?'%':''}</text>`;
     /* the group's name (two lines where a phone is narrow), then its share of voters; the "of voters" drops out where the labels would touch */
     D.groups.forEach((g,i)=>{const two=phone&&pw/(N-1)<96&&g.length>7&&g.includes(' '),w=two?[g.slice(0,g.indexOf(' ')),g.slice(g.indexOf(' ')+1)]:[g];
       const sh=D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(pw/(N-1)<78?'':' of voters'):'';
@@ -393,9 +436,9 @@ for(const fig of $$('.gl')){
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
   function tap(i){if(ref===i){ref=-1;sel=-1;tip.style.display='none';draw()}else{ref=i;sel=-1;show(i)}}
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
   svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;D.reference?tap(i):i===sel&&e.pointerType==='touch'?hide():show(i)});
+  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(!r)return;const i=+r.dataset.i;D.reference?tap(i):i===sel&&e.pointerType==='touch'?hide():show(i)});
   svg.addEventListener('keydown',e=>{
     const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
     if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if((e.key==='Enter'||e.key===' ')&&D.reference&&sel>=0){e.preventDefault();tap(sel)}else if(e.key==='Escape'){ref=-1;hide();draw()}
@@ -403,6 +446,8 @@ for(const fig of $$('.gl')){
   svg.addEventListener('blur',hide);
   document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
   tip.style.display='none';
+  const peaks0=D.peaks;
+  replayInit(fig,D.frames,D.parties.map((p,k)=>({p:k,v:p.v,ci:p.ci})),draw,()=>{ref=-1;sel=-1;tip.style.display='none';D.peaks=[]},()=>{D.peaks=peaks0});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
@@ -410,14 +455,14 @@ for(const fig of $$('.gl')){
 for(const fig of $$('.db')){
   const D=JSON.parse(fig.dataset.db),svg=$('svg',fig),tip=$('.tip',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},N=D.rows.length;
-  const top=Math.ceil(Math.max(...D.rows.flatMap(r=>r.v.map((v,i)=>v+r.ci[i])))/10)*10;
+  let top=D.top;
   let sel=-1,W=0,H=0,RH=0,T=0;
   function draw(){
-    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;
+    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
     const phone=W<520,L=phone?10:96,R=phone?44:52,B=22,pw=W-L-R;T=4;RH=(H-T-B)/N;
     const x=v=>L+pw*v/top,r=6;
     let s='';
-    for(let v=0;v<=top;v+=10)s+=`<line class="db-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v===top?'%':''}</text>`;
+    for(let v=0;v<=top;v+=10)s+=`<line class="db-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
     D.rows.forEach((row,k)=>{
       const c=`var(${VAR[row.key]})`,y0=T+RH*k,cy=y0+(phone?RH/2+9:RH/2);
       if(k===sel)s+=`<rect class="db-row" x="0" y="${y0+2}" width="${W}" height="${RH-4}" rx="6"/>`;
@@ -427,7 +472,7 @@ for(const fig of $$('.db')){
       const close=Math.abs(px[0]-px[1])<2*r+3,dy=close?[-(r*.75),r*.75]:[0,0];
       /* the intervals first, then the join, then the dots */
       row.v.forEach((v,i)=>{s+=`<rect x="${x(Math.max(0,v-row.ci[i])).toFixed(1)}" y="${(cy+dy[i]-6).toFixed(1)}" width="${(x(v+row.ci[i])-x(Math.max(0,v-row.ci[i]))).toFixed(1)}" height="12" rx="6" fill="${c}" fill-opacity=".2"/>`});
-      if(row.joined)s+=`<line x1="${px[0].toFixed(1)}" y1="${cy+dy[0]}" x2="${px[1].toFixed(1)}" y2="${cy+dy[1]}" stroke="${c}" stroke-width="2.5"/>`;
+      if(fig.classList.contains('rpl-on')?Math.abs(row.v[0]-row.v[1])>Math.hypot(row.ci[0],row.ci[1]):row.joined)s+=`<line x1="${px[0].toFixed(1)}" y1="${cy+dy[0]}" x2="${px[1].toFixed(1)}" y2="${cy+dy[1]}" stroke="${c}" stroke-width="2.5"/>`;
       row.v.forEach((v,i)=>{s+=i===0
         ?`<circle cx="${px[i].toFixed(1)}" cy="${cy+dy[i]}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="2.5"/>`
         :`<circle cx="${px[i].toFixed(1)}" cy="${cy+dy[i]}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="1.5"/>`});
@@ -452,9 +497,9 @@ for(const fig of $$('.db')){
     tip.style.display='block';draw();
   }
   function hide(){if(sel<0)return;sel=-1;tip.style.display='none';draw()}
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');r?show(+r.dataset.i):hide()});
   svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const k=+r.dataset.i;k===sel&&e.pointerType==='touch'?hide():show(k)});
+  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(!r)return;const k=+r.dataset.i;k===sel&&e.pointerType==='touch'?hide():show(k)});
   svg.addEventListener('keydown',e=>{
     const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
     if(d){e.preventDefault();show(Math.max(0,Math.min(N-1,sel<0?(d>0?0:N-1):sel+d)))}else if(e.key==='Escape')hide();
@@ -462,6 +507,7 @@ for(const fig of $$('.db')){
   svg.addEventListener('blur',hide);
   document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
   tip.style.display='none';
+  replayInit(fig,D.frames,D.rows.map(r=>({p:r.p,v:r.v,ci:r.ci})),draw,()=>{sel=-1;tip.style.display='none'},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
@@ -469,15 +515,15 @@ for(const fig of $$('.db')){
 for(const fig of $$('.dp')){
   const D=JSON.parse(fig.dataset.dp),svg=$('svg',fig),tip=$('.tip',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},NB=D.blocks.length,NG=D.groups.length;
-  const top=Math.ceil(Math.max(...D.blocks.flatMap(b=>b.v.map((v,i)=>v+b.ci[i])))/10)*10;
+  let top=D.top;
   let sel=null,W=0,H=0,geo=null;
   function draw(){
-    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;
+    W=fig.clientWidth;H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);
     const phone=W<520,LW=phone?126:214,VW=phone?42:54,B=22,T=2,pw=W-LW-VW-8;
     const unit=(H-B-T)/(NB*(NG+1.05)),HR=unit,RW=unit;   /* a block's title takes about one row */
     const x=v=>LW+pw*v/top,r=Math.max(4,Math.min(6,RW*.3));
     geo=[];let s='';
-    for(let v=0;v<=top;v+=10)s+=`<line class="dp-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v===top?'%':''}</text>`;
+    for(let v=0;v<=top;v+=10)s+=`<line class="dp-grid" x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}"/><text x="${x(v)}" y="${H-6}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
     D.blocks.forEach((b,k)=>{
       const c=`var(${VAR[b.key]})`,y0=T+k*unit*(NG+1.05);
       s+=`<text class="dp-name" x="0" y="${y0+HR*.7}">${esc(b.name)}</text>`;
@@ -512,9 +558,9 @@ for(const fig of $$('.dp')){
   }
   function hide(){if(!sel)return;sel=null;tip.style.display='none';draw()}
   const at=e=>{const r=e.target.closest('[data-k]');return r&&[+r.dataset.k,+r.dataset.i]};
-  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const a=at(e);a?show(...a):hide()});
+  svg.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||fig.classList.contains('rpl-on'))return;const a=at(e);a?show(...a):hide()});
   svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide()});
-  svg.addEventListener('click',e=>{const a=at(e);if(!a)return;sel&&sel.k===a[0]&&sel.i===a[1]&&e.pointerType==='touch'?hide():show(...a)});
+  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const a=at(e);if(!a)return;sel&&sel.k===a[0]&&sel.i===a[1]&&e.pointerType==='touch'?hide():show(...a)});
   svg.addEventListener('keydown',e=>{
     const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
     if(d){e.preventDefault();const n=sel?sel.k*NG+sel.i+d:d>0?0:NB*NG-1,m=Math.max(0,Math.min(NB*NG-1,n));show(Math.floor(m/NG),m%NG)}else if(e.key==='Escape')hide();
@@ -522,6 +568,7 @@ for(const fig of $$('.dp')){
   svg.addEventListener('blur',hide);
   document.addEventListener('pointerdown',e=>{if(!fig.contains(e.target))hide()});
   tip.style.display='none';
+  replayInit(fig,D.frames,D.blocks.map(b=>({p:b.p,v:b.v,ci:b.ci})),draw,()=>{sel=null;tip.style.display='none'},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
@@ -529,11 +576,10 @@ for(const fig of $$('.dp')){
 for(const fig of $$('.st')){
   const D=JSON.parse(fig.dataset.st),svg=$('svg',fig),key=$('.st-key',fig.parentNode);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},NG=D.groups.length;
-  const lo=Math.min(...D.panels.flatMap(p=>p.v.map((v,i)=>v-p.ci[i]))),hi=Math.max(...D.panels.flatMap(p=>p.v.map((v,i)=>v+p.ci[i])));
-  const start=Math.max(0,Math.floor((lo-1)/5)*5),top=Math.ceil(hi/10)*10;
+  let start=D.start,top=D.top;
   let sel=-1;
   function draw(){
-    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+    const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);start=liveStart(fig,D.start);
     const phone=W<520,NW=phone?68:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24;
     const PW=(W-NW-GAP)/2,plot=PW-VW-4,bandH=(H-2*(HD+AX)-8)/2,RW=bandH/NG,r=Math.max(3.5,Math.min(5.5,RW*.28));
     const x=(pi,v)=>NW+pi*(PW+GAP)+plot*(v-start)/(top-start);
@@ -547,7 +593,7 @@ for(const fig of $$('.st')){
           :`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
       for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi],c=`var(${VAR[P.key]})`;
         s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
-        for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v===top?'%':''}</text>`;
+        for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
         P.v.forEach((v,i)=>{const cy=ty+RW*i+RW/2,l=Math.max(start,v-P.ci[i]);
           const open=sel>=0&&i!==sel&&!P.clear[sel].includes(i);
           s+=`<g><title>${esc(D.groups[i])} · ${esc(P.name)} ${Math.round(v)}% (95% interval ${Math.round(v-P.ci[i])}–${Math.round(v+P.ci[i])}%)</title>`;
@@ -563,13 +609,14 @@ for(const fig of $$('.st')){
     if(key)key.textContent=sel<0?'Tap a state to compare the others with it.':D.groups[sel]+' is the reference. Solid dots clearly differ from it for that party; open dots don’t. Tap it again to clear.';
   }
   function pick(i){sel=i===sel?-1:i;draw()}
-  svg.addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
+  svg.addEventListener('click',e=>{if(fig.classList.contains('rpl-on'))return;const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i)});
   svg.addEventListener('keydown',e=>{
     const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;
     if(d){e.preventDefault();sel=Math.max(0,Math.min(NG-1,sel<0?(d>0?0:NG-1):sel+d));draw()}
     else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(sel>=0){sel=-1;draw()}}
     else if(e.key==='Escape'&&sel>=0){sel=-1;draw()}
   });
+  replayInit(fig,D.frames,D.panels.map(p=>({p:p.p,v:p.v,ci:p.ci})),draw,()=>{sel=-1},()=>{});
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }

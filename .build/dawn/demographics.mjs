@@ -182,6 +182,24 @@ const shareBasis = (shares, groups) => {
 };
 const shareWords = (v) => (v == null ? "" : `${Math.round(v)}% of voters`);
 
+/* The replay's frames: each month since polling day, every group's figures for every party (the same
+   [party][group] shape as votes and halfWidths), from the model's monthly lines. The last frame is
+   today's figures exactly, so the replay ends on what the chart shows. null if the groups share fewer
+   than two months. */
+function replayFrames(groups, order, chart) {
+  const sets = groups.map((g) => new Set((g.monthly || []).map((m) => m[0])));
+  const months = [...(sets[0] || [])].filter((ym) => sets.every((s) => s.has(ym))).sort();
+  if (months.length < 2) return null;
+  const K = order.length, at = (g, ym) => g.monthly.find((m) => m[0] === ym);
+  const frames = months.map((ym) => ({ ym,
+    v: partyKeys.map((k) => groups.map((g) => at(g, ym)[1 + order.indexOf(k)])),
+    ci: partyKeys.map((k) => groups.map((g) => at(g, ym)[1 + K + order.indexOf(k)])) }));
+  frames[frames.length - 1] = { ym: months.at(-1), v: chart.votes.map((r) => r.slice()), ci: chart.halfWidths.map((r) => r.slice()) };
+  return frames;
+}
+/* the scale the static chart keeps: the top of the highest interval end today (the replay's axis glides from and back to it) */
+const scaleTop = (chart) => Math.ceil(Math.max(...chart.votes.flatMap((r, p) => r.map((x, i) => x + chart.halfWidths[p][i]))) / 10) * 10;
+
 /* the model's figures for each facet, strongest determinant of voting intention first */
 export function demographicCharts(demographics, shares = null) {
   const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
@@ -202,6 +220,8 @@ export function demographicCharts(demographics, shares = null) {
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
       halfWidths: partyKeys.map((k) => groups.map((g) => g.ci[k])) };
+    chart.frames = replayFrames(groups, demographics.order, chart);
+    chart.top = scaleTop(chart);
     chart.pairs = partyKeys.map((_, p) => curves(chart, p));
     chart.headline = panelHead(chart);
     return chart;
@@ -336,7 +356,7 @@ export function lineData(chart) {
     return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
   });
   /* clear[i]: the groups a point's party differs from clearly, for the hover */
-  return { groups: chart.groups, share: chart.share, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
+  return { groups: chart.groups, share: chart.share, top: chart.top, frames: chart.frames, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
     parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -367,8 +387,8 @@ function lineFigure(chart, label) {
    the groups clearly differ: the same test as the curves it replaces (apart). */
 export function dumbbellData(chart) {
   const rows = partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
-    joined: apart(chart, p, 0, 1) })).sort((a, b) => Math.abs(b.v[1] - b.v[0]) - Math.abs(a.v[1] - a.v[0]));
-  return { groups: chart.groups, share: chart.share, rows };
+    joined: apart(chart, p, 0, 1), p })).sort((a, b) => Math.abs(b.v[1] - b.v[0]) - Math.abs(a.v[1] - a.v[0]));
+  return { groups: chart.groups, share: chart.share, top: chart.top, frames: chart.frames, rows };
 }
 function dumbbellFigure(chart, label) {
   const d = dumbbellData(chart), [a, b] = chart.groups, sw = (v) => (v == null ? "" : ` (${shareWords(v)})`);
@@ -386,8 +406,8 @@ export function dotData(chart) {
   const ord = [1, 0, 2, 3], last = chart.groups.length - 1;
   const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
   const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
-  return { groups: chart.groups, share: chart.share, story,
-    blocks: ord.map((p) => ({ key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+  return { groups: chart.groups, share: chart.share, top: chart.top, frames: chart.frames, story,
+    blocks: ord.map((p) => ({ p, key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
 function dotFigure(chart, label) {
@@ -401,8 +421,8 @@ function dotFigure(chart, label) {
    clear[i] lists the states a state differs from for that party, tested for every pair by apart
    (the model's rule: the gap against its 95% margin, never interval overlap). */
 export function stateData(chart) {
-  return { groups: chart.groups, share: chart.share,
-    panels: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+  return { groups: chart.groups, share: chart.share, top: chart.top, start: stateStart(chart), frames: chart.frames,
+    panels: partyKeys.map((key, p) => ({ p, key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
 /* where the state panels' shared scale starts: the lowest interval end, down to a multiple of 5 (the page's script does the same) */
@@ -413,6 +433,8 @@ function stateFigure(chart, label) {
   return `<figure class="st" data-st="${data}"><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a panel for each party. ${said}. Use the up and down arrow keys to pick a state as the reference; Enter or Escape clears it."></svg></figure>`;
 }
 
+/* the replay button: as the votes page's, with its words beside it, and the month it has reached */
+const replayControl = () => `<div class="rpl"><button type="button" class="rp-d" aria-pressed="false"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg><span class="rp-t">Replay since the election</span></button><span class="rp-date" aria-hidden="true"></span></div>`;
 function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
@@ -453,7 +475,7 @@ function panel(chart, { month, top }) {
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p></header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${subtitle(chart) || headline}</p>${chart.frames ? replayControl() : ""}</header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
