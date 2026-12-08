@@ -21745,6 +21745,19 @@
         "tpp_alp": 50
       },
       {
+        "date": "1996-02-29",
+        "firm": "AGB McNair",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 3,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 11,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      {
         "date": "1996-03-01",
         "firm": "Morgan",
         "lnp": 45,

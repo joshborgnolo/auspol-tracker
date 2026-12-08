@@ -1635,7 +1635,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 77, "links: every final poll has a source");
+  eq(linked.length, 78, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
@@ -1679,6 +1679,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").field, "8–9 Jul", "fieldwork: Morgan 1987's last wave is Wednesday and Thursday night, 8–9 July");
   eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
   eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
+  const agb96 = fieldOf(1996, "AGB McNair");
+  eq([agb96.field, agb96.n, agb96.v.alp, agb96.v.lnp, agb96.tpp.pub[0]].join("|"), "26–29 Feb|3000|39|47|47", "fieldwork: the Herald-AGB McNair 1996 final (SMH 1 Mar, p28) is the 26–29 February wave, nearly 3,000, Labor 39, Coalition 47, 2PP 47");
   const g61 = fieldOf(1961, "Roy Morgan");
   eq([g61.field, g61.n, g61.v.alp, g61.v.lnp, g61.base, g61.und].join("|"), "2–3 Dec|1700|47|47|R|6", "fieldwork: the 1961 Gallup final (Herald, 8 Dec) is the 2–3 December wave, n 1,700, allocated 47/47/6 with 6% undecided");
   const m77 = fieldOf(1977, "Roy Morgan");

@@ -840,6 +840,21 @@
    "und": 6,
    "undText": "6% undecided in the raw count, then allocated by the poll",
    "evidence": "The Herald's front page, the day before polling, reports an Australia-wide Gallup Poll 'taken last weekend' with 1,700 people interviewed in all States, statement issued by Roy Morgan. Allocated first preferences: L-CP 47, DLP 6, ALP 47. The raw count in its trend table, headed 2 December, is L-CP 45, DLP 5, ALP 44, undecided 6 (others under 1). The paper says the undecided are allocated as people said they voted at the last federal election, the normal Gallup practice, and that the results average men's and women's answers."
+  },
+  {
+   "year": 1996,
+   "firm": "AGB McNair",
+   "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+   "title": "Letters affair helps push Coalition ahead by 6% — The Sydney Morning Herald, 1 March 1996, page 28",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1996-03-01",
+   "fieldStart": "1996-02-26",
+   "fieldEnd": "1996-02-29",
+   "n": 3000,
+   "nText": "nearly 3,000",
+   "nApprox": true,
+   "corroboration": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
+   "evidence": "The Herald's 1 March 1996 poll table (page 28) gives the Herald-AGB McNair federal voting intention for 26–29 February, an amalgamation of polling conducted every night that week: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1, and two-party preferred Labor 47, Coalition 53. The 2 March page 18 report puts the sample at nearly 3,000 voters over Tuesday, Wednesday and Thursday nights; its 4 March page 49 Pollwatch says 3,000 for Herald-AGB McNair and 4,000 for Newspoll, both collected over several nights of the final week, and that this poll and Newspoll were the only two to get the result right. The table's primaries sum to 100 and show no undecided share; the 11% 'uncommitted' belongs to its preferred-prime-minister question."
   }
  ]
 }
