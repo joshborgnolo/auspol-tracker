@@ -207,16 +207,14 @@
   {
    "year": 1977,
    "firm": "Roy Morgan",
-   "url": "https://nla.gov.au/nla.obj-1732983853",
-   "title": "Fraser to win",
-   "publisher": "The Bulletin",
-   "published": "1977-12-10",
-   "fieldStart": "1977-11-26",
-   "fieldEnd": "1977-11-27",
-   "und": 5,
-   "undecided": "All except 5% answered the printed percentage table; non-answerers were set aside. A separate 1,000-person Sydney/Melbourne computation is not the national sample size.",
-   "evidence": "26–27 Nov: L-NCP 45, DLP 1, ALP 43, Australian Democrats 9, Others 2. Leonard Radic's 12 December Age report (page 15, hosted here) says the final Morgan Gallup Poll, published in The Australian on Thursday and Friday 8–9 December, had Liberal/NCP 46, ALP 43, Democrats 9, DLP 1, others 1, sampled on the weekend before the election and followed up with re-interviews during the week. That later wave is not this 26–27 November Bulletin poll; its fieldwork dates and sample size are not printed.",
-   "corroboration": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf"
+   "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "title": "Morgan's final poll and the other houses — The Age, 12 December 1977, page 15",
+   "publisher": "The Age (scan hosted here)",
+   "published": "1977-12-12",
+   "fieldStart": "1977-12-03",
+   "fieldEnd": "1977-12-04",
+   "evidence": "Leonard Radic's 12 December Age report (page 15, hosted here) says the final Morgan Gallup Poll, published in The Australian last Thursday and Friday (8–9 December), predicted Liberal/NCP 46, ALP 43, Australian Democrats 9, DLP 1 and other parties 1. It adds that the Morgan poll, like the Age Poll and Gallup, sampled opinion on the weekend before the election (3–4 December) and followed up with re-interviews of a sample of voters during the week. No sample size or undecided share is printed. The earlier 26–27 November Bulletin wave (L-NCP 45, ALP 43, Democrats 9, DLP 1, others 2; The Bulletin, 10 December 1977) is the last wave with a published table but not Morgan's final.",
+   "corroboration": "https://nla.gov.au/nla.obj-1732983853"
   },
   {
    "year": 1975,

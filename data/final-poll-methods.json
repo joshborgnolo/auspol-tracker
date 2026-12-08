@@ -829,7 +829,7 @@
    "sampling": "Probability sample in clusters of 10",
    "samplingTier": "era",
    "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "The 26–27 November wave belongs to Morgan Gallup's face-to-face in-home, probability-cluster-of-10 period method. The separate Sydney/Melbourne computation of 1,000 is not treated as the national sample or design.",
+   "evidence": "The final wave was sampled on the weekend before the election and followed up by re-interviews during the week (Age, 12 Dec 1977). Its face-to-face in-home design is Morgan Gallup's era method (1985 review); the report gives no sample size or selection design for this wave.",
    "weighting": null,
    "weightingTier": null,
    "sources": [

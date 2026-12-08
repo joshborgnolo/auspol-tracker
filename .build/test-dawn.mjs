@@ -1681,6 +1681,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
   const g61 = fieldOf(1961, "Roy Morgan");
   eq([g61.field, g61.n, g61.v.alp, g61.v.lnp, g61.base, g61.und].join("|"), "2–3 Dec|1700|47|47|R|6", "fieldwork: the 1961 Gallup final (Herald, 8 Dec) is the 2–3 December wave, n 1,700, allocated 47/47/6 with 6% undecided");
+  const m77 = fieldOf(1977, "Roy Morgan");
+  eq([m77.field, m77.v.alp, m77.v.lnp, m77.url].join("|"), "3–4 Dec|43|46|https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf", "fieldwork: Morgan 1977's scored row is the final wave the Age (12 Dec) reports, sampled 3–4 December");
   eq(fieldOf(1946, "Roy Morgan").label, "Gallup", "labels: Morgan's 1946 row was the Gallup Poll");
   eq(fieldOf(1998, "Roy Morgan").label, null, "labels: later rows keep the house name");
   eq(["Newspoll", "McNair Anderson", "Saulwick"].map((f) => fieldOf(1987, f).n).join(","), "1884,1882,1586", "fieldwork: the Herald's 13 July table supplies every 1987 house's final wave and sample");

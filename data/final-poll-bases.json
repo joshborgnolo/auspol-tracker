@@ -464,15 +464,6 @@
    "note": "The actual final 24–25 November table covers decided respondents: 3% did not state a preference and were set aside."
   },
   {
-   "year": 1977,
-   "firm": "Roy Morgan",
-   "code": "D",
-   "tier": "stated",
-   "source": [
-    "data/undecided-history.json wave end 1977-11-27 (Bulletin 10 Dec 1977, nla.obj-1732983853); polls.json cyclePollBases 1977|Morgan"
-   ]
-  },
-  {
    "year": 1972,
    "firm": "Roy Morgan",
    "code": "D",
