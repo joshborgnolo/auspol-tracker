@@ -339,7 +339,7 @@ for(const fig of $$('.gl')){
     X=D.groups.map((_,i)=>x(i));off=D.parties.map((_,p)=>(p-(D.parties.length-1)/2)*step);
     let s='';
     for(let v=0;v<=top;v+=10)s+=`<line class="gl-grid" x1="0" x2="${L+pw+4}" y1="${Y(v)}" y2="${Y(v)}"/><text class="gl-y" x="0" y="${Y(v)-4}">${v}${v===top?'%':''}</text>`;
-    D.groups.forEach((g,i)=>{const two=phone&&pw/(N-1)<96&&g.includes(' '),w=g.split(' ');
+    D.groups.forEach((g,i)=>{const two=phone&&pw/(N-1)<96&&g.length>7&&g.includes(' '),w=g.split(' ');
       s+=two?`<text class="gl-x" x="${X[i]}" y="${H-20}" text-anchor="middle">${esc(w[0])}<tspan x="${X[i]}" dy="14">${esc(w.slice(1).join(' '))}</tspan></text>`:`<text class="gl-x" x="${X[i]}" y="${H-8}" text-anchor="middle">${esc(g)}</text>`});
     if(sel>=0)s+=`<line class="gl-col" x1="${X[sel]}" x2="${X[sel]}" y1="${T}" y2="${T+ph}"/>`;
     /* the bars first, under the lines and markers */

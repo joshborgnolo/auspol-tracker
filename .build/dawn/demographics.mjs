@@ -67,19 +67,58 @@ export function curves(chart, p) {
    variance, taken from their 95% intervals, is taken off so that a facet with many small groups
    isn't ranked up for noise alone. 0 means the groups vote alike; 1 would mean a group fixes the vote. */
 export function determination(groups) {
-  const total = groups.reduce((t, g) => t + g.share, 0), w = groups.map((g) => g.share / total);
+  return score(groups.map((g) => g.share), groups.map((g) => partyKeys.map((k) => g.v[k] / 100)),
+    groups.map((g) => partyKeys.map((k) => g.ci[k] / 100 / 1.96)));
+}
+/* shares, proportions and standard errors by group, by party */
+function score(share, v, se) {
+  const total = share.reduce((a, b) => a + b, 0), w = share.map((x) => x / total);
   let between = 0, spread = 0;
-  for (const k of partyKeys) {
-    const v = groups.map((g) => g.v[k] / 100), mean = v.reduce((t, x, i) => t + w[i] * x, 0);
-    between += v.reduce((t, x, i) => t + w[i] * ((x - mean) ** 2 - (groups[i].ci[k] / 100 / 1.96) ** 2), 0);
+  partyKeys.forEach((_, p) => {
+    const mean = v.reduce((t, row, g) => t + w[g] * row[p], 0);
+    between += v.reduce((t, row, g) => t + w[g] * ((row[p] - mean) ** 2 - se[g][p] ** 2), 0);
     spread += mean * (1 - mean);
-  }
+  });
   return Math.max(0, between) / spread;
+}
+/* A seeded generator, so a build always prints the same ranges. */
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+/* Ranks facets by determination, and says whether the order can be trusted: every group's figures are
+   redrawn from their 95% intervals (normal, independent), each facet is scored on every draw, and
+   a facet is clearly behind the top one only if the top one beats it on at least 97.5% of draws (the
+   one-sided half of a 95% test). Generations and ages share respondents, which makes the draws
+   independent rather than correlated, so the test errs toward calling a tie. Returns, in the order
+   given, each facet's score, its 95% range, its rank, and the facets that can't be told from the top. */
+export function rankFacets(facets, draws = 4000) {
+  const rand = seeded(20261208);
+  const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const prep = facets.map((groups) => ({ share: groups.map((g) => g.share),
+    v: groups.map((g) => partyKeys.map((k) => g.v[k] / 100)), se: groups.map((g) => partyKeys.map((k) => g.ci[k] / 100 / 1.96)) }));
+  const point = prep.map((f) => score(f.share, f.v, f.se));
+  const sims = facets.map(() => []);
+  for (let d = 0; d < draws; d++) prep.forEach((f, i) =>
+    sims[i].push(score(f.share, f.v.map((row, g) => row.map((x, p) => x + f.se[g][p] * normal())), f.se)));
+  const order = point.map((x, i) => i).sort((a, b) => point[b] - point[a]);
+  const top = order[0];
+  const quantile = (xs, q) => xs.toSorted((a, b) => a - b)[Math.min(xs.length - 1, Math.floor(q * xs.length))];
+  const beaten = (j) => sims[top].filter((x, d) => x > sims[j][d]).length / draws;
+  return {
+    items: facets.map((_, i) => ({ score: point[i], lo: quantile(sims[i], 0.025), hi: quantile(sims[i], 0.975), rank: order.indexOf(i) + 1 })),
+    lead: order.filter((j) => j === top || beaten(j) < 0.975),
+  };
 }
 
 /* the model's figures for each facet, strongest determinant of voting intention first */
 export function demographicCharts(demographics) {
   const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
+  const facetGroups = [];
   const charts = FACETS_SHOWN.map((facet) => {
     const groups = facet.groups.map((label) => {
       const g = sets.get(facet.set)?.groups.find((q) => q.label === label);
@@ -90,7 +129,8 @@ export function demographicCharts(demographics) {
     if (!groups.every((g) => g.share > 0)) throw new Error(`dawn demographics: ${facet.set} has a group with no share of adults`);
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
-    const chart = { ...facet, rank: determination(groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    facetGroups.push(groups);
+    const chart = { ...facet, houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
@@ -99,7 +139,15 @@ export function demographicCharts(demographics) {
     chart.headline = panelHead(chart);
     return chart;
   });
-  return charts.sort((a, b) => b.rank - a.rank);
+  const ranking = rankFacets(facetGroups);
+  charts.forEach((c, i) => { c.rank = ranking.items[i].rank; c.rankInfo = ranking.items[i]; c.of = charts.length; });
+  /* the top facet's claim, said of every facet that can't be told from it */
+  const lead = ranking.lead.map((i) => charts[i]);
+  const names = lead.map((c, k) => (k ? c.label.toLowerCase() : c.label));
+  const said = names.length === 1 ? `${names[0]} is the strongest determinant of voting intention`
+    : `${names.slice(0, -1).join(", ")}${names.length > 2 ? "," : ""} and ${names.at(-1)} are the strongest determinants of voting intention`;
+  lead.forEach((c) => { c.lead = said; });
+  return charts.sort((a, b) => a.rank - b.rank);
 }
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -300,6 +348,9 @@ function stateFigure(chart, label) {
 
 function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
+  const pc = (x) => (100 * x).toFixed(1) + "%";
+  const rankNote = `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the four parties (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
   const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
@@ -334,7 +385,7 @@ function panel(chart, { month, top }) {
   const names = houses.length > 1 ? houses.slice(0, -1).join(", ") + " and " + houses.at(-1) : houses[0];
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
-    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
+    <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${chart.lead ? chart.lead + ". " : ""}${headline}</p></header>
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
@@ -353,6 +404,7 @@ function panel(chart, { month, top }) {
     <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents in all. The model’s data carries no field dates for them.</p>`
     : `<p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
     <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
+    ${rankNote}
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${["Labor","One Nation","Coalition","Greens"].map(p => `<th scope="col">${p}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
