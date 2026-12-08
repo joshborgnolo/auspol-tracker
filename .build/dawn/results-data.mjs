@@ -260,18 +260,21 @@ export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
 }
 /* what a poll's published shares are OF (data/final-poll-bases.json): codes stay in the data, with /polls/' phrases for display */
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
-export function primaries(D, source, sizes = {}, bases = {}, links = {}) {
+export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods = {}) {
   const sizeOf = (year, firm) => (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const baseOf = (year, firm) => (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const linkOf = (year, firm) => (links.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
+  const methodOf = (year, firm) => (methods.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const canon = (D.electionLean && D.electionLean.canon) || {};
   return [...D.accuracy.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const result = primaryResult(source.elections["e" + c.year]);
     const rows = c.houses.map((h) => {
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && q.tpp_alp != null).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
-      const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), n = link?.n ?? size?.n ?? null;
+      const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null;
       const row = { firm: h.firm, date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
+        mode: method?.mode || null, modeTier: method?.modeTier || null, sampling: method?.sampling || null, samplingTier: method?.samplingTier || null,
+        methodUrl: cleanLink(method?.methodUrl), methodEvidence: method?.evidence || null,
         url: cleanLink(link?.url) || cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null,
         field: fieldworkOf(link || {}), published: link?.published || null, undText: link?.undText || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       if (link?.und != null) { row.und = link.und; row.sourcedUnd = true; }
@@ -293,14 +296,14 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}) {
   });
 }
 
-export function resultsData(D, source, sizes, bases, links = {}) {
+export function resultsData(D, source, sizes, bases, links = {}, methods = {}) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases, links) };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases, links, methods) };
 }
 
 /* the opening panel, as published */

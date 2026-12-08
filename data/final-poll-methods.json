@@ -1,0 +1,619 @@
+{
+ "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-08.",
+ "polls": [
+  {
+   "year": 2025,
+   "firm": "DemosAU",
+   "mode": "Online",
+   "sampling": "Internet panel",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
+   "evidence": "Methodology: 'Online via Internet panels'; 'Internet Panels (100%)'. Rim weighting is separate."
+  },
+  {
+   "year": 2025,
+   "firm": "RedBridge",
+   "mode": "Online",
+   "sampling": "Panel quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
+   "evidence": "The 1,011-person sample was recruited over online panel; quotas for age, gender, location, education and 2022 vote were used in recruitment."
+  },
+  {
+   "year": 2025,
+   "firm": "Roy Morgan",
+   "mode": "Panel + phone + face-to-face",
+   "modeTier": "stated",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "evidence": "Goot's final-wave table records I+CATI+FtF, roughly one-third each: internet panels, computer-assisted telephone interviews and face-to-face. It does not disclose a probability, quota or blended sampling design."
+  },
+  {
+   "year": 2025,
+   "firm": "YouGov",
+   "mode": "Online",
+   "modeTier": "era",
+   "sampling": "Panel quotas", "samplingTier": "era",
+   "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "evidence": "The preceding standard-wave statement gives online research-panel recruitment and quotas loosely based on its weighting frame and past vote. The final wave's own standard-poll methodology statement was not found; the 1 May MRP statement is a different exercise and is not used."
+  },
+  {
+   "year": 2025,
+   "firm": "Newspoll",
+   "mode": "Online",
+   "sampling": "Panel quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
+   "evidence": "Exact 28 April–1 May methodology statement: online recruited from a research panel; previously recruited online participants selected to fill quotas loosely based on the weighting frame. Telephone interviews are not applicable."
+  },
+  {
+   "year": 2025,
+   "firm": "Ipsos",
+   "mode": "Online + CATI (67/33)",
+   "sampling": "Panel + mobile RDD",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.ipsos.com/sites/default/files/2025-05/Ipsos%20-%20APC%20Long%20Methodology%20Disclosure%20Statement_Poll%20%233.pdf",
+   "evidence": "Exact-wave disclosure: online 67%, CATI 33%; online from existing panels, with random digit-dialled mobile numbers for the CATI arm. The RDD claim applies only to CATI, not the online panel."
+  },
+  {
+   "year": 2025,
+   "firm": "Resolve",
+   "mode": "Online panel + CATI",
+   "modeTier": "stated",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "evidence": "Goot's table identifies internet panel plus computer-assisted telephone interviewing (I+CATI). Neither source proportions nor a probability/quota selection rule is stated; these are blended collection sources, not proof of a particular sampling design."
+  },
+  {
+   "year": 2025,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Qualtrics panel quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+   "evidence": "Exact 29 April disclosure: online panel supplied by Qualtrics, 100% online and quotas on age, gender and location. Later PureProfile methodology is not carried back to this wave."
+  },
+  {
+   "year": 2025,
+   "firm": "Freshwater",
+   "mode": "Online",
+   "modeTier": "era",
+   "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
+   "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure."
+  },
+  {
+   "year": 2025,
+   "firm": "Spectre",
+   "mode": null,
+   "sampling": null,
+   "methodUrl": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/04/Spectre-Pre-Election-Political-Release-Vote.pdf",
+   "evidence": "The exact report names Dynata for Survey Responses but states no interview mode or selection design. Dynata's identity as a vendor is insufficient to infer online, phone, quota or probability sampling."
+  },
+  {
+   "year": 2022,
+   "firm": "Resolve",
+   "mode": "Online + telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://www.pollbludger.net/2022/05/17/resolve-strategic-coalition-34-labor-31-greens-14/",
+   "evidence": "The exact-wave report says several hundred telephone responses were added to the customary online responses. It does not state the telephone subtype or a probability/quota selection rule."
+  },
+  {
+   "year": 2022,
+   "firm": "Roy Morgan",
+   "mode": "Telephone + online",
+   "modeTier": "stated",
+   "methodUrl": "https://www.roymorgan.com/findings/8977-roy-morgan-poll-on-federal-voting-intention-may-2022-202205161214",
+   "evidence": "Finding 8977: fieldwork 9–15 May 'via telephone and online interviewing'. Channel proportions and respondent-selection design are unstated."
+  },
+  {
+   "year": 2022,
+   "firm": "Newspoll",
+   "mode": "Online",
+   "sampling": "Panel quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "evidence": "Exact 13–19 May statement: 100% online from previously recruited online research panels, selected to fill quotas loosely based on weighting frame and past vote. It does not describe the survey as a random/probability sample."
+  },
+  {
+   "year": 2022,
+   "firm": "Ipsos",
+   "mode": "Online + CATI (80/20)",
+   "sampling": "Online panel + CATI",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf",
+   "evidence": "Exact-wave disclosure: 80% online self-completion from existing panels and 20% CATI (16% landline, 84% mobile). The CATI selection mechanism is not stated and is not called RDD."
+  },
+  {
+   "year": 2022,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Qualtrics panel quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+   "evidence": "The combined disclosure's exact 18-May-22 row gives online panel sample supplied by Qualtrics, 100% online and quotas on age, gender and location. Rim weighting is separate."
+  },
+  {
+   "year": 2019,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "sampling": "Stratified residential addresses",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "evidence": "The inquiry lists Morgan's geographically stratified residential-address frame and calls face-to-face interviewing probability-based, while separately recording its detailed sample design as unknown. Morgan did not participate in that table; no cluster or random-route detail is added."
+  },
+  {
+   "year": 2019,
+   "firm": "Ipsos",
+   "mode": "Phone (live CATI)",
+   "sampling": "Dual-frame RDD + quotas",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.ipsos.com/en-au/labor-retains-lead-election-race-tightens",
+   "evidence": "Exact release: telephone using random digit dialling, 46% mobile achieved. The 2019 inquiry documents interviewer CATI and ABS capital/rest-of-state, age and gender quotas with a 50% landline/mobile design target; selection of youngest in-scope respondents means this is not an unqualified full-probability sample. There is no online arm."
+  },
+  {
+   "year": 2019,
+   "firm": "YouGov-Galaxy",
+   "mode": "Online",
+   "modeTier": "stated",
+   "sampling": "Non-probability panel", "samplingTier": "era",
+   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "evidence": "The inquiry's exact row is YouGov Galaxy, Online, n=1,004. Its same-program method table identifies a non-probability online panel. The earlier 2016 online+IVR combination is not imported."
+  },
+  {
+   "year": 2019,
+   "firm": "Newspoll",
+   "mode": "Online + IVR",
+   "sampling": "Non-probability panel + landline frame",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "evidence": "The inquiry's final-poll table records IVR + Online, and describes a dual frame of non-probability online panel and robocalls to landline telephone numbers, generally around 50:50 during the campaign."
+  },
+  {
+   "year": 2019,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Qualtrics online omnibus",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2019/05/Essential-Report-140519-D1.pdf",
+   "evidence": "The exact report describes a fortnightly online omnibus run by Qualtrics. It does not disclose its participant-selection rule and explicitly says full random sampling cannot be achieved in practice."
+  },
+  {
+   "year": 2016,
+   "firm": "Newspoll",
+   "mode": "Online + IVR",
+   "sampling": "Online panel + RDD",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+   "evidence": "The final-wave table records Online + Robo. Goot says Newspoll combined an online panel (60–65%) with random-digit-dial IVR, for which quotas were not possible; the combined sample is not wholly probability or panel based."
+  },
+  {
+   "year": 2016,
+   "firm": "ReachTEL",
+   "mode": "IVR / automated telephone",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "evidence": "Exact release: automated telephone survey; 'Telephone numbers and the person within the household were selected at random'. Age and gender weighting is separate."
+  },
+  {
+   "year": 2016,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Random invitations within panel",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+   "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim. This is random invitation within a panel, not probability selection from the electorate."
+  },
+  {
+   "year": 2016,
+   "firm": "Galaxy",
+   "mode": "Online + IVR",
+   "modeTier": "stated",
+   "sampling": "Online panel + RDD", "samplingTier": "era",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+   "evidence": "The final table identifies Online + Robo. Campaign-era methodology combines an online panel (about 50% for Galaxy) with random-digit-dial IVR; it does not establish a final-wave 50/50 split."
+  },
+  {
+   "year": 2016,
+   "firm": "Ipsos",
+   "mode": "CATI (70% landline / 30% mobile)",
+   "sampling": "Random digit dialling",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+   "evidence": "Ipsos's exact release gives telephone using random digit dialling, with 30% mobile numbers; Goot adds live CATI interviewers and the 70% landline / 30% mobile split."
+  },
+  {
+   "year": 2013,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "Exact final table: telephone by trained interviewers in city and country, with 'Telephone numbers and the person within the household were selected at random'. Weighting follows separately."
+  },
+  {
+   "year": 2013,
+   "firm": "AMR",
+   "mode": "Online",
+   "modeTier": "stated",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "evidence": "The final table lists AMR online, n=1,101 on 30 August–2 September. A neighbouring AMR report names Online Research Unit sample but does not publish a complete selection mechanism."
+  },
+  {
+   "year": 2013,
+   "firm": "Galaxy",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "sampling": "Random telephone recruitment", "samplingTier": "era",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "evidence": "Goot's final table records Galaxy CATI and distinguishes live interviewer national polls from robo-polls in marginals. Bonham's era description says random telephone surveying before panel augmentation began in 2014."
+  },
+  {
+   "year": 2013,
+   "firm": "ReachTEL",
+   "mode": "IVR / automated telephone",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
+   "evidence": "Exact release: automated telephone survey, and 'Telephone numbers and the person within the household were selected at random'. Subsequent weighting does not change this selection statement."
+  },
+  {
+   "year": 2013,
+   "firm": "Nielsen",
+   "mode": "Phone (live CATI, landline)",
+   "modeTier": "stated",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "evidence": "Goot identifies the final Nielsen national poll as CATI; contemporary SMH reporting quotes Stirton on landline-only telephone polls conducted by trained interviewers. Census age/gender adjustment is not used to claim quota sampling."
+  },
+  {
+   "year": 2013,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Random invitations within panel",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
+   "evidence": "Exact report: online 1–4 September. Your Source randomly selects adults from its Australia-wide panel with a 50/50 male/female aim. This is a panel invitation draw, not population-wide probability sampling."
+  },
+  {
+   "year": 2013,
+   "firm": "Roy Morgan",
+   "mode": "SMS + online + telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457",
+   "evidence": "Finding 5169 calls this a multi-mode poll conducted over three nights 'via SMS, Online and telephone interviewing'. It does not establish channel shares or selection design."
+  },
+  {
+   "year": 2013,
+   "firm": "Lonergan",
+   "mode": "IVR / mobile-only",
+   "modeTier": "stated",
+   "sampling": "Random telephone numbers", "samplingTier": "era",
+   "methodUrl": "https://www.theguardian.com/world/2013/sep/06/two-party-preferred-vote-narrows",
+   "evidence": "The Guardian identifies voice-automated mobile-only telephone interviewing. Lonergan's campaign-era methodology says telephone numbers are randomly generated around exchanges, with one interview per household; that design description is period evidence."
+  },
+  {
+   "year": 2010,
+   "firm": "Essential",
+   "mode": "Online",
+   "sampling": "Random invitations within panel",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
+   "evidence": "Exact 10–15 August report: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling."
+  },
+  {
+   "year": 2010,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/",
+   "evidence": "Finding 4571: special election-day telephone poll with 1,220 electors. It is not the earlier 18–19 August finding 4568, and the interviewer subtype and selection procedure are not disclosed."
+  },
+  {
+   "year": 2010,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "The historical table names the final 17–19 August wave and states telephone interviewing by trained interviewers, with telephone numbers and within-household respondents selected at random."
+  },
+  {
+   "year": 2010,
+   "firm": "Galaxy",
+   "mode": "Phone (live)",
+   "modeTier": "stated",
+   "sampling": "Random telephone recruitment", "samplingTier": "era",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+   "evidence": "Goot lists Galaxy phone 17–18 August and telephone interviews unless otherwise indicated, separately labelling JWS auto. Bonham's pre-2014 account supports random telephone recruitment only as era evidence."
+  },
+  {
+   "year": 2007,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20071124000000id_/http://www.roymorgan.com/news/polls/2007/4251/",
+   "evidence": "Finding 4251: latest telephone Morgan poll, 23 November, n=2,115. Earlier face-to-face waves in the same release are separate; no selection design is stated."
+  },
+  {
+   "year": 2007,
+   "firm": "Galaxy",
+   "mode": "Telephone",
+   "modeTier": "era",
+   "sampling": "Random telephone recruitment", "samplingTier": "era",
+   "methodUrl": "https://web.archive.org/web/20141009211920id_/http://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html",
+   "evidence": "Bonham's pre-mixed-method account says Galaxy polls primarily by random telephone surveying and dates panel augmentation to 2014. The 2007 final's exact live/IVR subtype is not documented."
+  },
+  {
+   "year": 2007,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "The historical table names the 20–22 November 2007 wave and says trained telephone interviewers, random telephone numbers and random within-household respondent selection."
+  },
+  {
+   "year": 2007,
+   "firm": "ACNielsen",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "evidence": "The exact-wave annual sheet says the poll is conducted on the telephone nationwide. Its footer redistributes the uncommitted but supplies no selection design."
+  },
+  {
+   "year": 2004,
+   "firm": "Galaxy",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "sampling": "Random telephone recruitment", "samplingTier": "era",
+   "methodUrl": "http://web.archive.org/web/20120410172437id_/http://www.roymorgan.com/news/polls/2004/3796/",
+   "evidence": "Morgan identifies the exact 5–6 October telephone Galaxy poll. Bonham's contemporary-era guide says primarily random telephone surveying; the exact live/IVR subtype is not established."
+  },
+  {
+   "year": 2004,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "The historical table names the 6–7 October 2004 wave and says telephone interviewing by trained interviewers, with random telephone numbers and random household respondent selection."
+  },
+  {
+   "year": 2004,
+   "firm": "ACNielsen",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "evidence": "The exact-wave annual sheet says telephone nationwide. Geographical crosstabs and the general polling literature do not disclose this poll's respondent-selection mechanism."
+  },
+  {
+   "year": 2004,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20050927062557id_/http://www.roymorgan.com:80/news/polls/2004/3795/",
+   "evidence": "Headline and body say the final 7–8 October telephone poll, n=1,311. A footer inconsistently says face-to-face; the repeated body and contemporaneous review support telephone. No selection design is stated."
+  },
+  {
+   "year": 2001,
+   "firm": "ACNielsen",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
+   "evidence": "Exact detailed sheet: interviews 7–8 November 2001, n=2,024, 'conducted on the telephone nationwide'. Capital/rural reporting does not itself disclose a sample-selection design."
+  },
+  {
+   "year": 2001,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "The historical table names the final 7–8 November wave and documents trained telephone interviewing, random numbers and random within-household selection."
+  },
+  {
+   "year": 2001,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20020720190918id_/http://www.roymorgan.com:80/polls/2001/3467/",
+   "evidence": "Finding 3467 explicitly says conducted face-to-face on 3–4 November, n=1,710. It does not establish a probability, quota or cluster selection rule."
+  },
+  {
+   "year": 1998,
+   "firm": "ARS",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "evidence": "Goot's final-polls table identifies ARS as CATI, landline only; Morgan's contemporaneous comparison also places ARS among the telephone rivals. No sample-selection design is published."
+  },
+  {
+   "year": 1998,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+   "evidence": "Finding 3133: election-day telephone interviews with 1,563 electors. This is distinct from the separate 30 September–1 October face-to-face wave; no selection design is supplied."
+  },
+  {
+   "year": 1998,
+   "firm": "ACNielsen",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "evidence": "The annual table containing the exact 30 September–1 October column states telephone nationwide. Redistribution of the uncommitted is not sample-selection information."
+  },
+  {
+   "year": 1998,
+   "firm": "Quadrant",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated."
+  },
+  {
+   "year": 1998,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "sampling": "Random numbers + respondent",
+   "modeTier": "stated", "samplingTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+   "evidence": "The historical table names the 30 September–1 October final wave and says trained telephone interviewers, random telephone numbers and random household respondent selection. Coverage does not establish stratification."
+  },
+  {
+   "year": 1996,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html",
+   "evidence": "Morgan's Table 3 marks the final 1 March wave '*' for telephone survey (n=1,535), distinguishing the later election-day face-to-face poll. No respondent-selection design is specified."
+  },
+  {
+   "year": 1996,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "sampling": "Random numbers + respondent", "samplingTier": "era",
+   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "evidence": "The inquiry's final-poll table identifies CATI, landline only. The pre-2014 telephone interviewer methodology gives random numbers and random within-household respondent selection as an era match, not an exact-wave table design."
+  },
+  {
+   "year": 1993,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+   "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. It does not publish a separate selection design for the final row."
+  },
+  {
+   "year": 1993,
+   "firm": "Newspoll",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "sampling": "Random subjects", "samplingTier": "era",
+   "methodUrl": "https://trove.nla.gov.au/newspaper/article/127204689",
+   "evidence": "The 2019 inquiry identifies 1993-final Newspoll as CATI, landline only. A 27 March 1993 report describes telephone interviews with random subjects, supporting only an era design label for the final wave."
+  },
+  {
+   "year": 1993,
+   "firm": "Saulwick",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "evidence": "Goot records Saulwick as CATI, landline only. His contemporaneous AFR review puts the last wave on Friday evening. The university catalogue does not expose a selection design."
+  },
+  {
+   "year": 1993,
+   "firm": "AGB McNair",
+   "mode": "Phone (live CATI)",
+   "modeTier": "stated",
+   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+   "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only; this exact-wave exception overrides any generic face-to-face AGB house history. No selection design is published."
+  },
+  {
+   "year": 1987,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "stated",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://trove.nla.gov.au/newspaper/article/118142424",
+   "evidence": "The exact final campaign wave is Morgan Gallup's 4–5 July face-to-face poll. Morgan's 1985 method review describes its era's probability clusters of 10 using randomly selected addresses and adjoining dwellings."
+  },
+  {
+   "year": 1984,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "stated",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's 1985 exact-year account places the 3,415-person poll under personal interviews. The same review describes face-to-face in-home interviewing with probability clusters of 10; the latter is era context."
+  },
+  {
+   "year": 1983,
+   "firm": "Roy Morgan",
+   "mode": "Telephone",
+   "modeTier": "stated",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+   "evidence": "Morgan's retrospective appendix labels the special 3 March poll '(tel)'. That exception should not inherit the ordinary face-to-face probability-cluster method; no selection design is published for this wave."
+  },
+  {
+   "year": 1980,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's 1985 election-method review describes this period of Morgan Gallup as face-to-face in-home personal interviews with probability clusters of 10. The contemporaneous wave report dates last weekend but does not repeat the method."
+  },
+  {
+   "year": 1977,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "The 26–27 November wave belongs to Morgan Gallup's face-to-face in-home, probability-cluster-of-10 period method. The separate Sydney/Melbourne computation of 1,000 is not treated as the national sample or design."
+  },
+  {
+   "year": 1975,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "The final 6 December wave is distinct from the election-day telephone survey and belongs to Morgan Gallup's documented period of personal in-home, probability-cluster-of-10 interviewing."
+  },
+  {
+   "year": 1974,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's method review describes its regular pre-election House prediction series as personal in-home interviews with probability clusters of 10. It supplies an era method, not an exact-wave sample/window/design statement."
+  },
+  {
+   "year": 1972,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Probability clusters of 10", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+   "evidence": "Morgan's named-period method is personal in-home interviews using probability clusters of 10: randomly selected first addresses and adjoining dwellings. The exact 25–26 November wave gives national electorate coverage and ballot-paper procedure separately."
+  },
+  {
+   "year": 1954,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Quota", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+   "evidence": "Morgan's 1975 review says Gallup used interviewer quota sampling until 1964, choosing people by economic type, age and sex. Experimental probability samples in marginal seats are not transferred to this nationwide final poll."
+  },
+  {
+   "year": 1951,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Quota", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+   "evidence": "The nationwide 1,700-person poll belongs to the pre-1964 interviewer quota era. Morgan defines those quotas by economic type, age and sex; national geographic coverage is not taken as probability sampling."
+  },
+  {
+   "year": 1949,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Quota", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+   "evidence": "The final national poll is in Gallup's pre-1964 quota era. Morgan's separate experimental probability samples in marginal seats must not be relabelled as this nationwide sample's design."
+  },
+  {
+   "year": 1946,
+   "firm": "Roy Morgan",
+   "mode": "Face-to-face",
+   "modeTier": "era",
+   "sampling": "Quota", "samplingTier": "era",
+   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+   "evidence": "The historical method review gives personal interviewing under interviewer quotas by economic type, age and sex, pre-1964. Nonresponses and six-State coverage do not supply a probability selection rule."
+  }
+ ]
+}
