@@ -163,8 +163,27 @@ export function rankFacets(facets, draws = 4000) {
   };
 }
 
+/* A group's share of voters aged 18 and over, from data/group-pop-shares.json: the AEC roll's latest
+   count for age, generation, state and seat type; the census's for education and language (adults, and
+   citizens). English only is the rest of the citizens the language line counts. null without the file. */
+export function popShare(shares, label) {
+  if (!shares) return null;
+  const roll = shares.series?.[label];
+  if (roll?.length) return roll.at(-1)[1];
+  if (label === "English only" && shares.fixed?.["Other language"]) return 100 - Math.round(shares.fixed["Other language"].share);
+  return shares.fixed?.[label]?.share ?? null;
+}
+const shareBasis = (shares, groups) => {
+  if (!shares) return null;
+  if (groups.every((g) => shares.series?.[g])) return `Percentages beside each group are its share of voters, from the AEC’s electoral roll, ${monthWords(shares.latest + "-01")}.`;
+  const unit = shares.fixed?.[groups.find((g) => shares.fixed?.[g])]?.unit;
+  return unit === "% of citizens" ? "Percentages beside each group are its share of voters, taken as the census’s share of citizens aged 18 and over (2021)."
+    : "Percentages beside each group are its share of voters, taken as the census’s share of adults with a stated level of education (2021).";
+};
+const shareWords = (v) => (v == null ? "" : `${Math.round(v)}% of voters`);
+
 /* the model's figures for each facet, strongest determinant of voting intention first */
-export function demographicCharts(demographics) {
+export function demographicCharts(demographics, shares = null) {
   const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
   const facetGroups = [];
   const charts = FACETS_SHOWN.map((facet) => {
@@ -178,7 +197,7 @@ export function demographicCharts(demographics) {
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
     facetGroups.push(groups);
-    const chart = { ...facet, houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    const chart = { ...facet, share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
@@ -317,7 +336,7 @@ export function lineData(chart) {
     return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
   });
   /* clear[i]: the groups a point's party differs from clearly, for the hover */
-  return { groups: chart.groups, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
+  return { groups: chart.groups, share: chart.share, peaks, whole: !!chart.whole, reference: !!chart.reference, tap: chart.tapNoun,
     parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -349,13 +368,13 @@ function lineFigure(chart, label) {
 export function dumbbellData(chart) {
   const rows = partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
     joined: apart(chart, p, 0, 1) })).sort((a, b) => Math.abs(b.v[1] - b.v[0]) - Math.abs(a.v[1] - a.v[0]));
-  return { groups: chart.groups, rows };
+  return { groups: chart.groups, share: chart.share, rows };
 }
 function dumbbellFigure(chart, label) {
-  const d = dumbbellData(chart), [a, b] = chart.groups;
+  const d = dumbbellData(chart), [a, b] = chart.groups, sw = (v) => (v == null ? "" : ` (${shareWords(v)})`);
   const said = d.rows.map((r) => `${r.name}: ${a} ${r.v[0].toFixed(1)}%, ${b} ${r.v[1].toFixed(1)}%`).join(". ");
   const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}</span><span><i></i>${b}</span></div>
+  return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}${sw(chart.share[0])}</span><span><i></i>${b}${sw(chart.share[1])}</span></div>
     <figure class="db" data-db="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, one row a party, widest gap first. ${said}. Use the up and down arrow keys to move between parties."></svg></figure>`;
 }
 
@@ -367,7 +386,7 @@ export function dotData(chart) {
   const ord = [1, 0, 2, 3], last = chart.groups.length - 1;
   const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
   const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
-  return { groups: chart.groups, story,
+  return { groups: chart.groups, share: chart.share, story,
     blocks: ord.map((p) => ({ key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -382,7 +401,7 @@ function dotFigure(chart, label) {
    clear[i] lists the states a state differs from for that party, tested for every pair by apart
    (the model's rule: the gap against its 95% margin, never interval overlap). */
 export function stateData(chart) {
-  return { groups: chart.groups,
+  return { groups: chart.groups, share: chart.share,
     panels: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
       clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
@@ -398,7 +417,8 @@ function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
-  const rankNote = `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the four parties (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
+  const basisNote = chart.shareBasis ? `<p class="src">${chart.shareBasis}</p>` : "";
+  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the four parties (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
   const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
@@ -464,8 +484,8 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);
 
-export function demographicsMarkup(demographics, asOf) {
-  const charts = demographicCharts(demographics);
+export function demographicsMarkup(demographics, asOf, shares = null) {
+  const charts = demographicCharts(demographics, shares);
   /* Both bars start at zero, on one scale for every comparison; the panels' axis runs to 65 unless
      a whisker needs more */
   const scaleMax = Math.ceil(Math.max(...charts.flatMap(chart => chart.votes.flat())) / 10) * 10;
