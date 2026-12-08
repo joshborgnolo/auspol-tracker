@@ -624,10 +624,20 @@
    "mode": "Telephone",
    "modeTier": "stated",
    "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
-   "evidence": "The annual table containing the exact 30 September–1 October column states telephone nationwide. Redistribution of the uncommitted is not sample-selection information.",
+   "evidence": "The annual table containing the exact 30 September–1 October column states telephone nationwide. Redistribution of the uncommitted is not sample-selection information. The Age's AgePoll box of 3 October 1998 (page 14) confirms the same wave: ACNielsen telephone poll nationwide over 30 September–1 October among 2,025 respondents aged over 18, margin of error 2%.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+     "label": "ACNielsen table, 1998"
+    },
+    {
+     "url": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
+     "label": "The Age, 3 Oct 1998"
+    }
+   ]
   },
   {
    "year": 1998,
