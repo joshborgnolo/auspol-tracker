@@ -2142,6 +2142,11 @@
    "pollster": "YouGov",
    "date": "2026-06-16",
    "reason": "the wave's article carries no 2025-vote table"
+  },
+  {
+   "pollster": "DemosAU",
+   "date": "2026-11-22",
+   "reason": "the four-page November report is methodology and questionnaire only; no Past Election Vote chart, and the trends page has no wave"
   }
  ]
 }

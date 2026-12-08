@@ -90,6 +90,7 @@ const WEIGHTS_2025 = { alp: 34.56, lnp: 31.82, grn: 12.20, onp: 6.40, ind: 7.27,
 const KNOWN_SKIP = {
   "YouGov|2026-03-19": "an Australia Institute poll – no 2025-vote crosstab published",
   "YouGov|2026-06-16": "the wave's article carries no 2025-vote table",
+  "DemosAU|2026-11-22": "the four-page November report is methodology and questionnaire only; no Past Election Vote chart, and the trends page has no wave",
 };
 
 // ---- assemble -----------------------------------------------------------------
