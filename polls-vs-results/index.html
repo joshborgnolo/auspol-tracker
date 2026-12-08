@@ -425,10 +425,12 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 .pv-tbl table td,.pv-tbl table thead th+th{padding-right:4px}
 .pv-tbl table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
 .pv-tbl col.nm{width:27%}
-.pv-tbl col.un{width:21%}
+.pv-tbl col.un{width:10%}
+.pv-tbl .un-b{display:none}
+@media(min-width:1100px){.pv-tbl .un-s{display:none}.pv-tbl .un-b{display:inline}}
 .pv-tbl th.un,.pv-tbl td.un{text-align:left;padding-left:10px}
 .pv-tbl td.un small{line-height:1.15}
-@media(max-width:599px){.pv-tbl col.nm{width:24%}.pv-tbl col.un{width:21%}.pv-tbl table th,.pv-tbl table td{padding-right:1px}.pv-tbl td b{font-size:12.5px}.pv-tbl td small{font-size:10px}.pv-tbl thead th{font-size:9.5px;padding-left:0}.pv-tbl tbody th{font-size:11.5px}.pv-tbl .poll-name i{margin-left:1px;font-size:9px}.pv-tbl th.un,.pv-tbl td.un{padding-left:6px}.pv-tbl td.un small{font-size:9.5px}}
+@media(max-width:599px){.pv-tbl col.nm{width:24%}.pv-tbl col.un{width:11%}.pv-tbl table th,.pv-tbl table td{padding-right:1px}.pv-tbl td b{font-size:12.5px}.pv-tbl td small{font-size:10px}.pv-tbl thead th{font-size:9.5px;padding-left:0}.pv-tbl tbody th{font-size:11.5px}.pv-tbl .poll-name i{margin-left:1px;font-size:9px}.pv-tbl th.un,.pv-tbl td.un{padding-left:6px}.pv-tbl td.un small{font-size:9.5px}}
 .pv-tbl th,.pv-tbl td{padding:0 0 0 2px;text-align:right;vertical-align:middle;border-bottom:1px solid var(--rule);line-height:1.12}
 .pv-tbl thead th{font:600 12px/1.2 var(--sans);color:var(--c,var(--mute));padding-bottom:4px;border-bottom-color:var(--rule2)}
 .pv-tbl thead th:first-child{text-align:left}
@@ -982,7 +984,7 @@ function methodSource(r){return r.methodUrl?`<a class="pm-src" href="${esc(r.met
 /* under the pollster: a Details button; the panel itself opens on the screen (see the poll-details block below) */
 function detailsButton(r,year){const k=year+"|"+r.firm;pvIndex[k]=r;return `<button type="button" class="poll-det-b" data-k="${esc(k)}" aria-haspopup="dialog"><span class="pd-s">Details</span><span class="pd-b">More details</span></button>`}
 function methodPanel(r,year){
-  const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat(methodFacts(r));
+  const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat(methodFacts(r),[undFact(r)]);
   const era=(r.modeTier==='era'||r.samplingTier==='era'||r.weightingTier==='era')?'<p class="pm-n">“Typical” means the period’s usual method, not stated for this poll.</p>':'';
   const ev=r.methodEvidence?`<p class="pm-n">${esc(r.methodEvidence)}</p>`:'';
   return `<h4>${esc(r.firm)}, ${year}</h4>${rows.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}${era}${ev}${methodSource(r)}<p class="pm-x">Tap anywhere to close</p>`;
@@ -997,9 +999,15 @@ function undTreatment(r){
   const has=r.und!=null||r.undText,phrase=(r.basePhrase||(has?'treatment not stated':'')).replace(/^undecided\s+/,'');
   return [r.und!=null&&r.undText?r.undText.replace(/^\d+(\.\d+)?%\s*/,''):r.undText,r.und&&(r.base==='A'||(!r.base&&!r.basePhrase))?'shared out for scoring':phrase].filter(Boolean).join('; ');
 }
+/* the share: printed, or 0% where the poll forced a choice; unknown stays a dash */
+function undShare(r){return r.und!=null?(r.und%1?r.und.toFixed(1):Math.round(r.und))+'%':(r.base==='F'?'0%':null)}
 function undCell(r){
-  const t=undTreatment(r),v=r.und!=null?(r.und%1?r.und.toFixed(1):Math.round(r.und))+'%':'–';
-  return `<td class="un"><b>${v}</b><small>${esc(t)||'&nbsp;'}</small></td>`;
+  const v=undShare(r);
+  return `<td class="un"><b${v?'':' title="Not published"'}>${v||'–'}</b></td>`;
+}
+function undFact(r){
+  const v=undShare(r),t=undTreatment(r);
+  return ['Undecided',v?esc(v)+(t?'; '+esc(t):''):'not published'+(t?'; '+esc(t):'')];
 }
 function primaryTable(){
   const sel=$('#pv-year');
@@ -1012,7 +1020,7 @@ function primaryTable(){
       return `<td${c}>${v==null?`<b>–</b><small>${hint||'&nbsp;'}</small>`:`<b>${f1(v)}</b><small>${pview==='moe'?(e==null?(m===undefined?'&nbsp;':'–'):'±'+f1(e)):m===undefined?'&nbsp;':m==null?'not scored':SIGN(m)}</small>`}</td>`};
     const res=`<tr class="res"><th scope="row">Result</th>${P.map(k=>cell(c.result[k])).join('')}${cell(c.tpp,undefined,' class="tp"')}${hasUnd?'<td class="un"></td>':''}</tr>`;
     const ag=c.agg,aggRow=ag?`<tr class="agg"><th scope="row">Aggregate<small>site, on polling day</small></th>${P.map(k=>cell(ag.v[k],pview==='moe'?undefined:ag.miss[k],'',pview==='moe'&&ag.moe?ag.moe[k]:undefined)).join('')}${ag.tpp?cell(ag.tpp[0],pview==='moe'?undefined:ag.tpp[1],' class="tp"',pview==='moe'&&ag.moe?ag.moe.tpp:undefined):'<td class="tp"><b>–</b><small>&nbsp;</small></td>'}${hasUnd?'<td class="un"></td>':''}</tr>`:'';
-    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}${hasUnd?'<col class="un">':''}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th>${hasUnd?'<th scope="col" class="un">Undecided</th>':''}</tr></thead><tbody>${res}${aggRow}${c.rows.map((r,i)=>`<tr><th scope="row">${pollsterName(r)}${pview==='moe'?`<small>${r.n?'n = '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:''}${r.field?`<small class="poll-fw">Fieldwork ${r.field}</small>`:''}${detailsButton(r,c.year)}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k],c.result[k]!=null?'in Other':'')).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}${hasUnd?undCell(r):''}</tr>`).join('')}</tbody>`;
+    $('#primaries-table').innerHTML=`<caption class="sr">${c.year}: each final poll’s primary votes and two-party figure, with the result. The smaller figure is the miss in points.</caption><colgroup><col class="nm">${'<col>'.repeat(P.length+1)}${hasUnd?'<col class="un">':''}</colgroup><thead><tr><th scope="col">${c.year}</th>${P.map(k=>`<th scope="col" style="--c:${PNAMES[k][1]}">${PNAMES[k][0]}</th>`).join('')}<th scope="col" class="tp"><abbr title="Labor’s two-party figure" style="text-decoration:none">2PP</abbr></th>${hasUnd?'<th scope="col" class="un"><span class="un-s">Und.</span><span class="un-b">Undecided</span></th>':''}</tr></thead><tbody>${res}${aggRow}${c.rows.map((r,i)=>`<tr><th scope="row">${pollsterName(r)}${pview==='moe'?`<small>${r.n?'n = '+r.n.toLocaleString('en-AU'):'n unknown'}</small>`:''}${r.field?`<small class="poll-fw">Fieldwork ${r.field}</small>`:''}${detailsButton(r,c.year)}</th>${P.map(k=>cell(r.v[k],r.miss[k],'',r.moe[k],c.result[k]!=null?'in Other':'')).join('')}${cell(r.tpp[basis][0],r.tpp[basis][1],' class="tp"',r.tmoe[basis])}${hasUnd?undCell(r):''}</tr>`).join('')}</tbody>`;
     /* only the notes this election's rows call for */
     const note=['Figures in %, as published; each miss is poll less result. 2PP: Labor’s two-party'+(basis==='imp'?', on last-election flows.':' figure.')];
     note.push('Methods: interview mode · sampling · weighting. “Typical” = the period’s usual method, not stated for this poll; “not stated” = not in the cited source.');
