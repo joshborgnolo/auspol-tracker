@@ -121,8 +121,10 @@
    "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
    "title": "Federal Newspoll Archive",
    "publisher": "The Australian / Newspoll",
-   "corroboration": "https://trove.nla.gov.au/newspaper/article/127201301",
-   "evidence": "The archive's 11/3/1993 observation gives ALP 44, Coalition 45, Democrats 5 and Others 6, with ALP 49.5 / Coalition 50.5 on 2PP. The Canberra Times identifies the same latest Newspoll but supplies no fieldwork window, sample size or undecided share."
+   "corroboration": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+   "evidence": "The archive's 11/3/1993 observation gives ALP 44, Coalition 45, Democrats 5 and Others 6, with ALP 49.5 / Coalition 50.5 on 2PP. The Canberra Times identifies the same latest Newspoll but supplies no fieldwork window, sample size or undecided share. The Herald's 15 March review of the polls (page 10, hosted here) says Newspoll carried out its interviews on Wednesday and Thursday nights, i.e. 10 and 11 March, and tracked stronger pro-Labor sentiment on the Thursday; it also says Saulwick polled on Friday night. Sample size and undecided share are still not published.",
+   "fieldStart": "1993-03-10",
+   "fieldEnd": "1993-03-11"
   },
   {
    "year": 1993,
