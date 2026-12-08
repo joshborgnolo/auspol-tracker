@@ -33,12 +33,12 @@ const FACETS_SHOWN = [
     subject: "voters in rural seats", baseline: "inner metro voters",
     groups: ["Inner metro", "Outer metro", "Provincial", "Rural"],
     where: ["in inner metro seats", "in outer metro seats", "in provincial seats", "in rural seats"],
-    prefers: [{ kind: "range", party: "onp" }] },
+    whole: true, prefers: [{ kind: "range", party: "onp" }] },
   { id: "language", set: "language", label: "Language at home", noun: "language spoken at home", appeal: "appeal across languages",
     subject: "those who speak another language", baseline: "voters who speak only English at home",
     groups: ["English only", "Other language"],
     where: ["among voters who speak only English at home", "among voters who speak another language at home"],
-    prefers: [{ kind: "higher", party: "alp", group: "Other language" }] },
+    prefers: [] },
 ];
 
 /* Two groups differ for a party when the gap between their figures is wider than its 95% margin,
@@ -92,6 +92,7 @@ const polls = (p) => `${cap(parties[p])} ${plural(p) ? "poll" : "polls"}`;
 /* a panel's head, by rule: the facet's preferred claim while the figures carry it, else the party
    with the widest gap that passes, else that nothing differs */
 export function panelHead(chart) {
+  const pct = (v) => (chart.whole ? Math.round(v) + "%" : v.toFixed(1) + "%");
   const ids = partyKeys.map((_, p) => p), at = chart.groups.map((_, i) => i);
   const differing = (p) => at.flatMap((i) => at.filter((j) => j > i && apart(chart, p, i, j)).map((j) => [i, j]));
   const widest = (p) => differing(p).map(([i, j]) => (chart.votes[p][i] <= chart.votes[p][j] ? [i, j] : [j, i]))
@@ -201,18 +202,72 @@ export function lineData(chart) {
     const v = chart.votes[p], i = v.indexOf(Math.max(...v));
     return i > 0 && i < n - 1 && apart(chart, p, i, 0) && apart(chart, p, i, n - 1) ? [[p, i]] : [];
   });
-  return { groups: chart.groups, peaks,
-    parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p] })) };
+  /* clear[i]: the groups a point's party differs from clearly, for the hover */
+  return { groups: chart.groups, peaks, whole: !!chart.whole,
+    parties: partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
 }
+/* the line charts' note on the clear differences, by rule: each party's differing pairs (apart) */
+function clearNote(chart) {
+  const name = (p) => parties[p].replace(/^the /, "");
+  const lc = (g) => g.replace(/^[A-Z][a-z]/, (c) => c.toLowerCase());
+  const n = chart.groups.length, at = chart.groups.map((_, i) => i);
+  const said = partyKeys.flatMap((_, p) => {
+    /* a group clear of every other is one phrase; the rest are named pairs */
+    const all = at.filter((i) => at.every((j) => j === i || apart(chart, p, i, j)));
+    const pairs = at.flatMap((i) => at.filter((j) => j > i && apart(chart, p, i, j) && !all.includes(i) && !all.includes(j)).map((j) => `${lc(chart.groups[i])} and ${lc(chart.groups[j])}`));
+    const bits = [...all.map((i) => `${lc(chart.groups[i])} against each of the others`), ...pairs];
+    return bits.length ? [`${name(p)}: ${bits.join("; ")}`] : [];
+  });
+  const none = partyKeys.flatMap((_, p) => (curves(chart, p).length ? [] : [name(p)]));
+  return `Clear differences, where a gap is wider than its 95% margin: ${said.join(". ")}.${none.length ? ` ${none.join(" and ")} show${none.length > 1 ? "" : "s"} none.` : ""}`;
+}
+
 function lineFigure(chart, label) {
-  const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.groups.map((g, i) => `${g} ${chart.votes[p][i].toFixed(1)}%`).join(", ")}`).join(". ");
+  const said = partyKeys.map((_, p) => `${parties[p].replace(/^the /, "")}: ${chart.groups.map((g, i) => `${g} ${chart.whole ? Math.round(chart.votes[p][i]) : chart.votes[p][i].toFixed(1)}%`).join(", ")}`).join(". ");
   const data = JSON.stringify(lineData(chart)).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-  return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between generations."></svg></figure>`;
+  return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between ${label.toLowerCase()} groups."></svg></figure>`;
+}
+
+/* The language panel's dumbbell (drawn by the .db script in template-demographics.html): a row per
+   party, the two groups as dots on one scale, widest gap first. A row's dots are joined only when
+   the groups clearly differ: the same test as the curves it replaces (apart). */
+export function dumbbellData(chart) {
+  const rows = partyKeys.map((key, p) => ({ key, name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+    joined: apart(chart, p, 0, 1) })).sort((a, b) => Math.abs(b.v[1] - b.v[0]) - Math.abs(a.v[1] - a.v[0]));
+  return { groups: chart.groups, rows };
+}
+function dumbbellFigure(chart, label) {
+  const d = dumbbellData(chart), [a, b] = chart.groups;
+  const said = d.rows.map((r) => `${r.name}: ${a} ${r.v[0].toFixed(1)}%, ${b} ${r.v[1].toFixed(1)}%`).join(". ");
+  const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<div class="db-key" aria-hidden="true"><span><i class="hollow"></i>${a}</span><span><i></i>${b}</span></div>
+    <figure class="db" data-db="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, one row a party, widest gap first. ${said}. Use the up and down arrow keys to move between parties."></svg></figure>`;
+}
+
+/* The education panel's dot-and-interval blocks (drawn by the .dp script in template-demographics.html):
+   a block a party in the order One Nation, Labor, Coalition, Greens, a row a group, no joins. The last
+   group is drawn solid against hollow only while it is the story: when the panel's head claims it
+   (a preferred "lowest" claim that passes, so that group is clear of every other for that party). */
+export function dotData(chart) {
+  const ord = [1, 0, 2, 3], last = chart.groups.length - 1;
+  const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
+  const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
+  return { groups: chart.groups, story,
+    blocks: ord.map((p) => ({ key: partyKeys[p], name: parties[p].replace(/^the /, ""), v: chart.votes[p], ci: chart.halfWidths[p],
+      clear: chart.groups.map((_, i) => chart.groups.flatMap((__, j) => (j !== i && apart(chart, p, i, j) ? [j] : []))) })) };
+}
+function dotFigure(chart, label) {
+  const d = dotData(chart);
+  const said = d.blocks.map((b) => `${b.name}: ${chart.groups.map((g, i) => `${g} ${b.v[i].toFixed(1)}%`).join(", ")}`).join(". ");
+  const data = JSON.stringify(d).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<figure class="dp" data-dp="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to move between rows."></svg></figure>`;
 }
 
 function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
-  const lines = id === "generation" ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
+  const dumbbell = id === "language", dots = id === "education";
+  const lines = id === "generation" || id === "seat-type" ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
   const axis = 237, track = 458, step = 61;
   const scale = value => value * track / top;
@@ -246,9 +301,15 @@ function panel(chart, { month, top }) {
   return `<section id="${id}" class="sec chart-panel" aria-labelledby="heading-${id}">
     <i class="snap" aria-hidden="true"></i><div class="wrap">
     <header class="hd"><h2 id="heading-${id}">${label}</h2><p class="dek">${headline}</p></header>
-    ${lines ? lineFigure(chart, label) : `<div class="gg-plots">${plots}</div>
+    ${lines ? lineFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
-    ${lines ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. This compares generations as they are today: it does not show people changing their vote as they age.</p>
+    ${dots ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. ${clearNote(chart)}</p>
+    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
+    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. A line joins a party’s two dots only where the groups clearly differ: where the gap is wider than its 95% margin, the two intervals combined. No line means the polls don’t show a clear difference.</p>
+    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
+    : lines && id === "seat-type" ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. ${clearNote(chart)}</p>
+    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
+    : lines ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. This compares generations as they are today: it does not show people changing their vote as they age.</p>
     <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents in all. The model’s data carries no field dates for them.</p>`
     : `<p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
     <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
