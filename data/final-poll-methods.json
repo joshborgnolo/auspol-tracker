@@ -1182,6 +1182,57 @@
      "label": "Herald, 4 Mar 1996"
     }
    ]
+  },
+  {
+   "year": 1983,
+   "firm": "ANOP",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+     "label": "Herald, 4 Mar 1983"
+    }
+   ]
+  },
+  {
+   "year": 1983,
+   "firm": "Spectrum",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+     "label": "Herald, 4 Mar 1983"
+    }
+   ]
+  },
+  {
+   "year": 1983,
+   "firm": "McNair Anderson",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+     "label": "Herald, 4 Mar 1983"
+    }
+   ]
   }
  ]
 }

@@ -907,6 +907,44 @@
    "nApprox": true,
    "corroboration": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
    "evidence": "The Herald's 1 March 1996 poll table (page 28) gives the Herald-AGB McNair federal voting intention for 26–29 February, an amalgamation of polling conducted every night that week: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1, and two-party preferred Labor 47, Coalition 53. The 2 March page 18 report puts the sample at nearly 3,000 voters over Tuesday, Wednesday and Thursday nights; its 4 March page 49 Pollwatch says 3,000 for Herald-AGB McNair and 4,000 for Newspoll, both collected over several nights of the final week, and that this poll and Newspoll were the only two to get the result right. The table's primaries sum to 100 and show no undecided share; the 11% 'uncommitted' belongs to its preferred-prime-minister question."
+  },
+  {
+   "year": 1983,
+   "firm": "ANOP",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1983-03-04",
+   "fieldStart": "1983-02-27",
+   "fieldEnd": "1983-02-28",
+   "n": 1820,
+   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives ANOP's 27–28 February wave among voters in the capital cities, sample 1,820: Labor 53.5, Government 40, Democrats 5.5, others 1. The article says respondents were interviewed on Sunday and Monday and puts Labor at 56.5 on a two-party basis; it separately gives 1,020 voters for the mid-February wave. The table's footnote says others and undecided were distributed among the parties 'according to established poll-taking practice'; the article does not give the rule. The sample is capital cities only."
+  },
+  {
+   "year": 1983,
+   "firm": "Spectrum",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1983-03-04",
+   "fieldStart": "1983-02-27",
+   "fieldEnd": "1983-02-27",
+   "n": 2000,
+   "und": 7,
+   "undecided": "Seven percent undecided is printed as its own line; the shares (Labor 49, Government 39, Democrats 4, others 1) sum to 93 and are not redistributed.",
+   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives Spectrum's 27 February wave, a sample of 2,000: Labor 49, Government 39, Democrats 4, others 1, undecided 7."
+  },
+  {
+   "year": 1983,
+   "firm": "McNair Anderson",
+   "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1983-03-04",
+   "fieldStart": "1983-02-26",
+   "fieldEnd": "1983-02-27",
+   "n": 2183,
+   "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives McNair Anderson's APOP Gallup wave of 26–27 February, sample 2,183: Labor 52, Government 41, Democrats 7. Others and undecided are blank in the table, which says they were distributed among the parties."
   }
  ]
 }

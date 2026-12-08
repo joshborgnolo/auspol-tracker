@@ -531,6 +531,36 @@
     "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf (SMH 8 Dec 1961, p1: 'after allocating the undecided people to the parties they said they voted for at the last Federal election (normal Gallup Poll practice)')"
    ],
    "note": "The published L-CP 47, DLP 6, ALP 47 are the raw shares with the 6% undecided allocated by past vote."
+  },
+  {
+   "year": 1983,
+   "firm": "ANOP",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf"
+   ],
+   "note": "Others and undecided distributed by ANOP's own rule, which is not stated."
+  },
+  {
+   "year": 1983,
+   "firm": "Spectrum",
+   "code": "A",
+   "tier": "stated",
+   "source": [
+    "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf"
+   ],
+   "note": "7% undecided kept in the base."
+  },
+  {
+   "year": 1983,
+   "firm": "McNair Anderson",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf"
+   ],
+   "note": "Others and undecided distributed by the pollster's own rule, which is not stated."
   }
  ]
 }

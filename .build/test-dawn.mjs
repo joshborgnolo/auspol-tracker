@@ -1612,7 +1612,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => r.firm).join(","), "", "methods: every final poll has a sourced interview mode");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "McNair Anderson 1983,Spectrum 1983,ANOP 1983", "methods: every final poll has a sourced interview mode, except the 1983 houses whose Herald table prints none");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
@@ -1662,7 +1662,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 82, "links: every final poll has a source");
+  eq(linked.length, 85, "links: every final poll has a source");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
@@ -1706,6 +1706,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").field, "8–9 Jul", "fieldwork: Morgan 1987's last wave is Wednesday and Thursday night, 8–9 July");
   eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
   eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
+  eq(["ANOP", "Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "27–28 Feb|1820|53.5;27 Feb|2000|49;26–27 Feb|2183|52", "fieldwork: the Herald's 4 March 1983 table adds ANOP (1,820), Spectrum (2,000) and McNair Anderson (2,183)");
   const agb96 = fieldOf(1996, "AGB McNair");
   eq([agb96.field, agb96.n, agb96.v.alp, agb96.v.lnp, agb96.tpp.pub[0]].join("|"), "26–29 Feb|3000|39|47|47", "fieldwork: the Herald-AGB McNair 1996 final (SMH 1 Mar, p28) is the 26–29 February wave, nearly 3,000, Labor 39, Coalition 47, 2PP 47");
   const g61 = fieldOf(1961, "Roy Morgan");
