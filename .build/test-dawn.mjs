@@ -1564,9 +1564,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(oldPanel.includes("<h4>Roy Morgan, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);
   ok(spectralPanel.includes("<b>Interview mode:</b> Online") && spectralPanel.includes("<b>Sampling:</b> Online panel") && spectralPanel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
-  ok(run("detailsButton", { firm: "DemosAU" }, 2025).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, 2025).includes(">Details</button>"), "methods: each pollster gets a Details button");
+  ok(run("detailsButton", { firm: "DemosAU" }, 2025).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, 2025).includes("<span class=\"pd-b\">More details</span>"), "methods: each pollster gets a Details button");
   const tpl = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8");
-  ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw"') && tpl.includes("@media(min-width:1100px){.pv-tbl tbody th small.poll-fw{display:block}}") && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");
+  ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw"') && tpl.includes("@media(min-width:1100px){.pv-tbl tbody th small.poll-fw{display:block}.pv-tbl .pd-s{display:none}.pv-tbl .pd-b{display:inline}}") && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");
   ok(tpl.includes("pop.hidden=false") && tpl.includes("Escape") && tpl.includes(".pm-pop{position:fixed;inset:0"), "methods: the Details panel opens on the screen and a tap or Escape closes it");
   const er = (firm, mis, mae, rmse, max, kl, maeSd = 0.05) => ({ firm, err: { mis, mae, rmse, max, kl, maeSd } });
   eq(M.errorHead(2000, [er("A", 1, 1, 1, 1, 1), er("B", 2, 2, 2, 2, 2)]), "In 2000 A was closest on all five measures", "errors: one poll leads");
@@ -1658,7 +1658,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(2004, "ACNielsen").field, "5–7 Oct", "fieldwork: multi-day range in one month");
   eq(fieldOf(1998, "ACNielsen").field, "30 Sep–1 Oct", "fieldwork: a range across month boundaries");
   eq(fieldOf(1983, "Roy Morgan").field, "3 Mar", "fieldwork: exact one-day poll");
-  eq(fieldOf(1951, "Roy Morgan").field, "ending 22 Apr", "fieldwork: a documented endpoint without a separate start");
+  eq(fieldOf(1951, "Roy Morgan").field, "to 22 Apr", "fieldwork: a documented endpoint without a separate start");
   eq(fieldOf(1949, "Roy Morgan").field, "2–4 Dec", "fieldwork: a range distinct from the row's midpoint date");
   eq(fieldOf(2001, "Roy Morgan").und, 2.5, "fieldwork: Morgan 2001 is 2.5% non-namers, not 5%");
   eq(fieldOf(2001, "Roy Morgan").field, "3–4 Nov", "fieldwork: Morgan 2001's actual 3–4 November range");
@@ -1670,7 +1670,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1975, "Roy Morgan").field, "6–7 Dec", "fieldwork: the 1975 pre-election weekend is not artificially one day");
   eq(fieldOf(2013, "Newspoll").undText, "3% uncommitted + 1% refused", "fieldwork: 2013 Newspoll's two excluded components remain distinct");
   eq(fieldOf(2016, "Essential").undText, "6% already voted / 7% not yet voted", "fieldwork: 2016 Essential cohorts are not forced into one undecided share");
-  eq(fieldOf(2019, "Newspoll").field, "ending 17 May", "fieldwork: conflicting 2019 start dates are not resolved by guesswork");
+  eq(fieldOf(2019, "Newspoll").field, "to 17 May", "fieldwork: conflicting 2019 start dates are not resolved by guesswork");
   eq(fieldOf(2013, "Roy Morgan").v.lnp, 44, "fieldwork: 2013 Morgan's Coalition figure is corrected to the final table");
   eq(fieldOf(2013, "Roy Morgan").v.grn, 10.5, "fieldwork: 2013 Morgan's Greens figure is corrected to the final table");
   eq(fieldOf(2013, "Roy Morgan").tpp.pub[0], 46.5, "fieldwork: respondent allocation is the published Morgan 2PP");

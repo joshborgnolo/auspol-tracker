@@ -251,7 +251,7 @@ const cleanLink = (v) => typeof v === "string" && /^https?:\/\/\S+$/.test(v.trim
 const FIELD_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
   const date = (iso) => Number(iso.slice(8)) + " " + FIELD_MONTHS[Number(iso.slice(5, 7)) - 1] + " " + iso.slice(0, 4);
-  if (!fieldStart && fieldEnd) return "ending " + date(fieldEnd);
+  if (!fieldStart && fieldEnd) return "to " + date(fieldEnd);
   if (!fieldStart || !fieldEnd) return null;
   if (fieldStart === fieldEnd) return date(fieldStart);
   const sameYear = fieldStart.slice(0, 4) === fieldEnd.slice(0, 4), sameMonth = sameYear && fieldStart.slice(0, 7) === fieldEnd.slice(0, 7);
