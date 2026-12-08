@@ -1598,6 +1598,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const run = (fn, row, year) => vm.runInNewContext(`${methodScript}\n${fn}(ROW, YEAR)`, { ...methodCtx, ROW: row, YEAR: year });
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Roy Morgan, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
+  const old54 = methodOf(1954, "Roy Morgan");
+  eq(old54.n, 2000, "sample: Morgan 1954's nearly-2,000 count is represented as 2,000 for calculation");
+  eq(old54.nApprox, true, "sample: the 2,000 value stays explicitly approximate, not a claim of an exact reported n");
+  eq(old54.moe.alp, M.moeOf(old54.share.alp, 2000), "moe: Morgan 1954's approximately 2,000 interviewees give a numeric margin on the same normalised share used for scoring");
+  ok(run("methodPanel", old54, 1954).includes("<b>Sample:</b> n ≈ 2,000"), "sample: Morgan 1954 displays n approximately 2,000");
   ok(run("undCell", { und: null, base: "F" }).includes("<b>0</b>") && run("undCell", { und: null, base: "D" }).includes("–") && run("undCell", { und: 5, base: "D+L" }).includes("<b>5</b>") && !run("undCell", { und: 5 }).includes("<small>"), "undecided column: a forced choice reads 0%, an unknown share stays a dash, the column holds only the share");
   ok(run("undFact", { und: null, base: "F", basePhrase: "No undecided (choice forced)" })[1].startsWith("0%") && run("undFact", { und: null })[1].startsWith("not published"), "undecided: its handling sits in the Details panel");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);

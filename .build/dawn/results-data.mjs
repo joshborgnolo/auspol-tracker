@@ -278,7 +278,7 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
         /* every document the Details panel cites: the method's own sources (url + short label), else the method URL and its alternate */
         methodLinks: ((method?.sources || [{ url: method?.methodUrl }, { url: method?.alternateMethodUrl }]).map((q) => ({ url: cleanLink(q.url), label: typeof q.label === "string" ? q.label.trim() : "" })).filter((q) => q.url)),
         url: cleanLink(link?.url) || cleanLink(p.releaseUrl) || cleanLink(p.url) || (size?.source || []).map(cleanLink).find(Boolean) || null,
-        field: fieldworkOf(link || {}), published: link?.published || null, undText: link?.undText || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
+        field: fieldworkOf(link || {}), published: link?.published || null, nText: link?.nText || null, nApprox: link?.nApprox === true, undText: link?.undText || null, ...primaryRow(p, result), tpp: { pub: [h.alp2pp, h.err], imp: [h.alp2ppImp, h.errImp] } };
       if (link?.und != null) { row.und = link.und; row.sourcedUnd = true; }
       if (row.field && row.field.endsWith(" " + c.year)) row.field = row.field.slice(0, -5);
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));

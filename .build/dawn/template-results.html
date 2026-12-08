@@ -339,7 +339,7 @@ function methodSource(r){const L=r.methodLinks||(r.methodUrl?[{url:r.methodUrl,l
 /* under the pollster: a Details button; the panel itself opens on the screen (see the poll-details block below) */
 function detailsButton(r,year){const k=year+"|"+r.firm;pvIndex[k]=r;return `<button type="button" class="poll-det-b" data-k="${esc(k)}" aria-haspopup="dialog"><span class="pd-s">Details</span><span class="pd-b">More details</span></button>`}
 function methodPanel(r,year){
-  const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat([['Sample',r.n?'n = '+r.n.toLocaleString('en-AU'):'not stated']],methodFacts(r),[undFact(r)]);
+  const rows=(r.field?[['Fieldwork',esc(r.field)]]:[]).concat([['Sample',r.n?(r.nApprox?'n ≈ ':'n = ')+r.n.toLocaleString('en-AU'):r.nText?esc(r.nText):'not stated']],methodFacts(r),[undFact(r)]);
   const era=(r.modeTier==='era'||r.samplingTier==='era'||r.weightingTier==='era')?'<p class="pm-n">“Typical” means the period’s usual method, not stated for this poll.</p>':'';
   const ev=r.methodEvidence?`<p class="pm-n">${esc(r.methodEvidence)}</p>`:'';
   return `<h4>${esc(r.firm)}, ${year}</h4>${rows.map(([k,v])=>`<span><b>${k}:</b> ${v}</span>`).join('')}${era}${ev}${methodSource(r)}<p class="pm-x">Tap anywhere to close</p>`;
