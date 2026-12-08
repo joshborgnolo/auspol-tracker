@@ -6556,6 +6556,12 @@
    "title": "vic leaders projections N24 HS 23112026",
    "story": "https://www.news24.com.au/politics/australian-politics/victorian-premier-ben-carroll-set-to-lose-seat-as-one-nation-leader-warren-pickering-faces-election-nailbiter/news-story/4df2aa4471a8374bda867f1fc909307a",
    "why": "Victorian state seat projections for the party leaders' seats (a model output from the Victorian poll), not a federal survey question."
+  },
+  {
+   "embed": "_/BTXiBkgsJSuGpZJcoeSK",
+   "title": "RBA cash rate 08122026",
+   "story": "https://www.news24.com.au/politics/australian-politics/australians-brace-for-major-interest-rate-call-after-brutal-2026/news-story/96d389aa7fbd1fa461ac0b5791c42946",
+   "why": "Historical RBA cash-rate series sourced from the RBA, not a News24/YouGov poll question or survey result."
   }
  ]
 }
