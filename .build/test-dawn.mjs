@@ -85,7 +85,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(lineFig.parties.length * lineFig.groups.length, 16, "the generation line chart carries every party and generation");
   ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point has its 95% interval");
   ok(widths.every(match => Number(match[2]) > Number(match[1])), "every plotted interval has positive width");
-  eq((panels.match(/<svg class="gg-party"/g) || []).length, 24, "four inline ggplot panels per facet");
+  eq((panels.match(/<svg class="gg-party"/g) || []).length, 20, "four inline ggplot panels per bar facet (generation is a line chart)");
   ok(!/<(?:img|image)\b/.test(panels), "plots are drawn directly in the page");
   const shortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
   for (const [i, finding] of findings.entries()) {
