@@ -595,14 +595,16 @@ function ipBack(page, r) {
 export function ipStatement(txt) {
   const flat = txt.replace(/\s+/g, " ");
   if (!/Methodology Disclosure Statement/.test(flat) || !/F1d\. ?Fieldwork dates/.test(flat)) return null;
-  const t = flat.match(/Issues Monitor ([A-Z][a-z]+) (\d{4})/);
-  if (!t || !MONTH_N[t[1]]) return null;
+  const t = flat.match(/Issues Monitor ([A-Za-z]+) (\d{4})/i);
+  const monthName = t && Object.keys(MONTH_N).find((name) => t[1].length >= 3 && name.toLowerCase().startsWith(t[1].toLowerCase()));
+  const month = monthName && MONTH_N[monthName];
+  if (!month) return null;
   const d = (dd, mm, yyyy) => `${yyyy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
   const fw = flat.match(/Fieldwork dates (\d{1,2})\/(\d{1,2})\/(\d{4}) ?[–—-] ?(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   const n = flat.match(/Sample size n ?= ?([\d,]+)/);
   const eff = flat.match(/Effective sample size ?= ?([\d,]+)/);
   const num = (s) => (s ? Number(s[1].replace(/,/g, "")) : null);
-  return { ym: ymOfParts(t[2], MONTH_N[t[1]]), start: fw ? d(fw[1], fw[2], fw[3]) : null,
+  return { ym: ymOfParts(t[2], month), start: fw ? d(fw[1], fw[2], fw[3]) : null,
            end: fw ? d(fw[4], fw[5], fw[6]) : null, sample: num(n), sampleEff: num(eff) };
 }
 

@@ -217,6 +217,9 @@ assert.ok(ipCompared >= 500, `enough Ipsos reprints to compare (${ipCompared})`)
 const st1 = ipStatement(fs.readFileSync(path.join(IPD, "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_January_2026.txt"), "utf8"));
 assert.deepEqual(st1, { ym: "2026-01", start: "2026-01-09", end: "2026-01-13", sample: 1000, sampleEff: 951 },
   "the statement's dates (the January report reprints January 2025's 8–11)");
+assert.deepEqual(ipStatement(fs.readFileSync(path.join(IPD, "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026_4.txt"), "utf8")),
+  { ym: "2026-10", start: "2026-10-07", end: "2026-10-15", sample: 1001, sampleEff: 754 },
+  "the October methodology statement's abbreviated uppercase month is read, with its source sample and effective sample");
 assert.equal(ipStatement(fs.readFileSync(path.join(IPD, "IM_Nat_Aug_26_v1.txt"), "utf8")), null, "a report isn't a statement");
 // the extractor's link recognition
 assert.equal(coverOf("report", "/sites/default/files/ct/publication/documents/2026-09/IM_Nat_Aug_26_v1.pdf"), "2026-08");

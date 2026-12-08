@@ -295,20 +295,31 @@ function parseSource(source, dir) {
 
 export function buildHistory() {
   const manifest = JSON.parse(fs.readFileSync(path.join(HISTORY, "manifest.json"), "utf8"));
-  const sources = [], reports = [], methods = [], documents = [], unread = [];
+  const sources = [], reports = [], methods = [], documents = [], unread = [], statementDigests = new Set();
   for (const source of manifest.sources) {
     const base = { id: source.id, kind: source.kind, url: source.url, capture: source.text, baseDir: path.relative(ROOT, HISTORY),
       textSha256: sha256(fs.readFileSync(path.join(HISTORY, source.text), "utf8")) };
     sources.push(base);
     const parsed = source.kind === "commentary" ? { reports: [], methods: [], documents: [{ ...base, role: "archived commentaries" }], unread: [] } : parseSource(source, HISTORY);
-    reports.push(...parsed.reports); methods.push(...parsed.methods); documents.push(...parsed.documents); unread.push(...parsed.unread);
+    reports.push(...parsed.reports);
+    for (const m of parsed.methods) {
+      const digest = `${m.scope}|${m.ym}|${base.textSha256}`;
+      if (!statementDigests.has(digest)) { statementDigests.add(digest); methods.push(m); }
+    }
+    documents.push(...parsed.documents); unread.push(...parsed.unread);
   }
   for (const file of fs.readdirSync(CURRENT).filter((f) => f.endsWith(".txt"))) {
     const text = fs.readFileSync(path.join(CURRENT, file), "utf8");
     const meta = JSON.parse(fs.readFileSync(path.join(CURRENT, file.replace(/\.txt$/, ".json")), "utf8"));
     const id = path.basename(file, ".txt"), st = ipStatement(text);
     sources.push({ id, kind: st ? "statement" : "national", url: meta.pdf, capture: file, baseDir: path.relative(ROOT, CURRENT), textSha256: sha256(text) });
-    if (st) { methods.push({ id, scope: "Australia", ...st, methodUrl: meta.pdf, sourceCapture: file }); continue; }
+    if (st) {
+      const digest = `Australia|${st.ym}|${sha256(text)}`;
+      if (statementDigests.has(digest)) continue;
+      statementDigests.add(digest);
+      methods.push({ id, scope: "Australia", ...st, methodUrl: meta.pdf, sourceCapture: file });
+      continue;
+    }
     if (!/^IM_Nat_/.test(file)) continue;
     const source = { id, kind: "national", url: meta.pdf, text: file, baseDir: path.relative(ROOT, CURRENT) };
     documents.push({ id: source.id, kind: "current national report", url: meta.pdf, capture: source.text });

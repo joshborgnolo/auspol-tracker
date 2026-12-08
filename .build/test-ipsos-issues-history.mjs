@@ -6,14 +6,16 @@ import { buildHistory, readSalienceTable, legacyOwnership, periodTokens } from "
 const data = buildHistory();
 const at = (source, scope = "Australia", ym) => data.reports.find((r) => r.source === source && r.scope === scope && (!ym || r.ym === ym));
 const own = at("national-2013-08"), state = at("national-2013-09", "Victoria");
-assert.equal(data.coverage.sources, 105);
-assert.equal(data.coverage.reports, 265);
-assert.equal(data.coverage.nationalReports, 102);
+assert.equal(data.coverage.sources, 106);
+assert.equal(data.coverage.reports, 266);
+assert.equal(data.coverage.nationalReports, 103);
 assert.equal(data.coverage.stateReports, 163);
-assert.equal(data.coverage.salienceRows, 4362);
-assert.equal(data.coverage.methods, 35);
+assert.equal(data.coverage.salienceRows, 4389);
+assert.equal(data.coverage.methods, 36);
 assert.equal(data.coverage.firstNationalReport, "2013-08");
-assert.equal(data.coverage.lastNationalReport, "2026-10");
+assert.equal(data.coverage.lastNationalReport, "2026-11");
+assert.equal(data.methods.filter((m) => m.ym === "2026-10").length, 1,
+  "identical October statement captures are one method, not two");
 assert.equal(data.unread.length, 0);
 console.log("1. Every cached national/state report and methodology source reads: OK");
 

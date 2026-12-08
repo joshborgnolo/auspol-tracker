@@ -758,7 +758,7 @@
     },
     {
       "id": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026",
-      "kind": "national",
+      "kind": "statement",
       "url": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026.pdf",
       "capture": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026.txt",
       "baseDir": ".build/ipsos-src",
@@ -766,7 +766,7 @@
     },
     {
       "id": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026_4",
-      "kind": "national",
+      "kind": "statement",
       "url": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026_4.pdf",
       "capture": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026_4.txt",
       "baseDir": ".build/ipsos-src",
@@ -136440,6 +136440,17 @@
       "sampleEff": 982,
       "methodUrl": "https://www.ipsos.com/sites/default/files/2026-10/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20September%202026_2.pdf",
       "sourceCapture": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_September_2026_2.txt"
+    },
+    {
+      "id": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026",
+      "scope": "Australia",
+      "ym": "2026-10",
+      "start": "2026-10-07",
+      "end": "2026-10-15",
+      "sample": 1001,
+      "sampleEff": 754,
+      "methodUrl": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026.pdf",
+      "sourceCapture": "APC_Methodology_Disclosure_Statement_-_Issues_Monitor_October_2026.txt"
     }
   ],
   "documents": [
@@ -136532,7 +136543,7 @@
     "nationalReports": 103,
     "stateReports": 163,
     "salienceRows": 4389,
-    "methods": 35,
+    "methods": 36,
     "firstNationalReport": "2013-08",
     "lastNationalReport": "2026-11"
   }
