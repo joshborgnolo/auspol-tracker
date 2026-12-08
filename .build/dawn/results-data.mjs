@@ -135,7 +135,7 @@ export function primaryHead(year, rows) {
 }
 /* the caution every poll-against-result comparison on the page carries (the footnote after the headline) */
 export const CAVEAT = [
-  "A final poll’s estimate should be compared with the election result only with caution. Comparison makes two bold assumptions: (1) that voters do not materially change their voting intentions between responding to pollsters and casting their votes; and (2) that undecided voters ultimately distribute their votes between the parties in the same proportions as decided voters.",
+  "A final poll’s estimate should be compared with the election result only with caution. Comparison makes two bold assumptions: (1) that voters do not materially change their voting intentions between responding to pollsters and casting their votes; and (2) that any undecided voters excluded from the figures ultimately distribute their votes between the parties in the same proportions as decided voters.",
   "A poll’s estimates are also subject to several sources of uncertainty and error. These include statistical sampling error (the random variation inherent in probability sampling), nonresponse bias, selection bias arising from non-probability sampling, and other sources of survey error, including measurement and weighting error. The conventional statistical margin of error does not capture all these sources of uncertainty and is not strictly applicable to non-probability samples."];
 const FN_AT = /(?:over|under)stated|missed most|primary miss|within a point|nearest|closest|the wrong party/;
 /* a headline as markup, with the footnote marker after the word that makes the comparison */
