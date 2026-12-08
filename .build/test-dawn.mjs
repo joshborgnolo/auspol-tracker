@@ -299,9 +299,10 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 {
   const E = { h: "Essential", c: "The Guardian", d: "2026-11-24", f: "19–24 Nov", pub: "2026-11-25", n: 1017, b: "A", se: 793 };
   eq(pollHeading(E), 'Conducted on 19–24 Nov from a sample of <span class="nocaps">1,017 (<span class="sample-base">A</span>) (eff. 793)</span>, published by The Guardian on Wed 25 Nov.');
-  for (const eb of [null, "missing", "~790"]) {
+  for (const eb of [null, "~790"]) {
     ok(pollHeading({ ...E, se: null, eb }).includes("(eff. undisclosed)"), "a sample with no pending effective-sample badge stays undisclosed, including " + eb);
   }
+  ok(pollHeading({ ...E, se: null, eb: "missing" }).includes("(eff. missing)"), "a house that files one, past its grace, reads missing");
   ok(pollHeading({ ...E, se: null, eb: "TBC" }).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
   ok(pollHeading({ ...E, se: null, eb: null, h: "Roy Morgan", c: "Self-published", n: 1500 }, 1.5).includes("(eff. undisclosed)"), "a design-effect estimate is not presented as the house's figure");
@@ -781,7 +782,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(ph.includes("@media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}"), "phone search is full-width above the compact pollster and date filters");
   const effFor = vm.runInNewContext(ph.slice(ph.indexOf("const effTxt="), ph.indexOf("const tabs=")) + ";effTxt", {});
   eq(effFor({ se: null, eb: "TBC" }), "eff. TBC", "the row marks a pending effective sample TBC");
-  eq(effFor({ se: null, eb: "missing" }), "eff. undisclosed", "a sample beyond pending grace still reads undisclosed");
+  eq(effFor({ se: null, eb: "missing" }), "eff. missing", "a sample beyond pending grace reads missing");
+  eq(effFor({ se: null, eb: null }), "eff. undisclosed", "a house that files none reads undisclosed");
   eq(effFor({ se: 802, eb: "missing" }), "eff. 802", "a house-filed effective sample takes precedence");
   ok(ph.includes('<div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode"'), "the primary measure heading carries the voting-mode toggle");
   const filterMarkup = ph.slice(ph.indexOf('<div class="ctl">'), ph.indexOf('<div class="measure-line">'));

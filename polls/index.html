@@ -801,7 +801,7 @@ function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
   return p.n?(p.ns?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
-const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':'eff. undisclosed';
+const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
 tabs.innerHTML=Object.entries(FACETS).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
@@ -943,7 +943,7 @@ function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : "(eff. undisclosed)";
+    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : p.eb === "missing" ? "(eff. missing)" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));

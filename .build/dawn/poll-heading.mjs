@@ -28,7 +28,7 @@ export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : "(eff. undisclosed)";
+    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : p.eb === "missing" ? "(eff. missing)" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));
