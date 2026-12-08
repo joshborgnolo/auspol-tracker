@@ -751,11 +751,12 @@
    "firm": "Roy Morgan",
    "mode": "Telephone",
    "modeTier": "stated",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
-   "evidence": "Morgan's retrospective appendix labels the special 3 March poll '(tel)'. That exception should not inherit the ordinary face-to-face probability-cluster method; no selection design is published for this wave.",
+   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+   "evidence": "Telephone, Thursday night 3 March 1983 (SMH, 5 March, p1). The 1,288 voters were in Sydney, Melbourne, Brisbane and Perth only, and the result was adjusted to give a national voting intention figure. Morgan's retrospective appendix also labels this special poll '(tel)'; it should not inherit the ordinary face-to-face probability-cluster method. No selection design or weighting scheme is published.",
    "sampling": null,
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "alternateMethodUrl": "https://nla.gov.au/nla.obj-1604878659"
   },
   {
    "year": 1980,

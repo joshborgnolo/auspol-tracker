@@ -189,13 +189,15 @@
   {
    "year": 1983,
    "firm": "Roy Morgan",
-   "url": "https://nla.gov.au/nla.obj-1604878659",
-   "title": "Public Opinion: We were right – Morgan Gallup Poll",
-   "publisher": "The Bulletin",
-   "published": "1983-03-15",
+   "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+   "title": "Election-eve Morgan poll — The Sydney Morning Herald, 5 March 1983, page 1",
+   "publisher": "The Sydney Morning Herald (scan hosted here)",
+   "published": "1983-03-05",
    "fieldStart": "1983-03-03",
    "fieldEnd": "1983-03-03",
-   "evidence": "The retrospective expressly identifies a special poll conducted on Thursday 3 March with ALP 50, L-NCP 43, Democrats 6 and Others 1. It gives no exact sample size or undecided rule."
+   "evidence": "The Herald's election-day report (Paul Kelly) says the survey was conducted by telephone on Thursday night, i.e. 3 March, and covered 1,288 voters in Sydney, Melbourne, Brisbane and Perth, adjusted to give a national voting intention figure. It prints Labor 50, Government 43, Democrats 6, others 1. The Bulletin's 15 March retrospective independently dates the special poll to Thursday 3 March with the same shares. Neither gives an undecided rule.",
+   "n": 1288,
+   "corroboration": "https://nla.gov.au/nla.obj-1604878659"
   },
   {
    "year": 1980,
