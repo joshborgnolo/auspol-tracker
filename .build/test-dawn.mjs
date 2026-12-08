@@ -302,8 +302,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   for (const eb of [null, "~790"]) {
     ok(pollHeading({ ...E, se: null, eb }).includes("(eff. undisclosed)"), "a sample with no pending effective-sample badge stays undisclosed, including " + eb);
   }
-  ok(pollHeading({ ...E, se: null, eb: "missing" }).includes("(eff. missing)"), "a house that files one, past its grace, reads missing");
-  ok(pollHeading({ ...E, se: null, eb: "TBC" }).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
+  const noTags = (h) => h.replace(/<[^>]+>/g, "");
+  ok(noTags(pollHeading({ ...E, se: null, eb: "missing" })).includes("(eff. missing)"), "a house that files one, past its grace, reads missing");
+  ok(pollHeading({ ...E, se: null, eb: "missing" }).includes('href="https://essentialreport.com.au/methodology"'), "missing links to where the house files its statements");
+  ok(pollHeading({ ...E, h: "YouGov", se: null, eb: "missing" }).includes('href="https://yougov.com/about/methodology/australian-polling-council"'), "YouGov's missing links to its APC page");
+  ok(!pollHeading({ ...E, h: "Ipsos", se: null, eb: "missing" }).includes("<a "), "a house with no filing page stays unlinked");
+  ok(noTags(pollHeading({ ...E, se: null, eb: "TBC" })).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
   ok(pollHeading({ ...E, se: null, eb: null, h: "Roy Morgan", c: "Self-published", n: 1500 }, 1.5).includes("(eff. undisclosed)"), "a design-effect estimate is not presented as the house's figure");
   ok(pollHeading({ ...E, c: "Self-published" }).includes("published by Essential"), "a self-published wave names its house, not Self-published");

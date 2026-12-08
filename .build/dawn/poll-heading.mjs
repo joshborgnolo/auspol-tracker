@@ -22,13 +22,31 @@ export function sampleBase(code) {
   return `<span class="sample-base">${esc(code)}</span>`;
 }
 
+/* Where each house files its APC methodology statements: a pending ("TBC") or
+   missing effective sample links there, so the reader can see whether the
+   statement has been posted. Houses with no such page stay unlinked. */
+const EFF_FILED_AT = {
+  YouGov: "https://yougov.com/about/methodology/australian-polling-council",
+  Essential: "https://essentialreport.com.au/methodology",
+  Newspoll: "https://pyxispolling.com/apc",
+  DemosAU: "https://demosau.com/methodology-statements/",
+  "RedBridge/Accent": "https://www.accent-research.com/projects",
+};
+/* the tag word of a TBC/missing effective sample, linked to where it is filed */
+export function effWord(p) {
+  const url = EFF_FILED_AT[p.h];
+  return url
+    ? `<a class="eff-link" href="${url}" target="_blank" rel="noopener noreferrer" title="Where ${esc(houseName(p.h))} files its methodology statements">${p.eb}</a>`
+    : p.eb;
+}
+
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
    shown only when the house publishes it. */
 export function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : p.eb === "missing" ? "(eff. missing)" : "(eff. undisclosed)";
+    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" || p.eb === "missing" ? "(eff. " + effWord(p) + ")" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));

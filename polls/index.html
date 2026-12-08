@@ -211,6 +211,7 @@ body[data-f=primary]:not(.intervals-on) .poll em{display:none}
 .det summary{font-weight:500;cursor:pointer}
 .det details>div{display:grid;gap:9px;margin-top:10px}
 .det .lk>a:first-child{font-weight:600}
+.eff-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .det .po-line a{font-weight:600;display:inline-block;padding:4px 0;margin-right:8px}
 .det .vs{width:100%}
 body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{text-align:left}
@@ -873,7 +874,7 @@ function rowMarkup(p,colCount){
   const id=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
-  return `<tr class="poll" id="p-${id}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -913,7 +914,7 @@ function render(){
 }
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
-const {pollHeading,houseName,sampleBase}=(()=>{const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, Amplify: 1 };
+const {pollHeading,houseName,sampleBase,effWord}=(()=>{const BARE = { "News24": 1, "Capital Brief": 1, "News.com.au": 1, "News Australia": 1, Amplify: 1 };
 const COMMISSIONED = { "Blueprint Institute": 1, "Climate Council": 1, "Australia Inst.": 1, Amplify: 1 };
 const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], N = v => Number(v).toLocaleString("en-AU");
@@ -937,13 +938,31 @@ function sampleBase(code) {
   return `<span class="sample-base">${esc(code)}</span>`;
 }
 
+/* Where each house files its APC methodology statements: a pending ("TBC") or
+   missing effective sample links there, so the reader can see whether the
+   statement has been posted. Houses with no such page stay unlinked. */
+const EFF_FILED_AT = {
+  YouGov: "https://yougov.com/about/methodology/australian-polling-council",
+  Essential: "https://essentialreport.com.au/methodology",
+  Newspoll: "https://pyxispolling.com/apc",
+  DemosAU: "https://demosau.com/methodology-statements/",
+  "RedBridge/Accent": "https://www.accent-research.com/projects",
+};
+/* the tag word of a TBC/missing effective sample, linked to where it is filed */
+function effWord(p) {
+  const url = EFF_FILED_AT[p.h];
+  return url
+    ? `<a class="eff-link" href="${url}" target="_blank" rel="noopener noreferrer" title="Where ${esc(houseName(p.h))} files its methodology statements">${p.eb}</a>`
+    : p.eb;
+}
+
 /* The main ledger's rdPollHead, over Dawn's schema. An effective sample is
    shown only when the house publishes it. */
 function pollHeading(p) {
   let sample = "an unpublished sample";
   if (p.n != null) {
     // ns: the release stated no sample; n is the house's usual count
-    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" ? "(eff. TBC)" : p.eb === "missing" ? "(eff. missing)" : "(eff. undisclosed)";
+    const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" || p.eb === "missing" ? "(eff. " + effWord(p) + ")" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
   const self = p.conf || !(p.c && !/^self/i.test(p.c));
@@ -952,7 +971,7 @@ function pollHeading(p) {
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}${when ? " on " + when : ""}.`;
 }
-return {pollHeading,houseName,sampleBase};})();
+return {pollHeading,houseName,sampleBase,effWord};})();
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+pollHeading(p)+'</p>');
@@ -1012,7 +1031,7 @@ function toggle(li,open){
   li.classList.toggle('open',on);
   d.hidden=!on;btn.setAttribute('aria-expanded',String(on));
 }
-$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row)toggle(row)});
+$('#list').addEventListener('click',e=>{const row=e.target.closest('tr.poll');if(row&&!e.target.closest('.eff-link'))toggle(row)});
 /* leaving for the questions: the address names this poll, so coming back opens it again */
 $('#list').addEventListener('click',e=>{const a=e.target.closest('.po-line a');if(a&&/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+location.search+'#p-'+encodeURIComponent(a.dataset.k))});
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===F)return;F=b.dataset.f;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x===b)));fillHouses();render();if(/^https?:$/.test(location.protocol))history.replaceState(null,'',F==='primary'?location.pathname:'?facet='+F)});
