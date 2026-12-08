@@ -484,7 +484,7 @@ function fillHouses(){const fa=FACETS[F],rows=fa.rows(),cur=sel.value;sel.innerH
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
-  return [p.h,p.c||'',p.f||'',...dates,FACETS[F].hay(p)].join(' ').toLowerCase();
+  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),FACETS[F].hay(p)].join(' ').toLowerCase();
 }
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';

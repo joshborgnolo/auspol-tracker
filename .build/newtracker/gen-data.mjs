@@ -12869,13 +12869,17 @@ if (!JUR && PRIMM && TPM) {
     const effPool = individualPolls.concat(issuesOnlyPolls || []);
     const nowMs = Date.parse(isoD(t1) + "T12:00:00Z") + 2 * 86400000;
     const APPROX_EFF = new Set(["Roy Morgan", "Spectre Strategy", "Resolve", "EMRS (Tas)"]);
+    /* RedBridge is not an APC member: it still reads "TBC" for the three weeks
+       after release, but once they pass a wave without a statement is
+       "undisclosed", never "missing" (user call 2026-12-08) */
+    const NOT_APC = /^RedBridge/;
     const effTag = (q) => {
       if (q.conf || q.sampleEff != null) return null;
       if (/ \(MRP\)$/.test(q.pollster || "")) return "n/a";
       if (q.published) {
         const age = nowMs - Date.parse(q.published.slice(0, 10)), rel = Date.parse(q.released);
         if (age < 21 * 86400000 && effPool.some((o) => o.pollster === q.pollster && o.sampleEff != null && o.released < q.released && Date.parse(o.released) >= rel - 90 * 86400000)) return "TBC";
-        if (age >= 21 * 86400000 && effPool.some((o) => o.pollster === q.pollster && o.sampleEff != null && Math.abs(Date.parse(o.released) - rel) < 120 * 86400000)) return "missing";
+        if (age >= 21 * 86400000 && !NOT_APC.test(q.pollster || "") && effPool.some((o) => o.pollster === q.pollster && o.sampleEff != null && Math.abs(Date.parse(o.released) - rel) < 120 * 86400000)) return "missing";
       }
       if (q.sample && APPROX_EFF.has(q.pollster)) return "~" + Math.round(q.sample / HL_DEFF / 10) * 10;
       return null;
