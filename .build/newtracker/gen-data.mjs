@@ -12952,7 +12952,7 @@ if (!JUR && PRIMM && TPM) {
         conf: { k: q.conf.k, lab: q.conf.lab, v: q.conf.v, chg: q.conf.chg != null ? q.conf.chg : q.conf.chgCalc != null ? q.conf.chgCalc : null, vs: q.conf.vs },
         ...(q.links ? { links: q.links.map((l) => ({ k: l.k, t: l.t, href: l.href })) } : {}) };
     }).sort((x, y) => (x.d === y.d ? (x.h < y.h ? -1 : 1) : x.d < y.d ? 1 : -1));
-    const pollsPage = { polls: all, conf: confRel, groups: DEMO_GROUPS, kappa: primModel ? primModel.kappa : {}, deff: HL_DEFF, asOf: isoD(t1) };
+    const pollsPage = { polls: all, conf: confRel, groups: DEMO_GROUPS, kappa: primModel ? primModel.kappa : {}, deff: HL_DEFF, asOf: isoD(t1), methods: JSON.parse(fs.readFileSync(path.join(ROOT, "data", "poll-methods.json"), "utf8")).houses };
     writeAtomic(DAWN_POLLS_ASSET, JSON.stringify(pollsPage));
     console.log(`dawn: ${weeks.length} weeks, ${polls.length} polls in ${((Date.now() - tW) / 1000).toFixed(1)}s`);
   } catch (e) {

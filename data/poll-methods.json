@@ -1,0 +1,72 @@
+{
+ "_note": "Interview mode (how the interview was administered) and sampling (how respondents were selected, never how figures were weighted) by house, for the polls table's 'Sources and fieldwork'. tier: stated = the house's own current methodology statement or release; era = its last disclosed method (not restated for each wave). A house not listed here has no method this site has read: the table says 'not stated'. Checked 2026-12-08 against the linked statements.",
+ "houses": {
+  "YouGov": {
+   "mode": "Online",
+   "sampling": "Online research panel, quotas on the weighting frame and past vote",
+   "tier": "stated",
+   "url": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_25_APC_Methodology_Statement_03_12_26.pdf"
+  },
+  "Newspoll": {
+   "mode": "Online",
+   "sampling": "Online research panel, quotas loosely based on the weighting frame",
+   "tier": "stated",
+   "url": "https://pyxispolling.com/api.php/images/document/29512003/NewspollMethodologyStatement23November2026byPyxis-WPUE81Z70vMWIidssO-lkw.pdf"
+  },
+  "Essential": {
+   "mode": "Online",
+   "sampling": "Online panel supplied by Pureprofile, quotas on age, gender and location",
+   "tier": "stated",
+   "url": "https://essentialreport.com.au/wp-content/uploads/2026/11/Essential-Report-Disclosure-Statement-Full-Questionnaire-1.pdf"
+  },
+  "DemosAU": {
+   "mode": "Online",
+   "sampling": "Internet panels",
+   "tier": "stated",
+   "url": "https://demosau.com/wp-content/uploads/2026/11/DemosAU_National_Poll_November_2026_Methodology_Statement.pdf"
+  },
+  "RedBridge/Accent": {
+   "mode": "Online",
+   "sampling": "Online panel, quotas on age, gender, location, education and past vote",
+   "tier": "stated",
+   "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf"
+  },
+  "Ipsos": {
+   "mode": "Online (self-completion)",
+   "sampling": "Online panel",
+   "tier": "stated",
+   "url": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026_4.pdf"
+  },
+  "EMRS (Tas)": {
+   "mode": "Telephone (CATI) and online (CAWI)",
+   "sampling": "Quotas on age, gender and location",
+   "tier": "stated",
+   "url": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20Nov%202026.pdf"
+  },
+  "Roy Morgan": {
+   "mode": "Online, telephone and face-to-face",
+   "sampling": null,
+   "tier": "era",
+   "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "note": "Polling manager Julian McCrann told The Guardian (May 2025) that Roy Morgan interviews about 1,500 Australians a week in three modes: online, telephone and face-to-face. Sampling design not stated."
+  },
+  "Roy Morgan (SMS)": {
+   "mode": "SMS",
+   "sampling": null,
+   "tier": "stated",
+   "url": "https://www.roymorgan.com/findings/10221-federal-voting-post-budget-special-sms-morgan-poll-may-14-2026"
+  },
+  "Resolve": {
+   "mode": "Online panel and telephone",
+   "sampling": null,
+   "tier": "era",
+   "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
+  },
+  "Freshwater": {
+   "mode": "Online",
+   "sampling": null,
+   "tier": "era",
+   "url": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/"
+  }
+ }
+}

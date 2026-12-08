@@ -588,9 +588,17 @@ function render(){
 /* a poll opened: what it is and where it was published, every link it has, then what it says, facet by facet,
    the open facet first, and its primaries against the model's that week */
 /*{{POLLHEADING}}*/
+/* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
+function methodLine(p){
+  const m=(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')];
+  if(!m)return '<p>Interview mode and sampling: not stated.</p>';
+  const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
+  return '<p>Interview mode: '+esc(m.mode)+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'.'+src+'</p>';
+}
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+pollHeading(p)+'</p>');
+  b.push(methodLine(p));
   if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);
   if(p.conf)sec.push(['confidence',`<h3>${esc(p.conf.lab)}</h3><p>${num(p.conf.v)}${p.conf.chg!=null?', '+sg(p.conf.chg)+' on the release before':''}${p.conf.vs?'; '+p.conf.vs+' is neutral':''}.</p>`]);

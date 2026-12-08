@@ -307,6 +307,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(pollHeading({ ...E, se: null, eb: "missing" }).includes('href="https://essentialreport.com.au/methodology"'), "missing links to where the house files its statements");
   ok(pollHeading({ ...E, h: "YouGov", se: null, eb: "missing" }).includes('href="https://yougov.com/about/methodology/australian-polling-council"'), "YouGov's missing links to its APC page");
   ok(!pollHeading({ ...E, h: "Ipsos", se: null, eb: "missing" }).includes("<a "), "a house with no filing page stays unlinked");
+  {
+    const MM = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "poll-methods.json"), "utf8")).houses, polls = fs.readFileSync(path.join(ROOT, "polls", "index.html"), "utf8");
+    ok(Object.values(MM).every((m) => m.mode && /^https:\/\//.test(m.url) && ["stated", "era"].includes(m.tier)), "every listed house names its interview mode, a tier and an https source");
+    ok(polls.includes("function methodLine(p)") && polls.includes("b.push(methodLine(p));"), "the opened poll's Sources and fieldwork gives interview mode and sampling");
+    ok(polls.includes('"methods":{"YouGov"'), "the polls data carries the per-house methods");
+  }
   ok(noTags(pollHeading({ ...E, se: null, eb: "TBC" })).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");
   ok(pollHeading({ ...E, se: null, eb: null, h: "Roy Morgan", c: "Self-published", n: 1500 }, 1.5).includes("(eff. undisclosed)"), "a design-effect estimate is not presented as the house's figure");
