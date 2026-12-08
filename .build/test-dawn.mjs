@@ -1549,7 +1549,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => r.firm).join(","), "Spectre", "methods: only Spectre has no sourced interview mode");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => r.firm).join(","), "", "methods: every final poll has a sourced interview mode");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
@@ -1563,7 +1563,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Roy Morgan, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);
-  ok(spectralPanel.includes("<b>Interview mode:</b> not stated") && spectralPanel.includes("<b>Sampling:</b> not stated") && spectralPanel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
+  ok(spectralPanel.includes("<b>Interview mode:</b> Online") && spectralPanel.includes("<b>Sampling:</b> Online panel") && spectralPanel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
   ok(run("detailsButton", { firm: "DemosAU" }, 2025).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, 2025).includes(">Details</button>"), "methods: each pollster gets a Details button");
   const tpl = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8");
   ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw"') && tpl.includes("@media(min-width:1100px){.pv-tbl tbody th small.poll-fw{display:block}}") && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");

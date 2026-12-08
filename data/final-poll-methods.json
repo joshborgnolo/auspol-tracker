@@ -85,9 +85,10 @@
    "modeTier": "stated",
    "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
    "evidence": "Goot's table identifies internet panel plus computer-assisted telephone interviewing (I+CATI). Neither source proportions nor a probability/quota selection rule is stated; these are blended collection sources, not proof of a particular sampling design.",
-   "sampling": null,
+   "sampling": "Online panel and telephone (telephone selection not stated)",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "samplingTier": "stated"
   },
   {
    "year": 2025,
@@ -108,21 +109,24 @@
    "modeTier": "era",
    "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
    "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure.",
-   "sampling": null,
+   "sampling": "Online panel",
    "weighting": "Weighted (method not stated)",
    "weightingTier": "era",
    "weightingSource": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
-   "weightingQuote": "Data are weighted to be representative Australian of voters."
+   "weightingQuote": "Data are weighted to be representative Australian of voters.",
+   "samplingTier": "stated"
   },
   {
    "year": 2025,
    "firm": "Spectre",
-   "mode": null,
-   "sampling": null,
-   "methodUrl": "https://www.pollbludger.net/wp-content/blogs.dir/6/files/2025/04/Spectre-Pre-Election-Political-Release-Vote.pdf",
-   "evidence": "The exact report names Dynata for Survey Responses but states no interview mode or selection design. Dynata's identity as a vendor is insufficient to infer online, phone, quota or probability sampling.",
+   "mode": "Online",
+   "sampling": "Online panel",
+   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+   "evidence": "Goot (ANU Press, 2025 election book, ch. 20, Table 20.1) codes this poll (24–28 April, 2,000) as internet panels. Spectre’s own release says only that responses were collected by Dynata and weighted to be representative.",
    "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated"
+   "weightingTier": "stated",
+   "modeTier": "stated",
+   "samplingTier": "stated"
   },
   {
    "year": 2022,
@@ -297,8 +301,10 @@
    "samplingTier": "era",
    "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
    "evidence": "The final table identifies Online + Robo. Campaign-era methodology combines an online panel (about 50% for Galaxy) with random-digit-dial IVR; it does not establish a final-wave 50/50 split.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "era",
+   "weightingSource": "http://web.archive.org/web/20160619005629id_/http://www.galaxyresearch.com.au:80/46-may-2016/",
+   "weightingQuote": "The most recent survey was administered by a combination of online and telephone interviews between 4-6 May 2016. The results are based on the opinions of 1,270 voters. The data has been weighted and projected to reflect the Australian population."
   },
   {
    "year": 2016,
@@ -348,8 +354,10 @@
    "samplingTier": "era",
    "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
    "evidence": "Goot's final table records Galaxy CATI and distinguishes live interviewer national polls from robo-polls in marginals. Bonham's era description says random telephone surveying before panel augmentation began in 2014.",
-   "weighting": null,
-   "weightingTier": null
+   "weighting": "Weighted (method not stated)",
+   "weightingTier": "stated",
+   "weightingSource": "http://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/",
+   "weightingQuote": "The most recent survey was administered between 2-4 September 2013. The results are based on the opinions of 1,503 voters. The data has been weighted and projected to reflect the Australian population."
   },
   {
    "year": 2013,
