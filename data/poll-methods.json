@@ -32,13 +32,13 @@
    "url": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_ab6caba0abb44d15a1268fde42f282d5.pdf"
   },
   "Ipsos": {
-   "mode": "Online (self-completion)",
+   "mode": "Online",
    "sampling": "Online panel",
    "tier": "stated",
    "url": "https://www.ipsos.com/sites/default/files/2026-11/APC%20Methodology%20Disclosure%20Statement%20-%20Issues%20Monitor%20October%202026_4.pdf"
   },
   "EMRS (Tas)": {
-   "mode": "Telephone (CATI) and online (CAWI)",
+   "mode": "Telephone and online",
    "sampling": "Quotas on age, gender and location",
    "tier": "stated",
    "url": "https://www.emrs.com.au/sites/default/files/documents/EMRS%20-%20Federal%20Voting%20Intentions%20Report%20-%20Nov%202026.pdf"
@@ -57,7 +57,7 @@
    "url": "https://www.roymorgan.com/findings/10221-federal-voting-post-budget-special-sms-morgan-poll-may-14-2026"
   },
   "Resolve": {
-   "mode": "Online panel and telephone",
+   "mode": "Online and telephone",
    "sampling": null,
    "tier": "era",
    "url": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf"
