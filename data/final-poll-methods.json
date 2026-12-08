@@ -318,7 +318,17 @@
    "weighting": "Weighted (method not stated)",
    "weightingTier": "stated",
    "weightingSource": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
-   "weightingQuote": "The data has been weighted to reflect the population distribution."
+   "weightingQuote": "The data has been weighted to reflect the population distribution.",
+   "sources": [
+    {
+     "url": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+     "label": "Ipsos release, 1 Jul 2016"
+    },
+    {
+     "url": "https://www.ipsos.com/en-au/statement-ipsos",
+     "label": "Ipsos statement, 2016 election"
+    }
+   ]
   },
   {
    "year": 2013,
