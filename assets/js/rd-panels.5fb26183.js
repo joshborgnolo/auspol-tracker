@@ -155,6 +155,7 @@ function RdPrimary({
   }, [!!G, !!vw.hist]);
   const histOn = !!(vwOn && vw.hist && VHuse);
   const vwWin = rdVwWin(rangeId, histOn ? vw.hist : null, vwTerms);
+  const ringsOff = narrow && histOn && vwWin.kind === "all";
   const xDomain = histOn ? [vwWin.a, vwWin.b] : rangeDomain(rangeId);
   const vwAtNow = !histOn || xDomain[1] >= vwHi - 1 / 24;
   const curTermA = (vwTerms.find(t => t.current) || {
@@ -751,7 +752,7 @@ function RdPrimary({
         } : {})
       })) : []).concat(L.series),
       areas: (curIn && !vhLong ? areas : []).concat(L.areas),
-      marks: (curIn ? marks : []).concat(vhMarks),
+      marks: ringsOff ? [] : (curIn ? marks : []).concat(vhMarks),
       scatter: (curIn && vhDotsOn ? shownScatter : []).concat(vhScatter, lone),
       spine,
       title: i => {
@@ -831,7 +832,7 @@ function RdPrimary({
       },
       bridges,
       unmeasured,
-      inclusions,
+      inclusions: ringsOff ? [] : inclusions,
       ticks: rdVwTicks(vwWin, vwTerms)
     };
   })();
@@ -995,10 +996,14 @@ function RdPrimary({
     radio: true,
     on: grpId === "",
     label: "All voters",
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     onClick: () => {
       setGrpId("");
       setPvPop(null);
     }
+========
+    onClick: () => setGrpId("")
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   }), T.tabs.map(t => t.sets.map(s => React.createElement("div", {
     className: "rd-pv-popgroup",
     key: s.id
@@ -1009,10 +1014,14 @@ function RdPrimary({
     radio: true,
     on: grpId === g.label,
     label: MENUSHORT[g.label] || g.label,
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     onClick: () => {
       setGrpId(g.label);
       setPvPop(null);
     }
+========
+    onClick: () => setGrpId(g.label)
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   }))))))), pvMenuOK && !G && React.createElement(FilterPop, {
     id: "houses",
     label: "Pollsters",
@@ -1178,7 +1187,7 @@ function RdPrimary({
         label: p.name,
         color: p.color,
         kind: "line"
-      })).concat([{
+      })).concat(ringsOff ? [] : [{
         label: "Election result",
         color: "var(--ink)",
         kind: "ring"
@@ -1255,7 +1264,7 @@ function RdPrimary({
       kind: "lineband",
       color: "var(--ink-3)",
       label: VH.model ? narrow ? "Model, 95% interval" : "Model estimate and its 95% interval" : narrow ? "Monthly average, 95% interval" : "Monthly average and its 95% interval"
-    }, {
+    }, ringsOff ? null : {
       kind: "ring",
       label: "Election result"
     }, ...H.inclusions, H.bridges ? {
@@ -6269,6 +6278,7 @@ function rdGapRuns(points) {
   }
   return runs;
 }
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
 function rdGapOrient(r, def) {
   if (r.b === def.ref || r.a === def.compare) return {
     cmp: r.a,
@@ -6341,6 +6351,8 @@ function rdGapDomain(ys, relative) {
     ticks
   };
 }
+========
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
 function rdGapSet(st, order, mx, refLabel, relative) {
   const def = RD_GAP_REFS[st.id];
   if (!def) return null;
@@ -6366,7 +6378,10 @@ function rdGapSet(st, order, mx, refLabel, relative) {
 }
 function RdDemographicGapSet({
   st,
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   opts,
+========
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   order,
   rangeId,
   model,
@@ -6379,6 +6394,7 @@ function RdDemographicGapSet({
   } = window.AP;
   const narrow = useNarrow(MQ_PHONE);
   const [refLabel, setRefLabel] = useState("");
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   const [choice, setChoice] = useState("");
   const [gapPop, setGapPop] = useState(null);
   const format = relative ? v => String(Number(v.toFixed(2))) : rdGapFmt;
@@ -6391,25 +6407,49 @@ function RdDemographicGapSet({
   const changes = opts.pairs.filter(x => x.ref === refName && x.cmp === cmpName);
   const parties = changes.map(x => x.party);
   const data = React.useMemo(() => rdGapSet(st, order, D.mx, refName, relative), [st, order, D, refName, relative]);
+========
+  const format = relative ? v => String(Number(v.toFixed(2))) : rdGapFmt;
+  const measure = relative ? "Factor" : "Gap";
+  const unit = relative ? "×" : " pp";
+  const data = React.useMemo(() => rdGapSet(st, order, D.mx, refLabel, relative), [st, order, D, refLabel, relative]);
+  const [choice, setChoice] = useState("");
+  const [gapPop, setGapPop] = useState(null);
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   if (!data) return null;
   const {
     def,
     reference,
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     firstX
   } = data;
   const selected = data.comparisons.find(c => c.group.label === cmpName);
   if (!selected) return null;
+========
+    comparisons,
+    limit,
+    firstX
+  } = data;
+  const selected = comparisons.find(c => c.group.label === choice) || comparisons.find(c => c.group.label === def.compare) || comparisons[0];
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   const group = selected.group;
   const [rangeLo, rangeHi] = rangeDomain(rangeId);
   const x0 = Math.max(rangeLo, firstX - 0.04),
     x1 = rangeHi;
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   const dom = rdGapDomain(selected.parties.filter(p => parties.includes(p.party)).flatMap(p => p.points.map(pt => pt.y)), relative);
   const ticks = dom.ticks;
+========
+  const ticks = relative ? [...new Set([0, 1, limit / 2, limit])].sort((a, b) => a - b) : [-limit, -limit / 2, 0, limit / 2, limit];
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   const who = g => DEMO_WHO[g.label] || RD_DEMO_SHORT[g.label] || g.label;
   const formula = relative ? group.label + " ÷ " + reference.label + " · primary vote ratio" : st.id === "gender" && reference.label === "Men" ? "Women’s primary vote − men’s primary vote · percentage points" : group.label + " − " + reference.label + " · primary vote, percentage points";
   const title = def.title + " gap in primary voting intention";
   const explanation = relative ? "Above 1× means higher support among " + who(group) + ". Below 1× means higher support among " + who(reference) + ". At 1× support is equal." : "Positive: higher among " + who(group) + ". Negative: higher among " + who(reference) + ". Zero: equal support.";
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   const padSeries = selected.parties.filter(p => parties.includes(p.party)).flatMap(p => {
+========
+  const padSeries = selected.parties.flatMap(p => {
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     const visible = p.points.filter(pt => pt.x >= x0 && pt.x <= x1);
     const last = visible[visible.length - 1];
     return last ? [{
@@ -6417,12 +6457,15 @@ function RdDemographicGapSet({
       endLabel: format(last.y) + unit
     }] : [];
   });
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   const pickRef = l => {
     const next = l === cmpName ? refName : cmpName;
     setChoice(opts.pairs.some(x => x.ref === l && x.cmp === next) ? next : "");
     setRefLabel(l);
     setGapPop(null);
   };
+========
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   return React.createElement("div", {
     className: "card rd-card rd-wv-gap-set",
     role: "group",
@@ -6444,6 +6487,7 @@ function RdDemographicGapSet({
     className: "ap-poplist",
     role: "radiogroup",
     "aria-label": def.title + " comparison group"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   }, cmps.map(g => React.createElement(PopRow, {
     key: g.label,
     radio: true,
@@ -6453,6 +6497,14 @@ function RdDemographicGapSet({
       setChoice(g.label);
       setGapPop(null);
     }
+========
+  }, comparisons.map(c => React.createElement(PopRow, {
+    key: c.group.label,
+    radio: true,
+    on: group.label === c.group.label,
+    label: c.group.label,
+    onClick: () => setChoice(c.group.label)
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   })))), React.createElement(FilterPop, {
     id: "reference",
     label: "Reference",
@@ -6464,12 +6516,23 @@ function RdDemographicGapSet({
     className: "ap-poplist",
     role: "radiogroup",
     "aria-label": def.title + " reference group"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   }, refs.map(g => React.createElement(PopRow, {
+========
+  }, st.groups.map(g => React.createElement(PopRow, {
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     key: g.label,
     radio: true,
     on: reference.label === g.label,
     label: g.label,
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     onClick: () => pickRef(g.label)
+========
+    onClick: () => {
+      setChoice(g.label === group.label ? reference.label : group.label);
+      setRefLabel(g.label);
+    }
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   }))))), React.createElement("p", {
     className: "rd-wv-gap-formula"
   }, formula), React.createElement("p", {
@@ -6480,11 +6543,17 @@ function RdDemographicGapSet({
     className: "rd-wv-gap-grid"
   }, DEMO_PARTIES.map(pp => {
     const party = selected.parties.find(p => p.party === pp.id);
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     if (!parties.includes(pp.id)) return null;
     const points = (party ? party.points : []).filter(p => p.x >= x0 && p.x <= x1);
     const last = points[points.length - 1];
     const color = D.PARTIES[pp.id].color;
     const ch = changes.find(x => x.party === pp.id);
+========
+    const points = (party ? party.points : []).filter(p => p.x >= x0 && p.x <= x1);
+    const last = points[points.length - 1];
+    const color = D.PARTIES[pp.id].color;
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     return React.createElement("div", {
       className: "rd-sm rd-wv-gap-panel",
       key: pp.id
@@ -6497,7 +6566,11 @@ function RdDemographicGapSet({
       }
     }), pp.label), React.createElement("span", {
       className: "rd-wv-gap-date"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
     }, relative && ch ? ch.r0.toFixed(2) + "× → " + ch.r1.toFixed(2) + "× since the election" : last ? rdMonthYear(last.ym) : "")), points.length ? React.createElement(TrendChart, {
+========
+    }, last ? rdMonthYear(last.ym) : "")), points.length ? React.createElement(TrendChart, {
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
       key: st.id + "|" + group.label + "|" + reference.label + "|" + unit + "|" + pp.id,
       heightPx: narrow ? 180 : 170,
       padPx: {
@@ -6507,10 +6580,17 @@ function RdDemographicGapSet({
         b: 26
       },
       xDomain: [x0, x1],
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
       yDomain: [dom.lo, dom.hi],
       xTicks: rdXTicks(x0, x1, true),
       yTicks: ticks,
       yTickFmt: v => relative ? Number(v.toFixed(2)) + "×" : v === 0 ? "0" : rdGapFmt(v).replace(/\.0$/, ""),
+========
+      yDomain: [relative ? 0 : -limit, limit],
+      xTicks: rdXTicks(x0, x1, true),
+      yTicks: ticks,
+      yTickFmt: v => relative ? v + "×" : v === 0 ? "0" : rdGapFmt(v).replace(/\.0$/, ""),
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
       refLines: [{
         y: relative ? 1 : 0,
         color: "var(--ink-3)"
@@ -6562,6 +6642,7 @@ const RdDemographicGaps = React.memo(function RdDemographicGaps({
   rangeId,
   model
 }) {
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   const {
     D
   } = window.AP;
@@ -6586,11 +6667,23 @@ const RdDemographicGaps = React.memo(function RdDemographicGaps({
   }, React.createElement(RdSub, {
     head: "Gaps between groups that have changed since the election",
     dek: dek
+========
+  const [relative, setRelative] = useState(false);
+  return React.createElement("div", {
+    className: "rd-wv-gaps"
+  }, React.createElement(RdSub, {
+    head: "Demographic gaps over time",
+    dek: "How each party\u2019s primary vote differs between groups."
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
   }), React.createElement("div", {
     className: "rd-chips",
     role: "group",
     "aria-label": "Gap measure"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   }, [true, false].map(r => React.createElement("button", {
+========
+  }, [false, true].map(r => React.createElement("button", {
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     type: "button",
     className: "rd-chip",
     key: String(r),
@@ -6598,6 +6691,7 @@ const RdDemographicGaps = React.memo(function RdDemographicGaps({
     onClick: () => setRelative(r)
   }, r ? "Relative (×)" : "Absolute (pp)"))), React.createElement("p", {
     className: "rd-wv-gap-note"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   }, "Drawn only where a gap’s ratio has changed significantly since the election: 95%, after Holm’s correction for every pair of groups and every party in the set (" + passed + " of " + tested + " on this tab). The absolute view shows the same comparisons in points; a change in points alone never qualifies. ", model ? "Lines are the group model’s monthly estimates" : "Lines are the monthly group averages", "; the charts in a card share one scale. Hover or tap for both groups\u2019 votes."), sets.map(({
     st,
     opts
@@ -6605,6 +6699,11 @@ const RdDemographicGaps = React.memo(function RdDemographicGaps({
     key: st.id,
     st: st,
     opts: opts,
+========
+  }, relative && "A factor of 1.6× means the party’s vote share is 1.6 times as high in the comparison group as in the reference group. Months with a zero reference share are omitted. ", model ? "Lines use the group model estimates." : "Lines use the monthly group averages.", " All parties and comparisons within each set share the same scales. Hover, tap or use the chart\u2019s arrow keys to see both groups\u2019 primary votes. Intervals for the differences are not available."), tab.sets.map(st => React.createElement(RdDemographicGapSet, {
+    key: st.id,
+    st: st,
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     order: order,
     rangeId: rangeId,
     model: model,
@@ -7515,7 +7614,93 @@ function RdDemographics({
     order: T.order,
     rangeId: rangeId,
     model: T.model && tab.id !== "income"
+<<<<<<<< HEAD:assets/js/rd-panels.5fb26183.js
   }), React.createElement(RdFoot, {
+========
+  }), sigSets.length > 0 && React.createElement("details", {
+    className: "rd-evdrop rd-tsig"
+  }, React.createElement("summary", null, "Trend-significance table"), React.createElement("div", {
+    className: "rd-tsig-wrap"
+  }, React.createElement("table", {
+    className: "rd-tsig-table"
+  }, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", {
+    scope: "col"
+  }, React.createElement("span", {
+    className: "sr-only"
+  }, "Group")), React.createElement("th", {
+    scope: "col"
+  }, "Support, start \u2192 end, %"), React.createElement("th", {
+    scope: "col"
+  }, "All voters, start \u2192 end, %"), React.createElement("th", {
+    scope: "col"
+  }, "Change vs all voters, pts"), React.createElement("th", {
+    scope: "col"
+  }, sigSets.some(x => x.rows.some(r => r.model)) ? "z, gap" : "t, gap"), React.createElement("th", {
+    scope: "col"
+  }, sigSets.some(x => x.rows.some(r => r.model)) ? "z, ratio" : "t, ratio"), React.createElement("th", {
+    scope: "col"
+  }, "Significant"))), sigSets.map(s => React.createElement("tbody", {
+    key: s.key
+  }, React.createElement("tr", {
+    className: "rd-tsig-set"
+  }, React.createElement("th", {
+    colSpan: 7
+  }, s.label, React.createElement("span", {
+    className: "rd-tsig-since"
+  }, "since ", rdMonthYear(s.from)))), s.rows.map(r => React.createElement("tr", {
+    key: r.group
+  }, React.createElement("th", {
+    scope: "row"
+  }, r.group, r.thin ? " †" : ""), React.createElement("td", null, sgn1(r.g0), " \u2192 ", sgn1(r.g1)), React.createElement("td", null, sgn1(r.a0), " \u2192 ", sgn1(r.a1)), React.createElement("td", null, sgn1(r.rel, true)), React.createElement("td", null, r.tAbs == null ? "–" : sgn1(r.tAbs)), React.createElement("td", null, r.tLR == null ? "–" : sgn1(r.tLR)), React.createElement("td", {
+    className: r.sig && !(r.check && r.check.conflict) ? "rd-tsig-yes" : ""
+  }, !r.sig ? "No" : r.check && r.check.conflict ? "Withheld" : "Yes"))))))), sigSets.some(x => x.rows.some(r => r.model)) ? React.createElement("p", {
+    className: "rd-note rd-tsig-note"
+  }, "Support figures are the model\u2019s, at polling day and today. A group\u2019s change vs all voters is its change less ", party === "oth" ? "minor parties’ and independents’" : pName + "’s", " national change, read from the model\u2019s draws of the group\u2019s gap on both days together. z is that change over its own standard error, on the point gap and on the ratio to all voters; a group has moved only when both 95% intervals exclude zero in the same direction, so a group that has merely kept pace with a party growing everywhere has not. Where Resolve\u2019s own election-day and current waves measure the same change for age or gender, a move they contradict beyond both margins is withheld.") : React.createElement("p", {
+    className: "rd-note rd-tsig-note"
+  }, "Support figures are fitted monthly trends over each set\u2019s window, not single polls. A group\u2019s change vs all voters is its fitted change less ", party === "oth" ? "minor parties’ and independents’" : pName + "’s", " national fitted change, in points; a move counts as significant only when both trend tests \u2014 on the group\u2019s gap to all voters and on its ratio \u2014 clear a t statistic of 1.96, in the same direction. \u2020 Seven or fewer monthly readings: the trend summary above hedges these (\u201Cappears to\u201D)."), elecSets.length > 0 && !(D.demoTrend && D.demoTrend[party] && D.demoTrend[party].model) && React.createElement(React.Fragment, null, React.createElement("div", {
+    className: "rd-tsig-wrap"
+  }, React.createElement("table", {
+    className: "rd-tsig-table"
+  }, React.createElement("caption", {
+    className: "rd-tsig-cap"
+  }, elecSets.some(s => s.rows.some(r => r.base === "aes")) ? "Since the election, against the polls then (for generations, the Australian Election Study 2025)" : "Since the election, against the polls then"), React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", {
+    scope: "col"
+  }, React.createElement("span", {
+    className: "sr-only"
+  }, "Group")), React.createElement("th", {
+    scope: "col"
+  }, "Gap to all voters, election \u2192 now, pts"), React.createElement("th", {
+    scope: "col"
+  }, "Change, pts"), React.createElement("th", {
+    scope: "col"
+  }, "95% margin, pts"), React.createElement("th", {
+    scope: "col"
+  }, "Rate vs all voters, election \u2192 now"), React.createElement("th", {
+    scope: "col"
+  }, "Election figure from"), React.createElement("th", {
+    scope: "col"
+  }, "Resolve\u2019s own change, pts"), React.createElement("th", {
+    scope: "col"
+  }, "Significant"))), elecSets.map(s => React.createElement("tbody", {
+    key: s.key
+  }, React.createElement("tr", {
+    className: "rd-tsig-set"
+  }, React.createElement("th", {
+    colSpan: 8
+  }, s.label)), s.rows.map(r => React.createElement("tr", {
+    key: r.group
+  }, React.createElement("th", {
+    scope: "row"
+  }, r.group), React.createElement("td", null, sgn1(r.then, true), " \u2192 ", sgn1(r.now, true)), React.createElement("td", null, sgn1(r.d, true)), React.createElement("td", null, "\xB1", r.ci.toFixed(1)), React.createElement("td", null, r.rThen == null ? "–" : r.rThen.toFixed(2) + " → " + r.rNow.toFixed(2)), React.createElement("td", null, r.base === "aes" ? "AES, " + r.n.toLocaleString() + " respondents" : r.n + " poll" + (r.n === 1 ? "" : "s")), React.createElement("td", null, r.check ? sgn1(r.check.beta, true) + " ±" + r.check.ci.toFixed(1) + (r.check.conflict ? ", disagrees" : "") : "–"), React.createElement("td", {
+    className: r.sig && !(r.check && r.check.conflict) ? "rd-tsig-yes" : ""
+  }, !r.sig ? "No" : r.check && r.check.conflict ? "Withheld" : "Yes"))))))), React.createElement("p", {
+    className: "rd-note rd-tsig-note"
+  }, RD_PEL_MODEL ? "The election gap is the group’s on polling day in the model, read from the houses’ own published tables before and after it, as the current figure is, so both ends are the same instruments." : "The election gap is the group’s in the polls over the six weeks before polling day: the houses’ own published tables then, pooled as the current figure is, so both ends are the same instruments.", " The generations are the exception, because no pollster cut them before the election: their election gap is the Australian Election Study 2025\u2019s (its share less all respondents\u2019, from the survey\u2019s respondent file). The gap now is the group\u2019s current pooled figure less ", party === "oth" ? "minor parties’ and independents’" : pName + "’s", " current primary. The margin combines both figures\u2019 sampling error. A change counts only when it clears that margin and the group\u2019s rate relative to all voters has moved the same way beyond its own margin, so a party growing everywhere doesn\u2019t read as a shift. This compares two endpoints and is never a point in the trend fit above. The AES records the vote people cast, not an intention, and at the election it read several groups differently from the polls by more than both margins. That is why the polls\u2019 own figure is the baseline wherever one exists; the AES\u2019s diamonds stay on the charts. For age and gender, Resolve\u2019s own polls give a second reading of the same change: its recent polls against its election-day poll, so its house lean cancels. Where that reading disagrees beyond both margins, the change is withheld from the summary above.", (() => {
+    const gs = elecSets.find(s => s.key.endsWith("|generation"));
+    const st = gs && Tdemo.tabs.flatMap(t => t.sets).find(s => s.id === "generation");
+    return st ? " The generations’ comparison is across instruments: the polls’ Gen Z, Millennial, Gen X and Boomer figures come only from the generation cuts of " + rdList(st.houses.map(demoHouse)) + ", set against the AES, and the margins can’t account for that." : "";
+  })()))), React.createElement(RdFoot, {
+>>>>>>>> 5b4e3298 (Phone All view: drop crowded election rings):assets/js/rd-panels.f1e5994a.js
     how: {
       term: "vote-by-group",
       from: "Who votes for whom"

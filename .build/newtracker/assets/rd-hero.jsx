@@ -815,6 +815,7 @@ function RdHero(p) {
   const vwOn = !window.JUR;
   const histOn = !!(vwOn && vw.hist && VH);
   const vwWin = rdVwWin(rangeId, histOn ? vw.hist : null, vwTerms);
+  const ringsOff = narrow && histOn && vwWin.kind === "all";
   /* the past terms' polls are the Past cycles file, fetched the first time
      a history window opens */
   const [srcTick, setSrcTick] = useState(0);
@@ -1591,7 +1592,7 @@ function RdHero(p) {
                                refLines: [{ y: 50, color: "var(--ink-faint)" }], notes } : null} morphT={HH ? 1 : t}
           xTicks={HH ? HH.ticks : rdElectionTicks(xDomain[0], xDomain[1], narrow, elec ? elec.x : null)} baseline
           refLines={[{ y: 50, color: "var(--ink-faint)" }]}
-          notes={notes} marks={HH ? HH.marks : marks} ringAtX={HH ? null : ringOn ? elec.x : null} snapToMarks
+          notes={notes} marks={HH ? (ringsOff ? [] : HH.marks) : marks} ringAtX={HH ? null : ringOn ? elec.x : null} snapToMarks
           events={HH ? (HH.elecRules ? [] : HH.evs) : events} eventsFrom={HH ? null : eventsWas} eventMix={HH ? 1 : t}
           vlines={HH && HH.elecRules ? HH.evs.map((e) => ({ x: e.x, cls: "rd-conf-evrule" })) : []}
           evt={evtOpen} onEvt={setEvtOpen}
@@ -1615,7 +1616,7 @@ function RdHero(p) {
               + (HH.long ? "." : ", shaded bands their 95% intervals with the doubt about when the miss arose.") + (HH.bridges ? " Dotted stretches are months no one polled." : ""),
             legend: [{ label: vsName("alp_lnp"), color: M.alp_lnp.b.color, kind: "line" }]
               .concat(HH.onOn ? [{ label: vsName("alp_on") + ", this term", color: M.alp_on.b.color, kind: "line" }] : [])
-              .concat([{ label: "Election result", color: "var(--ink)", kind: "ring" }]),
+              .concat(ringsOff ? [] : [{ label: "Election result", color: "var(--ink)", kind: "ring" }]),
           } : { title: chartTitle.replace(/, %$/, ""),
                   sub: (story && M[matchup].vsLabor ? story.head + ". " : "")
                     + basisWords.replace(/^Implied flows$/, "Implied preference flows").replace(/^Your flows$/, "Your preference flows").replace(/^As published$/, "Pollsters’ published figures")
@@ -1633,7 +1634,7 @@ function RdHero(p) {
           HH.long ? { kind: "line", color: M.alp_lnp.b.color, label: HH.model ? "Model estimate" : "Monthly average" }
             : { kind: "lineband", color: M.alp_lnp.b.color, label: HH.model ? (narrow ? "Model, 95% interval" : "Model estimate and its 95% interval") : narrow ? "Monthly average, 95% interval" : "Monthly average and its 95% interval" },
           !narrow && HH.onOn ? { kind: "line", color: M.alp_on.b.color, label: vsName("alp_on") + ", this term" } : null,
-          { kind: "ring", label: "Election result" },
+          ringsOff ? null : { kind: "ring", label: "Election result" },
           HH.bridges ? { kind: "dots", color: "var(--ink-3)", label: "No polls" } : null,
         ] : keyItems} />
       </div>
