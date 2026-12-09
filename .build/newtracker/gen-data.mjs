@@ -10221,7 +10221,12 @@ const accCanon = (f) => ACC_CANON[f] || f;
    even its freshest word - one attempt per house is the rule, and two name
    strings do not make two houses. The fixture test pins the exclusion.
    User call 2026-11-04. */
-const ACC_EXCLUDED = new Set(["YouGov MRP"]);
+/* Roy Morgan's second interview mode in 1987-2004 ("Morgan (F2F)", "Morgan
+   (phone)", filed beside the series held as "Morgan" by
+   assimilate-morgan-both-modes.mjs) is a series of the same house, not
+   another house: the board keeps the one final poll per house it has always
+   scored, so these rows never reach it. */
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)"]);
 const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
   const e = ELECTIONS["e" + c.src];
   const eMs = new Date(e.date).getTime();

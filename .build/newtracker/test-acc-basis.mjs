@@ -53,7 +53,7 @@ const accCanon = (f) => ACC_CANON[f] || f;
 /* mirrors gen-data's ACC_EXCLUDED: modelled waves (YouGov MRP 2025) never
    reach the board – the same firm filed a later conventional poll, and a
    model is not a poll. Pin the row's absence, not just its non-counting. */
-const ACC_EXCLUDED = new Set(["YouGov MRP"]);
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)"]);
 /* FLOW_LEF is keyed by the election that OPENED the term: the flow table a
    called-election cycle is scored through is the one for the election
    immediately before it. */
