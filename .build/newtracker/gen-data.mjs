@@ -10,6 +10,7 @@
    (handover 13 Feb 2026).
    Run: node .build/newtracker/gen-data.mjs */
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,6 +52,23 @@ const SAMPLE_NOT_STATED = new Set(D.polls.filter((p) => p.sampleNotStated).map((
    so the federal dataset this file writes is byte-identical with or without
    this block. JUR is null federally; read it through the helpers. */
 const JUR = D.jurisdiction || null;
+/* The past terms' model (data/vote-history-model.json) is stamped with a hash
+   of the poll history it was fitted to. Any edit to a past term's polls left
+   it stale, and a stale file drops every past term back to raw monthly poll
+   averages (jagged lines in the long windows) and takes the past terms out of
+   the group charts. The build rebuilds it itself (about 25 seconds), only
+   when the stamp no longer matches. Federal only, and only on the real
+   dataset (GEN_DATA_POLLS points tests elsewhere). */
+if (!JUR && !process.env.GEN_DATA_POLLS) {
+  const vhmFile = path.join(ROOT, "data", "vote-history-model.json");
+  const want = createHash("sha1").update(JSON.stringify({ e: D.elections, c: D.cyclePolls, b: D.cyclePollBases })).digest("hex").slice(0, 12);
+  let have = null;
+  try { have = JSON.parse(fs.readFileSync(vhmFile, "utf8")).input; } catch {}
+  if (have !== want) {
+    console.warn(`vote history model stale (${have} ≠ ${want}): rebuilding data/vote-history-model.json`);
+    execFileSync(process.execPath, [path.join(ROOT, ".build", "build-vote-history.mjs")], { cwd: ROOT, stdio: ["ignore", process.stderr, process.stderr] });
+  }
+}
 const FLOW = JUR ? JUR.flows : FLOW_FED;
 const impliedAlp2pp = JUR ? makeImpliedAlp2pp(JUR.flows, JUR.flows.threeCorner || 0) : impliedAlp2ppFed;
 const FLOW_TABLE = JUR ? (JUR.flowsLabel || "the jurisdiction's flow table") : FLOW_TABLE_FED;

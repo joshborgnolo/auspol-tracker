@@ -544,7 +544,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
         <div class="pick"><span class="pl">Taking&nbsp;</span><button type="button" class="pbtn" id="pv-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pv-pop"><b id="pv-name">all pollsters</b></button><div class="pop" id="pv-pop" role="group" aria-label="Pollsters" hidden></div></div>
       </div></div>
     <div class="fig" id="votes-fig"><div class="tip" aria-live="polite"></div><svg id="votes-svg" tabindex="0" aria-label="Line chart of the estimated first-preference vote by party. Use the left and right arrow keys to read values week by week."></svg></div>
-    <div class="keys"><button type="button" class="tgl" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button></div>
+    <div class="keys"><button type="button" class="tgl" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div>
     <p class="src" id="votes-src">Dots are polls; lines are the model’s weekly estimates, each pollster’s lean taken out, with 95% bands. Rings are the 2025 count. Tap a dot for its poll, a number for its event.</p>
     <div class="sr"><table id="votes-table"></table></div>
   </div>
@@ -581,12 +581,12 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <p class="dek">Labor’s 2PP against One Nation has plunged from 63% in June 2025 to 50% now; against the Coalition, from 57% to 49%. The two contests have run within a point of each other since July.</p>
     </header>
     <div class="ctl ctl2"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button></div></div>
+      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="tpp-fig"><div class="tip" aria-live="polite"></div><svg id="tpp-svg" tabindex="0" aria-label="Line chart of Labor’s two-party-preferred vote. Use the left and right arrow keys to read values week by week."></svg></div>
     <div class="keys">
       <button type="button" class="chk" role="checkbox" aria-checked="false" id="cmp-pub"><i></i>Published 2PP</button>
       <button type="button" class="chk" role="checkbox" aria-checked="false" id="cmp-ext"><i></i>Outside estimates</button>
-      <button type="button" class="tgl tgl-ph" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button>
+      <button type="button" class="tgl tgl-ph" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button><button type="button" class="tgl tgl-ph" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button>
       <span class="ext" id="ext-key" hidden></span>
     </div>
     <p class="src" id="tpp-src"></p>
@@ -1303,7 +1303,7 @@ const TERMS=DATA.terms.map((t,i,a)=>({...t,a:isoX(t.e),b:a[i+1]?isoX(a[i+1].e):n
 const CUR=TERMS.find(t=>t.current)||TERMS[TERMS.length-1];
 let HIST=null,histP=null,GROUPS=null,groupsP=null,GHIST=null,ghistP=null,CMP=null;
 /* the chart's options: a group ('' is every voter), a set of pollsters (empty is every one), measured support */
-let GRP='',PVSEL=new Set(),MEASURED=false,SUBW=null;
+let GRP='',PVSEL=new Set(),MEASURED=false,SMOOTH=true,SUBW=null;
 const linkOf=sel=>($(sel)||{}).href;
 const getJson=u=>u&&!/%7B%7B|\{\{/.test(u)?fetch(u).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
 const loadGroups=()=>groupsP||(groupsP=getJson(linkOf('link[data-groups]')).then(g=>{GROUPS=g;return g}));
@@ -1514,7 +1514,7 @@ function chart(o){
   function draw(){
     if(o.use)o.use();
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
-    const narrow=W<560,S=o.scene(narrow);
+    const narrow=W<560,S=o.scene(narrow,W);
     const ticks=[];for(let v=Math.ceil(S.y0/S.ys-1e-9)*S.ys;v<=S.y1+1e-9;v+=S.ys)ticks.push(v);
     const tl=S.tick?ticks.map(S.tick):ticks.map((v,i)=>i===ticks.length-1?v+'%':String(v));
     const ML=Math.ceil(Math.max(...tl.map(s=>tw(s,'13px'))))+8;
@@ -1782,7 +1782,35 @@ const LONG=12;
 const primW=(k,long)=>long?(k==='oth'?1.4:1.6):k==='oth'?2:2.5;
 /* the y-axis fits both readings of the past terms, so the measured switch moves lines, never the scale */
 const laneYs=Q=>[...Q.lines.flatMap(l=>l.pts.map(q=>q.y)),...Q.bands.flatMap(b=>b.pts.flatMap(q=>[q.hi,q.lo]))].filter(v=>v!=null&&isFinite(v));
-function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false){
+/* a past term's months smoothed for reading (the Smoothed switch): each month becomes a straight line fitted
+   through its neighbours, weighted by a bell curve sm years wide and by each month's own precision (1/±²).
+   Within one run of a term only, so never across an election or a quarter nobody polled; a count at a
+   term's end stays where it is and the line bends to meet it. Held inside the neighbours' own range, so a
+   thin stretch can't send the fitted line past every month it was fitted to */
+function smoothRun(pts,sm){
+  if(!sm||pts.length<3)return pts;
+  const w0=pts.map(p=>p.ci>0?1/(p.ci*p.ci):null),wmax=Math.max(1e-9,...w0.filter(w=>w!=null));
+  const W=w0.map((w,i)=>pts[i].count?4*wmax:w??wmax);
+  return pts.map(p=>{
+    if(p.count)return p;
+    let S0=0,S1=0,S2=0,T0=0,T1=0,lo=Infinity,hi=-Infinity;
+    for(let j=0;j<pts.length;j++){const d=pts[j].x-p.x;if(Math.abs(d)>3*sm)continue;
+      const k=Math.exp(-.5*(d/sm)**2)*W[j];S0+=k;S1+=k*d;S2+=k*d*d;T0+=k*pts[j].y;T1+=k*d*pts[j].y;
+      if(Math.abs(d)<=2*sm){lo=Math.min(lo,pts[j].y);hi=Math.max(hi,pts[j].y)}}
+    const det=S0*S2-S1*S1,y=det>1e-6*S0*S2?(S2*T0-S1*T1)/det:T0/S0;
+    return {...p,y:Math.max(0,Math.min(hi,Math.max(lo,y)))};
+  });
+}
+/* how wide the smoothing is: what about 2.5 pixels of the chart cover, so it takes out only wiggles too
+   fine for the screen to show, from a month and a half (a term on a wide screen) to six months (every year
+   on record on a phone) */
+const smoothSpan=(span,W)=>SMOOTH?Math.min(.5,Math.max(1.5/12,2.5*span/Math.max(200,W-70))):0;
+/* this term's weekly line, smoothed the same way when a window reaches back into past terms (squeezed
+   into the right edge it wiggles as much as they do); its first and last weeks stay put, so the line still
+   ends on the figure printed beside it */
+const smoothNow=(pts,sm)=>{if(!sm||pts.length<3)return pts;const z=pts.length-1;
+  return smoothRun(pts.map((q,i)=>i===0||i===z?{...q,count:1}:q),sm).map((q,i)=>i===0||i===z?pts[i]:q)};
+function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false,sm=0){
   const lines=[],bands=[],rings=[],stops=new Map();
   if(!VH)return {lines,bands,rings,stops};
   for(const t of VH.terms){
@@ -1796,12 +1824,13 @@ function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false){
       if(t.open[k]!=null){const q=est[0]?{x:t.a,y:t.open[k],ci:(t.openCi||{})[k],estAt:t.year}:{x:t.a,y:t.open[k],count:t.year};if(measured&&!est[0])counts.push(q);else pts.push(q)}
       for(const m of t.series[k]||[])pts.push({x:m[0],y:m[measured?2:1],ci:m[measured?5:3]});
       if(t.close[k]!=null){const q=est[1]?{x:t.b,y:t.close[k],ci:(t.closeCi||{})[k],estAt:t.src}:{x:t.b,y:t.close[k],count:t.src};if(measured&&!est[1])counts.push(q);else pts.push(q)}
-      const runs=[[]];pts.forEach((p,i)=>{if(i&&p.x-pts[i-1].x>.26)runs.push([]);runs[runs.length-1].push(p)});
+      let runs=[[]];pts.forEach((p,i)=>{if(i&&p.x-pts[i-1].x>.26)runs.push([]);runs[runs.length-1].push(p)});
+      if(sm){runs=runs.map(r=>smoothRun(r,sm));pts.splice(0,pts.length,...runs.flat())}
       runs.forEach((r,i)=>{
-        if(r.length>=2)lines.push({color:col,pts:r,w:primW(k,long),thin:long});
+        if(r.length>=2)lines.push({color:col,pts:r,w:primW(k,long),thin:long,smooth:!!sm});
         if(i)lines.push({color:col,pts:[runs[i-1][runs[i-1].length-1],r[0]],w:long?1.2:1.5,dash:'0.5 4',thin:true});
         const bd=long?[]:r.filter(p=>p.ci!=null||p.count);
-        if(bd.length>=2)bands.push({color:col,pts:bd.map(p=>({x:p.x,lo:p.y-(p.ci||0),hi:p.y+(p.ci||0)}))});
+        if(bd.length>=2)bands.push({color:col,pts:bd.map(p=>({x:p.x,lo:p.y-(p.ci||0),hi:p.y+(p.ci||0)})),smooth:!!sm});
       });
       for(const p of pts.concat(counts)){
         if(p.count)rings.push({x:p.x,y:p.y,color:col,r:long?3:4.5});
@@ -1899,7 +1928,7 @@ const popSaid=label=>{const P=GROUPS&&GROUPS.pop;if(!P)return '';
 /* the roll counts voters; an income group's definition is of adults */
 const popUnit=label=>{const F=GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label];return F?F.unit||'% of adults':'% of voters'};
 const nearWeek=x=>{let bi=1,bd=1e9;for(let i=1;i<=LAST;i++){const d=Math.abs(GX[i]-x);if(d<bd){bd=d;bi=i}}return bi};
-function primScene(narrow){
+function primScene(narrow,W=600){
   if(CMP&&CMP.key!==GRP+'|'+JSON.stringify(WIN))closeCompare();
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
@@ -1935,7 +1964,7 @@ function primScene(narrow){
       if(i0===0&&iS<=1){const c=EST[k][0].m;pts.push({x:ELX,y:c});bd.push({x:ELX,lo:c,hi:c})}
       for(let i=Math.max(iS,i0);i<=LAST;i++){const q=val(k,i);if(!q)continue;pts.push({x:GX[i],y:q.m});bd.push({x:GX[i],lo:q.lo,hi:q.hi})}
       if(!long)S.bands.push({color:COLOR(k),pts:bd,smooth:true});
-      S.lines.push({color:COLOR(k),pts,smooth:true,w:primW(k,long),thin:long});
+      S.lines.push({color:COLOR(k),pts:curOnly?pts:smoothNow(pts,smoothSpan(span,W)),smooth:true,w:primW(k,long),thin:long});
       if(ELX>=x0-1e-6)S.rings.push({x:ELX,y:ANCH[k],color:COLOR(k),r:long?3:4.5});
     }
     if(span<=4.6)POLLS.forEach(p=>{if(!p.p||p.x<x0||p.x>x1||(PVSEL.size&&!PVSEL.has(p.h)))return;const poll={who:p.h,when:pollWhen(p),n:pollN(p,'primary'),k:p.k};PK.forEach((k,j)=>{const v=p.p[j];if(v!=null)S.dots.push({x:p.x,y:v,color:COLOR(k),poll,txt:ABBR[k]+' '+v})})});
@@ -1945,8 +1974,9 @@ function primScene(narrow){
     S.endX=NOWX;
   }
   if(!curOnly){
-    const VH=g?groupVH():HIST,P=pastLanes(PK,a,b,COLOR,long,VH,!g&&MEASURED);
-    if(!g)S.yAlt=laneYs(pastLanes(PK,a,b,COLOR,long,VH,!MEASURED));
+    const sm=smoothSpan(span,W),VH=g?groupVH():HIST,P=pastLanes(PK,a,b,COLOR,long,VH,!g&&MEASURED,sm);
+    /* the scale fits the unsmoothed months of both readings, so neither switch moves it */
+    S.yAlt=[...laneYs(pastLanes(PK,a,b,COLOR,long,VH,!g&&MEASURED)),...(g?[]:laneYs(pastLanes(PK,a,b,COLOR,long,VH,!MEASURED)))];
     S.lines.unshift(...P.lines);S.bands.unshift(...P.bands);S.rings.push(...P.rings);
     const st=[...P.stops.values()].filter(t=>t.x>=a-1e-6&&t.x<=b+1e-6&&t.x<CUR.a-1e-4);
     S.stops=st.concat(S.stops).sort((p,q)=>p.x-q.x);
@@ -1997,7 +2027,7 @@ const hasTppRival=()=>{
 const tppMain=(c,i)=>c==='lnp'?{v:TPP.imp.v[i-1],ci:TPP.imp.ci[i-1]}:{v:TPP.on.v[i-1],ci:Math.hypot(TPP.on.cs[i-1],TPP.on.cf[i-1])};
 const ymX=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
 const RCOL={lnp:'var(--lnp)',on:'var(--on)'},RNAME={lnp:'Coalition',on:'One Nation'};
-function tppScene(narrow){
+function tppScene(narrow,W=600){
   const [a,b]=winRange(WIN,''),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
   const S={x0,x1,ys:5,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50,up:'▲ Labor ahead',dn:'▼ Rival ahead'}],ends:[]};
@@ -2007,6 +2037,7 @@ function tppScene(narrow){
     const i0=Math.max(1,GX.findIndex(gx=>gx>=x0-1e-6));
     const ser=c=>{const pts=[],bd=[];for(let i=i0;i<=LAST;i++){const m=tppMain(c,i);pts.push({x:GX[i],y:m.v});bd.push({x:GX[i],lo:m.v-m.ci,hi:m.v+m.ci})}return {pts,bd}};
     const M=ser(curOnly?main:'lnp'),O=ser(curOnly?OTH:'on');
+    if(!curOnly){const sm=smoothSpan(span,W);M.pts=smoothNow(M.pts,sm);O.pts=smoothNow(O.pts,sm)}
     /* Labor v Coalition opens on the 2025 count, as the past terms' lines do (nobody counted Labor v One Nation) */
     const cnt0=ELX>=x0-1e-6?DATA.election.tpp:null;
     const open=(c,a,band)=>c==='lnp'&&cnt0!=null?[band?{x:ELX,lo:cnt0,hi:cnt0}:{x:ELX,y:cnt0},...a]:a;
@@ -2035,8 +2066,8 @@ function tppScene(narrow){
     S.endX=NOWX;
   }
   if(!curOnly){
-    const P=pastLanes(['tpp'],a,b,()=>RCOL.lnp,long,HIST,MEASURED);
-    S.yAlt=laneYs(pastLanes(['tpp'],a,b,()=>RCOL.lnp,long,HIST,!MEASURED));
+    const P=pastLanes(['tpp'],a,b,()=>RCOL.lnp,long,HIST,MEASURED,smoothSpan(span,W));
+    S.yAlt=[...laneYs(pastLanes(['tpp'],a,b,()=>RCOL.lnp,long,HIST,MEASURED)),...laneYs(pastLanes(['tpp'],a,b,()=>RCOL.lnp,long,HIST,!MEASURED))];
     S.lines.unshift(...P.lines);S.bands.unshift(...P.bands);S.rings.push(...P.rings);
     const st=[...P.stops.values()].filter(t=>t.x>=a-1e-6&&t.x<=b+1e-6&&t.x<CUR.a-1e-4).map(t=>({...t,items:t.items.map(q=>({...q,tc:RCOL.lnp}))}));
     S.stops=st.concat(S.stops).sort((p,q)=>p.x-q.x);
@@ -2289,7 +2320,7 @@ const tppSrc=()=>{
   const c=hasTppRival()?RIV:'lnp',cur=inCur(WIN,''),wk=reachesNow('')?' This term is weekly.':'';
   $('#tpp-src').textContent=(cur?(c==='lnp'?'Dots are polls, each one’s primary votes run through the 2025 election’s preference flows; the line is the model’s weekly estimate with its 95% band. The ring is the 2025 count.'
     :'Dots are polls, each one’s primary votes run through the site’s flows for Labor against One Nation (no election has counted that pair); the band adds the doubt about those flows to the model’s.')
-    :(MEASURED?'Past terms are the polls’ own monthly figures, Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are monthly, Labor against the Coalition, drawn through the election results at both ends.')+wk)+(dotsOn('')?' Tap a dot for its poll.':'');
+    :(MEASURED?'Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+', Labor against the Coalition, drawn through the election results at both ends.')+wk)+(dotsOn('')?' Tap a dot for its poll.':'');
 };
 /* a group's past window: the dots (each poll's reading of the group), or why there are none. Lines the
    model draws with no poll cut behind them say so, in the words the data allows: no poll in the term
@@ -2305,14 +2336,17 @@ function grpPastDots(label){
   return none?' No poll in '+(ts.length>1?'these terms':'this term')+' published figures for '+label+', so there are no dots: '+(srcs.length?'the line rests on the election readings at '+(ts.length>1?'their':'its')+' ends ('+srcs.join(', and ')+'), joined by the model.':'the line is the model’s alone.')
     :' No poll in this stretch published figures for '+label+', so there are no dots here: the line carries the group’s gap on from the readings either side.';
 }
+/* the Smoothed switch said in the note's own first words, so flipping it doesn't lengthen the note
+   (and shrink the chart above it on a phone) */
+const smoothGroup=()=>SMOOTH?' Past terms smoothed across months.':'';
 const votesSrc=()=>{
   const cur=inCur(WIN);
-  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.'+grpPastDots(GRP))+popSaid(GRP);return}
+  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.'+grpPastDots(GRP)+smoothGroup())+popSaid(GRP);return}
   if(PVSEL.size){const hs=[...PVSEL],list=hs.length<2?hs[0]:hs.slice(0,-1).join(', ')+' and '+hs[hs.length-1];$('#votes-src').textContent='Lines are the model re-run on '+list+' alone, week by week, with 95% bands; dots are their polls. Rings are the 2025 count.';return}
   const wk=reachesNow()?' This term is weekly.':'',tap=dotsOn()?' Tap a dot for its poll.':'';
-  if(!cur&&MEASURED){$('#votes-src').textContent='Past terms are the polls’ own monthly figures, before the election adjustment; the rings are the election results.'+wk+tap;return}
+  if(!cur&&MEASURED){$('#votes-src').textContent='Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', before the election adjustment; the rings are the election results.'+wk+tap;return}
   $('#votes-src').textContent=cur?'Dots are polls; lines are the model’s weekly estimates, each pollster’s lean taken out, with 95% bands. Rings are the 2025 count. Tap a dot for its poll, a number for its event.'
-    :'Past terms are monthly. Each month is moved by part of the polls’ miss at the term’s closing election, so the lines meet the results (rings).'+wk+tap;
+    :'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+'. Each month is moved by part of the polls’ miss at the term’s closing election, so the lines meet the results (rings).'+wk+tap;
 };
 const extKey=$('#ext-key'),btnPub=$('#cmp-pub'),btnExt=$('#cmp-ext');
 function paintKeys(){
@@ -2429,8 +2463,13 @@ function applyPv(){
 /* how past terms are drawn: through their election results (inferred), or the polls' own figures (measured) */
 const mBtns=$$('[data-measured]');
 function paintMeasured(){mBtns.forEach(b=>{const votesOne=!!b.closest('#votes');b.hidden=inCur(WIN,votesOne?undefined:'')||(!!GRP&&votesOne);b.setAttribute('aria-checked',String(MEASURED));$('span b',b).textContent=MEASURED?'Measured':'Inferred';
-  b.title=MEASURED?'Switch to inferred support: past terms moved toward their election results':'Switch to measured support: past terms left at the polls’ own figures'})}
+  b.title=MEASURED?'Switch to inferred support: past terms moved toward their election results':'Switch to measured support: past terms left at the polls’ own figures'});paintSmooth()}
 mBtns.forEach(b=>b.addEventListener('click',()=>{MEASURED=!MEASURED;paintMeasured();votesSrc();tppSrc();charts.forEach(c=>{c.clear();c.draw()})}));
+/* Smoothed: shown wherever past terms are drawn, and on both charts at once, like the reading switch */
+const sBtns=$$('[data-smooth]');
+function paintSmooth(){sBtns.forEach(b=>{const votesOne=!!b.closest('#votes');b.hidden=inCur(WIN,votesOne?undefined:'');b.setAttribute('aria-checked',String(SMOOTH));
+  b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)'})}
+sBtns.forEach(b=>b.addEventListener('click',()=>{SMOOTH=!SMOOTH;paintSmooth();votesSrc();tppSrc();charts.forEach(c=>{c.clear();c.draw()})}));
 paintMeasured();
 
 /* screen-reader tables, one row a month */

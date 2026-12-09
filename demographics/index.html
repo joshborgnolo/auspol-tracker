@@ -1198,7 +1198,7 @@ function chart(o){
   function draw(){
     if(o.use)o.use();
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
-    const narrow=W<560,S=o.scene(narrow);
+    const narrow=W<560,S=o.scene(narrow,W);
     const ticks=[];for(let v=Math.ceil(S.y0/S.ys-1e-9)*S.ys;v<=S.y1+1e-9;v+=S.ys)ticks.push(v);
     const tl=S.tick?ticks.map(S.tick):ticks.map((v,i)=>i===ticks.length-1?v+'%':String(v));
     const ML=Math.ceil(Math.max(...tl.map(s=>tw(s,'13px'))))+8;
