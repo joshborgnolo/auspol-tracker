@@ -1379,6 +1379,14 @@
     {
       "date": "2026-12-07",
       "label": "7 Dec 2026",
+      "kind": "lead",
+      "text": "Labor loses two-party-preferred lead over One Nation",
+      "party": "onp",
+      "detail": "The two-party preferred estimate is 49.7 for Labor and 50.3 for One Nation (Labor v One Nation, implied flows)."
+    },
+    {
+      "date": "2026-12-07",
+      "label": "7 Dec 2026",
       "kind": "finding",
       "text": "The month-on-month rise in Taylor’s net favourability is no longer statistically significant."
     },

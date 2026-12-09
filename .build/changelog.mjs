@@ -294,15 +294,18 @@ export function leadEntries(prevState, nextState, iso) {
         ? `Labor is level with or ahead of every other party on the primary vote again: ${order}.`
         : `Labor now trails ${primRank(pr).filter((k) => k !== "alp" && r1(pr[k]) > r1(pr.alp)).map((k) => PRIM_NAME[k]).join(" and ")} on the primary vote: ${order}.` });
   }
-  /* Both pairings are tracked independently once lead2pp exists on both
-     states. Before that migration, keep the original headline-only lane. */
-  const laneState = prevState.lead2pp && nextState.lead2pp;
-  const lanesOf = (st) => laneState
-    ? Object.entries(st.lead2pp).map(([pair, L]) => ({ pair, ...L }))
-    : st.lead ? [st.lead] : [];
-  const prevLeads = lanesOf(prevState);
-  for (const L of lanesOf(nextState)) {
-    const prev = prevLeads.find((p) => p.pair === L.pair);
+  /* Both pairings are tracked independently as soon as the new state has
+     lead2pp. On its first appearance, the older imp/pub/on readings supply
+     the comparison; otherwise a crossing on that very refresh would be lost. */
+  const nextLeads = nextState.lead2pp
+    ? Object.entries(nextState.lead2pp).map(([pair, L]) => ({ pair, ...L }))
+    : nextState.lead ? [nextState.lead] : [];
+  for (const L of nextLeads) {
+    const mapped = nextState.lead2pp && prevState.lead2pp && prevState.lead2pp[L.pair];
+    const legacy = !nextState.lead2pp ? null : L.pair === "alp_on" ? prevState.on : L.basis === "imp" ? prevState.imp : prevState.pub;
+    const prev = mapped ? { pair: L.pair, ...mapped }
+      : legacy != null ? { pair: L.pair, basis: L.basis, alp: legacy }
+      : prevState.lead && prevState.lead.pair === L.pair ? prevState.lead : null;
     const p2 = laborLeads2pp(prev), n2 = laborLeads2pp(L);
     if (p2 == null || n2 == null || !prev || prev.basis !== L.basis || p2 === n2) continue;
     const v = pairName(L.pair).replace("Labor v ", "");

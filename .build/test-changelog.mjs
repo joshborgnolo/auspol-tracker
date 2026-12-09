@@ -498,8 +498,12 @@ assert.match(initChangelog(W({ conf: CONF0 }), "2029-01-18").entries[0].text,
     "Labor loses two-party-preferred lead over the Coalition",
     "Labor loses two-party-preferred lead over One Nation",
   ], "both contests can change hands in one refresh");
-  assert.equal(diff(W({ lead2pp: null }), W(lanes(49.2, 49.8))).appended.filter((e) => e.kind === "lead").length, 0,
-    "adding the lane state does not invent a One Nation lead change");
+  assert.equal(ll({ lead2pp: null, imp: 52.2, on: 49.8 }, lanes(52.2, 49.8)).length, 0,
+    "unchanged legacy readings do not invent a lead change when the lane state arrives");
+  const migration = ll({ lead2pp: null, imp: 52.2, on: 50.4 }, lanes(52.2, 49.7));
+  assert.deepEqual(migration.map((e) => e.text), ["Labor loses two-party-preferred lead over One Nation"],
+    "the first refresh with the new state still catches a One Nation crossing");
+  assert.equal(migration[0].party, "onp");
 }
 
 console.log("test-changelog.mjs: OK (states, seed, poll/conf/flows/finding/meta entries, idempotence, the widened figures and findings, the confidence gauges, the More menu's gist)");
