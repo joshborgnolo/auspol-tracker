@@ -28107,6 +28107,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "2004-07-24",
+        "firm": "Galaxy",
+        "lnp": 45.5,
+        "alp": 39.5,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
+      },
+      {
         "date": "2004-07-25",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -28151,6 +28162,17 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "2004-08-07",
+        "firm": "Galaxy",
+        "lnp": 47,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "oth": 17,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
         "date": "2004-08-08",
         "firm": "Morgan",
         "lnp": 40,
@@ -28184,6 +28206,17 @@
         "tpp_alp": 54
       },
       {
+        "date": "2004-08-21",
+        "firm": "Galaxy",
+        "lnp": 43,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "oth": 18,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
         "date": "2004-08-22",
         "firm": "Morgan",
         "lnp": 39,
@@ -28193,6 +28226,17 @@
         "oth": 7,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5
+      },
+      {
+        "date": "2004-08-27",
+        "firm": "Galaxy",
+        "lnp": 46,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2004-08-29",
@@ -28268,6 +28312,17 @@
         "grn": 8,
         "onp": 1,
         "oth": 4,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
+      },
+      {
+        "date": "2004-09-18",
+        "firm": "Galaxy",
+        "lnp": 45.5,
+        "alp": 39.5,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
         "tpp_lnp": 51,
         "tpp_alp": 49
       },
@@ -66176,7 +66231,8 @@
     "1998|ARS": "The Age of 5 October 1998 (p4, 'Now for a rare win: the tipsters get it right') tabulates the Bulletin's ARS poll as Coalition 40, Labor 39 and 49.5/50.5 on two-party; the 40/38 and 50 used here are from Morgan's exact-wave table of 30 September–1 October. The Age table prints no sample size.",
     "1998|Quadrant": "The Age of 5 October 1998 (p4) tabulates Quadrant as Coalition 41, Labor 43 and 49/51 on two-party, which matches the 29 September wave; the 42/42 and 50/50 used here are the later 30 September–1 October wave in Morgan's exact-wave table. The Age table prints no sample size.",
     "1980|Saulwick": "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such.",
-    "1980|McNair Anderson": "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. The Sydney Morning Herald, 17 Oct 1980, p1 prints the same 53-47 as Labor 'holding its lead', separately from the Age Poll's 54.2. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date."
+    "1980|McNair Anderson": "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. The Sydney Morning Herald, 17 Oct 1980, p1 prints the same 53-47 as Labor 'holding its lead', separately from the Age Poll's 54.2. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date.",
+    "2004|Galaxy": "The earlier 2004 waves (2004-07-24, 2004-08-07, 2004-08-21, 2004-08-27, 2004-09-18) come from the aeforecasts mirror: Labor and Coalition primaries and the 2PP as upstream prints them, with its Other column (Greens included) held in oth and no Greens share. Upstream marks the primaries of 2004-07-24, 2004-09-18 as estimated. Dates are upstream's midpoints."
   },
   "fallbackApproval": [
     {
