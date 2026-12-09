@@ -194,6 +194,11 @@ svg .big2 .pc{font-size:.46em;font-weight:500;letter-spacing:0}
 svg .vv{font-family:var(--sans);font-style:normal;fill:var(--mute)}
 svg .fs{fill:var(--mute)}
 svg .ab{font-size:12px;font-weight:600}
+.pickend{outline:none;cursor:pointer}
+.endpill{fill:var(--bg);stroke:var(--rule2);stroke-width:1}
+.pickend:hover .endpill{stroke:var(--c)}
+.pickend[aria-pressed=true] .endpill{fill:color-mix(in srgb,var(--c) 12%,var(--bg));stroke:var(--c);stroke-width:1.5}
+.pickend:focus-visible .endpill{stroke:var(--ink);stroke-width:2}
 svg .rf{font-size:12px;fill:var(--mute)}
 svg .en{font-size:11px;font-weight:600;fill:var(--ink2);stroke:none}
 svg .el{font-size:12px;fill:var(--ink2)}
@@ -284,17 +289,13 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .rival-toggle[data-r=on]{color:var(--on)}
 .rival-toggle[data-r=lnp]{background:color-mix(in srgb,var(--lnp) 10%,var(--bg))}
 .rival-toggle[data-r=on]{background:color-mix(in srgb,var(--on) 12%,var(--bg))}
-.tpp .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px}
-.tpp .hd .dek{grid-column:1/-1}
 .tpp .hd>h2{min-width:0}
 .rival-toggle:disabled{cursor:default}
-.tpp .ctl2>.hd-sw{height:auto;font:inherit;flex:none}
-@media(min-width:900px){.tpp .ctl2>.hd-sw>.rival-toggle{min-height:32px;padding:5px 10px;font-size:13.5px}}
 @media(max-width:899px){
   #flows .hd{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
   .tpp .hd{gap:8px}
   #flows .hd .dek{order:3;flex-basis:100%}
-  #flow-ctl,.tpp .hd-sw{margin:0 0 0 auto;flex:none}
+  #flow-ctl{margin:0 0 0 auto;flex:none}
   .rival-toggle{gap:4px;padding:4px 7px;font-size:12px}
   .rival-toggle::before{width:7px;height:7px}
 }
@@ -509,7 +510,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="wrap tpp">
     <header class="hd">
       <h2 id="tpp-h">{{tppHead}}</h2>
-      <div class="hd-sw"><button type="button" class="rival-toggle" id="tpp-rival-toggle" role="switch" aria-checked="false" aria-label="Switch to One Nation" data-r="lnp">Coalition</button></div>
       <p class="dek">{{tppDek}}</p>
     </header>
     <div class="ctl ctl2"><div class="win" data-win aria-label="Time window" role="group"></div>
@@ -885,7 +885,7 @@ function chart(o){
     const tl=S.tick?ticks.map(S.tick):ticks.map((v,i)=>i===ticks.length-1?v+'%':String(v));
     const ML=Math.ceil(Math.max(...tl.map(s=>tw(s,'13px'))))+8;
     const ends=S.ends||[];
-    const MR=!ends.length?10:narrow?Math.ceil(Math.max(...ends.map(e=>tw(e.abbr,'600 12px'))))+14:Math.ceil(Math.max(...ends.map(e=>Math.max(tw(e.name,'500 13px'),e.v!=null?tw(S.fmt?S.fmt(e.v):'00.0','600 15px'):0))))+22;
+    const MR=!ends.length?10:narrow?Math.ceil(Math.max(...ends.map(e=>tw(e.abbr,'600 12px'))))+14:Math.ceil(Math.max(...ends.map(e=>Math.max(tw(e.name,'500 13px'),e.v!=null?tw(S.fmt?S.fmt(e.v):'00.0','600 15px'):0))))+(ends.some(e=>e.pill)?32:22);
     const evs=S.events||[];
     const TIPH=34+(evs.length&&!narrow?8:0); // space below the two-line event readout
     const PW=W-ML-MR,x=v=>ML+PW*(v-S.x0)/(S.x1-S.x0);
@@ -1011,12 +1011,12 @@ function chart(o){
     if(ends.length){
       const ex=x(S.endX!=null?S.endX:S.x1),lab=ends.map(e=>({...e,y0:y(e.y)}));
       /* an end with a key is a button: its name picks its line out (o.pick) */
-      const pickable=(t,h,body)=>t.key==null?body:`<g class="pickend" data-pick="${esc(t.key)}" role="button" tabindex="0" aria-pressed="${!!t.pressed}" aria-label="Pick out ${esc(t.name)}"${t.op!=null?` opacity="${t.op}"`:''}><rect x="${P1(ex+4)}" y="${P1(t.y-h/2)}" width="${P1(Math.max(24,W-ex-4))}" height="${h}" fill="transparent"/>${body}</g>`;
-      if(narrow){const gap=Math.min(S.endGap||15,(PH-10)/Math.max(1,lab.length-1));relax(lab,gap,MT+6,MT+PH-4);lab.forEach(t=>{eg+=pickable(t,gap,`<text x="${P1(ex+8)}" y="${P1(t.y)}" dy=".35em" class="ab" style="fill:${t.color}">${esc(t.abbr)}</text>`)})}
+      const pickable=(t,h,body)=>t.key==null?body:`<g class="pickend" data-pick="${esc(t.key)}" role="button" tabindex="0" aria-pressed="${!!t.pressed}" aria-label="${esc(t.aria||'Pick out '+t.name)}"${t.color&&t.pill?` style="--c:${t.color}"`:''}${t.op!=null?` opacity="${t.op}"`:''}><rect x="${P1(ex+4)}" y="${P1(t.y-h/2)}" width="${P1(Math.max(24,W-ex-4))}" height="${h}" fill="transparent"/>${body}</g>`;
+      if(narrow){const gap=Math.min(S.endGap||15,(PH-10)/Math.max(1,lab.length-1));relax(lab,gap,MT+6,MT+PH-4);lab.forEach(t=>{eg+=pickable(t,gap,(t.pill?`<rect class="endpill" x="${P1(ex+3)}" y="${P1(t.y-11)}" width="${P1(tw(t.abbr,'600 12px')+10)}" height="22" rx="11"/>`:'')+`<text x="${P1(ex+8)}" y="${P1(t.y)}" dy=".35em" class="ab" style="fill:${t.color}">${esc(t.abbr)}</text>`)})}
       /* a scene whose names are one line each (S.endGap) stacks them closer than name-over-figure pairs */
       else{const L2=ends.map(e=>({...e,y0:y(e.y)})),gap=S.endGap?Math.min(S.endGap,(PH-10)/Math.max(1,L2.length-1)):32;relax(L2,gap,MT+10,MT+PH-(S.endGap?4:14));L2.forEach(t=>{
         if(Math.abs(t.y-t.y0)>3)eg+=`<path d="M${P1(ex+6)} ${P1(t.y0)}L${P1(ex+10)} ${P1(t.y0)}L${P1(ex+15)} ${P1(t.y)}" fill="none" style="stroke:${t.color}" stroke-width="1" stroke-opacity=".8"${t.op!=null?` opacity="${t.op}"`:''}/>`;
-        eg+=pickable(t,Math.min(28,gap),t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`)})}
+        eg+=pickable(t,Math.min(28,gap),(t.pill?`<rect class="endpill" x="${P1(ex+8)}" y="${P1(t.y-22)}" width="${P1(Math.max(tw(t.name,'500 13px'),tw((S.fmt||f1)(t.v),'600 15px'))+22)}" height="39" rx="12"/>`:'')+(t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`))})}
       ends.forEach(e=>{if(e.dot!==false)eg+=`<circle cx="${P1(ex)}" cy="${P1(y(e.y))}" r="4" style="fill:${e.color}" stroke="var(--bg)" stroke-width="2"${e.op!=null?` opacity="${e.op}"`:''}/>`});
     }
     /* a name at each line's own last point (lines that stop on different dates), above it, else the
@@ -1428,7 +1428,10 @@ function tppScene(narrow,W=600){
       S.stops.push({x:GX[i],label:fdate(G[i]),sub:ev?ev.s:'',items})}
     const mv=M.pts[M.pts.length-1].y,ov=O.pts[O.pts.length-1].y;
     const mc=curOnly?main:'lnp',oc=curOnly?OTH:'on',ab=c=>'v '+(c==='lnp'?'L/NP':'ON');
-    S.ends=[{color:RCOL[mc],y:mv,name:'v '+RNAME[mc],abbr:ab(mc),v:mv},{color:RCOL[oc],y:ov,name:'v '+RNAME[oc],abbr:ab(oc),v:ov}];
+    /* in a window of this term only, each end is a tag that picks its contest (the tpp chart's pick) */
+    const tag=curOnly&&hasTppRival(),mk=(c,y)=>({color:RCOL[c],y,name:'v '+RNAME[c],abbr:ab(c),v:y,...(tag?{key:c,pressed:c===mc,pill:true,aria:'Show Labor v '+RNAME[c]}:{})});
+    S.ends=[mk(mc,mv),mk(oc,ov)];
+    if(tag)S.endGap=narrow?24:46;
     S.endX=NOWX;
   }
   if(!curOnly){
@@ -1676,7 +1679,11 @@ document.addEventListener('keydown',e=>{if(CMP&&e.key==='Escape'){e.preventDefau
 new ResizeObserver(()=>{if(CMP)drawCompare()}).observe(cmpFig);
 
 /* ---------- section 3: Labor's two-party vote, week by week ---------- */
-const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,'')});
+/* the two end tags pick the contest: both lines are always drawn, the picked one with its band and dots */
+const tppTags=()=>{const [a]=winRange(WIN,'');return a>=CUR.a-1e-6&&hasTppRival()};
+const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,''),
+  pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)},
+  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+', tap the other tag to switch':''});
 const charts=[votes,tpp];
 paintWinBars();
 /* does the window reach into this term? a past term's window ends on the election that opened it */
@@ -1716,11 +1723,7 @@ const votesSrc=()=>{
 };
 const extKey=$('#ext-key'),btnPub=$('#cmp-pub'),btnExt=$('#cmp-ext');
 function paintKeys(){
-  const cur=inCur(WIN,''),enabled=hasTppRival(),rival=enabled?RIV:'lnp',toggle=$('#tpp-rival-toggle'),next=rival==='lnp'?'One Nation':'Coalition';
-  toggle.disabled=!enabled;toggle.dataset.r=rival;toggle.textContent=FNAME[rival];
-  toggle.setAttribute('aria-checked',String(enabled&&rival==='on'));
-  toggle.setAttribute('aria-label',enabled?'Switch to '+next:'Coalition: One Nation is unavailable for this time window');
-  toggle.title=enabled?'Switch to '+next:'One Nation is unavailable for this time window';
+  const cur=inCur(WIN,''),enabled=hasTppRival(),rival=enabled?RIV:'lnp';
   btnPub.disabled=btnExt.disabled=!cur;
   btnPub.parentNode.classList.toggle('past',!cur);
   btnPub.setAttribute('aria-checked',String(CMP_PUB));btnExt.setAttribute('aria-checked',String(CMP_EXT));
@@ -1956,12 +1959,6 @@ function drawFlows(){
   flowNote();flowSrc();
 }
 new ResizeObserver(drawFlows).observe($('#flows'));
-function placeRival(){
-  const box=$('.tpp .hd-sw'),header=$('#tpp .hd'),row=$('#tpp .ctl2');
-  if(matchMedia('(max-width:899px)').matches){if(box.parentElement!==header)header.insertBefore(box,header.querySelector('.dek'))}
-  else if(box.parentElement!==row||box.nextElementSibling!==row.querySelector('.opts'))row.insertBefore(box,row.querySelector('.opts'));
-}
-new ResizeObserver(placeRival).observe($('#tpp'));placeRival();
 /* the contest: one choice for both lead pages */
 function setRiv(r){
   $$('.rival-toggle').forEach(toggle=>{toggle.dataset.r=r;toggle.textContent=FNAME[r];

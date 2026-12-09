@@ -157,6 +157,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
 .rival-pick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}
 .poll-col{width:16%}.date-col{width:15%}.sample-col{width:10%}
+.lanes .poll-col{width:15%}.lanes .date-col{width:12%}.lanes .sample-col{width:9%}.lanes .lf{width:14%}.lanes .ls{width:7.5%}
+.groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:2px 6px 6px 14px;border-bottom:3px solid var(--rule2)}
+.groups th>i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+.groups .g-lnp{border-bottom-color:var(--lnp)}.groups .g-lnp>i{color:var(--lnp)}.groups .g-on{border-bottom-color:var(--on)}.groups .g-on>i{color:var(--on)}
+.lanes .headings th:nth-child(7),.lanes .poll>td:nth-child(7){padding-left:14px}
 .ledger>thead{position:sticky;top:calc(var(--navh) + env(safe-area-inset-top));z-index:4;background:var(--bg)}
 .month-title th{text-align:left;font-weight:400;padding:12px 0 8px}
 .month-title h2{display:inline;font:400 22px/1.2 var(--serif);letter-spacing:-.02em}
@@ -428,8 +433,18 @@ const ppmOf=p=>{const s=(p.ppms&&p.ppms[0])||p.ppm;if(!s)return null;const ks=['
 
 /* ---------- facets ---------- */
 let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age';
-const tpKey=()=>CONTEST==='lnp'?(BASIS==='imp'?'i':'t'):(BASIS==='imp'?'io':'to');
-const ydKey=()=>CONTEST==='lnp'?(BASIS==='imp'?'imp':'lnp'):(BASIS==='imp'?'onimp':'onp');
+const tpKeyOf=c=>c==='lnp'?(BASIS==='imp'?'i':'t'):(BASIS==='imp'?'io':'to');
+const ydKeyOf=c=>c==='lnp'?(BASIS==='imp'?'imp':'lnp'):(BASIS==='imp'?'onimp':'onp');
+const tpKey=()=>tpKeyOf(CONTEST);
+/* on a wide screen the 2PP facet draws both contests side by side, so nothing needs switching; the compact
+   layout keeps one contest at a time behind the Labor v pill */
+const LANES=()=>F==='twopp'&&!compact.matches;
+/* one contest's three cells: the two-party figure, the poll's lean on the line at its fieldwork, and its house's lean */
+const tpCells=(p,c)=>{const v=p[tpKeyOf(c)],ab=c==='lnp'?'v L/NP':'v ON';
+  if(v==null)return [`<span class="f"><i>${ab}</i><b style="--c:var(--mute)">–</b></span>`,'<span class="f"><i>lean</i><b style="--c:var(--mute)">–</b></span>','<span class="f"><i>house</i><b style="--c:var(--mute)">–</b></span>'];
+  const y=p.yd&&p.yd[ydKeyOf(c)],lean=y?v-y[0]:null,he=y?y[1]:null,rc=c,pub=BASIS==='imp'?p[c==='lnp'?'t':'to']:null;
+  return [`<span class="f"><i>${ab}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}</span>`
+    ,`<span class="f"><i>lean</i><b style="--c:${lean==null||Math.abs(lean)<.05?'var(--ink2)':lean>0?'var(--alp)':'var(--'+rc+')'}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:var(--ink2)">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
 function ranges(p){
   if(!p.cons)return [];
@@ -443,11 +458,10 @@ function ranges(p){
 const FACETS={
   primary:{label:'Primary',rows:()=>POLLS.filter(p=>consideration?p.cons:p.p&&Object.keys(p.p).length),cols:()=>[...ORDER.map(k=>NAME[k]),consideration?'Response':'Undecided'],
     hay:p=>consideration&&p.cons?ranges(p).map(([shares,label])=>label+' '+Object.values(shares).join(' ')).join(' '):ORDER.map(k=>num(p.p[k])).join(' ')},
-  twopp:{label:'2PP',rows:()=>POLLS.filter(p=>p[tpKey()]!=null),cols:()=>['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],
-    fig:p=>{const v=p[tpKey()],y=p.yd&&p.yd[ydKey()],lean=y?v-y[0]:null,he=y?y[1]:null,rc=CONTEST==='lnp'?'lnp':'on',pub=BASIS==='imp'?p[CONTEST==='lnp'?'t':'to']:null;
-      return [`<span class="f"><i>${CONTEST==='lnp'?'v L/NP':'v ON'}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}</span>`
-        ,`<span class="f"><i>lean</i><b style="--c:${lean==null||Math.abs(lean)<.05?'var(--ink2)':lean>0?'var(--alp)':'var(--'+rc+')'}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:var(--ink2)">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]},
-    hay:p=>num(p[tpKey()])},
+  twopp:{label:'2PP',rows:()=>POLLS.filter(p=>LANES()?p[tpKeyOf('lnp')]!=null||p[tpKeyOf('on')]!=null:p[tpKey()]!=null),
+    cols:()=>LANES()?['2PP','Lean','House lean','2PP','Lean','House lean']:['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],
+    fig:p=>LANES()?[...tpCells(p,'lnp'),...tpCells(p,'on')]:tpCells(p,CONTEST),
+    hay:p=>LANES()?[p[tpKeyOf('lnp')],p[tpKeyOf('on')]].filter(v=>v!=null).map(num).join(' '):num(p[tpKey()])},
   leaders:{label:'Leaders',rows:()=>POLLS.filter(p=>ppmOf(p)||LEAD.some(([k])=>netOf(p,k))),cols:()=>['Better PM','Alb','Tay','Han'],
     fig:p=>{const pp=ppmOf(p);const cells=[`<span class="f"><i>better PM</i>${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${LEAD.find(l=>l[0]===k)[2]})">${num(pp.s[k])}</b>`).join('')+`<span class="lab">${esc(pp.lab)}</span>`:'<b>–</b><span class="lab">not asked</span>'}</span>`];
       LEAD.forEach(([k,nm,c])=>{const n=netOf(p,k);cells.push(`<span class="f"><i>${nm}</i><b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}${n&&n.fav?'<span class="lab">favourability</span>':''}</span>`)});return cells},
@@ -525,7 +539,7 @@ function setIntervals(){
   document.body.classList.toggle('intervals-on',intervalSwitch.checked);
 }
 intervalSwitch.addEventListener('change',()=>{intervalPreference=intervalSwitch.checked;setIntervals()});
-compact.addEventListener('change',setIntervals);setIntervals();
+compact.addEventListener('change',()=>{setIntervals();if(F==='twopp'){fillHouses();render()}});setIntervals();
 
 const sortSelect=$('#sort');
 function fieldDate(p){return p.conf?p.fieldEnd||'':p.tbc?'':p.d}
@@ -555,7 +569,8 @@ function render(){
   const rows=all.filter(p=>(!house||p.h===house)&&terms.every(term=>hayOf(p).includes(term)));
   rows.sort((a,b)=>sortDate(b).localeCompare(sortDate(a))||b.d.localeCompare(a.d)||a.h.localeCompare(b.h));
   document.body.dataset.f=F;
-  $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F);
+  const lane=LANES();
+  $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F||(lane&&e.classList.contains('rival-pick')));
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek');fd.hidden=!FDEK[F];fd.textContent=FDEK[F]||'';
   const showingConsideration=consideration&&F==='primary';
@@ -581,7 +596,7 @@ function render(){
   const tables=[];
   for(const [ym,list] of months){
     const month=monthLabel(ym);
-    tables.push(`<table class="ledger" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map(()=>'<col>').join('')}</colgroup><thead><tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr><tr class="headings"><th scope="col">Pollster</th><th scope="col">${dateLabel}</th><th scope="col">Sample</th>${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount)).join('')}</tbody></table>`);
+    tables.push(`<table class="ledger${lane?' lanes':''}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:'<col>').join('')}</colgroup><thead><tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings"><th scope="col">Pollster</th><th scope="col">${dateLabel}</th><th scope="col">Sample</th>${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount)).join('')}</tbody></table>`);
   }
   $('#list').innerHTML=tables.join('')||'<p class="empty">No matches. Try another pollster or search term.</p>';
 }

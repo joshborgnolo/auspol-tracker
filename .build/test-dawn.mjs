@@ -753,14 +753,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/<clipPath id="\$\{cid\}"><rect x="\$\{ML\}" y="\$\{MT-8\}" width="\$\{PW\}"/.test(html), "lines and bands clip at the plot's edges");
   ok(!html.includes("cursor:crosshair"), "chart hover has no crosshair cursor");
   ok(html.includes('svg .vv{font-family:var(--sans);font-style:normal;fill:var(--mute)}'), "the chart's v separators use upright Commissioner");
-  ok(!html.includes("data-duel") && /<h2 id="tpp-h">[^<]*<\/h2>\s*<div class="hd-sw"><button type="button" class="rival-toggle" id="tpp-rival-toggle"/.test(html) && (html.match(/class="rival-toggle"/g) || []).length === 2, "one contest pill in the 2PP heading row at every width, no text toggle");
-  ok(/\.hd-sw\{display:flex;align-items:center;height:1\.06em;margin:0;font:400 clamp\(25px,min\(7\.3vw,4\.6vh\),46px\)\/1\.06 var\(--serif\)\}/.test(html) && html.includes("h2{font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif);"), "the pill's box is one heading line tall in the heading's font, so it centres on that line");
+  ok(!html.includes("data-duel") && !html.includes("tpp-rival-toggle") && (html.match(/class="rival-toggle"/g) || []).length === 1, "the 2PP heading carries no contest pill: the flows panel keeps the only one");
+  ok(html.includes("pickend") && html.includes('class="endpill"') && /mk=\(c,y\)=>\(\{[^}]*key:c,pressed:c===mc,pill:true/.test(html.replace(/\s+/g, " ")) && html.includes("pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)}"), "the 2PP chart's two end tags are the contest switch, and picking one runs the shared setRiv");
+  ok(/\.hd-sw\{display:flex;align-items:center;height:1\.06em;margin:0;font:400 clamp\(25px,min\(7\.3vw,4\.6vh\),46px\)\/1\.06 var\(--serif\)\}/.test(html) && html.includes("h2{font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif);"), "the flows panel's pill box is one heading line tall in the heading's font, so it centres on that line");
   ok(/\.rival-toggle\{[^}]*padding:5px 9px;[^}]*font:500 13px/.test(html) && /@media\(max-width:899px\)\{[^@]*\.rival-toggle\{gap:4px;padding:4px 7px;font-size:12px\}/.test(html), "full-size pill on wide screens, the smaller one only on phones");
   const polls = fs.readFileSync(path.join(path.dirname(r.file), "polls/index.html"), "utf8");
   ok(/<label class="pick"><span class="pl">Take&nbsp;<\/span><select id="house">/.test(polls) && /\.pick\{position:relative/.test(polls), "the polls page's pollster menu uses Take");
   ok(polls.includes('<option value="">all pollsters</option>') && !/Every pollster|\(\$\{n\}\)/.test(polls), "the polls page's pollster menu carries no counts");
   ok(html.includes('Math.round(fB*.4)'), "the Sankey separator uses the smaller size");
-  ok(html.includes(".tpp .ctl2>.hd-sw>.rival-toggle{min-height:32px") && html.includes("row.insertBefore(box,row.querySelector('.opts'))"), "the compact pill and inferred support follow the year selector on desktop");
+  ok(!html.includes("placeRival") && html.includes("S.endGap=narrow?24:46"), "the end tags keep their own gap, and nothing moves a pill about the page");
   ok(html.includes('#tpp:has(#cmp-pub[aria-checked="true"]):has(#cmp-ext[aria-checked="true"])') && html.includes("var(--ext) + 57px") && !html.includes(".tpp .keys{min-height:84px"), "comparison rows expand their panel instead of shrinking the originally taller plot");
   ok(html.includes("svg.onclick=e=>") && html.includes("if(i===chosen)clear()") && html.includes("if(!svg.contains(e.target))clear()"), "repeat and outside clicks clear a selected ribbon");
   ok(html.includes("const MT=TIPH+EVH+GVH+(evs.length&&!narrow?8:0)") && html.includes("const GVH=S.evRich&&"), "eight extra pixels after desktop event labels, and only there");

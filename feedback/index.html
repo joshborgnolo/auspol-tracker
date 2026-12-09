@@ -207,6 +207,11 @@ svg .big2 .pc{font-size:.46em;font-weight:500;letter-spacing:0}
 svg .vv{font-family:var(--sans);font-style:normal;fill:var(--mute)}
 svg .fs{fill:var(--mute)}
 svg .ab{font-size:12px;font-weight:600}
+.pickend{outline:none;cursor:pointer}
+.endpill{fill:var(--bg);stroke:var(--rule2);stroke-width:1}
+.pickend:hover .endpill{stroke:var(--c)}
+.pickend[aria-pressed=true] .endpill{fill:color-mix(in srgb,var(--c) 12%,var(--bg));stroke:var(--c);stroke-width:1.5}
+.pickend:focus-visible .endpill{stroke:var(--ink);stroke-width:2}
 svg .rf{font-size:12px;fill:var(--mute)}
 svg .en{font-size:11px;font-weight:600;fill:var(--ink2);stroke:none}
 svg .el{font-size:12px;fill:var(--ink2)}
@@ -297,17 +302,13 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .rival-toggle[data-r=on]{color:var(--on)}
 .rival-toggle[data-r=lnp]{background:color-mix(in srgb,var(--lnp) 10%,var(--bg))}
 .rival-toggle[data-r=on]{background:color-mix(in srgb,var(--on) 12%,var(--bg))}
-.tpp .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:24px}
-.tpp .hd .dek{grid-column:1/-1}
 .tpp .hd>h2{min-width:0}
 .rival-toggle:disabled{cursor:default}
-.tpp .ctl2>.hd-sw{height:auto;font:inherit;flex:none}
-@media(min-width:900px){.tpp .ctl2>.hd-sw>.rival-toggle{min-height:32px;padding:5px 10px;font-size:13.5px}}
 @media(max-width:899px){
   #flows .hd{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
   .tpp .hd{gap:8px}
   #flows .hd .dek{order:3;flex-basis:100%}
-  #flow-ctl,.tpp .hd-sw{margin:0 0 0 auto;flex:none}
+  #flow-ctl{margin:0 0 0 auto;flex:none}
   .rival-toggle{gap:4px;padding:4px 7px;font-size:12px}
   .rival-toggle::before{width:7px;height:7px}
 }
