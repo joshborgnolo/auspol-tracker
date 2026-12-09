@@ -997,7 +997,7 @@ function chart(o){
       s+=`<path class="series" d="${d}" fill="none" style="stroke:${l.color}" stroke-width="${l.w||2.25}" stroke-linejoin="round" stroke-linecap="round"${l.dash?` stroke-dasharray="${l.dash}"`:''}${l.op!=null?` stroke-opacity="${l.op}"`:''}/>`}
     s+=`</g><g clip-path="url(#${cid}m)">`;
     /* a ring is a count inside the window: a past term reaching past the edge doesn't bring half a ring with it */
-    for(const r of S.rings||[])if(r.x>=S.x0-1e-6&&r.x<=S.x1+1e-6)s+=`<circle class="series-dot" cx="${P1(x(r.x))}" cy="${P1(y(r.y))}" r="${r.r||4.5}" fill="var(--bg)" style="stroke:${r.color}" stroke-width="${r.r&&r.r<4?1.5:2}"/>`;
+    for(const r of S.rings||[])if(r.x>=S.x0-1e-6&&r.x<=S.x1+1e-6)s+=`<circle class="series-dot" cx="${P1(x(r.x))}" cy="${P1(y(r.y))}" r="${r.r||4.5}" fill="var(--bg)" style="stroke:${r.color}" stroke-width="${r.r&&r.r<2.5?1.25:r.r&&r.r<4?1.5:2}"/>`;
     s+='</g>';
     /* names for lines with no label at the right edge (past leaders), the longest line first: at its
        middle, else further along it, above the line or below, wherever no other name is */
@@ -1379,6 +1379,8 @@ function primScene(narrow,W=600){
   if(g&&BORN[GRP]){S.compare=GRP;S.stops.forEach(t=>{t.sub=[t.sub,agesAt(GRP,t.x)].filter(Boolean).join(' · ');t.go=true})}
   const ys=[...(S.yAlt||[]),...(S.pop?S.pop.pts.map(p=>p.y):[]),...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(b=>b.pts.map(p=>p.hi)),...S.dots.map(d=>d.y),...S.rings.map(r=>r.y)];
   S.y0=0;S.y1=Math.max(40,Math.ceil(Math.max(...ys,0)/10)*10);
+  /* a phone's All view packs four parties' rings into every election: smaller rings keep each result readable */
+  if(narrow&&WIN.kind==='all')S.rings.forEach(r=>{r.r=2.25});
   return S;
 }
 
