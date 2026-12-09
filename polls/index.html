@@ -177,6 +177,10 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .interval-toggle[hidden]{display:none}
 .interval-toggle input{accent-color:var(--ink);margin:0}
 
+.offcut-family+.offcut-family{margin-top:34px}
+.offcut-head{margin:0 0 8px}
+.offcut-head h2{margin:0;font:400 26px/1.2 var(--serif);letter-spacing:-.02em}
+.offcut-head p{margin:3px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
 .ledger+.ledger{margin-top:18px}
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
@@ -737,14 +741,14 @@ const gapMoe=(p,pr,k)=>{const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],v
 /* ---------- the facets' readings: the site's rules ---------- */
 /* the vote by group: two of a poll's own groups, tried in order (d1a1d215 DEM_SPLITS / demPairOf) */
 const OFFCUTS=[
-  ["birth", "Birth country", [["Vietnam", "Australia", "Vietnam-born v Australia-born"], ["Mainland China", "Australia", "China-born v Australia-born"], ["South Africa", "Australia", "South Africa-born v Australia-born"], ["United Kingdom", "Australia", "UK-born v Australia-born"]]],
-  ["religion", "Religion", [["Christian", "No religion", "Christian v no religion"], ["Protestant", "No religion", "Protestant v no religion"]]],
-  ["working", "Working status", [["Full time", "Retired", "Full time v retired"]]],
-  ["children", "Children at home", [["Children under 18", "No children", "Children at home v none"]]],
-  ["class", "Self-assessed class", [["Working class", "Well off", "Working class v well off"]]],
-  ["electorate", "Tasmanian electorates", [["Braddon", "Clark", "Braddon v Clark"]]],
-  ["occupation", "Occupation", [["Professional and managerial", "Blue collar", "Managerial v blue collar"]]],
-  ["stress", "Financial stress", [["No stress at all", "A great deal of stress", "No stress v a great deal of stress"]]],
+  {id:"birth",label:"Birth country",sub:"Seven months of Roy Morgan interviews pooled, Jan–Jul 2026",pairs:[["Vietnam", "Australia", "Vietnam-born v Australia-born"], ["Mainland China", "Australia", "China-born v Australia-born"], ["South Africa", "Australia", "South Africa-born v Australia-born"], ["United Kingdom", "Australia", "UK-born v Australia-born"]]},
+  {id:"religion",label:"Religion",sub:"Newspoll’s pooled quarterly polls and RedBridge/Accent’s one-off cut",pairs:[["Christian", "No religion", "Christian v no religion"], ["Protestant", "No religion", "Protestant v no religion"]]},
+  {id:"working",label:"Working status",sub:"Newspoll’s pooled quarterly polls and YouGov’s own weekly cut",pairs:[["Full time", "Retired", "Full time v retired"]]},
+  {id:"children",label:"Children at home",sub:"YouGov’s weekly cut, 24 Mar 2026 on",pairs:[["Children under 18", "No children", "Children at home v none"]]},
+  {id:"class",label:"Self-assessed class",sub:"YouGov’s weekly cut, 10 Feb 2026 on",pairs:[["Working class", "Well off", "Working class v well off"]]},
+  {id:"electorate",label:"Tasmanian electorates",sub:"EMRS’s one-off seat cut from the February 2026 federal wave",pairs:[["Braddon", "Clark", "Braddon v Clark"]]},
+  {id:"occupation",label:"Occupation",sub:"RedBridge/Accent’s one-off cut from the October 2025 report",pairs:[["Professional and managerial", "Blue collar", "Managerial v blue collar"]]},
+  {id:"stress",label:"Financial stress",sub:"RedBridge/Accent’s one-off cut from the October 2025 report",pairs:[["No stress at all", "A great deal of stress", "No stress v a great deal of stress"]]},
 ];
 const SPLITS=[
   {id:'age',label:'Age',pairs:[['18–34','55+','18–34 v 55+'],['Gen Z','Boomers','Gen Z v boomers'],['18–34','65+','18–34 v 65+'],['18–34','50+','18–34 v 50+']]},
@@ -753,11 +757,13 @@ const SPLITS=[
   {id:'place',label:'Place',pairs:[['Inner metro','Rural','Inner metro v rural'],['Inner metro','Regional or rural','Inner metro v regional'],['Capital cities','Regional/rural areas','Capital v regional/rural']]},
   {id:'home',label:'Home',pairs:[['Renting','Own outright','Renters v owners'],['Renting and other','Own outright','Renters v owners']]},
   {id:'income',label:'Income',pairs:[['$150k+','Under $50k','$150k+ v <$50k'],['$125k+','Under $45k','$125k+ v <$45k'],['$100k or more','Under $100k','$100k+ v <$100k'],['$3,000+ a week','Under $1,000 a week','$3k+ v <$1k a week']]},
-  {id:'country',label:'Offcuts',pairs:OFFCUTS.flatMap(family=>family[2])},
+  {id:'country',label:'Offcuts',pairs:OFFCUTS.flatMap(family=>family.pairs)},
 ];
 const groupsOf=p=>{const g=p.grp;if(!g)return null;const m={};for(const rows of Object.values(g.d||{}))for(const [lab,v] of rows)m[lab]=Object.fromEntries(PK.map((k,i)=>[k,v[i]]));
   (g.v||[]).forEach((v,i)=>{const lab=DATA.groups[i];if(v&&!m[lab]&&!(g.ar||[]).includes(lab))m[lab]=Object.fromEntries(PK.map((k,j)=>[k,v[j]]))});return m};
-const pairOf=(p,split)=>{const sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;if(!m)return null;const pairs=split==='country'&&offcutSel.value?OFFCUTS.find(([id])=>id===offcutSel.value)[2]:sp.pairs;for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};return null};
+const pairOf=(p,split,famId)=>{const sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;if(!m)return null;
+  const family=split==='country'&&(famId||offcutSel.value),pairs=family?OFFCUTS.find(f=>f.id===family).pairs:sp.pairs;
+  for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
 const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null};
@@ -827,7 +833,7 @@ function sampleMarkup(p){
 }
 const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
-offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
+offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 tabs.innerHTML=Object.entries(FACETS).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
 splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${s.id==='country'?'Offcuts':'Split by '+s.label.toLowerCase()}</option>`).join('');
 function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
@@ -893,11 +899,11 @@ function dateCells(p){
   return published?{main:stamp?release:'Unknown',sub:field?'Fieldwork '+fieldwork:'Fieldwork unknown',mobile:stamp?'Published '+release:'Publication date unknown'}
     :{main:fieldwork,sub:stamp?'Published '+release:'Publication date unknown',mobile:field?fieldwork:'Fieldwork unknown'};
 }
-function rowMarkup(p,colCount){
-  const id=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
+function rowMarkup(p,colCount,family){
+  const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
   const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
-  return `<tr class="poll" id="p-${id}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small></td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -918,21 +924,27 @@ function render(){
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length+' of '+all.length:rows.length;
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
-  const months=new Map();
-  for(const p of rows){
-    const month=sortDate(p).slice(0,7);
-    if(!months.has(month))months.set(month,[]);
-    months.get(month).push(p);
-  }
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const headers=labels.map((label,i)=>{
     const abbr=F==='primary'&&i<ORDER.length?`<abbr title="${esc(label)}">${ABBR[ORDER[i]]}</abbr>`:'';
     return `<th scope="col" class="measure-head"><span>${esc(label)}</span>${abbr}</th>`;
   }).join('');
-  const tables=[];
-  for(const [ym,list] of months){
-    const month=monthLabel(ym);
-    tables.push(`<table class="ledger${lane?' lanes':''}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:'<col>').join('')}</colgroup><thead><tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings"><th scope="col">Pollster</th><th scope="col">${dateLabel}</th><th scope="col">Sample</th>${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount)).join('')}</tbody></table>`);
+  const tables=[],byFamily=F==='demographics'&&SPLIT==='country';
+  const groups=byFamily?OFFCUTS.filter(f=>!offcutSel.value||f.id===offcutSel.value).map(f=>[f,rows.filter(p=>pairOf(p,'country',f.id))]):[[null,rows]];
+  for(const [family,list] of groups){
+    if(family&&!list.length)continue;
+    if(family)tables.push(`<section class="offcut-family" id="offcut-${family.id}" aria-labelledby="offcut-${family.id}-title"><header class="offcut-head"><h2 id="offcut-${family.id}-title">${esc(family.label)}</h2><p>${esc(family.sub)}</p></header>`);
+    const months=new Map();
+    for(const p of list){
+      const month=sortDate(p).slice(0,7);
+      if(!months.has(month))months.set(month,[]);
+      months.get(month).push(p);
+    }
+    for(const [ym,list] of months){
+      const month=monthLabel(ym);
+      tables.push(`<table class="ledger${lane?' lanes':''}" aria-label="${esc(measure+', '+month)}"><colgroup><col class="poll-col"><col class="date-col"><col class="sample-col">${labels.map((_,i)=>lane?`<col class="${i%3?'ls':'lf'}">`:'<col>').join('')}</colgroup><thead><tr class="month-title"><th colspan="${colCount}"><h2>${month}</h2><span>${list.length} ${noun}${list.length===1?'':'s'}</span></th></tr>${lane?'<tr class="groups"><td colspan="3"></td><th colspan="3" scope="colgroup" class="g-lnp"><i></i>Labor v Coalition</th><th colspan="3" scope="colgroup" class="g-on"><i></i>Labor v One Nation</th></tr>':''}<tr class="headings"><th scope="col">Pollster</th><th scope="col">${dateLabel}</th><th scope="col">Sample</th>${headers}</tr></thead><tbody>${list.map(p=>rowMarkup(p,colCount,family)).join('')}</tbody></table>`);
+    }
+    if(family)tables.push('</section>');
   }
   $('#list').innerHTML=tables.join('')||'<p class="empty">No matches. Try another pollster or search term.</p>';
 }
@@ -1057,7 +1069,7 @@ function detail(p){
   return (first?first[1]:'')+more+'<details><summary>Sources and fieldwork</summary><div>'+b.join('')+'</div></details>'+sec.map(([k,html])=>'<details><summary>'+esc(facetTitle[k])+'</summary><div>'+html+'</div></details>').join('');
 }
 function toggle(li,open){
-  const btn=$('button',li),d=li.nextElementSibling,pool=F==='confidence'?CONF:POLLS,p=pool.find(r=>'p-'+r.k===li.id);if(!p)return;
+  const btn=$('button',li),d=li.nextElementSibling,pool=F==='confidence'?CONF:POLLS,p=pool.find(r=>r.k===li.dataset.poll);if(!p)return;
   const on=open==null?btn.getAttribute('aria-expanded')!=='true':open;
   if(on&&!$('.det',d).hasChildNodes())$('.det',d).innerHTML=detail(p);
   li.classList.toggle('open',on);
