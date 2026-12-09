@@ -1254,11 +1254,15 @@
    "weighting": null,
    "weightingTier": null,
    "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only.",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only. The Bulletin's 15 March post-election comparison instead prints ALP 51.5, L-NCP 42, Democrats 5 and Others 1.5 for ANOP on 27–28 February, while the Herald has 53.5, 40, 5.5 and 1. Those differing published figures are retained rather than averaged or silently reconciled.",
    "sources": [
     {
      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
      "label": "Herald, 4 Mar 1983"
+    },
+    {
+     "url": "https://nla.gov.au/nla.obj-1604878659",
+     "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
     }
    ]
   },
@@ -1271,11 +1275,15 @@
    "weighting": null,
    "weightingTier": null,
    "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum.",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum. The Bulletin's 15 March post-election comparison separately identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. That differs in its reported date and figures from the Herald's 27 February table, whose sample is 2,000 with 7% undecided. The later report does not settle whether this is a separate wave or reconcile the records, so it is neither used to transfer the sample nor to assign telephone as this dated row's mode.",
    "sources": [
     {
      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
      "label": "Herald, 4 Mar 1983"
+    },
+    {
+     "url": "https://nla.gov.au/nla.obj-1604878659",
+     "label": "Bulletin, 15 Mar 1983 (separate 2 Mar Spectrum telephone report)"
     }
    ]
   },
@@ -1288,11 +1296,15 @@
    "weighting": null,
    "weightingTier": null,
    "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson.",
+   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson. The Bulletin's 15 March comparison prints ALP 51, L-NCP 43, Democrats 5 and Others 1 for McNair/APOP, whereas the Herald has 52, 41 and 7, with Others blank and others and undecided distributed. Those different published reports remain distinct; neither is used to rewrite the other's chosen figures.",
    "sources": [
     {
      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
      "label": "Herald, 4 Mar 1983"
+    },
+    {
+     "url": "https://nla.gov.au/nla.obj-1604878659",
+     "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
     }
    ]
   },

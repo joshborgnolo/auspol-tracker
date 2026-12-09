@@ -1655,6 +1655,18 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
   ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("reports 2,500"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
+  const bulletin83 = "https://nla.gov.au/nla.obj-1604878659";
+  for (const [firm, n, field] of [["ANOP", 1820, "27–28 Feb"], ["Spectrum", 2000, "27 Feb"], ["McNair Anderson", 2183, "26–27 Feb"]]) {
+    const r = methodOf(1983, firm);
+    eq(r.n, n, `1983 ${firm}: the Bulletin comparison does not replace the dated row's sample`);
+    eq(r.mode, null, `1983 ${firm}: the differing later reports do not supply an exact-wave mode`);
+    eq(r.field, field, `1983 ${firm}: the established SMH fieldwork remains intact`);
+    ok(r.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("15 Mar 1983")) && run("methodPanel", r, 1983).includes(bulletin83), `1983 ${firm}: the Bulletin's post-election comparison reaches its Details panel`);
+  }
+  const spectrum83 = methodOf(1983, "Spectrum");
+  ok(spectrum83.methodEvidence.includes("conducted on 2 March") && spectrum83.methodEvidence.includes("ALP 52, L-NCP 42"), "1983 Spectrum: the separate dated telephone report and its different figures remain documented");
+  eq(spectrum83.und, 7, "1983 Spectrum: the Herald's seven percent undecided is not overwritten by the separate Bulletin wave report");
+  ok(methodOf(1983, "ANOP").methodEvidence.includes("51.5") && methodOf(1983, "McNair Anderson").methodEvidence.includes("ALP 51, L-NCP 43"), "1983: the other houses' distinct Bulletin primaries are also preserved, not averaged with the SMH figures");
   const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/data/${smhFile}`;
   ok(fs.readFileSync(path.join(ROOT, "data", smhFile)).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
   const saul90 = methodOf(1990, "Saulwick"), saulPanel = run("methodPanel", saul90, 1990);
