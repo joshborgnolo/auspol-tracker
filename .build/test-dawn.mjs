@@ -1636,7 +1636,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "McNair Anderson 1983,Spectrum 1983,ANOP 1983,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: every final poll has a sourced interview mode, except the 1983 and 1977 houses whose newspaper reports print none");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "McNair Anderson 1983,ANOP 1983,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: all but the reported 1983 and 1977 houses have a sourced interview mode");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
@@ -1656,15 +1656,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
   ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("reports 2,500"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
   const bulletin83 = "https://nla.gov.au/nla.obj-1604878659";
-  for (const [firm, n, field] of [["ANOP", 1820, "27–28 Feb"], ["Spectrum", 2000, "27 Feb"], ["McNair Anderson", 2183, "26–27 Feb"]]) {
+  for (const [firm, n, field, mode] of [["ANOP", 1820, "27–28 Feb", null], ["Spectrum", 2000, "27 Feb", "Telephone"], ["McNair Anderson", 2183, "26–27 Feb", null]]) {
     const r = methodOf(1983, firm);
     eq(r.n, n, `1983 ${firm}: the Bulletin comparison does not replace the dated row's sample`);
-    eq(r.mode, null, `1983 ${firm}: the differing later reports do not supply an exact-wave mode`);
+    eq(r.mode, mode, `1983 ${firm}: the published mode is not assigned from a different wave`);
     eq(r.field, field, `1983 ${firm}: the established SMH fieldwork remains intact`);
     ok(r.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("15 Mar 1983")) && run("methodPanel", r, 1983).includes(bulletin83), `1983 ${firm}: the Bulletin's post-election comparison reaches its Details panel`);
   }
   const spectrum83 = methodOf(1983, "Spectrum");
+  eq(spectrum83.mode, "Telephone", "1983 Spectrum: the Bulletin supports telephone as a mode");
+  eq(spectrum83.modeTier, "era", "1983 Spectrum: the separate 2 March report is period-only, not an exact 27 February mode assignment");
+  eq(spectrum83.n, 2000, "1983 Spectrum: the selected 27 February sample remains 2,000");
+  eq(spectrum83.field, "27 Feb", "1983 Spectrum: the era-only report does not move the final fieldwork date");
+  ok(spectrum83.sampling === null && spectrum83.weighting === null, "1983 Spectrum: the later report supplies no selection design or weighting");
   ok(spectrum83.methodEvidence.includes("conducted on 2 March") && spectrum83.methodEvidence.includes("ALP 52, L-NCP 42"), "1983 Spectrum: the separate dated telephone report and its different figures remain documented");
+  ok(spectrum83.methodEvidence.includes("period-only"), "1983 Spectrum: the evidence expressly limits the mode to era evidence");
+  ok(spectrum83.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("2 Mar Spectrum")), "1983 Spectrum: the Bulletin evidence is explicitly linked in its Details panel");
   eq(spectrum83.und, 7, "1983 Spectrum: the Herald's seven percent undecided is not overwritten by the separate Bulletin wave report");
   ok(methodOf(1983, "ANOP").methodEvidence.includes("51.5") && methodOf(1983, "McNair Anderson").methodEvidence.includes("ALP 51, L-NCP 43"), "1983: the other houses' distinct Bulletin primaries are also preserved, not averaged with the SMH figures");
   const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/data/${smhFile}`;
