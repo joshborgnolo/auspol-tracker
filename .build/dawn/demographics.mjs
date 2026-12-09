@@ -440,8 +440,8 @@ function panel(chart, { month, top }) {
   const { id, label, groups, votes, halfWidths, pairs, headline, houses, latest } = chart;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
-  const basisNote = chart.shareBasis ? `<p class="src">${chart.shareBasis}</p>` : "";
-  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
+  const basisNote = chart.shareBasis ? ` ${chart.shareBasis}` : "";
+  const rankNote = basisNote + ` ${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.`;
   const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
@@ -480,22 +480,13 @@ function panel(chart, { month, top }) {
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
-    <p class="src">The reference is ringed in every panel. Another state’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid.</p>
-    <p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly.</p>
-    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : dots ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. ${clearNote(chart)}</p>
-    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference.</p>
-    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
+    <p class="src">The reference is ringed in every panel. Another state’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid. Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly. Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
+    : dots ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. ${clearNote(chart)} Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
+    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference. Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
     : lines && chart.reference ? `<p class="src st-key" aria-live="polite">Tap ${chart.tapNoun} to compare the others with it.</p>
-    <p class="src">The reference is ringed on every line. Another ${chart.unit}’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid.</p>
-    <p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""}</p>
-    <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : lines ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. Generations are compared as they are today, not as they age.</p>
-    <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents.</p>`
-    : `<p class="src">Estimated first preferences, ${month}. Whiskers are 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
-    <p class="src">Group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
-    ${rankNote}
+    <p class="src">The reference is ringed on every line. Another ${chart.unit}’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid. Estimated first preferences, ${month}, from the group model. Bars are 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""} Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`
+    : lines ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. Generations are compared as they are today, not as they age. ${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents.${rankNote}</p>`
+    : `<p class="src">Estimated first preferences, ${month}. Whiskers are 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span> Group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.${rankNote}</p>`}
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${parties.map(p => `<th scope="col">${p.replace(/^the /, "")}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
