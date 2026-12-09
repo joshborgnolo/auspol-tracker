@@ -1,9 +1,9 @@
 // The comparison bars and the five-and-one ggplot panels, drawn from the group model's figures for
 // today (the main site's demographics payload): shares, 95% intervals, curves, heads and sentences.
 // What is fixed here is only what each facet compares and how its groups are named in a sentence.
-const parties = ["Labor", "One Nation", "the Coalition", "the Greens"];
-const partyKeys = ["alp", "onp", "lnp", "grn"];
-const partyShortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
+const parties = ["the Greens", "Labor", "Others", "the Coalition", "One Nation"];
+const partyKeys = ["grn", "alp", "oth", "lnp", "onp"];
+const partyShortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN", oth: "OTH" };
 
 /* `set` is the model's set; `comparison` the two
    groups the sunrise bars set side by side (first and last unless named); `prefers` the claims the
@@ -70,7 +70,7 @@ export function curves(chart, p) {
    (apart): a party is named only where it differs clearly from every group it is compared with,
    and in the same direction. null when nothing passes, and the panel keeps its plain head. */
 const serial = (xs) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs.at(-1)}`);
-const PARTY_ORDER = [0, 2, 1, 3];
+const PARTY_ORDER = [1, 3, 4, 0, 2];
 export function subtitle(chart) {
   const { sub } = chart;
   if (!sub) return null;
@@ -87,7 +87,7 @@ export function subtitle(chart) {
       const signs = others.map((i) => Math.sign(chart.votes[p][t] - chart.votes[p][i]));
       return others.every((i) => apart(chart, p, t, i)) && signs.every((x) => x === signs[0]) ? signs[0] : 0;
     };
-    const named = (p) => (sub.form === "updown" ? parties[p].replace(/^the /, "") : { 0: "Labor", 1: "One Nation", 2: "Coalition", 3: "Green" }[p]);
+    const named = (p) => (sub.form === "updown" ? parties[p].replace(/^the /, "") : { alp: "Labor", onp: "One Nation", lnp: "Coalition", grn: "Green", oth: "Others" }[partyKeys[p]]);
     const up = PARTY_ORDER.filter((p) => dir(p) > 0).map(named), down = PARTY_ORDER.filter((p) => dir(p) < 0).map(named);
     if (!up.length && !down.length) return null;
     const bits = sub.form === "updown"
@@ -97,11 +97,12 @@ export function subtitle(chart) {
   }
   if (sub.kind === "leaders") {
     const pooled = chart.groups.indexOf(sub.pooled);
+    const rank = ["onp", "lnp", "alp", "grn", "oth"];
     const led = partyKeys.flatMap((_, p) => {
       const g = chart.votes[p].indexOf(Math.max(...chart.votes[p]));
       if (g === pooled || !at.every((i) => i === g || apart(chart, p, g, i))) return [];
       return [{ p, g, lead: chart.votes[p][g] - Math.max(...chart.votes[p].filter((_, i) => i !== g)) }];
-    }).sort((a, b) => [1, 2, 0, 3].indexOf(a.p) - [1, 2, 0, 3].indexOf(b.p));
+    }).sort((a, b) => rank.indexOf(partyKeys[a.p]) - rank.indexOf(partyKeys[b.p]));
     if (!led.length) return null;
     const bits = led.map((e, k) => (k ? `${parties[e.p]} ${chart.where[e.g]}` : `${cap(parties[e.p])} ${plural(e.p) ? "lead" : "leads"} ${chart.where[e.g]}`));
     return bits.length < 3 ? bits.join(", ") : `${bits.slice(0, -1).join(", ")}, and ${bits.at(-1)}`;
@@ -110,7 +111,7 @@ export function subtitle(chart) {
 }
 
 /* How much a facet determines voting intention: the share of the electorate's variation in first
-   preferences that lies between its groups, over the four parties (a multi-party eta-squared).
+   preferences that lies between its groups, over all five lanes (a multi-party eta-squared).
    Each group's share of adults weights it (the model's DEMO_SHARE), and the groups' own sampling
    variance, taken from their 95% intervals, is taken off so that a facet with many small groups
    isn't ranked up for noise alone. 0 means the groups vote alike; 1 would mean a group fixes the vote. */
@@ -239,8 +240,8 @@ export function demographicCharts(demographics, shares = null) {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (v) => v.toFixed(1) + "%";
-/* "the Greens poll", every other party "polls" */
-const plural = (p) => partyKeys[p] === "grn";
+/* "the Greens poll" and "Others poll"; each named party "polls" */
+const plural = (p) => partyKeys[p] === "grn" || partyKeys[p] === "oth";
 const polls = (p) => `${cap(parties[p])} ${plural(p) ? "poll" : "polls"}`;
 /* a panel's head, by rule: the facet's preferred claim while the figures carry it, else the party
    with the widest gap that passes, else that nothing differs */
@@ -320,7 +321,7 @@ function finding(chart, index, scaleMax) {
   </div>`;
 }
 
-const colours = ["#f34c59", "#f88c35", "#258fda", "#30aa72"];
+const colours = ["#30aa72", "#f34c59", "#8d8798", "#258fda", "#f88c35"];
 
 /* A phone's version of the same panels: two parties abreast under one column of group names, as a
    ggplot facet grid shares its axis, in rows that share out whatever height the screen has, so a
@@ -341,7 +342,7 @@ function phoneGrid({ label, groups, votes, halfWidths, pairs }, top) {
     const said = groups.map((g, i) => `${g} ${votes[p][i].toFixed(1)}%`).join(", ");
     return `<div class="gm-col gm-party" style="--c:${colours[p]};--grid:${at(10)}%" role="img" aria-label="${name} first preferences by ${label.toLowerCase()}: ${said}"><b>${name}</b><s>${ticks}</s><div class="gm-plot"><svg viewBox="0 0 14 ${100 * n}" preserveAspectRatio="none" aria-hidden="true">${curvesIn}</svg><div class="gm-rows">${rows}</div></div></div>`;
   };
-  return `<div class="gm" style="--n:${n}">${[[0, 1], [2, 3]].map((band) => `<div class="gm-band">${names}${band.map(party).join("")}</div>`).join("")}</div>`;
+  return `<div class="gm" style="--n:${n}">${[[0, 1], [2, 3], [4]].map((band) => `<div class="gm-band">${names}${band.map(party).join("")}</div>`).join("")}</div>`;
 }
 
 
@@ -399,11 +400,11 @@ function dumbbellFigure(chart, label) {
 }
 
 /* The education panel's dot-and-interval blocks (drawn by the .dp script in template-demographics.html):
-   a block a party in the order One Nation, Labor, Coalition, Greens, a row a group, no joins. The last
+   a block a party in left-to-right political order, a row a group, no joins. The last
    group is drawn solid against hollow only while it is the story: when the panel's head claims it
    (a preferred "lowest" claim that passes, so that group is clear of every other for that party). */
 export function dotData(chart) {
-  const ord = [1, 0, 2, 3], last = chart.groups.length - 1;
+  const ord = partyKeys.map((_, p) => p), last = chart.groups.length - 1;
   const claim = chart.prefers.find((c) => c.kind === "lowest" || c.kind === "highest");
   const story = claim && chart.groups.indexOf(claim.group) === last && chart.headline.includes("lowest") ? last : 0;
   return { groups: chart.groups, share: chart.share, top: chart.top, frames: chart.frames, story,
@@ -417,7 +418,7 @@ function dotFigure(chart, label) {
   return `<figure class="dp" data-dp="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="First preferences by ${label.toLowerCase()}, a block for each party. ${said}. Use the up and down arrow keys to move between rows."></svg></figure>`;
 }
 
-/* The state panel's four dot-and-interval panels (drawn by the .st script in template-demographics.html).
+/* The state panel's five dot-and-interval panels (drawn by the .st script in template-demographics.html).
    clear[i] lists the states a state differs from for that party, tested for every pair by apart
    (the model's rule: the gap against its 95% margin, never interval overlap). */
 export function stateData(chart) {
@@ -440,7 +441,7 @@ function panel(chart, { month, top }) {
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
   const basisNote = chart.shareBasis ? `<p class="src">${chart.shareBasis}</p>` : "";
-  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the four parties (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
+  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes, including Others (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
   const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
@@ -496,7 +497,7 @@ function panel(chart, { month, top }) {
     <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
     ${rankNote}
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
-    <thead><tr><th scope="col">${label}</th>${["Labor","One Nation","Coalition","Greens"].map(p => `<th scope="col">${p}</th>`).join("")}</tr></thead>
+    <thead><tr><th scope="col">${label}</th>${parties.map(p => `<th scope="col">${p.replace(/^the /, "")}</th>`).join("")}</tr></thead>
     <tbody>${table}</tbody></table></details>
     </div></section>`;
 }

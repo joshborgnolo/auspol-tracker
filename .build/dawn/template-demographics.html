@@ -27,6 +27,7 @@
 .finding .party-name.onp{background:#934200}
 .finding .party-name.lnp{background:#2556a4}
 .finding .party-name.grn{background:#14643f}
+.finding .party-name.oth{background:#625f6b}
 .bar-key{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600}
 .bar-key span{display:inline-flex;align-items:center;gap:6px}
 .bar-key i{width:18px;height:8px;--bar:#fff}
@@ -34,7 +35,7 @@
 .hatched{border:1px solid var(--bar);background:repeating-linear-gradient(135deg,transparent 0 2px,var(--bar) 2px 3px)}
 .party-plot{margin-top:8px}
 .party-row{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff40}
-.party-row.alp{--bar:#ff8991}.party-row.onp{--bar:#ffad65}.party-row.lnp{--bar:#82caff}.party-row.grn{--bar:#83dfae}
+.party-row.alp{--bar:#ff8991}.party-row.onp{--bar:#ffad65}.party-row.lnp{--bar:#82caff}.party-row.grn{--bar:#83dfae}.party-row.oth{--bar:#b4b0bc}
 .party-label{font-size:14px;font-weight:600}
 .bar-pair{padding-right:48px;border-left:1px solid #ffffff65}
 .bar-line{display:flex;align-items:center;height:16px}
@@ -143,7 +144,7 @@ p.gm-short{display:block}
 /* opened, the table lengthens the panel; the plots keep the height they had (the script holds it) */
 .chart-panel:has(details[open]){height:auto;min-height:calc(100lvh + var(--ext));overflow:visible}
 .chart-panel:has(details[open]) .wrap{height:auto}
-.gm{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-height:calc(2*(31px + var(--n)*14px) + 12px);max-height:calc(2*(31px + var(--n)*34px) + 12px);margin:12px 0 8px}
+.gm{display:flex;flex-direction:column;gap:12px;flex:1 1 0;min-height:calc(3*(31px + var(--n)*14px) + 24px);max-height:calc(3*(31px + var(--n)*34px) + 24px);margin:12px 0 8px}
 .gm-band{flex:1 1 0;min-height:0;display:grid;grid-template-columns:max-content repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);column-gap:7px}
 .gm-col{display:grid;grid-template-rows:18px 13px minmax(0,1fr);min-height:0}
 .gm-col>b{font:700 13.5px/18px var(--sans);color:var(--ink);white-space:nowrap}
@@ -367,7 +368,7 @@ function replayInit(fig,frames,targets,redraw,before,after){
 /* ---------- the generation panel: one line per party, a 95% bar at each point ---------- */
 for(const fig of $$('.gl')){
   const D=JSON.parse(fig.dataset.line),svg=$('svg',fig),tip=$('.tip',fig);
-  const N=D.groups.length,VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'};
+  const N=D.groups.length,VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'};
   let top=D.top;
   const F=v=>D.whole?String(Math.round(v)):f1(v);
   let sel=-1,ref=-1,W=0,H=0,X=[],off=[],PB=40;const key=D.reference?fig.parentNode.querySelector('.st-key'):null;
@@ -454,7 +455,7 @@ for(const fig of $$('.gl')){
 /* ---------- the language panel: a row a party, two dots on one scale ---------- */
 for(const fig of $$('.db')){
   const D=JSON.parse(fig.dataset.db),svg=$('svg',fig),tip=$('.tip',fig);
-  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},N=D.rows.length;
+  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},N=D.rows.length;
   let top=D.top;
   let sel=-1,W=0,H=0,RH=0,T=0;
   function draw(){
@@ -514,7 +515,7 @@ for(const fig of $$('.db')){
 /* ---------- the education panel: a block a party, a row a group, dots on one scale ---------- */
 for(const fig of $$('.dp')){
   const D=JSON.parse(fig.dataset.dp),svg=$('svg',fig),tip=$('.tip',fig);
-  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},NB=D.blocks.length,NG=D.groups.length;
+  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},NB=D.blocks.length,NG=D.groups.length;
   let top=D.top;
   let sel=null,W=0,H=0,geo=null;
   function draw(){
@@ -575,23 +576,23 @@ for(const fig of $$('.dp')){
 /* ---------- the state panel: four dot-and-interval panels, tap a state to make it the reference ---------- */
 for(const fig of $$('.st')){
   const D=JSON.parse(fig.dataset.st),svg=$('svg',fig),key=$('.st-key',fig.parentNode);
-  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn'},NG=D.groups.length;
+  const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},NG=D.groups.length;
   let start=D.start,top=D.top;
   let sel=-1;
   function draw(){
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;top=liveTop(fig,D.top);start=liveStart(fig,D.start);
-    const phone=W<520,NW=phone?68:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24;
-    const PW=(W-NW-GAP)/2,plot=PW-VW-4,bandH=(H-2*(HD+AX)-8)/2,RW=bandH/NG,r=Math.max(3.5,Math.min(5.5,RW*.28));
+    const phone=W<520,NW=phone?68:156,VW=phone?26:36,GAP=phone?12:28,AX=16,HD=24,rows=Math.ceil(D.panels.length/2);
+    const PW=(W-NW-GAP)/2,plot=PW-VW-4,bandH=(H-rows*(HD+AX)-(rows-1)*8)/rows,RW=bandH/NG,r=Math.max(3.5,Math.min(5.5,RW*.28));
     const x=(pi,v)=>NW+pi*(PW+GAP)+plot*(v-start)/(top-start);
     let s='';
-    for(let b=0;b<2;b++){
-      const y0=b*(HD+bandH+AX+8),ty=y0+HD,by=ty+bandH;
+    for(let b=0;b<rows;b++){
+      const y0=b*(HD+bandH+AX)+b*8,ty=y0+HD,by=ty+bandH;
       D.groups.forEach((g,i)=>{const y=ty+RW*i;
         if(i===sel)s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
         const sh=D.share&&D.share[i]!=null?Math.round(D.share[i])+'% of voters':'';
         s+=phone&&sh?`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2}">${esc(g)}</text><text class="st-sh" x="0" y="${y+RW/2+10}">${sh}</text>`
           :`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
-      for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi],c=`var(${VAR[P.key]})`;
+      for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi];if(!P)continue;const c=`var(${VAR[P.key]})`;
         s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
         for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
         P.v.forEach((v,i)=>{const cy=ty+RW*i+RW/2,l=Math.max(start,v-P.ci[i]);

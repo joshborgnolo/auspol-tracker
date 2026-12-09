@@ -64,7 +64,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const demo = ctx.window.AUSPOL.demographics;
   const demographicsMarkup = markupOf(demo, D0.asOf), charts = demographicCharts(demo);
   ok(/\.takeaway \.party-name\{[^}]*color:#fff[;}]/.test(css), "comparison party names have white lettering");
-  for (const key of ["alp", "onp", "lnp", "grn"]) {
+  for (const key of ["alp", "onp", "lnp", "grn", "oth"]) {
     const rule = css.split(".finding .party-name." + key + "{")[1]?.split("}")[0];
     const hex = /background:#([0-9a-f]{6})/.exec(rule)?.[1];
     ok(hex, key + " has a party-coloured background");
@@ -76,24 +76,28 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
   eq(findings.length, 6, "one comparison per facet");
   eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
-    "generation,age,seat-type,education,language,state-territory", "demographic facets and panels run from the strongest determinant of voting intention to the weakest");
+    "generation,age,seat-type,education,state-territory,language", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
   eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");
   const lineFig = JSON.parse(panels.match(/class="gl" data-line="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
-  eq(lineFig.parties.length * lineFig.groups.length, 16, "the generation line chart carries every party and generation");
-  ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point has its 95% interval");
+  eq(lineFig.parties.map((p) => p.key).join(","), "grn,alp,oth,lnp,onp", "the demographic line lanes run left to right from Greens to One Nation, with Others in the middle");
+  eq(lineFig.parties.length * lineFig.groups.length, 20, "every lane includes Others and every generation");
+  ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point, including Others, has its 95% interval");
+  eq(lineFig.parties.map((p) => p.v[0]).join(","), charts[0].votes.map((v) => v[0]).join(","), "the reorder keeps each party's vote attached to its key");
+  eq(lineFig.frames.at(-1).v.map((v) => v[0]).join(","), lineFig.parties.map((p) => p.v[0]).join(","), "the replay's last frame aligns with the reordered lanes");
+  eq(lineFig.frames.at(-1).ci.map((v) => v[0]).join(","), lineFig.parties.map((p) => p.ci[0]).join(","), "and the replay carries the right intervals into those lanes");
   ok(widths.every(match => Number(match[2]) > Number(match[1])), "every plotted interval has positive width");
   eq((panels.match(/<svg class="gg-party"/g) || []).length, 0, "no ggplot bar panels remain: every facet has its own chart");
   ok(!/<(?:img|image)\b/.test(panels), "plots are drawn directly in the page");
-  const shortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN" };
+  const shortNames = { alp: "ALP", onp: "ON", lnp: "L/NP", grn: "GRN", oth: "OTH" };
   for (const [i, finding] of findings.entries()) {
     const c = charts[i], [base, target] = c.comparison || [0, c.groups.length - 1];
-    const passes = [0, 1, 2, 3].filter((p) => apart(c, p, base, target)).map((p) => c.votes[p][target] > c.votes[p][base]);
-    eq((finding.match(/class="party-name (alp|onp|lnp|grn)"/g) || []).length, passes.includes(true) + passes.includes(false),
+    const passes = [0, 1, 2, 3, 4].filter((p) => apart(c, p, base, target)).map((p) => c.votes[p][target] > c.votes[p][base]);
+    eq((finding.match(/class="party-name (alp|onp|lnp|grn|oth)"/g) || []).length, passes.includes(true) + passes.includes(false),
       c.id + ": the sentence names the furthest party each way, only where the gap passes");
-    for (const [, key, name] of finding.matchAll(/<span class="party-name (alp|onp|lnp|grn)">([^<]+)<\/span>/g))
+    for (const [, key, name] of finding.matchAll(/<span class="party-name (alp|onp|lnp|grn|oth)">([^<]+)<\/span>/g))
       eq(name, shortNames[key], `${key} is abbreviated only in the comparison sentence`);
   }
 }
@@ -104,10 +108,11 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(A, "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), ctx);
   const demo = ctx.window.AUSPOL.demographics, sets = new Map(demo.tabs.flatMap((t) => t.sets.map((st) => [st.id, st])));
+  const panels = demographicsMarkup(demo, D0.asOf).panels();
   for (const c of demographicCharts(demo)) {
     c.groups.forEach((label, i) => {
       const g = sets.get(c.set).groups.find((q) => q.label === label);
-      ok(["alp", "onp", "lnp", "grn"].every((k, p) => c.votes[p][i] === g.v[k] && c.halfWidths[p][i] === g.ci[k]), `demographics: ${c.id} ${label} is the model's figure and interval`);
+      ok(["grn", "alp", "oth", "lnp", "onp"].every((k, p) => c.votes[p][i] === g.v[k] && c.halfWidths[p][i] === g.ci[k]), `demographics: ${c.id} ${label} is the model's figure and interval, including Others`);
     });
     c.pairs.forEach((links, p) => {
       ok(links.every(([i, j]) => apart(c, p, i, j)), `demographics: ${c.id} draws a curve only between groups that differ`);
@@ -117,14 +122,29 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
       ok(links.length < c.groups.length, `demographics: ${c.id} draws no redundant curve`);
     });
   }
+  for (const [, type, encoded] of panels.matchAll(/class="(dp|st)" data-(?:dp|st)="([^"]+)"/g)) {
+    const d = JSON.parse(encoded.replace(/&quot;/g, '"').replace(/&amp;/g, "&")), series = type === "dp" ? d.blocks : d.panels;
+    eq(series.map((p) => p.key).join(","), "grn,alp,oth,lnp,onp", `demographics: ${type} carries the five parties in the same lane order`);
+    eq(series.map((p) => p.v[0]).join(","), d.frames.at(-1).v.map((v) => v[0]).join(","), `demographics: ${type} replay frames keep the party mapping`);
+    eq(series.map((p) => p.ci[0]).join(","), d.frames.at(-1).ci.map((v) => v[0]).join(","), `demographics: ${type} replay intervals follow those parties`);
+  }
+  eq([...panels.matchAll(/<th scope="col">(Greens|Labor|Others|Coalition|One Nation)<\/th>/g)].map((m) => m[1]).join(","),
+    Array(6).fill(["Greens", "Labor", "Others", "Coalition", "One Nation"]).flat().join(","), "the demographic tables use the lane order too, including Others");
   /* every head, by rule: each claim falls away when the figures stop carrying it */
   const flat = (n, v = 25) => [0, 1, 2, 3].map(() => Array(n).fill(v));
   const real = new Map(demographicCharts(demo).map((c) => [c.id, c]));
-  const made = (id, votes, ci = 2) => { const c = { ...real.get(id), votes, halfWidths: votes.map((v) => v.map(() => ci)) }; c.headline = panelHead(c); return c; };
-  eq(made("generation", [[27, 27, 27, 27], [10, 20, 30, 30], [14, 20, 26, 32], [34, 18, 9, 4]]).headline, "Labor is the only party with even intergenerational appeal");
+  /* These sentence fixtures name the old [alp,onp,lnp,grn] parties, plus optional Others.
+     Map the values, rather than changing the sentence being tested. A flat fifth lane is
+     represented explicitly where the "only one party is steady" claim depends on it. */
+  const made = (id, votes, ci = 2) => {
+    const rest = votes[4] || votes[0].map(() => votes.every((r) => r.every((v) => v === 25)) ? 25 : 0);
+    const rows = [votes[3], votes[0], rest, votes[2], votes[1]];
+    const c = { ...real.get(id), votes: rows, halfWidths: rows.map((v) => v.map(() => ci)) }; c.headline = panelHead(c); return c;
+  };
+  eq(made("generation", [[27, 27, 27, 27], [10, 20, 30, 30], [14, 20, 26, 32], [34, 18, 9, 4], [10, 20, 30, 30]]).headline, "Labor is the only party with even intergenerational appeal");
   eq(made("generation", [[27, 27, 27, 27], [25, 25, 25, 25], [14, 20, 26, 32], [34, 18, 9, 4]]).headline,
     "The Greens poll at 4.0% among Boomers and 34.0% among Gen Z", "demographics: two even parties are not 'the only one'");
-  eq(made("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]).headline, "The Greens are the only party with even intergenerational appeal", "demographics: the Greens take a plural verb");
+  eq(made("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13], [10, 20, 30, 30]]).headline, "The Greens are the only party with even intergenerational appeal", "demographics: the Greens take a plural verb");
   eq(made("age", flat(3)).headline, "No party’s support differs clearly by age");
   eq(curves(made("age", flat(3)), 0).length, 0, "demographics: no curve without a gap that passes");
   eq(made("education", [[25, 25, 31], [22, 31, 21], [25, 24, 26], [13, 12, 15]]).headline, "One Nation polls at 21.0% among university graduates and 31.0% among TAFE- or trade-trained voters",
@@ -132,13 +152,13 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(made("state-territory", [flat(6)[0], [25, 24, 31, 30, 24, 19], flat(6)[0], flat(6)[0]]).headline, "One Nation polls at 19.0% in the ACT, NT and Tasmania and 31.0% in Queensland",
     "demographics: 'highest in Queensland' needs a clear gap from every state");
   eq(made("language", [[25, 25], [27, 17], [25, 25], [13, 13]]).headline, "One Nation polls higher among voters who speak only English at home");
-  const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12 } })) })) })) }, "2027-02-03");
+  const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12, oth: 12 } })) })) })) }, "2027-02-03");
   ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
   eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
   /* each subtitle, by rule: a party is named only where it clearly differs in one direction from every group compared */
   const { subtitle } = await import("./dawn/demographics.mjs");
   const sub = (id, votes, ci = 2) => subtitle(made(id, votes, ci));
-  eq(sub("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]), "Only the Greens’ support holds steady across generations");
+  eq(sub("generation", [[34, 28, 22, 16], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13], [10, 20, 30, 30]]), "Only the Greens’ support holds steady across generations");
   eq(sub("generation", flat(4)), null, "demographics: no party differs, so none is singled out as steady");
   eq(sub("generation", [[27, 27, 27, 27], [10, 20, 30, 30], [14, 20, 26, 32], [13, 13, 13, 13]]), null, "demographics: two steady parties, no 'only'");
   eq(sub("age", [[28, 26, 22], [17, 27, 31], [19, 23, 32], [27, 13, 5]]), "Older voters: Less Labor and Green, more Coalition and One Nation");
@@ -154,7 +174,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 
   /* which demographic leads, and whether the lead can be trusted */
   const { rankFacets } = await import("./dawn/demographics.mjs");
-  const grp = (share, alp, onp, lnp, grn, ci = 1) => ({ share, v: { alp, onp, lnp, grn }, ci: { alp: ci, onp: ci, lnp: ci, grn: ci } });
+  const grp = (share, alp, onp, lnp, grn, ci = 1) => ({ share, v: { alp, onp, lnp, grn, oth: 13 }, ci: { alp: ci, onp: ci, lnp: ci, grn: ci, oth: ci } });
   const flatF = [grp(.5, 26, 25, 25, 12), grp(.5, 26, 25, 25, 12)];
   const bigF = [grp(.5, 40, 10, 15, 20), grp(.5, 15, 35, 35, 5)];
   const midF = [grp(.5, 31, 20, 20, 15), grp(.5, 22, 30, 30, 8)];
