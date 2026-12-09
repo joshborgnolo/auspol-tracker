@@ -26,6 +26,12 @@ const FACETS_SHOWN = [
     where: ["among voters with Year 12 or less", "among TAFE- or trade-trained voters", "among university graduates"],
     sub: { kind: "shift", who: "Graduates", target: "University", form: "moreless" },
     prefers: [{ kind: "lowest", party: "onp", group: "University" }] },
+  { id: "housing", set: "housing", label: "Housing tenure", noun: "housing tenure", appeal: "appeal across housing tenures",
+    subject: "renters", baseline: "outright homeowners",
+    groups: ["Own outright", "Mortgage", "Renting"],
+    where: ["among outright homeowners", "among mortgage holders", "among renters"],
+    sub: { kind: "shift", who: "Renters", target: "Renting", form: "moreless" },
+    reference: true, tapNoun: "a tenure group", unit: "tenure group", prefers: [] },
   { id: "state-territory", set: "state", label: "State/territory", noun: "state", appeal: "appeal across the states",
     subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
     groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
@@ -166,7 +172,8 @@ export function rankFacets(facets, draws = 4000) {
 
 /* A group's share of voters aged 18 and over, from data/group-pop-shares.json: the AEC roll's latest
    count for age, generation, state and seat type; the census's for education and language (adults, and
-   citizens). English only is the rest of the citizens the language line counts. null without the file. */
+   citizens); the ABS survey's for housing, converted to adults. English only is the rest of the citizens
+   the language line counts. null without the file. */
 export function popShare(shares, label) {
   if (!shares) return null;
   const roll = shares.series?.[label];
@@ -177,8 +184,9 @@ export function popShare(shares, label) {
 const shareBasis = (shares, groups) => {
   if (!shares) return null;
   if (groups.every((g) => shares.series?.[g])) return `Percentages are each group’s share of voters (AEC roll, ${monthWords(shares.latest + "-01")}).`;
-  const unit = shares.fixed?.[groups.find((g) => shares.fixed?.[g])]?.unit;
-  return unit === "% of citizens" ? "Percentages are each group’s share of voters, taken as its share of citizens aged 18 and over (2021 census)."
+  const first = shares.fixed?.[groups.find((g) => shares.fixed?.[g])];
+  if (first?.basis === "survey") return "Percentages are each group’s share of adults by housing tenure (ABS Survey of Income and Housing, 2019–20; households converted to adults using the 2011 census).";
+  return first?.unit === "% of citizens" ? "Percentages are each group’s share of voters, taken as its share of citizens aged 18 and over (2021 census)."
     : "Percentages are each group’s share of voters, taken as its share of adults with a stated education (2021 census).";
 };
 const shareWords = (v) => (v == null ? "" : `${Math.round(v)}% of voters`);

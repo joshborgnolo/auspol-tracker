@@ -195,7 +195,7 @@ export const PAGE_DESC = {
   mood: "Whether Australians think the country is heading the right way, with trust in government, life satisfaction and social cohesion.",
   "public-opinion": "What Australians tell the pollsters beyond their vote, charted across pollsters, with every figure and source.",
   issues: "The issues Australians rank first, and which party they back to handle them.",
-  demographics: "How the federal vote differs by age, gender, education, language and kind of seat.",
+  demographics: "How the federal vote differs by age, gender, education, housing tenure, language and kind of seat.",
   "past-cycles": "This federal term's polls set against past terms at the same point.",
   "poll-disagreement": "How far the Australian federal polls sit from one another, against what sampling error alone would leave.",
   "polls-vs-results": "How the final polls compared with Australian federal election results.",

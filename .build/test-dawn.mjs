@@ -74,9 +74,12 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(1.05 / (luminance + 0.05) >= 4.5, key + " has sufficient contrast with white");
   }
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
-  eq(findings.length, 6, "one comparison per facet");
+  eq(findings.length, 7, "one comparison per facet");
   eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
-    "generation,age,seat-type,education,state-territory,language", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+    "generation,age,housing,seat-type,education,state-territory,language", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+  const housing = charts.find((c) => c.id === "housing");
+  eq(housing.groups.join(","), "Own outright,Mortgage,Renting", "housing tenure compares all three tenure groups");
+  ok(housing.reference && housing.frames?.length > 1, "housing tenure has the interactive line chart and election replay");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
@@ -129,7 +132,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     eq(series.map((p) => p.ci[0]).join(","), d.frames.at(-1).ci.map((v) => v[0]).join(","), `demographics: ${type} replay intervals follow those parties`);
   }
   eq([...panels.matchAll(/<th scope="col">(Greens|Labor|Others|Coalition|One Nation)<\/th>/g)].map((m) => m[1]).join(","),
-    Array(6).fill(["Greens", "Labor", "Others", "Coalition", "One Nation"]).flat().join(","), "the demographic tables use the lane order too, including Others");
+    Array(7).fill(["Greens", "Labor", "Others", "Coalition", "One Nation"]).flat().join(","), "the demographic tables use the lane order too, including Others");
   /* every head, by rule: each claim falls away when the figures stop carrying it */
   const flat = (n, v = 25) => [0, 1, 2, 3].map(() => Array(n).fill(v));
   const real = new Map(demographicCharts(demo).map((c) => [c.id, c]));
@@ -187,7 +190,11 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(rankFacets([bigF, bigF, bigF]).lead.length === 3, "demographics: three identical facets all lead");
   const charts = [...real.values()], lead2 = charts.filter((c) => c.lead);
   ok(lead2.length >= 1 && lead2.every((c) => /strongest determinants? of voting intention$/.test(c.lead)), "demographics: the leading panels say so, and only those");
-  ok(charts.every((c) => c.rankInfo && c.rank >= 1 && c.of === 6), "demographics: every panel carries its rank");
+  ok(charts.every((c) => c.rankInfo && c.rank >= 1 && c.of === 7), "demographics: every panel carries its rank");
+  const popShares = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8"));
+  const housed = demographicCharts(demo, popShares).find((c) => c.id === "housing");
+  eq(housed.share.join(","), housed.groups.map((g) => popShares.fixed[g].share).join(","), "demographics: every tenure group carries its adult population share");
+  ok(housed.shareBasis.includes("share of adults by housing tenure") && housed.shareBasis.includes("Survey of Income and Housing"), "demographics: the tenure population-share note uses its ABS survey base, not education");
   ok(none.panels().includes("Estimated first preferences, February 2027, from"), "demographics: and so do the footnotes");
   eq(monthWords("2026-11-29"), "November 2026");
   ok(!/halfWidths: \[|votes: \[\[|November 2026\./.test(fs.readFileSync(path.join(HERE, "dawn", "demographics.mjs"), "utf8")), "demographics: no typed figures left");
