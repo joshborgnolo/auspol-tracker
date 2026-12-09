@@ -177,9 +177,11 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .rival-pick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}
 .poll-col{width:16%}.date-col{width:15%}.sample-col{width:10%}
 .lanes .poll-col{width:15%}.lanes .date-col{width:12%}.lanes .sample-col{width:9%}.lanes .lf{width:14%}.lanes .ls{width:7.5%}
-.groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:2px 6px 6px 14px;border-bottom:3px solid var(--rule2)}
+.groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:5px 6px 6px 14px}
 .groups th>i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
-.groups .g-lnp{border-bottom-color:var(--lnp)}.groups .g-lnp>i{color:var(--lnp)}.groups .g-on{border-bottom-color:var(--on)}.groups .g-on>i{color:var(--on)}
+.groups .g-lnp>i{color:var(--lnp)}.groups .g-on>i{color:var(--on)}
+.lanes .headings th:nth-child(n+4):nth-child(-n+6){border-bottom:3px solid var(--lnp)}
+.lanes .headings th:nth-child(n+7):nth-child(-n+9){border-bottom:3px solid var(--on)}
 .lanes .headings th:nth-child(7),.lanes .poll>td:nth-child(7){padding-left:14px}
 .ledger>thead{position:sticky;top:calc(var(--navh) + env(safe-area-inset-top));z-index:4;background:var(--bg)}
 .month-title th{text-align:left;font-weight:400;padding:12px 0 8px}

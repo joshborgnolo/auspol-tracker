@@ -80,8 +80,16 @@ try {
   await page.mouse.move(tags[1].x, tags[1].y, { steps: 16 });
   await page.mouse.move(tags[0].x, tags[0].y, { steps: 16 });
   assert.deepEqual(await page.evaluate(() => window.__tagFlashes), [], "moving directly between contest tags never draws the chart's vertical guide");
+  await page.goto(`http://127.0.0.1:${port}/polls/?facet=twopp`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("table.lanes .groups th");
+  const titles = await page.$$eval("table.lanes .groups th", (els) => els.map((el) => ({ text: el.textContent, top: getComputedStyle(el).paddingTop, bottom: getComputedStyle(el).borderBottomWidth })));
+  assert.ok(titles.length >= 2 && titles.length % 2 === 0, "each month's wide 2PP table has both contest titles");
+  assert.deepEqual(titles.slice(0, 2).map((t) => t.text), ["Labor v Coalition", "Labor v One Nation"], "the first pair is the Coalition then One Nation contest");
+  assert.ok(titles.every((t) => t.top === "5px" && t.bottom === "0px"), "the titles shift down by the old 3px border and have no rule beneath them");
+  const rules = await page.$eval("table.lanes .headings", (row) => [...row.children].slice(3).map((el) => [getComputedStyle(el).borderBottomColor, getComputedStyle(el).borderBottomWidth]));
+  assert.deepEqual(rules, Array(3).fill(["rgb(42, 92, 180)", "3px"]).concat(Array(3).fill(["rgb(220, 106, 22)", "3px"])), "Coalition-blue and One-Nation-orange rules now replace the column-header border");
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: 2PP hover restores opacity; contests switch; both comparison modes hide the inactive tag; One Nation Bonham is yellow");
+  console.log("PASS: 2PP hover restores opacity; contests switch; both comparison modes hide the inactive tag; One Nation Bonham is yellow; table contest rules sit beneath the column headers");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
