@@ -45,9 +45,9 @@
    DATA the site's own models (gen-data §13, built by .build/dawn/build.mjs): the site's front page since Dec 2026 */
 html.wait{background:#0a1230}html.wait body{visibility:hidden}
 @font-face{font-family:"Commissioner";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/commissioner-latin.737ec8f2.woff2") format("woff2")}
-:root{--tbd:0px;--tbs:0px;--ext:0px;color-scheme:light;--bg:#fbf6f1;--ink:#1d1b33;--ink2:#4a4660;--mute:#686477;--rule:#e8e0d7;--rule2:#c9bfb4;--alp:#cf3a2f;--lnp:#2a5cb4;--on:#dc6a16;--grn:#1d7a52;--oth:#8d8799;--kb:#7e52a8;--bt:#10998d;--dot:.24;--band:.11;--rib:.34;--h-alp:#cc1f1d;--h-lnp:#3f83ff;--h-on:#ff8a2e;--h-grn:#56cf96;--h-oth:#ebe8f3;--col:max(var(--g),calc((100vw - 1180px)/2));--navh:52px;--g:max(18px,env(safe-area-inset-left));--serif:Georgia,"Times New Roman",serif;--sans:"Commissioner","Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--kb:#a07ccb;--bt:#2bb3a6;--dot:.34;--band:.16;--rib:.44}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--kb:#a07ccb;--bt:#2bb3a6;--dot:.34;--band:.16;--rib:.44}
+:root{--tbd:0px;--tbs:0px;--ext:0px;color-scheme:light;--bg:#fbf6f1;--ink:#1d1b33;--ink2:#4a4660;--mute:#686477;--rule:#e8e0d7;--rule2:#c9bfb4;--alp:#cf3a2f;--lnp:#2a5cb4;--on:#dc6a16;--grn:#1d7a52;--oth:#8d8799;--kb:#7e52a8;--bt:#10998d;--kbsh:#b27a12;--dot:.24;--band:.11;--rib:.34;--h-alp:#cc1f1d;--h-lnp:#3f83ff;--h-on:#ff8a2e;--h-grn:#56cf96;--h-oth:#ebe8f3;--col:max(var(--g),calc((100vw - 1180px)/2));--navh:52px;--g:max(18px,env(safe-area-inset-left));--serif:Georgia,"Times New Roman",serif;--sans:"Commissioner","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--kb:#a07ccb;--bt:#2bb3a6;--kbsh:#e6b44a;--dot:.34;--band:.16;--rib:.44}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14132a;--ink:#f3eee8;--ink2:#cbc6d6;--mute:#a39fb3;--rule:#2a2843;--rule2:#4a4764;--alp:#e65548;--lnp:#5b88e4;--on:#d6762a;--grn:#23906a;--oth:#8f8aa3;--kb:#a07ccb;--bt:#2bb3a6;--kbsh:#e6b44a;--dot:.34;--band:.16;--rib:.44}
 *{box-sizing:border-box;min-width:0}
 html{height:100%;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
 body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -1650,7 +1650,7 @@ function chart(o){
       /* a scene whose names are one line each (S.endGap) stacks them closer than name-over-figure pairs */
       else{const L2=ends.map(e=>({...e,y0:y(e.y)})),gap=S.endGap?Math.min(S.endGap,(PH-10)/Math.max(1,L2.length-1)):32;relax(L2,gap,MT+10,MT+PH-(S.endGap?4:14));L2.forEach(t=>{
         if(Math.abs(t.y-t.y0)>3)eg+=`<path d="M${P1(ex+6)} ${P1(t.y0)}L${P1(ex+10)} ${P1(t.y0)}L${P1(ex+15)} ${P1(t.y)}" fill="none" style="stroke:${t.color}" stroke-width="1" stroke-opacity=".8"${t.op!=null?` opacity="${t.op}"`:''}/>`;
-        eg+=pickable(t,Math.min(28,gap),(t.pill?`<rect class="endpill" x="${P1(ex+8)}" y="${P1(t.y-22)}" width="${P1(Math.max(tw(t.name,'500 13px'),tw((S.fmt||f1)(t.v),'600 15px'))+22)}" height="39" rx="12"/>`:'')+(t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`))})}
+        eg+=pickable(t,gap,(t.pill?`<rect class="endpill" x="${P1(ex+8)}" y="${P1(t.y-22)}" width="${P1(Math.max(tw(t.name,'500 13px'),tw((S.fmt||f1)(t.v),'600 15px'))+22)}" height="39" rx="12"/>`:'')+(t.v!=null?`<text x="${P1(ex+18)}" y="${P1(t.y-6)}" class="nm" style="fill:${t.color}">${esc(t.name)}</text><text x="${P1(ex+18)}" y="${P1(t.y+11)}" class="vl" style="fill:${t.color}">${(S.fmt||f1)(t.v)}</text>`:`<text x="${P1(ex+18)}" y="${P1(t.y)}" dy=".35em" class="nm" style="fill:${t.color}">${esc(t.name)}</text>`))})}
       ends.forEach(e=>{if(e.dot!==false)eg+=`<circle cx="${P1(ex)}" cy="${P1(y(e.y))}" r="4" style="fill:${e.color}" stroke="var(--bg)" stroke-width="2"${e.op!=null?` opacity="${e.op}"`:''}/>`});
     }
     /* a name at each line's own last point (lines that stop on different dates), above it, else the
@@ -2049,7 +2049,7 @@ function tppScene(narrow,W=600){
     }
     if(curOnly&&CMP_EXT){
       if(main==='lnp'){if(EXT.kb)extras.push({id:'kb',color:'var(--kb)',pts:EXT.kb.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});if(EXT.bt)extras.push({id:'bt',color:'var(--bt)',pts:EXT.bt.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bowe'})}
-      else if(EXT.kbsh)extras.push({id:'kb',color:'var(--kb)',pts:EXT.kbsh.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});
+      else if(EXT.kbsh)extras.push({id:'kb',color:'var(--kbsh)',pts:EXT.kbsh.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});
     }
     S.lines.push(...extras);
     if(!long)S.bands.push({color:RCOL[curOnly?main:'lnp'],pts:open(curOnly?main:'lnp',M.bd,true),smooth:true});
@@ -2062,9 +2062,9 @@ function tppScene(narrow,W=600){
       S.stops.push({x:GX[i],label:fdate(G[i]),sub:ev?ev.s:'',items})}
     const mv=M.pts[M.pts.length-1].y,ov=O.pts[O.pts.length-1].y;
     const mc=curOnly?main:'lnp',oc=curOnly?OTH:'on',ab=c=>'v '+(c==='lnp'?'L/NP':'ON');
-    /* outside estimates cover the selected contest, so its tag is the only switch offered there */
+    /* a published or outside comparison is tied to its selected contest, so only that tag switches */
     const tag=curOnly&&hasTppRival(),mk=(c,y)=>({color:RCOL[c],y,name:'v '+RNAME[c],abbr:ab(c),v:y,...(tag?{key:c,pressed:c===mc,pill:true,aria:'Show Labor v '+RNAME[c]}:{})});
-    S.ends=[mk(mc,mv),...(tag&&CMP_EXT?[]:[mk(oc,ov)])];
+    S.ends=[mk(mc,mv),...(tag&&(CMP_PUB||CMP_EXT)?[]:[mk(oc,ov)])];
     if(tag)S.endGap=narrow?24:46;
     S.endX=NOWX;
   }
@@ -2317,7 +2317,7 @@ new ResizeObserver(()=>{if(CMP)drawCompare()}).observe(cmpFig);
 const tppTags=()=>{const [a]=winRange(WIN,'');return a>=CUR.a-1e-6&&hasTppRival()};
 const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,''),
   pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)},
-  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+(CMP_EXT?'':', tap the other tag to switch'):''});
+  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+((CMP_PUB||CMP_EXT)?'':', tap the other tag to switch'):''});
 const charts=[votes,tpp];
 paintWinBars();
 /* does the window reach into this term? a past term's window ends on the election that opened it */
@@ -2366,7 +2366,7 @@ function paintKeys(){
   if(CMP_PUB&&cur)items.push(`<span><i class="sw dash" style="--c:${RCOL[rival]}"></i> Pollsters’ published figures</span>`);
   if(CMP_EXT&&cur){
     if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗︎</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>Bowe ${last(EXT.bt)} ↗︎</a>`)}
-    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗︎</a>`);
+    else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kbsh)"></i>Bonham ${last(EXT.kbsh)} ↗︎</a>`);
   }
   extKey.innerHTML=items.join('');extKey.hidden=!items.length;
 }

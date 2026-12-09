@@ -45,9 +45,16 @@ try {
   await page.mouse.click(tag.x, tag.y);
   await page.waitForFunction(() => document.querySelector('#tpp-svg [data-pick="on"]')?.getAttribute("aria-pressed") === "true");
   assert.match(await page.$eval("#tpp-fig .tip", (el) => el.textContent), /Labor v One Nation/, "an end-tag click still switches contests");
+  await page.click("#cmp-pub");
+  await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="on"]'));
+  assert.doesNotMatch(await page.$eval("#tpp-fig .tip", (el) => el.textContent), /tap the other tag/, "published 2PP also hides the inactive tag and its invitation");
+  await page.click("#cmp-pub");
+  await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="on"]'));
   assert.match(await page.$eval("#ext-key", (el) => el.textContent), /Bonham/, "One Nation's outside estimate remains identified");
+  assert.ok(await page.$$eval("#tpp-svg .series", (paths) => paths.some((el) => el.style.stroke === "var(--kbsh)")), "One Nation's Bonham line is yellow, not coalition-purple");
+  assert.equal(await page.$eval("#ext-key .sw", (el) => el.style.getPropertyValue("--c")), "var(--kbsh)", "its legend swatch shares the yellow");
   assert.doesNotMatch(await page.$eval("#tpp-fig .tip", (el) => el.textContent), /tap the other tag/, "the readout does not direct readers to a hidden switch");
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
@@ -56,8 +63,25 @@ try {
   await page.click("#cmp-ext");
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="lnp"]'));
   assert.match(await page.$eval("#ext-key", (el) => el.textContent), /Bonham.*Bowe/, "Coalition mode still names both outside estimates");
+  await page.click("#cmp-ext");
+  await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
+  await page.click("#cmp-pub");
+  await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 1 && document.querySelector('#tpp-svg [data-pick="lnp"]'));
+  await page.click("#cmp-pub");
+  await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
+  const tags = await page.$$eval("#tpp-svg .pickend", (els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: r.x + Math.min(30, r.width / 2), y: r.y + r.height / 2 }; }));
+  await point(tags[0].x, tags[0].y);
+  await page.evaluate(() => {
+    window.__tagFlashes = [];
+    document.querySelector("#tpp-svg").addEventListener("pointermove", (e) => {
+      if (document.querySelector("#tpp-svg .scrub").childNodes.length) window.__tagFlashes.push({ x: e.clientX, y: e.clientY });
+    });
+  });
+  await page.mouse.move(tags[1].x, tags[1].y, { steps: 16 });
+  await page.mouse.move(tags[0].x, tags[0].y, { steps: 16 });
+  assert.deepEqual(await page.evaluate(() => window.__tagFlashes), [], "moving directly between contest tags never draws the chart's vertical guide");
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: 2PP end-tag hover restores its opacity; clicks switch contests; outside-estimate mode hides the inactive tag");
+  console.log("PASS: 2PP hover restores opacity; contests switch; both comparison modes hide the inactive tag; One Nation Bonham is yellow");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
