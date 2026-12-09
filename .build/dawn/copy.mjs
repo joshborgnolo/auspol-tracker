@@ -69,6 +69,15 @@ export function primaryMoves(D) {
 }
 const MULT = { 2: "doubled", 3: "tripled", 4: "quadrupled" };
 const FRACT = [[1 / 2, "half"], [1 / 3, "a third"], [1 / 4, "a quarter"], [1 / 5, "a fifth"]];
+/* Labor, the Coalition and One Nation are the top three primaries today and
+   no pair of them is separated: the highest lower bound of the three sits
+   below the lowest upper bound (all three 95% intervals share a point). */
+function neckAndNeck(D) {
+  const L = D.weeks.length - 1, three = ["alp", "lnp", "onp"];
+  const top = D.parties.slice().sort((a, b) => D.prim[b].v[L] - D.prim[a].v[L]).slice(0, 3);
+  if (!three.every((k) => top.includes(k))) return false;
+  return Math.max(...three.map((k) => D.prim[k].lo[L])) < Math.min(...three.map((k) => D.prim[k].hi[L]));
+}
 export function votesHead(D) {
   const ms = primaryMoves(D).filter((m) => m.sig).sort((a, b) => Math.abs(b.chg) - Math.abs(a.chg));
   if (!ms.length) return { head: "The primary vote is much where it was at the election", lead: null };
@@ -76,8 +85,10 @@ export function votesHead(D) {
   if (m.chg > 0) {
     const k = Math.floor(m.lo / m.E + 1e-9);
     if (k >= 2) {
+      const boost = m.k === "onp" && k === 3;
+      if (boost && neckAndNeck(D)) return { head: "Labor, the Coalition, and One Nation are neck and neck as the Coalition enjoys a rate-rise boost", lead: m };
       const head = cap(N.poss) + " vote has " + (MULT[k] ? "more than " + MULT[k] : "grown more than fivefold");
-      return { head: head + (m.k === "onp" && k === 3 ? ", but the Coalition is enjoying a rate-rise bounce" : ""), lead: m };
+      return { head: head + (boost ? ", but the Coalition is enjoying a rate-rise bounce" : ""), lead: m };
     }
     return { head: N.start + (N.pl ? " are" : " is") + " up " + f1(m.chg) + " points since the election", lead: m };
   }

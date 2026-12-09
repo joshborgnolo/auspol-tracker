@@ -435,6 +435,14 @@ const flat = () => Object.fromEntries(D0.parties.map((k) => [k, [E[k], E[k] - 1,
 eq(votesHead(withNow(flat())).head, "The primary vote is much where it was at the election", "nothing clears: much the same");
 const grow = (k, f, lo) => withNow({ ...flat(), [k]: [E[k] * f, E[k] * lo, E[k] * f + 2] });
 eq(votesHead(grow("onp", 2.6, 2.1)).head, "One Nation’s vote has more than doubled", "doubled, read off the interval's lower end");
+{
+  const set = (D, k, x, lo, hi) => { D.prim[k].v[L] = x; D.prim[k].lo[L] = lo; D.prim[k].hi[L] = hi; };
+  const D = grow("onp", 3.9, 3.6);
+  set(D, "alp", 26, 24.5, 27.5); set(D, "lnp", 26, 24.5, 27.5); set(D, "onp", 26, 24.5, 27.5); set(D, "grn", 10, 9, 11);
+  eq(votesHead(D).head, "Labor, the Coalition, and One Nation are neck and neck as the Coalition enjoys a rate-rise boost", "three overlapping top parties: neck and neck");
+  set(D, "alp", 35, 34, 36);
+  eq(votesHead(D).head, "One Nation’s vote has more than tripled, but the Coalition is enjoying a rate-rise bounce", "Labor clear of the others: the tripled head");
+}
 eq(votesHead(grow("onp", 3.9, 3.6)).head, "One Nation’s vote has more than tripled, but the Coalition is enjoying a rate-rise bounce", "tripled, followed by the Coalition's rate-rise bounce");
 eq(votesHead(grow("onp", 4.6, 4.2)).head, "One Nation’s vote has more than quadrupled", "quadrupled");
 eq(votesHead(grow("onp", 6, 5.4)).head, "One Nation’s vote has grown more than fivefold", "fivefold");
