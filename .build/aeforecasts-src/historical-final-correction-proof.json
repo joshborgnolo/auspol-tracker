@@ -75,6 +75,46 @@
       "sources": [
         "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/"
       ]
+    },
+    {
+      "target": "1980-10-15|Saulwick",
+      "before": {
+        "date": "1980-10-15",
+        "firm": "Saulwick",
+        "lnp": 40.8,
+        "alp": 49.6,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 0.6,
+        "tpp_lnp": 45.8,
+        "tpp_alp": 54.2,
+        "sample": 2000
+      },
+      "after": {
+        "date": "1980-10-15",
+        "firm": "Saulwick",
+        "lnp": 40.8,
+        "alp": 49.6,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 0.6,
+        "tpp_lnp": 45.8,
+        "tpp_alp": 54.2,
+        "sample": 2000,
+        "tppEra": "1977"
+      },
+      "reason": "Apply the cycle's 1977 comparison-flow marker, matching Morgan, without replacing the Age's own published 54.2/45.8 two-party figures.",
+      "sources": [
+        "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+        "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
+        "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+        "https://archives.library.unimelb.edu.au/nodes/view/327678",
+        "https://doi.org/10.26193/cjrstr"
+      ]
     }
   ]
 }

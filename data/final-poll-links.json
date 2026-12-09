@@ -258,6 +258,21 @@
    "evidence": "The Morgan Gallup poll commissioned by The Australian and conducted 'last weekend' reports ALP 46.5 and Coalition 44.5, with ALP 51 after preferences. The cited article does not print all minor-party figures or an undecided-treatment rule."
   },
   {
+   "year": 1980,
+   "firm": "Saulwick",
+   "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+   "title": "Labor still ahead: poll — The Age, 17 October 1980, page 1",
+   "publisher": "The Age (Google News crop hosted here)",
+   "published": "1980-10-17",
+   "fieldStart": "1980-10-11",
+   "fieldEnd": "1980-10-15",
+   "n": 2000,
+   "nText": "2,000 interviewed 11–12 October; a separate 229 re-interviewed 15 October",
+   "undText": "Don't-knows redistributed in line with other voters' preferences; full-sample share not stated (8% applies only to the 229-person check-back)",
+   "corroboration": "https://doi.org/10.26193/cjrstr",
+   "evidence": "The Age's own page 1 report gives the likely vote as ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6; two-party preferred is Labor 54.2, Government parties 45.8. It says don't-knows were redistributed in line with other voters' preferences, but gives neither their whole-sample share nor a two-party allocation rule. A later Wednesday 15 October check-back re-interviewed 229 voters (not a sample inferred from the printed 'more than 11 per cent'); 8% of that subgroup did not know how they would vote. Page 4 explicitly reports 2,000 people interviewed on 11–12 October in all six states and the ACT, every federal electorate except the Northern Territory, and prints 2000 total, 1001 men and 999 women. The Canberra Times attributes these same complete figures to McNair Anderson/SMH, which may be related reporting rather than a second sample; one Age Poll record is retained, not two proven-independent waves. That roundup also reports a separate Sun News-Pictorial 49/43 and 53/47 estimate, with an undated check-back and no complete minor-party shares. Its figure is not substituted for the Age's printed 54.2/45.8, nor is a separate pollster rule inferred for it."
+  },
+  {
    "year": 1977,
    "firm": "Roy Morgan",
    "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",

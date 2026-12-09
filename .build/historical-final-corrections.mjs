@@ -30,6 +30,22 @@ export const FINAL_CORRECTIONS = [
     ],
   },
 ];
+
+const HISTORICAL_FINAL_ADDITIONS = [
+  {
+    bucket: "1980",
+    row: { date: "1980-10-15", firm: "Saulwick", lnp: 40.8, alp: 49.6, grn: null, onp: null, dem: 9, dlp: null, oth: 0.6, sample: 2000, tpp_lnp: 45.8, tpp_alp: 54.2, tppEra: "1977" },
+    basis: "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such.",
+    reason: "Use The Age's original Age Poll pages, with the printed 2,000 sample and 11–12 October base fieldwork plus 229 re-interviews on 15 October. The Canberra Times attributes identical figures and 2PP to McNair Anderson in the 17 October SMH, but the original SMH report was not accessible and the reports cannot be proven independent. Preserve one Age Poll record rather than silently double-counting a possibly shared wave (user decision). The same Canberra Times roundup's separate Sun News-Pictorial report gives only 49/43 and an unqualified 53/47 two-party estimate; retain that as an alternative report, not as another national wave.",
+    sources: [
+      "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+      "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
+      "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "https://archives.library.unimelb.edu.au/nodes/view/327678",
+      "https://doi.org/10.26193/cjrstr",
+    ],
+  },
+];
 const MORGAN_2010 = "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/";
 
 export function correctOtherUpstream(c) {
@@ -55,6 +71,31 @@ export function applyHistoricalFinalCorrections(D, auxiliary) {
   if (row.alp !== 38.5 || row.lnp !== 41.5 || row.grn !== 13) {
     Object.assign(row, { alp: 38.5, lnp: 41.5, grn: 13 });
     changes.push({ target: "history-polls-2004-2025|2010-08-21", before, after: { alp: row.alp, lnp: row.lnp, grn: row.grn }, reason: "The auxiliary download row mixed 20 August recontact figures into the election-day n=1,220 record. Morgan's 21 August table is the 4571 figure set.", sources: [MORGAN_2010] });
+  }
+  for (const addition of HISTORICAL_FINAL_ADDITIONS) {
+    const key = `${addition.bucket}|${addition.row.firm}`;
+    if (D.cyclePollBases[key] != null && D.cyclePollBases[key] !== addition.basis) throw new Error(`${key} has a different basis note; adjudicate before replacing it`);
+    const existing = D.cyclePolls[addition.bucket].filter((p) => p.firm === addition.row.firm && p.date === addition.row.date);
+    if (existing.length > 1) throw new Error(`${key} has duplicate final-wave rows`);
+    if (existing.length && Object.hasOwn(existing[0], "n")) {
+      if (existing[0].n !== addition.row.sample) throw new Error(`${key} carries a different n; adjudicate it rather than replacing it`);
+      const before = { ...existing[0] };
+      delete existing[0].n;
+      existing[0].sample = addition.row.sample;
+      changes.push({ target: `${addition.row.date}|${addition.row.firm}`, before, after: { ...existing[0] }, reason: "The cycle-poll schema calls the non-vote sample field sample, not n. Preserve the exact 2,000 sample while moving it to the valid key; n stays in the Dawn source metadata.", sources: addition.sources });
+    }
+    if (existing.length && existing[0].tppEra == null && addition.row.tppEra != null) {
+      const before = { ...existing[0] };
+      existing[0].tppEra = addition.row.tppEra;
+      changes.push({ target: `${addition.row.date}|${addition.row.firm}`, before, after: { ...existing[0] }, reason: "Apply the cycle's 1977 comparison-flow marker, matching Morgan, without replacing the Age's own published 54.2/45.8 two-party figures.", sources: addition.sources });
+    }
+    if (existing.length && Object.entries(addition.row).some(([k, v]) => v !== existing[0][k])) throw new Error(`${key} already exists with different figures; do not silently overwrite them`);
+    if (!existing.length) {
+      D.cyclePollBases[key] = addition.basis;
+      D.cyclePolls[addition.bucket].push({ ...addition.row });
+      D.cyclePolls[addition.bucket].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.firm.localeCompare(b.firm));
+      changes.push({ target: `${addition.row.date}|${addition.row.firm}`, before: null, after: { ...addition.row }, reason: addition.reason, sources: addition.sources });
+    }
   }
   return changes;
 }

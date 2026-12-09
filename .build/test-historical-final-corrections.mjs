@@ -26,17 +26,44 @@ const aux = auxiliary.polls.find((p) => p.house === "Roy Morgan" && p.method ===
 assert.deepEqual({ alp: aux.alp, lnp: aux.lnp, grn: aux.grn }, { alp: 38.5, lnp: 41.5, grn: 13 }, "auxiliary export matches Morgan's 21 August Finding 4571, not the 20 August recontact set");
 assert.equal(aux.n, 1220);
 
+const saulwick1980 = canonical.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-15");
+assert.ok(saulwick1980, "one Age Poll record is filed for 1980");
+assert.deepEqual({ alp: saulwick1980.alp, lnp: saulwick1980.lnp, dem: saulwick1980.dem, oth: saulwick1980.oth }, { alp: 49.6, lnp: 40.8, dem: 9, oth: 0.6 });
+assert.deepEqual({ alp: saulwick1980.tpp_alp, lnp: saulwick1980.tpp_lnp }, { alp: 54.2, lnp: 45.8 }, "retain The Age's printed 2PP, not the alternative 53/47 report");
+assert.equal(saulwick1980.sample, 2000, "the valid cycle-row sample field holds the printed 2,000, not an inference from 229 and an approximate rate");
+assert.equal(saulwick1980.n, undefined, "n is the Dawn source-record field, not a cycle-poll vote-row key");
+assert.equal(saulwick1980.nApprox, undefined);
+assert.equal(saulwick1980.grn, null, "Australian Democrats do not become Greens");
+assert.equal(saulwick1980.dlp, null, "Australian Democrats do not become DLP");
+assert.equal(canonical.cyclePolls["1980"].filter((p) => p.firm === "McNair Anderson" && p.date === "1980-10-15").length, 0, "the same-figure SMH account is not double-counted as a second wave");
+assert.ok(canonical.cyclePollBases["1980|Saulwick"].includes("redistributes don't-knows in line with the preferences"), "the source's stated redistribution is recorded separately from its unknown share");
+assert.equal(saulwick1980.tppEra, "1977", "the cycle's comparison-flow marker matches Morgan; it does not replace the Age's own published 54.2");
+
 const changed = structuredClone(canonical), auxChanged = structuredClone(auxiliary);
 for (const row of changed.cyclePolls["2013"]) {
   if (row.firm === "Lonergan" && row.date === "2013-09-05") { row.date = "2013-09-03"; row.alp = 35; }
   if (row.firm === "ReachTEL" && row.date === "2013-09-05") row.oth = 12.6;
   if (row.firm === "AMR" && row.date === "2013-09-01") { row.tpp_alp = 48; row.tpp_lnp = 52; }
 }
+changed.cyclePolls["1980"] = changed.cyclePolls["1980"].filter((p) => !(p.firm === "Saulwick" && p.date === "1980-10-15"));
+delete changed.cyclePollBases["1980|Saulwick"];
 for (const p of auxChanged.polls) if (p.start === "2010-08-21" && p.house === "Roy Morgan" && p.method === "phone-live") Object.assign(p, { alp: 39, lnp: 42.5, grn: 11.5 });
-assert.equal(applyHistoricalFinalCorrections(changed, auxChanged).length, 4);
-assert.deepEqual(applyHistoricalFinalCorrections(canonical, auxiliary), [], "all final corrections are idempotent");
+const repaired = applyHistoricalFinalCorrections(changed, auxChanged);
+assert.equal(repaired.length, 5, "four corrections plus the missing 1980 Age Poll");
+assert.equal(repaired.filter((c) => c.target === "1980-10-15|Saulwick").length, 1);
+assert.deepEqual(applyHistoricalFinalCorrections(canonical, auxiliary), [], "all final corrections, including the 1980 addition, are idempotent");
+const legacyN = structuredClone(canonical);
+const legacyRow = legacyN.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-15");
+legacyRow.n = legacyRow.sample;
+delete legacyRow.sample;
+const migrated = applyHistoricalFinalCorrections(legacyN, auxiliary);
+assert.equal(migrated.length, 1, "only the n/sample schema migration is needed on a one-time legacy row");
+assert.equal(migrated[0].target, "1980-10-15|Saulwick");
+assert.equal(legacyRow.sample, 2000);
+assert.equal(legacyRow.n, undefined);
+assert.deepEqual(applyHistoricalFinalCorrections(legacyN, auxiliary), [], "the schema migration is also idempotent");
 assert.equal(correctOtherUpstream({ date: "2013-09-03", remote: "Lonergan", alp: 35 }).date, "2013-09-05");
 assert.equal(correctOtherUpstream({ date: "2013-09-03", remote: "Lonergan", alp: 35 }).alp, 34);
 assert.equal(correctOtherUpstream({ date: "2013-09-05", remote: "ReachTEL", oth: 12.6 }).oth, 12.7);
 assert.equal(correctOtherUpstream({ date: "2013-09-01", remote: "AMR", tpp_alp: 48 }).tpp_alp, 47, "importer does not reinstate superseded AMR 2PP");
-console.log("PASS: Lonergan, AMR and ReachTEL corrections, auxiliary Morgan 2010 and Galaxy's chosen sample, all idempotent");
+console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2016 and the sourced 1980 Age Poll, all idempotent");

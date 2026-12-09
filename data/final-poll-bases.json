@@ -561,6 +561,16 @@
     "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf"
    ],
    "note": "Others and undecided distributed by the pollster's own rule, which is not stated."
+  },
+  {
+   "year": 1980,
+   "firm": "Saulwick",
+   "code": "R",
+   "tier": "stated",
+   "source": [
+    "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg"
+   ],
+   "note": "Don't-knows redistributed in line with other voters' preferences. The whole-wave share and the two-party allocation rule are not reported; 8% applies only to the separate 229-person check-back, not the original 2,000."
   }
  ]
 }
