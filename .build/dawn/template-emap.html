@@ -89,6 +89,9 @@ html.mp-dawn .mp .dm-filters .lg-jump button .tw{text-decoration:none!important}
 @media(min-width:900px){.dm-filters{flex-direction:row;flex-wrap:wrap;column-gap:28px}html.mp-dawn .mp .dm-filters .lg-jump.lg-row>b{width:auto;margin:0!important}.dm-filters #dm-places{flex-basis:100%}}
 .dm-view.mp-view{position:relative;top:auto;grid-column:auto;grid-row:auto;height:auto;min-height:0;max-height:none;flex:1 1 auto;margin-top:8px}
 .dm-view .mp-stage,.dm-view.mp-view .mp-stage{flex:1 1 0;height:auto;min-height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--rule)}
+/* a phone's map panel: the svh reserve kept the toolbar's full height free below the map, which left a ~70pt band
+   above the folded iOS 26 pill; give 56px of it to the map (the map never resizes as the toolbar folds) */
+@media (pointer:coarse) and (max-width:599px){#map.sec{padding-bottom:calc(12px + env(safe-area-inset-bottom) + max(0px,var(--tbs) - 56px) + var(--ext))}}
 html.mp-dawn:not(.mp-retro) .mp-view:not(.fs) .mp-zoom{border-radius:12px;border-color:var(--rule)}
 /* what the Dawn page leaves to the full map */
 .dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off,.mp-zoom .fs-btn,.mp-zoom [data-fs]{display:none!important}
