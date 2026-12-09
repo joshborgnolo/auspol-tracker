@@ -36,13 +36,24 @@ const HISTORICAL_FINAL_ADDITIONS = [
     bucket: "1980",
     row: { date: "1980-10-15", firm: "Saulwick", lnp: 40.8, alp: 49.6, grn: null, onp: null, dem: 9, dlp: null, oth: 0.6, sample: 2000, tpp_lnp: 45.8, tpp_alp: 54.2, tppEra: "1977" },
     basis: "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such.",
-    reason: "Use The Age's original Age Poll pages, with the printed 2,000 sample and 11–12 October base fieldwork plus 229 re-interviews on 15 October. The Canberra Times attributes identical figures and 2PP to McNair Anderson in the 17 October SMH, but the original SMH report was not accessible and the reports cannot be proven independent. Preserve one Age Poll record rather than silently double-counting a possibly shared wave (user decision). The same Canberra Times roundup's separate Sun News-Pictorial report gives only 49/43 and an unqualified 53/47 two-party estimate; retain that as an alternative report, not as another national wave.",
+    reason: "Use The Age's original Age Poll pages, with the printed 2,000 sample and 11–12 October base fieldwork plus 229 re-interviews on 15 October. The McNair Gallup poll is a separate wave with its own figures (49/43, 53/47) and is filed as its own record; the original SMH front page of 17 October prints it beside the Age Poll's 54.2. ANOP's 15 marginal-seat figures are not national and are not entered.",
     sources: [
       "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
       "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
       "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
       "https://archives.library.unimelb.edu.au/nodes/view/327678",
       "https://doi.org/10.26193/cjrstr",
+    ],
+  },
+  {
+    bucket: "1980",
+    row: { date: "1980-10-17", firm: "McNair Anderson", lnp: 43, alp: 49, grn: null, onp: null, dem: null, dlp: null, oth: 8, tpp_lnp: 47, tpp_alp: 53, tppEra: "1977" },
+    basis: "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. The Sydney Morning Herald, 17 Oct 1980, p1 prints the same 53-47 as Labor 'holding its lead', separately from the Age Poll's 54.2. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date.",
+    reason: "The Canberra Times lists four separate polls on 18 October 1980: the Sun News-Pictorial's McNair Gallup (49/43, 53/47), the Age Poll (54.2), Morgan Gallup and ANOP's marginal seats. The SMH's own 17 October front page, now read in the original, prints McNair Gallup at 53-47 alongside the Age Poll's 54.2, so the McNair figures are not the Age Poll's repeated and the poll is a distinct wave. Goot (2021) counts three national final polls in 1980, only two with a 2PP; the third is not located here.",
+    sources: [
+      "https://www.newspapers.com/image/123917296/",
+      "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "https://www.newspapers.com/image/123916644/",
     ],
   },
 ];

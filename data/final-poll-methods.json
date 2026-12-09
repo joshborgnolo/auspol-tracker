@@ -1015,7 +1015,7 @@
    "sampling": "Stratified probability sample (archive); all six states and the ACT, excluding the Northern Territory",
    "samplingTier": "stated",
    "methodUrl": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
-   "evidence": "The original Age, 17 October 1980, labels this study AGE POLL; the University of Melbourne's 30th Age Poll record for September and October 1980 places it in Irving Saulwick's collection and describes stratified-probability household sampling. Page 1 publishes 49.6 ALP, 40.8 Liberal-NCP, 9.0 Democrats, 0.6 others and a 54.2/45.8 two-party estimate, conditional on redistributing don't-knows in line with other voters' preferences. Page 4 gives the 2,000-person sample and 11–12 October base fieldwork in all six states and the ACT, every electorate except the Northern Territory. A separate 229-person re-interview followed on Wednesday 15 October; 8% of that subgroup did not know how they would vote. Neither the full-wave don't-know share, interview mode, weighting nor the two-party allocation rule is given. The Canberra Times reports identical figures for McNair Anderson/SMH and separately reports a Sun News-Pictorial 53/47 estimate. These source accounts are retained but not treated as two additional, proven-independent waves.",
+   "evidence": "The original Age, 17 October 1980, labels this study AGE POLL; the University of Melbourne's 30th Age Poll record for September and October 1980 places it in Irving Saulwick's collection and describes stratified-probability household sampling. Page 1 publishes 49.6 ALP, 40.8 Liberal-NCP, 9.0 Democrats, 0.6 others and a 54.2/45.8 two-party estimate, conditional on redistributing don't-knows in line with other voters' preferences. Page 4 gives the 2,000-person sample and 11–12 October base fieldwork in all six states and the ACT, every electorate except the Northern Territory. A separate 229-person re-interview followed on Wednesday 15 October; 8% of that subgroup did not know how they would vote. Neither the full-wave don't-know share, interview mode, weighting nor the two-party allocation rule is given. The Canberra Times of 18 October attributes the same figures to the Sydney Morning Herald, which printed the Age Poll as Fairfax's own; it is the same sample, not a second wave. McNair Gallup's separate 49/43 and 53/47 is filed on its own.",
    "weighting": null,
    "weightingTier": null,
    "sources": [
@@ -1033,7 +1033,7 @@
     },
     {
      "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-     "label": "Canberra Times, 18 Oct 1980 (alternative accounts; Trove scan)"
+     "label": "Canberra Times, 18 Oct 1980 (roundup of the four polls; Trove scan)"
     }
    ]
   },
@@ -1406,6 +1406,27 @@
     {
      "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
      "label": "Age, 9 Dec 1977"
+    }
+   ]
+  },
+  {
+   "year": 1980,
+   "firm": "McNair Anderson",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+   "evidence": "The Canberra Times of 18 October 1980 (page 18) and the Herald of 17 October (page 1) report the McNair Gallup vote figures but no interview mode, selection design, weighting, sample size or fieldwork dates. Goot (2021) says the 1980 polls were all face-to-face, some with telephone top-ups; that is not attributed to this poll.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+     "label": "Canberra Times, 18 Oct 1980, p18 (Trove scan)"
+    },
+    {
+     "url": "https://www.newspapers.com/image/123917296/",
+     "label": "Herald, 17 Oct 1980, p1"
     }
    ]
   }

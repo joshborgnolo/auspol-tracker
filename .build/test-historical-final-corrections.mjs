@@ -29,13 +29,19 @@ assert.equal(aux.n, 1220);
 const saulwick1980 = canonical.cyclePolls["1980"].find((p) => p.firm === "Saulwick" && p.date === "1980-10-15");
 assert.ok(saulwick1980, "one Age Poll record is filed for 1980");
 assert.deepEqual({ alp: saulwick1980.alp, lnp: saulwick1980.lnp, dem: saulwick1980.dem, oth: saulwick1980.oth }, { alp: 49.6, lnp: 40.8, dem: 9, oth: 0.6 });
-assert.deepEqual({ alp: saulwick1980.tpp_alp, lnp: saulwick1980.tpp_lnp }, { alp: 54.2, lnp: 45.8 }, "retain The Age's printed 2PP, not the alternative 53/47 report");
+assert.deepEqual({ alp: saulwick1980.tpp_alp, lnp: saulwick1980.tpp_lnp }, { alp: 54.2, lnp: 45.8 }, "retain The Age's printed 2PP; McNair's 53/47 is a different wave");
 assert.equal(saulwick1980.sample, 2000, "the valid cycle-row sample field holds the printed 2,000, not an inference from 229 and an approximate rate");
 assert.equal(saulwick1980.n, undefined, "n is the Dawn source-record field, not a cycle-poll vote-row key");
 assert.equal(saulwick1980.nApprox, undefined);
 assert.equal(saulwick1980.grn, null, "Australian Democrats do not become Greens");
 assert.equal(saulwick1980.dlp, null, "Australian Democrats do not become DLP");
-assert.equal(canonical.cyclePolls["1980"].filter((p) => p.firm === "McNair Anderson" && p.date === "1980-10-15").length, 0, "the same-figure SMH account is not double-counted as a second wave");
+const mcnair1980 = canonical.cyclePolls["1980"].filter((p) => p.firm === "McNair Anderson");
+assert.equal(mcnair1980.length, 1, "the Sun News-Pictorial McNair Gallup poll is its own wave, not the Age Poll repeated");
+assert.deepEqual({ date: mcnair1980[0].date, alp: mcnair1980[0].alp, lnp: mcnair1980[0].lnp, oth: mcnair1980[0].oth, tpp_alp: mcnair1980[0].tpp_alp, tpp_lnp: mcnair1980[0].tpp_lnp }, { date: "1980-10-17", alp: 49, lnp: 43, oth: 8, tpp_alp: 53, tpp_lnp: 47 }, "McNair Gallup: 49/43 primaries and the printed 53/47 two-party, dated by publication");
+assert.equal(mcnair1980[0].dem, null, "no Democrat figure is printed for McNair Gallup");
+assert.equal(mcnair1980[0].sample, undefined, "no sample size is printed for McNair Gallup");
+assert.notEqual(mcnair1980[0].tpp_alp, saulwick1980.tpp_alp, "McNair's 53 and the Age Poll's 54.2 are different readings");
+assert.ok(canonical.cyclePollBases["1980|McNair Anderson"].includes("no fieldwork dates"), "the basis note says the fieldwork dates are not reported");
 assert.ok(canonical.cyclePollBases["1980|Saulwick"].includes("redistributes don't-knows in line with the preferences"), "the source's stated redistribution is recorded separately from its unknown share");
 assert.equal(saulwick1980.tppEra, "1977", "the cycle's comparison-flow marker matches Morgan; it does not replace the Age's own published 54.2");
 
@@ -45,11 +51,13 @@ for (const row of changed.cyclePolls["2013"]) {
   if (row.firm === "ReachTEL" && row.date === "2013-09-05") row.oth = 12.6;
   if (row.firm === "AMR" && row.date === "2013-09-01") { row.tpp_alp = 48; row.tpp_lnp = 52; }
 }
-changed.cyclePolls["1980"] = changed.cyclePolls["1980"].filter((p) => !(p.firm === "Saulwick" && p.date === "1980-10-15"));
+changed.cyclePolls["1980"] = changed.cyclePolls["1980"].filter((p) => !(p.firm === "Saulwick" && p.date === "1980-10-15") && p.firm !== "McNair Anderson");
 delete changed.cyclePollBases["1980|Saulwick"];
+delete changed.cyclePollBases["1980|McNair Anderson"];
 for (const p of auxChanged.polls) if (p.start === "2010-08-21" && p.house === "Roy Morgan" && p.method === "phone-live") Object.assign(p, { alp: 39, lnp: 42.5, grn: 11.5 });
 const repaired = applyHistoricalFinalCorrections(changed, auxChanged);
-assert.equal(repaired.length, 5, "four corrections plus the missing 1980 Age Poll");
+assert.equal(repaired.length, 6, "four corrections plus the missing 1980 Age Poll and McNair Gallup");
+assert.equal(repaired.filter((c) => c.target === "1980-10-17|McNair Anderson").length, 1);
 assert.equal(repaired.filter((c) => c.target === "1980-10-15|Saulwick").length, 1);
 assert.deepEqual(applyHistoricalFinalCorrections(canonical, auxiliary), [], "all final corrections, including the 1980 addition, are idempotent");
 const legacyN = structuredClone(canonical);
