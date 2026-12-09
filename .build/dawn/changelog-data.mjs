@@ -55,7 +55,7 @@ export function changelogMarkup(entries, gist) {
       const more = P.rest.length
         ? `<details class="lg-more"><summary>${k === "poll" ? "What else moved" : "Details"}</summary><ul>${P.rest.map((t) => `<li>${lit(t)}</li>`).join("")}</ul>${linksOf(e)}</details>`
         : linksOf(e);
-      return `<li class="lg-e k-${k}" data-k="${k}"><span class="lg-kind">${esc(LABEL[e.kind] || "Method change")}</span><p class="lg-head">${lit(P.head)}</p>${P.aside ? `<p class="lg-aside">${esc(P.aside)}</p>` : ""}${more}</li>`;
+      return `<li class="lg-e k-${k}" data-k="${k}"><span class="lg-kind">${esc(LABEL[e.kind] || "Method change")}</span><p class="lg-head"${k === "lead" && e.party ? ` data-party="${esc(e.party)}"` : ""}>${lit(P.head)}</p>${P.aside ? `<p class="lg-aside">${esc(P.aside)}</p>` : ""}${more}</li>`;
     }).join("") + "</ol></section>";
   }).join("");
 }

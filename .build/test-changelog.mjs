@@ -465,7 +465,8 @@ assert.match(initChangelog(W({ conf: CONF0 }), "2029-01-18").entries[0].text,
 }
 
 /* the leads (2026-12-09): a lead changing hands is a big-type "lead" entry,
-   after the poll that moved it; ties at the top and a 50.0 reading keep it */
+   after the poll that moved it; ties at the top and a 50.0 reading keep it.
+   Both two-party pairings are watched independently, whichever is the headline. */
 {
   const lose = diff(W({ polls: S().polls }), W({ polls: [...S().polls, RM], prim: { ...PRIM0, alp: 25.3, onp: 26.3, lnp: 25.4 } }), RM_INFO).appended;
   assert.deepEqual(lose.map((e) => e.kind), ["poll", "lead"]);
@@ -477,10 +478,28 @@ assert.match(initChangelog(W({ conf: CONF0 }), "2029-01-18").entries[0].text,
   assert.equal(back[0].text, "Labor regains primary-vote lead");
   const mk = (alp) => ({ lead: { pair: "alp_lnp", basis: "imp", alp }, imp: alp });
   const l = (a, b) => diff(W(mk(a)), W(mk(b))).appended.filter((e) => e.kind === "lead");
-  assert.equal(l(50.0, 49.7)[0].text, "Labor loses two-party-preferred lead");
+  assert.equal(l(50.0, 49.7)[0].text, "Labor loses two-party-preferred lead over the Coalition");
+  assert.equal(l(50.0, 49.7)[0].party, "lnp", "the winner colours the headline");
   assert.match(l(50.0, 49.7)[0].detail, /49\.7 for Labor and 50\.3 for the Coalition/);
   assert.equal(l(50.3, 50.0).length, 0, "exactly 50.0 keeps the lead");
-  assert.equal(l(49.9, 50.1)[0].text, "Labor regains two-party-preferred lead");
+  assert.equal(l(49.9, 50.1)[0].text, "Labor regains two-party-preferred lead over the Coalition");
+  assert.equal(l(49.9, 50.1)[0].party, "alp", "regaining the lead colours it Labor");
+
+  const lanes = (lnp, on) => ({ lead2pp: {
+    alp_lnp: { basis: "imp", alp: lnp }, alp_on: { basis: "imp", alp: on },
+  } });
+  const ll = (a, b) => diff(W(a), W(b)).appended.filter((e) => e.kind === "lead");
+  const onOnly = ll(lanes(49.2, 50.1), lanes(49.2, 49.8));
+  assert.equal(onOnly.length, 1, "One Nation is watched without the headline or Coalition moving");
+  assert.equal(onOnly[0].text, "Labor loses two-party-preferred lead over One Nation");
+  assert.equal(onOnly[0].party, "onp");
+  assert.equal(onOnly[0].detail, "The two-party preferred estimate is 49.8 for Labor and 50.2 for One Nation (Labor v One Nation, implied flows).");
+  assert.deepEqual(ll(lanes(50.1, 50.1), lanes(49.9, 49.9)).map((e) => e.text), [
+    "Labor loses two-party-preferred lead over the Coalition",
+    "Labor loses two-party-preferred lead over One Nation",
+  ], "both contests can change hands in one refresh");
+  assert.equal(diff(W({ lead2pp: null }), W(lanes(49.2, 49.8))).appended.filter((e) => e.kind === "lead").length, 0,
+    "adding the lane state does not invent a One Nation lead change");
 }
 
 console.log("test-changelog.mjs: OK (states, seed, poll/conf/flows/finding/meta entries, idempotence, the widened figures and findings, the confidence gauges, the More menu's gist)");

@@ -204,6 +204,11 @@ const clLit = (s) => hesc(s)
   .replace(/(\d[\d,]*(?:\.\d+)?%?)/g, '<span class="cl-n">$1</span>')
   .replace(/→/g, '<span class="cl-ar">→</span>');
 for (const e of clEntries) assert.ok(clPage.includes(clLit(e.text)), `changelog page carries the ${e.date} entry's text`);
+for (const e of clEntries.filter((e) => e.kind === "lead" && e.party)) {
+  assert.ok(clPage.includes(`<strong class="cl-big" data-party="${e.party}">${hesc(e.text)}</strong>`),
+    `changelog page's ${e.date} headline carries the gaining party's colour`);
+}
+assert.ok(clPage.includes('.cl-big[data-party="lnp"] { color: var(--lnp-text); }'), "the Coalition lead headline uses the party text token");
 const clTags = [...clPage.matchAll(/<span class="cl-tag">([^<]+)<\/span>/g)].map((m) => m[1]);
 assert.deepEqual(clTags, [...clEntries].reverse().map((e) =>
   ({ poll: "poll", flows: "flows", finding: "finding", meta: "headline", seed: "start", conf: "conf", lead: "lead" })[e.kind] || "headline"),

@@ -7430,7 +7430,7 @@ function ChangelogEntries() {
                 <time className={"cl-date" + (rep ? " cl-rep" : "")} dateTime={e.date}>{e.date}</time>
                 <span className="cl-tag">{CL_KIND[kind]}</span>
                 <p className="cl-text">{kind === "lead"
-                  ? <><strong className="cl-big">{e.text}</strong>{e.detail ? <span className="cl-sub">{clLit(e.detail)}</span> : null}</>
+                  ? <><strong className="cl-big" data-party={e.party || undefined}>{e.text}</strong>{e.detail ? <span className="cl-sub">{clLit(e.detail)}</span> : null}</>
                   : clLit(e.text)}
                   {e.links ? e.links.map((l, j) => <React.Fragment key={j}> <a className="cl-src" href={l.url}>{l.name} ↗</a></React.Fragment>)
                     : e.url ? <> <a className="cl-src" href={e.url}>release ↗</a></> : null}

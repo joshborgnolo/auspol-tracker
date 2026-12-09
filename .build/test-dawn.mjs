@@ -2812,6 +2812,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   /* a lead changing hands is the day's first entry, its figures under the headline */
   const lp = log.entries.find((e) => e.kind === "lead" && /primary-vote/.test(e.text));
   ok(lp && lp.text === "Labor loses primary-vote lead" && lp.date === "2026-12-07", "changelog: Labor's primary-vote lead loss is logged on 7 Dec");
+  const lnpWin = log.entries.find((e) => e.kind === "lead" && e.party === "lnp");
+  ok(lnpWin && CL.markup.includes(`<p class="lg-head" data-party="lnp">${lnpWin.text}</p>`), "changelog: the gaining party's token colours the lead headline");
+  ok(fs.readFileSync(path.join(ROOT, "changelog", "index.html"), "utf8").includes(".k-lead .lg-head[data-party=lnp]{color:var(--lnp)}"), "changelog: the built page has the Coalition rule");
   ok(CL.markup.indexOf('class="lg-e k-lead"') < CL.markup.indexOf('class="lg-e k-poll"', CL.markup.indexOf('datetime="2026-12-07"')), "changelog: a lead change sits first in its day");
   for (const e of log.entries) eq(L.sentences(e.text).join(" "), e.text.replace(/\.\s+/g, ". "), "changelog: the sentence split keeps the words");
   ok(CL.markup.indexOf(`datetime="${log.entries.at(-1).date}"`) < CL.markup.indexOf(`datetime="${log.entries[0].date}"`), "changelog: newest first");

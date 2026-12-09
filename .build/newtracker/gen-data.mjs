@@ -11899,6 +11899,10 @@ const changelog = JUR ? null : (() => {
     lead: rivalLead === "alp_on"
       ? { pair: "alp_on", basis: onImp ? "imp" : "pub", alp: onNow }
       : { pair: "alp_lnp", basis: synthNow ? "imp" : "pub", alp: synthNow ? synthNow.alp : (hlNow ? hlNow.alp : null) },
+    lead2pp: {
+      alp_lnp: { basis: synthNow ? "imp" : "pub", alp: synthNow ? synthNow.alp : (hlNow ? hlNow.alp : null) },
+      alp_on: { basis: onImp ? "imp" : "pub", alp: onNow },
+    },
     imp: synthNow ? synthNow.alp : null,
     pub: hlNow && hlNow.alp != null ? hlNow.alp : null,
     on: onNow,

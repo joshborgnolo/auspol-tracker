@@ -956,7 +956,7 @@ function ssChangelogBlock(esc) {
     const kind = CL_KIND[e.kind] ? e.kind : "meta";
     const rep = i > 0 && newest[i - 1].date === e.date;
     return `
-        <li class="cl-e cl-k-${kind}"><time class="cl-date${rep ? " cl-rep" : ""}" datetime="${esc(e.date)}">${esc(e.date)}</time><span class="cl-tag">${CL_KIND[kind]}</span><p class="cl-text">${e.kind === "lead" ? `<strong class="cl-big">${esc(e.text)}</strong>${e.detail ? `<span class="cl-sub">${lit(e.detail)}</span>` : ""}` : lit(e.text)}${e.links ? e.links.map((l) => ` <a class="cl-src" href="${esc(l.url)}">${esc(l.name)}&nbsp;&#8599;</a>`).join("")
+        <li class="cl-e cl-k-${kind}"><time class="cl-date${rep ? " cl-rep" : ""}" datetime="${esc(e.date)}">${esc(e.date)}</time><span class="cl-tag">${CL_KIND[kind]}</span><p class="cl-text">${e.kind === "lead" ? `<strong class="cl-big"${e.party ? ` data-party="${esc(e.party)}"` : ""}>${esc(e.text)}</strong>${e.detail ? `<span class="cl-sub">${lit(e.detail)}</span>` : ""}` : lit(e.text)}${e.links ? e.links.map((l) => ` <a class="cl-src" href="${esc(l.url)}">${esc(l.name)}&nbsp;&#8599;</a>`).join("")
           : e.url ? ` <a class="cl-src" href="${esc(e.url)}">release&nbsp;&#8599;</a>` : ""}</p></li>`;
   }).join("");
   const n = C.entries.length;

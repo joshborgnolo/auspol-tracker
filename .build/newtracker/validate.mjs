@@ -925,6 +925,7 @@ export function validateChangelog() {
     if (!e || typeof e !== "object") { fail(where, "changelog-shape", "entry is not an object"); return; }
     if (typeof e.text !== "string" || !e.text.trim()) fail(where, "changelog-shape", "entry without text");
     if (!KINDS.has(e.kind)) fail(where, "changelog-shape", `unknown kind "${e.kind}"`);
+    if (e.party != null && !["alp", "lnp", "onp"].includes(e.party)) fail(where, "changelog-shape", `party = ${JSON.stringify(e.party)}`);
     if (!ISO_DAY.test(e.date || "")) fail(where, "date-format", `date "${e.date}" is not YYYY-MM-DD`);
     else {
       if (prev && e.date < prev) fail(where, "date-order", `precedes previous entry (${prev})`);

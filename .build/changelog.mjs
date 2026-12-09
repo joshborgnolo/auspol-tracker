@@ -73,6 +73,10 @@ export function stateOf(raw) {
     lead: raw.lead && raw.lead.alp != null
       ? { pair: raw.lead.pair, basis: raw.lead.basis, alp: r1(raw.lead.alp) }
       : null,
+    lead2pp: raw.lead2pp ? Object.fromEntries(Object.entries(raw.lead2pp)
+      .filter(([, v]) => v && v.alp != null)
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([pair, v]) => [pair, { basis: v.basis, alp: r1(v.alp) }])) : null,
     imp: raw.imp != null ? r1(raw.imp) : null,
     pub: raw.pub != null ? r1(raw.pub) : null,
     on: raw.on != null ? r1(raw.on) : null,
@@ -275,8 +279,8 @@ export function laborLeadsPrimary(prim) {
   const top = Math.max(...PRIM_ORDER.filter((k) => prim[k] != null).map((k) => r1(prim[k])));
   return r1(prim.alp) >= top;
 }
-/* Labor's two-party lead: 50.0 or more on the headline's printed figure,
-   whichever pairing it is (the headline figure is always Labor's share). */
+/* Labor's two-party lead: 50.0 or more on the printed figure, whichever
+   pairing it is (each pairing's figure is Labor's share). */
 export const laborLeads2pp = (lead) => (lead && lead.alp != null ? r1(lead.alp) >= 50 : null);
 const primRank = (prim) => PRIM_ORDER.filter((k) => prim[k] != null).sort((a, b) => r1(prim[b]) - r1(prim[a]));
 export function leadEntries(prevState, nextState, iso) {
@@ -290,11 +294,20 @@ export function leadEntries(prevState, nextState, iso) {
         ? `Labor is level with or ahead of every other party on the primary vote again: ${order}.`
         : `Labor now trails ${primRank(pr).filter((k) => k !== "alp" && r1(pr[k]) > r1(pr.alp)).map((k) => PRIM_NAME[k]).join(" and ")} on the primary vote: ${order}.` });
   }
-  const p2 = laborLeads2pp(prevState.lead), n2 = laborLeads2pp(nextState.lead);
-  const same = prevState.lead && nextState.lead && prevState.lead.pair === nextState.lead.pair && prevState.lead.basis === nextState.lead.basis;
-  if (p2 != null && n2 != null && same && p2 !== n2) {
-    const L = nextState.lead, v = pairName(L.pair).replace("Labor v ", "");
-    out.push({ ...entry(iso, "lead", n2 ? "Labor regains two-party-preferred lead" : "Labor loses two-party-preferred lead"),
+  /* Both pairings are tracked independently once lead2pp exists on both
+     states. Before that migration, keep the original headline-only lane. */
+  const laneState = prevState.lead2pp && nextState.lead2pp;
+  const lanesOf = (st) => laneState
+    ? Object.entries(st.lead2pp).map(([pair, L]) => ({ pair, ...L }))
+    : st.lead ? [st.lead] : [];
+  const prevLeads = lanesOf(prevState);
+  for (const L of lanesOf(nextState)) {
+    const prev = prevLeads.find((p) => p.pair === L.pair);
+    const p2 = laborLeads2pp(prev), n2 = laborLeads2pp(L);
+    if (p2 == null || n2 == null || !prev || prev.basis !== L.basis || p2 === n2) continue;
+    const v = pairName(L.pair).replace("Labor v ", "");
+    out.push({ ...entry(iso, "lead", `Labor ${n2 ? "regains" : "loses"} two-party-preferred lead over ${v}`),
+      party: n2 ? "alp" : L.pair === "alp_on" ? "onp" : "lnp",
       detail: `The two-party preferred estimate is ${f1(L.alp)} for Labor and ${f1(100 - L.alp)} for ${v} (${pairName(L.pair)}, ${basisName(L.basis)}).` });
   }
   return out;
