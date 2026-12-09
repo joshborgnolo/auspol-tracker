@@ -42,7 +42,7 @@ const at = (E, mo) => shift(E.date, -Math.round(mo * 30.44));
 const far = note(U, at(U, H.signal + 2));
 eq(far.band, "none", "far out: the no-signal band");
 eq(far.lead, `The election is at most ${H.signal + 2} months away.`, "far out: at most N months");
-ok(/^History shows that polls conducted this far out have little predictive value\. Since 1972, the swing they’ve implied hasn’t been significantly correlated with the swing at the election\.$/.test(far.body), "far out: the words");
+ok(/^History shows that polls conducted this far out have little predictive value\. Since 1972, the swing implied by polling at this stage has not been significantly correlated with the swing at the election\.$/.test(far.body), "far out: the words");
 const mid = note(U, at(U, H.signal));
 eq(mid.band, "partial", "at the signal edge: partly");
 ok(mid.body.startsWith("Polls this far out partly predict election results. Since 1972, "), "partial: the words");
