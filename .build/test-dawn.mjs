@@ -1647,6 +1647,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const templateSrc = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8"), methodScript = templateSrc.slice(templateSrc.indexOf("const pvIndex={}"), templateSrc.indexOf("function primaryTable("));
   const methodCtx = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]) };
   const run = (fn, row, year) => vm.runInNewContext(`${methodScript}\n${fn}(ROW, YEAR)`, { ...methodCtx, ROW: row, YEAR: year });
+  for (const [year, id] of [[1998, "0FC9A890A9B726B3"], [2001, "0FC516419D9FC824"], [2001, "0FC4BC946832AEF8"], [2004, "1059ACF7B50810C7"], [2007, "11D20EBAECD9C7F0"], [2010, "131BA39831AD3D48"]]) {
+    const r = methodOf(year, "Newspoll"), panel = run("methodPanel", r, year);
+    ok(r.methodLinks.some((q) => q.url.includes(id)) && panel.includes(id), `sources: Newspoll ${year}'s recovered NewsBank document ${id} reaches its Details-panel links`);
+  }
+  eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
+  ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("(reports 2,500)"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");

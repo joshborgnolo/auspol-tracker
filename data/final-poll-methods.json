@@ -466,7 +466,13 @@
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "The historical table names the final 17–19 August wave and states telephone interviewing by trained interviewers, with telephone numbers and within-household respondents selected at random.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Gillard+AND+Abbott+AND+final&fld-base-0=alltext&currentHitNumber=50&docref=news%2F131BA39831AD3D48&hide_duplicates=2&hitDocref=news%2F131BA39831AD3D48&intent=0&maxresults=60",
+     "label": "Weekend Australian, 21 Aug 2010 (reports 2,500)"
+    }
+   ]
   },
   {
    "year": 2010,
@@ -513,7 +519,13 @@
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "The historical table names the 20–22 November 2007 wave and says trained telephone interviewers, random telephone numbers and random within-household respondent selection.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=5&docref=news%2F11D20EBAECD9C7F0&hide_duplicates=2&hitDocref=news%2F11D20EBAECD9C7F0&intent=0&maxresults=60",
+     "label": "Weekend Australian, 24 Nov 2007"
+    }
+   ]
   },
   {
    "year": 2007,
@@ -548,7 +560,13 @@
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "The historical table names the 6–7 October 2004 wave and says telephone interviewing by trained interviewers, with random telephone numbers and random household respondent selection.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Latham+AND+Howard+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=14&docref=news%2F1059ACF7B50810C7&hide_duplicates=2&hitDocref=news%2F1059ACF7B50810C7&intent=0&maxresults=60",
+     "label": "Weekend Australian, 9 Oct 2004"
+    }
+   ]
   },
   {
    "year": 2004,
@@ -593,7 +611,17 @@
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "The historical table names the final 7–8 November wave and documents trained telephone interviewing, random numbers and random within-household selection.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=19&docref=news%2F0FC516419D9FC824&hide_duplicates=2&hitDocref=news%2F0FC516419D9FC824&intent=0&maxresults=60",
+     "label": "Weekend Australian, 10 Nov 2001"
+    },
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DA&val-base-0=Newspoll+AND+Beazley+AND+Howard+AND+2001&fld-base-0=alltext&currentHitNumber=39&docref=news%2F0FC4BC946832AEF8&hide_duplicates=2&hitDocref=news%2F0FC4BC946832AEF8&intent=0&maxresults=60",
+     "label": "Newspoll table, 2 Jul 2002 (leaner wording)"
+    }
+   ]
   },
   {
    "year": 2001,
@@ -682,7 +710,13 @@
    "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
    "evidence": "The historical table names the 30 September–1 October final wave and says trained telephone interviewers, random telephone numbers and random household respondent selection. Coverage does not establish stratification.",
    "weighting": null,
-   "weightingTier": null
+   "weightingTier": null,
+   "sources": [
+    {
+     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=22&docref=news%2F0FC9A890A9B726B3&hide_duplicates=2&hitDocref=news%2F0FC9A890A9B726B3&intent=0&maxresults=60",
+     "label": "The Australian, 3 Oct 1998"
+    }
+   ]
   },
   {
    "year": 1996,
