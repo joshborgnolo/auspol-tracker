@@ -802,14 +802,16 @@ const favicon = encodeURIComponent(fav.svg);
    worse than no link, and a fresh clone that has never run the rasteriser
    should still build. */
 const FAV_PNG = path.join(ROOT, "assets", "favicon-192.png");
+const FAV_ICO = path.join(ROOT, "favicon.ico");
 const FAV_STAMP = path.join(ROOT, "assets", "favicon-192.json");
 /* The stamp check. Every build rewrites favicon.svg, so mtime is no signal -
    content-hash the SVG and compare against the stamp the rasteriser leaves in
    assets/favicon-192.json. Hash exactly what the renderer hashes: the FILE on
-   disk, newline included, not the in-memory fav.svg. */
+   disk, newline included, not the in-memory fav.svg. The ICO matters too:
+   Safari asks for it when a hosted newspaper PDF opens in its own tab. */
 const FAV_SVG_SHA = crypto.createHash("sha256").update(fav.svg + "\n").digest("hex");
 const favPngState = () => {
-  if (!fs.existsSync(FAV_PNG)) return "absent";
+  if (!fs.existsSync(FAV_PNG) || !fs.existsSync(FAV_ICO)) return "absent";
   try {
     return JSON.parse(fs.readFileSync(FAV_STAMP, "utf8")).svgSha256 === FAV_SVG_SHA ? null : "stale";
   } catch (_) { return "stale"; }

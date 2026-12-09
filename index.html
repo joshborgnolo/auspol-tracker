@@ -28,6 +28,7 @@
 <link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="https://auspoltracker.com/feed.xml">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/favicon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/commissioner-latin.737ec8f2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="prefetch" href="hist.29406b88.json" as="fetch" crossorigin data-hist>
@@ -1146,7 +1147,7 @@ function horizonNote(H, E, today) {
   var band, body;
   if (m > H.signal) {
     band = "none";
-    body = "Polls this far out have shown no reliable link to election results. " + since + "the swing they’ve implied hasn’t been significantly correlated with the swing at the election.";
+    body = "Polls this far out have historically had no reliable link to election results. " + since + "the swing they’ve implied hasn’t been significantly correlated with the swing at the election.";
   } else if (m > H.raw) {
     band = "partial";
     body = "Polls this far out partly predict election results. " + since + lasted(H.partialK) + " the swing they’ve implied has lasted to the election.";

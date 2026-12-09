@@ -877,7 +877,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!!NX.score && NX.score.overall.n > 0, "np-score's record rides along");
   ok(/href="\.\.\/next\/"/.test(ph) && /href="\.\.\/polls\/"/.test(nh) && !/>next polls</.test(html + ph + nh), "the two polls pages link each other through their tabs; no menu lists next polls");
   const outside = [html, ph, nh].flatMap((h) => [...h.matchAll(/(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1]))
-    .filter((u) => u !== "/assets/favicon.svg" && u !== "/assets/favicon-192.png" && u !== `/assets/fonts/${font}`);
+    .filter((u) => !["/assets/favicon.svg", "/assets/favicon-192.png", "/favicon.ico", `/assets/fonts/${font}`].includes(u));
   eq(outside.length, 0, "every local reference stays inside the front pages' own files " + outside.join(", "));
   ok(/class="logo"/.test(html) && /class="logo"/.test(ph) && /\.nav:not\(\.over\) \.logo\{/.test(html), "the mark's sun, shown once the hero has gone");
   /* the bar's countdown: one sidecar, on every page with the menu, running the site's own roll

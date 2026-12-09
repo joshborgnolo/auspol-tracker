@@ -358,7 +358,7 @@ SITE_FILES=(index.html feed.xml sitemap.xml robots.txt vic/index.html
   old/changelog/index.html
   data/changelog.json data/income-dist.json
   assets/auspol-card.png assets/auspol-card.json assets/auspol-latest.json
-  assets/favicon.svg assets/favicon-192.png assets/favicon-192.json
+  assets/favicon.svg assets/favicon-192.png assets/favicon-192.json favicon.ico
   assets/tile-art.svg assets/tile-art-dark.svg)
 # vic/cycles/index.html joins the list only once it EXISTS: the vic build
 # (build.mjs's 5a block) emits the page as soon as the Vic data records a

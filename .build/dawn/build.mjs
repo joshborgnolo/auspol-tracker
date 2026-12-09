@@ -234,6 +234,7 @@ export function headMeta(html, dir, root) {
     `<link rel="alternate" type="application/rss+xml" title="auspol tracker – new polls" href="${site}feed.xml">`,
     `<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">`,
     `<link rel="apple-touch-icon" href="/assets/favicon-192.png">`,
+    `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">`,
   ].join("\n") + "\n";
 }
 
