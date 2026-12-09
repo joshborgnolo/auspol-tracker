@@ -16307,6 +16307,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1985-11-17",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 45.7,
+        "tpp_alp": 54.3,
+        "tppEra": "1984"
+      },
+      {
         "date": "1985-11-27",
         "firm": "Morgan",
         "lnp": 45,
@@ -16318,6 +16332,20 @@
         "oth": 2,
         "tpp_lnp": 48.7,
         "tpp_alp": 51.3,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1985-12-01",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5,
         "tppEra": "1984"
       },
       {
@@ -16335,8 +16363,36 @@
         "tppEra": "1984"
       },
       {
+        "date": "1985-12-15",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 0,
+        "tpp_lnp": 47.6,
+        "tpp_alp": 52.4,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-01-15",
         "firm": "Morgan",
+        "lnp": 43,
+        "alp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-01-26",
+        "firm": "Newspoll",
         "lnp": 43,
         "alp": 50,
         "grn": null,
@@ -16363,6 +16419,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-02-23",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 45.3,
+        "tpp_alp": 54.7,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-03-12",
         "firm": "Morgan",
         "lnp": 43,
@@ -16377,6 +16447,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-03-23",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 45.1,
+        "tpp_alp": 54.9,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-04-09",
         "firm": "Morgan",
         "lnp": 42,
@@ -16388,6 +16472,20 @@
         "oth": 2,
         "tpp_lnp": 45.7,
         "tpp_alp": 54.3,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-04-20",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 44.3,
+        "tpp_alp": 55.7,
         "tppEra": "1984"
       },
       {
@@ -16419,6 +16517,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-05-18",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 49.1,
+        "tpp_alp": 50.9,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-06-04",
         "firm": "Morgan",
         "lnp": 43,
@@ -16444,6 +16556,20 @@
         "oth": 1,
         "tpp_lnp": 49.1,
         "tpp_alp": 50.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-06-22",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 46.1,
+        "tpp_alp": 53.9,
         "tppEra": "1984"
       },
       {
@@ -16475,6 +16601,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-07-20",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 49.1,
+        "tpp_alp": 50.9,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-08-13",
         "firm": "Morgan",
         "lnp": 50,
@@ -16503,6 +16643,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-08-24",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 47.4,
+        "tpp_alp": 52.6,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-09-17",
         "firm": "Morgan",
         "lnp": 48,
@@ -16514,6 +16668,20 @@
         "oth": 2,
         "tpp_lnp": 52.1,
         "tpp_alp": 47.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-09-21",
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 53.9,
+        "tpp_alp": 46.1,
         "tppEra": "1984"
       },
       {
@@ -16531,6 +16699,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-10-19",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": 50.9,
+        "tpp_alp": 49.1,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-11-12",
         "firm": "Morgan",
         "lnp": 45,
@@ -16542,6 +16724,20 @@
         "oth": 2,
         "tpp_lnp": 49.4,
         "tpp_alp": 50.6,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-11-16",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 49.2,
+        "tpp_alp": 50.8,
         "tppEra": "1984"
       },
       {
@@ -16570,6 +16766,20 @@
         "oth": 3,
         "tpp_lnp": 49.9,
         "tpp_alp": 50.1,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-12-14",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
         "tppEra": "1984"
       },
       {
@@ -16615,6 +16825,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-02-08",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 49.9,
+        "tpp_alp": 50.1,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-02-15",
         "firm": "Morgan",
         "lnp": 46,
@@ -16643,6 +16867,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-03-01",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 49.9,
+        "tpp_alp": 50.1,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-03-11",
         "firm": "Morgan",
         "lnp": 45.5,
@@ -16657,6 +16895,34 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-03-15",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 49.1,
+        "tpp_alp": 50.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-03-29",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 45.6,
+        "tpp_alp": 54.4,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-04-01",
         "firm": "Morgan",
         "lnp": 48,
@@ -16668,6 +16934,20 @@
         "oth": 3,
         "tpp_lnp": 51.9,
         "tpp_alp": 48.1,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-04-12",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 46.3,
+        "tpp_alp": 53.7,
         "tppEra": "1984"
       },
       {
@@ -16699,8 +16979,36 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-05-03",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 50.6,
+        "tpp_alp": 49.4,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-05-13",
         "firm": "Morgan",
+        "lnp": 44,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-05-17",
+        "firm": "Newspoll",
         "lnp": 44,
         "alp": 49,
         "grn": null,
@@ -16741,6 +17049,48 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-06-07",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 53,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 43.6,
+        "tpp_alp": 56.4,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-06-14",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 54,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 42.1,
+        "tpp_alp": 57.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-06-21",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": 3,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 47.2,
+        "tpp_alp": 52.8,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-06-28",
         "firm": "Morgan",
         "lnp": 43.5,
@@ -16755,6 +17105,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-06-28",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 3,
+        "tpp_lnp": 47.1,
+        "tpp_alp": 52.9,
+        "tppEra": "1984"
+      },
+      {
         "date": "1987-07-05",
         "firm": "Morgan",
         "lnp": 44,
@@ -16766,6 +17130,34 @@
         "oth": 1,
         "tpp_lnp": 47.1,
         "tpp_alp": 52.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-05",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2,
+        "tpp_lnp": 46.3,
+        "tpp_alp": 53.7,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-09",
+        "firm": "McNair Anderson",
+        "lnp": 41,
+        "alp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 12,
+        "tpp_lnp": 47.6,
+        "tpp_alp": 52.4,
         "tppEra": "1984"
       },
       {
@@ -16794,20 +17186,6 @@
         "oth": 8,
         "tpp_lnp": 47.9,
         "tpp_alp": 52.1,
-        "tppEra": "1984"
-      },
-      {
-        "date": "1987-07-09",
-        "firm": "McNair Anderson",
-        "lnp": 41,
-        "alp": 47,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 12,
-        "tpp_lnp": 47.6,
-        "tpp_alp": 52.4,
         "tppEra": "1984"
       },
       {
@@ -17488,9 +17866,9 @@
       },
       {
         "date": "1989-05-21",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 40,
+        "firm": "Morgan",
+        "lnp": 42,
+        "alp": 43,
         "grn": null,
         "onp": null,
         "oth": 15,
@@ -17499,9 +17877,9 @@
       },
       {
         "date": "1989-05-21",
-        "firm": "Morgan",
-        "lnp": 42,
-        "alp": 43,
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 40,
         "grn": null,
         "onp": null,
         "oth": 15,
@@ -17840,15 +18218,16 @@
       },
       {
         "date": "1990-03-22",
-        "firm": "Newspoll",
-        "lnp": 39.5,
-        "alp": 41.5,
+        "firm": "AGB McNair",
+        "lnp": 41,
+        "alp": 42,
         "grn": null,
         "onp": null,
-        "oth": 5,
+        "dem": 13,
+        "dlp": null,
+        "oth": 4,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "dem": 14,
         "primaryOnly": true
       },
       {
@@ -17864,16 +18243,15 @@
       },
       {
         "date": "1990-03-22",
-        "firm": "AGB McNair",
-        "lnp": 41,
-        "alp": 42,
+        "firm": "Newspoll",
+        "lnp": 39.5,
+        "alp": 41.5,
         "grn": null,
         "onp": null,
-        "dem": 13,
-        "dlp": null,
-        "oth": 4,
+        "oth": 5,
         "tpp_lnp": null,
         "tpp_alp": null,
+        "dem": 14,
         "primaryOnly": true
       },
       {
@@ -19371,23 +19749,23 @@
       },
       {
         "date": "1993-02-07",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 40,
-        "grn": null,
-        "onp": null,
-        "oth": 15,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
-        "date": "1993-02-07",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 42.5,
         "grn": null,
         "onp": null,
         "oth": 13.5,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1993-02-07",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
         "tpp_lnp": null,
         "tpp_alp": null
       },
@@ -19415,17 +19793,6 @@
       },
       {
         "date": "1993-02-14",
-        "firm": "Newspoll",
-        "lnp": 48,
-        "alp": 39.5,
-        "grn": null,
-        "onp": null,
-        "oth": 12.5,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
-      },
-      {
-        "date": "1993-02-14",
         "firm": "Morgan",
         "lnp": 46,
         "alp": 40,
@@ -19434,6 +19801,17 @@
         "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1993-02-14",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 39.5,
+        "grn": null,
+        "onp": null,
+        "oth": 12.5,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
       },
       {
         "date": "1993-02-20",
@@ -19481,17 +19859,6 @@
       },
       {
         "date": "1993-02-28",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 42.5,
-        "grn": null,
-        "onp": null,
-        "oth": 11.5,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
-      },
-      {
-        "date": "1993-02-28",
         "firm": "Morgan",
         "lnp": 42,
         "alp": 45,
@@ -19500,6 +19867,17 @@
         "oth": 13,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1993-02-28",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 42.5,
+        "grn": null,
+        "onp": null,
+        "oth": 11.5,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5
       },
       {
         "date": "1993-03-06",
@@ -19547,17 +19925,6 @@
       },
       {
         "date": "1993-03-11",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 44,
-        "grn": null,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
-      },
-      {
-        "date": "1993-03-11",
         "firm": "AGB McNair",
         "lnp": 48,
         "alp": 43,
@@ -19577,6 +19944,17 @@
         "oth": 10.5,
         "tpp_lnp": 49.5,
         "tpp_alp": 50.5
+      },
+      {
+        "date": "1993-03-11",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5
       },
       {
         "date": "1993-03-12",
@@ -20517,17 +20895,6 @@
       },
       {
         "date": "1994-05-29",
-        "firm": "Newspoll",
-        "lnp": 51,
-        "alp": 42,
-        "grn": null,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
-        "date": "1994-05-29",
         "firm": "Morgan",
         "lnp": 45,
         "alp": 43.5,
@@ -20536,6 +20903,17 @@
         "oth": 7.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1994-05-29",
+        "firm": "Newspoll",
+        "lnp": 51,
+        "alp": 42,
+        "grn": null,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1994-06-08",
@@ -20671,17 +21049,6 @@
       },
       {
         "date": "1994-08-07",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 44,
-        "grn": null,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
-        "date": "1994-08-07",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 44,
@@ -20690,6 +21057,17 @@
         "oth": 8.5,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "1994-08-07",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1994-08-14",
@@ -21232,17 +21610,6 @@
       },
       {
         "date": "1995-05-06",
-        "firm": "Morgan",
-        "lnp": 46.5,
-        "alp": 40,
-        "grn": 4,
-        "onp": null,
-        "oth": 9.5,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
-      },
-      {
-        "date": "1995-05-06",
         "firm": "AGB McNair",
         "lnp": 46,
         "alp": 39,
@@ -21251,6 +21618,17 @@
         "oth": 9,
         "tpp_lnp": 53,
         "tpp_alp": 47
+      },
+      {
+        "date": "1995-05-06",
+        "firm": "Morgan",
+        "lnp": 46.5,
+        "alp": 40,
+        "grn": 4,
+        "onp": null,
+        "oth": 9.5,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
       },
       {
         "date": "1995-05-07",
@@ -21859,17 +22237,6 @@
       },
       {
         "date": "1996-02-25",
-        "firm": "Newspoll",
-        "lnp": 49.5,
-        "alp": 39,
-        "grn": 2,
-        "onp": null,
-        "oth": 9.5,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
-      },
-      {
-        "date": "1996-02-25",
         "firm": "Morgan",
         "lnp": 42,
         "alp": 40,
@@ -21880,15 +22247,28 @@
         "tpp_alp": 49
       },
       {
-        "date": "1996-02-29",
+        "date": "1996-02-25",
         "firm": "Newspoll",
-        "lnp": 48,
-        "alp": 40.5,
+        "lnp": 49.5,
+        "alp": 39,
         "grn": 2,
         "onp": null,
         "oth": 9.5,
-        "tpp_lnp": 53.5,
-        "tpp_alp": 46.5
+        "tpp_lnp": 54,
+        "tpp_alp": 46
+      },
+      {
+        "date": "1996-02-29",
+        "firm": "AGB McNair",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 3,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 11,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "1996-02-29",
@@ -21903,16 +22283,14 @@
       },
       {
         "date": "1996-02-29",
-        "firm": "AGB McNair",
-        "lnp": 47,
-        "alp": 39,
-        "grn": 3,
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 40.5,
+        "grn": 2,
         "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 11,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 9.5,
+        "tpp_lnp": 53.5,
+        "tpp_alp": 46.5
       },
       {
         "date": "1996-03-01",
@@ -21939,6 +22317,17 @@
     ],
     "1998": [
       {
+        "date": "1996-03-17",
+        "firm": "Newspoll",
+        "lnp": 52,
+        "alp": 34,
+        "grn": null,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-03-23",
         "firm": "Morgan",
         "lnp": 49.5,
@@ -21948,6 +22337,17 @@
         "oth": 11,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "1996-03-31",
+        "firm": "Newspoll",
+        "lnp": 54,
+        "alp": 35,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-04-06",
@@ -21961,6 +22361,17 @@
         "tpp_alp": 43.5
       },
       {
+        "date": "1996-04-14",
+        "firm": "Newspoll",
+        "lnp": 55,
+        "alp": 33,
+        "grn": null,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-04-20",
         "firm": "Morgan",
         "lnp": 48,
@@ -21972,15 +22383,15 @@
         "tpp_alp": 45.5
       },
       {
-        "date": "1996-05-05",
-        "firm": "Morgan",
-        "lnp": 51.5,
-        "alp": 33.5,
-        "grn": 3.5,
+        "date": "1996-04-28",
+        "firm": "Newspoll",
+        "lnp": 53,
+        "alp": 35,
+        "grn": null,
         "onp": null,
-        "oth": 11.5,
-        "tpp_lnp": 58.5,
-        "tpp_alp": 41.5
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-05-05",
@@ -21994,6 +22405,28 @@
         "tpp_alp": 40
       },
       {
+        "date": "1996-05-05",
+        "firm": "Morgan",
+        "lnp": 51.5,
+        "alp": 33.5,
+        "grn": 3.5,
+        "onp": null,
+        "oth": 11.5,
+        "tpp_lnp": 58.5,
+        "tpp_alp": 41.5
+      },
+      {
+        "date": "1996-05-12",
+        "firm": "Newspoll",
+        "lnp": 55,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-05-18",
         "firm": "Morgan",
         "lnp": 49.5,
@@ -22003,6 +22436,17 @@
         "oth": 11.5,
         "tpp_lnp": 57.5,
         "tpp_alp": 42.5
+      },
+      {
+        "date": "1996-05-26",
+        "firm": "Newspoll",
+        "lnp": 55,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-06-01",
@@ -22038,6 +22482,17 @@
         "tpp_alp": 43
       },
       {
+        "date": "1996-06-16",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-06-22",
         "firm": "Morgan",
         "lnp": 50.5,
@@ -22058,6 +22513,17 @@
         "oth": 14,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "1996-06-30",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-07-04",
@@ -22082,6 +22548,17 @@
         "tpp_alp": 44
       },
       {
+        "date": "1996-07-14",
+        "firm": "Newspoll",
+        "lnp": 51,
+        "alp": 37,
+        "grn": null,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-07-18",
         "firm": "Morgan",
         "lnp": 51,
@@ -22091,6 +22568,17 @@
         "oth": 12.5,
         "tpp_lnp": 57.5,
         "tpp_alp": 42.5
+      },
+      {
+        "date": "1996-07-28",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 38,
+        "grn": null,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-08-01",
@@ -22115,6 +22603,17 @@
         "tpp_alp": 49
       },
       {
+        "date": "1996-08-11",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 38,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-08-15",
         "firm": "Morgan",
         "lnp": 50,
@@ -22137,6 +22636,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "1996-08-25",
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 38,
+        "grn": null,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-08-29",
         "firm": "Morgan",
         "lnp": 49.5,
@@ -22146,6 +22656,17 @@
         "oth": 13.5,
         "tpp_lnp": 56.5,
         "tpp_alp": 43.5
+      },
+      {
+        "date": "1996-09-08",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-09-11",
@@ -22168,6 +22689,17 @@
         "oth": 13.5,
         "tpp_lnp": 53.5,
         "tpp_alp": 46.5
+      },
+      {
+        "date": "1996-09-22",
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-09-26",
@@ -22203,6 +22735,17 @@
         "tpp_alp": 45.5
       },
       {
+        "date": "1996-10-13",
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 37,
+        "grn": null,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-10-24",
         "firm": "Morgan",
         "lnp": 49.5,
@@ -22212,6 +22755,17 @@
         "oth": 15,
         "tpp_lnp": 58,
         "tpp_alp": 42
+      },
+      {
+        "date": "1996-10-27",
+        "firm": "Newspoll",
+        "lnp": 51,
+        "alp": 34,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-11-03",
@@ -22236,6 +22790,17 @@
         "tpp_alp": 43.5
       },
       {
+        "date": "1996-11-10",
+        "firm": "Newspoll",
+        "lnp": 51,
+        "alp": 34,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1996-11-21",
         "firm": "Morgan",
         "lnp": 48,
@@ -22245,6 +22810,17 @@
         "oth": 14.5,
         "tpp_lnp": 56,
         "tpp_alp": 44
+      },
+      {
+        "date": "1996-11-24",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-12-01",
@@ -22267,6 +22843,28 @@
         "oth": 14.5,
         "tpp_lnp": 55.5,
         "tpp_alp": 44.5
+      },
+      {
+        "date": "1996-12-08",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1996-12-15",
+        "firm": "Newspoll",
+        "lnp": 48,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "oth": 16,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1996-12-19",
@@ -22302,6 +22900,17 @@
         "tpp_alp": 47
       },
       {
+        "date": "1997-01-19",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 38,
+        "grn": null,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-01-30",
         "firm": "Morgan",
         "lnp": 49,
@@ -22311,6 +22920,17 @@
         "oth": 15.5,
         "tpp_lnp": 56.5,
         "tpp_alp": 43.5
+      },
+      {
+        "date": "1997-02-02",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 40,
+        "grn": null,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-02-12",
@@ -22346,6 +22966,17 @@
         "tpp_alp": 46
       },
       {
+        "date": "1997-02-16",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 38,
+        "grn": 3,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-02-27",
         "firm": "Morgan",
         "lnp": 47,
@@ -22357,6 +22988,17 @@
         "tpp_alp": 45.5
       },
       {
+        "date": "1997-03-02",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 36,
+        "grn": 2,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-03-13",
         "firm": "Morgan",
         "lnp": 50,
@@ -22366,6 +23008,17 @@
         "oth": 13.5,
         "tpp_lnp": 57.5,
         "tpp_alp": 42.5
+      },
+      {
+        "date": "1997-03-16",
+        "firm": "Newspoll",
+        "lnp": 49,
+        "alp": 37,
+        "grn": 3,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-03-20",
@@ -22390,6 +23043,17 @@
         "tpp_alp": 47
       },
       {
+        "date": "1997-04-06",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 37,
+        "grn": 2,
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-04-10",
         "firm": "Morgan",
         "lnp": 48,
@@ -22410,6 +23074,17 @@
         "oth": 19,
         "tpp_lnp": 53,
         "tpp_alp": 47
+      },
+      {
+        "date": "1997-04-20",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 37,
+        "grn": 2,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-04-23",
@@ -22445,6 +23120,17 @@
         "tpp_alp": 50
       },
       {
+        "date": "1997-05-04",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 39,
+        "grn": 2,
+        "onp": 7,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-05-08",
         "firm": "Morgan",
         "lnp": 42,
@@ -22456,6 +23142,17 @@
         "tpp_alp": 44.5
       },
       {
+        "date": "1997-05-11",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 39,
+        "grn": 2,
+        "onp": 9,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-05-15",
         "firm": "Morgan",
         "lnp": 38.5,
@@ -22465,6 +23162,17 @@
         "oth": 11,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5
+      },
+      {
+        "date": "1997-05-18",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 37,
+        "grn": 2,
+        "onp": 9,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-05-22",
@@ -22489,6 +23197,17 @@
         "tpp_alp": 50
       },
       {
+        "date": "1997-06-01",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 1,
+        "onp": 7,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-06-05",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -22498,6 +23217,17 @@
         "oth": 12.5,
         "tpp_lnp": 55,
         "tpp_alp": 45
+      },
+      {
+        "date": "1997-06-15",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 36,
+        "grn": 2,
+        "onp": 7,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-06-19",
@@ -22511,6 +23241,17 @@
         "tpp_alp": 45.5
       },
       {
+        "date": "1997-06-29",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 37,
+        "grn": 2,
+        "onp": 6,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-07-03",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -22522,6 +23263,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "1997-07-13",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 40,
+        "grn": 2,
+        "onp": 6,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-07-17",
         "firm": "Morgan",
         "lnp": 42,
@@ -22531,6 +23283,17 @@
         "oth": 11,
         "tpp_lnp": 52,
         "tpp_alp": 48
+      },
+      {
+        "date": "1997-07-27",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 36,
+        "grn": 3,
+        "onp": 7,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-07-31",
@@ -22555,6 +23318,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "1997-08-10",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 2,
+        "onp": 6,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-08-16",
         "firm": "Morgan",
         "lnp": 43,
@@ -22577,6 +23351,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "1997-08-24",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 39,
+        "grn": 2,
+        "onp": 5,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-08-28",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -22586,6 +23371,17 @@
         "oth": 12,
         "tpp_lnp": 51,
         "tpp_alp": 49
+      },
+      {
+        "date": "1997-09-07",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 3,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-09-11",
@@ -22610,6 +23406,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "1997-09-21",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 2,
+        "onp": 4,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-09-25",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -22619,6 +23426,17 @@
         "oth": 8.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1997-09-28",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 37,
+        "grn": 1,
+        "onp": 5,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-10-09",
@@ -22641,6 +23459,17 @@
         "oth": 13,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1997-10-12",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 39,
+        "grn": 2,
+        "onp": 3,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-10-16",
@@ -22676,6 +23505,28 @@
         "tpp_alp": 53
       },
       {
+        "date": "1997-10-19",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 45,
+        "grn": 1,
+        "onp": 3,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1997-10-26",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 45,
+        "grn": 1,
+        "onp": 2,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-10-30",
         "firm": "Morgan",
         "lnp": 38.5,
@@ -22685,6 +23536,17 @@
         "oth": 10,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5
+      },
+      {
+        "date": "1997-11-09",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 43,
+        "grn": 2,
+        "onp": 3,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-11-13",
@@ -22709,6 +23571,17 @@
         "tpp_alp": 54
       },
       {
+        "date": "1997-11-23",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 45,
+        "grn": 2,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1997-11-27",
         "firm": "Morgan",
         "lnp": 37.5,
@@ -22718,6 +23591,17 @@
         "oth": 9.5,
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5
+      },
+      {
+        "date": "1997-12-07",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1997-12-11",
@@ -22731,6 +23615,17 @@
         "tpp_alp": 48.5
       },
       {
+        "date": "1997-12-14",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 3,
+        "onp": 3,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-01-15",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -22740,6 +23635,17 @@
         "oth": 8.5,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "1998-01-18",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 43,
+        "grn": 1,
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-01-29",
@@ -22764,6 +23670,17 @@
         "tpp_alp": 56
       },
       {
+        "date": "1998-02-01",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 40,
+        "grn": 1,
+        "onp": 4,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-02-12",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -22782,6 +23699,17 @@
         "grn": null,
         "onp": 3,
         "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1998-02-15",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 43,
+        "grn": 4,
+        "onp": 3,
+        "oth": 10,
         "tpp_lnp": null,
         "tpp_alp": null
       },
@@ -22808,6 +23736,17 @@
         "tpp_alp": 52
       },
       {
+        "date": "1998-03-01",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 45,
+        "grn": 2,
+        "onp": 3,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-03-12",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -22817,6 +23756,17 @@
         "oth": 10.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1998-03-15",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-03-26",
@@ -22839,6 +23789,17 @@
         "oth": 11,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "1998-03-29",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 2,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-04-09",
@@ -22885,6 +23846,17 @@
         "tpp_alp": 52
       },
       {
+        "date": "1998-04-19",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 2,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-04-23",
         "firm": "Morgan",
         "lnp": 38.5,
@@ -22907,6 +23879,17 @@
         "tpp_alp": 50.5
       },
       {
+        "date": "1998-05-03",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 41,
+        "grn": 2,
+        "onp": 4,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-05-14",
         "firm": "Morgan",
         "lnp": 42,
@@ -22916,6 +23899,17 @@
         "oth": 9.5,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "1998-05-17",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 39,
+        "grn": 2,
+        "onp": 4,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-05-24",
@@ -22940,6 +23934,17 @@
         "tpp_alp": 53
       },
       {
+        "date": "1998-05-31",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 1,
+        "onp": 7,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-06-11",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -22949,6 +23954,17 @@
         "oth": 8,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "1998-06-14",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 40,
+        "grn": 2,
+        "onp": 11,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-06-18",
@@ -22973,6 +23989,17 @@
         "tpp_alp": 56
       },
       {
+        "date": "1998-06-28",
+        "firm": "Newspoll",
+        "lnp": 34,
+        "alp": 45,
+        "grn": 1,
+        "onp": 13,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-07-02",
         "firm": "Morgan",
         "lnp": 35,
@@ -22993,6 +24020,17 @@
         "oth": 8.5,
         "tpp_lnp": 42.5,
         "tpp_alp": 57.5
+      },
+      {
+        "date": "1998-07-12",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 40,
+        "grn": 2,
+        "onp": 11,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-07-19",
@@ -23017,6 +24055,17 @@
         "tpp_alp": 56
       },
       {
+        "date": "1998-07-26",
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 41,
+        "grn": 2,
+        "onp": 12,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-08-09",
         "firm": "Morgan",
         "lnp": 30.5,
@@ -23026,6 +24075,17 @@
         "oth": 10,
         "tpp_lnp": 42,
         "tpp_alp": 58
+      },
+      {
+        "date": "1998-08-09",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 39,
+        "grn": 2,
+        "onp": 11,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-08-14",
@@ -23061,6 +24121,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "1998-08-16",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 39,
+        "grn": 1,
+        "onp": 7,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-08-23",
         "firm": "Morgan",
         "lnp": 35.5,
@@ -23094,6 +24165,17 @@
         "tpp_alp": 55.5
       },
       {
+        "date": "1998-08-30",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 40,
+        "grn": 2,
+        "onp": 10,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-09-01",
         "firm": "ACNielsen",
         "lnp": 43,
@@ -23106,17 +24188,6 @@
       },
       {
         "date": "1998-09-06",
-        "firm": "Newspoll",
-        "lnp": 41.5,
-        "alp": 41.5,
-        "grn": 2,
-        "onp": 7.5,
-        "oth": 7.5,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
-      },
-      {
-        "date": "1998-09-06",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 43,
@@ -23125,6 +24196,17 @@
         "oth": 7,
         "tpp_lnp": 46.5,
         "tpp_alp": 54.5
+      },
+      {
+        "date": "1998-09-06",
+        "firm": "Newspoll",
+        "lnp": 41.5,
+        "alp": 41.5,
+        "grn": 2,
+        "onp": 7.5,
+        "oth": 7.5,
+        "tpp_lnp": 48.5,
+        "tpp_alp": 51.5
       },
       {
         "date": "1998-09-09",
@@ -23139,17 +24221,6 @@
       },
       {
         "date": "1998-09-13",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 44,
-        "grn": 2,
-        "onp": 7,
-        "oth": 5,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
-      },
-      {
-        "date": "1998-09-13",
         "firm": "Morgan",
         "lnp": 38.5,
         "alp": 44.5,
@@ -23158,6 +24229,17 @@
         "oth": 7,
         "tpp_lnp": 45,
         "tpp_alp": 55
+      },
+      {
+        "date": "1998-09-13",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 44,
+        "grn": 2,
+        "onp": 7,
+        "oth": 5,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
       },
       {
         "date": "1998-09-16",
@@ -23172,17 +24254,6 @@
       },
       {
         "date": "1998-09-20",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 43,
-        "grn": 2,
-        "onp": 6,
-        "oth": 7,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
-      },
-      {
-        "date": "1998-09-20",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 46.5,
@@ -23191,6 +24262,17 @@
         "oth": 6.5,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5
+      },
+      {
+        "date": "1998-09-20",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 43,
+        "grn": 2,
+        "onp": 6,
+        "oth": 7,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       },
       {
         "date": "1998-09-23",
@@ -23260,28 +24342,6 @@
       },
       {
         "date": "1998-10-01",
-        "firm": "Quadrant",
-        "lnp": 42,
-        "alp": 42,
-        "grn": 2,
-        "onp": 7,
-        "oth": 9,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "1998-10-01",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 44,
-        "grn": 2,
-        "onp": 7,
-        "oth": 7,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
-      },
-      {
-        "date": "1998-10-01",
         "firm": "ACNielsen",
         "lnp": 42,
         "alp": 40,
@@ -23303,15 +24363,26 @@
         "tpp_alp": 50
       },
       {
-        "date": "1998-10-03",
-        "firm": "Election",
-        "lnp": 39.2,
-        "alp": 40.1,
-        "grn": 1.7,
-        "onp": 8.4,
-        "oth": 10.6,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "date": "1998-10-01",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 44,
+        "grn": 2,
+        "onp": 7,
+        "oth": 7,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
+      },
+      {
+        "date": "1998-10-01",
+        "firm": "Quadrant",
+        "lnp": 42,
+        "alp": 42,
+        "grn": 2,
+        "onp": 7,
+        "oth": 9,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "1998-10-03",
@@ -23323,6 +24394,17 @@
         "oth": 9,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1998-10-03",
+        "firm": "Election",
+        "lnp": 39.2,
+        "alp": 40.1,
+        "grn": 1.7,
+        "onp": 8.4,
+        "oth": 10.6,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       }
     ],
     "2001": [
@@ -23338,6 +24420,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "1998-10-18",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 2,
+        "onp": 4,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-11-01",
         "firm": "Morgan",
         "lnp": 38,
@@ -23347,6 +24440,17 @@
         "oth": 10,
         "tpp_lnp": 45.5,
         "tpp_alp": 54.5
+      },
+      {
+        "date": "1998-11-01",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 43,
+        "grn": 3,
+        "onp": 4,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-11-15",
@@ -23360,6 +24464,17 @@
         "tpp_alp": 52.5
       },
       {
+        "date": "1998-11-15",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 40,
+        "grn": 2,
+        "onp": 5,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1998-11-29",
         "firm": "Morgan",
         "lnp": 38,
@@ -23369,6 +24484,17 @@
         "oth": 10,
         "tpp_lnp": 45,
         "tpp_alp": 55
+      },
+      {
+        "date": "1998-11-29",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 41,
+        "grn": 2,
+        "onp": 5,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1998-12-04",
@@ -23393,6 +24519,17 @@
         "tpp_alp": 52
       },
       {
+        "date": "1998-12-13",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 38,
+        "grn": 3,
+        "onp": 4,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-01-17",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -23402,6 +24539,17 @@
         "oth": 10,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "1999-01-17",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 38,
+        "grn": 3,
+        "onp": 4,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-01-31",
@@ -23415,6 +24563,17 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "1999-01-31",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 40,
+        "grn": 2,
+        "onp": 5,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-02-14",
         "firm": "Morgan",
         "lnp": 42,
@@ -23424,6 +24583,17 @@
         "oth": 10,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "1999-02-14",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 42,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-02-27",
@@ -23448,6 +24618,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "1999-02-28",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 41,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-03-14",
         "firm": "Morgan",
         "lnp": 37.5,
@@ -23459,6 +24640,17 @@
         "tpp_alp": 55.5
       },
       {
+        "date": "1999-03-14",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 43,
+        "grn": 3,
+        "onp": 3,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-03-28",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -23468,6 +24660,28 @@
         "oth": 10.5,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "1999-03-28",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 43,
+        "grn": 2,
+        "onp": 4,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1999-04-11",
+        "firm": "ACNielsen",
+        "lnp": 41,
+        "alp": 39,
+        "grn": 4,
+        "onp": 5,
+        "oth": 12,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "1999-04-11",
@@ -23482,14 +24696,14 @@
       },
       {
         "date": "1999-04-11",
-        "firm": "ACNielsen",
-        "lnp": 41,
-        "alp": 39,
-        "grn": 4,
-        "onp": 5,
-        "oth": 12,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 42,
+        "grn": 3,
+        "onp": 3,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-04-25",
@@ -23501,6 +24715,17 @@
         "oth": 8.5,
         "tpp_lnp": 45,
         "tpp_alp": 55
+      },
+      {
+        "date": "1999-05-02",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 43,
+        "grn": 3,
+        "onp": 3,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-05-09",
@@ -23525,6 +24750,17 @@
         "tpp_alp": 53
       },
       {
+        "date": "1999-05-16",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-05-23",
         "firm": "Morgan",
         "lnp": 37.5,
@@ -23534,6 +24770,17 @@
         "oth": 11,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "1999-05-30",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 44,
+        "grn": 2,
+        "onp": 3,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-06-05",
@@ -23569,6 +24816,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "1999-06-20",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 43,
+        "grn": 3,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-07-04",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -23578,6 +24836,28 @@
         "oth": 8.5,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5
+      },
+      {
+        "date": "1999-07-04",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 2,
+        "onp": 3,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1999-07-18",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 38,
+        "grn": 4,
+        "onp": 5,
+        "oth": 11,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "1999-07-18",
@@ -23592,14 +24872,14 @@
       },
       {
         "date": "1999-07-18",
-        "firm": "ACNielsen",
+        "firm": "Newspoll",
         "lnp": 42,
-        "alp": 38,
-        "grn": 4,
-        "onp": 5,
-        "oth": 11,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-08-01",
@@ -23611,6 +24891,28 @@
         "oth": 9.5,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5
+      },
+      {
+        "date": "1999-08-01",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 42,
+        "grn": 2,
+        "onp": 3,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1999-08-15",
+        "firm": "ACNielsen",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 3,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "1999-08-15",
@@ -23625,14 +24927,14 @@
       },
       {
         "date": "1999-08-15",
-        "firm": "ACNielsen",
-        "lnp": 41,
-        "alp": 41,
-        "grn": 3,
-        "onp": 4,
-        "oth": 12,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 42,
+        "grn": 2,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-08-22",
@@ -23657,6 +24959,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "1999-08-29",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 37,
+        "grn": 3,
+        "onp": 2,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-09-12",
         "firm": "Morgan",
         "lnp": 40,
@@ -23668,6 +24981,17 @@
         "tpp_alp": 51.5
       },
       {
+        "date": "1999-09-12",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 40,
+        "grn": 3,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-09-26",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -23677,6 +25001,28 @@
         "oth": 11,
         "tpp_lnp": 47.5,
         "tpp_alp": 52.5
+      },
+      {
+        "date": "1999-09-26",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 41,
+        "grn": 3,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1999-10-10",
+        "firm": "ACNielsen",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 3,
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "1999-10-10",
@@ -23691,14 +25037,14 @@
       },
       {
         "date": "1999-10-10",
-        "firm": "ACNielsen",
-        "lnp": 43,
-        "alp": 40,
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 41,
         "grn": 3,
-        "onp": 3,
-        "oth": 11,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "onp": 1,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-10-24",
@@ -23712,6 +25058,17 @@
         "tpp_alp": 53
       },
       {
+        "date": "1999-10-24",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 44,
+        "grn": 3,
+        "onp": 1,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-11-07",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -23723,6 +25080,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "1999-11-07",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 42,
+        "grn": 3,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1999-11-21",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -23732,6 +25100,28 @@
         "oth": 11,
         "tpp_lnp": 46.5,
         "tpp_alp": 53.5
+      },
+      {
+        "date": "1999-11-21",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 42,
+        "grn": 2,
+        "onp": 1,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "1999-12-05",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 40,
+        "grn": 4,
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "1999-12-05",
@@ -23746,14 +25136,14 @@
       },
       {
         "date": "1999-12-05",
-        "firm": "ACNielsen",
-        "lnp": 42,
-        "alp": 40,
-        "grn": 4,
-        "onp": 3,
-        "oth": 11,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 43,
+        "grn": 2,
+        "onp": 1,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "1999-12-19",
@@ -23767,6 +25157,17 @@
         "tpp_alp": 55.5
       },
       {
+        "date": "1999-12-19",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 6,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-01-16",
         "firm": "Morgan",
         "lnp": 38,
@@ -23776,6 +25177,17 @@
         "oth": 9.5,
         "tpp_lnp": 44,
         "tpp_alp": 56
+      },
+      {
+        "date": "2000-01-23",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 45,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-01-30",
@@ -23789,15 +25201,15 @@
         "tpp_alp": 56.5
       },
       {
-        "date": "2000-02-13",
-        "firm": "Morgan",
-        "lnp": 36,
-        "alp": 46,
-        "grn": 3.5,
-        "onp": 3.5,
-        "oth": 11,
-        "tpp_lnp": 42.5,
-        "tpp_alp": 57.5
+        "date": "2000-02-06",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 45,
+        "grn": 2,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-02-13",
@@ -23811,6 +25223,17 @@
         "tpp_alp": 55
       },
       {
+        "date": "2000-02-13",
+        "firm": "Morgan",
+        "lnp": 36,
+        "alp": 46,
+        "grn": 3.5,
+        "onp": 3.5,
+        "oth": 11,
+        "tpp_lnp": 42.5,
+        "tpp_alp": 57.5
+      },
+      {
         "date": "2000-02-20",
         "firm": "Morgan",
         "lnp": 36.5,
@@ -23820,6 +25243,17 @@
         "oth": 10.5,
         "tpp_lnp": 43.5,
         "tpp_alp": 56.5
+      },
+      {
+        "date": "2000-02-20",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-02-27",
@@ -23833,6 +25267,17 @@
         "tpp_alp": 55
       },
       {
+        "date": "2000-03-05",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 42,
+        "grn": 3,
+        "onp": 1,
+        "oth": 7,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-03-12",
         "firm": "Morgan",
         "lnp": 37,
@@ -23844,15 +25289,15 @@
         "tpp_alp": 56.5
       },
       {
-        "date": "2000-03-26",
-        "firm": "Morgan",
-        "lnp": 37.5,
+        "date": "2000-03-19",
+        "firm": "Newspoll",
+        "lnp": 42,
         "alp": 43,
-        "grn": 3.5,
-        "onp": 4,
-        "oth": 12,
-        "tpp_lnp": 45.5,
-        "tpp_alp": 54.5
+        "grn": 3,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-03-26",
@@ -23866,6 +25311,28 @@
         "tpp_alp": 54
       },
       {
+        "date": "2000-03-26",
+        "firm": "Morgan",
+        "lnp": 37.5,
+        "alp": 43,
+        "grn": 3.5,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5
+      },
+      {
+        "date": "2000-04-02",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 45,
+        "grn": 2,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-04-09",
         "firm": "Morgan",
         "lnp": 36,
@@ -23875,6 +25342,17 @@
         "oth": 11.5,
         "tpp_lnp": 43,
         "tpp_alp": 57
+      },
+      {
+        "date": "2000-04-16",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 43,
+        "grn": 3,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-04-23",
@@ -23888,6 +25366,17 @@
         "tpp_alp": 56.5
       },
       {
+        "date": "2000-04-30",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 44,
+        "grn": 3,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-05-07",
         "firm": "Morgan",
         "lnp": 35,
@@ -23897,6 +25386,28 @@
         "oth": 11,
         "tpp_lnp": 42.5,
         "tpp_alp": 57.5
+      },
+      {
+        "date": "2000-05-14",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 43,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2000-05-21",
+        "firm": "ACNielsen",
+        "lnp": 41,
+        "alp": 43,
+        "grn": 3,
+        "onp": 3,
+        "oth": 10,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
       },
       {
         "date": "2000-05-21",
@@ -23910,15 +25421,15 @@
         "tpp_alp": 57.5
       },
       {
-        "date": "2000-05-21",
-        "firm": "ACNielsen",
-        "lnp": 41,
+        "date": "2000-05-28",
+        "firm": "Newspoll",
+        "lnp": 40,
         "alp": 43,
         "grn": 3,
-        "onp": 3,
-        "oth": 10,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-06-04",
@@ -23943,6 +25454,17 @@
         "tpp_alp": 60
       },
       {
+        "date": "2000-06-18",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 47,
+        "grn": 3,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-07-02",
         "firm": "Morgan",
         "lnp": 33,
@@ -23952,6 +25474,17 @@
         "oth": 13.5,
         "tpp_lnp": 41.5,
         "tpp_alp": 58.5
+      },
+      {
+        "date": "2000-07-02",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 46,
+        "grn": 2,
+        "onp": 1,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-07-09",
@@ -23966,6 +25499,17 @@
       },
       {
         "date": "2000-07-16",
+        "firm": "ACNielsen",
+        "lnp": 42,
+        "alp": 41,
+        "grn": 3,
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
+      },
+      {
+        "date": "2000-07-16",
         "firm": "Morgan",
         "lnp": 40,
         "alp": 43,
@@ -23977,14 +25521,14 @@
       },
       {
         "date": "2000-07-16",
-        "firm": "ACNielsen",
-        "lnp": 42,
-        "alp": 41,
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
         "grn": 3,
-        "onp": 3,
-        "oth": 11,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-07-30",
@@ -23996,6 +25540,28 @@
         "oth": 11,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5
+      },
+      {
+        "date": "2000-07-30",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
+        "grn": 3,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2000-08-13",
+        "firm": "ACNielsen",
+        "lnp": 38,
+        "alp": 42,
+        "grn": 4,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
       },
       {
         "date": "2000-08-13",
@@ -24010,14 +25576,14 @@
       },
       {
         "date": "2000-08-13",
-        "firm": "ACNielsen",
-        "lnp": 38,
+        "firm": "Newspoll",
+        "lnp": 44,
         "alp": 42,
-        "grn": 4,
-        "onp": 4,
-        "oth": 12,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
+        "grn": 3,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-08-27",
@@ -24031,6 +25597,17 @@
         "tpp_alp": 55
       },
       {
+        "date": "2000-08-27",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-09-10",
         "firm": "Morgan",
         "lnp": 36.5,
@@ -24040,6 +25617,28 @@
         "oth": 10,
         "tpp_lnp": 43.5,
         "tpp_alp": 56.5
+      },
+      {
+        "date": "2000-09-10",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 46,
+        "grn": 2,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2000-09-24",
+        "firm": "ACNielsen",
+        "lnp": 38,
+        "alp": 43,
+        "grn": 4,
+        "onp": 3,
+        "oth": 13,
+        "tpp_lnp": 46,
+        "tpp_alp": 54
       },
       {
         "date": "2000-09-24",
@@ -24054,14 +25653,14 @@
       },
       {
         "date": "2000-09-24",
-        "firm": "ACNielsen",
-        "lnp": 38,
-        "alp": 43,
-        "grn": 4,
-        "onp": 3,
-        "oth": 13,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-10-08",
@@ -24075,6 +25674,17 @@
         "tpp_alp": 56.5
       },
       {
+        "date": "2000-10-08",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 44,
+        "grn": 3,
+        "onp": 1,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-10-22",
         "firm": "Morgan",
         "lnp": 36,
@@ -24084,6 +25694,28 @@
         "oth": 13.5,
         "tpp_lnp": 43,
         "tpp_alp": 57
+      },
+      {
+        "date": "2000-10-22",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 42,
+        "grn": 3,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2000-11-05",
+        "firm": "ACNielsen",
+        "lnp": 39,
+        "alp": 41,
+        "grn": 4,
+        "onp": 4,
+        "oth": 13,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2000-11-05",
@@ -24098,14 +25730,14 @@
       },
       {
         "date": "2000-11-05",
-        "firm": "ACNielsen",
-        "lnp": 39,
-        "alp": 41,
-        "grn": 4,
-        "onp": 4,
-        "oth": 13,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 45,
+        "grn": 3,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-11-19",
@@ -24119,6 +25751,17 @@
         "tpp_alp": 55.5
       },
       {
+        "date": "2000-11-19",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 40,
+        "grn": 3,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2000-12-03",
         "firm": "Morgan",
         "lnp": 38,
@@ -24128,6 +25771,17 @@
         "oth": 11,
         "tpp_lnp": 45,
         "tpp_alp": 55
+      },
+      {
+        "date": "2000-12-03",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 3,
+        "onp": 2,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2000-12-17",
@@ -24141,6 +25795,17 @@
         "tpp_alp": 56
       },
       {
+        "date": "2000-12-17",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 44,
+        "grn": 2,
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2001-01-14",
         "firm": "Morgan",
         "lnp": 36,
@@ -24150,6 +25815,17 @@
         "oth": 10,
         "tpp_lnp": 42.5,
         "tpp_alp": 57.5
+      },
+      {
+        "date": "2001-01-21",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 42,
+        "grn": 3,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-01-28",
@@ -24164,6 +25840,17 @@
       },
       {
         "date": "2001-02-11",
+        "firm": "ACNielsen",
+        "lnp": 35,
+        "alp": 43,
+        "grn": 4,
+        "onp": 6,
+        "oth": 12,
+        "tpp_lnp": 44,
+        "tpp_alp": 56
+      },
+      {
+        "date": "2001-02-11",
         "firm": "Morgan",
         "lnp": 35.5,
         "alp": 43.5,
@@ -24175,14 +25862,14 @@
       },
       {
         "date": "2001-02-11",
-        "firm": "ACNielsen",
-        "lnp": 35,
-        "alp": 43,
-        "grn": 4,
-        "onp": 6,
-        "oth": 12,
-        "tpp_lnp": 44,
-        "tpp_alp": 56
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 47,
+        "grn": 3,
+        "onp": 3,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-02-25",
@@ -24194,6 +25881,28 @@
         "oth": 9.5,
         "tpp_lnp": 37,
         "tpp_alp": 63
+      },
+      {
+        "date": "2001-02-25",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 43,
+        "grn": 5,
+        "onp": 7,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-03-11",
+        "firm": "ACNielsen",
+        "lnp": 32,
+        "alp": 45,
+        "grn": 5,
+        "onp": 7,
+        "oth": 12,
+        "tpp_lnp": 41,
+        "tpp_alp": 59
       },
       {
         "date": "2001-03-11",
@@ -24208,14 +25917,14 @@
       },
       {
         "date": "2001-03-11",
-        "firm": "ACNielsen",
-        "lnp": 32,
-        "alp": 45,
-        "grn": 5,
-        "onp": 7,
-        "oth": 12,
-        "tpp_lnp": 41,
-        "tpp_alp": 59
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 48,
+        "grn": 3,
+        "onp": 6,
+        "oth": 8,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-03-25",
@@ -24225,6 +25934,28 @@
         "grn": 3.5,
         "onp": 7.5,
         "oth": 9.5,
+        "tpp_lnp": 40,
+        "tpp_alp": 60
+      },
+      {
+        "date": "2001-03-25",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 46,
+        "grn": 3,
+        "onp": 5,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-04-08",
+        "firm": "ACNielsen",
+        "lnp": 31,
+        "alp": 46,
+        "grn": 4,
+        "onp": 5,
+        "oth": 14,
         "tpp_lnp": 40,
         "tpp_alp": 60
       },
@@ -24241,14 +25972,14 @@
       },
       {
         "date": "2001-04-08",
-        "firm": "ACNielsen",
-        "lnp": 31,
-        "alp": 46,
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 42,
         "grn": 4,
-        "onp": 5,
-        "oth": 14,
-        "tpp_lnp": 40,
-        "tpp_alp": 60
+        "onp": 6,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-04-22",
@@ -24260,6 +25991,28 @@
         "oth": 14,
         "tpp_lnp": 40.5,
         "tpp_alp": 59.5
+      },
+      {
+        "date": "2001-04-22",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 42,
+        "grn": 4,
+        "onp": 3,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-05-06",
+        "firm": "ACNielsen",
+        "lnp": 34,
+        "alp": 41,
+        "grn": 4,
+        "onp": 6,
+        "oth": 14,
+        "tpp_lnp": 44,
+        "tpp_alp": 56
       },
       {
         "date": "2001-05-06",
@@ -24274,14 +26027,14 @@
       },
       {
         "date": "2001-05-06",
-        "firm": "ACNielsen",
-        "lnp": 34,
-        "alp": 41,
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 45,
         "grn": 4,
-        "onp": 6,
-        "oth": 14,
-        "tpp_lnp": 44,
-        "tpp_alp": 56
+        "onp": 5,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-05-20",
@@ -24293,6 +26046,28 @@
         "oth": 13,
         "tpp_lnp": 39,
         "tpp_alp": 61
+      },
+      {
+        "date": "2001-05-20",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 41,
+        "grn": 3,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-05-27",
+        "firm": "ACNielsen",
+        "lnp": 34,
+        "alp": 43,
+        "grn": 4,
+        "onp": 5,
+        "oth": 14,
+        "tpp_lnp": 43,
+        "tpp_alp": 57
       },
       {
         "date": "2001-05-27",
@@ -24307,14 +26082,14 @@
       },
       {
         "date": "2001-05-27",
-        "firm": "ACNielsen",
-        "lnp": 34,
-        "alp": 43,
-        "grn": 4,
-        "onp": 5,
-        "oth": 14,
-        "tpp_lnp": 43,
-        "tpp_alp": 57
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 3,
+        "onp": 6,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-06-03",
@@ -24328,6 +26103,17 @@
         "tpp_alp": 60
       },
       {
+        "date": "2001-06-03",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 44,
+        "grn": 2,
+        "onp": 4,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2001-06-17",
         "firm": "Morgan",
         "lnp": 34.5,
@@ -24337,6 +26123,17 @@
         "oth": 11.5,
         "tpp_lnp": 43,
         "tpp_alp": 57
+      },
+      {
+        "date": "2001-06-17",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 3,
+        "onp": 4,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-07-01",
@@ -24350,6 +26147,17 @@
         "tpp_alp": 56.5
       },
       {
+        "date": "2001-07-01",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 45,
+        "grn": 3,
+        "onp": 4,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2001-07-15",
         "firm": "Morgan",
         "lnp": 35,
@@ -24361,6 +26169,17 @@
         "tpp_alp": 55
       },
       {
+        "date": "2001-07-15",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 41,
+        "grn": 5,
+        "onp": 4,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2001-07-29",
         "firm": "Morgan",
         "lnp": 35.5,
@@ -24370,6 +26189,28 @@
         "oth": 13.5,
         "tpp_lnp": 43.5,
         "tpp_alp": 56.5
+      },
+      {
+        "date": "2001-07-29",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 39,
+        "grn": 3,
+        "onp": 4,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-08-12",
+        "firm": "ACNielsen",
+        "lnp": 38,
+        "alp": 40,
+        "grn": 4,
+        "onp": 5,
+        "oth": 14,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
       },
       {
         "date": "2001-08-12",
@@ -24384,14 +26225,14 @@
       },
       {
         "date": "2001-08-12",
-        "firm": "ACNielsen",
-        "lnp": 38,
-        "alp": 40,
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 42,
         "grn": 4,
-        "onp": 5,
-        "oth": 14,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-08-26",
@@ -24403,6 +26244,28 @@
         "oth": 12.5,
         "tpp_lnp": 43,
         "tpp_alp": 57
+      },
+      {
+        "date": "2001-08-26",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 40,
+        "grn": 5,
+        "onp": 5,
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-09-02",
+        "firm": "ACNielsen",
+        "lnp": 40,
+        "alp": 40,
+        "grn": 4,
+        "onp": 5,
+        "oth": 12,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       },
       {
         "date": "2001-09-02",
@@ -24417,14 +26280,14 @@
       },
       {
         "date": "2001-09-02",
-        "firm": "ACNielsen",
-        "lnp": 40,
-        "alp": 40,
-        "grn": 4,
-        "onp": 5,
-        "oth": 12,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 39,
+        "grn": 3,
+        "onp": 4,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-09-09",
@@ -24438,6 +26301,17 @@
         "tpp_alp": 55
       },
       {
+        "date": "2001-09-09",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 40,
+        "grn": 3,
+        "onp": 4,
+        "oth": 9,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2001-09-16",
         "firm": "Morgan",
         "lnp": 41,
@@ -24445,17 +26319,6 @@
         "grn": 4.5,
         "onp": 4,
         "oth": 9.5,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2001-09-23",
-        "firm": "Morgan",
-        "lnp": 41.5,
-        "alp": 41.5,
-        "grn": 4.5,
-        "onp": 3.5,
-        "oth": 9,
         "tpp_lnp": 49,
         "tpp_alp": 51
       },
@@ -24471,15 +26334,26 @@
         "tpp_alp": 43
       },
       {
-        "date": "2001-10-07",
+        "date": "2001-09-23",
+        "firm": "Morgan",
+        "lnp": 41.5,
+        "alp": 41.5,
+        "grn": 4.5,
+        "onp": 3.5,
+        "oth": 9,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
+      },
+      {
+        "date": "2001-09-23",
         "firm": "Newspoll",
         "lnp": 50,
         "alp": 35,
         "grn": 3,
         "onp": 3,
         "oth": 9,
-        "tpp_lnp": 56.5,
-        "tpp_alp": 43.5
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2001-10-07",
@@ -24493,6 +26367,17 @@
         "tpp_alp": 50
       },
       {
+        "date": "2001-10-07",
+        "firm": "Newspoll",
+        "lnp": 50,
+        "alp": 35,
+        "grn": 3,
+        "onp": 3,
+        "oth": 9,
+        "tpp_lnp": 56.5,
+        "tpp_alp": 43.5
+      },
+      {
         "date": "2001-10-10",
         "firm": "ACNielsen",
         "lnp": 49,
@@ -24500,6 +26385,17 @@
         "grn": 3,
         "onp": 3,
         "oth": 10,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
+        "date": "2001-10-14",
+        "firm": "Morgan",
+        "lnp": 47,
+        "alp": 35,
+        "grn": 4.5,
+        "onp": 2.5,
+        "oth": 10.5,
         "tpp_lnp": 55,
         "tpp_alp": 45
       },
@@ -24515,26 +26411,15 @@
         "tpp_alp": 44.5
       },
       {
-        "date": "2001-10-14",
-        "firm": "Morgan",
-        "lnp": 47,
-        "alp": 35,
-        "grn": 4.5,
-        "onp": 2.5,
-        "oth": 10.5,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
         "date": "2001-10-21",
-        "firm": "Newspoll",
-        "lnp": 47,
+        "firm": "ACNielsen",
+        "lnp": 45,
         "alp": 39,
         "grn": 3,
-        "onp": 3,
-        "oth": 8,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "onp": 2,
+        "oth": 10,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2001-10-21",
@@ -24549,25 +26434,25 @@
       },
       {
         "date": "2001-10-21",
-        "firm": "ACNielsen",
-        "lnp": 45,
+        "firm": "Newspoll",
+        "lnp": 47,
         "alp": 39,
         "grn": 3,
-        "onp": 2,
-        "oth": 10,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "onp": 3,
+        "oth": 8,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2001-10-28",
-        "firm": "Newspoll",
-        "lnp": 48,
-        "alp": 37,
-        "grn": 4,
-        "onp": 2,
-        "oth": 9,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "firm": "ACNielsen",
+        "lnp": 46,
+        "alp": 38,
+        "grn": 3,
+        "onp": 3,
+        "oth": 11,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2001-10-28",
@@ -24582,25 +26467,14 @@
       },
       {
         "date": "2001-10-28",
-        "firm": "ACNielsen",
-        "lnp": 46,
-        "alp": 38,
-        "grn": 3,
-        "onp": 3,
-        "oth": 11,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
-      },
-      {
-        "date": "2001-11-04",
         "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 39.5,
-        "grn": 2.5,
-        "onp": 3,
-        "oth": 10,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "lnp": 48,
+        "alp": 37,
+        "grn": 4,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2001-11-04",
@@ -24614,15 +26488,15 @@
         "tpp_alp": 54.5
       },
       {
-        "date": "2001-11-08",
+        "date": "2001-11-04",
         "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 38.5,
-        "grn": 4,
+        "lnp": 45,
+        "alp": 39.5,
+        "grn": 2.5,
         "onp": 3,
-        "oth": 8.5,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "oth": 10,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2001-11-08",
@@ -24634,6 +26508,17 @@
         "oth": 9,
         "tpp_lnp": 52,
         "tpp_alp": 48
+      },
+      {
+        "date": "2001-11-08",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 38.5,
+        "grn": 4,
+        "onp": 3,
+        "oth": 8.5,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2001-11-10",
@@ -24649,6 +26534,28 @@
     ],
     "2004": [
       {
+        "date": "2001-11-25",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 33,
+        "grn": 7,
+        "onp": 3,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
+        "date": "2001-12-16",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 35,
+        "grn": 6,
+        "onp": 2,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-01-13",
         "firm": "Morgan",
         "lnp": 43.5,
@@ -24658,6 +26565,17 @@
         "oth": 8.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "2002-01-20",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 34,
+        "grn": 4,
+        "onp": 2,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-01-27",
@@ -24682,6 +26600,17 @@
         "tpp_alp": 49
       },
       {
+        "date": "2002-02-10",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 35,
+        "grn": 6,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-02-24",
         "firm": "Morgan",
         "lnp": 43,
@@ -24691,6 +26620,17 @@
         "oth": 10,
         "tpp_lnp": 49,
         "tpp_alp": 51
+      },
+      {
+        "date": "2002-02-24",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 40,
+        "grn": 5,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-03-10",
@@ -24704,6 +26644,17 @@
         "tpp_alp": 51.5
       },
       {
+        "date": "2002-03-10",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 4,
+        "onp": 1,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-03-24",
         "firm": "Morgan",
         "lnp": 39.5,
@@ -24713,6 +26664,17 @@
         "oth": 10,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "2002-03-24",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 37,
+        "grn": 6,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-04-07",
@@ -24726,6 +26688,17 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "2002-04-07",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 4,
+        "onp": 1,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-04-21",
         "firm": "Morgan",
         "lnp": 42.5,
@@ -24735,6 +26708,17 @@
         "oth": 9.5,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "2002-04-21",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 4,
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-05-05",
@@ -24748,6 +26732,17 @@
         "tpp_alp": 52.5
       },
       {
+        "date": "2002-05-05",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 38,
+        "grn": 4,
+        "onp": 1,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-05-19",
         "firm": "Morgan",
         "lnp": 38.5,
@@ -24757,6 +26752,17 @@
         "oth": 11.5,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "2002-05-19",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 4,
+        "onp": 1,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-06-02",
@@ -24770,6 +26776,17 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "2002-06-02",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 37,
+        "grn": 6,
+        "onp": 1,
+        "oth": 16,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-06-16",
         "firm": "Morgan",
         "lnp": 42.5,
@@ -24779,6 +26796,17 @@
         "oth": 9,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "2002-06-23",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 38,
+        "grn": 4,
+        "onp": 1,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-06-24",
@@ -24792,6 +26820,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "2002-07-07",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 38,
+        "grn": 5,
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-07-14",
         "firm": "Morgan",
         "lnp": 40,
@@ -24801,6 +26840,17 @@
         "oth": 10,
         "tpp_lnp": 46,
         "tpp_alp": 54
+      },
+      {
+        "date": "2002-07-21",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 6,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-07-28",
@@ -24814,6 +26864,17 @@
         "tpp_alp": 50
       },
       {
+        "date": "2002-08-04",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 37,
+        "grn": 6,
+        "onp": 1,
+        "oth": 15,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-08-11",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -24823,6 +26884,17 @@
         "oth": 9,
         "tpp_lnp": 47.5,
         "tpp_alp": 52.5
+      },
+      {
+        "date": "2002-08-18",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 38,
+        "grn": 4,
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-08-25",
@@ -24836,6 +26908,17 @@
         "tpp_alp": 54
       },
       {
+        "date": "2002-09-01",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 41,
+        "grn": 5,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-09-08",
         "firm": "Morgan",
         "lnp": 40.5,
@@ -24847,6 +26930,17 @@
         "tpp_alp": 53
       },
       {
+        "date": "2002-09-15",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 36,
+        "grn": 8,
+        "onp": 1,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-09-22",
         "firm": "Morgan",
         "lnp": 41.5,
@@ -24856,6 +26950,17 @@
         "oth": 8.5,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "2002-09-29",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 39,
+        "grn": 7,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-10-06",
@@ -24880,6 +26985,17 @@
         "tpp_alp": 51
       },
       {
+        "date": "2002-10-20",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 34,
+        "grn": 8,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "2002-11-03",
         "firm": "Morgan",
         "lnp": 46,
@@ -24889,6 +27005,17 @@
         "oth": 7.5,
         "tpp_lnp": 52.5,
         "tpp_alp": 47.5
+      },
+      {
+        "date": "2002-11-03",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 34,
+        "grn": 7,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-11-17",
@@ -24902,15 +27029,15 @@
         "tpp_alp": 47
       },
       {
-        "date": "2002-12-01",
+        "date": "2002-11-17",
         "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 38,
-        "grn": 6,
+        "lnp": 45,
+        "alp": 37,
+        "grn": 7,
         "onp": 1,
-        "oth": 13,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 10,
+        "tpp_lnp": null,
+        "tpp_alp": null
       },
       {
         "date": "2002-12-01",
@@ -24924,15 +27051,15 @@
         "tpp_alp": 51
       },
       {
-        "date": "2002-12-15",
+        "date": "2002-12-01",
         "firm": "Newspoll",
-        "lnp": 44,
-        "alp": 37,
-        "grn": 8,
+        "lnp": 42,
+        "alp": 38,
+        "grn": 6,
         "onp": 1,
-        "oth": 10,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "oth": 13,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2002-12-15",
@@ -24944,6 +27071,17 @@
         "oth": 7.5,
         "tpp_lnp": 50.5,
         "tpp_alp": 49.5
+      },
+      {
+        "date": "2002-12-15",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 37,
+        "grn": 8,
+        "onp": 1,
+        "oth": 10,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2003-01-12",
@@ -25057,17 +27195,6 @@
       },
       {
         "date": "2003-03-16",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 37,
-        "grn": 8,
-        "onp": 1,
-        "oth": 12,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
-      },
-      {
-        "date": "2003-03-16",
         "firm": "Morgan",
         "lnp": 39.5,
         "alp": 39.5,
@@ -25078,15 +27205,15 @@
         "tpp_alp": 53.5
       },
       {
-        "date": "2003-03-23",
+        "date": "2003-03-16",
         "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 34,
-        "grn": 9,
-        "onp": null,
+        "lnp": 42,
+        "alp": 37,
+        "grn": 8,
+        "onp": 1,
         "oth": 12,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2003-03-23",
@@ -25098,6 +27225,17 @@
         "oth": 7.5,
         "tpp_lnp": 52.5,
         "tpp_alp": 47.5
+      },
+      {
+        "date": "2003-03-23",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 34,
+        "grn": 9,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2003-03-30",
@@ -25123,17 +27261,6 @@
       },
       {
         "date": "2003-04-13",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 33,
-        "grn": 8,
-        "onp": 1,
-        "oth": 12,
-        "tpp_lnp": 55,
-        "tpp_alp": 45
-      },
-      {
-        "date": "2003-04-13",
         "firm": "Morgan",
         "lnp": 43,
         "alp": 39,
@@ -25142,6 +27269,17 @@
         "oth": 7.5,
         "tpp_lnp": 49,
         "tpp_alp": 51
+      },
+      {
+        "date": "2003-04-13",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 33,
+        "grn": 8,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
       },
       {
         "date": "2003-04-20",
@@ -25156,14 +27294,14 @@
       },
       {
         "date": "2003-05-04",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 36,
-        "grn": 8,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "firm": "ACNielsen",
+        "lnp": 47,
+        "alp": 35,
+        "grn": 9,
+        "onp": 1,
+        "oth": 7,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2003-05-04",
@@ -25178,25 +27316,25 @@
       },
       {
         "date": "2003-05-04",
-        "firm": "ACNielsen",
-        "lnp": 47,
-        "alp": 35,
-        "grn": 9,
-        "onp": 1,
-        "oth": 7,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2003-05-18",
         "firm": "Newspoll",
-        "lnp": 47,
-        "alp": 37,
-        "grn": 6,
+        "lnp": 46,
+        "alp": 36,
+        "grn": 8,
         "onp": null,
         "oth": 10,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2003-05-18",
+        "firm": "ACNielsen",
+        "lnp": 45,
+        "alp": 38,
+        "grn": 9,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2003-05-18",
@@ -25211,25 +27349,14 @@
       },
       {
         "date": "2003-05-18",
-        "firm": "ACNielsen",
-        "lnp": 45,
-        "alp": 38,
-        "grn": 9,
-        "onp": 1,
-        "oth": 8,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
-      },
-      {
-        "date": "2003-06-01",
         "firm": "Newspoll",
-        "lnp": 43,
+        "lnp": 47,
         "alp": 37,
-        "grn": 7,
-        "onp": 1,
-        "oth": 12,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "grn": 6,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2003-06-01",
@@ -25241,6 +27368,17 @@
         "oth": 7.5,
         "tpp_lnp": 47,
         "tpp_alp": 53
+      },
+      {
+        "date": "2003-06-01",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 37,
+        "grn": 7,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2003-06-15",
@@ -25332,17 +27470,6 @@
       },
       {
         "date": "2003-08-17",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 36,
-        "grn": 6,
-        "onp": null,
-        "oth": 15,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
-      },
-      {
-        "date": "2003-08-17",
         "firm": "Morgan",
         "lnp": 46.5,
         "alp": 36.5,
@@ -25351,6 +27478,17 @@
         "oth": 8.5,
         "tpp_lnp": 51.5,
         "tpp_alp": 48.5
+      },
+      {
+        "date": "2003-08-17",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 36,
+        "grn": 6,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2003-08-24",
@@ -25398,17 +27536,6 @@
       },
       {
         "date": "2003-09-21",
-        "firm": "Morgan",
-        "lnp": 40.5,
-        "alp": 39,
-        "grn": 8.5,
-        "onp": 3.5,
-        "oth": 8.5,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
-      },
-      {
-        "date": "2003-09-21",
         "firm": "ACNielsen",
         "lnp": 45,
         "alp": 34,
@@ -25417,6 +27544,17 @@
         "oth": 8,
         "tpp_lnp": 52,
         "tpp_alp": 48
+      },
+      {
+        "date": "2003-09-21",
+        "firm": "Morgan",
+        "lnp": 40.5,
+        "alp": 39,
+        "grn": 8.5,
+        "onp": 3.5,
+        "oth": 8.5,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       },
       {
         "date": "2003-09-28",
@@ -25442,17 +27580,6 @@
       },
       {
         "date": "2003-10-19",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 37,
-        "grn": 8,
-        "onp": 1,
-        "oth": 15,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2003-10-19",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 38.5,
@@ -25463,15 +27590,15 @@
         "tpp_alp": 50
       },
       {
-        "date": "2003-11-02",
+        "date": "2003-10-19",
         "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 36,
-        "grn": 6,
+        "lnp": 39,
+        "alp": 37,
+        "grn": 8,
         "onp": 1,
-        "oth": 11,
-        "tpp_lnp": 54,
-        "tpp_alp": 46
+        "oth": 15,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2003-11-02",
@@ -25485,15 +27612,15 @@
         "tpp_alp": 53
       },
       {
-        "date": "2003-11-16",
+        "date": "2003-11-02",
         "firm": "Newspoll",
-        "lnp": 40,
+        "lnp": 46,
         "alp": 36,
-        "grn": 7,
-        "onp": 2,
-        "oth": 15,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "grn": 6,
+        "onp": 1,
+        "oth": 11,
+        "tpp_lnp": 54,
+        "tpp_alp": 46
       },
       {
         "date": "2003-11-16",
@@ -25507,6 +27634,17 @@
         "tpp_alp": 49.5
       },
       {
+        "date": "2003-11-16",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 36,
+        "grn": 7,
+        "onp": 2,
+        "oth": 15,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
         "date": "2003-11-23",
         "firm": "Morgan",
         "lnp": 42,
@@ -25514,6 +27652,17 @@
         "grn": 8,
         "onp": 3,
         "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
+      },
+      {
+        "date": "2003-11-30",
+        "firm": "Morgan",
+        "lnp": 40,
+        "alp": 38,
+        "grn": 9,
+        "onp": 4.5,
+        "oth": 8.5,
         "tpp_lnp": 48,
         "tpp_alp": 52
       },
@@ -25529,26 +27678,15 @@
         "tpp_alp": 47
       },
       {
-        "date": "2003-11-30",
-        "firm": "Morgan",
-        "lnp": 40,
-        "alp": 38,
-        "grn": 9,
-        "onp": 4.5,
-        "oth": 8.5,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
-      },
-      {
         "date": "2003-12-07",
-        "firm": "Newspoll",
+        "firm": "ACNielsen",
         "lnp": 45,
-        "alp": 39,
-        "grn": 5,
-        "onp": 2,
-        "oth": 9,
-        "tpp_lnp": 51,
-        "tpp_alp": 49
+        "alp": 37,
+        "grn": 7,
+        "onp": 3,
+        "oth": 8,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
       },
       {
         "date": "2003-12-07",
@@ -25563,14 +27701,14 @@
       },
       {
         "date": "2003-12-07",
-        "firm": "ACNielsen",
+        "firm": "Newspoll",
         "lnp": 45,
-        "alp": 37,
-        "grn": 7,
-        "onp": 3,
-        "oth": 8,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
+        "alp": 39,
+        "grn": 5,
+        "onp": 2,
+        "oth": 9,
+        "tpp_lnp": 51,
+        "tpp_alp": 49
       },
       {
         "date": "2003-12-14",
@@ -25629,17 +27767,6 @@
       },
       {
         "date": "2004-02-08",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 41,
-        "grn": 6,
-        "onp": 1,
-        "oth": 11,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
-      },
-      {
-        "date": "2004-02-08",
         "firm": "Morgan",
         "lnp": 38,
         "alp": 48,
@@ -25650,15 +27777,15 @@
         "tpp_alp": 56.5
       },
       {
-        "date": "2004-02-22",
+        "date": "2004-02-08",
         "firm": "Newspoll",
-        "lnp": 44,
+        "lnp": 41,
         "alp": 41,
-        "grn": 5,
+        "grn": 6,
         "onp": 1,
-        "oth": 9,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 11,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
       },
       {
         "date": "2004-02-22",
@@ -25670,6 +27797,17 @@
         "oth": 6,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5
+      },
+      {
+        "date": "2004-02-22",
+        "firm": "Newspoll",
+        "lnp": 44,
+        "alp": 41,
+        "grn": 5,
+        "onp": 1,
+        "oth": 9,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2004-02-29",
@@ -25684,17 +27822,6 @@
       },
       {
         "date": "2004-03-07",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 44,
-        "grn": 5,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 45,
-        "tpp_alp": 55
-      },
-      {
-        "date": "2004-03-07",
         "firm": "Morgan",
         "lnp": 39,
         "alp": 46,
@@ -25705,13 +27832,13 @@
         "tpp_alp": 55.5
       },
       {
-        "date": "2004-03-21",
+        "date": "2004-03-07",
         "firm": "Newspoll",
         "lnp": 41,
-        "alp": 46,
-        "grn": 6,
+        "alp": 44,
+        "grn": 5,
         "onp": null,
-        "oth": 7,
+        "oth": 10,
         "tpp_lnp": 45,
         "tpp_alp": 55
       },
@@ -25727,6 +27854,17 @@
         "tpp_alp": 55.5
       },
       {
+        "date": "2004-03-21",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 46,
+        "grn": 6,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 45,
+        "tpp_alp": 55
+      },
+      {
         "date": "2004-03-28",
         "firm": "ACNielsen",
         "lnp": 41,
@@ -25736,17 +27874,6 @@
         "oth": 7,
         "tpp_lnp": 45,
         "tpp_alp": 55
-      },
-      {
-        "date": "2004-04-04",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 44,
-        "grn": 5,
-        "onp": null,
-        "oth": 11,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
       },
       {
         "date": "2004-04-04",
@@ -25760,13 +27887,13 @@
         "tpp_alp": 55
       },
       {
-        "date": "2004-04-18",
+        "date": "2004-04-04",
         "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 42,
-        "grn": 6,
-        "onp": 1,
-        "oth": 8,
+        "lnp": 40,
+        "alp": 44,
+        "grn": 5,
+        "onp": null,
+        "oth": 11,
         "tpp_lnp": 47,
         "tpp_alp": 53
       },
@@ -25782,6 +27909,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "2004-04-18",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 42,
+        "grn": 6,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
+      },
+      {
         "date": "2004-04-25",
         "firm": "ACNielsen",
         "lnp": 42,
@@ -25791,17 +27929,6 @@
         "oth": 6,
         "tpp_lnp": 47,
         "tpp_alp": 53
-      },
-      {
-        "date": "2004-05-02",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 42,
-        "grn": 5,
-        "onp": 1,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
       },
       {
         "date": "2004-05-02",
@@ -25815,15 +27942,15 @@
         "tpp_alp": 53.5
       },
       {
-        "date": "2004-05-16",
+        "date": "2004-05-02",
         "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 44,
+        "lnp": 42,
+        "alp": 42,
         "grn": 5,
-        "onp": null,
+        "onp": 1,
         "oth": 10,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       },
       {
         "date": "2004-05-16",
@@ -25835,6 +27962,17 @@
         "oth": 6.5,
         "tpp_lnp": 47.5,
         "tpp_alp": 52.5
+      },
+      {
+        "date": "2004-05-16",
+        "firm": "Newspoll",
+        "lnp": 41,
+        "alp": 44,
+        "grn": 5,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 46,
+        "tpp_alp": 54
       },
       {
         "date": "2004-05-23",
@@ -25849,17 +27987,6 @@
       },
       {
         "date": "2004-05-30",
-        "firm": "Newspoll",
-        "lnp": 47,
-        "alp": 37,
-        "grn": 6,
-        "onp": 1,
-        "oth": 9,
-        "tpp_lnp": 53,
-        "tpp_alp": 47
-      },
-      {
-        "date": "2004-05-30",
         "firm": "Morgan",
         "lnp": 40,
         "alp": 45.5,
@@ -25868,6 +27995,17 @@
         "oth": 6.5,
         "tpp_lnp": 45,
         "tpp_alp": 55
+      },
+      {
+        "date": "2004-05-30",
+        "firm": "Newspoll",
+        "lnp": 47,
+        "alp": 37,
+        "grn": 6,
+        "onp": 1,
+        "oth": 9,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "2004-06-13",
@@ -25915,17 +28053,6 @@
       },
       {
         "date": "2004-07-04",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 41,
-        "grn": 6,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2004-07-04",
         "firm": "Morgan",
         "lnp": 42.5,
         "alp": 43.5,
@@ -25934,6 +28061,17 @@
         "oth": 6.5,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "2004-07-04",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 41,
+        "grn": 6,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2004-07-11",
@@ -25948,17 +28086,6 @@
       },
       {
         "date": "2004-07-18",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 40,
-        "grn": 7,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 49,
-        "tpp_alp": 51
-      },
-      {
-        "date": "2004-07-18",
         "firm": "ACNielsen",
         "lnp": 44,
         "alp": 40,
@@ -25967,6 +28094,17 @@
         "oth": 6,
         "tpp_lnp": 48,
         "tpp_alp": 52
+      },
+      {
+        "date": "2004-07-18",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 7,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 49,
+        "tpp_alp": 51
       },
       {
         "date": "2004-07-25",
@@ -26025,17 +28163,6 @@
       },
       {
         "date": "2004-08-15",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 42,
-        "grn": 6,
-        "onp": 1,
-        "oth": 12,
-        "tpp_lnp": 46,
-        "tpp_alp": 54
-      },
-      {
-        "date": "2004-08-15",
         "firm": "ACNielsen",
         "lnp": 42,
         "alp": 39,
@@ -26044,6 +28171,17 @@
         "oth": 6,
         "tpp_lnp": 47,
         "tpp_alp": 53
+      },
+      {
+        "date": "2004-08-15",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 42,
+        "grn": 6,
+        "onp": 1,
+        "oth": 12,
+        "tpp_lnp": 46,
+        "tpp_alp": 54
       },
       {
         "date": "2004-08-22",
@@ -26069,12 +28207,12 @@
       },
       {
         "date": "2004-09-05",
-        "firm": "Newspoll",
-        "lnp": 45,
+        "firm": "ACNielsen",
+        "lnp": 46,
         "alp": 40,
-        "grn": 8,
-        "onp": null,
-        "oth": 7,
+        "grn": 9,
+        "onp": 1,
+        "oth": 5,
         "tpp_lnp": 50,
         "tpp_alp": 50
       },
@@ -26091,23 +28229,12 @@
       },
       {
         "date": "2004-09-05",
-        "firm": "ACNielsen",
-        "lnp": 46,
-        "alp": 40,
-        "grn": 9,
-        "onp": 1,
-        "oth": 5,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2004-09-12",
         "firm": "Newspoll",
-        "lnp": 46,
+        "lnp": 45,
         "alp": 40,
-        "grn": 6,
+        "grn": 8,
         "onp": null,
-        "oth": 8,
+        "oth": 7,
         "tpp_lnp": 50,
         "tpp_alp": 50
       },
@@ -26123,6 +28250,17 @@
         "tpp_alp": 54.5
       },
       {
+        "date": "2004-09-12",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 40,
+        "grn": 6,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
+      },
+      {
         "date": "2004-09-16",
         "firm": "ACNielsen",
         "lnp": 48,
@@ -26135,17 +28273,6 @@
       },
       {
         "date": "2004-09-19",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 41,
-        "grn": 7,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 47.5,
-        "tpp_alp": 52.5
-      },
-      {
-        "date": "2004-09-19",
         "firm": "Morgan",
         "lnp": 42.5,
         "alp": 41,
@@ -26154,6 +28281,17 @@
         "oth": 8,
         "tpp_lnp": 47,
         "tpp_alp": 53
+      },
+      {
+        "date": "2004-09-19",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 41,
+        "grn": 7,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5
       },
       {
         "date": "2004-09-23",
@@ -26168,17 +28306,6 @@
       },
       {
         "date": "2004-09-26",
-        "firm": "Newspoll",
-        "lnp": 43,
-        "alp": 40,
-        "grn": 7,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
-      },
-      {
-        "date": "2004-09-26",
         "firm": "Morgan",
         "lnp": 44,
         "alp": 40,
@@ -26187,6 +28314,17 @@
         "oth": 6,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "2004-09-26",
+        "firm": "Newspoll",
+        "lnp": 43,
+        "alp": 40,
+        "grn": 7,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       },
       {
         "date": "2004-10-02",
@@ -26201,17 +28339,6 @@
       },
       {
         "date": "2004-10-03",
-        "firm": "Newspoll",
-        "lnp": 46,
-        "alp": 39,
-        "grn": 7,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
-      },
-      {
-        "date": "2004-10-03",
         "firm": "Morgan",
         "lnp": 41.5,
         "alp": 40.5,
@@ -26220,6 +28347,17 @@
         "oth": 8,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "2004-10-03",
+        "firm": "Newspoll",
+        "lnp": 46,
+        "alp": 39,
+        "grn": 7,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5
       },
       {
         "date": "2004-10-06",
@@ -26234,17 +28372,6 @@
       },
       {
         "date": "2004-10-07",
-        "firm": "Newspoll",
-        "lnp": 45,
-        "alp": 39,
-        "grn": 7,
-        "onp": 1,
-        "oth": 8,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "2004-10-07",
         "firm": "ACNielsen",
         "lnp": 49,
         "alp": 37,
@@ -26253,6 +28380,17 @@
         "oth": 6,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "2004-10-07",
+        "firm": "Newspoll",
+        "lnp": 45,
+        "alp": 39,
+        "grn": 7,
+        "onp": 1,
+        "oth": 8,
+        "tpp_lnp": 50,
+        "tpp_alp": 50
       },
       {
         "date": "2004-10-08",
