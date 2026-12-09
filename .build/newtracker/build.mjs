@@ -941,7 +941,7 @@ function ssAboutBlock(L, prim, acc) {
    from D.changelog (ChangelogEntries, d1a1d215 asset – keep the two in
    step), and the .cl-* styles live in template.html. Federal only – a VIC
    build never has the file. Caller supplies its esc. */
-const CL_KIND = { poll: "poll", conf: "conf", flows: "flows", finding: "finding", meta: "headline", seed: "start" };
+const CL_KIND = { poll: "poll", conf: "conf", flows: "flows", finding: "finding", meta: "headline", seed: "start", lead: "lead" };
 function ssChangelogBlock(esc) {
   let C = null;
   try { C = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "changelog.json"), "utf8")); } catch { /* absent on first build */ }
@@ -956,7 +956,7 @@ function ssChangelogBlock(esc) {
     const kind = CL_KIND[e.kind] ? e.kind : "meta";
     const rep = i > 0 && newest[i - 1].date === e.date;
     return `
-        <li class="cl-e cl-k-${kind}"><time class="cl-date${rep ? " cl-rep" : ""}" datetime="${esc(e.date)}">${esc(e.date)}</time><span class="cl-tag">${CL_KIND[kind]}</span><p class="cl-text">${lit(e.text)}${e.links ? e.links.map((l) => ` <a class="cl-src" href="${esc(l.url)}">${esc(l.name)}&nbsp;&#8599;</a>`).join("")
+        <li class="cl-e cl-k-${kind}"><time class="cl-date${rep ? " cl-rep" : ""}" datetime="${esc(e.date)}">${esc(e.date)}</time><span class="cl-tag">${CL_KIND[kind]}</span><p class="cl-text">${e.kind === "lead" ? `<strong class="cl-big">${esc(e.text)}</strong>${e.detail ? `<span class="cl-sub">${lit(e.detail)}</span>` : ""}` : lit(e.text)}${e.links ? e.links.map((l) => ` <a class="cl-src" href="${esc(l.url)}">${esc(l.name)}&nbsp;&#8599;</a>`).join("")
           : e.url ? ` <a class="cl-src" href="${esc(e.url)}">release&nbsp;&#8599;</a>` : ""}</p></li>`;
   }).join("");
   const n = C.entries.length;

@@ -1,6 +1,6 @@
 /* The change log page (/dawn/changelog/): data/changelog.json, the record gen-data §8d adds to on
    each site refresh (.build/changelog.mjs writes its sentences), drawn day by day, newest first.
-   Within a day: method changes first, then new polls, confidence releases and findings. A poll or
+   Within a day: a lead changing hands first (set in large type), then method changes, then new polls, confidence releases and findings. A poll or
    method entry shows its first sentence (the main site's menu gist, AP.changelogGist, less the
    asides it drops) with the rest opened on a press; every other entry is shown whole. Nothing is
    reworded: the only change to the log's text is the split into sentences. */
@@ -13,10 +13,10 @@ export const longDay = (iso) => {
 export const dayWords = (iso) => +iso.slice(8, 10) + " " + MONF[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 
 /* the four filters, and which of the log's kinds each takes */
-export const FILTERS = [["all", "Everything"], ["poll", "New polls"], ["finding", "Findings"], ["conf", "Confidence"], ["method", "Method"]];
-export const KIND = { meta: "method", flows: "method", seed: "method", poll: "poll", conf: "conf", finding: "finding" };
-const ORDER = { method: 0, poll: 1, conf: 2, finding: 3 };
-const LABEL = { meta: "Method change", flows: "Preference flows", seed: "Recording began", poll: "New poll", conf: "Confidence", finding: "Finding" };
+export const FILTERS = [["all", "Everything"], ["lead", "Leads"], ["poll", "New polls"], ["finding", "Findings"], ["conf", "Confidence"], ["method", "Method"]];
+export const KIND = { meta: "method", flows: "method", seed: "method", lead: "lead", poll: "poll", conf: "conf", finding: "finding" };
+const ORDER = { lead: -1, method: 0, poll: 1, conf: 2, finding: 3 };
+const LABEL = { meta: "Method change", flows: "Preference flows", seed: "Recording began", lead: "Lead change", poll: "New poll", conf: "Confidence", finding: "Finding" };
 
 /* a sentence ends at a full stop followed by a capital, a digit or an opening quote */
 export const sentences = (s) => String(s || "").split(/(?<=\.)\s+(?=[A-Z0-9“‘(])/).filter(Boolean);
@@ -31,6 +31,8 @@ const linksOf = (e) => {
 };
 
 export function entryParts(e, gist) {
+  /* a lead changing hands is one short headline, its figures under it, set large by the page */
+  if (e.kind === "lead") return { head: e.text, aside: e.detail || "", rest: [] };
   const all = sentences(e.text);
   if (e.kind !== "poll" && e.kind !== "meta" && e.kind !== "flows" && e.kind !== "seed") return { head: e.text, aside: "", rest: [] };
   const head = gist(e.text) + ".";

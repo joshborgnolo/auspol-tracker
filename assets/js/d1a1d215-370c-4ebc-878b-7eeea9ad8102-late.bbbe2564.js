@@ -1880,7 +1880,8 @@ function AccuracyPanel() {
       n: Math.max(1, last.length)
     };
   };
-  const stacked = A.cycles.reduce((n, c) => {
+  const scoredCycles = A.cycles.filter(c => c.err != null);
+  const stacked = scoredCycles.reduce((n, c) => {
     const seen = {};
     return n + c.houses.filter(h => {
       const k = h.err.toFixed(2);
@@ -1890,7 +1891,7 @@ function AccuracyPanel() {
     }).length;
   }, 0);
   const col = err => err > 0 ? "var(--alp)" : "var(--lnp)";
-  const oneSided = [...A.cycles].filter(c => c.sameSide).sort((a, b) => a.year - b.year);
+  const oneSided = [...scoredCycles].filter(c => c.sameSide).sort((a, b) => a.year - b.year);
   const numWord = n => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][n] ?? String(n);
   const listJoin = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (a.length > 2 ? ", and " : " and ") + a[a.length - 1];
   const TIP_W = 184;
@@ -1907,7 +1908,7 @@ function AccuracyPanel() {
   };
   const close = () => setHov(null);
   const bothWays = oneSided.length > 1 && oneSided.some(c => c.err > 0) && oneSided.some(c => c.err < 0);
-  const byRecency = [...A.cycles].sort((a, b) => b.year - a.year);
+  const byRecency = [...scoredCycles].sort((a, b) => b.year - a.year);
   const recent = byRecency.slice(0, 5);
   const earlier = byRecency.slice(5);
   if (window.AP.rd) {
@@ -1921,7 +1922,7 @@ function AccuracyPanel() {
     const cSide = c => imp ? c.sameSideImp : c.sameSide;
     const firmsSrc = imp ? A.firmsImp || A.firms : A.firms;
     const meanAbsX = imp && A.meanAbsImp != null ? A.meanAbsImp : A.meanAbs;
-    const stackedX = A.cycles.reduce((n, c) => {
+    const stackedX = scoredCycles.reduce((n, c) => {
       const seen = {};
       return n + hh(c).filter(h => {
         const k = errOf(h).toFixed(2);
@@ -1930,7 +1931,7 @@ function AccuracyPanel() {
         return had;
       }).length;
     }, 0);
-    const oneSidedX = [...A.cycles].filter(c => cSide(c)).sort((a, b) => a.year - b.year);
+    const oneSidedX = [...scoredCycles].filter(c => cSide(c)).sort((a, b) => a.year - b.year);
     const bothWaysX = oneSidedX.length > 1 && oneSidedX.some(c => cErr(c) > 0) && oneSidedX.some(c => cErr(c) < 0);
     const last = byRecency[0];
     const opp = last && cSide(last) ? byRecency.slice(1).find(c => cSide(c) && Math.sign(cErr(c)) !== Math.sign(cErr(last))) : null;
@@ -6197,7 +6198,8 @@ const CL_KIND = {
   flows: "flows",
   finding: "finding",
   meta: "headline",
-  seed: "start"
+  seed: "start",
+  lead: "lead"
 };
 function clLit(s) {
   const out = [];
@@ -6253,7 +6255,11 @@ function ChangelogEntries() {
       className: "cl-tag"
     }, CL_KIND[kind]), React.createElement("p", {
       className: "cl-text"
-    }, clLit(e.text), e.links ? e.links.map((l, j) => React.createElement(React.Fragment, {
+    }, kind === "lead" ? React.createElement(React.Fragment, null, React.createElement("strong", {
+      className: "cl-big"
+    }, e.text), e.detail ? React.createElement("span", {
+      className: "cl-sub"
+    }, clLit(e.detail)) : null) : clLit(e.text), e.links ? e.links.map((l, j) => React.createElement(React.Fragment, {
       key: j
     }, " ", React.createElement("a", {
       className: "cl-src",
@@ -6404,11 +6410,12 @@ function infoTerms(D) {
   }, "\u03A3w\u1D62 = ", F(swT.sw), ", \u03A3w\u1D62x\u1D62 = ", F(swT.swx), ", the published figure is ", F(swT.swx), " \xF7 ", F(swT.sw), " = ", F(swT.mean), " ", "\u2192 ", swT.v.toFixed(1), ", from the ", swT.k, " polls in the window."))))) : null;
   const onp = Math.round(prim.onp);
   const acc = D.accuracy;
-  const accFirst = acc && acc.cycles[0].year,
-    accLast = acc && acc.cycles[acc.cycles.length - 1].year;
-  const accGaps = acc ? (D.cycles || []).map(c => c.year).filter(y => y >= accFirst && y <= accLast && !acc.cycles.some(c => c.year === y)) : [];
-  const accSpan = acc ? React.createElement(React.Fragment, null, "the ", acc.cycles.length, " elections from ", accFirst, " to ", accLast, " with final polls on record", accGaps.length ? React.createElement(React.Fragment, null, " (none survive for ", accGaps.length > 1 ? accGaps.slice(0, -1).join(", ") + " or " + accGaps[accGaps.length - 1] : accGaps[0], ")") : null) : null;
-  const accShared = acc ? acc.cycles.filter(c => c.n >= 2 && c.sameSide).sort((a, b) => b.absErr - a.absErr)[0] : null;
+  const accCycles = acc ? acc.cycles.filter(c => c.err != null) : [];
+  const accFirst = accCycles.length ? accCycles[0].year : null,
+    accLast = accCycles.length ? accCycles[accCycles.length - 1].year : null;
+  const accGaps = acc ? (D.cycles || []).map(c => c.year).filter(y => y >= accFirst && y <= accLast && !accCycles.some(c => c.year === y)) : [];
+  const accSpan = acc && accCycles.length ? React.createElement(React.Fragment, null, "the ", accCycles.length, " elections from ", accFirst, " to ", accLast, " with final two-party figures on record", accGaps.length ? React.createElement(React.Fragment, null, " (no two-party figure is on record for ", accGaps.length > 1 ? accGaps.slice(0, -1).join(", ") + " or " + accGaps[accGaps.length - 1] : accGaps[0], ")") : null) : null;
+  const accShared = acc ? accCycles.filter(c => c.n >= 2 && c.sameSide).sort((a, b) => b.absErr - a.absErr)[0] : null;
   const xref = (to, from, label) => React.createElement("button", {
     type: "button",
     className: "hi-term",

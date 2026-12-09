@@ -206,7 +206,7 @@ const clLit = (s) => hesc(s)
 for (const e of clEntries) assert.ok(clPage.includes(clLit(e.text)), `changelog page carries the ${e.date} entry's text`);
 const clTags = [...clPage.matchAll(/<span class="cl-tag">([^<]+)<\/span>/g)].map((m) => m[1]);
 assert.deepEqual(clTags, [...clEntries].reverse().map((e) =>
-  ({ poll: "poll", flows: "flows", finding: "finding", meta: "headline", seed: "start", conf: "conf" })[e.kind] || "headline"),
+  ({ poll: "poll", flows: "flows", finding: "finding", meta: "headline", seed: "start", conf: "conf", lead: "lead" })[e.kind] || "headline"),
   "every console row carries its kind tag");
 assert.ok(clPage.includes('class="cl-term"') && clPage.includes('class="cl-log"'),
   "the static article renders the console block");

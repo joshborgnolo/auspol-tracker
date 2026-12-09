@@ -16,6 +16,11 @@
                    national direction, the issues, One Nation's sources)
    A poll entry also quotes, a → b since the last entry, the primary votes
    and leader ratings that moved and the polling houses' house effects.
+     - lead      — Labor lost, or won back, the lead in the primary vote or
+                   the two-party preferred (2026-12-09): set in large type
+                   on the page. A tie at the top keeps the lead (Labor level
+                   with the leader on the printed figures still leads); a
+                   two-party reading of exactly 50.0 does too.
      - meta      — the headline pairing or basis switched
      - seed      — the day recording began
    Pure functions, no fs: gen-data hands in the parsed committed file and
@@ -263,6 +268,38 @@ const sigOrder = (a, b) => {
   return fa !== fb ? (fa < 0 ? 99 : fa) - (fb < 0 ? 99 : fb) : (a < b ? -1 : a > b ? 1 : 0);
 };
 
+/* Does Labor lead the primary vote? Level with the top on the printed
+   figures counts as leading. Null when the state has no primaries. */
+export function laborLeadsPrimary(prim) {
+  if (!prim || prim.alp == null) return null;
+  const top = Math.max(...PRIM_ORDER.filter((k) => prim[k] != null).map((k) => r1(prim[k])));
+  return r1(prim.alp) >= top;
+}
+/* Labor's two-party lead: 50.0 or more on the headline's printed figure,
+   whichever pairing it is (the headline figure is always Labor's share). */
+export const laborLeads2pp = (lead) => (lead && lead.alp != null ? r1(lead.alp) >= 50 : null);
+const primRank = (prim) => PRIM_ORDER.filter((k) => prim[k] != null).sort((a, b) => r1(prim[b]) - r1(prim[a]));
+export function leadEntries(prevState, nextState, iso) {
+  const out = [];
+  const P = laborLeadsPrimary(prevState.prim), N = laborLeadsPrimary(nextState.prim);
+  if (P != null && N != null && P !== N) {
+    const pr = nextState.prim;
+    const order = primRank(pr).map((k) => `${PRIM_NAME[k]} ${f1(pr[k])}`).join(", ");
+    out.push({ ...entry(iso, "lead", N ? "Labor regains primary-vote lead" : "Labor loses primary-vote lead"),
+      detail: N
+        ? `Labor is level with or ahead of every other party on the primary vote again: ${order}.`
+        : `Labor now trails ${primRank(pr).filter((k) => k !== "alp" && r1(pr[k]) > r1(pr.alp)).map((k) => PRIM_NAME[k]).join(" and ")} on the primary vote: ${order}.` });
+  }
+  const p2 = laborLeads2pp(prevState.lead), n2 = laborLeads2pp(nextState.lead);
+  const same = prevState.lead && nextState.lead && prevState.lead.pair === nextState.lead.pair && prevState.lead.basis === nextState.lead.basis;
+  if (p2 != null && n2 != null && same && p2 !== n2) {
+    const L = nextState.lead, v = pairName(L.pair).replace("Labor v ", "");
+    out.push({ ...entry(iso, "lead", n2 ? "Labor regains two-party-preferred lead" : "Labor loses two-party-preferred lead"),
+      detail: `The two-party preferred estimate is ${f1(L.alp)} for Labor and ${f1(100 - L.alp)} for ${v} (${pairName(L.pair)}, ${basisName(L.basis)}).` });
+  }
+  return out;
+}
+
 /* prevState / nextState as canonicalised by stateOf; committed entries are
    returned in `entries` with any new ones appended. pollInfo maps each new
    poll's "date|pollster" key to { name, fw, sample, url }. */
@@ -361,6 +398,11 @@ export function diffChangelog(prevState, committed, nextState, iso, pollInfo = {
     if (ps.length === 1) appended.push(entry(iso, "poll", text, ps[0].url || null));
     else appended.push(entry(iso, "poll", text, null, ps.filter((p) => p.url).map((p) => ({ name: p.name, url: p.url }))));
   }
+
+  /* the leads (2026-12-09): one entry per lead that changed hands, after the
+     poll entry that moved it so the newest-first page sets it on top. Decided
+     on the printed one-decimal figures, ties at the top counting as leading. */
+  appended.push(...leadEntries(prevState, nextState, iso));
 
   /* a confidence gauge moved (2026-10-20): one entry a refresh naming every
      lane that moved, each a → b since the last logged reading. A lane that

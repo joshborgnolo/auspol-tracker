@@ -2778,7 +2778,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const gist = disagreeEngine(A, A).AP.changelogGist;
   const CL = L.changelogData(log, gist);
   eq((CL.markup.match(/<li class="lg-e /g) || []).length, log.entries.length, "changelog: every entry");
-  eq(CL.counts.poll + CL.counts.finding + CL.counts.conf + CL.counts.method, log.entries.length, "changelog: the four filters cover every kind");
+  eq(CL.counts.lead + CL.counts.poll + CL.counts.finding + CL.counts.conf + CL.counts.method, log.entries.length, "changelog: the five filters cover every kind");
+  /* a lead changing hands is the day's first entry, its figures under the headline */
+  const lp = log.entries.find((e) => e.kind === "lead" && /primary-vote/.test(e.text));
+  ok(lp && lp.text === "Labor loses primary-vote lead" && lp.date === "2026-12-07", "changelog: Labor's primary-vote lead loss is logged on 7 Dec");
+  ok(CL.markup.indexOf('class="lg-e k-lead"') < CL.markup.indexOf('class="lg-e k-poll"', CL.markup.indexOf('datetime="2026-12-07"')), "changelog: a lead change sits first in its day");
   for (const e of log.entries) eq(L.sentences(e.text).join(" "), e.text.replace(/\.\s+/g, ". "), "changelog: the sentence split keeps the words");
   ok(CL.markup.indexOf(`datetime="${log.entries.at(-1).date}"`) < CL.markup.indexOf(`datetime="${log.entries[0].date}"`), "changelog: newest first");
 }

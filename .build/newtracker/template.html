@@ -2609,6 +2609,17 @@ body.dark .cl-term {
 .cl-k-flows .cl-tag   { color: var(--k-flows); }
 .cl-k-finding .cl-tag { color: var(--k-finding); }
 .cl-k-meta .cl-tag    { color: var(--t-ink); font-weight: 600; }
+/* a lead changing hands (2026-12-09): the one entry set in large type – the
+   headline fills the row under its date and tag, the figures small beneath */
+.cl-k-lead { padding: 16px 0 18px; row-gap: 6px; }
+.cl-k-lead .cl-tag { color: var(--t-ink); font-weight: 600; }
+.cl-k-lead .cl-text { grid-column: 1 / -1; display: grid; gap: 6px; }
+.cl-big {
+  display: block; font-family: var(--serif, Georgia, serif); font-weight: 700;
+  font-size: clamp(26px, 4.2vw, 42px); line-height: 1.1; letter-spacing: -0.01em;
+  color: var(--t-ink); text-wrap: balance;
+}
+.cl-sub { display: block; max-width: 70ch; }
 .cl-text { margin: 0; text-wrap: pretty; }
 .cl-n  { color: var(--t-ink); }
 .cl-ar { color: var(--k-poll); }

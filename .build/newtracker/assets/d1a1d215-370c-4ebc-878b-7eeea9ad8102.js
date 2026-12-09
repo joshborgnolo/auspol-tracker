@@ -7395,7 +7395,7 @@ function MenuPageView({ id, tppBasis }) {
    code-like chunk that logged all the changes"). Static-article twin:
    ssChangelogBlock in build.mjs – keep the two in step. The redesign and
    the classic design both render THIS console. */
-const CL_KIND = { poll: "poll", conf: "conf", flows: "flows", finding: "finding", meta: "headline", seed: "start" };
+const CL_KIND = { poll: "poll", conf: "conf", flows: "flows", finding: "finding", meta: "headline", seed: "start", lead: "lead" };
 /* figures and arrows lit like syntax: split on the same two patterns the
    build-side lit() wraps after escaping (React escapes the text nodes
    itself, so a split/map is the equivalent move here) */
@@ -7429,7 +7429,9 @@ function ChangelogEntries() {
               <li key={i} className={"cl-e cl-k-" + kind}>
                 <time className={"cl-date" + (rep ? " cl-rep" : "")} dateTime={e.date}>{e.date}</time>
                 <span className="cl-tag">{CL_KIND[kind]}</span>
-                <p className="cl-text">{clLit(e.text)}
+                <p className="cl-text">{kind === "lead"
+                  ? <><strong className="cl-big">{e.text}</strong>{e.detail ? <span className="cl-sub">{clLit(e.detail)}</span> : null}</>
+                  : clLit(e.text)}
                   {e.links ? e.links.map((l, j) => <React.Fragment key={j}> <a className="cl-src" href={l.url}>{l.name} ↗</a></React.Fragment>)
                     : e.url ? <> <a className="cl-src" href={e.url}>release ↗</a></> : null}
                 </p>

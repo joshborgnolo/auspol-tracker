@@ -44,8 +44,8 @@
   <link rel="preload" href="../../assets/js/explained.c41a0d59.js" as="script">
   <link rel="preload" href="../../assets/js/react.d949f1c3.js" as="script">
   <link rel="preload" href="../../assets/js/react-dom.35f4f974.js" as="script">
-  <link rel="preload" href="../../assets/js/data.c6d5c7f4.js" as="script">
-  <link rel="preload" href="../../assets/js/data-late.3e3495ec.js" as="script">
+  <link rel="preload" href="../../assets/js/data.6c4ed8c2.js" as="script">
+  <link rel="preload" href="../../assets/js/data-late.7d780881.js" as="script">
   <link rel="preload" href="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.a49c2405.js" as="script">
   <link rel="preload" href="../../assets/js/np-project.e5d67d57.js" as="script">
   <link rel="preload" href="../../assets/js/pv-agg.0e299c6f.js" as="script">
@@ -56,7 +56,7 @@
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js" as="script">
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js" as="script">
   <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js" as="script">
-  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.7654e612.js" as="script">
+  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.bbbe2564.js" as="script">
   <link rel="preload" href="../../assets/js/wm-story.63f19861.js" as="script">
   <link rel="preload" href="../../assets/js/rd.a0430ee7.js" as="script">
   <link rel="preload" href="../../assets/js/rd-hero.7e821543.js" as="script">
@@ -1674,6 +1674,15 @@ body.dark .cl-term {
 .cl-k-flows .cl-tag   { color: var(--k-flows); }
 .cl-k-finding .cl-tag { color: var(--k-finding); }
 .cl-k-meta .cl-tag    { color: var(--t-ink); font-weight: 600; }
+.cl-k-lead { padding: 16px 0 18px; row-gap: 6px; }
+.cl-k-lead .cl-tag { color: var(--t-ink); font-weight: 600; }
+.cl-k-lead .cl-text { grid-column: 1 / -1; display: grid; gap: 6px; }
+.cl-big {
+  display: block; font-family: var(--serif, Georgia, serif); font-weight: 700;
+  font-size: clamp(26px, 4.2vw, 42px); line-height: 1.1; letter-spacing: -0.01em;
+  color: var(--t-ink); text-wrap: balance;
+}
+.cl-sub { display: block; max-width: 70ch; }
 .cl-text { margin: 0; text-wrap: pretty; }
 .cl-n  { color: var(--t-ink); }
 .cl-ar { color: var(--k-poll); }
@@ -6952,7 +6961,7 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
       <section class="cl-term" aria-label="Change log entries, newest first">
         <div class="cl-bar"><span class="cl-file"><b>data/</b>changelog</span><span class="cl-live"><i aria-hidden="true"></i>recording</span></div>
         <div class="cl-body">
-          <p class="cl-cmt"># 168 entries since 2026-10-12</p>
+          <p class="cl-cmt"># 170 entries since 2026-10-12</p>
           <ol class="cl-log">
         <li class="cl-e cl-k-conf"><time class="cl-date" datetime="2026-12-08">2026-12-08</time><span class="cl-tag">conf</span><p class="cl-text">Economic sentiment: Roy Morgan business confidence <span class="cl-n">81.7</span> <span class="cl-ar">→</span> <span class="cl-n">72.1</span>; NAB business confidence −<span class="cl-n">15</span> <span class="cl-ar">→</span> −<span class="cl-n">19</span>.</p></li>
         <li class="cl-e cl-k-conf"><time class="cl-date cl-rep" datetime="2026-12-08">2026-12-08</time><span class="cl-tag">conf</span><p class="cl-text">Economic sentiment: ANZ–Roy Morgan consumer confidence <span class="cl-n">69.5</span> <span class="cl-ar">→</span> <span class="cl-n">67.0</span>.</p></li>
@@ -6968,8 +6977,10 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
         <li class="cl-e cl-k-finding"><time class="cl-date cl-rep" datetime="2026-12-07">2026-12-07</time><span class="cl-tag">finding</span><p class="cl-text">No party leads significantly as the best party on climate change any more (Labor did).</p></li>
         <li class="cl-e cl-k-finding"><time class="cl-date cl-rep" datetime="2026-12-07">2026-12-07</time><span class="cl-tag">finding</span><p class="cl-text">The month-on-month rise in Taylor’s net approval is no longer statistically significant.</p></li>
         <li class="cl-e cl-k-finding"><time class="cl-date cl-rep" datetime="2026-12-07">2026-12-07</time><span class="cl-tag">finding</span><p class="cl-text">The month-on-month rise in Taylor’s net favourability is no longer statistically significant.</p></li>
+        <li class="cl-e cl-k-lead"><time class="cl-date cl-rep" datetime="2026-12-07">2026-12-07</time><span class="cl-tag">lead</span><p class="cl-text"><strong class="cl-big">Labor loses primary-vote lead</strong><span class="cl-sub">Labor now trails One Nation and the Coalition on the primary vote: One Nation <span class="cl-n">26.1</span>, the Coalition <span class="cl-n">25.4</span>, Labor <span class="cl-n">25.3</span>, the Greens <span class="cl-n">13.4</span>, others <span class="cl-n">9.8</span>.</span></p></li>
         <li class="cl-e cl-k-poll"><time class="cl-date cl-rep" datetime="2026-12-07">2026-12-07</time><span class="cl-tag">poll</span><p class="cl-text">Resolve (fieldwork dates TBC) added — the two-party preferred estimate moved <span class="cl-n">49.7</span> <span class="cl-ar">→</span> <span class="cl-n">49.2</span> (Labor v the Coalition, implied flows). Primary votes: Labor <span class="cl-n">25.8</span> <span class="cl-ar">→</span> <span class="cl-n">25.3</span>, the Coalition <span class="cl-n">25.3</span> <span class="cl-ar">→</span> <span class="cl-n">25.4</span>, One Nation <span class="cl-n">25.6</span> <span class="cl-ar">→</span> <span class="cl-n">26.1</span>, the Greens <span class="cl-n">13.5</span> <span class="cl-ar">→</span> <span class="cl-n">13.4</span>, others <span class="cl-n">9.9</span> <span class="cl-ar">→</span> <span class="cl-n">9.8</span>. Leader ratings: Albanese’s net approval −<span class="cl-n">25.4</span> <span class="cl-ar">→</span> −<span class="cl-n">25.0</span>, Albanese’s net favourability −<span class="cl-n">25.4</span> <span class="cl-ar">→</span> −<span class="cl-n">25.1</span>, Taylor’s net approval +<span class="cl-n">2.6</span> <span class="cl-ar">→</span> +<span class="cl-n">1.0</span>, Taylor’s net favourability +<span class="cl-n">7.8</span> <span class="cl-ar">→</span> +<span class="cl-n">6.6</span>, Hanson’s net favourability −<span class="cl-n">2.9</span> <span class="cl-ar">→</span> −<span class="cl-n">3.0</span>. National direction: right track held at <span class="cl-n">23.2</span>, wrong track <span class="cl-n">62.2</span> <span class="cl-ar">→</span> <span class="cl-n">62.1</span> (net −<span class="cl-n">39.0</span> <span class="cl-ar">→</span> −<span class="cl-n">39.0</span>). House effect (Labor v the Coalition, implied flows; positive leans Labor): Resolve +<span class="cl-n">0.7</span> <span class="cl-ar">→</span> +<span class="cl-n">0.3</span>.</p></li>
-        <li class="cl-e cl-k-poll"><time class="cl-date" datetime="2026-12-06">2026-12-06</time><span class="cl-tag">poll</span><p class="cl-text">RedBridge/Accent (fieldwork <span class="cl-n">23</span> Nov–<span class="cl-n">3</span> Dec, n=<span class="cl-n">3,007</span>) added — the two-party preferred estimate moved <span class="cl-n">50.0</span> <span class="cl-ar">→</span> <span class="cl-n">49.7</span> (Labor v the Coalition, implied flows). Primary votes: Labor <span class="cl-n">26.2</span> <span class="cl-ar">→</span> <span class="cl-n">25.8</span>, the Coalition <span class="cl-n">25.0</span> <span class="cl-ar">→</span> <span class="cl-n">25.3</span>, One Nation <span class="cl-n">25.5</span> <span class="cl-ar">→</span> <span class="cl-n">25.6</span>, the Greens <span class="cl-n">13.4</span> <span class="cl-ar">→</span> <span class="cl-n">13.5</span>, others <span class="cl-n">10.0</span> <span class="cl-ar">→</span> <span class="cl-n">9.9</span>. Leader ratings: Albanese’s net approval −<span class="cl-n">26.2</span> <span class="cl-ar">→</span> −<span class="cl-n">25.4</span>, Albanese’s net favourability −<span class="cl-n">26.3</span> <span class="cl-ar">→</span> −<span class="cl-n">25.4</span>, Taylor’s net approval +<span class="cl-n">2.7</span> <span class="cl-ar">→</span> +<span class="cl-n">2.6</span>, Hanson’s net approval +<span class="cl-n">1.4</span> <span class="cl-ar">→</span> +<span class="cl-n">0.6</span>, Hanson’s net favourability −<span class="cl-n">2.2</span> <span class="cl-ar">→</span> −<span class="cl-n">2.9</span>. National direction: right track <span class="cl-n">23.1</span> <span class="cl-ar">→</span> <span class="cl-n">23.2</span>, wrong track held at <span class="cl-n">62.2</span> (net −<span class="cl-n">39.1</span> <span class="cl-ar">→</span> −<span class="cl-n">39.0</span>). House effect (Labor v the Coalition, implied flows; positive leans Labor): RedBridge/Accent −<span class="cl-n">0.2</span> <span class="cl-ar">→</span> −<span class="cl-n">0.6</span>. <a class="cl-src" href="https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l">release&nbsp;&#8599;</a></p></li>
+        <li class="cl-e cl-k-lead"><time class="cl-date" datetime="2026-12-06">2026-12-06</time><span class="cl-tag">lead</span><p class="cl-text"><strong class="cl-big">Labor loses two-party-preferred lead</strong><span class="cl-sub">The two-party preferred estimate is <span class="cl-n">49.7</span> for Labor and <span class="cl-n">50.3</span> for the Coalition (Labor v the Coalition, implied flows).</span></p></li>
+        <li class="cl-e cl-k-poll"><time class="cl-date cl-rep" datetime="2026-12-06">2026-12-06</time><span class="cl-tag">poll</span><p class="cl-text">RedBridge/Accent (fieldwork <span class="cl-n">23</span> Nov–<span class="cl-n">3</span> Dec, n=<span class="cl-n">3,007</span>) added — the two-party preferred estimate moved <span class="cl-n">50.0</span> <span class="cl-ar">→</span> <span class="cl-n">49.7</span> (Labor v the Coalition, implied flows). Primary votes: Labor <span class="cl-n">26.2</span> <span class="cl-ar">→</span> <span class="cl-n">25.8</span>, the Coalition <span class="cl-n">25.0</span> <span class="cl-ar">→</span> <span class="cl-n">25.3</span>, One Nation <span class="cl-n">25.5</span> <span class="cl-ar">→</span> <span class="cl-n">25.6</span>, the Greens <span class="cl-n">13.4</span> <span class="cl-ar">→</span> <span class="cl-n">13.5</span>, others <span class="cl-n">10.0</span> <span class="cl-ar">→</span> <span class="cl-n">9.9</span>. Leader ratings: Albanese’s net approval −<span class="cl-n">26.2</span> <span class="cl-ar">→</span> −<span class="cl-n">25.4</span>, Albanese’s net favourability −<span class="cl-n">26.3</span> <span class="cl-ar">→</span> −<span class="cl-n">25.4</span>, Taylor’s net approval +<span class="cl-n">2.7</span> <span class="cl-ar">→</span> +<span class="cl-n">2.6</span>, Hanson’s net approval +<span class="cl-n">1.4</span> <span class="cl-ar">→</span> +<span class="cl-n">0.6</span>, Hanson’s net favourability −<span class="cl-n">2.2</span> <span class="cl-ar">→</span> −<span class="cl-n">2.9</span>. National direction: right track <span class="cl-n">23.1</span> <span class="cl-ar">→</span> <span class="cl-n">23.2</span>, wrong track held at <span class="cl-n">62.2</span> (net −<span class="cl-n">39.1</span> <span class="cl-ar">→</span> −<span class="cl-n">39.0</span>). House effect (Labor v the Coalition, implied flows; positive leans Labor): RedBridge/Accent −<span class="cl-n">0.2</span> <span class="cl-ar">→</span> −<span class="cl-n">0.6</span>. <a class="cl-src" href="https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l">release&nbsp;&#8599;</a></p></li>
         <li class="cl-e cl-k-conf"><time class="cl-date" datetime="2026-12-01">2026-12-01</time><span class="cl-tag">conf</span><p class="cl-text">Economic sentiment: ANZ–Roy Morgan consumer confidence <span class="cl-n">66.7</span> <span class="cl-ar">→</span> <span class="cl-n">69.5</span>.</p></li>
         <li class="cl-e cl-k-finding"><time class="cl-date cl-rep" datetime="2026-12-01">2026-12-01</time><span class="cl-tag">finding</span><p class="cl-text"><span class="cl-n">18</span>–<span class="cl-n">34</span> voters (by age) now show a significant move toward others relative to all voters since polling day (<span class="cl-n">0.82</span>× <span class="cl-ar">→</span> <span class="cl-n">1.00</span>× the national share).</p></li>
         <li class="cl-e cl-k-finding"><time class="cl-date cl-rep" datetime="2026-12-01">2026-12-01</time><span class="cl-tag">finding</span><p class="cl-text">TAFE or trade voters (by education) now show a significant move away from One Nation relative to all voters since polling day (<span class="cl-n">1.31</span>× <span class="cl-ar">→</span> <span class="cl-n">1.12</span>× the national share).</p></li>
@@ -7168,14 +7179,14 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
        rely on; it is not expressed here. -->
   <script>window.AP_INITIAL_TAB="changelog";</script>
   <script>window.AP_CYCLE_SRC="/assets/cycle-source.6430481f.json";</script>
-  <script>window.AP_GROUP_HIST=null;</script>
+  <script>window.AP_GROUP_HIST="/assets/group-history.077a0468.json";</script>
   <script>window.AP_ISSUES_HIST="/assets/issues-history.8dc217a5.json";</script>
   <script>window.AP_ONEOFF_SRC="/assets/oneoffs-source.7b5dbeb9.json";</script>
   <script src="../../assets/js/explained.c41a0d59.js"></script>
   <script src="../../assets/js/react.d949f1c3.js"></script>
   <script src="../../assets/js/react-dom.35f4f974.js"></script>
-  <script src="../../assets/js/data.c6d5c7f4.js"></script>
-  <script src="../../assets/js/data-late.3e3495ec.js"></script>
+  <script src="../../assets/js/data.6c4ed8c2.js"></script>
+  <script src="../../assets/js/data-late.7d780881.js"></script>
   <script src="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.a49c2405.js"></script>
   <script src="../../assets/js/np-project.e5d67d57.js"></script>
   <script src="../../assets/js/pv-agg.0e299c6f.js"></script>
@@ -7186,7 +7197,7 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js"></script>
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js"></script>
   <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js"></script>
-  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.7654e612.js"></script>
+  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.bbbe2564.js"></script>
   <script src="../../assets/js/wm-story.63f19861.js"></script>
   <script src="../../assets/js/rd.a0430ee7.js"></script>
   <script src="../../assets/js/rd-hero.7e821543.js"></script>

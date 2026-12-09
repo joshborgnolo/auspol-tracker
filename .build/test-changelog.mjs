@@ -464,4 +464,23 @@ assert.match(initChangelog(W({ conf: CONF0 }), "2029-01-18").entries[0].text,
   assert.equal(a[1].text, "Economic sentiment: Roy Morgan business confidence 76.5 → 78.0.", "an index lane keeps its one decimal");
 }
 
+/* the leads (2026-12-09): a lead changing hands is a big-type "lead" entry,
+   after the poll that moved it; ties at the top and a 50.0 reading keep it */
+{
+  const lose = diff(W({ polls: S().polls }), W({ polls: [...S().polls, RM], prim: { ...PRIM0, alp: 25.3, onp: 26.3, lnp: 25.4 } }), RM_INFO).appended;
+  assert.deepEqual(lose.map((e) => e.kind), ["poll", "lead"]);
+  assert.equal(lose[1].text, "Labor loses primary-vote lead");
+  assert.match(lose[1].detail, /^Labor now trails One Nation and the Coalition on the primary vote: One Nation 26\.3, the Coalition 25\.4, Labor 25\.3/);
+  const tie = diff(W(), W({ prim: { ...PRIM0, alp: 26.1 } })).appended;
+  assert.equal(tie.filter((e) => e.kind === "lead").length, 0, "level with the leader still leads");
+  const back = diff(W({ prim: { ...PRIM0, alp: 25.3 } }), W()).appended.filter((e) => e.kind === "lead");
+  assert.equal(back[0].text, "Labor regains primary-vote lead");
+  const mk = (alp) => ({ lead: { pair: "alp_lnp", basis: "imp", alp }, imp: alp });
+  const l = (a, b) => diff(W(mk(a)), W(mk(b))).appended.filter((e) => e.kind === "lead");
+  assert.equal(l(50.0, 49.7)[0].text, "Labor loses two-party-preferred lead");
+  assert.match(l(50.0, 49.7)[0].detail, /49\.7 for Labor and 50\.3 for the Coalition/);
+  assert.equal(l(50.3, 50.0).length, 0, "exactly 50.0 keeps the lead");
+  assert.equal(l(49.9, 50.1)[0].text, "Labor regains two-party-preferred lead");
+}
+
 console.log("test-changelog.mjs: OK (states, seed, poll/conf/flows/finding/meta entries, idempotence, the widened figures and findings, the confidence gauges, the More menu's gist)");
