@@ -2,83 +2,6 @@
  "_about": "First-preference vote by group, per poll wave, as each pollster groups it: dims[gender|age|generation|education|income|state|location|housing|language|…][group][party] (% of that group). Party keys alp, lnp, onp, grn, oth (independents and all smaller parties). income is per-house only (YouGov household, DemosAU personal, RedBridge weekly-household; no common brackets) – read for the All-polls demographics facet, never pooled. The working columns (YouGov from Jun 2026, Newspoll pooled's quarterly rows, RedBridge's Oct 2025 aliases) join the common Full time / Part time / Retired groups on the chart views; YouGov's self-assessed class (Feb 2026 on) and children-at-home (Mar on), the Newspoll pooled waves' religion and Other-work-status dims, and EMRS's Feb 2026 Tasmanian-electorate cut, ride dims[class|children|working|religion|electorate] to the same facet-only end, joined by the one-off religion, financial-stress and occupation tables RedBridge/Accent's Oct 2025 report prints (dims[religion|stress|occupation]). DemosAU (MRP)'s Oct–Nov 2025 summary also prints One Nation switch rates by recalled 2025 vote, location, age and education: onp2025[lnp|alp][location][age][education], each a percentage of that recalled-cohort cell rather than a distribution, so kept outside dims. Built by .build/demographics.mjs – see its header for sources. `skipped` lists waves checked by hand and found to carry no breakdowns.",
  "waves": [
   {
-   "pollster": "Resolve",
-   "date": "2025-05-03",
-   "source": "https://www.smh.com.au/national/resolve-political-monitor-20210322-p57cvx.html",
-   "read": "published series",
-   "dims": {
-    "age": {
-     "18–34": {
-      "lnp": 21,
-      "alp": 38,
-      "grn": 26,
-      "onp": 4,
-      "oth": 11
-     },
-     "35–54": {
-      "lnp": 29,
-      "alp": 35,
-      "grn": 9,
-      "onp": 7,
-      "oth": 18
-     },
-     "55+": {
-      "lnp": 40,
-      "alp": 32,
-      "grn": 3,
-      "onp": 7,
-      "oth": 17
-     }
-    },
-    "gender": {
-     "Men": {
-      "lnp": 32,
-      "alp": 37,
-      "grn": 9,
-      "onp": 7,
-      "oth": 16
-     },
-     "Women": {
-      "lnp": 31,
-      "alp": 32,
-      "grn": 14,
-      "onp": 6,
-      "oth": 14
-     }
-    },
-    "state": {
-     "NSW": {
-      "lnp": 32,
-      "alp": 35,
-      "grn": 11,
-      "onp": 6,
-      "oth": 16
-     },
-     "Vic": {
-      "lnp": 28,
-      "alp": 34,
-      "grn": 14,
-      "onp": 6,
-      "oth": 18
-     },
-     "Qld": {
-      "lnp": 35,
-      "alp": 31,
-      "grn": 12,
-      "onp": 8,
-      "oth": 14
-     },
-     "Rest of Australia": {
-      "lnp": 29,
-      "alp": 35,
-      "grn": 12,
-      "onp": 5,
-      "oth": 15
-     }
-    }
-   }
-  },
-  {
    "pollster": "RedBridge/Accent",
    "date": "2025-06-30",
    "dateStart": "2025-06-19",
@@ -7764,7 +7687,7 @@
   },
   {
    "pollster": "Resolve",
-   "date": "2026-05-17",
+   "date": "2026-05-16",
    "source": "https://www.smh.com.au/national/resolve-political-monitor-20210322-p57cvx.html",
    "read": "published series",
    "dims": {
