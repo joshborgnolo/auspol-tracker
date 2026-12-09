@@ -176,10 +176,10 @@ export function popShare(shares, label) {
 }
 const shareBasis = (shares, groups) => {
   if (!shares) return null;
-  if (groups.every((g) => shares.series?.[g])) return `Percentages beside each group are its share of voters, from the AEC’s electoral roll, ${monthWords(shares.latest + "-01")}.`;
+  if (groups.every((g) => shares.series?.[g])) return `Percentages are each group’s share of voters (AEC roll, ${monthWords(shares.latest + "-01")}).`;
   const unit = shares.fixed?.[groups.find((g) => shares.fixed?.[g])]?.unit;
-  return unit === "% of citizens" ? "Percentages beside each group are its share of voters, taken as the census’s share of citizens aged 18 and over (2021)."
-    : "Percentages beside each group are its share of voters, taken as the census’s share of adults with a stated level of education (2021).";
+  return unit === "% of citizens" ? "Percentages are each group’s share of voters, taken as its share of citizens aged 18 and over (2021 census)."
+    : "Percentages are each group’s share of voters, taken as its share of adults with a stated education (2021 census).";
 };
 const shareWords = (v) => (v == null ? "" : `${Math.round(v)}% of voters`);
 
@@ -374,7 +374,7 @@ function clearNote(chart) {
     return bits.length ? [`${name(p)}: ${bits.join("; ")}`] : [];
   });
   const none = partyKeys.flatMap((_, p) => (curves(chart, p).length ? [] : [name(p)]));
-  return `Clear differences, where a gap is wider than its 95% margin: ${said.join(". ")}.${none.length ? ` ${none.join(" and ")} show${none.length > 1 ? "" : "s"} none.` : ""}`;
+  return `Clear differences, where the gap exceeds its 95% margin: ${said.join(". ")}.${none.length ? ` ${none.join(" and ")} show${none.length > 1 ? "" : "s"} none.` : ""}`;
 }
 
 function lineFigure(chart, label) {
@@ -441,7 +441,7 @@ function panel(chart, { month, top }) {
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) || n % 10 > 3 ? 0 : n % 10]);
   const pc = (x) => (100 * x).toFixed(1) + "%";
   const basisNote = chart.shareBasis ? `<p class="src">${chart.shareBasis}</p>` : "";
-  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes, including Others (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ranked ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
+  const rankNote = basisNote + `<p class="src">${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.</p>`;
   const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
@@ -480,21 +480,21 @@ function panel(chart, { month, top }) {
     ${lines ? lineFigure(chart, label) : states ? stateFigure(chart, label) : dots ? dotFigure(chart, label) : dumbbell ? dumbbellFigure(chart, label) : `<div class="gg-plots">${plots}</div>
     ${phoneGrid(chart, top)}`}
     ${states ? `<p class="src st-key" aria-live="polite">Tap a state to compare the others with it.</p>
-    <p class="src">Tap a state and it becomes the reference, ringed in every panel. Another state’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
-    <p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model, in whole numbers. Bars behind the dots are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT/NT/Tas pools three different places, so read it as a rough guide.</p>
+    <p class="src">The reference is ringed in every panel. Another state’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid.</p>
+    <p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. The scale starts at ${stateStart(chart)}%, not zero. ACT, NT and Tasmania are pooled: read them roughly.</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : dots ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. ${clearNote(chart)}</p>
+    : dots ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. ${clearNote(chart)}</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars behind the dots are 95% intervals. A line joins a party’s two dots only where the groups clearly differ: where the gap is wider than its 95% margin, the two intervals combined. No line means the polls don’t show a clear difference.</p>
+    : dumbbell ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. A line joins a party’s two dots only where the gap exceeds its 95% margin; no line, no clear difference.</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
     : lines && chart.reference ? `<p class="src st-key" aria-live="polite">Tap ${chart.tapNoun} to compare the others with it.</p>
-    <p class="src">Tap ${chart.tapNoun} and it becomes the reference, ringed on every line. Another ${chart.unit}’s dot is solid where it clearly differs from the reference for that party, and open where it doesn’t; with nothing selected every dot is solid. Every pair is tested by the model’s rule, the gap against its 95% margin, not by whether the intervals overlap.</p>
-    <p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""}</p>
+    <p class="src">The reference is ringed on every line. Another ${chart.unit}’s dot is solid where its gap to the reference exceeds the 95% margin, open where not; with none selected, all are solid.</p>
+    <p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals.${id === "seat-type" ? " " + clearNote(chart) : ""}</p>
     <p class="src">Recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`
-    : lines ? `<p class="src">Estimated first preferences, ${month}, from AusPol Tracker’s group model. Bars show 95% intervals. This compares generations as they are today: it does not show people changing their vote as they age.</p>
-    <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents in all. The model’s data carries no field dates for them.</p>`
-    : `<p class="src">Estimated first preferences, ${month}. Whiskers show 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
-    <p class="src">AusPol Tracker’s group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
+    : lines ? `<p class="src">Estimated first preferences, ${month}, from the group model. Bars are 95% intervals. Generations are compared as they are today, not as they age.</p>
+    <p class="src">${lines.polls} recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}, ${lines.n} respondents.</p>`
+    : `<p class="src">Estimated first preferences, ${month}. Whiskers are 95% intervals. <span class="gm-short">Curves join groups that clearly differ.</span><span class="gm-full">${CURVE_RULE}</span></p>
+    <p class="src">Group model; recent polls from ${names}${latest ? ", the latest published " + dayWords(latest) : ""}.</p>`}
     ${rankNote}
     <details><summary>View vote shares</summary><p class="src gm-short">${CURVE_RULE}</p><table><caption class="sr">Estimated first preferences by ${label.toLowerCase()}, ${month}</caption>
     <thead><tr><th scope="col">${label}</th>${parties.map(p => `<th scope="col">${p.replace(/^the /, "")}</th>`).join("")}</tr></thead>
@@ -502,7 +502,7 @@ function panel(chart, { month, top }) {
     </div></section>`;
 }
 
-const CURVE_RULE = "Curves join groups whose gap is wider than its 95% margin, nearest first; two already joined through others get no curve of their own.";
+const CURVE_RULE = "Curves join groups whose gap exceeds its 95% margin, nearest first; groups already joined through others get none.";
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);
