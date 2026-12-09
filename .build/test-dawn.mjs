@@ -1701,10 +1701,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(morgan90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("21–22 Mar Morgan") && q.label.includes("NewsBank text PDF")), "sources: the 1990 Morgan contradiction cites the same saved SMH page");
   ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
   const ageFile93 = "RoyMorgan_TheAge_1993-03-13_page-1.pdf";
-  for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"]]) {
+  for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"], [1998, "Quadrant", "Quadrant_CourierMail_1998-10-01_page-1.pdf"]]) {
     const r = methodOf(year, firm), panel = run("methodPanel", r, year);
     ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 5).toString("ascii") === "%PDF-", `sources: ${firm} ${year}'s local newspaper text PDF is a real saved PDF`);
-    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`) && q.label.includes("NewsBank text PDF")) && panel.includes(filename), `sources: ${firm} ${year}'s saved Age or Canberra Times PDF reaches its details panel`);
+    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`) && q.label.includes("NewsBank text PDF")) && panel.includes(filename), `sources: ${firm} ${year}'s saved newspaper text PDF reaches its details panel`);
   }
   const morgan93 = methodOf(1993, "Roy Morgan");
   eq(morgan93.field, "10–11 Mar", "sources: the 1993 Age front page dates Morgan's final wave to 10–11 March");
@@ -1723,9 +1723,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(mcnair96.nText, "nearly 3,000", "1996: the exact approximate wording survives the added source");
   ok(mcnair96.methodEvidence.includes("last-night poll of 1,525") && mcnair96.methodEvidence.includes("not transferred to the four-night aggregate"), "1996: the supplementary Age sample is explicitly a separate reading");
   const quadrant98 = methodOf(1998, "Quadrant");
-  eq(quadrant98.n, null, "1998: the Canberra Times report does not invent Quadrant's sample size");
-  eq(Object.values(quadrant98.v).filter(Number.isFinite).reduce((sum, n) => sum + n, 0), 102, "1998: the new Canberra Times comparison leaves the retrospective 102-point primary total untouched");
+  eq(quadrant98.n, null, "1998: the new original-paper reports still do not invent Quadrant's sample size");
+  eq(quadrant98.und, null, "1998: the extra reports supply neither a numerical undecided share nor a residual inference");
+  eq(quadrant98.field, "30 Sep–1 Oct", "1998: the later-row fieldwork is not replaced by the earlier 28–29 September report");
+  eq(Object.values(quadrant98.v).filter(Number.isFinite).reduce((sum, n) => sum + n, 0), 102, "1998: the new comparisons leave the retrospective 102-point primary total untouched");
   ok(quadrant98.methodEvidence.includes("Labor 43, Coalition 41") && quadrant98.methodEvidence.includes("Morgan's retrospective 42/42"), "1998: both Quadrant figures remain distinct instead of being harmonised");
+  ok(quadrant98.methodEvidence.includes("28–29 September") && quadrant98.methodEvidence.includes("Labor 51 / Coalition 49"), "1998: the Courier-Mail period and published two-party figure are preserved");
+  const quadrants98 = JSON.parse(fs.readFileSync(path.join(ROOT, "data/polls.json"), "utf8")).cyclePolls["1998"], olderQ98 = quadrants98.find((r) => r.firm === "Quadrant" && r.date === "1998-09-29");
+  eq(olderQ98.alp, 43, "1998: the Courier-Mail primary maps to the pre-existing 29 September wave's ALP 43");
+  eq(olderQ98.lnp, 41, "1998: the same older wave already holds the Coalition 41 from the original article");
+  eq(olderQ98.tpp_alp, 51, "1998: the older row already carries the original Labor 51 on two-party");
+  eq(olderQ98.tpp_lnp, 49, "1998: the original Coalition 49 is retained on two-party rather than inventing an undecided split");
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");

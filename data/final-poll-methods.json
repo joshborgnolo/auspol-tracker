@@ -693,7 +693,7 @@
    "mode": "Telephone",
    "modeTier": "stated",
    "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated. The Canberra Times' 2 October 1998 roundup instead reports a national Quadrant poll as Labor 43, Coalition 41, without a sample size or undecided treatment. That contemporary split differs from Morgan's retrospective 42/42 and is retained as a distinct account, not used to replace the published party cells or their unusual total.",
+   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated. The Canberra Times' 2 October 1998 roundup reports a national Quadrant poll as Labor 43, Coalition 41, without a sample size or undecided treatment. The Courier-Mail's own 1 October front page gives that same primary split and Labor 51 / Coalition 49 on two-party, for Monday–Tuesday 28–29 September, matching the separately recorded 29 September wave. It does not supply a sample, mode, selection design, weighting or undecided treatment. Those earlier accounts are distinct from Morgan's retrospective 42/42 for 30 September–1 October and do not replace its printed party cells or their unusual total.",
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
@@ -701,6 +701,10 @@
     {
      "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
      "label": "Age, 5 Oct 1998"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+     "label": "Courier-Mail, 1 Oct 1998 (28–29 Sep poll; NewsBank text PDF)"
     },
     {
      "url": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
