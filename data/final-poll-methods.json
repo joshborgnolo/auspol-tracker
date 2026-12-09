@@ -693,7 +693,7 @@
    "mode": "Telephone",
    "modeTier": "stated",
    "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated.",
+   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated. The Canberra Times' 2 October 1998 roundup instead reports a national Quadrant poll as Labor 43, Coalition 41, without a sample size or undecided treatment. That contemporary split differs from Morgan's retrospective 42/42 and is retained as a distinct account, not used to replace the published party cells or their unusual total.",
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
@@ -701,6 +701,10 @@
     {
      "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
      "label": "Age, 5 Oct 1998"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+     "label": "Canberra Times, 2 Oct 1998 (NewsBank text PDF)"
     }
    ]
   },
@@ -851,7 +855,7 @@
    "mode": "Telephone",
    "modeTier": "stated",
    "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
-   "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. It does not publish a separate selection design for the final row.",
+   "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. The Age's 13 March front-page report independently dates the final wave to Wednesday–Thursday 10–11 March and gives its printed figures, but no exact sample size or undecided treatment. No separate selection design is published for the final row.",
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
@@ -863,6 +867,10 @@
     {
      "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
      "label": "The Age, 13 Mar 1993"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+     "label": "The Age, 13 Mar 1993 (final-wave dates; NewsBank text PDF)"
     }
    ]
   },
@@ -894,7 +902,7 @@
    "mode": "Telephone",
    "modeTier": "stated",
    "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
-   "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening.",
+   "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening. The same-day Age front page gives the primary split as Labor 46, Coalition 44 and says 12% were initially undecided, then 6% couldn't say after being pressed for a lean, with that residue distributed in proportion to stated party support. That 46/44 primary split matches the SMH table, but the 6% residual differs from Muller's about 8%. Both accounts are retained without altering n=1,000 or merging the different undecided accounts.",
    "sampling": null,
    "weighting": null,
    "weightingTier": null,
@@ -910,6 +918,10 @@
     {
      "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
      "label": "The Age, 13 Mar 1993 (p16)"
+    },
+    {
+     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+     "label": "The Age, 13 Mar 1993 (front page; NewsBank text PDF)"
     }
    ]
   },
@@ -1223,7 +1235,7 @@
    "sampling": null,
    "samplingTier": null,
    "methodUrl": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
-   "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting.",
+   "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting. The Age's 2 March front page separately reports a 1 March last-night poll of 1,525, Labor 49 / Coalition 51 on two-party, with primary figures ALP 41, Coalition 45, Democrats 8, Greens 2 and Independents/Others 3. Its sample and figures are recorded as a separate last-night reading, not transferred to the four-night aggregate.",
    "weighting": null,
    "weightingTier": null,
    "sources": [
@@ -1242,6 +1254,10 @@
     {
      "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1996-03-01_page-65.pdf",
      "label": "Age, 1 Mar 1996"
+    },
+    {
+     "url": "https://auspoltracker.com/data/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
+     "label": "The Age, 2 Mar 1996 (last-night wave; NewsBank text PDF)"
     }
    ]
   },

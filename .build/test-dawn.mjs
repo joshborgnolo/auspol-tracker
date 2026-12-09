@@ -1685,6 +1685,32 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(morgan90.methodEvidence.includes("21–22 March telephone fieldwork") && morgan90.methodEvidence.includes("39.5"), "1990: Morgan's differing contemporary fieldwork and primaries remain documented");
   ok(morgan90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("21–22 Mar Morgan") && q.label.includes("NewsBank text PDF")), "sources: the 1990 Morgan contradiction cites the same saved SMH page");
   ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
+  const ageFile93 = "RoyMorgan_TheAge_1993-03-13_page-1.pdf";
+  for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"]]) {
+    const r = methodOf(year, firm), panel = run("methodPanel", r, year);
+    ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 5).toString("ascii") === "%PDF-", `sources: ${firm} ${year}'s local newspaper text PDF is a real saved PDF`);
+    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`) && q.label.includes("NewsBank text PDF")) && panel.includes(filename), `sources: ${firm} ${year}'s saved Age or Canberra Times PDF reaches its details panel`);
+  }
+  const morgan93 = methodOf(1993, "Roy Morgan");
+  eq(morgan93.field, "10–11 Mar", "sources: the 1993 Age front page dates Morgan's final wave to 10–11 March");
+  eq(morgan93.n, null, "sources: the 1993 fieldwork evidence does not invent Morgan's sample size");
+  ok(morgan93.methodEvidence.includes("10–11 March") && morgan93.methodLinks.some((q) => q.url.endsWith(`/data/${ageFile93}`) && q.label.includes("final-wave dates")), "sources: Morgan's contemporaneous date evidence and link agree");
+  const saul93 = methodOf(1993, "Saulwick");
+  eq(saul93.field, "12 Mar", "sources: the additional Saulwick source does not shift its stated final-day fieldwork");
+  eq(saul93.n, 1000, "sources: the distinct Age report does not replace the SMH sample of 1,000");
+  eq(saul93.v.alp, 46, "1993: Saulwick's stored primary remains 46, matching both contemporary front pages");
+  eq(saul93.v.lnp, 44, "1993: Saulwick's stored Coalition primary remains 44, with the undecided discrepancy documented separately");
+  ok(saul93.methodEvidence.includes("6% couldn't say") && saul93.methodEvidence.includes("46/44 primary split matches the SMH table") && saul93.undText.includes("about 8%"), "1993: the shared primary split and differing undecided readings remain explicit rather than being reconciled silently");
+  const mcnair96 = methodOf(1996, "AGB McNair");
+  eq(mcnair96.field, "26–29 Feb", "1996: AGB McNair's four-night aggregate remains distinct from the separate last-night report");
+  eq(mcnair96.n, 3000, "1996: the separate n=1,525 last-night report never replaces the aggregate sample");
+  eq(mcnair96.nApprox, true, "1996: AGB McNair's nearly-3,000 wording stays approximate");
+  eq(mcnair96.nText, "nearly 3,000", "1996: the exact approximate wording survives the added source");
+  ok(mcnair96.methodEvidence.includes("last-night poll of 1,525") && mcnair96.methodEvidence.includes("not transferred to the four-night aggregate"), "1996: the supplementary Age sample is explicitly a separate reading");
+  const quadrant98 = methodOf(1998, "Quadrant");
+  eq(quadrant98.n, null, "1998: the Canberra Times report does not invent Quadrant's sample size");
+  eq(Object.values(quadrant98.v).filter(Number.isFinite).reduce((sum, n) => sum + n, 0), 102, "1998: the new Canberra Times comparison leaves the retrospective 102-point primary total untouched");
+  ok(quadrant98.methodEvidence.includes("Labor 43, Coalition 41") && quadrant98.methodEvidence.includes("Morgan's retrospective 42/42"), "1998: both Quadrant figures remain distinct instead of being harmonised");
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");
@@ -1793,7 +1819,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1993, "AGB McNair").base, null, "fieldwork: AGB's undecided allocation rule remains unstated");
   ok(!LINKS.polls.find((s) => s.year === 1993 && s.firm === "AGB McNair").n, "fieldwork: AGB's full contemporary accounting still supplies no exact sample");
   eq(fieldOf(1993, "Roy Morgan").url, "https://trove.nla.gov.au/newspaper/article/127202080", "links: Morgan 1993 links the report explicitly naming its final poll and published 2PP");
-  eq(fieldOf(1993, "Roy Morgan").field, null, "fieldwork: Morgan 1993's 'final election eve' label does not create a 12 March sample window");
+  eq(fieldOf(1993, "Roy Morgan").field, "10–11 Mar", "fieldwork: Morgan 1993's Wednesday–Thursday Age report supplies the explicit 10–11 March window");
   const morgan66 = fieldOf(1966, "Roy Morgan"), morgan69 = fieldOf(1969, "Roy Morgan");
   eq(morgan66.field, "18–20 Nov", "fieldwork: Morgan 1966 has the collected 18–20 November window, not a month midpoint");
   eq(morgan66.n, 2100, "sample: Morgan 1966 records the reported 2,100 interviews");
