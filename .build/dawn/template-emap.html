@@ -94,7 +94,7 @@ html.mp-dawn .mp .dm-filters .lg-jump button .tw{text-decoration:none!important}
 @media (pointer:coarse) and (max-width:599px){#map.sec{padding-bottom:calc(12px + env(safe-area-inset-bottom) + max(0px,var(--tbs) - 56px) + var(--ext))}}
 html.mp-dawn:not(.mp-retro) .mp-view:not(.fs) .mp-zoom{border-radius:12px;border-color:var(--rule)}
 /* what the Dawn page leaves to the full map */
-.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off,.mp-zoom .fs-btn,.mp-zoom [data-fs]{display:none!important}
+html.mp-fs #zfs,.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #mapfoot,.mp-off,.mp-zoom .fs-btn,.mp-zoom [data-fs]{display:none!important}
 /* how it's drawn: one segmented row under the map */
 .dm-foot{margin-top:8px}
 .mp #dm-draw .lg-draw{display:flex;flex-wrap:nowrap;align-items:center;gap:0;margin:0;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -263,13 +263,13 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
         <canvas id="cv" class="grab" aria-label="Map of the federal electoral divisions. Tap a seat to read its figures."></canvas>
         <div class="mp-loading" id="loading">Loading the map</div>
         <div class="mp-filter" id="filterpill" hidden></div>
-        <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back to the whole map" title="Back to the whole map" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button></div>
+        <div class="mp-zoom" id="zoomer"><button type="button" id="zin" aria-label="Zoom in" title="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zout" aria-label="Zoom out" title="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10" stroke="currentColor" stroke-width="1.7"/></svg></button><button type="button" id="zback" aria-label="Back to the whole map" title="Back to the whole map" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h11a5.5 5.5 0 0 1 0 11h-2.5"/></svg></button><button type="button" id="zfs" aria-label="Full screen" title="Full screen (F)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         <div class="mp-credit" id="credit" hidden><span class="mp-credit-long">Streets: </span>Powered by <a href="https://www.esri.com/" rel="noopener">Esri</a> · <span class="mp-credit-long">Esri, </span>TomTom, Garmin, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a><span class="mp-credit-long"> contributors</span></div>
         <div class="mp-list" id="list" hidden></div>
         <div class="mp-tip" id="tip" hidden></div>
       </div>
       <div class="mp-foot" id="mapfoot" hidden></div>
-      <div class="mp-legend" id="legend" hidden></div>
+      <div class="mp-legend" id="legend"></div>
       <div class="mp-frames" id="frames-jump"></div>
       <div class="mp-time" id="time"></div>
     </div>
@@ -378,8 +378,10 @@ const yv=v=>/^\d+$/.test(v)?+v:v;
    (the same question the stylesheet asks); they move whole, so the map's clicks still work on them */
 const big=matchMedia('(min-width:1100px) and (min-height:600px)'),side=$('#dm-side'),info=$('#dm-info');
 const figures=['#dm-hint','#story','#dm-notes','#dm-full'].map(q=>$(q));
-const placeFigures=()=>(big.matches?info:$('.wrap',seatSec)).append(...figures);
+const placeFigures=()=>{if(!document.documentElement.classList.contains('mp-fs'))(big.matches?info:$('.wrap',seatSec)).append(...figures)};
 big.addEventListener('change',placeFigures);placeFigures();
+/* full screen: the full map's own view, opened from the zoom plate (or F); the button hides in it, so focus goes in with the reader */
+$('#zfs').addEventListener('click',()=>{$('#fsgo').click();const f=$('#fs');if(f&&!f.hidden)f.focus({preventScroll:true})});
 /* a new choice is read from its top: the column goes back there if it had been read past it */
 const sideUp=()=>{const d=info.getBoundingClientRect().top-side.getBoundingClientRect().top;if(d<0)side.scrollBy({top:d,behavior:reduce?'auto':'smooth'})};
 let shown=null;

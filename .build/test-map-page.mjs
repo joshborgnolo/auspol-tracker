@@ -3325,7 +3325,9 @@ for (const y of ["sa22", "sa26"]) {
   assert.ok(map2.includes("const q = FS.on ? FS.ins : { l: 0, r: 0, b: 0 }, L = q.l + 4, R = Wpx - q.r - 4, B = Hpx - q.b - 4;"), "the island boxes stay off the plates");
   assert.ok(ui.includes('if (FS.on) p.set("fs", "1");') && ui.includes('fsFromURL = p.get("fs") === "1";') && fsj.includes('history.pushState({ mpFs: 1 }, "", location.href)'), "full screen rides the hash, and its own history entry makes Back the way out");
   assert.ok(ui.includes('QLD_YEARS.has(y) ? "Queensland" ') && !ui.includes('VIC_YEARS.has(m.year) ? "Victorian" : "South Australian"'), "each jurisdiction names itself in the stamp and the eyebrow (Queensland's arm, Western Australia's arm amongst them)");
-  assert.ok(fsj.includes("if (FS.on || FS.leaving || !M() || dawnOn()) return;") && fsj.includes("fsUnpark(true);"), "the way in parks the page's own elements; the way out sends them home ahead of the stage");
+  assert.ok(fsj.includes("if (FS.on || FS.leaving || !M()) return;") && fsj.includes("fsUnpark(true);"), "the way in parks the page's own elements; the way out sends them home ahead of the stage");
+  // the Dawn page opens it too (2026-12-10): its key stays whole in the panel while full screen lasts, and is dealt out again on the way out
+  assert.ok(part("app-9-dawn.js").includes("if (!dawnOn() || (FS.on && !FS.leaving)) return;") && fsj.includes("if (!el) return null;") && ui.includes("(!dawnOn() || (FS.on && !FS.leaving))"), "Dawn's full screen keeps the key whole and the phone's menus");
   assert.ok(base.includes("if (!PHONE.matches || y == null || FS.on || dawnOn()) return;") && base.includes("if (!spot || !PHONE.matches || FS.on) return null;"), "the phone's walk hold stands down in full screen (no page to hold)");
   assert.ok(css.includes(".fs:not(.phone) .mp-legend { min-height: 0 !important; }"), "the wide panel's key takes its own height (its hold is the page stage's)");
   assert.ok(!/\.fs[^{]*\{[^}]*text-transform:\s*uppercase/.test(css), "no small caps in the full-screen plates");

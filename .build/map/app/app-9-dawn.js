@@ -32,7 +32,8 @@ function dawnYearLabel(y, name) {
   return isNowY(y) ? name + " today" : name + " 20" + String(y).slice(-2) + " election";
 }
 function dawnSync() {
-  if (!dawnOn()) return;
+  // (full screen keeps the key whole in its panel; the way out deals it out again)
+  if (!dawnOn() || (FS.on && !FS.leaving)) return;
   const el = $("#legend"), m = M(); if (!el || !m) return;
   // (a row of chips the reader has scrolled along stays there through the rebuild)
   const slot = (id, nodes) => {

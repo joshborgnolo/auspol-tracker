@@ -12642,8 +12642,14 @@ const phoneMQ = typeof matchMedia === "function" ? matchMedia("(max-width: 860px
 const SEARCH_EL = $(".mp-search");
 function placeSearch() {
   const sx = SEARCH_EL, stage = $("#stage"), el = $("#legend");
-  // (the Dawn page seats the field itself, with its two menus)
-  if (!sx || !stage || !el || dawnOn()) return;
+  if (!sx || !stage || !el) return;
+  // (the Dawn page seats the field itself, with its two menus: full screen borrows it for the top bar)
+  if (dawnOn()) {
+    const home = $(".dm-ctl");
+    if (FS.on && !FS.leaving && FS.sbox) { if (sx.parentElement !== FS.sbox) FS.sbox.append(sx); }
+    else if (home && sx.parentElement !== home) home.append(sx);
+    return;
+  }
   // full screen keeps it atop the map: in the top bar's plate, by the way out (a laptop's and a phone's alike)
   placeFoot();
   if (FS.on && FS.sbox) {
@@ -13074,7 +13080,7 @@ function legendHTML(m) {
   { const sub = h.slice(subAt); h = h.slice(0, subAt) + (sub ? `<div class="lg-sub">${sub}</div>` : ""); }
   // the two filters, State and Seat type, in every view (map, chamber, list) — on a
   // phone, with the map's Draw and Jump to, as one tidy grid of menus instead
-  const tight = panelMQ.matches && !dawnOn();
+  const tight = panelMQ.matches && (!dawnOn() || (FS.on && !FS.leaving)); // (Dawn's page deals out chips; its full screen keeps the menus)
   h += tight ? compactPanelHTML(m) : filterHTML(m);
   // in the chamber, a year with a seating plan can show the members where they sit or sorted by the lens
   if (S.view === "chamber" && m.seating) {
@@ -14599,6 +14605,7 @@ function fsBuild() {
 
 /* ----- parking: the page's own elements in the plates, a stand-in in their place ----- */
 function fsPark(el, into) {
+  if (!el) return null; // (the Dawn page has no view switch)
   const r = el.getBoundingClientRect(), ph = document.createElement("div");
   ph.className = `${el.className} fs-ph`; ph.setAttribute("aria-hidden", "true");
   // the stage's stand-in takes its size from the page's own rules (the way out lands on it)
@@ -14620,11 +14627,11 @@ function fsLayout() {
   FS.phone = phone; fsLaneNames();
   FS.el.classList.toggle("phone", phone);
   if (phone) {
-    FS.tviews.appendChild(views);
+    if (views) FS.tviews.appendChild(views);
     FS.scroll.prepend(legend);
     FS.grab.after(FS.dock);
   } else {
-    FS.vslot.appendChild(views);
+    if (views) FS.vslot.appendChild(views);
     FS.lslot.appendChild(legend);
     FS.el.appendChild(FS.dock);
     FS.sheetUp = false; FS.sheetDown = false; FS.el.classList.remove("sheet-up", "sheet-down"); FS.side.inert = false;
@@ -14669,7 +14676,7 @@ function fsMid(p = stagePads()) { return [p.l + (Wpx - p.l - p.r) / 2, p.t + (Hp
 
 /* ----- in ----- */
 function fsEnter(o = {}) {
-  if (FS.on || FS.leaving || !M() || dawnOn()) return; // (the Dawn page keeps the map in its panel)
+  if (FS.on || FS.leaving || !M()) return;
   fsBuild();
   const stage = $("#stage"), r0 = stage.getBoundingClientRect(), T0 = T;
   const framed = S.view !== "map" || atLastFit() || !!flight || T.k <= HOME.k * 1.001;
@@ -15538,7 +15545,8 @@ function dawnYearLabel(y, name) {
   return isNowY(y) ? name + " today" : name + " 20" + String(y).slice(-2) + " election";
 }
 function dawnSync() {
-  if (!dawnOn()) return;
+  // (full screen keeps the key whole in its panel; the way out deals it out again)
+  if (!dawnOn() || (FS.on && !FS.leaving)) return;
   const el = $("#legend"), m = M(); if (!el || !m) return;
   // (a row of chips the reader has scrolled along stays there through the rebuild)
   const slot = (id, nodes) => {

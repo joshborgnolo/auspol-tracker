@@ -104,6 +104,7 @@ function fsBuild() {
 
 /* ----- parking: the page's own elements in the plates, a stand-in in their place ----- */
 function fsPark(el, into) {
+  if (!el) return null; // (the Dawn page has no view switch)
   const r = el.getBoundingClientRect(), ph = document.createElement("div");
   ph.className = `${el.className} fs-ph`; ph.setAttribute("aria-hidden", "true");
   // the stage's stand-in takes its size from the page's own rules (the way out lands on it)
@@ -125,11 +126,11 @@ function fsLayout() {
   FS.phone = phone; fsLaneNames();
   FS.el.classList.toggle("phone", phone);
   if (phone) {
-    FS.tviews.appendChild(views);
+    if (views) FS.tviews.appendChild(views);
     FS.scroll.prepend(legend);
     FS.grab.after(FS.dock);
   } else {
-    FS.vslot.appendChild(views);
+    if (views) FS.vslot.appendChild(views);
     FS.lslot.appendChild(legend);
     FS.el.appendChild(FS.dock);
     FS.sheetUp = false; FS.sheetDown = false; FS.el.classList.remove("sheet-up", "sheet-down"); FS.side.inert = false;
@@ -174,7 +175,7 @@ function fsMid(p = stagePads()) { return [p.l + (Wpx - p.l - p.r) / 2, p.t + (Hp
 
 /* ----- in ----- */
 function fsEnter(o = {}) {
-  if (FS.on || FS.leaving || !M() || dawnOn()) return; // (the Dawn page keeps the map in its panel)
+  if (FS.on || FS.leaving || !M()) return;
   fsBuild();
   const stage = $("#stage"), r0 = stage.getBoundingClientRect(), T0 = T;
   const framed = S.view !== "map" || atLastFit() || !!flight || T.k <= HOME.k * 1.001;

@@ -161,8 +161,14 @@ const phoneMQ = typeof matchMedia === "function" ? matchMedia("(max-width: 860px
 const SEARCH_EL = $(".mp-search");
 function placeSearch() {
   const sx = SEARCH_EL, stage = $("#stage"), el = $("#legend");
-  // (the Dawn page seats the field itself, with its two menus)
-  if (!sx || !stage || !el || dawnOn()) return;
+  if (!sx || !stage || !el) return;
+  // (the Dawn page seats the field itself, with its two menus: full screen borrows it for the top bar)
+  if (dawnOn()) {
+    const home = $(".dm-ctl");
+    if (FS.on && !FS.leaving && FS.sbox) { if (sx.parentElement !== FS.sbox) FS.sbox.append(sx); }
+    else if (home && sx.parentElement !== home) home.append(sx);
+    return;
+  }
   // full screen keeps it atop the map: in the top bar's plate, by the way out (a laptop's and a phone's alike)
   placeFoot();
   if (FS.on && FS.sbox) {
@@ -593,7 +599,7 @@ function legendHTML(m) {
   { const sub = h.slice(subAt); h = h.slice(0, subAt) + (sub ? `<div class="lg-sub">${sub}</div>` : ""); }
   // the two filters, State and Seat type, in every view (map, chamber, list) — on a
   // phone, with the map's Draw and Jump to, as one tidy grid of menus instead
-  const tight = panelMQ.matches && !dawnOn();
+  const tight = panelMQ.matches && (!dawnOn() || (FS.on && !FS.leaving)); // (Dawn's page deals out chips; its full screen keeps the menus)
   h += tight ? compactPanelHTML(m) : filterHTML(m);
   // in the chamber, a year with a seating plan can show the members where they sit or sorted by the lens
   if (S.view === "chamber" && m.seating) {
