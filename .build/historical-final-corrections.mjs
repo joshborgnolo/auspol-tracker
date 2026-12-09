@@ -51,9 +51,9 @@ const HISTORICAL_FINAL_ADDITIONS = [
     basis: "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. The Sydney Morning Herald, 17 Oct 1980, p1 prints the same 53-47 as Labor 'holding its lead', separately from the Age Poll's 54.2. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date.",
     reason: "The Canberra Times lists four separate polls on 18 October 1980: the Sun News-Pictorial's McNair Gallup (49/43, 53/47), the Age Poll (54.2), Morgan Gallup and ANOP's marginal seats. The SMH's own 17 October front page, now read in the original, prints McNair Gallup at 53-47 alongside the Age Poll's 54.2, so the McNair figures are not the Age Poll's repeated and the poll is a distinct wave. Goot (2021) counts three national final polls in 1980, only two with a 2PP; the third is not located here.",
     sources: [
-      "https://www.newspapers.com/image/123917296/",
+      "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
       "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-      "https://www.newspapers.com/image/123916644/",
+      "https://auspoltracker.com/data/Polls_SMH_1980-10-10_page-1.pdf",
     ],
   },
 ];
