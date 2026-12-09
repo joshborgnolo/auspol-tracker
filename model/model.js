@@ -1,7 +1,7 @@
 /* the Election model – assembled from .build/model by .build/model/assemble.mjs; edit the parts, not this file */
 (() => {
 "use strict";
-const URLS = {"nowcast":"/data/seat-model-2028-nowcast.json?v=bd480964","forecast":"/data/seat-model-2028-forecast.json?v=471b2b70","inputs":"/model/data/inputs.json?v=9b8fd5cf","evidence":"/model/data/evidence.json?v=88e0171e","senate":"/data/senate-rankings-2025.json?v=edeb9db9","vic":"/data/seat-model-vic-2026.json?v=a3476695","inputsVic":"/model/data/inputs-vic.json?v=3ee2d036","reasons":"/model/data/reasons.json?v=c4e80610","worker":"/model/js/worker.mjs?v=4f9d7b92"};
+const URLS = {"nowcast":"/data/seat-model-2028-nowcast.json?v=4e234664","forecast":"/data/seat-model-2028-forecast.json?v=6714ac54","inputs":"/model/data/inputs.json?v=5e77375d","evidence":"/model/data/evidence.json?v=e0756d72","senate":"/data/senate-rankings-2025.json?v=edeb9db9","vic":"/data/seat-model-vic-2026.json?v=a3476695","inputsVic":"/model/data/inputs-vic.json?v=3ee2d036","reasons":"/model/data/reasons.json?v=8b370e2c","worker":"/model/js/worker.mjs?v=4f9d7b92"};
 /* views.mjs: the /model/ page's written lines and head figures, by rule - one implementation.
    assemble.mjs imports it to write the page's static head (what a reader sees before the script runs,
    and what a crawler reads) and inlines the same source into model.js, which redraws the head with it
