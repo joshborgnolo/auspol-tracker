@@ -1177,7 +1177,7 @@
    "sampling": null,
    "samplingTier": null,
    "methodUrl": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
-   "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described.",
+   "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting.",
    "weighting": null,
    "weightingTier": null,
    "sources": [
@@ -1192,6 +1192,10 @@
     {
      "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-04_page-49.pdf",
      "label": "Herald, 4 Mar 1996"
+    },
+    {
+     "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1996-03-01_page-65.pdf",
+     "label": "Age, 1 Mar 1996"
     }
    ]
   },
