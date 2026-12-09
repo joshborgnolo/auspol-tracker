@@ -280,8 +280,8 @@
       "question": "On a scale of 0–10, how much do you trust the Federal Government?",
       "measure": "6 or more out of 10",
       "role": "dot",
-      "source": "https://a-ap.storyblok.com/f/3001038/x/241a2c3f06/mckinnon-index-2026-key-findings-report.pdf",
-      "note": "Fieldwork by Roy Morgan, online. The 2025 figure is printed directly in Figure 2 of the 2025 detailed report. The 2026 report underlines its statistically significant year-on-year changes; the Federal Government's 4.5-point fall is underlined (sigChange).",
+      "source": "https://a-ap.storyblok.com/f/3001038/x/85820fe64e/mckinnon-index-2026-detailed-report.pdf",
+      "note": "Fieldwork by Roy Morgan, online. Roy Morgan's own probability-recruited online panel; Tasmania, the NT and the ACT oversampled, then weighted to age, gender, location and current voting intention (set to Roy Morgan's rolling polling average), so it is not independent of Roy Morgan's voting-intention polling. The 2025 figure is printed directly in Figure 2 of the 2025 detailed report. The 2026 detailed report (Figure 01) underlines its statistically significant year-on-year changes; the Federal Government's 4.5-point fall is underlined (sigChange).",
       "readings": [
         {
           "date": "2025-07",
