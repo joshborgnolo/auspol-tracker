@@ -104,7 +104,7 @@
       <h2 id="primary-h">{{primaryHead}}</h2>
       <p class="dek">{{primaryDek}}</p>
     </header>
-    <div class="ctl"><div class="seg cy-mode" role="radiogroup" aria-label="Read the change as"><button type="button" role="radio" data-m="share" aria-checked="true">Share of starting vote</button><button type="button" role="radio" data-m="points" aria-checked="false" tabindex="-1">Points</button></div></div>
+    <div class="ctl"><div class="seg cy-mode" role="radiogroup" aria-label="Read the change as"><button type="button" role="radio" data-m="share" aria-checked="true">Share of starting vote</button><button type="button" role="radio" data-m="points" aria-checked="false" tabindex="-1">Points</button></div><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
     <div class="fig" id="primary-fig"><div class="tip" aria-live="polite"></div><svg id="primary-svg" tabindex="0" aria-label="Line chart of the government’s change in primary vote, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
     <div class="cy-keys"></div>
     <p class="src"></p>
@@ -119,6 +119,7 @@
       <h2 id="net-h">{{netHead}}</h2>
       <p class="dek">{{netDek}}</p>
     </header>
+    <div class="ctl"><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
     <div class="fig" id="net-fig"><div class="tip" aria-live="polite"></div><svg id="net-svg" tabindex="0" aria-label="Line chart of the prime minister’s net approval, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
     <div class="cy-keys"></div>
     <p class="src"></p>
@@ -133,6 +134,7 @@
       <h2 id="ppmm-h">{{ppmHead}}</h2>
       <p class="dek">{{ppmDek}}</p>
     </header>
+    <div class="ctl"><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
     <div class="fig" id="ppmm-fig"><div class="tip" aria-live="polite"></div><svg id="ppmm-svg" tabindex="0" aria-label="Line chart of the prime minister’s lead as preferred prime minister, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
     <div class="cy-keys"></div>
     <p class="src"></p>
@@ -147,7 +149,7 @@
       <h2 id="oppr-h">{{opprHead}}</h2>
       <p class="dek">{{opprDek}}</p>
     </header>
-    <div class="ctl"><div class="seg cy-mode" role="radiogroup" aria-label="Read the change as"><button type="button" role="radio" data-m="share" aria-checked="true">Share of starting vote</button><button type="button" role="radio" data-m="points" aria-checked="false" tabindex="-1">Points</button></div></div>
+    <div class="ctl"><div class="seg cy-mode" role="radiogroup" aria-label="Read the change as"><button type="button" role="radio" data-m="share" aria-checked="true">Share of starting vote</button><button type="button" role="radio" data-m="points" aria-checked="false" tabindex="-1">Points</button></div><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
     <div class="fig" id="oppr-fig"><div class="tip" aria-live="polite"></div><svg id="oppr-svg" tabindex="0" aria-label="Line chart of the opposition’s change in primary vote, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
     <div class="cy-keys"></div>
     <p class="src"></p>
@@ -162,6 +164,7 @@
       <h2 id="oppnet-h">{{oppnetHead}}</h2>
       <p class="dek">{{oppnetDek}}</p>
     </header>
+    <div class="ctl"><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
     <div class="fig" id="oppnet-fig"><div class="tip" aria-live="polite"></div><svg id="oppnet-svg" tabindex="0" aria-label="Line chart of the opposition leader’s net approval, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
     <div class="cy-keys"></div>
     <p class="src"></p>
@@ -187,19 +190,23 @@ const DATA=JSON.parse($('#dawn-data').textContent);
 /*{{SHARED:format}}*/
 /* the terms run week by week to the day this one has reached; M is that last point, and a point's
    place along the axis is its days since the election. Said as "18 months", drawn to the week */
-const DAYS=DATA.days,M=DAYS.length-1,SPAN=DAYS[M],MONTH=30.4375,TERMS=DATA.terms,CUR=TERMS.find(t=>t.current),PREV=TERMS.filter(t=>!t.current).slice(-1)[0];
+const DAYS=DATA.days.concat(DATA.tail.days),M=DATA.days.length-1,SPAN=DAYS[M],FM=DAYS.length-1,FSPAN=DAYS[FM],MONTH=30.4375,TERMS=DATA.terms,CUR=TERMS.find(t=>t.current),PREV=TERMS.filter(t=>!t.current).slice(-1)[0];
+/* each past term's weeks after today follow its own, so a line runs to the term's close; this term has none */
+for(const t of TERMS){const own=DATA.tail.terms[t.year];if(own)for(const k in own)t[k]=t[k].concat(own[k].length?own[k]:DATA.tail.days.map(()=>null))}
 const BY=Object.fromEntries(TERMS.map(t=>[t.year,t]));
+/* the reader's one choice for every chart: to today, or to the close of each term. END is the last point drawn */
+let full=false,END=M;
 const COLOURS=8;
 const whoOf=(t,key)=>key==='oppnet'?t.oppLeader:key==='oppr'?t.oppParty:key==='primary'?t.govLead:t.pm;
 const label=(t,key)=>t.year+' '+(whoOf(t,key)||'');
 /* the two primary charts read a change as a share of the starting vote, or in points: one choice for both */
-const VIEWS=DATA.views,modeCharts=[];
+const VIEWS=DATA.views,modeCharts=[],fullCharts=[];
 const signed=v=>v==null?'–':sgn(v);
 const weeksAt=i=>Math.floor(DAYS[i]/7),monthsAt=i=>Math.floor(DAYS[i]/MONTH+.05);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const whenAt=i=>i===0?'election day':'week '+weeksAt(i)+(monthsAt(i)?' ('+plural(monthsAt(i),'month')+' in)':'');
 /* a term's figure and the month it was last read, up to month M */
-const lastRead=line=>{for(let m=M;m>=0;m--)if(line[m]!=null)return {m,v:line[m]};return null};
+const lastRead=line=>{for(let m=END;m>=0;m--)if(line[m]!=null)return {m,v:line[m]};return null};
 const NOTES={
   primary:'Each line is one term’s estimate week by week from the primary vote model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   oppr:'Each line is one term’s estimate week by week from the primary vote model, less the opposition’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
@@ -225,10 +232,11 @@ function cycleChart(section){
   const bring=list=>{lit.clear();for(const y of list)if(has.some(t=>t.year===y))lit.set(y,y===CUR.year?0:free())};
   bring(DATA.lit[key]);
   let L=null,hover=null,hm=null,timer=0;
+  const fullBtn=$('.cy-full',section);
   const col=y=>`var(--cy${lit.get(y)})`;
   let Y0,Y1,step;
   function scale(){
-    const ys=has.flatMap(t=>ser(t).filter(v=>v!=null));
+    const ys=has.flatMap(t=>ser(t).slice(0,END+1).filter(v=>v!=null));
     const spread=Math.max(...ys,0)-Math.min(...ys,0);
     step=spread>120?40:spread>60?20:spread>25?10:spread>12?5:2;
     Y0=Math.floor(Math.min(...ys,0)/step)*step;Y1=Math.ceil(Math.max(...ys,0)/step)*step;
@@ -236,35 +244,40 @@ function cycleChart(section){
   scale();
   function draw(){
     const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
-    const narrow=W<560,ticks=[];for(let v=Y0;v<=Y1+1e-9;v+=step)ticks.push(v);
+    const XS=full?FSPAN:SPAN,narrow=W<560,ticks=[];for(let v=Y0;v<=Y1+1e-9;v+=step)ticks.push(v);
     const tl=ticks.map(v=>(v>0?'+'+v:v<0?'−'+Math.abs(v):'0')+(isShare()&&v?'%':''));
     const shown=has.filter(t=>lit.has(t.year));
     const ML=Math.ceil(Math.max(...tl.map(s=>tw(s,'13px'))))+8;
     const MR=Math.ceil(Math.max(0,...shown.map(t=>tw(narrow?String(t.year):label(t,key),'600 12px'))))+16;
-    const MT=40,MB=24,PW=W-ML-MR,PH=H-MT-MB,x=m=>ML+PW*DAYS[m]/SPAN,y=v=>MT+PH*(Y1-v)/(Y1-Y0);
+    const MT=40,MB=24,PW=W-ML-MR,PH=H-MT-MB,x=m=>ML+PW*DAYS[m]/XS,y=v=>MT+PH*(Y1-v)/(Y1-Y0);
     const cut=t=>new Set((t.brk&&t.brk[key])||[]);
-    const path=t=>{let d='',pen=false;const b=cut(t);ser(t).forEach((v,m)=>{if(v==null){pen=false;return}if(b.has(m))pen=false;d+=(pen?'L':'M')+P1(x(m))+' '+P1(y(v));pen=true});return d};
+    const path=t=>{let d='',pen=false;const b=cut(t);ser(t).forEach((v,m)=>{if(m>END)return;if(v==null){pen=false;return}if(b.has(m))pen=false;d+=(pen?'L':'M')+P1(x(m))+' '+P1(y(v));pen=true});return d};
     let s='';
     ticks.forEach((v,i)=>{const yy=Math.round(y(v))+.5;s+=`<line x1="${ML}" x2="${ML+PW}" y1="${yy}" y2="${yy}" stroke="${v===0?'var(--rule2)':'var(--rule)'}"${v===0?' stroke-dasharray="3 3"':''}/><text x="${ML-8}" y="${yy}" dy=".35em" text-anchor="end">${tl[i]}</text>`});
     /* months along the foot, and the end named to the week */
-    const endMonths=DATA.months,every=endMonths>24?6:3,xd=d=>ML+PW*d/SPAN,extra=weeksAt(M)-Math.floor(endMonths*MONTH/7);
+    const endMonths=full?monthsAt(FM):DATA.months,every=endMonths>24?6:3,xd=d=>ML+PW*d/XS,extra=weeksAt(END)-Math.floor(endMonths*MONTH/7);
     const endWords=endMonths+(narrow?' mo':' months')+(extra>0?(narrow?' '+extra+' wk':', '+plural(extra,'week')):''),endW=tw(endWords,'600 13px');
     s+=`<text x="${ML}" y="${H-5}" class="dt">Election</text><text x="${P1(ML+PW)}" y="${H-5}" text-anchor="end" class="dt">${endWords}</text>`;
     for(let m=every;m<=endMonths;m+=every){const px=xd(m*MONTH);if(px+tw(String(m),'13px')/2>ML+PW-endW-10||px<ML+tw('Election','600 13px')+12)continue;s+=`<text x="${P1(px)}" y="${H-5}" text-anchor="middle">${m}</text>`}
+    /* where this term has got to; right of it only the past terms run on */
+    if(full){const nx=P1(x(M)),nw=tw('Now','600 12px');s+=`<line x1="${nx}" x2="${nx}" y1="${MT-4}" y2="${MT+PH}" stroke="var(--mute)" stroke-dasharray="2 4"/><text x="${P1(Math.min(x(M)-nw/2,ML+PW-nw))}" y="${MT-10}" class="dt">Now</text>`}
     /* grey first, then those brought out, this term on top */
     for(const t of has)if(!lit.has(t.year))s+=`<path d="${path(t)}" fill="none" stroke="var(--mute)" stroke-opacity=".28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" data-y="${t.year}" class="cy-line"/>`;
     for(const t of [...shown].sort((a,b)=>(a.current?1:0)-(b.current?1:0)))s+=`<path d="${path(t)}" fill="none" style="stroke:${col(t.year)}" stroke-width="${t.current?3.4:2}" stroke-linejoin="round" stroke-linecap="round" data-y="${t.year}" class="cy-line lit"/>`;
     /* names at the lines' ends, spread so none cover another */
     const ends=shown.map(t=>{const e=lastRead(ser(t));return {t,e,y0:y(e.v)}});
-    relax(ends,narrow?15:30,MT+6,MT+PH-8);
+    relax(ends.filter(q=>!(full&&q.t.current)),narrow?15:30,MT+6,MT+PH-8);
     for(const q of ends){const ex=x(q.e.m),lx=ML+PW+9;
+      /* this term ends at Now in the full view: its name sits by its dot, with no line run on across the weeks not yet lived */
+      if(full&&q.t.current){const c=col(q.t.year),halo='paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round',up=y(q.e.v)>MT+PH/2,ty=y(q.e.v)+(up?-12:20),words=narrow?String(q.t.year):label(q.t,key)+' '+fig1(q.e.v);
+        s+=`<circle cx="${P1(ex)}" cy="${P1(y(q.e.v))}" r="4.5" style="fill:${c}" stroke="var(--bg)" stroke-width="1.5"/><text x="${P1(Math.min(ex+8,ML+PW-tw(words,'600 12px')))}" y="${P1(ty)}" class="ab" style="fill:${c};${halo}">${esc(words)}</text>`;continue}
       s+=`<circle cx="${P1(ex)}" cy="${P1(y(q.e.v))}" r="${q.t.current?4.5:3}" style="fill:${col(q.t.year)}" stroke="var(--bg)" stroke-width="1.5"/>`;
-      if(Math.abs(q.y-q.y0)>3||q.e.m<M)s+=`<path d="M${P1(ex+4)} ${P1(q.y0)}L${P1(lx-3)} ${P1(q.y)}" fill="none" style="stroke:${col(q.t.year)}" stroke-opacity=".55"/>`;
+      if(Math.abs(q.y-q.y0)>3||q.e.m<END)s+=`<path d="M${P1(ex+4)} ${P1(q.y0)}L${P1(lx-3)} ${P1(q.y)}" fill="none" style="stroke:${col(q.t.year)}" stroke-opacity=".55"/>`;
       s+=narrow?`<text x="${P1(lx)}" y="${P1(q.y)}" dy=".35em" class="ab" style="fill:${col(q.t.year)}">${q.t.year}</text>`
-        :`<text x="${P1(lx)}" y="${P1(q.y-2)}" class="ab" style="fill:${col(q.t.year)}">${esc(label(q.t,key))}</text><text x="${P1(lx)}" y="${P1(q.y+12)}" style="fill:${col(q.t.year)};font-size:12px">${fig1(q.e.v)}${q.e.m<M?', ended week '+weeksAt(q.e.m):''}</text>`}
+        :`<text x="${P1(lx)}" y="${P1(q.y-2)}" class="ab" style="fill:${col(q.t.year)}">${esc(label(q.t,key))}</text><text x="${P1(lx)}" y="${P1(q.y+12)}" style="fill:${col(q.t.year)};font-size:12px">${fig1(q.e.v)}${!q.t.current&&q.e.m<END?', ended week '+weeksAt(q.e.m):''}</text>`}
     s+='<g class="scrub"></g>';
     svg.innerHTML=s;
-    L={W,H,ML,PW,MT,PH,x,y,narrow,sg:$('.scrub',svg),path};
+    L={W,H,ML,PW,MT,PH,XS,x,y,narrow,sg:$('.scrub',svg),path};
     if(hover!=null)show(hover,hm);else idle();
   }
   function setTip(html,cls){tip.className='tip'+(cls?' '+cls:'');tip.style.maxWidth=(L.W-L.ML)+'px';tip.style.whiteSpace='normal';tip.innerHTML=html;tip.style.left=P1(L.ML)+'px'}
@@ -279,8 +292,8 @@ function cycleChart(section){
   const clear=()=>{hover=null;hm=null;idle()};
   /* the line nearest the pointer at that month, a brought-out one winning a near tie */
   function hit(cx,cy,reach){
-    const b=svg.getBoundingClientRect(),px=cx-b.left,py=cy-b.top,day=Math.max(0,Math.min(SPAN,(px-L.ML)/L.PW*SPAN));
-    let m0=Math.min(M-1,Math.floor(day/7));const m1=m0+1,u=Math.max(0,Math.min(1,(day-DAYS[m0])/(DAYS[m1]-DAYS[m0]))),mf=m0+u;
+    const b=svg.getBoundingClientRect(),px=cx-b.left,py=cy-b.top,day=Math.max(0,Math.min(L.XS,(px-L.ML)/L.PW*L.XS));
+    let m0=Math.min(END-1,Math.floor(day/7));const m1=m0+1,u=Math.max(0,Math.min(1,(day-DAYS[m0])/(DAYS[m1]-DAYS[m0]))),mf=m0+u;
     let best=null,bd=reach;
     for(const t of has){const a=ser(t)[m0],z=ser(t)[m1];if(a==null&&z==null)continue;const v=a==null?z:z==null?a:a+(z-a)*u;const d=Math.abs(L.y(v)-py)-(lit.has(t.year)?3:0);if(d<bd){bd=d;best=t.year}}
     return best==null?null:[best,Math.round(mf)];
@@ -296,7 +309,7 @@ function cycleChart(section){
   svg.addEventListener('keydown',e=>{
     const k=e.key;if(!L)return;
     if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();const order=[...has].sort((a,b)=>lastRead(ser(b)).v-lastRead(ser(a)).v),i=order.findIndex(t=>t.year===(hover??CUR.year));show(order[Math.max(0,Math.min(order.length-1,i+(k==='ArrowUp'?-1:1)))].year,hm)}
-    else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();const y=hover??CUR.year;show(y,Math.max(0,Math.min(M,(hm??M)+(k==='ArrowLeft'?-1:1))))}
+    else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();const y=hover??CUR.year;show(y,Math.max(0,Math.min(END,(hm??END)+(k==='ArrowLeft'?-1:1))))}
     else if(k==='Enter'||k===' '){e.preventDefault();if(hover!=null){toggle(hover);show(hover,hm)}}
     else if(k==='Escape')clear();
   });
@@ -310,7 +323,7 @@ function cycleChart(section){
   keys.addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled){clear();toggle(+b.dataset.y)}});
   keys.addEventListener('change',e=>{if(e.target.value){clear();toggle(+e.target.value)}});
   function paintNotes(){
-    $('.src',section).textContent=NOTES[key]+(isShare()?' Each change is then divided by that party’s vote at the same election.':'')+' Terms are compared at the same number of days after their elections ('+SPAN+', '+plural(weeksAt(M),'week')+' and '+plural(SPAN%7,'day')+'). Ranks compare these estimates as they stand: terms '+(isShare()?'a few per cent of their starting votes apart':'a point or so apart')+' are effectively level.';
+    $('.src',section).textContent=NOTES[key]+(isShare()?' Each change is then divided by that party’s vote at the same election.':'')+(full?' The dotted rule marks where this term has got to; to its right are only the past terms, drawn to the day each closed.':'')+' Terms are compared at the same number of days after their elections ('+SPAN+', '+plural(weeksAt(M),'week')+' and '+plural(SPAN%7,'day')+'). Ranks compare these estimates as they stand: terms '+(isShare()?'a few per cent of their starting votes apart':'a point or so apart')+' are effectively level.';
     $('table',section).innerHTML=`<caption>At ${weeksAt(M)} weeks, ${isShare()?'% of the starting vote':'points'}</caption><tr><th>Term</th><th>Figure</th></tr>`+has.filter(t=>ser(t)[M]!=null).sort((a,b)=>ser(a)[M]-ser(b)[M]).map(t=>`<tr><td>${esc(label(t,key))}</td><td>${fig1(ser(t)[M])}${behind(t,M)}</td></tr>`).join('');
   }
   paintNotes();paintKeys();
@@ -328,6 +341,9 @@ function cycleChart(section){
     seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)all(b.dataset.m)});
     seg.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();all(mode==='share'?'points':'share');$(`[data-m="${mode}"]`,seg).focus()});
   }
+  /* the one choice for every chart: the terms to today, or to their closes */
+  fullCharts.push(()=>{hover=null;hm=null;clearTimeout(timer);fullBtn.setAttribute('aria-checked',String(full));scale();paintNotes();draw()});
+  fullBtn.addEventListener('click',()=>{full=!full;END=full?FM:M;fullCharts.forEach(f=>f())});
   new ResizeObserver(draw).observe(fig);
   return {draw};
 }

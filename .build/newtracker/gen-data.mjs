@@ -13267,6 +13267,12 @@ if (!JUR && LDM && PRIMM && TPM) {
     const at = [];
     for (let d = 0; d < NOWD; d += 7) at.push(d);
     at.push(NOWD);
+    /* the rest of the longest past term, week by week past today: the page's "Full terms" view draws
+       it. `at` stays the grid every other reader of this file expects, ending today; the tail
+       rides beside it and carries nothing for this term */
+    const atFull = at.slice();
+    const FULLD = Math.max(...CYCLE_DEFS.map((c, i) => (c.current || !CYCLE_DEFS[i + 1] ? 0 : dayN(CYCLE_DEFS[i + 1].eDate) - dayN(c.eDate))));
+    for (let d = Math.floor(NOWD / 7) * 7 + 7; d <= FULLD; d += 7) atFull.push(d);
     /* completed calendar months, as a reader counts them ("18 months in") */
     const monthsIn = (() => { const a = new Date(cur.eDate), b = new Date(LATEST_ISO.slice(0, 10)); let m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth(); if (b.getUTCDate() < a.getUTCDate()) m--; return m; })();
     let WK = null;
@@ -13293,6 +13299,7 @@ if (!JUR && LDM && PRIMM && TPM) {
       const count = cur[key][0], last = cur[key][cur[key].length - 1];
       if (d === 0) return count;
       if (d === NOWD) return last;
+      if (d > NOWD) return null;
       const sh = drawn.get(curStart + d);
       if (!sh) return null;
       return key === "tpp" ? meanOf(sh, F2) + cnr : meanOf(sh, oneHot(key === "primary" ? cur.gov : cur.opp));
@@ -13315,10 +13322,10 @@ if (!JUR && LDM && PRIMM && TPM) {
       return first < 0 || first * MS_MONTH > d + 31 ? null : between(c, key, d);
     };
     /* the leader lines, read on each term's own days */
-    const grids = new Map(CYCLE_DEFS.map((c) => [c.year, at.map((d) => (d > termEnd.get(c.year) ? null : dayN(c.eDate) + d))]));
+    const grids = new Map(CYCLE_DEFS.map((c) => [c.year, atFull.map((d) => (d > termEnd.get(c.year) ? null : dayN(c.eDate) + d))]));
     const read = (list, settings, test, shape) => {
-      const out = new Map(CYCLE_DEFS.map((c) => [c.year, at.map(() => null)]));
-      const who = new Map(CYCLE_DEFS.map((c) => [c.year, at.map(() => null)]));
+      const out = new Map(CYCLE_DEFS.map((c) => [c.year, atFull.map(() => null)]));
+      const who = new Map(CYCLE_DEFS.map((c) => [c.year, atFull.map(() => null)]));
       for (const { S } of list) {
         if (!test(S)) continue;
         const ends = S.obs[0].raw.to || "2099-01-01", starts = S.from || null;
@@ -13345,7 +13352,7 @@ if (!JUR && LDM && PRIMM && TPM) {
     const round = (a) => a.map((v) => (v == null ? null : r2(v)));
     const terms = CYCLE_DEFS.map((c) => {
       const base = { tpp: c.tpp[0], primary: c.primary[0], oppr: c.oppr[0] };
-      const vote = (key) => at.map((d) => { const v = c.current ? curVote(key, d) : pastVote(c, key, d); return v == null || base[key] == null ? null : r2(r1(v) === r1(base[key]) && d === 0 ? 0 : v - base[key]); });
+      const vote = (key) => atFull.map((d) => { const v = c.current ? curVote(key, d) : pastVote(c, key, d); return v == null || base[key] == null ? null : r2(r1(v) === r1(base[key]) && d === 0 ? 0 : v - base[key]); });
       const net = netBy.get(c.year).slice(), ppmm = ppmBy.get(c.year).slice(), oppnet = oppNetBy.get(c.year).slice();
       if (c.current) { net[at.length - 1] = leaderNow.alb_net.v; if (leaderNow.taylor_net) oppnet[at.length - 1] = leaderNow.taylor_net.v; if (LDM.pnow.taylor) ppmm[at.length - 1] = r1(2 * LDM.pnow.taylor.share.v - 100); }
       const t = { year: c.year, gov: c.gov, opp: c.opp, ...(c.current ? { current: 1 } : {}), eDate: c.eDate,
@@ -13359,7 +13366,17 @@ if (!JUR && LDM && PRIMM && TPM) {
       if (c.current) for (const k of ["tpp", "primary", "oppr"]) t[k][at.length - 1] = r1(c[k][c[k].length - 1] - base[k]);
       return t;
     }).sort((a, b) => (a.eDate < b.eDate ? -1 : 1));
-    writeAtomic(DAWN_CYCLES_ASSET, JSON.stringify({ v: 2, asOf: LATEST_ISO, election: { date: ELECTION.date }, months: monthsIn, days: at, tppRival: rivalNow === "alp_on" ? "onp" : "lnp", terms }));
+    /* split at today: the terms keep their figures to today, the tail the figures after it (a term
+       with none in the tail has an empty list for that key; the breaks are indices on the whole grid) */
+    const tail = { days: atFull.slice(at.length), terms: {} };
+    for (const t of terms) {
+      if (t.current) continue;
+      const own = {};
+      for (const k of ["primary", "oppr", "net", "ppmm", "oppnet"]) { own[k] = t[k].slice(at.length); if (!own[k].some((v) => v != null)) own[k] = []; }
+      tail.terms[t.year] = own;
+    }
+    for (const t of terms) for (const k of ["tpp", "primary", "oppr", "net", "ppmm", "oppnet"]) t[k] = t[k].slice(0, at.length);
+    writeAtomic(DAWN_CYCLES_ASSET, JSON.stringify({ v: 2, asOf: LATEST_ISO, election: { date: ELECTION.date }, months: monthsIn, days: at, tppRival: rivalNow === "alp_on" ? "onp" : "lnp", terms, tail }));
     console.log(`dawn cycles: ${terms.length} terms, ${NOWD} days in (${monthsIn} months), ${at.length} weekly points${WK ? "" : ", past votes read from monthly figures"}`);
   } catch (e) {
     console.error("dawn cycles data: skipped –", e && e.stack ? e.stack : e);
