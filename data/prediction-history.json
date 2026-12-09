@@ -2473,6 +2473,32 @@
           18
         ]
       }
+    },
+    {
+      "asOf": "2026-12-09",
+      "age": 19.2,
+      "ousted": {
+        "median": 0.4069,
+        "lo": 0.1602,
+        "hi": 0.6294,
+        "shareOuster": 0.3
+      },
+      "inSample": 0.3948,
+      "features": {
+        "pmNet": -24.125,
+        "ppm": 8.4286,
+        "primSw": -8.3171,
+        "tppSw": -5.5864,
+        "govAge": 2,
+        "ageFrac": 0.526
+      },
+      "ridge": {
+        "liveP": 0.2796,
+        "window": [
+          12,
+          18
+        ]
+      }
     }
   ]
 }
