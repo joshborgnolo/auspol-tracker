@@ -1574,8 +1574,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(primary90.primaryOnly, true, "1990: explicitly primary-only");
   eq(primary90.rows.length, 4, "1990: all four sourced final primary tables");
   ok(primary90.rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: neither published nor implied 2PP is invented");
-  ok(primary90.rows.every((r) => r.und === null && /19900701-1\.pdf$/.test(r.url)), "1990: no invented undecided share, and each row points to the verified table");
-  ok(primary90.rows.every((r) => r.modeTier === "era"), "1990: methods are explicitly era evidence, not exact-wave invention");
+  ok(primary90.rows.every((r) => r.und === null && (/19900701-1\.pdf$/.test(r.url) || (r.firm === "Saulwick" && r.url === "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf"))), "1990: no invented undecided share; the source table or Saulwick's verified self-hosted report is linked");
+  ok(primary90.rows.every((r) => r.modeTier === (r.firm === "Saulwick" ? "stated" : "era")), "1990: sources support Saulwick's exact mode while the others remain era-only");
   eq(primary90.rows.find((r) => r.firm === "Roy Morgan").mode, "Face-to-face and telephone", "1990 Morgan: preserve the nearby wave's mixed mode rather than claim telephone only");
   for (const [firm, alp, lnp, oth, field] of [
     ["Roy Morgan", 40, 42, 18, "23 Mar"], ["AGB McNair", 42, 41, 17, "22 Mar"],
@@ -1586,7 +1586,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(r?.v.lnp, lnp, `1990 ${firm}: printed Coalition primary`);
     eq(r?.v.oth, oth, `1990 ${firm}: Democrats plus Others retained in the comparison`);
     eq(r?.field, field, `1990 ${firm}: sourced fieldwork dates`);
-    eq(r?.n, null, `1990 ${firm}: no exact sample invented`);
+    eq(r?.n, firm === "Saulwick" ? 2000 : null, `1990 ${firm}: no unsourced exact sample invented`);
   }
   const newspaper90 = primary90.rows.find((r) => r.firm === "Newspoll");
   eq(newspaper90.nText, "almost 2,000", "1990 Newspoll: approximate sample stays textual");
@@ -1647,12 +1647,32 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const templateSrc = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8"), methodScript = templateSrc.slice(templateSrc.indexOf("const pvIndex={}"), templateSrc.indexOf("function primaryTable("));
   const methodCtx = { esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]) };
   const run = (fn, row, year) => vm.runInNewContext(`${methodScript}\n${fn}(ROW, YEAR)`, { ...methodCtx, ROW: row, YEAR: year });
-  for (const [year, id] of [[1998, "0FC9A890A9B726B3"], [2001, "0FC516419D9FC824"], [2001, "0FC4BC946832AEF8"], [2004, "1059ACF7B50810C7"], [2007, "11D20EBAECD9C7F0"], [2010, "131BA39831AD3D48"]]) {
+  for (const [year, filename] of [[1998, "Newspoll_TheAustralian_1998-10-03_page-1.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_page-1.pdf"], [2001, "Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf"], [2001, "Newspoll_TheAustralian_2002-07-02_page-2.pdf"], [2004, "Newspoll_WeekendAustralian_2004-10-09_page-1.pdf"], [2007, "Newspoll_WeekendAustralian_2007-11-24_page-1.pdf"], [2010, "Newspoll_WeekendAustralian_2010-08-21_page-1.pdf"]]) {
     const r = methodOf(year, "Newspoll"), panel = run("methodPanel", r, year);
-    ok(r.methodLinks.some((q) => q.url.includes(id)) && panel.includes(id), `sources: Newspoll ${year}'s recovered NewsBank document ${id} reaches its Details-panel links`);
+    ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 5).toString("ascii") === "%PDF-", `sources: Newspoll ${year}'s ${filename} is a real saved PDF`);
+    ok(r.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`)) && panel.includes(filename), `sources: Newspoll ${year}'s self-hosted PDF ${filename} reaches its Details-panel links`);
+    ok(r.methodLinks.every((q) => q.label.includes("NewsBank text PDF")), `sources: Newspoll ${year}'s text exports are distinguished from photographic page scans`);
   }
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
-  ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("(reports 2,500)"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
+  ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("reports 2,500"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
+  const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/data/${smhFile}`;
+  ok(fs.readFileSync(path.join(ROOT, "data", smhFile)).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
+  const saul90 = methodOf(1990, "Saulwick"), saulPanel = run("methodPanel", saul90, 1990);
+  eq(saul90.n, 2000, "sources: Saulwick 1990 records the report's exact 2,000, not a rounded or prior-wave sample");
+  eq(saul90.mode, "Telephone", "sources: Saulwick 1990's exact-wave report establishes telephone");
+  eq(saul90.modeTier, "stated", "sources: Saulwick 1990 is no longer qualified as era-only telephoning");
+  eq(saul90.field, "23 Mar", "sources: the last-night report preserves Saulwick's 23 March fieldwork");
+  eq(saul90.v.alp + saul90.v.lnp + saul90.v.oth, 99, "1990: Saulwick's published 99 total is retained, including its 15-point Democrat share");
+  eq(saul90.und, null, "1990: Saulwick's missing undecided point is never inferred from the 99");
+  ok(saul90.sampling === null && saul90.weighting === null, "1990: sample and interview mode do not supply missing selection or weighting details");
+  ok(saulPanel.includes("<b>Fieldwork:</b> 23 Mar") && saulPanel.includes("<b>Sample:</b> n = 2,000") && saulPanel.includes("<b>Interview mode:</b> Telephone"), "sources: the exact Saulwick 1990 sample and fieldwork reach its details panel");
+  ok(saulPanel.includes(smhUrl) && saul90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("NewsBank text PDF")), "sources: Saulwick 1990's self-hosted text PDF reaches its details panel");
+  const morgan90 = methodOf(1990, "Roy Morgan");
+  eq(morgan90.n, null, "1990: the conflicting Morgan reports are not used to invent a sample");
+  eq(morgan90.modeTier, "era", "1990: Morgan's mixed mode remains era-only despite the contemporary conflicting reports");
+  ok(morgan90.methodEvidence.includes("21–22 March telephone fieldwork") && morgan90.methodEvidence.includes("39.5"), "1990: Morgan's differing contemporary fieldwork and primaries remain documented");
+  ok(morgan90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("21–22 Mar Morgan") && q.label.includes("NewsBank text PDF")), "sources: the 1990 Morgan contradiction cites the same saved SMH page");
+  ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
   const old46 = methodOf(1946, "Roy Morgan"), oldPanel = run("methodPanel", old46, 1946);
   ok(oldPanel.includes("<h4>Gallup, 1946</h4>") && oldPanel.includes("<b>Fieldwork:</b>") && oldPanel.includes("<b>Interview mode:</b> Face-to-face (typical)") && oldPanel.includes("<b>Sampling:</b> Quota sample (typical)") && oldPanel.includes("<b>Weighting:</b> not stated") && oldPanel.includes("href=") && oldPanel.includes("Tap anywhere to close"), "methods: the Details panel holds fieldwork, mode, sampling, and weighting, early data qualified as typical, linked to evidence");
   const old54 = methodOf(1954, "Roy Morgan");

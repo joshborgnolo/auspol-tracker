@@ -469,8 +469,8 @@
    "weightingTier": null,
    "sources": [
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Gillard+AND+Abbott+AND+final&fld-base-0=alltext&currentHitNumber=50&docref=news%2F131BA39831AD3D48&hide_duplicates=2&hitDocref=news%2F131BA39831AD3D48&intent=0&maxresults=60",
-     "label": "Weekend Australian, 21 Aug 2010 (reports 2,500)"
+     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf",
+     "label": "Weekend Australian, 21 Aug 2010 (NewsBank text PDF; reports 2,500)"
     }
    ]
   },
@@ -522,8 +522,8 @@
    "weightingTier": null,
    "sources": [
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=5&docref=news%2F11D20EBAECD9C7F0&hide_duplicates=2&hitDocref=news%2F11D20EBAECD9C7F0&intent=0&maxresults=60",
-     "label": "Weekend Australian, 24 Nov 2007"
+     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2007-11-24_page-1.pdf",
+     "label": "Weekend Australian, 24 Nov 2007 (NewsBank text PDF)"
     }
    ]
   },
@@ -563,8 +563,8 @@
    "weightingTier": null,
    "sources": [
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Latham+AND+Howard+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=14&docref=news%2F1059ACF7B50810C7&hide_duplicates=2&hitDocref=news%2F1059ACF7B50810C7&intent=0&maxresults=60",
-     "label": "Weekend Australian, 9 Oct 2004"
+     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2004-10-09_page-1.pdf",
+     "label": "Weekend Australian, 9 Oct 2004 (NewsBank text PDF)"
     }
    ]
   },
@@ -614,12 +614,16 @@
    "weightingTier": null,
    "sources": [
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=19&docref=news%2F0FC516419D9FC824&hide_duplicates=2&hitDocref=news%2F0FC516419D9FC824&intent=0&maxresults=60",
-     "label": "Weekend Australian, 10 Nov 2001"
+     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_page-1.pdf",
+     "label": "Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
     },
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DA&val-base-0=Newspoll+AND+Beazley+AND+Howard+AND+2001&fld-base-0=alltext&currentHitNumber=39&docref=news%2F0FC4BC946832AEF8&hide_duplicates=2&hitDocref=news%2F0FC4BC946832AEF8&intent=0&maxresults=60",
-     "label": "Newspoll table, 2 Jul 2002 (leaner wording)"
+     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf",
+     "label": "Companion analysis, Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
+    },
+    {
+     "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_2002-07-02_page-2.pdf",
+     "label": "Newspoll table, 2 Jul 2002 (leaner wording; NewsBank text PDF)"
     }
    ]
   },
@@ -713,8 +717,8 @@
    "weightingTier": null,
    "sources": [
     {
-     "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&t=pubname%3AAUSB%21Australian%2C%2BThe%2FWeekend%2BAustralian%2C%2BThe%2FAustralian%2BMagazine%2C%2BThe%2F%28Australia%29&sort=YMD_date%3DD&val-base-0=Newspoll+AND+Beazley+AND+Wednesday+AND+Thursday&fld-base-0=alltext&currentHitNumber=22&docref=news%2F0FC9A890A9B726B3&hide_duplicates=2&hitDocref=news%2F0FC9A890A9B726B3&intent=0&maxresults=60",
-     "label": "The Australian, 3 Oct 1998"
+     "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
+     "label": "The Australian, 3 Oct 1998 (NewsBank text PDF)"
     }
    ]
   },
@@ -749,8 +753,12 @@
    "sampling": null,
    "weighting": null,
    "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5, so the discrepancy remains documented. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
+   "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5. The 24 March SMH report has Coalition 42, Labor 39.5, Democrats 13.5 and Others 5, after 21–22 March telephone fieldwork, differing on both date and figures. Those contemporary variants are retained, not harmonised or used as the retrospective row's exact-wave mode. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
    "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+     "label": "SMH, 24 Mar 1990 (21–22 Mar Morgan report; NewsBank text PDF)"
+    },
     {
      "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
      "label": "Morgan, 1990 final-poll table"
@@ -817,19 +825,23 @@
    "year": 1990,
    "firm": "Saulwick",
    "mode": "Telephone",
-   "modeTier": "era",
+   "modeTier": "stated",
    "sampling": null,
    "weighting": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The 28 February Canberra Times describes the preceding same-campaign Saulwick wave in The Age and SMH as a 'national telephone poll of 1000 voters on Monday night', supporting telephone only as an era method. That wave's n=1,000 and reported 6% undecided are not transferred to this final poll. Its exact sample, mode, selection design, weighting and undecided treatment are unstated, and the printed 99 is not completed with a missing point.",
+   "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+   "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The contemporaneous SMH article describes this same final wave as a 'national telephone poll of 2,000 voters', establishing its exact sample and telephone mode. Its selection design, weighting and undecided treatment remain unstated, and the printed 99 is not completed with an invented point. The separate 26 February wave's n=1,000 and 6% undecided are not transferred.",
    "sources": [
+    {
+     "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+     "label": "SMH, 24 Mar 1990 (NewsBank text PDF)"
+    },
     {
      "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
      "label": "Morgan, 1990 final-poll table"
     },
     {
      "url": "https://trove.nla.gov.au/newspaper/article/131182400",
-     "label": "Canberra Times, 28 February 1990 (telephone mode, era evidence)"
+     "label": "Canberra Times, 28 February 1990 (earlier wave)"
     }
    ]
   },

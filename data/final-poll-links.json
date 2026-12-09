@@ -133,13 +133,15 @@
   {
    "year": 1990,
    "firm": "Saulwick",
-   "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "title": "1990 final polls — Morgan retrospective, Appendix B, Table 2",
-   "publisher": "Saulwick / SMH / The Age, table reproduced by Roy Morgan Research",
-   "published": "1990-07-11",
+   "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+   "title": "LAST POLLS: LATE SWING IS ON — DEMOCRATS AND GREENS HOLD KEY",
+   "publisher": "Sydney Morning Herald (NewsBank text PDF)",
+   "published": "1990-03-24",
    "fieldStart": "1990-03-23",
    "fieldEnd": "1990-03-23",
-   "evidence": "Morgan's July 1990 Appendix B, Table 2 lists Saulwick's final poll on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; Morgan's footnote explicitly calls out that total. They are preserved verbatim, not renormalised by inventing an undecided point. The footnote also distinguishes the Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5). No national published 2PP, sample, mode or undecided treatment is supplied."
+   "n": 2000,
+   "corroboration": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+   "evidence": "The contemporaneous 24 March Sydney Morning Herald report explicitly calls this final poll a 'national telephone poll of 2,000 voters', establishing its sample and telephone mode. Morgan's July 1990 Appendix B, Table 2 independently preserves its primaries on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; the report and Morgan are not used to invent a missing point, an undecided share or a national 2PP. The Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5) remain distinct. Selection design, weighting and undecided treatment remain unstated."
   },
   {
    "year": 1993,
