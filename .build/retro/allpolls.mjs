@@ -28,6 +28,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { GOOGLE_TAG } from "../google-tag.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const read = (f) => fs.readFileSync(path.join(HERE, f), "utf8");
@@ -409,6 +410,7 @@ export function retroAllPolls({ dataset, shellPages, footer, siteUrl = "https://
   const html = `<!DOCTYPE html>
 <html lang="en-AU" class="mp-retro" data-ap-m="tpp">
 <head>
+${GOOGLE_TAG}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>auspol tracker – All polls, retro</title>

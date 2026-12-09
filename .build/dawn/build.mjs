@@ -35,6 +35,7 @@ import { resultsData, resultsMarkup, headHtml, CAVEAT } from "./results-data.mjs
 import { heroSlides, newestPublished, rowKey, rowQuestions, pubopCss, pubopApp } from "./po-data.mjs";
 import { ISSUES as ISSUE_NAMES } from "../issues-parse.mjs";
 import { themeHeadScript } from "./theme-toggle.mjs";
+import { ensureGoogleTag } from "../google-tag.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -247,8 +248,9 @@ export function buildDawn({ root = path.resolve(HERE, "..", ".."), assets = path
   const tickerStyle = `<style>\n${fs.readFileSync(path.join(HERE, "next-ticker.css"), "utf8")}</style>\n`;
   const withHead = (file, content) => (typeof content === "string" && file.endsWith("index.html")
     ? content.replace(/<title>[^<]*<\/title>\n/, (t) => t + headMeta(content, path.relative(root, path.dirname(file)), root)) : content);
-  const write = (file, raw, content = withHead(file, raw)) => writeFile(file, typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
-    ? content.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => (ticker ? tickerStyle : "") + themeStyle + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
+  const write = (file, raw, content = withHead(file, raw)) => {
+    const output = typeof content === "string" && file.endsWith("index.html") && content.includes('id="menu"')
+      ? content.replace("<head>", () => "<head>\n" + themeHeadScript).replace("</head>", () => (ticker ? tickerStyle : "") + themeStyle + "</head>").replace("</body>", () => `${ticker && `<script defer src="${path.relative(path.dirname(file), path.join(root, ticker))}"${path.basename(path.dirname(file)) === "economy" ? ' data-ticker="economy"' : ""}></script>\n`}<script>
 const clearPageNumber=(()=>{${menuShortcuts}
 return menuPageShortcuts(document.getElementById("menu"));})();
 </script>
@@ -257,7 +259,9 @@ return menuPageShortcuts(document.getElementById("menu"));})();
 menuThemeSwitch(document.getElementById("menu"));})();
 </script>
 </body>`)
-    : content);
+      : content;
+    return writeFile(file, typeof output === "string" && file.endsWith("index.html") ? ensureGoogleTag(output) : output);
+  };
   const D = JSON.parse(fs.readFileSync(path.join(assets, "dawn-data.json"), "utf8"));
   /* the hero's corner note: the poll-horizon backtest over the record's past terms */
   D.horizon = pollHorizon(JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")));

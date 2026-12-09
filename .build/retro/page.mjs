@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { retroPages, RT_ICON, RT_FLAG, RT_HOUSE } from "./allpolls.mjs";
+import { GOOGLE_TAG } from "../google-tag.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const read = (f) => fs.readFileSync(path.join(HERE, f), "utf8");
@@ -50,6 +51,7 @@ export function retroPage(o) {
   return `<!DOCTYPE html>
 <html lang="en-AU" class="mp-retro">
 <head>
+${GOOGLE_TAG}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>auspol tracker – ${esc(o.title)}, retro</title>

@@ -70,6 +70,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
+import { ensureGoogleTag } from "./google-tag.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
@@ -534,7 +535,7 @@ export function applyShell(html, opts = {}) {
   h = REGION("footer").test(h) ? h.replace(REGION("footer"), footer) : h.replace(/\n?<\/body>/, `\n${footer}\n</body>`);
   // the skip link's target: the page's <main>, which every satellite has
   if (!/id="sh-content"/.test(h)) h = h.replace(/<main(?![^>]*\bid=)/, '<main id="sh-content"');
-  return h;
+  return ensureGoogleTag(h);
 }
 
 // ---- the published files: stylesheet and script -------------------------------------

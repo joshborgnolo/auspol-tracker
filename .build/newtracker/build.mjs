@@ -27,6 +27,7 @@ import { rewriteTideArt } from "./tide-art.mjs";
 import { shellCss, shellJs, shellDrift, mainChrome } from "../site-shell.mjs";
 import { referencedAssets } from "../asset-refs.mjs";
 import { sunGlyph } from "./sun-glyph.mjs";
+import { ensureGoogleTag } from "../google-tag.mjs";
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -56,6 +57,7 @@ const VIC = process.env.BUILD_JUR === "vic";
 /* index.html, so a static host serves it at the site root with no config and
    no redirect. The name is the deploy contract, not a description. */
 const OUT = process.env.BUILD_OUT || (VIC ? path.join(ROOT, "vic", "index.html") : path.join(ROOT, "old", "index.html"));
+const writePage = (file, document) => writeAtomic(file, ensureGoogleTag(document));
 
 /* Where this page is published. Open Graph requires og:image and og:url to be
    ABSOLUTE – a relative path is invalid per the spec and Facebook, LinkedIn,
@@ -2075,7 +2077,7 @@ const withScriptPreloads = (doc) => {
        folder down), so its script srcs re-root accordingly */
     doc = doc.replace(/src="\.\.\/assets\//g, 'src="../../assets/');
     fs.mkdirSync(path.join(BASE_DIR, t.id), { recursive: true });
-    writeAtomic(path.join(BASE_DIR, t.id, "index.html"), withScriptPreloads(doc));
+    writePage(path.join(BASE_DIR, t.id, "index.html"), withScriptPreloads(doc));
   }
   console.log(`  + ${tabs.map((t) => (VIC ? "vic/" : "") + t.id + "/").join(", ")} · one document per tab`);
 }
@@ -2092,7 +2094,7 @@ if (!VIC) {
   const { html: retroHtml, data: retroD } = retroAllPolls({ dataset: fs.readFileSync(DA(DATASET), "utf8"), shellPages: shellPages(), footer, siteUrl: PAGE_URL, built: grabLatest().publishedISO });
   const dir = path.join(path.dirname(OUT), "allpolls", "retro");
   fs.mkdirSync(dir, { recursive: true });
-  writeAtomic(path.join(dir, "index.html"), retroHtml);
+  writePage(path.join(dir, "index.html"), retroHtml);
   console.log(`  + allpolls/retro/ · the retro All polls page, ${retroD.rows.length} polls`);
 }
 /* ---- 5a''. the retro Now, Past cycles and Info pages ---------------------
@@ -2121,7 +2123,7 @@ if (!VIC) {
     const inf = retroInfo({ root: base, dataset, shellPages: shellPages(), footer, siteUrl: PAGE_URL, runner });
     for (const [rel, html] of [["retro", now.html], [path.join("cycles", "retro"), cyc.html], [path.join("info", "retro"), inf.html]]) {
       fs.mkdirSync(path.join(base, rel), { recursive: true });
-      writeAtomic(path.join(base, rel, "index.html"), html);
+      writePage(path.join(base, rel, "index.html"), html);
     }
     console.log(`  + retro/, cycles/retro/, info/retro/ · the retro Now, Past cycles and Info pages, ${now.panels.length} + ${cyc.panels.length} panels, ${inf.terms.length} entries`);
   } catch (e) {
@@ -2239,7 +2241,7 @@ const LATE_MODULES = ["data-late", "data-vic-late", "pv-agg", "a11e1559-f455-44d
 }
 html = withScriptPreloads(html);
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
-writeAtomic(OUT, html);
+writePage(OUT, html);
 if (VIC) {
   const vsize = fs.statSync(OUT).size;
   console.log(`built ${path.relative(ROOT, OUT)} · ${(vsize / 1024 / 1024).toFixed(2)} MB raw · ${(zlibVic.gzipSync(html, { level: 6 }).length / 1024).toFixed(0)} KB gzipped`);
