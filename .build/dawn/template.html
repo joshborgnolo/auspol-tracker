@@ -1109,7 +1109,7 @@ function chart(o){
   svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare&&e.pointerType!=='mouse'&&mode==='stop'&&cur===h[1])down.go=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
-    if(picked(e)){svg.style.cursor='pointer';return}
+    if(picked(e)){svg.style.cursor='pointer';clear();return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
       svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k)||(h[0]==='stop'&&o.stopGo&&L.S.compare))?'pointer':'';
@@ -1414,7 +1414,7 @@ function tppScene(narrow,W=600){
       if(main==='on'&&DATA.pubOn.length)extras.push({id:'pub',color:RCOL.on,pts:DATA.pubOn.map(r=>({x:ymX(r[0]),y:r[1]})).filter(p=>p.x>=x0),w:2,dash:'5 4',thin:true,name:'Published'});
     }
     if(curOnly&&CMP_EXT){
-      if(main==='lnp'){if(EXT.kb)extras.push({id:'kb',color:'var(--kb)',pts:EXT.kb.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});if(EXT.bt)extras.push({id:'bt',color:'var(--bt)',pts:EXT.bt.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'BludgerTrack'})}
+      if(main==='lnp'){if(EXT.kb)extras.push({id:'kb',color:'var(--kb)',pts:EXT.kb.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});if(EXT.bt)extras.push({id:'bt',color:'var(--bt)',pts:EXT.bt.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bowe'})}
       else if(EXT.kbsh)extras.push({id:'kb',color:'var(--kb)',pts:EXT.kbsh.map(([x,y])=>({x,y})).filter(p=>p.x>=x0),w:1.5,thin:true,name:'Bonham'});
     }
     S.lines.push(...extras);
@@ -1428,9 +1428,9 @@ function tppScene(narrow,W=600){
       S.stops.push({x:GX[i],label:fdate(G[i]),sub:ev?ev.s:'',items})}
     const mv=M.pts[M.pts.length-1].y,ov=O.pts[O.pts.length-1].y;
     const mc=curOnly?main:'lnp',oc=curOnly?OTH:'on',ab=c=>'v '+(c==='lnp'?'L/NP':'ON');
-    /* in a window of this term only, each end is a tag that picks its contest (the tpp chart's pick) */
+    /* outside estimates cover the selected contest, so its tag is the only switch offered there */
     const tag=curOnly&&hasTppRival(),mk=(c,y)=>({color:RCOL[c],y,name:'v '+RNAME[c],abbr:ab(c),v:y,...(tag?{key:c,pressed:c===mc,pill:true,aria:'Show Labor v '+RNAME[c]}:{})});
-    S.ends=[mk(mc,mv),mk(oc,ov)];
+    S.ends=[mk(mc,mv),...(tag&&CMP_EXT?[]:[mk(oc,ov)])];
     if(tag)S.endGap=narrow?24:46;
     S.endX=NOWX;
   }
@@ -1679,11 +1679,11 @@ document.addEventListener('keydown',e=>{if(CMP&&e.key==='Escape'){e.preventDefau
 new ResizeObserver(()=>{if(CMP)drawCompare()}).observe(cmpFig);
 
 /* ---------- section 3: Labor's two-party vote, week by week ---------- */
-/* the two end tags pick the contest: both lines are always drawn, the picked one with its band and dots */
+/* the end tags pick the contest: both lines are always drawn, the picked one with its band and dots */
 const tppTags=()=>{const [a]=winRange(WIN,'');return a>=CUR.a-1e-6&&hasTppRival()};
 const tpp=chart({fig:$('#tpp-fig'),svg:$('#tpp-svg'),scene:tppScene,words:()=>winWords(WIN,''),
   pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)},
-  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+', tap the other tag to switch':''});
+  mode:()=>tppTags()?'Labor v '+RNAME[RIV]+(CMP_EXT?'':', tap the other tag to switch'):''});
 const charts=[votes,tpp];
 paintWinBars();
 /* does the window reach into this term? a past term's window ends on the election that opened it */
@@ -1731,7 +1731,7 @@ function paintKeys(){
   const items=[];
   if(CMP_PUB&&cur)items.push(`<span><i class="sw dash" style="--c:${RCOL[rival]}"></i> Pollsters’ published figures</span>`);
   if(CMP_EXT&&cur){
-    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗︎</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>BludgerTrack ${last(EXT.bt)} ↗︎</a>`)}
+    if(rival==='lnp'){if(EXT.kb)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kb)} ↗︎</a>`);if(EXT.bt)items.push(`<a href="https://${esc(EXT.btFeed||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--bt)"></i>Bowe ${last(EXT.bt)} ↗︎</a>`)}
     else if(EXT.kbsh)items.push(`<a href="https://${esc(EXT.kbSite||'')}" target="_blank" rel="noopener"><i class="sw" style="--c:var(--kb)"></i>Bonham ${last(EXT.kbsh)} ↗︎</a>`);
   }
   extKey.innerHTML=items.join('');extKey.hidden=!items.length;

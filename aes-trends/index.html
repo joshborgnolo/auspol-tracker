@@ -1322,7 +1322,7 @@ function chart(o){
   svg.addEventListener('pointerdown',e=>{if(!L)return;if(picked(e)){down=null;return}clearTimeout(tmo);clearTimeout(dwell);down={x:e.clientX,y:e.clientY,moved:false};const h=hit(e.clientX,e.clientY,e.pointerType!=='mouse');if(h&&h[0]==='peer'&&(e.pointerType==='mouse'||(mode==='peer'&&cur[0]===h[1][0])))down.peer=L.S.peers[h[1][0]].key;if(h&&h[0]==='dot'&&mode==='dot'&&e.pointerType!=='mouse'&&L.dots[cur]&&L.dots[cur].poll===L.dots[h[1]].poll&&L.dots[h[1]].poll.k)down.again=true;if(h&&h[0]==='stop'&&o.stopGo&&L.S.compare&&e.pointerType!=='mouse'&&mode==='stop'&&cur===h[1])down.go=true;if(h)show(h[0],h[1])});
   svg.addEventListener('pointermove',e=>{
     if(!L)return;
-    if(picked(e)){svg.style.cursor='pointer';return}
+    if(picked(e)){svg.style.cursor='pointer';clear();return}
     if(e.pointerType==='mouse'&&!e.buttons){
       clearTimeout(dwell);const h=hit(e.clientX,e.clientY,false);
       svg.style.cursor=h&&(h[0]==='peer'||(h[0]==='dot'&&L.dots[h[1]].poll.k)||(h[0]==='stop'&&o.stopGo&&L.S.compare))?'pointer':'';
