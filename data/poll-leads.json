@@ -102,19 +102,23 @@
       "status": "filed"
     },
     {
-      "year": 1979,
-      "house": "Saulwick (Age Poll)",
-      "fieldwork": "not found (Nov '79 label; issue articles of the same 2,000-voter wave ran 22 Oct-12 Nov 1979)",
-      "seen": "'Nov 79' wave 41.8/49.4/4.6/4.2 (Lib-NCP/ALP/Dem/others, don't-knows distributed), read from the history table in The Age 9 Sep 1981 p18; its own vote-intention article and fieldwork dates not found. An earlier 'Sept 79' wave exists (NSW column 42.1/50.0/5.7/1.8 in The Age 28 Apr 1980 p3) but its national figures were not found.",
-      "source": "The Age 9 Sep 1981 p18; 28 Apr 1980 p3; issue articles 22 Oct 1979 p6, 29 Oct p4, 5 Nov p16, 12 Nov p4",
-      "why": "no fieldwork date; the vote article (probably mid-Oct to early Nov 1979) did not surface in OCR search, so browse The Age pages 1-6 for 15-26 Oct 1979 and 2-9 Nov 1979"
-    },
-    {
       "year": "1982-83",
       "house": "Saulwick (Age Poll)",
       "seen": "after the 28-29 Aug 1982 wave, Age Poll issue articles ran 20 Sep, 4 Oct, 18 Oct, 2 Nov, 15 Nov and 22 Nov 1982 (2,000 voters) but no vote-intention table was found; nothing found Dec 1982-4 Mar 1983 either",
       "source": "The Age pages on newspapers.com (search index only)",
       "why": "OCR search surfaces only 'Age Poll' mentions; a vote-intention wave in that window, if one ran, needs a page-by-page browse"
+    },
+    {
+      "year": "1978-79",
+      "house": "Saulwick (Herald Survey, SMH/Age)",
+      "seen": "filed 2026-12-10/11: 18-19 Mar 1978 (SMH 17 Apr 1978 p1), 18-19 Nov 1978 (SMH 2 Dec p1), 21-22 Apr 1979 (SMH 11 May p1), 15-16 Sep 1979 (SMH 2 Oct p1), 17-18 Nov 1979 (SMH 1 Dec p1; the Age's 'Nov 79' wave)",
+      "source": "The Sydney Morning Herald page images on newspapers.com",
+      "status": "filed"
+    },
+    {
+      "year": "1979-80",
+      "house": "Saulwick",
+      "why": "the Age's 15 Oct-19 Nov 1979 omnibus articles (n=2,000) are issue stories from the same Nov 1979 wave or an October fieldwork; no separate vote article found. The Age Oct 1979 pages 1-3 did not open in the viewer."
     }
   ]
 }
