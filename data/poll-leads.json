@@ -119,6 +119,18 @@
       "year": "1979-80",
       "house": "Saulwick",
       "why": "the Age's 15 Oct-19 Nov 1979 omnibus articles (n=2,000) are issue stories from the same Nov 1979 wave or an October fieldwork; no separate vote article found. The Age Oct 1979 pages 1-3 did not open in the viewer."
+    },
+    {
+      "year": "1978-80",
+      "house": "McNair Anderson (APOP Gallup)",
+      "seen": "filed 2026-12-11: Oct 1978 (SMH 22 Oct 1978 p23), Aug 1979 (SMH 18 Aug p1), Oct 1979 (SMH 23 Oct p10), May 1980 primary-only (SMH 21 May p3), Sep 1980 (SMH 21 Sep p2)",
+      "status": "filed"
+    },
+    {
+      "year": 1983,
+      "house": "McNair Anderson (APOP Gallup)",
+      "why": "Final wave, phone poll Thu 3 and Fri 4 Mar 1983 (Labor 51, Govt 43, Dems 5, others 1), SMH Sat 5 Mar 1983 p1, newspapers.com image 123937282. Within 14 days of the election: needs the user's download as a hosted scan; row held back.",
+      "status": "needs user download"
     }
   ]
 }
