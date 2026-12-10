@@ -14980,6 +14980,21 @@
         "tppEra": "1977"
       },
       {
+        "date": "1980-04-13",
+        "firm": "Saulwick",
+        "lnp": 41.7,
+        "alp": 48.1,
+        "grn": null,
+        "onp": null,
+        "dem": 5.5,
+        "dlp": null,
+        "oth": 4.7,
+        "sample": 2000,
+        "tpp_alp": 53,
+        "tpp_lnp": 47,
+        "tppEra": "1977"
+      },
+      {
         "date": "1980-05-07",
         "firm": "Morgan",
         "lnp": 45,
@@ -15104,6 +15119,21 @@
         "tpp_lnp": null,
         "tpp_alp": null,
         "primaryOnly": true
+      },
+      {
+        "date": "1980-09-28",
+        "firm": "Saulwick",
+        "lnp": 38.7,
+        "alp": 54.6,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 0.7,
+        "sample": 2000,
+        "tpp_lnp": 42.6,
+        "tpp_alp": 57.4,
+        "tppEra": "1977"
       },
       {
         "date": "1980-10-05",
@@ -15412,6 +15442,21 @@
         "oth": 3,
         "tpp_lnp": 44.6,
         "tpp_alp": 55.4,
+        "tppEra": "1980"
+      },
+      {
+        "date": "1981-08-23",
+        "firm": "Saulwick",
+        "lnp": 32.7,
+        "alp": 52.6,
+        "grn": null,
+        "onp": null,
+        "dem": 13,
+        "dlp": null,
+        "oth": 1.7,
+        "sample": 2000,
+        "tpp_alp": 60.6,
+        "tpp_lnp": 39.4,
         "tppEra": "1980"
       },
       {
@@ -68320,7 +68365,7 @@
     "1977|Saulwick": "The Age Poll, conducted for the Age by Irving Saulwick and Associates (Age, 9 Dec 1977, p1; 12 Dec, p15): Liberal/NCP 47.0, Labor 39.7, Democrats 10.8, DLP 0.8, others 1.7. Sampled the weekend of 3-4 December and re-interviewed 228 voters on Wednesday 7 December, who had been interviewed the previous weekend. The date is the end of the re-interview. 2PP is implied last-election-flows (FLOW_ERAS[1975]). [1977-11-27] The earlier Age/Sydney Morning Herald poll (Irving Saulwick and Associates), fieldwork the weekend of 26-27 November 1977 and published 30 November, as the Canberra Times of 1 December (page 1) reports it: Liberal-NCP 44.3, Labor 42.9, Democrats 9.7, DLP 1.6, others 1.5 after don't-knows were distributed, and 51.4 Government, 48.6 Labor on 2PP (the 7 December wave filed above is the later one). The NSW sub-sample was 746; the national sample is not printed.",
     "1998|ARS": "The Age of 5 October 1998 (p4, 'Now for a rare win: the tipsters get it right') tabulates the Bulletin's ARS poll as Coalition 40, Labor 39 and 49.5/50.5 on two-party; the 40/38 and 50 used here are from Morgan's exact-wave table of 30 September–1 October. The Age table prints no sample size.",
     "1998|Quadrant": "The Age of 5 October 1998 (p4) tabulates Quadrant as Coalition 41, Labor 43 and 49/51 on two-party, which matches the 29 September wave; the 42/42 and 50/50 used here are the later 30 September–1 October wave in Morgan's exact-wave table. The Age table prints no sample size.",
-    "1980|Saulwick": "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such.",
+    "1980|Saulwick": "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such. [1980-04-13] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 12-13 April 1980 among 2,000 voters of voting age in all States and the ACT, published in The Age of 28 April 1980 (page 3, voting intentions) and 29 April (page 4, leaders' ratings): Liberal/NCP 41.7, Labor 48.1, Australian Democrats 5.5, others 4.7 (the Age's own later table groups the DLP with others), the don't-knows distributed in line with each party's existing support, as the Age's table of 9 September 1981 (page 18) lists it. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). [1980-09-28] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 27-28 September 1980 among 2,000 voters and published in The Age of 4 October 1980 (page 1, 'Poll shows Labor is...'): Liberal/NCP 38.7, Labor 54.6, Australian Democrats 6.0, others 0.7, and 57.4 Labor / 42.6 Coalition 'after preference distribution' as printed. The Age cautions that the sample over-represented blue-collar workers (a sampling anomaly that it says overstated Labor and understated the coalition) and offers 53 Labor / 40 Liberal-NCP as closer to the true figures; the row keeps the printed table.",
     "1980|McNair Anderson": "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Sydney Morning Herald, 17 Oct 1980, p1 lists it with the ANOP marginal-seats poll as one of 'two other check-back polls published today', so it re-interviewed earlier respondents, and says the McNair Gallup poll has Labor 'holding its lead of 53 pc-47 pc', separately from the Age Poll's 54.2. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. These toplines equal the 10 October wave's; it is filed as its own wave because two papers report it, a week later, as a fresh check-back poll, though no report prints its fieldwork. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date. [1980-10-05] The earlier McNair Gallup poll, published in the Melbourne Sun News-Pictorial on 10 October 1980 and reported by the Canberra Times of 11 October (page 1): ALP 49, Liberal-NCP 43, Democrats 6, others 2, and 53 Labor, 47 Coalition after minor-party preferences. It pools the weekends of 27-28 September and 4-5 October; the report gives the 4-5 October weekend alone as about 51-49 on 2PP, without primaries. The row is dated by the second weekend. No sample size is printed.",
     "2004|Galaxy": "The earlier 2004 waves (2004-07-24, 2004-08-07, 2004-08-21, 2004-08-27, 2004-09-18) come from the aeforecasts mirror: Labor and Coalition primaries and the 2PP as upstream prints them, with its Other column (Greens included) held in oth and no Greens share. Upstream marks the primaries of 2004-07-24, 2004-09-18 as estimated. Dates are upstream's midpoints.",
     "1975|McNair Anderson": "[1975-11-27] The McNair poll published on Thursday 27 November 1975, as the Canberra Times of 29 November (page 2) reports it: Liberal-NCP 51 per cent, Labor 42. No Democrat or other figure, fieldwork dates, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the publication date.",
@@ -68331,7 +68376,7 @@
     "1996|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"Morgan Phone\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints.",
     "1998|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"F2F Morgan\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints.",
     "1984|Saulwick": "[1984-11-11] The earlier Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), with fieldwork printed as November 2-4 and 9-11 in the Herald's 23 November 1984 table (page 6, hosted here): Labor 55, Liberal/National 36, Democrats 8, others 1. The report prints no 2PP or sample size for this wave, so the 2PP is the implied one under the 1983 flows. The date is the end of the second fieldwork block; the table gives one set of figures for both. [1984-11-18] The latest Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), taken the weekend of 16-18 November 1984 among 2,000 voters, published 23 November (page 6, hosted here): Labor 55, Liberal/National 38, Democrats 6, others 1, and 58 Labor, 42 Coalition on two-party, as the Herald prints it. Interview mode and the treatment of undecided voters are not stated.",
-    "1983|Saulwick": "[1981-05-03] The Age Poll (Irving Saulwick and Associates, for The Age), interviewed the weekend of 2-3 May 1981 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in The Age of 20 May 1981 (page 4): Liberal/NCP 40.3, Labor 49.9, Australian Democrats 8.4, others 1.4, and Labor 55, Government parties 45 on a two-party basis from second preferences. The date is the end of the fieldwork weekend. Interview mode is not stated. [1981-11-22] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 21-22 November 1981 and published in The Age of 9 December 1981 (page 4): Liberal/NCP 38.8, Labor 50.5, Australian Democrats 9.2, others 1.5 (the table's Voting Intentions 1). The sample size and a printed 2PP were not read from the page, so 2PP is implied by the 1980 flows. The date is the second fieldwork day. [1982-05-02] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 1-2 May 1982 among 2,000 voters and published in The Age of 14 May 1982 (page 4): Liberal/NCP 40.4, Labor 49.3, Australian Democrats 8.8, others 1.5. No 2PP was read from the page, so it is implied by the 1980 flows. [1982-08-29] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 28-29 August 1982 among 2,000 voters, 10-11 days after the Budget, published in The Age of 11 September 1982 (page 6): Liberal/NCP 41.7, Labor 48.3, Australian Democrats 8.8, others 1.2. No 2PP was read from the page, so it is implied by the 1980 flows."
+    "1983|Saulwick": "[1981-05-03] The Age Poll (Irving Saulwick and Associates, for The Age), interviewed the weekend of 2-3 May 1981 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in The Age of 20 May 1981 (page 4): Liberal/NCP 40.3, Labor 49.9, Australian Democrats 8.4, others 1.4, and Labor 55, Government parties 45 on a two-party basis from second preferences. The date is the end of the fieldwork weekend. Interview mode is not stated. [1981-11-22] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 21-22 November 1981 and published in The Age of 9 December 1981 (page 4): Liberal/NCP 38.8, Labor 50.5, Australian Democrats 9.2, others 1.5 (the table's Voting Intentions 1). The sample size and a printed 2PP were not read from the page, so 2PP is implied by the 1980 flows. The date is the second fieldwork day. [1982-05-02] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 1-2 May 1982 among 2,000 voters and published in The Age of 14 May 1982 (page 4): Liberal/NCP 40.4, Labor 49.3, Australian Democrats 8.8, others 1.5. No 2PP was read from the page, so it is implied by the 1980 flows. [1982-08-29] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 28-29 August 1982 among 2,000 voters, 10-11 days after the Budget, published in The Age of 11 September 1982 (page 6): Liberal/NCP 41.7, Labor 48.3, Australian Democrats 8.8, others 1.2. No 2PP was read from the page, so it is implied by the 1980 flows. [1981-08-23] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 22-23 August 1981 among 2,000 voters of voting age in all States and the ACT and published in The Age of 9 September 1981 (page 18, 'Federal Labor vote rises'): with the don't-knows (8.5 per cent) distributed in line with each party's existing support, Labor 52.6, Liberal/NCP 32.7, Australian Democrats 13, others 1.7 (raw: Labor 48.1, Liberal-NCP 30.0, Democrats 11.9, others 1.5). No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1980]). The same weekend's Victorian state poll ran in the Age of 7 and 8 September."
   },
   "fallbackApproval": [
     {

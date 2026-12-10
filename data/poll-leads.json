@@ -1,97 +1,120 @@
 {
- "_note": "Polls found but not filed, and open questions, kept so a later pass can pick them up. Each lead says what was seen, where, and why it was not filed. Nothing here is on the site. Written 2026-12-10. The companion data/poll-gaps-1987-2004.csv lists the polls the outside checklists (aeforecasts mirror, Newspoll, ACNielsen, AGB McNair and Galaxy CSVs) document for 1987-2004 that are still not in cyclePolls; about 37 of its rows are false positives (Newspoll waves dated by fieldwork midpoint upstream, by Sunday publication here, so 8-11 days apart).",
- "leads": [
-  {
-   "year": 1980,
-   "house": "Saulwick",
-   "fieldwork": "27-28 Sep",
-   "published": "1980-10-04",
-   "seen": "Labor 54.6 on primaries and 57.4 on 2PP; no Coalition figure",
-   "source": "Canberra Times 4 Oct 1980, p1 (data/CanberraTimes_1980-10-04_page-1_polls.pdf)",
-   "why": "no L-NP primary printed"
-  },
-  {
-   "year": 1977,
-   "house": "Gallup/McNair",
-   "fieldwork": "mid-Nov",
-   "seen": "51.5-48.5 on 2PP only",
-   "source": "Canberra Times, Nov 1977",
-   "why": "2PP only, no primaries"
-  },
-  {
-   "year": 1983,
-   "house": "ANOP",
-   "published": "1983-02-17",
-   "seen": "poll in the Financial Review",
-   "source": "Canberra Times 18 Feb 1983, p2",
-   "why": "no vote share printed"
-  },
-  {
-   "year": 1983,
-   "house": "Levitta (telephone)",
-   "seen": "telephone poll",
-   "source": "Canberra Times, Feb 1983",
-   "why": "no vote share printed"
-  },
-  {
-   "year": 1984,
-   "house": "Spectrum",
-   "fieldwork": "10-11 Nov and 17-18 Nov",
-   "seen": "reported only in part",
-   "source": "Canberra Times, Nov 1984",
-   "why": "incomplete figures"
-  },
-  {
-   "year": 1984,
-   "house": "McNair/APOP (Melbourne Herald)",
-   "seen": "table averages of seven 1984 waves",
-   "source": "Melbourne Herald 14 Nov 1984 table (not on newspapers.com; not yet found). The SMH 23 Nov 1984 p6 page (now hosted as data/Polls_SMH_1984-11-23_page-6.pdf) turned out to be the Saulwick Herald Survey, filed as two 1984 Saulwick waves, not the APOP table.",
-   "why": "per-wave APOP figures unseen; only the Herald's own table would give them"
-  },
-  {
-   "year": "1980-83",
-   "house": "Saulwick",
-   "seen": "Age Poll (Saulwick) federal waves filed 2026-12-10: 2-3 May 1981, 21-22 Nov 1981, 1-2 May 1982, 28-29 Aug 1982 (from The Age 20 May 1981 p4, 9 Dec 1981 p4, 14 May 1982 p4, 11 Sep 1982 p6, newspapers.com)",
-   "source": "Age/SMH Saulwick tables, 1980-83 term (not yet downloaded). Re-read 2026-12-10 against The Age 14 May 1982 p4 (newspapers.com): the printed table gives May 1982 as 40.4/49.3/8.8/1.5 (the filed row is right), and prints the Oct 1980, May 1981, Aug 1981 and Nov 1981 columns, matching the filed rows.",
-   "why": "Not found: (a) the Aug 1981 wave (table: Lib/NCP 32.7, ALP 52.6, Dem 13.0, oth 1.7; its own article not indexed on newspapers.com, publication date unknown); (b) Sept 1979, Nov 1979, Apr 1980 and Sep 1980 waves (figures only seen in the 20 May 1981 table, no dates); (c) any Age Poll voting-intention wave between Sep 1982 and the Mar 1983 election: Oct/Nov 1982 Age Poll pages read (25 Oct p9, 1 Nov p15, 22 Nov p15) were topical tables only. Searched \"Age Poll\" on newspapers.com for 12 Dec 1982 - 5 Mar 1983: the only hit is a Liberal advertisement on p14 of 5 Mar 1983, so no national wave in the last three months is indexed. Aug-Sep 1981: the 5 and 7-14 Sep 1981 Age Poll pages are the Victorian state poll (544 voters, 22-23 Aug), not the national wave; the Aug 1981 national article is still unfound (the table column is headed 'Aug. 81', so fieldwork was in August). A board final (within 14 days of 5 Mar 1983) was not found, so nothing is held back.",
-   "status": "partly filled 2026-12-10"
-  },
-  {
-   "year": 1980,
-   "house": "McNair Gallup",
-   "seen": "the 17 Oct 1980 wave (filed) has the same 49/43 and 53-47 as the 10 Oct wave (filed, pooled 27-28 Sep and 4-5 Oct)",
-   "source": "SMH 17 Oct 1980 p1 (data/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
-   "why": "The SMH of 17 Oct (p1) calls the McNair Gallup and the ANOP marginal-seats polls 'two other check-back polls published today', i.e. a fresh re-interview, and both papers report it a week after the 10 Oct wave. The identical 49/43 and 53-47 are unexplained but not evidence of a republication. No fieldwork or sample is printed for the 17 Oct wave; the Sun News-Pictorial itself is not available.",
-   "status": "closed 2026-12-10: kept as two separate waves"
-  },
-  {
-   "year": "1982, 1972-74",
-   "house": "all non-Morgan",
-   "seen": "nothing usable found",
-   "why": "Canberra Times search index is thin; SMH/Age on newspapers.com hold the tables but only as page images"
-  },
-  {
-   "year": 1993,
-   "house": "AGB McNair",
-   "fieldwork": "early Feb (upstream midpoint 3 Feb)",
-   "seen": "Labor 43, Coalition 44, Democrats 3, others 10; its Prime Minister rating is already in cycleApproval",
-   "source": "data/bonham-additional-aeforecasts.csv",
-   "why": "no newspaper report found to check it against"
-  },
-  {
-   "year": 1984,
-   "house": "Saulwick (Herald Survey)",
-   "seen": "two waves filed from the SMH 23 Nov 1984 p6 table: 16-18 Nov (55/38/6/1, 58-42 printed, n=2,000) and 2-4 and 9-11 Nov (55/36/8/1)",
-   "status": "filed 2026-12-10",
-   "source": "data/Polls_SMH_1984-11-23_page-6.pdf",
-   "why": "earlier 1984 Saulwick waves, if the Age/SMH ran them, remain unseen"
-  },
-  {
-   "year": 1981,
-   "house": "Saulwick (Age Poll) Victorian state",
-   "seen": "Victorian state voting intentions, Nov 1981, May 1981, Sep 1981",
-   "source": "The Age 7 Dec 1981 p4",
-   "why": "state poll, not federal"
-  }
- ]
+  "_note": "Polls found but not filed, and open questions, kept so a later pass can pick them up. Each lead says what was seen, where, and why it was not filed. Nothing here is on the site. Written 2026-12-10. The companion data/poll-gaps-1987-2004.csv lists the polls the outside checklists (aeforecasts mirror, Newspoll, ACNielsen, AGB McNair and Galaxy CSVs) document for 1987-2004 that are still not in cyclePolls; about 37 of its rows are false positives (Newspoll waves dated by fieldwork midpoint upstream, by Sunday publication here, so 8-11 days apart).",
+  "leads": [
+    {
+      "year": 1980,
+      "house": "Saulwick",
+      "fieldwork": "27-28 Sep",
+      "published": "1980-10-04",
+      "seen": "Labor 54.6 on primaries and 57.4 on 2PP; no Coalition figure",
+      "source": "Canberra Times 4 Oct 1980, p1 (data/CanberraTimes_1980-10-04_page-1_polls.pdf)",
+      "why": "no L-NP primary printed",
+      "status": "filed 2026-12-10 from The Age 4 Oct 1980 p1 (27-28 Sep, 38.7/54.6/6.0/0.7, 57.4 2PP printed)"
+    },
+    {
+      "year": 1977,
+      "house": "Gallup/McNair",
+      "fieldwork": "mid-Nov",
+      "seen": "51.5-48.5 on 2PP only",
+      "source": "Canberra Times, Nov 1977",
+      "why": "2PP only, no primaries"
+    },
+    {
+      "year": 1983,
+      "house": "ANOP",
+      "published": "1983-02-17",
+      "seen": "poll in the Financial Review",
+      "source": "Canberra Times 18 Feb 1983, p2",
+      "why": "no vote share printed"
+    },
+    {
+      "year": 1983,
+      "house": "Levitta (telephone)",
+      "seen": "telephone poll",
+      "source": "Canberra Times, Feb 1983",
+      "why": "no vote share printed"
+    },
+    {
+      "year": 1984,
+      "house": "Spectrum",
+      "fieldwork": "10-11 Nov and 17-18 Nov",
+      "seen": "reported only in part",
+      "source": "Canberra Times, Nov 1984",
+      "why": "incomplete figures"
+    },
+    {
+      "year": 1984,
+      "house": "McNair/APOP (Melbourne Herald)",
+      "seen": "table averages of seven 1984 waves",
+      "source": "Melbourne Herald 14 Nov 1984 table (not on newspapers.com; not yet found). The SMH 23 Nov 1984 p6 page (now hosted as data/Polls_SMH_1984-11-23_page-6.pdf) turned out to be the Saulwick Herald Survey, filed as two 1984 Saulwick waves, not the APOP table.",
+      "why": "per-wave APOP figures unseen; only the Herald's own table would give them"
+    },
+    {
+      "year": "1980-83",
+      "house": "Saulwick",
+      "seen": "Age Poll (Saulwick) federal waves filed 2026-12-10: 2-3 May 1981, 21-22 Nov 1981, 1-2 May 1982, 28-29 Aug 1982 (from The Age 20 May 1981 p4, 9 Dec 1981 p4, 14 May 1982 p4, 11 Sep 1982 p6, newspapers.com)",
+      "source": "Age/SMH Saulwick tables, 1980-83 term (not yet downloaded). Re-read 2026-12-10 against The Age 14 May 1982 p4 (newspapers.com): the printed table gives May 1982 as 40.4/49.3/8.8/1.5 (the filed row is right), and prints the Oct 1980, May 1981, Aug 1981 and Nov 1981 columns, matching the filed rows.",
+      "why": "Not found: (a) the Aug 1981 wave (table: Lib/NCP 32.7, ALP 52.6, Dem 13.0, oth 1.7; its own article not indexed on newspapers.com, publication date unknown); (b) Sept 1979, Nov 1979, Apr 1980 and Sep 1980 waves (figures only seen in the 20 May 1981 table, no dates); (c) any Age Poll voting-intention wave between Sep 1982 and the Mar 1983 election: Oct/Nov 1982 Age Poll pages read (25 Oct p9, 1 Nov p15, 22 Nov p15) were topical tables only. Searched \"Age Poll\" on newspapers.com for 12 Dec 1982 - 5 Mar 1983: the only hit is a Liberal advertisement on p14 of 5 Mar 1983, so no national wave in the last three months is indexed. Aug-Sep 1981: the 5 and 7-14 Sep 1981 Age Poll pages are the Victorian state poll (544 voters, 22-23 Aug), not the national wave; the Aug 1981 national article is still unfound (the table column is headed 'Aug. 81', so fieldwork was in August). A board final (within 14 days of 5 Mar 1983) was not found, so nothing is held back.",
+      "status": "partly filled 2026-12-10"
+    },
+    {
+      "year": 1980,
+      "house": "McNair Gallup",
+      "seen": "the 17 Oct 1980 wave (filed) has the same 49/43 and 53-47 as the 10 Oct wave (filed, pooled 27-28 Sep and 4-5 Oct)",
+      "source": "SMH 17 Oct 1980 p1 (data/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
+      "why": "The SMH of 17 Oct (p1) calls the McNair Gallup and the ANOP marginal-seats polls 'two other check-back polls published today', i.e. a fresh re-interview, and both papers report it a week after the 10 Oct wave. The identical 49/43 and 53-47 are unexplained but not evidence of a republication. No fieldwork or sample is printed for the 17 Oct wave; the Sun News-Pictorial itself is not available.",
+      "status": "closed 2026-12-10: kept as two separate waves"
+    },
+    {
+      "year": "1982, 1972-74",
+      "house": "all non-Morgan",
+      "seen": "nothing usable found",
+      "why": "Canberra Times search index is thin; SMH/Age on newspapers.com hold the tables but only as page images"
+    },
+    {
+      "year": 1993,
+      "house": "AGB McNair",
+      "fieldwork": "early Feb (upstream midpoint 3 Feb)",
+      "seen": "Labor 43, Coalition 44, Democrats 3, others 10; its Prime Minister rating is already in cycleApproval",
+      "source": "data/bonham-additional-aeforecasts.csv",
+      "why": "no newspaper report found to check it against"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (Herald Survey)",
+      "seen": "two waves filed from the SMH 23 Nov 1984 p6 table: 16-18 Nov (55/38/6/1, 58-42 printed, n=2,000) and 2-4 and 9-11 Nov (55/36/8/1)",
+      "status": "filed 2026-12-10",
+      "source": "data/Polls_SMH_1984-11-23_page-6.pdf",
+      "why": "earlier 1984 Saulwick waves, if the Age/SMH ran them, remain unseen"
+    },
+    {
+      "year": 1981,
+      "house": "Saulwick (Age Poll) Victorian state",
+      "seen": "Victorian state voting intentions, Nov 1981, May 1981, Sep 1981",
+      "source": "The Age 7 Dec 1981 p4",
+      "why": "state poll, not federal"
+    },
+    {
+      "year": "1979-83",
+      "house": "Saulwick (Age Poll)",
+      "seen": "filed 2026-12-10: 12-13 Apr 1980 (41.7/48.1/5.5/4.7, The Age 28 Apr 1980 p3), 27-28 Sep 1980 (The Age 4 Oct 1980 p1), 22-23 Aug 1981 (32.7/52.6/13.0/1.7, The Age 9 Sep 1981 p18)",
+      "source": "newspapers.com page images",
+      "status": "filed"
+    },
+    {
+      "year": 1979,
+      "house": "Saulwick (Age Poll)",
+      "fieldwork": "not found (Nov '79 label; issue articles of the same 2,000-voter wave ran 22 Oct-12 Nov 1979)",
+      "seen": "'Nov 79' wave 41.8/49.4/4.6/4.2 (Lib-NCP/ALP/Dem/others, don't-knows distributed), read from the history table in The Age 9 Sep 1981 p18; its own vote-intention article and fieldwork dates not found. An earlier 'Sept 79' wave exists (NSW column 42.1/50.0/5.7/1.8 in The Age 28 Apr 1980 p3) but its national figures were not found.",
+      "source": "The Age 9 Sep 1981 p18; 28 Apr 1980 p3; issue articles 22 Oct 1979 p6, 29 Oct p4, 5 Nov p16, 12 Nov p4",
+      "why": "no fieldwork date; the vote article (probably mid-Oct to early Nov 1979) did not surface in OCR search, so browse The Age pages 1-6 for 15-26 Oct 1979 and 2-9 Nov 1979"
+    },
+    {
+      "year": "1982-83",
+      "house": "Saulwick (Age Poll)",
+      "seen": "after the 28-29 Aug 1982 wave, Age Poll issue articles ran 20 Sep, 4 Oct, 18 Oct, 2 Nov, 15 Nov and 22 Nov 1982 (2,000 voters) but no vote-intention table was found; nothing found Dec 1982-4 Mar 1983 either",
+      "source": "The Age pages on newspapers.com (search index only)",
+      "why": "OCR search surfaces only 'Age Poll' mentions; a vote-intention wave in that window, if one ran, needs a page-by-page browse"
+    }
+  ]
 }
