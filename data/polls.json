@@ -20836,17 +20836,6 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-01-23",
-        "firm": "AGB McNair",
-        "lnp": 42,
-        "alp": 43,
-        "grn": null,
-        "onp": null,
-        "oth": 15,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
         "date": "1993-01-24",
         "firm": "Newspoll",
         "lnp": 47,
@@ -20865,17 +20854,6 @@
         "grn": null,
         "onp": null,
         "oth": 14.5,
-        "tpp_lnp": null,
-        "tpp_alp": null
-      },
-      {
-        "date": "1993-02-01",
-        "firm": "AGB McNair",
-        "lnp": 41,
-        "alp": 45,
-        "grn": null,
-        "onp": null,
-        "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null
       },
@@ -21190,10 +21168,10 @@
         "tpp_alp": null
       },
       {
-        "date": "1993-04-17",
+        "date": "1993-04-15",
         "firm": "AGB McNair",
-        "lnp": 40,
-        "alp": 49,
+        "lnp": 39,
+        "alp": 50,
         "grn": null,
         "onp": null,
         "oth": 11,
@@ -21223,13 +21201,13 @@
         "tpp_alp": 54.5
       },
       {
-        "date": "1993-05-01",
+        "date": "1993-04-28",
         "firm": "AGB McNair",
         "lnp": 39,
-        "alp": 50,
+        "alp": 47,
         "grn": null,
         "onp": null,
-        "oth": 11,
+        "oth": 14,
         "tpp_lnp": null,
         "tpp_alp": null
       },
@@ -21254,17 +21232,6 @@
         "oth": 7.5,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
-      },
-      {
-        "date": "1993-05-15",
-        "firm": "AGB McNair",
-        "lnp": 39,
-        "alp": 47,
-        "grn": null,
-        "onp": null,
-        "oth": 14,
-        "tpp_lnp": null,
-        "tpp_alp": null
       },
       {
         "date": "1993-05-16",

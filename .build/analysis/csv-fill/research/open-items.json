@@ -1,0 +1,47 @@
+{
+ "rules": [],
+ "waves": [
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-05",
+   "field": "start",
+   "value": "1993-03-26",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-05",
+   "field": "sample",
+   "value": 2078,
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "interviews with 2078 electors"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-15",
+   "field": "sample",
+   "value": 2045,
+   "source": "https://trove.nla.gov.au/newspaper/article/126985892",
+   "quote": "in mid-April, used data from 2045 face-to-face interviews"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-28",
+   "field": "start",
+   "value": "1993-04-23",
+   "source": "https://trove.nla.gov.au/newspaper/article/126988868",
+   "quote": "on April 23 to 25, 30, and May 1 and 2"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-28",
+   "field": "sample",
+   "value": 2066,
+   "source": "https://trove.nla.gov.au/newspaper/article/126990297",
+   "quote": "The Bulletin poll relied on 2066 face-to-face interviews"
+  }
+ ],
+ "conflicts": [],
+ "unfilled": []
+}

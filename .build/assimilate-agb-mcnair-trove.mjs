@@ -77,17 +77,13 @@ const FILE = process.env.POLLS_JSON || "data/polls.json";
 
 /* [date, alp, lnp, minorsPrinted, troveArticleId, what-the-article-prints] */
 const ROWS = [
-  // cyclePolls.1993 — window (e1990 1990-03-24, e1993 1993-03-13]
-  ["1993-01-23", 43, 42, 15, "126971123",
-    "Labor 43 (down 2), Coalition 42, Democrats 3, Independents 6, others 6; n 2078"],
-  ["1993-02-01", 45, 41, 14, "126973231",
-    "ALP 45 (from 43), Coalition 41 (from 42), minor parties and Independents 14"],
+  // The 23 January, 1 February and 17 April write-ups report waves the aeforecasts
+  // import files at their fieldwork midpoints (12-30, 01-16, 04-05), so they are
+  // not rows here; the two below are dated to their waves' midpoints.
   // cyclePolls.1996 — window (e1993, e1996 1996-03-02]
-  ["1993-04-17", 49, 40, 6, "126982731",
-    "ALP 49 (down 1), Coalition 40 (up 2), Democrats 3, Independents 3; n 2078, face-to-face Mar 26–28/Apr 2–4"],
-  ["1993-05-01", 50, 39, 11, "126985892",
+  ["1993-04-15", 50, 39, 11, "126985892",
     "ALP 50 (up 1), Coalition 39 (down 1), Democrats 3, Independents 4, others 4; n 2045 mid-April"],
-  ["1993-05-15", 47, 39, 10, "126988868",
+  ["1993-04-28", 47, 39, 10, "126988868",
     "Labor 47 (down 3), Coalition 39, Democrats 4, independents and others 5; n 2066 Apr 23–May 2"],
   ["1993-06-23", 47, 40, 8, "127234419",
     "Labor 47 (up 1 since late May), Coalition 40 (down 1), Democrats 2, Independents 6"],
