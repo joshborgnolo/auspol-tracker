@@ -1019,7 +1019,7 @@
    "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
    "title": "Roy Morgan face-to-face series - Hirst's poll database (aeforecasts mirror)",
    "publisher": "aeforecasts (Hirst's database; file hosted here)",
-   "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no telephone wave's figures, unlike most of the 2001 and 2004 second-series rows (the 2004 one is not shown for that reason). Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan."
+   "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan."
   }
  ]
 }

@@ -10218,9 +10218,8 @@ const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)", "R
    "Roy Morgan (face-to-face)". The label comes from the upstream database's firm name ("F2F Morgan"),
    which no wave-level source confirms, so the other second-series finals stay off: the sourced 2001 final
    (Finding 3467, face-to-face) matches the row held as plain Morgan; the 1996 row is an earlier wave of
-   the same telephone series; and the 2004 row (3 Oct, primaries sum 104) carries the telephone row's
-   Labor and 2PP, as do most 2001 and 2004 second-series rows, so it looks mis-keyed upstream rather than
-   an independent reading. The leans and term lines still never read them. */
+   the same telephone series; and the 2001 and 2004 second-series rows were copies of telephone waves
+   with an unverified Coalition column and are held out (data/morgan-f2f-quarantine.json). The leans and term lines still never read them. */
 const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (face-to-face)"]);
 /* One value per house per election: both Roy Morgan series are one house, so the election's mean takes
    the average of the two as Morgan's single reading. Each series keeps its own row and ranking line. */

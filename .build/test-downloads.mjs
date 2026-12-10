@@ -137,7 +137,7 @@ const nearTwin = rows.find((r) => r.series === "past cycle" && r.house === "Reso
 assert.ok(nearTwin, "a past-cycle poll takes fieldwork and sample from its archive twin");
 
 const methods = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-methods.json"), "utf8")).polls;
-const canon = { Morgan: "Roy Morgan", Nielsen: "ACNielsen", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre" };
+const canon = { Morgan: "Roy Morgan", Nielsen: "ACNielsen", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre", "Morgan (F2F)": "Roy Morgan (face-to-face)" };
 const finalRow = ({ year, firm }) => {
   const house = canon[firm] || firm, method = methods.find((m) => m.year === year && (canon[m.firm] || m.firm) === house);
   // the final poll is the last of the house's rows citing it: era rules can cite the same page earlier
