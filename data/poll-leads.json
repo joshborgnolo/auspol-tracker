@@ -1,0 +1,72 @@
+{
+ "_note": "Polls found but not filed, and open questions, kept so a later pass can pick them up. Each lead says what was seen, where, and why it was not filed. Nothing here is on the site. Written 2026-12-10. The companion data/poll-gaps-1987-2004.csv lists the polls the outside checklists (aeforecasts mirror, Newspoll, ACNielsen, AGB McNair and Galaxy CSVs) document for 1987-2004 that are still not in cyclePolls; about 37 of its rows are false positives (Newspoll waves dated by fieldwork midpoint upstream, by Sunday publication here, so 8-11 days apart).",
+ "leads": [
+  {
+   "year": 1980,
+   "house": "Saulwick",
+   "fieldwork": "27-28 Sep",
+   "published": "1980-10-04",
+   "seen": "Labor 54.6 on primaries and 57.4 on 2PP; no Coalition figure",
+   "source": "Canberra Times 4 Oct 1980, p1 (data/CanberraTimes_1980-10-04_page-1_polls.pdf)",
+   "why": "no L-NP primary printed"
+  },
+  {
+   "year": 1977,
+   "house": "Gallup/McNair",
+   "fieldwork": "mid-Nov",
+   "seen": "51.5-48.5 on 2PP only",
+   "source": "Canberra Times, Nov 1977",
+   "why": "2PP only, no primaries"
+  },
+  {
+   "year": 1983,
+   "house": "ANOP",
+   "published": "1983-02-17",
+   "seen": "poll in the Financial Review",
+   "source": "Canberra Times 18 Feb 1983, p2",
+   "why": "no vote share printed"
+  },
+  {
+   "year": 1983,
+   "house": "Levitta (telephone)",
+   "seen": "telephone poll",
+   "source": "Canberra Times, Feb 1983",
+   "why": "no vote share printed"
+  },
+  {
+   "year": 1984,
+   "house": "Spectrum",
+   "fieldwork": "10-11 Nov and 17-18 Nov",
+   "seen": "reported only in part",
+   "source": "Canberra Times, Nov 1984",
+   "why": "incomplete figures"
+  },
+  {
+   "year": 1984,
+   "house": "McNair/APOP (Melbourne Herald)",
+   "seen": "table averages of seven 1984 waves",
+   "source": "Melbourne Herald 14 Nov 1984 and SMH 23 Nov 1984 tables (not yet downloaded; need a self-hosted copy)",
+   "why": "per-wave figures unseen; the two page scans would give most of the 1984 series"
+  },
+  {
+   "year": "1980-83",
+   "house": "Saulwick",
+   "seen": "quarterly Age/SMH tables",
+   "source": "Age/SMH Saulwick tables, 1980-83 term (not yet downloaded)",
+   "why": "would fill the Saulwick series; need self-hosted scans"
+  },
+  {
+   "year": 1980,
+   "house": "McNair Gallup",
+   "seen": "the 17 Oct 1980 wave (filed) has the same 49/43 and 53-47 as the 10 Oct wave (filed, pooled 27-28 Sep and 4-5 Oct)",
+   "source": "SMH 17 Oct 1980 p1 (data/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
+   "why": "open: either a fresh poll that happened to repeat the figures, or the earlier result reported again; both rows are filed"
+  },
+  {
+   "year": "1982, 1972-74",
+   "house": "all non-Morgan",
+   "seen": "nothing usable found",
+   "why": "Canberra Times search index is thin; SMH/Age on newspapers.com hold the tables but only as page images"
+  }
+ ]
+}
