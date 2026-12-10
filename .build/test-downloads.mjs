@@ -11,9 +11,10 @@ const start = source.indexOf("(function () {", marker);
 const last = "window.__downloads = { FILES: FILES, JOBS: JOBS, zip: zip };\n})();";
 const end = source.indexOf(last, start);
 assert.ok(marker >= 0 && start >= 0 && end >= 0, "the downloads client is present");
+const modelData = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "dawn-data.json"), "utf8"));
 const context = {
   window: {},
-  document: { getElementById: () => ({ textContent: "" }), addEventListener: () => {} },
+  document: { getElementById: (id) => ({ textContent: id === "dawn-data" ? JSON.stringify(modelData) : "" }), addEventListener: () => {} },
   fetch: async (url) => {
     if (url.endsWith("/acnielsen-polls.csv")) {
       return { ok: true, text: async () => fs.readFileSync(path.join(ROOT, "data", "acnielsen-polls.csv"), "utf8"), arrayBuffer: async () => new ArrayBuffer(0) };
@@ -52,6 +53,7 @@ function csvRows(text) {
 
 const expectedNames = {
   vote: "auspol_voting_intention.csv",
+  model: "auspol_voting_intention_model.csv",
   altTpp: "auspol_labor_v_one_nation.csv",
   direction: "auspol_national_direction.csv",
   leadership: "auspol_leadership.csv",
@@ -63,6 +65,38 @@ assert.ok(displayed.length >= 20, "every download has a displayed filename");
 for (const name of displayed) assert.ok(!name.includes("-"), `displayed filename uses underscores: ${name}`);
 for (const m of source.matchAll(/<div class="fl">([^<]+)<\/div><\/div><a\b[^>]*\bdownload="([^"]+)"/g))
   assert.equal(m[2], m[1], `direct download keeps its displayed filename: ${m[1]}`);
+
+const modelRows = csvRows(await FILES.model.build());
+assert.equal(modelRows.length, modelData.weeks.length, "one model row per modelled week, including election day");
+const rounded = (v) => Math.round(v * 100) / 100;
+for (const [i, row] of modelRows.entries()) {
+  assert.equal(row.date, modelData.weeks[i]);
+  for (const k of modelData.parties) {
+    assert.equal(Number.parseFloat(row[k]), modelData.prim[k].v[i], `${row.date} ${k}`);
+    assert.equal(Number.parseFloat(row[k + "_lo95"]), modelData.prim[k].lo[i], `${row.date} ${k} lower 95%`);
+    assert.equal(Number.parseFloat(row[k + "_hi95"]), modelData.prim[k].hi[i], `${row.date} ${k} upper 95%`);
+  }
+  if (!i) {
+    assert.equal(Number.parseFloat(row.tpp_alp), modelData.election.tpp, "election-day 2PP is the count");
+    assert.equal(row.tpp_alp_v_onp, "", "Labor v One Nation has no election-day count");
+    continue;
+  }
+  const j = i - 1, imp = modelData.tpp.imp, on = modelData.tpp.on;
+  assert.equal(Number.parseFloat(row.tpp_alp), imp.v[j]);
+  assert.equal(Number.parseFloat(row.tpp_alp_lo95), rounded(imp.v[j] - imp.ci[j]));
+  assert.equal(Number.parseFloat(row.tpp_alp_hi95), rounded(imp.v[j] + imp.ci[j]));
+  const onCi = rounded(Math.hypot(on.cs[j], on.cf[j]));
+  assert.equal(Number.parseFloat(row.tpp_alp_v_onp), on.v[j]);
+  assert.equal(Number.parseFloat(row.tpp_alp_v_onp_lo95), rounded(on.v[j] - onCi));
+  assert.equal(Number.parseFloat(row.tpp_alp_v_onp_hi95), rounded(on.v[j] + onCi));
+  const pub = modelData.tpp.pub, p = pub && j - pub.from;
+  if (!pub || p < 0) assert.equal(row.published_tpp_alp, "", "published 2PP is blank before its model starts");
+  else {
+    assert.equal(Number.parseFloat(row.published_tpp_alp), pub.v[p]);
+    assert.equal(Number.parseFloat(row.published_tpp_alp_lo95), pub.lo[p]);
+    assert.equal(Number.parseFloat(row.published_tpp_alp_hi95), pub.hi[p]);
+  }
+}
 
 const rows = csvRows(await FILES.vote.build());
 const current = rows.find((r) => r.series === "this term" && r.house === "YouGov");
@@ -168,5 +202,9 @@ assert.equal(archive.name, "auspol_archives.zip", "the archive zip uses undersco
 const zipBytes = Buffer.from(await archive.blob.arrayBuffer()).toString("latin1");
 assert.ok(zipBytes.includes("roymorgan_primary_weekly_2013_2022.csv"), "archive zip entries use underscores");
 assert.ok(!/[a-z0-9]+-[a-z0-9_-]+\.(csv|jsonl)/i.test(zipBytes), "no dashed filenames survive inside the archive zip");
-assert.ok(source.includes('name: "auspol_poll_data.zip"'), "the poll-data zip uses underscores");
-console.log(`ok ${rows.length} voting-intention rows; ${methods.length} final-poll methods; ${displayed.length} displayed filenames`);
+const pollZip = await JOBS["zip-polls"]();
+assert.equal(pollZip.name, "auspol_poll_data.zip", "the poll-data zip uses underscores");
+const pollZipBytes = Buffer.from(await pollZip.blob.arrayBuffer()).toString("latin1");
+assert.ok(pollZipBytes.includes("auspol_voting_intention.csv"), "the poll-data zip keeps the source-poll CSV");
+assert.ok(pollZipBytes.includes("auspol_voting_intention_model.csv"), "the poll-data zip includes the modelled series");
+console.log(`ok ${rows.length} voting-intention rows; ${modelRows.length} modelled weeks; ${methods.length} final-poll methods; ${displayed.length} displayed filenames`);

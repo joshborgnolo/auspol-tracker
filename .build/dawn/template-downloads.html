@@ -119,6 +119,14 @@
       </li>
       <li>
         <div class="tx">
+          <div class="nm">Modelled voting intention</div>
+          <div class="ds">The site&rsquo;s weekly primary-vote and two-party-preferred estimates, with 95% credible intervals, from the 2025 election to the latest modelled week.</div>
+          <div class="fl">auspol_voting_intention_model.csv</div>
+        </div>
+        <button type="button" class="btn" data-dl="model">Download CSV</button>
+      </li>
+      <li>
+        <div class="tx">
           <div class="nm">Labor v One Nation two-party preferred</div>
           <div class="ds">The head-to-head questions pollsters have asked since One Nation&rsquo;s rise.</div>
           <div class="fl">auspol_labor_v_one_nation.csv</div>
@@ -159,7 +167,7 @@
       <li>
         <div class="tx">
           <div class="nm">All poll data</div>
-          <div class="ds">The five poll files above in one zip.</div>
+          <div class="ds">The six poll files above in one zip.</div>
           <div class="fl">auspol_poll_data.zip</div>
         </div>
         <button type="button" class="btn" data-dl="zip-polls">Download zip</button>
@@ -224,6 +232,7 @@
     <h2>About the files</h2>
     <ul class="notes">
       <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
+      <li>The model file has one row per week, starting with the 2025 count. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
       <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
       <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
       <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
@@ -236,6 +245,7 @@
   </div>
 </div>
 </main>
+<script id="dawn-data" type="application/json">{{DATA}}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -505,6 +515,41 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
           "alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth", "undecided", "tpp_alp", "tpp_lnp", "election_result", "source_url"], rows);
       });
     } },
+    model: { name: "auspol_voting_intention_model.csv", build: function () {
+      return Promise.resolve().then(function () {
+        var D = JSON.parse(document.getElementById("dawn-data").textContent), rows = [];
+        var r2 = function (v) { return Math.round(v * 100) / 100; };
+        var cols = ["date"];
+        D.parties.forEach(function (k) { cols.push(k, k + "_lo95", k + "_hi95"); });
+        cols.push("tpp_alp", "tpp_alp_lo95", "tpp_alp_hi95", "tpp_alp_v_onp", "tpp_alp_v_onp_lo95", "tpp_alp_v_onp_hi95",
+          "published_tpp_alp", "published_tpp_alp_lo95", "published_tpp_alp_hi95");
+        D.weeks.forEach(function (date, i) {
+          var r = { date: date };
+          D.parties.forEach(function (k) {
+            var s = D.prim[k];
+            r[k] = s.v[i]; r[k + "_lo95"] = s.lo[i]; r[k + "_hi95"] = s.hi[i];
+          });
+          if (!i) {
+            r.tpp_alp = D.election.tpp;
+            r.tpp_alp_lo95 = D.election.tpp; r.tpp_alp_hi95 = D.election.tpp;
+          } else {
+            var j = i - 1, v = D.tpp.imp.v[j], ci = D.tpp.imp.ci[j];
+            r.tpp_alp = v; r.tpp_alp_lo95 = r2(v - ci); r.tpp_alp_hi95 = r2(v + ci);
+            v = D.tpp.on.v[j]; ci = r2(Math.hypot(D.tpp.on.cs[j], D.tpp.on.cf[j]));
+            r.tpp_alp_v_onp = v; r.tpp_alp_v_onp_lo95 = r2(v - ci); r.tpp_alp_v_onp_hi95 = r2(v + ci);
+            if (D.tpp.pub) {
+              var p = j - D.tpp.pub.from;
+              if (p >= 0) {
+                r.published_tpp_alp = D.tpp.pub.v[p];
+                r.published_tpp_alp_lo95 = D.tpp.pub.lo[p]; r.published_tpp_alp_hi95 = D.tpp.pub.hi[p];
+              }
+            }
+          }
+          rows.push(r);
+        });
+        return toCSV(cols, rows);
+      });
+    } },
     altTpp: { name: "auspol_labor_v_one_nation.csv", build: function () {
       return getJSON("polls").then(function (P) {
         var rows = P.altTpp.map(function (r) { return { date: r.date, house: r.firm, labor_v_one_nation_labor: r.alpVsOnp_alp, coalition_v_one_nation_coalition: r.lnpVsOnp_lnp }; });
@@ -634,7 +679,7 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
 
   var JOBS = {
     "zip-polls": function () {
-      var keys = ["vote", "altTpp", "direction", "leadership", "economy"];
+      var keys = ["vote", "model", "altTpp", "direction", "leadership", "economy"];
       return Promise.all(keys.map(function (k) { return FILES[k].build(); })).then(function (t) {
         return { blob: zip(keys.map(function (k, i) { return { name: FILES[k].name, data: csvBytes(t[i]) }; })), name: "auspol_poll_data.zip" };
       });
