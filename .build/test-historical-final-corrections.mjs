@@ -35,7 +35,7 @@ assert.equal(saulwick1980.n, undefined, "n is the Dawn source-record field, not 
 assert.equal(saulwick1980.nApprox, undefined);
 assert.equal(saulwick1980.grn, null, "Australian Democrats do not become Greens");
 assert.equal(saulwick1980.dlp, null, "Australian Democrats do not become DLP");
-const mcnair1980 = canonical.cyclePolls["1980"].filter((p) => p.firm === "McNair Anderson");
+const mcnair1980 = canonical.cyclePolls["1980"].filter((p) => p.firm === "McNair Anderson" && p.date === "1980-10-17");
 assert.equal(mcnair1980.length, 1, "the Sun News-Pictorial McNair Gallup poll is its own wave, not the Age Poll repeated");
 assert.deepEqual({ date: mcnair1980[0].date, alp: mcnair1980[0].alp, lnp: mcnair1980[0].lnp, oth: mcnair1980[0].oth, tpp_alp: mcnair1980[0].tpp_alp, tpp_lnp: mcnair1980[0].tpp_lnp }, { date: "1980-10-17", alp: 49, lnp: 43, oth: 8, tpp_alp: 53, tpp_lnp: 47 }, "McNair Gallup: 49/43 primaries and the printed 53/47 two-party, dated by publication");
 assert.equal(mcnair1980[0].dem, null, "no Democrat figure is printed for McNair Gallup");

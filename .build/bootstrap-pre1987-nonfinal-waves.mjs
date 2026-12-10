@@ -1,0 +1,76 @@
+#!/usr/bin/env node
+/* Pre-1987 non-final waves from houses other than Morgan, read from the Canberra Times' own poll reports on
+   Trove (page scans hosted in data/). Each row carries the figures the report prints; nothing is inferred from
+   a neighbouring poll. Where the report omits Democrats/others the lane stays null and the 2PP stays null
+   (primaryOnly) rather than being implied from an incomplete row. Idempotent: a row is added only if no row of
+   that house sits on that date; a house×cycle note gets its sentence appended once (marker-guarded).
+     node .build/bootstrap-pre1987-nonfinal-waves.mjs          dry run
+     node .build/bootstrap-pre1987-nonfinal-waves.mjs --apply  write data/polls.json */
+import { readFileSync } from "node:fs";
+import { writeAtomic } from "./atomic-write.mjs";
+import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
+const H = "https://auspoltracker.com/data/";
+const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
+const WAVES = [
+  { bucket: "1975", date: "1975-11-27", firm: "McNair Anderson", lnp: 51, alp: 42, dem: null, oth: null, primaryOnly: true,
+    key: "McNair Anderson",
+    note: "The McNair poll published on Thursday 27 November 1975, as the Canberra Times of 29 November (page 2) reports it: Liberal-NCP 51 per cent, Labor 42. No Democrat or other figure, fieldwork dates, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the publication date.",
+    src: "CanberraTimes_1975-11-29_page-2_polls.pdf" },
+  { bucket: "1977", date: "1977-11-27", firm: "Saulwick", lnp: 44.3, alp: 42.9, dem: 9.7, dlp: 1.6, oth: 1.5, tpp: [48.6, 51.4], era: "1975",
+    key: "Saulwick",
+    note: "The earlier Age/Sydney Morning Herald poll (Irving Saulwick and Associates), fieldwork the weekend of 26-27 November 1977 and published 30 November, as the Canberra Times of 1 December (page 1) reports it: Liberal-NCP 44.3, Labor 42.9, Democrats 9.7, DLP 1.6, others 1.5 after don't-knows were distributed, and 51.4 Government, 48.6 Labor on 2PP (the 7 December wave filed above is the later one). The NSW sub-sample was 746; the national sample is not printed.",
+    src: "CanberraTimes_1977-12-01_page-1_polls.pdf" },
+  { bucket: "1980", date: "1980-09-28", firm: "ANOP", lnp: 44, alp: 48, dem: null, oth: null, primaryOnly: true,
+    key: "ANOP",
+    note: "ANOP's 3 October 1980 poll (fieldwork the weekend of 27-28 September), as the Canberra Times of 4 October (page 1) reports it: Labor 48 per cent of the primary vote, the coalition 44. No Democrat or other-party figure, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
+    src: "CanberraTimes_1980-10-04_page-1_polls.pdf" },
+  { bucket: "1980", date: "1980-10-05", firm: "McNair Anderson", lnp: 43, alp: 49, dem: 6, oth: 2, tpp: [53, 47], era: "1977",
+    key: "McNair Anderson",
+    note: "The earlier McNair Gallup poll, published in the Melbourne Sun News-Pictorial on 10 October 1980 and reported by the Canberra Times of 11 October (page 1): ALP 49, Liberal-NCP 43, Democrats 6, others 2, and 53 Labor, 47 Coalition after minor-party preferences. It pools the weekends of 27-28 September and 4-5 October; the report gives the 4-5 October weekend alone as about 51-49 on 2PP, without primaries. The row is dated by the second weekend. No sample size is printed.",
+    src: "CanberraTimes_1980-10-11_page-1_polls.pdf" },
+  { bucket: "1983", date: "1983-02-06", firm: "McNair Anderson", lnp: 42, alp: 50, dem: 8, oth: 0, era: "1980",
+    key: "McNair Anderson",
+    note: "The Gallup Poll (Australian Public Opinion Polls) published in the Sydney Sun on 17 February 1983, as the Canberra Times of 18 February (page 2) reports it: about 1,000 interviews on each of the weekends of 5-6 and 12-13 February. The first weekend, just after the election was called, gave Labor 50, the coalition 42, Democrats 8; the second Labor 51, coalition 45, Democrats 4; the two together Labor 51, coalition 43, Democrats 6. The two weekends are filed as separate waves and the pooled figure is not filed. 2PP is implied by last-election flows.",
+    src: "CanberraTimes_1983-02-18_page-2_polls.pdf" },
+  { bucket: "1983", date: "1983-02-13", firm: "McNair Anderson", lnp: 45, alp: 51, dem: 4, oth: 0, era: "1980", key: "McNair Anderson", src: "CanberraTimes_1983-02-18_page-2_polls.pdf", noteSkip: true },
+  { bucket: "1983", date: "1983-02-20", firm: "Spectrum", lnp: 41, alp: 45, dem: null, oth: null, primaryOnly: true,
+    key: "Spectrum",
+    note: "The earlier Spectrum Research poll published in The Australian on 23 February 1983 (fieldwork the weekend of 19-20 February), as the Canberra Times of 24 February (page 13) reports it: the Government 41 per cent, Labor 45. No Democrat or other-party figure, undecided share, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
+    src: "CanberraTimes_1983-02-24_page-13_polls.pdf" },
+  { bucket: "1984", date: "1984-11-04", firm: "Spectrum", lnp: 38, alp: 50, dem: 3, oth: 2, era: "1983",
+    key: "Spectrum",
+    note: "Spectrum Research's poll for The Australian, published 7 November 1984 (fieldwork 3-4 November), as the Canberra Times of 9 November (page 2) reports it: Labor 50, Liberal and National parties 38, Australian Democrats 3, others 2, with the remaining 7 per cent not indicating a preference (left out, not allocated). 2PP is implied by last-election flows. Later Spectrum waves (10-11 and 17-18 November) are reported only in part and are not filed.",
+    src: "CanberraTimes_1984-11-09_page-2_polls.pdf" },
+  { bucket: "1984", date: "1984-11-25", firm: "McNair Anderson", lnp: 38, alp: 54, dem: 6, oth: null, era: "1983",
+    key: "McNair Anderson",
+    note: "The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed.",
+    src: "CanberraTimes_1984-11-29_page-1_polls.pdf" },
+];
+const changes = [];
+for (const w of WAVES) {
+  const rows = D.cyclePolls[w.bucket];
+  if (rows.some((p) => p.firm === w.firm && p.date === w.date)) continue;
+  const p = { date: w.date, firm: w.firm, lnp: w.lnp, alp: w.alp, grn: null, onp: null, dem: w.dem, dlp: w.dlp ?? null, oth: w.oth };
+  if (w.primaryOnly) { p.tpp_lnp = null; p.tpp_alp = null; p.primaryOnly = true; }
+  else if (w.tpp) { p.tpp_lnp = w.tpp[1]; p.tpp_alp = w.tpp[0]; p.tppEra = w.era; }
+  else {
+    p.tpp_alp = Math.round(impliedEraAlp2pp(FLOW_ERAS[w.era], p) * 10) / 10;
+    p.tpp_lnp = Math.round((100 - p.tpp_alp) * 10) / 10; p.tppEra = w.era;
+  }
+  const at = rows.findIndex((r) => r.date > w.date || r.firm === "Election" && r.date >= w.date);
+  rows.splice(at < 0 ? rows.length : at, 0, p);
+  const k = `${w.bucket}|${w.key}`;
+  if (!w.noteSkip) {
+    const marker = `[${w.date}]`;
+    const add = ` ${marker} ${w.note}`;
+    const have = D.cyclePollBases[k];
+    if (typeof have === "string" && !have.includes(marker)) D.cyclePollBases[k] = have + add;
+    else if (have == null) D.cyclePollBases[k] = add.trim();
+  }
+  changes.push(`${w.date} ${w.firm} ${w.lnp}/${w.alp}${p.tpp_alp != null ? " 2PP " + p.tpp_alp : ""}`);
+}
+console.log(changes.length ? changes.join("\n") : "no changes");
+if (changes.length && process.argv.includes("--apply")) {
+  for (const b of Object.keys(D.cyclePolls)) D.cyclePolls[b].sort((a, c) => (a.date < c.date ? -1 : a.date > c.date ? 1 : a.firm === "Election" ? 1 : c.firm === "Election" ? -1 : 0));
+  writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
+}

@@ -85,7 +85,7 @@ export function applyHistoricalFinalCorrections(D, auxiliary) {
   }
   for (const addition of HISTORICAL_FINAL_ADDITIONS) {
     const key = `${addition.bucket}|${addition.row.firm}`;
-    if (D.cyclePollBases[key] != null && D.cyclePollBases[key] !== addition.basis) throw new Error(`${key} has a different basis note; adjudicate before replacing it`);
+    if (D.cyclePollBases[key] != null && !D.cyclePollBases[key].startsWith(addition.basis)) throw new Error(`${key} has a different basis note; adjudicate before replacing it`);
     const existing = D.cyclePolls[addition.bucket].filter((p) => p.firm === addition.row.firm && p.date === addition.row.date);
     if (existing.length > 1) throw new Error(`${key} has duplicate final-wave rows`);
     if (existing.length && Object.hasOwn(existing[0], "n")) {

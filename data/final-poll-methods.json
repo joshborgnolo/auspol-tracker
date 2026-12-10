@@ -1446,6 +1446,23 @@
      "label": "Hirst's database (aeforecasts mirror), file hosted here"
     }
    ]
+  },
+  {
+   "year": 1984,
+   "firm": "McNair Anderson",
+   "mode": null,
+   "modeTier": null,
+   "sampling": null,
+   "weighting": null,
+   "weightingTier": null,
+   "methodUrl": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+   "evidence": "The Canberra Times of 29 November 1984 (page 1) reports the Australian Public Opinion Polls vote figures but no interview mode, selection design, weighting or sample size.",
+   "sources": [
+    {
+     "url": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+     "label": "Canberra Times, 29 Nov 1984, p1 (Trove scan)"
+    }
+   ]
   }
  ]
 }
