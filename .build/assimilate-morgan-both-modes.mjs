@@ -26,9 +26,14 @@
      (SMS)"), matched one-to-one only against rows already under that label.
    Row shapes follow the generic import: the 1987 term as era rows (Democrats
    and DLP itemised, implied last-election-flows 2PP), later terms with the
-   upstream 2PP where printed, else null. Insert-only; re-runs are no-ops. */
-import { readFileSync } from "node:fs";
+   upstream 2PP where printed, else null. Insert-only; re-runs are no-ops.
+
+   Waves listed in data/morgan-f2f-quarantine.json (written by
+   quarantine-morgan-f2f-copies.mjs: upstream F2F rows that copy a filed Morgan
+   wave with an unsupported Coalition share) are skipped, not re-filed. */
+import { readFileSync, existsSync } from "node:fs";
 import { writeAtomic } from "./atomic-write.mjs";
+import { classify } from "./quarantine-morgan-f2f-copies.mjs";
 import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
 import { correctMorganUpstream } from "./morgan-final-corrections.mjs";
 import { correctOtherUpstream } from "./historical-final-corrections.mjs";
@@ -36,6 +41,9 @@ import { correctOtherUpstream } from "./historical-final-corrections.mjs";
 const APPLY = process.argv.includes("--apply");
 const DAY = 86400000, ms = (d) => Date.parse(d + "T00:00:00Z");
 const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
+/* waves held out by quarantine-morgan-f2f-copies.mjs (copies of filed Morgan waves with an unsupported Coalition share): never re-filed */
+const QUAR = existsSync("data/morgan-f2f-quarantine.json") ? JSON.parse(readFileSync("data/morgan-f2f-quarantine.json", "utf8")).rows : [];
+const quarantined = (bucket, row) => QUAR.some((q) => q.bucket === bucket && q.row.firm === row.firm && q.row.date === row.date && q.row.alp === row.alp && q.row.lnp === row.lnp);
 
 const BUCKETS = ["1987", "1990", "1993", "1996", "1998", "2001", "2004"];
 const MAIN = { 1987: "F2F Morgan", 1990: "F2F Morgan", 1993: "F2F Morgan", 1996: "F2F Morgan", 1998: "Morgan Phone", 2001: "Morgan Phone", 2004: "Morgan Phone" };
@@ -119,6 +127,7 @@ for (const bucket of BUCKETS) {
       if (claimedX.has(i)) return;
       const row = rowOf(x, firm);
       if (alreadyMain(row)) { matched++; return; }
+      if (quarantined(bucket, row) || (firm !== "Morgan" && classify(row, rows.filter((r) => r.firm === "Morgan") ))) { matched++; return; }
       if (filed.some((f) => f.bucket === bucket && f.row.firm === firm && f.row.date === row.date)) { conflicts.push(bucket + " " + row.date + " · " + firm + ": two upstream waves on one date, first kept"); return; }
       if (rows.some((r) => r.firm === firm && r.date === row.date)) { conflicts.push(`${bucket} ${row.date} · ${firm}: date already filed with other figures`); return; }
       filed.push({ bucket, row, mode, comment: x.comment });
@@ -129,6 +138,7 @@ for (const bucket of BUCKETS) {
   summary.push([bucket, stats]);
 }
 for (const [b, s] of summary) console.log(b, JSON.stringify(s));
+filed.forEach((f)=>console.log("  NEW",f.bucket,JSON.stringify(f.row)));
 console.log("total new", filed.length, "conflicts", conflicts.length);
 conflicts.slice(0, 10).forEach((c) => console.log("  conflict", c));
 

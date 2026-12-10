@@ -34,6 +34,14 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { fitPrimary, drawsAt, anchorFrom, categoriesOf, stepOf, softmaxAlr, alrOf, mean, quant, PRIM_MISS } from "./newtracker/primary-model.mjs";
 import { FLOW_LEF, impliedLefAlp2pp } from "./newtracker/flows.mjs";
+
+/* A house polling in two interview modes is one house for the model's lean
+   bookkeeping: Roy Morgan's "Morgan (F2F)" / "Morgan (phone)" series (filed
+   beside the series held as "Morgan", 1987-2004) are readings of Morgan, not
+   a second regular pollster. The regular houses' leans are zero-sum, so a
+   second Labor-high Morgan would pull the consensus up (the F2F test, Dec
+   2026: the Labor lean is Morgan's, either mode). Every wave still counts. */
+export const houseOf = (firm) => (/^Morgan \((F2F|phone)\)$/.test(firm) ? "Morgan" : firm);
 import { nestCoords, nestJac } from "./newtracker/group-span.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -88,7 +96,7 @@ export function buildVoteHistory({ log = () => {}, weekly = null } = {}) {
       const c = categoriesOf(y, parties);
       if (!c) return;
       const e = day(p.date);
-      readings.push({ house: p.firm, idx, day: e - 2, end: e, approx: !!p.dateApprox, n: 1200 / DEFF, cats: c.cats, vals: c.vals, full: c.full, step: stepOf(c.vals), ym: p.date.slice(0, 7) });
+      readings.push({ house: houseOf(p.firm), idx, day: e - 2, end: e, approx: !!p.dateApprox, n: 1200 / DEFF, cats: c.cats, vals: c.vals, full: c.full, step: stepOf(c.vals), ym: p.date.slice(0, 7) });
     });
     if (readings.length < 2) continue;
     readings.sort((a, b) => a.day - b.day);
