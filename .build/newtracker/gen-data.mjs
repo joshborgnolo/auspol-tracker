@@ -10199,6 +10199,8 @@ const ACC_CANON = {
   "Morgan": "Roy Morgan", "Newspoll-YouGov": "Newspoll",
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
   "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre",
+  // Roy Morgan's second interview mode, 1987-2004 (see ACC_EXCLUDED): a series of the same house
+  "Morgan (F2F)": "Roy Morgan (face-to-face)",
 };
 const accCanon = (f) => ACC_CANON[f] || f;
 /* Left off the board entirely: a modelled wave is not a poll, and where the
@@ -10211,7 +10213,23 @@ const accCanon = (f) => ACC_CANON[f] || f;
    assimilate-morgan-both-modes.mjs) is a series of the same house, not
    another house: the board keeps the one final poll per house it has always
    scored, so these rows never reach it. */
-const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)"]);
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)", "Roy Morgan (face-to-face)"]);
+/* The one exception, user call 2026-12-10: the second series' 1998 final poll is shown on the board as
+   "Roy Morgan (face-to-face)". The label comes from the upstream database's firm name ("F2F Morgan"),
+   which no wave-level source confirms, so the other second-series finals stay off: the sourced 2001 final
+   (Finding 3467, face-to-face) matches the row held as plain Morgan; the 1996 row is an earlier wave of
+   the same telephone series; and the 2004 row (3 Oct, primaries sum 104) carries the telephone row's
+   Labor and 2PP, as do most 2001 and 2004 second-series rows, so it looks mis-keyed upstream rather than
+   an independent reading. The leans and term lines still never read them. */
+const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (face-to-face)"]);
+/* One value per house per election: both Roy Morgan series are one house, so the election's mean takes
+   the average of the two as Morgan's single reading. Each series keeps its own row and ranking line. */
+const accGroup = (f) => (/^Roy Morgan( |$)/.test(f) ? "Roy Morgan" : f);
+const accGroupMean = (rows, f) => {
+  const g = new Map();
+  for (const h of rows) (g.get(accGroup(h.firm)) || g.set(accGroup(h.firm), []).get(accGroup(h.firm))).push(f(h));
+  return [...g.values()].reduce((t, v) => t + v.reduce((a, b) => a + b, 0) / v.length, 0) / g.size;
+};
 const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
   const e = ELECTIONS["e" + c.src];
   const eMs = new Date(e.date).getTime();
@@ -10239,7 +10257,7 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
      own allocation method out of its score. Era rows already score implied
      figures (tppEra, FLOW_ERAS), so for them both bases are the one number. */
   const raw = [...byHouse.entries()]
-    .filter(([firm]) => !ACC_EXCLUDED.has(firm))
+    .filter(([firm]) => !ACC_EXCLUDED.has(firm) || ACC_BOARD_SHOWN.has(c.src + "|" + firm))
     .map(([firm, p]) => {
       const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
       const alp = primaryOnly ? null : share2pp(p);
@@ -10248,18 +10266,16 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
     });
   if (!raw.length) return null;
   const houses = raw.map((h) => ({
-    firm: h.firm, date: h.date, primaryOnly: h.primaryOnly,
+    firm: h.firm, ...(accGroup(h.firm) !== h.firm ? { group: accGroup(h.firm) } : {}), date: h.date, primaryOnly: h.primaryOnly,
     alp2pp: h.alp == null ? null : r1(h.alp), err: h.errRaw == null ? null : r1(h.errRaw),
     alp2ppImp: h.imp == null ? null : r1(h.imp),
     errImp: h.imp == null ? null : r1(h.imp - e.tpp_alp),
   })).sort((a, b) => (a.err == null ? Infinity : Math.abs(a.err)) - (b.err == null ? Infinity : Math.abs(b.err)));
-  const meanPoll = raw.some((h) => h.alp == null) ? null : houses.reduce((t, h) => t + h.alp2pp, 0) / houses.length;
+  const meanPoll = raw.some((h) => h.alp == null) ? null : accGroupMean(houses, (h) => h.alp2pp);
   const err = meanPoll == null ? null : meanPoll - e.tpp_alp;
   const impHouses = houses.filter((h) => h.errImp != null);
   const impRaw = raw.filter((h) => h.imp != null).map((h) => h.imp - e.tpp_alp);
-  const impMean = impHouses.length
-    ? impHouses.reduce((t, h) => t + h.alp2ppImp, 0) / impHouses.length
-    : null;
+  const impMean = impHouses.length ? accGroupMean(impHouses, (h) => h.alp2ppImp) : null;
   return {
     // labelled by the election being CALLED, which is the one a reader
     // remembers – not the election that started the term

@@ -48,12 +48,21 @@ const ACC_CANON = {
   "Morgan": "Roy Morgan", "Newspoll-YouGov": "Newspoll",
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
   "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre",
+  "Morgan (F2F)": "Roy Morgan (face-to-face)",
 };
 const accCanon = (f) => ACC_CANON[f] || f;
 /* mirrors gen-data's ACC_EXCLUDED: modelled waves (YouGov MRP 2025) never
    reach the board – the same firm filed a later conventional poll, and a
    model is not a poll. Pin the row's absence, not just its non-counting. */
-const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)"]);
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)", "Roy Morgan (face-to-face)"]);
+/* the one second-series final the board shows (see gen-data), and the one-value-per-house mean */
+const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (face-to-face)"]);
+const accGroup = (f) => (/^Roy Morgan( |$)/.test(f) ? "Roy Morgan" : f);
+const accGroupMean = (rows, f) => {
+  const g = new Map();
+  for (const h of rows) (g.get(accGroup(h.firm)) || g.set(accGroup(h.firm), []).get(accGroup(h.firm))).push(f(h));
+  return [...g.values()].reduce((t, v) => t + v.reduce((a, b) => a + b, 0) / v.length, 0) / g.size;
+};
 /* FLOW_LEF is keyed by the election that OPENED the term: the flow table a
    called-election cycle is scored through is the one for the election
    immediately before it. */
@@ -80,7 +89,7 @@ const replayCycle = (src) => {
     byHouse.set(accCanon(p.firm), p);
   const t = lefFor(Number(src));
   const raw = [...byHouse.entries()]
-    .filter(([firm]) => !ACC_EXCLUDED.has(firm))
+    .filter(([firm]) => !ACC_EXCLUDED.has(firm) || ACC_BOARD_SHOWN.has(src + "|" + firm))
     .map(([firm, p]) => {
       const primaryOnly = p.primaryOnly === true && p.tpp_alp == null;
       const alp = primaryOnly ? null : share2pp(p);
@@ -89,17 +98,15 @@ const replayCycle = (src) => {
     });
   if (!raw.length) return null;
   const houses = raw.map((h) => ({
-    firm: h.firm, date: h.date, primaryOnly: h.primaryOnly,
+    firm: h.firm, ...(accGroup(h.firm) !== h.firm ? { group: accGroup(h.firm) } : {}), date: h.date, primaryOnly: h.primaryOnly,
     alp2pp: h.alp == null ? null : r1(h.alp), err: h.errRaw == null ? null : r1(h.errRaw),
     alp2ppImp: h.imp == null ? null : r1(h.imp),
     errImp: h.imp == null ? null : r1(h.imp - e.tpp_alp),
   })).sort((a, b) => (a.err == null ? Infinity : Math.abs(a.err)) - (b.err == null ? Infinity : Math.abs(b.err)));
-  const meanPoll = raw.some((h) => h.alp == null) ? null : houses.reduce((s, h) => s + h.alp2pp, 0) / houses.length;
+  const meanPoll = raw.some((h) => h.alp == null) ? null : accGroupMean(houses, (h) => h.alp2pp);
   const impHouses = houses.filter((h) => h.errImp != null);
   const impRaw = raw.filter((h) => h.imp != null).map((h) => h.imp - e.tpp_alp);
-  const impMean = impHouses.length
-    ? impHouses.reduce((s, h) => s + h.alp2ppImp, 0) / impHouses.length
-    : null;
+  const impMean = impHouses.length ? accGroupMean(impHouses, (h) => h.alp2ppImp) : null;
   return {
     primaryOnly: raw.some((h) => h.primaryOnly),
     houses, n: houses.length,
@@ -220,6 +227,18 @@ for (const c of A.cycles) {
     JSON.stringify({ n: y25.n, rows: y25.houses.length, mean: y25.mean, err: y25.err, meanImp: y25.meanImp, errImp: y25.errImp }));
   ok("YouGov MRP joins no firms record",
     !(A.firms || []).some((f) => f.firm === "YouGov MRP") && !(A.firmsImp || []).some((f) => f.firm === "YouGov MRP"));
+}
+
+/* Roy Morgan's second series (user call 2026-12-10): only the 1998 final shows on the board, as its own
+   row; 1996, 2001 and 2004 stay off, and the election's mean counts Morgan once (its two series averaged). */
+{
+  const rows = (y) => A.cycles.find((c) => c.year === y).houses;
+  ok("the 1998 face-to-face Morgan final shows as its own row", rows(1998).some((h) => h.firm === "Roy Morgan (face-to-face)" && h.group === "Roy Morgan") && rows(1998).some((h) => h.firm === "Roy Morgan"));
+  ok("no other second-series Morgan row reaches the board", [1996, 2001, 2004].every((y) => !rows(y).some((h) => /face-to-face|phone/.test(h.firm))));
+  const c98 = A.cycles.find((c) => c.year === 1998), pick = (f) => c98.houses.find((h) => h.firm === f).alp2pp;
+  const others = c98.houses.filter((h) => !/^Roy Morgan/.test(h.firm)).map((h) => h.alp2pp);
+  const morgan = (pick("Roy Morgan") + pick("Roy Morgan (face-to-face)")) / 2;
+  ok("1998's mean takes Morgan once, at the mean of its two series", Math.abs(c98.mean - r1((others.reduce((a, b) => a + b, 0) + morgan) / (others.length + 1))) < 0.06);
 }
 
 /* the report line, so a run shows what the toggle's imp side currently says */

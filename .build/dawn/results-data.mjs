@@ -18,7 +18,7 @@ export function reading(A, basis) {
   const imp = basis === "imp";
   const cycles = [...A.cycles].sort((a, b) => b.year - a.year).map((c) => {
     const houses = c.houses.filter((h) => h.alp2pp != null && (!imp || h.errImp != null))
-      .map((h) => ({ firm: h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
+      .map((h) => ({ firm: h.firm, group: h.group || h.firm, date: h.date, alp: imp ? h.alp2ppImp ?? h.alp2pp : h.alp2pp, err: r2(imp ? h.errImp : h.err) }))
       .sort((a, b) => b.err - a.err);
     return { year: c.year, date: c.eDate, result: c.result, mean: imp ? c.meanImp ?? c.mean : c.mean,
       err: r2(imp ? c.errImp ?? c.err : c.err), oneWay: !!(imp ? c.sameSideImp : c.sameSide) && houses.length > 1, houses };
@@ -28,7 +28,12 @@ export function reading(A, basis) {
   /* best and worst rank only elections with more than one pollster: one poll on the result is
      luck, not a field that did well */
   const multi = cycles.filter((c) => c.houses.length > 1)
-    .map((c) => ({ year: c.year, n: c.houses.length, miss: mean(c.houses.map((h) => Math.abs(h.err))) }))
+    .map((c) => {
+      /* one value per house: a house that ran two series (Roy Morgan's, 1998 and 2004) counts once, at the mean of its series */
+      const g = new Map();
+      for (const h of c.houses) g.set(h.group, [...(g.get(h.group) || []), Math.abs(h.err)]);
+      return { year: c.year, n: g.size, miss: mean([...g.values()].map(mean)) };
+    })
     .sort((a, b) => a.miss - b.miss);
   const firms = (imp ? A.firmsImp || A.firms : A.firms).map((f) => {
     const hs = all.filter(({ h }) => h.firm === f.firm), es = hs.map(({ h }) => h.err);

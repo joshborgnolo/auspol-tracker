@@ -1012,6 +1012,14 @@
    "published": "1980-10-17",
    "corroboration": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
    "evidence": "The Herald's front page says the McNair Gallup poll, published in Melbourne's Sun News-Pictorial, has Labor holding its lead of 53-47, separately from the Age Poll's 54.2. The Canberra Times of 18 October (page 18, hosted here) gives the same poll as Labor 49 and Liberal-NCP 43 per cent of the total vote, with a two-party estimate of 53-47 after minor-party preferences. Neither report prints fieldwork dates, a sample size, a Democrat or other-party figure, or how undecided voters were treated; the 8 for Other is the remainder. The Herald of 10 October (page 1, hosted here as Polls_SMH_1980-10-10_page-1.pdf) reports an earlier McNair Gallup poll, fieldwork over two weekends, also at 53-47."
+  },
+  {
+   "year": 1998,
+   "firm": "Roy Morgan (face-to-face)",
+   "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
+   "title": "Roy Morgan face-to-face series - Hirst's poll database (aeforecasts mirror)",
+   "publisher": "aeforecasts (Hirst's database; file hosted here)",
+   "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no telephone wave's figures, unlike most of the 2001 and 2004 second-series rows (the 2004 one is not shown for that reason). Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan."
   }
  ]
 }
