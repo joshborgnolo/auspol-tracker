@@ -1,0 +1,3018 @@
+{
+ "rules": [
+  {
+   "field": "sampling",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "1987-01-01",
+   "to": "2015-06-30",
+   "outsideCampaigns": false,
+   "value": "Random telephone numbers and respondent selection",
+   "source": "http://web.archive.org/web/20050615110755id_/http://www.newspoll.com.au/image_uploads/cgi-lib.9049.1.3071B.pdf",
+   "methodSource": true,
+   "quote": "These surveys were conducted on the telephone by trained interviewers in all states of Australia and in both city and country areas. Telephone numbers and the person within the household were selected at random. The data has been weighted to reflect the population distribution.",
+   "note": "July 1993 release whose trend table starts OCT 1987; same footnote on releases of 1995, 1998, 2001, 2004-2015. Jan-Sep 1987 rests on 1995 and 1999 releases with JAN/MAR/JUN 1987 columns."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "1987-01-01",
+   "to": "2015-06-30",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "http://web.archive.org/web/20050615110755id_/http://www.newspoll.com.au/image_uploads/cgi-lib.9049.1.3071B.pdf",
+   "methodSource": true,
+   "quote": "These surveys were conducted on the telephone by trained interviewers in all states of Australia and in both city and country areas. Telephone numbers and the person within the household were selected at random. The data has been weighted to reflect the population distribution.",
+   "note": "July 1993 release whose trend table starts OCT 1987; same footnote on releases of 1995, 1998, 2001, 2004-2015. Jan-Sep 1987 rests on 1995 and 1999 releases with JAN/MAR/JUN 1987 columns."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2015-07-01",
+   "to": "2019-11-15",
+   "outsideCampaigns": false,
+   "value": "Online panel and landline telephone numbers",
+   "source": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+   "methodSource": true,
+   "quote": "For their 2016 polls, both Newspoll and Galaxy adopted hybrid methods, combining different modes of sampling (telephone for the landline sample and online for the non-probability panel)... YouGov continued with this method for Newspoll in 2019.",
+   "note": "Bonham 2019-11-29 dates the mixed robocall/online format to mid-2015: https://kevinbonham.blogspot.com/2019/11/the-new-newspoll-and-2019-polling.html"
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2015-07-01",
+   "to": "2019-11-15",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "https://web.archive.org/web/20180314154139id_/http://www.galaxyresearch.com.au/newspoll-april-20-23/",
+   "methodSource": true,
+   "quote": "The data has been weighted to reflect the population distribution.",
+   "note": "Footnote on Galaxy Newspoll release pages and The Australian tables from 2015 to Dec 2019."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2019-11-16",
+   "to": "2021-05-12",
+   "outsideCampaigns": false,
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pollbludger.net/2019/11/24/newspoll-51-49-coalition-4/",
+   "methodSource": false,
+   "quote": "has dropped robopolling and is now conducted entirely online ... weight the data by age interlocked with education and have precise quotas for different types of electorate",
+   "note": "'Panel' is explicit in the May 2021 onward statements and the 2019 YouGov material; the 2019 post states quotas and online."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2019-11-16",
+   "to": "2021-05-12",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "https://www.pollbludger.net/2019/11/24/newspoll-51-49-coalition-4/",
+   "methodSource": false,
+   "quote": "has dropped robopolling and is now conducted entirely online ... weight the data by age interlocked with education and have precise quotas for different types of electorate",
+   "note": "Full variable list not published for this period."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2021-05-13",
+   "to": "2023-07-15",
+   "outsideCampaigns": false,
+   "value": "Quota sample from an online panel",
+   "source": "http://docs.cdn.yougov.com/8sz0wdplk3/16052021_Newspoll_Public%20Polling%20Methodology%20Statement.pdf",
+   "methodSource": true,
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote",
+   "note": ""
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll",
+    "Newspoll-YouGov"
+   ],
+   "from": "2021-05-13",
+   "to": "2023-07-15",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
+   "source": "http://docs.cdn.yougov.com/8sz0wdplk3/16052021_Newspoll_Public%20Polling%20Methodology%20Statement.pdf",
+   "methodSource": true,
+   "quote": "Age x gender x location, Age x education, AEC region x household income; Rim",
+   "note": "Same in the Newspoll statements through 12-15 July 2023."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2001-04-01",
+   "to": "2004-10-31",
+   "outsideCampaigns": false,
+   "value": "D+L",
+   "source": "http://web.archive.org/web/20040718110237id_/http://newspoll.com.au:80/image_uploads/cgi-lib.28526.1.010601fed.pdf",
+   "methodSource": true,
+   "quote": "IF \"UNCOMMITTED\", TO WHICH ONE OF THESE DO YOU HAVE A LEANING? ... 6 percent \"uncommitted\" and 2 percent \"refused\" excluded",
+   "note": "June 2001 release, trend from April 2001; 2003, 2005 and 2008 releases the same."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2023-09-01",
+   "to": "2024-03-22",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "methodSource": true,
+   "quote": "Age x gender x location, Age x education, Rim weighting",
+   "note": "Same in the last statement of the run: https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf"
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2024-04-18",
+   "to": "2024-06-07",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age by gender by location, age by education, and region by household income",
+   "source": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf",
+   "methodSource": true,
+   "quote": "Age x gender x location, Age x education, Region x household income, Rim weighting",
+   "note": "Same in the last statement of the run: https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf"
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2024-06-28",
+   "to": "2024-08-30",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age by gender by location, age by education, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf",
+   "methodSource": true,
+   "quote": "Age x gender x location, Age x education, 2022 Past Vote, Rim weighting",
+   "note": "Same in the last statement of the run: https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf"
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2024-09-20",
+   "to": "2025-05-01",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf",
+   "methodSource": true,
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting",
+   "note": "Same in the last statement of the run: https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf"
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Newspoll"
+   ],
+   "from": "2023-09-01",
+   "to": "2025-05-31",
+   "outsideCampaigns": false,
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "methodSource": false,
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote",
+   "note": "Same wording throughout the Pyxis statements to May 2025."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2004-09-01",
+   "to": "2016-06-30",
+   "outsideCampaigns": false,
+   "value": "News Corp tabloids",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "methodSource": false,
+   "quote": "Galaxy, commissioned by News Ltd to service its metropolitan mastheads",
+   "note": "ch06: 'Galaxy with News Limited's metropolitan dailies'; Poll Bludger posts 2004, 2007, 2015, 2016 say the same. A few Galaxy rows may be single-masthead releases (Courier-Mail 2010-07-11, Daily Telegraph 2012-01, 2014-03)."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2007-06-29",
+   "to": "2013-12-31",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "http://media01.couriermail.com.au/multimedia/2007/11/071104-galaxy/071101galaxypoll.pdf",
+   "methodSource": true,
+   "quote": "These surveys were conducted by Galaxy Research ... The data has been weighted and projected to reflect the Australian population.",
+   "note": "Same sentence on Galaxy PDFs 2011-2013 and release pages 2012-2013."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2014-01-01",
+   "to": "2016-06-30",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "http://web.archive.org/web/20160619005629id_/http://www.galaxyresearch.com.au:80/46-may-2016/",
+   "methodSource": true,
+   "quote": "The data has been weighted and projected to reflect the Australian population.",
+   "note": "Same sentence on release pages 2014-2016."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2004-09-01",
+   "to": "2013-12-31",
+   "outsideCampaigns": false,
+   "value": "Random telephone recruitment",
+   "source": "https://web.archive.org/web/20141009211920id_/http://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html",
+   "methodSource": false,
+   "quote": "Galaxy's federal polling was formerly conducted by random telephone surveying (primarily) but is now a mix",
+   "note": "Follows the era rule already in data/final-poll-methods.json (dates panel augmentation to 2014); secondary source."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "Galaxy"
+   ],
+   "from": "2014-04-30",
+   "to": "2016-05-31",
+   "outsideCampaigns": false,
+   "value": "Online panel and random telephone sample",
+   "source": "https://web.archive.org/web/20150304063219id_/http://www.galaxyresearch.com.au/30-april-1/",
+   "methodSource": false,
+   "quote": "The most recent survey was administered by a combination of online and telephone interviews between 30 April and 1 May 2014.",
+   "note": "Online panel: Bonham field guide (mix of random telephone surveying, including mobiles, and online panel polling)."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "Galaxy",
+    "YouGov-Galaxy"
+   ],
+   "from": "2019-04-23",
+   "to": "2019-05-31",
+   "outsideCampaigns": false,
+   "value": "News Corp tabloids",
+   "source": "https://www.pollbludger.net/2019/05/17/election-minus-one-day/",
+   "methodSource": false,
+   "quote": "The final national YouGov Galaxy poll for the News Corp tabloids ... previous such poll ... April 23-25",
+   "note": "Poll Bludger post of 2019-05-17."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2017-06-01",
+   "to": "2017-12-31",
+   "outsideCampaigns": false,
+   "value": "Fifty Acres",
+   "source": "https://www.pollbludger.net/2017/06/28/yougov-fifty-acres-51-49-labor/",
+   "methodSource": false,
+   "quote": "in conjunction with Australian communications agency Fifty Acres",
+   "note": ""
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2017-06-01",
+   "to": "2017-12-31",
+   "outsideCampaigns": false,
+   "value": "Online panel",
+   "source": "https://www.pollbludger.net/2017/06/28/yougov-fifty-acres-51-49-labor/",
+   "methodSource": false,
+   "quote": "The poll is conducted through an online panel",
+   "note": ""
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2017-06-01",
+   "to": "2017-12-31",
+   "outsideCampaigns": false,
+   "value": "Weighted on age, gender, region, education, and past vote (method not stated)",
+   "source": "https://www.pollbludger.net/2017/06/28/yougov-fifty-acres-51-49-labor/",
+   "methodSource": false,
+   "quote": "The results are weighted not just by age, gender and region ... but also by education and past vote.",
+   "note": "Poll Bludger 2017-08-23 confirms heavy past-vote weighting."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2023-09-01",
+   "to": "2025-04-30",
+   "outsideCampaigns": false,
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "methodSource": false,
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote",
+   "note": "Same description in every YouGov public-data statement read from Sep 2023 to Apr 2025."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2023-09-01",
+   "to": "2025-04-30",
+   "outsideCampaigns": false,
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "methodSource": false,
+   "quote": "Client commissioning the research: YouGov public data project- No Client",
+   "note": "Statements through the period name YouGov itself or no client for the national public-data poll."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "YouGov"
+   ],
+   "from": "2024-01-12",
+   "to": "2025-04-30",
+   "outsideCampaigns": false,
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "methodSource": false,
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting",
+   "note": "Same variables in every public-data statement read from 12-17 Jan 2024 to 11-15 Apr 2025."
+  }
+ ],
+ "waves": [
+  {
+   "house": "Newspoll",
+   "end": "2021-07-17",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 14-17 July 2021; sample 1506"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-07-17",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210707%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 14-17 July 2021; sample 1506"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-08-07",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210802%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210802%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 4-7 August 2021; sample 1527"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-08-07",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210802%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210802%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 4-7 August 2021; sample 1527"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-08-28",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 25-28 August 2021; sample 1528"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-08-28",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210807%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 25-28 August 2021; sample 1528"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-10-02",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210905%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210905%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 29 September to 2 October 2021; sample 1545"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-10-02",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/210905%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/210905%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 29 September to 2 October 2021; sample 1545"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-10-23",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211007%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211007%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 20 to 23 October 2021; sample 1515"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-10-23",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211007%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211007%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 20 to 23 October 2021; sample 1515"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-11-13",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211104%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211104%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 10 to 13 November 2021; sample 1524"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-11-13",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211104%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211104%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 10 to 13 November 2021; sample 1524"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2021-12-04",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 1 to 4 December 2021; sample 1518"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2021-12-04",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/211201%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 1 to 4 December 2021; sample 1518"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-02-12",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220208-Public-Polling-Methodology-Statement-february-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220208-Public-Polling-Methodology-Statement-february-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 9 to 12 February 2022; sample 1526"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-02-12",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220208-Public-Polling-Methodology-Statement-february-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220208-Public-Polling-Methodology-Statement-february-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 9 to 12 February 2022; sample 1526"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-02-26",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220212-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220212-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 23 to 26 February 2022; sample 1525"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-02-26",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220212-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220212-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 23 to 26 February 2022; sample 1525"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-03-12",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220305-Public-Polling-Methodology-Statement-March-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220305-Public-Polling-Methodology-Statement-March-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 9 to 12 March 2022; sample 1520"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-03-12",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220305-Public-Polling-Methodology-Statement-March-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220305-Public-Polling-Methodology-Statement-March-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 9 to 12 March 2022; sample 1520"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-04-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220316-Public-Polling-Methodology-Statement-April-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220316-Public-Polling-Methodology-Statement-April-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 31 March to 3 April 2022; sample 1531"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-04-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220316-Public-Polling-Methodology-Statement-April-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220316-Public-Polling-Methodology-Statement-April-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 31 March to 3 April 2022; sample 1531"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-04-09",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220405-Public-Polling-Methodology-Statement-apr-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220405-Public-Polling-Methodology-Statement-apr-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 6 to 9 April 2022; sample 1506"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-04-09",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220405-Public-Polling-Methodology-Statement-apr-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220405-Public-Polling-Methodology-Statement-apr-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 6 to 9 April 2022; sample 1506"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-04-17",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 14 to 17 April 2022; sample 1510"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-04-17",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220406-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 14 to 17 April 2022; sample 1510"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-04-23",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 20 to 23 April 2022; sample 1538"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-04-23",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220411-Public-Polling-Methodology-Statement-april-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 20 to 23 April 2022; sample 1538"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-04-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 April 2022; sample 1538"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-04-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220413%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 April 2022; sample 1538"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-05-07",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 4 to 7 May 2022; sample 1523"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-05-07",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220503-Public-Polling-Methodology-Statement-may-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 4 to 7 May 2022; sample 1523"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-05-13",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 10 to 13 May 2022; sample 1532"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-05-13",
+   "field": "published",
+   "value": "2022-05-16",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "quote": "Publication date: 16th May 2022"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-05-13",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 10 to 13 May 2022; sample 1532"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-05-13",
+   "field": "published",
+   "value": "2022-05-16",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-220513-Public-Polling-Methodology-Statement-May-2022.pdf",
+   "quote": "Publication date: 16th May 2022"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-07-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 July 2022; sample 1508"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-07-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/010822%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 July 2022; sample 1508"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-09-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220904%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220904%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 31 August to 3 September 2022; sample 1505"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-09-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220904%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220904%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 31 August to 3 September 2022; sample 1505"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-10-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220909%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220909%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 October 2022; sample 1500"
+  },
+  {
+   "house": "Newspoll-YouGov",
+   "end": "2022-10-30",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/220909%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/220909%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 27 to 30 October 2022; sample 1500"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2022-12-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/221202%20Public%20Polling%20Methodology%20Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/221202%20Public%20Polling%20Methodology%20Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 30 November to 3 December 2022; sample 1508"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-03-04",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230304-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230304-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 1 to 4 March 2023; sample 1530"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-04-01",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230402-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230402-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 29 March to 1 April 2023; sample 1500"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-04-22",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/AU-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/AU-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 19 to 22 April 2023; sample 1514"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-06-03",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230506-Public-Polling-Methodology-Statement-au.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230506-Public-Polling-Methodology-Statement-au.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 31 May to 3 June 2023; sample 1549"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-06-24",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230605-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230605-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 16 June to 24 June 2023; sample 2303"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-07-15",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230715-Public-Polling-Methodology-Statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-230715-Public-Polling-Methodology-Statement.pdf",
+   "quote": "The Australian, News Corp Australia; fieldwork 12 July to 15 July 2023; sample 1570"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-01",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 28 August – 1 September 2023; sample 1200"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-01",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-01",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/5d288a6ba85d442eabf0f3e2ed7bdac7/newspoll-methodology-statement-4-september-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-22",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/1d949bd8232d40e492c8660bad37c7f6/newspoll-methodology-statement-25-september-2023-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/1d949bd8232d40e492c8660bad37c7f6/newspoll-methodology-statement-25-september-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 18-22 September 2023; sample 1239"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-22",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://www.pyxispolling.com/ws/media-library/1d949bd8232d40e492c8660bad37c7f6/newspoll-methodology-statement-25-september-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-09-22",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/1d949bd8232d40e492c8660bad37c7f6/newspoll-methodology-statement-25-september-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-06",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf",
+   "source": "https://pyxispolling.com/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 3-6 October 2023; sample 1225"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-06",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-06",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/images/document/20561008/NewspollMethodologyStatement9October2023byPyxis-XMXpoMtATCtOZT9s9e8woA.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-12",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/a41c6ea972494403a5d58cde560a24f9/newspoll-methodology-statement-14-october-2023-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/a41c6ea972494403a5d58cde560a24f9/newspoll-methodology-statement-14-october-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 4-12 October 2023; sample 2638"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-12",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://www.pyxispolling.com/ws/media-library/a41c6ea972494403a5d58cde560a24f9/newspoll-methodology-statement-14-october-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-10-12",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/a41c6ea972494403a5d58cde560a24f9/newspoll-methodology-statement-14-october-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-03",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/26530f1d05564efe8990f484e9dcc075/newspoll-methodology-statement-6-november-2023-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/26530f1d05564efe8990f484e9dcc075/newspoll-methodology-statement-6-november-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 30 October – 3 November 2023; sample 1220"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-03",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/ws/media-library/26530f1d05564efe8990f484e9dcc075/newspoll-methodology-statement-6-november-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-03",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/26530f1d05564efe8990f484e9dcc075/newspoll-methodology-statement-6-november-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-24",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/09e9ca8f74294069801575cbe517f22a/newspoll-methodology-statement-27-november-2023-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/09e9ca8f74294069801575cbe517f22a/newspoll-methodology-statement-27-november-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 20 November – 24 November 2023; sample 1216"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-24",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/ws/media-library/09e9ca8f74294069801575cbe517f22a/newspoll-methodology-statement-27-november-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-11-24",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/09e9ca8f74294069801575cbe517f22a/newspoll-methodology-statement-27-november-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-12-15",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/700c0bff005b45a991dc1a9851c008be/newspoll-methodology-statement-18-december-2023-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/700c0bff005b45a991dc1a9851c008be/newspoll-methodology-statement-18-december-2023-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 11 December – 15 December 2023; sample 1219"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-12-15",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/ws/media-library/700c0bff005b45a991dc1a9851c008be/newspoll-methodology-statement-18-december-2023-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2023-12-15",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/700c0bff005b45a991dc1a9851c008be/newspoll-methodology-statement-18-december-2023-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-02-03",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/1f642840b0d2445686e6262bfef6ce27/newspoll-methodology-statement-5-february-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/1f642840b0d2445686e6262bfef6ce27/newspoll-methodology-statement-5-february-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 31 January – 3 February 2024; sample 1245"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-02-03",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/ws/media-library/1f642840b0d2445686e6262bfef6ce27/newspoll-methodology-statement-5-february-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-02-03",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/1f642840b0d2445686e6262bfef6ce27/newspoll-methodology-statement-5-february-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-03-22",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 18 March – 22 March 2024; sample 1223"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-03-22",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location and age by education",
+   "source": "https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-03-22",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/0e86e9c946ba4a6a8974e7ebe63959a8/newspoll-methodology-statement-25-march-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-04-18",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 15 April – 18 April 2024; sample 1236"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-04-18",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and region by household income",
+   "source": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x household income, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-04-18",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/202181207d8e414ca29a4fdcf92ede38/newspoll-methodology-statement-22-april-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-07",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 3 June– 7 June 2024; sample 1232"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-07",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and region by household income",
+   "source": "https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf",
+   "quote": "Age x gender x location, Age x education, Region x household income, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-07",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/ac865c38b60347849a2fb3117451e9c2/newspoll-methodology-statement-10-june-2024-by-pyxis56.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-28",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 24 June– 28 June 2024; sample 1260"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-28",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-06-28",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/f982a4ff7bfa4804899f98b3cd757c99/newspoll-methodology-statement-1-july-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-07-19",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/a578fdcab1334197acb69982a52f5bd6/newspoll-methodology-statement-22-july-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/a578fdcab1334197acb69982a52f5bd6/newspoll-methodology-statement-22-july-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 15 July– 19 July 2024; sample 1258"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-07-19",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/a578fdcab1334197acb69982a52f5bd6/newspoll-methodology-statement-22-july-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-07-19",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/a578fdcab1334197acb69982a52f5bd6/newspoll-methodology-statement-22-july-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-09",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/ba854ff4bee84c0f940cd19a6a311a68/newspoll-methodology-statement-12-august-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/ba854ff4bee84c0f940cd19a6a311a68/newspoll-methodology-statement-12-august-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 5 August– 9 August 2024; sample 1266"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-09",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/ba854ff4bee84c0f940cd19a6a311a68/newspoll-methodology-statement-12-august-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-09",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/ba854ff4bee84c0f940cd19a6a311a68/newspoll-methodology-statement-12-august-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-30",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 26 August– 30 August 2024; sample 1263"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-30",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-08-30",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/ff812ff04dd240d8bbfad1597b8157c7/newspoll-methodology-statement-2-september-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-09-20",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 16 September– 20 September 2024; sample 1249"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-09-20",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-09-20",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/87ff32a02a074d70ab3eff4e38b27f42/newspoll-methodology-statement-23-september-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-10-11",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/73b9d7f814724d1daf342eaf252b46d3/newspoll-methodology-statement-14-october-2024-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/73b9d7f814724d1daf342eaf252b46d3/newspoll-methodology-statement-14-october-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 7 October– 11 October 2024; sample 1258"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-10-11",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/73b9d7f814724d1daf342eaf252b46d3/newspoll-methodology-statement-14-october-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-10-11",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/73b9d7f814724d1daf342eaf252b46d3/newspoll-methodology-statement-14-october-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-11-08",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/2bdf559da2364b129fa4e76834c56479/newspoll-methodology-statement-11-november-2024-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/2bdf559da2364b129fa4e76834c56479/newspoll-methodology-statement-11-november-2024-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 4 November– 8 November 2024; sample 1261"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-11-08",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://www.pyxispolling.com/ws/media-library/2bdf559da2364b129fa4e76834c56479/newspoll-methodology-statement-11-november-2024-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2024-11-08",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/2bdf559da2364b129fa4e76834c56479/newspoll-methodology-statement-11-november-2024-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-01-24",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/321c1f7f9a999a40bf24567f846e4051/newspoll-methodology-statement-27-january-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/321c1f7f9a999a40bf24567f846e4051/newspoll-methodology-statement-27-january-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 20 January– 24 January 2025; sample 1259"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-01-24",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/321c1f7f9a999a40bf24567f846e4051/newspoll-methodology-statement-27-january-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-01-24",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/321c1f7f9a999a40bf24567f846e4051/newspoll-methodology-statement-27-january-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-02-14",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/c7d54186ea8323fa7b26d3616403c1ff/newspoll-methodology-statement-17-february-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/c7d54186ea8323fa7b26d3616403c1ff/newspoll-methodology-statement-17-february-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 10 February– 14 February 2025; sample 1244"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-02-14",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/c7d54186ea8323fa7b26d3616403c1ff/newspoll-methodology-statement-17-february-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-02-14",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/c7d54186ea8323fa7b26d3616403c1ff/newspoll-methodology-statement-17-february-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-07",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/3e9292ddb34da4afe74675cd69997f0d/newspoll-methodology-statement-10-march-2025-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/3e9292ddb34da4afe74675cd69997f0d/newspoll-methodology-statement-10-march-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 3 March – 7 March 2025; sample 1255"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-07",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://www.pyxispolling.com/ws/media-library/3e9292ddb34da4afe74675cd69997f0d/newspoll-methodology-statement-10-march-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-07",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/3e9292ddb34da4afe74675cd69997f0d/newspoll-methodology-statement-10-march-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-29",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/08c50852bf3ddf2d277607cbce716e71/newspoll-methodology-statement-31-march-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/08c50852bf3ddf2d277607cbce716e71/newspoll-methodology-statement-31-march-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 26 March – 29 March 2025; sample 1249"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-29",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/08c50852bf3ddf2d277607cbce716e71/newspoll-methodology-statement-31-march-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-03-29",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/08c50852bf3ddf2d277607cbce716e71/newspoll-methodology-statement-31-march-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-04",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 31 March – 4 April 2025; sample 1250"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-04",
+   "field": "published",
+   "value": "2025-04-07",
+   "source": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf",
+   "quote": "Publication date: 7 April 2025"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-04",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-04",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/35f7c504cecc3ec39517de8a5ad70fb8/newspoll-methodology-statement-7-april-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-10",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 7 April – 10 April 2025; sample 1271"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-10",
+   "field": "published",
+   "value": "2025-04-14",
+   "source": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf",
+   "quote": "Publication date: 14 April 2025"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-10",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-10",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/74611dd764124976fb7997d5c4671d9d/newspoll-methodology-statement-14-april-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-17",
+   "field": "method_url",
+   "value": "https://www.pyxispolling.com/ws/media-library/b9b1e0f3902f9b35d9809489e7e5e1a4/newspoll-methodology-statement-21-april-2025-by-pyxis.pdf",
+   "source": "https://www.pyxispolling.com/ws/media-library/b9b1e0f3902f9b35d9809489e7e5e1a4/newspoll-methodology-statement-21-april-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 14 April – 17 April 2025; sample 1263"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-17",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://www.pyxispolling.com/ws/media-library/b9b1e0f3902f9b35d9809489e7e5e1a4/newspoll-methodology-statement-21-april-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-17",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://www.pyxispolling.com/ws/media-library/b9b1e0f3902f9b35d9809489e7e5e1a4/newspoll-methodology-statement-21-april-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-25",
+   "field": "method_url",
+   "value": "https://pyxispolling.com/ws/media-library/78a16385abf52bd75f950272e76295d4/newspoll-methodology-statement-28-april-2025-by-pyxis.pdf",
+   "source": "https://pyxispolling.com/ws/media-library/78a16385abf52bd75f950272e76295d4/newspoll-methodology-statement-28-april-2025-by-pyxis.pdf",
+   "quote": ": The Australian, News Corp Australia; fieldwork 21 April – 24 April 2025; sample 1254"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-25",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+   "source": "https://pyxispolling.com/ws/media-library/78a16385abf52bd75f950272e76295d4/newspoll-methodology-statement-28-april-2025-by-pyxis.pdf",
+   "quote": "Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2025-04-25",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://pyxispolling.com/ws/media-library/78a16385abf52bd75f950272e76295d4/newspoll-methodology-statement-28-april-2025-by-pyxis.pdf",
+   "quote": "Selected from previously recruited online panels of research participants to fill quotas loosely based on weighting frame and past vote"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-04-13",
+   "field": "start",
+   "value": "2003-04-11",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "11-13 April 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-05-02",
+   "field": "start",
+   "value": "2004-04-30",
+   "source": "http://web.archive.org/web/20040608223610id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.15123.1.0507_fed.pdf",
+   "quote": "30 April - 2 May 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-05-16",
+   "field": "start",
+   "value": "2004-05-14",
+   "source": "http://web.archive.org/web/20040608223610id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.15123.1.0507_fed.pdf",
+   "quote": "14-16 May 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-28",
+   "field": "start",
+   "value": "2001-10-26",
+   "source": "http://web.archive.org/web/20031028004734id_/http://newspoll.com.au:80/image_uploads/cgi-lib.16466.1.011005fed.pdf",
+   "quote": "26-28 October 2001"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-09-14",
+   "field": "start",
+   "value": "2003-09-12",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "12-14 September 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "1993-04-04",
+   "field": "start",
+   "value": "1993-04-02",
+   "source": "http://web.archive.org/web/20050615110849id_/http://www.newspoll.com.au/image_uploads/cgi-lib.9011.1.3041B.pdf",
+   "quote": "2-4 April 1993"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-09-28",
+   "field": "start",
+   "value": "2003-09-26",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "26-28 September 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-09-12",
+   "field": "start",
+   "value": "2004-09-10",
+   "source": "http://web.archive.org/web/20050314215712id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.12898.1.0902_state_&_dem.pdf",
+   "quote": "10-12 September 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-05-30",
+   "field": "start",
+   "value": "2004-05-28",
+   "source": "http://web.archive.org/web/20040608223610id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.15123.1.0507_fed.pdf",
+   "quote": "28-30 May 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-02-08",
+   "field": "start",
+   "value": "2004-02-06",
+   "source": "http://web.archive.org/web/20040212065036id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.6712.1.0202_fed.pdf",
+   "quote": "6-8 February 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-10-19",
+   "field": "start",
+   "value": "2003-10-17",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "17-19 October 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-07",
+   "field": "start",
+   "value": "2001-10-05",
+   "source": "http://web.archive.org/web/20031028004734id_/http://newspoll.com.au:80/image_uploads/cgi-lib.16466.1.011005fed.pdf",
+   "quote": "5-7 October 2001"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-12-14",
+   "field": "start",
+   "value": "2003-12-12",
+   "source": "http://web.archive.org/web/20040122074424id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.26605.1.0102_fed.pdf",
+   "quote": "12-14 December 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-12-07",
+   "field": "start",
+   "value": "2003-12-05",
+   "source": "http://web.archive.org/web/20040122074424id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.26605.1.0102_fed.pdf",
+   "quote": "5-7 December 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-04-18",
+   "field": "start",
+   "value": "2004-04-16",
+   "source": "http://web.archive.org/web/20040608223610id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.15123.1.0507_fed.pdf",
+   "quote": "16-18 April 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-05-18",
+   "field": "start",
+   "value": "2003-05-16",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "16-18 May 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-06-01",
+   "field": "start",
+   "value": "2003-05-30",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "30 May-1 June 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-03-30",
+   "field": "start",
+   "value": "2003-03-28",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "28-30 March 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-21",
+   "field": "start",
+   "value": "2001-10-19",
+   "source": "http://web.archive.org/web/20031028004734id_/http://newspoll.com.au:80/image_uploads/cgi-lib.16466.1.011005fed.pdf",
+   "quote": "19-21 October 2001"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-08-31",
+   "field": "start",
+   "value": "2003-08-29",
+   "source": "http://web.archive.org/web/20040718001240id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.27656.1.1003_fed.pdf",
+   "quote": "29-31 August 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-03-07",
+   "field": "start",
+   "value": "2004-03-05",
+   "source": "http://web.archive.org/web/20040408044748id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.22978.1.0401_fed.pdf",
+   "quote": "5-7 March 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "1995-07-02",
+   "field": "start",
+   "value": "1995-06-30",
+   "source": "http://web.archive.org/web/20081120013928id_/http://newspoll.com.au/image_uploads/cgi-lib.13533.1.95077VI.pdf",
+   "quote": "30 June-2 July 1995"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-14",
+   "field": "start",
+   "value": "2001-10-12",
+   "source": "http://web.archive.org/web/20031028004734id_/http://newspoll.com.au:80/image_uploads/cgi-lib.16466.1.011005fed.pdf",
+   "quote": "12-14 October 2001"
+  },
+  {
+   "house": "Newspoll",
+   "end": "1995-06-18",
+   "field": "start",
+   "value": "1995-06-16",
+   "source": "http://web.archive.org/web/20050615110701id_/http://www.newspoll.com.au/image_uploads/cgi-lib.12948.1.95062G.pdf",
+   "quote": "16-18 June 1995"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-05-04",
+   "field": "start",
+   "value": "2003-05-02",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "2-4 May 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-08-03",
+   "field": "start",
+   "value": "2003-08-01",
+   "source": "http://web.archive.org/web/20040718001240id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.27656.1.1003_fed.pdf",
+   "quote": "1-3 August 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-01-18",
+   "field": "start",
+   "value": "2004-01-16",
+   "source": "http://web.archive.org/web/20040122074424id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.26605.1.0102_fed.pdf",
+   "quote": "16-18 January 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-02-22",
+   "field": "start",
+   "value": "2004-02-20",
+   "source": "http://web.archive.org/web/20040408044748id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.22978.1.0401_fed.pdf",
+   "quote": "20-22 February 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-11-16",
+   "field": "start",
+   "value": "2003-11-14",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "14-16 November 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-03-21",
+   "field": "start",
+   "value": "2004-03-19",
+   "source": "http://web.archive.org/web/20040408044748id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.22978.1.0401_fed.pdf",
+   "quote": "19-21 March 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-04-04",
+   "field": "start",
+   "value": "2004-04-02",
+   "source": "http://web.archive.org/web/20040408044748id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.22978.1.0401_fed.pdf",
+   "quote": "2-4 April 2004"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-11-02",
+   "field": "start",
+   "value": "2003-10-31",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "31 October - 2 November 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-03-23",
+   "field": "start",
+   "value": "2003-03-21",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "21-23 March 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-08-17",
+   "field": "start",
+   "value": "2003-08-15",
+   "source": "http://web.archive.org/web/20040718001240id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.27656.1.1003_fed.pdf",
+   "quote": "15-17 August 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-11-30",
+   "field": "start",
+   "value": "2003-11-28",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "28-30 November 2003"
+  },
+  {
+   "house": "Newspoll",
+   "end": "1993-07-11",
+   "field": "start",
+   "value": "1993-07-09",
+   "source": "http://web.archive.org/web/20050615110755id_/http://www.newspoll.com.au/image_uploads/cgi-lib.9049.1.3071B.pdf",
+   "quote": "9-11 July 1993"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-28",
+   "field": "sample",
+   "value": "1707",
+   "source": "http://web.archive.org/web/20031028004734id_/http://newspoll.com.au:80/image_uploads/cgi-lib.16466.1.011005fed.pdf",
+   "quote": "latest survey is based on 1707 interviews among electors (latest wave in this federal release is the one ending 2001-10-28)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-05-30",
+   "field": "sample",
+   "value": "1142",
+   "source": "http://web.archive.org/web/20040608223610id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.15123.1.0507_fed.pdf",
+   "quote": "latest survey is based on 1142 interviews among electors (latest wave in this federal release is the one ending 2004-05-30)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-02-08",
+   "field": "sample",
+   "value": "1145",
+   "source": "http://web.archive.org/web/20040212065036id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.6712.1.0202_fed.pdf",
+   "quote": "latest survey is based on 1145 interviews among electors (latest wave in this federal release is the one ending 2004-02-08)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-10-19",
+   "field": "sample",
+   "value": "1139",
+   "source": "http://web.archive.org/web/20040718001240id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.27656.1.1003_fed.pdf",
+   "quote": "latest survey is based on 1139 interviews among electors (latest wave in this federal release is the one ending 2003-10-19)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-12-07",
+   "field": "sample",
+   "value": "1157",
+   "source": "http://web.archive.org/web/20050616183950id_/http://newspoll.com.au/image_uploads/cgi-lib.11140.1.1201fed_&_Costello_Latham.pdf",
+   "quote": "latest survey is based on 1157 interviews among electors (latest wave in this federal release is the one ending 2003-12-07)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-06-01",
+   "field": "sample",
+   "value": "1156",
+   "source": "http://web.archive.org/web/20030617050127id_/http://newspoll.com.au:80/image_uploads/cgi-lib.7547.1.0505_fed_voting_intention.pdf",
+   "quote": "latest survey is based on 1156 interviews among electors (latest wave in this federal release is the one ending 2003-06-01)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2001-10-21",
+   "field": "sample",
+   "value": "1711",
+   "source": "http://web.archive.org/web/20040326070624id_/http://newspoll.com.au:80/image_uploads/cgi-lib.5918.1.011003fed.pdf",
+   "quote": "latest survey is based on 1711 interviews among electors (latest wave in this federal release is the one ending 2001-10-21)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-03-07",
+   "field": "sample",
+   "value": "1138",
+   "source": "http://web.archive.org/web/20040613091133id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.31486.1.0302_fed.pdf",
+   "quote": "latest survey is based on 1138 interviews among electors (latest wave in this federal release is the one ending 2004-03-07)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-01-18",
+   "field": "sample",
+   "value": "1151",
+   "source": "http://web.archive.org/web/20040122074424id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.26605.1.0102_fed.pdf",
+   "quote": "latest survey is based on 1151 interviews among electors (latest wave in this federal release is the one ending 2004-01-18)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-02-22",
+   "field": "sample",
+   "value": "1150",
+   "source": "http://web.archive.org/web/20040625081946id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.2675.1.0205_fed.pdf",
+   "quote": "latest survey is based on 1150 interviews among electors (latest wave in this federal release is the one ending 2004-02-22)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-04-04",
+   "field": "sample",
+   "value": "1137",
+   "source": "http://web.archive.org/web/20040408044748id_/http://www.newspoll.com.au:80/image_uploads/cgi-lib.22978.1.0401_fed.pdf",
+   "quote": "latest survey is based on 1137 interviews among electors (latest wave in this federal release is the one ending 2004-04-04)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2003-11-30",
+   "field": "sample",
+   "value": "1146",
+   "source": "http://web.archive.org/web/20031204121722id_/http://newspoll.com.au:80/image_uploads/cgi-lib.23294.1.1106fed_&_Labor.pdf",
+   "quote": "latest survey is based on 1146 interviews among electors (latest wave in this federal release is the one ending 2003-11-30)"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-05-16",
+   "field": "published",
+   "value": "2004-05-18",
+   "source": "https://www.pollbludger.net/2004/05/18/phoney-war-dispatches-budget-polling-bonanza/",
+   "quote": "• Today’s Newspoll offered a very strange mix of findings, including solid support for the budget, pronounced scepticism about Labor’s ability to do better, rising popularity for John Howard and a widening of his lead over Mark Latham as preferred pr"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-08-15",
+   "field": "published",
+   "value": "2004-08-17",
+   "source": "https://www.pollbludger.net/2004/08/17/rough-trade/",
+   "quote": "Doubts that the Poll Bludger had harboured over the opinion poll dividend awaiting Mark Latham’s Free Trade Agreement manouevre have been laid to rest with today’s Newspoll and ACNielsen results."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-08-29",
+   "field": "published",
+   "value": "2004-08-31",
+   "source": "https://www.pollbludger.net/2004/08/31/newspoll-and-taverner/",
+   "quote": "The Coalition has bounced back from a horror result a fortnight ago in today’s Newspoll, taken over the weekend."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-09-05",
+   "field": "published",
+   "value": "2004-09-07",
+   "source": "https://www.pollbludger.net/2004/09/06/newspoll-and-westpoll/",
+   "quote": "Full results will appear in tomorrow’s Australian, so more details in the not very distant future."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2004-09-26",
+   "field": "published",
+   "value": "2004-09-28",
+   "source": "https://www.pollbludger.net/2004/09/27/newspoll-morgan-and-westpoll/",
+   "quote": "Tomorrow’s Newspoll has Labor maintaining most of its surprise lead from last week, now leading 52-48."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2007-02-18",
+   "field": "published",
+   "value": "2007-02-20",
+   "source": "https://www.pollbludger.net/2007/02/19/idle-speculation-late-february-edition/",
+   "quote": "The fortnightly Newspoll will be published in The Australian tomorrow."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2007-08-05",
+   "field": "published",
+   "value": "2007-08-07",
+   "source": "https://www.pollbludger.net/2007/08/06/newspoll-56-44-3/",
+   "quote": "Lateline reports tomorrow’s Newspoll has Labor’s lead widening to 56-44 from 55-45 last fortnight."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2007-08-19",
+   "field": "published",
+   "value": "2007-08-21",
+   "source": "https://www.pollbludger.net/2007/08/20/newspoll-55-45-2/",
+   "quote": "Commenters at the business end of the country inform me, via Lateline, that tomorrow’s Newspoll will be as you see in the headline (after a 56-44 result a fortnight ago)."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2007-11-18",
+   "field": "published",
+   "value": "2007-11-20",
+   "source": "https://www.pollbludger.net/2007/11/19/newspoll-54-46-2/",
+   "quote": "Sky News reveals tomorrow’s Newspoll will show Labor leading 54-46; primary vote Labor 46 per cent (down two points), Coalition 41 per cent (up one)."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2012-02-26",
+   "field": "published",
+   "value": "2012-02-27",
+   "source": "https://www.pollbludger.net/2012/02/26/newspoll-53-47-to-coalition-2/",
+   "quote": "GhostWhoVotes relates that tomorrow’s Newspoll offers an excellent case study on this count: the Coalition’s two-party preferred lead has narrowed since a fortnight ago from 55-45 to 53-47, with Labor’s primary vote up three to 35 per cent (their bes"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2012-10-07",
+   "field": "published",
+   "value": "2012-10-09",
+   "source": "https://www.pollbludger.net/2012/10/08/newspoll-54-46-to-coalition-9/",
+   "quote": "AAP, for some reason, reveals that the Newspoll to be published in The Australian tomorrow will have the elastic jerking back after the 50-50 anomaly of three weeks ago, with the Coalition now leading 54-46 on two-party preferred from primary votes o"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2014-06-01",
+   "field": "published",
+   "value": "2014-06-03",
+   "source": "https://www.pollbludger.net/2014/06/02/newspoll-54-46-to-labor-2/",
+   "quote": "Stephen Murray tweets that the fortnightly Newspoll in tomorrow’s Australian has Labor’s lead at 54-46, down from 55-45, from primary votes of 37% for Labor (down one), 36% for the Coalition (steady), 12% for the Greens (up one) and 15% for others (u"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2014-06-29",
+   "field": "published",
+   "value": "2014-07-01",
+   "source": "https://www.pollbludger.net/2014/06/30/newspoll-55-45-to-labor/",
+   "quote": "The fortnightly Newspoll in tomorrow’s Australian reverses the recent moderating trend in federal polling by showing Labor’s two-party preferred lead out to 55-45 from 53-47 last time."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2014-07-27",
+   "field": "published",
+   "value": "2014-07-29",
+   "source": "https://www.pollbludger.net/2014/07/28/newspoll-54-46-to-labor-4/",
+   "quote": "Stephen Murray tweets that the fortnightly Newspoll in tomorrow’s Australian shows no change on two-party preferred, with Labor maintaining its lead of 54-46, and next to no change on the primary vote, with the Coalition steady on 36%, Labor down one"
+  },
+  {
+   "house": "Newspoll",
+   "end": "2015-02-22",
+   "field": "published",
+   "value": "2015-02-24",
+   "source": "https://www.pollbludger.net/2015/02/23/newspoll-53-47-to-labor-5/",
+   "quote": "James J relates in comments that Newspoll in tomorrow’s Australian is a good deal better for the Coalition then its recent polling form, with the Labor lead down from 57-43 a fortnight ago to 53-47."
+  },
+  {
+   "house": "Newspoll",
+   "end": "2015-12-06",
+   "field": "published",
+   "value": "2015-12-08",
+   "source": "https://www.pollbludger.net/2015/12/07/newspoll-53-47-to-coalition-9/",
+   "quote": "The Newspoll result in tomorrow’s Australian, which is presumably the last for the year, has the Coalition’s two-party lead unchanged at 53-47, from primary votes of 45% for the Coalition (down one), 33% for Labor (steady) and 12% for the Greens (up "
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-07-01",
+   "field": "published",
+   "value": "2007-07-02",
+   "source": "https://www.pollbludger.net/2007/07/02/galaxy-55-45/",
+   "quote": "Today’s Galaxy survey has Labor leading 55-45 – still narrower than other recent polls, but a slight correction from its quirky 53-47 of three weeks ago. [posted 2007-07-02]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-07-29",
+   "field": "published",
+   "value": "2007-07-30",
+   "source": "https://www.pollbludger.net/2007/07/30/galaxy-54-46/",
+   "quote": "As reported in various News Limited papers, a Galaxy poll conducted over the weekend shows Labor suffering a 2 per cent drop in the primary vote since the previous poll four weeks ago, and a slight narrowing of their two-party lead. [posted 2007-07-30]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-07-30",
+   "field": "published",
+   "value": "2007-07-30",
+   "source": "https://www.pollbludger.net/2007/07/30/galaxy-54-46/",
+   "quote": "As reported in various News Limited papers, a Galaxy poll conducted over the weekend shows Labor suffering a 2 per cent drop in the primary vote since the previous poll four weeks ago, and a slight narrowing of their two-party lead. [posted 2007-07-30]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-08-26",
+   "field": "published",
+   "value": "2007-08-27",
+   "source": "https://www.pollbludger.net/2007/08/27/galaxy-57-43/",
+   "quote": "The News Limited stable today brings us a poll from Galaxy, an outfit that has traditionally given the Coalition more cause for optimism than its rivals. [posted 2007-08-27]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-09-23",
+   "field": "published",
+   "value": "2007-09-24",
+   "source": "https://www.pollbludger.net/2007/09/24/galaxy-56-44/",
+   "quote": "The latest Galaxy poll, published in today’s News Limited tabloids, shows Labor’s lead easing imperceptibly to 56-44 from 57-43 last month. [posted 2007-09-24]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-10-17",
+   "field": "published",
+   "value": "2007-10-19",
+   "source": "https://www.pollbludger.net/2007/10/18/galaxy-53-47/",
+   "quote": "Big thanks to Tasmanian reader Stuart who tells us that Lateline (going to air earlier in the apple isle due to daylight saving) reports a six point difference in tomorrow’s Galaxy poll, with ACNielsen showing “improvement” in the Coalition primary vote (from 40 per cent last time). [posted 2007-10-18]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-11-04",
+   "field": "published",
+   "value": "2007-11-05",
+   "source": "https://www.pollbludger.net/2007/11/05/galaxy-54-46-2/",
+   "quote": "Today’s News Limited tabloids bring a nationwide Galaxy poll conducted from Friday through to Sunday, showing Labor’s leading increasing to 54-46 from 53-47 a fortnight ago. [posted 2007-11-05]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-11-21",
+   "field": "published",
+   "value": "2007-11-23",
+   "source": "https://www.pollbludger.net/2007/11/22/galaxy-52-46/",
+   "quote": "More than one commenter reports that Paul Bongiorno has indicated on the Channel Ten News has reported tomorrow’s Galaxy poll at “52-46”, a most unfortunately timed slip of the tongue. [posted 2007-11-22]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-11-23",
+   "field": "published",
+   "value": "2007-11-23",
+   "source": "https://www.pollbludger.net/2007/11/22/galaxy-52-46/",
+   "quote": "More than one commenter reports that Paul Bongiorno has indicated on the Channel Ten News has reported tomorrow’s Galaxy poll at “52-46”, a most unfortunately timed slip of the tongue. [posted 2007-11-22]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-11",
+   "field": "published",
+   "value": "2010-07-11",
+   "source": "https://www.pollbludger.net/2010/07/11/galaxy-52-48-to-labor-2/",
+   "quote": "The Courier-Mail has published a Galaxy poll of 1009 respondents “conducted over the weekend” which shows Labor with a 52-48 lead on two-party preferred, the same as recorded in the snap poll of 800 respondents conducted on the day Julia Gillard assumed the leadership. [posted 2010-07-11]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-17",
+   "field": "published",
+   "value": "2010-07-18",
+   "source": "https://www.pollbludger.net/2010/07/17/galaxy-52-48-to-labor-3/",
+   "quote": "Nothing to link to yet, but the Channel Nine news has told of Galaxy polling to appear in News Limited’s Sunday tabloids showing Labor with a 52-48 lead on two-party preferred, with Julia Gillard leading Tony Abbott as preferred prime minister 55-32. [posted 2010-07-17]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2012-04-29",
+   "field": "published",
+   "value": "2012-04-29",
+   "source": "https://www.pollbludger.net/2012/04/29/galaxy-56-44-to-coalition/",
+   "quote": "Galaxy has published its first poll of federal voting intention in two months, and now as then the result reflects the overall polling trend: [posted 2012-04-29]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-02-03",
+   "field": "published",
+   "value": "2013-02-04",
+   "source": "https://www.pollbludger.net/2013/02/03/galaxy-54-46-to-coalition-3/",
+   "quote": "GhostWhoVotes reports a Galaxy poll to be published tomorrow shows the Coalition leading 54-46 on two-party preferred. [posted 2013-02-03]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-03-07",
+   "field": "published",
+   "value": "2013-03-10",
+   "source": "https://www.pollbludger.net/2013/03/10/galaxy-55-45-to-coalition/",
+   "quote": "The News Limited tabloids bring a Galaxy poll, conducted between Tuesday to Thursday from 1000 respondents, which has the Coalition’s leading 55-45 from primary votes of 32% for Labor, 48% for the Coalition and 11% for the Greens. [posted 2013-03-10]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-03-23",
+   "field": "published",
+   "value": "2013-03-24",
+   "source": "https://www.pollbludger.net/2013/03/23/galaxy-55-45-to-coalition-2/",
+   "quote": "GhostWhoVotes reports a Galaxy poll for tomorrow’s News Limited tabloids, conducted yesterday and today, has the Coalition’s lead unchanged at 55-45. [posted 2013-03-23]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-03-24",
+   "field": "published",
+   "value": "2013-03-24",
+   "source": "https://www.pollbludger.net/2013/03/23/galaxy-55-45-to-coalition-2/",
+   "quote": "GhostWhoVotes reports a Galaxy poll for tomorrow’s News Limited tabloids, conducted yesterday and today, has the Coalition’s lead unchanged at 55-45. [posted 2013-03-23]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-04-11",
+   "field": "published",
+   "value": "2013-04-14",
+   "source": "https://www.pollbludger.net/2013/04/14/nielsen-57-43-galaxy-54-46/",
+   "quote": "We also had in this morning’s News Limited tabloids a Galaxy poll which had the Coalition lead at 54-46, compared with 55-45 in the last such poll which was conducted in the immediate aftermath of Labor’s leadership crisis three weeks ago. [posted 2013-04-14]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-06-13",
+   "field": "published",
+   "value": "2013-06-16",
+   "source": "https://www.pollbludger.net/2013/06/16/nielsen-57-43-to-coalition-4/",
+   "quote": "We also had a Galaxy poll of 996 respondents published in the Sunday News Limited papers, which had the Coalition’s lead up from 54-46 to 55-45, from primary votes of 32% for Labor (down two), 47% for the Coalition (up one) and 11% for the Greens (up one). [posted 2013-06-16]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-06-28",
+   "field": "published",
+   "value": "2013-06-30",
+   "source": "https://www.pollbludger.net/2013/06/29/galaxy-51-49-to-coalition/",
+   "quote": "David Penberthy on Twitter conveys tomorrow’s Sunday Mail front page, showing a Galaxy poll conducted on Thursday and Friday evenings has the Coalition leading 51-49 (compared with 55-45 in the poll a fortnight ago), with Kevin Rudd holding a 51-34 lead over Tony Abbott as preferred prime minister. [posted 2013-06-29]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2013-07-25",
+   "field": "published",
+   "value": "2013-07-28",
+   "source": "https://www.pollbludger.net/2013/07/27/galaxy-50-50-2/",
+   "quote": "GhostWhoVotes reports that a Galaxy poll in tomorrow’s News Limited tabloids has two-party preferred at 50-50, from primary votes of 40% for Labor and 44% for the Coalition. [posted 2013-07-27]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2014-03-30",
+   "field": "published",
+   "value": "2014-03-31",
+   "source": "https://www.pollbludger.net/2014/03/31/galaxy-50-50-plus-quarterly-newspoll-breakdowns/",
+   "quote": "The Daily Telegraph has results of a Galaxy poll of federal voting intention showing the two major parties tied on two-party preferred, and while the accompanying graphic is spoiled by a production error, it’s clear enough the primary vote results are 43% for the Coalition, 37% for Labor and 10% for [posted 2014-03-31]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2014-05-16",
+   "field": "published",
+   "value": "2014-05-18",
+   "source": "https://www.pollbludger.net/2014/05/17/galaxy-53-47-to-labor/",
+   "quote": "The Sunday News Limited tabloids have published the first poll since the budget, courtesy of Galaxy. [posted 2014-05-17]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2014-12-04",
+   "field": "published",
+   "value": "2014-12-07",
+   "source": "https://www.pollbludger.net/2014/12/06/galaxy-55-45-to-labor/",
+   "quote": "the Fisher by-election) gets even worse with the latest Galaxy poll for the Sunday News Limited tabloids. [posted 2014-12-06]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2015-01-30",
+   "field": "published",
+   "value": "2015-02-01",
+   "source": "https://www.pollbludger.net/2015/02/01/galaxy-57-43-to-labor/",
+   "quote": "On top of everything else, the News Limited tabloids offer a lethal Galaxy poll for Tony Abbott, showing Labor leading by 57-43 on two-party preferred and 43% to 36% on the primary vote, with the Greens on 11% and Palmer United on 3%. [posted 2015-02-01]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2016-05-06",
+   "field": "published",
+   "value": "2016-05-08",
+   "source": "https://www.pollbludger.net/2016/05/08/newspoll-ipsos-galaxy/",
+   "quote": "• News Corp’s Sunday tabloids also had a Galaxy poll overnight that had the result at 50-50, from primary votes of Coalition 42%, Labor 36% and Greens 11%. [posted 2016-05-08]"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2007-06-03",
+   "field": "published",
+   "value": "2007-06-04",
+   "source": "data/galaxy-federal-pre2012.csv",
+   "quote": "row 2007-06-04, date_basis=published; Galaxy public-polls page capture"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2004-10-06",
+   "field": "sample",
+   "value": "1200",
+   "source": "data/galaxy-federal-pre2012.csv",
+   "quote": "Morgan finding 3796 identifies fieldwork on 5-6 October and n=1,200"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-11",
+   "field": "sample",
+   "value": "1009",
+   "source": "https://www.pollbludger.net/2010/07/11/galaxy-52-48-to-labor-2/",
+   "quote": "The Courier-Mail has published a Galaxy poll of 1009 respondents “conducted over the weekend” which shows Labor with a 52-48 lead on two-party preferred, the same as recorded in the snap poll of 800 respondents conducted on the day Julia Gillard assumed the leadership."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-11",
+   "field": "start",
+   "value": "2010-07-09",
+   "source": "data/galaxy-federal-pre2012.csv",
+   "quote": "row 2010-07-11: fieldwork 2010-07-09 to 07-11; The Courier-Mail has published a Galaxy poll of 1009 respondents “conducted over the weekend” which shows Labor with a 52-48 lead on two-party preferred, the same as recorded in the snap poll of 800 respondents conducted on the day Julia Gillard assumed the leadership."
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-18",
+   "field": "start",
+   "value": "2010-07-17",
+   "source": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/",
+   "quote": "Galaxy on the other hand has turned in its second poll in as many days, this one conducted on Saturday night from a sample of 800 (yesterday’s poll, which had Labor ahead 52-48, was conducted in the last days before the election was called), and it has the two parties tied on two-party preferred, wi"
+  },
+  {
+   "house": "Galaxy",
+   "end": "2010-07-18",
+   "field": "sample",
+   "value": "800",
+   "source": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/",
+   "quote": "Galaxy on the other hand has turned in its second poll in as many days, this one conducted on Saturday night from a sample of 800 (yesterday’s poll, which had Labor ahead 52-48, was conducted in the last days before the election was called), and it has the two parties tied on two-party preferred, wi"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-09-29",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "quote": "fieldwork 25 Sept to 29 Sept 2023; sample 1563; yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-09-29",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-09-29",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "quote": "Age x gender x location, Age x education, AEC region x household income; Rim"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-09-29",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-YouGov-Political-Tracker-Public-Polling-Methodology-Statement-Late-Sep23.pdf",
+   "quote": "Client commissioning the research: "
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-10-10",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+   "quote": "fieldwork October 6th to October 10th 2023; sample 1519; YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-10-10",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-10-10",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+   "quote": "Age x gender x location, Age x education, AEC region x household income; Rim"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-10-10",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov-au-Political-Tracker-Public-Polling-Methodology-Statement-Oct-23.pdf",
+   "quote": "Client commissioning the research: "
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-11-14",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+   "quote": "fieldwork 10 November to 14 November 2023; sample 1582; YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-11-14",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-11-14",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+   "quote": "Age x gender x location, Age x education, AEC region x household income; Rim"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-11-14",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Public_Polling_Methodolology_Statement_17_11_23.pdf",
+   "quote": "Client commissioning the research: "
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-12-05",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+   "quote": "fieldwork 1st December to 5th December 2023; sample 1555; YouGov_AU_Public_Data_Methodolology_StatementDec23"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-12-05",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-12-05",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender by location, age by education, AEC region by household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+   "quote": "Age x gender x location, Age x education, AEC region x household income, past vote Federal vote and Voice referendum; Rim"
+  },
+  {
+   "house": "YouGov",
+   "end": "2023-12-05",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_AU_Public_Data_Methodolology_StatementDec23.pdf",
+   "quote": "Client commissioning the research: "
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-01-17",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+   "quote": "fieldwork 12th January -17th Jan 2024; sample 1532; yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-01-17",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-01-17",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-01-17",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-APC-methodology-statement-Public-data-poll-Jan18th-2024.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-05",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "quote": "fieldwork 24 th February -5th March 2024; sample 1539; Yougov-public-data-March-APC-statement"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-05",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-05",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-05",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-05",
+   "field": "published",
+   "value": "2024-03-08",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/Yougov-public-data-March-APC-statement.pdf",
+   "quote": "Publication date: 08 March 2023 (read as a year typo for 2024; fieldwork 24 Feb-5 Mar 2024)"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-27",
+   "field": "method_url",
+   "value": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+   "quote": "fieldwork 22nd March -28th March 2024; sample 1513; YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-27",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-27",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-03-27",
+   "field": "client",
+   "value": "—",
+   "source": "https://commercial.yougov.com/rs/464-VHH-988/images/YouGov_Public_Data_Public_Polling_Methodolology_Statement28_03.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-05-14",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+   "quote": "fieldwork 10th – 14th May 2024; sample 1506; YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-05-14",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-05-14",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-05-14",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement100424_CQ9xZeM_lBiBmvl.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-06-04",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+   "quote": "fieldwork 31 May and 4 June 2024; sample 1500; YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-06-04",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-06-04",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-06-04",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Statement24012024_HVXGUaA.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-08-28",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+   "quote": "fieldwork 23rd - 28th Aug 2024; sample 1543; YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-08-28",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-08-28",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-08-28",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_StatementLateAu24_LKyBv1r.pdf",
+   "quote": "Client commissioning the research: YouGov Public Data research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-09-19",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+   "quote": "fieldwork 13th – 20th Sep 2024; sample 1619; YouGov_Polling_Methodolology_Statement_230924_IhfRPc0"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-09-19",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-09-19",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-09-19",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_230924_IhfRPc0.pdf",
+   "quote": "Client commissioning the research: YouGov Galaxy Pty Ltd research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-11-21",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "quote": "fieldwork 15th – 21st Nov 2024; sample 1515; YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-11-21",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-11-21",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-11-21",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "quote": "Client commissioning the research: YouGov public data project- No Client research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2024-11-21",
+   "field": "published",
+   "value": "2024-11-26",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_Nov24_71mCBHp.pdf",
+   "quote": "Publication date: 26th Nov 2024"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-01-15",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf",
+   "quote": "fieldwork 9th – 15th Jan 2025; sample 1504; YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-01-15",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-01-15",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_Jan25_YeCOEVG.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-02-27",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+   "quote": "fieldwork 21st – 27th February 2025; sample 1501; YouGovAPCmethodologystatement28022025_2RPXYrC"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-02-27",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-02-27",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-02-27",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement28022025_2RPXYrC.pdf",
+   "quote": "Client commissioning the research: YouGov research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-06",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+   "quote": "fieldwork Feb 28th – 6th March 2025; sample 1504; YouGovAPCmethodologystatement07032025_fqyL75t"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-06",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-06",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-06",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement07032025_fqyL75t.pdf",
+   "quote": "Client commissioning the research: YouGov Public Data Poll research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-19",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "quote": "fieldwork March 14th – 19th March 2025; sample 1500; YouGov_Polling_Methodolology_Statement_210325_5l8xWe9"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-19",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-19",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-19",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "quote": "Client commissioning the research: YouGov Public Data Poll research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-19",
+   "field": "published",
+   "value": "2025-03-21",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_210325_5l8xWe9.pdf",
+   "quote": "Publication date: 21st March 2025"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-03",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+   "quote": "fieldwork March 28th – April 3rd 2025; sample 1622; YouGov_Polling_Methodolology_Statement_040425_lu1SUgb"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-03",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-03",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-03",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_040425_lu1SUgb.pdf",
+   "quote": "Client commissioning the research: YouGov Public Data Poll research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-15",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "quote": "fieldwork April 11th – April 15th 2025; sample 1506; YouGov_Polling_Methodolology_Statement_180425_ekPXPCO"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-15",
+   "field": "sampling",
+   "value": "Quota sample from an online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "quote": "Selected from previously recruited online panels of research participants using quotas based on weighting frame and past vote"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-15",
+   "field": "weighting",
+   "value": "Rim weighting on age, gender, education, region, household income, 2022 vote, and 2023 Voice vote",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "quote": "Age, Gender, Education, AEC region, household income, Weighting by Federal and Referendum vote; Rim weighting"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-04-15",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+   "quote": "Client commissioning the research: YouGov Public Data Poll research"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-13",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf",
+   "quote": "Sample size 1526 (matches the row); Fieldwork dates 7th - 11th March 2025"
+  },
+  {
+   "house": "YouGov",
+   "end": "2025-03-13",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf",
+   "quote": "Client commissioning the research: YouGov"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "start",
+   "value": "2025-01-22",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Fieldwork dates 22 January and 12 February 2025; Sample size 40,689; Those who answered don’t know were excluded ... 17% (statement prints Publication date 16th February 2024, a year typo; Poll Bludger reported it 2025-02-16)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "published",
+   "value": "2025-02-16",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Fieldwork dates 22 January and 12 February 2025; Sample size 40,689; Those who answered don’t know were excluded ... 17% (statement prints Publication date 16th February 2024, a year typo; Poll Bludger reported it 2025-02-16)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "sample",
+   "value": "40689",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Fieldwork dates 22 January and 12 February 2025; Sample size 40,689; Those who answered don’t know were excluded ... 17% (statement prints Publication date 16th February 2024, a year typo; Poll Bludger reported it 2025-02-16)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "base",
+   "value": "D",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Fieldwork dates 22 January and 12 February 2025; Sample size 40,689; Those who answered don’t know were excluded ... 17% (statement prints Publication date 16th February 2024, a year typo; Poll Bludger reported it 2025-02-16)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "YouGov public data project- No Client"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Online recruited from research panel (100%)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Selected from previously recruited online panels of research participants."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "weighting",
+   "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "post-stratification frame includes age, gender, education, past voting behaviour, country of birth, and location; Bayesian post-stratification estimation"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-02-12",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovMRPFeb162025APCmethodologystatement_BYSxKOx.pdf",
+   "quote": "Fieldwork dates 22 January and 12 February 2025; Sample size 40,689; Those who answered don’t know were excluded ... 17% (statement prints Publication date 16th February 2024, a year typo; Poll Bludger reported it 2025-02-16)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "start",
+   "value": "2025-03-07",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Publication date: 30th March 2025; Fieldwork dates 7th March to 24th March 2025; Sample size 38629; don’t know excluded 8%"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "published",
+   "value": "2025-03-30",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Publication date: 30th March 2025; Fieldwork dates 7th March to 24th March 2025; Sample size 38629; don’t know excluded 8%"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "sample",
+   "value": "38629",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Publication date: 30th March 2025; Fieldwork dates 7th March to 24th March 2025; Sample size 38629; don’t know excluded 8%"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "base",
+   "value": "D",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Publication date: 30th March 2025; Fieldwork dates 7th March to 24th March 2025; Sample size 38629; don’t know excluded 8%"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "YouGov public data project- No Client"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Online recruited from research panel (100%)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Selected from previously recruited online panels of research participants."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "weighting",
+   "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "post-stratification frame includes age, gender, education, past voting behaviour, country of birth, and location; Bayesian post-stratification estimation"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-03-26",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_MRP_Polling_Methodolology_300325_atdExOI_P3BcmJg.pdf",
+   "quote": "Publication date: 30th March 2025; Fieldwork dates 7th March to 24th March 2025; Sample size 38629; don’t know excluded 8%"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "start",
+   "value": "2025-04-01",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "published",
+   "value": "2025-05-01",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "sample",
+   "value": "35185",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "base",
+   "value": "F",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "client",
+   "value": "—",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "YouGov public data project- No Client"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Online recruited from research panel (100%)"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Selected from previously recruited online panels of research participants."
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "weighting",
+   "value": "MRP post-stratification on age, gender, education, past vote, country of birth, and location",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "post-stratification frame includes age, gender, education, past voting behaviour, country of birth, and location; Bayesian post-stratification estimation"
+  },
+  {
+   "house": "YouGov MRP",
+   "end": "2025-04-25",
+   "field": "method_url",
+   "value": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "source": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Public_Data_Public_Polling_Methodolology_StatementMay1st_Yi7MdmN.pdf",
+   "quote": "Publication date: 1 May 2025; Fieldwork dates 1st of April and 29th April 2025; Sample size 35,185; Voters were not given and undecided choice."
+  }
+ ],
+ "conflicts": [
+  "Galaxy end 2011-10-16 has published 2012-02-25 but https://www.pollbludger.net/2011/10/17/nielsen-57-43-to-coalition-galaxy-58-42/ says (posted 2011-10-17): The News Limited tabloids also carry a Galaxy poll of 1009 respondents which has it at 58-42, from primary votes of 51 per cent for the Coalition, Labor on 29 per cent and the Greens on 12 per cent.",
+  "YouGov end 2025-03-13 (n 1526): the statement of 14 March 2025 gives fieldwork 7-11 March. https://d3nnbamw3dez3b.cloudfront.net/documents/YouGovAPCmethodologystatement14032025_W3FOLJx.pdf",
+  "base: CSV 'D' (compiled) for Newspoll Nov 2004-Nov 2019, but Newspoll and Galaxy releases ask a leaner and exclude the remaining uncommitted (D+L). Sources: June 2001, 2005, 2008 releases; Galaxy Newspoll pages 2015 and 2017.",
+  "base: CSV 'D' for YouGov 2023-2024 waves, but statements say don't-knows were asked a leaner then excluded (D+L).",
+  "base: CSV 'D' for YouGov end 2025-04-15, but the 18 April 2025 statement says 'Forced choice. Undecided not an option' (F). https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+  "published: YouGov end 2025-04-22 shows 2024-04-24 (year typo).",
+  "client: a Newspoll row end 2025-08-14 shows 'The New Daily'; the Pyxis statement of 18 Aug 2025 (11-14 Aug, n 1283) names The Australian.",
+  "published: Galaxy ends 2011-10-16 and 2012-01-28 show 2012-02-25; Poll Bludger reported them 2011-10-17 and 2012-01-29.",
+  "YouGov MRP end 2025-03-26: YouGov's statement gives fieldwork 7-24 March. End 2025-04-25: statement gives 1-29 April.",
+  "YouGov MRP end 2025-04-25: CSV One Nation 9.1; Poll Bludger prints 9.3.",
+  "mode: Galaxy ends 2019-03-28 and 2019-04-25 show 'Online and telephone'; the 2019 inquiry shows the final YouGov Galaxy poll as online only (not established for these two).",
+  "sampling: Galaxy end 2013-09-02 is filled as random telephone, while the Aug 2013 Bonham guide (later revision) could be read as mixed by then; repo evidence dates the mix to 2014.",
+  "Filled cells that differ from the source (not overwritten): Newspoll 2021-12-04 published: CSV 2021-06-12, statement/source 2021-12-06; Newspoll-YouGov 2021-12-04 published: CSV 2021-06-12, statement/source 2021-12-06; Newspoll 2022-03-12 published: CSV 2022-03-13, statement/source 2022-03-14; Newspoll-YouGov 2022-03-12 published: CSV 2022-03-13, statement/source 2022-03-14; Newspoll 2022-04-03 published: CSV 2022-04-03, statement/source 2022-04-04; Newspoll-YouGov 2022-04-03 published: CSV 2022-04-03, statement/source 2022-04-04; Newspoll 2022-04-09 published: CSV 2022-04-10, statement/source 2022-04-11; Newspoll-YouGov 2022-04-09 published: CSV 2022-04-10, statement/source 2022-04-11; Newspoll 2022-04-17 published: CSV 2022-04-18, statement/source 2022-04-19; Newspoll-YouGov 2022-04-17 published: CSV 2022-04-18, statement/source 2022-04-19; Newspoll 2022-04-23 published: CSV 2022-04-25, statement/source 2022-04-26; Newspoll-YouGov 2022-04-23 published: CSV 2022-04-25, statement/source 2022-04-26; Newspoll 2022-05-07 published: CSV 2022-05-08, statement/source 2022-05-09; Newspoll-YouGov 2022-05-07 published: CSV 2022-05-08, statement/source 2022-05-09; Newspoll 2022-05-19 published: CSV 2022-05-20, statement/source 2022-05-21; Newspoll-YouGov 2022-05-19 published: CSV 2022-05-20, statement/source 2022-05-21; Newspoll 2022-07-30 published: CSV 2022-07-31, statement/source 2022-08-01; Newspoll-YouGov 2022-07-30 published: CSV 2022-07-31, statement/source 2022-08-01; Newspoll 2022-09-03 published: CSV 2022-08-22, statement/source 2022-09-05; Newspoll-YouGov 2022-09-03 published: CSV 2022-08-22, statement/source 2022-09-05; Newspoll 2022-10-30 published: CSV 2022-10-30, statement/source 2022-10-31; Newspoll-YouGov 2022-10-30 published: CSV 2022-10-30, statement/source 2022-10-31; Newspoll 2022-12-03 published: CSV 2022-12-04, statement/source 2022-12-05; Newspoll 2023-03-04 published: CSV 2023-03-05, statement/source 2023-03-06; Newspoll 2023-04-01 published: CSV 2023-04-02, statement/source 2023-04-03; Newspoll 2023-04-22 published: CSV 2023-04-23, statement/source 2023-04-24; Newspoll 2023-06-03 published: CSV 2023-06-04, statement/source 2023-06-05; Newspoll 2023-06-24 published: CSV 2023-06-25, statement/source 2023-06-26; Newspoll 2023-07-15 published: CSV 2023-07-16, statement/source 2023-07-15; Newspoll 2023-09-01 published: CSV 2023-09-03, statement/source 2023-09-04; Newspoll 2023-09-22 published: CSV 2023-09-24, statement/source 2023-09-25; Newspoll 2023-10-06 published: CSV 2023-10-08, statement/source 2023-10-09; Newspoll 2023-10-12 published: CSV 2023-10-13, statement/source 2023-10-14; Newspoll 2023-11-03 published: CSV 2023-11-05, statement/source 2023-11-06; Newspoll 2023-11-24 published: CSV 2023-11-26, statement/source 2023-11-27; Newspoll 2023-12-15 published: CSV 2023-12-17, statement/source 2023-12-18; Newspoll 2024-02-03 published: CSV 2024-02-04, statement/source 2024-02-05; Newspoll 2024-03-22 published: CSV 2024-03-24, statement/source 2024-03-25; Newspoll 2024-04-18 published: CSV 2024-04-21, statement/source 2024-04-22; Newspoll 2024-06-07 published: CSV 2024-06-09, statement/source 2024-06-10; Newspoll 2024-06-28 published: CSV 2024-06-30, statement/source 2024-07-01; Newspoll 2024-07-19 published: CSV 2024-07-21, statement/source 2024-07-22; Newspoll 2024-08-09 published: CSV 2024-08-11, statement/source 2024-08-12; Newspoll 2024-08-30 published: CSV 2024-09-01, statement/source 2024-09-02; Newspoll 2024-09-20 published: CSV 2024-09-22, statement/source 2024-09-23; Newspoll 2024-10-11 published: CSV 2024-10-13, statement/source 2024-10-14; Newspoll 2024-11-08 published: CSV 2024-11-10, statement/source 2024-11-11; Newspoll 2025-01-24 published: CSV 2025-01-26, statement/source 2025-01-27; Newspoll 2025-02-14 published: CSV 2025-02-16, statement/source 2025-02-17; Newspoll 2025-03-07 published: CSV 2025-03-09, statement/source 2025-03-10; Newspoll 2025-03-29 published: CSV 2025-03-30, statement/source 2025-03-31; Newspoll 2025-04-17 published: CSV 2025-04-20, statement/source 2025-04-21; Newspoll 2025-04-25 published: CSV 2024-04-27, statement/source 2025-04-28; Newspoll 2025-09-11 published: CSV 2025-09-14T21:14, statement/source 2025-09-15; Newspoll 2025-10-30 published: CSV 2025-11-02T20:00, statement/source 2025-11-03; Newspoll 2025-11-20 published: CSV 2025-11-23T19:00, statement/source 2025-11-24; Newspoll 2026-02-26 published: CSV 2026-03-01T19:00, statement/source 2026-03-02; Newspoll 2026-03-26 published: CSV 2026-03-29T20:30, statement/source 2026-03-30; Newspoll 2026-04-16 published: CSV 2026-04-19T20:00, statement/source 2026-04-20; Newspoll 2026-05-17 published: CSV 2026-05-17T21:00, statement/source 2026-05-18; Newspoll 2026-06-04 published: CSV 2026-06-07T20:00, statement/source 2026-06-08; Newspoll 2026-07-16 published: CSV 2026-07-19T20:00, statement/source 2026-07-20; Newspoll 2026-08-28 published: CSV 2026-08-30T20:00, statement/source 2026-08-31; Newspoll 2026-09-17 published: CSV 2026-09-20T21:00, statement/source 2026-09-21; YouGov 2023-09-29 published: CSV 2023-10-04, statement/source 2023-10-01; YouGov 2023-11-14 published: CSV 2023-11-17, statement/source 2023-11-18; YouGov 2024-05-14 published: CSV 2024-05-17, statement/source 2024-05-20; YouGov 2024-09-19 published: CSV 2024-09-20, statement/source 2024-09-23; YouGov 2025-01-15 published: CSV 2025-01-17, statement/source 2025-01-18; YouGov 2025-04-15 published: CSV 2025-04-17, statement/source 2025-04-18"
+ ],
+ "unfilled": [
+  "YouGov waves with no matching methodology statement (sampling, weighting, method_url blank): 2024-02-07, 2024-04-23, 2024-07-17, 2025-03-13, 2025-04-10, 2025-04-22",
+  "Newspoll base 1987 to Mar 2001: no federal-release statement of leaner handling (only state/by-election releases 1995-96).",
+  "Newspoll start and sample 1987-2000 apart from four 1993/1995 waves, 1996, 1998, 2002, Jun-Oct 2004 samples, 2010: no surviving release found that states them.",
+  "Newspoll publication dates: only explicit Poll Bludger sentences (2004) and methodology statements (2021-2025). Most 1987-2020 dates not established; post times were not treated as publication statements.",
+  "Galaxy: publication dates for 2008-2009, May-Jun 2010, Aug 2010, 2011-07, 2012-06, 2012-11, mid-2013 and several 2014-2016 waves; sample and publication for 2010-07-17; weighting for 2004 and Apr-Jun 2007; sampling Jan-Apr 2014, 2019-03-28 and 2019-04-25; weighting 2019 before the final; client 2019-03-28.",
+  "Galaxy base 2004-10-06.",
+  "YouGov 2017: sample for end 2017-12-10; publication dates for 2017-08-06, 10-01, 10-15, 10-29; no pollster methodology page usable as method_url.",
+  "YouGov: Feb 2024 statement (080224 PDF) has no extractable text; publication date for 2025-04-03 (statement prints an impossible date, 21 March)."
+ ]
+}

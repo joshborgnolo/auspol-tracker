@@ -1,0 +1,20 @@
+{
+ "_note": "What each house's published primary shares are of: D = decided only; D+L = decided plus leaners; A = undecided kept in the base; F = forced choice. A two-part entry gives the primary and two-party bases separately. Each is the house's own methodology statement. Read by .build/newtracker/gen-data.mjs and the downloads page; a sub-series such as 'Newspoll (pooled)' reads its parent's. A house with no statement has no entry.",
+ "houses": {
+  "Newspoll": "D+L",
+  "DemosAU": "D+L",
+  "RedBridge/Accent": "D+L",
+  "Redbridge": "D+L",
+  "Freshwater": "D+L",
+  "Fox & Hedgehog": "D+L",
+  "EMRS (Tas)": "D+L",
+  "YouGov": "D",
+  "Roy Morgan": "D",
+  "Spectre Strategy": "D",
+  "Resolve": "F",
+  "Essential": {
+   "primary": "A",
+   "twopp": "D+L"
+  }
+ }
+}

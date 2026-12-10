@@ -1,0 +1,1777 @@
+{
+ "rules": [
+  {
+   "field": "sampling",
+   "houses": [
+    "ReachTEL"
+   ],
+   "from": "2013-04-01",
+   "to": "2017-05-11",
+   "outsideCampaigns": false,
+   "value": "Random telephone numbers and respondent selection",
+   "source": "https://web.archive.org/web/20130419124330/http://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "methodSource": true,
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures.",
+   "note": "Same wording on ReachTEL release pages from 2012 to 11 May 2017 (about 45 national releases read)."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "ReachTEL"
+   ],
+   "from": "2017-05-12",
+   "to": "2018-12-04",
+   "outsideCampaigns": false,
+   "value": "Random telephone numbers and respondent selection",
+   "source": "https://cdn.australiainstitute.org.au/2020/12/17055440/TAI-11May2018-Longman_TAX.pdf",
+   "methodSource": true,
+   "quote": "This survey was conducted by ReachTEL using an automated telephone based survey system ... The data has been weighted to reflect the population age and gender distribution as provided by the ABS. Telephone numbers and the person within the household were selected at random.",
+   "note": "Bracketed by Sky News national release 11 May 2017, Warringah (Aug 2017, TAI-11-August-2017-Warringah-SSM.pdf), Longman (11 May 2018) and Boothby (Dec 2018, Boothby-Polling-Results-GAB.pdf, under the uCommunications imprint); the last two sources are electorate polls."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "ReachTEL"
+   ],
+   "from": "2013-04-01",
+   "to": "2017-05-11",
+   "outsideCampaigns": false,
+   "value": "Weighted on gender and age (method not stated)",
+   "source": "https://web.archive.org/web/20130419124330/http://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "methodSource": true,
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures.",
+   "note": "Same wording on ReachTEL release pages from 2012 to 11 May 2017 (about 45 national releases read)."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "ReachTEL"
+   ],
+   "from": "2017-05-12",
+   "to": "2018-12-04",
+   "outsideCampaigns": false,
+   "value": "Weighted on gender and age (method not stated)",
+   "source": "https://cdn.australiainstitute.org.au/2020/12/17055440/TAI-11May2018-Longman_TAX.pdf",
+   "methodSource": true,
+   "quote": "This survey was conducted by ReachTEL using an automated telephone based survey system ... The data has been weighted to reflect the population age and gender distribution as provided by the ABS. Telephone numbers and the person within the household were selected at random.",
+   "note": "Bracketed by Sky News national release 11 May 2017, Warringah (Aug 2017, TAI-11-August-2017-Warringah-SSM.pdf), Longman (11 May 2018) and Boothby (Dec 2018, Boothby-Polling-Results-GAB.pdf, under the uCommunications imprint); the last two sources are electorate polls."
+  },
+  {
+   "field": "sampling",
+   "houses": [
+    "uComms"
+   ],
+   "from": "2018-12-11",
+   "to": "2019-10-22",
+   "outsideCampaigns": false,
+   "value": "Random telephone numbers and respondent selection",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2020/12/23October2019-TAS-Medevac.pdf",
+   "methodSource": true,
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures. ... Copyright uCommunications Pty Ltd.",
+   "note": "Same words in the uCommunications Boothby sheet of Dec 2018. Both are non-national polls."
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "uComms"
+   ],
+   "from": "2018-12-11",
+   "to": "2019-10-22",
+   "outsideCampaigns": false,
+   "value": "Weighted on gender and age (method not stated)",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2020/12/23October2019-TAS-Medevac.pdf",
+   "methodSource": true,
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures. ... Copyright uCommunications Pty Ltd.",
+   "note": "Same words in the uCommunications Boothby sheet of Dec 2018. Both are non-national polls."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "AMR"
+   ],
+   "from": "2013-01-01",
+   "to": "2013-09-07",
+   "outsideCampaigns": false,
+   "value": "—",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "methodSource": false,
+   "quote": "Four companies paid their own way: AMR, Essential and Morgan (all of which conducted national polls), and JWS",
+   "note": ""
+  },
+  {
+   "field": "weighting",
+   "houses": [
+    "AMR"
+   ],
+   "from": "2013-03-22",
+   "to": "2013-08-18",
+   "outsideCampaigns": false,
+   "value": "Weighted (method not stated)",
+   "source": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf",
+   "methodSource": true,
+   "quote": "The data has been weighted to reflect the population distribution.",
+   "note": "Same in the 28 March and 10 July releases."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "JWS"
+   ],
+   "from": "2013-01-01",
+   "to": "2013-09-07",
+   "outsideCampaigns": false,
+   "value": "AFR",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "methodSource": false,
+   "quote": "JWS’s findings were exclusive to the Australian Financial Review even when the paper hadn’t paid for them.",
+   "note": ""
+  }
+ ],
+ "waves": [
+  {
+   "house": "ReachTEL",
+   "end": "2013-04-12",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130419124330/https://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "quote": "7 News - National Poll - April 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-04-12",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130419124330/https://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "source": "https://web.archive.org/web/20130419124330/https://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-04-12",
+   "field": "published",
+   "value": "2013-04-16",
+   "source": "https://web.archive.org/web/20130419124330/https://www.reachtel.com.au/blog/7-news-national-poll-april-2013",
+   "quote": "Submitted by ReachTEL on Tue, 16/04/2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-05-03",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130516034537/https://www.reachtel.com.au/blog/7-news-national-poll-may-2013",
+   "quote": "7 News - National Poll - May 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-05-03",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130516034537/https://www.reachtel.com.au/blog/7-news-national-poll-may-2013",
+   "source": "https://web.archive.org/web/20130516034537/https://www.reachtel.com.au/blog/7-news-national-poll-may-2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-05-03",
+   "field": "published",
+   "value": "2013-05-06",
+   "source": "https://web.archive.org/web/20130516034537/https://www.reachtel.com.au/blog/7-news-national-poll-may-2013",
+   "quote": "Submitted by ReachTEL on Mon, 06/05/2013 [REPLACES current 2013-08-04]"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-06-27",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130701202705/https://www.reachtel.com.au/blog/7-news-national-poll-june-2013",
+   "quote": "7 News - National Poll - June 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-06-27",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130701202705/https://www.reachtel.com.au/blog/7-news-national-poll-june-2013",
+   "source": "https://web.archive.org/web/20130701202705/https://www.reachtel.com.au/blog/7-news-national-poll-june-2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-06-27",
+   "field": "published",
+   "value": "2013-06-28",
+   "source": "https://web.archive.org/web/20130701202705/https://www.reachtel.com.au/blog/7-news-national-poll-june-2013",
+   "quote": "Submitted by ReachTEL on Fri, 28/06/2013 [REPLACES current 2013-08-04]"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-07-18",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130722004525/https://www.reachtel.com.au/blog/7-news-national-poll-july-2013",
+   "quote": "7 News - National Poll - July 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-07-18",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130722004525/https://www.reachtel.com.au/blog/7-news-national-poll-july-2013",
+   "source": "https://web.archive.org/web/20130722004525/https://www.reachtel.com.au/blog/7-news-national-poll-july-2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-07-18",
+   "field": "published",
+   "value": "2013-07-19",
+   "source": "https://web.archive.org/web/20130722004525/https://www.reachtel.com.au/blog/7-news-national-poll-july-2013",
+   "quote": "Submitted by ReachTEL on Fri, 19/07/2013 [REPLACES current 2013-08-04]"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-08-10",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130820020110/https://www.reachtel.com.au/blog/7-news-national-poll-10august13",
+   "quote": "7 News - National Poll - 10th August 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-08-10",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130820020110/https://www.reachtel.com.au/blog/7-news-national-poll-10august13",
+   "source": "https://web.archive.org/web/20130820020110/https://www.reachtel.com.au/blog/7-news-national-poll-10august13",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-08-26",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130831054248/https://www.reachtel.com.au/blog/7-news-national-poll-26august13",
+   "quote": "7 News - National Poll - 26th August 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-08-26",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130831054248/https://www.reachtel.com.au/blog/7-news-national-poll-26august13",
+   "source": "https://web.archive.org/web/20130831054248/https://www.reachtel.com.au/blog/7-news-national-poll-26august13",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-03",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130907032103/https://www.reachtel.com.au/blog/7-news-national-poll-3september13",
+   "quote": "7 News - National Poll - 3rd September 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-03",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130907032103/https://www.reachtel.com.au/blog/7-news-national-poll-3september13",
+   "source": "https://web.archive.org/web/20130907032103/https://www.reachtel.com.au/blog/7-news-national-poll-3september13",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-04",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130908065537/https://www.reachtel.com.au/blog/7-news-national-poll-4september13",
+   "quote": "7 News - National Poll - 4th September 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-04",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130908065537/https://www.reachtel.com.au/blog/7-news-national-poll-4september13",
+   "source": "https://web.archive.org/web/20130908065537/https://www.reachtel.com.au/blog/7-news-national-poll-4september13",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-05",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20130907161748/https://www.reachtel.com.au/blog/7-news-national-poll-5september13",
+   "quote": "7 News - National Poll - 5th September 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-09-05",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130907161748/https://www.reachtel.com.au/blog/7-news-national-poll-5september13",
+   "source": "https://web.archive.org/web/20130907161748/https://www.reachtel.com.au/blog/7-news-national-poll-5september13",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-10-10",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20131014101621/https://www.reachtel.com.au/blog/7-news-national-poll-10october2013",
+   "quote": "7 News - National Poll - 10th October 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-10-10",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20131014101621/https://www.reachtel.com.au/blog/7-news-national-poll-10october2013",
+   "source": "https://web.archive.org/web/20131014101621/https://www.reachtel.com.au/blog/7-news-national-poll-10october2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-10-10",
+   "field": "published",
+   "value": "2013-10-11",
+   "source": "https://web.archive.org/web/20131014101621/https://www.reachtel.com.au/blog/7-news-national-poll-10october2013",
+   "quote": "Submitted by ReachTEL on Fri, 11/10/2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-11-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20131204081728/https://www.reachtel.com.au/blog/7-news-national-poll-21november2013",
+   "quote": "7 News - National Poll - 21st November 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-11-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20131204081728/https://www.reachtel.com.au/blog/7-news-national-poll-21november2013",
+   "source": "https://web.archive.org/web/20131204081728/https://www.reachtel.com.au/blog/7-news-national-poll-21november2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-11-21",
+   "field": "published",
+   "value": "2013-11-26",
+   "source": "https://web.archive.org/web/20131204081728/https://www.reachtel.com.au/blog/7-news-national-poll-21november2013",
+   "quote": "Submitted by ReachTEL on Tue, 26/11/2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-12-15",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20131219195200/https://www.reachtel.com.au/blog/7-news-national-poll-15december2013",
+   "quote": "7 News - National Poll - 15th December 2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-12-15",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20131219195200/https://www.reachtel.com.au/blog/7-news-national-poll-15december2013",
+   "source": "https://web.archive.org/web/20131219195200/https://www.reachtel.com.au/blog/7-news-national-poll-15december2013",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-12-15",
+   "field": "published",
+   "value": "2013-12-16",
+   "source": "https://web.archive.org/web/20131219195200/https://www.reachtel.com.au/blog/7-news-national-poll-15december2013",
+   "quote": "Submitted by ReachTEL on Mon, 16/12/2013"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-01-23",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20140308013438/https://www.reachtel.com.au/blog/7-news-national-poll-23january2014",
+   "quote": "7 News - National Poll - 23rd January 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-01-23",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140308013438/https://www.reachtel.com.au/blog/7-news-national-poll-23january2014",
+   "source": "https://web.archive.org/web/20140308013438/https://www.reachtel.com.au/blog/7-news-national-poll-23january2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-01-23",
+   "field": "published",
+   "value": "2014-01-28",
+   "source": "https://web.archive.org/web/20140308013438/https://www.reachtel.com.au/blog/7-news-national-poll-23january2014",
+   "quote": "Submitted by ReachTEL on Tue, 28/01/2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-02-27",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20140316210123/https://www.reachtel.com.au/blog/7-news-national-poll-27february2014",
+   "quote": "7 News - National Poll - 27th February 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-02-27",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140316210123/https://www.reachtel.com.au/blog/7-news-national-poll-27february2014",
+   "source": "https://web.archive.org/web/20140316210123/https://www.reachtel.com.au/blog/7-news-national-poll-27february2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-02-27",
+   "field": "published",
+   "value": "2014-03-05",
+   "source": "https://web.archive.org/web/20140316210123/https://www.reachtel.com.au/blog/7-news-national-poll-27february2014",
+   "quote": "Submitted by ReachTEL on Wed, 05/03/2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-03-27",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20140404163002/https://www.reachtel.com.au/blog/7-news-national-poll-27march2014",
+   "quote": "7 News - National Poll - 27th March 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-03-27",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140404163002/https://www.reachtel.com.au/blog/7-news-national-poll-27march2014",
+   "source": "https://web.archive.org/web/20140404163002/https://www.reachtel.com.au/blog/7-news-national-poll-27march2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-03-27",
+   "field": "published",
+   "value": "2014-04-01",
+   "source": "https://web.archive.org/web/20140404163002/https://www.reachtel.com.au/blog/7-news-national-poll-27march2014",
+   "quote": "Submitted by ReachTEL on Tue, 01/04/2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-03",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20140508170329/https://www.reachtel.com.au/blog/7-news-national-poll-3may2014",
+   "quote": "7 News - National Poll - 3rd May 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-03",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140508170329/https://www.reachtel.com.au/blog/7-news-national-poll-3may2014",
+   "source": "https://web.archive.org/web/20140508170329/https://www.reachtel.com.au/blog/7-news-national-poll-3may2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-03",
+   "field": "published",
+   "value": "2014-05-05",
+   "source": "https://web.archive.org/web/20140508170329/https://www.reachtel.com.au/blog/7-news-national-poll-3may2014",
+   "quote": "Submitted by ReachTEL on Mon, 05/05/2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-08",
+   "field": "client",
+   "value": "Fairfax",
+   "source": "https://web.archive.org/web/20140524104746/https://www.reachtel.com.au/blog/fairfax-national-poll-8may2014",
+   "quote": "Fairfax - National Poll - 8th May 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-08",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140524104746/https://www.reachtel.com.au/blog/fairfax-national-poll-8may2014",
+   "source": "https://web.archive.org/web/20140524104746/https://www.reachtel.com.au/blog/fairfax-national-poll-8may2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-05-08",
+   "field": "published",
+   "value": "2014-05-09",
+   "source": "https://web.archive.org/web/20140524104746/https://www.reachtel.com.au/blog/fairfax-national-poll-8may2014",
+   "quote": "ReachTEL's blog › 9 May 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-06-26",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150115081450/https://www.reachtel.com.au/blog/7-news-national-poll-26june2014",
+   "quote": "7 News - National Poll - 26th June 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-06-26",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150115081450/https://www.reachtel.com.au/blog/7-news-national-poll-26june2014",
+   "source": "https://web.archive.org/web/20150115081450/https://www.reachtel.com.au/blog/7-news-national-poll-26june2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-06-26",
+   "field": "published",
+   "value": "2014-06-30",
+   "source": "https://web.archive.org/web/20150115081450/https://www.reachtel.com.au/blog/7-news-national-poll-26june2014",
+   "quote": "ReachTEL's blog › 30 June 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-07-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20140905120918/https://www.reachtel.com.au/blog/7-news-national-poll-21july2014",
+   "quote": "7 News - National Poll - 21st July 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-07-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20140905120918/https://www.reachtel.com.au/blog/7-news-national-poll-21july2014",
+   "source": "https://web.archive.org/web/20140905120918/https://www.reachtel.com.au/blog/7-news-national-poll-21july2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-07-21",
+   "field": "published",
+   "value": "2014-07-23",
+   "source": "https://web.archive.org/web/20140905120918/https://www.reachtel.com.au/blog/7-news-national-poll-21july2014",
+   "quote": "ReachTEL's blog › 23 July 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-08-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150115081313/https://www.reachtel.com.au/blog/7-news-national-poll-21august2014",
+   "quote": "7 News - National Poll - 21st August 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-08-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150115081313/https://www.reachtel.com.au/blog/7-news-national-poll-21august2014",
+   "source": "https://web.archive.org/web/20150115081313/https://www.reachtel.com.au/blog/7-news-national-poll-21august2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-08-21",
+   "field": "published",
+   "value": "2014-08-25",
+   "source": "https://web.archive.org/web/20150115081313/https://www.reachtel.com.au/blog/7-news-national-poll-21august2014",
+   "quote": "ReachTEL's blog › 25 August 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-09-18",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20141223184621/https://www.reachtel.com.au/blog/7-news-national-poll-18september2014",
+   "quote": "7 News - National Poll - 18 September 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-09-18",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20141223184621/https://www.reachtel.com.au/blog/7-news-national-poll-18september2014",
+   "source": "https://web.archive.org/web/20141223184621/https://www.reachtel.com.au/blog/7-news-national-poll-18september2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-09-18",
+   "field": "published",
+   "value": "2014-09-19",
+   "source": "https://web.archive.org/web/20141223184621/https://www.reachtel.com.au/blog/7-news-national-poll-18september2014",
+   "quote": "ReachTEL's blog › 19 September 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-10-23",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20141104154947/https://www.reachtel.com.au/blog/7-news-national-poll-23october2014",
+   "quote": "7 News - National Poll - 23 October 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-10-23",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20141104154947/https://www.reachtel.com.au/blog/7-news-national-poll-23october2014",
+   "source": "https://web.archive.org/web/20141104154947/https://www.reachtel.com.au/blog/7-news-national-poll-23october2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-10-23",
+   "field": "published",
+   "value": "2014-10-24",
+   "source": "https://web.archive.org/web/20141104154947/https://www.reachtel.com.au/blog/7-news-national-poll-23october2014",
+   "quote": "ReachTEL's blog › 24 October 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-11-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20141205123202/https://www.reachtel.com.au/blog/7-news-national-poll-20november2014",
+   "quote": "7 News - National Poll - 20 November 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-11-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20141205123202/https://www.reachtel.com.au/blog/7-news-national-poll-20november2014",
+   "source": "https://web.archive.org/web/20141205123202/https://www.reachtel.com.au/blog/7-news-national-poll-20november2014",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2014-11-21",
+   "field": "published",
+   "value": "2014-11-21",
+   "source": "https://web.archive.org/web/20141205123202/https://www.reachtel.com.au/blog/7-news-national-poll-20november2014",
+   "quote": "ReachTEL's blog › 21 November 2014"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-01-27",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150312013137/https://www.reachtel.com.au/blog/7-news-national-poll-27january2015",
+   "quote": "7 News - National Poll - 27 January 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-01-27",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150312013137/https://www.reachtel.com.au/blog/7-news-national-poll-27january2015",
+   "source": "https://web.archive.org/web/20150312013137/https://www.reachtel.com.au/blog/7-news-national-poll-27january2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-01-27",
+   "field": "published",
+   "value": "2015-01-28",
+   "source": "https://web.archive.org/web/20150312013137/https://www.reachtel.com.au/blog/7-news-national-poll-27january2015",
+   "quote": "ReachTEL's blog › 28 January 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-02-05",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150310082510/https://www.reachtel.com.au/blog/7-news-national-poll-5february2015",
+   "quote": "7 News - National Poll - 5 February 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-02-05",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150310082510/https://www.reachtel.com.au/blog/7-news-national-poll-5february2015",
+   "source": "https://web.archive.org/web/20150310082510/https://www.reachtel.com.au/blog/7-news-national-poll-5february2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-02-05",
+   "field": "published",
+   "value": "2015-02-06",
+   "source": "https://web.archive.org/web/20150310082510/https://www.reachtel.com.au/blog/7-news-national-poll-5february2015",
+   "quote": "ReachTEL's blog › 6 February 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-03-29",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150402143140/https://www.reachtel.com.au/blog/7-news-national-poll-29march2015",
+   "quote": "7 News - National Poll - 29 March 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-03-29",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150402143140/https://www.reachtel.com.au/blog/7-news-national-poll-29march2015",
+   "source": "https://web.archive.org/web/20150402143140/https://www.reachtel.com.au/blog/7-news-national-poll-29march2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-05-13",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150518074152/https://www.reachtel.com.au/blog/7-news-national-poll-13may2015",
+   "quote": "7 News - National Poll - 13 May 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-05-13",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150518074152/https://www.reachtel.com.au/blog/7-news-national-poll-13may2015",
+   "source": "https://web.archive.org/web/20150518074152/https://www.reachtel.com.au/blog/7-news-national-poll-13may2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-05-13",
+   "field": "published",
+   "value": "2015-05-14",
+   "source": "https://web.archive.org/web/20150518074152/https://www.reachtel.com.au/blog/7-news-national-poll-13may2015",
+   "quote": "ReachTEL's blog › 14 May 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-06-25",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150709012410/https://www.reachtel.com.au/blog/7-news-national-poll-25june2015",
+   "quote": "7 News - National Poll - 25 June 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-06-25",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150709012410/https://www.reachtel.com.au/blog/7-news-national-poll-25june2015",
+   "source": "https://web.archive.org/web/20150709012410/https://www.reachtel.com.au/blog/7-news-national-poll-25june2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-06-25",
+   "field": "published",
+   "value": "2015-06-26",
+   "source": "https://web.archive.org/web/20150709012410/https://www.reachtel.com.au/blog/7-news-national-poll-25june2015",
+   "quote": "ReachTEL's blog › 26 June 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-07-30",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150811034907/https://www.reachtel.com.au/blog/7-news-national-poll-30july2015",
+   "quote": "7 News - National Poll - 30 July 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-07-30",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150811034907/https://www.reachtel.com.au/blog/7-news-national-poll-30july2015",
+   "source": "https://web.archive.org/web/20150811034907/https://www.reachtel.com.au/blog/7-news-national-poll-30july2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-08-06",
+   "field": "client",
+   "value": "Fairfax",
+   "source": "https://web.archive.org/web/20150925171246/https://www.reachtel.com.au/blog/fairfax-media-national-poll-6august2015",
+   "quote": "Fairfax - National Poll - 6 August 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-08-06",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150925171246/https://www.reachtel.com.au/blog/fairfax-media-national-poll-6august2015",
+   "source": "https://web.archive.org/web/20150925171246/https://www.reachtel.com.au/blog/fairfax-media-national-poll-6august2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-08-27",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150925192744/https://www.reachtel.com.au/blog/7-news-national-poll-27aug2015",
+   "quote": "7 News - National Poll - 27 August 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-08-27",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150925192744/https://www.reachtel.com.au/blog/7-news-national-poll-27aug2015",
+   "source": "https://web.archive.org/web/20150925192744/https://www.reachtel.com.au/blog/7-news-national-poll-27aug2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-09-15",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20150923163714/https://www.reachtel.com.au/blog/7-news-national-poll-15september2015",
+   "quote": "7 News - National Poll - 15 September 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-09-15",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150923163714/https://www.reachtel.com.au/blog/7-news-national-poll-15september2015",
+   "source": "https://web.archive.org/web/20150923163714/https://www.reachtel.com.au/blog/7-news-national-poll-15september2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-10-22",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20151208120855/https://www.reachtel.com.au/blog/7-news-national-poll-22october2015",
+   "quote": "7 News - National Poll - 22 October 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-10-22",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20151208120855/https://www.reachtel.com.au/blog/7-news-national-poll-22october2015",
+   "source": "https://web.archive.org/web/20151208120855/https://www.reachtel.com.au/blog/7-news-national-poll-22october2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-11-26",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20151208102152/https://www.reachtel.com.au/blog/7-news-national-poll-26november2015",
+   "quote": "7 News - National Poll - 26 November 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-11-26",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20151208102152/https://www.reachtel.com.au/blog/7-news-national-poll-26november2015",
+   "source": "https://web.archive.org/web/20151208102152/https://www.reachtel.com.au/blog/7-news-national-poll-26november2015",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-01-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160122104441/https://www.reachtel.com.au/blog/7-news-national-poll-21january2016",
+   "quote": "7 News - National Poll - 21 January 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-01-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160122104441/https://www.reachtel.com.au/blog/7-news-national-poll-21january2016",
+   "source": "https://web.archive.org/web/20160122104441/https://www.reachtel.com.au/blog/7-news-national-poll-21january2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-02-11",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160212081707/https://www.reachtel.com.au/blog/7-news-national-poll-11february2016",
+   "quote": "7 News - National Poll - 11 February 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-02-11",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160212081707/https://www.reachtel.com.au/blog/7-news-national-poll-11february2016",
+   "source": "https://web.archive.org/web/20160212081707/https://www.reachtel.com.au/blog/7-news-national-poll-11february2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-03-21",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160404042047/https://www.reachtel.com.au/blog/7-news-national-poll-21march2016",
+   "quote": "7 News - National Poll - 21 March 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-03-21",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160404042047/https://www.reachtel.com.au/blog/7-news-national-poll-21march2016",
+   "source": "https://web.archive.org/web/20160404042047/https://www.reachtel.com.au/blog/7-news-national-poll-21march2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-03-21",
+   "field": "published",
+   "value": "2016-03-22",
+   "source": "https://web.archive.org/web/20160404042047/https://www.reachtel.com.au/blog/7-news-national-poll-21march2016",
+   "quote": "ReachTEL's blog › 22 March 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-04-14",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160730191647/https://www.reachtel.com.au/blog/7-news-national-poll-14April2016",
+   "quote": "7 News - National Poll - 14 April 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-04-14",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160730191647/https://www.reachtel.com.au/blog/7-news-national-poll-14April2016",
+   "source": "https://web.archive.org/web/20160730191647/https://www.reachtel.com.au/blog/7-news-national-poll-14April2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-05",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160920041332/https://www.reachtel.com.au/blog/7-news-national-poll-5may2016",
+   "quote": "7 News - National Poll - 5 May 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-05",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160920041332/https://www.reachtel.com.au/blog/7-news-national-poll-5may2016",
+   "source": "https://web.archive.org/web/20160920041332/https://www.reachtel.com.au/blog/7-news-national-poll-5may2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-19",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160920131204/https://www.reachtel.com.au/blog/7-news-national-poll-19may2016",
+   "quote": "7 News - National Poll - 19 May 2015"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-19",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160920131204/https://www.reachtel.com.au/blog/7-news-national-poll-19may2016",
+   "source": "https://web.archive.org/web/20160920131204/https://www.reachtel.com.au/blog/7-news-national-poll-19may2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-26",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921011827/https://www.reachtel.com.au/blog/7-news-national-poll-26may2016",
+   "quote": "7 News - National Poll - 26 May 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-26",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921011827/https://www.reachtel.com.au/blog/7-news-national-poll-26may2016",
+   "source": "https://web.archive.org/web/20160921011827/https://www.reachtel.com.au/blog/7-news-national-poll-26may2016",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-05-26",
+   "field": "published",
+   "value": "2016-05-27",
+   "source": "https://web.archive.org/web/20160921011827/https://www.reachtel.com.au/blog/7-news-national-poll-26may2016",
+   "quote": "ReachTEL's blog › 27 May 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-02",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921024834/https://www.reachtel.com.au/blog/7-news-national-poll-3june16",
+   "quote": "7 News - National Poll - 3 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-02",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921024834/https://www.reachtel.com.au/blog/7-news-national-poll-3june16",
+   "source": "https://web.archive.org/web/20160921024834/https://www.reachtel.com.au/blog/7-news-national-poll-3june16",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-02",
+   "field": "published",
+   "value": "2016-06-03",
+   "source": "https://web.archive.org/web/20160921024834/https://www.reachtel.com.au/blog/7-news-national-poll-3june16",
+   "quote": "ReachTEL's blog › 3 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-09",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921043147/https://www.reachtel.com.au/blog/7-news-national-poll-9june16",
+   "quote": "7 News - National Poll - 9 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-09",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921043147/https://www.reachtel.com.au/blog/7-news-national-poll-9june16",
+   "source": "https://web.archive.org/web/20160921043147/https://www.reachtel.com.au/blog/7-news-national-poll-9june16",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-09",
+   "field": "published",
+   "value": "2016-06-10",
+   "source": "https://web.archive.org/web/20160921043147/https://www.reachtel.com.au/blog/7-news-national-poll-9june16",
+   "quote": "ReachTEL's blog › 10 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-16",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921090755/https://www.reachtel.com.au/blog/7-news-national-poll-16june16",
+   "quote": "7 News - National Poll - 16 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-16",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921090755/https://www.reachtel.com.au/blog/7-news-national-poll-16june16",
+   "source": "https://web.archive.org/web/20160921090755/https://www.reachtel.com.au/blog/7-news-national-poll-16june16",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-23",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921185348/https://www.reachtel.com.au/blog/7-news-national-poll-23june16",
+   "quote": "7 News - National Poll - 23 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-23",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921185348/https://www.reachtel.com.au/blog/7-news-national-poll-23june16",
+   "source": "https://web.archive.org/web/20160921185348/https://www.reachtel.com.au/blog/7-news-national-poll-23june16",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-23",
+   "field": "published",
+   "value": "2016-06-24",
+   "source": "https://web.archive.org/web/20160921185348/https://www.reachtel.com.au/blog/7-news-national-poll-23june16",
+   "quote": "ReachTEL's blog › 24 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-30",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/web/20160921215534/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "quote": "7 News - National Poll - 30 June 2016"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2016-06-30",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20160921215534/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "source": "https://web.archive.org/web/20160921215534/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-05-11",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://web.archive.org/web/20180312052636/https://www.reachtel.com.au/blog/sky-news-national-poll-11may2017",
+   "quote": "Sky News - National Poll - 11 May 2017"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-05-11",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20180312052636/https://www.reachtel.com.au/blog/sky-news-national-poll-11may2017",
+   "source": "https://web.archive.org/web/20180312052636/https://www.reachtel.com.au/blog/sky-news-national-poll-11may2017",
+   "quote": "This survey was conducted using an automated telephone based survey system ... Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2013-08-04",
+   "field": "client",
+   "value": "Seven News",
+   "source": ".build/analysis/election-demographics/src/newspoll/wikipedia-opinion-polling-2013-wikitext.txt",
+   "quote": "7 News National Poll (ref url reachtel.com.au/blog/7-news-national-poll-4august13)"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2015-04-23",
+   "field": "client",
+   "value": "Seven News",
+   "source": "https://web.archive.org/cdx/search/cdx?url=reachtel.com.au/blog/&matchType=prefix",
+   "quote": "Archive index lists ReachTEL release slug 7-news-national-poll-23april2015 (page itself not read)"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-01-12",
+   "field": "client",
+   "value": "GetUp!",
+   "source": "https://www.pollbludger.net/2017/01/16/reachtel-54-46-labor/",
+   "quote": "a ReachTEL poll commissioned by GetUp! has Labor leading 54-46"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-06-29",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/06/30/reachtel-52-48-labor/",
+   "quote": "A new poll conducted for ReachTEL by Sky News gives Labor a 52-48 lead"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-07-19",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/07/20/reachtel-51-49-labor/",
+   "quote": "A new ReachTEL poll for Sky News records ... 51-49 to Labor"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-08-23",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/08/24/reachtel-52-48-labor-2/",
+   "quote": "Sky News reports its latest monthly ReachTEL poll"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-10-01",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/10/04/essential-research-54-46-labor-13/",
+   "quote": "A ReachTEL poll for Sky News, conducted from a sample of \"nearly five thousand people\""
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-10-25",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/10/26/reachtel-53-47-labor-2/",
+   "quote": "The latest ReachTEL poll for Sky News, conducted last night from a sample of 2399"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-11-29",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2017/11/29/reachtel-53-47-labor-3/",
+   "quote": "A ReachTEL poll for Sky News has Labor leading 53-47"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2018-02-24",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2018/02/25/reachtel-54-46-labor-2/",
+   "quote": "The latest ReachTEL poll for Sky News"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2018-04-30",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2018/05/02/reachtel-52-48-labor-5/",
+   "quote": "The latest monthly ReachTEL result for Sky News (search result text; same words on /2018/05/02/reachtel-52-48-labor/)"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2018-06-02",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://www.pollbludger.net/2018/06/03/reachtel-52-48-labor-54-46-liberal-braddon-52-48-lnp-longman/",
+   "quote": "Three ReachTEL polls courtesy of Sky News"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-05-11",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://web.archive.org/web/20180312052636/https://reachtel.com.au/blog/sky-news-national-poll-11may2017",
+   "quote": "Sky News - National Poll - 11 May 2017"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2018-01-25",
+   "field": "client",
+   "value": "Sky News",
+   "source": "https://theconversation.com/tasmanian-election-likely-to-be-close-while-labor-continues-to-lead-federally-90827",
+   "quote": "A ReachTEL poll for Sky News, conducted January 25"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2018-03-28",
+   "field": "client",
+   "value": "Sky News",
+   "source": ".build/analysis/election-demographics/src/newspoll/wikipedia-opinion-polling-2019-wikitext.txt",
+   "quote": "Ref url slug a-sky-newsreachtel-poll-has-found-labor-leads-the-coalition-54-per-cent-to-46"
+  },
+  {
+   "house": "ReachTEL",
+   "end": "2017-10-25",
+   "field": "published",
+   "value": "2017-10-26",
+   "source": "https://www.pollbludger.net/2017/10/26/reachtel-53-47-labor-2/",
+   "quote": "conducted last night (post dated 26 October 2017)"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2024-11-21",
+   "field": "client",
+   "value": "—",
+   "source": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+   "quote": "Client commissioning the research: Self-initiated"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2024-11-21",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+   "quote": "Mode: Online via Internet panels; Source of online sample: Internet Panels (100%)"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2024-11-21",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender, education, income, state by region, housing tenure, and partisan support",
+   "source": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+   "quote": "Age x gender, education, income, state x region, housing tenure, partisan support. Weighting method used: Rim-weighting"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2024-11-21",
+   "field": "method_url",
+   "value": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+   "source": "https://demosau.com/wp-content/uploads/2024/11/Fed-Poll-19-21-Nov-2024.pdf",
+   "quote": "Methodology Statement"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-02-01",
+   "field": "client",
+   "value": "—",
+   "source": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+   "quote": "Client commissioning the research: Self-initiated"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-02-01",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+   "quote": "Mode: Online via Internet panels; Source of online sample: Internet Panels (100%)"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-02-01",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender, education, income, state by region, housing tenure, and partisan support",
+   "source": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+   "quote": "Age x gender, education, income, state x region, housing tenure, partisan support. Rim-weighting"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-02-01",
+   "field": "method_url",
+   "value": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+   "source": "https://demosau.com/wp-content/uploads/2025/02/Fed-Poll-28-Jan-1-Feb-2025-Methodology-Statement.pdf",
+   "quote": "Methodology Statement"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-23",
+   "field": "client",
+   "value": "—",
+   "source": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+   "quote": "Client commissioning the research: Self-initiated"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-23",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+   "quote": "Mode: Online via Internet panels; Source of online sample: Internet Panels (100%)"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-23",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender, education, electorate, housing tenure, and 2022 vote",
+   "source": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+   "quote": "Age x gender, education, electorate, housing tenure, 2022 Federal Election vote. Rim weighting"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-23",
+   "field": "method_url",
+   "value": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+   "source": "https://demosau.com/wp-content/uploads/2025/04/DemosAUQuestionPro-National-Poll-April-22-23-2025-1.pdf",
+   "quote": "Methodology Statement"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-29",
+   "field": "client",
+   "value": "Gazette News",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "quote": "Client commissioning the research: Gazette News"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-29",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "quote": "Mode: Online via Internet panels; Source of online sample: Internet Panels (100%)"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-29",
+   "field": "weighting",
+   "value": "Rim weighting on age by gender, education, income, state by region, housing tenure, and 2022 vote",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "quote": "Age x gender, education, income, state x region, housing tenure, 2022 Federal Election vote. Rim weighting"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-29",
+   "field": "method_url",
+   "value": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "quote": "Methodology Statement"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-29",
+   "field": "published",
+   "value": "2025-05-01",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Gazette-National-Poll-April-27-29.pdf",
+   "quote": "Publication date: 1 May 2025"
+  },
+  {
+   "house": "DemosAU",
+   "end": "2025-04-30",
+   "field": "client",
+   "value": "—",
+   "source": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
+   "quote": "Client commissioning the research: Self-Generated"
+  },
+  {
+   "house": "Dynata",
+   "end": "2022-06-17",
+   "field": "client",
+   "value": "Australia Inst.",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "the Australia Institute conducted ..."
+  },
+  {
+   "house": "Dynata",
+   "end": "2022-06-17",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "surveying 1,001 adults ... online through Dynata’s panel"
+  },
+  {
+   "house": "Dynata",
+   "end": "2022-06-17",
+   "field": "weighting",
+   "value": "Rim weighting on gender, age, and state and territory",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "weighted by three variables (gender, age group and state or territory) ... using the raking method"
+  },
+  {
+   "house": "Dynata",
+   "end": "2022-06-17",
+   "field": "method_url",
+   "value": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "Method (May 2022 exit poll and June 2022 tracking poll)"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "client",
+   "value": "Australia Inst.",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "the Australia Institute conducted ..."
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "surveying 1,424 adults ... online through Dynata’s panel"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "weighting",
+   "value": "Rim weighting on gender, age, and state and territory",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "weighted by three variables (gender, age group and state or territory) ... using the raking method"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "method_url",
+   "value": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "Method (May 2022 exit poll and June 2022 tracking poll)"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "start",
+   "value": "2022-05-21",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "Between 21 May and 25 May 2022"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "published",
+   "value": "2022-07-11",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "Report released July 2022; date as cited: 11 July 2022"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "sample",
+   "value": "1424",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "surveying 1,424 adults"
+  },
+  {
+   "house": "Dynata Exit",
+   "end": "2022-05-25",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://australiainstitute.org.au/wp-content/uploads/2022/07/Polling-Voting-behaviour-and-gender-WEB-1.pdf",
+   "quote": "online through Dynata’s panel"
+  },
+  {
+   "house": "ANU",
+   "end": "2020-02-03",
+   "field": "client",
+   "value": "—",
+   "source": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "quote": "the ANU Centre for Social Research and Methods and the Social Research Centre collected data (own ANUpoll)"
+  },
+  {
+   "house": "ANU",
+   "end": "2020-02-03",
+   "field": "sampling",
+   "value": "Probability-based panel",
+   "source": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "quote": "3,249 respondents from the probability sample ‘Life in Australia’"
+  },
+  {
+   "house": "ANU",
+   "end": "2020-02-03",
+   "field": "weighting",
+   "value": "Weighted on demographic population benchmarks (method not stated)",
+   "source": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "quote": "Adjust the base weights so that they satisfy the latest population benchmarks for several demographic characteristics."
+  },
+  {
+   "house": "ANU",
+   "end": "2020-02-03",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "source": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "quote": "8 About the survey"
+  },
+  {
+   "house": "ANU",
+   "end": "2020-02-03",
+   "field": "base",
+   "value": "A",
+   "source": "https://web.archive.org/web/20200217201755/https://csrm.cass.anu.edu.au/sites/default/files/docs/2020/2/Exposure_and_impact_on_attitudes_of_the_2019-20_Australian_Bushfires.pdf",
+   "quote": "Figure 5 ... including the ‘Don’t know’ category: Coalition 34.8, Labor 33.4, Greens 14.7, Other 10.5, Don't know 4.9"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "client",
+   "value": "—",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "POLIS and SPIR at ANU partnered ... to undertake a multi-wave data collection project"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "Data was collected in partnership with the Online Research Unit (ORU) through their Australian Consumer Panel [REPLACES Online and telephone]"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "Australian Consumer Panel ... non-probability panel"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "weighting",
+   "value": "Rim weighting on age, sex, education, and current employment",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "iterative proportional fitting or raking method ... age, sex, education, and current employment"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "method_url",
+   "value": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "Appendix – Survey details"
+  },
+  {
+   "house": "ANU",
+   "end": "2024-10-25",
+   "field": "base",
+   "value": "A",
+   "source": "https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf",
+   "quote": "The remaining 8.7 and 9.5 per cent say they would vote for another party or not sure respectively."
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-24",
+   "field": "base",
+   "value": "D",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "Don’t know/undecided were excluded from primary and two party preferred calculations."
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-24",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "About the poll"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-25",
+   "field": "base",
+   "value": "D",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "Don’t know/undecided were excluded from primary and two party preferred calculations."
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-25",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "About the poll"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-07-08",
+   "field": "base",
+   "value": "D",
+   "source": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf",
+   "quote": "About this poll (conducted online ... weighted); base from the 19 Aug table covering this wave: (don’t know/refused excluded)"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-07-08",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20150530192725/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_10.07.2013.pdf",
+   "source": "https://web.archive.org/web/20150530192725/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_10.07.2013.pdf",
+   "quote": "About the poll"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-08-18",
+   "field": "base",
+   "value": "D",
+   "source": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf",
+   "quote": "(don’t know/refused excluded)"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-08-18",
+   "field": "method_url",
+   "value": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf",
+   "source": "https://web.archive.org/web/20180914074555/http://www.amr-australia.com/asset/cms/AMR_Federal_Election_Poll_19.08.2013.pdf",
+   "quote": "About the poll"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-24",
+   "field": "published",
+   "value": "2013-03-28",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "Press release headed \"March 28, 2013\" [REPLACES current 2013-08-19]"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-03-25",
+   "field": "published",
+   "value": "2013-03-28",
+   "source": "https://web.archive.org/web/20130518125244/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_28.03.2013.pdf",
+   "quote": "Press release headed \"March 28, 2013\" [REPLACES current 2013-08-19]"
+  },
+  {
+   "house": "AMR",
+   "end": "2013-07-08",
+   "field": "published",
+   "value": "2013-07-10",
+   "source": "https://web.archive.org/web/20150530192725/http://www.amr-australia.com/asset/cms/AMR_Federal_Poll_10.07.2013.pdf",
+   "quote": "File name 10.07.2013; PDF created 10 July 2013 [REPLACES current 2013-08-19]"
+  },
+  {
+   "house": "JWS",
+   "end": "2010-08-15",
+   "field": "client",
+   "value": "SMH",
+   "source": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+   "quote": "JWS, whose findings were taken up and published by the Sydney Morning Herald"
+  },
+  {
+   "house": "JWS",
+   "end": "2010-08-15",
+   "field": "published",
+   "value": "2010-08-18",
+   "source": ".cite in Wikipedia 2010 polling page: https://www.smh.com.au/national/alp-leads-coalition-in-biggest-poll-yet-20100818-128pl.html",
+   "quote": "ALP leads coalition in biggest poll yet, date=18 August 2010 (article not read)"
+  },
+  {
+   "house": "JWS",
+   "end": "2010-08-15",
+   "field": "base",
+   "value": "D",
+   "source": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+   "quote": "Table 6.1 JWS Phone—auto 14–15 Aug ... Excl. [3] ... N (28 000)"
+  },
+  {
+   "house": "JWS",
+   "end": "2013-03-25",
+   "field": "published",
+   "value": "2013-03-28",
+   "source": "https://www.pollbludger.net/2013/03/28/bludgertrack-55-4-44-6-to-coalition/",
+   "quote": "the Financial Review has published results from a JWS Research automated phone poll of 4070 respondents (post dated 28 March; weak)"
+  },
+  {
+   "house": "McCrindle",
+   "end": "2010-06-24",
+   "field": "client",
+   "value": "Nine News",
+   "source": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/",
+   "quote": "Channel Nine also had a poll conducted by McCrindle Research"
+  },
+  {
+   "house": "McCrindle",
+   "end": "2010-06-24",
+   "field": "published",
+   "value": "2010-06-25",
+   "source": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/",
+   "quote": "Post of 25 June 2010 reporting the poll"
+  },
+  {
+   "house": "Lonergan",
+   "end": "2013-09-05",
+   "field": "client",
+   "value": "The Guardian",
+   "source": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+   "quote": "Lonergan did some polling for the Guardian Australia online; Source: ... Guardian Australia (for Lonergan)"
+  },
+  {
+   "house": "Lonergan",
+   "end": "2016-05-08",
+   "field": "client",
+   "value": "The Guardian",
+   "source": "https://www.pollbludger.net/2016/05/10/highlights-day-one-2/",
+   "quote": "We also have a poll today in The Guardian for Lonergan"
+  },
+  {
+   "house": "Spectre Strategy",
+   "end": "2025-04-28",
+   "field": "published",
+   "value": "2025-05-01",
+   "source": "https://www.pollbludger.net/2025/05/01/polls-redbridge-group-spectre-strategy-demosau-sydney-and-melbourne-marginals-open-thread/",
+   "quote": "A new outfit called Spectre Strategy ... has a federal poll (first report found; the release PDF is dated 30 April; weak)"
+  },
+  {
+   "house": "Wolf & Smith",
+   "end": "2024-08-29",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://www.pollbludger.net/2024/09/08/polls-resolve-strategic-redbridge-accent-mrp-poll-wolf-smith-federal-and-state-open-thread/",
+   "quote": "conducted from August 6 to 29 through an online panel"
+  },
+  {
+   "house": "Wolf & Smith",
+   "end": "2024-08-29",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://www.pollbludger.net/2024/09/08/polls-resolve-strategic-redbridge-accent-mrp-poll-wolf-smith-federal-and-state-open-thread/",
+   "quote": "through an online panel from a vast sample of 10,239"
+  },
+  {
+   "house": "Wolf & Smith",
+   "end": "2024-08-29",
+   "field": "weighting",
+   "value": "Weighted (method not stated)",
+   "source": "https://kevinbonham.blogspot.com/2024/09/crying-wolf-more-embarrassingly-bad.html",
+   "quote": "it's a online poll using \"quality ‘research only’ panels.\" and that it is weighted, but not on what basis (beyond state)"
+  },
+  {
+   "house": "Agenda C Synesis",
+   "end": "2026-05-26",
+   "field": "base",
+   "value": "A",
+   "source": "https://x.com/kevinbonham/status/2060573493687902343",
+   "quote": "\"primaries not on same scale as others as undecided left in + high\" (search-result text only; post not fetched)"
+  }
+ ],
+ "conflicts": [
+  "ReachTEL 2013-05-03: CSV published 2013-08-04 (a later release's citation reused in Wikipedia); its own page is dated 2013-05-06 (https://web.archive.org/web/20130516034537/https://www.reachtel.com.au/blog/7-news-national-poll-may-2013).",
+  "ReachTEL 2013-06-27: CSV published 2013-08-04 (a later release's citation reused in Wikipedia); its own page is dated 2013-06-28 (https://web.archive.org/web/20130701202705/https://www.reachtel.com.au/blog/7-news-national-poll-june-2013).",
+  "ReachTEL 2013-07-18: CSV published 2013-08-04 (a later release's citation reused in Wikipedia); its own page is dated 2013-07-19 (https://web.archive.org/web/20130722004525/https://www.reachtel.com.au/blog/7-news-national-poll-july-2013).",
+  "DemosAU 2025-04-27/30 final: CSV and data/final-poll-methods.json give weighting \"...and partisan support\"; the report at https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf says \"Age x gender, education, income, state x region, housing tenure, 2022 federal election vote. Rim weighting\".",
+  "ANU 2024-10: CSV mode \"Online and telephone\" / method \"probability panel\" is wrong. This wave is the 2025 Election Monitoring Survey on ORU's non-probability online panel, not Life in Australia (https://polis.cass.anu.edu.au/files/docs/2025/6/Perceptions-of-democracy-in-Australia.pdf).",
+  "ANU 2024-10: CSV has oth 18.2 and undecided 9.5; the report splits it as other 8.7 + not sure 9.5, so oth appears to double count the undecided.",
+  "ANU 2020-02: report shows Don't know 4.9 per cent; the CSV undecided cell is blank.",
+  "AMR March and July 2013: CSV published 2013-08-19 (date of the August release that recaps them); own releases are 28 March and 10 July 2013.",
+  "JWS 2013-01-17 (n=3,350) and 2013-03-25 (n=4,070) are not national polls: Poll Bludger says they targeted \"the 54 seats which are held by either side on margins of 6% or less\" (https://www.pollbludger.net/2013/01/29/essential-research-54-46-to-coalition-10/ and /2013/03/28/). The 2010 28,000 poll was also mostly marginal seats (22,000 in 54 marginals).",
+  "JWS 2013-03: Poll Bludger says fieldwork Tuesday and Wednesday (26-27 March if the post of 28 March means that week); CSV has 2013-03-25.",
+  "Lonergan: Goot (https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf) says Lonergan's final mobile robo-poll was \"the only poll it conducted nationwide\", yet the CSV also carries national Lonergan rows for 2013-07-07, 2013-08-17/18 and 2013-08-29 (Poll Bludger does report the 17 Aug one, n=1,676, as national). The mobile-only sampling must not be carried to those rows.",
+  "Agenda C Synesis 2026-05-26: CSV oth 13 appears to include undecided (Bonham gives others 1, IND 6, with undecided left in).",
+  "ReachTEL 2014-11-21: the release says fieldwork \"evening of 20th November 2014\" (n=3,617, posted 21 November); CSV end is 2014-11-21. Waves here use the CSV date.",
+  "ReachTEL 2013-05-02 (no sample) sits beside 2013-05-03 (n=2,856); no ReachTEL release for 2 May was found, possibly a duplicate.",
+  "ReachTEL 2013-09-03 and 09-04: CSV published equals fieldwork day, release pages are stamped the next morning (not changed here; TV may have aired first)."
+ ],
+ "unfilled": [
+  "McCrindle 2010: start, sample, sampling, weighting, base, method_url.",
+  "JWS: sampling, weighting, method_url for all three; base for 2013; published for 2013-01-17.",
+  "AMR: sampling (releases say only \"using sample from the Online Research Unit\", no panel or selection method); weighting for the 30 Aug–2 Sep final wave (no statement seen; rule stops at 18 Aug); published for that wave.",
+  "Lonergan: weighting, base, method_url (bar Sep 2013), sampling for rows other than Sep 2013, client and published for Jul/Aug 2013. The Guardian refuses automated fetches, so its articles were not read.",
+  "ReachTEL: client for 2013-05-02, 2014-04-16, 2018-08-02, 2018-12-04; client/published for rows with no release page found; sample for 2013-05-02 and 2018-12-04.",
+  "uComms 2019-02-27: client, start, published, sample (only the aeforecasts row found).",
+  "Spectre Strategy: mode and sampling for 2025-07 onward (releases state only \"weighted to be representative\"); client for 2025-04.",
+  "Wolf & Smith: client for 2024; mode, sampling, weighting, method_url, base for 2025-07 and 2026-05; base and method_url for 2024 (original PDF 404, Internet Archive went offline).",
+  "Agenda C Synesis: sampling (Spectator says only \"National online sample\").",
+  "Dynata Exit: base."
+ ]
+}

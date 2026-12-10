@@ -1,0 +1,189 @@
+[
+ {
+  "houses": [
+   "Morgan"
+  ],
+  "from": "1946-01-01",
+  "to": "1972-12-31",
+  "value": "Face-to-face",
+  "source": "Roy Morgan's 1975 and 1985 method reviews, as cited in data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "Morgan"
+  ],
+  "from": "1973-01-01",
+  "to": "1985-12-31",
+  "outsideCampaigns": true,
+  "value": "Face-to-face",
+  "source": "Roy Morgan's 1985 method review (personal in-home interviews), as cited in data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "Newspoll"
+  ],
+  "from": "1987-01-01",
+  "to": "2015-06-30",
+  "value": "Telephone",
+  "source": "Newspoll final-poll statements 1987 to 2013, data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "ACNielsen",
+   "Nielsen"
+  ],
+  "from": "1996-01-01",
+  "to": "2014-07-31",
+  "value": "Telephone",
+  "source": "data/acnielsen-polls.csv and ACNielsen's annual sheets",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "AGB McNair"
+  ],
+  "from": "1990-01-01",
+  "to": "1992-02-29",
+  "value": "Telephone",
+  "source": "AGB McNair final polls 1990, 1993 and 1996, data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "AGB McNair"
+  ],
+  "from": "1995-02-01",
+  "to": "1996-12-31",
+  "value": "Telephone",
+  "source": "AGB McNair final polls 1990, 1993 and 1996, data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "Saulwick"
+  ],
+  "from": "1987-07-01",
+  "to": "1993-03-31",
+  "value": "Telephone",
+  "source": "Saulwick final polls 1987, 1990 and 1993, data/final-poll-methods.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "Morgan"
+  ],
+  "from": "1946-01-01",
+  "to": "1972-12-31",
+  "value": "Herald and Weekly Times group",
+  "source": "https://adb.anu.edu.au/biography/morgan-roy-edward-15763/text26951",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Morgan"
+  ],
+  "from": "1974-01-01",
+  "to": "1991-12-31",
+  "outsideCampaigns": true,
+  "value": "The Bulletin",
+  "source": "https://adb.anu.edu.au/biography/morgan-roy-edward-15763/text26951 and https://www.austlit.edu.au/austlit/page/9579575",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Newspoll",
+   "Newspoll-YouGov"
+  ],
+  "from": "1987-01-01",
+  "to": "2025-05-31",
+  "value": "The Australian",
+  "source": "Newspoll's publisher",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Saulwick"
+  ],
+  "from": "1977-01-01",
+  "to": "1993-12-31",
+  "value": "SMH/Age",
+  "source": "The Age and Sydney Morning Herald reports cited in data/final-poll-links.json",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "ACNielsen",
+   "Nielsen"
+  ],
+  "from": "1996-01-01",
+  "to": "2014-07-31",
+  "value": "SMH/Age",
+  "source": "https://www.nielsen.com/news-center/2014/fairfax-and-nielsen-political-poll-to-cease/",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Ipsos"
+  ],
+  "from": "2014-10-01",
+  "to": "2019-05-18",
+  "value": "SMH/Age/AFR",
+  "source": "https://www.adnews.com.au/news/fairfax-media-gets-a-new-polling-partner",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Essential"
+  ],
+  "from": "2017-02-15",
+  "to": "2025-05-31",
+  "value": "The Guardian",
+  "source": "https://www.mediaweek.com.au/guardian-essential-report-poll/",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Resolve",
+   "Resolve Strategic"
+  ],
+  "from": "2021-04-01",
+  "to": "2025-05-31",
+  "value": "SMH/Age",
+  "source": "Resolve Political Monitor",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Freshwater",
+   "Freshwater Strategy"
+  ],
+  "from": "2022-12-01",
+  "to": "2025-05-31",
+  "value": "AFR",
+  "source": "https://freshwaterstrategy.com/2022/12/19/afr-freshwater-strategy-federal-polling/",
+  "field": "client"
+ },
+ {
+  "houses": [
+   "Morgan (F2F)"
+  ],
+  "from": "1987-01-01",
+  "to": "2004-12-31",
+  "value": "Face-to-face",
+  "source": "the series' own definition in data/polls.json",
+  "field": "mode"
+ },
+ {
+  "houses": [
+   "Morgan (phone)"
+  ],
+  "from": "1987-01-01",
+  "to": "2004-12-31",
+  "value": "Telephone",
+  "source": "the series' own definition in data/polls.json",
+  "field": "mode"
+ }
+]

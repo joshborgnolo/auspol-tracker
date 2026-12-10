@@ -1,0 +1,1968 @@
+{
+ "rules": [
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1996-05-05",
+   "to": "1996-12-01",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1996-05-05",
+   "to": "1996-12-01",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1997-01-19",
+   "to": "1997-11-23",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1997-01-19",
+   "to": "1997-11-23",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1998-02-01",
+   "to": "1998-10-01",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1998-02-01",
+   "to": "1998-10-01",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1999-02-27",
+   "to": "1999-12-05",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "1999-02-27",
+   "to": "1999-12-05",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2000-02-13",
+   "to": "2000-11-05",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2000-02-13",
+   "to": "2000-11-05",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2001-02-11",
+   "to": "2001-11-08",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2001-02-11",
+   "to": "2001-11-08",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2003-01-14",
+   "to": "2003-12-07",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2003-01-14",
+   "to": "2003-12-07",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2004-02-29",
+   "to": "2004-10-07",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2004-02-29",
+   "to": "2004-10-07",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2005-01-21",
+   "to": "2005-12-18",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2005.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2005-01-21",
+   "to": "2005-12-18",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2005.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2006-01-29",
+   "to": "2006-06-17",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2006.pdf",
+   "methodSource": true,
+   "quote": "The ACNielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2006-01-29",
+   "to": "2006-06-17",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2006.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-02-10",
+   "to": "2007-09-08",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": "2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-02-10",
+   "to": "2007-09-08",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated. 2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-10-06",
+   "to": "2007-10-17",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": "2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-10-06",
+   "to": "2007-10-17",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated. 2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-10-31",
+   "to": "2007-10-31",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": "2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-10-31",
+   "to": "2007-10-31",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated. 2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-11-14",
+   "to": "2007-11-14",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": "2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-11-14",
+   "to": "2007-11-14",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated. 2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-11-21",
+   "to": "2007-11-21",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": "2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2007-11-21",
+   "to": "2007-11-21",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated. 2007 span is split to keep out the three online polls (ends 09-20, 10-25, 11-08), which are not on the sheet. The 11-21 span also catches the suspect n=1,421 row (see conflicts)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2008-05-17",
+   "to": "2008-11-15",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2008-05-17",
+   "to": "2008-11-15",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2009-03-27",
+   "to": "2009-11-28",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2009-03-27",
+   "to": "2009-11-28",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2010-02-06",
+   "to": "2010-11-20",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2010-02-06",
+   "to": "2010-11-20",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2011-02-12",
+   "to": "2011-12-10",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2011-02-12",
+   "to": "2011-12-10",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPollDec2011.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2012-02-04",
+   "to": "2012-02-04",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2012.pdf",
+   "methodSource": true,
+   "quote": "The Nielsen poll is conducted on the telephone nationwide.",
+   "note": ""
+  },
+  {
+   "field": "base",
+   "houses": [
+    "ACNielsen",
+    "Nielsen"
+   ],
+   "from": "2012-02-04",
+   "to": "2012-02-04",
+   "outsideCampaigns": false,
+   "value": "R",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2012.pdf",
+   "methodSource": false,
+   "quote": "Uncommitted voters were redistributed.",
+   "note": "R per data/final-poll-bases.json's reading of the same footer; allocation rule not stated."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "AGB McNair"
+   ],
+   "from": "1992-03-20",
+   "to": "1993-06-30",
+   "outsideCampaigns": true,
+   "value": "Face-to-face",
+   "source": "https://trove.nla.gov.au/newspaper/article/122409275 ; https://trove.nla.gov.au/newspaper/article/127232220",
+   "methodSource": false,
+   "quote": "(11 Apr 1992) The Bulletin poll, in which 2032 electors were interviewed face-to-face in late March ... (12 Jun 1993) 2053 face-to-face interviews with voters across Australia on May 21-23 and 28-30",
+   "note": "REPLACES the current 'Telephone' era cells in this span (they are not blank). Same statement also for Apr, May, Jul-Aug 1992 and Apr, May 1993. outsideCampaigns skips the 1993 campaign, when the Nine final was telephone and an issues poll used 302 telephone interviews."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "AGB McNair"
+   ],
+   "from": "1992-01-01",
+   "to": "1994-12-31",
+   "outsideCampaigns": false,
+   "value": "The Bulletin",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "methodSource": false,
+   "quote": "In 1992, Morgan switched to Time magazine - he was replaced at the Bulletin by AGB McNair - before switching back to the Bulletin in 1995.",
+   "note": "Corroborated by Canberra Times write-ups Mar 1992 to Nov 1994 (data/trove-text.jsonl). The 11 Mar 1993 final is Nine News (wave overrides)."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "AGB McNair"
+   ],
+   "from": "1995-02-01",
+   "to": "1996-03-31",
+   "outsideCampaigns": false,
+   "value": "SMH/Age",
+   "source": "https://trove.nla.gov.au/newspaper/article/127283056",
+   "methodSource": false,
+   "quote": "(22 Sep 1995) The AGB McNair poll in The Sydney Morning Herald and The Age had the Coalition 13 points ahead on primary vote (48 per cent to 35).",
+   "note": "Also 20 Feb 1995 (Trove 133336840: AGB McNair poll published 15 Feb in The Age and SMH) and 5 Jul 1995 (128285499)."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "McNair Anderson"
+   ],
+   "from": "1973-01-01",
+   "to": "1983-12-31",
+   "outsideCampaigns": false,
+   "value": "Face-to-face",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "methodSource": false,
+   "quote": "The main hold-out was the Gallup Poll, which maintained its commitment to face-to-face interviewing; under McNair it continued to interview face-to-face until the end.",
+   "note": "McNair took over APOP's Gallup in 1973. Stopped at 1983: the 1987 McNair Anderson row is a stated telephone poll."
+  },
+  {
+   "field": "client",
+   "houses": [
+    "McNair Anderson"
+   ],
+   "from": "1973-01-01",
+   "to": "1983-12-31",
+   "outsideCampaigns": false,
+   "value": "Herald and Weekly Times group",
+   "source": "https://insidestory.org.au/who-controls-opinion-polling-in-australia/",
+   "methodSource": false,
+   "quote": "commissioned by the Herald & Weekly Times (McNair) ... APOP's connection with the Herald & Weekly Times lasted for forty-six years",
+   "note": "The Age 12 Dec 1977 also says the Gallup was published in the Sun and the Herald."
+  },
+  {
+   "field": "mode",
+   "houses": [
+    "Quadrant"
+   ],
+   "from": "1996-01-26",
+   "to": "1998-10-01",
+   "outsideCampaigns": false,
+   "value": "Telephone",
+   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/ ; https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "methodSource": false,
+   "quote": "(Jan 1996) Quadrant, Jan 26-27 1996, 1527 telephone ... (2 Oct 1998) The Morgan Poll, the only one conducted by face-to-face interviews rather than telephone calls (the polls listed include Quadrant)",
+   "note": "Spans two matching dated statements; no change documented between."
+  }
+ ],
+ "waves": [
+  {
+   "house": "ACNielsen",
+   "end": "1996-05-05",
+   "field": "start",
+   "value": "1996-05-03",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 05-03 to 05-05 (sample size 2058 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-06-02",
+   "field": "start",
+   "value": "1996-05-31",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 05-31 to 06-02 (sample size 2062 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-06-16",
+   "field": "start",
+   "value": "1996-06-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 06-14 to 06-16 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-06-30",
+   "field": "start",
+   "value": "1996-06-28",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 06-28 to 06-30 (sample size 2057 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-07-14",
+   "field": "start",
+   "value": "1996-07-12",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 07-12 to 07-14 (sample size 2055 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-08-11",
+   "field": "start",
+   "value": "1996-08-09",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 08-09 to 08-11 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-08-25",
+   "field": "start",
+   "value": "1996-08-23",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 08-23 to 08-25 (sample size 2057 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-10-06",
+   "field": "start",
+   "value": "1996-10-04",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 10-04 to 10-06 (sample size 2078 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-11-03",
+   "field": "start",
+   "value": "1996-11-01",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 11-01 to 11-03 (sample size 2060 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1996-12-01",
+   "field": "start",
+   "value": "1996-11-29",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1996.pdf",
+   "quote": "1996 sheet column heading: fieldwork 11-29 to 12-01 (sample size 2065 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-01-19",
+   "field": "start",
+   "value": "1997-01-17",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 01-17 to 01-19 (sample size 1956 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-02-16",
+   "field": "start",
+   "value": "1997-02-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 02-14 to 02-16 (sample size 2053 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-04-13",
+   "field": "start",
+   "value": "1997-04-11",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 04-11 to 04-13 (sample size 2064 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-04-27",
+   "field": "start",
+   "value": "1997-04-25",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 04-25 to 04-27 (sample size 2055 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-05-04",
+   "field": "start",
+   "value": "1997-05-02",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 05-02 to 05-04 (sample size 1032 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-05-25",
+   "field": "start",
+   "value": "1997-05-23",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 05-23 to 05-25 (sample size 2065 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-08-17",
+   "field": "start",
+   "value": "1997-08-15",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 08-15 to 08-17 (sample size 2053 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-10-12",
+   "field": "start",
+   "value": "1997-10-10",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 10-10 to 10-12 (sample size 2057 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-10-18",
+   "field": "start",
+   "value": "1997-10-17",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 10-17 to 10-18 (sample size 1230 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1997-11-23",
+   "field": "start",
+   "value": "1997-11-21",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1997.pdf",
+   "quote": "1997 sheet column heading: fieldwork 11-21 to 11-23 (sample size 2071 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-02-01",
+   "field": "start",
+   "value": "1998-01-30",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 01-30 to 02-01 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-03-01",
+   "field": "start",
+   "value": "1998-02-28",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 02-28 to 03-01 (sample size 2062 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-03-29",
+   "field": "start",
+   "value": "1998-03-27",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 03-27 to 03-29 (sample size 2071 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-04-19",
+   "field": "start",
+   "value": "1998-04-17",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 04-17 to 04-19 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-05-24",
+   "field": "start",
+   "value": "1998-05-22",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 05-22 to 05-24 (sample size 2054 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-06-21",
+   "field": "start",
+   "value": "1998-06-19",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 06-19 to 06-21 (sample size 2075 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-07-19",
+   "field": "start",
+   "value": "1998-07-17",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 07-17 to 07-19 (sample size 2067 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-08-15",
+   "field": "start",
+   "value": "1998-08-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 08-14 to 08-15 (sample size 2072 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-01",
+   "field": "start",
+   "value": "1998-08-31",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 08-31 to 09-01 (sample size 2083 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-09",
+   "field": "start",
+   "value": "1998-09-08",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 09-08 to 09-09 (sample size 2077 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-16",
+   "field": "start",
+   "value": "1998-09-15",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 09-15 to 09-16 (sample size 1960 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-23",
+   "field": "start",
+   "value": "1998-09-22",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 09-22 to 09-23 (sample size 1988 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-29",
+   "field": "start",
+   "value": "1998-09-28",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+   "quote": "1998 sheet column heading: fieldwork 09-28 to 09-29 (sample size 2029 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-02-27",
+   "field": "start",
+   "value": "1999-02-25",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 02-25 to 02-27 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-04-11",
+   "field": "start",
+   "value": "1999-04-09",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 04-09 to 04-11 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-05-16",
+   "field": "start",
+   "value": "1999-05-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 05-14 to 05-16 (sample size 2060 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-06-05",
+   "field": "start",
+   "value": "1999-06-03",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 06-03 to 06-05 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-07-18",
+   "field": "start",
+   "value": "1999-07-16",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 07-16 to 07-18 (sample size 2061 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-08-15",
+   "field": "start",
+   "value": "1999-08-13",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 08-13 to 08-15 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-10-10",
+   "field": "start",
+   "value": "1999-10-08",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 10-08 to 10-10 (sample size 2057 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1999-12-05",
+   "field": "start",
+   "value": "1999-12-02",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1999.pdf",
+   "quote": "1999 sheet column heading: fieldwork 12-02 to 12-05 (sample size 2066 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-02-13",
+   "field": "start",
+   "value": "2000-02-11",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 02-11 to 02-13 (sample size 2061 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-03-26",
+   "field": "start",
+   "value": "2000-03-24",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 03-24 to 03-26 (sample size 2077 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-05-21",
+   "field": "start",
+   "value": "2000-05-19",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 05-19 to 05-21 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-07-16",
+   "field": "start",
+   "value": "2000-07-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 07-14 to 07-16 (sample size 2057 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-08-13",
+   "field": "start",
+   "value": "2000-08-11",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 08-11 to 08-13 (sample size 2062 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-09-24",
+   "field": "start",
+   "value": "2000-09-21",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 09-21 to 09-24 (sample size 2063 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2000-11-05",
+   "field": "start",
+   "value": "2000-11-03",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2000.pdf",
+   "quote": "2000 sheet column heading: fieldwork 11-03 to 11-05 (sample size 2066 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-02-11",
+   "field": "start",
+   "value": "2001-02-09",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 02-09 to 02-11 (sample size 2068 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-03-11",
+   "field": "start",
+   "value": "2001-03-09",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 03-09 to 03-11 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-04-08",
+   "field": "start",
+   "value": "2001-04-06",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 04-06 to 04-08 (sample size 1868 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-05-06",
+   "field": "start",
+   "value": "2001-05-04",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 05-04 to 05-06 (sample size 2072 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-05-27",
+   "field": "start",
+   "value": "2001-05-25",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 05-25 to 05-27 (sample size 2082 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-08-12",
+   "field": "start",
+   "value": "2001-08-10",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 08-10 to 08-12 (sample size 2065 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-09-02",
+   "field": "start",
+   "value": "2001-08-31",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 08-31 to 09-02 (sample size 2058 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-09-23",
+   "field": "start",
+   "value": "2001-09-21",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 09-21 to 09-23 (sample size 2070 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-10-10",
+   "field": "start",
+   "value": "2001-10-09",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 10-09 to 10-10 (sample size 2059 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-10-21",
+   "field": "start",
+   "value": "2001-10-18",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 10-18 to 10-21 (sample size 2068 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-10-28",
+   "field": "start",
+   "value": "2001-10-26",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2001.pdf",
+   "quote": "2001 sheet column heading: fieldwork 10-26 to 10-28 (sample size 1925 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2003-05-04",
+   "field": "start",
+   "value": "2003-05-02",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "quote": "2003 sheet column heading: fieldwork 05-02 to 05-04 (sample size 1400 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2003-05-18",
+   "field": "start",
+   "value": "2003-05-16",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "quote": "2003 sheet column heading: fieldwork 05-16 to 05-18 (sample size 1413 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2003-09-21",
+   "field": "start",
+   "value": "2003-09-19",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "quote": "2003 sheet column heading: fieldwork 09-19 to 09-21 (sample size 1423 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2003-12-07",
+   "field": "start",
+   "value": "2003-12-05",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2003.pdf",
+   "quote": "2003 sheet column heading: fieldwork 12-05 to 12-07 (sample size 1363 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-02-29",
+   "field": "start",
+   "value": "2004-02-27",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 02-27 to 02-29 (sample size 1426 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-03-28",
+   "field": "start",
+   "value": "2004-03-26",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 03-26 to 03-28 (sample size 1403 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-04-25",
+   "field": "start",
+   "value": "2004-04-23",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 04-23 to 04-25 (sample size 1411 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-05-23",
+   "field": "start",
+   "value": "2004-05-21",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 05-21 to 05-23 (sample size 1409 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-06-19",
+   "field": "start",
+   "value": "2004-06-18",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 06-18 to 06-19 (sample size 1419 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-07-18",
+   "field": "start",
+   "value": "2004-07-16",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 07-16 to 07-18 (sample size 1414 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-08-15",
+   "field": "start",
+   "value": "2004-08-13",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 08-13 to 08-15 (sample size 1413 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-09-05",
+   "field": "start",
+   "value": "2004-09-03",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 09-03 to 09-05 (sample size 1415 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-09-16",
+   "field": "start",
+   "value": "2004-09-14",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 09-14 to 09-16 (sample size 1408 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-09-23",
+   "field": "start",
+   "value": "2004-09-21",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 09-21 to 09-23 (sample size 1417 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-10-02",
+   "field": "start",
+   "value": "2004-09-30",
+   "source": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+   "quote": "2004 sheet column heading: fieldwork 09-30 to 10-02 (sample size 1397 matches)."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-09-29",
+   "field": "published",
+   "value": "1998-10-01",
+   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "quote": "An ACNeilsen poll, published in Fairfax newspapers today, has Labor and the Coalition each on 50 percent"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "1998-10-01",
+   "field": "published",
+   "value": "1998-10-03",
+   "source": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
+   "quote": "The Age, 3 October 1998: 'ACNielsen telephone poll conducted nationwide over 30 September-1 October with 2025 respondents'"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2001-09-23",
+   "field": "published",
+   "value": "2001-09-25",
+   "source": "https://trove.nla.gov.au/newspaper/article/230439544",
+   "quote": "In a Herald/ACNielsen poll on September 25, The Coalition has leapt 9 points to 49 per cent"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2004-10-07",
+   "field": "published",
+   "value": "2004-10-09",
+   "source": "https://www.theage.com.au/national/poll-tips-fourth-term-for-pm-20041009-gdyrs8.html",
+   "quote": "WEAK: date read from the URL (20041009) cited in data/final-poll-bases.json; page not fetched."
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-07-14",
+   "field": "published",
+   "value": "2007-07-16",
+   "source": "https://www.pollbludger.net/2007/07/16/acnielsen-58-42/",
+   "quote": "(16 Jul post) today after yet another devastating opinion poll, this time from ACNielsen"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-07-14",
+   "field": "published",
+   "value": "2007-07-16",
+   "source": "https://www.pollbludger.net/2007/07/16/acnielsen-58-42/",
+   "quote": "(16 Jul post) today after yet another devastating opinion poll, this time from ACNielsen"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-08-11",
+   "field": "published",
+   "value": "2007-08-13",
+   "source": "https://www.pollbludger.net/2007/08/13/acnielsen-55-45/",
+   "quote": "The Fairfax papers today carry their monthly ACNielsen poll"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-08-11",
+   "field": "published",
+   "value": "2007-08-13",
+   "source": "https://www.pollbludger.net/2007/08/13/acnielsen-55-45/",
+   "quote": "The Fairfax papers today carry their monthly ACNielsen poll"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-09-08",
+   "field": "published",
+   "value": "2007-09-10",
+   "source": "https://www.pollbludger.net/2007/09/09/acnielsen-57-43/",
+   "quote": "(9 Sep post) an ACNielsen poll to be published in tomorrow's Fairfax broadsheets"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-09-08",
+   "field": "published",
+   "value": "2007-09-10",
+   "source": "https://www.pollbludger.net/2007/09/09/acnielsen-57-43/",
+   "quote": "(9 Sep post) an ACNielsen poll to be published in tomorrow's Fairfax broadsheets"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-10-06",
+   "field": "published",
+   "value": "2007-10-08",
+   "source": "https://www.pollbludger.net/2007/10/07/acnielsen-56-44/",
+   "quote": "(7 Oct post) tomorrow's ACNielsen poll will show Labor with a two-party lead of 56-44"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-10-06",
+   "field": "published",
+   "value": "2007-10-08",
+   "source": "https://www.pollbludger.net/2007/10/07/acnielsen-56-44/",
+   "quote": "(7 Oct post) tomorrow's ACNielsen poll will show Labor with a two-party lead of 56-44"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-10-31",
+   "field": "published",
+   "value": "2007-11-02",
+   "source": "https://www.pollbludger.net/2007/11/01/acnielsen-55-45-2/",
+   "quote": "(1 Nov post) an ACNielsen poll will be published tomorrow showing Labor leading 55-45"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-10-31",
+   "field": "published",
+   "value": "2007-11-02",
+   "source": "https://www.pollbludger.net/2007/11/01/acnielsen-55-45-2/",
+   "quote": "(1 Nov post) an ACNielsen poll will be published tomorrow showing Labor leading 55-45"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-11-14",
+   "field": "published",
+   "value": "2007-11-16",
+   "source": "https://www.pollbludger.net/2007/11/15/acnielsen-54-46-2/",
+   "quote": "(15 Nov post) an ACNielsen poll to be published tomorrow"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-11-14",
+   "field": "published",
+   "value": "2007-11-16",
+   "source": "https://www.pollbludger.net/2007/11/15/acnielsen-54-46-2/",
+   "quote": "(15 Nov post) an ACNielsen poll to be published tomorrow"
+  },
+  {
+   "house": "ACNielsen",
+   "end": "2007-11-21",
+   "field": "published",
+   "value": "2007-11-23",
+   "source": "https://www.pollbludger.net/2007/11/22/acnielsen-55-45-3/",
+   "quote": "(22 Nov post) hears tomorrow's ACNielsen will show"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-11-21",
+   "field": "published",
+   "value": "2007-11-23",
+   "source": "https://www.pollbludger.net/2007/11/22/acnielsen-55-45-3/",
+   "quote": "(22 Nov post) hears tomorrow's ACNielsen will show"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2008-08-16",
+   "field": "published",
+   "value": "2008-08-18",
+   "source": "https://www.pollbludger.net/2008/08/18/acnielsen-55-45-4/",
+   "quote": "The Fairfax broadsheets today bring the latest ACNielsen poll"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2008-11-15",
+   "field": "published",
+   "value": "2008-11-17",
+   "source": "https://www.pollbludger.net/2008/11/17/acnielsen-55-45-5/",
+   "quote": "The latest federal ACNielsen poll, published in today's Fairfax broadsheets"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2010-07-22",
+   "field": "published",
+   "value": "2010-07-24",
+   "source": "https://www.pollbludger.net/2010/07/24/nielsen-54-46-westpoll-marginal-seat-polls/",
+   "quote": "(24 Jul post) the first Nielsen poll of the campaign, unusually published on a Saturday"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2010-11-20",
+   "field": "published",
+   "value": "2010-11-22",
+   "source": "https://www.pollbludger.net/2010/11/21/nielsen-51-49-to-coalition-2/",
+   "quote": "(21 Nov post) to be published in tomorrow's Fairfax broadsheets"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2014-03-15",
+   "field": "published",
+   "value": "2014-03-17",
+   "source": "https://www.pollbludger.net/2014/03/16/nielsen-51-49-to-coalition-3/",
+   "quote": "(16 Mar post) the monthly Nielsen poll in tomorrow's Fairfax"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2014-04-12",
+   "field": "published",
+   "value": "2014-04-14",
+   "source": "https://www.pollbludger.net/2014/04/13/nielsen-52-48-to-labor-2/",
+   "quote": "(13 Apr post) the monthly Nielsen poll in tomorrow's Fairfax papers"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2014-04-13",
+   "field": "published",
+   "value": "2014-04-14",
+   "source": "https://www.pollbludger.net/2014/04/13/nielsen-52-48-to-labor-2/",
+   "quote": "(13 Apr post) the monthly Nielsen poll in tomorrow's Fairfax papers"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-09-20",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://www.pollbludger.net/2007/09/25/acnielsen-online-poll-58-42/",
+   "quote": "Fairfax/Nielsen online poll ... its sample of 1425 was 'selected from Nielsen's Your Voice database'"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-09-20",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://www.pollbludger.net/2007/09/25/acnielsen-online-poll-58-42/",
+   "quote": "Fairfax/Nielsen online poll ... its sample of 1425 was 'selected from Nielsen's Your Voice database'"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-09-20",
+   "field": "method_url",
+   "value": "https://www.pollbludger.net/2007/09/25/acnielsen-online-poll-58-42/",
+   "source": "https://www.pollbludger.net/2007/09/25/acnielsen-online-poll-58-42/",
+   "quote": "Fairfax/Nielsen online poll ... its sample of 1425 was 'selected from Nielsen's Your Voice database'"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-10-25",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://www.pollbludger.net/2007/10/27/acnielsen-online-poll-56-44/",
+   "quote": "ACNielsen has published the second in its presumably monthly series of online polls, taken from a representative sample of volunteers who provide the company with market research data"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-10-25",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://www.pollbludger.net/2007/10/27/acnielsen-online-poll-56-44/",
+   "quote": "ACNielsen has published the second in its presumably monthly series of online polls, taken from a representative sample of volunteers who provide the company with market research data"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-10-25",
+   "field": "method_url",
+   "value": "https://www.pollbludger.net/2007/10/27/acnielsen-online-poll-56-44/",
+   "source": "https://www.pollbludger.net/2007/10/27/acnielsen-online-poll-56-44/",
+   "quote": "ACNielsen has published the second in its presumably monthly series of online polls, taken from a representative sample of volunteers who provide the company with market research data"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-11-08",
+   "field": "mode",
+   "value": "Online",
+   "source": "https://www.pollbludger.net/2007/11/10/acnielsen-online-poll-56-44-2/",
+   "quote": "The Age has published the third of ACNielsen's online polls, which are taken from a representative sample of around 1400 volunteer market research subjects"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-11-08",
+   "field": "sampling",
+   "value": "Online panel",
+   "source": "https://www.pollbludger.net/2007/11/10/acnielsen-online-poll-56-44-2/",
+   "quote": "The Age has published the third of ACNielsen's online polls, which are taken from a representative sample of around 1400 volunteer market research subjects"
+  },
+  {
+   "house": "Nielsen",
+   "end": "2007-11-08",
+   "field": "method_url",
+   "value": "https://www.pollbludger.net/2007/11/10/acnielsen-online-poll-56-44-2/",
+   "source": "https://www.pollbludger.net/2007/11/10/acnielsen-online-poll-56-44-2/",
+   "quote": "The Age has published the third of ACNielsen's online polls, which are taken from a representative sample of around 1400 volunteer market research subjects"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-03-11",
+   "field": "client",
+   "value": "Nine News",
+   "source": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+   "quote": "The AGB McNair poll, on the rival Nine network, reverses this finding"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1990-03-22",
+   "field": "client",
+   "value": "Daily Mirror/Melbourne Herald",
+   "source": "data/final-poll-links.json",
+   "quote": "AGB McNair's final Mirror/Melbourne Herald poll on 22 March (Morgan 1990 Appendix B, Table 2)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-03-25",
+   "field": "sample",
+   "value": "2032",
+   "source": "https://trove.nla.gov.au/newspaper/article/122409275",
+   "quote": "The Bulletin poll, in which 2032 electors were interviewed face-to-face in late March (wave matched by its 'late March' date)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-03-25",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/122409275",
+   "source": "https://trove.nla.gov.au/newspaper/article/122409275",
+   "quote": "The Bulletin poll, in which 2032 electors were interviewed face-to-face in late March (wave matched by its 'late March' date)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-04-22",
+   "field": "start",
+   "value": "1992-04-17",
+   "source": "https://trove.nla.gov.au/newspaper/article/132377816",
+   "quote": "the Bulletin Poll, conducted by AGB Australia with 2009 electors on April 17-19 and 24-26"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-04-22",
+   "field": "sample",
+   "value": "2009",
+   "source": "https://trove.nla.gov.au/newspaper/article/132377816",
+   "quote": "the Bulletin Poll, conducted by AGB Australia with 2009 electors on April 17-19 and 24-26"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-07-15",
+   "field": "start",
+   "value": "1992-07-10",
+   "source": "https://trove.nla.gov.au/newspaper/article/137167101",
+   "quote": "A Bulletin poll of 2029 electors on July 10-12 and 17-19, held by AGB Australia"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-07-15",
+   "field": "sample",
+   "value": "2029",
+   "source": "https://trove.nla.gov.au/newspaper/article/137167101",
+   "quote": "A Bulletin poll of 2029 electors on July 10-12 and 17-19, held by AGB Australia"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-07-29",
+   "field": "start",
+   "value": "1992-07-24",
+   "source": "https://trove.nla.gov.au/newspaper/article/137172156",
+   "quote": "More than 2000 voters were interviewed face-to-face across Australia from July 24 to July 26 and on August 1 and 2."
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1992-07-29",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/137172156",
+   "source": "https://trove.nla.gov.au/newspaper/article/137172156",
+   "quote": "More than 2000 voters were interviewed face-to-face across Australia from July 24 to July 26 and on August 1 and 2."
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-01-23",
+   "field": "sample",
+   "value": "2078",
+   "source": "https://trove.nla.gov.au/newspaper/article/126971123",
+   "quote": "The poll interviewed 2078 electors nation-wide. (early January; Labor 43, Coalition 42)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-05",
+   "field": "start",
+   "value": "1993-03-26",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-05",
+   "field": "sample",
+   "value": "2078",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-05",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-17",
+   "field": "start",
+   "value": "1993-03-26",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-17",
+   "field": "sample",
+   "value": "2078",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-04-17",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "source": "https://trove.nla.gov.au/newspaper/article/126982731",
+   "quote": "conducted on March 26 to 28 and April 2 to 4, used data from face-to-face interviews with 2078 electors across Australia (49/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-01",
+   "field": "sample",
+   "value": "2045",
+   "source": "https://trove.nla.gov.au/newspaper/article/126985892",
+   "quote": "conducted in mid-April, used data from 2045 face-to-face interviews with voters across Australia"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-01",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/126985892",
+   "source": "https://trove.nla.gov.au/newspaper/article/126985892",
+   "quote": "conducted in mid-April, used data from 2045 face-to-face interviews with voters across Australia"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-15",
+   "field": "start",
+   "value": "1993-04-23",
+   "source": "https://trove.nla.gov.au/newspaper/article/126988868",
+   "quote": "interviews with 2066 electors, April 23 to 25, 30, and May 1 and 2 (47/39)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-15",
+   "field": "sample",
+   "value": "2066",
+   "source": "https://trove.nla.gov.au/newspaper/article/126988868",
+   "quote": "interviews with 2066 electors, April 23 to 25, 30, and May 1 and 2 (47/39)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-15",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/126990297",
+   "source": "https://trove.nla.gov.au/newspaper/article/126990297",
+   "quote": "The Bulletin poll relied on 2066 face-to-face interviews across Australia."
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-26",
+   "field": "start",
+   "value": "1993-05-21",
+   "source": "https://trove.nla.gov.au/newspaper/article/127232220",
+   "quote": "2053 face-to-face interviews with voters across Australia on May 21-23 and 28-30 (46/41)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-26",
+   "field": "sample",
+   "value": "2053",
+   "source": "https://trove.nla.gov.au/newspaper/article/127232220",
+   "quote": "2053 face-to-face interviews with voters across Australia on May 21-23 and 28-30 (46/41)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-05-26",
+   "field": "method_url",
+   "value": "https://trove.nla.gov.au/newspaper/article/127232220",
+   "source": "https://trove.nla.gov.au/newspaper/article/127232220",
+   "quote": "2053 face-to-face interviews with voters across Australia on May 21-23 and 28-30 (46/41)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1993-06-23",
+   "field": "published",
+   "value": "1993-06-23",
+   "source": "https://trove.nla.gov.au/newspaper/article/127234419",
+   "quote": "conducted earlier this month and published in The Bulletin today (Canberra Times 23 Jun 1993; 47/40)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1996-01-26",
+   "field": "start",
+   "value": "1996-01-26",
+   "source": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+   "quote": "Herald-AGB McNair table column 'Jan 26-28 1996' (36/50, 2PP 43/57)"
+  },
+  {
+   "house": "AGB McNair",
+   "end": "1996-02-29",
+   "field": "sample",
+   "value": "3000",
+   "source": "data/final-poll-links.json",
+   "quote": "SMH 2 and 4 Mar 1996: nearly 3,000 (approximate)"
+  },
+  {
+   "house": "McNair Anderson",
+   "end": "1983-02-27",
+   "field": "sample",
+   "value": "2183",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "quote": "McNair APOP Gallup, Sample: 2,183, Feb 26-27"
+  },
+  {
+   "house": "McNair Anderson",
+   "end": "1987-07-09",
+   "field": "sample",
+   "value": "1882",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "quote": "McNair Anderson: (1,882 respondents) July 9"
+  },
+  {
+   "house": "Saulwick",
+   "end": "1987-07-10",
+   "field": "sample",
+   "value": "1586",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+   "quote": "Saulwick: (1,586 respondents - weighted results) July 10"
+  },
+  {
+   "house": "Saulwick",
+   "end": "1990-02-10",
+   "field": "sample",
+   "value": "1000",
+   "source": "https://trove.nla.gov.au/newspaper/article/131177788",
+   "quote": "The Saulwick poll showed 40 per cent of the 1000 people questioned would vote Labor"
+  },
+  {
+   "house": "Saulwick",
+   "end": "1990-03-23",
+   "field": "sample",
+   "value": "2000",
+   "source": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+   "quote": "In the national telephone poll of 2,000 voters"
+  },
+  {
+   "house": "Saulwick",
+   "end": "1993-02-10",
+   "field": "published",
+   "value": "1993-02-12",
+   "source": "https://trove.nla.gov.au/newspaper/article/126975842",
+   "quote": "(13 Feb) The poll, conducted three days after the election was called and published yesterday, showed the Coalition ahead 49 per cent to 37"
+  },
+  {
+   "house": "Saulwick",
+   "end": "1993-03-12",
+   "field": "sample",
+   "value": "1000",
+   "source": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+   "quote": "About the poll: Date March 12, Sample 1,000, Coverage National, Method Telephone"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1996-01-27",
+   "field": "start",
+   "value": "1996-01-26",
+   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/",
+   "quote": "Quadrant, Jan 26-27 1996, 1527 telephone, ALP 41, L/NP 48"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1996-01-27",
+   "field": "sample",
+   "value": "1527",
+   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/",
+   "quote": "Quadrant, Jan 26-27 1996, 1527 telephone, ALP 41, L/NP 48"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1996-01-27",
+   "field": "method_url",
+   "value": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/",
+   "source": "https://australianpolitics.com/1996/01/29/early-opinion-polls.html/",
+   "quote": "Quadrant, Jan 26-27 1996, 1527 telephone, ALP 41, L/NP 48"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1998-09-29",
+   "field": "client",
+   "value": "Courier-Mail",
+   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "quote": "The Quadrant poll, exclusive to The Courier-Mail"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1998-09-29",
+   "field": "start",
+   "value": "1998-09-28",
+   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "quote": "conducted on Monday and Tuesday (paper dated Thursday 1 October 1998)"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1998-09-29",
+   "field": "published",
+   "value": "1998-10-01",
+   "source": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+   "quote": "Courier-Mail, October 1, 1998, page 1"
+  },
+  {
+   "house": "Quadrant",
+   "end": "1998-09-29",
+   "field": "method_url",
+   "value": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "source": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+   "quote": "the only one conducted by face-to-face interviews rather than telephone calls"
+  },
+  {
+   "house": "ANOP",
+   "end": "1977-12-02",
+   "field": "client",
+   "value": "The National Times",
+   "source": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+   "quote": "ANOP, for the National Times (Radic's round-up, as recorded in data/final-poll-links.json)"
+  },
+  {
+   "house": "ANOP",
+   "end": "1983-02-28",
+   "field": "client",
+   "value": "The National Times",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "quote": "The latest Australian Nationwide Opinion Poll commissioned by The National Times"
+  },
+  {
+   "house": "ANOP",
+   "end": "1983-02-28",
+   "field": "sample",
+   "value": "1820",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "quote": "ANOP Sample: 1,820 in capital cities, Feb 27-28"
+  },
+  {
+   "house": "Spectrum",
+   "end": "1983-02-27",
+   "field": "client",
+   "value": "The Australian",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf",
+   "quote": "2,000 voters, published in The Australian (as recorded in data/final-poll-links.json)"
+  },
+  {
+   "house": "Spectrum",
+   "end": "1983-02-27",
+   "field": "sample",
+   "value": "2000",
+   "source": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+   "quote": "Spectrum Sample: 2,000, Feb 27"
+  },
+  {
+   "house": "ARS",
+   "end": "1998-10-01",
+   "field": "client",
+   "value": "The Bulletin",
+   "source": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+   "quote": "How close were the pollsters? table row: 'ARS Bulletin'"
+  }
+ ],
+ "conflicts": [
+  "AGB McNair mode: every AGB row is 'Telephone' (data/poll-eras.json rule 1990-1996), but The Bulletin's AGB McNair series was face-to-face from Mar 1992 to Jun 1993 (Trove 122409275, 132379816, 126928543, 137172156, 126982731, 126985892, 126990297, 127230754, 127232220). The era rule should be narrowed. Telephone is supported for 20 Feb 1990 (Melbourne Herald), the 1993 Nine final and 1996. For Jul 1993 to Dec 1995 no statement of mode was found either way. A search summary says a 1995 Parliamentary Library note lists AGB:McNair as telephone; the page returned 403 and was not read.",
+  "AGB McNair 'end' dates: rows from data/bonham-additional-aeforecasts.csv are MidDate (fieldwork midpoints), e.g. 1992-07-29 is fieldwork 24 Jul to 2 Aug 1992. Rows curated from Trove are dated at the Canberra Times write-up, e.g. 1993-04-17 is fieldwork 26 Mar to 4 Apr and 1993-05-15 is 23 Apr to 2 May.",
+  "Probable duplicate waves (same poll from both sources): AGB McNair 1993-04-05 and 1993-04-17 (49/40); check also 1992-12-30 and 1993-01-23 (43/42).",
+  "Nielsen history rows ending 2007-09-20 (n 1425), 2007-10-25 (1415) and 2007-11-08 (1428) are Fairfax/Nielsen ONLINE polls from the Your Voice panel but carry method 'phone-live' / Telephone (data/history-polls-2004-2025.json). They should be Online.",
+  "Nielsen history row 2007-11-21 n=1,421 (46/38, oth 0, no Greens) sits beside the 2,071 telephone final and looks like a fourth online poll or a defective row. Not established; check its origin.",
+  "AGB McNair 1990-03-22 published = 1990-07-11 is the date of Morgan's retrospective table, not the poll's publication.",
+  "AGB McNair 1996-01-26: the Herald table gives Jan 26-28 (36/50), so end should be 01-28. australianpolitics.com lists an 'AGB McNair Age Poll' of 26 Jan 1996 with different figures (40/45, n 1276); its sample was not used.",
+  "ACNielsen/Nielsen base: current 'D' (compiled) cells for 2005 to Feb 2012 contradict the annual sheets' footer 'Uncommitted voters were redistributed' (R, as the repo already codes the stated finals).",
+  "ACNielsen 2003-01-14: the sheet heading prints only '14 Jan', so no start was supplied.",
+  "Implausible published date: Nielsen end 2010-10-23 has published 2011-03-14 (+142 days).",
+  "Implausible published date: Nielsen end 2010-11-20 has published 2011-03-14 (+114 days).",
+  "Implausible published date: Nielsen end 2011-12-10 has published 2012-02-12 (+64 days).",
+  "Implausible published date: Nielsen end 2012-05-10 has published 2012-06-12 (+33 days).",
+  "Implausible published date: Nielsen end 2012-08-25 has published 2012-10-12 (+48 days).",
+  "Implausible published date: Nielsen end 2012-09-15 has published 2012-10-12 (+27 days).",
+  "Implausible published date: Nielsen end 2012-10-20 has published 2012-10-12 (-8 days).",
+  "Implausible published date: Nielsen end 2012-11-17 has published 2013-03-18 (+121 days).",
+  "Implausible published date: Nielsen end 2012-12-15 has published 2013-03-18 (+93 days).",
+  "Implausible published date: Nielsen end 2013-02-16 has published 2013-03-18 (+30 days).",
+  "Implausible published date: Nielsen end 2014-03-15 has published 2014-02-17 (-26 days)."
+ ],
+ "unfilled": [
+  "ACNielsen/Nielsen sampling and weighting (all years): the annual and detailed sheets say only 'conducted on the telephone nationwide'; Goot's 2010 and 2013 chapters give no design; no contemporary statement found. Wayback CDX timed out, so acnielsen.com.au methodology pages were not searched.",
+  "Nielsen publication dates for most waves: only posts with explicit 'today'/'tomorrow'/'Saturday' wording were used; none inferred from rhythm.",
+  "AGB McNair: sampling and weighting; samples for 1992-95 beyond the matched waves; mode Jul 1993 to Dec 1995; base for any wave.",
+  "Saulwick: sampling (except 1980) and weighting (except 1987); samples for 1977, 1988, 1993-02; mode for 1977 and 1980; bases other than 1980 and 1993. Australian Data Archive study pages (likely to hold per-wave method) are behind a bot check and University of Melbourne Archives returned 403; neither was bypassed. DataCite records carry no method text.",
+  "Quadrant: client for all rows but 29 Sep 1998 (Inside Story says the former APOP mastheads used Quadrant for 1998 without naming them); mode for 1988-89; sample except Jan 1996; base.",
+  "ANOP: mode, sampling (the 1983 sample was capital cities only). ARS and McNair Anderson 1977: sample. McNair Anderson 1987: client."
+ ]
+}

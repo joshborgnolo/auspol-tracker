@@ -15,6 +15,9 @@ const context = {
   window: {},
   document: { getElementById: () => ({ textContent: "" }), addEventListener: () => {} },
   fetch: async (url) => {
+    if (url.endsWith("/acnielsen-polls.csv")) {
+      return { ok: true, text: async () => fs.readFileSync(path.join(ROOT, "data", "acnielsen-polls.csv"), "utf8"), arrayBuffer: async () => new ArrayBuffer(0) };
+    }
     if (url.endsWith(".json")) {
       const name = url.slice("/data/".length);
       return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(ROOT, "data", name), "utf8")) };
@@ -76,18 +79,19 @@ const essentialCurrent = rows.find((r) => r.series === "this term" && r.house ==
 assert.ok(essentialCurrent && essentialCurrent.base === "A" && essentialCurrent.base_basis === "stated", "an undecided-inclusive current poll records base A");
 const leanerCurrent = rows.find((r) => r.series === "this term" && r.house === "Newspoll" && r.end === "2025-07-17");
 assert.ok(leanerCurrent && leanerCurrent.base === "D+L" && leanerCurrent.base_basis === "stated", "a printed leaner exclusion records base D+L");
-const unbasedCurrent = rows.find((r) => r.series === "this term" && r.house === "Roy Morgan" && r.undecided);
-assert.ok(unbasedCurrent, "a current poll with an ordinary undecided share is present");
-assert.equal(unbasedCurrent.base, "", "an ordinary undecided share alone does not invent a base");
-assert.equal(rows.filter((r) => r.series === "this term" && r.base).length, 69, "exactly the current rows with explicit base evidence gain a base");
+const houseBased = rows.find((r) => r.series === "this term" && r.house === "Roy Morgan" && r.undecided);
+assert.ok(houseBased && houseBased.base === "D" && houseBased.base_basis === "house", "a poll with no wave statement takes its house's base, marked as such");
+assert.equal(rows.filter((r) => r.series === "this term" && r.base_basis === "stated").length, 69, "only explicit per-poll evidence is marked stated");
+const unstated = rows.find((r) => r.series === "this term" && r.house === "Wolf & Smith");
+assert.ok(unstated && unstated.base === "", "a house with no statement gets no base");
 
 const historicalMode = rows.find((r) => r.series === "history" && r.house === "Newspoll" && r.end === "2004-11-21");
-assert.ok(historicalMode && historicalMode.survey_mode === "phone-live" && historicalMode.survey_mode_basis === "era", "the archive's mode era is not relabelled as an exact-wave statement");
+assert.ok(historicalMode && historicalMode.survey_mode === "Telephone" && historicalMode.survey_mode_basis === "era", "the archive's mode era is not relabelled as an exact-wave statement");
 const joinedCycle = rows.find((r) => r.series === "past cycle" && r.cycle === "2007" && r.house === "Newspoll" && r.end === "2004-11-21");
 assert.ok(joinedCycle, "the matching past-cycle row is present");
 assert.equal(joinedCycle.start, "2004-11-19", "history supplies the matching fieldwork start");
 assert.equal(joinedCycle.method, "phone-live", "history supplies the legacy method code");
-assert.equal(joinedCycle.survey_mode, "phone-live", "history supplies the survey mode with its era label");
+assert.equal(joinedCycle.survey_mode, "Telephone", "history supplies the survey mode with its era label");
 assert.equal(joinedCycle.base, "D", "history supplies the published response base");
 assert.equal(rows.find((r) => r.series === "past cycle" && r.cycle === "2013" && r.house === "Essential" && r.end === "2010-08-29")?.published,
   "2010-08-31", "the exact history match supplies publication day as well as fieldwork");
@@ -114,15 +118,30 @@ assert.equal(final1946.base_basis, "stated", "1946 response-base evidence remain
 assert.equal(final1946.published, "1946-09-27", "the final link supplies publication independently of fieldwork end");
 const ordinary1946 = rows.find((r) => r.series === "past cycle" && r.cycle === "1946" && r.end === "1946-07-15");
 assert.ok(ordinary1946, "an earlier 1946 poll is present");
-assert.equal(ordinary1946.survey_mode, "", "final-poll methods do not spread to the whole cycle");
-assert.equal(ordinary1946.sampling_method, "", "non-final polling has no invented sampling method");
+assert.ok(ordinary1946.survey_mode === "Face-to-face" && ordinary1946.survey_mode_basis === "era", "an ordinary wave takes the period's mode, marked era");
+assert.ok(ordinary1946.sampling_method === "Quota sample" && ordinary1946.sampling_method_basis === "era", "an ordinary wave takes the period's sampling, marked era");
+assert.equal(ordinary1946.weighting, "", "a method no source states stays blank");
 assert.equal(ordinary1946.base, "", "non-final polling has no invented response base");
+
+assert.ok(!rows.some((r) => /^(phone-|mixed:|online$|face-to-face$)/.test(r.survey_mode)), "survey_mode holds words, never archive codes");
+assert.ok(!rows.some((r) => /^(Morgan|Roy Morgan)$/.test(r.house) && r.series === "past cycle" && r.end < "1996" && r.weighting), "no source states Morgan's early weighting");
+const earlyEssential = rows.find((r) => r.house === "Essential" && r.end < "2009-01-01");
+assert.ok(earlyEssential && earlyEssential.client === "", "a client no source establishes stays blank");
+const dated = rows.filter((r) => !r.date_approx);
+assert.ok(!dated.some((r) => r.start && r.end && r.start > r.end && r.series === "this term"), "this term's fieldwork starts before it ends");
+for (const r of rows) for (const [value, basis] of [["survey_mode", "survey_mode_basis"], ["sampling_method", "sampling_method_basis"], ["weighting", "weighting_basis"]])
+  if (r[value]) assert.ok(r[basis], `${r.house} ${r.end}: ${value} carries its basis`);
+const nielsen1997 = rows.find((r) => r.house === "ACNielsen" && r.end.startsWith("1997"));
+assert.ok(nielsen1997 && nielsen1997.sample && nielsen1997.client === "SMH/Age" && nielsen1997.client_basis === "era", "ACNielsen takes its sheet's sample and its era's client");
+const nearTwin = rows.find((r) => r.series === "past cycle" && r.house === "Resolve Strategic" && r.client && r.sample && r.start);
+assert.ok(nearTwin, "a past-cycle poll takes fieldwork and sample from its archive twin");
 
 const methods = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-methods.json"), "utf8")).polls;
 const canon = { Morgan: "Roy Morgan", Nielsen: "ACNielsen", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre" };
 const finalRow = ({ year, firm }) => {
   const house = canon[firm] || firm, method = methods.find((m) => m.year === year && (canon[m.firm] || m.firm) === house);
-  return rows.find((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] || r.house) === house && r.method_url === method?.methodUrl);
+  // the final poll is the last of the house's rows citing it: era rules can cite the same page earlier
+  return rows.findLast((r) => r.series === "past cycle" && r.cycle === String(year) && (canon[r.house] || r.house) === house && r.method_url === method?.methodUrl);
 };
 for (const method of methods) {
   const row = finalRow(method);

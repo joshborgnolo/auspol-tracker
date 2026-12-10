@@ -644,8 +644,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <ul class="notes">
       <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
       <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
-      <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, method and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method, not an exact-wave statement; blank means not established.</li>
-      <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> distinguishes a stated basis from a bracketed one established by comparing the pollster&rsquo;s adjacent releases.</li>
+      <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
+      <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
       <li>Essential reports a two-party preferred that includes undecided voters, so its two figures add to less than 100.</li>
       <li>The leadership file is long: one row per leader per poll per measure, with approve and disapprove shares where the pollster published them.</li>
       <li>How each figure is built is in <a href="/info/">Info</a>, and where the data comes from is in <a href="/provenance/">Provenance</a>.</li>
@@ -884,7 +884,100 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
     return index;
   }
   function historyFor(index, house, date) { return index[historyHouse(house, date) + "|" + date] || null; }
+  function matchHouse(firm, date) { return /^RedBridge/.test(firm) ? "RedBridge" : historyHouse(firm, date); }
+  function sameFigures(a, b) {
+    return ["alp", "lnp", "grn"].every(function (k) {
+      if (a[k] == null || b[k] == null) return k === "grn";
+      return Math.abs(a[k] - b[k]) <= 0.5;
+    });
+  }
+  /* a past-cycle poll dated a few days off its archive twin: take the twin only when it is the one
+     poll of that house within a week with the same figures, and no other row has a claim on it */
+  function nearMatches(P, H, exact) {
+    var byHouse = {}, claimed = new Set(), found = new Map(), wanted = new Map();
+    H.polls.forEach(function (p) { var h = matchHouse(p.house, p.end); (byHouse[h] || (byHouse[h] = [])).push(p); });
+    var open = [];
+    Object.keys(P.cyclePolls).forEach(function (y) {
+      P.cyclePolls[y].forEach(function (p) {
+        var twin = historyFor(exact, p.firm, p.date);
+        if (twin) claimed.add(twin);
+        else if (!p.dateApprox) open.push(p);
+      });
+    });
+    open.forEach(function (p) {
+      var near = (byHouse[matchHouse(p.firm, p.date)] || []).filter(function (h) {
+        return !claimed.has(h) && Math.abs(new Date(h.end) - new Date(p.date)) <= 7 * 86400000 && sameFigures(p, h);
+      });
+      if (near.length !== 1) return;
+      found.set(p, near[0]);
+      wanted.set(near[0], (wanted.get(near[0]) || 0) + 1);
+    });
+    found.forEach(function (twin, p) {
+      /* the same house and day can sit in two cycles' lists; two different days cannot share a twin */
+      if (wanted.get(twin) > 1 && open.some(function (q) { return q !== p && found.get(q) === twin && q.date !== p.date; })) found.delete(p);
+    });
+    return found;
+  }
+  function parsePlainCSV(text) {
+    var lines = text.trim().split(/\r?\n/), head = lines.shift().split(",");
+    return lines.map(function (line) { var o = {}; line.split(",").forEach(function (v, i) { o[head[i]] = v; }); return o; });
+  }
   function currentBase(p) { return p.undecidedIn != null ? "A" : p.undecidedLeaner != null ? "D+L" : null; }
+  function houseBase(bases, firm) {
+    var b = bases[firm] || bases[String(firm).replace(/\s*\([^)]*\)$/, "")] || null;
+    return b && typeof b === "object" ? b.primary : b;
+  }
+  /* the archive's mode codes, and the words the site uses for them */
+  var MODE_WORDS = { online: "Online", "phone-live": "Telephone", "phone-robo": "Automated telephone", "face-to-face": "Face-to-face",
+    "mixed:online+phone": "Online and telephone", "mixed:online+phone+mobile": "Online and telephone",
+    "mixed:online+phone (probability panel)": "Online and telephone", "mixed:online+robo (IVR)": "Online and automated telephone",
+    "mixed:face-to-face+SMS+online": "Online, SMS, and face-to-face" };
+  function modeCode(words) {
+    if (!words) return null;
+    var CODE = { online: "online", telephone: "phone-live", "automated telephone": "phone-robo", "face-to-face": "face-to-face", sms: "SMS" };
+    var parts = words.split(/,\s*(?:and\s+)?|\s+and\s+/).map(function (w) { return CODE[w.toLowerCase()]; });
+    if (parts.some(function (c) { return !c; })) return null;
+    return parts.length > 1 ? "mixed:" + parts.join("+").replace("phone-live", "phone").replace("phone-robo", "robo (IVR)") : parts[0];
+  }
+  /* the researched facts: one poll's own (poll-wave-facts), then its period's (poll-eras). Both only fill blanks. */
+  var COLUMN = { mode: "survey_mode", sampling: "sampling_method", weighting: "weighting", client: "client", base: "base",
+    start: "start", published: "published", sample: "sample", method_url: "method_url" };
+  var BASIS = { mode: "survey_mode_basis", sampling: "sampling_method_basis", weighting: "weighting_basis", client: "client_basis", base: "base_basis" };
+  function fill(r, field, value, tier) {
+    var column = COLUMN[field];
+    if (r[column] != null && r[column] !== "") return false;
+    r[column] = value;
+    if (BASIS[field]) r[BASIS[field]] = tier;
+    return true;
+  }
+  function waveIndex(waves) {
+    var index = {};
+    waves.forEach(function (w) { var k = w.house + "|" + w.end; (index[k] || (index[k] = [])).push(w); });
+    return index;
+  }
+  function withResearch(r, index, rules, electionDays) {
+    if (r.house === "Election") return r;
+    ((!r.date_approx && index[r.house + "|" + r.end]) || []).forEach(function (w) { fill(r, w.field, w.value, "stated"); });
+    var day = new Date(r.end).getTime();
+    rules.forEach(function (x) {
+      if (x.houses.indexOf(r.house) < 0 || r.end < x.from || r.end > x.to) return;
+      if (x.outsideCampaigns && electionDays.some(function (e) { return e >= day && e - day <= 60 * 86400000; })) return;
+      fill(r, x.field, x.value, "era");
+      /* the rule's own methodology source, only where the row says what the source says */
+      if (x.methodUrl && !r.method_url && r[COLUMN[x.field]] === x.value) r.method_url = x.methodUrl;
+    });
+    return r;
+  }
+  /* a past-cycle row and its history twin are one poll: what is known of one is known of the other */
+  function fromTwin(r, twin) {
+    if (!twin) return r;
+    Object.keys(COLUMN).forEach(function (field) {
+      var column = COLUMN[field];
+      if (twin[column] == null || twin[column] === "") return;
+      fill(r, field, twin[column], BASIS[field] ? twin[BASIS[field]] : null);
+    });
+    return r;
+  }
   function withMethod(r, m) {
     r.survey_mode = m && m.mode;
     r.survey_mode_basis = m && m.mode ? first(m.modeTier, m.tier) : null;
@@ -898,11 +991,14 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
   function withMetadata(r, m, final, historical) {
     withMethod(r, m);
     if (historical) {
-      ["start", "published", "method", "base"].forEach(function (key) {
-        if (r[key] == null && historical[key] != null) r[key] = historical[key];
+      ["start", "published", "method", "sample", "sample_effective"].forEach(function (key) {
+        var from = { sample: "n", sample_effective: "nEff" }[key] || key;
+        if (r[key] == null && historical[from] != null) r[key] = historical[from];
       });
+      if (r.base == null && historical.base != null) r.base = historical.base;
+      if (r.base != null && r.base_basis == null) r.base_basis = "compiled";
       if (r.survey_mode == null && historical.method) {
-        r.survey_mode = historical.method;
+        r.survey_mode = MODE_WORDS[historical.method] || historical.method;
         r.survey_mode_basis = "era";
       }
     }
@@ -920,32 +1016,50 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 
   var FILES = {
     vote: { name: "auspol_voting_intention.csv", build: function () {
-      return Promise.all([getJSON("polls"), getJSON("history-polls-2004-2025"), getJSON("poll-methods"), getJSON("final-poll-methods"), getJSON("final-poll-bases"), getJSON("final-poll-links")]).then(function (d) {
+      var nielsen = fetch("/data/acnielsen-polls.csv").then(function (r) {
+        if (!r.ok) throw new Error("Could not load acnielsen-polls (" + r.status + ")");
+        return r.text();
+      }).then(parsePlainCSV);
+      return Promise.all([getJSON("polls"), getJSON("history-polls-2004-2025"), getJSON("poll-methods"), getJSON("final-poll-methods"), getJSON("final-poll-bases"), getJSON("final-poll-links"),
+        getJSON("poll-house-bases"), getJSON("poll-eras"), nielsen, getJSON("poll-wave-facts")]).then(function (d) {
         var P = d[0], H = d[1], houses = d[2].houses, finals = finalDetailIndex(P, d[3], d[4], d[5]), history = historyIndex(H), rows = [];
+        var near = nearMatches(P, H, history), bases = d[6].houses, rules = d[7].rules, facts = waveIndex(d[9].waves), sheet = {}, filled = new Map();
+        d[8].forEach(function (p) { if (p.sample) sheet[p.date + "|" + (+p.alp)] = +p.sample; });
+        var electionDays = Object.keys(P.elections).map(function (k) { return new Date(P.elections[k].date).getTime(); }).filter(Boolean);
         P.polls.forEach(function (p) {
-          var base = currentBase(p);
+          var base = currentBase(p), basis = base ? "stated" : null;
+          if (!base && !p.isElection) { base = houseBase(bases, p.pollster); basis = base ? "house" : null; }
           rows.push(withMetadata({ series: "this term", end: p.date, start: p.dateStart, published: p.published, house: p.pollster, client: p.client,
-            base: base, base_basis: base ? "stated" : null,
+            client_basis: p.client && p.client !== "\u2014" ? "stated" : null, base: base, base_basis: basis,
             sample: p.sample, sample_effective: p.sampleEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, ind: p.ind, oth: p.oth,
             undecided: first(p.undecided, p.undecidedIn), tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, election_result: p.isElection ? "yes" : "",
             source_url: first(p.url, p.releaseUrl) }, currentMethod(houses, p.pollster)));
+          if (!p.isElection) withResearch(rows[rows.length - 1], facts, rules, electionDays);
         });
         H.polls.forEach(function (p) {
           var detail = finals[p.end.slice(0, 4) + "|" + historyHouse(p.house, p.end) + "|" + p.end];
-          rows.push(withMetadata({ series: "history", end: p.end, start: p.start, published: p.published, house: p.house, method: p.method,
-            sample: p.n, sample_effective: p.nEff, base: p.base, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, oth: p.oth, undecided: p.und },
-            detail && detail.method, detail, p));
+          var r = withResearch(withMetadata({ series: "history", end: p.end, start: p.start, published: p.published, house: p.house, method: p.method,
+            sample: p.n, sample_effective: p.nEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, oth: p.oth, undecided: p.und },
+            detail && detail.method, detail, p), facts, rules, electionDays);
+          filled.set(p, r);
+          rows.push(r);
         });
         Object.keys(P.cyclePolls).sort().forEach(function (y) {
           P.cyclePolls[y].forEach(function (p) {
             var detail = finals[y + "|" + finalHouse(p.firm) + "|" + p.date];
-            rows.push(withMetadata({ series: "past cycle", cycle: y, end: p.date, start: p.dateStart, house: p.firm, date_approx: p.dateApprox,
+            var twin = historyFor(history, p.firm, p.date) || near.get(p);
+            var r = withMetadata({ series: "past cycle", cycle: y, end: p.date, start: p.dateStart, house: p.firm, date_approx: p.dateApprox,
               sample: p.sample, sample_effective: p.sampleEff, alp: p.alp, lnp: p.lnp, grn: p.grn, onp: p.onp, dem: p.dem, dlp: p.dlp, oth: p.oth,
-              tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, source_url: p.releaseUrl }, detail && detail.method, detail, historyFor(history, p.firm, p.date)));
+              tpp_alp: p.tpp_alp, tpp_lnp: p.tpp_lnp, source_url: p.releaseUrl }, detail && detail.method, detail,
+              twin);
+            if (r.sample == null && /Nielsen$/.test(p.firm)) r.sample = sheet[p.date + "|" + p.alp];
+            withResearch(fromTwin(r, twin && filled.get(twin)), facts, rules, electionDays);
+            rows.push(r);
           });
         });
+        rows.forEach(function (r) { if (!r.method) r.method = modeCode(r.survey_mode); });
         rows.sort(byDate);
-        return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "method", "survey_mode", "survey_mode_basis",
+        return toCSV(["series", "cycle", "start", "end", "date_approx", "published", "house", "client", "client_basis", "method", "survey_mode", "survey_mode_basis",
           "sampling_method", "sampling_method_basis", "weighting", "weighting_basis", "method_url", "sample", "sample_effective", "base", "base_basis",
           "alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth", "undecided", "tpp_alp", "tpp_lnp", "election_result", "source_url"], rows);
       });
