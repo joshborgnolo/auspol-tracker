@@ -48,15 +48,15 @@ const ACC_CANON = {
   "Morgan": "Roy Morgan", "Newspoll-YouGov": "Newspoll",
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
   "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre",
-  "Morgan (F2F)": "Roy Morgan (face-to-face)",
+  "Morgan (second series)": "Roy Morgan (second series)",
 };
 const accCanon = (f) => ACC_CANON[f] || f;
 /* mirrors gen-data's ACC_EXCLUDED: modelled waves (YouGov MRP 2025) never
    reach the board – the same firm filed a later conventional poll, and a
    model is not a poll. Pin the row's absence, not just its non-counting. */
-const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)", "Roy Morgan (face-to-face)"]);
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (second series)", "Roy Morgan (second series)"]);
 /* the one second-series final the board shows (see gen-data), and the one-value-per-house mean */
-const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (face-to-face)"]);
+const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (second series)"]);
 const accGroup = (f) => (/^Roy Morgan( |$)/.test(f) ? "Roy Morgan" : f);
 const accGroupMean = (rows, f) => {
   const g = new Map();
@@ -233,11 +233,11 @@ for (const c of A.cycles) {
    row; 1996, 2001 and 2004 stay off, and the election's mean counts Morgan once (its two series averaged). */
 {
   const rows = (y) => A.cycles.find((c) => c.year === y).houses;
-  ok("the 1998 face-to-face Morgan final shows as its own row", rows(1998).some((h) => h.firm === "Roy Morgan (face-to-face)" && h.group === "Roy Morgan") && rows(1998).some((h) => h.firm === "Roy Morgan"));
+  ok("the 1998 second-series Morgan final shows as its own row", rows(1998).some((h) => h.firm === "Roy Morgan (second series)" && h.group === "Roy Morgan") && rows(1998).some((h) => h.firm === "Roy Morgan"));
   ok("no other second-series Morgan row reaches the board", [1996, 2001, 2004].every((y) => !rows(y).some((h) => /face-to-face|phone/.test(h.firm))));
   const c98 = A.cycles.find((c) => c.year === 1998), pick = (f) => c98.houses.find((h) => h.firm === f).alp2pp;
   const others = c98.houses.filter((h) => !/^Roy Morgan/.test(h.firm)).map((h) => h.alp2pp);
-  const morgan = (pick("Roy Morgan") + pick("Roy Morgan (face-to-face)")) / 2;
+  const morgan = (pick("Roy Morgan") + pick("Roy Morgan (second series)")) / 2;
   ok("1998's mean takes Morgan once, at the mean of its two series", Math.abs(c98.mean - r1((others.reduce((a, b) => a + b, 0) + morgan) / (others.length + 1))) < 0.06);
 }
 

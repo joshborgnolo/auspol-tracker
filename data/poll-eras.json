@@ -1377,26 +1377,6 @@
    "value": "AFR",
    "source": "https://freshwaterstrategy.com/2022/12/19/afr-freshwater-strategy-federal-polling/",
    "field": "client"
-  },
-  {
-   "houses": [
-    "Morgan (F2F)"
-   ],
-   "from": "1987-01-01",
-   "to": "2004-12-31",
-   "value": "Face-to-face",
-   "source": "the series' own definition in data/polls.json",
-   "field": "mode"
-  },
-  {
-   "houses": [
-    "Morgan (phone)"
-   ],
-   "from": "1987-01-01",
-   "to": "2004-12-31",
-   "value": "Telephone",
-   "source": "the series' own definition in data/polls.json",
-   "field": "mode"
   }
  ]
 }

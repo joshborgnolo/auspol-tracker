@@ -36,12 +36,12 @@ import { fitPrimary, drawsAt, anchorFrom, categoriesOf, stepOf, softmaxAlr, alrO
 import { FLOW_LEF, impliedLefAlp2pp } from "./newtracker/flows.mjs";
 
 /* A house polling in two interview modes is one house for the model's lean
-   bookkeeping: Roy Morgan's "Morgan (F2F)" / "Morgan (phone)" series (filed
+   bookkeeping: Roy Morgan's "Morgan (second series)" (filed
    beside the series held as "Morgan", 1987-2004) are readings of Morgan, not
    a second regular pollster. The regular houses' leans are zero-sum, so a
    second Labor-high Morgan would pull the consensus up (the F2F test, Dec
    2026: the Labor lean is Morgan's, either mode). Every wave still counts. */
-export const houseOf = (firm) => (/^Morgan \((F2F|phone)\)$/.test(firm) ? "Morgan" : firm);
+export const houseOf = (firm) => (/^Morgan \(second series\)$/.test(firm) ? "Morgan" : firm);
 import { nestCoords, nestJac } from "./newtracker/group-span.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

@@ -1652,7 +1652,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (face-to-face) 1998,McNair Anderson 1984,McNair Anderson 1983,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: each house whose report omits interview mode remains explicitly unknown");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (second series) 1998,McNair Anderson 1984,McNair Anderson 1983,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: each house whose report omits interview mode remains explicitly unknown");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");

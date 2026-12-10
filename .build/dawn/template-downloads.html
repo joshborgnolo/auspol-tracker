@@ -280,7 +280,7 @@ const store={get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}},
   function first() { for (var i = 0; i < arguments.length; i++) if (arguments[i] != null) return arguments[i]; return null; }
   function byDate(a, b) { return String(a.end || a.date || "").localeCompare(String(b.end || b.date || "")); }
   var FINAL_CANON = { Morgan: "Roy Morgan", Nielsen: "ACNielsen", "Newspoll-YouGov": "Newspoll", "Resolve Strategic": "Resolve",
-    "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre", "Morgan (F2F)": "Roy Morgan (face-to-face)" };
+    "Freshwater Strategy": "Freshwater", "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre", "Morgan (second series)": "Roy Morgan (second series)" };
   function finalHouse(firm) { return FINAL_CANON[firm] || firm; }
   function historyHouse(firm, date) {
     return firm === "Galaxy" && String(date).slice(0, 4) === "2019" ? "YouGov-Galaxy" : finalHouse(firm);

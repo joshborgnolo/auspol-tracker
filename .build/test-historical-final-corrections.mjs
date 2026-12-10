@@ -76,20 +76,20 @@ assert.equal(correctOtherUpstream({ date: "2013-09-05", remote: "ReachTEL", oth:
 assert.equal(correctOtherUpstream({ date: "2013-09-01", remote: "AMR", tpp_alp: 48 }).tpp_alp, 47, "importer does not reinstate superseded AMR 2PP");
 console.log("PASS: Lonergan, AMR and ReachTEL corrections, Morgan 2010, Galaxy 2016 and the sourced 1980 Age Poll, all idempotent");
 
-/* the mis-keyed upstream Morgan (F2F) waves: copies of filed Morgan waves with an unsupported Coalition share are held out, not filed */
+/* the mis-keyed upstream "F2F Morgan" waves (now labelled Morgan (second series)): copies of filed Morgan waves with an unsupported Coalition share are held out, not filed */
 {
   const { classify } = await import("./quarantine-morgan-f2f-copies.mjs");
   const quarantine = JSON.parse(readFileSync("data/morgan-f2f-quarantine.json", "utf8")).rows;
-  assert.ok(quarantine.length > 150 && quarantine.every((q) => q.row.firm === "Morgan (F2F)" && (q.why === "copy" || q.why === "sum")), "quarantine file holds the removed F2F waves with their reason");
-  for (const y of ["2001", "2004"]) assert.equal(canonical.cyclePolls[y].filter((p) => p.firm === "Morgan (F2F)").length, 0, `${y}: no Morgan (F2F) copy of a filed Morgan wave is left in cyclePolls`);
+  assert.ok(quarantine.length > 150 && quarantine.every((q) => q.row.firm === "Morgan (second series)" && q.upstreamFirm === "F2F Morgan" && (q.why === "copy" || q.why === "sum")), "quarantine file holds the removed F2F waves with their reason");
+  for (const y of ["2001", "2004"]) assert.equal(canonical.cyclePolls[y].filter((p) => p.firm === "Morgan (second series)").length, 0, `${y}: no second-series copy of a filed Morgan wave is left in cyclePolls`);
   for (const [y, rows] of Object.entries(canonical.cyclePolls)) {
     if (y < "1987" || y > "2004") continue;
     const main = rows.filter((p) => p.firm === "Morgan");
-    for (const r of rows.filter((p) => /^Morgan \((F2F|phone)\)$/.test(p.firm))) assert.equal(classify(r, main), null, `${y} ${r.firm} ${r.date}: a kept second-series wave is neither a copy nor off 98-102`);
+    for (const r of rows.filter((p) => p.firm === "Morgan (second series)")) assert.equal(classify(r, main), null, `${y} ${r.firm} ${r.date}: a kept second-series wave is neither a copy nor off 98-102`);
   }
   const q2001 = quarantine.find((q) => q.bucket === "2001" && q.row.date === "2001-11-04");
   assert.equal(q2001.filedMorgan.lnp, 38.5, "2001 final: the filed Morgan row is Finding 3467's L-NP 38.5; the upstream F2F 42.5 is the held-out one");
   assert.equal(q2001.row.lnp, 42.5);
   const { houseOf } = await import("./build-vote-history.mjs");
-  assert.deepEqual(["Morgan (F2F)", "Morgan (phone)", "Morgan", "Roy Morgan (SMS)", "Newspoll"].map(houseOf), ["Morgan", "Morgan", "Morgan", "Roy Morgan (SMS)", "Newspoll"], "Morgan's two interview modes are one house in the history model");
+  assert.deepEqual(["Morgan (second series)", "Morgan", "Roy Morgan (SMS)", "Newspoll"].map(houseOf), ["Morgan", "Morgan", "Roy Morgan (SMS)", "Newspoll"], "Morgan's two series are one house in the history model");
 }

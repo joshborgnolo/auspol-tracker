@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* quarantine-morgan-f2f-copies.mjs — take the mis-keyed `Morgan (F2F)` waves
+/* quarantine-morgan-f2f-copies.mjs — take the mis-keyed `Morgan (F2F)` (now `Morgan (second series)`) waves
    of 1998-2004 out of cyclePolls and keep them, with the reason, in
    data/morgan-f2f-quarantine.json.
 
@@ -17,7 +17,7 @@
    they are the same waves with an unsupported Coalition column, and the
    Coalition cannot be repaired from any source read, so nothing is guessed.
 
-   Rule (applied to every `Morgan (F2F)`/`Morgan (phone)` row 1987-2004):
+   Rule (applied to every `Morgan (second series)` row 1987-2004):
      quarantine when (a) a filed Morgan row within 12 days has the same
      alp/grn/onp/oth (±0.5) and the same 2PP - a copy of that wave - or
      (b) the primaries sum outside 98-102.
@@ -31,7 +31,7 @@ import { writeAtomic } from "./atomic-write.mjs";
 export const QUARANTINE_FILE = "data/morgan-f2f-quarantine.json";
 const DAY = 86400000, ms = (d) => Date.parse(d + "T00:00:00Z");
 const sumOf = (r) => ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"].reduce((s, k) => s + (r[k] ?? 0), 0);
-const EXTRA = new Set(["Morgan (F2F)", "Morgan (phone)"]);
+const EXTRA = new Set(["Morgan (second series)"]);
 
 export function classify(row, mainRows) {
   const near = mainRows.find((x) => Math.abs(ms(x.date) - ms(row.date)) <= 12 * DAY &&
@@ -63,7 +63,7 @@ if (process.argv[1] && import.meta.url === new URL(process.argv[1], "file://").h
   if (APPLY && out.length) {
     const rows = [...held, ...out].sort((a, b) => (a.row.date < b.row.date ? -1 : a.row.date > b.row.date ? 1 : a.row.firm.localeCompare(b.row.firm)));
     writeAtomic(QUARANTINE_FILE, JSON.stringify({
-      _note: "Morgan (F2F)/(phone) waves taken out of data/polls.json cyclePolls by .build/quarantine-morgan-f2f-copies.mjs. Each is either a copy of a filed Morgan wave (same Labor, Greens, One Nation, Other and 2PP, dates within 12 days) with a Coalition share 2.5-4 points above Morgan's own printed table, or has primaries outside 98-102. The Coalition column of the upstream F2F series could not be verified against any source, so the rows are held here, not repaired. Kept so nothing is lost; assimilate-morgan-both-modes.mjs skips them.",
+      _note: "Morgan (second series) waves (filed as \"Morgan (F2F)\" until the relabel; upstream firm name \"F2F Morgan\", kept in each record as upstreamFirm) taken out of data/polls.json cyclePolls by .build/quarantine-morgan-f2f-copies.mjs. Each is either a copy of a filed Morgan wave (same Labor, Greens, One Nation, Other and 2PP, dates within 12 days) with a Coalition share 2.5-4 points above Morgan's own printed table, or has primaries outside 98-102. The Coalition column of the upstream F2F series could not be verified against any source, so the rows are held here, not repaired. Kept so nothing is lost; assimilate-morgan-both-modes.mjs skips them.",
       rows,
     }, null, 1) + "\n");
     const drop = new Set(out.map((o) => o.bucket + "|" + o.row.firm + "|" + o.row.date));

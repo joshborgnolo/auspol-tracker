@@ -732,14 +732,14 @@
     },
     {
       "year": 1998,
-      "firm": "Roy Morgan (face-to-face)",
+      "firm": "Roy Morgan (second series)",
       "mode": null,
       "modeTier": null,
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
       "methodUrl": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
-      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan. Interview mode is therefore not stated here.",
+      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The series name is neutral because the only mode hint is that upstream firm name, which no wave-level source confirms: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan. Interview mode is therefore not stated here.",
       "sources": [
         {
           "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",

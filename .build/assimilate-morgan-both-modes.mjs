@@ -21,9 +21,11 @@
      "Morgan" unless a filed "Morgan" row within 8 days has the same alp/lnp
      (±1) — one-to-one, so two adjacent waves cannot both be called the same
      filed row.
-   - The OTHER mode's waves are filed under "Morgan (F2F)" or "Morgan (phone)",
-     the house label with its interview mode in brackets (as "Roy Morgan
-     (SMS)"), matched one-to-one only against rows already under that label.
+   - The OTHER series' waves are filed under "Morgan (second series)",
+     matched one-to-one only against rows already under that label. The name
+     says nothing about interview mode: upstream's firm names ("F2F Morgan",
+     "Morgan Phone") are not a sourced wave-level mode, and the sourced Morgan
+     finals show the mode of the plain Morgan series varies by year.
    Row shapes follow the generic import: the 1987 term as era rows (Democrats
    and DLP itemised, implied last-election-flows 2PP), later terms with the
    upstream 2PP where printed, else null. Insert-only; re-runs are no-ops.
@@ -47,7 +49,8 @@ const quarantined = (bucket, row) => QUAR.some((q) => q.bucket === bucket && q.r
 
 const BUCKETS = ["1987", "1990", "1993", "1996", "1998", "2001", "2004"];
 const MAIN = { 1987: "F2F Morgan", 1990: "F2F Morgan", 1993: "F2F Morgan", 1996: "F2F Morgan", 1998: "Morgan Phone", 2001: "Morgan Phone", 2004: "Morgan Phone" };
-const LABEL = { "F2F Morgan": "Morgan (F2F)", "Morgan Phone": "Morgan (phone)" };
+const SECOND = "Morgan (second series)";
+const LABEL = { "F2F Morgan": SECOND, "Morgan Phone": SECOND };
 const MODE_NOTE = { "F2F Morgan": "face-to-face", "Morgan Phone": "telephone" };
 const ERA = { 1987: "1984" };
 const startOf = (y) => (y === "1987" ? D.elections.e1984.date : D.elections["e" + BUCKETS[BUCKETS.indexOf(y) - 1]].date);
@@ -154,8 +157,7 @@ if (APPLY && filed.length) {
       const n = list.filter((f) => f.mode === mode).length;
       if (!n) continue;
       const key = bucket + "|" + LABEL[mode];
-      D.cyclePollBases[key] = "Roy Morgan's " + MODE_NOTE[mode] + " series, filed beside the " + (MAIN[bucket] === "F2F Morgan" ? "face-to-face" : "telephone") +
-        " series already held under Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The two modes ran side by side and are held as separate series so neither stands in for the other. " +
+      D.cyclePollBases[key] = "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"" + mode + "\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. " +
         (ERA[bucket] ? "Morgan published no national 2PP this far back, so tpp is implied last-election-flows (FLOW_ERAS[" + ERA[bucket] + "]), as for the Morgan rows of the term. "
           : "Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. ") +
         "Dates are upstream's fieldwork midpoints.";

@@ -10208,7 +10208,7 @@ const ACC_CANON = {
   "Resolve Strategic": "Resolve", "Freshwater Strategy": "Freshwater",
   "RedBridge/Accent": "RedBridge", "Spectre Strategy": "Spectre",
   // Roy Morgan's second interview mode, 1987-2004 (see ACC_EXCLUDED): a series of the same house
-  "Morgan (F2F)": "Roy Morgan (face-to-face)",
+  "Morgan (second series)": "Roy Morgan (second series)",
 };
 const accCanon = (f) => ACC_CANON[f] || f;
 /* Left off the board entirely: a modelled wave is not a poll, and where the
@@ -10216,19 +10216,18 @@ const accCanon = (f) => ACC_CANON[f] || f;
    even its freshest word - one attempt per house is the rule, and two name
    strings do not make two houses. The fixture test pins the exclusion.
    User call 2026-11-04. */
-/* Roy Morgan's second interview mode in 1987-2004 ("Morgan (F2F)", "Morgan
-   (phone)", filed beside the series held as "Morgan" by
+/* Roy Morgan's second interview mode in 1987-2004 ("Morgan (second series)", filed beside the series held as "Morgan" by
    assimilate-morgan-both-modes.mjs) is a series of the same house, not
    another house: the board keeps the one final poll per house it has always
    scored, so these rows never reach it. */
-const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (F2F)", "Morgan (phone)", "Roy Morgan (face-to-face)"]);
+const ACC_EXCLUDED = new Set(["YouGov MRP", "Morgan (second series)", "Roy Morgan (second series)"]);
 /* The one exception, user call 2026-12-10: the second series' 1998 final poll is shown on the board as
-   "Roy Morgan (face-to-face)". The label comes from the upstream database's firm name ("F2F Morgan"),
-   which no wave-level source confirms, so the other second-series finals stay off: the sourced 2001 final
+   "Roy Morgan (second series)" (renamed from "face-to-face" 2026-12-10: the name comes from the upstream database's firm name
+   "F2F Morgan", which no wave-level source confirms), so the other second-series finals stay off: the sourced 2001 final
    (Finding 3467, face-to-face) matches the row held as plain Morgan; the 1996 row is an earlier wave of
    the same telephone series; and the 2001 and 2004 second-series rows were copies of telephone waves
    with an unverified Coalition column and are held out (data/morgan-f2f-quarantine.json). The leans and term lines still never read them. */
-const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (face-to-face)"]);
+const ACC_BOARD_SHOWN = new Set(["1998|Roy Morgan (second series)"]);
 /* One value per house per election: both Roy Morgan series are one house, so the election's mean takes
    the average of the two as Morgan's single reading. Each series keeps its own row and ranking line. */
 const accGroup = (f) => (/^Roy Morgan( |$)/.test(f) ? "Roy Morgan" : f);
