@@ -290,6 +290,18 @@
    "src": "data/trove-primary-vote.csv; Trove article 266320831 (https://trove.nla.gov.au/newspaper/article/266320831)"
   },
   {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1955-10-15",
+   "und": 10,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "fieldwork-start",
+   "note": "Raw intentions, ALP and Anti-Communist Labour combined; interviewers began 15 Oct (published 9 Nov); allocated estimate LCP53 Lab46",
+   "src": "data/trove-primary-vote.csv; Trove article 266353697 (https://trove.nla.gov.au/newspaper/article/266353697)"
+  },
+  {
    "house": "Morgan Gallup",
    "era": "face-to-face",
    "start": "1972-08-19",

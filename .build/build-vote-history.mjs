@@ -1,6 +1,6 @@
 /* build-vote-history.mjs – the primary vote's past terms on the site's model.
 
-   The vote charts' history (gen-data §8v) draws every past term, 1943–2025,
+   The vote charts' history (gen-data §8v) draws every past term, 1940–2025,
    through the counts at both ends. This fits each term's primaries with the
    same model as the sitting term (primary-model.mjs fitPrimary: each
    pollster's drifting lean, the term's regular pollsters averaging zero, a

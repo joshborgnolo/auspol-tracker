@@ -206,7 +206,13 @@ for (const c of A.cycles) {
       if (p.dlp != null) dlp++;
       const sum = LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
       const where = `cycle-source ${year} ${p.date} ${p.firm}`;
-      if (p.und != null) {
+      if (p.undBasis === "raw") {
+        und++;
+        assert.ok(p.raw && typeof p.sourceNote === "string", `${where}: explicitly marked raw undecided ships its raw primaries and source note`);
+        const rawSum = LANES.reduce((s, k) => s + (p.raw[k] ?? 0), 0);
+        assert.ok(Math.abs(rawSum + p.und - 100) < 0.05, `${where}: raw primaries + und total 100 (${rawSum} + ${p.und}); canonical-primaries total may differ by allocation`);
+        assert.ok(p.und > 0 && Number.isFinite(p.und), `${where}: raw und is an actual measured share`);
+      } else if (p.und != null) {
         und++;
         assert.ok(p.und > 2 && Math.abs(sum + p.und - 100) < 0.05, `${where}: und ${p.und} completes a row short of 100 beyond rounding (Σ ${sum})`);
         assert.ok(term.notes && term.notes[p.firm], `${where}: an undecided row's term names the house's declared basis`);

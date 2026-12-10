@@ -1,0 +1,226 @@
+{
+  "inserted": [],
+  "moved": [],
+  "corrected": [],
+  "unchanged": [
+    "1943-05Morgan",
+    "1943-06Morgan",
+    "1943-08-14Morgan",
+    "1943-08-20Morgan",
+    "1946-09-07Morgan",
+    "1949-11-13Morgan",
+    "1951-03-15Morgan",
+    "1953-10-15Morgan",
+    "1954-01-15Morgan",
+    "1955-02-15Morgan",
+    "1955-10-15Morgan",
+    "1955-12-09Morgan",
+    "1969-10-05Morgan"
+  ],
+  "notes": [],
+  "hashes": {
+    "26357517.html": "afe4887b870cd34c4d36bc57a1de12c535eeb766c7fd4c5defdc7015d64536de",
+    "26357517.pdf": "7f69f783df0f571b57a2f01439333dd273c55013b01ef9a589c0c75841fb2bf3",
+    "27211202.html": "e0ea692286748790c5b8646ba897c931a58ea4593a71c8647fad423d1faf2dac",
+    "27211202.pdf": "3ccfd15f7512c203bd942c651afced0b0be0a4ce62b3ed42ab49cf46e3f0dec2",
+    "46765952.html": "019cad4d13fcca4bd547054b91eae0732d09acb21c4e9b6c52e0b82625a23f32",
+    "46765952.pdf": "e8310cfc1a7d6dd25e31921e50e148caf3c815011f22ba5b9ab333023bb67668",
+    "48764264.html": "24e25af3f73c68d141a205a755414a7355bea3d79adbdb6345a6ad1b9bacc185",
+    "48764264.pdf": "6090b26ee4c9e5004daad0df0016e7f25fad8b94a2852247e65dccd3b2769004",
+    "50096714.html": "5af6faf1baf1b5f1498de57fb5610f1e2d325ab768cea95c06c22038bd8f1d8f",
+    "50096714.pdf": "e2269bd8028fc0806c4fa284c68e56f38fca712ddb8e2d98e5c66c567649647d",
+    "107897499.html": "dec3ba40748c59936462ec09414d203a4a073ebdf90e0299e0651e2927b8b3c9",
+    "107897499.pdf": "b3e5fe61e68cd35a1aef4417f1c794b634460d03b2a9512a2e89a9fd82036fb1",
+    "230739836.html": "f66cddc197a0f692859b6c061e008e2c21eee747635d1da257ad122fc8fd6ce2",
+    "230739836.pdf": "ceb7c276b0c925af8b61afafe7c49f274012b942821bf491200b4a1556b96cc9",
+    "266300910.html": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
+    "266300910.pdf": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0",
+    "266353697.html": "b227e10f9f5543dabf6e5e982f46cf4477973b878ebc796ee24f93907c194f95",
+    "266353697.pdf": "13543b7d6b21943884845e8196f8e77272d37eb7df406969d34fa80ec03cdcd8",
+    "266354012.html": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
+    "266354012.pdf": "1a4c0b4c06fd5521fa67c53727a00e7e072c96aef30bbee1e6c3cddac933f4ac",
+    "279906591.html": "8ed03f8f88240c8a353e5981de81b6b81e2ea9f7f53f9b014ed7b928a7c330dc",
+    "279906591.pdf": "f6d60c7f5437dfe53ad7724f8f0d39b03b6c04875513a51ed52c2cbe650be5e0"
+  },
+  "finalSources": [],
+  "finalMethods": [],
+  "exclusions": [
+    {
+      "id": "1947-10-15",
+      "reason": "Contemporaneous October/November allocation and later retrospective month labels conflict. No additional October row is inserted or existing mirror row silently rekeyed."
+    },
+    {
+      "id": "1948-01-15",
+      "reason": "Later retrospective places the identical allocated result in December 1947, with a separately described first-week-of-February survey. Not a corroborated January wave."
+    },
+    {
+      "id": "1953-04/05",
+      "reason": "National Senate-election readings, including 1–3 May 1953, are excluded under the user's House-only decision."
+    },
+    {
+      "id": "1955-11/12-specials",
+      "reason": "Late-November and early-December polls covered only 20 selected marginal capital-city electorates, not national voting intention."
+    },
+    {
+      "id": "1960-02-15",
+      "reason": "Two mirror transcriptions conflict (46/49/DLP4 versus 48/45/DLP6). ADA Survey 142 supplies fieldwork 5–7 February but no readable party distribution; neither version is imported."
+    },
+    {
+      "id": "1962-09-13",
+      "reason": "The two Trove IDs are duplicate reports of one release, not independent polls. 'Issued last weekend' dates release, not fieldwork, and the raw named shares plus undecided total only 99. No rekey or insertion."
+    },
+    {
+      "id": "1967-10",
+      "reason": "The 24 October 1967 report is explicitly framed around the forthcoming 25 November Senate election; it is not filed as House voting intention."
+    },
+    {
+      "id": "1970",
+      "reason": "The three identified rows (15 February, 15 June, 31 August) are already present in cyclePolls[1972]. No additional accessible House table was corroborated."
+    }
+  ],
+  "sourceDigests": {
+    "26357517": {
+      "articleId": "26357517",
+      "title": "POLL REVEALS LABOUR LIKELY TO WIN",
+      "publisher": "Mercury (Hobart, Tas.)",
+      "published": "1946-09-14",
+      "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 14 September 1946, page 4",
+      "html": "data/early-gallup/Gallup_Mercury_1946-09-14.html",
+      "pdf": "data/early-gallup/Gallup_Mercury_1946-09-14.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1946-09-14.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/26357517",
+      "htmlSha256": "afe4887b870cd34c4d36bc57a1de12c535eeb766c7fd4c5defdc7015d64536de",
+      "pdfSha256": "7f69f783df0f571b57a2f01439333dd273c55013b01ef9a589c0c75841fb2bf3"
+    },
+    "27211202": {
+      "articleId": "27211202",
+      "title": "GALLUP POLL GIVES VOTE EDGE TO LABOUR",
+      "publisher": "Mercury (Hobart, Tas.)",
+      "published": "1954-03-06",
+      "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 6 March 1954, page 22",
+      "html": "data/early-gallup/Gallup_Mercury_1954-03-06.html",
+      "pdf": "data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/27211202",
+      "htmlSha256": "e0ea692286748790c5b8646ba897c931a58ea4593a71c8647fad423d1faf2dac",
+      "pdfSha256": "3ccfd15f7512c203bd942c651afced0b0be0a4ce62b3ed42ab49cf46e3f0dec2"
+    },
+    "46765952": {
+      "articleId": "46765952",
+      "title": "ELECTION SURVEY",
+      "publisher": "West Australian (Perth, WA)",
+      "published": "1943-08-14",
+      "header": "West Australian (Perth, WA : 1879 - 1954), Saturday 14 August 1943, page 4",
+      "html": "data/early-gallup/Gallup_WestAustralian_1943-08-14.html",
+      "pdf": "data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/46765952",
+      "htmlSha256": "019cad4d13fcca4bd547054b91eae0732d09acb21c4e9b6c52e0b82625a23f32",
+      "pdfSha256": "e8310cfc1a7d6dd25e31921e50e148caf3c815011f22ba5b9ab333023bb67668"
+    },
+    "48764264": {
+      "articleId": "48764264",
+      "title": "PUBLIC OPINION POLL",
+      "publisher": "Advertiser (Adelaide, SA)",
+      "published": "1943-08-20",
+      "header": "Advertiser (Adelaide, SA : 1931 - 1954), Friday 20 August 1943, page 7",
+      "html": "data/early-gallup/Gallup_Advertiser_1943-08-20.html",
+      "pdf": "data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/48764264",
+      "htmlSha256": "24e25af3f73c68d141a205a755414a7355bea3d79adbdb6345a6ad1b9bacc185",
+      "pdfSha256": "6090b26ee4c9e5004daad0df0016e7f25fad8b94a2852247e65dccd3b2769004"
+    },
+    "50096714": {
+      "articleId": "50096714",
+      "title": "Gallup Poll sums up election",
+      "publisher": "Courier-Mail (Brisbane, Qld.)",
+      "published": "1951-04-27",
+      "header": "Courier-Mail (Brisbane, Qld. : 1933 - 1954), Friday 27 April 1951, page 1",
+      "html": "data/early-gallup/Gallup_CourierMail_1951-04-27.html",
+      "pdf": "data/early-gallup/Gallup_CourierMail_1951-04-27.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_CourierMail_1951-04-27.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/50096714",
+      "htmlSha256": "5af6faf1baf1b5f1498de57fb5610f1e2d325ab768cea95c06c22038bd8f1d8f",
+      "pdfSha256": "e2269bd8028fc0806c4fa284c68e56f38fca712ddb8e2d98e5c66c567649647d"
+    },
+    "107897499": {
+      "articleId": "107897499",
+      "title": "Election 'jitters' reason shown by survey",
+      "publisher": "Canberra Times (ACT)",
+      "published": "1969-10-13",
+      "header": "Canberra Times (ACT : 1926 - 1995), Monday 13 October 1969, page 1",
+      "html": "data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.html",
+      "pdf": "data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/107897499",
+      "htmlSha256": "dec3ba40748c59936462ec09414d203a4a073ebdf90e0299e0651e2927b8b3c9",
+      "pdfSha256": "b3e5fe61e68cd35a1aef4417f1c794b634460d03b2a9512a2e89a9fd82036fb1"
+    },
+    "230739836": {
+      "articleId": "230739836",
+      "title": "Gallup Poll gives Liberal-CP. 50p.c. of Federal vote: Labor 48 p.c.",
+      "publisher": "Sun (Sydney, NSW)",
+      "published": "1949-12-09",
+      "header": "Sun (Sydney, NSW : 1910 - 1954), Friday 9 December 1949, page 9",
+      "html": "data/early-gallup/Gallup_Sun_1949-12-09.html",
+      "pdf": "data/early-gallup/Gallup_Sun_1949-12-09.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Sun_1949-12-09.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/230739836",
+      "htmlSha256": "f66cddc197a0f692859b6c061e008e2c21eee747635d1da257ad122fc8fd6ce2",
+      "pdfSha256": "ceb7c276b0c925af8b61afafe7c49f274012b942821bf491200b4a1556b96cc9"
+    },
+    "266300910": {
+      "articleId": "266300910",
+      "title": "GALLUP POLL — A sharp swing from Labour",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-02-15",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Tuesday 15 February 1955, page 4",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-02-15.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266300910",
+      "htmlSha256": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
+      "pdfSha256": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0"
+    },
+    "266353697": {
+      "articleId": "266353697",
+      "title": "Gallup Pool tips a Govt. win",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-11-09",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Wednesday 9 November 1955, page 17",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-11-09.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266353697",
+      "htmlSha256": "b227e10f9f5543dabf6e5e982f46cf4477973b878ebc796ee24f93907c194f95",
+      "pdfSha256": "13543b7d6b21943884845e8196f8e77272d37eb7df406969d34fa80ec03cdcd8"
+    },
+    "266354012": {
+      "articleId": "266354012",
+      "title": "UPPER HOUSE DOUBT STILL",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-12-09",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Friday 9 December 1955, page 1",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266354012",
+      "htmlSha256": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
+      "pdfSha256": "1a4c0b4c06fd5521fa67c53727a00e7e072c96aef30bbee1e6c3cddac933f4ac"
+    },
+    "279906591": {
+      "articleId": "279906591",
+      "title": "Slight swing to L.C.P. seen in Gallup Poll",
+      "publisher": "Sun News-Pictorial (Melbourne, Vic.)",
+      "published": "1954-01-11",
+      "header": "Sun News-Pictorial (Melbourne, Vic. : 1922 - 1966), Monday 11 January 1954, page 10",
+      "html": "data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.html",
+      "pdf": "data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/279906591",
+      "htmlSha256": "8ed03f8f88240c8a353e5981de81b6b81e2ea9f7f53f9b014ed7b928a7c330dc",
+      "pdfSha256": "f6d60c7f5437dfe53ad7724f8f0d39b03b6c04875513a51ed52c2cbe650be5e0"
+    }
+  }
+}

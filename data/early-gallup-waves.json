@@ -1,0 +1,689 @@
+{
+  "_note": "Source-audited House voting-intention additions/rekeys for the 1940–70 historical-cycle pass. Rows are filed by .build/assimilate-early-gallup.mjs after every quotation and figure is re-read from self-hosted Trove evidence. Senate-only waves and unresolved mirror conflicts stay out.",
+  "audit": {
+    "newsBank": "AWGLNB via the SLNSW proxy was checked in the user's Chrome on 2026-12-10. Its Sydney Morning Herald text source starts 1986 (Sun Herald 1987), so it cannot adjudicate these 1943–70 waves; a zero-result historical search is a coverage limitation, not absence.",
+    "aeforecasts": "The live upstream poll-data-fed.csv was compared on 2026-12-10. Its 1943–70 block is identical to data/bonham-additional-aeforecasts.csv; later-cycle differences were deliberately not imported.",
+    "scope": "House of Representatives voting intention only. Non-final waves, plus the required true 1943 right edge and term/date corrections that the non-final audit exposed. Pollster-allocated figures are canonical where supplied, with raw intentions retained below. New allocations and missing Other cells are never invented.",
+    "election1940": {
+      "date": "1940-09-21",
+      "publishedTablePrimaries": {
+        "alp": 40.16,
+        "lnp": 43.75,
+        "oth": 16.09
+      },
+      "rawVoteDerivedPrimaries": {
+        "alp": 40.150825,
+        "lnp": 43.758322,
+        "note": "Psephos raw votes round to 40.15 and 43.76, slightly different from the published results-table percentages used by the existing bootstrap convention."
+      },
+      "tppEstimate": {
+        "alp": 50.3,
+        "lnp": 49.7,
+        "basis": "Mackerras estimate, not an AEC preference distribution"
+      },
+      "flowOther": 0.6302,
+      "rightEdge1943": {
+        "alpPrimary": 49.93,
+        "othPrimary": 19.6,
+        "tppEstimateAlp": 58.2,
+        "flowError": 4.08
+      },
+      "sources": {
+        "primary": "data/early-gallup/Psephos_1940_reps1.txt",
+        "twoParty": "data/early-gallup/Mackerras_Julia2010_ch26.pdf",
+        "twoPartyReference": "Mackerras, Julia 2010: The caretaker election, chapter 26, Table 26.5 (1940 50.3/49.7; 1943 58.2/41.8). Source note explicitly labels 1940–80 as estimates.",
+        "officeholders": "https://www.aph.gov.au/About_Parliament/House_of_Representatives/Powers_practice_and_procedure/Practice7/HTML/Appendices/Appendix6 and Appendix4"
+      }
+    }
+  },
+  "sources": {
+    "26357517": {
+      "articleId": "26357517",
+      "title": "POLL REVEALS LABOUR LIKELY TO WIN",
+      "publisher": "Mercury (Hobart, Tas.)",
+      "published": "1946-09-14",
+      "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 14 September 1946, page 4",
+      "html": "data/early-gallup/Gallup_Mercury_1946-09-14.html",
+      "pdf": "data/early-gallup/Gallup_Mercury_1946-09-14.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1946-09-14.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/26357517",
+      "htmlSha256": "afe4887b870cd34c4d36bc57a1de12c535eeb766c7fd4c5defdc7015d64536de",
+      "pdfSha256": "7f69f783df0f571b57a2f01439333dd273c55013b01ef9a589c0c75841fb2bf3"
+    },
+    "27211202": {
+      "articleId": "27211202",
+      "title": "GALLUP POLL GIVES VOTE EDGE TO LABOUR",
+      "publisher": "Mercury (Hobart, Tas.)",
+      "published": "1954-03-06",
+      "header": "Mercury (Hobart, Tas. : 1860 - 1954), Saturday 6 March 1954, page 22",
+      "html": "data/early-gallup/Gallup_Mercury_1954-03-06.html",
+      "pdf": "data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/27211202",
+      "htmlSha256": "e0ea692286748790c5b8646ba897c931a58ea4593a71c8647fad423d1faf2dac",
+      "pdfSha256": "3ccfd15f7512c203bd942c651afced0b0be0a4ce62b3ed42ab49cf46e3f0dec2"
+    },
+    "46765952": {
+      "articleId": "46765952",
+      "title": "ELECTION SURVEY",
+      "publisher": "West Australian (Perth, WA)",
+      "published": "1943-08-14",
+      "header": "West Australian (Perth, WA : 1879 - 1954), Saturday 14 August 1943, page 4",
+      "html": "data/early-gallup/Gallup_WestAustralian_1943-08-14.html",
+      "pdf": "data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/46765952",
+      "htmlSha256": "019cad4d13fcca4bd547054b91eae0732d09acb21c4e9b6c52e0b82625a23f32",
+      "pdfSha256": "e8310cfc1a7d6dd25e31921e50e148caf3c815011f22ba5b9ab333023bb67668"
+    },
+    "48764264": {
+      "articleId": "48764264",
+      "title": "PUBLIC OPINION POLL",
+      "publisher": "Advertiser (Adelaide, SA)",
+      "published": "1943-08-20",
+      "header": "Advertiser (Adelaide, SA : 1931 - 1954), Friday 20 August 1943, page 7",
+      "html": "data/early-gallup/Gallup_Advertiser_1943-08-20.html",
+      "pdf": "data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/48764264",
+      "htmlSha256": "24e25af3f73c68d141a205a755414a7355bea3d79adbdb6345a6ad1b9bacc185",
+      "pdfSha256": "6090b26ee4c9e5004daad0df0016e7f25fad8b94a2852247e65dccd3b2769004"
+    },
+    "50096714": {
+      "articleId": "50096714",
+      "title": "Gallup Poll sums up election",
+      "publisher": "Courier-Mail (Brisbane, Qld.)",
+      "published": "1951-04-27",
+      "header": "Courier-Mail (Brisbane, Qld. : 1933 - 1954), Friday 27 April 1951, page 1",
+      "html": "data/early-gallup/Gallup_CourierMail_1951-04-27.html",
+      "pdf": "data/early-gallup/Gallup_CourierMail_1951-04-27.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_CourierMail_1951-04-27.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/50096714",
+      "htmlSha256": "5af6faf1baf1b5f1498de57fb5610f1e2d325ab768cea95c06c22038bd8f1d8f",
+      "pdfSha256": "e2269bd8028fc0806c4fa284c68e56f38fca712ddb8e2d98e5c66c567649647d"
+    },
+    "107897499": {
+      "articleId": "107897499",
+      "title": "Election 'jitters' reason shown by survey",
+      "publisher": "Canberra Times (ACT)",
+      "published": "1969-10-13",
+      "header": "Canberra Times (ACT : 1926 - 1995), Monday 13 October 1969, page 1",
+      "html": "data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.html",
+      "pdf": "data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/107897499",
+      "htmlSha256": "dec3ba40748c59936462ec09414d203a4a073ebdf90e0299e0651e2927b8b3c9",
+      "pdfSha256": "b3e5fe61e68cd35a1aef4417f1c794b634460d03b2a9512a2e89a9fd82036fb1"
+    },
+    "230739836": {
+      "articleId": "230739836",
+      "title": "Gallup Poll gives Liberal-CP. 50p.c. of Federal vote: Labor 48 p.c.",
+      "publisher": "Sun (Sydney, NSW)",
+      "published": "1949-12-09",
+      "header": "Sun (Sydney, NSW : 1910 - 1954), Friday 9 December 1949, page 9",
+      "html": "data/early-gallup/Gallup_Sun_1949-12-09.html",
+      "pdf": "data/early-gallup/Gallup_Sun_1949-12-09.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Sun_1949-12-09.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/230739836",
+      "htmlSha256": "f66cddc197a0f692859b6c061e008e2c21eee747635d1da257ad122fc8fd6ce2",
+      "pdfSha256": "ceb7c276b0c925af8b61afafe7c49f274012b942821bf491200b4a1556b96cc9"
+    },
+    "266300910": {
+      "articleId": "266300910",
+      "title": "GALLUP POLL — A sharp swing from Labour",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-02-15",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Tuesday 15 February 1955, page 4",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-02-15.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266300910",
+      "htmlSha256": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
+      "pdfSha256": "b12598c837a258447814a7313bd8efb1c50aaa13cb44df27fb30f0e9082822c0"
+    },
+    "266353697": {
+      "articleId": "266353697",
+      "title": "Gallup Pool tips a Govt. win",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-11-09",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Wednesday 9 November 1955, page 17",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-11-09.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266353697",
+      "htmlSha256": "b227e10f9f5543dabf6e5e982f46cf4477973b878ebc796ee24f93907c194f95",
+      "pdfSha256": "13543b7d6b21943884845e8196f8e77272d37eb7df406969d34fa80ec03cdcd8"
+    },
+    "266354012": {
+      "articleId": "266354012",
+      "title": "UPPER HOUSE DOUBT STILL",
+      "publisher": "Daily News (Perth, WA)",
+      "published": "1955-12-09",
+      "header": "Daily News (Perth, WA : 1882 - 1955), Friday 9 December 1955, page 1",
+      "html": "data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.html",
+      "pdf": "data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/266354012",
+      "htmlSha256": "270ce3451294f13c65081e27adead32d33a908489890cce543e0c96b0fe14adf",
+      "pdfSha256": "1a4c0b4c06fd5521fa67c53727a00e7e072c96aef30bbee1e6c3cddac933f4ac"
+    },
+    "279906591": {
+      "articleId": "279906591",
+      "title": "Slight swing to L.C.P. seen in Gallup Poll",
+      "publisher": "Sun News-Pictorial (Melbourne, Vic.)",
+      "published": "1954-01-11",
+      "header": "Sun News-Pictorial (Melbourne, Vic. : 1922 - 1966), Monday 11 January 1954, page 10",
+      "html": "data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.html",
+      "pdf": "data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_SunNewsPictorial_1954-01-11.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/279906591",
+      "htmlSha256": "8ed03f8f88240c8a353e5981de81b6b81e2ea9f7f53f9b014ed7b928a7c330dc",
+      "pdfSha256": "f6d60c7f5437dfe53ad7724f8f0d39b03b6c04875513a51ed52c2cbe650be5e0"
+    }
+  },
+  "waves": [
+    {
+      "id": "1943-05Morgan",
+      "cycle": "1943",
+      "date": "1943-05-15",
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 38,
+      "lnp": 35,
+      "dlp": null,
+      "oth": 27,
+      "basis": "Raw selections: the printed Others includes undecided respondents as well as other parties; no separate allocation or undecided figure is available.",
+      "source": "46765952",
+      "evidence": [
+        {
+          "quote": "The following comparison of answers with previous findings in May and June shows that most \"wanderers\" have returned to the major parties: May. June. Latest. pc. pc. pc. Labour . . . . 38 37 46 UAP-CP .. .. 35 31 42 Others . . .. 27 32 12",
+          "check": {
+            "alp": 38,
+            "lnp": 35,
+            "oth": 27
+          }
+        }
+      ]
+    },
+    {
+      "id": "1943-06Morgan",
+      "cycle": "1943",
+      "date": "1943-06-15",
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 37,
+      "lnp": 31,
+      "dlp": null,
+      "oth": 32,
+      "basis": "Raw selections: the printed Others includes undecided respondents as well as other parties; no separate allocation or undecided figure is available.",
+      "source": "46765952",
+      "evidence": [
+        {
+          "quote": "May. June. Latest. pc. pc. pc. Labour . . . . 38 37 46 UAP-CP .. .. 35 31 42 Others . . .. 27 32 12",
+          "check": {
+            "alp": 37,
+            "lnp": 31,
+            "oth": 32
+          }
+        }
+      ]
+    },
+    {
+      "id": "1943-08-14Morgan",
+      "cycle": "1943",
+      "date": "1943-08-14",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 42,
+      "dlp": null,
+      "oth": 12,
+      "basis": "Publication-day report of the latest raw survey before the separately announced final; Others includes minor parties and undecided.",
+      "source": "46765952",
+      "evidence": [
+        {
+          "quote": "On Saturday, July 31, immediately after nominations closed, about 200 interviewers for Australian Public Opinion Polls (The Gallup Method) began asking people",
+          "check": {}
+        },
+        {
+          "quote": "May. June. Latest. pc. pc. pc. Labour . . . . 38 37 46 UAP-CP .. .. 35 31 42 Others . . .. 27 32 12",
+          "check": {
+            "alp": 46,
+            "lnp": 42,
+            "oth": 12
+          }
+        },
+        {
+          "quote": "has begun its final nation-wide survey on election sentiment",
+          "check": {}
+        }
+      ]
+    },
+    {
+      "id": "1943-08-20Morgan",
+      "cycle": "1943",
+      "date": "1943-08-20",
+      "firm": "Morgan",
+      "rightEdge": true,
+      "alp": 45,
+      "lnp": 38,
+      "dlp": null,
+      "oth": 17,
+      "basis": "Fourth and final pre-election forecast, published on 20 August: civilian first preferences, with other candidates combined.",
+      "source": "48764264",
+      "evidence": [
+        {
+          "quote": "At the election for the House of Representatives tomorrow. Labor is likely to receive 45 p.c. of the civilian first preference votes, UAP-CP 38 p.c., and other candidates 17 p.c.",
+          "check": {
+            "alp": 45,
+            "lnp": 38,
+            "oth": 17
+          }
+        },
+        {
+          "quote": "A week before the election, Australian Public Opinion Polls—the Gallup Poll of Australia—began its fourth and final pre-election survey",
+          "check": {}
+        }
+      ]
+    },
+    {
+      "id": "1946-09-07Morgan",
+      "cycle": "1946",
+      "date": "1946-09-07",
+      "firm": "Morgan",
+      "alp": 54,
+      "lnp": 43,
+      "dlp": null,
+      "oth": 3,
+      "basis": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero.",
+      "source": "26357517",
+      "evidence": [
+        {
+          "quote": "I In its second last pre-election surI vey - another will be made next I weekend - the Gallup Poll asked nearly 2,000 men and women:",
+          "check": {}
+        },
+        {
+          "quote": "Only a small percentage refused to answer, and the prospective vote is: Pc Labour ...54 Liberal-Country. 43 Independents, etc.. 3",
+          "check": {
+            "alp": 54,
+            "lnp": 43,
+            "oth": 3
+          }
+        },
+        {
+          "quote": "Gallup PoU, Sept. 7 54 43 3",
+          "check": {
+            "alp": 54,
+            "lnp": 43,
+            "oth": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "1949-11-13Morgan",
+      "cycle": "1949",
+      "date": "1949-11-13",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 52,
+      "dlp": null,
+      "oth": 2,
+      "raw": {
+        "alp": 43,
+        "lnp": 50,
+        "dlp": null,
+        "oth": 2,
+        "und": 5
+      },
+      "basis": "Fieldwork 11–13 November. Canonical cycle figures are Gallup's allocated previous-vote estimate; raw intentions carry five undecided.",
+      "source": "230739836",
+      "evidence": [
+        {
+          "quote": "Sept Nov Dec pc P'C pc Liberal-CP 46 50 48 Labor Party 43 43 44 Independents 2 2 2 Undecided 9 5 6",
+          "basis": "raw",
+          "check": {
+            "alp": 43,
+            "lnp": 50,
+            "oth": 2,
+            "und": 5
+          }
+        },
+        {
+          "quote": "FIRST PREFERENCE VOTES Lib. -CP Labor Others pc pc PC",
+          "check": {}
+        },
+        {
+          "quote": "Gallup Polls: Nov. 11-13 . . 52 46 2 Dec. 2-4 50 48 2",
+          "check": {
+            "alp": 46,
+            "lnp": 52,
+            "oth": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "1951-03-15Morgan",
+      "cycle": "1951",
+      "date": "1951-03-15",
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 49,
+      "dlp": null,
+      "oth": 1,
+      "raw": {
+        "alp": 44,
+        "lnp": 49,
+        "dlp": null,
+        "oth": 1,
+        "und": 6
+      },
+      "basis": "Late-March raw intentions with six undecided. Only April is allocated in the source; no March allocation is invented.",
+      "source": "50096714",
+      "evidence": [
+        {
+          "quote": "Dec. March Apl.22 p.c. . p.c. p.c. LIb.-C.P. 47 49 49 Labour 42 44 43 Independent 1 1 1 Undecided 10 6 7",
+          "basis": "raw",
+          "check": {
+            "alp": 44,
+            "lnp": 49,
+            "oth": 1,
+            "und": 6
+          }
+        },
+        {
+          "quote": "At the end of March the Gallup Poll found a considerable difference between the voting intentions of men and women",
+          "check": {}
+        },
+        {
+          "quote": "Gallup Poll Anl. 22 52 47 1",
+          "check": {}
+        }
+      ]
+    },
+    {
+      "id": "1953-10-15Morgan",
+      "cycle": "1954",
+      "date": "1953-10-15",
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 47,
+      "dlp": null,
+      "oth": 1,
+      "basis": "Retrospectively labelled October House estimate, distinct from September 54/45. Based on a party-leader question; raw and undecided were not printed.",
+      "source": "27211202",
+      "evidence": [
+        {
+          "quote": "GALLUP POLLS. Sept. ... .. .. 45 54 1 Oct.. 47 52 1 Dec. 48 51 1 Jan. 47 52 1",
+          "check": {
+            "alp": 52,
+            "lnp": 47,
+            "oth": 1
+          }
+        },
+        {
+          "source": "279906591",
+          "quote": "The October figures, shown above, were based on a question' about party leaders. Not previously published",
+          "check": {}
+        }
+      ]
+    },
+    {
+      "id": "1954-01-15Morgan",
+      "cycle": "1954",
+      "date": "1954-01-15",
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 47,
+      "dlp": null,
+      "oth": 1,
+      "basis": "January's own allocated observation, with 52 Labor corroborated by two independent table reprints. February is a separate raw survey.",
+      "source": "27211202",
+      "evidence": [
+        {
+          "quote": "GALLUP POLLS. Sept. ... .. .. 45 54 1 Oct.. 47 52 1 Dec. 48 51 1 Jan. 47 52 1",
+          "check": {
+            "alp": 52,
+            "lnp": 47,
+            "oth": 1
+          }
+        },
+        {
+          "quote": "In February, just before the Arbitration Court deferred the margins case",
+          "check": {}
+        }
+      ]
+    },
+    {
+      "id": "1955-02-15Morgan",
+      "cycle": "1955",
+      "date": "1955-02-15",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 53,
+      "dlp": null,
+      "oth": 1,
+      "raw": {
+        "alp": 41,
+        "lnp": 48,
+        "dlp": null,
+        "oth": 1,
+        "und": 10
+      },
+      "basis": "Publication-day report; canonical figures are the contemporaneous 46/53/1 allocation. Later 56/44 retrospectives remain a noted conflict, not a silent replacement.",
+      "source": "266300910",
+      "evidence": [
+        {
+          "quote": "People were asked;1 which party they would;! probably vote for at a <! Federal election now. Liberal-CP, said . 48 p.c. ! Labour 4Ip.c.!; Independent . .. lp.e.j! Undecided .. .. 10 p.c.",
+          "basis": "raw",
+          "tokens": {
+            "alp": "4I",
+            "oth": "lp.e."
+          },
+          "check": {
+            "alp": 41,
+            "lnp": 48,
+            "oth": 1,
+            "und": 10
+          }
+        },
+        {
+          "quote": "That makes present ! ! party support: . I; Liberal-CP 53 per cent. J ; Labour . . . . 46 per cent. ; ! Independents 1 per cent.. 1",
+          "check": {
+            "alp": 46,
+            "lnp": 53,
+            "oth": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "1955-10-15Morgan",
+      "cycle": "1955",
+      "date": "1955-10-15",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 53,
+      "dlp": null,
+      "oth": 1,
+      "raw": {
+        "alp": 41,
+        "lnp": 48,
+        "dlp": null,
+        "oth": 1,
+        "und": 10
+      },
+      "basis": "A new survey whose interviewers began 15 October, before the election announcement—not a February duplicate. DLP is null because ALP and Anti-Communist Labour were combined.",
+      "source": "266353697",
+      "evidence": [
+        {
+          "quote": "JUST before the Menzies-Fadden Government announced the December 10 election",
+          "check": {}
+        },
+        {
+          "quote": "On October 15, 190 Gallup Poll interviewers began asking people which party, they \" would vote for if an election were then being held. With, ALP and anti-Communist Labour combined, answers were: 48 Liberal or C.P. 41 Labour. 1 Independent, and 10 Undecided.",
+          "basis": "raw",
+          "check": {
+            "alp": 41,
+            "lnp": 48,
+            "oth": 1,
+            "und": 10
+          }
+        },
+        {
+          "quote": "Present party sup- port, therefore, approxi-mates Liberal-CP ... 53 per cent Labour . . . . 46 per cent Independent . . 1 per cent",
+          "check": {
+            "alp": 46,
+            "lnp": 53,
+            "oth": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "1955-12-09Morgan",
+      "cycle": "1955",
+      "action": "move",
+      "fromCycle": "1958",
+      "matchDate": "1955-12-15",
+      "date": "1955-12-09",
+      "firm": "Morgan",
+      "rightEdge": true,
+      "alp": 45,
+      "lnp": 50,
+      "dlp": null,
+      "oth": 5,
+      "sample": 2160,
+      "printed": {
+        "alp": 45,
+        "lnp": 50,
+        "dlp": 4,
+        "oth": 1
+      },
+      "raw": {
+        "alp": 41,
+        "lnp": 47,
+        "dlp": 4,
+        "oth": 1,
+        "und": 7
+      },
+      "basis": "Final pre-election House estimate, taken in the days before 9 December's report. Pollster-allocated 45/50/4/1 and N=2160; raw carried seven undecided. For the opening-1954 flow model, Anti-Communist Labor's 4 stays in OTH5 because FLOW_ERAS[1954] has no DLP lane; its printed 4/1 split survives in the raw fields. Rekeys rather than duplicating the inherited 15 December mirror placeholder.",
+      "source": "266354012",
+      "evidence": [
+        {
+          "quote": "The Australia-wide pol on tomorrow's Federa election was taken in th< past few days.",
+          "check": {}
+        },
+        {
+          "quote": "When asked how the'' - would vote for the House o Representatives, a cross-sec tion of 2160 electors answer ed: 47 per oen ... 41 per cen Anti-Com Lab. 4 per cen Of hers . . l per ceni Undecided ... 7 per cen",
+          "basis": "raw",
+          "tokens": {
+            "oth": "Of hers . . l per ceni"
+          },
+          "check": {
+            "lnp": 47,
+            "alp": 41,
+            "dlp": 4,
+            "oth": 1,
+            "und": 7
+          }
+        },
+        {
+          "quote": "After allocating the un decided voters, tomorrow's Vote for the House of Repre sentatives may be: LCP . . .. . . 50 per cent ALP 45 per ceni Anti-Com Lab. 4 per ceni Others 1 per ceni",
+          "basis": "printed",
+          "check": {
+            "alp": 45,
+            "lnp": 50,
+            "dlp": 4,
+            "oth": 1
+          },
+          "othParts": [
+            4,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1969-10-05Morgan",
+      "cycle": "1969",
+      "date": "1969-10-05",
+      "firm": "Morgan",
+      "alp": 45,
+      "lnp": 42,
+      "dlp": 5,
+      "oth": 3,
+      "raw": {
+        "alp": 45,
+        "lnp": 42,
+        "dlp": 5,
+        "oth": 3,
+        "und": 5
+      },
+      "basis": "Fieldwork on the explicitly identified 4–5 October weekend, published 11 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
+      "source": "107897499",
+      "evidence": [
+        {
+          "quote": "The poll was taken the weekend before last, after Mr Whitlam's policy speech, but before Mr Gorton's television opening last Wednesday.",
+          "basis": "raw",
+          "check": {}
+        },
+        {
+          "quote": "The actual poll figures on Saturday were: L-CP 42 per cent, ALP 45, DLP 5, No State Aid 1, Independent 2, and \"No ans wer\" 5.",
+          "basis": "raw",
+          "check": {
+            "alp": 45,
+            "lnp": 42,
+            "dlp": 5,
+            "und": 5
+          },
+          "othParts": [
+            1,
+            2
+          ]
+        },
+        {
+          "quote": "There will be another poll next weekend which will show whether Mr Gorton's campaign is arresting the drift against him and the Government.",
+          "check": {}
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "1947-10-15",
+      "reason": "Contemporaneous October/November allocation and later retrospective month labels conflict. No additional October row is inserted or existing mirror row silently rekeyed."
+    },
+    {
+      "id": "1948-01-15",
+      "reason": "Later retrospective places the identical allocated result in December 1947, with a separately described first-week-of-February survey. Not a corroborated January wave."
+    },
+    {
+      "id": "1953-04/05",
+      "reason": "National Senate-election readings, including 1–3 May 1953, are excluded under the user's House-only decision."
+    },
+    {
+      "id": "1955-11/12-specials",
+      "reason": "Late-November and early-December polls covered only 20 selected marginal capital-city electorates, not national voting intention."
+    },
+    {
+      "id": "1960-02-15",
+      "reason": "Two mirror transcriptions conflict (46/49/DLP4 versus 48/45/DLP6). ADA Survey 142 supplies fieldwork 5–7 February but no readable party distribution; neither version is imported."
+    },
+    {
+      "id": "1962-09-13",
+      "reason": "The two Trove IDs are duplicate reports of one release, not independent polls. 'Issued last weekend' dates release, not fieldwork, and the raw named shares plus undecided total only 99. No rekey or insertion."
+    },
+    {
+      "id": "1967-10",
+      "reason": "The 24 October 1967 report is explicitly framed around the forthcoming 25 November Senate election; it is not filed as House voting intention."
+    },
+    {
+      "id": "1970",
+      "reason": "The three identified rows (15 February, 15 June, 31 August) are already present in cyclePolls[1972]. No additional accessible House table was corroborated."
+    }
+  ]
+}

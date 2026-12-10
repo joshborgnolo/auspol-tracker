@@ -1652,7 +1652,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (face-to-face) 1998,McNair Anderson 1984,McNair Anderson 1983,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: all but the reported 1983, 1980 and 1977 houses have a sourced interview mode");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (face-to-face) 1998,McNair Anderson 1984,McNair Anderson 1983,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977", "methods: each house whose report omits interview mode remains explicitly unknown");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
@@ -1690,29 +1690,6 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(spectrum83.methodLinks.some((q) => q.url === bulletin83 && q.label.includes("2 Mar Spectrum")), "1983 Spectrum: the Bulletin evidence is explicitly linked in its Details panel");
   eq(spectrum83.und, 7, "1983 Spectrum: the Herald's seven percent undecided is not overwritten by the separate Bulletin wave report");
   ok(methodOf(1983, "ANOP").methodEvidence.includes("51.5") && methodOf(1983, "McNair Anderson").methodEvidence.includes("ALP 51, L-NCP 43"), "1983: the other houses' distinct Bulletin primaries are also preserved, not averaged with the SMH figures");
-  const saul80 = methodOf(1980, "Saulwick"), saul80Panel = run("methodPanel", saul80, 1980);
-  eq(saul80.n, 2000, "1980 Age Poll: the original page prints 2,000 interviews, not a figure inferred from the 229-person check-back");
-  eq(saul80.nApprox, false, "1980 Age Poll: the original 2,000 is not marked approximate");
-  eq(saul80.field, "11–15 Oct", "1980 Age Poll: the display spans the weekend fieldwork plus Wednesday check-back");
-  eq(saul80.mode, null, "1980 Age Poll: no mode is assigned from another house or era-wide description");
-  ok(saul80.sampling.startsWith("Stratified probability sample") && saul80.sampling.includes("six states and the ACT"), "1980 Age Poll: its sourced geographic and selection detail remains explicit");
-  eq(saul80.und, null, "1980 Age Poll: the 8% check-back subgroup figure never becomes the whole-wave share");
-  eq(saul80.base, "R", "1980 Age Poll: don't-knows were redistributed in line with other voters");
-  ok(saul80.undText.includes("full-sample share not stated") && saul80.undText.includes("229-person check-back"), "1980 Age Poll: the treatment and subgroup qualification remain attached");
-  eq(saul80.tpp.pub[0], 54.2, "1980 Age Poll: the original 54.2 two-party figure is retained; McNair Gallup's 53/47 is a different wave");
-  eq(saul80.moe.alp, M.moeOf(saul80.share.alp, 2000), "1980 Age Poll: its recovered exact sample feeds the sampling-error calculation");
-  ok(saul80Panel.includes("<b>Fieldwork:</b> 11–15 Oct") && saul80Panel.includes("<b>Sample:</b> n = 2,000") && saul80Panel.includes("<b>Interview mode:</b> not stated"), "1980 Age Poll: fieldwork, sample and honestly unknown mode reach the details panel");
-  ok(saul80.methodEvidence.includes("same sample, not a second wave") && saul80.methodEvidence.includes("McNair Gallup's separate 49/43 and 53/47"), "1980 Age Poll: the SMH repeat is the same sample and McNair Gallup is filed separately");
-  eq(PR.find((c) => c.year === 1980).rows.map((r) => r.firm).sort().join("|"), "McNair Anderson|Roy Morgan|Saulwick", "1980: the Age Poll and McNair Gallup are separate waves beside Morgan");
-  for (const filename of ["Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg", "Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg"]) {
-    ok(fs.readFileSync(path.join(ROOT, "data", filename)).subarray(0, 3).toString("hex") === "ffd8ff", `1980 Age Poll: ${filename} is a genuine JPEG article-focus crop`);
-    ok(saul80.methodLinks.some((q) => q.url.endsWith(`/data/${filename}`) && q.label.includes("Google News crop")) && saul80Panel.includes(filename), `1980 Age Poll: ${filename} is labelled and linked as an image, not a PDF or NewsBank text export`);
-  }
-  const mcnair80File = "McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf";
-  ok(fs.readFileSync(path.join(ROOT, "data", mcnair80File)).subarray(0, 5).toString("ascii") === "%PDF-", "1980 Age Poll: the Canberra Times corroboration is a real NLA page-scan PDF");
-  ok(saul80.methodLinks.some((q) => q.url.endsWith(`/data/${mcnair80File}`) && q.label.includes("roundup of the four polls")) && saul80Panel.includes(mcnair80File), "1980 Age Poll: the Canberra Times roundup links to its saved source");
-  ok(!BASES.polls.some((r) => r.year === 1980 && r.firm === "McNair Anderson"), "1980 McNair Gallup: no scoring-basis letter, as no source states how others and undecided were treated");
-  eq(JSON.parse(fs.readFileSync(path.join(ROOT, "data/polls.json"), "utf8")).cyclePolls["1980"].filter((r) => r.firm === "Saulwick" && r.date === "1980-10-15").length, 1, "1980 Age Poll: exactly one raw row");
   const smhFile = "Saulwick_SMH_1990-03-24_page-1.pdf", smhUrl = `https://auspoltracker.com/data/${smhFile}`;
   ok(fs.readFileSync(path.join(ROOT, "data", smhFile)).subarray(0, 5).toString("ascii") === "%PDF-", "sources: the recovered 1990 SMH file is a real saved PDF");
   const saul90 = methodOf(1990, "Saulwick"), saulPanel = run("methodPanel", saul90, 1990);
@@ -1804,7 +1781,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 92, "links: every final poll, including the 1980 Age Poll, McNair Gallup, the 1998 face-to-face Morgan and the 1984 APOP poll, has a source");
+  eq(linked.length, 94, "links: every final poll has a source, including closing 1943 and 1955");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");

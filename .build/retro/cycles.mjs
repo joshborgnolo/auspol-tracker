@@ -1,6 +1,6 @@
 /* cycles.mjs – the retro Past cycles page, /cycles/retro/ (2026-11-09).
 
-   Every term since 1943 lined up on its own election day, in the retro
+   Every term since 1940 lined up on its own election day, in the retro
    dress: the navbar, the banner, tab buttons for the modern page's own
    sections (the scorecard of every measure, then the two-party, primary
    vote, leadership and final-polls sections), and a toolbar with the modern
@@ -106,12 +106,12 @@ export function retroCycles({ root, dataset, shellPages, footer, siteUrl = "http
     panels: panels.map((p) => ({ id: p.id, title: p.title, meta: p.meta, keys: p.keys, ctl: p.ctl, variants: p.variants, def: p.def })) };
   const html = retroPage({
     here: "/old/cycles/retro/", modern: "/old/cycles/", canonical: "cycles/", siteUrl, shellPages, footer,
-    title: "Past cycles", meta: secs0[0].meta || "Every term since 1943, lined up on its own election day", views: CYCLE_VIEWS, def: "measures", main, data,
+    title: "Past cycles", meta: secs0[0].meta || "Every term since 1940, lined up on its own election day", views: CYCLE_VIEWS, def: "measures", main, data,
     notes: [
       { h: "The modern page in old clothes", html: "Every finding, scorecard row and chart here is the modern Past cycles page’s own, read from it each time the site is built, at each of its Compare with and Measure settings, and drawn the way a website of about 2000 would have drawn it." },
       { h: "More in the modern view", html: `The modern page draws any past term on its charts, opens each scorecard row to rank every term, and downloads the polls behind them. <a href="/old/retro/">The front page</a> and <a href="/old/allpolls/retro/">All polls</a> have retro views too, and so does <a href="/map/#retro=1">the Electoral map</a>.` },
     ],
-    desc: "Every Australian federal term since 1943 lined up on its own election day, in the dress of a website from about 2000: this term's polling against every past term's, and how the final polls have done.",
+    desc: "Every Australian federal term since 1940 lined up on its own election day, in the dress of a website from about 2000: this term's polling against every past term's, and how the final polls have done.",
   });
   return { html, data, panels };
 }

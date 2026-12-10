@@ -7,7 +7,10 @@ const start = '<head>\n<script async src="https://www.googletagmanager.com/gtm.j
 const example = ensureGoogleTag("<!doctype html><html><head>\n<meta charset=\"utf-8\"></head></html>");
 assert.ok(example.includes(start), "the helper puts the container immediately after <head>");
 assert.equal(ensureGoogleTag(example), example, "a second build cannot duplicate the container");
-const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).trim().split("\n").filter((f) => !f.startsWith(".build/"));
+// These are immutable source-evidence documents, not deployed app pages.
+// Do not inject tracking into historical OCR citations.
+const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).trim().split("\n")
+  .filter((f) => !f.startsWith(".build/") && !f.startsWith("data/early-gallup/"));
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
   const scripts = html.split("gtm.js?id=GTM-PLSZ43VD").length - 1;

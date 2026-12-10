@@ -89,7 +89,6 @@ import { writeAtomic } from "./atomic-write.mjs";
 import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
 import { correctMorganUpstream } from "./morgan-final-corrections.mjs";
 import { correctOtherUpstream } from "./historical-final-corrections.mjs";
-import { doubledMorgan } from "./morgan-doubled.mjs";
 
 const APPLY = process.argv.includes("--apply");
 const DAY = 86400000;
@@ -147,9 +146,9 @@ const firmFor = (remote, bucketYear) => {
 const endYears = Object.keys(D.cyclePolls).map(Number).sort((a, b) => a - b);
 const electionDate = (y) => D.elections["e" + y].date;
 // boundary for insertion is the OLDEST bucket's opening election, hard-keyed
-// (endYears[0] − 3 no longer resolves — the 1946 bucket opens at e1943, and
-// e1942 does not exist); pre-1943-election mirror rows stay CSV-only
-const OLDEST_ELECTION = D.elections.e1943.date;
+// (endYears[0] − 3 no longer resolves — the 1943 bucket opens at e1940, and
+// e1939 does not exist); pre-1940-election mirror rows stay CSV-only
+const OLDEST_ELECTION = D.elections.e1940.date;
 // The 1961 term's two 1960-02-15 transcriptions conflict (49/46 v 45/48, one
 // tagged #Transcribed) and nothing in the repo adjudicates them — the Trove
 // corpus has no 1960 waves — so BOTH rows stay CSV-only until a primary
@@ -176,7 +175,7 @@ const VI_NULL_CHECK = (r) => r.alp == null && r.lnp == null; // no VI at all
 // era buckets (pre-1987 rollout) and the FLOW_ERAS set each row is implied
 // through, keyed by the election that opened the cycle (flows.mjs)
 const TPP_ERA_BY_BUCKET = {
-  1946: "1943", 1949: "1946", 1951: "1949", 1954: "1951", 1955: "1954",
+  1943: "1940", 1946: "1943", 1949: "1946", 1951: "1949", 1954: "1951", 1955: "1954",
   1958: "1955", 1961: "1958",
   1963: "1961", 1966: "1963", 1969: "1966",
   1972: "1969", 1974: "1972", 1975: "1974", 1977: "1975", 1980: "1977",
@@ -195,7 +194,6 @@ const monthPlaceholder = (l) => l[col.Firm] === "F2F Morgan"
   && morganPerMonth.get(l[col.MidDate].slice(0, 7)) === 1
   && !/#Exact date/i.test(l[col.Comments] || "");
 for (const l of lines) {
-  if (doubledMorgan(l[col.Firm], l[col.MidDate])) continue;
   const tpp = num(l[col["@TPP"]]);
   const alp = num(l[col["ALP FP"]]), lnp = num(l[col["LNP FP"]]);
   const grn = num(l[col["GRN FP"]]), onp = num(l[col["ONP FP"]]);

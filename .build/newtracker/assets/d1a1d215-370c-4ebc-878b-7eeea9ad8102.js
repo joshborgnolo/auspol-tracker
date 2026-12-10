@@ -3229,13 +3229,17 @@ function cycleSourceRows(cycles, D) {
        left unprinted in the base, where the data declares one – with it the
        row adds to 100; and a note wherever the shares are of all respondents
        or don't add to 100, saying why. A blank note on a row that adds up
-       means the shares are of those who named a party. */
+       means the shares are of those who named a party. source_note and
+       source_url preserve the archived historical report and its basis;
+       und_basis=raw means primary_undecided is read with raw, not the
+       canonical allocated primaries, which can themselves total 100. */
     "primary_dlp", "primary_dem", "primary_undecided", "primary_note",
+    "source_note", "source_url", "und_basis",
   ]];
   const pastNote = (p, src) => {
     if (p.firm === "Election") return null;
     const declared = src.notes && src.notes[p.firm];
-    if (p.und != null) return declared || "Undecided respondents are in the base but not printed; primary_undecided is the rest of 100.";
+    if (p.und != null) return p.sourceNote || declared || "Undecided respondents are in the base but not printed; primary_undecided is the rest of 100.";
     if (p.sum != null) return declared || `The shares add to ${p.sum} in the source, which doesn't say why.`;
     return null;
   };
@@ -3263,6 +3267,7 @@ function cycleSourceRows(cycles, D) {
       p.alp, p.lnp, p.grn, p.onp, p.oth, p.tpp_alp, p.tpp_lnp, null, null, null, null,
       null, null, p.imp_alp ?? null, p.imp_alp != null ? "ALP v L/NP" : null,
       p.dlp ?? null, p.dem ?? null, p.und ?? null, pastNote(p, src),
+      p.sourceNote ?? null, p.url ?? null, p.undBasis ?? null,
     ]));
     src.approval.forEach((a) => {
       if (a.pmNet != null || a.oppNet != null) rows.push([

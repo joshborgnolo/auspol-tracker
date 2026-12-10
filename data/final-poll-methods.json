@@ -1,1468 +1,1512 @@
 {
- "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-09.",
- "polls": [
-  {
-   "year": 2025,
-   "firm": "DemosAU",
-   "mode": "Online",
-   "sampling": "Online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
-   "evidence": "Methodology: 'Online via Internet panels'; 'Internet Panels (100%)'. Rim weighting is separate.",
-   "weighting": "Rim weighting on age by gender, education, income, state by region, housing tenure, and partisan support",
-   "weightingTier": "era"
-  },
-  {
-   "year": 2025,
-   "firm": "RedBridge",
-   "mode": "Online",
-   "sampling": "Quota sample from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
-   "evidence": "The 1,011-person sample was recruited over online panel; quotas for age, gender, location, education and 2022 vote were used in recruitment.",
-   "weighting": "Rim weighting on age, gender, education, religion, and location",
-   "weightingTier": "stated",
-   "weightingSource": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
-   "weightingQuote": "Rim weighting was used to apply interlocking weights for age, gender, education, religion and location. The efficiency of these weights was 79 per cent, providing an effective sample size of 801."
-  },
-  {
-   "year": 2025,
-   "firm": "Roy Morgan",
-   "mode": "Online, telephone, and face-to-face",
-   "modeTier": "stated",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
-   "evidence": "Goot's final-wave table records I+CATI+FtF, roughly one-third each: internet panels, computer-assisted telephone interviews and face-to-face. It does not disclose a probability, quota or blended sampling design.",
-   "sampling": null,
-   "weighting": "Weighted on sex, age, area, and 2022 vote (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
-   "weightingQuote": "Table 20.2 Variables used to weight data, by poll, 2025: Roy Morgan - Sex ✓, Age ✓, Area ✓, Education –, Housing –, Income –, Religion –, Vote 2022 election ✓ ... Sources: ... personal communications (others)."
-  },
-  {
-   "year": 2025,
-   "firm": "YouGov",
-   "mode": "Online",
-   "modeTier": "era",
-   "sampling": "Quota sample from an online panel",
-   "samplingTier": "era",
-   "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
-   "evidence": "The preceding standard-wave statement gives online research-panel recruitment and quotas loosely based on its weighting frame and past vote. The final wave's own standard-poll methodology statement was not found; the 1 May MRP statement is a different exercise and is not used.",
-   "weighting": "Rim weighting on age, gender, education, AEC region, household income, and federal and referendum vote",
-   "weightingTier": "era"
-  },
-  {
-   "year": 2025,
-   "firm": "Newspoll",
-   "mode": "Online",
-   "sampling": "Quota sample from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
-   "evidence": "Exact 28 April–1 May methodology statement: online recruited from a research panel; previously recruited online participants selected to fill quotas loosely based on the weighting frame. Telephone interviews are not applicable.",
-   "weighting": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
-   "weightingQuote": "Variables used in weighting & weighting method used: Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
-  },
-  {
-   "year": 2025,
-   "firm": "Ipsos",
-   "mode": "Online (67%) and telephone (33%)",
-   "sampling": "Online panel and random digit dialling of mobile numbers",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.ipsos.com/sites/default/files/2025-05/Ipsos%20-%20APC%20Long%20Methodology%20Disclosure%20Statement_Poll%20%233.pdf",
-   "evidence": "Exact-wave disclosure: online 67%, CATI 33%; online from existing panels, with random digit-dialled mobile numbers for the CATI arm. The RDD claim applies only to CATI, not the online panel.",
-   "weighting": "Rim weighting on age by education, gender by AEC region, household income, and past vote",
-   "weightingTier": "stated"
-  },
-  {
-   "year": 2025,
-   "firm": "Resolve",
-   "mode": "Online and telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
-   "evidence": "Goot's table identifies internet panel plus computer-assisted telephone interviewing (I+CATI). Neither source proportions nor a probability/quota selection rule is stated; these are blended collection sources, not proof of a particular sampling design.",
-   "sampling": "Online panel and telephone (telephone selection not stated)",
-   "weighting": null,
-   "weightingTier": null,
-   "samplingTier": "stated"
-  },
-  {
-   "year": 2025,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Quota sample from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
-   "evidence": "Exact 29 April disclosure: online panel supplied by Qualtrics, 100% online and quotas on age, gender and location. Later PureProfile methodology is not carried back to this wave.",
-   "weighting": "Rim and cell weighting on age, gender, location, and previous vote",
-   "weightingTier": "stated"
-  },
-  {
-   "year": 2025,
-   "firm": "Freshwater",
-   "mode": "Online",
-   "modeTier": "era",
-   "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
-   "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure.",
-   "sampling": "Online panel",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "era",
-   "weightingSource": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
-   "weightingQuote": "Data are weighted to be representative Australian of voters.",
-   "samplingTier": "stated"
-  },
-  {
-   "year": 2025,
-   "firm": "Spectre",
-   "mode": "Online",
-   "sampling": "Online panel",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
-   "evidence": "Goot (ANU Press, 2025 election book, ch. 20, Table 20.1) codes this poll (24–28 April, 2,000) as internet panels. Spectre’s own release says only that responses were collected by Dynata and weighted to be representative.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "modeTier": "stated",
-   "samplingTier": "stated"
-  },
-  {
-   "year": 2022,
-   "firm": "Resolve",
-   "mode": "Online and telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://www.pollbludger.net/2022/05/17/resolve-strategic-coalition-34-labor-31-greens-14/",
-   "evidence": "The exact-wave report says several hundred telephone responses were added to the customary online responses. It does not state the telephone subtype or a probability/quota selection rule.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2022,
-   "firm": "Roy Morgan",
-   "mode": "Telephone and online",
-   "modeTier": "stated",
-   "methodUrl": "https://www.roymorgan.com/findings/8977-roy-morgan-poll-on-federal-voting-intention-may-2022-202205161214",
-   "evidence": "Finding 8977: fieldwork 9–15 May 'via telephone and online interviewing'. Channel proportions and respondent-selection design are unstated.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2022,
-   "firm": "Newspoll",
-   "mode": "Online",
-   "sampling": "Quota sample from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
-   "evidence": "Exact 13–19 May statement: 100% online from previously recruited online research panels, selected to fill quotas loosely based on weighting frame and past vote. It does not describe the survey as a random/probability sample.",
-   "weighting": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
-   "weightingTier": "stated"
-  },
-  {
-   "year": 2022,
-   "firm": "Ipsos",
-   "mode": "Online (80%) and telephone (20%)",
-   "sampling": "Online panel and telephone (telephone selection not stated)",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf",
-   "evidence": "Exact-wave disclosure: 80% online self-completion from existing panels and 20% CATI (16% landline, 84% mobile). The CATI selection mechanism is not stated and is not called RDD.",
-   "weighting": "Rim weighting on age, sex, location, and household income",
-   "weightingTier": "stated"
-  },
-  {
-   "year": 2022,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Quota sample from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
-   "evidence": "The combined disclosure's exact 18-May-22 row gives online panel sample supplied by Qualtrics, 100% online and quotas on age, gender and location. Rim weighting is separate.",
-   "weighting": "Rim and cell weighting on age, gender, and location",
-   "weightingTier": "era",
-   "weightingSource": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
-   "weightingQuote": "Weighting methodology RIM and cell weighting; Weighting variables Age/Gender/Location/Previous Vote (May 2022 Federal Election); Weighting target source ABS, AEC"
-  },
-  {
-   "year": 2019,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "sampling": "Stratified sample of residential addresses",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "evidence": "The inquiry lists Morgan's geographically stratified residential-address frame and calls face-to-face interviewing probability-based, while separately recording its detailed sample design as unknown. Morgan did not participate in that table; no cluster or random-route detail is added.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2019,
-   "firm": "Ipsos",
-   "mode": "Telephone",
-   "sampling": "Quota sample from random digit dialling of landline and mobile numbers",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.ipsos.com/en-au/labor-retains-lead-election-race-tightens",
-   "evidence": "Exact release: telephone using random digit dialling, 46% mobile achieved. The 2019 inquiry documents interviewer CATI and ABS capital/rest-of-state, age and gender quotas with a 50% landline/mobile design target; selection of youngest in-scope respondents means this is not an unqualified full-probability sample. There is no online arm.",
-   "weighting": "Weighted on age, gender, location, and income (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "weightingQuote": "Weighting by age, sex, location and income; Results filtered on enrolled to vote and certain to vote"
-  },
-  {
-   "year": 2019,
-   "firm": "YouGov-Galaxy",
-   "mode": "Online",
-   "modeTier": "stated",
-   "sampling": "Online panel (non-probability)",
-   "samplingTier": "era",
-   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "evidence": "The inquiry's exact row is YouGov Galaxy, Online, n=1,004. Its same-program method table identifies a non-probability online panel. The earlier 2016 online+IVR combination is not imported.",
-   "weighting": "Weighted on age by gender by region, education, and previous election voting intention (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "weightingQuote": "(1) age interlocked with gender and region (2) education (3) previous election voting intention"
-  },
-  {
-   "year": 2019,
-   "firm": "Newspoll",
-   "mode": "Online and automated telephone",
-   "sampling": "Online panel (non-probability) and a landline sample",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "evidence": "The inquiry's final-poll table records IVR + Online, and describes a dual frame of non-probability online panel and robocalls to landline telephone numbers, generally around 50:50 during the campaign.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2019,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Online omnibus panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2019/05/Essential-Report-140519-D1.pdf",
-   "evidence": "The exact report describes a fortnightly online omnibus run by Qualtrics. It does not disclose its participant-selection rule and explicitly says full random sampling cannot be achieved in practice.",
-   "weighting": "Weighted to ABS data (method not stated)",
-   "weightingTier": "stated"
-  },
-  {
-   "year": 2016,
-   "firm": "Newspoll",
-   "mode": "Online and automated telephone",
-   "sampling": "Online panel and random digit dialling",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
-   "evidence": "The final-wave table records Online + Robo. Goot says Newspoll combined an online panel (60–65%) with random-digit-dial IVR, for which quotas were not possible; the combined sample is not wholly probability or panel based.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2016,
-   "firm": "ReachTEL",
-   "mode": "Automated telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
-   "evidence": "Exact release: automated telephone survey; 'Telephone numbers and the person within the household were selected at random'. Age and gender weighting is separate.",
-   "weighting": "Weighted on gender and age (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
-   "weightingQuote": "This survey was conducted using an automated telephone based survey system among 2,084 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
-  },
-  {
-   "year": 2016,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Random invitations from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
-   "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim. This is random invitation within a panel, not probability selection from the electorate.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
-   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
-  },
-  {
-   "year": 2016,
-   "firm": "Galaxy",
-   "mode": "Online and automated telephone",
-   "modeTier": "stated",
-   "sampling": "Online panel and random digit dialling",
-   "samplingTier": "era",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
-   "evidence": "The final table identifies Online + Robo. Campaign-era methodology combines an online panel (about 50% for Galaxy) with random-digit-dial IVR; it does not establish a final-wave 50/50 split.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "era",
-   "weightingSource": "http://web.archive.org/web/20160619005629id_/http://www.galaxyresearch.com.au:80/46-may-2016/",
-   "weightingQuote": "The most recent survey was administered by a combination of online and telephone interviews between 4-6 May 2016. The results are based on the opinions of 1,270 voters. The data has been weighted and projected to reflect the Australian population."
-  },
-  {
-   "year": 2016,
-   "firm": "Ipsos",
-   "mode": "Telephone",
-   "sampling": "Random digit dialling (70% landline, 30% mobile)",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
-   "evidence": "Ipsos's exact release gives telephone using random digit dialling, with 30% mobile numbers; Goot adds live CATI interviewers and the 70% landline / 30% mobile split.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
-   "weightingQuote": "The data has been weighted to reflect the population distribution.",
-   "sources": [
+  "_note": "Interview mode and sample-selection design for the exact final poll shown on /polls-vs-results/. mode is how interviews were administered; sampling is how respondents were selected, NEVER how the figures were weighted. weighting is the post-survey adjustment (method and variables), read from the exact-wave statement or, tier era, a nearby wave of the same house. Wording follows the polls table: modes are Online, Telephone, Automated telephone, Face-to-face, and SMS; a panel is sampling, never a mode. Blank sampling means the selection design is not stated, not that it was a probability or quota sample. modeTier and samplingTier: stated = exact-wave release or its exact method statement; era = named-period/adjacent-wave methodology, displayed as era. Do not conflate an online or blended interview mode with blended sampling. Sources and evidence checked 2026-12-09.",
+  "polls": [
     {
-     "url": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
-     "label": "Ipsos release, 1 Jul 2016"
+      "year": 2025,
+      "firm": "DemosAU",
+      "mode": "Online",
+      "sampling": "Online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
+      "evidence": "Methodology: 'Online via Internet panels'; 'Internet Panels (100%)'. Rim weighting is separate.",
+      "weighting": "Rim weighting on age by gender, education, income, state by region, housing tenure, and partisan support",
+      "weightingTier": "era"
     },
     {
-     "url": "https://www.ipsos.com/en-au/statement-ipsos",
-     "label": "Ipsos statement, 2016 election"
+      "year": 2025,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Quota sample from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+      "evidence": "Exact 29 April disclosure: online panel supplied by Qualtrics, 100% online and quotas on age, gender and location. Later PureProfile methodology is not carried back to this wave.",
+      "weighting": "Rim and cell weighting on age, gender, location, and previous vote",
+      "weightingTier": "stated"
+    },
+    {
+      "year": 2025,
+      "firm": "Freshwater",
+      "mode": "Online",
+      "modeTier": "era",
+      "methodUrl": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
+      "evidence": "The January AFR/Freshwater series interviews eligible voters online. No exact final-wave selection design was published; its 7% undecided among people yet to vote is a separate cohort measure.",
+      "sampling": "Online panel",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "era",
+      "weightingSource": "https://freshwaterstrategy.com/2025/01/20/afr-freshwater-strategy-federal-poll-january-2025/",
+      "weightingQuote": "Data are weighted to be representative Australian of voters.",
+      "samplingTier": "stated"
+    },
+    {
+      "year": 2025,
+      "firm": "Ipsos",
+      "mode": "Online (67%) and telephone (33%)",
+      "sampling": "Online panel and random digit dialling of mobile numbers",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.ipsos.com/sites/default/files/2025-05/Ipsos%20-%20APC%20Long%20Methodology%20Disclosure%20Statement_Poll%20%233.pdf",
+      "evidence": "Exact-wave disclosure: online 67%, CATI 33%; online from existing panels, with random digit-dialled mobile numbers for the CATI arm. The RDD claim applies only to CATI, not the online panel.",
+      "weighting": "Rim weighting on age by education, gender by AEC region, household income, and past vote",
+      "weightingTier": "stated"
+    },
+    {
+      "year": 2025,
+      "firm": "Newspoll",
+      "mode": "Online",
+      "sampling": "Quota sample from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
+      "evidence": "Exact 28 April–1 May methodology statement: online recruited from a research panel; previously recruited online participants selected to fill quotas loosely based on the weighting frame. Telephone interviews are not applicable.",
+      "weighting": "Rim weighting on age by gender by location, age by education, region by income, and 2022 vote",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20250515150020id_/https://pyxispolling.com/ws/media-library/906f8ff5e6c511d2ba153b238bc19646/newspoll-methodology-statement-2-may-2025-by-pyxis.pdf",
+      "weightingQuote": "Variables used in weighting & weighting method used: Age x gender x location, Age x education, Region x income, 2022 Past Vote, Rim weighting"
+    },
+    {
+      "year": 2025,
+      "firm": "RedBridge",
+      "mode": "Online",
+      "sampling": "Quota sample from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
+      "evidence": "The 1,011-person sample was recruited over online panel; quotas for age, gender, location, education and 2022 vote were used in recruitment.",
+      "weighting": "Rim weighting on age, gender, education, religion, and location",
+      "weightingTier": "stated",
+      "weightingSource": "https://www.accent-research.com/projects/federal-election-campaign-final-week",
+      "weightingQuote": "Rim weighting was used to apply interlocking weights for age, gender, education, religion and location. The efficiency of these weights was 79 per cent, providing an effective sample size of 801."
+    },
+    {
+      "year": 2025,
+      "firm": "Resolve",
+      "mode": "Online and telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+      "evidence": "Goot's table identifies internet panel plus computer-assisted telephone interviewing (I+CATI). Neither source proportions nor a probability/quota selection rule is stated; these are blended collection sources, not proof of a particular sampling design.",
+      "sampling": "Online panel and telephone (telephone selection not stated)",
+      "weighting": null,
+      "weightingTier": null,
+      "samplingTier": "stated"
+    },
+    {
+      "year": 2025,
+      "firm": "Roy Morgan",
+      "mode": "Online, telephone, and face-to-face",
+      "modeTier": "stated",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+      "evidence": "Goot's final-wave table records I+CATI+FtF, roughly one-third each: internet panels, computer-assisted telephone interviews and face-to-face. It does not disclose a probability, quota or blended sampling design.",
+      "sampling": null,
+      "weighting": "Weighted on sex, age, area, and 2022 vote (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+      "weightingQuote": "Table 20.2 Variables used to weight data, by poll, 2025: Roy Morgan - Sex ✓, Age ✓, Area ✓, Education –, Housing –, Income –, Religion –, Vote 2022 election ✓ ... Sources: ... personal communications (others)."
+    },
+    {
+      "year": 2025,
+      "firm": "Spectre",
+      "mode": "Online",
+      "sampling": "Online panel",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/n14784/pdf/ch20.pdf",
+      "evidence": "Goot (ANU Press, 2025 election book, ch. 20, Table 20.1) codes this poll (24–28 April, 2,000) as internet panels. Spectre’s own release says only that responses were collected by Dynata and weighted to be representative.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "modeTier": "stated",
+      "samplingTier": "stated"
+    },
+    {
+      "year": 2025,
+      "firm": "YouGov",
+      "mode": "Online",
+      "modeTier": "era",
+      "sampling": "Quota sample from an online panel",
+      "samplingTier": "era",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/YouGov_Polling_Methodolology_Statement_180425_ekPXPCO.pdf",
+      "evidence": "The preceding standard-wave statement gives online research-panel recruitment and quotas loosely based on its weighting frame and past vote. The final wave's own standard-poll methodology statement was not found; the 1 May MRP statement is a different exercise and is not used.",
+      "weighting": "Rim weighting on age, gender, education, AEC region, household income, and federal and referendum vote",
+      "weightingTier": "era"
+    },
+    {
+      "year": 2022,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Quota sample from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+      "evidence": "The combined disclosure's exact 18-May-22 row gives online panel sample supplied by Qualtrics, 100% online and quotas on age, gender and location. Rim weighting is separate.",
+      "weighting": "Rim and cell weighting on age, gender, and location",
+      "weightingTier": "era",
+      "weightingSource": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
+      "weightingQuote": "Weighting methodology RIM and cell weighting; Weighting variables Age/Gender/Location/Previous Vote (May 2022 Federal Election); Weighting target source ABS, AEC"
+    },
+    {
+      "year": 2022,
+      "firm": "Ipsos",
+      "mode": "Online (80%) and telephone (20%)",
+      "sampling": "Online panel and telephone (telephone selection not stated)",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf",
+      "evidence": "Exact-wave disclosure: 80% online self-completion from existing panels and 20% CATI (16% landline, 84% mobile). The CATI selection mechanism is not stated and is not called RDD.",
+      "weighting": "Rim weighting on age, sex, location, and household income",
+      "weightingTier": "stated"
+    },
+    {
+      "year": 2022,
+      "firm": "Newspoll",
+      "mode": "Online",
+      "sampling": "Quota sample from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
+      "evidence": "Exact 13–19 May statement: 100% online from previously recruited online research panels, selected to fill quotas loosely based on weighting frame and past vote. It does not describe the survey as a random/probability sample.",
+      "weighting": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
+      "weightingTier": "stated"
+    },
+    {
+      "year": 2022,
+      "firm": "Resolve",
+      "mode": "Online and telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://www.pollbludger.net/2022/05/17/resolve-strategic-coalition-34-labor-31-greens-14/",
+      "evidence": "The exact-wave report says several hundred telephone responses were added to the customary online responses. It does not state the telephone subtype or a probability/quota selection rule.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2022,
+      "firm": "Roy Morgan",
+      "mode": "Telephone and online",
+      "modeTier": "stated",
+      "methodUrl": "https://www.roymorgan.com/findings/8977-roy-morgan-poll-on-federal-voting-intention-may-2022-202205161214",
+      "evidence": "Finding 8977: fieldwork 9–15 May 'via telephone and online interviewing'. Channel proportions and respondent-selection design are unstated.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2019,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Online omnibus panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2019/05/Essential-Report-140519-D1.pdf",
+      "evidence": "The exact report describes a fortnightly online omnibus run by Qualtrics. It does not disclose its participant-selection rule and explicitly says full random sampling cannot be achieved in practice.",
+      "weighting": "Weighted to ABS data (method not stated)",
+      "weightingTier": "stated"
+    },
+    {
+      "year": 2019,
+      "firm": "Ipsos",
+      "mode": "Telephone",
+      "sampling": "Quota sample from random digit dialling of landline and mobile numbers",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.ipsos.com/en-au/labor-retains-lead-election-race-tightens",
+      "evidence": "Exact release: telephone using random digit dialling, 46% mobile achieved. The 2019 inquiry documents interviewer CATI and ABS capital/rest-of-state, age and gender quotas with a 50% landline/mobile design target; selection of youngest in-scope respondents means this is not an unqualified full-probability sample. There is no online arm.",
+      "weighting": "Weighted on age, gender, location, and income (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "weightingQuote": "Weighting by age, sex, location and income; Results filtered on enrolled to vote and certain to vote"
+    },
+    {
+      "year": 2019,
+      "firm": "Newspoll",
+      "mode": "Online and automated telephone",
+      "sampling": "Online panel (non-probability) and a landline sample",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "evidence": "The inquiry's final-poll table records IVR + Online, and describes a dual frame of non-probability online panel and robocalls to landline telephone numbers, generally around 50:50 during the campaign.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2019,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "sampling": "Stratified sample of residential addresses",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "evidence": "The inquiry lists Morgan's geographically stratified residential-address frame and calls face-to-face interviewing probability-based, while separately recording its detailed sample design as unknown. Morgan did not participate in that table; no cluster or random-route detail is added.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2019,
+      "firm": "YouGov-Galaxy",
+      "mode": "Online",
+      "modeTier": "stated",
+      "sampling": "Online panel (non-probability)",
+      "samplingTier": "era",
+      "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "evidence": "The inquiry's exact row is YouGov Galaxy, Online, n=1,004. Its same-program method table identifies a non-probability online panel. The earlier 2016 online+IVR combination is not imported.",
+      "weighting": "Weighted on age by gender by region, education, and previous election voting intention (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "weightingQuote": "(1) age interlocked with gender and region (2) education (3) previous election voting intention"
+    },
+    {
+      "year": 2016,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Random invitations from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+      "evidence": "Exact 27–30 June report: online. Your Source randomly selects adults from its Australian panel with a 50/50 male/female aim. This is random invitation within a panel, not probability selection from the electorate.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://www.essentialvision.com.au/wp-content/uploads/2016/07/Essential-Report_160701.pdf",
+      "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
+    },
+    {
+      "year": 2016,
+      "firm": "Galaxy",
+      "mode": "Online and automated telephone",
+      "modeTier": "stated",
+      "sampling": "Online panel and random digit dialling",
+      "samplingTier": "era",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+      "evidence": "The final table identifies Online + Robo. Campaign-era methodology combines an online panel (about 50% for Galaxy) with random-digit-dial IVR; it does not establish a final-wave 50/50 split.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "era",
+      "weightingSource": "http://web.archive.org/web/20160619005629id_/http://www.galaxyresearch.com.au:80/46-may-2016/",
+      "weightingQuote": "The most recent survey was administered by a combination of online and telephone interviews between 4-6 May 2016. The results are based on the opinions of 1,270 voters. The data has been weighted and projected to reflect the Australian population."
+    },
+    {
+      "year": 2016,
+      "firm": "Ipsos",
+      "mode": "Telephone",
+      "sampling": "Random digit dialling (70% landline, 30% mobile)",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+      "evidence": "Ipsos's exact release gives telephone using random digit dialling, with 30% mobile numbers; Goot adds live CATI interviewers and the 70% landline / 30% mobile split.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+      "weightingQuote": "The data has been weighted to reflect the population distribution.",
+      "sources": [
+        {
+          "url": "https://www.ipsos.com/en-au/election-race-neck-and-neck-coalition-edges-forward",
+          "label": "Ipsos release, 1 Jul 2016"
+        },
+        {
+          "url": "https://www.ipsos.com/en-au/statement-ipsos",
+          "label": "Ipsos statement, 2016 election"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "firm": "Newspoll",
+      "mode": "Online and automated telephone",
+      "sampling": "Online panel and random digit dialling",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/n4149/pdf/ch05.pdf",
+      "evidence": "The final-wave table records Online + Robo. Goot says Newspoll combined an online panel (60–65%) with random-digit-dial IVR, for which quotas were not possible; the combined sample is not wholly probability or panel based.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2016,
+      "firm": "ReachTEL",
+      "mode": "Automated telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+      "evidence": "Exact release: automated telephone survey; 'Telephone numbers and the person within the household were selected at random'. Age and gender weighting is separate.",
+      "weighting": "Weighted on gender and age (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20170115094127/https://www.reachtel.com.au/blog/7-news-national-poll-30june16",
+      "weightingQuote": "This survey was conducted using an automated telephone based survey system among 2,084 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+    },
+    {
+      "year": 2013,
+      "firm": "AMR",
+      "mode": "Online",
+      "modeTier": "stated",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+      "evidence": "The final table lists AMR online, n=1,101 on 30 August–2 September. A neighbouring AMR report names Online Research Unit sample but does not publish a complete selection mechanism.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2013,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Random invitations from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
+      "evidence": "Exact report: online 1–4 September. Your Source randomly selects adults from its Australia-wide panel with a 50/50 male/female aim. This is a panel invitation draw, not population-wide probability sampling.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
+      "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
+    },
+    {
+      "year": 2013,
+      "firm": "Galaxy",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": "Random telephone recruitment",
+      "samplingTier": "era",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+      "evidence": "Goot's final table records Galaxy CATI and distinguishes live interviewer national polls from robo-polls in marginals. Bonham's era description says random telephone surveying before panel augmentation began in 2014.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "http://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/",
+      "weightingQuote": "The most recent survey was administered between 2-4 September 2013. The results are based on the opinions of 1,503 voters. The data has been weighted and projected to reflect the Australian population."
+    },
+    {
+      "year": 2013,
+      "firm": "Lonergan",
+      "mode": "Automated telephone",
+      "modeTier": "stated",
+      "sampling": "Random telephone numbers (mobile only)",
+      "samplingTier": "era",
+      "methodUrl": "https://www.theguardian.com/world/2013/sep/06/two-party-preferred-vote-narrows",
+      "evidence": "The Guardian identifies voice-automated mobile-only telephone interviewing. Lonergan's campaign-era methodology says telephone numbers are randomly generated around exchanges, with one interview per household; that design description is period evidence.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2013,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "Exact final table: telephone by trained interviewers in city and country, with 'Telephone numbers and the person within the household were selected at random'. Weighting follows separately.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "weightingQuote": "The data has been weighted to reflect the population distribution."
+    },
+    {
+      "year": 2013,
+      "firm": "Nielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
+      "evidence": "Goot identifies the final Nielsen national poll as CATI; contemporary SMH reporting quotes Stirton on landline-only telephone polls conducted by trained interviewers. Census age/gender adjustment is not used to claim quota sampling.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2013,
+      "firm": "ReachTEL",
+      "mode": "Automated telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
+      "evidence": "Exact release: automated telephone survey, and 'Telephone numbers and the person within the household were selected at random'. Subsequent weighting does not change this selection statement.",
+      "weighting": "Weighted on gender and age (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
+      "weightingQuote": "This survey was conducted using an automated telephone based survey system among 3,512 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
+    },
+    {
+      "year": 2013,
+      "firm": "Roy Morgan",
+      "mode": "SMS, online, and telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457",
+      "evidence": "Finding 5169 calls this a multi-mode poll conducted over three nights 'via SMS, Online and telephone interviewing'. It does not establish channel shares or selection design.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2010,
+      "firm": "Essential",
+      "mode": "Online",
+      "sampling": "Random invitations from an online panel",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
+      "evidence": "Exact 10–15 August report: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling.",
+      "weighting": "Weighted (method not stated)",
+      "weightingTier": "stated",
+      "weightingSource": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
+      "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
+    },
+    {
+      "year": 2010,
+      "firm": "Galaxy",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": "Random telephone recruitment",
+      "samplingTier": "era",
+      "methodUrl": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
+      "evidence": "Goot lists Galaxy phone 17–18 August and telephone interviews unless otherwise indicated, separately labelling JWS auto. Bonham's pre-2014 account supports random telephone recruitment only as era evidence.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2010,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "The historical table names the final 17–19 August wave and states telephone interviewing by trained interviewers, with telephone numbers and within-household respondents selected at random.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf",
+          "label": "Weekend Australian, 21 Aug 2010 (NewsBank text PDF; reports 2,500)"
+        }
+      ]
+    },
+    {
+      "year": 2010,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/",
+      "evidence": "Finding 4571: special election-day telephone poll with 1,220 electors. It is not the earlier 18–19 August finding 4568, and the interviewer subtype and selection procedure are not disclosed.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2007,
+      "firm": "ACNielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
+      "evidence": "The exact-wave annual sheet says the poll is conducted on the telephone nationwide. Its footer redistributes the uncommitted but supplies no selection design.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2007,
+      "firm": "Galaxy",
+      "mode": "Telephone",
+      "modeTier": "era",
+      "sampling": "Random telephone recruitment",
+      "samplingTier": "era",
+      "methodUrl": "https://web.archive.org/web/20141009211920id_/http://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html",
+      "evidence": "Bonham's pre-mixed-method account says Galaxy polls primarily by random telephone surveying and dates panel augmentation to 2014. The 2007 final's exact live/IVR subtype is not documented.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2007,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "The historical table names the 20–22 November 2007 wave and says trained telephone interviewers, random telephone numbers and random within-household respondent selection.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2007-11-24_page-1.pdf",
+          "label": "Weekend Australian, 24 Nov 2007 (NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 2007,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20071124000000id_/http://www.roymorgan.com/news/polls/2007/4251/",
+      "evidence": "Finding 4251: latest telephone Morgan poll, 23 November, n=2,115. Earlier face-to-face waves in the same release are separate; no selection design is stated.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2004,
+      "firm": "ACNielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
+      "evidence": "The exact-wave annual sheet says telephone nationwide. Geographical crosstabs and the general polling literature do not disclose this poll's respondent-selection mechanism.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2004,
+      "firm": "Galaxy",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": "Random telephone recruitment",
+      "samplingTier": "era",
+      "methodUrl": "http://web.archive.org/web/20120410172437id_/http://www.roymorgan.com/news/polls/2004/3796/",
+      "evidence": "Morgan identifies the exact 5–6 October telephone Galaxy poll. Bonham's contemporary-era guide says primarily random telephone surveying; the exact live/IVR subtype is not established.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2004,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "The historical table names the 6–7 October 2004 wave and says telephone interviewing by trained interviewers, with random telephone numbers and random household respondent selection.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2004-10-09_page-1.pdf",
+          "label": "Weekend Australian, 9 Oct 2004 (NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 2004,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20050927062557id_/http://www.roymorgan.com:80/news/polls/2004/3795/",
+      "evidence": "Headline and body say the final 7–8 October telephone poll, n=1,311. A footer inconsistently says face-to-face; the repeated body and contemporaneous review support telephone. No selection design is stated.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2001,
+      "firm": "ACNielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
+      "evidence": "Exact detailed sheet: interviews 7–8 November 2001, n=2,024, 'conducted on the telephone nationwide'. Capital/rural reporting does not itself disclose a sample-selection design.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 2001,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "The historical table names the final 7–8 November wave and documents trained telephone interviewing, random numbers and random within-household selection.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_page-1.pdf",
+          "label": "Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf",
+          "label": "Companion analysis, Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_2002-07-02_page-2.pdf",
+          "label": "Newspoll table, 2 Jul 2002 (leaner wording; NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 2001,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20020720190918id_/http://www.roymorgan.com:80/polls/2001/3467/",
+      "evidence": "Finding 3467 explicitly says conducted face-to-face on 3–4 November, n=1,710. It does not establish a probability, quota or cluster selection rule.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1998,
+      "firm": "ACNielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+      "evidence": "The annual table containing the exact 30 September–1 October column states telephone nationwide. Redistribution of the uncommitted is not sample-selection information. The Age's AgePoll box of 3 October 1998 (page 14) confirms the same wave: ACNielsen telephone poll nationwide over 30 September–1 October among 2,025 respondents aged over 18, margin of error 2%.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
+          "label": "ACNielsen table, 1998"
+        },
+        {
+          "url": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
+          "label": "The Age, 3 Oct 1998"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "firm": "ARS",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+      "evidence": "Goot's final-polls table identifies ARS as CATI, landline only; Morgan's contemporaneous comparison also places ARS among the telephone rivals. No sample-selection design is published.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+          "label": "Age, 5 Oct 1998"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "sampling": "Random telephone numbers and respondent selection",
+      "modeTier": "stated",
+      "samplingTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
+      "evidence": "The historical table names the 30 September–1 October final wave and says trained telephone interviewers, random telephone numbers and random household respondent selection. Coverage does not establish stratification.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
+          "label": "The Australian, 3 Oct 1998 (NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "firm": "Quadrant",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+      "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated. The Canberra Times' 2 October 1998 roundup reports a national Quadrant poll as Labor 43, Coalition 41, without a sample size or undecided treatment. The Courier-Mail's own 1 October front page gives that same primary split and Labor 51 / Coalition 49 on two-party, for Monday–Tuesday 28–29 September, matching the separately recorded 29 September wave. It does not supply a sample, mode, selection design, weighting or undecided treatment. Those earlier accounts are distinct from Morgan's retrospective 42/42 for 30 September–1 October and do not replace its printed party cells or their unusual total.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
+          "label": "Age, 5 Oct 1998"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
+          "label": "Courier-Mail, 1 Oct 1998 (28–29 Sep poll; NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
+          "label": "Canberra Times, 2 Oct 1998 (NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
+      "evidence": "Finding 3133: election-day telephone interviews with 1,563 electors. This is distinct from the separate 30 September–1 October face-to-face wave; no selection design is supplied.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1998,
+      "firm": "Roy Morgan (face-to-face)",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
+      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan. Interview mode is therefore not stated here.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
+          "label": "Hirst's database (aeforecasts mirror), file hosted here"
+        }
+      ]
+    },
+    {
+      "year": 1996,
+      "firm": "AGB McNair",
+      "mode": "Telephone",
+      "modeTier": "era",
+      "sampling": null,
+      "samplingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+      "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting. The Age's 2 March front page separately reports a 1 March last-night poll of 1,525, Labor 49 / Coalition 51 on two-party, with primary figures ALP 41, Coalition 45, Democrats 8, Greens 2 and Independents/Others 3. Its sample and figures are recorded as a separate last-night reading, not transferred to the four-night aggregate.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
+          "label": "Herald, 1 Mar 1996"
+        },
+        {
+          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
+          "label": "Herald, 2 Mar 1996"
+        },
+        {
+          "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-04_page-49.pdf",
+          "label": "Herald, 4 Mar 1996"
+        },
+        {
+          "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1996-03-01_page-65.pdf",
+          "label": "Age, 1 Mar 1996"
+        },
+        {
+          "url": "https://auspoltracker.com/data/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
+          "label": "The Age, 2 Mar 1996 (last-night wave; NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 1996,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": "Random telephone numbers and respondent selection",
+      "samplingTier": "era",
+      "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
+      "evidence": "The inquiry's final-poll table identifies CATI, landline only. The pre-2014 telephone interviewer methodology gives random numbers and random within-household respondent selection as an era match, not an exact-wave table design.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1996,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html",
+      "evidence": "Morgan's Table 3 marks the final 1 March wave '*' for telephone survey (n=1,535), distinguishing the later election-day face-to-face poll. No respondent-selection design is specified.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1993,
+      "firm": "AGB McNair",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+      "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only. The same-day SMH analysis identifies the Nine Network AGB poll as Coalition 50.5% to Labor 49.5% and its companion commentary reports about 7% undecided. Neither source establishes a numerical allocation rule or selection design for the primary figures.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
+          "label": "The Age, 13 Mar 1993"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+          "label": "Herald, 13 Mar 1993"
+        },
+        {
+          "url": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
+          "label": "Goot, Table 2"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "label": "The Age, 13 Mar 1993 (p16)"
+        }
+      ]
+    },
+    {
+      "year": 1993,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": "Random sample",
+      "samplingTier": "era",
+      "methodUrl": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+      "evidence": "The 2019 inquiry identifies 1993-final Newspoll as CATI, landline only. A 27 March 1993 report describes telephone interviews with random subjects, supporting only an era design label for the final wave.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+          "label": "Herald, 15 Mar 1993"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/127204689",
+          "label": "Trove, 27 Mar 1993"
+        }
+      ]
+    },
+    {
+      "year": 1993,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+      "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. The Age's 13 March front-page report independently dates the final wave to Wednesday–Thursday 10–11 March and gives its printed figures, but no exact sample size or undecided treatment. No separate selection design is published for the final row.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+          "label": "Morgan, 1993"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "label": "The Age, 13 Mar 1993"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+          "label": "The Age, 13 Mar 1993 (final-wave dates; NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 1993,
+      "firm": "Saulwick",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+      "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening. The same-day Age front page gives the primary split as Labor 46, Coalition 44 and says 12% were initially undecided, then 6% couldn't say after being pressed for a lean, with that residue distributed in proportion to stated party support. That 46/44 primary split matches the SMH table, but the 6% residual differs from Muller's about 8%. Both accounts are retained without altering n=1,000 or merging the different undecided accounts.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
+          "label": "Herald, 13 Mar 1993"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
+          "label": "Herald, 15 Mar 1993"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
+          "label": "The Age, 13 Mar 1993 (p16)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
+          "label": "The Age, 13 Mar 1993 (front page; NewsBank text PDF)"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "firm": "AGB McNair",
+      "mode": "Telephone",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+      "evidence": "Morgan's Appendix B Table 2 gives AGB McNair's Mirror/Melbourne Herald final primaries on 22 March 1990 but no interview mode. The contemporaneous Canberra Times of 21 February describes that house's Melbourne Herald wave as 'conducted by phone last Saturday'. This is era-only evidence, not a documented March mode. Its different February figures and 11% undecided are not transferred to the final wave. The exact-wave sample, selection design, weighting and undecided treatment remain unstated.",
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+          "label": "Morgan, 1990 final-poll table"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/131180529",
+          "label": "Canberra Times, 21 February 1990 (telephone mode, era evidence)"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+      "evidence": "The exact March wave did not state its interview mode. For period evidence, the 16 December 1989 Canberra Times methods panel explicitly lists national Newspoll fieldwork of 1–3 and 8–10 December: 'Method: telephone. Sample: 2288. Coverage:-National.' This supports telephone as an era characteristic, not an exact-wave claim; the 2,288 sample is not reused here. Morgan's Table 2 gives fieldwork 20–22 March while the contemporaneous Canberra Times gives Tuesday and Wednesday nights (20–21 March), and that discrepancy is retained. The March wave's 'almost 2,000' sample remains textual. Respondent selection, weighting and undecided treatment are unstated for this wave.",
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+          "label": "Morgan's 1990 final-poll table"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/120887629",
+          "label": "Canberra Times, 24 March 1990"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/120866974",
+          "label": "Canberra Times, 16 December 1989 (telephone mode, era evidence)"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face and telephone",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+      "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5. The 24 March SMH report has Coalition 42, Labor 39.5, Democrats 13.5 and Others 5, after 21–22 March telephone fieldwork, differing on both date and figures. Those contemporary variants are retained, not harmonised or used as the retrospective row's exact-wave mode. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+          "label": "SMH, 24 Mar 1990 (21–22 Mar Morgan report; NewsBank text PDF)"
+        },
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+          "label": "Morgan, 1990 final-poll table"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/120885810",
+          "label": "Canberra Times, 17 March 1990 (mixed-mode era evidence)"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/120887378",
+          "label": "Canberra Times, 24 March 1990"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/120889445",
+          "label": "Canberra Times, 31 March 1990 (documented discrepancy)"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "firm": "Saulwick",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": null,
+      "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+      "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The contemporaneous SMH article describes this same final wave as a 'national telephone poll of 2,000 voters', establishing its exact sample and telephone mode. Its selection design, weighting and undecided treatment remain unstated, and the printed 99 is not completed with an invented point. The separate 26 February wave's n=1,000 and 6% undecided are not transferred.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
+          "label": "SMH, 24 Mar 1990 (NewsBank text PDF)"
+        },
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
+          "label": "Morgan, 1990 final-poll table"
+        },
+        {
+          "url": "https://trove.nla.gov.au/newspaper/article/131182400",
+          "label": "Canberra Times, 28 February 1990 (earlier wave)"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "firm": "McNair Anderson",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "label": "Herald, 13 Jul 1987"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "firm": "Newspoll",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": "Weighted",
+      "weightingTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "label": "Herald, 13 Jul 1987"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "label": "Herald, 13 Jul 1987"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
+          "label": "Herald, 11 Jul 1987"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
+          "label": "Herald, 10 Jul 1987"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "firm": "Saulwick",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": "Weighted",
+      "weightingTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+      "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
+          "label": "Herald, 13 Jul 1987"
+        }
+      ]
+    },
+    {
+      "year": 1984,
+      "firm": "McNair Anderson",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+      "evidence": "The Canberra Times of 29 November 1984 (page 1) reports the Australian Public Opinion Polls vote figures but no interview mode, selection design, weighting or sample size.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
+          "label": "Canberra Times, 29 Nov 1984, p1 (Trove scan)"
+        }
+      ]
+    },
+    {
+      "year": 1984,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "stated",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's 1985 exact-year account places the 3,415-person poll under personal interviews. The same review describes face-to-face in-home interviewing with probability clusters of 10; the latter is era context.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1983,
+      "firm": "ANOP",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only. The Bulletin's 15 March post-election comparison instead prints ALP 51.5, L-NCP 42, Democrats 5 and Others 1.5 for ANOP on 27–28 February, while the Herald has 53.5, 40, 5.5 and 1. Those differing published figures are retained rather than averaged or silently reconciled.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+          "label": "Herald, 4 Mar 1983"
+        },
+        {
+          "url": "https://nla.gov.au/nla.obj-1604878659",
+          "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "firm": "McNair Anderson",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson. The Bulletin's 15 March comparison prints ALP 51, L-NCP 43, Democrats 5 and Others 1 for McNair/APOP, whereas the Herald has 52, 41 and 7, with Others blank and others and undecided distributed. Those different published reports remain distinct; neither is used to rewrite the other's chosen figures.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+          "label": "Herald, 4 Mar 1983"
+        },
+        {
+          "url": "https://nla.gov.au/nla.obj-1604878659",
+          "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "firm": "Roy Morgan",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+      "evidence": "Telephone, Thursday night 3 March 1983 (SMH, 5 March, p1). The 1,288 voters were in Sydney, Melbourne, Brisbane and Perth only, and the result was adjusted to give a national voting intention figure. Morgan's retrospective appendix also labels this special poll '(tel)'; it should not inherit the ordinary face-to-face probability-cluster method. No selection design or weighting scheme is published.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
+          "label": "Herald, 5 Mar 1983"
+        },
+        {
+          "url": "https://nla.gov.au/nla.obj-1604878659",
+          "label": "Bulletin, 15 Mar 1983"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1983-03-05_page-14.pdf",
+          "label": "The Age, 5 Mar 1983"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "firm": "Spectrum",
+      "mode": "Telephone",
+      "modeTier": "era",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum. Its 27 February party shares are ALP 49, L-NCP 39, Democrats 4 and Others 1, totalling 93 with 7% undecided. The Bulletin's 15 March post-election comparison separately identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. That differs in its reported date and figures from the Herald's 27 February table, whose sample is 2,000 with 7% undecided. The 2 March telephone description supplies period-only evidence of the mode, not an exact mode assignment or an undecided treatment for the selected 27 February wave. Its different figures are retained as a separate report, not used to transfer a sample or votes between waves.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
+          "label": "Herald, 4 Mar 1983"
+        },
+        {
+          "url": "https://nla.gov.au/nla.obj-1604878659",
+          "label": "Bulletin, 15 Mar 1983 (separate 2 Mar Spectrum telephone report)"
+        }
+      ]
+    },
+    {
+      "year": 1980,
+      "firm": "McNair Anderson",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+      "evidence": "The Canberra Times of 18 October 1980 (page 18) and the Herald of 17 October (page 1) report the McNair Gallup vote figures but no interview mode, selection design, weighting, sample size or fieldwork dates. Goot (2021) says the 1980 polls were all face-to-face, some with telephone top-ups; that is not attributed to this poll.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+          "label": "Canberra Times, 18 Oct 1980, p18 (Trove scan)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
+          "label": "Herald, 17 Oct 1980, p1 (scan hosted here)"
+        }
+      ]
+    },
+    {
+      "year": 1980,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's 1985 election-method review describes this period of Morgan Gallup as face-to-face in-home personal interviews with probability clusters of 10. The contemporaneous wave report dates last weekend but does not repeat the method.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1980,
+      "firm": "Saulwick",
+      "mode": null,
+      "modeTier": null,
+      "sampling": "Stratified probability sample (archive); all six states and the ACT, excluding the Northern Territory",
+      "samplingTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+      "evidence": "The original Age, 17 October 1980, labels this study AGE POLL; the University of Melbourne's 30th Age Poll record for September and October 1980 places it in Irving Saulwick's collection and describes stratified-probability household sampling. Page 1 publishes 49.6 ALP, 40.8 Liberal-NCP, 9.0 Democrats, 0.6 others and a 54.2/45.8 two-party estimate, conditional on redistributing don't-knows in line with other voters' preferences. Page 4 gives the 2,000-person sample and 11–12 October base fieldwork in all six states and the ACT, every electorate except the Northern Territory. A separate 229-person re-interview followed on Wednesday 15 October; 8% of that subgroup did not know how they would vote. Neither the full-wave don't-know share, interview mode, weighting nor the two-party allocation rule is given. The Canberra Times of 18 October attributes the same figures to the Sydney Morning Herald, which printed the Age Poll as Fairfax's own; it is the same sample, not a second wave. McNair Gallup's separate 49/43 and 53/47 is filed on its own.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
+          "label": "The Age, 17 Oct 1980, p1 (Age Poll voting figures; Google News crop)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
+          "label": "The Age, 17 Oct 1980, p4 (n=2,000 and 11–12 Oct; Google News crop)"
+        },
+        {
+          "url": "https://archives.library.unimelb.edu.au/nodes/view/327678",
+          "label": "Melbourne Archives: September and October 1980 Age Poll"
+        },
+        {
+          "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
+          "label": "Canberra Times, 18 Oct 1980 (roundup of the four polls; Trove scan)"
+        }
+      ]
+    },
+    {
+      "year": 1977,
+      "firm": "ANOP",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "evidence": "The Age's 12 December 1977 round-up gives ANOP's fieldwork dates (1–2 December) but no interview mode, selection design or weighting.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "label": "Age, 12 Dec 1977"
+        }
+      ]
+    },
+    {
+      "year": 1977,
+      "firm": "McNair Anderson",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+      "evidence": "The Age's 12 December 1977 round-up says the Gallup Poll sampled the weekend before the election; it does not state the interview mode, selection design or weighting.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "label": "Age, 12 Dec 1977"
+        }
+      ]
+    },
+    {
+      "year": 1977,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "The final wave was sampled on the weekend before the election and followed up by re-interviews during the week (Age, 12 Dec 1977). Its face-to-face in-home design is Morgan Gallup's era method (1985 review); the report gives no sample size or selection design for this wave.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+          "label": "Morgan, 1985 review"
+        },
+        {
+          "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
+          "label": "The Age, 12 Dec 1977"
+        }
+      ]
+    },
+    {
+      "year": 1977,
+      "firm": "Saulwick",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+      "evidence": "The Age's 9 December 1977 report describes a weekend interview round and a Wednesday re-interview of 228 voters; it does not state the interview mode, selection design or weighting.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
+          "label": "Age, 9 Dec 1977"
+        }
+      ]
+    },
+    {
+      "year": 1975,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "The final 6 December wave is distinct from the election-day telephone survey and belongs to Morgan Gallup's documented period of personal in-home, probability-cluster-of-10 interviewing.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1974,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's method review describes its regular pre-election House prediction series as personal in-home interviews with probability clusters of 10. It supplies an era method, not an exact-wave sample/window/design statement.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1972,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Probability sample in clusters of 10",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's named-period method is personal in-home interviews using probability clusters of 10: randomly selected first addresses and adjoining dwellings. The exact 25–26 November wave gives national electorate coverage and ballot-paper procedure separately.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1969,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": null,
+      "samplingTier": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. No wave-specific selection design or weighting is stated.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1966,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": null,
+      "samplingTier": null,
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
+      "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. The exact 18–20 November period and 2,100-person sample come from the ADA record and the contemporaneous election report, but selection design and weighting are not specified for this wave.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1961,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": null,
+      "samplingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+      "evidence": "Morgan's 1985 review describes personal in-home interviews for the Gallup series. The Herald's 8 December 1961 report states the sample (1,700, all States) and the weekend of fieldwork but not the interview method or selection design.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
+          "label": "Herald, 8 Dec 1961"
+        }
+      ]
+    },
+    {
+      "year": 1955,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+      "evidence": "Morgan's historical review says all Gallup polls until 1964 used interviewer quota sampling. The exact 1955-12-09 report identifies this final national wave, states its 2160-person nationwide sample and describes the undecided allocation, but does not supply the full selection design or a separate weighting procedure.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+          "label": "Daily News (Perth, WA), 1955-12-09"
+        },
+        {
+          "url": "https://auspoltracker.com/data/early-gallup/Morgan_1975_method-review.pdf",
+          "label": "Morgan historical method review, 1975, p. 5"
+        }
+      ]
+    },
+    {
+      "year": 1954,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "Morgan's 1975 review says Gallup used interviewer quota sampling until 1964, choosing people by economic type, age and sex. Experimental probability samples in marginal seats are not transferred to this nationwide final poll.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1951,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "The nationwide 1,700-person poll belongs to the pre-1964 interviewer quota era. Morgan defines those quotas by economic type, age and sex; national geographic coverage is not taken as probability sampling.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1949,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "The final national poll is in Gallup's pre-1964 quota era. Morgan's separate experimental probability samples in marginal seats must not be relabelled as this nationwide sample's design.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1946,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
+      "evidence": "The historical method review gives personal interviewing under interviewer quotas by economic type, age and sex, pre-1964. Nonresponses and six-State coverage do not supply a probability selection rule.",
+      "weighting": null,
+      "weightingTier": null
+    },
+    {
+      "year": 1943,
+      "firm": "Roy Morgan",
+      "mode": "Face-to-face",
+      "modeTier": "era",
+      "sampling": "Quota sample",
+      "samplingTier": "era",
+      "methodUrl": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+      "evidence": "Morgan's historical review says all Gallup polls until 1964 used interviewer quota sampling. The exact 1943-08-20 report identifies this final national wave but gives no stated sample size or full selection/weighting procedure.",
+      "weighting": null,
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+          "label": "Advertiser (Adelaide, SA), 1943-08-20"
+        },
+        {
+          "url": "https://auspoltracker.com/data/early-gallup/Morgan_1975_method-review.pdf",
+          "label": "Morgan historical method review, 1975, p. 5"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "year": 2013,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "Exact final table: telephone by trained interviewers in city and country, with 'Telephone numbers and the person within the household were selected at random'. Weighting follows separately.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "weightingQuote": "The data has been weighted to reflect the population distribution."
-  },
-  {
-   "year": 2013,
-   "firm": "AMR",
-   "mode": "Online",
-   "modeTier": "stated",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
-   "evidence": "The final table lists AMR online, n=1,101 on 30 August–2 September. A neighbouring AMR report names Online Research Unit sample but does not publish a complete selection mechanism.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2013,
-   "firm": "Galaxy",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": "Random telephone recruitment",
-   "samplingTier": "era",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
-   "evidence": "Goot's final table records Galaxy CATI and distinguishes live interviewer national polls from robo-polls in marginals. Bonham's era description says random telephone surveying before panel augmentation began in 2014.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "http://web.archive.org/web/20140125152704id_/http://www.galaxyresearch.com.au/2-4-september-2013/",
-   "weightingQuote": "The most recent survey was administered between 2-4 September 2013. The results are based on the opinions of 1,503 voters. The data has been weighted and projected to reflect the Australian population."
-  },
-  {
-   "year": 2013,
-   "firm": "ReachTEL",
-   "mode": "Automated telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
-   "evidence": "Exact release: automated telephone survey, and 'Telephone numbers and the person within the household were selected at random'. Subsequent weighting does not change this selection statement.",
-   "weighting": "Weighted on gender and age (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20130907161748id_/http://www.reachtel.com.au:80/blog/7-news-national-poll-5september13",
-   "weightingQuote": "This survey was conducted using an automated telephone based survey system among 3,512 voters. Telephone numbers and the person within the household were selected at random. The results have been weighted by gender and age to reflect the population according to ABS figures."
-  },
-  {
-   "year": 2013,
-   "firm": "Nielsen",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p309171/pdf/ch081.pdf",
-   "evidence": "Goot identifies the final Nielsen national poll as CATI; contemporary SMH reporting quotes Stirton on landline-only telephone polls conducted by trained interviewers. Census age/gender adjustment is not used to claim quota sampling.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2013,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Random invitations from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
-   "evidence": "Exact report: online 1–4 September. Your Source randomly selects adults from its Australia-wide panel with a 50/50 male/female aim. This is a panel invitation draw, not population-wide probability sampling.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20160304053432id_/http://essentialvision.com.au/documents/essential_report_130905.pdf",
-   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
-  },
-  {
-   "year": 2013,
-   "firm": "Roy Morgan",
-   "mode": "SMS, online, and telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20130909000722id_/http://www.roymorgan.com/findings/5169-morgan-poll-federal-election-2013-201309061457",
-   "evidence": "Finding 5169 calls this a multi-mode poll conducted over three nights 'via SMS, Online and telephone interviewing'. It does not establish channel shares or selection design.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2013,
-   "firm": "Lonergan",
-   "mode": "Automated telephone",
-   "modeTier": "stated",
-   "sampling": "Random telephone numbers (mobile only)",
-   "samplingTier": "era",
-   "methodUrl": "https://www.theguardian.com/world/2013/sep/06/two-party-preferred-vote-narrows",
-   "evidence": "The Guardian identifies voice-automated mobile-only telephone interviewing. Lonergan's campaign-era methodology says telephone numbers are randomly generated around exchanges, with one interview per household; that design description is period evidence.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2010,
-   "firm": "Essential",
-   "mode": "Online",
-   "sampling": "Random invitations from an online panel",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
-   "evidence": "Exact 10–15 August report: online. Your Source randomly selects adults from its Australian panel, targeting a 50/50 male/female split. This is a panel invitation draw, not general probability sampling.",
-   "weighting": "Weighted (method not stated)",
-   "weightingTier": "stated",
-   "weightingSource": "https://web.archive.org/web/20100820000000id_/http://www.essentialmedia.com.au/wp-content/themes/rockwell/documents/essential_report_160810.pdf",
-   "weightingQuote": "The data is weighted against Australian Bureau of Statistics (ABS) data."
-  },
-  {
-   "year": 2010,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20100907200640/http://www.roymorgan.com/news/polls/2010/4571/",
-   "evidence": "Finding 4571: special election-day telephone poll with 1,220 electors. It is not the earlier 18–19 August finding 4568, and the interviewer subtype and selection procedure are not disclosed.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2010,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "The historical table names the final 17–19 August wave and states telephone interviewing by trained interviewers, with telephone numbers and within-household respondents selected at random.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2010-08-21_page-1.pdf",
-     "label": "Weekend Australian, 21 Aug 2010 (NewsBank text PDF; reports 2,500)"
-    }
-   ]
-  },
-  {
-   "year": 2010,
-   "firm": "Galaxy",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": "Random telephone recruitment",
-   "samplingTier": "era",
-   "methodUrl": "https://press-files.anu.edu.au/downloads/press/p169031/pdf/ch06.pdf",
-   "evidence": "Goot lists Galaxy phone 17–18 August and telephone interviews unless otherwise indicated, separately labelling JWS auto. Bonham's pre-2014 account supports random telephone recruitment only as era evidence.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2007,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20071124000000id_/http://www.roymorgan.com/news/polls/2007/4251/",
-   "evidence": "Finding 4251: latest telephone Morgan poll, 23 November, n=2,115. Earlier face-to-face waves in the same release are separate; no selection design is stated.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2007,
-   "firm": "Galaxy",
-   "mode": "Telephone",
-   "modeTier": "era",
-   "sampling": "Random telephone recruitment",
-   "samplingTier": "era",
-   "methodUrl": "https://web.archive.org/web/20141009211920id_/http://kevinbonham.blogspot.com/2013/08/a-field-guide-to-australian-opinion.html",
-   "evidence": "Bonham's pre-mixed-method account says Galaxy polls primarily by random telephone surveying and dates panel augmentation to 2014. The 2007 final's exact live/IVR subtype is not documented.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2007,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "The historical table names the 20–22 November 2007 wave and says trained telephone interviewers, random telephone numbers and random within-household respondent selection.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2007-11-24_page-1.pdf",
-     "label": "Weekend Australian, 24 Nov 2007 (NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 2007,
-   "firm": "ACNielsen",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2007.pdf",
-   "evidence": "The exact-wave annual sheet says the poll is conducted on the telephone nationwide. Its footer redistributes the uncommitted but supplies no selection design.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2004,
-   "firm": "Galaxy",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": "Random telephone recruitment",
-   "samplingTier": "era",
-   "methodUrl": "http://web.archive.org/web/20120410172437id_/http://www.roymorgan.com/news/polls/2004/3796/",
-   "evidence": "Morgan identifies the exact 5–6 October telephone Galaxy poll. Bonham's contemporary-era guide says primarily random telephone surveying; the exact live/IVR subtype is not established.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2004,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "The historical table names the 6–7 October 2004 wave and says telephone interviewing by trained interviewers, with random telephone numbers and random household respondent selection.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2004-10-09_page-1.pdf",
-     "label": "Weekend Australian, 9 Oct 2004 (NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 2004,
-   "firm": "ACNielsen",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2004.pdf",
-   "evidence": "The exact-wave annual sheet says telephone nationwide. Geographical crosstabs and the general polling literature do not disclose this poll's respondent-selection mechanism.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2004,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20050927062557id_/http://www.roymorgan.com:80/news/polls/2004/3795/",
-   "evidence": "Headline and body say the final 7–8 October telephone poll, n=1,311. A footer inconsistently says face-to-face; the repeated body and contemporaneous review support telephone. No selection design is stated.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2001,
-   "firm": "ACNielsen",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "http://web.archive.org/web/20011213105844id_/http://www.acnielsen.com.au/en/pdf/mri/11/FVI7-8Nov01DetTble.PDF",
-   "evidence": "Exact detailed sheet: interviews 7–8 November 2001, n=2,024, 'conducted on the telephone nationwide'. Capital/rural reporting does not itself disclose a sample-selection design.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 2001,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "The historical table names the final 7–8 November wave and documents trained telephone interviewing, random numbers and random within-household selection.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_page-1.pdf",
-     "label": "Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_WeekendAustralian_2001-11-10_preferences-pollsters-page-22.pdf",
-     "label": "Companion analysis, Weekend Australian, 10 Nov 2001 (NewsBank text PDF)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_2002-07-02_page-2.pdf",
-     "label": "Newspoll table, 2 Jul 2002 (leaner wording; NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 2001,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20020720190918id_/http://www.roymorgan.com:80/polls/2001/3467/",
-   "evidence": "Finding 3467 explicitly says conducted face-to-face on 3–4 November, n=1,710. It does not establish a probability, quota or cluster selection rule.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1998,
-   "firm": "ARS",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot's final-polls table identifies ARS as CATI, landline only; Morgan's contemporaneous comparison also places ARS among the telephone rivals. No sample-selection design is published.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
-     "label": "Age, 5 Oct 1998"
-    }
-   ]
-  },
-  {
-   "year": 1998,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20020830124155id_/http://www.roymorgan.com:80/polls/1998/3133/index.html",
-   "evidence": "Finding 3133: election-day telephone interviews with 1,563 electors. This is distinct from the separate 30 September–1 October face-to-face wave; no selection design is supplied.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1998,
-   "firm": "ACNielsen",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
-   "evidence": "The annual table containing the exact 30 September–1 October column states telephone nationwide. Redistribution of the uncommitted is not sample-selection information. The Age's AgePoll box of 3 October 1998 (page 14) confirms the same wave: ACNielsen telephone poll nationwide over 30 September–1 October among 2,025 respondents aged over 18, margin of error 2%.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll1998.pdf",
-     "label": "ACNielsen table, 1998"
-    },
-    {
-     "url": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
-     "label": "The Age, 3 Oct 1998"
-    }
-   ]
-  },
-  {
-   "year": 1998,
-   "firm": "Quadrant",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-   "evidence": "Goot's final-polls table identifies Quadrant as CATI, landline only; Goot's 1998 chapter and Morgan's contemporaneous comparison also say phone/telephone. No selection design is stated. The Canberra Times' 2 October 1998 roundup reports a national Quadrant poll as Labor 43, Coalition 41, without a sample size or undecided treatment. The Courier-Mail's own 1 October front page gives that same primary split and Labor 51 / Coalition 49 on two-party, for Monday–Tuesday 28–29 September, matching the separately recorded 29 September wave. It does not supply a sample, mode, selection design, weighting or undecided treatment. Those earlier accounts are distinct from Morgan's retrospective 42/42 for 30 September–1 October and do not replace its printed party cells or their unusual total.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
-     "label": "Age, 5 Oct 1998"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf",
-     "label": "Courier-Mail, 1 Oct 1998 (28–29 Sep poll; NewsBank text PDF)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Quadrant_CanberraTimes_1998-10-02_page-11.pdf",
-     "label": "Canberra Times, 2 Oct 1998 (NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 1998,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "sampling": "Random telephone numbers and respondent selection",
-   "modeTier": "stated",
-   "samplingTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20131008053515id_/http://resources.news.com.au/files/2013/09/07/1226713/866636-aus-news-file-federal-newspoll-130907.pdf",
-   "evidence": "The historical table names the 30 September–1 October final wave and says trained telephone interviewers, random telephone numbers and random household respondent selection. Coverage does not establish stratification.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
-     "label": "The Australian, 3 Oct 1998 (NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 1996,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://web.archive.org/web/20010216171445id_/http://www.roymorgan.com.au:80/polls/1996/2885/index.html",
-   "evidence": "Morgan's Table 3 marks the final 1 March wave '*' for telephone survey (n=1,535), distinguishing the later election-day face-to-face poll. No respondent-selection design is specified.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1996,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": "Random telephone numbers and respondent selection",
-   "samplingTier": "era",
-   "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
-   "evidence": "The inquiry's final-poll table identifies CATI, landline only. The pre-2014 telephone interviewer methodology gives random numbers and random within-household respondent selection as an era match, not an exact-wave table design.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1990,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face and telephone",
-   "modeTier": "era",
-   "sampling": null,
-   "weighting": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "evidence": "Morgan's July 1990 Appendix B Table 2 identifies the Friday-night Morgan Gallup/Nine wave on 23 March and prints its primaries, but not this wave's interview mode. The 17 March Canberra Times reports the distinct 10–11 March Bulletin wave with interviews 'conducted face-to-face and over the telephone on March 10-11'. The mixed-mode entry is explicitly era-only, not a claim that this exact wave used either or both channels. Earlier waves' samples are not transferred, and telephone alone is not assumed. Morgan's own later table reads ALP 40, Coalition 42 and Democrats 14; the contemporaneous 31 March Canberra Times instead says 39.5, 42.5 and 13.5. The 24 March SMH report has Coalition 42, Labor 39.5, Democrats 13.5 and Others 5, after 21–22 March telephone fieldwork, differing on both date and figures. Those contemporary variants are retained, not harmonised or used as the retrospective row's exact-wave mode. Exact-wave sample, selection design, weighting and undecided treatment are unstated.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
-     "label": "SMH, 24 Mar 1990 (21–22 Mar Morgan report; NewsBank text PDF)"
-    },
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-     "label": "Morgan, 1990 final-poll table"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/120885810",
-     "label": "Canberra Times, 17 March 1990 (mixed-mode era evidence)"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/120887378",
-     "label": "Canberra Times, 24 March 1990"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/120889445",
-     "label": "Canberra Times, 31 March 1990 (documented discrepancy)"
-    }
-   ]
-  },
-  {
-   "year": 1990,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "modeTier": "era",
-   "sampling": null,
-   "weighting": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "evidence": "The exact March wave did not state its interview mode. For period evidence, the 16 December 1989 Canberra Times methods panel explicitly lists national Newspoll fieldwork of 1–3 and 8–10 December: 'Method: telephone. Sample: 2288. Coverage:-National.' This supports telephone as an era characteristic, not an exact-wave claim; the 2,288 sample is not reused here. Morgan's Table 2 gives fieldwork 20–22 March while the contemporaneous Canberra Times gives Tuesday and Wednesday nights (20–21 March), and that discrepancy is retained. The March wave's 'almost 2,000' sample remains textual. Respondent selection, weighting and undecided treatment are unstated for this wave.",
-   "sources": [
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-     "label": "Morgan's 1990 final-poll table"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/120887629",
-     "label": "Canberra Times, 24 March 1990"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/120866974",
-     "label": "Canberra Times, 16 December 1989 (telephone mode, era evidence)"
-    }
-   ]
-  },
-  {
-   "year": 1990,
-   "firm": "AGB McNair",
-   "mode": "Telephone",
-   "modeTier": "era",
-   "sampling": null,
-   "weighting": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-   "evidence": "Morgan's Appendix B Table 2 gives AGB McNair's Mirror/Melbourne Herald final primaries on 22 March 1990 but no interview mode. The contemporaneous Canberra Times of 21 February describes that house's Melbourne Herald wave as 'conducted by phone last Saturday'. This is era-only evidence, not a documented March mode. Its different February figures and 11% undecided are not transferred to the final wave. The exact-wave sample, selection design, weighting and undecided treatment remain unstated.",
-   "sources": [
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-     "label": "Morgan, 1990 final-poll table"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/131180529",
-     "label": "Canberra Times, 21 February 1990 (telephone mode, era evidence)"
-    }
-   ]
-  },
-  {
-   "year": 1990,
-   "firm": "Saulwick",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": null,
-   "weighting": null,
-   "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
-   "evidence": "Morgan's Appendix B Table 2 preserves Saulwick's final printed primaries on 23 March 1990 and their total of 99. The contemporaneous SMH article describes this same final wave as a 'national telephone poll of 2,000 voters', establishing its exact sample and telephone mode. Its selection design, weighting and undecided treatment remain unstated, and the printed 99 is not completed with an invented point. The separate 26 February wave's n=1,000 and 6% undecided are not transferred.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf",
-     "label": "SMH, 24 Mar 1990 (NewsBank text PDF)"
-    },
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-     "label": "Morgan, 1990 final-poll table"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/131182400",
-     "label": "Canberra Times, 28 February 1990 (earlier wave)"
-    }
-   ]
-  },
-  {
-   "year": 1993,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
-   "evidence": "Morgan's contemporaneous 1993 presentation describes this late campaign series as national telephone interviewing. The Age's 13 March front-page report independently dates the final wave to Wednesday–Thursday 10–11 March and gives its printed figures, but no exact sample size or undecided treatment. No separate selection design is published for the final row.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
-     "label": "Morgan, 1993"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
-     "label": "The Age, 13 Mar 1993"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
-     "label": "The Age, 13 Mar 1993 (final-wave dates; NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 1993,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": "Random sample",
-   "samplingTier": "era",
-   "methodUrl": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
-   "evidence": "The 2019 inquiry identifies 1993-final Newspoll as CATI, landline only. A 27 March 1993 report describes telephone interviews with random subjects, supporting only an era design label for the final wave.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
-     "label": "Herald, 15 Mar 1993"
-    },
-    {
-     "url": "https://trove.nla.gov.au/newspaper/article/127204689",
-     "label": "Trove, 27 Mar 1993"
-    }
-   ]
-  },
-  {
-   "year": 1993,
-   "firm": "Saulwick",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
-   "evidence": "Goot records Saulwick as CATI, landline only. The Herald's own 'About the poll' box (SMH 13 March 1993, p8) states the method as telephone, coverage national, and does not describe a selection design. His contemporaneous AFR review puts the last wave on Friday evening. The same-day Age front page gives the primary split as Labor 46, Coalition 44 and says 12% were initially undecided, then 6% couldn't say after being pressed for a lean, with that residue distributed in proportion to stated party support. That 46/44 primary split matches the SMH table, but the 6% residual differs from Muller's about 8%. Both accounts are retained without altering n=1,000 or merging the different undecided accounts.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
-     "label": "Herald, 13 Mar 1993"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Newspoll_SMH_1993-03-15_page-10.pdf",
-     "label": "Herald, 15 Mar 1993"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
-     "label": "The Age, 13 Mar 1993 (p16)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1993-03-13_page-1.pdf",
-     "label": "The Age, 13 Mar 1993 (front page; NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 1993,
-   "firm": "AGB McNair",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
-   "evidence": "Goot's table explicitly identifies the 1993 AGB poll as CATI, landline only. The same-day SMH analysis identifies the Nine Network AGB poll as Coalition 50.5% to Labor 49.5% and its companion commentary reports about 7% undecided. Neither source establishes a numerical allocation rule or selection design for the primary figures.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf",
-     "label": "The Age, 13 Mar 1993"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_SMH_1993-03-13_page-8.pdf",
-     "label": "Herald, 13 Mar 1993"
-    },
-    {
-     "url": "https://www.academia.edu/figures/45506816/table-2-error-in-estimates-of-the-liberal-national-party",
-     "label": "Goot, Table 2"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Muller_TheAge_1993-03-13_page-16.pdf",
-     "label": "The Age, 13 Mar 1993 (p16)"
-    }
-   ]
-  },
-  {
-   "year": 1984,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "stated",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's 1985 exact-year account places the 3,415-person poll under personal interviews. The same review describes face-to-face in-home interviewing with probability clusters of 10; the latter is era context.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1983,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
-   "evidence": "Telephone, Thursday night 3 March 1983 (SMH, 5 March, p1). The 1,288 voters were in Sydney, Melbourne, Brisbane and Perth only, and the result was adjusted to give a national voting intention figure. Morgan's retrospective appendix also labels this special poll '(tel)'; it should not inherit the ordinary face-to-face probability-cluster method. No selection design or weighting scheme is published.",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1983-03-05_page-1.pdf",
-     "label": "Herald, 5 Mar 1983"
-    },
-    {
-     "url": "https://nla.gov.au/nla.obj-1604878659",
-     "label": "Bulletin, 15 Mar 1983"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1983-03-05_page-14.pdf",
-     "label": "The Age, 5 Mar 1983"
-    }
-   ]
-  },
-  {
-   "year": 1980,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's 1985 election-method review describes this period of Morgan Gallup as face-to-face in-home personal interviews with probability clusters of 10. The contemporaneous wave report dates last weekend but does not repeat the method.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1980,
-   "firm": "Saulwick",
-   "mode": null,
-   "modeTier": null,
-   "sampling": "Stratified probability sample (archive); all six states and the ACT, excluding the Northern Territory",
-   "samplingTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
-   "evidence": "The original Age, 17 October 1980, labels this study AGE POLL; the University of Melbourne's 30th Age Poll record for September and October 1980 places it in Irving Saulwick's collection and describes stratified-probability household sampling. Page 1 publishes 49.6 ALP, 40.8 Liberal-NCP, 9.0 Democrats, 0.6 others and a 54.2/45.8 two-party estimate, conditional on redistributing don't-knows in line with other voters' preferences. Page 4 gives the 2,000-person sample and 11–12 October base fieldwork in all six states and the ACT, every electorate except the Northern Territory. A separate 229-person re-interview followed on Wednesday 15 October; 8% of that subgroup did not know how they would vote. Neither the full-wave don't-know share, interview mode, weighting nor the two-party allocation rule is given. The Canberra Times of 18 October attributes the same figures to the Sydney Morning Herald, which printed the Age Poll as Fairfax's own; it is the same sample, not a second wave. McNair Gallup's separate 49/43 and 53/47 is filed on its own.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-1-poll-focus.jpg",
-     "label": "The Age, 17 Oct 1980, p1 (Age Poll voting figures; Google News crop)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_AgePoll_1980-10-17_page-4-sample-focus.jpg",
-     "label": "The Age, 17 Oct 1980, p4 (n=2,000 and 11–12 Oct; Google News crop)"
-    },
-    {
-     "url": "https://archives.library.unimelb.edu.au/nodes/view/327678",
-     "label": "Melbourne Archives: September and October 1980 Age Poll"
-    },
-    {
-     "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-     "label": "Canberra Times, 18 Oct 1980 (roundup of the four polls; Trove scan)"
-    }
-   ]
-  },
-  {
-   "year": 1977,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "The final wave was sampled on the weekend before the election and followed up by re-interviews during the week (Age, 12 Dec 1977). Its face-to-face in-home design is Morgan Gallup's era method (1985 review); the report gives no sample size or selection design for this wave.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-     "label": "Morgan, 1985 review"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
-     "label": "The Age, 12 Dec 1977"
-    }
-   ]
-  },
-  {
-   "year": 1975,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "The final 6 December wave is distinct from the election-day telephone survey and belongs to Morgan Gallup's documented period of personal in-home, probability-cluster-of-10 interviewing.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1974,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's method review describes its regular pre-election House prediction series as personal in-home interviews with probability clusters of 10. It supplies an era method, not an exact-wave sample/window/design statement.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1972,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Probability sample in clusters of 10",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's named-period method is personal in-home interviews using probability clusters of 10: randomly selected first addresses and adjoining dwellings. The exact 25–26 November wave gives national electorate coverage and ballot-paper procedure separately.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1969,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": null,
-   "samplingTier": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. No wave-specific selection design or weighting is stated.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1966,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": null,
-   "samplingTier": null,
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14045241/19850901-1.pdf",
-   "evidence": "Morgan's 1985 review describes personal in-home interviews for this final-election polling series. The exact 18–20 November period and 2,100-person sample come from the ADA record and the contemporaneous election report, but selection design and weighting are not specified for this wave.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1954,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Quota sample",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
-   "evidence": "Morgan's 1975 review says Gallup used interviewer quota sampling until 1964, choosing people by economic type, age and sex. Experimental probability samples in marginal seats are not transferred to this nationwide final poll.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1951,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Quota sample",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
-   "evidence": "The nationwide 1,700-person poll belongs to the pre-1964 interviewer quota era. Morgan defines those quotas by economic type, age and sex; national geographic coverage is not taken as probability sampling.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1949,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Quota sample",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
-   "evidence": "The final national poll is in Gallup's pre-1964 quota era. Morgan's separate experimental probability samples in marginal seats must not be relabelled as this nationwide sample's design.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1946,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": "Quota sample",
-   "samplingTier": "era",
-   "methodUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050755/19751202-1.pdf",
-   "evidence": "The historical method review gives personal interviewing under interviewer quotas by economic type, age and sex, pre-1964. Nonresponses and six-State coverage do not supply a probability selection rule.",
-   "weighting": null,
-   "weightingTier": null
-  },
-  {
-   "year": 1987,
-   "firm": "Roy Morgan",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-     "label": "Herald, 13 Jul 1987"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-11_page-1.pdf",
-     "label": "Herald, 11 Jul 1987"
-    },
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_SMH_1987-07-10_page-10.pdf",
-     "label": "Herald, 10 Jul 1987"
-    }
-   ]
-  },
-  {
-   "year": 1987,
-   "firm": "Newspoll",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": null,
-   "weighting": "Weighted",
-   "weightingTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-     "label": "Herald, 13 Jul 1987"
-    }
-   ]
-  },
-  {
-   "year": 1987,
-   "firm": "McNair Anderson",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-     "label": "Herald, 13 Jul 1987"
-    }
-   ]
-  },
-  {
-   "year": 1987,
-   "firm": "Saulwick",
-   "mode": "Telephone",
-   "modeTier": "stated",
-   "sampling": null,
-   "weighting": "Weighted",
-   "weightingTier": "stated",
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-   "evidence": "The Herald's 13 July 1987 table footnote: all final surveys were by phone except McNair Anderson's election-day exit poll. It gives no selection design. Weighting is the table's own 'weighted results' label.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1987-07-13_page-11.pdf",
-     "label": "Herald, 13 Jul 1987"
-    }
-   ]
-  },
-  {
-   "year": 1961,
-   "firm": "Roy Morgan",
-   "mode": "Face-to-face",
-   "modeTier": "era",
-   "sampling": null,
-   "samplingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
-   "evidence": "Morgan's 1985 review describes personal in-home interviews for the Gallup series. The Herald's 8 December 1961 report states the sample (1,700, all States) and the weekend of fieldwork but not the interview method or selection design.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Gallup_SMH_1961-12-08_page-1.pdf",
-     "label": "Herald, 8 Dec 1961"
-    }
-   ]
-  },
-  {
-   "year": 1996,
-   "firm": "AGB McNair",
-   "mode": "Telephone",
-   "modeTier": "era",
-   "sampling": null,
-   "samplingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
-   "evidence": "AGB McNair's polls for the Herald were telephone surveys; the Herald's Parramatta box of the same page states telephone for its seat poll. The national poll's selection design and weighting are not described. The Age's 1 March 1996 AgePoll table (page 65, hosted here) shows the 26–29 February wave as Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1 and 47/53 on two-party, with no undecided line; it prints no interview mode or weighting. The Age's 2 March front page separately reports a 1 March last-night poll of 1,525, Labor 49 / Coalition 51 on two-party, with primary figures ALP 41, Coalition 45, Democrats 8, Greens 2 and Independents/Others 3. Its sample and figures are recorded as a separate last-night reading, not transferred to the four-night aggregate.",
-   "weighting": null,
-   "weightingTier": null,
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-01_page-28.pdf",
-     "label": "Herald, 1 Mar 1996"
-    },
-    {
-     "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
-     "label": "Herald, 2 Mar 1996"
-    },
-    {
-     "url": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-04_page-49.pdf",
-     "label": "Herald, 4 Mar 1996"
-    },
-    {
-     "url": "https://auspoltracker.com/data/AGB-McNair_TheAge_1996-03-01_page-65.pdf",
-     "label": "Age, 1 Mar 1996"
-    },
-    {
-     "url": "https://auspoltracker.com/data/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
-     "label": "The Age, 2 Mar 1996 (last-night wave; NewsBank text PDF)"
-    }
-   ]
-  },
-  {
-   "year": 1983,
-   "firm": "ANOP",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for ANOP. The poll covers voters in the capital cities only. The Bulletin's 15 March post-election comparison instead prints ALP 51.5, L-NCP 42, Democrats 5 and Others 1.5 for ANOP on 27–28 February, while the Herald has 53.5, 40, 5.5 and 1. Those differing published figures are retained rather than averaged or silently reconciled.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-     "label": "Herald, 4 Mar 1983"
-    },
-    {
-     "url": "https://nla.gov.au/nla.obj-1604878659",
-     "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
-    }
-   ]
-  },
-  {
-   "year": 1983,
-   "firm": "Spectrum",
-   "mode": "Telephone",
-   "modeTier": "era",
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for Spectrum. Its 27 February party shares are ALP 49, L-NCP 39, Democrats 4 and Others 1, totalling 93 with 7% undecided. The Bulletin's 15 March post-election comparison separately identifies an Australian telephone survey conducted on 2 March, with ALP 52, L-NCP 42, Democrats 5 and Others 1. That differs in its reported date and figures from the Herald's 27 February table, whose sample is 2,000 with 7% undecided. The 2 March telephone description supplies period-only evidence of the mode, not an exact mode assignment or an undecided treatment for the selected 27 February wave. Its different figures are retained as a separate report, not used to transfer a sample or votes between waves.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-     "label": "Herald, 4 Mar 1983"
-    },
-    {
-     "url": "https://nla.gov.au/nla.obj-1604878659",
-     "label": "Bulletin, 15 Mar 1983 (separate 2 Mar Spectrum telephone report)"
-    }
-   ]
-  },
-  {
-   "year": 1983,
-   "firm": "McNair Anderson",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-   "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson. The Bulletin's 15 March comparison prints ALP 51, L-NCP 43, Democrats 5 and Others 1 for McNair/APOP, whereas the Herald has 52, 41 and 7, with Others blank and others and undecided distributed. Those different published reports remain distinct; neither is used to rewrite the other's chosen figures.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-     "label": "Herald, 4 Mar 1983"
-    },
-    {
-     "url": "https://nla.gov.au/nla.obj-1604878659",
-     "label": "Bulletin, 15 Mar 1983 (post-election comparison)"
-    }
-   ]
-  },
-  {
-   "year": 1977,
-   "firm": "ANOP",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
-   "evidence": "The Age's 12 December 1977 round-up gives ANOP's fieldwork dates (1–2 December) but no interview mode, selection design or weighting.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
-     "label": "Age, 12 Dec 1977"
-    }
-   ]
-  },
-  {
-   "year": 1977,
-   "firm": "McNair Anderson",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
-   "evidence": "The Age's 12 December 1977 round-up says the Gallup Poll sampled the weekend before the election; it does not state the interview mode, selection design or weighting.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/RoyMorgan_TheAge_1977-12-12_page-15.pdf",
-     "label": "Age, 12 Dec 1977"
-    }
-   ]
-  },
-  {
-   "year": 1977,
-   "firm": "Saulwick",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
-   "evidence": "The Age's 9 December 1977 report describes a weekend interview round and a Wednesday re-interview of 228 voters; it does not state the interview mode, selection design or weighting.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/Saulwick_TheAge_1977-12-09_page-1.pdf",
-     "label": "Age, 9 Dec 1977"
-    }
-   ]
-  },
-  {
-   "year": 1980,
-   "firm": "McNair Anderson",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-   "evidence": "The Canberra Times of 18 October 1980 (page 18) and the Herald of 17 October (page 1) report the McNair Gallup vote figures but no interview mode, selection design, weighting, sample size or fieldwork dates. Goot (2021) says the 1980 polls were all face-to-face, some with telephone top-ups; that is not attributed to this poll.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/McNairAnderson_CanberraTimes_1980-10-18_page-18.pdf",
-     "label": "Canberra Times, 18 Oct 1980, p18 (Trove scan)"
-    },
-    {
-     "url": "https://auspoltracker.com/data/Polls_SMH_1980-10-17_page-1.pdf",
-     "label": "Herald, 17 Oct 1980, p1 (scan hosted here)"
-    }
-   ]
-  },
-  {
-   "year": 1998,
-   "firm": "Roy Morgan (face-to-face)",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
-   "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The face-to-face label comes only from that firm name: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan. Interview mode is therefore not stated here.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
-     "label": "Hirst's database (aeforecasts mirror), file hosted here"
-    }
-   ]
-  },
-  {
-   "year": 1984,
-   "firm": "McNair Anderson",
-   "mode": null,
-   "modeTier": null,
-   "sampling": null,
-   "weighting": null,
-   "weightingTier": null,
-   "methodUrl": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
-   "evidence": "The Canberra Times of 29 November 1984 (page 1) reports the Australian Public Opinion Polls vote figures but no interview mode, selection design, weighting or sample size.",
-   "sources": [
-    {
-     "url": "https://auspoltracker.com/data/CanberraTimes_1984-11-29_page-1_polls.pdf",
-     "label": "Canberra Times, 29 Nov 1984, p1 (Trove scan)"
-    }
-   ]
-  }
- ]
+  ]
 }

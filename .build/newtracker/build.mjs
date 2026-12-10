@@ -668,13 +668,13 @@ const basisClause = (v) => v.basis === "imp" ? " on implied preference flows" : 
    cycle-source rows
    (one key per past term; the Now term is never among them) so a new
    Past-cycles term renumbers or re-dates the copy on its own. Spelled out
-   to thirty-one – the 1943-58 batch extension already sits the count
+   to thirty-two – the 1940–58 batch extension already sits the count
    there, and the digit fallback covers whatever comes after. */
 const CYCLE_COUNT_WORDS = ["zero","one","two","three","four","five","six","seven","eight","nine","ten",
                            "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen",
                            "eighteen","nineteen","twenty","twenty-one","twenty-two","twenty-three",
                            "twenty-four","twenty-five","twenty-six","twenty-seven","twenty-eight",
-                           "twenty-nine","thirty","thirty-one"];
+                           "twenty-nine","thirty","thirty-one","thirty-two"];
 /* Called from the meta description and the static summary –
    ~240KB of JSON parsed once, not per call. cycle-source.json is gen-data's
    last word for the whole build, so neither can move mid-run. */

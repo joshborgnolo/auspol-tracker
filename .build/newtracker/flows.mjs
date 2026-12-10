@@ -142,12 +142,12 @@ export const makeImpliedAlp2pp = (flow, threeCorner = 0) => (p) => {
       at the election that OPENED the cycle (LEF: constants of election E
       serve the polls of the E→E+1 cycle, never E's own).
    2. The constants were calibrated per election against that election's
-      published national 2PP† (AEC/published: 1943 58.2, 1946 54.1, 1949
+      published national 2PP† (AEC/published: 1940 50.3, 1943 58.2, 1946 54.1, 1949
       49.0, 1951 49.3, 1954 50.7, 1955 45.8, 1958 45.9, 1961 50.5, 1963
       47.4, 1966 43.1, 1969 50.2, 1972 52.7, 1974 51.7, 1975 44.3, 1977
       45.4, 1980 49.6, 1983 53.23, 1984 51.77, 1987 50.83, ALP share)
       using national primaries from the pappubahry election-statistics
-      dataset (the 1943–58 additions from the election articles' results
+      dataset (the 1940–58 additions from the election articles' results
       tables, Psephos-derived, UAP/Country folded into the Coalition the
       way Liberal/Country already were): f_oth pinned at 0.45 (the stable
       solved value for the genuine minor/independent remainder in the
@@ -155,15 +155,17 @@ export const makeImpliedAlp2pp = (flow, threeCorner = 0) => (p) => {
       from 1977) solved per election, DLP pinned at 0.27 in the Democrat
       era (its vote was ≤1.4% and collapsing – the pooled DLP-era
       estimate). Before the DLP there is no headline minor to solve, so
-      the 1943–1954 sets solve f_oth itself, the one free constant, so
+      the 1940–1954 sets solve f_oth itself, the one free constant, so
       each set reproduces its own election exactly. The solved values
-      swing (0.27 to 0.82) because "others" was 2–7% of the vote and a
+      swing (0.27 to 0.82) because "others" was 2–17% of the vote and a
       0.1-point rounding in the 2PP moves the flow by up to 0.05.
       † The AEC did no full distribution of preferences before 1984, so
         every pre-1984 figure here is an estimate (the 1949–1980 series is
         the Parliamentary Library's); the AEC lists none before 1949, and
-        the 1943/1946 figures are the published Mackerras estimates,
-        which carry wider tolerance with them.
+        the 1940/1943/1946 figures are the published Mackerras estimates,
+        which carry wider tolerance with them. The 1940 set's +4.08
+        right-edge miss is documented rather than hidden in the usual
+        average-error figures, and must never count as estimator error.
    3. Two structural breaks get explicit assumptions instead of a solved
       flow. The 1977 Democrat debut (Bonham's "completely obvious at the
       time" case): no prior Democrat flow exists, so the 1975 set carries
@@ -178,16 +180,20 @@ export const makeImpliedAlp2pp = (flow, threeCorner = 0) => (p) => {
    the set's constants applied to the CLOSING election's actual primaries
    vs that election's official 2PP, in ALP points. Bonham's test of
    last-election flows starts in 1955 and reports an AVERAGE miss of about
-   0.6 for 1955-80 (not a bound); every set but two misses by less than
-   that; the two that miss by more – 1943's
-   others were a 12% independent vote plus splinter Labor, which broke
-   nothing like 1946's, and 1951's 0.82 overshoots 1954 – and the bt
-   field records each miss as it stands; the cyclePollBases notes quote
-   it to the reader instead of the budget line. The implied
+   0.6 for 1955-80 (not a bound); that period's era misses are the ones
+   that average0.6. The exceptions outside it include 1940's +4.08:
+   the pre-1949 2PP endpoints are estimates and the others are 16–20%
+   of the vote, so the solved constant is especially source-sensitive.
+   The other two noted exceptions are 1943's
+   others – a 12% independent vote plus splinter Labor – and 1951's 0.82
+   overshooting 1954. The bt field records each miss as it stands; the
+   cyclePollBases notes quote the relevant pre-1987 estimated-basis
+   limitation to the reader instead of a single budget line. The implied
    figure is tagged per row with `tppEra` (the opening election year, i.e.
    the key below), and validate.mjs inverts era rows against THESE
    constants instead of the 2025 set. */
 export const FLOW_ERAS = Object.freeze({
+  1940: { oth: 0.6302, bt: 4.08 },
   1943: { oth: 0.4213, bt: -1.59 },
   1946: { oth: 0.6611, bt: -0.53 },
   1949: { oth: 0.8032, bt: -0.04 },

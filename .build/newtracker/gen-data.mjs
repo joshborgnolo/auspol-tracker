@@ -9413,6 +9413,14 @@ const CYC_META = JUR ? jurCycles() : [
      aeforecasts mirror's first federal row is 1943-06-01). Approval
      buckets stay empty this far back (no Gallup-audited PM ratings),
      which the approval consumers tolerate. */
+  /* Menzies handed the Coalition premiership to Fadden on 29 Aug 1941;
+     Curtin took Labor into government on 7 Oct. gov/opp remain the sides
+     that OPENED the term, the same convention as 1974's dismissal:
+     there is no promise that one side governed the whole time. APH
+     Appendix 4 dates Fadden's opposition leadership from 8 Oct 1941. */
+  { year: 1940, gov: "lnp", opp: "alp", pm: "Menzies → Fadden → Curtin", lead: "Menzies", oppLead: "Curtin → Fadden", eDate: "1940-09-21", src: 1943, appr: 1940,
+    pmSpl: { isos: ["1941-08-29", "1941-10-07"], names: ["Menzies", "Fadden", "Curtin"] },
+    oppSpl: { iso: "1941-10-08", names: ["Curtin", "Fadden"] } },
   /* Curtin died in office 5 Jul 1945; Forde's eight-day caretaker stint is
      folded into the handover the way no other row itemises a week-long
      commission. Fadden led the Coalition into the 1943 election and stood
@@ -11528,10 +11536,11 @@ const troveByTerm = (() => {
                 short of 100 beyond rounding (under 98, validate.mjs §8c's
                 tolerance) in a firm×term cyclePollBases declares
                 {undecided: true} – Essential and Ipsos 2019–25 and three
-                single polls. A basis can cover a house's whole term but be
-                declared for one poll (Resolve's 97), so a row that adds to
-                98–102 is rounding, never 1–2% undecided. With und the row
-                adds to 100;
+                single polls. Where an early Gallup source explicitly prints
+                a raw undecided share, p.und on that row takes precedence;
+                it is not a residual inferred from every short total.
+                A basis can cover a house's whole term but be declared for one
+                poll (Resolve's 97), so a row that adds to 98–102 is rounding, never 1–2% undecided. With und the row adds to 100;
      sum        the row's total, when it misses 100 by more than rounding
                 with no undecided basis – the source's own shortfall or
                 excess, never read as undecided.
@@ -11543,6 +11552,7 @@ const CYC_BASES = D.cyclePollBases || {};
 const CYC_LANES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
 const cycRowBase = (p, c) => {
   if (p.firm === "Election" || p.alp == null || p.lnp == null) return {};
+  if (p.und != null) return { und: p.und };
   if (p.tppEra == null && p.oth == null && (p.grn == null || p.onp == null)) return {};
   const sum = CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
   const b = CYC_BASES[c.src + "|" + p.firm];
@@ -11562,6 +11572,10 @@ for (const c of CYC_META) {
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}), ...base,
+      ...(p.undBasis ? { undBasis: p.undBasis } : {}),
+      ...(p.sourceNote ? { sourceNote: p.sourceNote } : {}),
+      ...(p.raw ? { raw: p.raw } : {}),
+      ...(p.url ? { url: p.url } : {}),
       tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
       // the figure the term's line is built from (cycleTppImp): each wave's
       // primaries at the opening election's flows; the house's own published

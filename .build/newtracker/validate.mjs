@@ -725,6 +725,12 @@ export function validate(D) {
       }
       if (p.dateStart != null && (!validISO(p.dateStart) || p.dateStart > p.date))
         errors.push({ type: "fieldwork-dates", poll: where, detail: `dateStart ${p.dateStart} must be a real day no later than ${p.date}` });
+      if (p.und != null && !(Number.isFinite(p.und) && p.und >= 0 && p.und <= 30))
+        errors.push({ type: "und-range", poll: where, detail: `und = ${p.und} (bounds 0–30; printed historical undecided only)` });
+      if (p.undBasis != null && p.undBasis !== "raw")
+        errors.push({ type: "und-basis", poll: where, detail: `undBasis = ${p.undBasis} (only raw)` });
+      if (p.undBasis === "raw" && (!p.raw || !Number.isFinite(p.raw.alp) || !Number.isFinite(p.raw.lnp) || p.und == null))
+        errors.push({ type: "und-basis", poll: where, detail: "raw undecided requires its raw primaries and und share" });
       if (p.sample != null && !(Number.isInteger(p.sample) && p.sample > 0))
         errors.push({ type: "sample-shape", poll: where, detail: `sample = ${p.sample}` });
       if (p.sampleEff != null && (!(p.sampleEff > 0) || p.sampleEff > p.sample))

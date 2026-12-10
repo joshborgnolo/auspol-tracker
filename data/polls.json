@@ -109,55 +109,15 @@
     }
   },
   "elections": {
-    "e2007": {
-      "date": "2007-11-24",
-      "lnp": 42.09,
-      "alp": 43.38,
-      "grn": 7.8,
-      "onp": null,
-      "oth": 6.7,
-      "tpp_lnp": 47.3,
-      "tpp_alp": 52.7
-    },
-    "e2010": {
-      "date": "2010-08-21",
-      "lnp": 43.32,
-      "alp": 37.99,
-      "grn": 11.8,
-      "onp": null,
-      "oth": 7,
-      "tpp_lnp": 49.9,
-      "tpp_alp": 50.1
-    },
-    "e2013": {
-      "date": "2013-09-07",
-      "lnp": 45.55,
-      "alp": 33.38,
-      "grn": 8.7,
-      "onp": null,
-      "oth": 12.3,
-      "tpp_lnp": 53.5,
-      "tpp_alp": 46.5
-    },
-    "e2016": {
-      "date": "2016-07-02",
-      "lnp": 42.04,
-      "alp": 34.73,
-      "grn": 10.2,
-      "onp": 1.3,
-      "oth": 11.8,
-      "tpp_lnp": 50.4,
-      "tpp_alp": 49.6
-    },
-    "e2019": {
-      "date": "2019-05-18",
-      "lnp": 41.44,
-      "alp": 33.34,
-      "grn": 10.4,
-      "onp": 3.08,
-      "oth": 11.74,
-      "tpp_lnp": 51.53,
-      "tpp_alp": 48.47
+    "e2025": {
+      "date": "2025-05-03",
+      "lnp": 31.82,
+      "alp": 34.56,
+      "grn": 12.2,
+      "onp": 6.4,
+      "oth": 15,
+      "tpp_lnp": 44.8,
+      "tpp_alp": 55.2
     },
     "e2022": {
       "date": "2022-05-21",
@@ -169,15 +129,55 @@
       "tpp_lnp": 47.9,
       "tpp_alp": 52.1
     },
-    "e2025": {
-      "date": "2025-05-03",
-      "lnp": 31.82,
-      "alp": 34.56,
-      "grn": 12.2,
-      "onp": 6.4,
-      "oth": 15,
-      "tpp_lnp": 44.8,
-      "tpp_alp": 55.2
+    "e2019": {
+      "date": "2019-05-18",
+      "lnp": 41.44,
+      "alp": 33.34,
+      "grn": 10.4,
+      "onp": 3.08,
+      "oth": 11.74,
+      "tpp_lnp": 51.53,
+      "tpp_alp": 48.47
+    },
+    "e2016": {
+      "date": "2016-07-02",
+      "lnp": 42.04,
+      "alp": 34.73,
+      "grn": 10.2,
+      "onp": 1.3,
+      "oth": 11.8,
+      "tpp_lnp": 50.4,
+      "tpp_alp": 49.6
+    },
+    "e2013": {
+      "date": "2013-09-07",
+      "lnp": 45.55,
+      "alp": 33.38,
+      "grn": 8.7,
+      "onp": null,
+      "oth": 12.3,
+      "tpp_lnp": 53.5,
+      "tpp_alp": 46.5
+    },
+    "e2010": {
+      "date": "2010-08-21",
+      "lnp": 43.32,
+      "alp": 37.99,
+      "grn": 11.8,
+      "onp": null,
+      "oth": 7,
+      "tpp_lnp": 49.9,
+      "tpp_alp": 50.1
+    },
+    "e2007": {
+      "date": "2007-11-24",
+      "lnp": 42.09,
+      "alp": 43.38,
+      "grn": 7.8,
+      "onp": null,
+      "oth": 6.7,
+      "tpp_lnp": 47.3,
+      "tpp_alp": 52.7
     },
     "e2004": {
       "date": "2004-10-09",
@@ -249,165 +249,15 @@
       "tpp_lnp": 49.2,
       "tpp_alp": 50.8
     },
-    "e1943": {
-      "date": "1943-08-21",
-      "lnp": 30.44,
-      "alp": 49.93,
+    "e1984": {
+      "date": "1984-12-01",
+      "lnp": 45.01,
+      "alp": 47.55,
       "grn": 0,
       "onp": 0,
-      "oth": 19.6,
-      "tpp_lnp": 41.8,
-      "tpp_alp": 58.2
-    },
-    "e1946": {
-      "date": "1946-09-28",
-      "lnp": 43.65,
-      "alp": 49.71,
-      "grn": 0,
-      "onp": 0,
-      "oth": 6.64,
-      "tpp_lnp": 45.9,
-      "tpp_alp": 54.1
-    },
-    "e1949": {
-      "date": "1949-12-10",
-      "lnp": 50.26,
-      "alp": 45.98,
-      "grn": 0,
-      "onp": 0,
-      "oth": 3.76,
-      "tpp_lnp": 51,
-      "tpp_alp": 49
-    },
-    "e1951": {
-      "date": "1951-04-28",
-      "lnp": 50.34,
-      "alp": 47.63,
-      "grn": 0,
-      "onp": 0,
-      "oth": 2.03,
-      "tpp_lnp": 50.7,
-      "tpp_alp": 49.3
-    },
-    "e1954": {
-      "date": "1954-05-29",
-      "lnp": 47.57,
-      "alp": 50.07,
-      "grn": 0,
-      "onp": 0,
-      "oth": 2.36,
-      "tpp_lnp": 49.3,
-      "tpp_alp": 50.7
-    },
-    "e1955": {
-      "date": "1955-12-10",
-      "lnp": 47.67,
-      "alp": 44.65,
-      "grn": 0,
-      "onp": 0,
-      "oth": 7.68,
-      "tpp_lnp": 54.2,
-      "tpp_alp": 45.8
-    },
-    "e1958": {
-      "date": "1958-11-22",
-      "lnp": 46.55,
-      "alp": 42.81,
-      "grn": 0,
-      "onp": 0,
-      "oth": 10.64,
-      "tpp_lnp": 54.1,
-      "tpp_alp": 45.9
-    },
-    "e1961": {
-      "date": "1961-12-09",
-      "lnp": 42.09,
-      "alp": 47.9,
-      "grn": 0,
-      "onp": 0,
-      "oth": 10,
-      "tpp_lnp": 49.5,
-      "tpp_alp": 50.5
-    },
-    "e1963": {
-      "date": "1963-11-30",
-      "lnp": 46.03,
-      "alp": 45.47,
-      "grn": 0,
-      "onp": 0,
-      "oth": 8.5,
-      "tpp_lnp": 52.6,
-      "tpp_alp": 47.4
-    },
-    "e1966": {
-      "date": "1966-11-26",
-      "lnp": 49.98,
-      "alp": 39.98,
-      "grn": 0,
-      "onp": 0,
-      "oth": 10,
-      "tpp_lnp": 56.9,
-      "tpp_alp": 43.1
-    },
-    "e1969": {
-      "date": "1969-10-25",
-      "lnp": 43.33,
-      "alp": 46.95,
-      "grn": 0,
-      "onp": 0,
-      "oth": 9.7,
-      "tpp_lnp": 49.8,
-      "tpp_alp": 50.2
-    },
-    "e1972": {
-      "date": "1972-12-02",
-      "lnp": 41.48,
-      "alp": 49.59,
-      "grn": 0,
-      "onp": 0,
-      "oth": 8.9,
-      "tpp_lnp": 47.3,
-      "tpp_alp": 52.7
-    },
-    "e1974": {
-      "date": "1974-05-18",
-      "lnp": 45.73,
-      "alp": 49.3,
-      "grn": 0,
-      "onp": 0,
-      "oth": 5.8,
-      "tpp_lnp": 48.3,
-      "tpp_alp": 51.7
-    },
-    "e1975": {
-      "date": "1975-12-13",
-      "lnp": 53.05,
-      "alp": 42.84,
-      "grn": 0,
-      "onp": 0,
-      "oth": 4.1,
-      "tpp_lnp": 55.7,
-      "tpp_alp": 44.3
-    },
-    "e1977": {
-      "date": "1977-12-10",
-      "lnp": 48.2,
-      "alp": 39.65,
-      "grn": 0,
-      "onp": 0,
-      "oth": 12.2,
-      "tpp_lnp": 54.6,
-      "tpp_alp": 45.4
-    },
-    "e1980": {
-      "date": "1980-10-18",
-      "lnp": 46.4,
-      "alp": 45.15,
-      "grn": 0,
-      "onp": 0,
-      "oth": 8.4,
-      "tpp_lnp": 50.4,
-      "tpp_alp": 49.6
+      "oth": 7.4,
+      "tpp_lnp": 48.2,
+      "tpp_alp": 51.8
     },
     "e1983": {
       "date": "1983-03-05",
@@ -419,15 +269,175 @@
       "tpp_lnp": 46.8,
       "tpp_alp": 53.2
     },
-    "e1984": {
-      "date": "1984-12-01",
-      "lnp": 45.01,
-      "alp": 47.55,
+    "e1980": {
+      "date": "1980-10-18",
+      "lnp": 46.4,
+      "alp": 45.15,
       "grn": 0,
       "onp": 0,
-      "oth": 7.4,
-      "tpp_lnp": 48.2,
-      "tpp_alp": 51.8
+      "oth": 8.4,
+      "tpp_lnp": 50.4,
+      "tpp_alp": 49.6
+    },
+    "e1977": {
+      "date": "1977-12-10",
+      "lnp": 48.2,
+      "alp": 39.65,
+      "grn": 0,
+      "onp": 0,
+      "oth": 12.2,
+      "tpp_lnp": 54.6,
+      "tpp_alp": 45.4
+    },
+    "e1975": {
+      "date": "1975-12-13",
+      "lnp": 53.05,
+      "alp": 42.84,
+      "grn": 0,
+      "onp": 0,
+      "oth": 4.1,
+      "tpp_lnp": 55.7,
+      "tpp_alp": 44.3
+    },
+    "e1974": {
+      "date": "1974-05-18",
+      "lnp": 45.73,
+      "alp": 49.3,
+      "grn": 0,
+      "onp": 0,
+      "oth": 5.8,
+      "tpp_lnp": 48.3,
+      "tpp_alp": 51.7
+    },
+    "e1972": {
+      "date": "1972-12-02",
+      "lnp": 41.48,
+      "alp": 49.59,
+      "grn": 0,
+      "onp": 0,
+      "oth": 8.9,
+      "tpp_lnp": 47.3,
+      "tpp_alp": 52.7
+    },
+    "e1969": {
+      "date": "1969-10-25",
+      "lnp": 43.33,
+      "alp": 46.95,
+      "grn": 0,
+      "onp": 0,
+      "oth": 9.7,
+      "tpp_lnp": 49.8,
+      "tpp_alp": 50.2
+    },
+    "e1966": {
+      "date": "1966-11-26",
+      "lnp": 49.98,
+      "alp": 39.98,
+      "grn": 0,
+      "onp": 0,
+      "oth": 10,
+      "tpp_lnp": 56.9,
+      "tpp_alp": 43.1
+    },
+    "e1963": {
+      "date": "1963-11-30",
+      "lnp": 46.03,
+      "alp": 45.47,
+      "grn": 0,
+      "onp": 0,
+      "oth": 8.5,
+      "tpp_lnp": 52.6,
+      "tpp_alp": 47.4
+    },
+    "e1961": {
+      "date": "1961-12-09",
+      "lnp": 42.09,
+      "alp": 47.9,
+      "grn": 0,
+      "onp": 0,
+      "oth": 10,
+      "tpp_lnp": 49.5,
+      "tpp_alp": 50.5
+    },
+    "e1958": {
+      "date": "1958-11-22",
+      "lnp": 46.55,
+      "alp": 42.81,
+      "grn": 0,
+      "onp": 0,
+      "oth": 10.64,
+      "tpp_lnp": 54.1,
+      "tpp_alp": 45.9
+    },
+    "e1955": {
+      "date": "1955-12-10",
+      "lnp": 47.67,
+      "alp": 44.65,
+      "grn": 0,
+      "onp": 0,
+      "oth": 7.68,
+      "tpp_lnp": 54.2,
+      "tpp_alp": 45.8
+    },
+    "e1954": {
+      "date": "1954-05-29",
+      "lnp": 47.57,
+      "alp": 50.07,
+      "grn": 0,
+      "onp": 0,
+      "oth": 2.36,
+      "tpp_lnp": 49.3,
+      "tpp_alp": 50.7
+    },
+    "e1951": {
+      "date": "1951-04-28",
+      "lnp": 50.34,
+      "alp": 47.63,
+      "grn": 0,
+      "onp": 0,
+      "oth": 2.03,
+      "tpp_lnp": 50.7,
+      "tpp_alp": 49.3
+    },
+    "e1949": {
+      "date": "1949-12-10",
+      "lnp": 50.26,
+      "alp": 45.98,
+      "grn": 0,
+      "onp": 0,
+      "oth": 3.76,
+      "tpp_lnp": 51,
+      "tpp_alp": 49
+    },
+    "e1946": {
+      "date": "1946-09-28",
+      "lnp": 43.65,
+      "alp": 49.71,
+      "grn": 0,
+      "onp": 0,
+      "oth": 6.64,
+      "tpp_lnp": 45.9,
+      "tpp_alp": 54.1
+    },
+    "e1943": {
+      "date": "1943-08-21",
+      "lnp": 30.44,
+      "alp": 49.93,
+      "grn": 0,
+      "onp": 0,
+      "oth": 19.6,
+      "tpp_lnp": 41.8,
+      "tpp_alp": 58.2
+    },
+    "e1940": {
+      "date": "1940-09-21",
+      "lnp": 43.75,
+      "alp": 40.16,
+      "grn": 0,
+      "onp": 0,
+      "oth": 16.09,
+      "tpp_lnp": 49.7,
+      "tpp_alp": 50.3
     }
   },
   "events": [
@@ -10700,6 +10710,87 @@
     }
   ],
   "cyclePolls": {
+    "1943": [
+      {
+        "firm": "Morgan",
+        "date": "1943-05-15",
+        "dateApprox": "month",
+        "alp": 38,
+        "lnp": 35,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 27,
+        "tppEra": "1940",
+        "tpp_alp": 55,
+        "tpp_lnp": 45,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+        "sourceId": "early-gallup:1943-05Morgan",
+        "sourceNote": "Raw selections: the printed Others includes undecided respondents as well as other parties; no separate allocation or undecided figure is available."
+      },
+      {
+        "firm": "Morgan",
+        "date": "1943-06-15",
+        "dateApprox": "month",
+        "alp": 37,
+        "lnp": 31,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 32,
+        "tppEra": "1940",
+        "tpp_alp": 57.2,
+        "tpp_lnp": 42.8,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+        "sourceId": "early-gallup:1943-06Morgan",
+        "sourceNote": "Raw selections: the printed Others includes undecided respondents as well as other parties; no separate allocation or undecided figure is available."
+      },
+      {
+        "firm": "Morgan",
+        "date": "1943-08-14",
+        "alp": 46,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 12,
+        "tppEra": "1940",
+        "tpp_alp": 53.6,
+        "tpp_lnp": 46.4,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.pdf",
+        "sourceId": "early-gallup:1943-08-14Morgan",
+        "sourceNote": "Publication-day report of the latest raw survey before the separately announced final; Others includes minor parties and undecided."
+      },
+      {
+        "firm": "Morgan",
+        "date": "1943-08-20",
+        "alp": 45,
+        "lnp": 38,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 17,
+        "tppEra": "1940",
+        "tpp_alp": 55.7,
+        "tpp_lnp": 44.3,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.pdf",
+        "sourceId": "early-gallup:1943-08-20Morgan",
+        "sourceNote": "Fourth and final pre-election forecast, published on 20 August: civilian first preferences, with other candidates combined."
+      },
+      {
+        "firm": "Election",
+        "date": "1943-08-21",
+        "alp": 49.93,
+        "lnp": 30.44,
+        "oth": 19.63,
+        "tpp_alp": 58.2,
+        "tpp_lnp": 41.8
+      }
+    ],
     "1946": [
       {
         "date": "1946-02-15",
@@ -10790,6 +10881,23 @@
         "tpp_alp": 57.1,
         "tppEra": "1943",
         "dateApprox": "month"
+      },
+      {
+        "firm": "Morgan",
+        "date": "1946-09-07",
+        "alp": 54,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 3,
+        "tppEra": "1943",
+        "tpp_alp": 55.3,
+        "tpp_lnp": 44.7,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1946-09-14.pdf",
+        "sourceId": "early-gallup:1946-09-07Morgan",
+        "sourceNote": "Penultimate survey, explicitly dated 7 September in the retrospective table. A small but unquantified share refused to answer; undecided is unknown, not zero."
       },
       {
         "date": "1946-09-27",
@@ -10999,6 +11107,31 @@
         "dateApprox": "month"
       },
       {
+        "firm": "Morgan",
+        "date": "1949-11-13",
+        "alp": 46,
+        "lnp": 52,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 2,
+        "und": 5,
+        "undBasis": "raw",
+        "tppEra": "1946",
+        "tpp_alp": 47.3,
+        "tpp_lnp": 52.7,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Sun_1949-12-09.pdf",
+        "sourceId": "early-gallup:1949-11-13Morgan",
+        "sourceNote": "Fieldwork 11–13 November. Canonical cycle figures are Gallup's allocated previous-vote estimate; raw intentions carry five undecided.",
+        "raw": {
+          "alp": 43,
+          "lnp": 50,
+          "dlp": null,
+          "oth": 2
+        }
+      },
+      {
         "date": "1949-12-03",
         "firm": "Morgan",
         "lnp": 50,
@@ -11114,6 +11247,32 @@
         "tpp_alp": 47.8,
         "tppEra": "1949",
         "dateApprox": "month"
+      },
+      {
+        "firm": "Morgan",
+        "date": "1951-03-15",
+        "dateApprox": "month",
+        "alp": 44,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "und": 6,
+        "undBasis": "raw",
+        "tppEra": "1949",
+        "tpp_alp": 44.8,
+        "tpp_lnp": 55.2,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_CourierMail_1951-04-27.pdf",
+        "sourceId": "early-gallup:1951-03-15Morgan",
+        "sourceNote": "Late-March raw intentions with six undecided. Only April is allocated in the source; no March allocation is invented.",
+        "raw": {
+          "alp": 44,
+          "lnp": 49,
+          "dlp": null,
+          "oth": 1
+        }
       },
       {
         "date": "1951-04-22",
@@ -11263,6 +11422,24 @@
         "dateApprox": "month"
       },
       {
+        "firm": "Morgan",
+        "date": "1953-10-15",
+        "dateApprox": "month",
+        "alp": 52,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "tppEra": "1951",
+        "tpp_alp": 52.8,
+        "tpp_lnp": 47.2,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+        "sourceId": "early-gallup:1953-10-15Morgan",
+        "sourceNote": "Retrospectively labelled October House estimate, distinct from September 54/45. Based on a party-leader question; raw and undecided were not printed."
+      },
+      {
         "date": "1953-12-15",
         "firm": "Morgan",
         "lnp": 48,
@@ -11276,6 +11453,24 @@
         "tpp_alp": 51.8,
         "tppEra": "1951",
         "dateApprox": "month"
+      },
+      {
+        "firm": "Morgan",
+        "date": "1954-01-15",
+        "dateApprox": "month",
+        "alp": 52,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "tppEra": "1951",
+        "tpp_alp": 52.8,
+        "tpp_lnp": 47.2,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1954-03-06.pdf",
+        "sourceId": "early-gallup:1954-01-15Morgan",
+        "sourceNote": "January's own allocated observation, with 52 Labor corroborated by two independent table reprints. February is a separate raw survey."
       },
       {
         "date": "1954-02-15",
@@ -11395,6 +11590,31 @@
         "dateApprox": "month"
       },
       {
+        "firm": "Morgan",
+        "date": "1955-02-15",
+        "alp": 46,
+        "lnp": 53,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "und": 10,
+        "undBasis": "raw",
+        "tppEra": "1954",
+        "tpp_alp": 46.3,
+        "tpp_lnp": 53.7,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-02-15.pdf",
+        "sourceId": "early-gallup:1955-02-15Morgan",
+        "sourceNote": "Publication-day report; canonical figures are the contemporaneous 46/53/1 allocation. Later 56/44 retrospectives remain a noted conflict, not a silent replacement.",
+        "raw": {
+          "alp": 41,
+          "lnp": 48,
+          "dlp": null,
+          "oth": 1
+        }
+      },
+      {
         "date": "1955-04-15",
         "firm": "Morgan",
         "lnp": 52,
@@ -11455,6 +11675,57 @@
         "dateApprox": "month"
       },
       {
+        "firm": "Morgan",
+        "date": "1955-10-15",
+        "alp": 46,
+        "lnp": 53,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 1,
+        "und": 10,
+        "undBasis": "raw",
+        "tppEra": "1954",
+        "tpp_alp": 46.3,
+        "tpp_lnp": 53.7,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-11-09.pdf",
+        "sourceId": "early-gallup:1955-10-15Morgan",
+        "sourceNote": "A new survey whose interviewers began 15 October, before the election announcement—not a February duplicate. DLP is null because ALP and Anti-Communist Labour were combined.",
+        "raw": {
+          "alp": 41,
+          "lnp": 48,
+          "dlp": null,
+          "oth": 1
+        }
+      },
+      {
+        "firm": "Morgan",
+        "date": "1955-12-09",
+        "alp": 45,
+        "lnp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 5,
+        "sample": 2160,
+        "und": 7,
+        "undBasis": "raw",
+        "tppEra": "1954",
+        "tpp_alp": 46.3,
+        "tpp_lnp": 53.7,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_DailyNews_1955-12-09_page-1.pdf",
+        "sourceId": "early-gallup:1955-12-09Morgan",
+        "sourceNote": "Final pre-election House estimate, taken in the days before 9 December's report. Pollster-allocated 45/50/4/1 and N=2160; raw carried seven undecided. For the opening-1954 flow model, Anti-Communist Labor's 4 stays in OTH5 because FLOW_ERAS[1954] has no DLP lane; its printed 4/1 split survives in the raw fields. Rekeys rather than duplicating the inherited 15 December mirror placeholder.",
+        "raw": {
+          "alp": 41,
+          "lnp": 47,
+          "dlp": 4,
+          "oth": 1
+        }
+      },
+      {
         "date": "1955-12-10",
         "firm": "Election",
         "lnp": 47.67,
@@ -11467,21 +11738,6 @@
       }
     ],
     "1958": [
-      {
-        "date": "1955-12-15",
-        "firm": "Morgan",
-        "lnp": 50,
-        "alp": 45,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": null,
-        "oth": 5,
-        "tpp_lnp": 52.7,
-        "tpp_alp": 47.3,
-        "tppEra": "1955",
-        "dateApprox": "month"
-      },
       {
         "date": "1956-02-15",
         "firm": "Morgan",
@@ -12354,6 +12610,31 @@
         "tpp_alp": 45.7,
         "tppEra": "1966",
         "dateApprox": "month"
+      },
+      {
+        "firm": "Morgan",
+        "date": "1969-10-05",
+        "alp": 45,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 5,
+        "oth": 3,
+        "und": 5,
+        "undBasis": "raw",
+        "tppEra": "1966",
+        "tpp_alp": 47.6,
+        "tpp_lnp": 52.4,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_CanberraTimes_1969-10-13_page-1.pdf",
+        "sourceId": "early-gallup:1969-10-05Morgan",
+        "sourceNote": "Fieldwork on the explicitly identified 4–5 October weekend, published 11 October. Raw House figures: No State Aid 1 + Independent 2 = Other 3; five no-answer remain undecided, not renormalised or folded into Other.",
+        "raw": {
+          "alp": 45,
+          "lnp": 42,
+          "dlp": 5,
+          "oth": 3
+        }
       },
       {
         "date": "1969-10-15",
@@ -52210,6 +52491,17 @@
         "tpp_alp": 48.5
       },
       {
+        "date": "2025-02-11",
+        "firm": "RedBridge/Accent",
+        "lnp": 43,
+        "alp": 33,
+        "grn": 12,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 52,
+        "tpp_alp": 48
+      },
+      {
         "date": "2025-02-12",
         "firm": "YouGov MRP",
         "lnp": 37.4,
@@ -52291,6 +52583,17 @@
         "oth": 15,
         "tpp_lnp": 52,
         "tpp_alp": 48
+      },
+      {
+        "date": "2025-02-25",
+        "firm": "RedBridge/Accent",
+        "lnp": 41,
+        "alp": 34,
+        "grn": 12,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": 50.5,
+        "tpp_alp": 49.5
       },
       {
         "date": "2025-02-27",
@@ -52937,6 +53240,7 @@
     ]
   },
   "cycleApproval": {
+    "1940": [],
     "1943": [],
     "1946": [],
     "1949": [],
@@ -67548,6 +67852,12 @@
         "oppNet": null
       },
       {
+        "date": "2025-02-11",
+        "firm": "RedBridge/Accent",
+        "pmNet": -16,
+        "oppNet": -11
+      },
+      {
         "date": "2025-02-14",
         "firm": "Newspoll",
         "pmNet": -21,
@@ -67576,6 +67886,12 @@
         "oppNet": -8,
         "pmPpm": 45,
         "oppPpm": 43
+      },
+      {
+        "date": "2025-02-25",
+        "firm": "RedBridge/Accent",
+        "pmNet": -13,
+        "oppNet": -4
       },
       {
         "date": "2025-02-27",
@@ -67912,12 +68228,12 @@
     "1972|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1969 election's calibrated constants (FLOW_ERAS[1969] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.07 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1963|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1961 election's calibrated constants (FLOW_ERAS[1961] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.27 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used.",
     "1966|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1963 election's calibrated constants (FLOW_ERAS[1963] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.47 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18–20 November 1966 comes from the 26 November Canberra Times (Trove article 106948605), contemporaneously reporting n=2,100, L-CP 52, ALP 37, DLP 9 and Others 2, with the ADA archive's collected period 18–20 November (doi:10.26193/1c8ptu) and Morgan's 1985 retrospective confirming those primary shares. The exact-day evidence replaces neither the month placeholder nor its vote lines; it supplies a distinct later national wave. The undecided share and treatment are unstated.",
-    "1969|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1966 election's calibrated constants (FLOW_ERAS[1966] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.02 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18 October 1969 comes from the 25 October Canberra Times (Trove article 107899871), reporting ALP 46 and Government 44, and Australian United Press's full table in the Sunraysia Daily (Trove article 293607209), supplying DLP 7 and Others 3. Morgan's 1985 retrospective confirms those primary shares. The series summary gives at least 2,000 personal in-home interviews, not an exact wave n. The undecided share and treatment are unstated.",
-    "1946|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1943 election's calibrated constants (FLOW_ERAS[1943] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −1.59 vs the closing election's estimated 2PP, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections against an estimated close itself). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The election-eve wave of 1946-09-27 (decided voters only) files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; the publication week is real, so no dateApprox.",
-    "1949|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1946 election's calibrated constants (FLOW_ERAS[1946] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −0.53 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\".",
-    "1951|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1949 election's calibrated constants (FLOW_ERAS[1949] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1951-04-22 files Gallup's allocated estimate (LCP 52, Lab 47, 1 independent; the raw 49/43 with 7 undecided stays in data/trove-primary-vote.csv), from the Trove corpus (Trove article 45695923); a real publication week, so no dateApprox.",
-    "1954|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1951 election's calibrated constants (FLOW_ERAS[1951] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +1.31 vs official, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1954-05-23 is contested seats only (114 of them; 5 uncommitted, so its primaries sum 95, not ~100), from the Trove corpus (Trove article 230779504); a real publication week, so no dateApprox.",
-    "1955|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1954 election's calibrated constants (FLOW_ERAS[1954] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.48 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\".",
+    "1969|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1966 election's calibrated constants (FLOW_ERAS[1966] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.02 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The final national Morgan Gallup wave of 18 October 1969 comes from the 25 October Canberra Times (Trove article 107899871), reporting ALP 46 and Government 44, and Australian United Press's full table in the Sunraysia Daily (Trove article 293607209), supplying DLP 7 and Others 3. Morgan's 1985 retrospective confirms those primary shares. The series summary gives at least 2,000 personal in-home interviews, not an exact wave n. The undecided share and treatment are unstated. The 13 Oct Canberra Times source (Trove 107897499) establishes a distinct 4–5 Oct raw House wave before the existing 15 Oct retrospective placeholder and 18 Oct final: ALP45/L-CP42/DLP5, No State Aid1 + Independent2 = OTH3, No answer5 recorded as und, never as OTH.",
+    "1946|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1943 election's calibrated constants (FLOW_ERAS[1943] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −1.59 vs the closing election's estimated 2PP, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections against an estimated close itself). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The election-eve wave of 1946-09-27 (decided voters only) files from the hand-curated Trove corpus (data/trove-primary-vote.csv, Trove article 78267350), not the mirror; the publication week is real, so no dateApprox. The self-hosted 14 Sep Mercury source (Trove 26357517) files the distinct 7 Sep penultimate wave at 54/43/3; its small non-response share is not quantified. It is not the 21 Sep final.",
+    "1949|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1946 election's calibrated constants (FLOW_ERAS[1946] in flows.mjs, anchored to that election's published Mackerras-estimate 2PP – the AEC's own TPP series starts in 1949 – the Kevin Bonham Wonk Central method; right-edge backtest −0.53 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The self-hosted 9 Dec Sun source (Trove 230739836) adds fieldwork 11–13 Nov at allocated 46/52/2; its raw 43/50/2 and five undecided remain on that row and are not a second poll.",
+    "1951|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1949 election's calibrated constants (FLOW_ERAS[1949] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.04 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1951-04-22 files Gallup's allocated estimate (LCP 52, Lab 47, 1 independent; the raw 49/43 with 7 undecided stays in data/trove-primary-vote.csv), from the Trove corpus (Trove article 45695923); a real publication week, so no dateApprox. The 27 Apr Courier-Mail source (Trove 50096714) restores the late-March raw wave at 44/49/1 plus six undecided. Only April has a pollster allocation in that table.",
+    "1954|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1951 election's calibrated constants (FLOW_ERAS[1951] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +1.31 vs official, larger than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". The weekend-before wave of 1954-05-23 is contested seats only (114 of them; 5 uncommitted, so its primaries sum 95, not ~100), from the Trove corpus (Trove article 230779504); a real publication week, so no dateApprox. The 6 Mar Mercury table (Trove 27211202) supplies the distinct Oct-1953 and Jan-1954 allocated observations, both 52/47/1. October is retrospectively identified from a party-leader question, corroborated by Trove 279906591; January's 52 supersedes the 51 read from one ambiguous OCR printing, not a live poll row.",
+    "1955|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1954 election's calibrated constants (FLOW_ERAS[1954] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest −0.48 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\". Contemporaneous Feb and Oct surveys both file allocated 46/53/1 (raw 41/48/1 plus ten undecided); Oct's question combines Labour and Anti-Communist Labour, so DLP is null there. The 9 Dec final rekeys the mirror's 15 Dec NEXT-TERM placeholder to 1955-12-09 in THIS bucket, with Anti-Communist Labor4 retained in its raw fields and included in the canonical OTH5, since FLOW_ERAS[1954] has no distinct DLP coefficient; publication-report dating and N=2160 (Trove 266354012).",
     "1958|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1955 election's calibrated constants (FLOW_ERAS[1955] in flows.mjs, anchored to that election's official 2PP, except the new Anti-Communist Labor/DLP flow, which carries the pooled DLP-era 0.27 – solved against 1955 alone it is 0.002, which puts the 1957–58 waves 2–3 points too low for Labor – the Kevin Bonham Wonk Central method; right-edge backtest 0.00 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. Most waves are dated to the 15th of their month by the mirror; those rows carry dateApprox \"month\".",
     "1961|Morgan": "F2F Morgan Gallup waves from the aeforecasts mirror (no live-poll metadata upstream). Morgan published no national 2PP this far back, so tpp is IMPLIED last-election-flows: primaries read through the 1958 election's calibrated constants (FLOW_ERAS[1958] in flows.mjs, anchored to that election's official 2PP – the Kevin Bonham Wonk Central method; right-edge backtest +0.33 vs official, smaller than the 0.6-point average miss Bonham reports for last-election flows at the 1955–80 elections). Democrats/DLP primaries are itemised in dem/dlp row fields (the era's changeable minor-party print conventions make folding them into oth unreliable); the tppEra row tag names the era set used. The scored final wave is the Gallup Poll taken the weekend of 2–3 December 1961 (SMH 8 Dec 1961, p1): n 1,700 in all States, first preferences with the undecided allocated as voters said they voted at the last election (LCP 47, DLP 6, ALP 47; raw LCP 45, DLP 5, ALP 44, undecided 6).",
     "1996|Morgan": "Morgan's face-to-face waves from May 1993 to mid-1994 (aeforecasts mirror) print no Greens column and fold the Democrats into others, so 13 of them add to only 91–97. The rest of 100 is not in the source: the mirror doesn't say whether it is the Greens and independents or undecideds left in the base.",
@@ -67946,7 +68262,8 @@
     "1975|McNair Anderson": "[1975-11-27] The McNair poll published on Thursday 27 November 1975, as the Canberra Times of 29 November (page 2) reports it: Liberal-NCP 51 per cent, Labor 42. No Democrat or other figure, fieldwork dates, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the publication date.",
     "1980|ANOP": "[1980-09-28] ANOP's 3 October 1980 poll (fieldwork the weekend of 27-28 September), as the Canberra Times of 4 October (page 1) reports it: Labor 48 per cent of the primary vote, the coalition 44. No Democrat or other-party figure, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
     "1984|Spectrum": "[1984-11-04] Spectrum Research's poll for The Australian, published 7 November 1984 (fieldwork 3-4 November), as the Canberra Times of 9 November (page 2) reports it: Labor 50, Liberal and National parties 38, Australian Democrats 3, others 2, with the remaining 7 per cent not indicating a preference (left out, not allocated). 2PP is implied by last-election flows. Later Spectrum waves (10-11 and 17-18 November) are reported only in part and are not filed.",
-    "1984|McNair Anderson": "[1984-11-25] The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed."
+    "1984|McNair Anderson": "[1984-11-25] The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed.",
+    "1943|Morgan": "Morgan Gallup face-to-face waves, 1940–43; no published pollster 2PP. Implied LEF 2PP uses FLOW_ERAS[1940]. Primaries are results-table percentages (Psephos/Wikipedia); both election 2PP endpoints are Mackerras ESTIMATES, NOT an AEC national preferred-minor or TCP count (1940 50.3 ALP, 1943 58.2); two-party error is NOT the estimator's ±0.6 contemporaneous error budget, and the 1940 opening-era flow set reproduces 1943 +4.08 too high. No 2PP era backtest is a claim of measured preference flows pre-1987: FLOW_ERAS[1940] = {oth:.6302}, solved to 1940's estimate. Old dates carry either actual publication/report dates or dateApprox month; the 15th is only storage. May/June's Others combines minor parties and undecided; no split is invented. The raw 14 August wave is distinct from the true 20 August final, self-hosted under data/early-gallup/. The 1940 baseline and Mackerras-estimated 2PP endpoints are self-hosted with the other evidence under data/early-gallup/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match."
   },
   "fallbackApproval": [
     {

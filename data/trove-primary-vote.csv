@@ -5,12 +5,13 @@ date,election,alp,coalition,lib,nat,greens,one_nation,nxt,family_first,democrats
 1943-08-20,,45,38,,,,,,,,,,17,,,,APOP Gallup,publication-week,Election-eve civilian first-preference forecast; 'other candidates' as printed,48764264,https://trove.nla.gov.au/newspaper/article/48764264
 1946-06-15,,48,38,,,,,,,,3,,,11,,,APOP Gallup,printed-month,Fourth 1946 Gallup wave; Labor about level with 1943 vote,245555262,https://trove.nla.gov.au/newspaper/article/245555262
 1946-07-15,,46,36,,,,,,,,4,,,14,,,APOP Gallup,printed-month,Fieldwork end of July; undecided 14pc the swing decider,35709749,https://trove.nla.gov.au/newspaper/article/35709749
+1946-09-07,,54,43,,,,,,,,3,,,,,,APOP Gallup,survey-weekend,"Penultimate national poll among respondents who named a party; small non-response share is not quantified",26357517,https://trove.nla.gov.au/newspaper/article/26357517
 1946-09-27,,54,44,,,,,,,,2,,,,,,APOP Gallup,publication-week,Election-eve (28 Sep) poll; responses of decided voters only (all except 84 of ~2000),78267350,https://trove.nla.gov.au/newspaper/article/78267350
 1949-05-15,,43,39,,,,,,,,2,,,16,,,APOP Gallup,printed-month,,231052482,https://trove.nla.gov.au/newspaper/article/231052482
 1949-06-15,,42,43,,,,,,,,2,,,13,,,APOP Gallup,printed-month,,231052482,https://trove.nla.gov.au/newspaper/article/231052482
 1949-07-15,,40,46,,,,,,,,2,,,12,,,APOP Gallup,printed-month,Wave labelled August in Sun 21 Aug table but figures match July wave in Sun 10 Oct 1949 trend table,231052482,https://trove.nla.gov.au/newspaper/article/231052482
 1949-09-25,,43,46,,,,,,,,2,,,9,,,APOP Gallup,printed-month,"Taken second half of September (post-Budget, pre-devaluation)",279517740,https://trove.nla.gov.au/newspaper/article/279517740
-1949-11-12,,46,52,,,,,,,,,,2,,,,APOP Gallup,printed-month,"Gallup final estimate, undecided allocated by 1946 vote; 11-13 Nov fieldwork",230739836,https://trove.nla.gov.au/newspaper/article/230739836
+1949-11-13,,46,52,,,,,,,,,,2,,,,APOP Gallup,fieldwork-end,"Penultimate estimate, undecided allocated by 1946 vote; exact 11-13 Nov fieldwork (raw 43/50/2 plus 5 undecided)",230739836,https://trove.nla.gov.au/newspaper/article/230739836
 1949-12-03,,44,48,,,,,,,,2,,,6,,,APOP Gallup,publication-week,Raw intentions weekend before 10 Dec election; allocated estimate was LCP50 Lab48,230739836,https://trove.nla.gov.au/newspaper/article/230739836
 1950-02-15,,44,56,,,,,,,,,,,,,,APOP Gallup,printed-month,Gallup estimate with undecided allocated,26687658,https://trove.nla.gov.au/newspaper/article/26687658
 1950-04-15,,46,54,,,,,,,,,,,,,,APOP Gallup,printed-month,Gallup estimate with undecided allocated,50213331,https://trove.nla.gov.au/newspaper/article/50213331
@@ -27,7 +28,7 @@ date,election,alp,coalition,lib,nat,greens,one_nation,nxt,family_first,democrats
 1953-09-15,,54,45,,,,,,,,,,1,,,,APOP Gallup,printed-month,Gallup estimated vote with undecided allocated per March 1954 retrospective,47569753,https://trove.nla.gov.au/newspaper/article/47569753
 1953-10-15,,52,47,,,,,,,,,,1,,,,APOP Gallup,printed-month,Gallup estimated vote with undecided allocated per March 1954 retrospective,47569753,https://trove.nla.gov.au/newspaper/article/47569753
 1953-12-15,,46,43,,,,,,,,1,,,10,,,APOP Gallup,printed-month,Raw intentions; Gallup allocated estimate Lab51 LCP48,28658841,https://trove.nla.gov.au/newspaper/article/28658841
-1954-01-15,,51,47,,,,,,,,,,1,,,,APOP Gallup,printed-month,Gallup estimated vote with undecided allocated per March 1954 retrospective,47569753,https://trove.nla.gov.au/newspaper/article/47569753
+1954-01-15,,52,47,,,,,,,,,,1,,,,APOP Gallup,printed-month,"January allocated estimate, distinct from February; 52 Labor independently corroborated by two 6 Mar 1954 table reprints (supersedes ambiguous 51 OCR)",27211202,https://trove.nla.gov.au/newspaper/article/27211202
 1954-02-15,,47,43,,,,,,,,1,,,9,,,APOP Gallup,printed-month,Raw intentions; Gallup allocated estimate Lab51 LCP47,47569753,https://trove.nla.gov.au/newspaper/article/47569753
 1954-05-23,,48,46,,,,,,,,,,1,5,,,APOP Gallup,publication-week,Contested seats only (114); weekend before 29 May election,230779504,https://trove.nla.gov.au/newspaper/article/230779504
 1954-09-15,,43,47,,,,,,,,,,,10,,,APOP Gallup,printed-month,Raw intentions; Gallup allocated estimate LCP52 Lab48,248334390,https://trove.nla.gov.au/newspaper/article/248334390
@@ -35,6 +36,7 @@ date,election,alp,coalition,lib,nat,greens,one_nation,nxt,family_first,democrats
 1954-12-15,,46,53,,,,,,,,,,1,,,,APOP Gallup,printed-month,Gallup estimated vote with undecided allocated per August 1955 retrospective,266335911,https://trove.nla.gov.au/newspaper/article/266335911
 1955-02-15,,41,48,,,,,,,,1,,,10,,,APOP Gallup,printed-month,Raw intentions; Gallup allocated estimate LCP53 Lab46,266300910,https://trove.nla.gov.au/newspaper/article/266300910
 1955-04-15,,42,47,,,,,,,,,,,11,,,APOP Gallup,printed-month,"Raw intentions, fieldwork just before Easter; Gallup allocated estimate LCP52 Lab48",266320831,https://trove.nla.gov.au/newspaper/article/266320831
+1955-10-15,,41,48,,,,,,,,1,,,10,,,APOP Gallup,fieldwork-start,"Raw intentions, ALP and Anti-Communist Labour combined; interviewers began 15 Oct (published 9 Nov); allocated estimate LCP53 Lab46",266353697,https://trove.nla.gov.au/newspaper/article/266353697
 1971-03-15,,43,47,,,,,,,,,,4,,,6,Morgan Gallup,printed-month,,102021218,https://trove.nla.gov.au/newspaper/article/102021218
 1971-08-15,,45,42,,,,,,,,,,3,,,10,Morgan Gallup,printed-month,,102021218,https://trove.nla.gov.au/newspaper/article/102021218
 1971-11-15,,45,45,,,,,,,,,,3,,,7,Morgan Gallup,printed-month,,102021218,https://trove.nla.gov.au/newspaper/article/102021218

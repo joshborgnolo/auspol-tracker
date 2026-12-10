@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", mdash: "—", ndash: "–", minus: "−", plusmn: "±", hellip: "…", laquo: "«", raquo: "»", iquest: "¿" };
+export const normaliseEvidence = (s) => String(s).replace(/\s+/g, " ").trim();
+function decodeEntities(html) {
+  let out = String(html);
+  for (let i = 0; i < 2; i++) out = out.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, key) => {
+    if (key[0] === "#") {
+      const hex = key[1].toLowerCase() === "x";
+      const n = Number.parseInt(key.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    return Object.hasOwn(ENTITIES, key.toLowerCase()) ? ENTITIES[key.toLowerCase()] : m;
+  });
+  return out;
+}
+export function troveHtmlText(html) {
+  const withoutTags = String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<\/(?:p|div|h[1-6]|body|html)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+  return normaliseEvidence(decodeEntities(withoutTags));
+}
+export function sourceHeader(html) {
+  const first = String(html).match(/<body[^>]*>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p>/i);
+  assert(first, "Trove source has no masthead/date paragraph");
+  return normaliseEvidence(decodeEntities(first[1].replace(/<[^>]+>/g, " ")));
+}
+function hasToken(text, token) {
+  if (/^\d+(?:\.\d+)?$/.test(String(token))) {
+    const re = new RegExp(`(?<![A-Za-z0-9])(?<!\\d\\.)${String(token).replace(".", "\\.")}(?![A-Za-z0-9.])`);
+    return re.test(text);
+  }
+  return text.includes(token);
+}
+function sha256(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
+
+export function verifyEarlyGallupEvidence(E, { digest = false } = {}) {
+  assert(E?.sources && Array.isArray(E.waves), "evidence store has sources and waves");
+  const sourceText = new Map();
+  const hashes = {};
+  for (const [id, s] of Object.entries(E.sources)) {
+    assert.equal(s.articleId, id, `${id}: articleId agrees with its key`);
+    for (const kind of ["html", "pdf"]) {
+      assert(s[kind]?.startsWith("data/early-gallup/"), `${id}: ${kind} is inside the self-hosted evidence directory`);
+      const bytes = readFileSync(s[kind]);
+      assert(bytes.length > 20, `${id}: ${kind} is not empty`);
+      if (kind === "pdf") assert.equal(bytes.subarray(0, 5).toString(), "%PDF-", `${id}: self-hosted PDF signature`);
+      if (digest) {
+        const hash = sha256(s[kind]);
+        const stored = s[`${kind}Sha256`];
+        if (stored) assert.equal(stored, hash, `${id}: ${kind} hash matches the stored evidence digest`);
+        hashes[`${id}.${kind}`] = hash;
+      }
+    }
+    const html = readFileSync(s.html, "utf8");
+    assert.equal(normaliseEvidence(sourceHeader(html)), normaliseEvidence(s.header), `${id}: masthead/date/page header`);
+    assert.strictEqual(s.url, `https://auspoltracker.com/${s.pdf}`, `${id}: public PDF URL`);
+    assert.strictEqual(s.articleUrl, `https://trove.nla.gov.au/newspaper/article/${id}`, `${id}: Trove article URL`);
+    sourceText.set(id, troveHtmlText(html));
+  }
+
+  const ids = new Set();
+  for (const w of E.waves) {
+    assert(w.id && !ids.has(w.id), `${w.id || "wave"}: unique id`); ids.add(w.id);
+    assert(/^\d{4}$/.test(w.cycle) && /^\d{4}-\d{2}-\d{2}$/.test(w.date), `${w.id}: cycle/date shape`);
+    assert.equal(w.firm, "Morgan", `${w.id}: historical house`);
+    assert(w.source && sourceText.has(w.source), `${w.id}: primary source exists`);
+    if (w.dateApprox) assert.equal(w.dateApprox, "month", `${w.id}: only month approximation is supported`);
+    for (const key of ["alp", "lnp", "dlp", "oth"]) assert(w[key] == null || Number.isFinite(w[key]), `${w.id}: ${key}`);
+    assert(Array.isArray(w.evidence) && w.evidence.length, `${w.id}: evidence quotes present`);
+    let otherPartsProven = false;
+    for (const q of w.evidence) {
+      const id = q.source || w.source;
+      assert(q.source ? E.sources[id] : true, `${w.id}: corroborating source exists`);
+      const text = sourceText.get(id);
+      assert(q.quote?.length >= 25, `${w.id}: evidence is a quotation, not just bare figures`);
+      assert(text.includes(normaliseEvidence(q.quote)), `${w.id}: verbatim quotation is in self-hosted ${id}: ${q.quote}`);
+      const basis = ["raw", "printed"].includes(q.basis) ? w[q.basis] : w;
+      assert(basis, `${w.id}: quoted basis is present`);
+      for (const [key, value] of Object.entries(q.check || {})) {
+        assert(["alp", "lnp", "dlp", "oth", "und"].includes(key), `${w.id}: unknown checked field ${key}`);
+        assert.equal(basis[key], value, `${w.id}: checked ${key} matches its saved basis`);
+        const token = q.tokens?.[key] || value;
+        assert(hasToken(normaliseEvidence(q.quote), token), `${w.id}: ${key}=${value} is not a token in its quotation`);
+      }
+      if (q.othParts) {
+        assert(q.othParts.every((v) => hasToken(normaliseEvidence(q.quote), v)), `${w.id}: every Other component is in its quotation`);
+        assert.equal(w.oth, q.othParts.reduce((a, b) => a + b, 0), `${w.id}: Other is only the sum of its printed components`);
+        otherPartsProven = true;
+      }
+    }
+    if (w.sample != null) {
+      assert(sourceText.get(w.source).includes(String(w.sample)), `${w.id}: sample ${w.sample} is in the primary source`);
+    }
+    if (w.id === "1969-10-05Morgan") {
+      assert(otherPartsProven, `${w.id}: derived Other needs its explicitly printed components`);
+    }
+  }
+  return { waves: E.waves.length, inserts: E.waves.filter((w) => w.action !== "move").length, moves: E.waves.filter((w) => w.action === "move").length, sources: Object.keys(E.sources).length, hashes };
+}
+
+if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+  const E = JSON.parse(readFileSync("data/early-gallup-waves.json", "utf8"));
+  try {
+    const report = verifyEarlyGallupEvidence(E, { digest: true });
+    console.log(`verified ${report.waves} waves (${report.inserts} inserts, ${report.moves} rekeys) against ${report.sources} self-hosted sources`);
+    if (process.argv.includes("--hashes")) console.log(JSON.stringify(report.hashes, null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+}

@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const raw = JSON.parse(fs.readFileSync(path.join(HERE, "..", "..", "data", "polls.json"), "utf8"));
 const VOTES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
-const NOT_VOTES = ["soft", "sample", "sampleEff", "tppEra"];
+const NOT_VOTES = ["soft", "sample", "sampleEff", "tppEra", "und"];
 for (const [year, rows] of Object.entries(raw.cyclePolls))
   for (const r of rows)
     for (const [k, v] of Object.entries(r))
