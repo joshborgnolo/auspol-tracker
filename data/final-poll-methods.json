@@ -1507,6 +1507,23 @@
           "label": "Morgan historical method review, 1975, p. 5"
         }
       ]
+    },
+    {
+      "year": 1984,
+      "firm": "Saulwick",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
+      "evidence": "The Herald's 23 November 1984 report (page 6) names the Herald Survey's conductors (Irving Saulwick and Associates, with SRG Australia and the Melbourne University Political Science Department) and gives the 2,000-voter sample, but no interview mode, selection design, weighting or undecided treatment.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
+          "label": "Herald, 23 Nov 1984, p6 (scan hosted here)"
+        }
+      ]
     }
   ]
 }

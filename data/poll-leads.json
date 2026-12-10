@@ -45,8 +45,8 @@
    "year": 1984,
    "house": "McNair/APOP (Melbourne Herald)",
    "seen": "table averages of seven 1984 waves",
-   "source": "Melbourne Herald 14 Nov 1984 and SMH 23 Nov 1984 tables (not yet downloaded; need a self-hosted copy)",
-   "why": "per-wave figures unseen; the two page scans would give most of the 1984 series"
+   "source": "Melbourne Herald 14 Nov 1984 table (not on newspapers.com; not yet found). The SMH 23 Nov 1984 p6 page (now hosted as data/Polls_SMH_1984-11-23_page-6.pdf) turned out to be the Saulwick Herald Survey, filed as two 1984 Saulwick waves, not the APOP table.",
+   "why": "per-wave APOP figures unseen; only the Herald's own table would give them"
   },
   {
    "year": "1980-83",
@@ -76,6 +76,14 @@
    "seen": "Labor 43, Coalition 44, Democrats 3, others 10; its Prime Minister rating is already in cycleApproval",
    "source": "data/bonham-additional-aeforecasts.csv",
    "why": "no newspaper report found to check it against"
+  },
+  {
+   "year": 1984,
+   "house": "Saulwick (Herald Survey)",
+   "seen": "two waves filed from the SMH 23 Nov 1984 p6 table: 16-18 Nov (55/38/6/1, 58-42 printed, n=2,000) and 2-4 and 9-11 Nov (55/36/8/1)",
+   "status": "filed 2026-12-10",
+   "source": "data/Polls_SMH_1984-11-23_page-6.pdf",
+   "why": "earlier 1984 Saulwick waves, if the Age/SMH ran them, remain unseen"
   }
  ]
 }

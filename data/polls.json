@@ -16379,6 +16379,20 @@
         "tppEra": "1983"
       },
       {
+        "date": "1984-11-11",
+        "firm": "Saulwick",
+        "lnp": 36,
+        "alp": 55,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 1,
+        "tpp_alp": 60.1,
+        "tpp_lnp": 39.9,
+        "tppEra": "1983"
+      },
+      {
         "date": "1984-11-18",
         "firm": "Morgan",
         "lnp": 41,
@@ -16390,6 +16404,21 @@
         "oth": 2,
         "tpp_lnp": 45,
         "tpp_alp": 55,
+        "tppEra": "1983"
+      },
+      {
+        "date": "1984-11-18",
+        "firm": "Saulwick",
+        "lnp": 38,
+        "alp": 55,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 1,
+        "sample": 2000,
+        "tpp_lnp": 42,
+        "tpp_alp": 58,
         "tppEra": "1983"
       },
       {
@@ -68241,7 +68270,8 @@
     "1984|McNair Anderson": "[1984-11-25] The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed.",
     "1943|Morgan": "Morgan Gallup face-to-face waves, 1940–43; no published pollster 2PP. Implied LEF 2PP uses FLOW_ERAS[1940]. Primaries are results-table percentages (Psephos/Wikipedia); both election 2PP endpoints are Mackerras ESTIMATES, NOT an AEC national preferred-minor or TCP count (1940 50.3 ALP, 1943 58.2); two-party error is NOT the estimator's ±0.6 contemporaneous error budget, and the 1940 opening-era flow set reproduces 1943 +4.08 too high. No 2PP era backtest is a claim of measured preference flows pre-1987: FLOW_ERAS[1940] = {oth:.6302}, solved to 1940's estimate. Old dates carry either actual publication/report dates or dateApprox month; the 15th is only storage. May/June's Others combines minor parties and undecided; no split is invented. The raw 14 August wave is distinct from the true 20 August final, self-hosted under data/early-gallup/. The 1940 baseline and Mackerras-estimated 2PP endpoints are self-hosted with the other evidence under data/early-gallup/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
     "1996|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"Morgan Phone\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints.",
-    "1998|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"F2F Morgan\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints."
+    "1998|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"F2F Morgan\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints.",
+    "1984|Saulwick": "[1984-11-11] The earlier Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), with fieldwork printed as November 2-4 and 9-11 in the Herald's 23 November 1984 table (page 6, hosted here): Labor 55, Liberal/National 36, Democrats 8, others 1. The report prints no 2PP or sample size for this wave, so the 2PP is the implied one under the 1983 flows. The date is the end of the second fieldwork block; the table gives one set of figures for both. [1984-11-18] The latest Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), taken the weekend of 16-18 November 1984 among 2,000 voters, published 23 November (page 6, hosted here): Labor 55, Liberal/National 38, Democrats 6, others 1, and 58 Labor, 42 Coalition on two-party, as the Herald prints it. Interview mode and the treatment of undecided voters are not stated."
   },
   "fallbackApproval": [
     {

@@ -1051,6 +1051,18 @@
       "publisher": "Advertiser (Adelaide, SA)",
       "evidence": "Fourth and final pre-election forecast, published on 20 August: civilian first preferences, with other candidates combined. Self-hosted corrected-OCR evidence: https://auspoltracker.com/data/early-gallup/Gallup_Advertiser_1943-08-20.html; canonical Trove article https://trove.nla.gov.au/newspaper/article/48764264.",
       "corroboration": "https://auspoltracker.com/data/early-gallup/Gallup_WestAustralian_1943-08-14.html"
+    },
+    {
+      "year": 1984,
+      "firm": "Saulwick",
+      "url": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
+      "title": "Labor gaining in House vote, but losing in Senate — The Sydney Morning Herald, 23 November 1984, page 6",
+      "publisher": "The Sydney Morning Herald (scan hosted here)",
+      "published": "1984-11-23",
+      "fieldStart": "1984-11-16",
+      "fieldEnd": "1984-11-18",
+      "n": 2000,
+      "evidence": "The Herald Survey (Irving Saulwick and Associates for the Sydney Morning Herald, with SRG Australia and the Melbourne University Political Science Department), taken among 2,000 voters the weekend of 16-18 November: Labor 55, Liberal/National 38, Democrats 6, others 1, and 58-42 to Labor on two-party as printed. It was published eight days before the 1 December election. Interview mode and the treatment of undecided voters are not stated; the previous Herald Survey wave (2-4 and 9-11 November: 55/36/8/1) is on the same page."
     }
   ]
 }

@@ -41,6 +41,14 @@ const WAVES = [
     key: "Spectrum",
     note: "Spectrum Research's poll for The Australian, published 7 November 1984 (fieldwork 3-4 November), as the Canberra Times of 9 November (page 2) reports it: Labor 50, Liberal and National parties 38, Australian Democrats 3, others 2, with the remaining 7 per cent not indicating a preference (left out, not allocated). 2PP is implied by last-election flows. Later Spectrum waves (10-11 and 17-18 November) are reported only in part and are not filed.",
     src: "CanberraTimes_1984-11-09_page-2_polls.pdf" },
+  { bucket: "1984", date: "1984-11-11", firm: "Saulwick", lnp: 36, alp: 55, dem: 8, oth: 1, era: "1983",
+    key: "Saulwick",
+    note: "The earlier Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), with fieldwork printed as November 2-4 and 9-11 in the Herald's 23 November 1984 table (page 6, hosted here): Labor 55, Liberal/National 36, Democrats 8, others 1. The report prints no 2PP or sample size for this wave, so the 2PP is the implied one under the 1983 flows. The date is the end of the second fieldwork block; the table gives one set of figures for both.",
+    src: "Polls_SMH_1984-11-23_page-6.pdf" },
+  { bucket: "1984", date: "1984-11-18", firm: "Saulwick", lnp: 38, alp: 55, dem: 6, oth: 1, tpp: [58, 42], era: "1983", sample: 2000,
+    key: "Saulwick",
+    note: "The latest Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), taken the weekend of 16-18 November 1984 among 2,000 voters, published 23 November (page 6, hosted here): Labor 55, Liberal/National 38, Democrats 6, others 1, and 58 Labor, 42 Coalition on two-party, as the Herald prints it. Interview mode and the treatment of undecided voters are not stated.",
+    src: "Polls_SMH_1984-11-23_page-6.pdf" },
   { bucket: "1984", date: "1984-11-25", firm: "McNair Anderson", lnp: 38, alp: 54, dem: 6, oth: null, era: "1983",
     key: "McNair Anderson",
     note: "The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed.",
@@ -51,6 +59,7 @@ for (const w of WAVES) {
   const rows = D.cyclePolls[w.bucket];
   if (rows.some((p) => p.firm === w.firm && p.date === w.date)) continue;
   const p = { date: w.date, firm: w.firm, lnp: w.lnp, alp: w.alp, grn: null, onp: null, dem: w.dem, dlp: w.dlp ?? null, oth: w.oth };
+  if (w.sample) p.sample = w.sample;
   if (w.primaryOnly) { p.tpp_lnp = null; p.tpp_alp = null; p.primaryOnly = true; }
   else if (w.tpp) { p.tpp_lnp = w.tpp[1]; p.tpp_alp = w.tpp[0]; p.tppEra = w.era; }
   else {
