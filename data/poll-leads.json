@@ -67,6 +67,14 @@
    "house": "all non-Morgan",
    "seen": "nothing usable found",
    "why": "Canberra Times search index is thin; SMH/Age on newspapers.com hold the tables but only as page images"
+  },
+  {
+   "year": 1993,
+   "house": "AGB McNair",
+   "fieldwork": "early Feb (upstream midpoint 3 Feb)",
+   "seen": "Labor 43, Coalition 44, Democrats 3, others 10; its Prime Minister rating is already in cycleApproval",
+   "source": "data/bonham-additional-aeforecasts.csv",
+   "why": "no newspaper report found to check it against"
   }
  ]
 }

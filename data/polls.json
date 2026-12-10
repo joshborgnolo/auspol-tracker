@@ -21234,6 +21234,17 @@
         "tpp_alp": 51.5
       },
       {
+        "date": "1993-05-12",
+        "firm": "AGB McNair",
+        "lnp": 41,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": null,
+        "tpp_alp": null
+      },
+      {
         "date": "1993-05-16",
         "firm": "Newspoll",
         "lnp": 46,

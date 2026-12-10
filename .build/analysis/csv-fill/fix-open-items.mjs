@@ -22,6 +22,15 @@ for (const [y, rows] of Object.entries(D.cyclePolls)) {
   D.cyclePolls[y] = keep;
 }
 
+/* The mid-May wave the redated rows had kept the general importer from filing. The Canberra
+   Times of 26 May 1993 (Trove 126991118) prints Labor 48, Coalition 41 for mid-May. */
+if (!D.cyclePolls["1996"].some((p) => p.firm === "AGB McNair" && p.date === "1993-05-12")) {
+  const rows = D.cyclePolls["1996"];
+  const at = rows.findIndex((p) => p.date > "1993-05-12");
+  rows.splice(at < 0 ? rows.length : at, 0, { date: "1993-05-12", firm: "AGB McNair", lnp: 41, alp: 48, grn: null, onp: null, oth: 11, tpp_lnp: null, tpp_alp: null });
+  count("AGB McNair wave added");
+}
+
 /* ReachTEL "2 May 2013" repeats the 12 April figures; its 3 May release compares with 12 April. */
 const before = H.polls.length;
 H.polls = H.polls.filter((p) => !(p.house === "ReachTEL" && p.end === "2013-05-02"));
