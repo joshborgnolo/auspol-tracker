@@ -683,6 +683,8 @@ function capitalBriefPlan(a, D, notes) {
   if (!matildaCli()) return { note: "capital brief article not read: no Matilda CLI or key" };
   const { reading, paras } = readDemosau({ url: a.url, html: a.html, textKey: a.art.articleBody,
     cacheDir: `${SRC_DIR}/readings`, onNote: (n) => notes.push(n) });
+  if (/\breport card\b/i.test(a.title) && reading?.scope !== "demosau")
+    return { followUp: "not a DemosAU poll article (year-end report card)" };
   return planCapitalBrief({ reading, paras, rows: D.polls, lastDay: latestDemosauStamp(D),
     art: { url: a.url, published: sydneyMinute(a.art.datePublished), freeText: String(a.art.articleBody || "") } });
 }
