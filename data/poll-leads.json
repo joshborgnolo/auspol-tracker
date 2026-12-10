@@ -51,9 +51,10 @@
   {
    "year": "1980-83",
    "house": "Saulwick",
-   "seen": "quarterly Age/SMH tables",
+   "seen": "Age Poll (Saulwick) federal waves filed 2026-12-10: 2-3 May 1981, 21-22 Nov 1981, 1-2 May 1982, 28-29 Aug 1982 (from The Age 20 May 1981 p4, 9 Dec 1981 p4, 14 May 1982 p4, 11 Sep 1982 p6, newspapers.com)",
    "source": "Age/SMH Saulwick tables, 1980-83 term (not yet downloaded)",
-   "why": "would fill the Saulwick series; need self-hosted scans"
+   "why": "Not found: (a) the Aug 1981 wave (table: Lib/NCP 32.7, ALP 52.6, Dem 13.0, oth 1.7; its own article not indexed on newspapers.com, publication date unknown); (b) Sept 1979, Nov 1979, Apr 1980 and Sep 1980 waves (figures only seen in the 20 May 1981 table, no dates); (c) any Age Poll voting-intention wave between Sep 1982 and the Mar 1983 election: Oct/Nov 1982 Age Poll pages read (25 Oct p9, 1 Nov p15, 22 Nov p15) were topical tables only. Later 1982-83 pages not yet read.",
+   "status": "partly filled 2026-12-10"
   },
   {
    "year": 1980,
@@ -84,6 +85,13 @@
    "status": "filed 2026-12-10",
    "source": "data/Polls_SMH_1984-11-23_page-6.pdf",
    "why": "earlier 1984 Saulwick waves, if the Age/SMH ran them, remain unseen"
+  },
+  {
+   "year": 1981,
+   "house": "Saulwick (Age Poll) Victorian state",
+   "seen": "Victorian state voting intentions, Nov 1981, May 1981, Sep 1981",
+   "source": "The Age 7 Dec 1981 p4",
+   "why": "state poll, not federal"
   }
  ]
 }
