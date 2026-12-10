@@ -60,7 +60,8 @@
    "house": "McNair Gallup",
    "seen": "the 17 Oct 1980 wave (filed) has the same 49/43 and 53-47 as the 10 Oct wave (filed, pooled 27-28 Sep and 4-5 Oct)",
    "source": "SMH 17 Oct 1980 p1 (data/Polls_SMH_1980-10-17_page-1.pdf) says two other polls were taken that week and that McNair 'holds its lead' (a new poll); Canberra Times 18 Oct p18 gives 49/43, 53-47",
-   "why": "open: either a fresh poll that happened to repeat the figures, or the earlier result reported again; both rows are filed"
+   "why": "The SMH of 17 Oct (p1) calls the McNair Gallup and the ANOP marginal-seats polls 'two other check-back polls published today', i.e. a fresh re-interview, and both papers report it a week after the 10 Oct wave. The identical 49/43 and 53-47 are unexplained but not evidence of a republication. No fieldwork or sample is printed for the 17 Oct wave; the Sun News-Pictorial itself is not available.",
+   "status": "closed 2026-12-10: kept as two separate waves"
   },
   {
    "year": "1982, 1972-74",
