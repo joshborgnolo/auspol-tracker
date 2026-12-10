@@ -1,0 +1,42 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1552763710",
+  "section": "nla.obj-1739168534",
+  "publicUrl": "https://nla.gov.au/nla.obj-1739168534",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "155284308",
+      "aid": 173916853,
+      "id": "P30_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1979-06-09|Morgan",
+      "text": "In this poll 2073 electors throughout Australia were asked which party would receive their first preference “if a Federal election were held today?” All except 5 percent answered as in the last line of the following table."
+    },
+    {
+      "pgid": "155284308",
+      "aid": 173916853,
+      "id": "P30_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1979-06-09|Morgan",
+      "text": "Aust DLP/ L-NCP ALP Dem Others"
+    },
+    {
+      "pgid": "155284308",
+      "aid": 173916853,
+      "id": "P30_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1979-06-09|Morgan",
+      "text": "June 2,9 40 51 6 3"
+    },
+    {
+      "pgid": "155284308",
+      "aid": 173916853,
+      "id": "P30_TB00005",
+      "kind": "national-vi-table",
+      "text": "House of Representatives Elections\n1969 Gorton 43 47 - 10\n1972 Whitlam 41 50 9\n1974 Whitlam 46 49 - 5\n1975 Fraser 53.0 42.8 - 4.2\n1977 Fraser 48.1 39.6 9.4 2.9\nMorgan Gallup Poll\n1978 Jan 28, Feb 4 51 36 9 4\n1979 Jan 27, Feb 3 45 47 5 3\nMarch 10, 17 41 50 5 4\nApril 21, 28 43 47 6 4\nMay 5, 12 45 45 7 3\nMay 19,26 41 50 6 3\nJune 2,9 40 51 6 3\nTo compound the mood shown in\nthis poll, a part-completed poll on the\nmini budget is showing that Australians\nhave reacted savagely to the latest\nassault on their pockets. Figures being"
+    }
+  ]
+}

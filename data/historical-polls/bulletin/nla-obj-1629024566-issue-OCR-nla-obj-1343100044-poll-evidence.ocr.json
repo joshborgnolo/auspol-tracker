@@ -1,0 +1,55 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1343100044",
+  "section": "nla.obj-1629024566 (issue OCR nla.obj-1343100044)",
+  "publicUrl": "https://nla.gov.au/nla.obj-1629024566",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1973-06-15|Morgan",
+      "fragments": [
+        "The poll showed that Labor’s popularity had declined 4 percent in seven months while DLP’s share of the vote had slumped from 5 to 3 percent.",
+        "In the same period the Australia Party further strengthened its position and overtook the DLP as the strongest minority party with a 4 percent vote share.",
+        "Of 2044 people aged 16 and over who were interviewed, 1819 said they were electors. They were asked which party would receive their first preferences “if a federal election were being held today.” All except 4 percent of those electors marked their first preferences on ballot papers, which were dropped in “ballot boxes” carried by interviewers.",
+        "When the boxes were opened, it was found that ALP support was 46 percent, compared with 50 percent at the federal election in December. Support for Liberal-CP was 45 percent.",
+        "Minor parties and independents are supported by 2 percent."
+      ],
+      "fragment": "When the boxes were opened, it was found that ALP support was 46 percent, compared with 50 percent at the federal election in December. Support for Liberal-CP was 45 percent."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "134362108",
+      "aid": 162902456,
+      "id": "P12_TB00010",
+      "kind": "verbatim-quotation",
+      "for": "1973-06-15|Morgan",
+      "text": "The poll showed that Labor’s popularity had declined 4 percent in seven months while DLP’s share of the vote had slumped from 5 to 3 percent."
+    },
+    {
+      "pgid": "134362108",
+      "aid": 162902456,
+      "id": "P12_TB00010",
+      "kind": "verbatim-quotation",
+      "for": "1973-06-15|Morgan",
+      "text": "In the same period the Australia Party further strengthened its position and overtook the DLP as the strongest minority party with a 4 percent vote share."
+    },
+    {
+      "pgid": "134362108",
+      "aid": 162902456,
+      "id": "P12_TB00011",
+      "kind": "verbatim-quotation",
+      "for": "1973-06-15|Morgan",
+      "text": "Of 2044 people aged 16 and over who were interviewed, 1819 said they were electors. They were asked which party would receive their first preferences “if a federal election were being held today.” All except 4 percent of those electors marked their first preferences on ballot papers, which were dropped in “ballot boxes” carried by interviewers."
+    },
+    {
+      "pgid": "134362108",
+      "aid": 162902456,
+      "id": "P12_TB00013",
+      "kind": "verbatim-quotation",
+      "for": "1973-06-15|Morgan",
+      "text": "Minor parties and independents are supported by 2 percent."
+    }
+  ]
+}

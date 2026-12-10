@@ -1,0 +1,782 @@
+{
+  "cycles": ["1987", "1990"],
+  "inventory": "Read data/polls.json structure-first. cyclePolls[1987] has 58 rows (Morgan 54, Newspoll 1, McNair Anderson 1, Saulwick 1, Election 1); cyclePolls[1990] has 97 (Morgan 53, Newspoll 34, Saulwick 6, Quadrant 2, AGB McNair 1, Election 1). Neither cycle's rows has sourceNote or dateStart/dateApprox notes. The 1987 Morgan rows and the four 1987 final-house rows have tppEra=1984 with model-implied tpp_alp/tpp_lnp; the closing Election is 50.8/49.2. All 1990 polling rows have null tpp_alp/tpp_lnp (only the Election has 49.9/50.1); four late-campaign rows are primaryOnly. cyclePollBases documents the 1987 Morgan mirror/F2F convention and implied 1984 flows, but separately identifies the distinct 8–9 July phone wave and says the 4–5 July wave remains. The 1990 Quadrant basis note is not a licence to infer its missing 21 points. Morgan's official primary and 2PP CSVs contain only election=1 rows for 1984-12-01, 1987-07-11 and 1990-03-24 in this interval: no non-final Morgan wave exists in those official CSVs, so they cannot corroborate the aeforecasts rolling series. The live Federal Newspoll Archive Infogram table was parsed directly. Its 1985–94 date header and Coalition/ALP/Democrats/Others rows reproduce data/newspoll-primary-vote.csv. For cyclePolls[1987], all 28 observations before the existing 9 July 1987 final are absent; cyclePolls[1990] already has all 34 in-term Newspoll observations. Each Newspoll candidate below is an actual dated table observation, not a publication date. The archive's early Greens cells are blank and do not justify a Greens field. Sample size, raw undecided and redistribution basis are not printed in this table and remain null; contemporaneous reports are separately listed as NewsBank leads. Bonham/aeforecasts rows were compared on firm, majors, minors and nearby wave date, not by exact date alone: Morgan rolling-wave MidDate, Newspoll Sunday table dates and publication dates must not be turned into fake new waves. Trove metadata and the local full OCR cache were read, including all reports quoted below. No Chrome or NewsBank session was launched.",
+  "candidates": [
+    {
+      "cycle": "1987", "date": "1985-11-17", "firm": "Newspoll",
+      "alp": 49, "lnp": 42, "dem": 7, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 17/11/1985 — Coalition 42; ALP 49; Democrats 7; Others 2.",
+        "provenance": "Direct cell transcription from the official dated table. It establishes a national federal primary-vote observation on 17 November, not a publication-day proxy. It does not print n, raw undecided or allocation treatment, so allocated/raw/sample are unknown rather than invented."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv 1985-11-17 is identical; aeforecasts has the same full vector at its secondary 1985-11-16 MidDate key."],
+      "adjudication": "Absent from cyclePolls[1987]. The one-day aeforecasts key difference is a same-wave keying difference, not another poll."
+    },
+    {
+      "cycle": "1987", "date": "1985-12-01", "firm": "Newspoll",
+      "alp": 49, "lnp": 42, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": 1, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 1/12/1985 — Coalition 42; ALP 49; Democrats 8; Others 1.",
+        "provenance": "Direct official table transcription. The dated observation and all explicitly printed lanes are supplied; n, raw undecided and allocation treatment are not printed here."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts repeats the wave at 1985-11-30."],
+      "adjudication": "Distinct measured wave, absent from canonical 1987. The 30 November secondary row is this same vector, not a second wave."
+    },
+    {
+      "cycle": "1987", "date": "1985-12-15", "firm": "Newspoll",
+      "alp": 48, "lnp": 45, "dem": 7, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 15/12/1985 — Coalition 45; ALP 48; Democrats 7; Others [blank].",
+        "provenance": "Direct table transcription. Others is blank, not a converted zero; n and the undecided/redistribution basis are not stated."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv also leaves Others blank; aeforecasts prints 0 at 1985-12-14, which this report does not promote to an exact Others figure."],
+      "adjudication": "Missing measured wave. The zero in the secondary aeforecasts row is a representation difference, not a newly evidenced zero."
+    },
+    {
+      "cycle": "1987", "date": "1986-01-26", "firm": "Newspoll",
+      "alp": 50, "lnp": 43, "dem": 5, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 26/01/1986 — Coalition 43; ALP 50; Democrats 5; Others 2.",
+        "provenance": "Official dated table row; all printed vote lanes retained. n, raw undecided and allocation treatment are unstated."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-01-25 is the same wave."],
+      "adjudication": "Not a new Morgan wave and not a publication-date duplicate: a missing Newspoll table observation."
+    },
+    {
+      "cycle": "1987", "date": "1986-02-23", "firm": "Newspoll",
+      "alp": 50, "lnp": 42, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 23/02/1986 — Coalition 42; ALP 50; Democrats 6; Others 2.",
+        "provenance": "Official dated primary-vote table row. No sample or raw-base detail is printed."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-02-22 repeats this vector."],
+      "adjudication": "New canonical candidate; 22 and 23 February are alternate keys for one measured wave, not two."
+    },
+    {
+      "cycle": "1987", "date": "1986-03-23", "firm": "Newspoll",
+      "alp": 49, "lnp": 41, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 23/03/1986 — Coalition 41; ALP 49; Democrats 8; Others 2.",
+        "provenance": "Official table observation; n, raw undecided and redistribution treatment are not available in this source."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-03-22 is the same wave."],
+      "adjudication": "Missing from canonical; no date-derived duplicate is created."
+    },
+    {
+      "cycle": "1987", "date": "1986-04-20", "firm": "Newspoll",
+      "alp": 51, "lnp": 41, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 20/04/1986 — Coalition 41; ALP 51; Democrats 6; Others 2.",
+        "provenance": "Direct official primary table row. Unprinted mode, n and undecided/base facts remain null."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-04-19 is the same wave."],
+      "adjudication": "A separate April table observation, absent from cyclePolls[1987]."
+    },
+    {
+      "cycle": "1987", "date": "1986-05-18", "firm": "Newspoll",
+      "alp": 45, "lnp": 45, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 18/05/1986 — Coalition 45; ALP 45; Democrats 8; Others 2.",
+        "provenance": "Direct official table transcription. Null marks unsupplied methodology detail, not zero."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-05-17 is the same wave."],
+      "adjudication": "Missing Newspoll wave, not a Morgan rolling report."
+    },
+    {
+      "cycle": "1987", "date": "1986-06-22", "firm": "Newspoll",
+      "alp": 49, "lnp": 43, "dem": 7, "dlp": null, "onp": null, "grn": null, "oth": 1, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 22/06/1986 — Coalition 43; ALP 49; Democrats 7; Others 1.",
+        "provenance": "Official table row, with only its explicitly printed lanes carried. No n or undecided basis is inferred."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-06-21 is the same wave."],
+      "adjudication": "New canonical observation; the one-day secondary key offset is not a second wave."
+    },
+    {
+      "cycle": "1987", "date": "1986-07-20", "firm": "Newspoll",
+      "alp": 45, "lnp": 45, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 20/07/1986 — Coalition 45; ALP 45; Democrats 8; Others 2.",
+        "provenance": "Official primary-vote table row; sample and allocation/raw basis are not supplied."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-07-19 is the same wave."],
+      "adjudication": "Distinct July table observation missing from canonical."
+    },
+    {
+      "cycle": "1987", "date": "1986-08-24", "firm": "Newspoll",
+      "alp": 46, "lnp": 43, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 24/08/1986 — Coalition 43; ALP 46; Democrats 9; Others 2.",
+        "provenance": "Direct official table transcription. The archive establishes the measured date and printed primary lanes only."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-08-23 is the same wave."],
+      "adjudication": "New missing Newspoll observation, not a replication of the 24 August Morgan wave."
+    },
+    {
+      "cycle": "1987", "date": "1986-09-21", "firm": "Newspoll",
+      "alp": 40, "lnp": 50, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": 1, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 21/09/1986 — Coalition 50; ALP 40; Democrats 9; Others 1.",
+        "provenance": "Direct official table row. Unprinted n and raw-base details remain null."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-09-20 is the same wave."],
+      "adjudication": "Missing Newspoll observation with the same majors as another house's nearby wave, but a distinct firm and row."
+    },
+    {
+      "cycle": "1987", "date": "1986-10-19", "firm": "Newspoll",
+      "alp": 43, "lnp": 47, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": 1, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 19/10/1986 — Coalition 47; ALP 43; Democrats 9; Others 1.",
+        "provenance": "Official dated table row; no raw undecided or n is fabricated."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-10-18 is the same wave."],
+      "adjudication": "New canonical candidate; date-only comparisons must not merge it with Morgan."
+    },
+    {
+      "cycle": "1987", "date": "1986-11-16", "firm": "Newspoll",
+      "alp": 45, "lnp": 45, "dem": 7, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 16/11/1986 — Coalition 45; ALP 45; Democrats 7; Others 3.",
+        "provenance": "Official dated table observation. No sample or undecided-basis detail is supplied."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-11-15 is the same wave."],
+      "adjudication": "Missing measured wave, distinct from the nearby Morgan series."
+    },
+    {
+      "cycle": "1987", "date": "1986-12-14", "firm": "Newspoll",
+      "alp": 46, "lnp": 47, "dem": 5, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 14/12/1986 — Coalition 47; ALP 46; Democrats 5; Others 2.",
+        "provenance": "Direct official table transcription. The separate 12 December Trove leadership report is not needed to establish these VI figures."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1986-12-13 is the same wave. Trove 130634555 is leadership-only and not the evidence for this row."],
+      "adjudication": "New canonical wave; leadership-only reporting does not convert it to approval-only."
+    },
+    {
+      "cycle": "1987", "date": "1987-02-08", "firm": "Newspoll",
+      "alp": 45, "lnp": 46, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 8/02/1987 — Coalition 46; ALP 45; Democrats 6; Others 3.",
+        "provenance": "Direct official table observation. n and raw undecided are not printed."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts has this vector at its secondary 1987-02-03 key."],
+      "adjudication": "Absent from canonical. The five-day key gap is not used to invent two waves."
+    },
+    {
+      "cycle": "1987", "date": "1987-03-01", "firm": "Newspoll",
+      "alp": 45, "lnp": 46, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 1/03/1987 — Coalition 46; ALP 45; Democrats 6; Others 3.",
+        "provenance": "Official dated table row. The identical vote vector to 8 February does not collapse a separately dated table observation."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts repeats the vector at 1987-02-21."],
+      "adjudication": "Distinct dated Newspoll wave. The eight-day aeforecasts offset is secondary keying, not evidence for an additional 21 February poll."
+    },
+    {
+      "cycle": "1987", "date": "1987-03-15", "firm": "Newspoll",
+      "alp": 47, "lnp": 46, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 15/03/1987 — Coalition 46; ALP 47; Democrats 4; Others 3.",
+        "provenance": "Direct table transcription; sample and raw/allocated treatment are unreported here."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-03-14 is the same wave."],
+      "adjudication": "Missing measured wave, not a Morgan date-midpoint duplicate."
+    },
+    {
+      "cycle": "1987", "date": "1987-03-29", "firm": "Newspoll",
+      "alp": 51, "lnp": 43, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 29/03/1987 — Coalition 43; ALP 51; Democrats 4; Others 2.",
+        "provenance": "Direct official primary table row. Sample and undecided/redistribution basis are not supplied."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-03-28 is the same wave."],
+      "adjudication": "Distinct Newspoll wave, not to be confused with the separately cited national Spectrum 49/43 reading."
+    },
+    {
+      "cycle": "1987", "date": "1987-04-12", "firm": "Newspoll",
+      "alp": 49, "lnp": 43, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 12/04/1987 — Coalition 43; ALP 49; Democrats 6; Others 2.",
+        "provenance": "Direct official table observation with unprinted n and raw-base detail left null."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-04-08 is the same vector at a different secondary key."],
+      "adjudication": "One wave despite the four-day key offset, and it is missing from canonical."
+    },
+    {
+      "cycle": "1987", "date": "1987-05-03", "firm": "Newspoll",
+      "alp": 46, "lnp": 48, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 3/05/1987 — Coalition 48; ALP 46; Democrats 4; Others 2.",
+        "provenance": "Direct official table row; no fieldwork span or n is invented."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-05-02 is the same wave."],
+      "adjudication": "New Newspoll observation; distinct from nearby Morgan waves with different figures."
+    },
+    {
+      "cycle": "1987", "date": "1987-05-17", "firm": "Newspoll",
+      "alp": 49, "lnp": 44, "dem": 5, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 17/05/1987 — Coalition 44; ALP 49; Democrats 5; Others 2.",
+        "provenance": "Official dated table row; raw undecided, n and allocation are not stated."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-05-16 is the same wave."],
+      "adjudication": "Missing National House VI observation, not the 13 May Morgan report."
+    },
+    {
+      "cycle": "1987", "date": "1987-06-07", "firm": "Newspoll",
+      "alp": 53, "lnp": 41, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 7/06/1987 — Coalition 41; ALP 53; Democrats 4; Others 2.",
+        "provenance": "Direct official primary table row. No sample/base fact is supplied beyond the printed vote lanes."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-06-06 is the same wave."],
+      "adjudication": "Missing Newspoll wave; same date as a Morgan row does not indicate duplication."
+    },
+    {
+      "cycle": "1987", "date": "1987-06-14", "firm": "Newspoll",
+      "alp": 54, "lnp": 39, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 14/06/1987 — Coalition 39; ALP 54; Democrats 4; Others 3.",
+        "provenance": "Direct official table transcription. Null methodology cells are unknown, not inferred."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-06-13 is the same wave."],
+      "adjudication": "New Newspoll wave, separate from the unresolved same-date Morgan 48/44 lead."
+    },
+    {
+      "cycle": "1987", "date": "1987-06-21", "firm": "Newspoll",
+      "alp": 50, "lnp": 45, "dem": 3, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 21/06/1987 — Coalition 45; ALP 50; Democrats 3; Others 2.",
+        "provenance": "Direct dated table row with no unsupported raw/base additions."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-06-20 is the same wave."],
+      "adjudication": "New Newspoll observation; the unresolved Morgan 49/43 on this date is a different wave."
+    },
+    {
+      "cycle": "1987", "date": "1987-06-28", "firm": "Newspoll",
+      "alp": 49, "lnp": 44, "dem": 4, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 28/06/1987 — Coalition 44; ALP 49; Democrats 4; Others 3.",
+        "provenance": "Direct official table row; n and undecided basis remain unknown."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-06-27 is the same wave."],
+      "adjudication": "Missing Newspoll wave; not the existing same-date Morgan row."
+    },
+    {
+      "cycle": "1987", "date": "1987-07-05", "firm": "Newspoll",
+      "alp": 49, "lnp": 43, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 2, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 5/07/1987 — Coalition 43; ALP 49; Democrats 6; Others 2.",
+        "provenance": "Direct official table transcription, separate from the 8 and 9 July waves."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv matches; aeforecasts 1987-07-04 is the same wave."],
+      "adjudication": "New non-final penultimate wave; do not overwrite it with the existing 9 July final."
+    },
+    {
+      "cycle": "1987", "date": "1987-07-08", "firm": "Newspoll",
+      "alp": 52, "lnp": 41, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": 1, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": null,
+      "source": {
+        "articleId": "federal-newspoll-archive-1gv4m7ejjndop18 / 1985-1994",
+        "title": "Federal Newspoll Archive — 1985-1994", "publisher": "Newspoll / The Australian", "date": null,
+        "url": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
+        "quote": "Table '1985-1994': 8/07/1987 — Coalition 41; ALP 52; Democrats 6; Others 1.",
+        "provenance": "Direct official table row for the distinct 8 July wave. n and the undecided/redistribution basis are not supplied."
+      },
+      "corroboration": ["data/newspoll-primary-vote.csv 1987-07-08 matches; aeforecasts 1987-07-07 is the same wave and is not the 9 July final."],
+      "adjudication": "Missing non-final wave. The existing 9 July Newspoll 48.5/43 remains separate."
+    },
+    {
+      "cycle": "1987", "date": "1986-01-29", "dateApprox": "month", "firm": "Morgan",
+      "alp": 50, "lnp": 42, "dem": 6, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1986-02-12",
+      "source": {
+        "articleId": "118204647", "title": "Support for Government steady, poll shows", "publisher": "The Canberra Times", "date": "1986-02-13",
+        "url": "https://trove.nla.gov.au/newspaper/article/118204647",
+        "quote": "The ALP would have won easily in a Federal election and in a Victorian State election if they had been held last month, but less easily in NSW, according to the latest Morgan Gallup polls. The polls, published in yesterday's Bulletin, showed support for the Labor Federal Government remained steady at its highest level since it won the December, 1984, election. Of almost 3,000 voters polled, 50 per cent supported the Government and 42 per cent preferred the coalition. The Labor result was unchanged from the previous poll last month. Support for the Liberals went down one point and for the Australian Democrats went up one point to 6 per cent.",
+        "provenance": "The federal figure is separated from the state figures in the same report. 'Almost 3,000' is not an exact sample and Others is not printed. Only January is established, so the aeforecasts 29 January discovery key is retained with dateApprox=month, not promoted to exact fieldwork."
+      },
+      "corroboration": ["aeforecasts/Bonham 1986-01-29 has ALP 50, LNP 42, DEM 6, OTH 2; OTH 2 is not in the report and is left null here. Morgan's official CSV has no such wave."],
+      "adjudication": "The prior 15 January wave is 50/43/DEM5; this is the later January 50/42/DEM6 reading described by the report, not a replication. The rolling-midpoint key is not a new February poll."
+    },
+    {
+      "cycle": "1987", "date": "1987-03-22", "dateStart": "1987-03-21", "firm": "Spectrum Research",
+      "alp": 43, "lnp": 49, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 2000,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1987-03-28",
+      "source": {
+        "articleId": "136297561", "title": "Coalition support ignores reality", "publisher": "The Canberra Times", "date": "1987-03-29",
+        "url": "https://trove.nla.gov.au/newspaper/article/136297561",
+        "quote": "The coalition has a winning lead over the Government, according to a national poll of 2000 people conducted last weekend. The poll, by Spectrum Research and published in yesterday's Sydney Morning Herald, found the coalition had 49 per cent support and Labor 43 per cent.",
+        "provenance": "National House voting support, fieldwork the immediately preceding weekend and n=2,000 are explicit. Democrats, Others and undecided/base treatment are not printed and remain null."
+      },
+      "corroboration": ["The Newspoll table has a different 29 March 51/43/DEM4/OTH2 wave; the firms and figures are not interchangeable."],
+      "adjudication": "No Spectrum wave exists in cyclePolls[1987]. This is a distinct 21–22 March national poll, not Morgan and not the 29 March Newspoll."
+    },
+    {
+      "cycle": "1987", "date": "1987-05-24", "dateStart": "1987-05-23", "firm": "Morgan",
+      "alp": 48, "lnp": 45, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1987-06-03",
+      "source": {
+        "articleId": "118295925", "title": "Morgan Poll has Labor well ahead", "publisher": "The Canberra Times", "date": "1987-06-04",
+        "url": "https://trove.nla.gov.au/newspaper/article/118295925",
+        "quote": "Labor's approval rating stood at 48 per cent - 3 per cent ahead of the combined figure for the Opposition parties - when the poll was taken on the weekend of May 23 and 24. ... The poll, published in The Bulletin magazine, said that if an election had been held on May 23 the Hawke Government would have won with about the same majority as it has now.",
+        "provenance": "The report identifies an electoral-support reading and its exact weekend. Coalition 45 is 48 less the explicitly printed three-point gap and agrees with the aeforecasts vector; Democrats/Others and undecided are not printed."
+      },
+      "corroboration": ["aeforecasts/Bonham 1987-05-24 records ALP48/LNP45/DEM6/OTH1; only the majors are evidenced by this report, so the minor-party lanes remain null."],
+      "adjudication": "This exact-weekend wave falls between the existing 13 and 31 May rows and is not the 7 June 49/44 wave. No extra midpoint-only duplicate is created."
+    },
+    {
+      "cycle": "1990", "date": "1988-04-06", "dateApprox": "month", "firm": "Morgan",
+      "alp": 40, "lnp": 47, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 1782,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1988-04-27",
+      "source": {
+        "articleId": "102083047", "title": "Coalition well ahead", "publisher": "The Canberra Times", "date": "1988-04-27",
+        "url": "https://trove.nla.gov.au/newspaper/article/102083047",
+        "quote": "The Coalition would easily have won a federal election during the first two weeks of April despite the infighting over a consumption tax, according to a Morgan Gallup poll published in today's Bulletin. A national survey of 1782 people rated support for the Coalition at 47 per cent, compared with the ALP's 40 per cent.",
+        "provenance": "The report gives n and national House primaries, but only 'the first two weeks of April'. The aeforecasts 6 April key is therefore flagged month-approximate rather than treated as an exact fieldwork end. Democrat/Others are not printed."
+      },
+      "corroboration": ["aeforecasts/Bonham 1988-04-06 records ALP40/LNP47/DEM9/OTH4; those minor lanes are not printed in this report."],
+      "adjudication": "Different from the existing 20 April 41/47/DEM9/OTH3 wave and from the unresolved 10 February 45/46 lead."
+    },
+    {
+      "cycle": "1990", "date": "1988-05-21", "dateStart": "1988-05-14", "firm": "Morgan",
+      "alp": 44, "lnp": 45, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 2147,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1988-06-01",
+      "source": {
+        "articleId": "101985994", "title": "Near-tie in latest poll", "publisher": "The Canberra Times", "date": "1988-06-01",
+        "url": "https://trove.nla.gov.au/newspaper/article/101985994",
+        "quote": "Of the 2147 electors from all states interviewed between May 14 and May 21, 44 per cent said they would have voted for the present Government, up one point from the April survey, and 45 per cent, down one point, gave their support to the Coalition. The Liberal Party scored 36 per cent and the Nationals secured 9 per cent. The Democrats' support dropped one point to 8 per cent.",
+        "provenance": "Exact all-state fieldwork and n are printed. Liberal 36 plus National 9 equals the printed combined Coalition 45. Others is not printed and is not reconstructed from the aeforecasts residual."
+      },
+      "corroboration": ["aeforecasts/Bonham 1988-05-18 has ALP44/LNP45/DEM8/OTH3; the primary report supplies actual 14–21 May endpoints rather than the rolling midpoint."],
+      "adjudication": "A distinct omitted wave between canonical 4 May 43/46 and 1 June 45/44. The aeforecasts MidDate is not mistaken for a separate 18 May poll."
+    },
+    {
+      "cycle": "1990", "date": "1989-01-28", "dateStart": "1989-01-21", "firm": "Morgan",
+      "alp": 46, "lnp": 44, "dem": 7, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": 2147,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-02-08",
+      "source": {
+        "articleId": "120909342", "title": "Support for ALP up: poll", "publisher": "The Canberra Times", "date": "1989-02-08",
+        "url": "https://trove.nla.gov.au/newspaper/article/120909342",
+        "quote": "The ALP would have won a federal election held in late January, according to the latest Morgan Gallup poll reported in today's Bulletin magazine. The poll, held on the weekends of January 21 and 28, surveyed 2147 voters. Support for the ALP was 46 per cent, a rise of 1 per cent on the previous poll, held on January 7 and 14. Support for the Liberals was 36 per cent, down 1 per cent; for the Nationals 8 per cent, steady; for the Democrats 7 per cent, steady; and for others 3 per cent, steady.",
+        "provenance": "Exact endpoints, n and all printed party lanes. Coalition is 36 Liberal plus 8 National =44. No undecided/raw split is stated."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-01-25 has the same ALP46/LNP44/DEM7/OTH3 rolling midpoint."],
+      "adjudication": "This is a real omitted rolling wave. Its 25 January MidDate is not a second poll, and its 28 January end date is directly evidenced."
+    },
+    {
+      "cycle": "1990", "date": "1989-02-26", "dateStart": "1989-02-18", "firm": "Morgan",
+      "alp": 44, "lnp": 45, "dem": 8, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": 2103,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-03-08",
+      "source": {
+        "articleId": "120915200", "title": "ALP 'popularity fall'", "publisher": "The Canberra Times", "date": "1989-03-08",
+        "url": "https://trove.nla.gov.au/newspaper/article/120915200",
+        "quote": "It found ALP support had fallen a point to 44 per cent and support for the Liberal-National Party Opposition had risen a point to 45 per cent. A further 8 per cent of voters gave their support for the Australian Democrats and 3 per cent for other parties. The poll was conducted on February 18-19 and 25-26 with 2103 electors interviewed face to face.",
+        "provenance": "Exact two-weekend fieldwork, face-to-face basis and n are printed. No separate undecided line is printed; the report's displayed lanes sum to 100."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-02-22 is the matching rolling midpoint."],
+      "adjudication": "New omitted wave between canonical 8 February 45/44 and 8 March 42/45. The 22 February MidDate is not double-counted."
+    },
+    {
+      "cycle": "1990", "date": "1989-05-12", "dateApprox": "month", "firm": "Morgan",
+      "alp": 42, "lnp": 45, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": null,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-05-17",
+      "source": {
+        "articleId": "122263064", "title": "Liberal front-benchers were 'stupid and tasteless'", "publisher": "The Canberra Times", "date": "1989-05-17",
+        "url": "https://trove.nla.gov.au/newspaper/article/122263064",
+        "quote": "As if that were not enough, a Morgan Gallup poll published in The Bulletin today found that the Coalition was supported by 45 per cent of those polled compared with Labor's 42 percent. Surprisingly, this result is exactly the same as that obtained by a poll conducted on April 26 and May 6 when John Howard was still Leader.",
+        "provenance": "The report distinguishes a latest 17 May release from the earlier 26 April/6 May rolling wave, despite identical majors. Fieldwork for the latest wave is not printed; the aeforecasts 12 May key remains a month-approximate discovery key and 17 May is retained as the evidenced publication day."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-05-12 assigns DEM7/OTH6 to this later 42/45 reading; those lanes are not printed in the report. Canonical 1989-05-03 has identical majors but DEM9/OTH4 from the preceding rolling wave."],
+      "adjudication": "Do not dedupe on 42/45 alone: the report itself explicitly distinguishes the new post-leadership-change release from the earlier wave. This is the later, separate observation."
+    },
+    {
+      "cycle": "1990", "date": "1989-06-18", "dateStart": "1989-06-10", "firm": "Morgan",
+      "alp": 41, "lnp": 43, "dem": 11, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 1842,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-06-28",
+      "source": {
+        "articleId": "122272858", "title": "Coalition 'would have won'", "publisher": "The Canberra Times", "date": "1989-06-28",
+        "url": "https://trove.nla.gov.au/newspaper/article/122272858",
+        "quote": "However, the poll, published in the Bulletin magazine, found Labor's standing rose a point to 41 per cent while the Coalition remained steady at 43 per cent. The survey showed support for the Democrats at a record 11 per cent for the second successive poll. ... The poll of 1842 electors was conducted over the weekends of June 10-11 and 17-18.",
+        "provenance": "Exact rolling fieldwork, n and the three explicitly printed lanes are supplied. Others is not printed and is not inferred as a residual."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-06-14 has ALP41/LNP43/DEM11/OTH5; OTH5 does not appear in the report and is left null."],
+      "adjudication": "Distinct omitted rolling wave after canonical 31 May 40/43 and before canonical 28 June 41.5/43.5. Its MidDate is not a separate wave."
+    },
+    {
+      "cycle": "1990", "date": "1989-08-13", "dateStart": "1989-08-12", "firm": "Morgan",
+      "alp": 43, "lnp": 44, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 1155,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-08-23",
+      "source": {
+        "articleId": "122278166", "title": "Peacock 'lacks support'", "publisher": "The Canberra Times", "date": "1989-08-23",
+        "url": "https://trove.nla.gov.au/newspaper/article/122278166",
+        "quote": "The poll was taken the weekend before last, which was before the Budget but after the Liberals' mini-campaign ... While only 10 per cent of the 1155 people polled had no opinion on Mr Hawke ... On the broader front, the ALP commanded the support of 43 per cent of those polled and the Liberal-National coalition 44 per cent, while support for the Australian Democrats has remained relatively steady at around 9 per cent.",
+        "provenance": "The 23 August report dates fieldwork to 12–13 August. Democrat 9 is explicitly approximate ('around 9'); Others is not printed. The quoted 10 per cent concerns Hawke leadership opinion, not undecided voting intention, and is not put in raw.und."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-08-13 records ALP43/LNP44/DEM9/OTH4; the primary report does not establish OTH4."],
+      "adjudication": "Distinct omitted single-weekend wave, not the existing 6 August 43/45 or 24 August 44.5/44.5 wave."
+    },
+    {
+      "cycle": "1990", "date": "1989-10-09", "dateStart": "1989-10-02", "firm": "Saulwick",
+      "alp": 38, "lnp": 41, "dem": 10, "dlp": null, "onp": null, "grn": null, "oth": 11, "sample": 1000,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-10-14",
+      "source": {
+        "articleId": "122092367", "title": "POLL WATCH", "publisher": "The Canberra Times", "date": "1989-10-14",
+        "url": "https://trove.nla.gov.au/newspaper/article/122092367",
+        "quote": "Federally, the two parties remain neck and neck, with the Saulwick poll showing a slight lead for the Coalition and the election outcome being decided by the preferences of the minor parties. The poll found that 38 per cent of Australians would vote for the ALP and 41 per cent for the Opposition, with the Democrats at 10 per cent and minor parties and Independents at 11 per cent. ... Poll: Saulwick. Number polled: 1000. Date: October 2, 4, 9. Coverage: national. Method: phone.",
+        "provenance": "National House voting intention on three stated October dates, n=1,000 by phone. The 11-point minor/Independent lane is kept in oth; no undecided split is stated. The state figures elsewhere in this column are not used."
+      },
+      "corroboration": ["No matching Saulwick row exists in the local aeforecasts series or cyclePolls[1990]."],
+      "adjudication": "A genuinely new house/date wave, not the 23 October Quadrant 38/47 poll or any Morgan rolling wave."
+    },
+    {
+      "cycle": "1990", "date": "1989-11-05", "dateStart": "1989-10-28", "firm": "Morgan",
+      "alp": 43, "lnp": 42, "dem": 10, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 2499,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-11-15",
+      "source": {
+        "articleId": "120860034", "title": "Government approval up", "publisher": "The Canberra Times", "date": "1989-11-15",
+        "url": "https://trove.nla.gov.au/newspaper/article/120860034",
+        "quote": "Support for the Government rose 2 per cent to 43 per cent over two weeks, while Opposition support crashed 4 per cent to 42 per cent. Democrat support rose 1 point to 10 per cent, with 'others' up 1 point to S per cent. The poll of 2499 electors was taken over the weekends of October 28 and 29 and November 4 and 5.",
+        "provenance": "Exact rolling fieldwork and n. The OCR prints Others as 'S per cent', so this report does not assert 5 even though aeforecasts independently supplies 5. The remaining undecided/raw basis is unstated."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-11-01 has ALP43/LNP42/DEM10/OTH5; OTH5 remains discovery-only pending the original scan."],
+      "adjudication": "A distinct omitted rolling wave; the 1 November secondary key is its midpoint, not a separate poll."
+    },
+    {
+      "cycle": "1990", "date": "1989-12-03", "dateStart": "1989-11-25", "firm": "Morgan",
+      "alp": 42, "lnp": 44.5, "dem": 9.5, "dlp": null, "onp": null, "grn": null, "oth": 4, "sample": 4092,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1989-12-16",
+      "source": {
+        "articleId": "120866974", "title": "Forecasting is impossible as parties' support is close", "publisher": "The Canberra Times", "date": "1989-12-16",
+        "url": "https://trove.nla.gov.au/newspaper/article/120866974",
+        "quote": "The Morgan Gallup Poll shows support for the ALP nationally at 42 per cent and for the Coalition at 44.5 per cent, with the Australian Democrats' support at 9.5 per cent and others at 4 per cent. ... Poll: Morgan Gallup. Date: Nov 25-26, Dec 2-3. Method: telephone. Sample: 4092. Coverage: National. ALP 42%, L-NP 44.5%, AD 9.5%, others 4%.",
+        "provenance": "The poll table supplies exact rolling endpoints, telephone mode, national coverage, n and every lane used here. It is not assigned face-to-face mode merely because aeforecasts calls the broader series F2F."
+      },
+      "corroboration": ["aeforecasts/Bonham 1989-11-29 carries the same 42/44.5/DEM9.5/OTH4 rolling midpoint. The separate 29 November 45/43 article is the existing 15 November wave, not this one."],
+      "adjudication": "Distinct omitted rolling wave between canonical 15 November 43/45 and 13 December 43/43. No 29 November extra row is created from the midpoint."
+    },
+    {
+      "cycle": "1990", "date": "1990-01-28", "dateStart": "1990-01-20", "firm": "Morgan",
+      "alp": 45, "lnp": 42, "dem": 10, "dlp": null, "onp": null, "grn": null, "oth": 3, "sample": 2068,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1990-02-07",
+      "source": {
+        "articleId": "131177045", "title": "Labor support growing: poll", "publisher": "The Canberra Times", "date": "1990-02-07",
+        "url": "https://trove.nla.gov.au/newspaper/article/131177045",
+        "quote": "Support for the ALP rose one point to 45 per cent in late January and support for the Coalition fell a point to 42 per cent. Support for the Australian Democrats rose from 9 to 10 per cent, with that for others dropping from 4 to 3 per cent. The poll was conducted over two weekends — January 20-21 and January 27-28.",
+        "provenance": "Exact two-weekend fieldwork and all printed vote lanes. The companion 10 February Poll Watch (Trove 131177902) explicitly supplies n=2,068 face-to-face for this same rolling wave, so the sample and mode are corroborated primary-source facts, not aeforecasts metadata."
+      },
+      "corroboration": ["aeforecasts/Bonham 1990-01-24 is the same rolling midpoint. Trove 131177902 independently repeats ALP45/LNP42/DEM10 and says 2,068 face-to-face interviews on 20–21 and 27–28 January."],
+      "adjudication": "Distinct omitted rolling wave after canonical 10 January 44/43 and before canonical 7 February 44/41. No phantom 24 January fieldwork date is asserted beyond the sourced midpoint."
+    },
+    {
+      "cycle": "1990", "date": "1990-02-11", "dateStart": "1990-02-03", "firm": "Morgan",
+      "alp": 44, "lnp": 41, "dem": 10, "dlp": null, "onp": null, "grn": null, "oth": 5, "sample": 2293,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1990-02-21",
+      "source": {
+        "articleId": "131180529", "title": "And now for the first test", "publisher": "The Canberra Times", "date": "1990-02-21",
+        "url": "https://trove.nla.gov.au/newspaper/article/131180529",
+        "quote": "A Morgan Gallup poll, to be published in today's Bulletin magazine, gave the Government 44 per cent and the Coalition 41 per cent, a one point drop for each. The Australian Democrats were unchanged on 10 per cent, while 'others' were up two to 5 percent. ... The poll was taken over the weekends of February 3-4 and 10-11, before the March 24 poll date was announced and during the period the Coalition suffered a series of setbacks, notably over its health policy.",
+        "provenance": "Direct national House report with exact weekends and all lanes. Trove 131181515 (24 February) gives the same 44/41/DEM10/OTH5 rolling result and n=2,293. This is not replaced by aeforecasts' different 18 February 44/40/DEM12/OTH4 row."
+      },
+      "corroboration": ["Trove 131181515: 'The poll of 2293 electors conducted on the weekends of February 3-4 and 10-11 ... left Labor with 44 per cent, 3 per cent ahead of the Coalition parties ... Democrats remained at 10 per cent with 5 per cent ... others'."],
+      "adjudication": "New primary-evidenced rolling wave. The aeforecasts 18 February vector differs on Coalition, Democrats and Others; it remains an unresolved secondary lead, never blended into or substituted for this direct 3–11 February report."
+    },
+    {
+      "cycle": "1990", "date": "1990-02-17", "dateStart": "1990-02-17", "firm": "AGB McNair",
+      "alp": 38, "lnp": 32, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": null,
+      "allocated": false,
+      "raw": {"alp": 38, "lnp": 32, "dem": 9, "dlp": null, "onp": null, "grn": null, "oth": null, "und": 11},
+      "published2pp": null, "published": "1990-02-20",
+      "source": {
+        "articleId": "131180529", "title": "And now for the first test", "publisher": "The Canberra Times", "date": "1990-02-21",
+        "url": "https://trove.nla.gov.au/newspaper/article/131180529",
+        "quote": "A more contemporary poll, by AGB:McNair and published in yesterday's Melbourne Herald, showed 38 per cent support for the ALP, 32 per cent for the Coalition, 9 per cent for the Democrats and 11 per cent undecided. The poll, conducted by phone last Saturday, had 44 per cent rating Mr Hawke as the better Prime Minister, with 16 per cent opting for Mr Peacock and 25 per cent 'don't knows'.",
+        "provenance": "Single-Saturday national phone poll (17 February) reported on 20/21 February. Vote shares and 11 per cent undecided are reproduced on the raw all-respondent basis exactly as printed; the unreported ten points are not turned into Others and there is no renormalisation."
+      },
+      "corroboration": ["The same article separately identifies the 3–11 February Morgan 44/41 rolling wave; the local agb-mcnair-figures.csv incorrectly carries the Morgan fieldwork text onto this AGB row and is not treated as evidence for that fieldwork."],
+      "adjudication": "A new non-final AGB McNair wave, separate from its 22 March final and from Morgan. The polling mode is phone; no face-to-face claim is made."
+    },
+    {
+      "cycle": "1990", "date": "1990-02-26", "dateStart": "1990-02-26", "firm": "Saulwick",
+      "alp": 43, "lnp": 40, "dem": 12, "dlp": null, "onp": null, "grn": null, "oth": 5, "sample": 1000,
+      "allocated": true,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": 6},
+      "published2pp": 52.6, "published": "1990-02-27",
+      "source": {
+        "articleId": "131182400", "title": "Hawke winner of Great Debate: poll", "publisher": "The Canberra Times", "date": "1990-02-28",
+        "url": "https://trove.nla.gov.au/newspaper/article/131182400",
+        "quote": "The national telephone poll of 1000 voters on Monday night also suggested Labor had increased its lead over the Coalition during the election campaign, with respondents' voting intentions pointing to an ALP two-party preferred vote of 52.6 percent. ... Of the respondents, 43 per cent said they would vote Labor, 40 per cent supported the Coalition, 12 per cent backed the Australian Democrats and 5 per cent supported other parties. This voting pattern would give Labor a two-party preferred vote of 52.6 per cent against the Coalition's 47.4 per cent ... Only 6 per cent of those polled did not say for whom they would vote or to which party they were leaning.",
+        "provenance": "National Monday-night phone poll on 26 February, n=1,000. The four displayed party lanes sum to 100 while 6 per cent gave neither a vote nor a leaning; the allocated/leaning-basis shares are preserved and only und=6 is put in raw. No raw major-party figures are back-calculated. Published ALP 2PP is 52.6, kept separate from primaries."
+      },
+      "corroboration": ["Trove 120882147 (3 March) independently says the debate-night Saulwick-Age sample's voting intentions were Labor 43, Liberals 40 and Democrats 12."],
+      "adjudication": "A distinct post-debate wave absent from canonical, not the existing 10 February Saulwick 40/37/DEM13 or the 23 March final. The later comparison to a 'Saulwick poll on February 16' is not used to redate it."
+    },
+    {
+      "cycle": "1990", "date": "1990-03-04", "firm": "Morgan",
+      "alp": 42, "lnp": 39, "dem": 14, "dlp": null, "onp": null, "grn": null, "oth": null, "sample": 2490,
+      "allocated": null,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null, "published": "1990-03-07",
+      "source": {
+        "articleId": "120883079", "title": "Liberal drop after debate", "publisher": "The Canberra Times", "date": "1990-03-07",
+        "url": "https://trove.nla.gov.au/newspaper/article/120883079",
+        "quote": "The poll shows support for the Coalition down from 40 per cent to 39 per cent of a sample of 2490 voters. But with Labor steady at 42 per cent, the election could still be decided on preferences from the Democrats (steady at 14 per cent) and other smaller parties (up a point to S per cent). The poll was taken after the debate and the bad January balance-of-payment figures.",
+        "provenance": "Latest Morgan wave before the 7 March report, with ALP42/LNP39/DEM14 and n=2,490. The 4 March wave key is corroborated by aeforecasts; the report does not print exact fieldwork dates. OCR gives Others as 'S', so no exact Others value is entered."
+      },
+      "corroboration": ["aeforecasts/Bonham 1990-03-04 has ALP42/LNP39/DEM14/OTH5. Trove 282057048 (9 March) repeats ALP42/LNP39/DEM14 for the latest Morgan poll."],
+      "adjudication": "A separate omitted wave between canonical 25 February 42/40 and 11 March 43/38. The final 17–18 March 43/39 wave is excluded, not used as this one."
+    }
+  ],
+  "exclusions": [
+    {"cycle": "1987", "date": "1984-12-12", "reason": "Already canonical. Trove 122476356 (3 January 1985) says ALP49/coalition43 in the two weekends after the December election, matching the existing 12 December Morgan row; it is not another January wave.", "source": "https://trove.nla.gov.au/newspaper/article/122476356"},
+    {"cycle": "1987", "date": "1985-02-10", "reason": "Already canonical. Trove 122485198 reports ALP43/coalition47 in mid-February, the existing 10 February Morgan row. The later February rows are separate and must not be merged by month.", "source": "https://trove.nla.gov.au/newspaper/article/122485198"},
+    {"cycle": "1987", "date": "1985-02-27", "reason": "Already canonical. Trove 122503149 prints 46/46/DEM7 over 23–24 February and 2–3 March. That rolling pair explains the 27 February aeforecasts MidDate; it does not justify a second 13/14 March poll.", "source": "https://trove.nla.gov.au/newspaper/article/122503149"},
+    {"cycle": "1987", "date": "1987-07-09", "reason": "Official Newspoll table also contains the existing final 48.5/43/DEM6.5/OTH2. It is not added again. The 13 July Herald's combined Dem/Other 8 differs from the table's arithmetic 8.5 and remains the canonical final basis note, not an evidence gap for the 28 earlier waves.", "source": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18"},
+    {"cycle": "1987", "date": "1986-12-12", "reason": "Trove 130634555 reports only preferred Liberal leader (Peacock39/Howard21), not House voting intention; it is not used as VI evidence for the 14 December Newspoll table row.", "source": "https://trove.nla.gov.au/newspaper/article/130634555"},
+    {"cycle": "1987", "date": "1986-04-10", "reason": "Trove 118196816 identifies same-day Saulwick, Newspoll and Morgan releases but quotes only leadership assessments. It supplies no House VI figure.", "source": "https://trove.nla.gov.au/newspaper/article/118196816"},
+    {"cycle": "1990", "date": "1987-11-08", "reason": "Trove 122113712's Saulwick figures are NSW/state support (Labor and conservatives 40 each, Democrats 12) plus leader ratings, not a national House wave.", "source": "https://trove.nla.gov.au/newspaper/article/122113712"},
+    {"cycle": "1990", "date": "1988-11-16", "reason": "Trove 110618010 gives ALP47/LNP43, the already canonical 16 November Morgan rolling wave, published 29 November. Do not create another poll at publication.", "source": "https://trove.nla.gov.au/newspaper/article/110618010"},
+    {"cycle": "1990", "date": "1988-11-30", "reason": "Trove 102037674 gives ALP48.5/LNP43 and says taken 3 December, matching the existing 30 November mirror-labelled wave. No new wave is filed, but the primary date conflict is listed unresolved.", "source": "https://trove.nla.gov.au/newspaper/article/102037674"},
+    {"cycle": "1990", "date": "1989-05-21", "reason": "Trove 122266725 prints ALP43/LNP42/DEM9/OTH6, already canonical for 21 May; its 31 May publication is not a new measured wave.", "source": "https://trove.nla.gov.au/newspaper/article/122266725"},
+    {"cycle": "1990", "date": "1989-05-31", "reason": "Trove 122269775 prints ALP40/LNP43/DEM11 on 27–28 May, matching canonical 31 May. Do not add the following 28 June rolling wave to this single-weekend row.", "source": "https://trove.nla.gov.au/newspaper/article/122269775"},
+    {"cycle": "1990", "date": "1989-09-06", "reason": "Trove 120854728 gives ALP43/LNP45/DEM9 on 2 and 9 September, matching the existing 6 September rolling midpoint.", "source": "https://trove.nla.gov.au/newspaper/article/120854728"},
+    {"cycle": "1990", "date": "1989-09-20", "reason": "Trove 122090639 gives ALP43.5/LNP42.5/DEM10/OTH4 on 16–17 and 23–24 September, matching canonical 20 September. It also supplies an independent Newspoll 42.5/42.5/DEM9/OTH6 for 9–10 September, which is already canonical Newspoll 24 September rather than a new wave.", "source": "https://trove.nla.gov.au/newspaper/article/122090639"},
+    {"cycle": "1990", "date": "1989-10-18", "reason": "Trove 120857686 gives ALP41/LNP46/DEM9/OTH4 on 14–15 and 21–22 October, n=2614, already canonical at the 18 October rolling midpoint.", "source": "https://trove.nla.gov.au/newspaper/article/120857686"},
+    {"cycle": "1990", "date": "1989-12-13", "reason": "Troves 120870138 and 120870865 both confirm the existing December Morgan 43/43/DEM10/OTH4. The latter explicitly gives 9–10 and 16–17 December, n=3085, telephone. This is not an F2F reading and no new January row is created; the basis discrepancy with the generic F2F provenance is noted below.", "source": "https://trove.nla.gov.au/newspaper/article/120870865 and https://trove.nla.gov.au/newspaper/article/120870138"},
+    {"cycle": "1990", "date": "1990-01-27", "reason": "The 45.8 ALP/46.1 Coalition/DEM6/OTH2.1 table in Trove 120874925 is a replication of the printed 'Election July 11, 1987' baseline that also appears in the 9 March 1990 Newspoll table (Trove 282057048), not a new January 1990 House poll.", "source": "https://trove.nla.gov.au/newspaper/article/120874925 and https://trove.nla.gov.au/newspaper/article/282057048"},
+    {"cycle": "1990", "date": "1990-01-20", "reason": "Trove 120873568 reports a 5,365-person Morgan state-by-state exercise and state VI shares, but no national ALP or Coalition vote. Those state figures cannot be weighted into a national wave without electorate weights, so this is not a candidate for the missing national series.", "source": "https://trove.nla.gov.au/newspaper/article/120873568"},
+    {"cycle": "1990", "date": "1990-02-10", "reason": "Existing Saulwick wave. Trove 131177788 supplies ALP40/LNP37/DEM13, n=1000 phone; Trove 131179692 supplies exact 5–7 February fieldwork. Bonham/aeforecasts collapses Democrat/Other to 23. These are metadata for the existing row, not a new wave.", "source": "https://trove.nla.gov.au/newspaper/article/131177788 and https://trove.nla.gov.au/newspaper/article/131179692"},
+    {"cycle": "1990", "date": "1990-02-25", "reason": "Trove 131182260 reproduces the existing 42/40/DEM14/OTH4 first-campaign Morgan wave. Trove 120882147 confirms 23–24 February fieldwork and the 18-point non-major vote. Publication does not create another poll.", "source": "https://trove.nla.gov.au/newspaper/article/131182260 and https://trove.nla.gov.au/newspaper/article/120882147"},
+    {"cycle": "1990", "date": "1990-03-11", "reason": "Trove 120884893 gives ALP43/LNP38 after the two policy launches, matching the existing 11 March row. Trove 120885810 confirms 10–11 March, n=2286, mixed face-to-face/telephone. The separate Senate figures in that column are excluded.", "source": "https://trove.nla.gov.au/newspaper/article/120884893 and https://trove.nla.gov.au/newspaper/article/120885810"},
+    {"cycle": "1990", "date": "1990-03-18", "reason": "Excluded from non-final candidates because Trove 120887629 explicitly calls this 'The final Morgan Gallup poll': ALP43/LNP39/DEM14, n=2492 on 17–18 March. The canonical late-cycle sequence already includes 20, 22 and 23 March Morgan readings. No undocumented final-poll replacement is proposed.", "source": "https://trove.nla.gov.au/newspaper/article/120887629"},
+    {"cycle": "1990", "date": "1990-03-21", "reason": "Excluded final-cycle AGB:Spectrum poll on Wednesday 21 March: ALP33/Coalition31/DEM14/15 undecided. It is a distinct brand/basis from AGB McNair's existing 22 March 42/41/DEM13 row and must not be conflated, but is not a missing non-final wave.", "source": "https://trove.nla.gov.au/newspaper/article/120887629"},
+    {"cycle": "1990", "date": "1990-03-04", "reason": "The Newspoll 4 March 42/39/DEM13/OTH6 observation is already canonical. Trove 282057048 prints the full survey plus 2–4 March fieldwork and n=1716, and says 11 per cent uncommitted were redistributed. This verifies the existing table wave; it is not an additional 9 March poll.", "source": "https://trove.nla.gov.au/newspaper/article/282057048"},
+    {"cycle": "1987", "date": "1985-04-15", "reason": "State-only exclusion. Trove 122473581 is NSW (ALP43/coalition46), not federal. Trove 122515670 is NSW and Victoria (NSW ALP40/coalition49; Victoria ALP48/Lib36/Nat9/DEM5), not national House polling.", "source": "https://trove.nla.gov.au/newspaper/article/122473581 and https://trove.nla.gov.au/newspaper/article/122515670"},
+    {"cycle": "1990", "date": "1988-02-10", "reason": "Trove 101975341 is NSW ALP40.5/coalition48.5, not the aeforecasts federal ALP45/LNP46 lead for 10 February; it cannot substantiate that national wave.", "source": "https://trove.nla.gov.au/newspaper/article/101975341"},
+    {"cycle": "1990", "date": "1988-03-09", "reason": "Trove 101981313 is NSW ALP36.5/coalition47.5, not national House VI.", "source": "https://trove.nla.gov.au/newspaper/article/101981313"},
+    {"cycle": "1990", "date": "1989-09-03", "reason": "Trove 120849651 contains Saulwick leader ratings and Queensland state support, but no national federal VI figures. Trove 120849584 is also leadership-only.", "source": "https://trove.nla.gov.au/newspaper/article/120849651 and https://trove.nla.gov.au/newspaper/article/120849584"},
+    {"cycle": "1990", "date": "1989-09-16", "reason": "Trove 120853095 is Queensland and NSW state polling, not a national House wave.", "source": "https://trove.nla.gov.au/newspaper/article/120853095"},
+    {"cycle": "1990", "date": "1990-01-13", "reason": "Trove 120872151 is Senate-seat projections based on state Democrat support; no House VI is supplied.", "source": "https://trove.nla.gov.au/newspaper/article/120872151"},
+    {"cycle": "1990", "date": "1990-03-17", "reason": "Trove 120885810's Newspoll figures are ten marginal seats and its Morgan Senate figures are Senate-only; neither is filed as national House VI. Its national Morgan House wave is already canonical for 11 March.", "source": "https://trove.nla.gov.au/newspaper/article/120885810"}
+  ],
+  "unresolved": [
+    "Morgan primary reports still needed for cyclePolls[1987] aeforecasts-only leads (ALP/LNP shown): 1985-03-27 47/46; 1985-07-03 41/49; 1985-07-31 44/47; 1985-10-02 46/46; 1985-10-30 47/44; 1986-02-26 48/45; 1986-03-26 48/44; 1986-05-21 49/43; 1986-07-30 43/47; 1986-09-03 43/47; 1986-10-01 41/48; 1986-10-29 44/46; 1987-03-01 47/44; 1987-03-22 45/46; 1987-06-14 48/44; 1987-06-21 49/43. Their DEM/OTH lanes exist in aeforecasts but remain discovery-only, and no canonical row is altered without a report.",
+    "Morgan primary reports still needed for cyclePolls[1990] aeforecasts-only leads (ALP/LNP shown): 1987-09-02 45/45; 1987-10-28 46/44; 1987-11-25 46/44; 1988-02-10 45/46; 1988-07-13 45/44; 1988-08-24 48/42.5; 1988-10-19 45/47; 1989-03-22 42/46; 1989-04-19 43/44; 1989-07-12 41/43.5; 1990-02-18 44/40. The last differs from the directly reported 3–11 February candidate at ALP44/LNP41/DEM10/OTH5 and must remain unresolved rather than blended or silently substituted.",
+    "1988-10-19 Morgan has partial primary corroboration only: Trove 110610482 says a 2-point Coalition lead, fieldwork 15–16 and 22–23 October, n=2988, but prints no major-party levels. Aeforecasts supplies ALP45/LNP47/DEM6/OTH2. Exact figures are not promoted from that secondary row alone; obtain the Bulletin table.",
+    "Date conflict to inspect against the original Bulletin: canonical/aeforecasts 1988-11-30 is ALP48.5/LNP43/DEM6.5/OTH2.5, but Trove 102037674 says the 48.5/43 poll was taken 3 December and published 13 December. This is the same figures, not two polls, and no canonical re-keying is made in this research-only lane.",
+    "Figure conflict to inspect against the original Bulletin: canonical/aeforecasts 1989-07-26 prints Morgan ALP44/LNP43/DEM9/OTH4; Trove 122275160 says Coalition 43.5 in its rolling 22–23 and 29–30 July wave with ALP44/DEM9/OTH4. It is treated as the existing wave, not an addition, but the half-point discrepancy remains unresolved.",
+    "The 1989-12-13 canonical Morgan row is sourced by aeforecasts as an F2F-era series row, while Trove 120870865's detailed poll box explicitly says 9–10 and 16–17 December, n=3085, method telephone. The 16 December Poll Watch (Trove 120866974) separately proves a rolling 25 November–3 December telephone wave with n=4092. Do not apply blanket F2F provenance to either mode.",
+    "NewsBank lead — Newspoll originals required to supplement the official table with contemporaneous n, fieldwork wording and undecided treatment: 1985-11-17, 1985-12-01, 1985-12-15; 1986-01-26, 02-23, 03-23, 04-20, 05-18, 06-22, 07-20, 08-24, 09-21, 10-19, 11-16, 12-14; 1987-02-08, 03-01, 03-15, 03-29, 04-12, 05-03, 05-17, 06-07, 06-14, 06-21, 06-28, 07-05, 07-08. Search The Australian around each measured Sunday and adjacent Monday/Tuesday, not only Bonham's earlier MidDate. Trove 118196816 proves a 9 April 1986 same-day cluster worth checking, and Trove 130634555 proves an 11 December 1986 leadership report but not VI levels.",
+    "NewsBank lead — Saulwick/SMH/Age: search 1986 (especially 9 April, around Trove 118196816, and June), non-final 1987, the already canonical 1988 waves for full party/base wording, the new 2/4/9 October 1989 poll (Trove 122092367), 5–7 February 1990 (existing 40/37/DEM13), and the new 26 February 1990 debate-night national poll published 27 February (Trove 131182400). Also distinguish the comparison 'Saulwick poll on February 16' with ALP 2PP50.2 from the 5–7 February wave before filing anything new.",
+    "NewsBank lead — McNair Anderson/Spectrum/AGB: search McNair Anderson and Spectrum Research non-final SMH reports 1986–87, including the 21–22 March 1987 Spectrum poll published 28 March (Trove 136297561). For AGB McNair, retrieve the 20 February 1990 Melbourne Herald original for the 17 February phone poll (ALP38/LNP32/DEM9/undecided11), plus any earlier national reports; the final 21 March AGB:Spectrum 33/31/DEM14/undecided15 and existing 22 March AGB McNair 42/41/DEM13 are separate and excluded from non-final additions.",
+    "OCR checks, not new evidence: Trove 120860034 prints Others as 'S per cent' for the 28 October–5 November 1989 rolling Morgan wave and Trove 120883079 does the same for the 4 March 1990 wave. Aeforecasts supplies 5 in both cases, but candidates leave Others null until the page scans are read. Separately, Trove 131177902 supplies the directly corroborated n=2068 face-to-face sample used on the 20–28 January 1990 Morgan candidate.",
+    "No non-final Morgan wave can be corroborated by Morgan's current official archive CSVs: both the primary and 2PP series have only 1984, 1987 and 1990 election markers in this interval. Silence there is not evidence that a newspaper-reported wave did not exist."
+  ],
+  "searched": [
+    "Canonical /Users/joshuaborgnolo/auspol tracker/data/polls.json: cyclePolls[1987], cyclePolls[1990], cyclePollBases, Elections and primaryOnly/tpp fields.",
+    "Official Morgan archives /Users/joshuaborgnolo/auspol tracker/data/roymorgan-primary-vote.csv and roymorgan-two-party-preferred.csv for 1984–1990.",
+    "Newspoll/The Australian Federal Newspoll Archive, 1985–94 table: https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18 (directly parsed, not snippets), plus /Users/joshuaborgnolo/auspol tracker/data/newspoll-primary-vote.csv.",
+    "Bonham/aeforecasts discovery series /Users/joshuaborgnolo/auspol tracker/data/bonham-additional-aeforecasts.csv, compared per wave with canonical and with primary reports.",
+    "Trove metadata /Users/joshuaborgnolo/auspol tracker/data/trove-poll-articles.csv (all dated 1985, 1986, 1987, 1988, 1989 and January–March 1990 entries reviewed for relevance).",
+    "Trove full OCR cache /Users/joshuaborgnolo/auspol tracker/.matilda/trove-harvest/text, reading the actual reports, not just metadata or search snippets. Stable self-fetch pattern for each cited article is https://trove.nla.gov.au/newspaper/rendition/nla.news-article<ID>.txt.",
+    "Trove 136297561 (Spectrum 1987), 118204647 (Morgan 1986), 118295925 (Morgan May 1987), 102083047 and 101985994 (Morgan 1988), 120909342, 120915200, 122263064, 122272858, 122278166, 122092367, 120860034, 120866974 (Morgan/Saulwick 1989), 131177045, 131180529, 131182400 and 120883079 (Morgan/AGB/Saulwick 1990).",
+    "Same-wave and exclusion reports Trove 122476356, 122485198, 122503149, 130634555, 118196816, 122113712, 110618010, 102037674, 122266725, 122269775, 120854728, 122090639, 120857686, 120870138, 120870865, 120874925, 131177788, 131179692, 131182260, 120882147, 120884893, 120885810, 120887629 and 282057048.",
+    "State/Senate/leadership reject reports Trove 122473581, 122515670, 101975341, 101981313, 120849651, 120849584 and 120853095.",
+    "Public discovery searches for historical Morgan, Newspoll, McNair Anderson, AGB McNair, Spectrum and Saulwick sources; these located the official Infogram series and University of Melbourne Saulwick catalogue records but no additional figure was accepted from search snippets.",
+    "NewsBank was not accessed: in accordance with the lane split, no Chrome session was launched and no credentials or session DOM were read."
+  ]
+}

@@ -1115,6 +1115,23 @@
       "weightingTier": null
     },
     {
+      "year": 1984,
+      "firm": "Spectrum",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+      "evidence": "The Canberra Times's 22 November 1984 Spectrum report gives ALP 50 and the Coalition 43 for the preceding weekend (17–18 November), but states no interview mode, selection design, weighting or exact sample size.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+          "label": "Canberra Times, 22 Nov 1984, Spectrum report (Trove scan)"
+        }
+      ]
+    },
+    {
       "year": 1983,
       "firm": "ANOP",
       "mode": null,
@@ -1361,6 +1378,23 @@
       "evidence": "Morgan's method review describes its regular pre-election House prediction series as personal in-home interviews with probability clusters of 10. It supplies an era method, not an exact-wave sample/window/design statement.",
       "weighting": null,
       "weightingTier": null
+    },
+    {
+      "year": 1974,
+      "firm": "ANOP",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+      "evidence": "The Papua New Guinea Post-Courier's 10 May 1974 ANOP report gives the Government 48 and the Liberal-Country Parties 45 for last weekend's survey (4–5 May). It states no interview mode, selection design, weighting or exact sample size.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+          "label": "Papua New Guinea Post-Courier, 10 May 1974 (Trove scan)"
+        }
+      ]
     },
     {
       "year": 1972,

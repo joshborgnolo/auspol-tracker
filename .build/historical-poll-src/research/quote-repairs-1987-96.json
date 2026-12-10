@@ -1,0 +1,576 @@
+{
+  "inspected": 31,
+  "repairs": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1986-02-13-118204647",
+      "date": "1986-01-29",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The ALP would have won easily in a Federal election and in a Victorian State election if they had been held last month, but less easily in NSW, according to the latest Morgan Gallup polls.",
+        "The polls, published in yesterday's Bulletin, showed support for the Labor Federal Government remained steady at its highest level since it won the December, 1984, election.",
+        "Of almost 3,000 voters polled, 50 per cent supported the Government and 42 per cent preferred the coalition.",
+        "Support for the Liberals went down one point and for the Australian Demo crats went up one point to 6 per cent."
+      ],
+      "whatChanged": "Replaces the paragraph-smoothed excerpt with contiguous fragments from the retained Trove text, preserving the OCR word break 'Demo crats'. This changes quotation metadata only: federal ALP 50, Coalition 42 and Democrats 6 were already the candidate's claims.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/118204647",
+      "otherComponents": [],
+      "dateAndScope": "The 13 February 1986 report separates the federal poll from the Victorian and NSW polls and says the polls were in yesterday's Bulletin, supporting published=1986-02-12. It locates the federal result only in January. The 29 January key is therefore not an evidenced exact fieldwork day; retain month approximation. 'Almost 3,000' is not an exact sample.",
+      "optionalChanges": "Keep dateApprox='month', sample=null, dateStart absent and oth/raw undecided null. Do not turn the aeforecasts 29 January discovery key into a claimed fieldwork end."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1987-03-29-136297561",
+      "date": "1987-03-22",
+      "firm": "Spectrum Research",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The coalition has a winning lead over the Government, according to a national poll of 2000 people conducted last weekend.",
+        "The poll, by Spectrum Research and published in yesterday's Sydney Morning Herald, found the coalition had 49 per cent support and Labor -43 per cent."
+      ],
+      "whatChanged": "Restores the literal OCR stray hyphen before 43 rather than silently smoothing it out of the quotation. The factual party shares and sample are unchanged.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/136297561",
+      "otherComponents": [],
+      "dateAndScope": "The source explicitly says national, n=2000, Coalition 49 and Labor 43, conducted last weekend in the 29 March 1987 report, placing fieldwork on 21-22 March. 'Yesterday's Sydney Morning Herald' supports published=1987-03-28. This is not the separate 29 March Newspoll.",
+      "optionalChanges": "Keep dem, oth, raw and undecided null. No sample basis or allocation is stated; the stray OCR hyphen is not a negative vote share."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1987-06-04-118295925",
+      "date": "1987-05-24",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "SYDNEY: The Labor Government is well ahead of the Opposition in the lead-up to next month's election, according to the latest Morgan Gallup Poll published yesterday.",
+        "Labor's approval rating stood at 48 per cent - 3 per cent ahead of the. combined figure for the Opposition parties - when the poll was taken on the weekend of May 23 and 24.",
+        "The poll, published in The Bulletin magazine, said that if an election had been held on May 23"
+      ],
+      "whatChanged": "This is not merely a quotation repair. The retained text directly supplies Labor 48 and a three-point lead, not a printed Coalition 45, and calls the measure an 'approval rating'. The excerpt also preserves 'the. combined' literally instead of smoothing it.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/118295925",
+      "otherComponents": [],
+      "dateAndScope": "Fieldwork on 23-24 May and a later Bulletin result are directly evidenced. The intended national House voting-intention basis needs adjudication because the article uses approval-rating language, and lnp=45 is only the arithmetic 48-3, not a printed share.",
+      "optionalChanges": "Do not present 45 as directly quoted raw support. Either admit it only as an explicitly derived 48-3 value after confirming the measure is voting intention, or keep lnp absent and retain alp=48 plus the printed three-point lead. Minors, sample and raw support remain absent."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1988-06-01-101985994",
+      "date": "1988-05-21",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "SYDNEY: Only one percentage point separates the Government and the Coalition in the latest Morgan Gallup poll published in today's Bulletin.",
+        "Of the 2147 electors from all states interviewed between May 14 and May 21, 44 per cent said they would have voted for the present Government, up one point from the April survey, and 45 per cent, , down one point, gave their support to the Coalition.",
+        "The Liberal Party scored 36 per cent and the Nationals secured 9 per cent. The Democrats' support dropped one point to 8 per cent."
+      ],
+      "whatChanged": "Restores the retained text's duplicated comma after 45 per cent and joins only whitespace at the paragraph break. Coalition 45 is printed independently of its Liberal 36 plus Nationals 9 components; no factual value changes.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/101985994",
+      "otherComponents": [],
+      "dateAndScope": "The all-state Morgan poll directly gives fieldwork 14-21 May 1988, n=2147, ALP 44, Coalition 45 and Democrats 8. Liberal 36 and Nationals 9 separately reconcile to the printed combined 45.",
+      "optionalChanges": "Keep oth and all unreported raw/undecided fields null; do not manufacture an Others residual."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-02-08-120909342",
+      "date": "1989-01-28",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "SYDNEY: The ALP would have won a federal election held in late January, according to the latest Morgan Gallup poll reported in today's Bulletin mag azine.",
+        "The poll, held on the weekends of January 21 and 28, surveyed 2147 vot ers.",
+        "Support for the ALP was 46 per cent, a nse of 1 per cent on the previous poll, held on January 7 and 14.",
+        "Support for the Liberals was 36 per cent, down 1 per cent; for the Nationals 8 • per cent, steady; for the Democrats 7 per cent, steady; and for others 3 per cent, steady."
+      ],
+      "whatChanged": "Recovers the text actually present in the retained OCR, including 'mag azine', 'vot ers', 'a nse' and the stray bullet, instead of a polished paragraph. The candidate's printed figures and fieldwork are not rewritten.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120909342",
+      "otherComponents": [],
+      "dateAndScope": "This is a federal late-January Morgan poll, with weekends explicitly bounded by 21 and 28 January and n=2147. Coalition 44 is the documented structural sum Liberal 36 + Nationals 8; ALP 46, Democrats 7 and Others 3 are separately printed.",
+      "optionalChanges": "Keep raw and undecided null. Do not infer unprinted sample-allocation mechanics or an additional midpoint-only wave."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-03-08-120915200",
+      "date": "1989-02-26",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "It found 'ALP support had fallen a point to 44 per cent and support for the Liberal-National Party Opposition had risen a point to 45 per cent.",
+        "A further 8 per cent of voters gave their support for the Austr^ lian Democrats and 3 per cent for other parties.",
+        "The poll was conducted on February 18-19 and 25-26 with 2103 electors interviewed Tace to face."
+      ],
+      "whatChanged": "Replaces an edited quotation with the literal retained fragments, preserving the stray apostrophe, split 'Austr^ lian' and OCR 'Tace'. No party, sample or date value changes.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120915200",
+      "otherComponents": [],
+      "dateAndScope": "The latest Morgan Gallup electoral-support report gives ALP 44, Liberal-National Opposition 45, Democrats 8, other parties 3, n=2103 and face-to-face fieldwork on 18-19 and 25-26 February 1989.",
+      "optionalChanges": "No undecided/base split is printed. Keep raw support and undecided null; the displayed party components sum to 100 without licensing an allocation claim."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-05-17-122263064",
+      "date": "1989-05-12",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "As if Liberal Party's post-coup problems were not enough, a Morgan Gallup poll published in The Bulletin today found that the Coalition was supported by 45 per cent of those polled compared with Labor's 42 percent.",
+        "Surprisingly, this result is exactly the same as that obtained by a poll conducted on April 26 and May 6 when John Howard was Still Leader."
+      ],
+      "whatChanged": "Restores the source's actual opening, 'As if Liberal Party's post-coup problems were not enough', which the candidate had replaced with different wording. The latest 45/42 reading and the distinct earlier-wave statement are unchanged.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122263064",
+      "otherComponents": [],
+      "dateAndScope": "This proves a new 17 May 1989 Bulletin release distinct from the earlier 26 April/6 May exercise, despite identical majors. It gives no fieldwork dates for the latest release; the 12 May key is only a month-approximate mirror key, not an evidenced fieldwork end.",
+      "optionalChanges": "Keep dateApprox='month', dateStart absent, sample/dem/oth/raw null. Do not attach the earlier 26 April/6 May fieldwork to the new release."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-08-23-122278166",
+      "date": "1989-08-13",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The main electoral problem of the Leader of the Opposition, Andrew Peacock, appears to be keeping the support of members of the Liberal Party, according to the Morgan Gallup poll in today's Bulletin magazine.",
+        "The poll was taken the weekend before last, which was before the Budget but after the Liberals' minicampaign, and while it shows little change in the levels of support for the ALP and the Liberal-National Coalition, it shows a marked lack of support for Mr Peacock.",
+        "While only 10 per cent of the 1155 people polled had no opinion on Mr Hawkc",
+        "On the broader front, the ALP commanded the support of 43 per cent of those polled and the Liberal-National coalition 44 per cent, while support for the Australian Democrats has remained relatively steady at around 9 per cent."
+      ],
+      "whatChanged": "Uses the source's 'minicampaign' and exact sample sentence rather than splicing and lightly editing three passages. The 10 per cent concerns Hawke opinion, not vote undecided; party figures remain 43/44 and approximately Democrats 9.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122278166",
+      "otherComponents": [],
+      "dateAndScope": "In the Wednesday 23 August 1989 report, 'the weekend before last' means 12-13 August, the weekend before 19-20 August. The same Morgan poll gives n=1155, ALP 43, Coalition 44 and Democrats 'around 9'.",
+      "optionalChanges": "Retain the approximate qualification on dem=9 in metadata. Keep oth and raw undecided null: the Hawke 10 per cent no-opinion figure is not voting-intention undecided."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-10-14-122092367",
+      "date": "1989-10-09",
+      "firm": "Saulwick",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Federally, the two parties remain neck and neck, with the Saulwick poll showing a slight lead for the Coalition and the election outcome being decided by the preferences of the minor parties.",
+        "The poll found that 38 per cent of Australians would vote for the ALP and 41 per cent for the Opposition, with the Democrats at 10 per cent and minor parties and Independents at 11 per cent.",
+        "Pell: Saulwick. Number polled: 1000. Date: October 2, 4, 9. Coverage: national. Method: phone."
+      ],
+      "whatChanged": "Recovers the previously uncaptured public Trove OCR rendition and quotes it literally, including its 'Pell: Saulwick' OCR error. This supplies direct source text for the already-claimed figures rather than changing them.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122092367",
+      "otherComponents": [],
+      "dateAndScope": "The federal national Saulwick telephone poll directly prints ALP 38, Opposition 41, Democrats 10, minor parties/Independents 11 and n=1000. Fieldwork occurred on the three separated dates 2, 4 and 9 October 1989; this is not a continuous 2-9 October span.",
+      "optionalChanges": "Keep dateStart=1989-10-02 only as the first listed fieldwork date and date=1989-10-09 as the last. Do not infer raw undecided or allocation from the subsequent preference discussion. Retain a hash-checked capture of the public OCR rendition before filing if the pipeline requires one."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-11-15-120860034",
+      "date": "1989-11-05",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "SYDNEY: The Federal Government has bounced back in front of the Opposition in the election polls, according to a Morgan Gallup poll published in today's Bulletin magazine.",
+        "In what the Bulletin described as an amazing about-turn, support for the Government rose 2 per cent to 43 per cent over two weeks, while Opposition support crashed 4 per cent to 42 per cent.",
+        "Democrat support rose 1 point to 10 per cent, with \"others\" up 1 point to S per cent. The poll of 2499 electors was taken over the weekends of October 28 and 29 and November 4 and 5."
+      ],
+      "whatChanged": "Restores the introductory clause and the source's double quotation marks around 'others'. Crucially, it retains OCR 'S per cent' and does not turn that into a quoted 5.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120860034",
+      "otherComponents": [],
+      "dateAndScope": "A federal Morgan Gallup poll directly gives Government 43, Opposition 42, Democrats 10, n=2499 and rolling fieldwork on 28-29 October and 4-5 November 1989.",
+      "optionalChanges": "Keep oth and raw.oth null because the captured text says 'S', not 5. The aeforecasts OTH=5 remains discovery-only; raw undecided is also null."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-12-16-120866974",
+      "date": "1989-12-03",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The Morgan Gallup Poll shows support for the ALP nationally at 42 per ccnt and for the Coalition at 44.5 per cent, with the Australian Democrats' support at 9.5 per cent and others at 4 per cent.",
+        ", , Poll: Morgan Gallup. Date: Nov 25-26, Dec 2-3. Method: telephone. Sample: 4092. Coverage: National. ALP 42%, L-NP 44.5%, AD 9.5%, others 4%."
+      ],
+      "whatChanged": "Corrects the smoothed 'per cent' to the retained narrative's 'per ccnt' and adds the literal poll metadata line, including its leading OCR commas, rather than manufacturing a new polished table.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120866974",
+      "otherComponents": [],
+      "dateAndScope": "National Morgan Gallup primary support is ALP 42, Coalition 44.5, Democrats 9.5, Others 4, n=4092, telephone, with dates 25-26 November and 2-3 December 1989. The Newspoll figures beside it are a different poll.",
+      "optionalChanges": "Keep dateStart=1989-11-25 and fieldwork end=1989-12-03. No raw or undecided split is stated; do not call this poll face-to-face from the wider mirror-series label."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-07-131177045",
+      "date": "1990-01-28",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "SYDNEY: The Labor Party has taken its biggest lead over the federal Coalition since last February, according to the Morgan Gallup Poll published in today's Bulletin magazine.",
+        "Support for the ALP rose one point to 45 per cent in late January and support for the Coalition fell a point to 42 per cent. Support for the Australian Democrats rose from 9 to 10 per cent, with that for others dropping from 4 to 3 per cent.",
+        "The poll was conducted over two weekends — January 20-21 and January 27-28."
+      ],
+      "whatChanged": "The corrected quotation verifies the party figures and fieldwork, but the claimed source record does not contain sample=2068. That missing metadata cannot be repaired by pretending the number occurs in this document.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/131177045",
+      "otherComponents": [],
+      "dateAndScope": "The federal Morgan report proves ALP 45, Coalition 42, Democrats 10, Others 3 and fieldwork on 20-21 and 27-28 January 1990. Sample is the sole unsupported field in this record. Trove article 131177902 is a separate companion report and should be separately captured and cited if n=2068 is retained.",
+      "optionalChanges": "Either attach the separately evidenced 10 February Poll Watch report as the sample source, with its own quotation and URL, or set sample=null for this source-specific filing. Do not infer mode or sample from aeforecasts."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-21-131180529",
+      "date": "1990-02-11",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "lished in today's Bulletin magazine, gave the Government 44 per cent and the Coalition 41 per cent, a one point drop for each.",
+        "The Australian Democrats were unchanged on 10 per cent, while \"others\" were up two to 5 percent.",
+        "The poll was taken over the weekends of February 3-4 and 10-11, before the March 24 poll date was announced and during the period the Coalition suffered a series of setbacks, notably over its health policy."
+      ],
+      "whatChanged": "Preserves the OCR's split-word evidence context ('pub lished', quoted here from the intact second fragment) and the double quotation marks around 'others'. It verifies the party/date claims but not the separately asserted n=2293, which is absent from this claimed document.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/131180529",
+      "otherComponents": [],
+      "dateAndScope": "This federal-campaign Morgan report directly supports Government 44, Coalition 41, Democrats 10, Others 5 and fieldwork on 3-4 and 10-11 February 1990. It does not print n=2293. The 24 February companion report, Trove article 131181515, is a distinct metadata source requiring its own retained evidence.",
+      "optionalChanges": "Attach and quote article 131181515 as the sample source before retaining sample=2293, otherwise set sample=null. Do not substitute the different aeforecasts 18 February vector or invent raw support."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-21-131180529",
+      "date": "1990-02-17",
+      "firm": "AGB McNair",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "A more contemporary poll, by AGB:McNair and published in yesterday's Melbourne Herald, showed 38 per cent support for the ALP, 32 per cent for the Coalition, 9 per cent for the Democrats and 11 per cent undecided.",
+        "The poll, conducted by phone last Saturday, had 44 per cent rating Mr Hawke as the better Prime Minister, with 16 per cent opting for Mr Peacock and 25 per cent \"don't knows\"."
+      ],
+      "whatChanged": "Restores the literal firm label 'AGB:McNair' and double-quoted 'don't knows' from the retained text. The voting-intention raw shares and 11 per cent undecided remain exactly as claimed.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/131180529",
+      "otherComponents": [],
+      "dateAndScope": "The federal-campaign report distinguishes this AGB poll from the Morgan rolling wave. 'Last Saturday' relative to 20/21 February 1990 fixes 17 February; 'yesterday's Melbourne Herald' in the 21 February report supports published=1990-02-20. Phone is explicit, sample and Others are not.",
+      "optionalChanges": "Keep raw.alp=38, raw.lnp=32, raw.dem=9, raw.und=11 and raw.oth=null. The unprinted 10 points are not Others; no renormalisation and no inferred n are allowed."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-28-131182400",
+      "date": "1990-02-26",
+      "firm": "Saulwick",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "MELBOURNE: The Prime Minister, Bob Hawke, was a clear winner with people watching his televised debate with the Leader of the Opposition, Andrew Peacock, according to a Saulwick poll published in yesterday's Melbourne Age and Sydney Morning Herald.",
+        "The national telephone poll of 1000 voters on Monday night also suggested Labor had increased its lead over the Coalition during the election campaign, with respondents' voting intentions pointing to an ALP two-party preferred vote of52.6 percent.",
+        "Of the respondents, 43 per cent said they would vote Labor, 40 per cent supported the Coalition, 12 per cent backed the Australian Democrats and 5 per cent supported other parties.",
+        "This voting pattern would give Labor a two-party preferred vote of 52.6 per cent against the Coalition's 47.4 per cent",
+        "Only 6 per cent of those polled did not say for whom they would vote or to which party they were leaning"
+      ],
+      "whatChanged": "Recovers the retained text's missing space in 'of52.6' and splits the evidence into contiguous fragments rather than one edited paragraph. The candidate's party, 2PP, sample and undecided facts are unchanged.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/131182400",
+      "otherComponents": [],
+      "dateAndScope": "The national Saulwick telephone poll of n=1000 occurred Monday night, 26 February 1990. It directly prints Labor 43, Coalition 40, Democrats 12, other parties 5, ALP 2PP 52.6 and 6 per cent giving neither a vote nor a leaning. 'Yesterday' supports published=1990-02-27.",
+      "optionalChanges": "The party shares include leaners while 6 per cent gave no vote/leaning; keep the already-declared allocated basis and raw.und=6 only in raw. Do not back-calculate raw major-party shares from allocated=43/40/12/5."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-03-07-120883079",
+      "date": "1990-03-04",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "SYDNEY: Support for the Federal Coalition dropped in the wake of the Great Debate, according to the Morgan Gallup, poll in today's Bulletin.",
+        "The poll shows support for the Coalition down from 40 per cent to 39 per cent of a sample of 2490 voters.",
+        "But with Labor steady at 42 per cent, the election could still be decided on preferences from the Democrats (steady at 14 per cent) and other smaller parties (up a point to S per cent).",
+        "The poll was taken after the debate and the bad January balance-of payment figures."
+      ],
+      "whatChanged": "Preserves the source's comma in 'Morgan Gallup, poll', OCR hyphenation 'balance-of payment', and Others as 'S'. The report supplies the claimed figures but not the candidate's exact fieldwork day.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120883079",
+      "otherComponents": [],
+      "dateAndScope": "The latest federal Morgan poll reported on 7 March 1990 directly gives Coalition 39, ALP 42, Democrats 14 and n=2490. It was after the debate and before publication, but no exact fieldwork span or 4 March endpoint is printed. Others remains unasserted as OCR 'S'.",
+      "optionalChanges": "Mark the 4 March date as a secondary mirror/approximate measure key, not sourced exact fieldwork, unless independent date evidence is attached. Keep oth=null and raw.oth=null; do not turn S into 5."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-06-02-120889894",
+      "date": "1990-05-30",
+      "firm": "Saulwick",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "A Saulwick poll published in The Sydney Morning Herald found that the Labor Party was trailing the Opposition in public support by 10 percentage points.",
+        "The poll found that 45 per cent of those surveyed would vote for the Coalition and 35 per cent for Labor.",
+        "The national poll of 1000 peo-ple was conducted over May 28-30."
+      ],
+      "whatChanged": "Restores the paragraph break after 'for' and the source's 'peo-ple' OCR hyphen instead of smoothing the quotation. No Saulwick figure changes, and no adjacent Morgan figures are imported.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/120889894",
+      "otherComponents": [],
+      "dateAndScope": "The national Saulwick poll directly reports Coalition 45, Labor 35, n=1000 and fieldwork 28-30 May 1990; 'published yesterday' in the 2 June report supports published=1990-06-01. The later Morgan 42/44/Democrats 10/Other 6 passage is a different poll.",
+      "optionalChanges": "Keep dem, oth, raw minors and undecided null. The 20-point major-party residual is not a printed Other and must not be used for an allocation."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1991-05-15-122362692",
+      "date": "1991-05-01",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "SYDNEY: As the WA Inc Royal commission continued, the federal Coalition's lead over the Hawke Government increased by one point to 17 per cent, according to the latest Morgan Gallup Poll in this week's Bulletin.",
+        "The poll showed support for the Government remained on 32 per cent while support for the Opposition increased one point to 49 per cent.",
+        "Democrat support dropped one point to 8 per cent and support for minor parties was steady on 11 per cent"
+      ],
+      "whatChanged": "Splits the quotation at the paragraph boundary and removes a sentence-final full stop that the retained OCR itself does not print. Every reported share remains directly sourced.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122362692",
+      "otherComponents": [
+        {"label": "Australian Democrats", "value": 8},
+        {"label": "minor parties", "value": 11}
+      ],
+      "dateAndScope": "Latest federal Morgan poll reported 15 May 1991: Government 32, Opposition 49, Democrats 8 and minor parties 11. Canonical Other 19 is explicitly 8+11, not a residual. The source gives no exact fieldwork day, span or sample; 1 May remains a secondary mirror key only.",
+      "optionalChanges": "Add explicit month/secondary-key approximation rather than describing 1 May as printed fieldwork. Keep sample, dateStart and raw undecided null."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1991-06-29-118154637",
+      "date": "1991-06-12",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The poll of 2484 people published in this week's Bulletin",
+        "But support for the ALP was unaffected by the infighting, standing firm on 38 per cent, and support for the Liberal/National coalition was also steady on 45 per cent. Seven per cent of electors supported the Australian Democrats and 10 per cent opted for minor parties."
+      ],
+      "whatChanged": "Uses the actual source sentence in which Democrats are printed as the word 'Seven', not numeral 7. The deterministic audit's numeric-string failure is therefore a quotation-coverage issue, not a contradictory figure.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/118154637",
+      "otherComponents": [
+        {"label": "Australian Democrats", "value": 7},
+        {"label": "minor parties", "value": 10}
+      ],
+      "dateAndScope": "The same latest Morgan poll supplies n=2484, ALP 38, Liberal/National Coalition 45, Democrats 'Seven per cent' and minor parties 10; Other 17 is 7+10. The surrounding text locates the result in mid-June, not an exact 12 June fieldwork day.",
+      "optionalChanges": "Retain the secondary-mirror/approximate-date qualification for 12 June and keep raw.und/sample-derived fields null. 'Thirteen per cent' above concerns preferred leader, not voting-intention undecided."
+    },
+    {
+      "sourceId": "trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403",
+      "date": "1991-08-23",
+      "firm": "Saulwick",
+      "verdict": "reject",
+      "quoteFragments": [
+        "SAULWICK POLL",
+        "How you would vote",
+        "Labor 34 34 35 42 29 32 35",
+        "Coalition 45 43 48 33 51 47 45",
+        "Liberal 40 38 42 30 44 40 43",
+        "National 5 5 6 3 7 7 2",
+        "Democrat 11 14 8 9 12 10 12",
+        "Other 9 10 10 16 9 12 8",
+        "All figures are percentages rounded to the nearest whole number."
+      ],
+      "whatChanged": "Rejects the candidate's dem=12/raw.dem=12 and oth=21. The national Total Democrat cell plainly reads 11; 12 is the White Collar cell (also the Victorian cell). The printed Total components therefore give Other=11+9=20, not 12+9=21, and sum to 99 under the table's stated whole-number rounding. This is a factual source contradiction, not an excerpt-only repair.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/282060403",
+      "otherComponents": [],
+      "dateAndScope": "The table's national Total column is Labor 34, Coalition 45 (Liberal 40 + National 5), Democrat 11 and Other 9. Evidence is the retained article scan, PDF third captured segment/page 3: file:///private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.pdf#page=3. Raster rendering was inspected directly; the existing Vision helper omitted the Total Democrat cell, so 11 is not being claimed as an OCR-derived or text-layer match. No fieldwork span or sample is printed; 23 August 1991 is a publication/measure key only.",
+      "optionalChanges": "Reject this candidate as filed rather than preserving 12/21. Any fresh filing must independently verify the raster and use dem/raw.dem=11 with oth=20 formed as Democrat 11 + Other 9, allowing the printed rounded total to be 99. Do not force a total of 100 or infer a sample or fieldwork date."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1991-10-17-134160316",
+      "date": "1991-10-02",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The federal Coalition led the Labor Party by 7 per cent points in late September but the lead was the smallest since June, according to the latest Morgan Gallup poll.",
+        "Support for the Coalition was 44 per cent, down 1 per cent from the previous poll, against Labor's unchanged 37 per cent, the Democrats recording an increase of 1 to 7 per cent and 12 per cent listed as \"others\"."
+      ],
+      "whatChanged": "Joins only whitespace across the paragraph split inside '12 per cent' and retains the source's '7 per cent points' and double-quoted 'others'. All four printed shares now sit inside the quotation.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/134160316",
+      "otherComponents": [
+        {"label": "Democrats", "value": 7},
+        {"label": "others", "value": 12}
+      ],
+      "dateAndScope": "The federal Morgan report directly prints Coalition 44, Labor 37, Democrats 7, others 12; canonical Other 19 is 7+12. It dates the reading only to late September. The 2 October key is a mirror measure key, not a printed exact fieldwork end and must not be presented as one.",
+      "optionalChanges": "Add an explicit approximate/secondary-date qualification and do not claim day-level fieldwork precision. Sample, dateStart and raw undecided remain null."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1991-12-23-122399448",
+      "date": "1991-12-22",
+      "firm": "Quadrant",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The Quadrant Research Ser vices poll published in the Brisbane Sunday Mail",
+        "And Labor's support actually rose slightly from 38 to 41 per cent between November and December despite the leadership brawl, and Coalition support fell from 53 to 49 per cent."
+      ],
+      "whatChanged": "Preserves the OCR break 'Ser vices' instead of replacing it with 'Services', and separates the firm/publisher evidence from the exact figures. No leadership ratings are mixed into voting support.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122399448",
+      "otherComponents": [],
+      "dateAndScope": "The December Quadrant poll in the Brisbane Sunday Mail directly gives Labor 41 and Coalition 49 and contrasts them with November levels. The following Monday, 23 December 1991, identifies that Sunday issue as 22 December, but supplies no interviewing dates.",
+      "optionalChanges": "Treat 22 December as a publication/measure key only and add approximate-date metadata if the filing schema otherwise interprets date as fieldwork end. Keep sample, minors, raw undecided and dateStart null."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-04-08-122408663",
+      "date": "1992-04-07",
+      "firm": "Saulwick",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "The Saulwick opinion poll, published by the Age and Sydney Morning Herald yesterday, showed Labor had halved the Coalition's lead in the past month.",
+        "Support for the Coalition parties now stood at 45 per cent, ahead of the ALP by nine points. A month ago their lead was 18 points."
+      ],
+      "whatChanged": "The exact source supports Coalition 45 and a nine-point lead only; it does not print ALP=36. This cannot become a quotation-only repair for a reported figure absent from the document.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122408663",
+      "otherComponents": [],
+      "dateAndScope": "The Saulwick poll was published 7 April 1992 ('yesterday' in the 8 April report), separate from the Time Morgan 40/44.5 poll in the preceding sentence. It directly says Coalition 45 leads ALP by nine. ALP 36 is exclusively the arithmetic 45-9, and no fieldwork or sample is given.",
+      "optionalChanges": "Keep raw.alp=null and, if retaining derived canonical ALP 36, label its arithmetic provenance explicitly rather than presenting 36 as source-printed. Otherwise omit alp and retain only Coalition 45 + lead_lnp=9 pending adjudication. No minors, sample or fieldwork span may be inferred."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-06-20-126929912",
+      "date": "1992-06-07",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "For the federal poll, 2695 electors were interviewed face-to-face throughout Australia on May 30-31 and June 6-7.",
+        "Support for the Federal Labor Government and the Coalition was unchanged at 36.5 per cent and 44 per cent respectively.",
+        "The Australian Democrats slipped half a point to 6.5 per cent, while 13 per cent of people polled favoured minor parties and independent candi dates."
+      ],
+      "whatChanged": "Splits the quotation at the actual source paragraph and preserves the OCR word break 'candi dates'. The fieldwork/sample sentence and every share are now direct source excerpts, not an edited paragraph.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126929912",
+      "otherComponents": [
+        {"label": "Australian Democrats", "value": 6.5},
+        {"label": "minor parties and independent candidates", "value": 13}
+      ],
+      "dateAndScope": "The federal Morgan poll throughout Australia directly gives n=2695, face-to-face fieldwork 30-31 May and 6-7 June 1992, ALP 36.5, Coalition 44, Democrats 6.5 and minor/independent 13. Canonical Other 19.5 is 6.5+13, not a residual. Senate figures following it are a separate measure.",
+      "optionalChanges": "Keep raw undecided and published2pp null. Do not import the article's separate 11,342-elector Senate sample or leadership figures into this House row."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-08-10-137171832",
+      "date": "1992-08-02",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The poll showed a small increase in support — 1 per cent — for both the ALP and the Coalition, to 36 per cent and 45 per cent respectively.",
+        "Support for the Democrats declined to 6 per cent; support for independents and others remained at 13 per cent.",
+        "On a two-party preferred basis ALP support was 45 per cent compared with 55 per cent for the Coalition.",
+        "The poll was taken on July 25 and 26 and August 1 and 2, and questioned 2369 voters."
+      ],
+      "whatChanged": "Uses contiguous source sentences and omits the stray OCR comma that actually precedes the two-party-preferred paragraph. This restores the fieldwork/sample and every claimed primary/2PP figure without inventing new content.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/137171832",
+      "otherComponents": [
+        {"label": "Democrats", "value": 6},
+        {"label": "independents and others", "value": 13}
+      ],
+      "dateAndScope": "The national federal Morgan poll reports ALP 36, Coalition 45, Democrats 6, independents/others 13, ALP 2PP 45 versus Coalition 55, n=2369 and fieldwork 25-26 July plus 1-2 August 1992. Canonical Other 19 is 6+13. Later Senate material is a different poll.",
+      "optionalChanges": "Keep published2pp=45 in ALP-share convention and raw undecided null. The 15 per cent later in the article concerns preferred prime minister, not voting-intention undecided."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-11-07-126953979",
+      "date": "1992-11-07",
+      "firm": "Saulwick",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "The Prime Minister, Paul Keating, has displaced the Leader of the Opposition, John Hewson, as preferred prime minister, according to the Saulwick Poll published this week.",
+        "The poll also showed that support for the Labor Party has climbed to 40 per cent, three percentage points behind the Liberal-National Coalition and the closest the parties have been all year."
+      ],
+      "whatChanged": "The source prints Labor 40 and a three-point Coalition lead, not the candidate's lnp=43. The preferred-prime-minister figures and the separate AGB and Morgan polls cannot supply that voting-intention share.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126953979",
+      "otherComponents": [],
+      "dateAndScope": "The Saulwick poll was published in the week ending 7 November 1992 and directly supports national federal Labor 40, three points behind the Liberal-National Coalition. Coalition 43 is solely 40+3 and is not a printed figure; fieldwork, sample and minors are absent. The 7 November date is publication-week metadata, not an evidenced fieldwork end.",
+      "optionalChanges": "Keep raw.lnp=null. Retain lnp=43 only as an explicitly arithmetic-derived value if the adjudicator permits that basis; otherwise omit it and keep ALP 40 + lead_lnp=3. Do not treat publication week as a precise fieldwork span or infer minors."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1993-01-19-126970231",
+      "date": "1993-01-18",
+      "firm": "Quadrant",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The Federal Government and the Opposition are running neck and neck in popularity",
+        "The results contrast with a volatile poll published by Quadrant Research yesterday, showing Opposition support had slipped from 49 per cent a month ago, to 43. At the same time Government support rose from 44 per centto 48."
+      ],
+      "whatChanged": "Restores the retained text's 'per centto 48' without adding a space and separates the federal-election context from the different AGB McNair figures. Quadrant's reported majors remain 43 for Opposition and 48 for Government.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126970231",
+      "otherComponents": [],
+      "dateAndScope": "The Quadrant Research poll was published 'yesterday' in the 19 January 1993 report, supporting published/measure key 18 January 1993, and directly prints Opposition 43 and Government 48 in a federal-polling context. The AGB McNair 43/42 immediately above belongs to another poll. No fieldwork or sample is printed.",
+      "optionalChanges": "Do not describe 18 January as an evidenced fieldwork end. Keep dateStart, sample, minors and undecided null; add publication-date/approximate-date metadata if required by the filing schema."
+    },
+    {
+      "sourceId": "pdf-Roy-Morgan-Research-Centre-1993-03-12-finding-2396-19930301-1",
+      "date": "1993-02-21",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "FEDERAL VOTING INTENTION - HOUSE OF REPS (%)",
+        "ALP L-NP Dem Greens Others",
+        "February 20/21 42 43 5 4 6",
+        "TWO-PARTY PREFERRED",
+        "February 20/21 50 50"
+      ],
+      "whatChanged": "Replaces the failed no-text-image capture with a spatial reading of Appendix 1's House voting-intention table. The February 20/21 row supplies 42/43/Democrats 5/Greens 4/Others 6 and 50/50 ALP two-party preference. No sample or release-day claim is added.",
+      "evidenceUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+      "otherComponents": [
+        {"label": "Democrats", "value": 5},
+        {"label": "Greens", "value": 4},
+        {"label": "Others", "value": 6}
+      ],
+      "dateAndScope": "Fieldwork 20-21 February 1993 is the printed row label in the House of Representatives appendix. Canonical Other 15 is explicitly Democrats 5 + Greens 4 + Others 6; printed ALP 2PP is 50. Evidence file: file:///private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/reports/pdf-Roy-Morgan-Research-Centre-1993-03-12-finding-2396-19930301-1.pdf, PDF p.7 (Appendix 1). The original is image-only: pdftoppm rendered a 600-dpi primary-table crop and the existing .build/ocr-image.swift/macOS Vision recovered the row; this is OCR evidence, not a direct text-layer transcription. PDF originals at this record and the 10 March record are byte-identical (SHA-256 6d410d11b1d884e024d26e98af131183d3319fc9055cf57872f11ed88de335f3).",
+      "optionalChanges": "Keep published=null because the appendix does not establish the original Time release day, and keep sample/raw.und absent. Do not replace the direct 100-point printed slate with an allocation assumption."
+    },
+    {
+      "sourceId": "pdf-Roy-Morgan-Research-Centre-1993-03-10-finding-2396-19930301-1",
+      "date": "1993-03-09",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Finding No. 2396. Released exclusively on television on the Seven Network on March 10, 1993.",
+        "Conducted on Monday and Tuesday evening, the poll shows support for the ALP is now 45.5% (up 3% since last Friday/Saturday before the debate) and L-NP support is 45% (down 0.5%). Similar to the run-up to recent State elections the minor party vote is diminishing.",
+        "Support for Australian Democrats is 4% (down 0.5%), support for the Greens is 1% (down 0.5%) and 4.5% (down 1.5%) support Independent Candidates and Other Parties.",
+        "This latest Morgan Poll is from an Australia-wide telephone survey of 1,439 electors on the evenings of Monday/Tuesday March 8/9, 1993. Electors were asked which party would receive their first preference at the election for the House of Representatives on March 13.",
+        "Of all electors surveyed 6% were undecided or didn't give an answer on voting intention.",
+        "TWO-PARTY PREFERRED",
+        "March 8/9 (Telephone) 51 49"
+      ],
+      "whatChanged": "Recovers the formerly uncaptured special release narrative and cross-checks its 2PP against the appendix table instead of relying on guessed cells. The narrative directly carries 45.5/45/Democrats 4/Greens 1/Independent-Other 4.5, n=1439, fieldwork 8-9 March and raw undecided 6; the appendix independently supplies ALP 51/L-NP 49.",
+      "evidenceUrl": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043256/19930301-1.pdf",
+      "otherComponents": [
+        {"label": "Australian Democrats", "value": 4},
+        {"label": "Greens", "value": 1},
+        {"label": "Independent Candidates and Other Parties", "value": 4.5}
+      ],
+      "dateAndScope": "This is an Australia-wide telephone poll specifically asking first preference for the House of Representatives on 13 March 1993, fielded 8-9 March with n=1439. Canonical Other 9.5 is 4+1+4.5; party shares total 100 while the separately printed all-elector undecided 6 is retained only in raw.und. Evidence files: narrative PDF p.6 and table PDF p.7, file:///private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/reports/pdf-Roy-Morgan-Research-Centre-1993-03-10-finding-2396-19930301-1.pdf. The scans are image-only; pdftoppm plus the existing repo Vision OCR helper produced OCR evidence, not direct text-layer transcription. One narrative rendering misread the Coalition 2PP as 19, so the quotation uses the appendix's clear 51/49 row instead of asserting that ambiguous cell.",
+      "optionalChanges": "Keep allocated=false because the release does not explain how the printed 100-point party slate coexists with 6 per cent all-elector undecided; do not merge that raw count into an allocated party field. Preserve published=1993-03-10 and do not replace the separate final 11 March poll."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1993-05-26-126991118",
+      "date": "1993-05-12",
+      "firm": "AGB McNair",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "An AGB McNair poll to be published in the Bulletin today shows support for the Federal Opposition rose two points in mid-May. The Coalition got the support of 41 per cent of respondents",
+        "However Labor, with 48 per cent of the vote (up one point), still holds a comfortable sevenpercentage-point lead over the combined Liberal-National parties."
+      ],
+      "whatChanged": "Preserves the OCR compound 'sevenpercentage-point' and trims only at the intact boundary after 41 respondents. This fixes quotation metadata while leaving the directly printed majors unchanged.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126991118",
+      "otherComponents": [],
+      "dateAndScope": "The AGB McNair federal poll directly prints Coalition 41 and Labor 48 in mid-May, with a seven-point lead, published in the Bulletin on 26 May 1993. It does not establish an exact 12 May fieldwork day. The later separately published late-May 46/41 wave must not be collapsed into this row.",
+      "optionalChanges": "Retain 12 May only as a qualified mirror midpoint/month-approximate key, never as printed exact fieldwork. Keep sample, minors, dateStart and undecided null and preserve published=1993-05-26 separately."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1993-06-05-127230754",
+      "date": "1993-05-23",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Support for the federal Labor party dropped 2.5 per ccnl in April, but was steady at 45.5 per cent during May.",
+        "Support for the Coalition was up two points to 43 per ccnt.",
+        "The ALP led 51-49 per ccnt on a two-party preferred basis. The Morgan poll used data from 3399 face-to-face interviews with voters across Australia, conducted on May 15 to 16 and May 22 to 23."
+      ],
+      "whatChanged": "Restores the retained OCR variants 'per ccnl' and 'per ccnt', and joins only whitespace across the three table-column breaks. The source directly supplies all claimed fieldwork, sample and party/2PP figures.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/127230754",
+      "otherComponents": [],
+      "dateAndScope": "The federal Morgan poll across Australia gives ALP 45.5, Coalition 43, ALP 2PP 51 versus 49, n=3399 face-to-face interviews conducted 15-16 and 22-23 May 1993. The adjacent AGB McNair figures are explicitly Senate voting and are excluded from this House row.",
+      "optionalChanges": "Keep dem, oth and raw components null: the Morgan paragraph prints no minor-party slate or undecided value. Do not import the separate AGB Senate sample, dates or party shares."
+    }
+  ],
+  "unresolved": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1987-06-04-118295925",
+      "date": "1987-05-24",
+      "firm": "Morgan",
+      "fields": ["lnp", "measure basis"],
+      "reason": "The report prints Labor 48 and a three-point lead under approval-rating language, not a direct Coalition 45 voting-intention share. Adjudicate the derived value and measure basis before filing."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-07-131177045",
+      "date": "1990-01-28",
+      "firm": "Morgan",
+      "fields": ["sample"],
+      "reason": "n=2068 is absent from the claimed document; a separate companion article must be retained and cited or sample must be null."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-21-131180529",
+      "date": "1990-02-11",
+      "firm": "Morgan",
+      "fields": ["sample"],
+      "reason": "n=2293 is absent from the claimed document; the 24 February companion article needs its own captured evidence or sample must be null."
+    },
+    {
+      "sourceId": "trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403",
+      "date": "1991-08-23",
+      "firm": "Saulwick",
+      "fields": ["dem", "raw.dem", "oth", "raw.oth", "fieldwork", "sample"],
+      "reason": "Candidate rejected: the national Total is Democrat 11, not 12, so Other is 20 (=11+9), not 21. A corrected fresh filing still has no printed fieldwork span or sample, and must respect the table's rounding note rather than force a 100 total."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-04-08-122408663",
+      "date": "1992-04-07",
+      "firm": "Saulwick",
+      "fields": ["alp"],
+      "reason": "Only Coalition 45 and its nine-point lead are printed; ALP 36 is derived rather than directly reported and requires explicit adjudication or omission."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-11-07-126953979",
+      "date": "1992-11-07",
+      "firm": "Saulwick",
+      "fields": ["lnp", "fieldwork date"],
+      "reason": "Coalition 43 is only Labor 40 plus the printed three-point gap, not a direct printed share; the report also supplies no exact fieldwork day for its publication-week candidate key."
+    }
+  ]
+}

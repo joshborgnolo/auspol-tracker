@@ -764,6 +764,17 @@
       "evidence": "3,415 electors interviewed 24–25 Nov: ALP 51, L-NP 40, Democrats 7, Others 2. This later final campaign wave supersedes the 17–18 Nov poll (50/41/7/2, n=1,211, 4% not stating a preference) for the final-poll comparison."
     },
     {
+      "year": 1984,
+      "firm": "Spectrum",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+      "title": "Spectrum voting intention — The Canberra Times, 22 November 1984",
+      "publisher": "The Canberra Times (Trove scan hosted here)",
+      "published": "1984-11-22",
+      "fieldStart": "1984-11-17",
+      "fieldEnd": "1984-11-18",
+      "evidence": "The Spectrum report gives Labor 50 and the Coalition 43 for the preceding weekend, 17–18 November (calendar-resolved), separately from the Morgan poll on the same page. No exact sample size or undecided treatment is stated for this Spectrum poll."
+    },
+    {
       "year": 1983,
       "firm": "ANOP",
       "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
@@ -918,6 +929,17 @@
       "publisher": "Roy Morgan Research Centre",
       "corroboration": "https://nla.gov.au/nla.obj-1619223573",
       "evidence": "Morgan's House-of-Representatives final was L-CP 46, DLP 1, ALP 49, Australia Party 3 and Others 1. The Bulletin's contemporaneous table independently confirms 46/1/49/3/1. The mirror had filed the Senate final instead. Neither source supplies an exact final-wave fieldwork window, sample size or undecided treatment."
+    },
+    {
+      "year": 1974,
+      "firm": "ANOP",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+      "title": "Close battle — Papua New Guinea Post-Courier, 10 May 1974",
+      "publisher": "Papua New Guinea Post-Courier (Trove scan hosted here)",
+      "published": "1974-05-10",
+      "fieldStart": "1974-05-04",
+      "fieldEnd": "1974-05-05",
+      "evidence": "ANOP's latest survey gives the Government 48 and the Liberal-Country Parties 45 for 4–5 May, the preceding weekend, distinct from the ASRB's previous-weekend poll. No exact sample size or undecided treatment is stated in the retained report."
     },
     {
       "year": 1972,

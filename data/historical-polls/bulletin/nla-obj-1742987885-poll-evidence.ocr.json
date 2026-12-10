@@ -1,0 +1,28 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1558460110",
+  "section": "nla.obj-1742987885",
+  "publicUrl": "https://nla.gov.au/nla.obj-1742987885",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1975-09-27|Morgan",
+      "fragments": [
+        "Of 2219 men and women interviewed, 57 percent said they would vote for the Liberal-NCP coalition at the next election. Thirty five percent said they would vote ALP, 3 percent for the Australia Party, 2 percent for the DLP and 3 percent for other groupings. Five percent had not decided which way they would vote.",
+        "Sept 20,27 57 2 35 3 3"
+      ],
+      "fragment": "Of 2219 men and women interviewed, 57 percent said they would vote for the Liberal-NCP coalition at the next election. Thirty five percent said they would vote ALP, 3 percent for the Australia Party, 2 percent for the DLP and 3 percent for other groupings. Five percent had not decided which way they would vote."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "155854309",
+      "aid": 174298788,
+      "id": "P26_TB00013",
+      "kind": "verbatim-quotation",
+      "for": "1975-09-27|Morgan",
+      "text": "Sept 20,27 57 2 35 3 3"
+    }
+  ]
+}

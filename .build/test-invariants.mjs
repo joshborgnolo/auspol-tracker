@@ -206,10 +206,25 @@ for (const c of A.cycles) {
       if (p.dlp != null) dlp++;
       const sum = LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
       const where = `cycle-source ${year} ${p.date} ${p.firm}`;
-      if (p.undBasis === "raw") {
+      if (p.undBasis === "decided") {
+        und++;
+        assert.ok(p.raw && typeof p.sourceNote === "string", `${where}: decided-basis primaries ship their source note`);
+        const reported = p.raw.alp == null && p.raw.lnp == null ? p : p.raw;
+        const rawSum = LANES.reduce((s, k) => s + (reported[k] ?? 0), 0) + (reported.ap ?? 0);
+        assert.ok(Math.abs(rawSum - 100) < 0.05, `${where}: decided-basis party shares total 100; reported ${p.und}% undecided is not added`);
+        assert.ok(p.und > 0 && p.sourceNote.includes("already total 100"), `${where}: separately reported undecided is documented outside the party-share base`);
+      } else if (p.undBasis === "partial") {
+        und++;
+        assert.ok(p.raw && typeof p.sourceNote === "string", `${where}: partial-basis primaries ship their source note`);
+        const reported = p.raw.alp == null && p.raw.lnp == null ? p : p.raw;
+        const rawSum = LANES.reduce((s, k) => s + (reported[k] ?? 0), 0) + (reported.ap ?? 0);
+        assert.ok(p.oth == null && rawSum <= 100, `${where}: partial-basis shares do not invent an Other cohort or an over-100 primary`);
+        assert.ok(p.und > 0 && p.sourceNote.includes("Incomplete party cohorts"), `${where}: partial cohorts and separate undecided are explicitly explained`);
+      } else if (p.undBasis === "raw") {
         und++;
         assert.ok(p.raw && typeof p.sourceNote === "string", `${where}: explicitly marked raw undecided ships its raw primaries and source note`);
-        const rawSum = LANES.reduce((s, k) => s + (p.raw[k] ?? 0), 0);
+        assert.ok(Number.isFinite(p.raw.alp) && Number.isFinite(p.raw.lnp), `${where}: a raw basis has both raw major-party shares`);
+        const rawSum = LANES.reduce((s, k) => s + (p.raw[k] ?? 0), 0) + (p.raw.ap ?? 0);
         assert.ok(Math.abs(rawSum + p.und - 100) < 0.05, `${where}: raw primaries + und total 100 (${rawSum} + ${p.und}); canonical-primaries total may differ by allocation`);
         assert.ok(p.und > 0 && Number.isFinite(p.und), `${where}: raw und is an actual measured share`);
       } else if (p.und != null) {

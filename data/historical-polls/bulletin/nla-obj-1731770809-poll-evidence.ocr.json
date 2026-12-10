@@ -1,0 +1,44 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1438900823",
+  "section": "nla.obj-1731770809",
+  "publicUrl": "https://nla.gov.au/nla.obj-1731770809",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1980-07-20|Morgan",
+      "fragments": [
+        "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today?’ Eight percent of electors surveyed were undecided on how they would vote.",
+        "Aust DLP/ L-NCP ALP Dem. Others",
+        "July 12,19 46 46 5 3"
+      ],
+      "fragment": "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today?’ Eight percent of electors surveyed were undecided on how they would vote."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "143997913",
+      "aid": 173177080,
+      "id": "P28_TB00003",
+      "kind": "verbatim-quotation",
+      "for": "1980-07-20|Morgan",
+      "text": "Aust DLP/ L-NCP ALP Dem. Others"
+    },
+    {
+      "pgid": "143997913",
+      "aid": 173177080,
+      "id": "P28_TB00003",
+      "kind": "verbatim-quotation",
+      "for": "1980-07-20|Morgan",
+      "text": "July 12,19 46 46 5 3"
+    },
+    {
+      "pgid": "143997913",
+      "aid": 173177080,
+      "id": "P28_TB00003",
+      "kind": "national-vi-table",
+      "text": "House of Representatives Election\n1969 Gorton 43.4 47.0 - 9.6\n1972 Whitlam 41.5 49.6 - 8.9\n1974 Whitlam 45.7 49.3 - 5.0\n1975 Fraser 53.0 42.8 - 4.2\n1977 Fraser 48.1 39.6 9.4 2.9\nMorgan Gallup Poll\n1979 Oct, 13,20 41 50 6 3\n1980 Jan 26, Feb 2 45 49 4 2\nFeb 23, Mar 1 44 47 6 3\nAprils, 12 46 45 5 4\nApril 19, 26 45 44 7 4\nMay 3, 10 45 46 6 3\nMay 31, June 7 46 45 6 3\nJune 14,21 44 45 7 4\nJune 28, July 5 47 45 5 3\nJuly 12,19 46 46 5 3"
+    }
+  ]
+}

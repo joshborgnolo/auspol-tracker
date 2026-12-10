@@ -1,0 +1,42 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1397364786",
+  "section": "nla.obj-1638987138",
+  "publicUrl": "https://nla.gov.au/nla.obj-1638987138",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "139792321",
+      "aid": 163898713,
+      "id": "P26_TB00006",
+      "kind": "verbatim-quotation",
+      "for": "1979-03-03|Morgan",
+      "text": "In this poll, 2159 electors throughout Australia were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table."
+    },
+    {
+      "pgid": "139792321",
+      "aid": 163898713,
+      "id": "P26_TB00006",
+      "kind": "verbatim-quotation",
+      "for": "1979-03-03|Morgan",
+      "text": "Aust L-NCP DLP ALP Dem Others"
+    },
+    {
+      "pgid": "139792321",
+      "aid": 163898713,
+      "id": "P26_TB00006",
+      "kind": "verbatim-quotation",
+      "for": "1979-03-03|Morgan",
+      "text": "Feb 24, Mar 3 44 1 47 6 2"
+    },
+    {
+      "pgid": "139792321",
+      "aid": 163898713,
+      "id": "P26_TB00006",
+      "kind": "national-vi-table",
+      "text": "HOUSE OF REPRESENTATIVES ELECTIONS\n1975 Fraser 53 1.3 42.8 - 2.9\n1977 Fraser 48.1 1.4 39 6 9.4 1.5\nMORGAN GALLUP POLL\n1978 Jan 28,\nFeb 4 51 2 36 9 2\nAug 5, 12 48 1 42 7 2\nAug 19 39 1 51 6 3\nDec 2, 9 42 1 49 6 2\n1979 Jan 13, 20 44 1 47 5 3\nJan 27, Feb 3 45 1 47 5 2\nFeb 10, 17 44 2 47 5 2\nFeb 24, Mar 3 44 1 47 6 2"
+    }
+  ]
+}

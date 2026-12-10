@@ -1,0 +1,35 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1193173834",
+  "section": "nla.obj-1571612100",
+  "publicUrl": "https://nla.gov.au/nla.obj-1571612100",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "119322986",
+      "aid": "157161210",
+      "id": "P22_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1980-04-27|Morgan",
+      "text": "On the weekends of April 19, 20 and April 26, 27 a total of 2109 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today.”"
+    },
+    {
+      "pgid": "119322986",
+      "aid": "157161210",
+      "id": "P22_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1980-04-27|Morgan",
+      "text": "Aust. DLP/ L-NCP ALP Dem others"
+    },
+    {
+      "pgid": "119322986",
+      "aid": "157161210",
+      "id": "P22_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1980-04-27|Morgan",
+      "text": "April 19,26 45 44 7 4"
+    }
+  ]
+}

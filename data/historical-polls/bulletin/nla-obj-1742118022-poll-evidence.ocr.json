@@ -1,0 +1,35 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1589771550",
+  "section": "nla.obj-1742118022",
+  "publicUrl": "https://nla.gov.au/nla.obj-1742118022",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "159003639",
+      "aid": 174211802,
+      "id": "P31_TB00004",
+      "kind": "verbatim-quotation",
+      "for": "1978-10-14|Morgan",
+      "text": "In this poll 1835 electors throughout Australia were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table:"
+    },
+    {
+      "pgid": "159003639",
+      "aid": 174211802,
+      "id": "P31_TB00004",
+      "kind": "verbatim-quotation",
+      "for": "1978-10-14|Morgan",
+      "text": "Aust L-NCP DLP ALP Dem Other"
+    },
+    {
+      "pgid": "159003639",
+      "aid": 174211802,
+      "id": "P31_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1978-10-14|Morgan",
+      "text": "October 7, 14 42 1 49 6 2"
+    }
+  ]
+}

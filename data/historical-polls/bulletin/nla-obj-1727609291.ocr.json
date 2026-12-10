@@ -1,0 +1,15 @@
+{
+  "source": "NLA digitised Bulletin OCR — national VI table extracts only",
+  "issue": "nla.obj-1541336131",
+  "section": "nla.obj-1727609291",
+  "publicUrl": "https://nla.gov.au/nla.obj-1727609291",
+  "provenance": "Column labels and poll-row data only, not narrative-page rehosting; page identifiers are retained against the public NLA OCR.",
+  "scopes": [
+    {
+      "pgid": "154173564",
+      "aid": 172760929,
+      "id": "P19_TB00007",
+      "text": "House of Representatives Elections\n1966 Holt 50 7 40 - 3\n1969 Gorton 43 6 47 1 3\n1972 Whitlam 41 5 50 2 2\n1974 Whitlam 46 2 49 2 1\n1975 Fraser 53 1.3 42.8 0.4 2.5\nMorgan Gallup Poll\n1976 Jan 54 2 38 1 5\nMay 47 3 46 2 2\nAugust 51 2 44 1 2\nDec 18 45 2 50 1 2\n1977 Jan 15, 22 49 3 43 2 3\nJan 29, Feb 5 44 2 47 2 5\nFeb 12,19 46 2 47 2 3\nFeb 26, Mar 5 49 1 45 2 3\nMar 12,19 47 2 46 2 3\nMar 26, Apr 2 48 3 43 3 3\nApr 9, 16 47 3 44 3 3\nApr 23, 30 47 2 45 2 4\nMay 7, 14 44 3 46 3 4"
+    }
+  ]
+}

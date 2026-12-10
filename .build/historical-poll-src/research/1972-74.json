@@ -1,0 +1,597 @@
+{
+  "cycles": ["1972", "1974"],
+  "inventory": "Read data/polls.json programmatically and inspected every row in cyclePolls[1972] and cyclePolls[1974], not just the mirror gaps. The 1972 bucket has 22 rows: 21 Morgan and one Election baseline (1972-12-02), so 21 non-Election rows spanning 1969-12-15 to 1972-11-25. The 1974 bucket has 21 rows: 20 Morgan and one Election baseline (1974-05-18), so 20 non-Election rows spanning 1973-02-15 to 1974-05-15. No non-Election row in either bucket has a sample or a published2pp value. Compared their date/firm/alp/lnp/dlp/oth and dateApprox values with data/bonham-additional-aeforecasts.csv (F2F Morgan MidDate records), data/trove-primary-vote.csv, the official-Trove article corpus, The Bulletin's NLA OCR, and the Morgan title/archive CSVs. The mirror comparison is lead-generation only, not evidence. Important integrity caveat: the Bonham mirror and current rows mix voting-intention series. The Bulletin distinguishes Roy Morgan's Morgan Gallup Poll from APOP after 1973-06-30, and its 1974 tables explicitly distinguish House and Senate questions; those distinctions are retained below rather than treating all 'Morgan' rows as one interchangeable series.",
+  "candidates": [
+    {
+      "cycle": "1972",
+      "date": "1971-03-07",
+      "dateStart": null,
+      "firm": "ANOP",
+      "alp": 45,
+      "lnp": 47,
+      "dem": null,
+      "dlp": 6,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 45, "lnp": 47, "dem": null, "dlp": 6, "onp": null, "grn": null, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1971-08-31",
+      "source": {
+        "articleId": "110671548",
+        "title": "Unravelling the riddles of the opinion polls",
+        "publisher": "The Canberra Times",
+        "date": "1971-08-31",
+        "url": "https://trove.nla.gov.au/newspaper/article/110671548",
+        "quote": "Ihe ,Au ?P po1'' iaken 'he weekend before Mr Gorton's dismissal, appeared to show that of the people sampled who were prepared to indicate their opinion, 47 per cent favoured the Government, 45 per cent the ALP, 6 per cent the DLP and 2 per cent independents.",
+        "provenance": "The report's ANOP paragraph dates the reading to the weekend before Gorton's replacement by McMahon on 10 March 1971; the Sunday ending that weekend was 7 March. It separately discusses Roy Morgan/APOP Gallup samples on either side of the event, so the 47/45/6/2 ANOP row must not be conflated with Morgan's existing 1971-03-10 and 1971-03-20 rows. The official OCR's first few characters are imperfect, as quoted, but the timing wording and all four figures are legible."
+      },
+      "corroboration": [
+        "The same 31 August analysis gives Morgan's before/after samples as 754 and 1,102 electors, which is a different poll series and different fieldwork basis.",
+        "Existing cyclePolls has Morgan 1971-03-10 at ALP 44/L-CP 43/DLP 10/other 3 and Morgan 1971-03-20 at 43/47/6/4, not this ANOP 45/47/6/2 wave."
+      ],
+      "adjudication": "Retain as an ANOP reading, not a Morgan correction. The date is the fieldwork-weekend endpoint implied by the explicitly named replacement weekend, not an exact printed day or an invented fieldwork span. Sample and uncommitted share are not printed; no published 2PP is inferred."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-03-31",
+      "dateStart": "1973-03-24",
+      "firm": "Morgan",
+      "alp": 52,
+      "lnp": 39,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": 1971,
+      "allocated": false,
+      "raw": {"alp": 52, "lnp": 39, "dem": null, "dlp": 3, "onp": null, "grn": null, "oth": 6, "und": 5},
+      "published2pp": null,
+      "published": "1973-04-20",
+      "source": {
+        "articleId": "136971420",
+        "title": "ALP increases popularity",
+        "publisher": "The Canberra Times",
+        "date": "1973-04-20",
+        "url": "https://trove.nla.gov.au/newspaper/article/136971420",
+        "quote": "More than half the electors interviewed in a Gallup Poll at the end of March said they would vote ALP \"at a Federal election today\". The actual percentage was 52 ... Support for Liberal-CP at 39% ... and support for DLP, at 3% ... Six per cent said they would vote for the Australia Party or Independent ... Of 2,270 people aged 16 and over interviewed, 1,971 said they were electors. All except 5% marked their first preferences on ballot papers ... Gallup Polls: Feb. 51 40 4 4 1 Mar. 3, 7 . 53 40 3 3 1 Mar. 24, 31 . 52 39 3 4 2",
+        "provenance": "The narrative and trend table identify a national House first-preference poll over 24–31 March, distinct from the early-March 53/40 wave and April waves. The table's Australia Party/other split is 4/2, folded to oth=6. Five percent left ballots unmarked; the party shares are the printed marked-ballot results, not a new allocation."
+      },
+      "corroboration": [
+        "Canberra Times article 110712793 (4 June 1973) repeats the sequence 'March 3 to 7 ... 53 40; March 24 to 31 ... 52 39; April 7 ... 53 38; April 14 to 21 ... 48 41; May 5 to 12 ... 44 44'.",
+        "The Bonham MidDate record 1973-03-22 has the same ALP 52/L-NP 39/DLP 3/other 6, corroborating that this is its otherwise-missing wave, but the primary table establishes the actual 24–31 March window rather than treating 22 March as fieldwork end."
+      ],
+      "adjudication": "Strong non-final addition. There is no corresponding row in the current bucket: 1973-03-08 is ALP 53/L-NP 40 and 1973-04-08 is 53/38. Use 31 March fieldwork end, not the MidDate 22 March."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-06-03",
+      "dateStart": "1973-06-02",
+      "firm": "Saulwick",
+      "alp": 47.4,
+      "lnp": 45.4,
+      "dem": null,
+      "dlp": 3.6,
+      "onp": null,
+      "grn": null,
+      "oth": 3.6,
+      "sample": 2000,
+      "allocated": true,
+      "raw": {"alp": 45.1, "lnp": 43.2, "dem": null, "dlp": 3.4, "onp": null, "grn": null, "oth": 3.3, "und": 5.0},
+      "published2pp": null,
+      "published": "1973-06-16",
+      "source": {
+        "articleId": "110714790",
+        "title": "Labor 'loses ground' throughout nation",
+        "publisher": "The Canberra Times",
+        "date": "1973-06-16",
+        "url": "https://trove.nla.gov.au/newspaper/article/110714790",
+        "quote": "The poll was held on the June 2-3 weekend. Two thousand people in 80 metropolitan and non-metropolitan electorates throughout Australia were interviewed. Each was asked: \"If another Federal election were held tomorrow, for which political party would you probably vote?\" The results were: ALP 45.1%; Lib/CP, 43.2; DLP, 3.4; AP, 2.4; others, 0.9; don't know, 5.0. When the \"don't knows\" are distributed among the other parties, according to the ratio of their existing support, the results are: ALP 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+        "provenance": "ASRB's first full national post-election sample: 2,000 voters in 80 electorates. oth combines AP 2.6 and Others 1.0; raw oth combines AP 2.4 and Others 0.9. The printed trend table gives Lib/CP 45.4, matching the stated 3.9-point increase and the two-point ALP-vs-Lib/CP gap. The narrative says 45.5, an internal one-tenth discrepancy; the table's 45.4 is used because it reconciles both comparisons and sums the published lanes to 100."
+      },
+      "corroboration": [
+        "The accompanying table headed 'VOTING INTENTIONS' prints ALP 47.4, Lib/CP 45.4, DLP 3.6, AP 2.6, Others 1.0 for June 1973, and documents 80 electorates as 'a full national sample'.",
+        "The Bulletin's 1 September 1973 comparison (nla.obj-1629173660) independently lists 'Age Poll, June, 1973 47.4 percent' for ALP first preferences.",
+        "The later ASRB tables in articles 110748929 and 131697132 reproduce the June allocated series."
+      ],
+      "adjudication": "Add as the full-national Saulwick/ASRB series, not Morgan. This is the poll that could otherwise be hidden behind the later 'Age Poll 47.4' shorthand. Preserve the raw don't-know row and record the 45.4/45.5 source-text discrepancy rather than silently normalising it away."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-06-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 45,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": 1819,
+      "allocated": false,
+      "raw": {"alp": 46, "lnp": 45, "dem": null, "dlp": 3, "onp": null, "grn": null, "oth": 6, "und": 4},
+      "published2pp": null,
+      "published": "1973-07-21",
+      "source": {
+        "articleId": "nla.obj-1629024566 (issue OCR nla.obj-1343100044)",
+        "title": "Gallup poll shock: Liberal win",
+        "publisher": "The Bulletin",
+        "date": "1973-07-21",
+        "url": "https://nla.gov.au/nla.obj-1629024566",
+        "quote": "Of 2044 people aged 16 and over who were interviewed, 1819 said they were electors. They were asked which party would receive their first preferences 'if a federal election were being held today.' All except 4 percent of those electors marked their first preferences on ballot papers ... When the boxes were opened, it was found that ALP support was 46 percent ... Support for Liberal-CP was 45 percent ... Minor parties and independents are supported by 2 percent.",
+        "provenance": "The narrative's earlier paragraphs give DLP 3 and Australia Party 4; with minor parties/independents 2, oth=6. This is the Morgan Gallup June series, with 1,819 electors. The table printed on 18 August explicitly labels it June 1973; the 15th is only month placement."
+      },
+      "corroboration": [
+        "The Bulletin, 18 August 1973 (nla.obj-1629070174), prints 'Morgan's Gallup Poll: June '73 46 45 3 4 2; July '73 44 46 4 4 2' under ALP/L-CP/DLP/AP/Others and repeats the 1,898-elector July sample separately.",
+        "The 30 June APOP report 110717181 instead gives ALP 46/L-CP 45/DLP 4/AP 3/others 2 with 1,822 electors and an exact 2 June table row. That is the basis of the current 1973-06-05 row, not this Morgan 46/45/3/(4+2) sample."
+      ],
+      "adjudication": "Do not merge with the existing 1973-06-05 APOP row merely because both have ALP 46 and L-CP 45. Different DLP split, sample count and later trend-table series establish different readings. No exact June fieldwork day is printed in the Morgan table, hence dateApprox=month."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-07-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "McNair Anderson",
+      "alp": 49,
+      "lnp": 45,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 49, "lnp": 45, "dem": null, "dlp": 2, "onp": null, "grn": null, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1973-10-22",
+      "source": {
+        "articleId": "110753120",
+        "title": "LIBERAL MOTION (includes 'ALP behind, poll says')",
+        "publisher": "The Canberra Times",
+        "date": "1973-10-22",
+        "url": "https://trove.nla.gov.au/newspaper/article/110753120",
+        "quote": "The following table shows Gallup Poll results for 1973. First preferences (percentages), Gallup Polls ALP L-CP DLP AP Others ... July 49 45 2 3 1",
+        "provenance": "A printed monthly APOP trend-table row gives July ALP 49/L-CP 45/DLP 2/AP 3/Others 1, so oth=4. It is a real first-preference wave, not a last-quarter average. The source offers no exact July fieldwork day or wave-specific sample; July 15 is month placement only."
+      },
+      "corroboration": [
+        "Morgan's Bulletin's 18 August 1973 article (nla.obj-1629070174) reports the distinct Morgan July result ALP 44/L-CP 46/DLP 4/AP 4/Others 2 with 1,898 electors.",
+        "The Bulletin's 1 September explanation (nla.obj-1629173660) states that APOP polls after Roy Morgan's 30 June retirement are not Roy Morgan Research Centre polls, preventing a false duplicate against Morgan July.",
+        "The 22 June 1974 Bulletin page (nla.obj-1620371635) identifies the later APOP Gallup-method series as conducted by McNair/Anderson; 'McNair Anderson' is used for continuity with later cyclePolls rather than filing APOP as Morgan."
+      ],
+      "adjudication": "Retain as an APOP/McNair wave, not as a second Morgan July row. The row is clear and labelled July, but the later table's damaged month labels for some other rows are not relied upon here. No undecided share or sample is inferred."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-07-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "ANOP",
+      "alp": 51,
+      "lnp": 43,
+      "dem": null,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": null,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 51, "lnp": 43, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null,
+      "published": "1973-08-22",
+      "source": {
+        "articleId": "282085883",
+        "title": "ALP claim",
+        "publisher": "Queanbeyan Age",
+        "date": "1973-08-22",
+        "url": "https://trove.nla.gov.au/newspaper/article/282085883",
+        "quote": "In support of this he cited the results of the most recent A.N.O.P. poll which showed 51 per cent support for the Labor Government and its leader, and 43 per cent for the opposition and its leader.",
+        "provenance": "The report supplies the two major-party shares. Minor parties, sample and exact interview day are not printed. The separate Bulletin comparison below establishes that the ANOP ALP 51 was a late-July first-preference reading, not merely leader approval. July 15 is an approximate month token, not an assertion that interviewing occurred on 15 July."
+      },
+      "corroboration": [
+        "The Bulletin, 1 September 1973 (nla.obj-1629173660), prints 'ANOP, late July, 1973 51 percent' in a table headed 'ALP 1st preferences', and says the ANOP Government would have won with 51 percent of first-preference votes.",
+        "The same comparison puts Morgan August at ALP 43 and APOP August at 47, so ANOP's 51/43 is neither house's wave and is not in cyclePolls."
+      ],
+      "adjudication": "Keep only the two printed major-party lanes, with uncertain minors null. The corroborating contemporaneous source makes this national House VI; the Queanbeyan wording 'and its leader' means it should not be used as a preferred-PM reading or to infer additional detail."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-09-09",
+      "dateStart": "1973-09-08",
+      "firm": "Saulwick",
+      "alp": 45.4,
+      "lnp": 46.4,
+      "dem": null,
+      "dlp": 3.6,
+      "onp": null,
+      "grn": null,
+      "oth": 4.6,
+      "sample": 2000,
+      "allocated": true,
+      "raw": {"alp": 43.5, "lnp": 44.4, "dem": null, "dlp": 3.4, "onp": null, "grn": null, "oth": 4.5, "und": 4.2},
+      "published2pp": null,
+      "published": "1973-09-22",
+      "source": {
+        "articleId": "110748929",
+        "title": "Support for ALP drops further poll shows",
+        "publisher": "The Canberra Times",
+        "date": "1973-09-22",
+        "url": "https://trove.nla.gov.au/newspaper/article/110748929",
+        "quote": "The Poll was conducted over the September 8-9 weekend ... Two thousand people were asked, \"If another Federal election were held tomorrow, for which political party would you probably vote?\" The results were: ALP 43.5%; Lib/CP 44.4%; DLP 3.4%; AP 2.9%; Others 1.6%; Don't know 4.2% ... When the \"don't knows\" are distributed among the other parties, according to the ratio of their existing support, the results are: ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%.",
+        "provenance": "National ASRB poll, allocated by ASRB's stated ratio rule. oth=AP 3.0+Others 1.6=4.6; raw oth=AP 2.9+Others 1.6=4.5. The article explicitly calls this a national poll and gives the exact two-day fieldwork weekend."
+      },
+      "corroboration": [
+        "The accompanying 'Actual vote 1972 / Total intended vote June 73 / Total intended vote Sept 73' table repeats 45.4/46.4/3.6/3.0/1.6.",
+        "The November article 131697132 carries September's allocated figures into its trend context and distinguishes its own separate November survey."
+      ],
+      "adjudication": "Non-final national addition. Do not substitute the raw party figures for ASRB's allocated set and do not merge the don't-know share into oth."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-09-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 47,
+      "dem": null,
+      "dlp": 4,
+      "onp": null,
+      "grn": null,
+      "oth": null,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 47, "dem": null, "dlp": 4, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null,
+      "published": "1973-10-13",
+      "source": {
+        "articleId": "nla.obj-1502171118 (issue OCR nla.obj-1335336511)",
+        "title": "GALLUP POLLS Double trouble for PM and ALP",
+        "publisher": "The Bulletin",
+        "date": "1973-10-13",
+        "url": "https://nla.gov.au/nla.obj-1502171118",
+        "quote": "The latest two polls show that if an election were held now a Liberal-Country Party would be returned to office with a 3 percent margin ... In an Australia-wide check of the position of the parties, the Gallup poll showed that 44 percent of those interviewed approved of the ALP while 47 percent favored the Liberal and Country Parties ... In the poll DLP and Australia Party were both supported by 4 percent ... People interviewed in this poll on voting intention were also asked whether they approved or disapproved of Whitlam's handling of his job ...",
+        "provenance": "This is a national first-preference Morgan poll, not leader approval. ALP 44/L-CP 47/DLP 4/AP 4 are printed; no complete Others/undecided figure is printed, so oth is left null rather than inferring the one-point arithmetic residual. It is an earlier poll in the post-Budget sequence, not a new late-October reading; month approximation is required."
+      },
+      "corroboration": [
+        "The 27 October 1973 Bulletin article (nla.obj-1503122671) says there were three post-Budget cross-sections and that the last was completed 29 September with ALP 44/L-CP 48/DLP 3/AP 4/independents 1. That ordering places the 13 October 44/47/DLP 4/AP 4 reading before 29 September, matching the mirror's missing MidDate 1973-09-15 (ALP 44/L-NP 47/DLP 4/other 5).",
+        "It differs from existing Morgan 1973-09-05 at 43/48 and 1973-09-25 at 44/48/DLP 3, as well as Morgan October's 43/48 reported in later trend tables."
+      ],
+      "adjudication": "Retain as the missing middle post-Budget Morgan wave, dated only to the month. The Bonham other=5 is consistent with AP 4 plus one point not otherwise printed, but that one-point residual is not promoted to evidence: oth remains null because the primary report does not print it."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-10-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "McNair Anderson",
+      "alp": 42,
+      "lnp": 49,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": 1995,
+      "allocated": false,
+      "raw": {"alp": 42, "lnp": 49, "dem": null, "dlp": 3, "onp": null, "grn": null, "oth": 6, "und": 4},
+      "published2pp": null,
+      "published": "1973-10-22",
+      "source": {
+        "articleId": "110753120",
+        "title": "LIBERAL MOTION (includes 'ALP behind, poll says')",
+        "publisher": "The Canberra Times",
+        "date": "1973-10-22",
+        "url": "https://trove.nla.gov.au/newspaper/article/110753120",
+        "quote": "The Whitlam Government would almost certainly have been soundly defeated had a Federal election been held earlier this month, the Gallup Poll says. In a secret ballot 1,995 people of voting age were asked which party would receive their first preference vote if an election were being held today. All but 4 voted. When ballot papers were counted the results were as follows: ALP 427o L-CP 49% DLP 3% AP .... 5% Others lTo",
+        "provenance": "This is the current APOP poll in the 22 October article, not merely a retrospective row. OCR '427o' and 'lTo' denote 42% and 1%, corroborated by the 43/41 male/female and age tables nearby. AP 5+Others 1 gives oth=6; raw und=4 is the unmarked-ballot share, not a separately allocated estimate. The exact October fieldwork day is not printed, so month placement is used."
+      },
+      "corroboration": [
+        "The same report says 43% of men and 41% of women voted ALP, with age-group results 43/40/46/35, consistent with a rounded national 42.",
+        "Morgan's 10 November 1973 Bulletin trend table (nla.obj-1503132565) instead prints its own October series as ALP 43/L-CP 48/DLP 3/AP 4/Others 2; the series are not interchangeable.",
+        "The 22 June 1974 APOP/McNair identification (nla.obj-1620371635) supplies the house-name continuity used here."
+      ],
+      "adjudication": "Do not treat the existing Morgan 1973-10-22 at ALP 41/L-NP 50/DLP 3/other 6 as this poll: the contemporary APOP quotation is 42/49. Morgan's own October line is also different at 43/48. This is an additional APOP/McNair reading; the unexplained stored 41/50 row is listed under unresolved instead of being silently overwritten."
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-11-25",
+      "dateStart": "1973-11-24",
+      "firm": "Saulwick",
+      "alp": 44.1,
+      "lnp": 47.2,
+      "dem": null,
+      "dlp": 3.9,
+      "onp": null,
+      "grn": null,
+      "oth": 4.8,
+      "sample": 2000,
+      "allocated": true,
+      "raw": {"alp": 42, "lnp": 45, "dem": null, "dlp": 3.7, "onp": null, "grn": null, "oth": 4.6, "und": 4.7},
+      "published2pp": null,
+      "published": "1973-12-08",
+      "source": {
+        "articleId": "131697132",
+        "title": "Further decline in support for ALP",
+        "publisher": "The Canberra Times",
+        "date": "1973-12-08",
+        "url": "https://trove.nla.gov.au/newspaper/article/131697132",
+        "quote": "The poll was conducted on the weekend of November 24-25 and canvassed the opinions of 2,000 people in 80 metropolitan and non-metropolitan electorates throughout Australia. Respondents were asked: \"If another Federal election were held tomorrow, for which political party would you probably vote?\" The results were: ALP 42%; Lib/CP 45%; DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%. Once the \"don't knows\" are distributed among the parties, according to the ratio of their existing support, the results are: ALP 44.1%; Lib/CP 47.2%; DLP 3.9%; AP 3.8%; Others 1%.",
+        "provenance": "Exact fieldwork weekend and full national 80-electorate sample. oth=AP 3.8+Others 1=4.8; raw oth=3.6+1=4.6. ASRB's ratio allocation is explicitly described and retained in raw/allocated form."
+      },
+      "corroboration": [
+        "The 9 March 1974 ASRB article 110765540 repeats November's allocated 44.1/47.2/3.9/3.8/1 before printing the distinct February result.",
+        "The national-series chronology is June 47.4/45.4, September 45.4/46.4, November 44.1/47.2, so none of those rows is a monthly relabelling of another."
+      ],
+      "adjudication": "Non-final national addition; no Morgan row should be repurposed for it."
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-01-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 46,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 5,
+      "sample": 2129,
+      "allocated": false,
+      "raw": {"alp": 46, "lnp": 46, "dem": null, "dlp": 3, "onp": null, "grn": null, "oth": 5, "und": null},
+      "published2pp": null,
+      "published": "1974-02-16",
+      "source": {
+        "articleId": "nla.obj-1635301310 (issue OCR nla.obj-1379940306)",
+        "title": "OPINION POLL No ground for Liberal euphoria",
+        "publisher": "The Bulletin",
+        "date": "1974-02-16",
+        "url": "https://nla.gov.au/nla.obj-1635301310",
+        "quote": "A Morgan Gallup Poll which interviewed 2129 people in January indicates that an election today would be extremely close ... MORGAN GALLUP POLLS L-CP DLP ALP AP OTHERS ... December 50 3 43 3 1 January 46 3 46 3 2.",
+        "provenance": "The table establishes January L-CP 46/DLP 3/ALP 46/AP 3/others 2 and the narrative gives 2,129 interviewed. oth=5. This is House/general election voting intention, not the explicitly Senate-only tables introduced in March/April. January 15 is the month approximation."
+      },
+      "corroboration": [
+        "The 13 April 1974 (nla.obj-1616544828), 27 April (nla.obj-1617177169) and 4 May (nla.obj-1617034509) tables all reproduce January 46/3/46/3/2 before showing subsequent Senate waves.",
+        "Existing cyclePolls jumps from 1973-12-15 (ALP 43/L-NP 50) to 1974-02-15 (42/47), leaving January 46/46 absent."
+      ],
+      "adjudication": "Strong month-approximate addition. Do not confuse the 2,129-person sample with different referendum/leadership samples in later issues."
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-02-24",
+      "dateStart": "1974-02-23",
+      "firm": "Saulwick",
+      "alp": 43.5,
+      "lnp": 49,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 4.5,
+      "sample": 2000,
+      "allocated": true,
+      "raw": {"alp": null, "lnp": null, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": 7.5},
+      "published2pp": null,
+      "published": "1974-03-09",
+      "source": {
+        "articleId": "110765540",
+        "title": "Poll shows further ALP slip",
+        "publisher": "The Canberra Times",
+        "date": "1974-03-09",
+        "url": "https://trove.nla.gov.au/newspaper/article/110765540",
+        "quote": "Support for the Whitlam Government has declined a further 0.6% in the past three months to 43.5% ... support for the combined Liberal-Country Parties has risen 1.8% ... to 49% ... Support for the Australia Party has risen ... to 4% ... and the DLP vote has declined ... to 3% ... A feature of this poll, conducted during the weekend of February 23-24, was the comparatively high number of \"don't knows\" — 7.5%. As usual, 2,000 people in 80 metropolitan and non-metropolitan electorates in the six States and the ACT were interviewed.",
+        "provenance": "The table's February intended-vote values are ALP 43.5/Lib-CP 49.0/DLP 3.0/AP 4.0/Others 0.5, hence oth=4.5. The headline and trend table supply the allocated series, while only the 7.5% raw don't-know count is printed. Raw party shares are left null instead of back-calculating them. ASRB's allocation basis is the same explicitly documented series as the June/September/November reports; printed lanes total 100 separately from the don't-know measurement."
+      },
+      "corroboration": [
+        "The 4 May 1974 ASRB report 110776633 describes 'the previous ASRB poll, taken in February and based on a nationwide sample of 2,000 people in 80 electorates' and its 5.5-point Opposition lead (49.0−43.5=5.5).",
+        "The report repeats November 44.1/47.2 and February 43.5/49.0 side by side, establishing separate waves rather than a date mismatch."
+      ],
+      "adjudication": "Non-final national addition. Use the printed allocated set, preserve raw und=7.5, and do not manufacture raw major/minor party figures."
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-04-15",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 45,
+      "dem": null,
+      "dlp": 4,
+      "onp": null,
+      "grn": null,
+      "oth": 5,
+      "sample": 1550,
+      "allocated": false,
+      "raw": {"alp": 46, "lnp": 45, "dem": null, "dlp": 4, "onp": null, "grn": null, "oth": 5, "und": null},
+      "published2pp": null,
+      "published": "1974-05-04",
+      "source": {
+        "articleId": "nla.obj-1617034509 (issue OCR nla.obj-1336595692)",
+        "title": "ELECTIONS It’s a knife-edge struggle",
+        "publisher": "The Bulletin",
+        "date": "1974-05-04",
+        "url": "https://nla.gov.au/nla.obj-1617034509",
+        "quote": "In this first authoritative poll on voting intentions since the declaration of the double dissolution, people were asked in mid-April how they would vote in a House of Representatives election. Of the 1550 people interviewed 46 percent said they would vote ALP, 45 percent L-CP, 4 percent DLP, 4 percent AP and 1 percent others.",
+        "provenance": "This is explicitly House of Representatives VI, not the same article's Senate table. oth=AP 4+others 1=5. The separate House trend line reads April Mid L-CP 45/DLP 4/ALP 46/AP 4/Independent 1. Only 'mid-April' is printed, so no exact fieldwork endpoints are inferred."
+      },
+      "corroboration": [
+        "The 11 May 1974 House table (nla.obj-1617370667) repeats April Mid 45/4/46/4/1 before the distinct late-April House reading.",
+        "The Bonham 1974-04-15 candidate 45/45/DLP 5/other 5 corresponds instead to this issue's Senate mid-April table (ALP 45/L-CP 45/DLP 5/AP 3/Independents 2), proving why a bulk mirror import would be wrong."
+      ],
+      "adjudication": "Add the explicitly House-only 46/45/DLP 4/AP 4/other 1 reading, not the mirror's Senate 45/45/DLP 5/AP 3/other 2. Keep month approximation."
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-04-25",
+      "dateStart": null,
+      "dateApprox": "month",
+      "firm": "Morgan",
+      "alp": 47,
+      "lnp": 46,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 47, "lnp": 46, "dem": null, "dlp": 3, "onp": null, "grn": null, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1974-05-11",
+      "source": {
+        "articleId": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
+        "title": "OPINION The balance tips towards Liberals",
+        "publisher": "The Bulletin",
+        "date": "1974-05-11",
+        "url": "https://nla.gov.au/nla.obj-1617370667",
+        "quote": "In the latest poll on the standing of the parties, 47 percent of those interviewed said they would vote Labor. Forty-six percent would vote Liberal-Country Party, three percent DLP and Australia Party and one percent would vote for other groups ... HOUSE OF REPRESENTATIVES ... Morgan Gallup Polls: ... April: Mid 45 4 46 4 1 Late 46 3 47 3 1.",
+        "provenance": "The narrative plus the House-labelled table establishes late-April House VI at ALP 47/L-CP 46/DLP 3/AP 3/Others 1, so oth=4. This issue calls it the latest pre-policy-speeches poll. Only 'late April' is printed; 25 April is a late-month placement, not a claimed fieldwork day."
+      },
+      "corroboration": [
+        "The same table's Senate section independently gives late April as ALP 44/L-CP 45/DLP 5/AP 4/Independents 2. The existing cyclePolls 1974-04-25 row (ALP 44/L-NP 45/DLP 5/other 6) exactly matches that Senate line, not this House reading.",
+        "The 18 May issue's final post-policy-speeches poll (nla.obj-1618884411) is later and outside this non-final lane; it is not used to backfill this observation."
+      ],
+      "adjudication": "The House wave is genuinely documented and otherwise absent, but importing it requires a separate decision about the existing same-date Senate-derived key. Do not overwrite or merge the existing 44/45 row silently. Retain this as an explicit House candidate with that adjudication caveat."
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-05-05",
+      "dateStart": "1974-05-04",
+      "firm": "ANOP",
+      "alp": 48,
+      "lnp": 45,
+      "dem": null,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": null,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 48, "lnp": 45, "dem": null, "dlp": null, "onp": null, "grn": null, "oth": null, "und": null},
+      "published2pp": null,
+      "published": "1974-05-10",
+      "source": {
+        "articleId": "250551352",
+        "title": "Close battle",
+        "publisher": "Papua New Guinea Post-Courier",
+        "date": "1974-05-10",
+        "url": "https://trove.nla.gov.au/newspaper/article/250551352",
+        "quote": "The latest survey, taken by ANOP last weekend gives the Government 48% of first preferences and the Liberal-Country Parties 45%. This result compares with the ASRB poll taken the previous weekend which showed support was higher for the Liberal-Country Parties at 46.7% and 44.7% for the Government.",
+        "provenance": "AAP's 10 May report dates ANOP's first-preference survey to the 4–5 May weekend. It is not the 25-marginal-seat ASRB poll used as a comparison. Minor-party lanes, sample and raw don't-know share are not printed and remain null."
+      },
+      "corroboration": [
+        "The 4 May ASRB report 110776633 independently supplies the comparison poll's 46.7/44.7 values and identifies its 25-marginal-seat basis, so it is not substituted as a national row.",
+        "ANOP political manager Rodney Cameron's 22 June 1974 letter (nla.obj-1620371635) gives ANOP's later final full state-of-the-parties analysis on 16 May as ALP 50/L-CP 45, distinguishing it from this non-final 48/45 weekend reading."
+      ],
+      "adjudication": "This is a non-final ANOP wave two weekends before polling day, not ANOP's later 16 May final analysis. Keep only the two printed lanes; do not assign the minor-party values of the later final poll or the ASRB marginal-seats comparison."
+    }
+  ],
+  "exclusions": [
+    {
+      "cycle": "1972",
+      "date": "1970-11-21",
+      "reason": "Senate-only eve-of-Senate-election Gallup reading (Government 40/ALP 46/DLP 9/Others 5), not national House VI. The article concludes with a table explicitly distinguishing Senate (1967), Reps (1969) and this Gallup Poll.",
+      "source": "Trove 110439680, Poll shock to Liberal, CP hopes, Canberra Times, 21 November 1970"
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-10-28/29 and 1972-11-25/26",
+      "reason": "ASRB campaign polls were measured in 25 marginal electorates, not a full national cross-section. Their status claims 'representative of the total Australian electorate' do not turn a marginal-seat frame into a national sample. Excluded rather than filing 51.9/41.9 or 50.3/41.4 as national.",
+      "source": "Trove 110618796 and methodology 110618961 (4 November); Trove 110623074 and 110623133 (30 November)"
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-09/10",
+      "reason": "ANOP post-Budget and late-campaign readings are not accepted as dated national rows here. The September analysis prints ALP 52/L-CP 40 but only a relative 'fortnight after the Budget' timing and no minors/sample; November accounts variously describe marginal seats, so no additional national ANOP row is forced from them.",
+      "source": "Trove 102003374, 102003633, 110620248 and 110622452"
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-09-08 and 1973-09-20",
+      "reason": "ANOP's September surveys were of the Parramatta by-election electorate, not national House VI. One later reports Liberal 53/ALP 39/AP 6/other 2; it must not be entered as a Federal national wave.",
+      "source": "Trove 110746617 and 110748441"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-03-16/23 (mirror MidDate 1974-03-22)",
+      "reason": "Senate-only Morgan reading. The 13 April report says the question was first preference 'at a Senate election being held today' and warns a general-election question could differ. Its ALP 45/L-CP 47/DLP 3/AP 4/independent 1 is therefore excluded from House VI.",
+      "source": "NLA nla.obj-1616544828, The Bulletin, 'Pre-crisis poll put them level', 13 April 1974"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-04-05 and existing rows affected by the Senate/House distinction",
+      "reason": "The 27 April Senate table gives early April ALP 45/L-CP 46/DLP 4/AP 4/Ind 1; Senate March early and late also supply values matching existing 1974-03-08 and the mirror's 1974-03-22. These figures are not reused as House evidence. Existing House eligibility of 1974-03-08 and 1974-04-05 needs separate review, not a duplicate insertion.",
+      "source": "NLA nla.obj-1617177169 (27 April) and nla.obj-1616544828 (13 April)"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-04-15 (Senate mirror variant)",
+      "reason": "The mirror-like 45/45/DLP 5/other 5 reading is the mid-April Senate table (ALP 45/L-CP 45/DLP 5/AP 3/Ind 2), not House VI. The distinct House reading is preserved as a candidate at 46/45/DLP 4/other 5.",
+      "source": "NLA nla.obj-1617034509, 4 May 1974, Senate table versus House-of-Representatives narrative/table"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-05-05 (Morgan Senate series)",
+      "reason": "The Bonham 1974-05-05 ALP 45/L-NP 44/DLP 4/other 7 lead matches The Bulletin's Senate May table (ALP 45/L-CP 44/DLP 4/AP 5/Ind 2), not an additional national House wave. The 18 May issue's House report is separately a final campaign poll and is outside the non-final lane.",
+      "source": "NLA nla.obj-1618884411, 18 May 1974, 'ALP by a nose at the turn', Senate table"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-04-27/28 and 1974-05-11/12 (ASRB)",
+      "reason": "ASRB's campaign polls surveyed 2,000 people in 25 marginal electorates in five States, not full national samples. The 4 May report supplies allocated derivation difference but not a national estimate; the 16 May report repeats the marginal-seat frame.",
+      "source": "Trove 110776633 and 110778573"
+    },
+    {
+      "cycle": "1974",
+      "date": "1974-05-15 to 1974-05-16",
+      "reason": "Election-eve/final-poll comparisons are excluded from this non-final fill. The Bulletin gives final Morgan 49/46, APOP 52/43, ANOP's later final 50/45 in its manager's correction, and ASRB only in 25 marginals. The 18 May narrative itself carries an apparently different latest Morgan 48/44 figure, so any cycle-end repair needs its own dedicated adjudication rather than being smuggled into missing-wave work.",
+      "source": "NLA nla.obj-1618884411 (18 May), nla.obj-1619223573 (25 May), nla.obj-1620371635 and nla.obj-1620371608 (22 June correction/letters)"
+    },
+    {
+      "cycle": "1972",
+      "date": "Existing 1971–72 Morgan monthly waves",
+      "reason": "Fresh reports mostly establish fieldwork spans for rows already present rather than further missing waves: June 1972 ALP 46/L-CP 42, July 47/42, August 46/43, end-September 46/45, late-October 47/42, November semi-final 49/41 and final 50/42. They are duplicates/rekeying evidence, not new insertions; date shifts do not create new polls.",
+      "source": "Trove 101992636, 101997036, 102003260, 102007983, 110619124, 110622456 and 110623427"
+    },
+    {
+      "cycle": "1972",
+      "date": "1971-11-15 (existing MidDate) versus literal 1971-11-13",
+      "reason": "The 45/45/DLP 7/Others 3 Gallup poll already exists as 1971-11-15. The report says interviewing had been held on 13 November; this is a date-basis reconciliation, not a new wave.",
+      "source": "Trove 110690898"
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-07-15, 1973-08-15, 1973-09-05, 1973-09-25, 1973-10-08, 1973-11-05, 1973-11-25 and 1973-12-15",
+      "reason": "Morgan's own Bulletin's monthly figures corroborate these existing waves: July 44/46/DLP 4/AP 4/other 2; August 43/49/3/4/1; September first post-Budget 43/48/3/5/1; later September 44/48/3/4/1; October 43/48/3/4/2; early November 45/48/2/4/1; last-week-November 43/49/3/4/1; mid-December 43/50/3/3/1. No duplicate rows are proposed. The separate September 44/47/DLP 4 reading is the candidate above.",
+      "source": "NLA nla.obj-1629070174, nla.obj-1629173660, nla.obj-1635239814, nla.obj-1503122671, nla.obj-1503132565, nla.obj-1581848752, nla.obj-1503169473 and nla.obj-1635263281"
+    }
+  ],
+  "unresolved": [
+    "Existing 1973-10-22 Morgan is stored ALP 41/L-NP 50/DLP 3/other 6, but no matching primary series was found. Contemporary APOP reports 42/49/DLP 3/AP 5/other 1 (Trove 110753120), while Morgan's own October trend line is 43/48/DLP 3/AP 4/other 2 (nla.obj-1503132565). Do not overwrite the stored row on the present evidence and do not count it as proof that the additional APOP reading is already covered.",
+    "Existing 1973-11-15 Morgan (ALP 43/L-NP 47/DLP 3/other 7) remains unassigned to a particular primary series. The Bulletin's November Morgan poll is ALP 45/L-CP 48/DLP 2/AP 4/other 1 (nla.obj-1581848752), so this is another provenance question, not a missing-wave candidate.",
+    "The existing 1974-03-08 and 1974-04-05 figures match explicitly Senate-labelled Bulletin tables. This report does not delete or convert those rows, but it refuses to treat them as evidence that their House readings are covered. The separate House mid- and late-April readings are candidates only with the noted key/adjudication caveats.",
+    "The Bonham mirror's 1973-09-15 other=5 is supported only indirectly by AP 4 plus a one-point unprinted residual in the 13 October article. Candidate oth is therefore null; the primary source needs its table image or another independent printing before filing a complete minor-party total.",
+    "The 22 October 1973 APOP table's July row is clear, but some later month labels and cells are damaged in official OCR. APOP August/September is not fully reconstructed from it. The 1 September Morgan comparison supplies only APOP August ALP 47, not a complete corroborated row, so no additional August/September APOP candidate is accepted.",
+    "ANOP's post-Budget 1972 52/40 (Trove 102003633) and later 1972 campaign 50/42 (110620248/110622452) remain unresolved for national filing: exact dates, full party splits and nationally comparable sample bases are not established by the accessible reports.",
+    "The Morgan archives themselves do not independently fill these gaps: data/roymorgan-primary-vote.csv has only election=1 readings for 1969/1972/1974 in this era; data/roymorgan/roymorgan-primary-long-term.csv starts in the modern weekly era and roymorgan-primary-elections-by-year.csv contains 2019/2022, not 1969–74 waves. Bonham MidDate was used to distinguish candidates, not to claim primary-source verification.",
+    "The committed data/trove-poll-articles.csv discovery index has 144 records dated 1970–74, but fresh Trove house-name searches found relevant ANOP, ASRB and Gallup articles outside that subset (including full-national ASRB reports). The report is therefore not an exhaustive-coverage claim; it is an adjudicated list of sources actually read and a set of specific unresolved leads.",
+    "NewsBank was not used for this lane because its supplied SMH and Sun-Herald coverage starts in 1986/1987, after this period. No inference is made from that absence."
+  ],
+  "searched": [
+    "Complete structured audit of cyclePolls[1972] and cyclePolls[1974] in /private/tmp/auspol-1970-2004.L4Pbyx/data/polls.json, with Election baselines excluded before candidate adjudication.",
+    "Secondary lead comparison against data/bonham-additional-aeforecasts.csv (all 1969–74 F2F Morgan rows), data/trove-primary-vote.csv, data/roymorgan-primary-vote.csv, data/roymorgan/roymorgan-primary-long-term.csv, and data/roymorgan/roymorgan-primary-elections-by-year.csv.",
+    "All 144 records dated 1970–74 in committed data/trove-poll-articles.csv, with local OCR from /Users/joshuaborgnolo/auspol tracker/.matilda/trove-harvest/text and an automated vote-intention phrase screen followed by manual reading of national/state/leadership/issue candidates.",
+    "Fresh official Trove /api/search/137 queries for 'Gallup Poll' separately in 1970, 1971, 1972, 1973 and 1974 (including the second page where relevant), for ANOP and 'Australian Nationwide Opinion Polls' over 1970–74, and for 'Australian Sales Research Bureau' and 'Age Poll' over 1970–74. Official https://trove.nla.gov.au/newspaper/rendition/nla.news-article<ID>.txt renditions were then fetched for the relevant reports rather than relying on snippets.",
+    "The Bulletin's local NLA article index and issue OCR in /Users/joshuaborgnolo/auspol tracker/.matilda/bulletin-gallup, covering 1973–74 Morgan Gallup House/Senate reports and their repeated trend tables. Reports were extracted by section/article id rather than dumping whole issues; key sections include nla.obj-1629024566, nla.obj-1635301310, nla.obj-1617034509 and nla.obj-1617370667.",
+    "Targeted reading of scope exclusions: Senate-only 1970 and 1974 tables, 25-marginal-electorate ASRB surveys, Parramatta by-election ANOP polls, state/regional polls, issue and leadership-only questions, and election-eve/final polls.",
+    "House-identity checks against The Bulletin's 1 September 1973 explanation of the Roy Morgan/APOP split, later monthly Morgan tables, and the 22 June 1974 APOP/McNair-Anderson identification."
+  ]
+}

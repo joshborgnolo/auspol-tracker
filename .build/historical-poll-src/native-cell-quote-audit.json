@@ -1,0 +1,3401 @@
+{
+  "normalisation": "whitespace only (collapse runs; trim); no punctuation, spelling, glyph or paragraph smoothing",
+  "interpretation": "Exact receipt-text matches are not automatic wave approvals; date, cohort-basis and derivative distinctions remain explicit.",
+  "machineCheck": {
+    "updateCount": 34,
+    "verdictCounts": {
+      "partial": 10,
+      "admit": 16,
+      "hold": 8
+    },
+    "proofReceiptCount": 38,
+    "proofReceiptHashMatches": 38,
+    "proofReceiptHashMismatchCount": 0,
+    "suppliedVerifierReadOnly": {
+      "admitted": 7,
+      "blocked": 26,
+      "missedQuoteCount": 4
+    },
+    "legacyQuoteCount": 93,
+    "legacyQuoteMismatchCount": 31,
+    "verifiedUniqueReceiptQuotedTexts": 122,
+    "verifiedQuoteInstanceCount": 122,
+    "otherComponentCounts": {
+      "values": 33,
+      "raw": 24,
+      "unassignedPrintedComponents": 1,
+      "total": 58
+    },
+    "alignedCellCheckCount": 5,
+    "auditQuoteMismatchCount": 0,
+    "evidenceFileCount": 46,
+    "holdCount": 8,
+    "holdKeys": [
+      "nla.obj-1617370667 (issue OCR nla.obj-1336596040)|1974-04-25",
+      "trove-The-Canberra-Times-1991-06-29-118154637|1991-06-12",
+      "trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403|1991-08-23",
+      "trove-The-Canberra-Times-1992-04-08-122408663|1992-04-07",
+      "trove-The-Canberra-Times-1992-11-07-126953979|1992-11-07",
+      "trove-The-Canberra-Times-1993-01-19-126970231|1993-01-18",
+      "trove-The-Canberra-Times-1993-05-26-126991118|1993-05-12",
+      "web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one|2004-09-07"
+    ],
+    "residualOtherCount": 0
+  },
+  "evidenceFiles": [
+    {
+      "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+      "sha256": "a02889274aafe11ad6af67803dd31b9a043b184be85f8b321b841469a2201ff6"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1973-07-15-anop-comparison-134378720.psm3.txt",
+      "sha256": "289419c41bbbe71686144a5c8e81484625e6a0a9ab12aa8fd9aeb81808790101"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+      "sha256": "1ebcde7a5f5840edf903f0bfc7cc58fa2b2aafd716cff70c9d3d0d5becd55b5f"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+      "sha256": "b82bfe635ba0de46bc0ca8baf9f2213dbec4893ca15abc4cc23089a5ce353877"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm3.txt",
+      "sha256": "0a92c0fd7174b434f223e91f0fd0b092d329166ae4ea0bdf3a2ac9bdd1a21dfb"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm6.txt",
+      "sha256": "c088ee0249a0bd4f046a91fc1d9b95c79f5d5530dd2da3c6bca3b7cd6f96a017"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+      "sha256": "7c40bdd2861e541130684215955b42f006720f744c7e7bc796eaa6e70388fc68"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+      "sha256": "6f07808337ac9f9430c11b4b99df4a903c61e4d6e2c705bc2b4615722b905467"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm6.txt",
+      "sha256": "f6fe16afc324f41534f5d203eb6a8112219d78c7b5dccbf340aba778233e3428"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+      "sha256": "30b2ba958f865ef1a7bcb83b3e0a6c6d2a2dcfbac8af0ca3a4e1dcbee32fe911"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+      "sha256": "4b46fc7862f81ec3c1c1a493d843b0c236b338db4dcdd50552347215f37ba54e"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+      "sha256": "91777a675a80e54f025046b0549651d9f5ea751a90f14e59c9d910635223a46c"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+      "sha256": "40363a5fdee03a45e624bccf49f4a5cc113d76edd50d810e234c95936295fe6d"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+      "sha256": "eae855d2a1c68be6e87dcc1f0df92a6d520b9e42f9800fb1a34724c1efee9ba5"
+    },
+    {
+      "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-narrative-143997842.psm3.txt",
+      "sha256": "5e3401329ee79f377a555be9f9103d41c9bbdb819ac8408215e4434e56866f05"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1973-07-15-anop-2.psm3.txt",
+      "sha256": "3cf1978d47fede241ae409532a2e7d3e1d4bf94cee384ff770608865ae959307"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-1.psm11.tsv",
+      "sha256": "725b56b8a7e7806ab96d554373652c9ce1779d7fb03d6ce73557ef4e017f6a00"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+      "sha256": "5a30cef37b479a00894b98e634b25c38d21104c7e5921771ac49ed1fa9e1f6ed"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm6.txt",
+      "sha256": "0801c3737e51c41034c3fa6a4403a7539474129a0a5e929edd3219a9bc869d98"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1974-02-24-und-crop-4x.psm3.txt",
+      "sha256": "a89d5b36473281e4a1ceb4d5924e61c3f8b8bb03088f6de9addeaa9d60cf0e91"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1984-10-28-saulwick-1.psm3.txt",
+      "sha256": "6d82a6f6b73f8b671824742f5f60c8a6e6d3d7db0f308a14261dfeb9ecf8a137"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1987-05-24-morgan-1.psm3.txt",
+      "sha256": "a131c96f87cd75ed4e8c7ee2395be0ec182fcae9a2c6dcc2afe3e62e14c38e90"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1991-06-12-morgan-1.psm6.txt",
+      "sha256": "7f8b6a11ebb9010b61b1054e7fbd4a8fe24b33af4d4f4c8aeb813528e8befda6"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1992-04-07-saulwick-1.psm3.txt",
+      "sha256": "b78e47f6a7128cf560b3d72a88ca79a468894780c379ca75e4365e0f5d0770fb"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1992-11-07-saulwick-1.psm3.txt",
+      "sha256": "6c9465f58d2b585a6847c9423d3a1846fa609b806b45ccc4abf3c203f41200a4"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/1993-01-18-quadrant-1.psm3.txt",
+      "sha256": "5e8de8619ee74b3e0cc30661ab762831e620e1c0cada76c381318206a10c6f35"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/companion-1990-01-28-sample-131177902.psm3.txt",
+      "sha256": "24d20dfcb1c59fe00c81adae517636917133fc0aa04d3dcf356cb722cb8b4796"
+    },
+    {
+      "file": ".matilda/native-cells-research/trove/companion-1990-02-11-sample-131181515.psm3.txt",
+      "sha256": "eeb20f2ee3d4f32137c114f2729588861b9a96b2d35138388bd4b2e91e3798b4"
+    },
+    {
+      "file": ".matilda/native-cells-research/web/2004-08-08-galaxy-pollbludger.html",
+      "sha256": "94fed29317c61b1f7052f28c2e37d4c72ba61970f11ddb44429d044dbbe59263"
+    },
+    {
+      "file": ".matilda/native-cells-research/web/2004-08-22-galaxy-crikey.html",
+      "sha256": "97682a878aec44f25974d89fbb852057a88f73350acc38bd29541dab6366dffe"
+    },
+    {
+      "file": ".matilda/native-cells-research/web/2004-08-22-galaxy-pollbludger.html",
+      "sha256": "3f5df4e930f0a1291f179e38764900cca61d65b3c87c1b328b2212bd3e5f13fd"
+    },
+    {
+      "file": ".matilda/native-cells-research/web/2004-09-07-galaxy-pollbludger.html",
+      "sha256": "2bceb352d19f6808784563ab2f0a600ab403bad64c8feaaff7cac09754111772"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+      "sha256": "8f66c86a692a2c8dc7d53557da6e10e64bcbd407cf6517f25c80c5895224d514"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+      "sha256": "2ebe7b402b2393128c4823b68d090113ccd2e84ca1e629f9da5e0bec30f6f9bf"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+      "sha256": "23311e8e2efd6a238d3b89f75d241c7993716af8d772f0a7ee20e055f998afb7"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.html",
+      "sha256": "7a44e45ba6637449834e0287cd7364c122ce9b374482122fd75d03162ea7ed54"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+      "sha256": "4a64962269db2bc05e3a7757a0f04e902d7fe7e260f3139c64ad7f18a818249a"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+      "sha256": "30be3ee5a86e82050bce374c4c9f84019f61e146cae26da8e654027e37792a1b"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-03-122526447.html",
+      "sha256": "de66b67bbb999f69590293eb8764168fb14f8a1a9fb0c5b8b1c830d32d768df7"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+      "sha256": "b827e8fe0c80262708fb09229e1d37162d79f4cc8ba16cbcdbbbf15eede1e3d7"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+      "sha256": "66e9ecba8c6a588076dd20dca7d13919ea1799d2cf2d2c659f3b0cce47ccda85"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.html",
+      "sha256": "37ae2159fe1317fff433eba876d6811218228525ebedad872b5976568a5ccc72"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.html",
+      "sha256": "52918c0c2e0422946f0f063ac3c9af3452a7e24f8f5774b8022ddd5700f486a6"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+      "sha256": "5939e55e5b7b9de5c4758d951d5c1bf10d611fac8a631ffa57b0b879eab6eaf2"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+      "sha256": "ac3c2c40f364ace6f2c272771e061391a2eeb8d5d1a84915601273069c633689"
+    },
+    {
+      "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-05-26-126991118.html",
+      "sha256": "b11fb0bceb969918fe193a95ca00c785412347dd1d82df8e13e63d37650fbfa2"
+    }
+  ],
+  "updates": {
+    "trove-The-Canberra-Times-1973-06-16-110714790|1973-06-03": {
+      "firm": "Saulwick",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 2-3 June 1973 weekend; not the publication date."
+      },
+      "values": {
+        "alp": 47.4,
+        "lnp": null,
+        "dem": null,
+        "dlp": 3.6,
+        "onp": null,
+        "grn": null,
+        "oth": 3.6,
+        "sample": 2000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1973-06-02"
+      },
+      "raw": {
+        "alp": 45.1,
+        "lnp": 43.2,
+        "dem": null,
+        "dlp": 3.4,
+        "onp": null,
+        "grn": null,
+        "oth": 3.3,
+        "und": 5
+      },
+      "unsupportedFields": {
+        "values.lnp": "The same issue's allocated narrative reads 45.5, while the labelled total-table row reads 45.4. Do not select 45.4 merely because the sum is 100."
+      },
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "The poll was held on the June 2-3 weekend.",
+          "purpose": "fieldwork"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "Two thousand people in 80 metropolitan ana nonmetropolitan electoratesthroughout throughout Australia were interviewed.",
+          "purpose": "literal sample"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "another Federal election were held tomorrow, for which political party would you probably vote?",
+          "purpose": "House voting intention"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "The results were: ALP 45.1%; Lib/CP, 43.2; DLP, 3.4; AP, 2.4; others. 0.9; don't know, 5.0.",
+          "purpose": "raw cohorts"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "ALP \" 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+          "purpose": "narrative allocation"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "ALP .. . 49.6 47.4 46.4 45.9",
+          "purpose": "complete labelled total-table ALP row"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+          "text": "tib/CP . 41.5 45.4 44.1 47.2",
+          "purpose": "complete labelled total-table coalition row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 2.6,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+              "text": "ALP \" 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+              "purpose": "allocated AP share, not raw AP 2.4"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+              "text": "ALP \" 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+              "purpose": "allocated Others 1.0, not raw Others 0.9"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 2.4,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+              "text": "DLP, 3.4; AP, 2.4; others.",
+              "purpose": "raw AP cohort"
+            }
+          },
+          {
+            "cohort": "others",
+            "share": 0.9,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-06-16-110714790.html",
+              "text": "AP, 2.4; others. 0.9; don't know, 5.0.",
+              "purpose": "raw others cohort"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3.6,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 2.6
+              },
+              {
+                "cohort": "Others",
+                "share": 1
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3.3,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 2.4
+              },
+              {
+                "cohort": "others",
+                "share": 0.9
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1629024566 (issue OCR nla.obj-1343100044)|1973-06-15": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "June 1973 only; the 15th is a month-placement, not an exact printed day.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 46,
+        "lnp": 45,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "sample": 1819,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 46,
+        "lnp": 45,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "und": 4
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "Of 2044 people aged 16 and over who were interviewed, 1819 said they were electors.",
+          "purpose": "electors sample"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "They were asked which party would receive their first preferences “if a federal election were being held today.” All except 4 percent of those electors marked their first preferences on ballot papers",
+          "purpose": "measure and unmarked share"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "The poll showed that Labor's popularity had declined 4 percent in seven months while DLP’s share of the vote had slumped from 5 to 3 percent.",
+          "purpose": "DLP cohort"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "In the same period the Australia Party further strengthened its position and overtook the DLP as the strongest minority party with a 4 percent vote share.",
+          "purpose": "AP cohort"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "NOW 46 45 3 4 2",
+          "purpose": "complete current table row"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+          "text": "Minor parties and independents are supported by 2 percent.",
+          "purpose": "separate minor/independent cohort"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Australia Party",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+              "text": "overtook the DLP as the strongest minority party with a 4 percent vote share.",
+              "purpose": "AP share"
+            }
+          },
+          {
+            "cohort": "Minor parties and independents",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+              "text": "Minor parties and independents are supported by 2 percent.",
+              "purpose": "other cohort"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Australia Party",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+              "text": "overtook the DLP as the strongest minority party with a 4 percent vote share.",
+              "purpose": "AP share"
+            }
+          },
+          {
+            "cohort": "Minor parties and independents",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1973-06-15-morgan-134362108.psm3.txt",
+              "text": "Minor parties and independents are supported by 2 percent.",
+              "purpose": "other cohort"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 4
+              },
+              {
+                "cohort": "Minor parties and independents",
+                "share": 2
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 4
+              },
+              {
+                "cohort": "Minor parties and independents",
+                "share": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-Queanbeyan-Age-1973-08-22-282085883|1973-07-15": {
+      "firm": "ANOP",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "Late July is printed in the independent ANOP comparison; no exact day, sample or minor cohort is supported.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 51,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 51,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1973-07-15-anop-2.psm3.txt",
+          "text": "51 per cent support for the Labor Government and its leader, and 43 per cent for the opposition and its leader.",
+          "purpose": "major parties"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-07-15-anop-comparison-134378720.psm3.txt",
+          "text": "ALP Ist preferences on December 2 49.6 percent ANOP, late July, 1973 51 percent",
+          "purpose": "first-preference scope"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-07-15-anop-comparison-134378720.psm3.txt",
+          "text": "According to ANOP, at the end of July the Federal Labor Government would have won an election with 51 percent of the first preference votes",
+          "purpose": "first-preference scope repeated"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "trove-The-Canberra-Times-1973-09-22-110748929|1973-09-09": {
+      "firm": "Saulwick",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 8-9 September 1973 weekend; sample is the words Two thousand, not an inferred n."
+      },
+      "values": {
+        "alp": 45.4,
+        "lnp": 46.4,
+        "dem": null,
+        "dlp": 3.6,
+        "onp": null,
+        "grn": null,
+        "oth": 4.6,
+        "sample": 2000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1973-09-08"
+      },
+      "raw": {
+        "alp": 43.5,
+        "lnp": 44.4,
+        "dem": null,
+        "dlp": 3.4,
+        "onp": null,
+        "grn": null,
+        "oth": 4.5,
+        "und": 4.2
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "text": "The Pol! was conducted over the September 8-9 weekend",
+          "purpose": "fieldwork"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "text": "Two thousand people were asked",
+          "purpose": "literal sample"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "text": "If another . Federal election were held tomorrow, for which political party would you probably vote?",
+          "purpose": "House voting intention"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "text": "The results were: ALP Lib/CP DLP AP Others Don't know 43.5% 44.4% 3.4% 2.9% 1.6% 4.2%",
+          "purpose": "raw cohorts with labels"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+          "text": "ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%",
+          "purpose": "allocated cohorts with labels"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 3,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+              "text": "ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%",
+              "purpose": "complete allocated row with cohort labels"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1.6,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+              "text": "ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%",
+              "purpose": "complete allocated row with cohort labels"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 2.9,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+              "text": "DLP AP Others Don't know 43.5% 44.4% 3.4% 2.9% 1.6% 4.2%",
+              "purpose": "raw labelled table sequence"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1.6,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-09-22-110748929.html",
+              "text": "DLP AP Others Don't know 43.5% 44.4% 3.4% 2.9% 1.6% 4.2%",
+              "purpose": "raw labelled table sequence"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4.6,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 3
+              },
+              {
+                "cohort": "Others",
+                "share": 1.6
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4.5,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 2.9
+              },
+              {
+                "cohort": "Others",
+                "share": 1.6
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1502171118 (issue OCR nla.obj-1335336511)|1973-09-15": {
+      "firm": "Morgan",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "Only the month is supported; exact day, sample and complete Other/undecided cohort are absent.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 44,
+        "lnp": 47,
+        "dem": null,
+        "dlp": 4,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 44,
+        "lnp": 47,
+        "dem": null,
+        "dlp": 4,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "oth": "Australia Party 4 is not a complete Other cohort; no one-point residual."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+          "text": "The latest two polls show that if an election were held now a Liberal-Coun- try Party",
+          "purpose": "election measure"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+          "text": "In an Australia-wide check of the position of the parties, the Gallup poll showed that 44 percent of those",
+          "purpose": "ALP current wave"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+          "text": "47 percent favored the Liberal and Country Parties.",
+          "purpose": "Coalition current wave"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+          "text": "In the poll DLP and Australia Party were both supported by 4 percent and thus there are now 51 percent for L-CP or DLP",
+          "purpose": "minor cohorts; Australia Party does not equal all Other"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+          "text": "People interviewed in this poll on voting intention were also asked whether they approved or disapproved of Whitlam’s handling of his job",
+          "purpose": "voting intention, not approval measure"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": [],
+        "unassignedPrintedComponents": [
+          {
+            "cohort": "Australia Party",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1973-09-15-morgan-133564298.psm3.txt",
+              "text": "In the poll DLP and Australia Party were both supported by 4 percent",
+              "purpose": "AP 4 is present but a complete Other basis is not printed"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "trove-The-Canberra-Times-1973-10-22-110753120|1973-10-15": {
+      "firm": "McNair Anderson",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 42,
+        "lnp": 49,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "sample": 1995,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 42,
+        "lnp": 49,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "und": 4
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-1.psm11.tsv",
+          "text": "1,995",
+          "purpose": "sample cell"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.html",
+          "text": "In a secrct ballot 1,995 people of voting age were asked which party would receive their first preference vote if an election were being held today. All but 4voted.",
+          "purpose": "sample, measure and unvoted share"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm6.txt",
+          "text": "First preferences (percentages), Gallup Polls ALP LP DLP AP Others",
+          "purpose": "table cohort labels"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.html",
+          "text": "ALP 427o L-CP 49% DLP 3% AP .... 5% Others lTo",
+          "purpose": "complete current result line; ambiguous percentages are not repaired here"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 5,
+            "quote": {
+              "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+              "text": "5%",
+              "purpose": "AP numeric cell; see labelled tableCells"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+              "text": "1%",
+              "purpose": "Others numeric cell; see labelled tableCells"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 5,
+            "quote": {
+              "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+              "text": "5%",
+              "purpose": "AP numeric cell; see labelled tableCells"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+              "text": "1%",
+              "purpose": "Others numeric cell; see labelled tableCells"
+            }
+          }
+        ]
+      },
+      "tableCells": [
+        {
+          "cohort": "ALP",
+          "share": 42,
+          "token": "42\"",
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+          "left": 631,
+          "top": 231,
+          "width": 74,
+          "height": 29
+        },
+        {
+          "cohort": "L-CP",
+          "share": 49,
+          "token": "49%",
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+          "left": 626,
+          "top": 268,
+          "width": 77,
+          "height": 30
+        },
+        {
+          "cohort": "DLP",
+          "share": 3,
+          "token": "3",
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+          "left": 653,
+          "top": 306,
+          "width": 52,
+          "height": 29
+        },
+        {
+          "cohort": "AP",
+          "share": 5,
+          "token": "5%",
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+          "left": 648,
+          "top": 344,
+          "width": 54,
+          "height": 29
+        },
+        {
+          "cohort": "Others",
+          "share": 1,
+          "token": "1%",
+          "file": ".matilda/native-cells-research/trove/1973-10-15-mcnair-anderson-2.psm11.tsv",
+          "left": 656,
+          "top": 382,
+          "width": 49,
+          "height": 29
+        }
+      ],
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 5
+              },
+              {
+                "cohort": "Others",
+                "share": 1
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 5
+              },
+              {
+                "cohort": "Others",
+                "share": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1973-12-08-131697132|1973-11-25": {
+      "firm": "Saulwick",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 24-25 November 1973 weekend. Raw and allocated Other are separate sums, never equalised."
+      },
+      "values": {
+        "alp": 44.1,
+        "lnp": 47.2,
+        "dem": null,
+        "dlp": 3.9,
+        "onp": null,
+        "grn": null,
+        "oth": 4.8,
+        "sample": 2000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1973-11-24"
+      },
+      "raw": {
+        "alp": 42,
+        "lnp": 45,
+        "dem": null,
+        "dlp": 3.7,
+        "onp": null,
+        "grn": null,
+        "oth": 4.6,
+        "und": 4.7
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+          "text": "The poll was conducted on the weekend of November 24-25 and canvassed the opinions of 2,000 people in 80 metropolitan and non-metropolitan electorates throughout Australia.",
+          "purpose": "fieldwork and sample"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+          "text": "Respondents were asked: \"If another Federal election were held tomorrow, for which political party would you probaoly vote?\"",
+          "purpose": "House voting intention"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+          "text": "The results were: ALP 42%; Lib/CP 45%; DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%.",
+          "purpose": "raw cohorts"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+          "text": "Once Ithe \"don't knows\" are distributed among the parties, according to the ratio of their existing support, the results are: ALP 44.1%: Lib/CP 47.2%; DLP 3.9%; AP 3.8%; Others 1%.",
+          "purpose": "allocated cohorts"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 3.8,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+              "text": "DLP 3.9%; AP 3.8%; Others 1%.",
+              "purpose": "allocated cohorts"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+              "text": "DLP 3.9%; AP 3.8%; Others 1%.",
+              "purpose": "allocated cohorts"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 3.6,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+              "text": "DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%.",
+              "purpose": "raw cohorts"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 1,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-12-08-131697132.html",
+              "text": "DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%.",
+              "purpose": "raw cohorts"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4.8,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 3.8
+              },
+              {
+                "cohort": "Others",
+                "share": 1
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4.6,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 3.6
+              },
+              {
+                "cohort": "Others",
+                "share": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1635301310 (issue OCR nla.obj-1379940306)|1974-01-15": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "January 1974 only; 15 January is month-placement, not a printed exact day.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 46,
+        "lnp": 46,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 5,
+        "sample": 2129,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 46,
+        "lnp": 46,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 5,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+          "text": "A Morgan Gallup Poll which interviewed 2129 people in January indicates that an election today would be extremely close.",
+          "purpose": "January sample and electoral measure"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+          "text": "MORGAN GALLUP POLLS L-CP DLP ALP AP OTHERS",
+          "purpose": "table header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+          "text": "January 46 3 46 3 2",
+          "purpose": "complete labelled January row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+              "text": "L-CP DLP ALP AP OTHERS June 45 3 46 4 2 August 49 3 43 4 1 October 48 3 43 4 2 November 48 2 45 4 1 December 50 3 43 3 1 January 46 3 46 3 2",
+              "purpose": "header plus complete January row"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+              "text": "L-CP DLP ALP AP OTHERS June 45 3 46 4 2 August 49 3 43 4 1 October 48 3 43 4 2 November 48 2 45 4 1 December 50 3 43 3 1 January 46 3 46 3 2",
+              "purpose": "header plus complete January row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+              "text": "L-CP DLP ALP AP OTHERS June 45 3 46 4 2 August 49 3 43 4 1 October 48 3 43 4 2 November 48 2 45 4 1 December 50 3 43 3 1 January 46 3 46 3 2",
+              "purpose": "header plus complete January row"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-01-15-morgan-138001570.psm3.txt",
+              "text": "L-CP DLP ALP AP OTHERS June 45 3 46 4 2 August 49 3 43 4 1 October 48 3 43 4 2 November 48 2 45 4 1 December 50 3 43 3 1 January 46 3 46 3 2",
+              "purpose": "header plus complete January row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 5,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 3
+              },
+              {
+                "cohort": "Others",
+                "share": 2
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 5,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 3
+              },
+              {
+                "cohort": "Others",
+                "share": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1974-03-09-110765540|1974-02-24": {
+      "firm": "Saulwick",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares."
+      },
+      "values": {
+        "alp": 43.5,
+        "lnp": 49,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 4.5,
+        "sample": 2000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1974-02-23"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "raw.und": "Disputed undecided cell. Retained NLA HTML says 7.5%; independently rasterised OCR says 7.3%. Keep null; no preference rule."
+      },
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "Support for the Whitlam Government has declined a further! 0.6% in the past three months to 43.5%-",
+          "purpose": "allocated ALP"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "to 49%.",
+          "purpose": "allocated coalition"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "Support for the Australia Party has risen from 2.4% in December, 1972, to 4% today, while the DLP vole has declined from 5.3% to 3% in the same period.",
+          "purpose": "AP and DLP"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "As usual, 2,000 people in 80 metropolitan and non-metropolitan electorates in the six States and the ACT were interviewed",
+          "purpose": "sample"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "ALP 49.6 Lib CP 41.5 DLP 5.3 AP 2.4 Others 1.2",
+          "purpose": "label sequence before printed rows"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+          "text": "44.1 43.5 47.2 49.0 3.9 3.0 3.8 4.0 1.0 0.5",
+          "purpose": "printed November/February allocated cells"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1974-02-24-und-crop-4x.psm3.txt",
+          "text": "A feature of this poll, comfneteat during the wecherm! of February 23- 24, was the comparatively high number of “don't knows’ 7.3%",
+          "purpose": "independent crop reading of undecided"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 4,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+              "text": "Support for the Australia Party has risen from 2.4% in December, 1972, to 4% today",
+              "purpose": "printed AP 4, not residual"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 0.5,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1974-03-09-110765540.html",
+              "text": "ALP 49.6 Lib CP 41.5 DLP 5.3 AP 2.4 Others 1.2 47.4' 45.4 45.4 46.4 3.6 3.6 2.6 3.0 1.0 1.6 44.1 43.5 47.2 49.0 3.9 3.0 3.8 4.0 1.0 0.5",
+              "purpose": "label sequence plus printed allocated Other 0.5"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4.5,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 4
+              },
+              {
+                "cohort": "Others",
+                "share": 0.5
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1617034509 (issue OCR nla.obj-1336595692)|1974-04-15": {
+      "firm": "Morgan",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "month-approximate",
+        "detail": "Mid-April is the only fieldwork wording; 15 April is a month-placement.",
+        "exactDayUnsupported": true
+      },
+      "values": {
+        "alp": 46,
+        "lnp": 45,
+        "dem": null,
+        "dlp": 4,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": 1550,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 46,
+        "lnp": 45,
+        "dem": null,
+        "dlp": 4,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "oth": "AP 4 is printed, but the Other vertical glyph is not a reliable numeric 1 across saved readings. values.oth and raw.oth stay null."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm3.txt",
+          "text": "In this first authoritative poll on voting intentions since the declaration of the double dissolution, people were asked in mid-April how they would vote in a House of Representatives election.",
+          "purpose": "explicit House scope"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm3.txt",
+          "text": "1550 people interviewed 46 percent said",
+          "purpose": "sample"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm3.txt",
+          "text": "they would vote ALP, 45 percent L-CP, 4 percent DLP, 4 percent AP and | percent",
+          "purpose": "AP clear; next Other glyph unresolved in psm3"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-15-morgan-133700389.psm6.txt",
+          "text": "percent DLP, 4 percent AP and 1 percent |",
+          "purpose": "different OCR layout reads the next Other glyph as 1; the following | is a layout separator, not a numeric cohort"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "nla.obj-1617370667 (issue OCR nla.obj-1336596040)|1974-04-25": {
+      "firm": "Morgan",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "house-senate-key-conflict",
+        "detail": "House 47/46 is readable, but the existing date key contains the Senate-derived 44/45/DLP 5 row; do not merge or overwrite."
+      },
+      "values": {
+        "alp": 47,
+        "lnp": 46,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 47,
+        "lnp": 46,
+        "dem": null,
+        "dlp": 3,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+          "text": "parties, 47 percent of those interviewed said they would vote Labor. Forty-six percent would vote Liberal-Country Party, three percent DLP and Australia Party and one percent would vote for other groups.",
+          "purpose": "House narrative"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+          "text": "HOUSE OF REPRESENTATIVES L-CP DLP ALP AP Ind % % % % %",
+          "purpose": "House label sequence"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+          "text": "Late 46 3 47 3 1",
+          "purpose": "complete labelled late-April House row"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+          "text": "The same people were also asked how they would vote at a Senate election.",
+          "purpose": "separate Senate table; key conflict"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Australia Party",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+              "text": "three percent DLP and Australia Party and one percent would vote for other groups.",
+              "purpose": "AP and other groups"
+            }
+          },
+          {
+            "cohort": "other groups",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+              "text": "three percent DLP and Australia Party and one percent would vote for other groups.",
+              "purpose": "AP and other groups"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Australia Party",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+              "text": "three percent DLP and Australia Party and one percent would vote for other groups.",
+              "purpose": "AP and other groups"
+            }
+          },
+          {
+            "cohort": "other groups",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1974-04-25-morgan-133704217.psm3.txt",
+              "text": "three percent DLP and Australia Party and one percent would vote for other groups.",
+              "purpose": "AP and other groups"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 3
+              },
+              {
+                "cohort": "other groups",
+                "share": 1
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 3
+              },
+              {
+                "cohort": "other groups",
+                "share": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1742987885|1975-09-27": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed Sept 20,27 1975; current-wave 2,219 sample and separate 5 percent not-decided."
+      },
+      "values": {
+        "alp": 35,
+        "lnp": 57,
+        "dem": null,
+        "dlp": 2,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "sample": 2219,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1975-09-20"
+      },
+      "raw": {
+        "alp": 35,
+        "lnp": 57,
+        "dem": null,
+        "dlp": 2,
+        "onp": null,
+        "grn": null,
+        "oth": 6,
+        "und": 5
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+          "text": "Of 2219 men and women inter- viewed, 57 percent said they would vote for the Liberal-NCP coalition at the next election. Thirty five percent said they would vote ALP, 3 percent for the Australia Party, 2 percent for the DLP and 3 percent for other groupings. Five percent had not decided which way they would vote.",
+          "purpose": "complete current-wave method paragraph, including literal Thirty five and Five"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+          "text": "Sept 20, 27 57 2 35 3 3",
+          "purpose": "complete labelled fieldwork row"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+          "text": "L-NCP. DLP ALP AP IND",
+          "purpose": "party header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm6.txt",
+          "text": "Sept 20, 27 57 235) 86 3 3",
+          "purpose": "independent psm6 read; does not replace clean psm3 row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Australia Party",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+              "text": "3 percent for the Australia Party",
+              "purpose": "AP cohort"
+            }
+          },
+          {
+            "cohort": "other groupings",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+              "text": "3 percent for other groupings. Five percent had not decided which way they would vote.",
+              "purpose": "Other and undecided separately"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Australia Party",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+              "text": "3 percent for the Australia Party",
+              "purpose": "AP cohort"
+            }
+          },
+          {
+            "cohort": "other groupings",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1975-09-27-morgan-155854309.psm3.txt",
+              "text": "3 percent for other groupings. Five percent had not decided which way they would vote.",
+              "purpose": "Other and undecided separately"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 3
+              },
+              {
+                "cohort": "other groupings",
+                "share": 3
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 6,
+            "components": [
+              {
+                "cohort": "Australia Party",
+                "share": 3
+              },
+              {
+                "cohort": "other groupings",
+                "share": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1731489719|1977-10-22": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 15-22 October 1977. Democrats 6 stay separate from AP 1 + Others 3 = Other 4."
+      },
+      "values": {
+        "alp": 44,
+        "lnp": 44,
+        "dem": 6,
+        "dlp": 2,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "sample": 1811,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1977-10-15"
+      },
+      "raw": {
+        "alp": 44,
+        "lnp": 44,
+        "dem": 6,
+        "dlp": 2,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "und": 4
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+          "text": "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference “if a Federal election were held today.” All except four percent",
+          "purpose": "sample, House measure and literal undecided wording"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+          "text": "L-NCP DLP ALP AP Aust Dem. Others",
+          "purpose": "complete party header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+          "text": "October 15, 22 44 2 44 1 6 3",
+          "purpose": "complete labelled fieldwork row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "AP",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+              "text": "L-NCP DLP ALP AP Aust Dem. Others HOUSE OF REPRESENTATIVE ELECTIONS 1966 Holt 50 7 40 = =~ 3 1969 Gorton 43 6 47 1 _ 3 1972 Whitlam 41 5 50 2 = 2 1974 Whitlam 46 2 49 2 - 1 1975 Fraser 53 13 428 0.4 _ 2.5 MORGAN GALLUP POLL 1976 January 54 2 38 1 - 5 August 51 2 44 1 -- 2 December18 45 2 50 1 - 2 1977 Jan. 15, 22 49 3 43 2 = 3 April 23, 30 47 2 45 2 - 4 May 21, 28 44 3 43 2 4 4 July 16, 23 41 3 47 1 6 2 August 13 43 3 44 1 7 2 Aug. 20, 27 40 2 45 2 8 3 Sept. 3, 10 42 2 44 2 7 3 Sept.17,24 43 3 43 1 7 3 October1,8 44 3 43 2 6 2 October 15, 22 44 2 44 1 6 3",
+              "purpose": "header through current row"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+              "text": "L-NCP DLP ALP AP Aust Dem. Others HOUSE OF REPRESENTATIVE ELECTIONS 1966 Holt 50 7 40 = =~ 3 1969 Gorton 43 6 47 1 _ 3 1972 Whitlam 41 5 50 2 = 2 1974 Whitlam 46 2 49 2 - 1 1975 Fraser 53 13 428 0.4 _ 2.5 MORGAN GALLUP POLL 1976 January 54 2 38 1 - 5 August 51 2 44 1 -- 2 December18 45 2 50 1 - 2 1977 Jan. 15, 22 49 3 43 2 = 3 April 23, 30 47 2 45 2 - 4 May 21, 28 44 3 43 2 4 4 July 16, 23 41 3 47 1 6 2 August 13 43 3 44 1 7 2 Aug. 20, 27 40 2 45 2 8 3 Sept. 3, 10 42 2 44 2 7 3 Sept.17,24 43 3 43 1 7 3 October1,8 44 3 43 2 6 2 October 15, 22 44 2 44 1 6 3",
+              "purpose": "header through current row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "AP",
+            "share": 1,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+              "text": "L-NCP DLP ALP AP Aust Dem. Others HOUSE OF REPRESENTATIVE ELECTIONS 1966 Holt 50 7 40 = =~ 3 1969 Gorton 43 6 47 1 _ 3 1972 Whitlam 41 5 50 2 = 2 1974 Whitlam 46 2 49 2 - 1 1975 Fraser 53 13 428 0.4 _ 2.5 MORGAN GALLUP POLL 1976 January 54 2 38 1 - 5 August 51 2 44 1 -- 2 December18 45 2 50 1 - 2 1977 Jan. 15, 22 49 3 43 2 = 3 April 23, 30 47 2 45 2 - 4 May 21, 28 44 3 43 2 4 4 July 16, 23 41 3 47 1 6 2 August 13 43 3 44 1 7 2 Aug. 20, 27 40 2 45 2 8 3 Sept. 3, 10 42 2 44 2 7 3 Sept.17,24 43 3 43 1 7 3 October1,8 44 3 43 2 6 2 October 15, 22 44 2 44 1 6 3",
+              "purpose": "header through current row"
+            }
+          },
+          {
+            "cohort": "Others",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1977-10-22-morgan-155045492.psm3.txt",
+              "text": "L-NCP DLP ALP AP Aust Dem. Others HOUSE OF REPRESENTATIVE ELECTIONS 1966 Holt 50 7 40 = =~ 3 1969 Gorton 43 6 47 1 _ 3 1972 Whitlam 41 5 50 2 = 2 1974 Whitlam 46 2 49 2 - 1 1975 Fraser 53 13 428 0.4 _ 2.5 MORGAN GALLUP POLL 1976 January 54 2 38 1 - 5 August 51 2 44 1 -- 2 December18 45 2 50 1 - 2 1977 Jan. 15, 22 49 3 43 2 = 3 April 23, 30 47 2 45 2 - 4 May 21, 28 44 3 43 2 4 4 July 16, 23 41 3 47 1 6 2 August 13 43 3 44 1 7 2 Aug. 20, 27 40 2 45 2 8 3 Sept. 3, 10 42 2 44 2 7 3 Sept.17,24 43 3 43 1 7 3 October1,8 44 3 43 2 6 2 October 15, 22 44 2 44 1 6 3",
+              "purpose": "header through current row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 1
+              },
+              {
+                "cohort": "Others",
+                "share": 3
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "AP",
+                "share": 1
+              },
+              {
+                "cohort": "Others",
+                "share": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1757739780|1978-09-30": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 23-30 September 1978; 1,931 electors and 5 percent non-answer for this same current wave."
+      },
+      "values": {
+        "alp": 47,
+        "lnp": 42,
+        "dem": 8,
+        "dlp": 1,
+        "onp": null,
+        "grn": null,
+        "oth": 2,
+        "sample": 1931,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1978-09-23"
+      },
+      "raw": {
+        "alp": 47,
+        "lnp": 42,
+        "dem": 8,
+        "dlp": 1,
+        "onp": null,
+        "grn": null,
+        "oth": 2,
+        "und": 5
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+          "text": "In this poll, 1931 electors throughout Australia were asked which party would",
+          "purpose": "sample"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+          "text": "receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table:",
+          "purpose": "measure and uncommitted share in continuation"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+          "text": "Aust L-NCP DLP ALP Dem _ Others",
+          "purpose": "party header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+          "text": "September 23, 30 42 1 47 8 2",
+          "purpose": "complete labelled fieldwork row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Others",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+              "text": "Aust L-NCP DLP ALP Dem _ Others % % % % HOUSE OF REPRESENTATIVES ELECTIONS 1972 Whitlam 41 5 50 - 4 1974 Whitlam 46 2 49 a 3 1975 Fraser 53 1.3 42.8 2.9 1977 Fraser 48.1 1.4 39.6 9.4 1.5 MORGAN GALLUP POLL Jan 28, Feb 4 51 2 36 9 2 April 29, May 6 50 1 39 7 3 June 10, 17 50 1 40 7 2 August 5, 12 47 1 42 7 3 August 19 39 1 51 6 3 Aug 26, Sept 2 40 1 47 9 3 September 9, 16 42 1 47 7 3 September 23, 30 42 1 47 8 2",
+              "purpose": "header through current row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Others",
+            "share": 2,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1978-09-30-morgan-158996816.psm3.txt",
+              "text": "Aust L-NCP DLP ALP Dem _ Others % % % % HOUSE OF REPRESENTATIVES ELECTIONS 1972 Whitlam 41 5 50 - 4 1974 Whitlam 46 2 49 a 3 1975 Fraser 53 1.3 42.8 2.9 1977 Fraser 48.1 1.4 39.6 9.4 1.5 MORGAN GALLUP POLL Jan 28, Feb 4 51 2 36 9 2 April 29, May 6 50 1 39 7 3 June 10, 17 50 1 40 7 2 August 5, 12 47 1 42 7 3 August 19 39 1 51 6 3 Aug 26, Sept 2 40 1 47 9 3 September 9, 16 42 1 47 7 3 September 23, 30 42 1 47 8 2",
+              "purpose": "header through current row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 2,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 2
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 2,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1759175368|1979-08-18": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed Aug 11,18 1979; not a duplicate merely because another row has the same party shares."
+      },
+      "values": {
+        "alp": 50,
+        "lnp": 40,
+        "dem": 6,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1979-08-11"
+      },
+      "raw": {
+        "alp": 50,
+        "lnp": 40,
+        "dem": 6,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "und": null
+      },
+      "unsupportedFields": {
+        "sample": null,
+        "und": null
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+          "text": "Aust L-NCP ALP Dem Others",
+          "purpose": "party header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+          "text": "House of Representatives Election",
+          "purpose": "House scope"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+          "text": "Morgan Gallup Poll 1978 Jan 28, Feb 4 51 36 9 4 Aug 19, 20 39 51 6 4 1979 Jan 27, Feb3 45 47 5 3 June 2,9 40 51 6 3 June 30, July 7 43 50 5 2 Aug 11, 18 40 50 6 4",
+          "purpose": "house trend block through the separately printed August row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Others",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+              "text": "Aust L-NCP ALP Dem Others % % % % House of Representatives Election 1969 Gorton 43.4 47.0 _ 9.6 1972 Whitlam 41.5 49.6 _ 8.9 1974 Whitlam 45.7 49.3 _ 5.0 1975 Fraser 53.0 42.8 _ 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1978 Jan 28, Feb 4 51 36 9 4 Aug 19, 20 39 51 6 4 1979 Jan 27, Feb3 45 47 5 3 June 2,9 40 51 6 3 June 30, July 7 43 50 5 2 Aug 11, 18 40 50 6 4",
+              "purpose": "header and complete August row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Others",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1979-08-18-morgan-159927720.psm3.txt",
+              "text": "Aust L-NCP ALP Dem Others % % % % House of Representatives Election 1969 Gorton 43.4 47.0 _ 9.6 1972 Whitlam 41.5 49.6 _ 8.9 1974 Whitlam 45.7 49.3 _ 5.0 1975 Fraser 53.0 42.8 _ 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1978 Jan 28, Feb 4 51 36 9 4 Aug 19, 20 39 51 6 4 1979 Jan 27, Feb3 45 47 5 3 June 2,9 40 51 6 3 June 30, July 7 43 50 5 2 Aug 11, 18 40 50 6 4",
+              "purpose": "header and complete August row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 4
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1592831989|1979-12-01": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed Nov 24-Dec 1 1979; sample and undecided from Dec 8,15 are not borrowed."
+      },
+      "values": {
+        "alp": 48,
+        "lnp": 43,
+        "dem": 5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1979-11-24"
+      },
+      "raw": {
+        "alp": 48,
+        "lnp": 43,
+        "dem": 5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "und": null
+      },
+      "unsupportedFields": {
+        "sample": null,
+        "und": null
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+          "text": "Aust. DLP/ L-NCP ALP Dem. Others",
+          "purpose": "party header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+          "text": "House of Representatives Elections",
+          "purpose": "House scope"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+          "text": "Nov 24, Dec 1 43 48 5 4",
+          "purpose": "complete labelled fieldwork row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Others",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+              "text": "Aust. DLP/ L-NCP ALP Dem. Others % % % % House of Representatives Elections 1969 Gorton 43.4 47.0 = 9.6 1972 Whitlam 41.5 49.6 - 8.9 1974 Whitlam 45.7 49.3 — 5.0 1975 Fraser 53.0 42.8 — 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1979 Aug 11, 18 40 50 6 4 Sept 29, Oct 6 42 48 6 4 Oct 13, 20 41 50 6 3 Oct 27, Nov 3 44 49 5 2 Nov 10, 17 44 47 6 3 Nov 24, Dec 1 43 48 5 4",
+              "purpose": "header and complete current row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Others",
+            "share": 4,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1979-12-01-morgan-127662827.psm3.txt",
+              "text": "Aust. DLP/ L-NCP ALP Dem. Others % % % % House of Representatives Elections 1969 Gorton 43.4 47.0 = 9.6 1972 Whitlam 41.5 49.6 - 8.9 1974 Whitlam 45.7 49.3 — 5.0 1975 Fraser 53.0 42.8 — 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1979 Aug 11, 18 40 50 6 4 Sept 29, Oct 6 42 48 6 4 Oct 13, 20 41 50 6 3 Oct 27, Nov 3 44 49 5 2 Nov 10, 17 44 47 6 3 Nov 24, Dec 1 43 48 5 4",
+              "purpose": "header and complete current row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 4
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "nla.obj-1731770809|1980-07-20": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 12-20 July 1980. The narrative's 2,548 and 8 percent belong to the linked article, not a state or later wave."
+      },
+      "values": {
+        "alp": 46,
+        "lnp": 46,
+        "dem": 5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 3,
+        "sample": 2548,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1980-07-12"
+      },
+      "raw": {
+        "alp": 46,
+        "lnp": 46,
+        "dem": 5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 3,
+        "und": 8
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-narrative-143997842.psm3.txt",
+          "text": "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” Eight percent of electors",
+          "purpose": "fieldwork, sample and undecided wording at page end"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+          "text": "surveyed were undecided on how they would vote.",
+          "purpose": "undecided wording continuing in same article"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+          "text": "Aust DLP/ L-NCP ALP Dem. Others % % % % House of Representatives Election",
+          "purpose": "party and House header"
+        },
+        {
+          "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+          "text": "July 12, 19 46 46 5 3",
+          "purpose": "complete labelled fieldwork row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Others",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+              "text": "Aust DLP/ L-NCP ALP Dem. Others % % % % House of Representatives Election 1969 Gorton 43.4 47.0 — 9.6 1972 Whitlam 41.5 49.6 — 8.9 1974 Whitlam 45.7 49.3 - 5.0 1975 Fraser 53.0 42.8 _— 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1979 Oct, 13, 20 41 > 0) 6 3 1980 Jan 26, Feb 2 45 49 4 2 Feb 23, Mar 1 44 47 6 3 April 5, 12 46 45 5 4 April 19, 26 45 44 7 4 May 3, 10 45 46 6 3 May 31, June 7 46 45 6 3 June 14, 21 44 45 it 4 June 28, July 5 47 45 i5) 3 July 12, 19 46 46 5 3",
+              "purpose": "header and complete current row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Others",
+            "share": 3,
+            "quote": {
+              "file": ".matilda/native-cells-research/nla/1980-07-20-morgan-143997913.psm3.txt",
+              "text": "Aust DLP/ L-NCP ALP Dem. Others % % % % House of Representatives Election 1969 Gorton 43.4 47.0 — 9.6 1972 Whitlam 41.5 49.6 — 8.9 1974 Whitlam 45.7 49.3 - 5.0 1975 Fraser 53.0 42.8 _— 4.2 1977 Fraser 48.1 39.6 9.4 2.9 Morgan Gallup Poll 1979 Oct, 13, 20 41 > 0) 6 3 1980 Jan 26, Feb 2 45 49 4 2 Feb 23, Mar 1 44 47 6 3 April 5, 12 46 45 5 4 April 19, 26 45 44 7 4 May 3, 10 45 46 6 3 May 31, June 7 46 45 6 3 June 14, 21 44 45 it 4 June 28, July 5 47 45 i5) 3 July 12, 19 46 46 5 3",
+              "purpose": "header and complete current row"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 3
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3,
+            "components": [
+              {
+                "cohort": "Others",
+                "share": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1984-11-03-122526447|1984-10-28": {
+      "firm": "Saulwick",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves."
+      },
+      "values": {
+        "alp": 57,
+        "lnp": 37,
+        "dem": 5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": 2000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1984-10-20"
+      },
+      "raw": {
+        "alp": 55,
+        "lnp": 35,
+        "dem": 4,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": 5
+      },
+      "unsupportedFields": {
+        "oth": "Other remains null because the allocated glyph is | and the retained raw text has I, not a proven digit 1."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1984-10-28-saulwick-1.psm3.txt",
+          "text": "The poll, conducted during the past two week- ends, found Labor still led the Coalition parties by a margin of 20 per cent,",
+          "purpose": "combined fieldwork poll"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1984-10-28-saulwick-1.psm3.txt",
+          "text": "It found that, had an election been held then, Labor would have won 57 per cent of the vote, the Coalition 37 per cent, the Democrats 5 per cent and other candidates | per cent.",
+          "purpose": "allocated majors; unresolved Other glyph"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1984-10-28-saulwick-1.psm3.txt",
+          "text": "The poll surveyed 2,000 people throughout Australia and asked how they would vote if an election was held the next day,",
+          "purpose": "sample and question"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1984-11-03-122526447.html",
+          "text": "Fifty-five per cent said they would vote Labor, 35 per cent for the Opposition, 4 per cent for the Democrats, I per cent for other candidates and 5 per cent were undecided.",
+          "purpose": "raw ALP literal Fifty-five; ambiguous Other glyph"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "trove-The-Canberra-Times-1987-06-04-118295925|1987-05-24": {
+      "firm": "Morgan",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed weekend 23-24 May 1987. Coalition 45 is 48 minus the printed three-point lead, not a purported printed 45."
+      },
+      "values": {
+        "alp": 48,
+        "lnp": 45,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1987-05-23"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "raw.lnp": "No literal 45 is printed; values.lnp=45 is a derived share from ALP 48 and its three-point lead.",
+        "sample": null
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1987-05-24-morgan-1.psm3.txt",
+          "text": "Labor's approval rating stood at 48 per cen! — 3 per cent ahead of the combined figure tor the Opposition parties",
+          "purpose": "ALP and printed three-point lead"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1987-05-24-morgan-1.psm3.txt",
+          "text": "poll was taken on the weekend of Mas 23nd 24",
+          "purpose": "literal OCR fieldwork wording"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1987-05-24-morgan-1.psm3.txt",
+          "text": "The poll, published in The Bullen magazine, said that if an election had been held on May 23 the Hawke Government would have won with about the same majonty as il has now",
+          "purpose": "election scope"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {},
+        "major": {
+          "field": "values.lnp",
+          "kind": "lead-subtraction",
+          "terms": [
+            48,
+            -3
+          ],
+          "quote": {
+            "file": ".matilda/native-cells-research/trove/1987-05-24-morgan-1.psm3.txt",
+            "text": "Labor's approval rating stood at 48 per cen! — 3 per cent ahead of the combined figure tor the Opposition parties"
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1989-02-08-120909342|1989-01-28": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 21-28 January 1989. Coalition is named Liberal 36 + National 8 = 44, not a residual. n=2147 is split across retained OCR lines."
+      },
+      "values": {
+        "alp": 46,
+        "lnp": 44,
+        "dem": 7,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 3,
+        "sample": 2147,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1989-01-21"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+          "text": "The poll, held on the weekends of January 21 and 28, surveyed 2147 vot ers.",
+          "purpose": "sample as split OCR words"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+          "text": "Support for the ALP was 46 per cent, a nse of 1 per cent on the previous poll, held on January 7 and 14.",
+          "purpose": "ALP"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+          "text": "Support for the Liberals was 36 per cent, down 1 per cent; for the Nationals 8 &bull; per cent, steady; for the Democrats 7 per cent, steady; and for others 3 per cent, steady.",
+          "purpose": "named Liberal and National components, Democrats and Others"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "others",
+            "share": 3,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+              "text": "for the Democrats 7 per cent, steady; and for others 3 per cent, steady.",
+              "purpose": "Democrats separate from Others"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3,
+            "components": [
+              {
+                "cohort": "others",
+                "share": 3
+              }
+            ]
+          }
+        },
+        "major": {
+          "field": "values.lnp",
+          "kind": "named-party-component-sum",
+          "terms": [
+            36,
+            8
+          ],
+          "quote": {
+            "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-02-08-120909342.html",
+            "text": "Support for the Liberals was 36 per cent, down 1 per cent; for the Nationals 8 &bull; per cent, steady; for the Democrats 7 per cent, steady; and for others 3 per cent, steady."
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1989-10-14-122092367|1989-10-09": {
+      "firm": "Saulwick",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-measure-days",
+        "detail": "Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window."
+      },
+      "values": {
+        "alp": 38,
+        "lnp": 41,
+        "dem": 10,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 11,
+        "sample": 1000,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1989-10-02"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+          "text": "Federally, the two parties remain neck and neck, with the Saulwick poll showing a slight lead for the Coalition",
+          "purpose": "federal scope"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+          "text": "The poll found that 38 per cent of Australians would vote for the ALP and 41 per cent for the Opposition, with the Democrats at 10 per cent and minor parties and Independents at 11 per cent.",
+          "purpose": "printed national cohorts"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+          "text": "Pell: Saulwick. Number polled: 1000. Date: October 2, 4, 9. Coverage: national. Method: phone.",
+          "purpose": "literal sample and stated interview dates"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "minor parties and Independents",
+            "share": 11,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-14-122092367.html",
+              "text": "Democrats at 10 per cent and minor parties and Independents at 11 per cent.",
+              "purpose": "printed Other cohort; Democrats stay separate"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 11,
+            "components": [
+              {
+                "cohort": "minor parties and Independents",
+                "share": 11
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1989-12-16-120866974|1989-12-03": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 25-26 November and 2-3 December 1989, telephone, n=4,092."
+      },
+      "values": {
+        "alp": 42,
+        "lnp": 44.5,
+        "dem": 9.5,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 4,
+        "sample": 4092,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1989-11-25"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.html",
+          "text": "The Morgan Gallup Poll shows support for the ALP nationally at 42 per ccnt and for the Coalition at 44.5 per cent, with the Australian Democrats' support at 9.5 per cent and others at 4 per cent.",
+          "purpose": "national party shares"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.html",
+          "text": "Poll: Morgan Gallup. Date: Nov 25-26, Dec 2-3. Method: telephone. Sample: 4092. Coverage: National. ALP 42%, L-NP 44.5%, AD 9.5%, others 4%.",
+          "purpose": "exact sample, mode and cohorts"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "others",
+            "share": 4,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-16-120866974.html",
+              "text": "AD 9.5%, others 4%.",
+              "purpose": "printed other cohort"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 4,
+            "components": [
+              {
+                "cohort": "others",
+                "share": 4
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1990-02-07-131177045|1990-01-28": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares."
+      },
+      "values": {
+        "alp": 45,
+        "lnp": 42,
+        "dem": 10,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 3,
+        "sample": 2068,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1990-01-20"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.html",
+          "text": "Support for the ALP rose one point to 45 per cent in late January and support for the Coalition fell a point to 42 per cent. Support for the Australian Democrats rose from 9 to 10 per cent, with that for others dropping from 4 to 3 per cent.",
+          "purpose": "party shares"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.html",
+          "text": "The poll was conducted over two weekends — January 20-21 and January 27-28.",
+          "purpose": "rolling fieldwork weekends"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/companion-1990-01-28-sample-131177902.psm3.txt",
+          "text": "Published in The Bulletin maga- zine, the poll was based on face-to-face interviews with 2068 electors over the January 20-21 and 27-28 weekends.",
+          "purpose": "same-wave n=2,068"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "others",
+            "share": 3,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-07-131177045.html",
+              "text": "with that for others dropping from 4 to 3 per cent.",
+              "purpose": "printed Others 3, not residual"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 3,
+            "components": [
+              {
+                "cohort": "others",
+                "share": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1990-02-21-131180529|1990-02-11": {
+      "firm": "Morgan",
+      "verdict": "admit",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "Printed 3-11 February 1990; the separate secondary 18-February vector is not blended."
+      },
+      "values": {
+        "alp": 44,
+        "lnp": 41,
+        "dem": 10,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 5,
+        "sample": 2293,
+        "und": null,
+        "published2pp": null,
+        "dateStart": "1990-02-03"
+      },
+      "raw": {
+        "alp": null,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "text": "A Morgan Gallup poll, to be pub lished in today's Bulletin magazine, gave the Government 44 per cent and the Coalition 41 per cent, a one point drop for each.",
+          "purpose": "majors; retained OCR splits publish across the zone boundary"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "text": "The Australian Democrats were unchanged on 10 per cent, while \"others\" were up two to 5 percent.",
+          "purpose": "minor cohorts"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "text": "The poll was taken over the weekends of February 3-4 and 10-11",
+          "purpose": "fieldwork"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/companion-1990-02-11-sample-131181515.psm3.txt",
+          "text": "The poll of 2293 electors conducted on the weekends of Febru- ary 3-4 and 10-11 showed support for both the vern- ment and the Oppo- sition down | per cent.",
+          "purpose": "same-wave n=2,293"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "others",
+            "share": 5,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+              "text": "The Australian Democrats were unchanged on 10 per cent, while \"others\" were up two to 5 percent.",
+              "purpose": "printed Others 5"
+            }
+          }
+        ],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 5,
+            "components": [
+              {
+                "cohort": "others",
+                "share": 5
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1991-06-29-118154637|1991-06-12": {
+      "firm": "Morgan",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "legacy-midpoint-unsupported",
+        "detail": "The text says mid-June only. 12 June is a legacy secondary midpoint with no primary exact-day proof; identical shares exist at 1991-06-02."
+      },
+      "values": {
+        "alp": 38,
+        "lnp": 45,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 17,
+        "sample": 2484,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 38,
+        "lnp": 45,
+        "dem": 7,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 10,
+        "und": null
+      },
+      "unsupportedFields": {
+        "dateKey": "unsupported; do not rename to a new exact fieldwork day."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1991-06-12-morgan-1.psm6.txt",
+          "text": "The poll of 2484 people publi",
+          "purpose": "sample, abridged only as literal receipt OCR"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+          "text": "But support for the ALP was unaffected by the infighting, standing firm on 38 per cent, and support for the Liberal/National coalition was also steady on 45 per cent. Seven per cent of electors supported the Australian Democrats and 10 per cent opted for minor parties.",
+          "purpose": "complete current-wave party sentence"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+          "text": "Mr Hawke's approval rating fell 5 percentage points (to 39 per cent from 44 per cent at the beginning of June) in mid-June after the much publicised leadership brawl",
+          "purpose": "only mid-June, not 12 June; leadership figures are not party votes"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Australian Democrats",
+            "share": 7,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+              "text": "Seven per cent of electors supported the Australian Democrats",
+              "purpose": "Democrats separate in raw"
+            }
+          },
+          {
+            "cohort": "minor parties",
+            "share": 10,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+              "text": "and 10 per cent opted for minor parties.",
+              "purpose": "minor-party component"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "minor parties",
+            "share": 10,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-The-Canberra-Times-1991-06-29-118154637.html",
+              "text": "and 10 per cent opted for minor parties.",
+              "purpose": "raw Other is minor parties only; Democrats 7 remain a separate raw field"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 17,
+            "components": [
+              {
+                "cohort": "Australian Democrats",
+                "share": 7
+              },
+              {
+                "cohort": "minor parties",
+                "share": 10
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 10,
+            "components": [
+              {
+                "cohort": "minor parties",
+                "share": 10
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403|1991-08-23": {
+      "firm": "Saulwick",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "publication-only",
+        "detail": "The national table is legible enough to audit, but it prints no fieldwork window or sample; 23 August is publication only."
+      },
+      "values": {
+        "alp": 34,
+        "lnp": 45,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 21,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 34,
+        "lnp": 45,
+        "dem": 12,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": 9,
+        "und": null
+      },
+      "unsupportedFields": {
+        "dateKey": "unsupported publication date, not fieldwork"
+      },
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+          "text": "How you would vote Blue White \"Total Women Men Collar Collar NSW Vic",
+          "purpose": "national table column header; first Total is national"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+          "text": "Labor 34 34 35 42 ~29 32 35",
+          "purpose": "complete labelled Labor row"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+          "text": "Coalition 45 43 48 33 51 47 45",
+          "purpose": "complete labelled Coalition row"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+          "text": "National 556377 2 Democrat ft 1489 12 10 12",
+          "purpose": "unmodified retained National/Democrat OCR; do not smooth it"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+          "text": "Other 9 10 10 16 9 12 8",
+          "purpose": "complete labelled Other row"
+        }
+      ],
+      "otherComponents": {
+        "values": [
+          {
+            "cohort": "Democrat",
+            "share": 12,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+              "text": "National 556377 2 Democrat ft 1489 12 10 12",
+              "purpose": "retained Democrat table text"
+            }
+          },
+          {
+            "cohort": "Other",
+            "share": 9,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+              "text": "Other 9 10 10 16 9 12 8",
+              "purpose": "complete labelled Other row"
+            }
+          }
+        ],
+        "raw": [
+          {
+            "cohort": "Other",
+            "share": 9,
+            "quote": {
+              "file": "data/historical-polls/reports/trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403.html",
+              "text": "Other 9 10 10 16 9 12 8",
+              "purpose": "raw Other 9 only; Democrat 12 remains a separate raw field"
+            }
+          }
+        ]
+      },
+      "numericProvenance": {
+        "otherBases": {
+          "values": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 21,
+            "components": [
+              {
+                "cohort": "Democrat",
+                "share": 12
+              },
+              {
+                "cohort": "Other",
+                "share": 9
+              }
+            ]
+          },
+          "raw": {
+            "kind": "sum-of-printed-cohort-shares",
+            "share": 9,
+            "components": [
+              {
+                "cohort": "Other",
+                "share": 9
+              }
+            ]
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1992-04-08-122408663|1992-04-07": {
+      "firm": "Saulwick",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "publication-only",
+        "detail": "‘Yesterday’ supports 7 April publication, not fieldwork. ALP 36 is only the printed-component subtraction 45−9."
+      },
+      "values": {
+        "alp": 36,
+        "lnp": 45,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": null,
+        "lnp": 45,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "values.alp": "Derived from Coalition 45 and the printed nine-point lead; not printed as 36. Date remains unsupported."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1992-04-07-saulwick-1.psm3.txt",
+          "text": "The Saulwick opinion poll, published by the ler and Sydney Morning Heraid yester- day, showed Labor had halved the Cauh- Hon’s lead in the past month.",
+          "purpose": "publication wording"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1992-04-07-saulwick-1.psm3.txt",
+          "text": "Support for the Coalition parties now stood at 45 per cent, ahead of the ALP by nine pornts",
+          "purpose": "printed Coalition 45 and nine-point lead"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {},
+        "major": {
+          "field": "values.alp",
+          "kind": "lead-subtraction",
+          "terms": [
+            45,
+            -9
+          ],
+          "quote": {
+            "file": ".matilda/native-cells-research/trove/1992-04-07-saulwick-1.psm3.txt",
+            "text": "Support for the Coalition parties now stood at 45 per cent, ahead of the ALP by nine pornts"
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1992-11-07-126953979|1992-11-07": {
+      "firm": "Saulwick",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "publication-only",
+        "detail": "Publication is established; no fieldwork date. Coalition 43 is only 40+3, not a claimed printed 43."
+      },
+      "values": {
+        "alp": 40,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 40,
+        "lnp": null,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "values.lnp": "Derived from ALP 40 plus its printed three-point deficit; raw.lnp stays null."
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1992-11-07-saulwick-1.psm3.txt",
+          "text": "The poll also showed that support for the Labor Party has climbed to 40 per cent, three percentage points behind the Liberal-National Coalition and the clos- est the parties have been all year.",
+          "purpose": "printed ALP and deficit"
+        },
+        {
+          "file": ".matilda/native-cells-research/trove/1992-11-07-saulwick-1.psm3.txt",
+          "text": "The poll, published in The Age and The Sydney Morning Herald",
+          "purpose": "publication attribution"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {},
+        "major": {
+          "field": "values.lnp",
+          "kind": "lead-addition",
+          "terms": [
+            40,
+            3
+          ],
+          "quote": {
+            "file": ".matilda/native-cells-research/trove/1992-11-07-saulwick-1.psm3.txt",
+            "text": "The poll also showed that support for the Labor Party has climbed to 40 per cent, three percentage points behind the Liberal-National Coalition and the clos- est the parties have been all year."
+          }
+        }
+      }
+    },
+    "trove-The-Canberra-Times-1993-01-19-126970231|1993-01-18": {
+      "firm": "Quadrant",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "publication-only",
+        "detail": "‘Yesterday’ establishes publication/release only, not fieldwork or a sample."
+      },
+      "values": {
+        "alp": 48,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 48,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/trove/1993-01-18-quadrant-1.psm3.txt",
+          "text": "The results contrast with a volatile poll published by Quadrant Research yesterday, showing Opposition sup- port had slipped from 49 per cent a month ago, to 43. At the same time Government support rose from 44 per cent-to 48.",
+          "purpose": "current Quadrant majors, not previous month"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "trove-The-Canberra-Times-1993-05-26-126991118|1993-05-12": {
+      "firm": "AGB McNair",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "legacy-midpoint-unsupported",
+        "detail": "Only mid-May is printed. 12 May is a legacy secondary midpoint; 26 May publication cannot replace it because a different late-May wave exists."
+      },
+      "values": {
+        "alp": 48,
+        "lnp": 41,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 48,
+        "lnp": 41,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "dateKey": "unsupported exact day",
+        "sample": null
+      },
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-05-26-126991118.html",
+          "text": "An AGB McNair poll to be published in the Bulletin today shows support for the Federal Opposition rose two points in mid-May.",
+          "purpose": "mid-May publication and scope"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-05-26-126991118.html",
+          "text": "The Coalition got the support of 41 per cent of respondents with the Leader of the Opposition",
+          "purpose": "Coalition share"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-05-26-126991118.html",
+          "text": "However Labor, with 48 per cent of the vote (up one point), still holds a comfortable sevenpercentage-point lead over the combined Liberal-National parties.",
+          "purpose": "ALP 48 and cross-check lead"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away|2004-08-08": {
+      "firm": "Galaxy",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "weekend-end-only",
+        "detail": "‘Just last weekend’ before 11 August supports weekend-end 8 August; no fieldwork start is printed."
+      },
+      "values": {
+        "alp": 36,
+        "lnp": 47,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": 46,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 36,
+        "lnp": 47,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {
+        "sample": "‘About 1000’ is explicitly approximate; keep null.",
+        "dateStart": null
+      },
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-08-galaxy-pollbludger.html",
+          "text": "a full national survey of about 1000 respondents taken just last weekend.",
+          "purpose": "weekend and approximate sample"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-08-galaxy-pollbludger.html",
+          "text": "The result: a thumping 47 per cent for the Coalition with Labor flat-lining on 36 per cent",
+          "purpose": "national primaries"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-08-galaxy-pollbludger.html",
+          "text": "On two-party preferred the Coalition led 54-46.",
+          "purpose": "published Coalition-first 2PP"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls|2004-08-22": {
+      "firm": "Galaxy",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-window",
+        "detail": "20-22 August 2004 with exact n=996 in the contemporaneous Galaxy report. No Other residual 18."
+      },
+      "values": {
+        "alp": 39,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": 996,
+        "und": null,
+        "published2pp": 50,
+        "dateStart": "2004-08-20"
+      },
+      "raw": {
+        "alp": 39,
+        "lnp": 43,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-22-galaxy-pollbludger.html",
+          "text": "This time the Coalition are on 43 per cent against Labor’s 39 with a two-party preferred dead heat.",
+          "purpose": "new-wave primaries and 50-50"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-22-galaxy-crikey.html",
+          "text": "Last weekend – August 20-22, 996 people were polled by Galaxy.",
+          "purpose": "same-week Galaxy sample and fieldwork"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-08-22-galaxy-crikey.html",
+          "text": "poll has been weighted to reflect the Australian population",
+          "purpose": "population weighting"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one|2004-09-07": {
+      "firm": "Galaxy",
+      "verdict": "hold",
+      "dateEvidence": {
+        "status": "publication-only",
+        "detail": "‘Today’s’ supplies only 7 September publication; no fieldwork or sample. Other 15 was a residual and stays null."
+      },
+      "values": {
+        "alp": 39,
+        "lnp": 46,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": null,
+        "published2pp": 48,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 39,
+        "lnp": 46,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": ".matilda/native-cells-research/web/2004-09-07-galaxy-pollbludger.html",
+          "text": "putting the Coalition one point higher on 46 per cent and Labor one point lower on 39.",
+          "purpose": "national majors"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-09-07-galaxy-pollbludger.html",
+          "text": "Galaxy has the Coalition ahead 52-48.",
+          "purpose": "published Coalition-first 2PP"
+        },
+        {
+          "file": ".matilda/native-cells-research/web/2004-09-07-galaxy-pollbludger.html",
+          "text": "today’s is no exception",
+          "purpose": "publication context"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    },
+    "trove-The-Canberra-Times-1990-02-21-131180529|1990-02-17": {
+      "firm": "AGB McNair",
+      "verdict": "partial",
+      "dateEvidence": {
+        "status": "printed-relative-day",
+        "detail": "The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article."
+      },
+      "values": {
+        "alp": 38,
+        "lnp": 32,
+        "dem": 9,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": 11,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 38,
+        "lnp": 32,
+        "dem": 9,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": 11
+      },
+      "unsupportedFields": {},
+      "verifiedQuotes": [
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "text": "A more contemporary poll, by AGB:McNair and published in yesterday's Melbourne Herald, showed 38 per cent support for the ALP, 32 per cent for the Coalition, 9 per cent for the Democrats and 11 per cent undecided.",
+          "purpose": "the separate AGB:McNair wave and its shares"
+        },
+        {
+          "file": "data/historical-polls/reports/trove-The-Canberra-Times-1990-02-21-131180529.html",
+          "text": "The poll, conducted by phone last Saturday, had 44 per cent rating Mr Hawke as the better Prime Minister, with 16 per cent opting for Mr Peacock and 25 per cent \"don't knows\"",
+          "purpose": "the AGB:McNair wave's phone fieldwork day"
+        }
+      ],
+      "otherComponents": {
+        "values": [],
+        "raw": []
+      },
+      "numericProvenance": {
+        "otherBases": {}
+      }
+    }
+  }
+}

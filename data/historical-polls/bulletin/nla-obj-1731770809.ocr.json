@@ -1,0 +1,15 @@
+{
+  "source": "NLA digitised Bulletin OCR — national VI table extracts only",
+  "issue": "nla.obj-1438900823",
+  "section": "nla.obj-1731770809",
+  "publicUrl": "https://nla.gov.au/nla.obj-1731770809",
+  "provenance": "Column labels and poll-row data only, not narrative-page rehosting; page identifiers are retained against the public NLA OCR.",
+  "scopes": [
+    {
+      "pgid": "143997913",
+      "aid": 173177080,
+      "id": "P28_TB00003",
+      "text": "House of Representatives Election\n1969 Gorton 43.4 47.0 - 9.6\n1972 Whitlam 41.5 49.6 - 8.9\n1974 Whitlam 45.7 49.3 - 5.0\n1975 Fraser 53.0 42.8 - 4.2\n1977 Fraser 48.1 39.6 9.4 2.9\nMorgan Gallup Poll\n1979 Oct, 13,20 41 50 6 3\n1980 Jan 26, Feb 2 45 49 4 2\nFeb 23, Mar 1 44 47 6 3\nAprils, 12 46 45 5 4\nApril 19, 26 45 44 7 4\nMay 3, 10 45 46 6 3\nMay 31, June 7 46 45 6 3\nJune 14,21 44 45 7 4\nJune 28, July 5 47 45 5 3\nJuly 12,19 46 46 5 3"
+    }
+  ]
+}

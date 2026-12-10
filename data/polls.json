@@ -12781,6 +12781,30 @@
         "dateApprox": "month"
       },
       {
+        "date": "1971-08-08",
+        "firm": "ANOP",
+        "dateStart": "1971-08-07",
+        "alp": 45,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 6,
+        "oth": 2,
+        "tppEra": "1969",
+        "tpp_alp": 47.5,
+        "tpp_lnp": 52.5,
+        "raw": {
+          "alp": 45,
+          "lnp": 47,
+          "dlp": 6,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
+        "sourceId": "historical:1972:1971-08-08:ANOP",
+        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1971-08-10",
         "firm": "Morgan",
         "lnp": 46,
@@ -13027,6 +13051,35 @@
         "tppEra": "1972"
       },
       {
+        "date": "1973-03-31",
+        "firm": "Morgan",
+        "dateStart": "1973-03-24",
+        "alp": 52,
+        "lnp": 39,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "sample": 1971,
+        "tppEra": "1972",
+        "tpp_alp": 55.5,
+        "tpp_lnp": 44.5,
+        "raw": {
+          "alp": 52,
+          "lnp": 39,
+          "dlp": 3,
+          "oth": 2,
+          "ap": 4,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
+        "sourceId": "historical:1974:1973-03-31:Morgan",
+        "sourceNote": "ALP increases popularity, The Canberra Times, 1973-04-20; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1973-04-08",
         "firm": "Morgan",
         "lnp": 38,
@@ -13084,6 +13137,34 @@
         "tppEra": "1972"
       },
       {
+        "date": "1973-06-15",
+        "firm": "Morgan",
+        "dateApprox": "month",
+        "alp": 46,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "sample": 1819,
+        "tppEra": "1972",
+        "tpp_alp": 49.5,
+        "tpp_lnp": 50.5,
+        "raw": {
+          "alp": 46,
+          "lnp": 45,
+          "dlp": 3,
+          "oth": 6,
+          "und": 4
+        },
+        "und": 4,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-06-15_Morgan.html",
+        "sourceId": "historical:1974:1973-06-15:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1973-06-15, The Bulletin, 1973-07-21; the displayed national voting intention and the figures quoted by that report. June 1973 only; the 15th is a month-placement, not an exact printed day. Only June/month placement is supported; 15 June is not a claimed exact fieldwork day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1973-07-15",
         "firm": "Morgan",
         "lnp": 46,
@@ -13097,6 +13178,30 @@
         "tpp_alp": 47.8,
         "tppEra": "1972",
         "dateApprox": "month"
+      },
+      {
+        "date": "1973-07-15",
+        "firm": "McNair Anderson",
+        "dateApprox": "month",
+        "alp": 49,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "tppEra": "1972",
+        "tpp_alp": 51.4,
+        "tpp_lnp": 48.6,
+        "raw": {
+          "alp": 49,
+          "lnp": 45,
+          "dlp": 2,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-10-22-110753120.pdf",
+        "sourceId": "historical:1974:1973-07-15:McNair Anderson",
+        "sourceNote": "LIBERAL MOTION (includes 'ALP behind, poll says'), The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1973-08-15",
@@ -13128,6 +13233,34 @@
         "tppEra": "1972"
       },
       {
+        "date": "1973-09-09",
+        "firm": "Saulwick",
+        "dateStart": "1973-09-08",
+        "alp": 45.4,
+        "lnp": 46.4,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3.6,
+        "oth": 4.6,
+        "sample": 2000,
+        "tppEra": "1972",
+        "tpp_alp": 48.5,
+        "tpp_lnp": 51.5,
+        "raw": {
+          "alp": 43.5,
+          "lnp": 44.4,
+          "dlp": 3.4,
+          "oth": 4.5,
+          "und": 4.2
+        },
+        "und": 4.2,
+        "undBasis": "raw",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-09-09_Saulwick.html",
+        "sourceId": "historical:1974:1973-09-09:Saulwick",
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-09-09, The Canberra Times, 1973-09-22; the displayed national voting intention and the figures quoted by that report. Printed 8-9 September 1973 weekend; sample is the words Two thousand, not an inferred n. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1973-09-25",
         "firm": "Morgan",
         "lnp": 48,
@@ -13140,6 +13273,34 @@
         "tpp_lnp": 52.9,
         "tpp_alp": 47.1,
         "tppEra": "1972"
+      },
+      {
+        "date": "1973-10-15",
+        "firm": "McNair Anderson",
+        "dateApprox": "month",
+        "alp": 42,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "sample": 1995,
+        "tppEra": "1972",
+        "tpp_alp": 45.5,
+        "tpp_lnp": 54.5,
+        "raw": {
+          "alp": 42,
+          "lnp": 49,
+          "dlp": 3,
+          "oth": 6,
+          "und": 4
+        },
+        "und": 4,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-10-15_McNair-Anderson.html",
+        "sourceId": "historical:1974:1973-10-15:McNair Anderson",
+        "sourceNote": "Verified native-report excerpts — McNair Anderson, 1973-10-15, The Canberra Times, 1973-10-22; the displayed national voting intention and the figures quoted by that report. Only 'earlier this month' is printed; the 15th is month-placement, not an exact fieldwork day. Only 'earlier this month' dates the fieldwork; 15 October is a month-approximation token, not an exact day. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1973-10-22",
@@ -13198,6 +13359,34 @@
         "tppEra": "1972"
       },
       {
+        "date": "1973-11-25",
+        "firm": "Saulwick",
+        "dateStart": "1973-11-24",
+        "alp": 44.1,
+        "lnp": 47.2,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3.9,
+        "oth": 4.8,
+        "sample": 2000,
+        "tppEra": "1972",
+        "tpp_alp": 47.3,
+        "tpp_lnp": 52.7,
+        "raw": {
+          "alp": 42,
+          "lnp": 45,
+          "dlp": 3.7,
+          "oth": 4.6,
+          "und": 4.7
+        },
+        "und": 4.7,
+        "undBasis": "raw",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1973-11-25_Saulwick.html",
+        "sourceId": "historical:1974:1973-11-25:Saulwick",
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1973-11-25, The Canberra Times, 1973-12-08; the displayed national voting intention and the figures quoted by that report. Printed 24-25 November 1973 weekend. Raw and allocated Other are separate sums, never equalised. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1973-12-15",
         "firm": "Morgan",
         "lnp": 50,
@@ -13213,6 +13402,31 @@
         "dateApprox": "month"
       },
       {
+        "date": "1974-01-15",
+        "firm": "Morgan",
+        "dateApprox": "month",
+        "alp": 46,
+        "lnp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 5,
+        "sample": 2129,
+        "tppEra": "1972",
+        "tpp_alp": 49.1,
+        "tpp_lnp": 50.9,
+        "raw": {
+          "alp": 46,
+          "lnp": 46,
+          "dlp": 3,
+          "oth": 5
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1974-01-15_Morgan.html",
+        "sourceId": "historical:1974:1974-01-15:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1974-01-15, The Bulletin, 1974-02-16; the displayed national voting intention and the figures quoted by that report. January 1974 only; 15 January is month-placement, not a printed exact day. January 15 is month placement only; no exact start day or undecided share is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1974-02-15",
         "firm": "Morgan",
         "lnp": 47,
@@ -13226,6 +13440,25 @@
         "tpp_alp": 46.3,
         "tppEra": "1972",
         "dateApprox": "month"
+      },
+      {
+        "date": "1974-02-24",
+        "firm": "Saulwick",
+        "dateStart": "1974-02-23",
+        "alp": 43.5,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 4.5,
+        "sample": 2000,
+        "tppEra": "1972",
+        "tpp_alp": 46.4,
+        "tpp_lnp": 53.6,
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1974-02-24_Saulwick.html",
+        "sourceId": "historical:1974:1974-02-24:Saulwick",
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1974-02-24, The Canberra Times, 1974-03-09; the displayed national voting intention and the figures quoted by that report. Printed 23-24 February 1974 weekend; major cohorts are allocated, not reconstructed raw shares. Raw undecided: retained OCR prints 7.5 while fresh native-raster readings print 7.3. Raw party shares are not printed and must not be recovered from the allocated percentages. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1974-03-08",
@@ -13268,6 +13501,27 @@
         "tpp_lnp": 51.9,
         "tpp_alp": 48.1,
         "tppEra": "1972"
+      },
+      {
+        "date": "1974-05-05",
+        "firm": "ANOP",
+        "dateStart": "1974-05-04",
+        "alp": 48,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 48,
+          "lnp": 45
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352.pdf",
+        "sourceId": "historical:1974:1974-05-05:ANOP",
+        "sum": 93,
+        "sourceNote": "Close battle, Papua New Guinea Post-Courier, 1974-05-10; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1974-05-15",
@@ -13442,6 +13696,31 @@
         "tppEra": "1974"
       },
       {
+        "date": "1975-03-08",
+        "firm": "Morgan",
+        "dateStart": "1975-03-01",
+        "alp": 43,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 6,
+        "tppEra": "1974",
+        "tpp_alp": 46.3,
+        "tpp_lnp": 53.7,
+        "raw": {
+          "alp": 43,
+          "lnp": 49,
+          "dlp": 2,
+          "oth": 2,
+          "ap": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646655466-poll-evidence.pdf",
+        "sourceId": "historical:1975:1975-03-08:Morgan",
+        "sourceNote": "ALP gains but would still lose, The Bulletin, 1975-05-17; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1975-03-19",
         "firm": "Morgan",
         "lnp": 47,
@@ -13540,6 +13819,31 @@
         "tppEra": "1974"
       },
       {
+        "date": "1975-06-28",
+        "firm": "Morgan",
+        "dateStart": "1975-06-21",
+        "alp": 39,
+        "lnp": 52,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "tppEra": "1974",
+        "tpp_alp": 42.6,
+        "tpp_lnp": 57.4,
+        "raw": {
+          "alp": 39,
+          "lnp": 52,
+          "dlp": 3,
+          "oth": 3,
+          "ap": 3
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646123381-poll-evidence.pdf",
+        "sourceId": "historical:1975:1975-06-28:Morgan",
+        "sourceNote": "The Opposition strongly favored, The Bulletin, 1975-07-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1975-07-06",
         "firm": "Morgan",
         "lnp": 61,
@@ -13596,6 +13900,34 @@
         "tppEra": "1974"
       },
       {
+        "date": "1975-09-27",
+        "firm": "Morgan",
+        "dateStart": "1975-09-20",
+        "alp": 35,
+        "lnp": 57,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 6,
+        "sample": 2219,
+        "tppEra": "1974",
+        "tpp_alp": 38.3,
+        "tpp_lnp": 61.7,
+        "raw": {
+          "alp": 35,
+          "lnp": 57,
+          "dlp": 2,
+          "oth": 6,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1975-09-27_Morgan.html",
+        "sourceId": "historical:1975:1975-09-27:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1975-09-27, The Bulletin, 1975-10-11; the displayed national voting intention and the figures quoted by that report. Printed Sept 20,27 1975; current-wave 2,219 sample and separate 5 percent not-decided. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1975-10-08",
         "firm": "Morgan",
         "lnp": 56,
@@ -13636,6 +13968,31 @@
         "tpp_lnp": 53.6,
         "tpp_alp": 46.4,
         "tppEra": "1974"
+      },
+      {
+        "date": "1975-11-01",
+        "firm": "Morgan",
+        "alp": 43,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 7,
+        "sample": 1054,
+        "tppEra": "1974",
+        "tpp_alp": 47.1,
+        "tpp_lnp": 52.9,
+        "raw": {
+          "alp": 43,
+          "lnp": 47,
+          "dlp": 3,
+          "oth": 4,
+          "ap": 3
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1745528338-poll-evidence.pdf",
+        "sourceId": "historical:1975:1975-11-01:Morgan",
+        "sourceNote": "Opposition still in front, but..., The Bulletin, 1975-11-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1975-11-08",
@@ -13777,6 +14134,32 @@
         "tppEra": "1975"
       },
       {
+        "date": "1976-03-06",
+        "firm": "Morgan",
+        "dateStart": "1976-02-28",
+        "alp": 41,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 7,
+        "sample": 1857,
+        "tppEra": "1975",
+        "tpp_alp": 44.6,
+        "tpp_lnp": 55.4,
+        "raw": {
+          "alp": 41,
+          "lnp": 49,
+          "dlp": 3,
+          "oth": 5,
+          "ap": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1703288132-poll-evidence.pdf",
+        "sourceId": "historical:1977:1976-03-06:Morgan",
+        "sourceNote": "Labor clings to its loser image, The Bulletin, 1976-03-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1976-03-17",
         "firm": "Morgan",
         "lnp": 52,
@@ -13803,6 +14186,31 @@
         "tpp_lnp": 55.5,
         "tpp_alp": 44.5,
         "tppEra": "1975"
+      },
+      {
+        "date": "1976-04-17",
+        "firm": "Morgan",
+        "dateStart": "1976-04-10",
+        "alp": 41,
+        "lnp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 6,
+        "tppEra": "1975",
+        "tpp_alp": 44,
+        "tpp_lnp": 56,
+        "raw": {
+          "alp": 41,
+          "lnp": 51,
+          "dlp": 2,
+          "oth": 4,
+          "ap": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1646222933-poll-evidence.pdf",
+        "sourceId": "historical:1977:1976-04-17:Morgan",
+        "sourceNote": "NSW election surprise, The Bulletin, 1976-05-01; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1976-04-28",
@@ -13845,6 +14253,35 @@
         "tpp_lnp": 53.9,
         "tpp_alp": 46.1,
         "tppEra": "1975"
+      },
+      {
+        "date": "1976-06-12",
+        "firm": "Morgan",
+        "dateStart": "1976-06-05",
+        "alp": 44,
+        "lnp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "sample": 1782,
+        "tppEra": "1975",
+        "tpp_alp": 46.1,
+        "tpp_lnp": 53.9,
+        "raw": {
+          "alp": 44,
+          "lnp": 50,
+          "dlp": 2,
+          "oth": 3,
+          "ap": 1,
+          "und": 4
+        },
+        "und": 4,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1644895167-poll-evidence.pdf",
+        "sourceId": "historical:1977:1976-06-12:Morgan",
+        "sourceNote": "Fraser would win, but lose seats, The Bulletin, 1976-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1976-06-23",
@@ -13929,6 +14366,35 @@
         "tpp_lnp": 54.3,
         "tpp_alp": 45.7,
         "tppEra": "1975"
+      },
+      {
+        "date": "1976-09-18",
+        "firm": "Morgan",
+        "dateStart": "1976-09-11",
+        "alp": 43,
+        "lnp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "sample": 1880,
+        "tppEra": "1975",
+        "tpp_alp": 45.1,
+        "tpp_lnp": 54.9,
+        "raw": {
+          "alp": 43,
+          "lnp": 51,
+          "dlp": 2,
+          "oth": 3,
+          "ap": 1,
+          "und": 6
+        },
+        "und": 6,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1756247511-poll-evidence.pdf",
+        "sourceId": "historical:1977:1976-09-18:Morgan",
+        "sourceNote": "Government has solid and steady support, The Bulletin, 1976-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1976-09-29",
@@ -14057,6 +14523,31 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-02-19",
+        "firm": "Morgan",
+        "dateStart": "1977-02-12",
+        "alp": 47,
+        "lnp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 5,
+        "tppEra": "1975",
+        "tpp_alp": 49.6,
+        "tpp_lnp": 50.4,
+        "raw": {
+          "alp": 47,
+          "lnp": 46,
+          "dlp": 2,
+          "oth": 3,
+          "ap": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1762448214-poll-evidence.pdf",
+        "sourceId": "historical:1977:1977-02-19:Morgan",
+        "sourceNote": "Liberal or Labor, it is touch and go, The Bulletin, 1977-03-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1977-03-03",
         "firm": "Morgan",
         "lnp": 49,
@@ -14097,6 +14588,31 @@
         "tpp_lnp": 53.8,
         "tpp_alp": 46.2,
         "tppEra": "1975"
+      },
+      {
+        "date": "1977-04-16",
+        "firm": "Morgan",
+        "dateStart": "1977-04-09",
+        "alp": 44,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "tppEra": "1975",
+        "tpp_alp": 47.2,
+        "tpp_lnp": 52.8,
+        "raw": {
+          "alp": 44,
+          "lnp": 47,
+          "dlp": 3,
+          "oth": 3,
+          "ap": 3
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1727609291-poll-evidence.pdf",
+        "sourceId": "historical:1977:1977-04-16:Morgan",
+        "sourceNote": "Good news for ALP, bad news for Whitlam, The Bulletin, 1977-05-28; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1977-04-27",
@@ -14169,6 +14685,36 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-07-09",
+        "firm": "Morgan",
+        "dateStart": "1977-07-02",
+        "alp": 41,
+        "lnp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": 2,
+        "oth": 6,
+        "sample": 1920,
+        "tppEra": "1975",
+        "tpp_alp": 47.5,
+        "tpp_lnp": 52.5,
+        "raw": {
+          "alp": 41,
+          "lnp": 44,
+          "dem": 7,
+          "dlp": 2,
+          "oth": 4,
+          "ap": 2,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1728708087-poll-evidence.pdf",
+        "sourceId": "historical:1977:1977-07-09:Morgan",
+        "sourceNote": "Public Opinion, The Bulletin, 1977-07-30; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1977-07-20",
         "firm": "Morgan",
         "lnp": 41,
@@ -14195,6 +14741,31 @@
         "tpp_lnp": 50.7,
         "tpp_alp": 49.3,
         "tppEra": "1975"
+      },
+      {
+        "date": "1977-08-13",
+        "firm": "Morgan",
+        "alp": 44,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": 3,
+        "oth": 3,
+        "tppEra": "1975",
+        "tpp_alp": 49.3,
+        "tpp_lnp": 50.7,
+        "raw": {
+          "alp": 44,
+          "lnp": 43,
+          "dem": 7,
+          "dlp": 3,
+          "oth": 2,
+          "ap": 1
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "sourceId": "historical:1977:1977-08-13:Morgan",
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1977-08-24",
@@ -14225,6 +14796,36 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-09-24",
+        "firm": "Morgan",
+        "dateStart": "1977-09-17",
+        "alp": 43,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": 3,
+        "oth": 4,
+        "sample": 1885,
+        "tppEra": "1975",
+        "tpp_alp": 48.8,
+        "tpp_lnp": 51.2,
+        "raw": {
+          "alp": 43,
+          "lnp": 43,
+          "dem": 7,
+          "dlp": 3,
+          "oth": 3,
+          "ap": 1,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
+        "sourceId": "historical:1977:1977-09-24:Morgan",
+        "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1977-10-05",
         "firm": "Morgan",
         "lnp": 44,
@@ -14237,6 +14838,35 @@
         "tpp_lnp": 51.7,
         "tpp_alp": 48.3,
         "tppEra": "1975"
+      },
+      {
+        "date": "1977-10-22",
+        "firm": "Morgan",
+        "dateStart": "1977-10-15",
+        "alp": 44,
+        "lnp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": 2,
+        "oth": 4,
+        "sample": 1811,
+        "tppEra": "1975",
+        "tpp_alp": 49.1,
+        "tpp_lnp": 50.9,
+        "raw": {
+          "alp": 44,
+          "lnp": 44,
+          "dem": 6,
+          "dlp": 2,
+          "oth": 4,
+          "und": 4
+        },
+        "und": 4,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1977-10-22_Morgan.html",
+        "sourceId": "historical:1977:1977-10-22:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1977-10-22, The Bulletin, 1977-11-05; the displayed national voting intention and the figures quoted by that report. Printed 15-22 October 1977. Democrats 6 stay separate from AP 1 + Others 3 = Other 4. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1977-10-30",
@@ -14477,6 +15107,35 @@
         "tppEra": "1977"
       },
       {
+        "date": "1978-03-25",
+        "firm": "Morgan",
+        "dateStart": "1978-03-18",
+        "alp": 39,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": 2,
+        "oth": 2,
+        "sample": 1969,
+        "tppEra": "1977",
+        "tpp_alp": 44.5,
+        "tpp_lnp": 55.5,
+        "raw": {
+          "alp": 39,
+          "lnp": 49,
+          "dem": 8,
+          "dlp": 2,
+          "oth": 2,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1734897793-poll-evidence.pdf",
+        "sourceId": "historical:1980:1978-03-25:Morgan",
+        "sourceNote": "Hayden now equal with Fraser in popularity poll, The Bulletin, 1978-04-18; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1978-04-05",
         "firm": "Morgan",
         "lnp": 48,
@@ -14489,6 +15148,31 @@
         "tpp_lnp": 53.9,
         "tpp_alp": 46.1,
         "tppEra": "1977"
+      },
+      {
+        "date": "1978-04-22",
+        "firm": "Morgan",
+        "dateStart": "1978-04-15",
+        "alp": 41,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": 1,
+        "oth": 2,
+        "tppEra": "1977",
+        "tpp_alp": 45.7,
+        "tpp_lnp": 54.3,
+        "raw": {
+          "alp": 41,
+          "lnp": 49,
+          "dem": 7,
+          "dlp": 1,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739020541-poll-evidence.pdf",
+        "sourceId": "historical:1980:1978-04-22:Morgan",
+        "sourceNote": "Fraser would win easily, The Bulletin, 1978-05-30; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1978-05-03",
@@ -14561,6 +15245,32 @@
         "tppEra": "1977"
       },
       {
+        "date": "1978-07-15",
+        "firm": "Morgan",
+        "dateStart": "1978-07-08",
+        "alp": 42,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": 1,
+        "oth": 3,
+        "sample": 1991,
+        "tppEra": "1977",
+        "tpp_alp": 48.1,
+        "tpp_lnp": 51.9,
+        "raw": {
+          "alp": 42,
+          "lnp": 45,
+          "dem": 9,
+          "dlp": 1,
+          "oth": 3
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1767026959-poll-evidence.pdf",
+        "sourceId": "historical:1980:1978-07-15:Morgan",
+        "sourceNote": "Hayden's approval rating surges up, The Bulletin, 1978-08-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1978-08-09",
         "firm": "Morgan",
         "lnp": 48,
@@ -14615,6 +15325,64 @@
         "tpp_lnp": 47.9,
         "tpp_alp": 52.1,
         "tppEra": "1977"
+      },
+      {
+        "date": "1978-09-30",
+        "firm": "Morgan",
+        "dateStart": "1978-09-23",
+        "alp": 47,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": 1,
+        "oth": 2,
+        "sample": 1931,
+        "tppEra": "1977",
+        "tpp_alp": 52.2,
+        "tpp_lnp": 47.8,
+        "raw": {
+          "alp": 47,
+          "lnp": 42,
+          "dem": 8,
+          "dlp": 1,
+          "oth": 2,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1978-09-30_Morgan.html",
+        "sourceId": "historical:1980:1978-09-30:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1978-09-30, The Bulletin, 1978-10-24; the displayed national voting intention and the figures quoted by that report. Printed 23-30 September 1978; 1,931 electors and 5 percent non-answer for this same current wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
+        "date": "1978-10-14",
+        "firm": "Morgan",
+        "dateStart": "1978-10-07",
+        "alp": 49,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": 1,
+        "oth": 2,
+        "sample": 1835,
+        "tppEra": "1977",
+        "tpp_alp": 53.2,
+        "tpp_lnp": 46.8,
+        "raw": {
+          "alp": 49,
+          "lnp": 42,
+          "dem": 6,
+          "dlp": 1,
+          "oth": 2,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1742118022-poll-evidence.pdf",
+        "sourceId": "historical:1980:1978-10-14:Morgan",
+        "sourceNote": "Two percent rise in ALP support, The Bulletin, 1978-11-07; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1978-10-15",
@@ -14717,6 +15485,32 @@
         "tppEra": "1977"
       },
       {
+        "date": "1979-02-03",
+        "firm": "Morgan",
+        "dateStart": "1979-01-27",
+        "alp": 47,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": 1,
+        "oth": 2,
+        "sample": 2016,
+        "tppEra": "1977",
+        "tpp_alp": 50.7,
+        "tpp_lnp": 49.3,
+        "raw": {
+          "alp": 47,
+          "lnp": 45,
+          "dem": 5,
+          "dlp": 1,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638878363-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-02-03:Morgan",
+        "sourceNote": "Labor maintains a slender lead over Libs, The Bulletin, 1979-02-27; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1979-02-14",
         "firm": "Morgan",
         "lnp": 44,
@@ -14729,6 +15523,35 @@
         "tpp_lnp": 48.7,
         "tpp_alp": 51.3,
         "tppEra": "1977"
+      },
+      {
+        "date": "1979-03-03",
+        "firm": "Morgan",
+        "dateStart": "1979-02-24",
+        "alp": 47,
+        "lnp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": 1,
+        "oth": 2,
+        "sample": 2159,
+        "tppEra": "1977",
+        "tpp_alp": 51.2,
+        "tpp_lnp": 48.8,
+        "raw": {
+          "alp": 47,
+          "lnp": 44,
+          "dem": 6,
+          "dlp": 1,
+          "oth": 2,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1638987138-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-03-03:Morgan",
+        "sourceNote": "The Robinson Affair had little impact, The Bulletin, 1979-03-27; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1979-03-14",
@@ -14757,6 +15580,31 @@
         "tpp_lnp": 47.2,
         "tpp_alp": 52.8,
         "tppEra": "1977"
+      },
+      {
+        "date": "1979-04-14",
+        "firm": "Morgan",
+        "dateStart": "1979-04-07",
+        "alp": 48,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": 1,
+        "oth": 2,
+        "tppEra": "1977",
+        "tpp_alp": 52.2,
+        "tpp_lnp": 47.8,
+        "raw": {
+          "alp": 48,
+          "lnp": 43,
+          "dem": 6,
+          "dlp": 1,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-04-14:Morgan",
+        "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1979-04-22",
@@ -14816,6 +15664,34 @@
         "tppEra": "1977"
       },
       {
+        "date": "1979-06-09",
+        "firm": "Morgan",
+        "dateStart": "1979-06-02",
+        "alp": 51,
+        "lnp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2073,
+        "tppEra": "1977",
+        "tpp_alp": 55.4,
+        "tpp_lnp": 44.6,
+        "raw": {
+          "alp": 51,
+          "lnp": 40,
+          "dem": 6,
+          "oth": 3,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1739168534-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-06-09:Morgan",
+        "sourceNote": "Labor leads by 11 percent, The Bulletin, 1979-07-03; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1979-06-20",
         "firm": "Morgan",
         "lnp": 41,
@@ -14828,6 +15704,30 @@
         "tpp_lnp": 45.6,
         "tpp_alp": 54.4,
         "tppEra": "1977"
+      },
+      {
+        "date": "1979-07-07",
+        "firm": "Morgan",
+        "dateStart": "1979-06-30",
+        "alp": 50,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 2,
+        "tppEra": "1977",
+        "tpp_alp": 53.4,
+        "tpp_lnp": 46.6,
+        "raw": {
+          "alp": 50,
+          "lnp": 43,
+          "dem": 5,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-07-07:Morgan",
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1979-07-18",
@@ -14873,6 +15773,30 @@
         "tppEra": "1977"
       },
       {
+        "date": "1979-08-18",
+        "firm": "Morgan",
+        "dateStart": "1979-08-11",
+        "alp": 50,
+        "lnp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 4,
+        "tppEra": "1977",
+        "tpp_alp": 54.8,
+        "tpp_lnp": 45.2,
+        "raw": {
+          "alp": 50,
+          "lnp": 40,
+          "dem": 6,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1979-08-18_Morgan.html",
+        "sourceId": "historical:1980:1979-08-18:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1979-08-18, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Printed Aug 11,18 1979; not a duplicate merely because another row has the same party shares. Wave-specific sample and undecided are not printed for Aug 11,18. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1979-08-26",
         "firm": "Morgan",
         "lnp": 42,
@@ -14914,6 +15838,34 @@
         "tpp_alp": 54.7,
         "tpp_lnp": 45.3,
         "tppEra": "1977"
+      },
+      {
+        "date": "1979-09-22",
+        "firm": "Morgan",
+        "dateStart": "1979-09-15",
+        "alp": 49,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": null,
+        "oth": 4,
+        "sample": 1852,
+        "tppEra": "1977",
+        "tpp_alp": 52.8,
+        "tpp_lnp": 47.2,
+        "raw": {
+          "alp": 49,
+          "lnp": 43,
+          "dem": 4,
+          "oth": 4,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1759175368-poll-evidence.pdf",
+        "sourceId": "historical:1980:1979-09-22:Morgan",
+        "sourceNote": "Approval of Fraser inches up, The Bulletin, 1979-10-09; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1979-10-03",
@@ -15002,6 +15954,30 @@
         "tppEra": "1977"
       },
       {
+        "date": "1979-12-01",
+        "firm": "Morgan",
+        "dateStart": "1979-11-24",
+        "alp": 48,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 4,
+        "tppEra": "1977",
+        "tpp_alp": 52.3,
+        "tpp_lnp": 47.7,
+        "raw": {
+          "alp": 48,
+          "lnp": 43,
+          "dem": 5,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1979-12-01_Morgan.html",
+        "sourceId": "historical:1980:1979-12-01:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1979-12-01, The Bulletin, 1980-01-15; the displayed national voting intention and the figures quoted by that report. Printed Nov 24-Dec 1 1979; sample and undecided from Dec 8,15 are not borrowed. Wave-specific sample and undecided are not printed for Nov 24-Dec 1. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1979-12-12",
         "firm": "Morgan",
         "lnp": 46,
@@ -15086,6 +16062,34 @@
         "tppEra": "1977"
       },
       {
+        "date": "1980-03-30",
+        "firm": "Morgan",
+        "dateStart": "1980-03-22",
+        "alp": 45,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2,
+        "sample": 1911,
+        "tppEra": "1977",
+        "tpp_alp": 48.9,
+        "tpp_lnp": 51.1,
+        "raw": {
+          "alp": 45,
+          "lnp": 47,
+          "dem": 6,
+          "oth": 2,
+          "und": 6
+        },
+        "und": 6,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1564286518-poll-evidence.pdf",
+        "sourceId": "historical:1980:1980-03-30:Morgan",
+        "sourceNote": "Government has slight lead, The Bulletin, 1980-04-22; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1980-04-09",
         "firm": "Morgan",
         "lnp": 46,
@@ -15113,6 +16117,31 @@
         "tpp_alp": 53,
         "tpp_lnp": 47,
         "tppEra": "1977"
+      },
+      {
+        "date": "1980-04-27",
+        "firm": "Morgan",
+        "dateStart": "1980-04-19",
+        "alp": 44,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 4,
+        "sample": 2109,
+        "tppEra": "1977",
+        "tpp_alp": 49.3,
+        "tpp_lnp": 50.7,
+        "raw": {
+          "alp": 44,
+          "lnp": 45,
+          "dem": 7,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1571612100-poll-evidence.pdf",
+        "sourceId": "historical:1980:1980-04-27:Morgan",
+        "sourceNote": "Liberals still holding slender lead, The Bulletin, 1980-05-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1980-05-07",
@@ -15184,6 +16213,34 @@
         "tpp_lnp": 51.1,
         "tpp_alp": 48.9,
         "tppEra": "1977"
+      },
+      {
+        "date": "1980-07-20",
+        "firm": "Morgan",
+        "dateStart": "1980-07-12",
+        "alp": 46,
+        "lnp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2548,
+        "tppEra": "1977",
+        "tpp_alp": 49.9,
+        "tpp_lnp": 50.1,
+        "raw": {
+          "alp": 46,
+          "lnp": 46,
+          "dem": 5,
+          "oth": 3,
+          "und": 8
+        },
+        "und": 8,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1980-07-20_Morgan.html",
+        "sourceId": "historical:1980:1980-07-20:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1980-07-20, The Bulletin, 1980-08-12; the displayed national voting intention and the figures quoted by that report. Printed 12-20 July 1980. The narrative's 2,548 and 8 percent belong to the linked article, not a state or later wave. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1980-07-30",
@@ -16088,6 +17145,27 @@
         "primaryOnly": true
       },
       {
+        "date": "1983-02-20",
+        "firm": "Morgan",
+        "dateStart": "1983-02-19",
+        "alp": 52,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 52,
+          "lnp": 42
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1983-03-02-116371302.pdf",
+        "sourceId": "historical:1983:1983-02-20:Morgan",
+        "sum": 94,
+        "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Only 94% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1983-02-27",
         "firm": "Morgan",
         "lnp": 41,
@@ -16619,6 +17697,31 @@
         "tppEra": "1983"
       },
       {
+        "date": "1984-10-28",
+        "firm": "Saulwick",
+        "dateStart": "1984-10-20",
+        "alp": 57,
+        "lnp": 37,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": null,
+        "sample": 2000,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 55,
+          "lnp": 35,
+          "dem": 4,
+          "und": 5
+        },
+        "und": 5,
+        "undBasis": "partial",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1984-10-28_Saulwick.html",
+        "sourceId": "historical:1984:1984-10-28:Saulwick",
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1984-10-28, The Canberra Times, 1984-11-03; the displayed national voting intention and the figures quoted by that report. Combined national poll over 20-21 and 27-28 October 1984; not two separate n=2,000 waves. Allocated and raw Other glyphs remain ambiguous; no Other share is admitted. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1984-11-04",
         "firm": "Spectrum",
         "lnp": 38,
@@ -16631,6 +17734,28 @@
         "tpp_alp": 52.7,
         "tpp_lnp": 47.3,
         "tppEra": "1983"
+      },
+      {
+        "date": "1984-11-04",
+        "firm": "Morgan",
+        "dateStart": "1984-11-03",
+        "alp": 52,
+        "lnp": 38,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 1109,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 52,
+          "lnp": 38
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-15-122528594.pdf",
+        "sourceId": "historical:1984:1984-11-04:Morgan",
+        "sum": 90,
+        "sourceNote": "ELECTION 84: Labor will rule House, not Senate: poll, The Canberra Times, 1984-11-15; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1984-11-11",
@@ -16674,6 +17799,27 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "tppEra": "1983"
+      },
+      {
+        "date": "1984-11-18",
+        "firm": "Spectrum",
+        "dateStart": "1984-11-17",
+        "alp": 50,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 50,
+          "lnp": 43
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
+        "sourceId": "historical:1984:1984-11-18:Spectrum",
+        "sum": 93,
+        "sourceNote": "ELECTION 84: Peacock 'sceptical' of polls | Small swing back to coalition, The Canberra Times, 1984-11-22; the displayed national voting intention and the figures quoted by that report. Only 93% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1984-11-25",
@@ -17809,6 +18955,24 @@
         "tppEra": "1984"
       },
       {
+        "date": "1987-03-22",
+        "firm": "Spectrum",
+        "dateStart": "1987-03-21",
+        "alp": 43,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 2000,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
+        "sourceId": "historical:1987:1987-03-22:Spectrum",
+        "sum": 92,
+        "sourceNote": "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Only 92% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1987-03-29",
         "firm": "Newspoll",
         "lnp": 43,
@@ -18087,6 +19251,23 @@
         "tpp_lnp": 46.3,
         "tpp_alp": 53.7,
         "tppEra": "1984"
+      },
+      {
+        "date": "1987-07-08",
+        "firm": "Newspoll",
+        "alp": 52,
+        "lnp": 41,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 1,
+        "tppEra": "1984",
+        "tpp_alp": 56.2,
+        "tpp_lnp": 43.8,
+        "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
+        "sourceId": "historical:1987:1987-07-08:Newspoll",
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 1987-07-08; only its printed party cells and published 2PP (where present) are used. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1987-07-09",
@@ -18488,6 +19669,24 @@
         "tpp_alp": null
       },
       {
+        "date": "1988-05-21",
+        "firm": "Morgan",
+        "dateStart": "1988-05-14",
+        "alp": 44,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": null,
+        "sample": 2147,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1988-06-01-101985994.pdf",
+        "sourceId": "historical:1990:1988-05-21:Morgan",
+        "sum": 97,
+        "sourceNote": "Near-tie in latest poll, The Canberra Times, 1988-06-01; the displayed national voting intention and the figures quoted by that report. Only 97% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1988-05-29",
         "firm": "Newspoll",
         "lnp": 46,
@@ -18818,6 +20017,23 @@
         "tpp_alp": null
       },
       {
+        "date": "1989-01-28",
+        "firm": "Morgan",
+        "dateStart": "1989-01-21",
+        "alp": 46,
+        "lnp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2147,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-01-28_Morgan.html",
+        "sourceId": "historical:1990:1989-01-28:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1989-01-28, The Canberra Times, 1989-02-08; the displayed national voting intention and the figures quoted by that report. Printed 21-28 January 1989. Coalition is named Liberal 36 + National 8 = 44, not a residual. n=2147 is split across retained OCR lines. No separate raw/undecided split is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1989-02-08",
         "firm": "Morgan",
         "lnp": 44,
@@ -18849,6 +20065,23 @@
         "oth": 11,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1989-02-26",
+        "firm": "Morgan",
+        "dateStart": "1989-02-18",
+        "alp": 44,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2103,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-03-08-120915200.pdf",
+        "sourceId": "historical:1990:1989-02-26:Morgan",
+        "sourceNote": "ALP 'popularity fall', The Canberra Times, 1989-03-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1989-03-08",
@@ -19016,6 +20249,24 @@
         "tpp_alp": null
       },
       {
+        "date": "1989-06-18",
+        "firm": "Morgan",
+        "dateStart": "1989-06-10",
+        "alp": 41,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 11,
+        "dlp": null,
+        "oth": null,
+        "sample": 1842,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-06-28-122272858.pdf",
+        "sourceId": "historical:1990:1989-06-18:Morgan",
+        "sum": 95,
+        "sourceNote": "Coalition 'would have won', The Canberra Times, 1989-06-28; the displayed national voting intention and the figures quoted by that report. Only 95% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1989-06-25",
         "firm": "Newspoll",
         "lnp": 44,
@@ -19159,6 +20410,22 @@
         "tpp_alp": null
       },
       {
+        "date": "1989-10-09",
+        "firm": "Saulwick",
+        "alp": 38,
+        "lnp": 41,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 11,
+        "sample": 1000,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-10-09_Saulwick.html",
+        "sourceId": "historical:1990:1989-10-09:Saulwick",
+        "sourceNote": "Verified native-report excerpts — Saulwick, 1989-10-09, The Canberra Times, 1989-10-14; the displayed national voting intention and the figures quoted by that report. Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1989-10-18",
         "firm": "Morgan",
         "lnp": 46,
@@ -19236,6 +20503,23 @@
         "tpp_alp": null
       },
       {
+        "date": "1989-12-03",
+        "firm": "Morgan",
+        "dateStart": "1989-11-25",
+        "alp": 42,
+        "lnp": 44.5,
+        "grn": null,
+        "onp": null,
+        "dem": 9.5,
+        "dlp": null,
+        "oth": 4,
+        "sample": 4092,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1989-12-03_Morgan.html",
+        "sourceId": "historical:1990:1989-12-03:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1989-12-03, The Canberra Times, 1989-12-16; the displayed national voting intention and the figures quoted by that report. Printed 25-26 November and 2-3 December 1989, telephone, n=4,092. No raw/undecided split or published 2PP is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1989-12-10",
         "firm": "Newspoll",
         "lnp": 40,
@@ -19280,6 +20564,23 @@
         "tpp_alp": null
       },
       {
+        "date": "1990-01-28",
+        "firm": "Morgan",
+        "dateStart": "1990-01-20",
+        "alp": 45,
+        "lnp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2068,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-01-28_Morgan.html",
+        "sourceId": "historical:1990:1990-01-28:Morgan",
+        "sourceNote": "Verified native-report excerpts — Morgan, 1990-01-28, The Canberra Times, 1990-02-07; the displayed national voting intention and the figures quoted by that report. Printed 20-28 January 1990. The companion repeats the same two weekends and 45/42/10 shares. No raw/undecided split or published 2PP is printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1990-02-07",
         "firm": "Morgan",
         "lnp": 41,
@@ -19300,6 +20601,29 @@
         "oth": 23,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1990-02-17",
+        "firm": "AGB McNair",
+        "alp": 38,
+        "lnp": 32,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 38,
+          "lnp": 32,
+          "dem": 9,
+          "und": 11
+        },
+        "und": 11,
+        "undBasis": "partial",
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_1990-02-17_AGB-McNair.html",
+        "sourceId": "historical:1990:1990-02-17:AGB McNair",
+        "sourceNote": "Verified native-report excerpts — AGB McNair, 1990-02-17, The Canberra Times, 1990-02-21; the displayed national voting intention and the figures quoted by that report. The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1990-02-18",
@@ -19333,6 +20657,29 @@
         "oth": 18,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1990-02-26",
+        "firm": "Saulwick",
+        "dateStart": "1990-02-26",
+        "alp": 43,
+        "lnp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": 12,
+        "dlp": null,
+        "oth": 5,
+        "sample": 1000,
+        "tpp_alp": 52.6,
+        "tpp_lnp": 47.4,
+        "raw": {
+          "und": 6
+        },
+        "und": 6,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-02-28-131182400.pdf",
+        "sourceId": "historical:1990:1990-02-26:Saulwick",
+        "sourceNote": "Hawke winner of Great Debate: poll, The Canberra Times, 1990-02-28; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1990-03-04",
@@ -19557,6 +20904,51 @@
         "tpp_alp": null
       },
       {
+        "date": "1990-05-30",
+        "firm": "Saulwick",
+        "dateStart": "1990-05-28",
+        "alp": 35,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 1000,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 35,
+          "lnp": 45
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-02-120889894.pdf",
+        "sourceId": "historical:1993:1990-05-30:Saulwick",
+        "sum": 80,
+        "sourceNote": "Little chance of Labor win now, says survey, The Canberra Times, 1990-06-02; the displayed national voting intention and the figures quoted by that report. Only 80% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
+        "date": "1990-06-03",
+        "firm": "Morgan",
+        "dateStart": "1990-05-26",
+        "alp": 41,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 14,
+        "sample": 3130,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 41,
+          "lnp": 45,
+          "dem": 11,
+          "oth": 3
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-06-16-120892754.pdf",
+        "sourceId": "historical:1993:1990-06-03:Morgan",
+        "sourceNote": "POLL WATCH: Hewson still ahead in popularity, The Canberra Times, 1990-06-16; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1990-06-13",
         "firm": "Morgan",
         "lnp": 43.5,
@@ -19764,6 +21156,29 @@
         "oth": 19,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1990-12-02",
+        "firm": "Morgan",
+        "dateStart": "1990-11-24",
+        "alp": 32,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 19,
+        "sample": 3669,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 32,
+          "lnp": 49,
+          "dem": 9,
+          "oth": 10
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1990-12-12-122330003.pdf",
+        "sourceId": "historical:1993:1990-12-02:Morgan",
+        "sourceNote": "Hawke is up while Govt stays low, The Canberra Times, 1990-12-12; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1990-12-09",
@@ -20217,6 +21632,26 @@
         "tpp_alp": null
       },
       {
+        "date": "1991-12-22",
+        "firm": "Quadrant",
+        "alp": 41,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 41,
+          "lnp": 49
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1991-12-23-122399448.pdf",
+        "sourceId": "historical:1993:1991-12-22:Quadrant",
+        "sum": 90,
+        "sourceNote": "New Keating ministry 'before the New Year', The Canberra Times, 1991-12-23; the displayed national voting intention and the figures quoted by that report. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1992-01-04",
         "firm": "Morgan",
         "lnp": 49,
@@ -20602,6 +22037,29 @@
         "tpp_alp": null
       },
       {
+        "date": "1992-06-07",
+        "firm": "Morgan",
+        "dateStart": "1992-05-30",
+        "alp": 36.5,
+        "lnp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 19.5,
+        "sample": 2695,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 36.5,
+          "lnp": 44,
+          "dem": 6.5,
+          "oth": 13
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-06-20-126929912.pdf",
+        "sourceId": "historical:1993:1992-06-07:Morgan",
+        "sourceNote": "Coalition ahead but Hewson slides: poll, The Canberra Times, 1992-06-20; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1992-06-14",
         "firm": "Newspoll",
         "lnp": 47,
@@ -20732,6 +22190,30 @@
         "oth": 19,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1992-08-02",
+        "firm": "Morgan",
+        "dateStart": "1992-07-25",
+        "alp": 36,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 19,
+        "sample": 2369,
+        "tpp_alp": 45,
+        "tpp_lnp": 55,
+        "raw": {
+          "alp": 36,
+          "lnp": 45,
+          "dem": 6,
+          "oth": 13
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
+        "sourceId": "historical:1993:1992-08-02:Morgan",
+        "sourceNote": "Poll shows Coalition would top federal vote, The Canberra Times, 1992-08-10; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1992-08-09",
@@ -21317,6 +22799,34 @@
         "tpp_alp": 50
       },
       {
+        "date": "1993-03-09",
+        "firm": "Morgan",
+        "dateStart": "1993-03-08",
+        "alp": 45.5,
+        "lnp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 9.5,
+        "sample": 1439,
+        "tpp_alp": 51,
+        "tpp_lnp": 49,
+        "raw": {
+          "alp": 45.5,
+          "lnp": 45,
+          "grn": 1,
+          "dem": 4,
+          "oth": 4.5,
+          "und": 6
+        },
+        "und": 6,
+        "undBasis": "decided",
+        "url": "https://auspoltracker.com/data/historical-polls/morgan/Morgan_Finding_2396_1993-03-10.pdf",
+        "sourceId": "historical:1993:1993-03-09:Morgan",
+        "sourceNote": "Roy Morgan finding 2396 — 1993 federal election polling, Roy Morgan Research Centre, 1993-03-10; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1993-03-10",
         "firm": "Newspoll",
         "lnp": 46.5,
@@ -21548,6 +23058,28 @@
         "oth": 7.5,
         "tpp_lnp": 49,
         "tpp_alp": 51
+      },
+      {
+        "date": "1993-05-23",
+        "firm": "Morgan",
+        "dateStart": "1993-05-15",
+        "alp": 45.5,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 3399,
+        "tpp_alp": 51,
+        "tpp_lnp": 49,
+        "raw": {
+          "alp": 45.5,
+          "lnp": 43
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-06-05-127230754.pdf",
+        "sourceId": "historical:1996:1993-05-23:Morgan",
+        "sourceNote": "Hewson recovers a little popularity, The Canberra Times, 1993-06-05; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1993-05-26",
@@ -21801,6 +23333,28 @@
         "oth": 10,
         "tpp_lnp": 57.5,
         "tpp_alp": 42.5
+      },
+      {
+        "date": "1993-09-01",
+        "firm": "Saulwick",
+        "dateStart": "1993-08-31",
+        "alp": 26,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 26,
+          "lnp": 49,
+          "dem": 12
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-09-05-127244923.pdf",
+        "sourceId": "historical:1996:1993-09-01:Saulwick",
+        "sum": 75,
+        "sourceNote": "ALP support dives by 10pc in latest poll, The Canberra Times, 1993-09-05; the displayed national voting intention and the figures quoted by that report. Only 75% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1993-09-05",
@@ -30435,6 +31989,26 @@
         "tpp_alp": 53.5
       },
       {
+        "date": "2004-08-08",
+        "firm": "Galaxy",
+        "alp": 36,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "tpp_alp": 46,
+        "tpp_lnp": 54,
+        "raw": {
+          "alp": 36,
+          "lnp": 47
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_2004-08-08_Galaxy.html",
+        "sourceId": "historical:2004:2004-08-08:Galaxy",
+        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-08, The Poll Bludger (William Bowe), 2004-08-11; the displayed national voting intention and the figures quoted by that report. ‘Just last weekend’ before 11 August supports weekend-end 8 August; no fieldwork start is printed. Exact sample is only 'about 1000'. Fieldwork start and all minor-party/undecided details are unprinted. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "2004-08-15",
         "firm": "ACNielsen",
         "lnp": 42,
@@ -30477,6 +32051,28 @@
         "oth": 7,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5
+      },
+      {
+        "date": "2004-08-22",
+        "firm": "Galaxy",
+        "dateStart": "2004-08-20",
+        "alp": 39,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 996,
+        "tpp_alp": 50,
+        "tpp_lnp": 50,
+        "raw": {
+          "alp": 39,
+          "lnp": 43
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/receipts/Native_2004-08-22_Galaxy.html",
+        "sourceId": "historical:2004:2004-08-22:Galaxy",
+        "sourceNote": "Verified native-report excerpts — Galaxy, 2004-08-22, The Poll Bludger (William Bowe), 2004-08-24; the displayed national voting intention and the figures quoted by that report. 20-22 August 2004 with exact n=996 in the contemporaneous Galaxy report. No Other residual 18. Minor parties and undecided are not printed. Crikey does not itself print the 43/39 voting-intention cells, so sample attribution rests on the matching same-week Galaxy release described in both reports. Only the printed majors and published two-party result; Other, minors and undecided are not printed. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "2004-08-27",

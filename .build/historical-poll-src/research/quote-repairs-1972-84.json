@@ -1,0 +1,834 @@
+{
+  "inspected": 43,
+  "repairs": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1971-08-31-110671548",
+      "date": "1971-03-07",
+      "firm": "ANOP",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "That is, the publication of the results of a Gallup Poll and a poll by Australian Nationwide Opinion Polls in the past few weeks have not really changed anything, even though they appear to show a serious drift away from the Government in public support.",
+        "Ihe ,Au ?P po1'' iaken 'he weekend before Mr Gorton's dismissal, appeared to show that of the people sampled who were prepared to indicate their opinion, 47 per cent favoured the Government, 45 per cent the ALP, 6 per cent the DLP and 2 per cent independents.",
+        "W/HAT polls seek to do is give an indication of how people would vote at the particular time the poll is taken."
+      ],
+      "whatChanged": "Add the poll identity and the article's voting-measure wording, rather than relying on the damaged ANOP-name OCR as the whole quotation. Preserve the source's damaged characters instead of silently cleaning them.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110671548",
+      "otherComponents": [],
+      "dateAndScope": "Australian Nationwide Opinion Polls federal party-choice reading for the weekend before Gorton's dismissal, treated as ending 7 March 1971. The explicit voting discussion distinguishes party support from leadership approval; no exact fieldwork span, sample, or undecided share is inferred.",
+      "optionalChanges": "Retain null sample/raw undecided and the printed two-point Independents figure as raw Other; no primary or date change proposed."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-06-16-110714790",
+      "date": "1973-06-03",
+      "firm": "Saulwick",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "The poll was held on the June 2-3 weekend.",
+        "Each was asked: \"If another Federal election were held tomorrow, for which political party would you probably vote?\"",
+        "The results were: ALP 45.1%; Lib/CP, 43.2; DLP, 3.4; AP, 2.4; others. 0.9; don't know, 5.0.",
+        "ALP \" 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+        "ALP .. . 49.6 47.4 46.4 45.9 tib/CP . 41.5 45.4 44.1 47.2 DLP .. . 5.3 3.6 3.3 4.1 AP .. . 2.4 2.6 3.3 1.6 Others . . 1.2 1.0 0.9 1.2",
+        "For this poll and all future ones the sample has been enlarged. It is now a full national sample,- based on interviews with 2,000 persons aged 18 and older in 80 electorates."
+      ],
+      "whatChanged": "Use the captured OCR's exact raw-results wording and the trend table. The table, not the narrative's conflicting 45.5, carries the retained 45.4 Lib/CP figure. Raw undecided is printed 5.0, so raw.und=5 also needs an explicit numeric-equivalence adjudication under the literal-token verifier.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110714790",
+      "otherComponents": [
+        {"label": "ap", "value": 2.6},
+        {"label": "oth", "value": 1.0}
+      ],
+      "dateAndScope": "National House voting intention for 2–3 June 1973: a full national 2,000-person, 80-electorate ASRB sample with a direct hypothetical Federal-election vote question.",
+      "optionalChanges": "Allocated Other is AP 2.6 + Others 1.0 = 3.6. Keep raw joint Other 3.3 (AP 2.4 + others 0.9) separate from the allocation. Either sanction 5.0 as the literal evidence for raw.und=5 or explicitly exclude that optional raw field; do not replace it with an unrelated numeral from another table."
+    },
+    {
+      "sourceId": "nla.obj-1629024566 (issue OCR nla.obj-1343100044)",
+      "date": "1973-06-15",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The poll showed that Labor’s popularity had declined 4 percent in seven months while DLP’s share of the vote had slumped from 5 to 3 percent.",
+        "In the same period the Australia Party further strengthened its position and overtook the DLP as the strongest minority party with a 4 percent vote share.",
+        "Of 2044 people aged 16 and over who were interviewed, 1819 said they were electors. They were asked which party would receive their first preferences “if a federal election were being held today.” All except 4 percent of those electors marked their first preferences on ballot papers, which were dropped in “ballot boxes” carried by interviewers.",
+        "When the boxes were opened, it was found that ALP support was 46 percent, compared with 50 percent at the federal election in December. Support for Liberal-CP was 45 percent.",
+        "Minor parties and independents are supported by 2 percent."
+      ],
+      "whatChanged": "Recover the bounded current-wave narrative from the verified alternative issue OCR, supplying DLP 3, Australia Party 4, minor parties/independents 2, 1,819 electors and 4 percent unmarked. Do not turn the joint Other into a directly printed six-point table cell.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1343100044/ocr",
+      "otherComponents": [
+        {"label": "ap", "value": 4},
+        {"label": "oth", "value": 2}
+      ],
+      "dateAndScope": "National federal first-preference House voting intention, not approval. The separate 18 August 1973 Morgan table at nla.obj-1629070174 explicitly repeats this as the June 1973 row 46/45/3/4/2; retain dateApprox=month and the existing 15 June placement, not a new exact fieldwork day.",
+      "optionalChanges": "Consider raw.ap=4 and raw.oth=2 in place of the joint raw.oth=6, while retaining raw.und=4 and sample=1819. The eighteenth-of-month placement and month approximation stay unchanged."
+    },
+    {
+      "sourceId": "trove-Queanbeyan-Age-1973-08-22-282085883",
+      "date": "1973-07-15",
+      "firm": "ANOP",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "In support of this he cited the results of the most recent A.N.O.P. poll which showed 51 per cent support for the Labor Government and its leader, and 43 per ccnt for the opposition and its lea'der."
+      ],
+      "whatChanged": "Correct the quotation to the captured 'ccnt' and 'lea'der' wording. The captured sentence alone combines party and leader support, so it is not sufficient to prove voting intention; the decision needs the separately verified first-preference corroboration held together with it.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/282085883",
+      "otherComponents": [],
+      "dateAndScope": "The 1 September 1973 Bulletin, nla.obj-1629173660, independently identifies ANOP late July 1973 at 51 percent as ALP first preferences and says the Federal Labor Government would have won an election. That supports national House VI, but the 43 opposition figure still comes only from the party-and-leader sentence above; preserve month approximation and do not call this leadership approval alone.",
+      "optionalChanges": "Before approval, add a bounded corroborating quote/capture from the 1 September Bulletin proving the first-preference basis; do not infer sample, minor parties, raw undecided or an exact July day."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-10-22-110753120",
+      "date": "1973-07-15",
+      "firm": "McNair Anderson",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The following table shows Gallup Poll results for 1973.",
+        "First preferences (percentages), Gallup Polls ALP L-CP DLP AP Others February 51 40 4 4 1 April 7 52 38 4 4 1 April 21 48 41 5 4 2 44 4 6 n 45 4 3 2 July 49 45 2 3 1"
+      ],
+      "whatChanged": "Quote the literal trend-table header and July row, including the independently printed AP 3 and Others 1 components; do not look for a printed combined Other 4 that the table does not contain.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110753120",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 1}
+      ],
+      "dateAndScope": "National APOP Gallup-method federal first-preference series, filed under McNair Anderson rather than Morgan. Only the July month label is established, so month approximation and the existing 15 July placement stand.",
+      "optionalChanges": "Consider raw.ap=3 and raw.oth=1 instead of joint raw.oth=4; retain null sample and raw undecided because none is attached to this historical row."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-09-22-110748929",
+      "date": "1973-09-09",
+      "firm": "Saulwick",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "The Pol! was conducted over the September 8-9 weekend, just before the anti-inflationary increases in interest and borrowing rates and a 5% revaluation of the Australian dollar were announced.",
+        "Two thousand people were asked, \"If another . Federal election were held tomorrow, for which political party would you probably vote?\"",
+        "The results were: ALP Lib/CP DLP AP Others Don't know 43.5% 44.4% 3.4% 2.9% 1.6% 4.2%",
+        "ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%",
+        "NATIONAL A.S.R.B. POLL The ASRB Poll is-conducted for The Canberra Times, the Sydney Morning Herald and the Age, by the Australian Sales Research Bureau in association with the Department oj Political Science in the University of Melbourne."
+      ],
+      "whatChanged": "Use the exact table-linearised raw figures and allocated row rather than an invented continuous paragraph. The substantive national House reading is supported, but the sample appears only as the words 'Two thousand', not a numeric 2,000 token for the literal verifier.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110748929",
+      "otherComponents": [
+        {"label": "ap", "value": 3.0},
+        {"label": "oth", "value": 1.6}
+      ],
+      "dateAndScope": "National ASRB House voting intention on 8–9 September 1973, with an explicit hypothetical Federal-election vote question and separate ratio allocation of don't-knows.",
+      "optionalChanges": "For a strictly numeric-token ingest, explicitly exclude sample=2000 or add a verifier-sanctioned written-number rule; do not manufacture 2,000. Keep raw joint Other 4.5 (AP 2.9 + Others 1.6) separate from raw undecided 4.2 and the allocated Other 4.6."
+    },
+    {
+      "sourceId": "nla.obj-1502171118 (issue OCR nla.obj-1335336511)",
+      "date": "1973-09-15",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In an Australia-wide check of the position of the parties, the Gallup poll showed that 44 percent of those interviewed approved of the ALP while 47 percent favored the Liberal and Country Parties.",
+        "In the poll DLP and Australia Party were both supported by 4 percent",
+        "People interviewed in this poll on voting intention were also asked whether they approved or disapproved of Whitlam’s handling of his job and how they felt about Snedden’s handling of his job."
+      ],
+      "whatChanged": "Recover the alternative issue OCR and include the deciding voting-intention sentence. The 44 percent 'approved of the ALP' wording is not converted into leadership approval: the same poll is expressly identified as a voting-intention interview.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1335336511/ocr",
+      "otherComponents": [],
+      "dateAndScope": "Australia-wide Morgan voting intention with ALP 44, L-CP 47, DLP 4 and Australia Party 4. It belongs to the earlier post-Budget sequence before the separate 29 September reading; retain month approximation and the existing 15 September placement.",
+      "optionalChanges": "Keep oth and raw undecided null: AP 4 is printed but no complete Others share is supplied, so no residual is promoted to evidence. No sample is added."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-10-22-110753120",
+      "date": "1973-10-15",
+      "firm": "McNair Anderson",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "The Whitlam Government would almost certainly have been soundly defeated had a Federal election been held earlier this month, the Gallup Poll says.",
+        "In a secrct ballot 1,995 people of voting age were asked which party would receive their first preference vote if an election were being held today. All but 4voted.",
+        "When ballot papers were counted the results were as follows: ALP 427o L-CP 49% DLP 3% AP .... 5% Others lTo"
+      ],
+      "whatChanged": "Preserve the actual OCR tokens '427o', 'lTo' and '4voted' instead of manufacturing quotations containing 42, 1 and 4. The national House/first-preference meaning is clear, but those three reported values cannot pass the required literal-token check from this text.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110753120",
+      "otherComponents": [],
+      "dateAndScope": "The current national APOP October poll, not the retrospective July row or the different Morgan row. Earlier-this-month fieldwork and 1,995 respondents are explicit; ALP 42, Others 1 and raw undecided 4 require visual or alternate-typesetting adjudication before they can be treated as literally verified.",
+      "optionalChanges": "Hold alp=42, oth=6/raw.oth=6 and raw.und=4 out of strict deterministic acceptance until the scan or another authoritative print resolves them. L-NP 49, DLP 3, AP 5 and sample 1995 are directly supported; do not infer ALP 42 from the sex subsamples."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-12-08-131697132",
+      "date": "1973-11-25",
+      "firm": "Saulwick",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The poll was conducted on the weekend of November 24-25 and canvassed the opinions of 2,000 people in 80 metropolitan and non-metropolitan electorates throughout Australia.",
+        "Respondents were asked: \"If another Federal election were held tomorrow, for which political party would you probaoly vote?\"",
+        "The results were: ALP 42%; Lib/CP 45%; DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%.",
+        "Once Ithe \"don't knows\" are distributed among the parties, according to the ratio of their existing support, the results are: ALP 44.1%: Lib/CP 47.2%; DLP 3.9%; AP 3.8%; Others 1%."
+      ],
+      "whatChanged": "Use the exact OCR words 'probaoly' and 'Once Ithe', the colon after allocated ALP 44.1%, and the separately printed raw and allocated rows. Do not merge don't-knows into Other.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/131697132",
+      "otherComponents": [
+        {"label": "ap", "value": 3.8},
+        {"label": "oth", "value": 1}
+      ],
+      "dateAndScope": "National House voting intention over 24–25 November 1973, with 2,000 respondents in 80 electorates and an explicit Federal-election vote question. ASRB's ratio allocation applies to the allocated row only.",
+      "optionalChanges": "Allocated Other is AP 3.8 + Others 1 = 4.8. Preserve raw joint Other 4.6 (AP 3.6 + Others 1) and raw undecided 4.7 as distinct bases; only split raw.ap/raw.oth if that basis distinction is explicitly retained."
+    },
+    {
+      "sourceId": "nla.obj-1635301310 (issue OCR nla.obj-1379940306)",
+      "date": "1974-01-15",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "A Morgan Gallup Poll which interviewed 2129 people in January indicates that an election today would be extremely close.",
+        "MORGAN GALLUP POLLS L-CP DLP ALP AP OTHERS June 45 3 46 4 2",
+        "January 46 3 46 3 2"
+      ],
+      "whatChanged": "Recover the current-wave sample sentence and the literal January row from the alternative issue OCR. Other 5 is the sum of table components AP 3 and Others 2, not a standalone printed cell.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1379940306/ocr",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 2}
+      ],
+      "dateAndScope": "National Morgan federal voting percentages for January 1974, explicitly presented against Federal-election results. Only the January month is known; keep dateApprox=month and 15 January placement.",
+      "optionalChanges": "Consider raw.ap=3/raw.oth=2 rather than joint raw.oth=5; retain the source-literal sample 2129 and null raw undecided."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1974-03-09-110765540",
+      "date": "1974-02-24",
+      "firm": "Saulwick",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Support for the Whitlam Government has declined a further! 0.6% in the past three months to 43.5%-, the latest ASRB poll has shown.",
+        "By comparison the combined Liberal-CountryParty Party vote has risen from 41.5% in December, 1972, to 49%.",
+        "Support for the Australia Party has risen from 2.4% in December, 1972, to 4% today, while the DLP vole has declined from 5.3% to 3% in the same period.",
+        "A feature of this poll, conducted during the weekend of February 2324, was the comparatively high number of \"don't knows\" — 7.5%.",
+        "As usual, 2,000 people in 80 metropolitan and non-metropolitan electorates in the six States and the ACT were interviewed",
+        "Each was asked, \"If another Federal election were held tomorrow for which political party would you probably vote?\"",
+        "44.1 43.5 47.2 49.0 3.9 3.0 3.8 4.0 1.0 0.5"
+      ],
+      "whatChanged": "Correct the quotation to the captured OCR and add the trend-table sequence proving Others 0.5. Raw major/minor party shares remain null; only raw don't-knows 7.5 and the allocated series are evidenced.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/110765540",
+      "otherComponents": [
+        {"label": "ap", "value": 4.0},
+        {"label": "oth", "value": 0.5}
+      ],
+      "dateAndScope": "National ASRB House voting intention for the 23–24 February 1974 weekend, n=2,000 in 80 electorates across six States and the ACT. The captured text joins the printed date as 'February 2324'; the PDF layout separates 23 and 24, so this is punctuation damage, not a date change.",
+      "optionalChanges": "Keep raw party lanes null and raw undecided=7.5. Allocated Other is AP 4.0 + Others 0.5 = 4.5; do not back-calculate a raw allocated basis."
+    },
+    {
+      "sourceId": "nla.obj-1617034509 (issue OCR nla.obj-1336595692)",
+      "date": "1974-04-15",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this first authoritative poll on voting intentions since the declaration of the double dissolution, people were asked in mid-April how they would vote in a House of Representatives election. Of the 1550 people interviewed 46 percent said they would vote ALP, 45 percent L-CP, 4 percent DLP, 4 percent AP and 1 percent others.",
+        "L-CP DLP ALP AP Ind % % % % %",
+        "Mid 45 4 46 4 1"
+      ],
+      "whatChanged": "Recover the alternative issue OCR and quote the explicitly House-only narrative and Mid table row. This avoids importing the adjacent Senate 45/45/DLP 5 figures into the House candidate.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1336595692/ocr",
+      "otherComponents": [
+        {"label": "ap", "value": 4},
+        {"label": "oth", "value": 1}
+      ],
+      "dateAndScope": "Explicit national House of Representatives voting intention in mid-April 1974, n=1550, separate from the same people's Senate answers. Month approximation and 15 April placement remain.",
+      "optionalChanges": "Consider raw.ap=4/raw.oth=1 instead of joint raw.oth=5; keep sample 1550 and null raw undecided, and do not adopt any Senate components."
+    },
+    {
+      "sourceId": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
+      "date": "1974-04-25",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "In the latest poll on the standing of the parties, 47 percent of those interviewed said they would vote Labor. Forty-six percent would vote Liberal-Country Party, three percent DLP and Australia Party and one percent would vote for other groups.",
+        "HOUSE OF REPRESENTATIVES L-CP DLP ALP AP Ind",
+        "April: Mid 45 4 46 4 1 Late 46 3 47 3 1",
+        "The same people were also asked how they would vote at a Senate election. The Liberal-Country Party had a Senate vote of 45 percent and DLP had 5 percent, making a total of 50 percent for L-CP and DLP, who usually exhange preferences. The ALP at 44 percent and AP at 4 percent had 48 percent, and 2 percent were for independents."
+      ],
+      "whatChanged": "The public OCR proves the House late-April row is 47/46/DLP 3/AP 3/other 1, while the separate Senate row is 44/45/DLP 5/AP 4/independents 2. The quotation repair is therefore clear, but replacing or co-keying the existing same-date Senate-derived canonical row remains an adjudication decision.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1336596040/ocr",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 1}
+      ],
+      "dateAndScope": "Explicit late-April House voting intention, not the same poll's Senate line. The source supplies only 'Late' April, so preserve the month approximation/25 April placement and do not silently erase the separate House–Senate distinction.",
+      "optionalChanges": "Resolve the existing 1974-04-25 Senate-derived canonical key deliberately; do not merge figures, swap chambers, change date, or borrow another wave's sample/undecided."
+    },
+    {
+      "sourceId": "trove-Papua-New-Guinea-Post-Courier-1974-05-10-250551352",
+      "date": "1974-05-05",
+      "firm": "ANOP",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The latest survey, taken by ANOP last weekend gives the Government 48% of first preferences and the Liberal-Country Parties 45%: This result compares with the ASRB poll taken the previous weekend which showed support was higher for the Liberal-Country Parties at 46.7% and 44.7% for the Government."
+      ],
+      "whatChanged": "Join the publication's line-broken phrase exactly and preserve the colon after 45% rather than substituting a full stop. This quotation concerns ANOP, not the ASRB comparison poll or the following leadership-satisfaction paragraph.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/250551352",
+      "otherComponents": [],
+      "dateAndScope": "ANOP's national Federal first-preference survey on the 4–5 May 1974 weekend ('last weekend' in the 10 May AAP report). It is distinct from the previous week's marginal-seat ASRB comparison and ANOP's later final analysis.",
+      "optionalChanges": "Keep sample, minor parties and raw undecided null; do not import the ASRB sample or its 25-seat basis."
+    },
+    {
+      "sourceId": "nla.obj-1646123381",
+      "date": "1975-06-28",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The poll, taken before the latest political crisis and before the results of the Bass by-election were known, gave the Liberal-Country Party 52 percent of the vote, the ALP 39 percent and the DLP and Australia Party (which usually divide preferences equally between the major parties) three percent each.",
+        "In the poll, taken on the weekends of June 21 and June 28, about 2000 people were asked their first preference “if the Opposition forced an election soon.”",
+        "House of Representatives L-CP DLP ALP AP Ind.",
+        "June 21,28 52 3 39 3 3"
+      ],
+      "whatChanged": "The retained table extract stops before the target row, so use the verified full issue's bounded next block to quote June 21,28 itself. Do not assign an exact sample from 'about 2000'.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1437716097/ocr?sectionId=nla.obj-1646123381",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "National House first preferences on 21 and 28 June 1975. DLP 3, Australia Party 3 and Independents 3 are separately printed; sample and voting undecided remain unset.",
+      "optionalChanges": "Keep sample and raw undecided null. Refresh only the bounded table/cited-sentence capture so the target row is locally reproducible; no whole-issue text should be rehosted."
+    },
+    {
+      "sourceId": "nla.obj-1742987885",
+      "date": "1975-09-27",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "Of 2219 men and women inter viewed, 57 percent said they would vote for the Liberal-NCP coalition at the next election. Thirty five percent said they would vote ALP, 3 percent for the Australia Party, 2 percent for the DLP and 3 percent for other groupings. Five percent had not decided which way they would vote.",
+        "L-NCP DLP ALP AP IND % % % % %",
+        "Sept 20,27 57 2 35 3 3"
+      ],
+      "whatChanged": "Recover the source and preserve both the line-break 'inter viewed' and the written-out 'Thirty five'/'Five'. The table supplies numeric party cells, but raw undecided 5 has only the word 'Five', not a numeric figure token under the strict verifier.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1558460110/ocr?sectionId=nla.obj-1742987885",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "National Morgan House voting intention on 20 and 27 September 1975, with 2,219 people interviewed and all five party components printed. The wave is supported; only the strict numeric-token treatment of raw undecided remains unresolved.",
+      "optionalChanges": "Explicitly exclude raw.und=5 for a numeric-token-only ingest, or require a sanctioned written-number verification rule; do not invent a numeral. Sample 2219 and the party components remain supported."
+    },
+    {
+      "sourceId": "nla.obj-1745528338",
+      "date": "1975-11-01",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The polls show that in the last week of October electors’ support for the Liberal-NCP fell by another 2 percent to 47 percent in the week to November 1. The ALP lost 1 percent to 43 percent, while the DLP gained 2 percent to 3 percent, the Australia Party gained 1 percent to 3 percent, and independent voters remained at 4 percent.",
+        "Of 1054 people interviewed, 917 said they were electors and 96 percent of them indicated their first preferences “if an election for the House of Representatives were being held today.”",
+        "L-NCP DLP ALP AP Ind. % % % % %",
+        "Nov 1 47 3 43 3 4"
+      ],
+      "whatChanged": "Recover the bounded national House narrative and exact table row. Keep total interviews 1054 distinct from the 917 elector subset, and do not turn the 96 percent response statement into an inferred 4 percent undecided row.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1558462255/ocr?sectionId=nla.obj-1745528338",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 4}
+      ],
+      "dateAndScope": "Explicit House of Representatives first preferences for the week to 1 November 1975, nationally reported with 1,054 people interviewed. Australia Party 3 plus Independents 4 establishes Other 7.",
+      "optionalChanges": "Keep raw.und null and sample=1054; do not replace sample with the 917 elector subset or infer 4 percent undecided from 96 percent response."
+    },
+    {
+      "sourceId": "nla.obj-1703288132",
+      "date": "1976-03-06",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The Morgan Gallup Poll found this in its latest post-election Australia-wide survey when it asked 1857 electors which party would receive their first preference “if an election were held today.”",
+        "House of Representatives Elections: L-NCP DLP ALP AP Others",
+        "Feb 28/March 6 49 3 41 2 5"
+      ],
+      "whatChanged": "Use the verified public issue's exact sample/first-preference sentence and the contemporaneous table row rather than expecting those narrative words in the table-only retained capture.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1447553053/ocr?sectionId=nla.obj-1703288132",
+      "otherComponents": [
+        {"label": "ap", "value": 2},
+        {"label": "oth", "value": 5}
+      ],
+      "dateAndScope": "Australia-wide House first-preference survey over 28 February–6 March 1976, n=1857 electors. Other 7 is AP 2 plus Others 5; no undecided figure is assigned.",
+      "optionalChanges": "Keep raw undecided null. Add only the bounded sample sentence to the evidence record; do not borrow it from Monday-midpoint mirrors."
+    },
+    {
+      "sourceId": "nla.obj-1646222933",
+      "date": "1976-04-17",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "This poll, taken on the weekends of April 10/April 17 put the latest standing of the parties at: L-NCP DLP ALP AP Others",
+        "House of Representatives Elections",
+        "April 10, 17 51 2 41 2 4",
+        "Three nation-wide polls were taken on the weekends of March 13-March 20, March 27-April 3, April 10-April 17."
+      ],
+      "whatChanged": "Quote the exact weekend wording and row from the full issue, with the separate nation-wide sequence proving the 600-person NSW figures are only a cross-break.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1429040816/ocr?sectionId=nla.obj-1646222933",
+      "otherComponents": [
+        {"label": "ap", "value": 2},
+        {"label": "oth", "value": 4}
+      ],
+      "dateAndScope": "National House voting intention on 10 and 17 April 1976, separate from the NSW sub-sample. Other 6 is Australia Party 2 plus Others 4.",
+      "optionalChanges": "Keep sample and raw undecided null: the 600 figure is NSW-only, not a national sample."
+    },
+    {
+      "sourceId": "nla.obj-1644895167",
+      "date": "1976-06-12",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this Australia-wide survey, the Morgan Gallup Poll asked 1782 electors which party would receive their First preference “if an election were held today.” All but 4 percent gave answers.",
+        "L-NCP DLP ALP AP Others % % % % %",
+        "June 5, 12 50 2 44 1 3"
+      ],
+      "whatChanged": "Preserve the source's capitalised 'First' and quote the exact public-OCR sample/non-response sentence alongside the target row.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1430456878/ocr?sectionId=nla.obj-1644895167",
+      "otherComponents": [
+        {"label": "ap", "value": 1},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "Australia-wide House first preferences on 5 and 12 June 1976, n=1782 electors, with an explicit 4 percent non-response. AP 1 plus Others 3 establishes Other 4.",
+      "optionalChanges": "Keep raw undecided=4 only on the printed 'All but 4 percent' basis; no other normalisation is proposed."
+    },
+    {
+      "sourceId": "nla.obj-1756247511",
+      "date": "1976-09-18",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this Australia-wide survey 1880 electors were asked which party would receive their first preference “if an election were held today.” All but 6 percent gave answers.",
+        "L-NCP DLP ALP AP Others % % % % %",
+        "Sept 11, 18 51 2 43 1 3"
+      ],
+      "whatChanged": "Recover exactly the same-wave sample and non-response sentence from the public issue, then quote the target row with its split Other components.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1588647523/ocr?sectionId=nla.obj-1756247511",
+      "otherComponents": [
+        {"label": "ap", "value": 1},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "National House first preferences on 11 and 18 September 1976, n=1880 electors and an explicit 6 percent non-response. AP 1 plus Others 3 gives Other 4.",
+      "optionalChanges": "Retain sample=1880 and raw.und=6; no other fields are added from the mirror."
+    },
+    {
+      "sourceId": "nla.obj-1762448214",
+      "date": "1977-02-19",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Support for the ALP was 47 percent, the same as obtained two weeks previously.",
+        "Support for the L-NCP is now 46 percent, with 7 percent supporting minor parties and independents.",
+        "L-NCP DLP ALP AP Others % % % % %",
+        "Feb 12,19 46 2 47 2 3"
+      ],
+      "whatChanged": "Use the national narrative and literal 12/19 February table row; do not rely on a long retrospective run whose transcription no longer matches the captured line boundaries.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1604012309/ocr?sectionId=nla.obj-1762448214",
+      "otherComponents": [
+        {"label": "ap", "value": 2},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "National House first preferences on 12 and 19 February 1977. AP 2 plus Others 3 proves Other 5; Democrats remain null before that party's launch.",
+      "optionalChanges": "The article also prints a current-wave 2669-elector sample in its public OCR; consider sample=2669 only after that exact article-flow association is deterministically confirmed. No sample or raw undecided is added by this recommendation."
+    },
+    {
+      "sourceId": "nla.obj-1727609291",
+      "date": "1977-04-16",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "L-NCP DLP ALP AP Others % % % % %",
+        "House of Representatives Elections",
+        "Apr 9, 16 47 3 44 3 3"
+      ],
+      "whatChanged": "Use the exact retrospective target row rather than adjoining rows. The 1,862 sample and 5 percent non-response elsewhere on the page belong to the newer 7/14 May wave, not 9/16 April.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1541336131/ocr?sectionId=nla.obj-1727609291",
+      "otherComponents": [
+        {"label": "ap", "value": 3},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "National House first preferences on 9 and 16 April 1977, with AP 3 plus Others 3 establishing Other 6.",
+      "optionalChanges": "Keep sample and raw undecided null; do not import the newer wave's 1862/5 figures."
+    },
+    {
+      "sourceId": "nla.obj-1728708087",
+      "date": "1977-07-09",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In a recent Australia-wide Morgan Gallup Poll, 1920 electors were asked which party would receive their first preference “if an election were held today.” All except 5 percent answered, as in the last line of this table.",
+        "L-NCP DLP ALP AP Aust Others Dem",
+        "HOUSE OF REPRESENTATIVES ELECTIONS",
+        "July 2, 9 44 2 41 2 7 4"
+      ],
+      "whatChanged": "Use the full issue's sample/first-preference sentence and exact July row, retaining the separately printed AP, Australian Democrats and Others columns rather than merging all minors into Other.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1544326966/ocr?sectionId=nla.obj-1728708087",
+      "otherComponents": [
+        {"label": "ap", "value": 2},
+        {"label": "oth", "value": 4}
+      ],
+      "dateAndScope": "Australia-wide House voting intention on 2 and 9 July 1977, n=1920 electors and explicit 5 percent non-response. Democrats 7 remain separate; Other 6 is AP 2 plus Others 4.",
+      "optionalChanges": "Retain sample=1920/raw.und=5; do not use the prose's broader 'remaining 8 percent' as raw.oth."
+    },
+    {
+      "sourceId": "nla.obj-1731149053",
+      "date": "1977-09-24",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this Australia-wide poll, 1885 electors were asked which party would receive their first preference “if an election were held today.” All except 5 percent answered as in the last line of this table:",
+        "L-NCP DLP ALP AP Aust Others Dem",
+        "Sept 17,24 43 3 43 1 7 3"
+      ],
+      "whatChanged": "Supply the current-wave sample/non-response wording and exact target row without the self-corrupted table run in the research quotation.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1550242493/ocr?sectionId=nla.obj-1731149053",
+      "otherComponents": [
+        {"label": "ap", "value": 1},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "Australia-wide House voting intention on 17 and 24 September 1977, n=1885 electors, 5 percent non-response and Democrats 7 separately printed. Other 4 is AP 1 plus Others 3.",
+      "optionalChanges": "Keep sample=1885 and raw.und=5; no exact date adjustment beyond the printed 24 September endpoint."
+    },
+    {
+      "sourceId": "nla.obj-1731489719",
+      "date": "1977-10-22",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference “if a Federal election were held today.” All except four percent answered as in the last line of this table.",
+        "Aust L-NCP DLP ALP AP Dem. Others",
+        "October 15, 22 44 2 44 1 6 3"
+      ],
+      "whatChanged": "Recover the public House table and same-wave sample. The non-response value is printed as the word 'four', not a numeric 4 token, so raw.und=4 cannot be silently accepted by the literal verifier.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1550243279/ocr?sectionId=nla.obj-1731489719",
+      "otherComponents": [
+        {"label": "ap", "value": 1},
+        {"label": "oth", "value": 3}
+      ],
+      "dateAndScope": "Australia-wide House of Representatives voting intention on 15 and 22 October 1977, before the election-date announcement, n=1811 electors. AP 1 plus Others 3 gives Other 4 and Democrats 6 stay separate.",
+      "optionalChanges": "Explicitly exclude raw.und=4 for a strictly numeric-token ingest, or adjudicate a written-number rule. Sample 1811 and all party cells remain directly printed."
+    },
+    {
+      "sourceId": "nla.obj-1734897793",
+      "date": "1978-03-25",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Throughout Australia, 1969 electors were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered, as in the last line of this table.",
+        "Aust L-NCP DLP ALP Dem Others",
+        "March 18,25 49 2 39 8 2"
+      ],
+      "whatChanged": "Quote the verified current-wave sample and exact March row; do not reuse the research's over-normalised quotation as if it appeared in the retained table extract.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1551207854/ocr?sectionId=nla.obj-1734897793",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 18 and 25 March 1978, n=1969 electors, explicit 5 percent non-response and direct Others 2; no Australia Party split is printed.",
+      "optionalChanges": "Keep raw Other 2 and raw.und=5 as printed; do not invent an Australia Party component."
+    },
+    {
+      "sourceId": "nla.obj-1739020541",
+      "date": "1978-04-22",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "HOUSE OF REPRESENTATIVES Aust L-NCP DLP ALP Dem others",
+        "Apr 15,22 49 1 41 7 2"
+      ],
+      "whatChanged": "Use the exact 15/22 April row and its House/table headers. The 2,028 sample and 4 percent non-response in the surrounding current-wave prose belong to 29 April/6 May and are correctly absent here.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1551210794/ocr?sectionId=nla.obj-1739020541",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 15 and 22 April 1978, distinct from the subsequent 29 April/6 May poll.",
+      "optionalChanges": "Keep sample and raw undecided null; do not transfer 2028/4 from the latest wave."
+    },
+    {
+      "sourceId": "nla.obj-1767026959",
+      "date": "1978-07-15",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In an Australia-wide survey of 1991 voters taken on the weekends of July 8 and 15, the approval rating of Hayden rose 3 percent to 48 percent while that of Fraser slipped 2 percent to 41 percent.",
+        "The same survey also showed that if an election were held on either of those two weekends the government would have been returned with a reduced majority.",
+        "Aust. L-NCP DLP ALP Democ. Others",
+        "July 8, 15 45 1 42 9 3"
+      ],
+      "whatChanged": "Join the source's exact two-weekend wording and make clear the 1991 sample attaches to the same survey as the House row. Leadership approval undecided is not reused as voting undecided.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1606057733/ocr?sectionId=nla.obj-1767026959",
+      "otherComponents": [],
+      "dateAndScope": "National House voting intention on 8 and 15 July 1978 in a 1,991-voter Australia-wide survey. Democrats 9 and Others 3 are separate printed cells.",
+      "optionalChanges": "Keep raw.und null: 12 percent undecided on this page concerns approval, not vote response."
+    },
+    {
+      "sourceId": "nla.obj-1757739780",
+      "date": "1978-09-30",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this poll, 1931 electors throughout Australia were asked which party would receive their First preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table:",
+        "Aust L-NCP DLP ALP Dem Others",
+        "September 23,30 42 1 47 8 2"
+      ],
+      "whatChanged": "Use the exact public OCR, including capitalised 'First', and put the sample/non-response sentence beside its printed last line rather than repairing with a fabricated continuous paragraph.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1589770979/ocr?sectionId=nla.obj-1757739780",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 23 and 30 September 1978, n=1931 electors with 5 percent non-response and direct Others 2.",
+      "optionalChanges": "Retain sample=1931/raw.und=5; no Australia Party split or other residual is inferred."
+    },
+    {
+      "sourceId": "nla.obj-1742118022",
+      "date": "1978-10-14",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this poll 1835 electors throughout Australia were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table:",
+        "Aust L-NCP DLP ALP Dem Other",
+        "October 7, 14 42 1 49 6 2"
+      ],
+      "whatChanged": "Recover the previously uncaptured national narrative and exact 7/14 October row from the verified issue, retaining the source's singular 'Other' header.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1589771550/ocr?sectionId=nla.obj-1742118022",
+      "otherComponents": [],
+      "dateAndScope": "National House voting intention on 7 and 14 October 1978, n=1835 electors and 5 percent non-response, not the NSW state-election result discussed nearby.",
+      "optionalChanges": "Keep raw Other 2 and raw.und=5; nothing is imported from the later mirror sequence."
+    },
+    {
+      "sourceId": "nla.obj-1638878363",
+      "date": "1979-02-03",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this poll, 2016 electors throughout Australia were asked which party would receive their first preference",
+        "Aust L-NCP DLP ALP Dem Others",
+        "Jan 27, Feb 3 45 1 47 5 2"
+      ],
+      "whatChanged": "Quote the sample sentence only through its verbatim safe boundary (the following 'today' is OCR-damaged as 'todav'), plus the literal target row and DLP/Democrat headers.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1397363031/ocr?sectionId=nla.obj-1638878363",
+      "otherComponents": [
+        {"label": "dlp", "value": 1},
+        {"label": "oth", "value": 2}
+      ],
+      "dateAndScope": "National House first preferences on 27 January and 3 February 1979, n=2016 electors. Canonical Other 3 is raw DLP 1 plus Others 2; Democrats remain 5.",
+      "optionalChanges": "Retain raw.dlp=1 separately from raw.dem=5 and raw.oth=2; raw undecided stays null because no vote non-response statement is printed."
+    },
+    {
+      "sourceId": "nla.obj-1638987138",
+      "date": "1979-03-03",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this poll, 2159 electors throughout Australia were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table.",
+        "Aust L-NCP DLP ALP Dem Others",
+        "Feb 24, Mar 3 44 1 47 6 2"
+      ],
+      "whatChanged": "Recover the exact 2,159-elector/5 percent statement and printed row; do not let the later DLP-folding convention erase the raw DLP 1 component.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1397364786/ocr?sectionId=nla.obj-1638987138",
+      "otherComponents": [
+        {"label": "dlp", "value": 1},
+        {"label": "oth", "value": 2}
+      ],
+      "dateAndScope": "National House first preferences on 24 February and 3 March 1979, n=2159 electors and explicit 5 percent non-response. Canonical Other 3 is raw DLP 1 plus Others 2.",
+      "optionalChanges": "Retain raw.dlp=1, raw.dem=6, raw.oth=2 and raw.und=5; no sample/date normalisation beyond the source row."
+    },
+    {
+      "sourceId": "nla.obj-1758857152",
+      "date": "1979-04-14",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "HOUSE OF REPRESENTATIVES ELECTIONS",
+        "Aust L-NCP DLP ALP Dem. Others",
+        "April 7, 14 43 1 48 6 2"
+      ],
+      "whatChanged": "Supply the exact table headers and target row. The 2,259 sample and 5 percent non-response in this issue belong to 21/28 April, not 7/14 April.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1590955401/ocr?sectionId=nla.obj-1758857152",
+      "otherComponents": [
+        {"label": "dlp", "value": 1},
+        {"label": "oth", "value": 2}
+      ],
+      "dateAndScope": "National House first preferences on 7 and 14 April 1979, raw DLP 1 and Others 2 summing canonical Other 3, Democrats 6 separate.",
+      "optionalChanges": "Keep sample and raw undecided null and retain raw.dlp=1; do not adopt 2259/5 from the latest row."
+    },
+    {
+      "sourceId": "nla.obj-1739168534",
+      "date": "1979-06-09",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In this poll 2073 electors throughout Australia were asked which party would receive their first preference “if a Federal election were held today?” All except 5 percent answered as in the last line of the following table.",
+        "Aust DLP/ L-NCP ALP Dem Others",
+        "June 2,9 40 51 6 3"
+      ],
+      "whatChanged": "Use the verbatim current-wave sample/non-response sentence and the combined DLP/L-NCP header. Do not invent a separable DLP value from the earlier 1975 comparison narrative.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1552763710/ocr?sectionId=nla.obj-1739168534",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 2 and 9 June 1979, n=2073 electors and explicit 5 percent non-response. DLP/L-NCP is one 40-point printed lane, ALP 51, Democrats 6, Others 3.",
+      "optionalChanges": "Keep dlp null because the table supplies only a combined DLP/L-NCP lane; retain sample=2073/raw.und=5 and printed Other 3."
+    },
+    {
+      "sourceId": "nla.obj-1759175368",
+      "date": "1979-07-07",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Aust L-NCP ALP Dem Others",
+        "House of Representatives Election",
+        "June 30, July 7 43 50 5 2"
+      ],
+      "whatChanged": "Use the exact retrospective row and this issue's headers without importing the 1,852 sample or 5 percent non-response from the later 15/22 September current wave.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1599249950/ocr?sectionId=nla.obj-1759175368",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 30 June and 7 July 1979, ALP 50, L-NCP 43, Democrats 5 and Others 2. It is a separately dated row despite nearby repeated values.",
+      "optionalChanges": "Keep sample and raw undecided null; do not transfer 1852/5 from September."
+    },
+    {
+      "sourceId": "nla.obj-1759175368",
+      "date": "1979-08-18",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Aust L-NCP ALP Dem Others",
+        "Aug 11,18 40 50 6 4"
+      ],
+      "whatChanged": "Quote the individually printed 11/18 August row rather than combining it with adjacent July/August rows into a non-verbatim run. Repetition of the earlier ALP/L-NCP values does not erase this fieldwork identity.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1599249950/ocr?sectionId=nla.obj-1759175368",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 11 and 18 August 1979, distinct from the preceding 28 July/4 August and subsequent 25/26 August readings.",
+      "optionalChanges": "Keep sample and raw undecided null; the 1122/5 figures on the page belong to 25/26 August and are excluded."
+    },
+    {
+      "sourceId": "nla.obj-1759175368",
+      "date": "1979-09-22",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "In the poll, taken on the weekends of September 15 and 22, 1852 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” All except 5 percent answered as in the last line of the following table.",
+        "Aust L-NCP ALP Dem Others",
+        "Sept 15,22 43 49 4 4"
+      ],
+      "whatChanged": "Use the table and exact sample sentence, not the narrative's OCR-damaged '45 percent' Democrats value, when proving dem=4.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1599249950/ocr?sectionId=nla.obj-1759175368",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 15 and 22 September 1979, n=1852 electors, explicit 5 percent non-response and printed party row 43/49/4/4.",
+      "optionalChanges": "Retain dem=4 from the table and raw.und=5; do not substitute the narrative OCR's damaged '45' as a figure."
+    },
+    {
+      "sourceId": "nla.obj-1592831989",
+      "date": "1979-12-01",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Aust. DLP/ L-NCP ALP Dem. Others",
+        "Nov 24, Dec 1 43 48 5 4"
+      ],
+      "whatChanged": "Use the exact 24 November/1 December table row and combined DLP/L-NCP header. The 2,051 sample and 6 percent non-response belong to 8/15 December and remain excluded.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1276582577/ocr?sectionId=nla.obj-1592831989",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences on 24 November and 1 December 1979, distinct from the 15 December current wave; direct Others 4, Democrats 5.",
+      "optionalChanges": "Keep sample and raw undecided null; do not import 2051/6 from the latest wave or invent a separate DLP lane."
+    },
+    {
+      "sourceId": "nla.obj-1564286518",
+      "date": "1980-03-30",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "On the weekends of March 22-23 and 29-30 a total of 1911 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” Six percent of electors surveyed were undecided on how they would vote.",
+        "Aust DLP/ L-NCP ALP Dem Others",
+        "Mar 22,29 47 45 6 2"
+      ],
+      "whatChanged": "Recover the exact both-weekends/sample/undecided wording and use the table's 22/29 March shorthand consistently with the narrative's full Sunday endpoints.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1192999168/ocr?sectionId=nla.obj-1564286518",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences over 22–23 and 29–30 March 1980, n=1911 electors and explicit 6 percent vote undecided. The combined DLP/L-NCP lane is 47, ALP 45, Democrats 6, Others 2.",
+      "optionalChanges": "Retain sample=1911/raw.und=6 and existing 30 March end; keep separate DLP null because the printed header combines it with L-NCP."
+    },
+    {
+      "sourceId": "nla.obj-1571612100",
+      "date": "1980-04-27",
+      "firm": "Morgan",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "On the weekends of April 19, 20 and April 26, 27 a total of 2109 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today.”",
+        "Aust. DLP/ L-NCP ALP Dem others",
+        "April 19,26 45 44 7 4"
+      ],
+      "whatChanged": "Recover the previously uncaptured exact weekend/sample sentence and literal target row. Other parties total 11 reconciles Democrats 7 plus Others 4 without inventing a DLP split.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1193173834/ocr?sectionId=nla.obj-1571612100",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences over 19–20 and 26–27 April 1980, n=2109 electors, combined DLP/L-NCP 45, ALP 44, Democrats 7 and Others 4.",
+      "optionalChanges": "Keep raw undecided null, sample=2109 and separate DLP null; retain the directly evidenced Sunday 27 April endpoint."
+    },
+    {
+      "sourceId": "nla.obj-1731770809",
+      "date": "1980-07-20",
+      "firm": "Morgan",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” Eight percent of electors surveyed were undecided on how they would vote.",
+        "Aust DLP/ L-NCP ALP Dem. Others",
+        "July 12,19 46 46 5 3"
+      ],
+      "whatChanged": "Join the source's cross-block sentence exactly and quote its combined DLP/L-NCP table row. Others 3 controls over the mirror's combined-Other discrepancy, but raw undecided is written 'Eight', not a numeric 8 token under the strict verifier.",
+      "evidenceUrl": "https://nla.gov.au/nla.obj-1438900823/ocr?sectionId=nla.obj-1731770809",
+      "otherComponents": [],
+      "dateAndScope": "National House first preferences over 12–13 and 19–20 July 1980, n=2548 electors and an explicit written-out vote-undecided statement. L-NCP/DLP 46, ALP 46, Democrats 5 and Others 3.",
+      "optionalChanges": "Retain sample=2548 and printed Other 3; either sanction 'Eight percent' as the evidence for raw.und=8 or explicitly exclude that optional raw field. Do not import a separate DLP share."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1984-11-03-122526447",
+      "date": "1984-10-28",
+      "firm": "Saulwick",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "It found that, had an election been held then, Labor would have won 57 per cent of the vote, the Coalition 37 percent, the Democrats 5 per cent and other candidates ! per cent.",
+        "The poll surveyed 2,000 people throughout Australia and asked how they would vote if an election was held the next day.",
+        "Fifty-five per cent said they would vote Labor, 35 per cent for the Opposition, 4 per cent for the Democrats, I per cent for other candidates and 5 per cent were undecided.",
+        "The poll showed that on the first weekend surveyed, October 20-21, Labor's lead over the Opposition was 23 per cent, with the Government having 58 per cent of the vote and the Coalition 35 per cent.",
+        "However, on the last weekend of the poll, Labor's lead had dropped to 17 per cent with 56 per cent of the vote and the Opposition 39 per cent."
+      ],
+      "whatChanged": "The national House question, allocated row, raw Opposition/Democrats/undecided and sample are supported, but raw ALP 55 is written 'Fifty-five', not a numeric 55 token. Preserve the OCR glyphs ! and I for Other instead of turning them into 1, and keep the 20-point combined poll distinct from its weekend components.",
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/122526447",
+      "otherComponents": [],
+      "dateAndScope": "One national Age/Saulwick House voting-intention sample of 2,000 over 20–21 and 27–28 October 1984. The 57/37/5 and raw 55/35/4 readings are not leader approval, but raw.alp=55 fails the numeric-literal rule as printed.",
+      "optionalChanges": "Hold raw.alp=55 out of strict numeric-token acceptance or sanction written-number verification; keep oth/raw.oth null rather than infer 1 from !, I or the100-point residual. Do not file the 58/35 or 56/39 weekend components as separate full-sample waves."
+    }
+  ],
+  "unresolved": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-06-16-110714790",
+      "date": "1973-06-03",
+      "firm": "Saulwick",
+      "reason": "The source and all party shares are verified, but raw don't-knows are printed 5.0 while the candidate carries raw.und=5. Numeric-equivalence or explicit exclusion of that optional raw field needs adjudication."
+    },
+    {
+      "sourceId": "trove-Queanbeyan-Age-1973-08-22-282085883",
+      "date": "1973-07-15",
+      "firm": "ANOP",
+      "reason": "The captured wording mixes party and leader support. The separate 1 September Bulletin first-preference corroboration resolves ALP 51 but must be included as a bounded second-source proof before accepting the 51/43 wave."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-09-22-110748929",
+      "date": "1973-09-09",
+      "firm": "Saulwick",
+      "reason": "Sample is printed as 'Two thousand people', not numeric 2,000. Exclude the optional sample for a strictly numeric-token pipeline or adjudicate written-number evidence."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-10-22-110753120",
+      "date": "1973-10-15",
+      "firm": "McNair Anderson",
+      "reason": "OCR tokens 427o, lTo and 4voted do not literally prove ALP 42, Others 1 or raw undecided 4. A visual scan or alternate authoritative typesetting is still required for those cells."
+    },
+    {
+      "sourceId": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
+      "date": "1974-04-25",
+      "firm": "Morgan",
+      "reason": "The source supports the House 47/46 wave, but the existing same-date canonical row reflects the separate Senate 44/45 row. The key conflict needs a human chamber adjudication, not a figure edit by quotation repair."
+    },
+    {
+      "sourceId": "nla.obj-1742987885",
+      "date": "1975-09-27",
+      "firm": "Morgan",
+      "reason": "Raw undecided is printed as 'Five percent'; the party table and 2219 sample are otherwise verified. Hold raw.und=5 under numeric-literal rules unless written-number evidence is sanctioned."
+    },
+    {
+      "sourceId": "nla.obj-1731489719",
+      "date": "1977-10-22",
+      "firm": "Morgan",
+      "reason": "Raw undecided is printed as 'four percent'; the party table and 1811 sample are otherwise verified. Hold raw.und=4 under numeric-literal rules unless written-number evidence is sanctioned."
+    },
+    {
+      "sourceId": "nla.obj-1731770809",
+      "date": "1980-07-20",
+      "firm": "Morgan",
+      "reason": "Raw undecided is printed as 'Eight percent'; the party table and 2548 sample are otherwise verified. Hold raw.und=8 under numeric-literal rules unless written-number evidence is sanctioned."
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1984-11-03-122526447",
+      "date": "1984-10-28",
+      "firm": "Saulwick",
+      "reason": "Raw ALP appears only as 'Fifty-five per cent'. Other remains the unresolved OCR glyphs ! and I; do not infer 1 in either basis."
+    }
+  ]
+}

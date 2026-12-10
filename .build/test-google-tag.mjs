@@ -10,7 +10,7 @@ assert.equal(ensureGoogleTag(example), example, "a second build cannot duplicate
 // These are immutable source-evidence documents, not deployed app pages.
 // Do not inject tracking into historical OCR citations.
 const files = execFileSync("git", ["ls-files", "*.html"], { encoding: "utf8" }).trim().split("\n")
-  .filter((f) => !f.startsWith(".build/") && !f.startsWith("data/early-gallup/"));
+  .filter((f) => !f.startsWith(".build/") && !f.startsWith("data/early-gallup/") && !f.startsWith("data/historical-polls/"));
 for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
   const scripts = html.split("gtm.js?id=GTM-PLSZ43VD").length - 1;

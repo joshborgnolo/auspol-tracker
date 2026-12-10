@@ -1,0 +1,42 @@
+{
+  "scope": "A separate AGB:McNair paragraph in a native-reviewed article already used for a Morgan wave. Retain that wave's own source label and supporting quotations.",
+  "updates": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-21-131180529",
+      "date": "1990-02-17",
+      "firm": "AGB McNair",
+      "verdict": "partial",
+      "values": {
+        "alp": 38,
+        "lnp": 32,
+        "dem": 9,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "sample": null,
+        "und": 11,
+        "published2pp": null,
+        "dateStart": null
+      },
+      "raw": {
+        "alp": 38,
+        "lnp": 32,
+        "dem": 9,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": 11
+      },
+      "dateEvidence": {
+        "status": "printed-relative-day",
+        "detail": "The separate AGB:McNair paragraph names a phone poll conducted 'last Saturday', in a wave published 'yesterday' in the Melbourne Herald. The report is in The Canberra Times on 21 February 1990, so publication was 20 February and fieldwork was 17 February. This is not Morgan's separate 3-11 February wave in the same article."
+      },
+      "unsupportedFields": {
+        "oth": "No complete Other cohort is printed for the AGB:McNair wave. Its unprinted residue is not assigned to Other or undecided.",
+        "sample": "The AGB paragraph gives no sample size."
+      }
+    }
+  ]
+}

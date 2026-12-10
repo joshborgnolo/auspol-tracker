@@ -1,0 +1,50 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1606057733",
+  "section": "nla.obj-1767026959",
+  "publicUrl": "https://nla.gov.au/nla.obj-1767026959",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "160625823",
+      "aid": 176702695,
+      "id": "P29_TB00007",
+      "kind": "verbatim-quotation",
+      "for": "1978-07-15|Morgan",
+      "text": "In an Australia-wide survey of 1991 voters taken on the weekends of July 8 and 15, the approval rating of Hayden rose 3 percent to 48 percent while that of Fraser slipped 2 percent to 41 percent."
+    },
+    {
+      "pgid": "160625823",
+      "aid": 176702695,
+      "id": "P29_TB00007",
+      "kind": "verbatim-quotation",
+      "for": "1978-07-15|Morgan",
+      "text": "The same survey also showed that if an election were held on either of those two weekends the government would have been returned with a reduced majority."
+    },
+    {
+      "pgid": "160625823",
+      "aid": 176702695,
+      "id": "P29_TB00007",
+      "kind": "verbatim-quotation",
+      "for": "1978-07-15|Morgan",
+      "text": "Aust. L-NCP DLP ALP Democ. Others"
+    },
+    {
+      "pgid": "160625823",
+      "aid": 176702695,
+      "id": "P29_TB00007",
+      "kind": "verbatim-quotation",
+      "for": "1978-07-15|Morgan",
+      "text": "July 8, 15 45 1 42 9 3"
+    },
+    {
+      "pgid": "160625823",
+      "aid": 176702695,
+      "id": "P29_TB00007",
+      "kind": "national-vi-table",
+      "text": "HOUSE OF REPRESENTATIVES ELECTION\n1972 Whitlam 41 5 50 - 4\n1974 Whitlam 46 2 49 - 3\n1975 Fraser 53 1.3 42.8 - 2.9\n1977 Fraser 48.1 1.4 39.6 9.4 1.5\nMORGAN GALLUP POLL\nJan 28, Feb\n5 51 2 36 9 2\nFeb 25, 26 48 1 41 8 2\nMarch 4, 11 50 1 39 8 2\nApril 1, 8 48 1 41 7 3\nApril 29, May\n6 50 1 39 7 3\nMay 27, June\n3 46 1 42 9 2\nJune 10, 17 50 1 40 7 2\nJune 24, July\n1 45 1 43 9 2\nJuly 8, 15 45 1 42 9 3\nOver two weeks since the previous\npoll the approval of Prime Minister\nFraser fell 2 percent to 41 percent, there\nwere 47 percent (up 4 percent) who\ndisapproved, and 12 percent (down 2\npercent) who were undecided."
+    }
+  ]
+}

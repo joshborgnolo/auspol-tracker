@@ -1,0 +1,215 @@
+{
+  "admitted": 9,
+  "missedQuoteCount": 4,
+  "blocked": [
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-06-16-110714790",
+      "date": "1973-06-03",
+      "error": "alp 45.1 absent from source-matched quotations",
+      "missedQuotes": [
+        "The poll was held on the June 2-3 weekend.",
+        "Two thousand people in 80 metropolitan and non-metropolitan electorates throughout Australia were interviewed.",
+        "The results were: ALP 45.1%; Lib/CP, 43.2; DLP, 3.4; AP, 2.4; others. 0.9; don't know, 5.0.",
+        "ALP 47.4%; Lib/CP 45.5%; DLP 3.6%; AP 2.6%; others 1.0%.",
+        "tib/CP . 41.5 45.4 44.1 47.2"
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1629024566 (issue OCR nla.obj-1343100044)",
+      "date": "1973-06-15",
+      "error": "oth 6 absent from source-matched quotations",
+      "missedQuotes": []
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-09-22-110748929",
+      "date": "1973-09-09",
+      "error": "alp 43.5 absent from source-matched quotations",
+      "missedQuotes": [
+        "Two thousand people were asked, “If another Federal election were held tomorrow, for which political party would you probably vote?”",
+        "The results were: ALP Lib/CP DLP AP Others Don't know 43.5% 44.4% 3.4% 2.9% 1.6% 4.2%",
+        "ALP 45.4% Lib/CP 46.4% DLP 3.6% AP 3.0% Others 1.6%"
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1502171118 (issue OCR nla.obj-1335336511)",
+      "date": "1973-09-15",
+      "error": "alp 44 absent from source-matched quotations",
+      "missedQuotes": [
+        "showed that 44 percent of those interviewed approved of the ALP while 47 percent favored the Liberal and Country Parties."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-10-22-110753120",
+      "date": "1973-10-15",
+      "error": "alp 42 absent from source-matched quotations",
+      "missedQuotes": [
+        "ALP 42%; L-CP 49%; DLP 3%; AP 5%; Others 1%"
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1973-12-08-131697132",
+      "date": "1973-11-25",
+      "error": "alp 42 absent from source-matched quotations",
+      "missedQuotes": [
+        "The poll was conducted on the weekend of November 24-25 and canvassed the opinions of 2,000 people in 80 metropolitan and non-metropolitan electorates throughout Australia.",
+        "The results were: ALP 42%; Lib/CP 45%; DLP 3.7%; AP 3.6%; Others 1%; don't know 4.7%.",
+        "Once the \"don't knows\" are distributed among the parties, according to the ratio of their existing support, the results are: ALP 44.1%: Lib/CP 47.2%; DLP 3.9%; AP 3.8%; Others 1%."
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1635301310 (issue OCR nla.obj-1379940306)",
+      "date": "1974-01-15",
+      "error": "oth 5 absent from source-matched quotations",
+      "missedQuotes": []
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1974-03-09-110765540",
+      "date": "1974-02-24",
+      "error": "sample 2000 absent from source-matched quotations",
+      "missedQuotes": [
+        "Support for the Whitlam Government has declined a further 0.6% in the past three months to 43.5%",
+        "A feature of this poll, conducted during the weekend of February 23-24, was the comparatively high number of \"don't knows\"",
+        "As usual, 2,000 people in 80 metropolitan and non-metropolitan electorates in the six States and the ACT were interviewed",
+        "44.1 43.5 47.2 49.0 3.9 3.0 3.8 4.0 1.0 0.5"
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1617034509 (issue OCR nla.obj-1336595692)",
+      "date": "1974-04-15",
+      "error": "alp 46 absent from source-matched quotations",
+      "missedQuotes": [
+        "Of the 1550 people interviewed 46 percent said they would vote ALP, 45 percent L-CP, 4 percent DLP, 4 percent AP and 1 percent others."
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
+      "date": "1974-04-25",
+      "error": "oth 4 absent from source-matched quotations",
+      "missedQuotes": []
+    },
+    {
+      "sourceId": "nla.obj-1742987885",
+      "date": "1975-09-27",
+      "error": "oth 6 absent from source-matched quotations",
+      "missedQuotes": []
+    },
+    {
+      "sourceId": "nla.obj-1731489719",
+      "date": "1977-10-22",
+      "error": "oth 4 absent from source-matched quotations",
+      "missedQuotes": [
+        "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference “if a Federal election were held today.” All except four percent answered as in the last line of this table."
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1757739780",
+      "date": "1978-09-30",
+      "error": "sample 1931 absent from source-matched quotations",
+      "missedQuotes": [
+        "In this poll, 1931 electors throughout Australia were asked which party would receive their first preference “if another Federal election were held today.” All except 5 percent answered as in the last line of the following table:",
+        "Aust L-NCP DLP ALP Dem Others"
+      ]
+    },
+    {
+      "sourceId": "nla.obj-1731770809",
+      "date": "1980-07-20",
+      "error": "sample 2548 absent from source-matched quotations",
+      "missedQuotes": [
+        "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” Eight percent of electors surveyed were undecided on how they would vote."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1984-11-03-122526447",
+      "date": "1984-10-28",
+      "error": "alp 55 absent from source-matched quotations",
+      "missedQuotes": [
+        "It found that, had an election been held then, Labor would have won 57 per cent of the vote, the Coalition 37 per cent, the Democrats 5 per cent and other candidates ! per cent.",
+        "The poll surveyed 2,000 people throughout Australia and asked how they would vote if an election was held the next day.",
+        "Fifty-five per cent said they would vote Labor, 35 per cent for the Opposition, 4 per cent for the Democrats, I per cent for other candidates and 5 per cent were undecided."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-02-08-120909342",
+      "date": "1989-01-28",
+      "error": "sample 2147 absent from source-matched quotations",
+      "missedQuotes": [
+        "The poll, held on the weekends of January 21 and 28, surveyed 2147 voters.",
+        "Support for the ALP was 46 per cent, a rise of 1 per cent on the previous poll, held on January 7 and 14.",
+        "Support for the Liberals was 36 per cent, down 1 per cent; for the Nationals 8 per cent, steady; for the Democrats 7 per cent, steady; and for others 3 per cent, steady."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-10-14-122092367",
+      "date": "1989-10-09",
+      "error": "sample 1000 absent from source-matched quotations",
+      "missedQuotes": [
+        "The poll found that 38 per cent of Australians would vote for the ALP and 41 per cent for the Opposition, with the Democrats at 10 per cent and minor parties and Independents at 11 per cent.",
+        "Poll: Saulwick. Number polled: 1000. Date: October 2, 4, 9. Coverage: national. Method: phone."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1989-12-16-120866974",
+      "date": "1989-12-03",
+      "error": "sample 4092 absent from source-matched quotations",
+      "missedQuotes": [
+        "The Morgan Gallup Poll shows support for the ALP nationally at 42 per cent and for the Coalition at 44.5 per cent, with the Australian Democrats' support at 9.5 per cent and others at 4 per cent.",
+        "Poll: Morgan Gallup, Date: Nov 25-26, Dec 2-3. Method: telephone. Sample: 4092, Coverage: National. ALP 42%, L-NP 44.5%, AD 9.5%, others 4%."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1990-02-21-131180529",
+      "date": "1990-02-11",
+      "error": "sample 2293 absent from source-matched quotations",
+      "missedQuotes": [
+        "A Morgan Gallup poll, to be published in today's Bulletin magazine, gave the Government 44 per cent and the Coalition 41 per cent, a one point drop for each. The Australian Democrats were unchanged on 10 per cent, while 'others' were up two to 5 per cent.",
+        "The poll of 2293 electors conducted on the weekends of February 3-4 and 10-11 showed support for both the Government and the Opposition down 1 per cent."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1991-06-29-118154637",
+      "date": "1991-06-12",
+      "error": "alp 38 absent from source-matched quotations",
+      "missedQuotes": [
+        "The poll of 2484 people published in this week's Bulletin",
+        "But support for the ALP was unaffected by the infighting, standing firm on 38 per cent, and support for the Liberal/National coalition was also steady on 45 per cent. Seven per cent of electors supported the Australian Democrats and 10 per cent opted for minor parties."
+      ]
+    },
+    {
+      "sourceId": "trove-Hanho-Times-reprinting-The-Sydney-Morning-Herald-table-1991-08-23-282060403",
+      "date": "1991-08-23",
+      "error": "alp 34 absent from source-matched quotations",
+      "missedQuotes": [
+        "How you would vote Blue White Total Women Men Collar Collar NSW Vic",
+        "Labor 34 34 35 42 ~29 32 35",
+        "Coalition 45 43 48 33 51 47 45",
+        "National 556377 2 Democrat ft 1489 12 10 12",
+        "Other 9 10 10 16 9 12 8"
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1992-04-08-122408663",
+      "date": "1992-04-07",
+      "error": "lnp 45 absent from source-matched quotations",
+      "missedQuotes": [
+        "The Saulwick opinion poll, published by the Age and Sydney Morning Herald yesterday, showed Labor had halved the Coalition's lead in the past month. Support for the Coalition parties now stood at 45 per cent, ahead of the ALP by nine points."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1993-01-19-126970231",
+      "date": "1993-01-18",
+      "error": "alp 48 absent from source-matched quotations",
+      "missedQuotes": [
+        "The results contrast with a volatile poll published by Quadrant Research yesterday, showing Opposition support had slipped from 49 per cent a month ago, to 43. At the same time Government support rose from 44 per cent to 48."
+      ]
+    },
+    {
+      "sourceId": "trove-The-Canberra-Times-1993-05-26-126991118",
+      "date": "1993-05-12",
+      "error": "alp 48 absent from source-matched quotations",
+      "missedQuotes": [
+        "An AGB McNair poll to be published in the Bulletin today shows support for the Federal Opposition rose two points in mid-May. The Coalition got the support of 41 per cent of respondents",
+        "However Labor, with 48 per cent of the vote (up one point), still holds a comfortable seven-percentage-point lead over the combined Liberal-National parties."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1550243279",
+  "section": "nla.obj-1731489719",
+  "publicUrl": "https://nla.gov.au/nla.obj-1731489719",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1977-10-22|Morgan",
+      "fragments": [
+        "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference ‘if a Federal election were held today.’ All except four percent answered as in the last line of this table.",
+        "October 15, 22 44 2 44 1 6 3"
+      ],
+      "fragment": "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference ‘if a Federal election were held today.’ All except four percent answered as in the last line of this table."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "155045492",
+      "aid": 173148971,
+      "id": "P16_TB00006",
+      "kind": "verbatim-quotation",
+      "for": "1977-10-22|Morgan",
+      "text": "October 15, 22 44 2 44 1 6 3"
+    }
+  ]
+}

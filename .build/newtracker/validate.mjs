@@ -727,10 +727,24 @@ export function validate(D) {
         errors.push({ type: "fieldwork-dates", poll: where, detail: `dateStart ${p.dateStart} must be a real day no later than ${p.date}` });
       if (p.und != null && !(Number.isFinite(p.und) && p.und >= 0 && p.und <= 30))
         errors.push({ type: "und-range", poll: where, detail: `und = ${p.und} (bounds 0–30; printed historical undecided only)` });
-      if (p.undBasis != null && p.undBasis !== "raw")
-        errors.push({ type: "und-basis", poll: where, detail: `undBasis = ${p.undBasis} (only raw)` });
-      if (p.undBasis === "raw" && (!p.raw || !Number.isFinite(p.raw.alp) || !Number.isFinite(p.raw.lnp) || p.und == null))
-        errors.push({ type: "und-basis", poll: where, detail: "raw undecided requires its raw primaries and und share" });
+      if (p.undBasis != null && !["raw", "decided", "partial"].includes(p.undBasis))
+        errors.push({ type: "und-basis", poll: where, detail: `undBasis = ${p.undBasis} (expected raw, decided or partial)` });
+      if (p.undBasis != null && (!p.raw || p.und == null))
+        errors.push({ type: "und-basis", poll: where, detail: "a named undecided basis requires its raw undecided share and primary figures" });
+      if (p.undBasis && p.raw) {
+        const reported = p.raw.alp == null && p.raw.lnp == null ? p : p.raw;
+        const primarySum = ["alp", "lnp", "dem", "dlp", "onp", "grn", "oth", "ap"].reduce((n, k) => n + (reported[k] ?? 0), 0);
+        if (!Number.isFinite(reported.alp) && !Number.isFinite(reported.lnp))
+          errors.push({ type: "und-basis", poll: where, detail: "an undecided basis requires at least one reported major-party share" });
+        if (p.undBasis === "raw" && (!Number.isFinite(p.raw.alp) || !Number.isFinite(p.raw.lnp)))
+          errors.push({ type: "und-basis", poll: where, detail: "a raw basis requires both reported raw major-party shares" });
+        if (p.undBasis === "raw" && Math.abs(primarySum + p.und - 100) >= 0.05)
+          errors.push({ type: "und-basis", poll: where, detail: `raw primaries plus undecided must total 100 (${primarySum}+${p.und})` });
+        if (p.undBasis === "decided" && (Math.abs(primarySum - 100) >= 0.05 || p.oth == null || !p.sourceNote?.includes("already total 100")))
+          errors.push({ type: "und-basis", poll: where, detail: `decided primaries must total 100 with the undecided share outside them (${primarySum}+${p.und})` });
+        if (p.undBasis === "partial" && (p.oth != null || primarySum > 100 || !p.sourceNote?.includes("Incomplete party cohorts")))
+          errors.push({ type: "und-basis", poll: where, detail: "partial undecided needs genuinely missing cohorts, never an invented residual Other" });
+      }
       if (p.sample != null && !(Number.isInteger(p.sample) && p.sample > 0))
         errors.push({ type: "sample-shape", poll: where, detail: `sample = ${p.sample}` });
       if (p.sampleEff != null && (!(p.sampleEff > 0) || p.sampleEff > p.sample))

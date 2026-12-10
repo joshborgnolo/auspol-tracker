@@ -1,0 +1,60 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1336596040",
+  "section": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
+  "publicUrl": "https://nla.gov.au/nla.obj-1617370667",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1974-04-25|Morgan",
+      "fragments": [
+        "In the latest poll on the standing of the parties, 47 percent of those interviewed said they would vote Labor. Forty-six percent would vote Liberal-Country Party, three percent DLP and Australia Party and one percent would vote for other groups",
+        "HOUSE OF REPRESENTATIVES",
+        "Morgan Gallup Polls:",
+        "April: Mid 45 4 46 4 1 Late 46 3 47 3 1."
+      ],
+      "fragment": "April: Mid 45 4 46 4 1 Late 46 3 47 3 1."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "133704217",
+      "aid": 161737066,
+      "id": "P21_TB00008",
+      "kind": "verbatim-quotation",
+      "for": "1974-04-25|Morgan",
+      "text": "In the latest poll on the standing of the parties, 47 percent of those interviewed said they would vote Labor. Forty-six percent would vote Liberal-Country Party, three percent DLP and Australia Party and one percent would vote for other groups"
+    },
+    {
+      "pgid": "133704217",
+      "aid": 161737066,
+      "id": "P21_TB00008",
+      "kind": "verbatim-quotation",
+      "for": "1974-04-25|Morgan",
+      "text": "HOUSE OF REPRESENTATIVES"
+    },
+    {
+      "pgid": "133704217",
+      "aid": 161737066,
+      "id": "P21_TB00008",
+      "kind": "verbatim-quotation",
+      "for": "1974-04-25|Morgan",
+      "text": "Morgan Gallup Polls:"
+    },
+    {
+      "pgid": "133704217",
+      "aid": 161737066,
+      "id": "P21_TB00008",
+      "kind": "national-vi-table",
+      "text": "HOUSE OF REPRESENTATIVES\nL-CP DLP ALP AP Ind\n% % % % %\nElections:\n1969 43 6 47 1 3\n1972 41 5 50 2 2\nMorgan Gallup Polls:\nDec 49 3 43 4 1\nJan 46 3 46 3 2\nApril:\nMid 45 4 46 4 1\nLate 46 3 47 3 1\nThe same people were also asked how\nthey would vote at a Senate election.\nThe Liberal-Country Party had a\nSenate vote of 45 percent and DLP had 5\npercent, making a total of 50 percent for\nL-CP and DLP, who usually exhange\npreferences. The ALP at 44 percent and\nAP at 4 percent had 48 percent, and 2\npercent were for independents.\nSENATE ELCTIONS\nL-CP DLP ALP AP Ind\n% % % % %\n1953 44 _ 54 - 2\n1964 46 8 45 - 1\n1967 43 10 45 - 2\n1970 38 11 42 3 6\nMorgan Gallup Polls:\nFeb: 47 4 42 5 2\nMarch:\nEarly 46 3 45 4 2\nLate 47 3 45 4 1\nApril:\nEarly 46 4 45 4 1\nMid 45 5 45 3 2\nLate 45 5 44 4 2\nAnother Morgan Gallup Poll which will\nrecord the effect of policy speeches on\nvoting intentions will be published in The\nBulletin next week.\nWhile Prime Minister Whitlam’s\npopularity remained steady at 51 percent\nin the period up to his policy speech,"
+    },
+    {
+      "pgid": "133704243",
+      "aid": 161737066,
+      "id": "P22_TB00004",
+      "kind": "national-vi-table",
+      "text": "House of Representatives and of the\nparliaments of the States are chosen\ndirectly and democratically by the\npeople:\nYes No Undecided\n% % %\nApril:\nEarly 62 21 17\nMid 56 25 19\nLate 59 22 19"
+    }
+  ]
+}

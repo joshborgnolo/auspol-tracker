@@ -1,0 +1,388 @@
+{
+  "inspected": [
+    {
+      "sourceId": "web-Australian-Broadcasting-Corporation-The-World-Today-2001-02-13-abc-worldtoday-s245928",
+      "date": "2001-02-11",
+      "firm": "Newspoll",
+      "auditState": "clean through the deterministic Newspoll archive proof; the alternate ABC quotation has a supplemental lnp=39 failure",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Australian-Broadcasting-Corporation-The-World-Today-2001-02-13-abc-worldtoday-s245928.html",
+      "finding": "The transcript separates ACNielsen 43/35 with One Nation 6 from Newspoll 47/39. Only the latter belongs to this row. The archive's 11 February 2001 column supplies the fieldwork-end key and the full minor-party cells; the transcript supplies no sample or fieldwork date."
+    },
+    {
+      "sourceId": "web-Australian-Broadcasting-Corporation-The-World-Today-2001-09-04-abc-worldtoday-s357765",
+      "date": "2001-09-02",
+      "firm": "Newspoll",
+      "auditState": "clean, including the alternate ABC quotation",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Australian-Broadcasting-Corporation-The-World-Today-2001-09-04-abc-worldtoday-s357765.html",
+      "finding": "No change is needed. The exact sentence 'News Poll and The Australian though, has the Coalition well ahead. 45 per cent to the ALP, 39, after Mr Howard's Coalition gained 5 points in just a week.' is Newspoll primary support. The preceding Fairfax ACNielsen discussion is explicitly two-party preferred and supplies neither this row's 2PP nor its primary figures. 'Today's public opinion polls' in the broadcast dated Tuesday, 4 September 2001 supports published=2001-09-04 only. The exact 45/39 archive row supports the 2 September fieldwork end; sample and dateStart remain null."
+    },
+    {
+      "sourceId": "web-Tehran-Times-2002-10-23-tehran-times-91924",
+      "date": "2002-10-20",
+      "firm": "Newspoll",
+      "auditState": "clean, including the alternate Tehran Times quotation",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Tehran-Times-2002-10-23-tehran-times-91924.html",
+      "finding": "No party-figure change is needed. The retained article prints Coalition 47 and Labor 34 and says the poll 'showed Tuesday' in its Wednesday, 23 October 2002 report, establishing release day 22 October rather than using that Wednesday as fieldwork. It does not name Newspoll. The already-cited public CNSNews report was fetched read-only and independently attributes the identical 47/34 movements to 'A Newspoll public opinion survey, published in The Australian newspaper': 'Backing for Howard's ruling federal coalition leapt by six points to 47 - the highest in a year - while Crean's Labor Party fell five points to 34.' CNSNews's migration-era 7 July 2008 page date is not publication evidence. The archive's exact 47/34 column supplies 20 October 2002 as fieldwork end. Sample, dateStart and published 2PP remain null."
+    },
+    {
+      "sourceId": "web-Tehran-Times-2002-11-20-tehran-times-93741",
+      "date": "2002-11-17",
+      "firm": "Newspoll",
+      "auditState": "clean; rechecked specifically for the literal sample and for fieldwork-versus-publication timing",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Tehran-Times-2002-11-20-tehran-times-93741.html",
+      "finding": "The literal text is '59 percent of the 1,200 voters polled', in the same report that names The Australian's last-weekend Newspoll and later prints Labor 37/Coalition 45. It is not a temporary report label and is not the separate Labor-MP leadership survey mentioned at the end. The archive's exact 45/37 17 November column plus 'conducted last weekend' supports Sunday, 17 November as fieldwork end; no start day is printed. The Wednesday, 20 November article's 'showed Tuesday' establishes published=2002-11-19 separately."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away",
+      "date": "2004-08-08",
+      "firm": "Galaxy",
+      "auditState": "failed: oth=17 is absent from the claimed quotation",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-.html",
+      "finding": "The national report prints Coalition 47, Labor 36 and Coalition 54-46 only. There is no printed total Other, Greens, One Nation, Democrats or undecided share. 'About 1000 respondents' is not an exact n. Elsewhere the article identifies OmniTalk as Galaxy Research, while its Eden-Monaro 400+600 sample details belong to a different electorate poll."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls",
+      "date": "2004-08-22",
+      "firm": "Galaxy",
+      "auditState": "failed: oth=18 is absent from the claimed quotation",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-poll.html",
+      "finding": "The new Galaxy wave is Coalition 43/Labor 39 with a two-party-preferred dead heat; 47/36 and 54-46 are explicitly 'Last fortnight'. No total Other or Galaxy minor-party split is printed. The Saulwick Democrats 10 and Greens 12 elsewhere in the article, and the McNair Parramatta figures, belong to other polls. The already-cited public Crikey report independently prints 'August 20-22, 996 people were polled by Galaxy', but Crikey is not a retained source in captured-sources.json."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one",
+      "date": "2004-09-07",
+      "firm": "Galaxy",
+      "auditState": "failed: quotation differs from retained HTML; oth=15 is also unsupported",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one.html",
+      "finding": "The retained text has 'no exception .' with a space before the full stop. The national Galaxy figures are Coalition 46/Labor 39/Coalition 52-48. No Other, minor-party, undecided, sample or fieldwork window is printed. The 7 September release/measure key is not fieldwork evidence."
+    }
+  ],
+  "repairs": [
+    {
+      "sourceId": "web-Australian-Broadcasting-Corporation-The-World-Today-2001-02-13-abc-worldtoday-s245928",
+      "date": "2001-02-11",
+      "firm": "Newspoll",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "The A.C. Nielsen poll shows Labor leading the Coalition 43 per cent to 35, a two per cent rise for Labor, and a four per cent fall for the Coalition, with One Nation running at six per cent.",
+        "The news poll has Labor's primary vote up five per cent to 47, and the Coalition down five to 39",
+        "Broadcast Tuesday, 13 February 2001",
+        "Fearful of a repeat of the Western Australian Coalition's drubbing, the Howard Government is trying out multiple strategies, with two opinion polls out today showing the Coalition's primary vote is dropping."
+      ],
+      "evidenceUrl": "https://www.abc.net.au/worldtoday/archive/articles/2001/02/13/s245928.htm",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Australian-Broadcasting-Corporation-The-World-Today-2001-02-13-abc-worldtoday-s245928.html",
+      "dateAndScope": "National Newspoll primary vote, alp=47 and lnp=39. End the second fragment immediately after 39, omitting only its following sentence full stop; that is an exact contiguous fragment and avoids losing a sentence-final integer during numeric verification. Do not import ACNielsen's separately printed 43/35 or One Nation 6. The archive column headed 11/02/2001 deterministically matches all six Newspoll primary cells and supplies the Sunday fieldwork end. ABC establishes only that the two polls were out on 13 February: published=2001-02-13, not a fieldwork date. dateStart and sample remain null.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "alp": 47,
+        "lnp": 39,
+        "sample": null,
+        "published2pp": null,
+        "published": "2001-02-13"
+      },
+      "optionalChanges": {
+        "sample": null,
+        "published": "2001-02-13",
+        "dateStart": null
+      }
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away",
+      "date": "2004-08-08",
+      "firm": "Galaxy",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Posted on Wednesday, August 11, 2004",
+        "One day later came a sequel to the poll of a fortnight earlier, a full national survey of about 1000 respondents taken just last weekend.",
+        "The result: a thumping 47 per cent for the Coalition with Labor flat-lining on 36 per cent, despite Mark Latham’s efforts on the Free Trade Agreement. On two-party preferred the Coalition led 54-46",
+        "Although the Telegraph is doing little to promote the fact, OmniTalk is a brand name of a division of market research firm Galaxy Marcoms called Galaxy Research."
+      ],
+      "evidenceUrl": "https://www.pollbludger.net/2004/08/11/a-galaxy-far-far-away/",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-.html",
+      "dateAndScope": "A full national OmniTalk/Galaxy survey, not the separate Eden-Monaro exercise. Coalition=47, Labor=36 and the explicitly Coalition-order 54-46 pair give tpp_lnp=54 and tpp_alp=46. The report dated Wednesday, 11 August says 'taken just last weekend', locating the 7-8 August weekend and supporting Sunday, 8 August as the end key; dateStart stays null because no interviewing span is stated. published=2004-08-11 is report-publication metadata only. 'About 1000' does not justify sample=1000, so sample stays null.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "alp": 36,
+        "lnp": 47,
+        "tpp_alp": 46,
+        "tpp_lnp": 54,
+        "sample": null,
+        "published": "2004-08-11"
+      },
+      "computedSum": {
+        "expression": "100 - 47 - 36 = 17",
+        "printedInputs": [
+          "Coalition 47 per cent",
+          "Labor 36 per cent"
+        ],
+        "result": 17,
+        "fileAs": null,
+        "reason": "This is only a completeness residual. The source never prints Other=17 and supplies no minor-party or undecided allocation. It is not valid oth or raw.oth evidence, and no raw allocation is permitted."
+      },
+      "optionalChanges": {
+        "oth": null,
+        "raw": {
+          "oth": null,
+          "und": null
+        },
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "sample": null,
+        "dateStart": null,
+        "published": "2004-08-11",
+        "allocated": false
+      }
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls",
+      "date": "2004-08-22",
+      "firm": "Galaxy",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Posted on Tuesday, August 24, 2004",
+        "Newcomer Galaxy Research has today redeemed itself slightly with a new federal poll after its roguish-looking effort of a fortnight ago, though its results continue to favour the Coalition by about 3 per cent compared with its more established rivals.",
+        "Last fortnight it found that despite Mark Latham’s FTA coup the Coalition primary vote lead had blown out to 47 to 36 per cent, putting them ahead 54-46 on two-party preferred.",
+        "This time the Coalition are on 43 per cent against Labor’s 39 with a two-party preferred dead heat."
+      ],
+      "evidenceUrl": "https://www.pollbludger.net/2004/08/24/some-opinion-polls/",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-poll.html",
+      "dateAndScope": "National Galaxy primary support Coalition=43/Labor=39 and a verbal two-party-preferred dead heat, converted only for the paired fields to tpp_alp=50/tpp_lnp=50; 47/36 and 54-46 are expressly the previous wave. Poll Bludger's 'today' on 24 August supports published=2004-08-24, not fieldwork. The separate Crikey supplement in the following repair entry is the only evidence for dateStart=2004-08-20, date=2004-08-22 and sample=996. The Poll Bludger page alone does not print those metadata, so its own candidate sample must be null rather than 996.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "alp": 39,
+        "lnp": 43,
+        "tpp_alp": 50,
+        "tpp_lnp": 50,
+        "tppEvidence": "dead heat (verbal tie, not printed numerals 50 and 50)",
+        "sample": null,
+        "published": "2004-08-24"
+      },
+      "computedSum": {
+        "expression": "100 - 43 - 39 = 18",
+        "printedInputs": [
+          "Coalition 43 per cent",
+          "Labor 39"
+        ],
+        "result": 18,
+        "fileAs": null,
+        "reason": "The source does not print Other=18 or a Galaxy minor-party/undecided split. In particular, the Saulwick Democrats 10 and Greens 12 elsewhere on the page are not Galaxy figures. The residual cannot be filed as oth or raw.oth and permits no raw allocation."
+      },
+      "optionalChanges": {
+        "oth": null,
+        "raw": {
+          "oth": null,
+          "und": null
+        },
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "sample": null,
+        "dateStart": "2004-08-20",
+        "published": "2004-08-24",
+        "allocated": false
+      }
+    },
+    {
+      "sourceId": "public-Crikey-2004-08-26-whos-polling-who (not present in captured-sources.json)",
+      "date": "2004-08-22",
+      "firm": "Galaxy",
+      "verdict": "needs-adjudication",
+      "quoteFragments": [
+        "Last weekend – August 20-22, 996 people were polled by Galaxy. The poll doesn’t state where the samples were taken, just that the “poll has been weighted to reflect the Australian population” – and the poll found 47% believed Howard lied over Children Overboard, but only 32% of those polled say it will influence their vote. Sixteen per cent of Coalition voters replies yes to the question: “do you think the way John Howard handled the issue will or will not influence your vote at the next election”."
+      ],
+      "evidenceUrl": "https://www.crikey.com.au/2004/08/26/whos-polling-who/",
+      "retainedHtml": null,
+      "retrieval": "Fetched read-only on 10 December 2026; this URL was already cited in the audit entry's corroboration. No new source discovery, browser session or local evidence file was used.",
+      "dateAndScope": "Supplementary fieldwork/sample evidence only, not a second poll and not a source for Galaxy's major-party or 2PP figures. The literal wording establishes fieldwork 20-22 August (end Sunday, 22 August) and n=996. The later 47%, 32% and 16% in the deliberately extended fragment concern a Children Overboard issue question and are included only to make clear that they are not voting-intention components; none is filed. Crikey's own publication day is 26 August 2004, while Poll Bludger independently establishes the Galaxy release day as 24 August. This supplement is needs-adjudication solely because it is not one of the retained, hash-recorded captures; do not transfer its sample into the Poll Bludger quotation.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "sample": 996,
+        "dateStart": "2004-08-20",
+        "date": "2004-08-22",
+        "published": null
+      },
+      "optionalChanges": {
+        "sample": 996,
+        "dateStart": "2004-08-20",
+        "date": "2004-08-22",
+        "published": null
+      }
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one",
+      "date": "2004-09-07",
+      "firm": "Galaxy",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Posted on Tuesday, September 7, 2004",
+        "The polls conducted for the Daily Telegraph by Galaxy Research over the past two months have consistently painted an unusually sunny picture for the Coalition, and today’s is no exception .",
+        "However it’s interesting how it mirrors Newspoll, putting the Coalition one point higher on 46 per cent and Labor one point lower on 39",
+        "Somehow this two-point primary vote difference transfers to four on two-party preferred, which is to say that Galaxy has the Coalition ahead 52-48"
+      ],
+      "evidenceUrl": "https://www.pollbludger.net/2004/09/07/and-another-one/",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one.html",
+      "dateAndScope": "National Daily Telegraph/Galaxy primary support Coalition=46/Labor=39 and Coalition-order 52-48, hence tpp_lnp=52/tpp_alp=48. Preserve the retained space in 'no exception .'; end the next two fragments before their sentence full stops so the terminal 39 and 48 remain exact text without decimal-style numeric suppression. No fieldwork window or sample is reported. Keep date=2004-09-07 only as the sourced release/measure date allowed by the research schema, with dateStart and sample null; published=2004-09-07 is separate publication-day metadata and must never be described as fieldwork support.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "alp": 39,
+        "lnp": 46,
+        "tpp_alp": 48,
+        "tpp_lnp": 52,
+        "sample": null,
+        "published": "2004-09-07"
+      },
+      "computedSum": {
+        "expression": "100 - 46 - 39 = 15",
+        "printedInputs": [
+          "Coalition 46 per cent",
+          "Labor 39"
+        ],
+        "result": 15,
+        "fileAs": null,
+        "reason": "The arithmetic residual is not a printed Other=15. There is no Galaxy minor-party or undecided breakdown, so oth and raw.oth must be null and no raw allocation can be constructed."
+      },
+      "optionalChanges": {
+        "oth": null,
+        "raw": {
+          "oth": null,
+          "und": null
+        },
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "sample": null,
+        "dateStart": null,
+        "published": "2004-09-07",
+        "allocated": false,
+        "measurementUncertainty": "2004-09-07 is a sourced publication/measure-date key only. Fieldwork start and end, sample and uncommitted share are unknown; published=2004-09-07 is separate release metadata, not fieldwork evidence."
+      }
+    },
+    {
+      "sourceId": "web-Tehran-Times-2002-11-20-tehran-times-93741",
+      "date": "2002-11-17",
+      "firm": "Newspoll",
+      "verdict": "quote-fix",
+      "quoteFragments": [
+        "Politics November 20, 2002 - 0:0 SYDNEY -- At a time of heightened global tensions, Prime Minister John Howard is dominating Australian politics, overshadowing his own heir apparent as well as his labor rival, a newspoll showed Tuesday.",
+        "The Australian's newspoll conducted last weekend",
+        "Howard was considered a better prime minister by 59 percent of the 1,200 voters polled, compared with 19 percent for Crean.",
+        "Support for labor had risen from a month-long slump, up from 34 to 37 percent, but Howard's conservative coalition, on 45 percent, still enjoyed a clear lead over Labor."
+      ],
+      "evidenceUrl": "https://www.tehrantimes.com/news/93741/PM-Dominating-Australian-Politics-During-Time-of-Global-Crisis",
+      "retainedHtml": "/private/tmp/auspol-1970-2004.L4Pbyx/data/historical-polls/web/web-Tehran-Times-2002-11-20-tehran-times-93741.html",
+      "dateAndScope": "The report itself attributes the poll to The Australian's Newspoll, says it was conducted 'last weekend', and prints national Labor=37/Coalition=45. Its literal n is 1,200 in the preferred-PM sentence; that sentence and the voting-intention sentence refer to the same national poll, while the later Labor-MP survey is separate. The archive's 17/11/2002 column deterministically matches Coalition 45/ALP 37 (and all minor cells), so 'last weekend' plus that exact match supports Sunday, 17 November as fieldwork end. It does not evidence a start day. In the Wednesday, 20 November report, 'showed Tuesday' establishes published=2002-11-19; neither 19 nor 20 November may be substituted for fieldwork.",
+      "otherComponents": {},
+      "verifiedFigures": {
+        "alp": 37,
+        "lnp": 45,
+        "sample": 1200,
+        "published2pp": null,
+        "published": "2002-11-19"
+      },
+      "optionalChanges": {
+        "sample": 1200,
+        "published": "2002-11-19",
+        "dateStart": null
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "sourceId": "web-Australian-Broadcasting-Corporation-The-World-Today-2001-02-13-abc-worldtoday-s245928",
+      "date": "2001-02-11",
+      "firm": "Newspoll",
+      "fields": [
+        "sample",
+        "dateStart"
+      ],
+      "reason": "Neither is stated in the ABC transcript. The nulls do not affect the independently proven archive row; do not fill either from the ACNielsen poll or from published=2001-02-13."
+    },
+    {
+      "sourceId": "web-Australian-Broadcasting-Corporation-The-World-Today-2001-09-04-abc-worldtoday-s357765",
+      "date": "2001-09-02",
+      "firm": "Newspoll",
+      "fields": [
+        "sample",
+        "dateStart",
+        "published2pp"
+      ],
+      "reason": "The ABC transcript gives none of these for Newspoll. ACNielsen's two-party-preferred commentary is not a substitute."
+    },
+    {
+      "sourceId": "web-Tehran-Times-2002-10-23-tehran-times-91924",
+      "date": "2002-10-20",
+      "firm": "Newspoll",
+      "fields": [
+        "sample",
+        "dateStart",
+        "published2pp"
+      ],
+      "reason": "None is printed in the retained Tehran Times article or the cited CNSNews attribution. The archive's matching row supplies fieldwork end, not these missing details."
+    },
+    {
+      "sourceId": "web-Tehran-Times-2002-11-20-tehran-times-93741",
+      "date": "2002-11-17",
+      "firm": "Newspoll",
+      "fields": [
+        "dateStart",
+        "published2pp"
+      ],
+      "reason": "Last weekend does not prove an exact interviewing start and the article supplies no 2PP pair. Its leadership and approval percentages are not voting intention."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-11-Poll-Bludger-permalink-2004-08-11-a-galaxy-far-far-away",
+      "date": "2004-08-08",
+      "firm": "Galaxy",
+      "fields": [
+        "sample",
+        "dateStart",
+        "dem",
+        "dlp",
+        "onp",
+        "grn",
+        "oth",
+        "raw.oth",
+        "raw.und"
+      ],
+      "reason": "Only an approximate 'about 1000' and the two major parties/2PP are printed. No exact n, daily fieldwork start, total Other, named minor component or undecided allocation is available."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-08-24-Poll-Bludger-permalink-2004-08-24-some-opinion-polls",
+      "date": "2004-08-22",
+      "firm": "Galaxy",
+      "fields": [
+        "dem",
+        "dlp",
+        "onp",
+        "grn",
+        "oth",
+        "raw.oth",
+        "raw.und",
+        "retained Crikey capture"
+      ],
+      "reason": "No Galaxy total Other, minor-party component or undecided split is printed. The public Crikey text fully supports 20-22 August and n=996, but it is outside the seven retained captures and has no recorded input hash. A filer that requires retained, hash-checked evidence for every metadata source should hold sample/dateStart until Crikey is captured through its normal process, rather than pretending Poll Bludger prints 996; this caveat does not alter the null Other/minor fields or the Poll Bludger party/2PP repair."
+    },
+    {
+      "sourceId": "web-The-Poll-Bludger-William-Bowe-2004-09-07-Poll-Bludger-permalink-2004-09-07-and-another-one",
+      "date": "2004-09-07",
+      "firm": "Galaxy",
+      "fields": [
+        "fieldwork start",
+        "fieldwork end",
+        "sample",
+        "dem",
+        "dlp",
+        "onp",
+        "grn",
+        "oth",
+        "raw.oth",
+        "raw.und"
+      ],
+      "reason": "Only publication-day timing and the two major parties/2PP are sourced. Keep nulls for every unprinted component and for exact fieldwork metadata; the 7 September date is a release/measure key, not a claim about interviewing."
+    }
+  ]
+}

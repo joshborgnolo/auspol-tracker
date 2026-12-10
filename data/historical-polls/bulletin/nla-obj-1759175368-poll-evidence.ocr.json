@@ -1,0 +1,82 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1599249950",
+  "section": "nla.obj-1759175368",
+  "publicUrl": "https://nla.gov.au/nla.obj-1759175368",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-07-07|Morgan",
+      "text": "Aust L-NCP ALP Dem Others"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-07-07|Morgan",
+      "text": "House of Representatives Election"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-07-07|Morgan",
+      "text": "June 30, July 7 43 50 5 2"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-08-18|Morgan",
+      "text": "Aust L-NCP ALP Dem Others"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-08-18|Morgan",
+      "text": "Aug 11,18 40 50 6 4"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-09-22|Morgan",
+      "text": "In the poll, taken on the weekends of September 15 and 22, 1852 electors throughout Australia were asked which party would receive their first preference “if a Federal election were being held today?” All except 5 percent answered as in the last line of the following table."
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-09-22|Morgan",
+      "text": "Aust L-NCP ALP Dem Others"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1979-09-22|Morgan",
+      "text": "Sept 15,22 43 49 4 4"
+    },
+    {
+      "pgid": "159927720",
+      "aid": 175917536,
+      "id": "P36_TB00009",
+      "kind": "national-vi-table",
+      "text": "House of Representatives Election\n1969 Gorton 43.4 47.0 - 9.6\n1972 Whitlam 41.5 49.6 - 8.9\n1974 Whitlam 45.7 49.3 - 5.0\n1975 Fraser 53.0 42.8 - 4.2\n1977 Fraser 48.1 39.6 9.4 2.9\nMorgan Gallup Poll\n1978 Jan 28, Feb 4 51 36 9 4\nAug 19,20 39 51 6 4\n1979 Jan 27, Feb 3 45 47 5 3\nJune 2,9 40 51 6 3\nJune 30, July 7 43 50 5 2\nAug 11,18 40 50 6 4\nAug 25,26 42 47 6 5\nSept 1,8 44 48 5 3\nSept 15,22 43 49 4 4\nWhile approval of Fraser rose to 35\npercent, his disapproval rating was 51\npercent and 14 percent were undecided."
+    }
+  ]
+}

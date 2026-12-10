@@ -1,0 +1,34 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1276582577",
+  "section": "nla.obj-1592831989",
+  "publicUrl": "https://nla.gov.au/nla.obj-1592831989",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "127662827",
+      "aid": 159283198,
+      "id": "P15_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1979-12-01|Morgan",
+      "text": "Aust. DLP/ L-NCP ALP Dem. Others"
+    },
+    {
+      "pgid": "127662827",
+      "aid": 159283198,
+      "id": "P15_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1979-12-01|Morgan",
+      "text": "Nov 24, Dec 1 43 48 5 4"
+    },
+    {
+      "pgid": "127662827",
+      "aid": 159283198,
+      "id": "P15_TB00005",
+      "kind": "national-vi-table",
+      "text": "House of Representatives Elections\n1969 Gorton 43.4 47.0 - 9.6\n1972 Whitlam 41.5 49.6 - 8.9\n1974 Whitlam 45.7 49.3 - 5.0\n1975 Fraser 53.0 42.8 - 4.2\n1977 Fraser 48.1 39.6 9.4 2.9\nMorgan Gallup Poll\n1979 Aug 11,18 40 50 6 4\nSept 29, Oct 6 42 48 6 4\nOct 13,20 41 50 6 3\nOct 27, Nov 3 44 49 5 2\nNov 10, 17 44 47 6 3\nNov 24, Dec 1 43 48 5 4\nDec 8,15 46 46 5 3"
+    }
+  ]
+}

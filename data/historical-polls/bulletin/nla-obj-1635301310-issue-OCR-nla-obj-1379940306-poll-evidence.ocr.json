@@ -1,0 +1,42 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1379940306",
+  "section": "nla.obj-1635301310 (issue OCR nla.obj-1379940306)",
+  "publicUrl": "https://nla.gov.au/nla.obj-1635301310",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "138001570",
+      "aid": 163530131,
+      "id": "P14_TB00006",
+      "kind": "verbatim-quotation",
+      "for": "1974-01-15|Morgan",
+      "text": "A Morgan Gallup Poll which interviewed 2129 people in January indicates that an election today would be extremely close."
+    },
+    {
+      "pgid": "138001570",
+      "aid": 163530131,
+      "id": "P14_TB00010",
+      "kind": "verbatim-quotation",
+      "for": "1974-01-15|Morgan",
+      "text": "MORGAN GALLUP POLLS L-CP DLP ALP AP OTHERS June 45 3 46 4 2"
+    },
+    {
+      "pgid": "138001570",
+      "aid": 163530131,
+      "id": "P14_TB00010",
+      "kind": "verbatim-quotation",
+      "for": "1974-01-15|Morgan",
+      "text": "January 46 3 46 3 2"
+    },
+    {
+      "pgid": "138001570",
+      "aid": 163530131,
+      "id": "P14_TB00010",
+      "kind": "national-vi-table",
+      "text": "L-CP DLP ALP AP OTHERS\nJune 45 3 46 4 2\nAugust 49 3 43 4 1\nOctober 48 3 43 4 2\nNovember 48 2 45 4 1\nDecember 50 3 43 3 1\nJanuary 46 3 46 3 2\nElectors’ approval of Snedden as\nOpposition Leader, which rose sharply at\nthe prices-incomes referendums, has\nslumped back to the low level of\nNovember. And Whitlam’s popularity\nwhich declined slightly at the\nreferendums has recovered to the level of\nNovember.\nWhitlam’s handling of his job was\napproved by 46 percent and disapproved\nby 37 percent while 17 percent were\nundecided."
+    }
+  ]
+}

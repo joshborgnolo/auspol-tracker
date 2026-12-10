@@ -1,0 +1,37 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1335336511",
+  "section": "nla.obj-1502171118 (issue OCR nla.obj-1335336511)",
+  "publicUrl": "https://nla.gov.au/nla.obj-1502171118",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [
+    {
+      "key": "1973-09-15|Morgan",
+      "fragments": [
+        "In an Australia-wide check of the position of the parties, the Gallup poll showed that 44 percent of those interviewed approved of the ALP while 47 percent favored the Liberal and Country Parties.",
+        "In the poll DLP and Australia Party were both supported by 4 percent",
+        "People interviewed in this poll on voting intention were also asked whether they approved or disapproved of Whitlam’s handling of his job and how they felt about Snedden’s handling of his job."
+      ],
+      "fragment": "In an Australia-wide check of the position of the parties, the Gallup poll showed that 44 percent of those interviewed approved of the ALP while 47 percent favored the Liberal and Country Parties."
+    }
+  ],
+  "scopes": [
+    {
+      "pgid": "133564298",
+      "aid": 150217111,
+      "id": "P9_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1973-09-15|Morgan",
+      "text": "In the poll DLP and Australia Party were both supported by 4 percent"
+    },
+    {
+      "pgid": "133564298",
+      "aid": 150217111,
+      "id": "P9_TB00009",
+      "kind": "verbatim-quotation",
+      "for": "1973-09-15|Morgan",
+      "text": "People interviewed in this poll on voting intention were also asked whether they approved or disapproved of Whitlam’s handling of his job and how they felt about Snedden’s handling of his job."
+    }
+  ]
+}

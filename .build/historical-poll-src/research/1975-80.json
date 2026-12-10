@@ -1,0 +1,1043 @@
+{
+  "cycles": ["1975", "1977", "1980"],
+  "inventory": "Re-read cyclePolls['1975'] (29 Morgan polls + Election), ['1977'] (42 Morgan, one ANOP, one McNair Anderson, one Saulwick + Election) and ['1980'] (51 Morgan + Election), including cyclePollBases provenance. No final-poll row is proposed for replacement or addition. Compared all three with data/bonham-additional-aeforecasts.csv, roymorgan-primary-vote.csv, the Morgan/Bonham mirror dates and cyclePollBases. The mirror has 29 Morgan rows absent from cyclePolls (4 in 1975, 10 in 1977, 15 in 1980), but is only a lead list: direct Bulletin tables supplied 28 of the 30 candidates below, while two further tables revealed waves missing from the mirror itself (7–14 Oct 1978 and 30 Jun–7 Jul 1979). The 4–5 Oct 1980 mirror row remains unresolved. The 27–28 Nov 1975 table was not counted because it is too close to the existing mirror's 29 Nov wave to declare a distinct addition safely. 1975 mirror lanes are systematically different from The Bulletin: the mirror adds DLP into L-NCP/L-CP and appears to place Australia Party in DLP; candidates below retain the literal Bulletin DLP and Australia Party split and aggregate Australia Party with printed Others/Independents only in oth. From 1979 the existing cycle convention folds DLP into oth; candidates preserve the printed DLP in raw while top-level dlp stays null. Exact table labels, not mirror MidDates, supply fieldwork dates; where prose explicitly gives a Saturday–Sunday span, the Sunday is fieldwork end. No undecided share is inferred from a residual.",
+  "candidates": [
+    {
+      "cycle": "1975",
+      "date": "1975-03-08",
+      "dateStart": "1975-03-01",
+      "firm": "Morgan",
+      "alp": 43,
+      "lnp": 49,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 43, "lnp": 49, "dem": null, "dlp": 2, "ap": 4, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1975-05-17",
+      "source": {
+        "articleId": "nla.obj-1646655466",
+        "title": "ALP gains but would still lose",
+        "publisher": "The Bulletin",
+        "date": "1975-05-17",
+        "url": "https://nla.gov.au/nla.obj-1646655466",
+        "quote": "HOUSE OF REPRESENTATIVES L-CP DLP ALP AP IND … Morgan Gallup Poll: … March 1/8 49 2 43 4 2",
+        "provenance": "Contemporary Morgan Gallup trend table; March 1/8 are the literal wave labels. L-CP is not combined with DLP. Australia Party 4 and Independents 2 are separately printed and make oth=6. No exact national sample or printed undecided figure is attached to this older row."
+      },
+      "corroboration": [
+        "The same row is reprinted as 'March 1,8 49 2 43 4 2' in The Bulletin, 5 April 1975 (nla.obj-1646187710) and 12 July 1975 (nla.obj-1646123381).",
+        "aeforecasts MidDate 1975-03-05 is absent from cyclePolls, but its LNP 51/DLP 4 lane mapping conflicts with the primary table and was not copied."
+      ],
+      "adjudication": "Unquestionably a new wave: no Morgan row exists at 1975-03-08 or at mirror MidDate 1975-03-05. Use literal L-CP 49, DLP 2, Australia Party 4 and Independents 2, not the mirror's shifted lanes. Date is the last printed wave day, 8 March; no midpoint is retained."
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-06-28",
+      "dateStart": "1975-06-21",
+      "firm": "Morgan",
+      "alp": 39,
+      "lnp": 52,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 39, "lnp": 52, "dem": null, "dlp": 3, "ap": 3, "oth": 3, "und": null},
+      "published2pp": null,
+      "published": "1975-07-12",
+      "source": {
+        "articleId": "nla.obj-1646123381",
+        "title": "The Opposition strongly favored",
+        "publisher": "The Bulletin",
+        "date": "1975-07-12",
+        "url": "https://nla.gov.au/nla.obj-1646123381",
+        "quote": "In the poll, taken on the weekends of June 21 and June 28, about 2000 people were asked their first preference ‘if the Opposition forced an election soon.’ … L-CP DLP ALP AP IND … Morgan Gallup Poll … June 21,28 52 3 39 3 3",
+        "provenance": "The report identifies the fieldwork weekends directly and prints the five national primary shares. 'About 2000' is not an exact sample and no target-wave undecided share is printed, so both remain null in the record. oth=6 is Australia Party 3 plus Independents 3."
+      },
+      "corroboration": [
+        "The row is repeated in The Bulletin, 19 July 1975 (nla.obj-1442878670), as 'June 21,28 52 3 39 3 3'.",
+        "aeforecasts MidDate 1975-06-25 has LNP 55 and DLP 3, a mirror-lane conflict; the primary table has L-CP 52, DLP 3 and Australia Party 3."
+      ],
+      "adjudication": "This is the missing Morgan wave between the existing 11 June and 6 July rows. Fieldwork ends 28 June, not the mirror's midpoint 25 June. The primary table controls the party split; DLP remains 3 and oth is 3 Australia Party + 3 Independents."
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-09-27",
+      "dateStart": "1975-09-20",
+      "firm": "Morgan",
+      "alp": 35,
+      "lnp": 57,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": 2219,
+      "allocated": false,
+      "raw": {"alp": 35, "lnp": 57, "dem": null, "dlp": 2, "ap": 3, "oth": 3, "und": 5},
+      "published2pp": null,
+      "published": "1975-10-11",
+      "source": {
+        "articleId": "nla.obj-1742987885",
+        "title": "Labor's support still stagnant",
+        "publisher": "The Bulletin",
+        "date": "1975-10-11",
+        "url": "https://nla.gov.au/nla.obj-1742987885",
+        "quote": "Of 2219 men and women interviewed, 57 percent said they would vote for the Liberal-NCP coalition at the next election. Thirty five percent said they would vote ALP, 3 percent for the Australia Party, 2 percent for the DLP and 3 percent for other groupings. Five percent had not decided which way they would vote. … Sept 20,27 57 2 35 3 3",
+        "provenance": "The current-wave prose supplies every primary, sample and an explicit 5% not-decided figure; the table dates it Sept 20,27. These are raw intentions, not an allocation. oth=6 combines printed Australia Party 3 and other groupings 3."
+      },
+      "corroboration": [
+        "The same Sept 20,27 row appears in the later Morgan trend tables.",
+        "aeforecasts MidDate 1975-09-24 is absent, but its 59 LNP/3 DLP values are not the literal primary figures."
+      ],
+      "adjudication": "A missing primary-sourced wave between 10 September and 8 October in the stored series. Exact fieldwork label 20–27 September supersedes the mirror's 24 September midpoint. Sample and undecided belong to this same current wave, not to a later reprint."
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-11-01",
+      "firm": "Morgan",
+      "alp": 43,
+      "lnp": 47,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 7,
+      "sample": 1054,
+      "allocated": false,
+      "raw": {"alp": 43, "lnp": 47, "dem": null, "dlp": 3, "ap": 3, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1975-11-15",
+      "source": {
+        "articleId": "nla.obj-1745528338",
+        "title": "Opposition still in front, but...",
+        "publisher": "The Bulletin",
+        "date": "1975-11-15",
+        "url": "https://nla.gov.au/nla.obj-1745528338",
+        "quote": "The polls show that in the last week of October electors’ support for the Liberal-NCP fell by another 2 percent to 47 percent in the week to November 1. The ALP lost 1 percent to 43 percent, while the DLP gained 2 percent to 3 percent, the Australia Party gained 1 percent to 3 percent, and independent voters remained at 4 percent. Of 1054 people interviewed, 917 said they were electors and 96 percent of them indicated their first preferences ‘if an election for the House of Representatives were being held today.’ … Nov 1 47 3 43 3 4",
+        "provenance": "Direct current-wave report and table. Total sample is 1054 people; 917 was the elector subset. The article explicitly prints 96% answering but not a '4 percent undecided' line, so raw.und is left null rather than inferred. oth=7 is Australia Party 3 plus Independents 4."
+      },
+      "corroboration": [
+        "The same table in The Bulletin, 6 December 1975 (nla.obj-1745732482) repeats November 1: 47 3 43 3 4.",
+        "aeforecasts MidDate 1975-11-01 exists only in the mirror with LNP 50/DLP 3/OTH 4 and was not used as figure authority."
+      ],
+      "adjudication": "The missing 1 November wave is directly dated by 'week to November 1', so no midpoint correction is needed. Literal L-NCP 47 and DLP 3 supersede the mirror's 50 and its minor-party mapping. The single-day label is not assigned an invented fieldwork start."
+    },
+    {
+      "cycle": "1977",
+      "date": "1976-03-06",
+      "dateStart": "1976-02-28",
+      "firm": "Morgan",
+      "alp": 41,
+      "lnp": 49,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 7,
+      "sample": 1857,
+      "allocated": false,
+      "raw": {"alp": 41, "lnp": 49, "dem": null, "dlp": 3, "ap": 2, "oth": 5, "und": null},
+      "published2pp": null,
+      "published": "1976-03-20",
+      "source": {
+        "articleId": "nla.obj-1703288132",
+        "title": "Labor clings to its loser image",
+        "publisher": "The Bulletin",
+        "date": "1976-03-20",
+        "url": "https://nla.gov.au/nla.obj-1703288132",
+        "quote": "The Morgan Gallup Poll found this in its latest post-election Australia-wide survey when it asked 1857 electors which party would receive their first preference ‘if an election were held today.’ … L-NCP DLP ALP AP Others … Morgan Gallup Poll: … Feb 28/March 6 49 3 41 2 5",
+        "provenance": "Current-wave national Morgan report with sample and target table row. Printed Others 5 and Australia Party 2 are retained separately in raw and total oth=7. No printed undecided share was found for this wave."
+      },
+      "corroboration": [
+        "Subsequent Bulletin tables repeat Feb 28/March 6: 49 3 41 2 5.",
+        "aeforecasts MidDate 1976-03-03 agrees with the major figures but supplies only a midpoint and a combined Others 7."
+      ],
+      "adjudication": "Missing Morgan wave, dated by literal 28 February/6 March labels rather than 3 March midpoint. No existing 1976-03-03 or 1976-03-06 row is duplicated. No DLP-to-Democrat substitution is made: dem is null."
+    },
+    {
+      "cycle": "1977",
+      "date": "1976-04-17",
+      "dateStart": "1976-04-10",
+      "firm": "Morgan",
+      "alp": 41,
+      "lnp": 51,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 41, "lnp": 51, "dem": null, "dlp": 2, "ap": 2, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1976-05-01",
+      "source": {
+        "articleId": "nla.obj-1646222933",
+        "title": "NSW election surprise",
+        "publisher": "The Bulletin",
+        "date": "1976-05-01",
+        "url": "https://nla.gov.au/nla.obj-1646222933",
+        "quote": "At the Federal level a Morgan Gallup Poll had the government regaining some lost ground … This poll, taken on the weekends of April 10/April 17 put the latest standing of the parties at: L-NCP DLP ALP AP Others … Morgan Gallup Poll … April 10, 17 51 2 41 2 4",
+        "provenance": "Direct table with exact weekends and national primaries. The 600 interviews mentioned later are only the NSW cross-break, not the national sample, so sample stays null. oth=6 is Australia Party 2 plus Others 4."
+      },
+      "corroboration": [
+        "The 3 July 1976 trend table (nla.obj-1644895167) repeats April 10,17: 51 2 41 2 4.",
+        "aeforecasts MidDate 1976-04-14 is not held in cyclePolls."
+      ],
+      "adjudication": "A distinct fortnightly Morgan wave missing between 31 March and 28 April. Exact end is 17 April. The national table, not the NSW 600-person subgroup or the mirror midpoint, controls sample and date fields."
+    },
+    {
+      "cycle": "1977",
+      "date": "1976-06-12",
+      "dateStart": "1976-06-05",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 50,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 1782,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 50, "dem": null, "dlp": 2, "ap": 1, "oth": 3, "und": 4},
+      "published2pp": null,
+      "published": "1976-07-03",
+      "source": {
+        "articleId": "nla.obj-1644895167",
+        "title": "Fraser would win, but lose seats",
+        "publisher": "The Bulletin",
+        "date": "1976-07-03",
+        "url": "https://nla.gov.au/nla.obj-1644895167",
+        "quote": "In this Australia-wide survey, the Morgan Gallup Poll asked 1782 electors which party would receive their first preference ‘if an election were held today.’ All but 4 percent gave answers. … L-NCP DLP ALP AP Others … June 5, 12 50 2 44 1 3",
+        "provenance": "Target current wave: national sample 1782 and an explicit 4% non-answer line. Table prints Australia Party 1 and Others 3, aggregated only into oth=4; raw retains both."
+      },
+      "corroboration": [
+        "The 17 July 1976 table (nla.obj-1645433360) repeats June 5,12: 50 2 44 1 3.",
+        "aeforecasts MidDate 1976-06-09 supplies the same majors and combined minor share."
+      ],
+      "adjudication": "Missing fortnightly Morgan wave, ending 12 June rather than mirror MidDate 9 June. Undecided is 4 solely because the source explicitly says 'All but 4 percent', not because the primary row sums to 100."
+    },
+    {
+      "cycle": "1977",
+      "date": "1976-09-18",
+      "dateStart": "1976-09-11",
+      "firm": "Morgan",
+      "alp": 43,
+      "lnp": 51,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 1880,
+      "allocated": false,
+      "raw": {"alp": 43, "lnp": 51, "dem": null, "dlp": 2, "ap": 1, "oth": 3, "und": 6},
+      "published2pp": null,
+      "published": "1976-10-09",
+      "source": {
+        "articleId": "nla.obj-1756247511",
+        "title": "Government has solid and steady support",
+        "publisher": "The Bulletin",
+        "date": "1976-10-09",
+        "url": "https://nla.gov.au/nla.obj-1756247511",
+        "quote": "In this Australia-wide survey 1880 electors were asked which party would receive their first preference ‘if an election were held today.’ All but 6 percent gave answers. … L-NCP DLP ALP AP Others … Sept 11, 18 51 2 43 1 3",
+        "provenance": "Current-wave national primary table with exact sample and explicit non-answer share. Australia Party 1 plus Others 3 gives top-level oth=4 without discarding the raw split."
+      },
+      "corroboration": [
+        "The 6 November 1976 table (nla.obj-1756606894) and 20 November table (nla.obj-1588649175) repeat Sept 11,18: 51 2 43 1 3.",
+        "aeforecasts MidDate 1976-09-15 is absent from cyclePolls."
+      ],
+      "adjudication": "Missing September Morgan wave, rekeyed to actual printed end 18 September rather than mirror MidDate 15 September. Raw undecided is the source's explicit 6%, not a residual."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-02-19",
+      "dateStart": "1977-02-12",
+      "firm": "Morgan",
+      "alp": 47,
+      "lnp": 46,
+      "dem": null,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 5,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 47, "lnp": 46, "dem": null, "dlp": 2, "ap": 2, "oth": 3, "und": null},
+      "published2pp": null,
+      "published": "1977-03-05",
+      "source": {
+        "articleId": "nla.obj-1762448214",
+        "title": "Liberal or Labor, it is touch and go",
+        "publisher": "The Bulletin",
+        "date": "1977-03-05",
+        "url": "https://nla.gov.au/nla.obj-1762448214",
+        "quote": "L-NCP DLP ALP AP Others … Morgan Gallup Poll … Jan 15,22 1977 49 2 43 2 3 Jan 29/Feb 5 44 2 47 2 5 Feb 12,19 46 2 47 2 3",
+        "provenance": "Contemporary Morgan trend table: L-NCP 46, DLP 2, ALP 47, Australia Party 2, Others 3. No sample or undecided line specific to this row was established in the read text. oth=5 is AP 2 plus Others 3."
+      },
+      "corroboration": [
+        "The 19 March 1977 (nla.obj-1765266521) and 2 April 1977 (nla.obj-1727041286) printings also give Feb 12,19: 46 2 47 2 3.",
+        "aeforecasts MidDate 1977-02-16 instead carries LNP 45; the contemporary tables consistently support 46."
+      ],
+      "adjudication": "New Morgan wave between 2 February and 3 March. Literal fieldwork end 19 February replaces mirror MidDate 16 February for this addition. Primary 46 is retained despite the mirror's one-point-lower 45; dem correctly remains null before the Democrats' debut."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-04-16",
+      "dateStart": "1977-04-09",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 47,
+      "dem": null,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 47, "dem": null, "dlp": 3, "ap": 3, "oth": 3, "und": null},
+      "published2pp": null,
+      "published": "1977-05-28",
+      "source": {
+        "articleId": "nla.obj-1727609291",
+        "title": "Good news for ALP, bad news for Whitlam",
+        "publisher": "The Bulletin",
+        "date": "1977-05-28",
+        "url": "https://nla.gov.au/nla.obj-1727609291",
+        "quote": "L-NCP DLP ALP AP Others … Morgan Gallup Poll … Mar 26, Apr 2 48 3 43 3 3 Apr 9, 16 47 3 44 3 3 Apr 23,30 47 2 45 2 4 May 7, 14 44 3 46 3 4",
+        "provenance": "Retrospective Morgan table gives the target row unambiguously as L-NCP 47, DLP 3, ALP 44, Australia Party 3, Others 3. The sample and undecided belongs to the newer 7/14 May wave and is deliberately not borrowed."
+      },
+      "corroboration": [
+        "The 30 April 1977 report says L-NCP 47, ALP 44 and other parties 9, matching the target table in aggregate (nla.obj-1727360639).",
+        "The 11 June 1977 table (nla.obj-1727957250) repeats Apr 9,16: 47 3 44 3 3."
+      ],
+      "adjudication": "Missing April Morgan wave; end 16 April rather than mirror MidDate 13 April. Australia Party 3 and Others 3 make oth=6. No Democrat share is inserted before the party's debut."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-07-09",
+      "dateStart": "1977-07-02",
+      "firm": "Morgan",
+      "alp": 41,
+      "lnp": 44,
+      "dem": 7,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 6,
+      "sample": 1920,
+      "allocated": false,
+      "raw": {"alp": 41, "lnp": 44, "dem": 7, "dlp": 2, "ap": 2, "oth": 4, "und": 5},
+      "published2pp": null,
+      "published": "1977-07-30",
+      "source": {
+        "articleId": "nla.obj-1728708087",
+        "title": "Public Opinion",
+        "publisher": "The Bulletin",
+        "date": "1977-07-30",
+        "url": "https://nla.gov.au/nla.obj-1728708087",
+        "quote": "In a recent Australia-wide Morgan Gallup Poll, 1920 electors were asked which party would receive their first preference ‘if an election were held today.’ All except 5 percent answered … L-NCP DLP ALP AP Aust Others Dem … July 2, 9 44 2 41 2 7 4",
+        "provenance": "Current-wave national sample and explicit 5% undecided. Literal L-NCP 44, DLP 2, ALP 41, Australia Party 2, Australian Democrats 7, Others 4. Top-level oth=6 combines AP 2 and Others 4 only."
+      },
+      "corroboration": [
+        "The 6 August 1977 table (nla.obj-1728617814) repeats July 2,9: 44 2 41 2 7 4.",
+        "aeforecasts MidDate 1977-07-06 combines AP and Others into 6 and is absent from cyclePolls."
+      ],
+      "adjudication": "A distinct early-July Morgan wave between 22 June and 20 July, with both DLP and the new Australian Democrats explicitly itemised. Date is table-labelled 9 July; undecided comes from the same target-wave report."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-08-13",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 43,
+      "dem": 7,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 43, "dem": 7, "dlp": 3, "ap": 1, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1977-10-08",
+      "source": {
+        "articleId": "nla.obj-1731149053",
+        "title": "Government and Opposition are neck-and-neck",
+        "publisher": "The Bulletin",
+        "date": "1977-10-08",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
+        "quote": "MORGAN GALLUP POLL L-NCP DLP ALP AP Aust Others Dem … July 30, Aug 6 43 3 44 1 6 3 Aug 13 43 3 44 1 7 2 Aug 20,27 40 2 45 2 8 3",
+        "provenance": "The later retrospective table separates 13 August from both the 30 July/6 August and 20/27 August waves. Its row is L-NCP 43, DLP 3, ALP 44, Australia Party 1, Democrats 7, Others 2. No separate-wave sample is assigned."
+      },
+      "corroboration": [
+        "The 5 November 1977 table (nla.obj-1731489719) repeats the distinct row 'August 13 43 3 44 1 7 2'.",
+        "The 3 September 1977 table's merged 'Aug 13,20 41 3 45 1 7 3' was not used; the later separated table is the determining print."
+      ],
+      "adjudication": "This wave is not the already-held 3 August or 24 August Morgan rows. The determining 8 October table explicitly separates and dates it 13 August, matching mirror MidDate 1977-08-13 but supplying direct fieldwork and party evidence."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-09-24",
+      "dateStart": "1977-09-17",
+      "firm": "Morgan",
+      "alp": 43,
+      "lnp": 43,
+      "dem": 7,
+      "dlp": 3,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 1885,
+      "allocated": false,
+      "raw": {"alp": 43, "lnp": 43, "dem": 7, "dlp": 3, "ap": 1, "oth": 3, "und": 5},
+      "published2pp": null,
+      "published": "1977-10-08",
+      "source": {
+        "articleId": "nla.obj-1731149053",
+        "title": "Government and Opposition are neck-and-neck",
+        "publisher": "The Bulletin",
+        "date": "1977-10-08",
+        "url": "https://nla.gov.au/nla.obj-1731149053",
+        "quote": "In this Australia-wide poll, 1885 electors were asked which party would receive their first preference ‘if an election were held today.’ All except 5 percent answered as in the last line of this table … Sept 17,24 43 3 43 1 7 3",
+        "provenance": "Current-wave primary table with national sample and explicit undecided. L-NCP 43, DLP 3, ALP 43, Australia Party 1, Australian Democrats 7, Others 3; oth is 1+3."
+      },
+      "corroboration": [
+        "The 5 November 1977 table prints Sept. 17,24: 43 3 43 1 7 3 (nla.obj-1731489719).",
+        "aeforecasts MidDate 1977-09-21 has the same figures but no primary-source sample in cyclePolls."
+      ],
+      "adjudication": "Missing late-September Morgan wave, dated 24 September by its printed row rather than mirror midpoint 21 September. It is distinct from the similarly valued 13 August row by fieldwork dates and table sequence."
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-10-22",
+      "dateStart": "1977-10-15",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 44,
+      "dem": 6,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 1811,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 44, "dem": 6, "dlp": 2, "ap": 1, "oth": 3, "und": 4},
+      "published2pp": null,
+      "published": "1977-11-05",
+      "source": {
+        "articleId": "nla.obj-1731489719",
+        "title": "It's still neck-and-neck",
+        "publisher": "The Bulletin",
+        "date": "1977-11-05",
+        "url": "https://nla.gov.au/nla.obj-1731489719",
+        "quote": "In this latest Australia-wide Morgan Gallup Poll 1811 electors were asked which party would receive their first preference ‘if a Federal election were held today.’ All except four percent answered as in the last line of this table. … October 15, 22 44 2 44 1 6 3",
+        "provenance": "Current-wave national Morgan sample and explicit 4% non-response. Table gives L-NCP 44, DLP 2, ALP 44, Australia Party 1, Democrats 6, Others 3; raw and aggregate minors are both preserved."
+      },
+      "corroboration": [
+        "The same source also reports this was before the election-date announcement, consistent with its sequence before 30 October.",
+        "aeforecasts MidDate 1977-10-19 gives identical shares but no direct fieldwork-end evidence."
+      ],
+      "adjudication": "Missing mid-October Morgan wave between 5 and 30 October. Exact printed end 22 October replaces mirror MidDate 19 October for the new row; sample and undecided are source-literal."
+    },
+    {
+      "cycle": "1980",
+      "date": "1978-03-25",
+      "dateStart": "1978-03-18",
+      "firm": "Morgan",
+      "alp": 39,
+      "lnp": 49,
+      "dem": 8,
+      "dlp": 2,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": 1969,
+      "allocated": false,
+      "raw": {"alp": 39, "lnp": 49, "dem": 8, "dlp": 2, "ap": null, "oth": 2, "und": 5},
+      "published2pp": null,
+      "published": "1978-04-18",
+      "source": {
+        "articleId": "nla.obj-1734897793",
+        "title": "Hayden now equal with Fraser in popularity poll",
+        "publisher": "The Bulletin",
+        "date": "1978-04-18",
+        "url": "https://nla.gov.au/nla.obj-1734897793",
+        "quote": "Throughout Australia, 1969 electors were asked which party would receive their first preference ‘if another Federal election were held today.’ All except 5 percent answered, as in the last line of this table. … Morgan Gallup Poll … March 18,25 49 2 39 8 2",
+        "provenance": "Target-wave national sample, explicit 5% undecided and direct table row: L-NCP 49, DLP 2, ALP 39, Democrats 8, Others 2. No Australia Party lane is separately printed here."
+      },
+      "corroboration": [
+        "The 30 May 1978 table repeats March 18,25: 49 2 39 8 2 (nla.obj-1739020541).",
+        "aeforecasts MidDate 1978-03-22 agrees with the primary values but is only a midpoint."
+      ],
+      "adjudication": "Missing March Morgan wave, ending 25 March rather than 22 March. DLP and Democrats remain separate, as printed."
+    },
+    {
+      "cycle": "1980",
+      "date": "1978-04-22",
+      "dateStart": "1978-04-15",
+      "firm": "Morgan",
+      "alp": 41,
+      "lnp": 49,
+      "dem": 7,
+      "dlp": 1,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 41, "lnp": 49, "dem": 7, "dlp": 1, "ap": null, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1978-05-30",
+      "source": {
+        "articleId": "nla.obj-1739020541",
+        "title": "Fraser would win easily",
+        "publisher": "The Bulletin",
+        "date": "1978-05-30",
+        "url": "https://nla.gov.au/nla.obj-1739020541",
+        "quote": "Morgan Gallup Poll … Mar 18,25 49 2 39 8 2 Apr 1,8 48 1 41 7 3 Apr 15,22 49 1 41 7 2 Apr 29, May 6 50 1 39 7 3",
+        "provenance": "The retrospective national table distinctly keys 15/22 April as 49 L-NCP, 1 DLP, 41 ALP, 7 Democrats, 2 Others. The newer 29 April/6 May sample and undecided are not borrowed."
+      },
+      "corroboration": [
+        "The row is chronologically bracketed by the 1/8 April and 29 April/6 May rows in the same primary table.",
+        "aeforecasts MidDate 1978-04-19 has the same figures but is absent from cyclePolls."
+      ],
+      "adjudication": "New fortnightly wave, with printed end 22 April rather than mirror MidDate 19 April. No sample or undecided is supplied by the target-row evidence, so both remain null."
+    },
+    {
+      "cycle": "1980",
+      "date": "1978-07-15",
+      "dateStart": "1978-07-08",
+      "firm": "Morgan",
+      "alp": 42,
+      "lnp": 45,
+      "dem": 9,
+      "dlp": 1,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": 1991,
+      "allocated": false,
+      "raw": {"alp": 42, "lnp": 45, "dem": 9, "dlp": 1, "ap": null, "oth": 3, "und": null},
+      "published2pp": null,
+      "published": "1978-08-08",
+      "source": {
+        "articleId": "nla.obj-1767026959",
+        "title": "Hayden's approval rating surges up",
+        "publisher": "The Bulletin",
+        "date": "1978-08-08",
+        "url": "https://nla.gov.au/nla.obj-1767026959",
+        "quote": "In an Australia-wide survey of 1991 voters taken on the weekends of July 8 and 15 … The same survey also showed that if an election were held on either of those two weekends the government would have been returned with a reduced majority. … July 8, 15 45 1 42 9 3",
+        "provenance": "The same survey supplies national sample 1991 and the target primary row 45 L-NCP, 1 DLP, 42 ALP, 9 Democrats, 3 Others. No voting-undecided line is printed here; leader-rating undecided is not reused."
+      },
+      "corroboration": [
+        "The table also repeats the previous 24 June/1 July wave, distinguishing the target 8/15 July row.",
+        "aeforecasts MidDate 1978-07-12 has the same majors but only a combined Others 3 and a midpoint date."
+      ],
+      "adjudication": "New July Morgan wave, not a duplicate of 28 June or 9 August. Literal fieldwork end is 15 July. Sample 1991 is explicitly for the same weekends; undecided remains absent rather than inferred."
+    },
+    {
+      "cycle": "1980",
+      "date": "1978-09-30",
+      "dateStart": "1978-09-23",
+      "firm": "Morgan",
+      "alp": 47,
+      "lnp": 42,
+      "dem": 8,
+      "dlp": 1,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": 1931,
+      "allocated": false,
+      "raw": {"alp": 47, "lnp": 42, "dem": 8, "dlp": 1, "ap": null, "oth": 2, "und": 5},
+      "published2pp": null,
+      "published": "1978-10-24",
+      "source": {
+        "articleId": "nla.obj-1757739780",
+        "title": "Federal pendulum shows no swing either way",
+        "publisher": "The Bulletin",
+        "date": "1978-10-24",
+        "url": "https://nla.gov.au/nla.obj-1757739780",
+        "quote": "All except 5 percent answered as in the last line of the following table … In this poll 1931 electors throughout Australia were asked which party would receive their first preference ‘if another Federal election were held today.’ … September 23,30 42 1 47 8 2",
+        "provenance": "Current-wave national primary table with sample 1931 and explicit 5% non-response. The columns are L-NCP 42, DLP 1, ALP 47, Democrats 8 and Others 2."
+      },
+      "corroboration": [
+        "The 7 November 1978 table repeats September 23,30: 42 1 47 8 2 (issue nla.obj-1589771550).",
+        "aeforecasts MidDate 1978-09-27 agrees with the literal primary values."
+      ],
+      "adjudication": "Missing late-September wave, keyed to printed end 30 September rather than mirror MidDate 27 September. It is chronologically and numerically distinct from the 13 September and new 14 October waves."
+    },
+    {
+      "cycle": "1980",
+      "date": "1978-10-14",
+      "dateStart": "1978-10-07",
+      "firm": "Morgan",
+      "alp": 49,
+      "lnp": 42,
+      "dem": 6,
+      "dlp": 1,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": 1835,
+      "allocated": false,
+      "raw": {"alp": 49, "lnp": 42, "dem": 6, "dlp": 1, "ap": null, "oth": 2, "und": 5},
+      "published2pp": null,
+      "published": "1978-11-07",
+      "source": {
+        "articleId": "nla.obj-1742118022",
+        "title": "Two percent rise in ALP support",
+        "publisher": "The Bulletin",
+        "date": "1978-11-07",
+        "url": "https://nla.gov.au/nla.obj-1742118022",
+        "quote": "In this poll 1835 electors throughout Australia were asked which party would receive their first preference ‘if another Federal election were held today.’ All except 5 percent answered as in the last line of the following table: … MORGAN GALLUP POLL … September 23, 30 42 1 47 8 2 October 7, 14 42 1 49 6 2",
+        "provenance": "Current-wave national report: sample 1835, explicit 5% non-response, and primary row L-NCP 42, DLP 1, ALP 49, Democrats 6, Others 2. The article says support rose in early October, not a state-only NSW figure."
+      },
+      "corroboration": [
+        "Issue evidence is nla.obj-1589771550; candidate section nla.obj-1742118394 carries the corresponding article family.",
+        "This wave is absent from the aeforecasts Morgan sequence, which jumps from 27 September to 25 October."
+      ],
+      "adjudication": "An addition discovered from The Bulletin rather than the mirror. No existing or mirror Morgan row falls on 7/14 October; the nearest rows are 30 September and 25 October. Exact table dates establish 14 October as fieldwork end."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-02-03",
+      "dateStart": "1979-01-27",
+      "firm": "Morgan",
+      "alp": 47,
+      "lnp": 45,
+      "dem": 5,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": 2016,
+      "allocated": false,
+      "raw": {"alp": 47, "lnp": 45, "dem": 5, "dlp": 1, "ap": null, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1979-02-27",
+      "source": {
+        "articleId": "nla.obj-1638878363",
+        "title": "Labor maintains a slender lead over Libs",
+        "publisher": "The Bulletin",
+        "date": "1979-02-27",
+        "url": "https://nla.gov.au/nla.obj-1638878363",
+        "quote": "In this poll, 2016 electors throughout Australia were asked which party would receive their first preference ‘if another Federal election were held today.’ … MORGAN GALLUP POLL … 1979 Jan 13,20 44 1 47 5 3 Jan 27, Feb 3 45 1 47 5 2",
+        "provenance": "Target-wave national sample and direct row: L-NCP 45, DLP 1, ALP 47, Democrats 5, Others 2. Top-level follows the stored 1979 convention, folding DLP 1 into oth=3 while raw preserves DLP 1. No voting-undecided line was found."
+      },
+      "corroboration": [
+        "The 27 March 1979 table repeats Jan 27, Feb 3: 45 1 47 5 2 (nla.obj-1638987138).",
+        "aeforecasts MidDate 1979-01-31 likewise folds DLP into Others 3."
+      ],
+      "adjudication": "New wave between 17 January and 14 February. Table-labelled 3 February replaces mirror MidDate 31 January. Democrats remain dem=5; DLP is not mislabelled as Democrats, and its printed value remains visible in raw.dlp."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-03-03",
+      "dateStart": "1979-02-24",
+      "firm": "Morgan",
+      "alp": 47,
+      "lnp": 44,
+      "dem": 6,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": 2159,
+      "allocated": false,
+      "raw": {"alp": 47, "lnp": 44, "dem": 6, "dlp": 1, "ap": null, "oth": 2, "und": 5},
+      "published2pp": null,
+      "published": "1979-03-27",
+      "source": {
+        "articleId": "nla.obj-1638987138",
+        "title": "The Robinson Affair had little impact",
+        "publisher": "The Bulletin",
+        "date": "1979-03-27",
+        "url": "https://nla.gov.au/nla.obj-1638987138",
+        "quote": "In this poll, 2159 electors throughout Australia were asked which party would receive their first preference ‘if another Federal election were held today.’ All except 5 percent answered as in the last line of the following table. … Feb 24, Mar 3 44 1 47 6 2",
+        "provenance": "Current-wave national sample 2159 and explicit 5% undecided. Printed L-NCP 44, DLP 1, ALP 47, Democrats 6, Others 2; top-level oth=3 includes DLP 1 + Others 2 under the existing 1979 convention."
+      },
+      "corroboration": [
+        "The 27 February table supplies the adjacent 27 January/3 February wave and confirms this is a separate reading.",
+        "aeforecasts MidDate 1979-02-28 carries the same combined Others 3 but is only a midpoint."
+      ],
+      "adjudication": "New late-February wave with exact end 3 March, not 28 February. Raw retains DLP 1 and undecided 5; top-level DLP remains null only to match the cycle's 1979 folding convention."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-04-14",
+      "dateStart": "1979-04-07",
+      "firm": "Morgan",
+      "alp": 48,
+      "lnp": 43,
+      "dem": 6,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 48, "lnp": 43, "dem": 6, "dlp": 1, "ap": null, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1979-05-22",
+      "source": {
+        "articleId": "nla.obj-1758857152",
+        "title": "Youth vote helps maintain ALP's steady lead",
+        "publisher": "The Bulletin",
+        "date": "1979-05-22",
+        "url": "https://nla.gov.au/nla.obj-1758857152",
+        "quote": "MORGAN GALLUP POLL … 1979 Jan 27, Feb 3 45 1 47 5 2 March 10, 17 41 1 50 5 3 April 7, 14 43 1 48 6 2 April 21,28 43 1 47 6 3",
+        "provenance": "Distinct retrospective national row: L-NCP 43, DLP 1, ALP 48, Democrats 6, Others 2. The 2259 sample belongs to the newer 21/28 April wave, so it is not used. Top-level oth=3 includes DLP 1 and Others 2."
+      },
+      "corroboration": [
+        "The adjoining April rows in the same table establish that this is not the 28 March or 25 April midpoint wave.",
+        "aeforecasts MidDate 1979-04-11 has the same primary figures and is absent from cyclePolls."
+      ],
+      "adjudication": "New April wave dated 14 April by its printed row. Sample and undecided stay null because only the retrospective row, not the target-wave method text, is available. DLP is preserved in raw and not converted into a later Democrat label."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-06-09",
+      "dateStart": "1979-06-02",
+      "firm": "Morgan",
+      "alp": 51,
+      "lnp": 40,
+      "dem": 6,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": 2073,
+      "allocated": false,
+      "raw": {"alp": 51, "lnp": 40, "dem": 6, "dlp": null, "ap": null, "oth": 3, "und": 5},
+      "published2pp": null,
+      "published": "1979-07-03",
+      "source": {
+        "articleId": "nla.obj-1739168534",
+        "title": "Labor leads by 11 percent",
+        "publisher": "The Bulletin",
+        "date": "1979-07-03",
+        "url": "https://nla.gov.au/nla.obj-1739168534",
+        "quote": "In this poll 2073 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were held today?’ All except 5 percent answered as in the last line of the following table. Aust DLP/ L-NCP ALP Dem Others … June 2,9 40 51 6 3",
+        "provenance": "Current-wave national sample 2073 and explicit 5% undecided. The header now prints DLP/L-NCP jointly, so no separate DLP residual is invented; the row is L-NCP/DLP 40, ALP 51, Democrats 6, Others 3."
+      },
+      "corroboration": [
+        "The 9 October 1979 table repeats June 2,9: 40 51 6 3 (nla.obj-1759175368).",
+        "aeforecasts MidDate 1979-06-06 has the same values but only a midpoint."
+      ],
+      "adjudication": "New early-June wave, ending 9 June rather than mirror MidDate 6 June. The printed DLP/L-NCP combined header explains top-level dlp=null; there is no separate DLP figure to preserve."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-07-07",
+      "dateStart": "1979-06-30",
+      "firm": "Morgan",
+      "alp": 50,
+      "lnp": 43,
+      "dem": 5,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 50, "lnp": 43, "dem": 5, "dlp": null, "ap": null, "oth": 2, "und": null},
+      "published2pp": null,
+      "published": "1979-10-09",
+      "source": {
+        "articleId": "nla.obj-1759175368",
+        "title": "Approval of Fraser inches up",
+        "publisher": "The Bulletin",
+        "date": "1979-10-09",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
+        "quote": "Aust L-NCP ALP Dem Others … Morgan Gallup Poll … 1979 June 2, 9 40 51 6 3 June 30, July 7 43 50 5 2 July 14,21 40 52 5 3 July 28, Aug 4 40 50 6 4",
+        "provenance": "The retrospective national table distinctly identifies 30 June/7 July: L-NCP/DLP 43, ALP 50, Democrats 5, Others 2. No sample or undecided is borrowed from the adjacent 14/21 July or 25/26 August waves."
+      },
+      "corroboration": [
+        "The 11 September 1979 table repeats June 30, July 7: 43 50 5 2 (nla.obj-1739230148).",
+        "This wave is absent from the aeforecasts mirror, which jumps from 20 June to 18 July."
+      ],
+      "adjudication": "A primary-source-only addition, not merely a mirror omission repair. It sits between the held 20 June and 18 July midpoint waves and has a clearly printed 30 June/7 July weekend identity."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-08-18",
+      "dateStart": "1979-08-11",
+      "firm": "Morgan",
+      "alp": 50,
+      "lnp": 40,
+      "dem": 6,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 50, "lnp": 40, "dem": 6, "dlp": null, "ap": null, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1979-10-09",
+      "source": {
+        "articleId": "nla.obj-1759175368",
+        "title": "Approval of Fraser inches up",
+        "publisher": "The Bulletin",
+        "date": "1979-10-09",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
+        "quote": "Morgan Gallup Poll … 1979 June 30, July 7 43 50 5 2 July 14,21 40 52 5 3 July 28, Aug 4 40 50 6 4 Aug 11,18 40 50 6 4 Aug 25,26 42 47 6 5",
+        "provenance": "The separate 11/18 August row gives L-NCP/DLP 40, ALP 50, Democrats 6, Others 4. The 1122 sample and 5% undecided in this article belong to 25/26 August and are not borrowed."
+      },
+      "corroboration": [
+        "The 11 September 1979 table repeats Aug 11,18: 40 50 6 4 (nla.obj-1739230148).",
+        "aeforecasts MidDate 1979-08-12 duplicates the 1 August values but is a separate mirror row; the direct table confirms a distinct 11/18 August fieldwork."
+      ],
+      "adjudication": "New wave dated 18 August by the table, distinct from both 1 August and 25/26 August. No midpoint is used. Repeated values with the earlier wave do not make it a duplicate because the source prints separate fieldwork labels and surrounding rows."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-09-22",
+      "dateStart": "1979-09-15",
+      "firm": "Morgan",
+      "alp": 49,
+      "lnp": 43,
+      "dem": 4,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 1852,
+      "allocated": false,
+      "raw": {"alp": 49, "lnp": 43, "dem": 4, "dlp": null, "ap": null, "oth": 4, "und": 5},
+      "published2pp": null,
+      "published": "1979-10-09",
+      "source": {
+        "articleId": "nla.obj-1759175368",
+        "title": "Approval of Fraser inches up",
+        "publisher": "The Bulletin",
+        "date": "1979-10-09",
+        "url": "https://nla.gov.au/nla.obj-1759175368",
+        "quote": "All except 5 percent answered as in the last line of the following table … In this poll 1852 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today?’ … Sept 15,22 43 49 4 4",
+        "provenance": "Current-wave national sample 1852 and explicit 5% undecided, with L-NCP/DLP 43, ALP 49, Democrats 4 and Others 4 on the 15/22 September row."
+      },
+      "corroboration": [
+        "The 15 January 1980 series continues from the same Morgan tables and confirms separate dated waves around this period (nla.obj-1592831989).",
+        "aeforecasts MidDate 1979-09-19 has the same figures but is not printed fieldwork evidence."
+      ],
+      "adjudication": "Missing mid-September Morgan wave, keyed to 22 September by the printed weekend. The current article's own sample and undecided make it stronger than a mirror-only row."
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-12-01",
+      "dateStart": "1979-11-24",
+      "firm": "Morgan",
+      "alp": 48,
+      "lnp": 43,
+      "dem": 5,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": null,
+      "allocated": false,
+      "raw": {"alp": 48, "lnp": 43, "dem": 5, "dlp": null, "ap": null, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1980-01-15",
+      "source": {
+        "articleId": "nla.obj-1592831989",
+        "title": "The Libs and Labor are neck and neck",
+        "publisher": "The Bulletin",
+        "date": "1980-01-15",
+        "url": "https://nla.gov.au/nla.obj-1592831989",
+        "quote": "Aust. DLP/ L-NCP ALP Dem. Others … Morgan Gallup Poll … Oct 27, Nov 3 44 49 5 2 Nov 10, 17 44 47 6 3 Nov 24, Dec 1 43 48 5 4 Dec 8,15 46 46 5 3",
+        "provenance": "The national table specifically identifies 24 November/1 December: L-NCP/DLP 43, ALP 48, Democrats 5, Others 4. The 2051 sample and 6% undecided belong to 8/15 December, not this older row."
+      },
+      "corroboration": [
+        "The article's full election-and-trend table supplies the party order and distinguishes the row from 17 November and 15 December.",
+        "aeforecasts MidDate 1979-11-28 has the same figures but is absent from cyclePolls."
+      ],
+      "adjudication": "New late-November Morgan wave keyed 1 December by its printed table label, not mirror MidDate 28 November. Retrospective evidence establishes primaries only, hence sample and undecided remain null."
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-03-30",
+      "dateStart": "1980-03-22",
+      "firm": "Morgan",
+      "alp": 45,
+      "lnp": 47,
+      "dem": 6,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 2,
+      "sample": 1911,
+      "allocated": false,
+      "raw": {"alp": 45, "lnp": 47, "dem": 6, "dlp": null, "ap": null, "oth": 2, "und": 6},
+      "published2pp": null,
+      "published": "1980-04-22",
+      "source": {
+        "articleId": "nla.obj-1564286518",
+        "title": "Government has slight lead",
+        "publisher": "The Bulletin",
+        "date": "1980-04-22",
+        "url": "https://nla.gov.au/nla.obj-1564286518",
+        "quote": "On the weekends of March 22-23 and 29-30 a total of 1911 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today?’ Six percent of electors surveyed were undecided on how they would vote. … Aust DLP/ L-NCP ALP Dem Others … Mar 22,29 47 45 6 2",
+        "provenance": "The report explicitly establishes weekends 22–23 and 29–30 March, national sample 1911 and 6% undecided, as well as the primary row L-NCP/DLP 47, ALP 45, Democrats 6, Others 2."
+      },
+      "corroboration": [
+        "The adjacent 8/15 March and 5/12 April rows in the same trend table establish a distinct fortnight.",
+        "aeforecasts MidDate 1980-03-26 is absent from cyclePolls."
+      ],
+      "adjudication": "New late-March wave. Unlike midpoint-only rows, the determining prose gives both full weekends, so fieldwork end is Sunday 30 March rather than merely the table's final Saturday 29 March."
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-04-27",
+      "dateStart": "1980-04-19",
+      "firm": "Morgan",
+      "alp": 44,
+      "lnp": 45,
+      "dem": 7,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 4,
+      "sample": 2109,
+      "allocated": false,
+      "raw": {"alp": 44, "lnp": 45, "dem": 7, "dlp": null, "ap": null, "oth": 4, "und": null},
+      "published2pp": null,
+      "published": "1980-05-20",
+      "source": {
+        "articleId": "nla.obj-1571612100",
+        "title": "Liberals still holding slender lead",
+        "publisher": "The Bulletin",
+        "date": "1980-05-20",
+        "url": "https://nla.gov.au/nla.obj-1571612100",
+        "quote": "On the weekends of April 19, 20 and April 26, 27 a total of 2109 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today.’ … Aust. DLP/ L-NCP ALP Dem others … April 19,26 45 44 7 4",
+        "provenance": "Current-wave report with exact weekend spans, national sample 2109 and primary row L-NCP/DLP 45, ALP 44, Democrats 7, Others 4. No voting-undecided statement specific to this wave was established."
+      },
+      "corroboration": [
+        "The same report shows other parties totalling 11, exactly Democrats 7 plus Others 4.",
+        "aeforecasts MidDate 1980-04-23 has the same primary values but only a midpoint."
+      ],
+      "adjudication": "New April Morgan wave with directly established end Sunday 27 April, not 23 April. Sample is attached by the report's exact weekends; undecided stays null."
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-07-20",
+      "dateStart": "1980-07-12",
+      "firm": "Morgan",
+      "alp": 46,
+      "lnp": 46,
+      "dem": 5,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": 3,
+      "sample": 2548,
+      "allocated": false,
+      "raw": {"alp": 46, "lnp": 46, "dem": 5, "dlp": null, "ap": null, "oth": 3, "und": 8},
+      "published2pp": null,
+      "published": "1980-08-12",
+      "source": {
+        "articleId": "nla.obj-1731770809",
+        "title": "Labor closes the gap on the coalition",
+        "publisher": "The Bulletin",
+        "date": "1980-08-12",
+        "url": "https://nla.gov.au/nla.obj-1731770809",
+        "quote": "On the weekends of July 12, 13 and July 19, 20 a total of 2548 electors throughout Australia were asked which party would receive their first preference ‘if a Federal election were being held today?’ Eight percent of electors surveyed were undecided on how they would vote. … Aust DLP/ L-NCP ALP Dem. Others … July 12,19 46 46 5 3",
+        "provenance": "Current-wave report with exact weekend spans, national sample 2548 and explicit 8% undecided. Literal primary row: L-NCP/DLP 46, ALP 46, Democrats 5, Others 3."
+      },
+      "corroboration": [
+        "The article's headline says the parties were both on 46 and minor parties 8, reconciling 5 Democrats plus 3 Others without changing the printed cells.",
+        "aeforecasts MidDate 1980-07-16 has Others 2, one point short of the primary table's Others 3."
+      ],
+      "adjudication": "New mid-July Morgan wave, directly ended Sunday 20 July rather than midpoint 16 July. Primary Others 3 supersedes the mirror's 2; undecided is explicit 8 and not inferred from that difference."
+    }
+  ],
+  "exclusions": [
+    {
+      "cycle": "1975",
+      "date": "1975-11-24",
+      "reason": "ANOP/National Times report concerns 56% of swinging voters saying Labor 'deserved to win' versus 29% for the coalition. That is not House voting intention and has no national primary-vote table, so it is not a candidate.",
+      "source": "Tribune, article 236920782, 24 Nov 1975, https://trove.nla.gov.au/newspaper/article/236920782"
+    },
+    {
+      "cycle": "1975",
+      "date": "1974-12-15",
+      "reason": "The ANOP 58 Labor/24 Liberal/13 Liberal Movement/3 Others/2 Undecided reading is explicitly for four Adelaide metropolitan subdivisions and the 1975 South Australian state-election campaign, not national federal House VI. A 1975 follow-up is likewise state-only.",
+      "source": "The Canberra Times, article 110646399, 10 Jul 1975, 'The ANOP survey in December last year ...', https://trove.nla.gov.au/newspaper/article/110646399"
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-11-08",
+      "reason": "ANOP's early-November 1975 poll is mentioned only as giving Labor a two-point lead in capital cities in a later letter. No primary figures, exact wave date, national major-party pair or method text is printed; no inference was made.",
+      "source": "The Canberra Times, article 110828079, 29 Sep 1976, https://trove.nla.gov.au/newspaper/article/110828079"
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-12-13",
+      "reason": "Existing corrected Morgan final (fieldwork 6–7 December, L-NCP 55, DLP 2, ALP 41, Australia Party 1, Others 1) is retained. This lane found no documented need for a final-poll safeguard and does not import the mirror's conflicting 57/41 row.",
+      "source": "data/final-poll-links.json and Morgan's 1975 final source listed there; cyclePollBases['1975|Morgan']"
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-10-28",
+      "reason": "Saulwick says only that the Democrats are at '7 or 8 per cent', and Gary Morgan describes the majors only approximately at 43–44. This commentary does not establish a full, exactly dated national primary table; no wave was filed.",
+      "source": "The Canberra Times, article 110874984, 'No big role for Chipp', 28 Oct 1977, https://trove.nla.gov.au/newspaper/article/110874984"
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-12-10",
+      "reason": "The final ANOP, McNair Anderson, Saulwick and Morgan rows were audited and are already present with direct-cycle provenance. They are not new additions and no cycle-end re-key was proposed.",
+      "source": "Existing cyclePolls['1977'] and data/final-poll-links.json; The Age scans listed there"
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-10-09",
+      "reason": "The Morgan figures 50 Labor/43 Coalition/5 Democrats published 8 October correspond to the already-held mirror wave at 28 September, not another independent wave. It is corroboration for an existing row, not an addition.",
+      "source": "The Canberra Times, article 125626461, 9 Oct 1980, https://trove.nla.gov.au/newspaper/article/125626461"
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-10-11",
+      "reason": "Saulwick's reported 57% Labor figure is an election-campaign two-party-preferred measure, not a complete first-preference series. The same article says McNair Anderson figures will appear the next day, but supplies no McNair figures. No primary row was inferred from these narrative lines.",
+      "source": "The Canberra Times, article 125626515, 9 Oct 1980, https://trove.nla.gov.au/newspaper/article/125626515"
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-10-12",
+      "reason": "University archive metadata identifies the Saulwick 11/12 October final-week survey, but final additions are outside this lane absent a documented cycle-end safeguard and no accessible printed primary table was supplied.",
+      "source": "University of Melbourne Archives, '1980 Part 6 of 6', SAUL00526, https://archives.library.unimelb.edu.au/nodes/view/327369"
+    }
+  ],
+  "unresolved": [
+    "Morgan 27–28 Nov 1975 (cycle 1975): The Bulletin, 13 Dec 1975, nla.obj-1746942491, reports 1202 people, 1040 electors and 5% without an intended vote. Raw intentions are L-NCP 50, DLP 2, ALP 41, Australia Party 1, Others 6. A follow-up of people naming non-standing parties produces L-NCP 53, DLP 1, ALP 42, Australia Party 1, Others 3. The table date is November 27, one day before the existing mirror's 29 Nov wave (LNP 55, ALP 42, DLP 1, OTH 2). It is therefore not counted as a distinct candidate; the date/basis discrepancy needs adjudication against Morgan's own table before adding or re-keying anything. Quote: 'all except 5 percent ... L-NCP 50 percent, DLP 2 percent, ALP 41 percent, Australia Party 1 percent and “Other parties” 6 percent' and 'That gives Australia-wide voting intention ... L-NCP 53 percent, DLP 1 percent, ALP 42 percent. AP 1 percent and others 3 percent.'",
+    "Morgan 4–5 Oct 1980 (cycle 1980): aeforecasts MidDate 1980-10-05 is absent from cyclePolls and carries LNP 43, ALP 49, DEM 7, OTH 1. The leader table independently dates a Morgan wave Oct 4,5, but no determining House primary table was found in the local Bulletin OCR run, Trove newspaper cache or Morgan's pre-1990 paper index. This remains mirror-only and is not a candidate.",
+    "Morgan figures reported by Tribune on 3 Dec 1975 (article 236920179): 'Liberal-Country Party ... 48 per cent, Labor ... 43 per cent, the DLP ... three per cent, Australia Party one per cent and other parties ... five per cent.' The article says The Bulletin was published 'today' but does not identify a fieldwork date and those figures do not reconcile to the contemporary Morgan table sequence read. No candidate was filed pending a determining Morgan table.",
+    "Tribune's 27 Nov 1975 report (article 236923883) calls 15 Nov ALP 44/L-NCP 46 and 8 Nov ALP 47/L-NCP 43. The 13 Dec Bulletin table instead gives 15 Nov 46/3/44/2/5 and 8 Nov 43/3/47/4/3 in L-NCP/DLP/ALP/AP/Others order. Because the dates collide with already-held campaign waves and the secondary figures conflict, Tribune was used only as a lead, not as a corrective source.",
+    "Saulwick September 1977 (cycle 1977): University of Melbourne Archives item SAUL00573 identifies a 24/25 September 1977 Irving Saulwick and Associates/Beacon poll with voting-intention tables, sample-frame metadata and automatic weighting. Its online public catalogue record does not expose the topline percentages. Without a quoted table no addition was made: https://archives.library.unimelb.edu.au/nodes/view/327416.",
+    "Saulwick September 1980 (cycle 1980): the catalogue for Reprints of the 30th Series confirms a September 1980 Age Poll and an October 1980 Age Poll, each using 2000 households in 124 of 125 electorates, and article headlines 'Poll shows Labor ahead' and 'Labor comfortable in lead'. Headlines are not figures; the toplines were not available online, so no non-final Saulwick row was asserted: https://archives.library.unimelb.edu.au/nodes/view/327678.",
+    "McNair Anderson October 1980 (cycle 1980): The Canberra Times of 9 October says the poll taken the previous weekend would be published on 10 October, and the next-day advertising names Ian McNair among pollsters. Neither source prints its voting figures. No October McNair row was filed from publication timing alone (articles 125626515 and 125626822).",
+    "The existing 1975 Morgan series has a wider mirror-lane conflict, not just missing waves: direct 1975 tables itemise L-CP/L-NCP, DLP, ALP, Australia Party and Independents/Others, whereas the mirror can add DLP to the coalition and place Australia Party in DLP. Candidates here are literal-source additions only. Re-keying existing non-final rows is outside this report and no final safeguard was triggered."
+  ],
+  "searched": [
+    "data/polls.json cyclePolls['1975'], ['1977'], ['1980'] and cyclePollBases for those buckets; final-poll identities were audited before declaring gaps.",
+    "data/bonham-additional-aeforecasts.csv and .build/aeforecasts-src/poll-data-fed.csv Morgan MidDate sequence from 18 May 1974 through 18 October 1980; used for leads and duplicate checks only.",
+    "data/roymorgan-primary-vote.csv and roymorgan-two-party-preferred.csv; their pre-1996 VI coverage here is finals, so they cannot supply the missing non-finals.",
+    "data/trove-poll-articles.csv: all 170 indexed rows dated 19 May 1974–18 October 1980, then the corresponding local OCR cache in /Users/joshuaborgnolo/auspol tracker/.matilda/trove-harvest/text. A party/percentage/House-VI sentence sweep and direct article reads were used to reject issue, leadership, Senate, state and overseas hits.",
+    "The complete local Bulletin OCR index and issue cache in /Users/joshuaborgnolo/auspol tracker/.matilda/bulletin-gallup. All cached Morgan blocks were searched for the 29 mirror wave-label patterns; later trend-table reprints were compared and the literal source text captured. This located 28 of the 30 candidates plus two wave series missing from the mirror.",
+    "Primary Trove reports 110646399, 110828079, 110874984, 125626461, 125626515, 125626822, 236920782, 236923883 and 236920179 for ANOP, Saulwick, McNair and Morgan leads.",
+    "Existing final-poll sources in data/final-poll-links.json, including Morgan's own 1975 final report (https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14050807/19751201-1.pdf) and the 1977 Age/Sun round-ups. No final rows were changed.",
+    "Roy Morgan pre-1990 paper index, https://www.roymorgan.com/papers/pre-1990, including its October 1980 listing; no additional accessible national House trend table for 4–5 October 1980 was found.",
+    "University of Melbourne Saulwick archive records 327416 (24/25 Sep 1977), 327670 (1977 reprints), 327678 (September/October 1980 reprints) and 327369 (11/12 Oct 1980), plus public references to the Saulwick Age Poll Archive. Catalogue evidence was used for coverage and fieldwork, never for figures not printed there.",
+    "Public-web discovery for 1977 and 1980 ANOP, Saulwick and McNair national readings, including Australian Data Archive records for Australian Gallup Polls October 1977/1980 and Age Poll September 1977/1980. Dataset abstracts proved survey existence only and were not treated as topline evidence.",
+    "Contemporary non-candidate checks: The Canberra Times 125624425 (28 Sep 1980), 110881704 (7 Dec 1977), 110882030 (9 Dec 1977) and 102190047 (6 Dec 1975), plus The Australian Jewish/Tribune coverage named above. Narrative leads without a full national House table were excluded."
+  ]
+}

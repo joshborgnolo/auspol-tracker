@@ -1,0 +1,23 @@
+{
+  "id": "crikey-galaxy-2004-08-22-fieldwork-sample",
+  "kind": "fieldwork-sample",
+  "title": "Who's polling who? — Galaxy fieldwork and sample",
+  "publisher": "Crikey",
+  "html": "data/historical-polls/web/Crikey_Galaxy_2004-08-22_fieldwork.html",
+  "sourceUrl": "https://www.crikey.com.au/2004/08/26/whos-polling-who/",
+  "supports": [{
+    "cycle": "2004",
+    "date": "2004-08-22",
+    "dateStart": "2004-08-20",
+    "firm": "Galaxy",
+    "sample": 996
+  }],
+  "publicationMetadata": {
+    "article:published_time": "2004-08-25T14:00:00+00:00"
+  },
+  "basis": "Only the literal fieldwork span and n=996. The unrelated Children Overboard figures elsewhere in this article are not imported as House voting intention.",
+  "quoteFragments": [
+    "Last weekend – August 20-22, 996 people were polled by Galaxy.",
+    "The poll doesn’t state where the samples were taken, just that the “poll has been weighted to reflect the Australian population”"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1440177514",
+  "section": "nla.obj-1646655466",
+  "publicUrl": "https://nla.gov.au/nla.obj-1646655466",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "144034042",
+      "aid": 164665546,
+      "id": "P14_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1975-03-08|Morgan",
+      "text": "HOUSE OF REPRESENTATIVES L-CP DLP ALP AP IND"
+    },
+    {
+      "pgid": "144034042",
+      "aid": 164665546,
+      "id": "P14_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1975-03-08|Morgan",
+      "text": "Morgan Gallup Poll:"
+    },
+    {
+      "pgid": "144034042",
+      "aid": 164665546,
+      "id": "P14_TB00005",
+      "kind": "verbatim-quotation",
+      "for": "1975-03-08|Morgan",
+      "text": "March 1/8 49 2 43 4 2"
+    },
+    {
+      "pgid": "144034042",
+      "aid": 164665546,
+      "id": "P14_TB00005",
+      "kind": "national-vi-table",
+      "text": "HOUSE OF REPRESENTATIVES\nL-CP DLP ALP AP IND\nElections: % % % % %\n1966 Holt 50 7 40 - 3\n1969 Gorton 43 6 47 1 3\n1972 Whitlam 41 5 50 2 2\n1974 Whitlam 46 1.5 49 2.5 1\nMorgan Gallup Poll:\nSeptember\nPre-budget 50 2 43 3 2\nDecember 55 2 38 3 2\nJan, 1975 53 2 40 3 2\nFeb 15/22 48 3 44 4 1\nMarch 1/8 49 2 43 4 2\nMarch 15/22 44 3 49 2 2\nMarch 29/Apr 5 49 2 44 3 2\nApril 12/19 53 2 40 4 1\nApril 26/May 3 49 3 44 3 1"
+    }
+  ]
+}

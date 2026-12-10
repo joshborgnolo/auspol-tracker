@@ -1,0 +1,42 @@
+{
+  "source": "NLA digitised Bulletin OCR — source-located voting-intention extracts",
+  "issue": "nla.obj-1447553053",
+  "section": "nla.obj-1703288132",
+  "publicUrl": "https://nla.gov.au/nla.obj-1703288132",
+  "captureProtocol": "nla-question-quote-and-table-v1",
+  "provenance": "Only exact source quotations found in NLA OCR and bounded national primary-vote table cells; not a narrative-page facsimile.",
+  "unmatchedQuotes": [],
+  "scopes": [
+    {
+      "pgid": "144777823",
+      "aid": 170328813,
+      "id": "P22_TB00013",
+      "kind": "verbatim-quotation",
+      "for": "1976-03-06|Morgan",
+      "text": "The Morgan Gallup Poll found this in its latest post-election Australia-wide survey when it asked 1857 electors which party would receive their first preference “if an election were held today.”"
+    },
+    {
+      "pgid": "144777823",
+      "aid": 170328813,
+      "id": "P22_TB00013",
+      "kind": "verbatim-quotation",
+      "for": "1976-03-06|Morgan",
+      "text": "House of Representatives Elections: L-NCP DLP ALP AP Others"
+    },
+    {
+      "pgid": "144777823",
+      "aid": 170328813,
+      "id": "P22_TB00013",
+      "kind": "verbatim-quotation",
+      "for": "1976-03-06|Morgan",
+      "text": "Feb 28/March 6 49 3 41 2 5"
+    },
+    {
+      "pgid": "144777823",
+      "aid": 170328813,
+      "id": "P22_TB00013",
+      "kind": "national-vi-table",
+      "text": "House of Representatives Elections:\nL-NCP DLP ALP AP Others\n%°L °L °L °L\n/Of o/0 /o\n1966 Holt 50 7 40 - 3\n1969 Gorton 43 6 47 1 3\n1972 Whitlam 41 5 50 2 2.\n1974 Whitlam 46 2 49 2 1\n1975 Fraser 53 1.3 42.8 0.4 2.5\nMorgan Gallup\nPoll:\nJan 17 54 2 38 1 5\nJan 31 /Feb 7 51 2 41 1 5\nFeb 14,21 49 3 42 1 5\nFeb 28/March 6 49 3 41 2 5\nPrime Minister Fraser’s approval\nrating fell slightly to 47 percent,\nalthough still up 9 percent since his\nelection. His disapproval is now 32\npercent, (the same as mid-February)\nwith 21 percent undecided."
+    }
+  ]
+}

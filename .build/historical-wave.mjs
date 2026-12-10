@@ -1,0 +1,185 @@
+import assert from "node:assert/strict";
+import { impliedEraAlp2pp, FLOW_ERAS } from "./newtracker/flows.mjs";
+import { curateCandidate, holdReasonFor } from "./historical-curation.mjs";
+
+export const PARTY_KEYS = ["alp", "lnp", "grn", "onp", "dem", "dlp", "oth"];
+export const RAW_KEYS = [...PARTY_KEYS, "ap", "und"];
+const ROUND = (n) => Math.round((n + Number.EPSILON) * 10) / 10;
+const canonicalFirm = (firm) => firm === "Spectrum Research" ? "Spectrum" : firm;
+export const isVoteFigure = (n) => n == null || (Number.isFinite(n) && n >= 0 && n <= 100);
+const DAYTIME = (s) => new Date(`${s}T00:00:00Z`);
+
+export function actualISODate(day) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(day) && DAYTIME(day).toISOString().slice(0, 10) === day;
+}
+
+export function cycleBoundaries(D) {
+  const closing = Object.keys(D.cyclePolls).map(Number).filter((y) => y >= 1972 && y <= 2004).sort((a, b) => a - b);
+  assert.equal(closing.length, 14, "all fourteen requested historical cycles must already exist");
+  const electionDate = (cycle) => {
+    const result = D.cyclePolls[cycle]?.find((p) => p.firm === "Election");
+    assert(result && actualISODate(result.date), `${cycle}: a closing election sentinel is required for date adjudication`);
+    return result.date;
+  };
+  return Object.fromEntries(closing.map((cycle, i) => [cycle, {
+    start: electionDate(i ? closing[i - 1] : 1969),
+    end: electionDate(cycle),
+    era: i ? String(closing[i - 1]) : "1969",
+  }]));
+}
+
+function fromQuotedResult(entry, result) {
+  const source = entry.sources[0];
+  assert(source, `${entry.date}|${entry.firm}: no accepted evidence-bearing source`);
+  if (result.proof) return curateCandidate(source.candidate, source.id);
+  const accepted = result.verifiedQuotes?.[0]?.candidate;
+  if (accepted) return curateCandidate(accepted, result.verifiedQuotes[0].id);
+  throw new Error(`${entry.date}|${entry.firm}: no verified source proof`);
+}
+
+function combineQuotedMetadata(result, c) {
+  const raw = { ...(c.raw || {}) };
+  const published = [];
+  const sources = [];
+  const samples = new Set();
+  for (const q of result.verifiedQuotes || []) {
+    const candidate = curateCandidate(q.candidate, q.id);
+    sources.push(q.id);
+    if (candidate.published) published.push(candidate.published);
+    if (candidate.sample != null) {
+      assert(Number.isInteger(candidate.sample) && candidate.sample > 0, `${q.id}: malformed quoted sample`);
+      samples.add(candidate.sample);
+    }
+    for (const k of PARTY_KEYS) {
+      if (candidate[k] == null) continue;
+      assert(isVoteFigure(candidate[k]), `${q.id}: ${k} outside a primary-vote share`);
+      if (raw[k] == null || c.allocated) continue;
+      if (k === "oth") {
+        const parts = ["ap", "dem", "dlp", "onp", "grn"]
+          .filter((label) => c[label] == null && raw[label] != null)
+          .map((label) => raw[label]);
+        const joined = [...parts, raw.oth].reduce((a, b) => a + b, 0);
+        if (joined !== c.oth) throw new Error(`${q.id}: other must equal the printed non-main components, ${joined} vs ${c.oth}`);
+      } else if (candidate[k] !== raw[k]) {
+        throw new Error(`${q.id}: ${k} conflicts with the established primary cell, ${raw[k]} vs ${candidate[k]}`);
+      }
+    }
+  }
+  assert(samples.size <= 1, `${result.entry?.date || ""}: conflicting samples in corroborating sources`);
+  return { sample: samples.size ? [...samples][0] : (result.proof ? null : c.sample), published: [...new Set(published)].sort(), sources };
+}
+
+export function historicalWaveFromEvidence(entry, result, capture, bounds) {
+  const c = fromQuotedResult(entry, result);
+  assert(c.cycle === entry.cycle, `${entry.date}: cycle changed during curation`);
+  assert(c.firm, `${entry.date}: a pollster is required`);
+  const firm = canonicalFirm(c.firm);
+  assert(firm !== "Election", `${entry.date}: election result is not a poll`);
+  assert(actualISODate(c.date), `${c.date}: invalid historical day`);
+  const interval = bounds[c.cycle];
+  assert(interval, `${entry.date}: no existing cycle boundaries for ${c.cycle}`);
+  assert(c.date > interval.start && c.date < interval.end, `${entry.date}: outside its non-final ${c.cycle} term`);
+  const prepared = curateCandidate({ ...c, firm }, result.verifiedQuotes[0]?.id || entry.sources[0].id);
+  const cross = combineQuotedMetadata(result, prepared);
+  const sample = cross.sample;
+  if (sample != null) assert(Number.isInteger(sample) && sample > 0, `${entry.date}: sample must be a positive integer`);
+
+  const p = {
+    date: c.date, firm,
+    ...(c.dateStart ? { dateStart: c.dateStart } : {}),
+    ...(c.dateApprox ? { dateApprox: "month" } : {}),
+    alp: c.alp ?? null, lnp: c.lnp ?? null, grn: c.grn ?? null,
+    onp: c.onp ?? null, dem: c.dem ?? null, dlp: c.dlp ?? null, oth: c.oth ?? null,
+    ...(sample != null ? { sample } : {}),
+  };
+  if (p.dateStart) assert(actualISODate(p.dateStart) && p.dateStart <= p.date, `${p.date}: inconsistent fieldwork start`);
+  for (const k of ["alp", "lnp", ...PARTY_KEYS.slice(2)]) assert(isVoteFigure(p[k]), `${entry.date}: ${k} out of range`);
+  const fullPrimary = p.alp != null && p.lnp != null && p.oth != null;
+  const canEra = Number(c.cycle) <= 1987 && fullPrimary;
+  if (canEra) {
+    assert(FLOW_ERAS[interval.era], `${c.date}: no opening-election flow set`);
+    const a = Number(impliedEraAlp2pp(FLOW_ERAS[interval.era], p));
+    if (Number.isFinite(a)) {
+      assert(a >= 0 && a <= 100, `${p.date}: computed opening-era 2PP is out of range`);
+      p.tppEra = interval.era;
+      p.tpp_alp = ROUND(a);
+      p.tpp_lnp = ROUND(100 - a);
+    }
+  } else if (c.dateApprox) {
+    throw new Error(`${entry.date}: an approximate month needs an evidenced era primary vector (validate.mjs §7)`);
+  }
+  if (!canEra && c.published2pp != null) {
+    assert(isVoteFigure(c.published2pp), `${entry.date}: published 2PP out of bounds`);
+    p.tpp_alp = c.published2pp;
+    p.tpp_lnp = c.pairedLnp ?? ROUND(100 - c.published2pp);
+  }
+  if (p.tpp_alp == null && p.tppEra == null) p.primaryOnly = true;
+
+  const raw = Object.fromEntries(RAW_KEYS.filter((k) => prepared.raw?.[k] != null).map((k) => [k, prepared.raw[k]]));
+  if (Object.keys(raw).length) p.raw = raw;
+  if (raw.und != null) {
+    assert(Number.isFinite(raw.und) && raw.und >= 0 && raw.und <= 30, `${entry.date}: printed undecided is outside validate's 0–30 range`);
+    p.und = raw.und;
+    const primarySum = raw.alp != null && raw.lnp != null ? RAW_KEYS.filter(k => k !== "und" && Number.isFinite(raw[k])).reduce((n, k) => n + raw[k], 0) : null;
+    const publishedSum = PARTY_KEYS.reduce((n, k) => n + (p[k] ?? 0), 0);
+    if (raw.alp == null && raw.lnp == null && p.oth != null && Math.abs(publishedSum - 100) < 0.05) p.undBasis = "decided";
+    else if (primarySum != null && Math.abs(primarySum + raw.und - 100) < 0.05) p.undBasis = "raw";
+    else if (primarySum != null && Math.abs(primarySum - 100) < 0.05) p.undBasis = "decided";
+    else if (raw.alp != null || raw.lnp != null) p.undBasis = "partial";
+    else throw new Error(`${entry.date}: undecided cannot be described on an unsupported primary basis`);
+  }
+  if (p.primaryOnly && p.oth != null) {
+    const sum = PARTY_KEYS.reduce((total, k) => total + (p[k] ?? 0), 0);
+    if (Math.abs(sum - 100) > 2)
+      throw new Error(`${entry.date}: unsupported primary-only total ${sum}; needs a documented cycle basis, not a renormalisation`);
+  } else if (!p.primaryOnly && p.alp != null && p.lnp != null && p.oth != null && p.tppEra == null) {
+    const sum = PARTY_KEYS.reduce((total, k) => total + (p[k] ?? 0), 0);
+    assert(Math.abs(sum - 100) <= 2, `${entry.date}: primary total ${sum} has no documented basis in this cycle`);
+  }
+  const primarySourceId = result.proof ? entry.sources[0]?.id : result.verifiedQuotes[0]?.id;
+  const source = capture.sources[primarySourceId];
+  assert(source, `${entry.date}: primary source capture is missing`);
+  if (result.proof) {
+    for (const k of PARTY_KEYS) assert.equal(p[k], result.proof.primaries[k], `${entry.date}: ${k} was not the printed table cell`);
+    if (result.proof.published2pp) assert.equal(p.tpp_alp, result.proof.published2pp.alp);
+    else if (Number(c.cycle) > 1987) assert(p.tpp_alp == null, `${entry.date}: Newspoll table does not publish this wave's 2PP`);
+  }
+  p.url = source.url;
+  p.sourceId = `historical:${c.cycle}:${p.date}:${firm}`;
+  const incompleteSum = p.primaryOnly && p.oth == null && p.und == null ? PARTY_KEYS.reduce((n, k) => n + (p[k] ?? 0), 0) : null;
+  if (incompleteSum != null && incompleteSum < 98) p.sum = incompleteSum;
+  const basis = result.proof
+    ? `Newspoll/The Australian primary-vote archive, dated ${p.date}; only its printed party cells and published 2PP (where present) are used.`
+    : `${source.title}, ${source.publisher}${source.published ? `, ${source.published}` : ""}; the displayed national voting intention and the figures quoted by that report.`;
+  const undNote = p.undBasis === "decided" ? "Reported party shares already total 100; the separately reported undecided share is not added to that base." : p.undBasis === "partial" ? "Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share." : "";
+  const partialNote = p.sum != null ? `Only ${p.sum}% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided.` : "";
+  p.sourceNote = `${basis}${c.chronologyReview ? ` ${c.chronologyReview}` : ""}${c.basisQualifier ? ` ${c.basisQualifier}` : ""}${undNote ? ` ${undNote}` : ""}${partialNote ? ` ${partialNote}` : ""} Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.`;
+  return { poll: p, evidence: { primary: primarySourceId, supplementary: cross.sources, reportedPublication: cross.published, ...(c.chronologyReview ? { chronologyReview: c.chronologyReview } : {}) } };
+}
+
+export function assembleHistoricalWaves(results, capture, D, { refuseOnConflict = true } = {}) {
+  const bounds = cycleBoundaries(D);
+  const waves = [], excluded = [], seen = new Set();
+  for (const result of results) {
+    const entry = result.entry;
+    try {
+      if (result.problems?.length) throw new Error(result.problems.map((p) => p.error).join("\n"));
+      if (!result.proof) {
+        const hold = entry.sources.find((source) => holdReasonFor(source.candidate, source.id));
+        if (hold) throw new Error(holdReasonFor(hold.candidate, hold.id));
+      }
+      const cycleRows = D.cyclePolls[entry.cycle];
+      if (!Array.isArray(cycleRows)) throw new Error(`${entry.date}: no existing cycle boundaries for ${entry.cycle}`);
+      const wave = historicalWaveFromEvidence(entry, result, capture, bounds);
+      if (seen.has(`${entry.cycle}|${wave.poll.date}|${wave.poll.firm}`)) throw new Error("a duplicate same-date house wave is present in the accepted evidence");
+      const existing = cycleRows.filter((p) => p.date === wave.poll.date && p.firm === wave.poll.firm);
+      if (existing.length) {
+        if (!refuseOnConflict) continue;
+        throw new Error(`an existing wave at ${wave.poll.date}|${wave.poll.firm} is present; no historical overwrite is allowed (candidate ${entry.date}|${canonicalFirm(entry.firm)})`);
+      }
+      waves.push(wave);
+      seen.add(`${entry.cycle}|${wave.poll.date}|${wave.poll.firm}`);
+    } catch (error) { excluded.push({ cycle: entry.cycle, date: entry.date, firm: entry.firm, reason: error.message, sources: entry.sources.map((s) => s.id) }); }
+  }
+  return { waves, excluded };
+}

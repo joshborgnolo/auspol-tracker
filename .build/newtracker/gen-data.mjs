@@ -10409,7 +10409,7 @@ const electionLean = (() => {
    (accuracyCycles), because there the question is what the pollsters said. */
 const cycleTppImp = (p, c) => {
   const pub = p["tpp_" + c.gov] ?? null;
-  if (p.firm === "Election" || p.tppEra != null) return pub;
+  if (p.firm === "Election" || p.tppEra != null || p.primaryOnly) return pub;
   const t = FLOW_LEF[c.year];
   if (!t) return pub;
   const a = impliedLefAlp2pp(t, p);
@@ -11570,7 +11570,8 @@ for (const c of CYC_META) {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
-      ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}), ...base,
+      ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
+      ...(p.sum != null ? { sum: p.sum } : {}), ...base,
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
       ...(p.sourceNote ? { sourceNote: p.sourceNote } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
