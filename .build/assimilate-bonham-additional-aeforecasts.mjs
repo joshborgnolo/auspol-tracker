@@ -89,6 +89,7 @@ import { writeAtomic } from "./atomic-write.mjs";
 import { FLOW_ERAS, impliedEraAlp2pp } from "./newtracker/flows.mjs";
 import { correctMorganUpstream } from "./morgan-final-corrections.mjs";
 import { correctOtherUpstream } from "./historical-final-corrections.mjs";
+import { doubledMorgan } from "./morgan-doubled.mjs";
 
 const APPLY = process.argv.includes("--apply");
 const DAY = 86400000;
@@ -194,6 +195,7 @@ const monthPlaceholder = (l) => l[col.Firm] === "F2F Morgan"
   && morganPerMonth.get(l[col.MidDate].slice(0, 7)) === 1
   && !/#Exact date/i.test(l[col.Comments] || "");
 for (const l of lines) {
+  if (doubledMorgan(l[col.Firm], l[col.MidDate])) continue;
   const tpp = num(l[col["@TPP"]]);
   const alp = num(l[col["ALP FP"]]), lnp = num(l[col["LNP FP"]]);
   const grn = num(l[col["GRN FP"]]), onp = num(l[col["ONP FP"]]);

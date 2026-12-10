@@ -52210,17 +52210,6 @@
         "tpp_alp": 48.5
       },
       {
-        "date": "2025-02-11",
-        "firm": "RedBridge/Accent",
-        "lnp": 43,
-        "alp": 33,
-        "grn": 12,
-        "onp": null,
-        "oth": 12,
-        "tpp_lnp": 52,
-        "tpp_alp": 48
-      },
-      {
         "date": "2025-02-12",
         "firm": "YouGov MRP",
         "lnp": 37.4,
@@ -52302,17 +52291,6 @@
         "oth": 15,
         "tpp_lnp": 52,
         "tpp_alp": 48
-      },
-      {
-        "date": "2025-02-25",
-        "firm": "RedBridge/Accent",
-        "lnp": 41,
-        "alp": 34,
-        "grn": 12,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 50.5,
-        "tpp_alp": 49.5
       },
       {
         "date": "2025-02-27",
@@ -67570,12 +67548,6 @@
         "oppNet": null
       },
       {
-        "date": "2025-02-11",
-        "firm": "RedBridge/Accent",
-        "pmNet": -16,
-        "oppNet": -11
-      },
-      {
         "date": "2025-02-14",
         "firm": "Newspoll",
         "pmNet": -21,
@@ -67604,12 +67576,6 @@
         "oppNet": -8,
         "pmPpm": 45,
         "oppPpm": 43
-      },
-      {
-        "date": "2025-02-25",
-        "firm": "RedBridge/Accent",
-        "pmNet": -13,
-        "oppNet": -4
       },
       {
         "date": "2025-02-27",

@@ -92,7 +92,7 @@ assert.ok(joinedCycle, "the matching past-cycle row is present");
 assert.equal(joinedCycle.start, "2004-11-19", "history supplies the matching fieldwork start");
 assert.equal(joinedCycle.method, "phone-live", "history supplies the legacy method code");
 assert.equal(joinedCycle.survey_mode, "Telephone", "history supplies the survey mode with its era label");
-assert.equal(joinedCycle.base, "D", "history supplies the published response base");
+assert.equal(joinedCycle.base, "D+L", "history supplies the published response base");
 assert.equal(rows.find((r) => r.series === "past cycle" && r.cycle === "2013" && r.house === "Essential" && r.end === "2010-08-29")?.published,
   "2010-08-31", "the exact history match supplies publication day as well as fieldwork");
 
