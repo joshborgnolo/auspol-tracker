@@ -539,7 +539,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <li>
         <div class="tx">
           <div class="nm">Modelled voting intention</div>
-          <div class="ds">The site&rsquo;s weekly primary-vote and two-party-preferred estimates, with 95% credible intervals, from the 2025 election to the latest modelled week.</div>
+          <div class="ds">The site&rsquo;s primary-vote and two-party-preferred estimates for every modelled term since 1940, with 95% credible intervals. Weekly for this term, monthly for past terms.</div>
           <div class="fl">auspol_voting_intention_model.csv</div>
         </div>
         <button type="button" class="btn" data-dl="model">Download CSV</button>
@@ -651,7 +651,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <h2>About the files</h2>
     <ul class="notes">
       <li>The vote file marks each row&rsquo;s series: <em>this term</em>, <em>history</em> (2004&ndash;2025) or <em>past cycle</em>. History and past-cycle rows overlap from 2004, so filter on the series before counting polls.</li>
-      <li>The model file has one row per week, starting with the 2025 count. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
+      <li>The model file identifies each parliamentary term with <em>term_start</em> and <em>term_end</em>; this term is weekly from the 2025 count, while past terms are monthly. The <em>lo95</em> and <em>hi95</em> columns bound each estimate&rsquo;s 95% credible interval. A party cell is blank where that term&rsquo;s model has no lane for it. <em>published_tpp_alp</em> is the separate model of pollsters&rsquo; published Labor&ndash;Coalition two-party preferred; Labor v One Nation has no election-day figure.</li>
       <li>Dates are the last day of fieldwork. Past-cycle polls published only by month carry the middle of that month and say so in the <em>date_approx</em> column.</li>
       <li>The vote file carries methodology for this term&rsquo;s houses and each election&rsquo;s final polls, and shares fieldwork dates, sample, method, and base across matching historical rows. A basis of <em>era</em> means the period&rsquo;s usual method or client, not a statement about that poll. Blank means not established.</li>
       <li>The base codes are D (decided only), D+L (leaners included, remaining undecided set aside), A (undecided kept), F (forced choice) and R (the pollster&rsquo;s own redistribution). <em>base_basis</em> says whether the base is stated for that poll, bracketed by the pollster&rsquo;s adjacent releases, taken from the pollster&rsquo;s usual practice (<em>house</em>), or taken from the compiled poll history (<em>compiled</em>).</li>
@@ -1075,15 +1075,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
       });
     } },
     model: { name: "auspol_voting_intention_model.csv", build: function () {
-      return Promise.resolve().then(function () {
-        var D = JSON.parse(document.getElementById("dawn-data").textContent), rows = [];
+      return Promise.all([getJSON("vote-history-model"), getJSON("polls")]).then(function (sources) {
+        var H = sources[0], E = sources[1].elections, D = JSON.parse(document.getElementById("dawn-data").textContent), rows = [];
         var r2 = function (v) { return Math.round(v * 100) / 100; };
-        var cols = ["date"];
+        var dateOf = function (x) {
+          var y = Math.floor(x), days = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 366 : 365;
+          return new Date(Date.UTC(y, 0, 1) + Math.round((x - y) * days * 86400000)).toISOString().slice(0, 10);
+        };
+        var cols = ["term_start", "term_end", "observation", "date"];
         D.parties.forEach(function (k) { cols.push(k, k + "_lo95", k + "_hi95"); });
         cols.push("tpp_alp", "tpp_alp_lo95", "tpp_alp_hi95", "tpp_alp_v_onp", "tpp_alp_v_onp_lo95", "tpp_alp_v_onp_hi95",
           "published_tpp_alp", "published_tpp_alp_lo95", "published_tpp_alp_hi95");
         D.weeks.forEach(function (date, i) {
-          var r = { date: date };
+          var r = { term_start: D.weeks[0], term_end: "", observation: i ? "weekly" : "count", date: date };
           D.parties.forEach(function (k) {
             var s = D.prim[k];
             r[k] = s.v[i]; r[k + "_lo95"] = s.lo[i]; r[k + "_hi95"] = s.hi[i];
@@ -1105,6 +1109,19 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
             }
           }
           rows.push(r);
+        });
+        H.terms.forEach(function (t) {
+          var start = E["e" + t.year].date, end = E["e" + t.src].date;
+          t.series.alp.forEach(function (point, i) {
+            var r = { term_start: start, term_end: end, observation: "monthly", date: dateOf(point[0]) };
+            D.parties.concat(["tpp"]).forEach(function (k) {
+              var field = k === "tpp" ? "tpp_alp" : k, q = t.series[k] && t.series[k][i];
+              if (!q) return;
+              var v = q[1], ci = q[3];
+              r[field] = v; r[field + "_lo95"] = r2(Math.max(0, v - ci)); r[field + "_hi95"] = r2(v + ci);
+            });
+            rows.push(r);
+          });
         });
         return toCSV(cols, rows);
       });

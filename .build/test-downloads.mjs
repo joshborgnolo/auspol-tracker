@@ -12,6 +12,8 @@ const last = "window.__downloads = { FILES: FILES, JOBS: JOBS, zip: zip };\n})()
 const end = source.indexOf(last, start);
 assert.ok(marker >= 0 && start >= 0 && end >= 0, "the downloads client is present");
 const modelData = JSON.parse(fs.readFileSync(path.join(ROOT, ".build", "newtracker", "assets", "dawn-data.json"), "utf8"));
+const historyData = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vote-history-model.json"), "utf8"));
+const elections = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).elections;
 const context = {
   window: {},
   document: { getElementById: (id) => ({ textContent: id === "dawn-data" ? JSON.stringify(modelData) : "" }), addEventListener: () => {} },
@@ -67,9 +69,15 @@ for (const m of source.matchAll(/<div class="fl">([^<]+)<\/div><\/div><a\b[^>]*\
   assert.equal(m[2], m[1], `direct download keeps its displayed filename: ${m[1]}`);
 
 const modelRows = csvRows(await FILES.model.build());
-assert.equal(modelRows.length, modelData.weeks.length, "one model row per modelled week, including election day");
+const currentModelRows = modelRows.filter((row) => row.term_start === modelData.weeks[0]);
+const historicalRows = modelRows.slice(currentModelRows.length);
+const expectedHistoryRows = historyData.terms.reduce((n, t) => n + t.series.alp.length, 0);
+assert.equal(currentModelRows.length, modelData.weeks.length, "one current-term row per modelled week, including election day");
+assert.equal(historicalRows.length, expectedHistoryRows, "every historical monthly model point is exported");
 const rounded = (v) => Math.round(v * 100) / 100;
-for (const [i, row] of modelRows.entries()) {
+for (const [i, row] of currentModelRows.entries()) {
+  assert.equal(row.term_end, "", "the current term has no closing election date");
+  assert.equal(row.observation, i ? "weekly" : "count");
   assert.equal(row.date, modelData.weeks[i]);
   for (const k of modelData.parties) {
     assert.equal(Number.parseFloat(row[k]), modelData.prim[k].v[i], `${row.date} ${k}`);
@@ -97,6 +105,34 @@ for (const [i, row] of modelRows.entries()) {
     assert.equal(Number.parseFloat(row.published_tpp_alp_hi95), pub.hi[p]);
   }
 }
+const historyDate = (x) => {
+  const y = Math.floor(x), days = y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 366 : 365;
+  return new Date(Date.UTC(y, 0, 1) + Math.round((x - y) * days * 86400000)).toISOString().slice(0, 10);
+};
+assert.equal(historyData.terms[0].year, 1940, "the model history reaches the 1940 term");
+let offset = 0;
+for (const term of historyData.terms) {
+  const start = elections["e" + term.year].date, end = elections["e" + term.src].date;
+  for (const [i, row] of historicalRows.slice(offset, offset + term.series.alp.length).entries()) {
+    assert.equal(row.term_start, start, `${term.year} term opening election`);
+    assert.equal(row.term_end, end, `${term.year} term closing election`);
+    assert.equal(row.observation, "monthly");
+    assert.equal(row.date, historyDate(term.series.alp[i][0]), `${term.year} point ${i} date`);
+    for (const k of modelData.parties.concat(["tpp"])) {
+      const field = k === "tpp" ? "tpp_alp" : k, q = term.series[k] && term.series[k][i], label = `${term.year} ${field} point ${i}`;
+      if (!q) assert.equal(row[field], "", `${label} has no model lane`);
+      else {
+        assert.equal(Number.parseFloat(row[field]), q[1], label);
+        assert.equal(Number.parseFloat(row[field + "_lo95"]), rounded(Math.max(0, q[1] - q[3])), `${label} lower 95%`);
+        assert.equal(Number.parseFloat(row[field + "_hi95"]), rounded(q[1] + q[3]), `${label} upper 95%`);
+      }
+    }
+    assert.equal(row.tpp_alp_v_onp, "", "the alternate 2PP stays current-term only");
+    assert.equal(row.published_tpp_alp, "", "the published-2PP model stays current-term only");
+  }
+  offset += term.series.alp.length;
+}
+assert.equal(offset, historicalRows.length);
 
 const rows = csvRows(await FILES.vote.build());
 const current = rows.find((r) => r.series === "this term" && r.house === "YouGov");
@@ -207,4 +243,4 @@ assert.equal(pollZip.name, "auspol_poll_data.zip", "the poll-data zip uses under
 const pollZipBytes = Buffer.from(await pollZip.blob.arrayBuffer()).toString("latin1");
 assert.ok(pollZipBytes.includes("auspol_voting_intention.csv"), "the poll-data zip keeps the source-poll CSV");
 assert.ok(pollZipBytes.includes("auspol_voting_intention_model.csv"), "the poll-data zip includes the modelled series");
-console.log(`ok ${rows.length} voting-intention rows; ${modelRows.length} modelled weeks; ${methods.length} final-poll methods; ${displayed.length} displayed filenames`);
+console.log(`ok ${rows.length} voting-intention rows; ${modelRows.length} model rows across ${historyData.terms.length + 1} terms; ${methods.length} final-poll methods; ${displayed.length} displayed filenames`);
