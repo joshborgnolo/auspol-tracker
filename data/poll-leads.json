@@ -312,8 +312,8 @@
     {
       "year": 1996,
       "house": "Quadrant",
-      "seen": "data/poll-gaps-1987-2004.csv lists Quadrant 1996-02-27 (2PP ALP 50.5) and 1996-02-29 (49), 2PP only; Age 27 Feb 1996 p10 hit for 'Quadrant poll' holds no poll",
-      "status": "open"
+      "seen": "data/poll-gaps-1987-2004.csv lists Quadrant 1996-02-27 (2PP ALP 50.5) and 1996-02-29 (49), 2PP only; Age 27 Feb 1996 p10 hit for 'Quadrant poll' holds no poll; 2026-12-14: searches 'Quadrant' + poll for 20 Feb-2 Mar 1996 in Au papers return only SMH 21 Feb p14 and Age 27 Feb p10 (neither holds a poll); the rows are aeforecasts-only 2PP",
+      "status": "open: no Age/SMH source indexed"
     },
     {
       "year": 1996,
@@ -434,6 +434,22 @@
       "seen": "SMH 2 Dec 1972 p1: final Herald Survey taken Wed 29 Nov, 2,000 voters in 25 marginal seats, a 3.5 point increase in the ALP vote since 1969; Gallup 'taken last weekend' also favoured Labor (report SMH 2 Dec p10, scan unreadable on first view)",
       "why": "marginal-seat sample; Gallup final needs the page read",
       "status": "open: read SMH 2 Dec 1972 p10 and Age 1 Dec 1972 p25"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (The Age Poll)",
+      "fieldwork": "last two weekends of July 1984",
+      "published": "1984-08-11",
+      "seen": "filed 2026-12-14: first of the new Age Poll series (Age 11 Aug 1984 p3, 'Poll gives Labor bigger lead over Opposition'): ALP 54, Lib/NCP 41, Dem 4, others 1, n 2,000; Age 13 Aug p3 (leader ratings) and 27 Aug p3 (migration) are the same poll",
+      "status": "filed"
+    },
+    {
+      "year": 1986,
+      "house": "Herald Survey",
+      "fieldwork": "end of February 1986",
+      "published": "1986-03-10",
+      "seen": "filed 2026-12-14: SMH 10 Mar 1986 p1 and p5 ('Labor boosts support to 50pc'): Labor 50, L/NP 43, Dem 6, others 1, n 2,000; exact days not printed (dated end of month)",
+      "status": "filed"
     }
   ]
 }
