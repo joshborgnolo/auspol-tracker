@@ -227,9 +227,9 @@
       "house": "Saulwick",
       "fieldwork": "Jan 1988 to Dec 1994 roughly monthly; the Age's tables stop in the 1994-95 summer (later Saulwick mentions are commentary)",
       "seen": "Age Poll 'How the leaders rate' tables (very good to very poor) for Hawke, Howard, Peacock, Hewson, Keating on The Age pages",
-      "source": "newspapers.com Age search 'Age Poll' + 'very poor', location Australia: all strict hits for 1989-94 read. Not read: Age 12 Feb 1990 p5 (120494450), 27 Feb 1990 p20 (124822608); SMH 8 Jul 1989 p4 (121031545). Read, not a federal leader table: Age 8 Nov 1989, 19 Apr 1992, 5 May 1992 (Kirner/Kennett), 4 Jul 1992, 21 Aug 1992, 8 Mar 1993, 20 Aug 1993, 13 Sep 1993 (Kennett/Brumby), 20 Dec 1994, 5 Dec 1994; SMH 5 and 6 May and 8 Sep 1986 repeat the Age Poll waves already filed",
+      "source": "newspapers.com Age search 'Age Poll' + 'very poor', location Australia: every strict hit for 1989-94 read; 12 Feb 1990 p5 and 27 Feb 1990 p20 carry no leader table, SMH 8 Jul 1989 p4 repeats the 3 and 5 July wave already filed. Read, not a federal leader table: Age 8 Nov 1989, 19 Apr 1992, 5 May 1992 (Kirner/Kennett), 4 Jul 1992, 21 Aug 1992, 8 Mar 1993, 20 Aug 1993, 13 Sep 1993 (Kennett/Brumby), 20 Dec 1994, 5 Dec 1994; SMH 5 and 6 May and 8 Sep 1986 and Age 5 Nov 1985, 8 Dec 1986, 6 Apr 1987 and 6 May 1986 repeat waves already filed. Pre-1987 Age Poll/Herald Survey months checked against the CSV: no gap found",
       "why": "a house and question the repo did not carry; each wave needs its table read from the page image",
-      "status": "open: Sep 1984 to Dec 1994 filed to cycleApproval as house Saulwick (data/newspapers-leader-ratings.csv); the pages listed in source remain unread; waves with no search hit may exist on pages the search does not surface"
+      "status": "closed for 1984-94: all waves the newspapers.com search surfaces are filed; waves with no search hit could exist on pages the search does not surface"
     },
     {
       "year": 1984,
@@ -359,6 +359,15 @@
       "house": "Saulwick (The Age Poll)",
       "seen": "Aug 1975 wave: 'last Age Poll was taken in June' (Age 6 Sep 1975 p1), so there is no July 1975 wave",
       "status": "noted"
+    },
+    {
+      "year": 2000,
+      "house": "ACNielsen / Newspoll / Herald-AGB McNair",
+      "fieldwork": "1996-2001 months absent from cycleApproval for ACNielsen (e.g. 1998-11/12, 2000-04/06/10/12, 2001-06/07/12)",
+      "seen": "only incidental sentences: Age 17 Oct 2000 p17 (Newspoll 10 Oct Howard satisfaction 47, Beazley 43; Age-AC Nielsen 26 Sep Beazley approval 48), SMH 5 Dec 1998 p10, Age 2 Dec 2000 p38",
+      "source": "newspapers.com Age/SMH monthly searches 1996-2001; no 'How the leaders rate'-style tables turned up",
+      "why": "commentary quotes a single figure from a wave already carried by another house, not a table with the leader's full split; newspapers.com has no Australian pages dated 2002 or later in these searches",
+      "status": "open: ACNielsen 2002-04 gaps cannot be filled from newspapers.com"
     }
   ]
 }
