@@ -24324,6 +24324,21 @@
         "tpp_alp": null
       },
       {
+        "date": "1993-04-28",
+        "firm": "Saulwick",
+        "lnp": 43,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 12,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1993-05-02",
         "firm": "Newspoll",
         "lnp": 41,
@@ -24434,6 +24449,21 @@
         "tpp_alp": 51.5
       },
       {
+        "date": "1993-06-02",
+        "firm": "Saulwick",
+        "lnp": 46,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 15,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1993-06-09",
         "firm": "AGB McNair",
         "lnp": 40,
@@ -24498,6 +24528,20 @@
         "oth": 9,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5
+      },
+      {
+        "date": "1993-07-01",
+        "firm": "Saulwick",
+        "lnp": 47,
+        "alp": 39,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 14,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1993-07-07",
@@ -24731,6 +24775,21 @@
         "tpp_alp": null
       },
       {
+        "date": "1993-09-28",
+        "firm": "Saulwick",
+        "lnp": 48,
+        "alp": 31,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 21,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1993-09-29",
         "firm": "AGB McNair",
         "lnp": 44,
@@ -24819,6 +24878,21 @@
         "tpp_alp": 45
       },
       {
+        "date": "1993-10-27",
+        "firm": "Saulwick",
+        "lnp": 46,
+        "alp": 35,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 19,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1993-11-07",
         "firm": "Newspoll",
         "lnp": 51,
@@ -24883,6 +24957,21 @@
         "oth": 11,
         "tpp_lnp": 53.5,
         "tpp_alp": 46.5
+      },
+      {
+        "date": "1993-12-01",
+        "firm": "Saulwick",
+        "lnp": 49,
+        "alp": 28,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 23,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1993-12-05",
@@ -25004,6 +25093,21 @@
         "oth": 10,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1994-02-02",
+        "firm": "Saulwick",
+        "lnp": 47,
+        "alp": 36,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 17,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1994-02-09",
@@ -25138,6 +25242,21 @@
         "tpp_alp": null
       },
       {
+        "date": "1994-03-30",
+        "firm": "Saulwick",
+        "lnp": 47,
+        "alp": 34,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 19,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1994-04-06",
         "firm": "Morgan",
         "lnp": 44.5,
@@ -25191,6 +25310,21 @@
         "oth": 13,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1994-04-27",
+        "firm": "Saulwick",
+        "lnp": 46,
+        "alp": 33,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 21,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1994-05-01",
@@ -25281,6 +25415,21 @@
         "tpp_alp": null
       },
       {
+        "date": "1994-06-01",
+        "firm": "Saulwick",
+        "lnp": 49,
+        "alp": 38,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 13,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1994-06-08",
         "firm": "AGB McNair",
         "lnp": 46,
@@ -25347,6 +25496,21 @@
         "tpp_alp": null
       },
       {
+        "date": "1994-06-29",
+        "firm": "Saulwick",
+        "lnp": 55,
+        "alp": 32,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 13,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1994-07-06",
         "firm": "AGB McNair",
         "lnp": 48,
@@ -25411,6 +25575,21 @@
         "oth": 11,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1994-07-27",
+        "firm": "Saulwick",
+        "lnp": 50,
+        "alp": 35,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 15,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
       },
       {
         "date": "1994-07-31",
@@ -72011,7 +72190,8 @@
     "1984|Saulwick": "[1984-11-11] The earlier Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), with fieldwork printed as November 2-4 and 9-11 in the Herald's 23 November 1984 table (page 6, hosted here): Labor 55, Liberal/National 36, Democrats 8, others 1. The report prints no 2PP or sample size for this wave, so the 2PP is the implied one under the 1983 flows. The date is the end of the second fieldwork block; the table gives one set of figures for both. [1984-11-18] The latest Herald Survey (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department, for the Sydney Morning Herald), taken the weekend of 16-18 November 1984 among 2,000 voters, published 23 November (page 6, hosted here): Labor 55, Liberal/National 38, Democrats 6, others 1, and 58 Labor, 42 Coalition on two-party, as the Herald prints it. Interview mode and the treatment of undecided voters are not stated. [1984-09-23] The Herald Survey (Irving Saulwick and Associates for the Sydney Morning Herald and The Age, in conjunction with SRG Australia and the Department of Political Science at Melbourne University), taken in two halves of 1,000 over the weekends of 14-16 and 21-23 September 1984 and published in the Sydney Morning Herald of 6 October 1984 (page 6, newspapers.com, headed 'Peacock's campaign boosts Labor vote'): Labor 55, Liberal/National 37, Democrats 7, others 1 after the 6 per cent who did not know were distributed (raw Labor 52, Liberal or National 35, Democrats 6, others 1). The first half read Labor 55, Liberal/National 39, Democrats 6; the second Labor 56, Liberal/National 35, Democrats 8. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1983]). The date is the last fieldwork day. [1984-10-21] The Age Poll (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department), a weekly campaign-time wave of 1,000 voters for the weekend of 19-21 October 1984, as the table 'How we would vote' in The Age of 9 November 1984 (page 3, newspapers.com, headed 'Liberal/NP revival is faltering, poll shows') prints it: Labor 58, Liberal/National 35, Democrats 5, others 2. The table also prints 26-28 October (Labor 56, Liberal/National 39, Democrats 4, others 1) and 2-4 November (Labor 54, Liberal/National 36, Democrats 9, others 1); those waves are not filed here because the 28 October row and the 11 November row already stand for that fortnight on the Herald Survey's own tables. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1983]). [1984-07-29] The Age Poll (Irving Saulwick and Associates, for The Age), the first survey in its new series: 2,000 voters in every federal electorate asked how they would vote if an election were held the next day, taken on the last two weekends of July 1984 (the date is the last of them) and published in The Age of 11 August 1984 (page 3, newspapers.com, headed 'Poll gives Labor bigger lead over Opposition'): ALP 54, Liberal/NCP 41, Democrats 4, others 1, against the March 1983 election's 49.5, 43.3, 5.0 and 2.2; the age-group columns are ALP 59, 53, 48 for under 35, 35-44 and 45 and over. The article says that in all 49 per cent said they would vote Labor, before the undecided were allocated. No 2PP is printed here, so it is implied by last-election flows (FLOW_ERAS[1983]).",
     "1983|Saulwick": "[1981-05-03] The Age Poll (Irving Saulwick and Associates, for The Age), interviewed the weekend of 2-3 May 1981 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in The Age of 20 May 1981 (page 4): Liberal/NCP 40.3, Labor 49.9, Australian Democrats 8.4, others 1.4, and Labor 55, Government parties 45 on a two-party basis from second preferences. The date is the end of the fieldwork weekend. Interview mode is not stated. [1981-11-22] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 21-22 November 1981 and published in The Age of 9 December 1981 (page 4): Liberal/NCP 38.8, Labor 50.5, Australian Democrats 9.2, others 1.5 (the table's Voting Intentions 1). The sample size and a printed 2PP were not read from the page, so 2PP is implied by the 1980 flows. The date is the second fieldwork day. [1982-05-02] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 1-2 May 1982 among 2,000 voters and published in The Age of 14 May 1982 (page 4): Liberal/NCP 40.4, Labor 49.3, Australian Democrats 8.8, others 1.5. No 2PP was read from the page, so it is implied by the 1980 flows. [1982-08-29] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 28-29 August 1982 among 2,000 voters, 10-11 days after the Budget, published in The Age of 11 September 1982 (page 6): Liberal/NCP 41.7, Labor 48.3, Australian Democrats 8.8, others 1.2. No 2PP was read from the page, so it is implied by the 1980 flows. [1981-08-23] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 22-23 August 1981 among 2,000 voters of voting age in all States and the ACT and published in The Age of 9 September 1981 (page 18, 'Federal Labor vote rises'): with the don't-knows (8.5 per cent) distributed in line with each party's existing support, Labor 52.6, Liberal/NCP 32.7, Australian Democrats 13, others 1.7 (raw: Labor 48.1, Liberal-NCP 30.0, Democrats 11.9, others 1.5). No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1980]). The same weekend's Victorian state poll ran in the Age of 7 and 8 September.",
     "1975|Saulwick": "[1974-07-07] The Age Poll (conducted for The Age by the Australian Sales Research Bureau in association with the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters in 80 metropolitan and non-metropolitan electorates, interviewed on the weekend of 6-7 July 1974. Published in The Age of 20 July 1974 (page 1, newspapers.com, headed 'Labor support up since election'): raw figures ALP 47.1, Liberal/NCP 40.7, DLP 0.8, Australia Party 1.7, others 1.3, don't know 8.3; allocated: Liberal/NCP 44.4, ALP 51.4, DLP 0.9, Australia Party 1.8, others 1.5; Australia Party and others are summed into others here (3.3). The undecided were distributed among the parties in proportion to their existing support. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]). [1974-08-15] The Age Poll (conducted for The Age by the Australian Sales Research Bureau in association with the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters labelled August 1974. The figures are the August column of the 'Voting intentions' table in The Age of 28 September 1974 (page 8, newspapers.com, headed 'Major States swing away from Whitlam'); the August article itself was not found, and the table prints the month only, so the date is mid-month and flagged approximate: Liberal/NCP 48.9, ALP 41.9, DLP 1.6, Australia Party 3.0, others 4.6; Australia Party and others are summed into others here (7.6). The undecided were distributed among the parties in proportion to their existing support. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]). [1974-09-15] The Age Poll (conducted for The Age by the Australian Sales Research Bureau in association with the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters labelled September 1974. Published in The Age of 28 September 1974 (page 1, headed 'Lib-CP support reaches new high', and page 8, newspapers.com): a 3.4 point rise for the coalition within a month, the highest Liberal-Country Party vote recorded since the Age Poll began in March 1971. The pages read do not print the fieldwork weekend, so the date is mid-month and flagged approximate: Liberal/NCP 52.3, ALP 41.4, DLP 1.0, Australia Party 1.9, others 3.4; Australia Party and others are summed into others here (5.3). The undecided were distributed among the parties in proportion to their existing support. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]). [1974-12-08] The Age Poll (conducted for The Age by the Australian Sales Research Bureau in association with the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters in 80 electorates in the six States and the ACT, interviewed on the weekend of 7-8 December 1974 (the weekend of the Morosi affair and the Queensland election). Published in The Age of 16 December 1974 (page 1, newspapers.com, headed 'Liberal-Country Party coalition leads Labor by 9.5 per cent'): raw figures ALP 37.4, Liberal/NCP 45.9, Australia Party 2.5, DLP 1.3, others 3.3, don't know 9.6; allocated: Liberal/NCP 50.8, ALP 41.3, DLP 1.4, Australia Party 2.8, others 3.7; Australia Party and others are summed into others here (6.5). The undecided were distributed among the parties in proportion to their existing support. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]). [1975-06-21] The Age Poll (conducted for The Age by the Australian Sales Research Bureau in association with the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters in 123 metropolitan and non-metropolitan electorates, conducted on 20-21 June 1975. Published in The Age of 5 July 1975 (page 1, newspapers.com, headed '8.8 p.c. swing to the Liberals'): raw figures ALP 38.5, Liberal/NCP 51.5, DLP 1.4, Australia Party 2.4, others 1.3; allocated: Liberal/NCP 54.1, ALP 40.5, DLP 1.5, Australia Party 2.5, others 1.4; Australia Party and others are summed into others here (3.9). The undecided were distributed among the parties in proportion to their existing support. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]). [1975-08-24] The Age Poll (for The Age, in association with the Australian Sales Research Bureau and the Department of Political Science at the University of Melbourne), a national sample of 2,000 voters taken on 23-24 August 1975, the weekend after the Treasurer presented the Budget on 19 August, and published in The Age of 6 September 1975 (page 1, newspapers.com, headed 'Labor support slumps to 36pc, lowest ...'): Liberal/NCP 56.8 (up 11 points on the May 1974 election), ALP 36.3, DLP 1.6, Australia Party 3.1, others 2.2; Australia Party and others are summed into others here (5.3), from the August 1975 column of the table in The Age of 3 December 1975 (page 1). The last Age Poll had been taken in June. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]).",
-    "1993|Saulwick": "[1990-07-04] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 2 and 4, as the SMH 6 Jul 1990 p5 reports it: Liberal/National 42, Labor 34, Democrats 13, others 11; Liberal/National 42 (45 a month earlier), Labor 34 (35); the bar chart carries no numbers, the figures are those the article prints. It also gives June as Coalition 45, Labor 35, Democrats 13, others 7. Others here are everything but Liberal/National and Labor (24). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-08-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 30 and Aug 2, as the Age 3 Aug 1990 p6 reports it: Liberal/National 47, Labor 35, Democrats 12, others 6; Liberal/National 47 from 42, Labor 35. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-08-22] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Aug 22, the day after the Budget, as the Age 25 Aug 1990 p16 reports it: Liberal/National 49, Labor 35, Democrats 9, others 8; Liberal 45, National 4; the printed shares sum to 101, so others are given as the remainder; the page's about-the-poll box was not read for the sample. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-09-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken the week of 3 September (dates not printed on the page read), as the Age 7 Sep 1990 p10 reports it: Liberal/National 52, Labor 29, Democrats 11, others 7; the printed shares sum to 99, so others are given as the remainder; Labor's lowest level since 1983. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-10-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 1 and 3, as the Age 5 Oct 1990 p10 reports it: Liberal/National 47, Labor 30, Democrats 13, others 10; sample 1,000. Others here are everything but Liberal/National and Labor (23). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-10-31] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 29 and 31, as the Age 2 Nov 1990 p4 reports it: Liberal/National 54, Labor 24, Democrats and others together 22 (the table's by-sex columns read Democrats 11 and 12, others 11 and 10, not read to a total); Labor down six, the Coalition up seven. Others here are everything but Liberal/National and Labor (22). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-12-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Dec 5 and 6, as the Age 11 Dec 1990 p10 reports it: Liberal/National 51, Labor 29, Democrats 13, others 7; Labor up from 24 a month before. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-02-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Feb 4 and 6, as the SMH 8 Feb 1991 p6 reports it: Liberal/National 52, Labor 29, Democrats 10, others 9; Liberal 48, National 4. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-03-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Mar 4 and 6, as the SMH 8 Mar 1991 p4 reports it: Liberal/National 49, Labor 35, Democrats 8, others 8; Liberal 45, National 4. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-04-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 2, as the SMH 5 Apr 1991 p4 reports it: Liberal/National 54, Labor 30, Democrats 7, others 9; Liberal 49, National 5. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-05-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken May 1 and 2, as the Age 8 May 1991 p4 reports it: Liberal/National 52, Labor 28, Democrats 12, others 8; Labor's lowest of the cycle. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-06-19] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jun 19, as the Age 24 Jun 1991 p6 reports it: Liberal/National 50, Labor 32, Democrats 9, others 9. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-07-17] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 17, as the Age 22 Jul 1991 p16 reports it: Liberal/National 45, Labor 35, Democrats 9, others 10; the printed shares sum to 99, so others are given as the remainder. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-08-15] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Aug 14 and 15, as the Age 19 Aug 1991 p14 reports it: Liberal/National 45, Labor 34, Democrats 11, others 10. Others here are everything but Liberal/National and Labor (21). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-09-12] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Sep 11 and 12, as the Age 16 Sep 1991 p6 reports it: Liberal/National 47, Labor 33, Democrats 11, others 9. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-10-24] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 23 and 24, as the Age 28 Oct 1991 p10 reports it: Liberal/National 46, Labor 33, Democrats 9, others 12; the leadership questions from the same fieldwork ran on 29 and 30 October. Others here are everything but Liberal/National and Labor (21). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-11-23] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Nov 22 and 23, as the Age 27 Nov 1991 p16 and p1 reports it: Liberal/National 52, Labor 30, Democrats 9, others 9; after the Opposition's tax plan. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-01-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jan 29 and 30, as the Age 3 Feb 1992 p5 reports it: Liberal/National 52, Labor 30, Democrats 7, others 10 (independents 6, other parties 4); the printed shares sum to 99, so others are given as the remainder; the first poll of 1992 and the first to break out independents. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-02-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Feb 27 and 28, as the SMH 2 Mar 1992 p4 reports it: Liberal/National 51, Labor 33, Democrats 6, independents 6, others 4; Liberal 46, National 5. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-04-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 1, 2 and 3, as the SMH 6 Apr 1992 p2 reports it: Liberal/National 45, Labor 36, Democrats 8, independents 8, others 4; the printed shares sum to 101, so others are given as the remainder; Liberal 41, National 5. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-04-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 29 and 30, as the Age 6 May 1992 p6 reports it: Liberal/National 41, Labor 33, Democrats 7, independents 15, others 4; the weeks of the Wills by-election; the Victorian and New South Wales state polls from the same days ran on 5 May. Others here are everything but Liberal/National and Labor (26). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-05-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken May 27 and 28, as the SMH 1 Jun 1992 p7 reports it: Liberal/National 46, Labor 29, Democrats 7, independents 13, others 5; 8 per cent undecided or informal, distributed proportionally; Liberal 41, National 4. Others here are everything but Liberal/National and Labor (25). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-07-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken the week before publication (dates not printed on the page read), as the SMH 6 Jul 1992 p2 reports it: Liberal/National 43, Labor 33, Democrats 7, independents 14, others 3; Labor up four from 29. Others here are everything but Liberal/National and Labor (24). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-07-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 29 and 30, as the SMH 3 Aug 1992 p2 reports it: Liberal/National 45, Labor 32, Democrats 8, independents 10, others 5; Liberal 41, National 4. Others here are everything but Liberal/National and Labor (23). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-09-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Sep 2 and 3, as the SMH 7 Sep 1992 p2 reports it: Liberal 41, National 6 (Coalition 47), Labor 30, Democrats 6, independents 12, others 5. Others here are everything but Coalition and Labor (23). The date is the second fieldwork day. [1992-10-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Oct 1 and 2, as the SMH 6 Oct 1992 p2 reports it: Liberal 42, National 6 (Coalition 48), Labor 37, Democrats 4, independents 8, others 3. Others here are everything but Coalition and Labor (15). The sample is the 1,000 printed for the same fieldwork in the SMH 7 Oct 1992 p4 box. The date is the second fieldwork day. [1992-10-29] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Oct 28 and 29, as the Age 2 Nov 1992 p17 reports it: Liberal/National 43, Labor 40, Democrats 5, independents 10, others 2. Others here are everything but Liberal/National and Labor (17). The date is the second fieldwork day. [1992-12-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), taken Dec 1 and 2, as the SMH 23 Dec 1992 p1 reprints it in the comparison table: Liberal/National 39, Labor 44, Democrats 4, independents 8, others 5. Others here are everything but Liberal/National and Labor (17). The wave's own report, with its sample, was not read. The article calls it the first poll since the 1990 election with Labor ahead of the Coalition. The date is the second fieldwork day. [1992-12-21] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), a snap poll taken on Monday Dec 21 after the relaunch of Fightback, as the SMH 23 Dec 1992 p1 reports it: Liberal/National 48, Labor 41, Democrats 4, independents 5, others 2. Others here are everything but Liberal/National and Labor (11). Sample and method are not printed on the page read. [1993-01-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), taken on Wednesday and Thursday Jan 27 and 28 (the first Herald Saulwick poll of the year), as the SMH 1 Feb 1993 p1 reports it: Liberal/National 45, Labor 39, against 48 and 41 in December. The article puts minor parties and independents together at 16 per cent; the split and the sample were not read. The date is the second fieldwork day."
+    "1993|Saulwick": "[1990-07-04] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 2 and 4, as the SMH 6 Jul 1990 p5 reports it: Liberal/National 42, Labor 34, Democrats 13, others 11; Liberal/National 42 (45 a month earlier), Labor 34 (35); the bar chart carries no numbers, the figures are those the article prints. It also gives June as Coalition 45, Labor 35, Democrats 13, others 7. Others here are everything but Liberal/National and Labor (24). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-08-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 30 and Aug 2, as the Age 3 Aug 1990 p6 reports it: Liberal/National 47, Labor 35, Democrats 12, others 6; Liberal/National 47 from 42, Labor 35. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-08-22] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Aug 22, the day after the Budget, as the Age 25 Aug 1990 p16 reports it: Liberal/National 49, Labor 35, Democrats 9, others 8; Liberal 45, National 4; the printed shares sum to 101, so others are given as the remainder; the page's about-the-poll box was not read for the sample. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-09-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken the week of 3 September (dates not printed on the page read), as the Age 7 Sep 1990 p10 reports it: Liberal/National 52, Labor 29, Democrats 11, others 7; the printed shares sum to 99, so others are given as the remainder; Labor's lowest level since 1983. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-10-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 1 and 3, as the Age 5 Oct 1990 p10 reports it: Liberal/National 47, Labor 30, Democrats 13, others 10; sample 1,000. Others here are everything but Liberal/National and Labor (23). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-10-31] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 29 and 31, as the Age 2 Nov 1990 p4 reports it: Liberal/National 54, Labor 24, Democrats and others together 22 (the table's by-sex columns read Democrats 11 and 12, others 11 and 10, not read to a total); Labor down six, the Coalition up seven. Others here are everything but Liberal/National and Labor (22). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1990-12-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Dec 5 and 6, as the Age 11 Dec 1990 p10 reports it: Liberal/National 51, Labor 29, Democrats 13, others 7; Labor up from 24 a month before. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-02-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Feb 4 and 6, as the SMH 8 Feb 1991 p6 reports it: Liberal/National 52, Labor 29, Democrats 10, others 9; Liberal 48, National 4. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-03-06] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Mar 4 and 6, as the SMH 8 Mar 1991 p4 reports it: Liberal/National 49, Labor 35, Democrats 8, others 8; Liberal 45, National 4. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-04-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 2, as the SMH 5 Apr 1991 p4 reports it: Liberal/National 54, Labor 30, Democrats 7, others 9; Liberal 49, National 5. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-05-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken May 1 and 2, as the Age 8 May 1991 p4 reports it: Liberal/National 52, Labor 28, Democrats 12, others 8; Labor's lowest of the cycle. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-06-19] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jun 19, as the Age 24 Jun 1991 p6 reports it: Liberal/National 50, Labor 32, Democrats 9, others 9. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-07-17] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 17, as the Age 22 Jul 1991 p16 reports it: Liberal/National 45, Labor 35, Democrats 9, others 10; the printed shares sum to 99, so others are given as the remainder. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-08-15] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Aug 14 and 15, as the Age 19 Aug 1991 p14 reports it: Liberal/National 45, Labor 34, Democrats 11, others 10. Others here are everything but Liberal/National and Labor (21). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-09-12] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Sep 11 and 12, as the Age 16 Sep 1991 p6 reports it: Liberal/National 47, Labor 33, Democrats 11, others 9. Others here are everything but Liberal/National and Labor (20). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-10-24] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Oct 23 and 24, as the Age 28 Oct 1991 p10 reports it: Liberal/National 46, Labor 33, Democrats 9, others 12; the leadership questions from the same fieldwork ran on 29 and 30 October. Others here are everything but Liberal/National and Labor (21). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1991-11-23] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Nov 22 and 23, as the Age 27 Nov 1991 p16 and p1 reports it: Liberal/National 52, Labor 30, Democrats 9, others 9; after the Opposition's tax plan. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-01-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jan 29 and 30, as the Age 3 Feb 1992 p5 reports it: Liberal/National 52, Labor 30, Democrats 7, others 10 (independents 6, other parties 4); the printed shares sum to 99, so others are given as the remainder; the first poll of 1992 and the first to break out independents. Others here are everything but Liberal/National and Labor (18). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-02-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Feb 27 and 28, as the SMH 2 Mar 1992 p4 reports it: Liberal/National 51, Labor 33, Democrats 6, independents 6, others 4; Liberal 46, National 5. Others here are everything but Liberal/National and Labor (16). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-04-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 1, 2 and 3, as the SMH 6 Apr 1992 p2 reports it: Liberal/National 45, Labor 36, Democrats 8, independents 8, others 4; the printed shares sum to 101, so others are given as the remainder; Liberal 41, National 5. Others here are everything but Liberal/National and Labor (19). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-04-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Apr 29 and 30, as the Age 6 May 1992 p6 reports it: Liberal/National 41, Labor 33, Democrats 7, independents 15, others 4; the weeks of the Wills by-election; the Victorian and New South Wales state polls from the same days ran on 5 May. Others here are everything but Liberal/National and Labor (26). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-05-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken May 27 and 28, as the SMH 1 Jun 1992 p7 reports it: Liberal/National 46, Labor 29, Democrats 7, independents 13, others 5; 8 per cent undecided or informal, distributed proportionally; Liberal 41, National 4. Others here are everything but Liberal/National and Labor (25). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-07-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken the week before publication (dates not printed on the page read), as the SMH 6 Jul 1992 p2 reports it: Liberal/National 43, Labor 33, Democrats 7, independents 14, others 3; Labor up four from 29. Others here are everything but Liberal/National and Labor (24). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-07-30] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, taken Jul 29 and 30, as the SMH 3 Aug 1992 p2 reports it: Liberal/National 45, Labor 32, Democrats 8, independents 10, others 5; Liberal 41, National 4. Others here are everything but Liberal/National and Labor (23). Sample 1,000 voters, national, where printed. No 2PP is printed, so the row carries no two-party figure. The date is the second fieldwork day. [1992-09-03] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Sep 2 and 3, as the SMH 7 Sep 1992 p2 reports it: Liberal 41, National 6 (Coalition 47), Labor 30, Democrats 6, independents 12, others 5. Others here are everything but Coalition and Labor (23). The date is the second fieldwork day. [1992-10-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Oct 1 and 2, as the SMH 6 Oct 1992 p2 reports it: Liberal 42, National 6 (Coalition 48), Labor 37, Democrats 4, independents 8, others 3. Others here are everything but Coalition and Labor (15). The sample is the 1,000 printed for the same fieldwork in the SMH 7 Oct 1992 p4 box. The date is the second fieldwork day. [1992-10-29] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), telephone, national, taken Oct 28 and 29, as the Age 2 Nov 1992 p17 reports it: Liberal/National 43, Labor 40, Democrats 5, independents 10, others 2. Others here are everything but Liberal/National and Labor (17). The date is the second fieldwork day. [1992-12-02] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), taken Dec 1 and 2, as the SMH 23 Dec 1992 p1 reprints it in the comparison table: Liberal/National 39, Labor 44, Democrats 4, independents 8, others 5. Others here are everything but Liberal/National and Labor (17). The wave's own report, with its sample, was not read. The article calls it the first poll since the 1990 election with Labor ahead of the Coalition. The date is the second fieldwork day. [1992-12-21] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), a snap poll taken on Monday Dec 21 after the relaunch of Fightback, as the SMH 23 Dec 1992 p1 reports it: Liberal/National 48, Labor 41, Democrats 4, independents 5, others 2. Others here are everything but Liberal/National and Labor (11). Sample and method are not printed on the page read. [1993-01-28] The Saulwick poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), taken on Wednesday and Thursday Jan 27 and 28 (the first Herald Saulwick poll of the year), as the SMH 1 Feb 1993 p1 reports it: Liberal/National 45, Labor 39, against 48 and 41 in December. The article puts minor parties and independents together at 16 per cent; the split and the sample were not read. The date is the second fieldwork day.",
+    "1996|Saulwick": "[1993-04-28] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 28 April 1993 among 1,000 voters, as the SMH 3 May 1993 p4 reports it: Labor 45 (unchanged from the end of March), Liberal-National 43 (up 1), Democrats 3 (from 5). Others here are everything but Coalition and Labor (12). The date is the fieldwork day printed. [1993-06-02] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 2 June 1993 among 1,000 voters, as the Age 7 Jun 1993 p5 reports it: Coalition 46 (up 3), Labor 39 (down 6), Democrats 6, independents 5, others 4. Others here are everything but Coalition and Labor (15). The date is the fieldwork day printed in the about box. [1993-07-01] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken the week before publication, as the SMH 5 Jul 1993 p1 reports it: Labor 39, Coalition 47, Democrats 3, independents 7, others 4. The fieldwork dates and sample were not on the page read, so the date is placed on the Thursday before publication, where the series' Wednesday/Thursday nights usually fall. Others here are everything but Coalition and Labor (14). [1993-09-28] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 28 September 1993 among 1,000 voters, as the SMH 4 Oct 1993 p4 reports it: Labor 31, Coalition 48 (Liberal 44, National 5 as printed), Democrats 6, independents 8, others 6. Others here are everything but Coalition and Labor (21). [1993-10-27] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 26 and 27 October 1993 among 1,000 voters, as the Age 1 Nov 1993 p4 reports it: Labor 35, Liberal/National 46, Democrats 6, independents 7, others 5 (pie chart, rounded). Others here are everything but Coalition and Labor (19). The date is the second fieldwork day. [1993-12-01] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 30 November and 1 December 1993 among 1,000 voters, as the Age 6 Dec 1993 p6 reports it: Labor 28, Liberal/National 49 (up three), Democrats 7, independents and Greens together 11 (the poll's first listing of the Greens), others about 4 to 5 (rounded pie and table). Others here are everything but Coalition and Labor (23). The date is the second fieldwork day. [1994-02-02] The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 1 and 2 February 1994 among 1,000 voters, as the Age 7 Feb 1994 p6 reports it: Labor 36, Liberal/National 47 (down from 49), Democrats about 5, independents and Greens about 9 to 10, others 2 to 3 (rounded table and pie). Others here are everything but Coalition and Labor (17). The date is the second fieldwork day. [1994-03-30] The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 29 and 30 March 1994 among 1,000 voters, as the Age 4 Apr 1994 p8 reports it: Liberal/National 47, Labor 34, the headline calls it a solid 13-point Coalition lead; the table's Democrat and independent/Green rows read about 6 to 9 and 7 to 11 by group and were not totalled. Others here are everything but Coalition and Labor (19). The date is the second fieldwork day. [1994-04-27] The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 26 and 27 April 1994 among 1,000 voters, as the Age 2 May 1994 p8 reports it: a Coalition lead of 13 points, Liberal/National about 46 and Labor about 33 (read from the by-sex table, Labor 34 men and 32 women, Coalition 46 and 47, and the headline lead; the pie chart total was not legible). Others here are everything but Coalition and Labor (21). The date is the second fieldwork day. [1994-06-01] The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 31 May and 1 June 1994 among 1,000 voters, the first full poll after Dr Downer replaced Dr Hewson, as the Age 6 Jun 1994 p7 reports it: Liberal/National 49 (up from 46), Labor 38 (from 33), minor parties 13; the page prints a two-party-preferred result of Labor 45, Liberal/National 55, not carried here. Others here are everything but Coalition and Labor (13). The date is the second fieldwork day. [1994-06-29] The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 28 and 29 June 1994 among 1,000 voters, as the Age 4 Jul 1994 p2 reports it: Liberal/National 55, Labor 32, Democrats 5, independents and Greens 7; the page prints a two-party-preferred result of Labor 40, Liberal/National 60, not carried here. Others here are everything but Coalition and Labor (13). The date is the second fieldwork day. [1994-07-27] The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 26 and 27 July 1994 among 1,000 voters, as the Age 1 Aug 1994 p2 reports it: Coalition 50 (down five), Labor 35 (up three), Democrats down one and independents/Greens up one; the page prints a two-party-preferred result of Labor 43, Coalition 57, not carried here. Others here are everything but Coalition and Labor (15). The date is the second fieldwork day."
   },
   "fallbackApproval": [
     {
