@@ -367,7 +367,7 @@ function fsSheetDrag() {
   let g = null;
   side.addEventListener("touchstart", (e) => {
     g = null;
-    if (!FS.phone || e.touches.length !== 1) return;
+    if (!FS.phone || e.touches.length !== 1 || e.target.closest(".st-scm")) return;
     const t = e.touches[0];
     g = { y0: t.clientY, x0: t.clientX, base: FS.sheetUp ? 0 : side.offsetHeight - fsPeek(), on: false, inStory: !!e.target.closest(".fs-scroll"), ly: t.clientY, lt: performance.now(), v: 0 };
   }, { passive: true });

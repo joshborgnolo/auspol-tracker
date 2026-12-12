@@ -12804,7 +12804,7 @@ function lgMenuParts(wrap) {
 }
 function closePanelMenus() {
   for (const wrap of $$(".lg-bmenu")) {
-    const m = wrap.querySelector(":scope > .st-scm"); if (m) m.hidden = true;
+    const m = wrap.querySelector(":scope > .st-scm"); if (m) { m.hidden = true; m.style.maxHeight = ""; }
     wrap.querySelector("[data-lg-trigger],[data-basis-trigger]")?.setAttribute("aria-expanded", "false");
   }
 }
@@ -12812,6 +12812,8 @@ function openPanelMenu(wrap) {
   const p = lgMenuParts(wrap); if (!p || !p.menu || !p.trigger) return;
   closePanelMenus();
   p.menu.hidden = false; p.trigger.setAttribute("aria-expanded", "true");
+  const vv = window.visualViewport, viewportBottom = vv ? vv.height + vv.offsetTop : innerHeight;
+  p.menu.style.maxHeight = `${Math.max(0, Math.floor(viewportBottom - p.menu.getBoundingClientRect().top - 8))}px`;
   (p.menu.querySelector('[aria-checked="true"]') || p.menu.querySelector("button"))?.focus();
 }
 // one applier for any dropdown item picked in the panel (the native select
@@ -14868,7 +14870,7 @@ function fsSheetDrag() {
   let g = null;
   side.addEventListener("touchstart", (e) => {
     g = null;
-    if (!FS.phone || e.touches.length !== 1) return;
+    if (!FS.phone || e.touches.length !== 1 || e.target.closest(".st-scm")) return;
     const t = e.touches[0];
     g = { y0: t.clientY, x0: t.clientX, base: FS.sheetUp ? 0 : side.offsetHeight - fsPeek(), on: false, inStory: !!e.target.closest(".fs-scroll"), ly: t.clientY, lt: performance.now(), v: 0 };
   }, { passive: true });
