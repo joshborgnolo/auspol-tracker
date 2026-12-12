@@ -423,6 +423,12 @@ const WAVES = [
   { bucket: "1990", date: "1989-08-30", firm: "Saulwick", lnp: 40, alp: 38, dem: null, oth: 22, sample: 800, primaryOnly: true, key: "Saulwick",
     note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken Aug 28 and 30 among 800 voters, as the SMH 1 Sep 1989 p2 reports it: Labor 38, Liberal 33 and National 6 (printed Liberal/National total 40), Democrats 11, others 11. Others here are everything but Liberal/National and Labor (22). The date is the second fieldwork day.",
     src: "SMH 1 Sep 1989 p2 (newspapers.com)" },
+  { bucket: "1990", date: "1989-11-01", firm: "Saulwick", lnp: 43, alp: 36, dem: null, oth: 21, sample: 1000, primaryOnly: true, key: "Saulwick",
+    note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken Oct 30 and Nov 1 among 1,000 voters, as the SMH 3 Nov 1989 p7 reports it: Labor 36 (from 38), Coalition 43, with one voter in five choosing small parties, mainly the Democrats; the Coalition's lead widened from 3 points to 7. The report prints no Democrat or other split in the text read. Others here are everything but Coalition and Labor (21). The date is the second fieldwork day.",
+    src: "SMH 3 Nov 1989 p7 (newspapers.com)" },
+  { bucket: "1990", date: "1989-12-06", firm: "Saulwick", lnp: 39, alp: 37, dem: null, oth: 24, sample: 1000, primaryOnly: true, key: "Saulwick",
+    note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken Dec 4 and 6 among 1,000 voters, as the SMH 8 Dec 1989 p4 reports it: Labor 37 (up 1), Liberal 33 and National 6 (Liberal/National 39, down from 43), Democrats 14 (up from 11), others 10; the Coalition's lead fell from 7 points to 2. Others here are everything but Liberal/National and Labor (24). The date is the second fieldwork day.",
+    src: "SMH 8 Dec 1989 p4 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
