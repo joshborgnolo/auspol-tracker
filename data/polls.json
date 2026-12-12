@@ -58584,6 +58584,14 @@
         "oppPpm": null
       },
       {
+        "date": "1987-06-19",
+        "firm": "Morgan Gallup",
+        "pmNet": 22,
+        "oppNet": -14,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1987-06-21",
         "firm": "Newspoll",
         "pmNet": 11,
@@ -58968,10 +58976,26 @@
         "oppPpm": null
       },
       {
+        "date": "1989-08-06",
+        "firm": "Morgan Gallup",
+        "pmNet": 2,
+        "oppNet": -18,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-08-27",
         "firm": "Newspoll",
         "pmNet": -4,
         "oppNet": -30,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1989-08-28",
+        "firm": "Morgan Gallup",
+        "pmNet": 16,
+        "oppNet": -18,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59210,6 +59234,14 @@
         "oppPpm": null
       },
       {
+        "date": "1991-04-20",
+        "firm": "Morgan Gallup",
+        "pmNet": -15,
+        "oppNet": 20,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1991-04-21",
         "firm": "Newspoll",
         "pmNet": -30,
@@ -59420,6 +59452,14 @@
         "oppNet": null
       },
       {
+        "date": "1992-03-28",
+        "firm": "Morgan Gallup",
+        "pmNet": -13,
+        "oppNet": 4,
+        "pmPpm": 37,
+        "oppPpm": 38
+      },
+      {
         "date": "1992-03-29",
         "firm": "Newspoll",
         "pmNet": -12,
@@ -59504,6 +59544,14 @@
         "oppNet": -11,
         "pmPpm": 32,
         "oppPpm": 38
+      },
+      {
+        "date": "1992-06-16",
+        "firm": "Morgan Gallup",
+        "pmNet": -20,
+        "oppNet": -5,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1992-06-17",
