@@ -486,6 +486,15 @@ const WAVES = [
   { bucket: "1990", date: "1989-08-02", firm: "Saulwick", lnp: 40, alp: 39, dem: null, oth: 21, sample: 900, primaryOnly: true, key: "Saulwick",
     note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald), national telephone, taken 31 July and 2 August 1989 among 900 voters, as the Sydney Morning Herald of 4 Aug 1989 (page 4, 'ALP wins back voter support, poll shows') prints it: Labor 39 (up seven in the month), Coalition 40 (Liberal 32, National 8), Democrats 11, others 10, the 10 per cent with no preference distributed. Others here are everything but Coalition and Labor (21). No 2PP is printed. The date is the second fieldwork day.",
     src: "SMH 4 Aug 1989 p4 (newspapers.com)" },
+  { bucket: "1993", date: "1993-01-18", firm: "Quadrant", lnp: 43, alp: 48, dem: null, oth: 9, primaryOnly: true, key: "Quadrant",
+    note: "The Quadrant poll for the Melbourne Herald-Sun, published on Monday 18 January 1993 and reported by The Age of 19 Jan 1993 (page 4, 'Labor retains its lead by a nose, say polls'): Labor 48, Coalition 43, after Labor had trailed in late December when the relaunched Fightback lifted the Opposition. The Age gives only the two shares; the other 9 here is the remainder. The Herald-Sun article is not on newspapers.com, so the fieldwork days, sample and method were not read; the date is the Herald-Sun's publication day. No 2PP is printed.",
+    src: "Age 19 Jan 1993 p4 (newspapers.com)" },
+  { bucket: "1993", date: "1993-02-07", firm: "Quadrant", lnp: 46, alp: 44, dem: null, oth: 10, primaryOnly: true, key: "Quadrant",
+    note: "The Quadrant poll, taken 6 and 7 February 1993 (the weekend before the election was called), as the table 'What the polls are saying' in The Age of 15 Feb 1993 (page 7, 'Opinion polls offer something for both sides', Election '93) prints it: Labor 44, Liberal/National 46, Democrats 4, others 6. The page does not name the publisher or give the sample or method; no 2PP is printed. The date is the second fieldwork day.",
+    src: "Age 15 Feb 1993 p7 (newspapers.com)" },
+  { bucket: "1993", date: "1993-02-07", firm: "AGB McNair", lnp: 44, alp: 43, dem: null, oth: 13, primaryOnly: true, key: "AGB McNair",
+    note: "The Bulletin poll conducted by AGB McNair, taken 6 and 7 February 1993, as the table 'What the polls are saying' in The Age of 15 Feb 1993 (page 7, Election '93) prints it: Labor 43, Liberal/National 44, Democrats 3, others 10 (the text puts the Coalition ahead by 44 to 43 on first preferences, with Labor ahead after preferences). The page gives no sample; no 2PP figure is printed. The date is the second fieldwork day. This is a different wave from the 13 February AGB McNair row.",
+    src: "Age 15 Feb 1993 p7 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
