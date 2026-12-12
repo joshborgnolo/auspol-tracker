@@ -495,6 +495,15 @@ const WAVES = [
   { bucket: "1993", date: "1993-02-07", firm: "AGB McNair", lnp: 44, alp: 43, dem: null, oth: 13, primaryOnly: true, key: "AGB McNair",
     note: "The Bulletin poll conducted by AGB McNair, taken 6 and 7 February 1993, as the table 'What the polls are saying' in The Age of 15 Feb 1993 (page 7, Election '93) prints it: Labor 43, Liberal/National 44, Democrats 3, others 10 (the text puts the Coalition ahead by 44 to 43 on first preferences, with Labor ahead after preferences). The page gives no sample; no 2PP figure is printed. The date is the second fieldwork day. This is a different wave from the 13 February AGB McNair row.",
     src: "Age 15 Feb 1993 p7 (newspapers.com)" },
+  { bucket: "1990", date: "1990-03-09", firm: "Saulwick", lnp: 39, alp: 38, dem: null, oth: 23, primaryOnly: true, key: "Saulwick",
+    note: "The Herald Saulwick poll (Irving Saulwick and Associates, for the Sydney Morning Herald), taken 9 March 1990, as the table 'How the polls rated the parties' in the Sydney Morning Herald of 16 Mar 1990 (page 6, Election '90, 'Poll changes too small to be reliable or too large to hold') prints it: Labor 38, Lib/Nat 39, Democrats 16; the text says the Herald published it on 13 March, the only national poll since the campaign began to put Labor behind on first preferences. Others here are everything but Coalition and Labor (23). The page gives no sample; no 2PP is printed. The date is the fieldwork date the table prints.",
+    src: "SMH 16 Mar 1990 p6 (newspapers.com)" },
+  { bucket: "1990", date: "1990-03-09", firm: "AGB McNair", lnp: 36, alp: 46, dem: null, oth: 18, primaryOnly: true, key: "AGB McNair",
+    note: "The Bulletin poll by AGB McNair (printed 'AGB:Spectrum' in the table), taken 9 March 1990, as the table 'How the polls rated the parties' in the Sydney Morning Herald of 16 Mar 1990 (page 6, Election '90) prints it: Labor 46, Lib/NP 36, Democrats 13, with undecided ignored (the table's footnote). Others here are everything but Coalition and Labor (18). The page gives no sample; no 2PP is printed. The date is the fieldwork date the table prints.",
+    src: "SMH 16 Mar 1990 p6 (newspapers.com)" },
+  { bucket: "1996", date: "1994-09-28", firm: "Saulwick", lnp: 42, alp: 39, dem: null, oth: 19, sample: 907, tpp: [48.8, 51.2], key: "Saulwick",
+    note: "The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 27 and 28 September 1994 among 907 voters (SMH 3 Oct 1994 p1), as the Age 3 Oct 1994 p8 ('record low in new poll') reports it: Coalition steady at 42, Labor down two to 39, Democrats down one to 6, independents and Greens up two to 10; the two-party-preferred result is Coalition 51.2, Labor 48.8 (the Age rounds to 51 and 49), carried as the row's 2PP. Others here are everything but Coalition and Labor (19). The date is the second fieldwork day.",
+    src: "Age 3 Oct 1994 p8; SMH 3 Oct 1994 p1 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
