@@ -256,6 +256,88 @@
       "source": "The Age 3 May 1982 p1 (image 122145581)",
       "why": "a who-should-lead-the-party choice, not an approval or better-PM measure, so it has no cycleApproval column",
       "status": "kept in data/newspapers-leader-ratings.csv as party-leader-choice only"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (The Age Poll, final)",
+      "fieldwork": "28-29 Nov (telephone)",
+      "published": "1984-12-01",
+      "seen": "Labor 53, Liberal/NP 40, Democrats 6 (Age 1 Dec 1984 p1, 'Swing to Labor in three polls'; report on p3). Also a full-sized Age Poll, 2,000 voters, weekend of 23-25 Nov: Labor 54, Liberal/NP 38, Democrats 7, others 1; 58/42 on two-party (Age 30 Nov 1984 p3)",
+      "why": "both are within 14 days of the 1 Dec election and would be the house's final board entry, which needs a self-hosted page",
+      "status": "HELD: user to download Age 30 Nov 1984 p3 and Age 1 Dec 1984 pp1,3"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll, final)",
+      "fieldwork": "last weekend of Nov 1975",
+      "published": "1975-12-03",
+      "seen": "Labor 44.0, Liberal/NCP 52.3, DLP 1.0, Australia Party 1.1, others 1.6, n 2,000 (Age 3 Dec 1975 p1, 'Swing to Liberals', coalition lead 8.3). A second national Age Poll was due 'next weekend' (the 6-7 Dec weekend)",
+      "why": "within 14 days of the 13 Dec 1975 election, so a final board entry needing a self-hosted page; the same page's table supplies four earlier waves, filed 2026-12-13",
+      "status": "HELD: user to download Age 3 Dec 1975 p1; the second weekend poll (Age ~8-11 Dec p5?) not located"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll)",
+      "seen": "filed 2026-12-13 from the table in Age 3 Dec 1975 p1: Sept 1974, Dec 1974, June 1975, Aug 1975 (n 2,000, months only, dated mid-month with dateApprox)",
+      "why": "the original articles for these waves (SMH 6 Sep 1975 p1; Age 5, 19 and 26 May 1975 hits) were not read, so exact weekends are unknown",
+      "status": "filed; open: read the original articles for fieldwork weekends"
+    },
+    {
+      "year": 1985,
+      "house": "Saulwick (Herald Survey)",
+      "fieldwork": "last two weekends of Aug 1985",
+      "published": "1985-09-10",
+      "seen": "Labor 47, Liberal/National 45, Democrats 6, others 2, 12 per cent don't know, n 2,000 (SMH 10 Sep 1985 p5)",
+      "why": "",
+      "status": "filed 2026-12-13 as 1985-08-31 (weekends not named)"
+    },
+    {
+      "year": 1986,
+      "house": "Saulwick (Herald Survey, Feb/Mar)",
+      "seen": "SMH 15 Mar 1986 p2 is a satisfaction-with-life Herald Survey, no voting intention; no Feb 1986 vote wave found; SMH 8 Apr p1 and 9 Apr p2 not read",
+      "status": "open"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (Herald Survey, Aug 1984)",
+      "seen": "SMH 11 Sep 1984 p11 is the Budget-help Herald Survey (1,000, weekend after the Budget), no voting intention",
+      "status": "open: no August 1984 vote wave found"
+    },
+    {
+      "year": 1990,
+      "house": "AGB McNair",
+      "seen": "the 1990-02-21 row in poll-gaps-1987-2004.csv is the filed 1990-02-17 wave (32/38/9 raw): SMH 21 Feb 1990 p4 reports the same McNair Anderson poll taken Saturday 17 Feb, published in The Herald (Melbourne) on 20 Feb, as Labor 44, Coalition 37, Democrats 10 after distributing leanings of the 11 per cent undecided; the same article gives the Morgan Bulletin poll as 44/41/10 (n 2,293, weekends 3 and 10 Feb)",
+      "status": "resolved: false positive (publication date); allocated 44/37/10 not filed (filed row is the raw reading)"
+    },
+    {
+      "year": 1996,
+      "house": "Quadrant",
+      "seen": "data/poll-gaps-1987-2004.csv lists Quadrant 1996-02-27 (2PP ALP 50.5) and 1996-02-29 (49), 2PP only; Age 27 Feb 1996 p10 hit for 'Quadrant poll' holds no poll",
+      "status": "open"
+    },
+    {
+      "year": 1996,
+      "house": "ACNielsen / AGB McNair",
+      "seen": "CSV 1996-03-02 ACNielsen (Labor 39, Coalition 47, 2PP 47) matches the filed 1996-02-29 AGB McNair row (47/39/47)",
+      "status": "resolved: false positive (house label and publication date)"
+    },
+    {
+      "year": 2004,
+      "house": "Galaxy",
+      "seen": "CSV 2004-10-02 Galaxy (39/46/48) matches the filed 2004-10-06 Galaxy row (46/39/48)",
+      "status": "resolved: false positive (publication date)"
+    },
+    {
+      "year": 1983,
+      "house": "Saulwick (The Age Poll)",
+      "seen": "the quarterly series May 81, Aug 81, Nov 81, May 82, Aug 82 is fully filed (Age 11 Sep 1982 p6 table); Age 25 Oct 1982 p9 and 1 Nov 1982 p15 are topical Age Polls (nuclear ships, pensions; n 2,000) with no voting intention; no Nov 1982-Feb 1983 voting wave found",
+      "status": "open"
+    },
+    {
+      "year": 1980,
+      "house": "Age/SMH commentary",
+      "seen": "Age 8 Oct 1980 p13 (Mackerras, 'The puzzle of the polls') holds a seat-swing table, not a poll",
+      "status": "no poll"
     }
   ]
 }

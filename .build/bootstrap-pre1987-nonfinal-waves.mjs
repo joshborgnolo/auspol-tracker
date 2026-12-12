@@ -236,6 +236,26 @@ const WAVES = [
     key: "Saulwick",
     note: "The Age Poll (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department), a weekly campaign-time wave of 1,000 voters for the weekend of 19-21 October 1984, as the table 'How we would vote' in The Age of 9 November 1984 (page 3, newspapers.com, headed 'Liberal/NP revival is faltering, poll shows') prints it: Labor 58, Liberal/National 35, Democrats 5, others 2. The table also prints 26-28 October (Labor 56, Liberal/National 39, Democrats 4, others 1) and 2-4 November (Labor 54, Liberal/National 36, Democrats 9, others 1); those waves are not filed here because the 28 October row and the 11 November row already stand for that fortnight on the Herald Survey's own tables. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1983]).",
     src: "Age 1984-11-09 p3 (newspapers.com)" },
+  { bucket: "1987", date: "1985-08-31", firm: "Saulwick", lnp: 45, alp: 47, dem: 6, oth: 2, era: "1984", sample: 2000,
+    key: "Saulwick",
+    note: "The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), a poll of 2,000 voters taken on the last two weekends of August 1985, before the Government and the ACTU reached their tax-summit agreement, and published in the Sydney Morning Herald of 10 September 1985 (page 5, newspapers.com, headed 'Government picks up voter support'): Labor 47, Liberal/National 45 (down from 51 in July), Democrats 6, others 2, with 12 per cent giving a 'don't know' answer; the printed shares sum to 100, so they are entered as printed. The page does not name the weekends, so the date is the last weekend of August. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]).",
+    src: "SMH 1985-09-10 p5 (newspapers.com)" },
+  { bucket: "1975", date: "1974-09-15", firm: "Saulwick", lnp: 52.3, alp: 41.4, dem: null, dlp: 1.0, oth: 5.3, era: "1974", sample: 2000, dateApprox: "month",
+    key: "Saulwick",
+    note: "The Age Poll (Irving Saulwick and Associates for The Age), a national sample of 2,000 voters of voting age in the six States and the ACT (every Federal electorate but the Northern Territory), labelled September 1974 in the 'Voting intentions: the Nation' table of The Age of 3 December 1975 (page 1, newspapers.com, headed 'Swing to Liberals'): Liberal/NCP 52.3, ALP 41.4, DLP 1.0, Australia Party 1.9, others 3.4. Australia Party and others are summed into others here (5.3); the table prints the Australia Party separately. The table prints the month only, not the weekend, so the date is mid-month and flagged approximate. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]).",
+    src: "Age 1975-12-03 p1 (newspapers.com)" },
+  { bucket: "1975", date: "1974-12-15", firm: "Saulwick", lnp: 50.8, alp: 41.3, dem: null, dlp: 1.4, oth: 6.5, era: "1974", sample: 2000, dateApprox: "month",
+    key: "Saulwick",
+    note: "The Age Poll (Irving Saulwick and Associates for The Age), a national sample of 2,000 voters of voting age in the six States and the ACT (every Federal electorate but the Northern Territory), labelled December 1974 in the 'Voting intentions: the Nation' table of The Age of 3 December 1975 (page 1, newspapers.com, headed 'Swing to Liberals'): Liberal/NCP 50.8, ALP 41.3, DLP 1.4, Australia Party 2.8, others 3.7. Australia Party and others are summed into others here (6.5); the table prints the Australia Party separately. The table prints the month only, not the weekend, so the date is mid-month and flagged approximate. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]).",
+    src: "Age 1975-12-03 p1 (newspapers.com)" },
+  { bucket: "1975", date: "1975-06-15", firm: "Saulwick", lnp: 54.1, alp: 40.5, dem: null, dlp: 1.5, oth: 3.9, era: "1974", sample: 2000, dateApprox: "month",
+    key: "Saulwick",
+    note: "The Age Poll (Irving Saulwick and Associates for The Age), a national sample of 2,000 voters of voting age in the six States and the ACT (every Federal electorate but the Northern Territory), labelled June 1975 in the 'Voting intentions: the Nation' table of The Age of 3 December 1975 (page 1, newspapers.com, headed 'Swing to Liberals'): Liberal/NCP 54.1, ALP 40.5, DLP 1.5, Australia Party 2.5, others 1.4. Australia Party and others are summed into others here (3.9); the table prints the Australia Party separately. The table prints the month only, not the weekend, so the date is mid-month and flagged approximate. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]).",
+    src: "Age 1975-12-03 p1 (newspapers.com)" },
+  { bucket: "1975", date: "1975-08-15", firm: "Saulwick", lnp: 56.8, alp: 36.3, dem: null, dlp: 1.6, oth: 5.3, era: "1974", sample: 2000, dateApprox: "month",
+    key: "Saulwick",
+    note: "The Age Poll (Irving Saulwick and Associates for The Age), a national sample of 2,000 voters of voting age in the six States and the ACT (every Federal electorate but the Northern Territory), labelled August 1975 in the 'Voting intentions: the Nation' table of The Age of 3 December 1975 (page 1, newspapers.com, headed 'Swing to Liberals'): Liberal/NCP 56.8, ALP 36.3, DLP 1.6, Australia Party 3.1, others 2.2. Australia Party and others are summed into others here (5.3); the table prints the Australia Party separately. The table prints the month only, not the weekend, so the date is mid-month and flagged approximate. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1974]).",
+    src: "Age 1975-12-03 p1 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
@@ -243,6 +263,7 @@ for (const w of WAVES) {
   if (rows.some((p) => p.firm === w.firm && p.date === w.date)) continue;
   const p = { date: w.date, firm: w.firm, lnp: w.lnp, alp: w.alp, grn: null, onp: null, dem: w.dem, dlp: w.dlp ?? null, oth: w.oth };
   if (w.sample) p.sample = w.sample;
+  if (w.dateApprox) p.dateApprox = w.dateApprox;
   if (w.primaryOnly) { p.tpp_lnp = null; p.tpp_alp = null; p.primaryOnly = true; }
   else if (w.tpp) { p.tpp_lnp = w.tpp[1]; p.tpp_alp = w.tpp[0]; p.tppEra = w.era; }
   else {
