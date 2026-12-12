@@ -553,6 +553,14 @@
       "house": "ACNielsen / AGB McNair federal leader tables 1992-2001 (single-year newspapers.com searches 2026-12-14)",
       "seen": "'AGB McNair' + satisfied/dissatisfied: none in 1992-93; 1994-95 hits are Victorian AgePoll service/education items (Age 18 Mar, 30 Mar, 4-5 Sep 1995) and the Feb 1995 federal wave above; 'ACNielsen' + satisfied/dissatisfied 1996-2001: no leader tables (Age 20 Mar 2000 media satisfaction, SMH 13 Jul 1998 shoppers, foreign titles)",
       "status": "searched; no printed leader table found"
+    },
+    {
+      "year": "1990-92",
+      "house": "Saulwick (Age/Herald Poll)",
+      "seen": "Monthly national telephone waves, n 1,000, Jul 1990 to Jul 1992",
+      "source": "The Age and SMH, newspapers.com",
+      "why": "filed 2026-12-13 as 24 waves (903195d3)",
+      "status": "filed 24 waves. Still unread: Age 15 Jul 1990 p7, and the federal Sep-Dec 1992 and Feb 1993 waves (candidates Age 4 Nov 1992 p16, Age 5 Dec 1992 p11, Age 7 Dec 1992 p4, Age 1 Feb 1993 p4; SMH 7 Sep 1992 p2 not located on its page). Not federal, so excluded: Age 31 Oct 1991, 5 May 1992, 4 Jul 1992, 5 Sep 1992 (Victorian) and SMH 4 May 1991 (NSW). Age 24 Jan 1991 is a Gulf War topical poll with no vote wave. The Oct 1990 row has no Democrats/others split."
     }
   ]
 }
