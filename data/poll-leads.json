@@ -278,9 +278,9 @@
     {
       "year": 1975,
       "house": "Saulwick (The Age Poll)",
-      "seen": "filed 2026-12-13 from the table in Age 3 Dec 1975 p1: Sept 1974, Dec 1974, June 1975, Aug 1975 (n 2,000, months only, dated mid-month with dateApprox)",
+      "seen": "filed 2026-12-13/14 with printed fieldwork: Jul 1974 (6-7 Jul; Age 20 Jul 1974 p1), Dec 1974 (7-8 Dec; Age 16 Dec 1974 p1), Jun 1975 (20-21 Jun; Age 5 Jul 1975 p1), Aug 1975 (23-24 Aug; Age 6 Sep 1975 p1). Aug 1974 and Sep 1974 filed from the table in Age 28 Sep 1974 p8 with month-approximate dates (Sep 1974 published Age 28 Sep p1; Aug 1974 article not found)",
       "why": "the original articles for these waves (SMH 6 Sep 1975 p1; Age 5, 19 and 26 May 1975 hits) were not read, so exact weekends are unknown",
-      "status": "filed; open: read the original articles for fieldwork weekends"
+      "status": "filed; open: Aug and Sep 1974 fieldwork weekends"
     },
     {
       "year": 1985,
@@ -338,6 +338,27 @@
       "house": "Age/SMH commentary",
       "seen": "Age 8 Oct 1980 p13 (Mackerras, 'The puzzle of the polls') holds a seat-swing table, not a poll",
       "status": "no poll"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll)",
+      "seen": "Nov 1974 wave exists but is not filed: the Age of 16 Dec 1974 p1 says the Dec figures are coalition +0.3 and ALP unchanged at 41.3 'since November' (so about ALP 41.3, L/NCP 50.5); the Nov article itself (Age Mon 11 Nov? 18 Nov p1/p11 is leader ratings) not located. Oct 1974 wave not located either.",
+      "status": "open: find the Nov and Oct 1974 voting-intention articles (Age 28 Oct p1, 11 Nov p4 hits unread)"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll, capital cities)",
+      "fieldwork": "12-13 Apr 1975",
+      "published": "1975-04-19",
+      "seen": "first in a new series: 2,000 voters in Canberra, six capital cities and Newcastle (78 metropolitan electorates); Labor 46.8 raw / 48.7 allocated vs L/NCP 44.2 raw (Age 19 Apr 1975 p1, 'Labor loses support in the cities'); readings partly cut off",
+      "why": "capital-city-only sample, not a national poll; figures not fully legible",
+      "status": "not filed"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll)",
+      "seen": "Aug 1975 wave: 'last Age Poll was taken in June' (Age 6 Sep 1975 p1), so there is no July 1975 wave",
+      "status": "noted"
     }
   ]
 }
