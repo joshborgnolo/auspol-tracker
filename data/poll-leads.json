@@ -590,6 +590,18 @@
       "source": "SMH and Age, newspapers.com",
       "why": "filed: Saulwick 9 Mar 1990 (38/39) and AGB McNair 9 Mar 1990 (46/36) from the SMH 16 Mar 1990 p6 table; Saulwick 27-28 Sep 1994 (Coalition 42, Labor 39, n 907, 2PP 51.2/48.8) from Age 3 Oct 1994 p8",
       "status": "Not filed: Saulwick 30 Aug 1994 primaries (Age 3 Oct 1994 p8 gives only changes from August: Coalition steady at 42, Labor down two to 39, Democrats down one to 6, independents and Greens up two to 10, so August would be about 42/41/7/8, rounded changes only; the Age page for the August wave did not surface; the 2PP 50.4/49.6 is printed). SMH 24 Mar 1990 p1 prints the Saulwick final (Labor 40, Coalition 39, Democrats 15, other 5, 2PP 53.6/46.4, n 2,000 telephone), already filed as the 1990-03-23 row; its text on the two other last-minute polls is blurred. Pages with no new poll: SMH 29 Jan 1993 p11, Age 18 Mar 1993 p13 and SMH 17 Dec 1993 p13 (commentary), SMH 21 Feb 1990 p4 (an advertisement). SMH 3 Mar 1992 p7 reports the Quadrant Research poll in the Sunday Herald-Sun of 1 Mar 1992 without figures. Newspoll 1989-91 gaps of 35-77 days: single-day and three-day searches around the expected release dates (Jan 1990, Jul 1990, Jan 1991, Jun 1991) returned no Australian Newspoll page; the Jun 1991 hits are state or consumer-sentiment surveys. Newspoll federal waves are published in The Australian, which newspapers.com does not hold for these years."
+    },
+    {
+      "house": "Age Poll (ASRB/Saulwick) leader popularity 1971-75, and month-by-month leader sweep 2026-12-14",
+      "seen": "Popularity of Party Leaders tables, The Age 18 Jun 1973 p3, 24 Sep 1973 p3, 11 Mar 1974 p3, 22 Jul 1974 p5, 30 Sep 1974 p5, 28 Oct 1974 p4, 3 Nov 1975 p5 (newspapers.com)",
+      "source": "data/newspapers-leader-ratings.csv (popularity-3cat rows); cycleApproval Saulwick rows 1973-06-15, 1973-09-15, 1974-02-15 (1972 term) and 1974-07-07, 1974-09-08, 1974-10-15, 1975-11-02 (1974 term)",
+      "why": "filed: popular/indifferent/unpopular nets for the PM and Opposition Leader. Still unread: the Nov 1973, Apr 1974 (Age 22 Apr 1974 p10), May 1974 campaign, Aug 1974, Nov 1974 (Age 18 Nov 1974 p11), Jul 1975 (Age 7 Jul 1975 p1) and Aug 1975 articles; the 1971-72 waves' own articles (McMahon's figures; Whitlam alone is in the CSV, not cycleApproval, because the store row needs the PM too); Oct 1975 date inferred from 'taken last weekend'. Months with no leader reading anywhere, 1972-2001: Jan 1972, Mar 1972, May 1972, Dec 1972, Jan-May 1973, Dec 1984, Jan-May and Jul 1985, and the Januaries 1987-91 plus Apr 1988; the Januaries are the usual polling break, 1985 Jan-May searched (Age 26 Jan 1985 p1 is the Victorian state poll; Saulwick hits are not leader tables), the rest not individually opened."
+    },
+    {
+      "house": "Saulwick Herald Poll, early March 1988 (the 'month ago' column)",
+      "seen": "SMH 5 Apr 1988 p3 'Labor support slips 7pc more': a month ago Labor 38, Liberal 35, National 8 (Lib/Nat 43), Democrats 10, Other 8 (sums to 99); now Labor 36, Lib/Nat 48 (the filed 30 Mar row); the earlier note had the Labor and Coalition lanes the wrong way round",
+      "source": "SMH 5 Apr 1988 p3",
+      "why": "not filed: no page prints the wave's own dates (March 1988 SMH pages found are NSW state-election polls), and the only store route for an undated wave is an approximate date on a row with a two-party era, which this bucket does not have; the figures are kept here to file if a page dates the wave"
     }
   ]
 }

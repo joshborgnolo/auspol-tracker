@@ -56898,6 +56898,14 @@
         "oppPpm": null
       },
       {
+        "date": "1973-06-15",
+        "firm": "Saulwick",
+        "pmNet": 23,
+        "oppNet": 1,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1973-07-15",
         "firm": "Morgan Gallup",
         "pmNet": 13,
@@ -56918,6 +56926,14 @@
         "firm": "Morgan Gallup",
         "pmNet": 12,
         "oppNet": -10,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1973-09-15",
+        "firm": "Saulwick",
+        "pmNet": 13,
+        "oppNet": -12,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -56958,6 +56974,14 @@
         "firm": "Morgan Gallup",
         "pmNet": 2,
         "oppNet": -11,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1974-02-15",
+        "firm": "Saulwick",
+        "pmNet": 8,
+        "oppNet": -12,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -57004,6 +57028,14 @@
         "oppPpm": null
       },
       {
+        "date": "1974-07-07",
+        "firm": "Saulwick",
+        "pmNet": 26,
+        "oppNet": -14,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1974-07-15",
         "firm": "Morgan Gallup",
         "pmNet": null,
@@ -57044,10 +57076,26 @@
         "oppPpm": null
       },
       {
+        "date": "1974-09-08",
+        "firm": "Saulwick",
+        "pmNet": 5,
+        "oppNet": -15,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1974-09-15",
         "firm": "Morgan Gallup",
         "pmNet": -6,
         "oppNet": -14,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1974-10-15",
+        "firm": "Saulwick",
+        "pmNet": -3,
+        "oppNet": -19,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -57200,6 +57248,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -20,
         "oppNet": 12,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1975-11-02",
+        "firm": "Saulwick",
+        "pmNet": -1,
+        "oppNet": -12,
         "pmPpm": null,
         "oppPpm": null
       },
