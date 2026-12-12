@@ -58882,6 +58882,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-05-31",
+        "firm": "Saulwick",
+        "pmNet": 21,
+        "oppNet": -9,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-06-18",
         "firm": "Newspoll",
         "pmNet": -13,
@@ -58894,6 +58902,14 @@
         "firm": "Newspoll",
         "pmNet": -25,
         "oppNet": -21,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1989-07-05",
+        "firm": "Saulwick",
+        "pmNet": 2,
+        "oppNet": -23,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58914,6 +58930,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-09-02",
+        "firm": "Saulwick",
+        "pmNet": 16,
+        "oppNet": -21,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-09-24",
         "firm": "Newspoll",
         "pmNet": -10,
@@ -58930,6 +58954,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-11-01",
+        "firm": "Saulwick",
+        "pmNet": 6,
+        "oppNet": -23,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-11-26",
         "firm": "Newspoll",
         "pmNet": -16,
@@ -58938,10 +58970,26 @@
         "oppPpm": null
       },
       {
+        "date": "1989-12-05",
+        "firm": "Saulwick",
+        "pmNet": 2,
+        "oppNet": -35,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-12-10",
         "firm": "Newspoll",
         "pmNet": -10,
         "oppNet": -28,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-02-06",
+        "firm": "Saulwick",
+        "pmNet": 22,
+        "oppNet": -26,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59012,10 +59060,26 @@
         "oppPpm": null
       },
       {
+        "date": "1990-08-04",
+        "firm": "Saulwick",
+        "pmNet": 11,
+        "oppNet": 22,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1990-08-26",
         "firm": "Newspoll",
         "pmNet": -12,
         "oppNet": 23,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-09-08",
+        "firm": "Saulwick",
+        "pmNet": 3,
+        "oppNet": 22,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59036,10 +59100,26 @@
         "oppPpm": null
       },
       {
+        "date": "1990-10-30",
+        "firm": "Saulwick",
+        "pmNet": -19,
+        "oppNet": 21,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1990-11-25",
         "firm": "Newspoll",
         "pmNet": -28,
         "oppNet": 19,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-12-04",
+        "firm": "Saulwick",
+        "pmNet": -4,
+        "oppNet": 15,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59060,10 +59140,26 @@
         "oppPpm": null
       },
       {
+        "date": "1991-03-09",
+        "firm": "Saulwick",
+        "pmNet": 4,
+        "oppNet": 12,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1991-03-17",
         "firm": "Newspoll",
         "pmNet": -18,
         "oppNet": 16,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1991-04-02",
+        "firm": "Saulwick",
+        "pmNet": -6,
+        "oppNet": 9,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59076,10 +59172,26 @@
         "oppPpm": null
       },
       {
+        "date": "1991-05-02",
+        "firm": "Saulwick",
+        "pmNet": -5,
+        "oppNet": 10,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1991-05-19",
         "firm": "Newspoll",
         "pmNet": -25,
         "oppNet": 10,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1991-06-19",
+        "firm": "Saulwick",
+        "pmNet": 11,
+        "oppNet": 18,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -59100,12 +59212,28 @@
         "oppPpm": 35
       },
       {
+        "date": "1991-08-20",
+        "firm": "Saulwick",
+        "pmNet": -3,
+        "oppNet": 4,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1991-08-25",
         "firm": "Newspoll",
         "pmNet": -23,
         "oppNet": 11,
         "pmPpm": 40,
         "oppPpm": 35
+      },
+      {
+        "date": "1991-09-12",
+        "firm": "Saulwick",
+        "pmNet": -8,
+        "oppNet": 1,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1991-09-29",
@@ -59124,12 +59252,28 @@
         "oppPpm": 32
       },
       {
+        "date": "1991-10-24",
+        "firm": "Saulwick",
+        "pmNet": -15,
+        "oppNet": 0,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1991-11-17",
         "firm": "Newspoll",
         "pmNet": -26,
         "oppNet": -6,
         "pmPpm": 38,
         "oppPpm": 33
+      },
+      {
+        "date": "1991-11-23",
+        "firm": "Saulwick",
+        "pmNet": -14,
+        "oppNet": 22,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1991-11-24",
@@ -59256,6 +59400,14 @@
         "firm": "AGB McNair",
         "pmNet": -15,
         "oppNet": null
+      },
+      {
+        "date": "1992-04-30",
+        "firm": "Saulwick",
+        "pmNet": -18,
+        "oppNet": 3,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1992-05-03",
@@ -59392,6 +59544,14 @@
         "oppPpm": 34
       },
       {
+        "date": "1992-09-08",
+        "firm": "Saulwick",
+        "pmNet": -22,
+        "oppNet": -1,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1992-09-09",
         "firm": "AGB McNair",
         "pmNet": -22,
@@ -59440,6 +59600,14 @@
         "oppPpm": 36
       },
       {
+        "date": "1992-10-29",
+        "firm": "Saulwick",
+        "pmNet": -12,
+        "oppNet": -11,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1992-11-04",
         "firm": "AGB McNair",
         "pmNet": -18,
@@ -59482,6 +59650,14 @@
         "oppPpm": 30
       },
       {
+        "date": "1992-12-08",
+        "firm": "Saulwick",
+        "pmNet": -10,
+        "oppNet": -20,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1992-12-13",
         "firm": "Newspoll",
         "pmNet": -20,
@@ -59522,6 +59698,14 @@
         "oppNet": -10,
         "pmPpm": 39,
         "oppPpm": 38
+      },
+      {
+        "date": "1993-01-28",
+        "firm": "Saulwick",
+        "pmNet": -16,
+        "oppNet": -1,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1993-02-03",
@@ -59595,17 +59779,17 @@
       },
       {
         "date": "1993-03-11",
+        "firm": "AGB McNair",
+        "pmNet": -16,
+        "oppNet": null
+      },
+      {
+        "date": "1993-03-11",
         "firm": "Newspoll",
         "pmNet": -25,
         "oppNet": -2,
         "pmPpm": 40,
         "oppPpm": 41
-      },
-      {
-        "date": "1993-03-11",
-        "firm": "AGB McNair",
-        "pmNet": -16,
-        "oppNet": null
       }
     ],
     "1993": [
@@ -59622,6 +59806,14 @@
         "oppNet": -21,
         "pmPpm": 46,
         "oppPpm": 32
+      },
+      {
+        "date": "1993-03-31",
+        "firm": "Saulwick",
+        "pmNet": -5,
+        "oppNet": -13,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1993-04-04",
@@ -59784,6 +59976,14 @@
         "oppNet": null
       },
       {
+        "date": "1993-09-04",
+        "firm": "Saulwick",
+        "pmNet": -43,
+        "oppNet": -11,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1993-09-05",
         "firm": "Newspoll",
         "pmNet": -57,
@@ -59812,6 +60012,14 @@
         "oppNet": -10,
         "pmPpm": 32,
         "oppPpm": 43
+      },
+      {
+        "date": "1993-09-28",
+        "firm": "Saulwick",
+        "pmNet": -33,
+        "oppNet": -15,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1993-09-29",
@@ -59848,6 +60056,14 @@
         "oppNet": null
       },
       {
+        "date": "1993-11-01",
+        "firm": "Saulwick",
+        "pmNet": -27,
+        "oppNet": -21,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1993-11-07",
         "firm": "Newspoll",
         "pmNet": -39,
@@ -59882,6 +60098,14 @@
         "oppNet": -19,
         "pmPpm": 33,
         "oppPpm": 40
+      },
+      {
+        "date": "1993-12-06",
+        "firm": "Saulwick",
+        "pmNet": -32,
+        "oppNet": -23,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1993-12-11",
@@ -59932,6 +60156,14 @@
         "oppNet": null
       },
       {
+        "date": "1994-02-07",
+        "firm": "Saulwick",
+        "pmNet": -14,
+        "oppNet": -33,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1994-02-13",
         "firm": "Newspoll",
         "pmNet": -25,
@@ -59958,6 +60190,14 @@
         "firm": "AGB McNair",
         "pmNet": -16,
         "oppNet": null
+      },
+      {
+        "date": "1994-03-07",
+        "firm": "Saulwick",
+        "pmNet": -21,
+        "oppNet": -36,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1994-03-13",
@@ -60134,6 +60374,14 @@
         "oppNet": null
       },
       {
+        "date": "1994-09-02",
+        "firm": "Saulwick",
+        "pmNet": 0,
+        "oppNet": -25,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1994-09-04",
         "firm": "Newspoll",
         "pmNet": -12,
@@ -60162,6 +60410,14 @@
         "oppNet": -35,
         "pmPpm": 48,
         "oppPpm": 25
+      },
+      {
+        "date": "1994-09-28",
+        "firm": "Saulwick",
+        "pmNet": 5,
+        "oppNet": -35,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1994-10-05",
@@ -60224,6 +60480,14 @@
         "firm": "AGB McNair",
         "pmNet": 1,
         "oppNet": null
+      },
+      {
+        "date": "1994-11-30",
+        "firm": "Saulwick",
+        "pmNet": 0,
+        "oppNet": -40,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1994-12-04",

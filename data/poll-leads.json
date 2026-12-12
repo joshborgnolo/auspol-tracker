@@ -225,11 +225,11 @@
     {
       "year": 1987,
       "house": "Saulwick",
-      "fieldwork": "Jan 1988 to Jan 1996, roughly monthly",
+      "fieldwork": "Jan 1988 to Dec 1994 roughly monthly; the Age's tables stop in the 1994-95 summer (later Saulwick mentions are commentary)",
       "seen": "Age Poll 'How the leaders rate' tables (very good to very poor) for Hawke, Howard, Peacock, Hewson, Keating on The Age pages",
-      "source": "newspapers.com Age search 'Age Poll' + 'very poor', location Australia: 38 pages 1987-91 (10 read, 1988-03 to 1989-05 filed), 91 pages 1992-2004 (none read). Unread page ids include 120465580 (21 Aug 1992 p4), 120486472 (8 Dec 1992 p3), 120670913 (8 Sep 1992 p6), 120478316 (7 May 1992 p6), 120476622 (5 May 1992 p6), 120433925 (4 Jul 1992 p4), 120703603 (19 Apr 1992 p7), 122890783 (20 Aug 1993 p6), 120758018 (13 Sep 1993 p5), 122956704 (2 Sep 1994 p4)",
+      "source": "newspapers.com Age search 'Age Poll' + 'very poor', location Australia: all strict hits for 1989-94 read. Not read: Age 12 Feb 1990 p5 (120494450), 27 Feb 1990 p20 (124822608); SMH 8 Jul 1989 p4 (121031545). Read, not a federal leader table: Age 8 Nov 1989, 19 Apr 1992, 5 May 1992 (Kirner/Kennett), 4 Jul 1992, 21 Aug 1992, 8 Mar 1993, 20 Aug 1993, 13 Sep 1993 (Kennett/Brumby), 20 Dec 1994, 5 Dec 1994; SMH 5 and 6 May and 8 Sep 1986 repeat the Age Poll waves already filed",
       "why": "a house and question the repo did not carry; each wave needs its table read from the page image",
-      "status": "open: filed to cycleApproval as house Saulwick for Sep 1984 to May 1989 (data/newspapers-leader-ratings.csv); later waves not yet read"
+      "status": "open: Sep 1984 to Dec 1994 filed to cycleApproval as house Saulwick (data/newspapers-leader-ratings.csv); the pages listed in source remain unread; waves with no search hit may exist on pages the search does not surface"
     },
     {
       "year": 1984,
