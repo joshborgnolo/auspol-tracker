@@ -368,6 +368,72 @@
       "source": "newspapers.com Age/SMH monthly searches 1996-2001; no 'How the leaders rate'-style tables turned up",
       "why": "commentary quotes a single figure from a wave already carried by another house, not a table with the leader's full split; newspapers.com has no Australian pages dated 2002 or later in these searches",
       "status": "open: ACNielsen 2002-04 gaps cannot be filled from newspapers.com"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll)",
+      "fieldwork": "6-7 Dec 1975",
+      "published": "1975-12-10",
+      "seen": "Age 10 Dec 1975 p1 ('Poll shows Labor 12% behind'): national table n 2,000, 126 electorates: L/NCP 52.8, ALP 40.2, DLP 2.0, AP 1.9, others 3.1 (Nov '75 column 52.3/44.0 also printed). Nov wave figures and notes are in this lead; ready to file as WAVES entries once the pages are hosted.",
+      "why": "the house's last poll within 14 days of the 13 Dec 1975 election, so it needs a self-hosted PDF plus final-poll-links/methods records",
+      "status": "held: BOTH Dec 1975 waves are within 14 days of the 13 Dec 1975 election, so each needs a self-hosted PDF; please download Age 10 Dec 1975 p1 (newspapers.com image 122371700) and Age 3 Dec 1975 p1 (image 122370924). Nov wave (29-30 Nov, published Age 3 Dec p1): L/NCP 52.3, ALP 44.0, DLP 1.0, AP 1.1, others 1.6, n 2,000; filing it alone makes it the final poll and fails the methods-record test"
+    },
+    {
+      "year": 1975,
+      "house": "Saulwick (The Age Poll, capital cities)",
+      "seen": "the 10 Dec 1975 table's capitals block prints April, June, Aug, Oct (n 2,000), Nov and Dec 1975 capital-city columns; not national, not filed",
+      "status": "noted"
+    },
+    {
+      "year": "1982-83",
+      "house": "Herald Survey / Age Poll",
+      "seen": "2026-12-14 single-day and range searches Nov 1982-Feb 1983: SMH Mondays 1, 8, 15, 22 Nov 1982 carry only topical Herald Surveys (health and fitness, n 2,000); no SMH hits at all for 'Herald Survey' 1 Dec 1982-20 Feb 1983 in the Australian papers indexed; Age hits only the topical Age Polls already noted",
+      "status": "nothing to file"
+    },
+    {
+      "year": 1980,
+      "house": "Herald Survey / Age Poll",
+      "seen": "final month 18 Sep-17 Oct 1980: SMH 15 Oct 1980 p1 ('Labor victory tipped') is the 10-12 Oct wave already filed (40.8/49.6) with the 27-28 Sep wave; no other wave in the window",
+      "status": "complete"
+    },
+    {
+      "year": 1977,
+      "house": "Age Poll",
+      "seen": "final month 10 Nov-9 Dec 1977: Age 30 Nov p1 and 7 Dec p1 match the filed 27 Nov and 7 Dec waves",
+      "status": "complete"
+    },
+    {
+      "year": 1987,
+      "house": "Herald Survey",
+      "seen": "SMH 12 Jun 1987 p1 and p9: a special telephone Herald Survey of 600 registered voters in NSW and Victoria on 11 Jun 1987 (Labor 42, Liberals 32, Nationals 4, Democrats 2, others 1, undecided 19), about the Liberal tax policy",
+      "why": "two-State sample with undecideds left in, not a national wave",
+      "status": "not filed"
+    },
+    {
+      "year": 1987,
+      "house": "Herald Survey",
+      "seen": "SMH 4 May 1987 p1 is a topical Herald Survey on AIDS (n 2,000, last two weekends of April); no national vote wave found for May 1987 (filed series jumps 26 Apr to 17 Jun)",
+      "status": "open: May 1987 vote wave, SMH 8 May p13 and 2 May p2 unread"
+    },
+    {
+      "year": 1987,
+      "house": "Herald Survey",
+      "seen": "1 Jul 1987 wave n 1,000 confirmed from SMH 2 Jul 1987 p1 ('Labor maintains its lead')",
+      "status": "filed"
+    },
+    {
+      "year": 1974,
+      "house": "Saulwick (The Age Poll, marginal seats)",
+      "seen": "Age 4 May 1974 p1: marginal-seat Age Poll (25 marginal electorates, five States) L-CP 46.7, ALP 44.7; Age 16 May 1974 p1 ('Poll shows Labor set for victory'): 25 marginals interviewed 11-12 May, n 2,000, ALP 50.5 raw (52.2 allocated), L-CP 40.6/42.0, DLP 2.6/2.7, AP 2.0/2.1",
+      "why": "marginal-seat samples, not national",
+      "status": "not filed"
+    },
+    {
+      "year": 1972,
+      "house": "Herald Survey (SMH)",
+      "seen": "SMH 2 Dec 1972 p1: final Herald Survey taken Wed 29 Nov, 2,000 voters in 25 marginal seats, a 3.5 point increase in the ALP vote since 1969; Gallup 'taken last weekend' also favoured Labor (report SMH 2 Dec p10, scan unreadable on first view)",
+      "why": "marginal-seat sample; Gallup final needs the page read",
+      "status": "open: read SMH 2 Dec 1972 p10 and Age 1 Dec 1972 p25"
     }
   ]
 }
