@@ -1,5 +1,5 @@
 {
-  "_about": "Official forecasts drawn as dashed extensions on the Economy page's inflation and unemployment charts (.build/dawn/economy-data.mjs). Hand-entered from the printed tables; replace each block when a new Statement or budget update lands. Dates are quarter ends.",
+  "_about": "Official forecasts drawn as dashed extensions on the Economy page's inflation, wages, unemployment and financial-year GDP charts (.build/dawn/economy-data.mjs). Nominal parameters are hand-entered from the printed tables; replace each block when a new Statement or budget update lands. Dates are quarter ends. Treasury's implied real WPI is computed from its nominal WPI and CPI, and must not be presented as a separately published Treasury real-wage forecast.",
   "rba": {
     "name": "RBA forecast",
     "source": "RBA Statement on Monetary Policy, November 2026, Table 'Output Growth, Unemployment and Inflation Forecasts' (forecasts finalised 28 October 2026); realWpi is Table 3.1's memo row 'Real Wage Price Index', year-ended, the Wage Price Index deflated by the CPI (read from the forecast-table PDF, forecast-table-2026-11.pdf)",
@@ -20,13 +20,31 @@
   "treasury": {
     "name": "Treasury forecast",
     "asOf": "2026-12-11",
-    "source": "Treasury, Mid-Year Economic and Fiscal Outlook 2026–27, released 11 December 2026, Table 1.1 'Major economic parameters': CPI is through-the-year growth to the June quarter (3½ per cent in 2026–27, 2½ per cent in 2027–28); unemployment is the June-quarter rate (5 per cent and 5¼ per cent).",
+    "source": "Treasury, Mid-Year Economic and Fiscal Outlook 2026–27, released 11 December 2026, Table 1.1 'Major economic parameters': CPI, WPI and employment are through-the-year growth to the June quarter; unemployment is the June-quarter rate; real and nominal GDP are financial-year growth on the preceding year.",
     "url": "https://budget.gov.au/content/myefo/download/myefo-2026-27.pdf",
     "cpi": [
-      { "date": "2027-06-30", "v": 3.5 }, { "date": "2028-06-30", "v": 2.5 }
+      { "date": "2027-06-30", "v": 3.5 }, { "date": "2028-06-30", "v": 2.5 },
+      { "date": "2029-06-30", "v": 2.5 }, { "date": "2030-06-30", "v": 2.5 }
     ],
     "unemployment": [
-      { "date": "2027-06-30", "v": 5 }, { "date": "2028-06-30", "v": 5.25 }
+      { "date": "2027-06-30", "v": 5 }, { "date": "2028-06-30", "v": 5.25 },
+      { "date": "2029-06-30", "v": 5 }, { "date": "2030-06-30", "v": 4.5 }
+    ],
+    "wpi": [
+      { "date": "2027-06-30", "v": 3.5 }, { "date": "2028-06-30", "v": 3.25 },
+      { "date": "2029-06-30", "v": 3 }, { "date": "2030-06-30", "v": 3.25 }
+    ],
+    "employment": [
+      { "date": "2027-06-30", "v": 1.25 }, { "date": "2028-06-30", "v": 1.25 },
+      { "date": "2029-06-30", "v": 1.75 }, { "date": "2030-06-30", "v": 2 }
+    ],
+    "realGdpFy": [
+      { "date": "2027-06-30", "v": 1.5 }, { "date": "2028-06-30", "v": 1.75 },
+      { "date": "2029-06-30", "v": 2.5 }, { "date": "2030-06-30", "v": 2.5 }
+    ],
+    "nominalGdpFy": [
+      { "date": "2027-06-30", "v": 5 }, { "date": "2028-06-30", "v": 2.75 },
+      { "date": "2029-06-30", "v": 4.75 }, { "date": "2030-06-30", "v": 5.25 }
     ]
   }
 }

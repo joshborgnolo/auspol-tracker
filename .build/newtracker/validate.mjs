@@ -1558,7 +1558,7 @@ export function validateBooth() {
    Economic sentiment panel's Inflation & growth view (built by
    .build/macro.mjs off the ABS and OECD data APIs; the extractor's own
    lanes guards ran at pull time). The gate is on the committed file's
-   shape and internal consistency: all twenty-four lanes present with ascending
+   shape and internal consistency: every lane is present with ascending
    dates inside plausible bounds, the quarterly CPI history and the
    printed monthly era reconciling at their handoff (the extractor's
    HANDOFF_DRIFT allowance), and each lane no staler than the extractor
@@ -1574,6 +1574,8 @@ export function validateMacro() {
   catch { fail("macro.json", "macro-shape", "missing or unparseable"); return errors; }
   const BAND = { cpi: [-5, 30], cpiMonthly: [-5, 30], ausGap: [-5, 10], gdppc: [-12, 15], rnndi: [-12, 25], unemp: [0, 20], youthUnemp: [0, 35], cashRate: [0, 25], cashRateSmooth: [0, 25], tsyCpi: [-5, 30], oecdCpi: [-5, 30], oecdCpiMed: [-5, 30], oecdCpiGap: [-5, 15], oecdGdppc: [-15, 15], gdppcLevel: [5000, 60000], rnndiLevel: [5000, 60000], hhdi: [-12, 15], hhdiLevel: [3000, 40000], giniHilda: [0.2, 0.45], giniSih: [0.2, 0.45], prod: [-12, 15], prodLevel: [40, 150], aweReal: [-10, 12], aweRealLevel: [300, 6000], wpiReal: [-10, 10], wpiRealLevel: [60, 140], prodEaLevel: [10, 400], prodUsLevel: [10, 400], prodJpLevel: [10, 400], prodKrLevel: [10, 400], prodMarketLevel: [10, 400], prodNonMarketLevel: [10, 400], oecdGdpMed: [-20, 20], oecdUnempMed: [0, 20], oecdProdMed: [-20, 25], oecdWageMed: [-10, 12], oecdGiniMed: [0.2, 0.45] };
   const STALE = { cpi: 210, cpiMonthly: 75, ausGap: 75, gdppc: 210, rnndi: 210, unemp: 75, youthUnemp: 75, cashRate: 75, cashRateSmooth: 75, tsyCpi: 240, oecdCpi: 95, oecdCpiMed: 110, oecdCpiGap: 110, oecdGdppc: 300, gdppcLevel: 210, rnndiLevel: 210, hhdi: 210, hhdiLevel: 210, giniHilda: 1460, giniSih: 4000, prod: 210, prodLevel: 210, aweReal: 270, aweRealLevel: 270, wpiReal: 210, wpiRealLevel: 210, prodEaLevel: 210, prodUsLevel: 210, prodJpLevel: 210, prodKrLevel: 210, prodMarketLevel: 210, prodNonMarketLevel: 210, oecdGdpMed: 430, oecdUnempMed: 110, oecdProdMed: 210, oecdWageMed: 450, oecdGiniMed: 1300 };
+  Object.assign(BAND, { employmentGrowth: [-15, 20], realGdpFy: [-30, 40], nominalGdpFy: [-30, 40], wpiNominal: [-10, 20], wpiNominalLevel: [1, 1000] });
+  Object.assign(STALE, { employmentGrowth: 180, realGdpFy: 500, nominalGdpFy: 500, wpiNominal: 210, wpiNominalLevel: 210 });
   const days = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;
   const lanes = {};
   for (const k of Object.keys(BAND)) {

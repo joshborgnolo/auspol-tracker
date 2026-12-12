@@ -177,6 +177,15 @@ export function levelHead(the, rows, fallback) {
   return the + " is " + f1(Math.abs(d)) + "% " + (d < 0 ? "below" : "above") + " its level at the end of 2019";
 }
 export const realWageHead = (rows) => levelHead("The real Wage Price Index", rows, "The real Wage Price Index is " + f1(rows.at(-1).v) + ", against 100 in mid-2012");
+/* Implied only from Treasury's own matching nominal-WPI and CPI forecasts;
+   never present this derived row as a separately published real-wage forecast. */
+export function impliedRealWpiRows(nominal, cpi) {
+  const inflation = new Map(cpi.map((r) => [r.date, r.v]));
+  return nominal.map((r) => {
+    if (!Number.isFinite(r.v) || !Number.isFinite(inflation.get(r.date))) throw new Error(`Treasury real-wage forecast: no CPI row for ${r.date}`);
+    return { date: r.date, v: Math.round((((1 + r.v / 100) / (1 + inflation.get(r.date) / 100) - 1) * 100) * 10) / 10 };
+  });
+}
 /* a quarterly index as its change on the same quarter a year earlier, 1dp, and as an index put to
    100 at one quarter */
 export function yoyRows(rows) {
@@ -210,6 +219,12 @@ export function unempHead(rows) {
   const d = then ? r1(now.v - then.v) : 0;
   if (then && Math.abs(d) >= UNEMP_MOVE) return "Unemployment has " + (d > 0 ? "risen" : "fallen") + " to " + f1(now.v) + "%, from " + f1(then.v) + "% a year earlier";
   return "Unemployment is " + f1(now.v) + "%, about where it was a year earlier";
+}
+export function employmentGrowthHead(r) {
+  return "Employment " + (r.v < 0 ? "fell " : "grew ") + f1(Math.abs(r.v)) + "% in the year to " + quarterWords(r.date);
+}
+export function gdpFyHead(real, nominal) {
+  return "Real GDP grew " + f1(real.v) + "% and nominal GDP " + f1(nominal.v) + "% in " + fyName(+real.date.slice(0, 4));
 }
 
 /* ---------- population ---------- */
@@ -927,6 +942,24 @@ const debtLane = (s, o, upTo) => {
   return { ...o, annual: true, ...lane(v.map((x, i) => ({ date: s.from + i + "-07-01", v: x })), {}) };
 };
 const upToYear = (s, y) => ({ from: s.from, v: s.v.slice(0, Math.max(0, y - s.from + 1)) });
+/* Treasury stores financial years by their end. Dawn draws them at the 1 July where they begin. */
+const treasuryLane = (f, key, unit, o) => {
+  if (!f?.[key]) return null;
+  const vals = f[key][unit === "aud" ? "m" : "pct"].map((v) => v == null ? null : unit === "aud" ? v / 1000 : v);
+  return { ...debtLane({ from: f.from - 1, v: vals }, { ...o, fy: true }),
+    projX: r4(isoX(f.est - 1 + "-07-01")), estName: f.by === "myefo" ? "MYEFO estimate" : "Budget estimate" };
+};
+export function cashBalanceHead(f, unit = "pct") {
+  const v = f.cashBalance[unit === "aud" ? "m" : "pct"][f.est - 1 - f.from], y = fyName(f.est - 1);
+  const amount = unit === "aud" ? "$" + f1(Math.abs(v) / 1000) + "b" : f1(Math.abs(v)) + "% of GDP";
+  if (!v) return "The Australian Government’s underlying cash balance was zero in " + y;
+  return "The Australian Government had an underlying cash " + (v < 0 ? "deficit" : "surplus") + " of " + amount + " in " + y;
+}
+export function treasuryDebtHead(f, unit = "pct") {
+  const y = f.est - 1, i = y - f.from, net = f.netDebt[unit === "aud" ? "m" : "pct"][i], ags = f.agsFaceValue[unit === "aud" ? "m" : "pct"][i];
+  const figure = (v) => unit === "aud" ? "$" + f1(v / 1000) + "b" : f1(v) + "% of GDP";
+  return "In " + fyName(y) + " Australian Government net debt was " + figure(net) + ", and AGS on issue had a face value of " + figure(ags);
+}
 export function debtLongHead(s) {
   const y = newestOf(s), v = at(s, y), peak = Math.max(...s.v), py = s.from + s.v.indexOf(peak);
   const say = v >= peak ? "a record high" : "against a record of " + f1(peak) + "% in " + py;
@@ -939,7 +972,7 @@ const debtAbroadWord = (kind) => (w, k, n, y, edge) => edge
   ? "In " + y + " Australia’s " + kind + " debt was " + w + " share of GDP among the " + n + " OECD countries here"
   : "In " + y + " Australia’s " + kind + " debt was a " + w + " share of GDP than in " + k + " of " + n + " other OECD countries";
 export const debtAbroadHead = (all, kind) => taxAbroadHead(all, debtAbroadWord(kind));
-export function debtData(debt) {
+export function debtData(debt, treasury) {
   const last = debt.projectFrom - 1;
   const AUS = (s, name, abbr, o) => debtLane(s, { id: "au", name, abbr, color: "var(--kb)", ...o });
   const withProj = (s, o) => {
@@ -952,21 +985,30 @@ export function debtData(debt) {
   const grossAbroad = [...countriesOf(gross), avg(gross)], netAbroad = [...countriesOf(net), avg(net)];
   const cut = (set) => Object.fromEntries(Object.entries(set).map(([k, s]) => [k, upToYear(s, last)]));
   const before = (set) => { const c = cut(set); delete c.ADVEC; return c; };
+  const federalTreasury = (unit) => !treasury ? [] : [
+    treasuryLane(treasury, "netDebt", unit, { id: "net", name: "Net debt", abbr: "Net", color: "var(--cy2)" }),
+    treasuryLane(treasury, "agsFaceValue", unit, { id: "ags", name: "AGS on issue, face value", abbr: "AGS", color: "var(--kb)" }),
+  ];
+  const release = treasury?.by === "myefo" ? "MYEFO " + fyName(treasury.est) : "the Budget";
+  const treasuryNote = (unit) => "Australian Government general government sector net debt and the face value of Australian Government Securities (AGS) on issue, by financial year (Treasury " + release + ", Appendix E, Tables E.4 and E.5). Net debt is interest-bearing liabilities less selected financial assets; it is not the same as the AGS total. Face-value AGS is a securities-on-issue measure, not identical to the IMF’s general-government gross debt above or to a market-value debt measure. The IMF lines cover all levels of general government; these Treasury lines are the Australian Government alone. " + (unit === "aud" ? "Figures are Treasury’s printed AUD $m, shown here in $ billions by unit conversion only. " : "Percentages are Treasury’s own printed shares of GDP, never recomputed from those dollars. ") + "Dashed from " + fyName(treasury.est) + " are " + (treasury.by === "myefo" ? "MYEFO estimates" : "Budget estimates") + ", not actuals; the latest-actual chips and headline stop before them.";
   return {
     projectFrom: debt.projectFrom,
     long: [AUS(debt.long.AUS, "Australia", "Australia")],
     recent: [withProj(gross.AUS, { id: "gross", name: "Gross debt", abbr: "Gross", color: "var(--kb)" }), withProj(net.AUS, { id: "net", name: "Net debt", abbr: "Net", color: "var(--cy2)" })],
+    ...(treasury ? { federal: federalTreasury("pct"), federalAud: federalTreasury("aud") } : {}),
     abroad: grossAbroad,
     netAbroad,
     head: {
       long: debtLongHead(debt.long.AUS),
       recent: debtRecentHead(gross.AUS, net.AUS, last),
+      ...(treasury ? { federal: treasuryDebtHead(treasury, "pct"), federalAud: treasuryDebtHead(treasury, "aud") } : {}),
       abroad: debtAbroadHead(before(gross), "gross"),
       netAbroad: debtAbroadHead(before(net), "net"),
     },
     note: {
       long: "Australia’s gross public debt as a % of GDP, yearly (IMF, Public Finances in Modern History). What counts as public debt, and whose, changes over a century, so read the shape and the big moves, not small gaps between years. Years are the IMF’s.",
       recent: "General government debt as a % of GDP (IMF Fiscal Monitor). Gross is everything owed; net takes off the financial assets the government holds, such as the Future Fund’s, so it is lower, and below zero in 2007. Dashed lines from " + debt.projectFrom + " are the IMF’s projections, not readings.",
+      ...(treasury ? { federal: treasuryNote("pct"), federalAud: treasuryNote("aud") } : {}),
       abroad: "General government gross debt as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies, as it groups them. Stops at " + last + ": later years are projections. Debt is a stock set against a year’s output, and says nothing about what it paid for or what it costs to carry: interest rates, the assets held and who holds the debt all differ. Countries’ series begin when the IMF’s do, some after 2000.",
       netAbroad: "General government net debt as a % of GDP, gross debt less the financial assets the government holds (IMF Fiscal Monitor), for the OECD countries the IMF has net figures for: fewer than for gross. Grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last + ": later years are projections. Countries value their assets differently, so small gaps mean little.",
     },
@@ -974,7 +1016,8 @@ export function debtData(debt) {
 }
 
 /* ---------- spending ---------- */
-/* The spending chart (data/gov-spending.json, gov-spending.mjs), all the IMF's, as a % of GDP:
+/* The spending chart (data/gov-spending.json, gov-spending.mjs): all-government IMF series plus the
+   Australian Government's own Treasury cash-balance series. Units are each view's % of GDP or AUD billions:
    - Long run: Australia's government expenditure from 1901 (Public Finances in Modern History). It
      nearly doubles between 1959 and 1960, a change in what it counts, so the years before
      SPEND_BREAK are a line of their own (its read names it), never joined to the later one and
@@ -1037,19 +1080,27 @@ export function spendData(sp, brk) {
   const countriesOf = (set) => Object.keys(AREAS_TAX).filter((k) => set[k]).map((k) => debtLane(upToYear(set[k], last), { id: k === "AUS" ? "au" : k.toLowerCase(), name: AREAS_TAX[k], abbr: TAX_COUNTRY[k] || AREAS_TAX[k] }));
   const avg = debtLane(upToYear(R.ADVEC, last), { id: "oecd", name: "Advanced economies", abbr: "Adv.", color: "var(--mute)", dash: "4 3" });
   const before = Object.fromEntries(Object.entries(R).filter(([k]) => k !== "ADVEC").map(([k, s]) => [k, upToYear(s, last)]));
+  const F = sp.fiscal, release = F?.by === "myefo" ? "MYEFO " + fyName(F.est) : "the Budget";
+  const cashNote = (unit) => "Australian Government general government sector underlying cash balance, by financial year (Treasury " + release + ", Appendix E, Table E.1). It is receipts less payments, also less net Future Fund earnings from 2005–06 through 2019–20. A negative balance is a deficit; a positive one is a surplus. " + (unit === "aud" ? "Figures are Treasury’s printed AUD $m, shown here in $ billions by unit conversion only. " : "Percentages are Treasury’s own printed shares of GDP, never recomputed from those dollars. ") + "Dashed from " + fyName(F.est) + " are " + (F.by === "myefo" ? "MYEFO estimates" : "Budget estimates") + ", not actuals; the latest-actual chip and headline stop before them.";
   return {
     projectFrom: sp.projectFrom, breakYear: brk,
+    outlookName: sp.federal?.by === "myefo" ? "MYEFO" : "the Budget",
     long: [debtLane(late, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }),
       ...(early.v.length ? [debtLane(early, { id: "early", name: "Before " + brk + ", a narrower count", abbr: "To " + (brk - 1), color: "var(--bt)", noEnd: true })] : [])],
     recent: [{ ...debtLane(R.AUS, { id: "au", name: "Australia", abbr: "Australia", color: "var(--kb)" }), projX: r4(isoX(last + 1 + "-07-01")) }, avg],
     abroad: [...countriesOf(R), avg],
     federalAvg: sp.federal ? { v: r2(fedAverage(sp.federal)), label: fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + " average" } : null,
-    federal: sp.federal ? [{ ...debtLane({ from: sp.federal.from - 1, v: sp.federal.v }, { id: "au", name: "Australian Government", abbr: "Federal", color: "var(--kb)", fy: true }), projX: r4(isoX(sp.federal.est - 1 + "-07-01")), estName: sp.federal.by === "myefo" ? "mid-year estimate" : "Budget estimate" }] : [],
+    federal: sp.federal ? [{ ...debtLane({ from: sp.federal.from - 1, v: sp.federal.v }, { id: "au", name: "Australian Government", abbr: "Federal", color: "var(--kb)", fy: true }), projX: r4(isoX(sp.federal.est - 1 + "-07-01")), estName: sp.federal.by === "myefo" ? "MYEFO estimate" : "Budget estimate" }] : [],
+    ...(F ? {
+      cash: [treasuryLane(F, "cashBalance", "pct", { id: "cash", name: "Underlying cash balance", abbr: "Cash", color: "var(--kb)" })],
+      cashAud: [treasuryLane(F, "cashBalance", "aud", { id: "cash", name: "Underlying cash balance", abbr: "Cash", color: "var(--kb)" })],
+    } : {}),
     head: {
       long: spendLongHead(L, brk),
       recent: spendRecentHead(R.AUS, R.ADVEC, last),
       abroad: spendAbroadHead(before),
       ...(sp.federal ? { federal: spendFederalHead(sp.federal) } : {}),
+      ...(F ? { cash: cashBalanceHead(F, "pct"), cashAud: cashBalanceHead(F, "aud") } : {}),
     },
     note: {
       long: "Government expenditure as a % of GDP, yearly (IMF, Public Finances in Modern History). Between " + (brk - 1) + " and " + brk + " the series nearly doubles, from "
@@ -1060,6 +1111,7 @@ export function spendData(sp, brk) {
       abroad: "General government total expenditure as a % of GDP for every OECD country the IMF has, grey until you colour it; the dashed line is the IMF’s advanced economies. Stops at " + last
         + ": later years are projections. A larger share isn’t by itself more waste or more service: countries that pay pensions and health care from the budget, rather than through compulsory private saving or insurance as Australia does in part with superannuation, show more spending. Countries’ series begin when the IMF’s do, some after 2000.",
       ...(sp.federal ? { federal: "The Australian Government’s general government sector payments as a % of GDP, by financial year, from Treasury’s historical table: the latest Budget or mid-year update (MYEFO), with the Final Budget Outcome’s result for the year just ended once it is out each September. Payments are cash: what the government paid out for its running costs, benefits, grants and new assets. They include its grants to the states and territories, which those governments then spend, so this and the all-government lines can’t be added or set one inside the other. Dashed from " + fyName(sp.federal.est) + " are " + (OUTLOOK_NAME[sp.federal.by] || OUTLOOK_NAME.budget) + "’s estimates, not results. The grey rule is the average of " + fyName(FED_AVG[0]) + " to " + fyName(FED_AVG[1]) + ", " + f1(fedAverage(sp.federal)) + "%: from the first year federal spending reached roughly today’s size, after its rise under Whitlam, to the last before COVID. The ABS’s finance statistics count accrued expenses instead, so their figures differ somewhat." } : {}),
+      ...(F ? { cash: cashNote("pct"), cashAud: cashNote("aud") } : {}),
     },
   };
 }
@@ -1157,6 +1209,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
      its own points begin). The RBA's CPI is year-ended, like the line; its gap is that less 2.5 */
   const fcLane = (rows, last, f, o) => rows && rows.length && last ? lane([last, ...rows], { ...o, name: f.name, dash: "4 3", fc: r4(isoX(rows[0].date)), src: f.source }) : null;
   const RBA = FORECASTS.rba, TSY = FORECASTS.treasury;
+  const tsyRealWpi = TSY.wpi && TSY.cpi ? impliedRealWpiRows(TSY.wpi, TSY.cpi) : null;
   const rbaCpi = RBA.cpi, rbaGap = RBA.cpi.map((r) => ({ date: r.date, v: Math.round((r.v - 2.5) * 10) / 10 }));
   const tsyGap = TSY.cpi && TSY.cpi.map((r) => ({ date: r.date, v: Math.round((r.v - 2.5) * 10) / 10 }));
   const tsyCpiLane = fcLane(TSY.cpi, cpiRows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)" });
@@ -1173,12 +1226,27 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     return { id: m.id, chip: m.chip, head: livingHead(m.the, now.v),
       dek: "% change on a year earlier, after inflation" + (m.q ? ", quarterly" : ""),
       when: quarterWords(now.date),
+      note: m.id === "earn" ? "Treasury-implied real WPI is computed here from MYEFO’s nominal WPI and CPI forecasts for the same quarter: (1 + WPI) / (1 + CPI) − 1, rounded to 0.1 point. It is derived, not a separately published Treasury real-wage forecast." : null,
       unit: "pct", lanes: [au(rows, m.id === "earn" ? "Wage Price Index" : "Australia", m.id === "earn" ? { abbr: "WPI" } : {}),
         ...(m.id === "earn" ? [lane(X.aweReal && X.aweReal.rows, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" }),
-          fcLane(FORECASTS.rba.realWpi, rows.at(-1), FORECASTS.rba, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })] : []),
+          fcLane(FORECASTS.rba.realWpi, rows.at(-1), FORECASTS.rba, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
+          fcLane(tsyRealWpi, rows.at(-1), { ...TSY, name: "Treasury-implied real WPI", abbr: "Implied real" }, { id: "tsyRealWpi", color: "var(--bt)" })] : []),
         ...(m.abroad || []).map(([k, name, abbr, color]) => lane(since(yoyRows(X[k] && X[k].rows), rows[0].date), { id: k, name, abbr, color })),
         ...m.oecd.map(([k, n]) => oecd(k, n))].filter(Boolean) };
   });
+  if (X.wpiNominal && X.wpiReal && TSY.wpi) living.push({ id: "earnNominal", chip: "Nominal wages", head: livingHead("The nominal Wage Price Index", X.wpiNominal.rows.at(-1).v),
+    dek: "Nominal WPI, % change on a year earlier (before inflation), with MYEFO forecasts through 2029–30",
+    when: quarterWords(X.wpiNominal.rows.at(-1).date), unit: "pct",
+    lanes: [au(X.wpiNominal.rows, "Nominal Wage Price Index", { abbr: "WPI" }),
+      fcLane(TSY.wpi, X.wpiNominal.rows.at(-1), { ...TSY, name: "Treasury nominal WPI", abbr: "Tsy. WPI" }, { id: "tsyNominalWpi", color: "var(--bt)", two: true })].filter(Boolean),
+    note: "ABS nominal Wage Price Index (hourly rates for the same jobs, excluding bonuses, original), with no CPI deflation. MYEFO’s nominal WPI forecast is dashed through June 2030; the visual connector from the latest print is not an observation." });
+  if (X.realGdpFy && X.nominalGdpFy && TSY.realGdpFy && TSY.nominalGdpFy) living.push({ id: "gdpFy", chip: "GDP, financial year", head: gdpFyHead(X.realGdpFy.rows.at(-1), X.nominalGdpFy.rows.at(-1)),
+    dek: "Mean GDP levels in each financial year, % change on the prior financial year’s average, with MYEFO forecasts",
+    when: fyName(+X.realGdpFy.rows.at(-1).date.slice(0, 4)), unit: "pct",
+    lanes: [au(X.realGdpFy.rows, "Real GDP", { abbr: "Real" }), lane(X.nominalGdpFy.rows, { id: "nominal", name: "Nominal GDP", abbr: "Nominal", color: "var(--cy2)" }),
+      fcLane(TSY.realGdpFy, X.realGdpFy.rows.at(-1), { ...TSY, name: "Real GDP, MYEFO", abbr: "Tsy. real" }, { id: "tsyRealGdp", color: "var(--kb)" }),
+      fcLane(TSY.nominalGdpFy, X.nominalGdpFy.rows.at(-1), { ...TSY, name: "Nominal GDP, MYEFO", abbr: "Tsy. nom." }, { id: "tsyNominalGdp", color: "var(--cy2)", two: true })].filter(Boolean),
+    note: "Each line is the mean level of total GDP over a financial year’s four quarters, compared with the previous financial year’s mean: real GDP in chain-volume terms, nominal GDP at current prices. These are whole-economy ABS series, not GDP per person. MYEFO forecasts through 2029–30 use the same financial-year basis." });
   if (X.giniHilda) living.push({ id: "gini", chip: "Inequality", head: giniHead(X.giniHilda.rows.at(-1)),
     dek: "Gini coefficient of household income after tax, adjusted for household size; higher is less equal",
     unit: "gini", lanes: [au(X.giniHilda.rows, "HILDA survey", { abbr: "HILDA", everyPrint: true }),
@@ -1244,6 +1312,13 @@ export function economyData(D, base, population, history, peers, prices, tax, de
       lanes: [au(rows, "Wage Price Index", { abbr: "WPI" }),
         lane(aweIdx, { id: "awe", name: "Full-time weekly earnings", abbr: "Wkly", color: "var(--bt)" })].filter(Boolean) };
   }
+  if (X.wpiNominalLevel && X.wpiNominalLevel.rows.length) {
+    const rows = X.wpiNominalLevel.rows;
+    livingActual.earnNominal = { id: "earnNominal", chip: "Nominal wages", head: levelHead("The nominal Wage Price Index", rows, "The nominal Wage Price Index is " + f1(rows.at(-1).v) + " (June quarter 2012 = 100)"),
+      dek: "Nominal ABS Wage Price Index, June quarter 2012 = 100; before consumer-price adjustment",
+      when: quarterWords(rows.at(-1).date), unit: "idx", lanes: [au(rows, "Nominal Wage Price Index", { abbr: "WPI" })],
+      note: "The ABS’s nominal Wage Price Index for the same jobs over time. The Increase view shows its annual change and MYEFO’s nominal forecast through June 2030; the Actual view shows its printed index, June quarter 2012 = 100. Neither is deflated here. Real wages keep their separate actual and forecast views." };
+  }
 
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
@@ -1252,7 +1327,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     housing: housingData(population, history, peers),
     prices: priceData(prices),
     tax: taxData(tax),
-    debt: debtData(debt),
+    debt: debtData(debt, spend.fiscal),
     spend: spendData(spend, SPEND_BREAK),
     asOf, election, terms, events: econEvents(base.events),
     newest: newest ? { house: newest.name, released: newest.r.released, line: "The newest reading is " + newest.name + "’s, released " + dayWords(newest.r.released) + "." } : null,
@@ -1260,15 +1335,21 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },
     business: { lanes: lanes("business"), band: band("business"), bandTerms: bandTerms("business"), head: businessHead(M.business.latest.v, M.nabBusiness.latest.v) },
     inflation: { ...inflation, head: inflationHead(cpiLatest.v),
-      forecastNote: "The RBA’s forecast is its November Statement’s, for inflation over the year to each quarter. Treasury’s is its December 2026 mid-year update’s, for the year to the June quarter of 2027 and 2028; each dashed connector back to the latest official print is only a visual bridge, not an observation. The cash-rate line is the RBA’s monthly Cash Rate Target (F1.1 FIRMMCRT, via DBnomics’ RBA mirror), smoothed with a symmetric 60-day-half-life exponential kernel whose right-edge weights are renormalised; its key reports the unsmoothed latest target.",
+      forecastNote: "The RBA’s forecast is its November Statement’s, for inflation over the year to each quarter. Treasury’s is its December 2026 mid-year update’s, for each financial year through 2029–30; each dashed connector back to the latest official print is only a visual bridge, not an observation. The cash-rate line is the RBA’s monthly Cash Rate Target (F1.1 FIRMMCRT, via DBnomics’ RBA mirror), smoothed with a symmetric 60-day-half-life exponential kernel whose right-edge weights are renormalised; its key reports the unsmoothed latest target.",
       note: med ? "The median OECD country’s was " + f1(med.v) + "% in the year to " + monthYear(med.date.slice(0, 7)) + "." : "" },
     living,
     jobs: { lanes: [au(X.unemp.rows, "Australia"),
       au(X.youthUnemp && X.youthUnemp.rows, "Youth, aged 15–24", { id: "youth", abbr: "15–24", color: "var(--on)" }),
       oecd("oecdUnempMed", "OECD median"),
       fcLane(RBA.unemployment, X.unemp.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
-      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December mid-year update’s, for the June quarter of each year.", head: unempHead(X.unemp.rows),
+      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average unemployment rate. Treasury’s is its December 2026 mid-year update’s, for the June-quarter rate through 2029–30. Each dashed connector from the latest reading is a visual bridge, not an observation.", head: unempHead(X.unemp.rows),
       note: "Youth means ages 15–24. Both Australian lines are each age group’s unemployed share of its own labour force. " + (umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "") },
+    employmentGrowth: X.employmentGrowth && X.employmentGrowth.rows.length ? {
+      lanes: [au(X.employmentGrowth.rows, "Employment growth", { abbr: "Growth", color: "var(--bt)" }),
+        fcLane(TSY.employment, X.employmentGrowth.rows.at(-1), { ...TSY, name: "Treasury employment growth", abbr: "Tsy. jobs" }, { id: "tsyEmployment", color: "var(--cy2)", two: true })].filter(Boolean),
+      head: employmentGrowthHead(X.employmentGrowth.rows.at(-1)),
+      note: "Employment is the mean of the three monthly ABS Labour Force readings in each complete quarter, seasonally adjusted. Growth compares that mean with the same quarter a year earlier; it is not an unemployment rate.",
+      forecastNote: "Treasury’s MYEFO employment forecast is annual growth through the year to the June quarter, through June 2030. Its connector from the latest quarter is only a visual bridge, not an observation." } : null,
   };
 }
 

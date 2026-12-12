@@ -18,12 +18,25 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MACRO = path.join(ROOT, ".build", "macro.mjs");
 
 process.env.MACRO_LIB = "1";
-const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane,
+const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, quarterMeans, financialYearGrowthRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane,
         parseReleaseTable1, spliceMedianLane, spliceAweLevels, sectorProductivity, monthAdd, absFiltered, ausGapLane,
         OECD_MEMBERS, MEMBER_NAMES, MED_MIN, targetOf, medianGapFor, spliceGapLane, DEV_MIN,
         MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS } = await import("./macro.mjs");
 
 /* ---------------------------------------------------------------- 1. pure */
+assert.deepEqual(quarterMeans([
+  { date: "1978-02-28", v: 100 },
+  { date: "1978-04-30", v: 180 },
+  { date: "1978-05-31", v: 210 },
+  { date: "1978-06-30", v: 240 },
+  { date: "1978-07-31", v: 300 },
+]), [{ date: "1978-06-30", v: 210 }], "complete three-month quarters only; incomplete edges never emit");
+assert.deepEqual(financialYearGrowthRows([
+  { date: "2024-09-30", v: 100 }, { date: "2024-12-31", v: 100 },
+  { date: "2025-03-31", v: 100 }, { date: "2025-06-30", v: 100 },
+  { date: "2025-09-30", v: 120 }, { date: "2025-12-31", v: 120 },
+  { date: "2026-03-31", v: 120 }, { date: "2026-06-30", v: 120 },
+]), [{ date: "2026-06-30", v: 20 }], "whole-financial-year levels mean 120 vs 100, not point-to-point growth");
 assert.equal(periodEnd("2026-Q3"), "2026-09-30");
 assert.equal(periodEnd("2026-Q1"), "2026-03-31");
 assert.equal(periodEnd("2026-Q4"), "2026-12-31");
@@ -382,6 +395,8 @@ const HH_R = (1.015 * 1.005) / (1.01 * 1.007);
 const qRows = (n, f) => { const out = []; let y = 1974, q = 1; for (let i = 0; i < n; i++) { out.push(f(qIso(y, q), i)); if (++q === 5) { q = 1; y++; } } return out; };
 const absGdpTotCsv = ["DATAFLOW,MEASURE,DATA_ITEM,TSEST,REGION,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,UNIT_MULT,OBS_STATUS,OBS_COMMENT",
   ...qRows(210, (t, i) => `ABS:ANA_AGG(1.0.0),M1,GPM,20,AUS,Q,${t},${300000 * Math.pow(1.007, i)},AUD,6,,`)].join("\n") + "\n";
+const absNominalGdpCsv = ["DATAFLOW,MEASURE,DATA_ITEM,TSEST,REGION,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,UNIT_MULT,OBS_STATUS,OBS_COMMENT",
+  ...qRows(210, (t, i) => `ABS:ANA_AGG(1.0.0),M3,GPM,20,AUS,Q,${t},${400000 * Math.pow(1.01, i)},AUD,6,,`)].join("\n") + "\n";
 const absHfceCsv = ["DATAFLOW,MEASURE,DATA_ITEM,SECTOR,TSEST,REGION,FREQ,TIME_PERIOD,OBS_VALUE,UNIT_MEASURE,UNIT_MULT,OBS_STATUS,OBS_COMMENT",
   ...qRows(210, (t, i) => `ABS:ANA_EXP(1.0.0),VCH,FCE,PHS,20,AUS,Q,${t},${100000 * Math.pow(1.006, i)},AUD,6,,`),
   ...qRows(210, (t, i) => `ABS:ANA_EXP(1.0.0),C,FCE,PHS,20,AUS,Q,${t},${100000 * Math.pow(1.006, i) * 0.5 * Math.pow(1.01, i)},AUD,6,,`)].join("\n") + "\n";
@@ -408,6 +423,7 @@ const absUnempCsv = (() => {
   return rows.join("\n") + "\n";
 })();
 const absYouthUnempCsv = absUnempCsv.replaceAll("ABS:LF(", "ABS:LF_AGES(").replaceAll(",1599,", ",1524,").replaceAll("4.44567890", "12.34567890");
+const absEmploymentCsv = absUnempCsv.replaceAll("M13,3,1599", "M3,3,1599").replaceAll("4.44567890,PCT,0", "12345.67890,NUM,3");
 const rbaCashJson = JSON.stringify({ series: { docs: [{ provider_code: "RBA", series_code: "FIRMMCRT", series_name: "Cash Rate Target",
   dimensions: { FREQ: "M", units: "per-cent" }, indexed_at: "2026-12-01T01:52:05.123Z",
   period_start_day: Array.from({ length: 436 }, (_, i) => { const y = 1990 + Math.floor((i + 7) / 12), m = (i + 7) % 12 + 1; return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }),
@@ -608,10 +624,12 @@ const writeFixtures = (dir, { cpiMonthly = CPI_MONTHLY, oecdCpi = OECD_CPI } = {
   fs.writeFileSync(path.join(dir, "abs-gdppc.csv"), absGdpCsv);
   fs.writeFileSync(path.join(dir, "abs-rnndi.csv"), absRnndiCsv);
   fs.writeFileSync(path.join(dir, "abs-gdp.csv"), absGdpTotCsv);
+  fs.writeFileSync(path.join(dir, "abs-gdp-nominal.csv"), absNominalGdpCsv);
   fs.writeFileSync(path.join(dir, "abs-hfce.csv"), absHfceCsv);
   fs.writeFileSync(path.join(dir, "abs-hh-gdi.csv"), absHhGdiCsv);
   fs.writeFileSync(path.join(dir, "abs-unemp.csv"), absUnempCsv);
   fs.writeFileSync(path.join(dir, "abs-youth-unemp.csv"), absYouthUnempCsv);
+  fs.writeFileSync(path.join(dir, "abs-employment.csv"), absEmploymentCsv);
   fs.writeFileSync(path.join(dir, "rba-cash.json"), rbaCashJson);
   fs.writeFileSync(path.join(dir, "oecd-cpi.csv"), oecdCpiMerged(oecdCpi));
   fs.writeFileSync(path.join(dir, "oecd-gdppc.csv"), oecdGdppcCsv(77));
@@ -652,9 +670,15 @@ assert.equal(st.rows.hhdiLevel, 210);
 assert.equal(st.newest.hhdi, "2026-06-30");
 assert.equal(st.rows.unemp, 584, "the labour-force series 1978-02→2026-09");
 assert.equal(st.rows.youthUnemp, 584, "15–24 rides the detailed age-group labour-force flow");
+assert.equal(st.rows.employmentGrowth, 190, "y/y growth after complete three-month quarterly means");
+assert.equal(st.newest.employmentGrowth, "2026-09-30");
+assert.equal(st.rows.realGdpFy, 51, "full financial years only, comparing their average levels");
+assert.equal(st.rows.nominalGdpFy, 51);
+assert.equal(st.rows.wpiNominal, 113, "the same quarters as the existing real-wage annual change");
+assert.equal(st.rows.wpiNominalLevel, 117);
 assert.equal(st.rows.cashRate, 436);
 assert.equal(st.rows.cashRateSmooth, 436);
-assert.equal(st.rows.tsyCpi, 2);
+assert.equal(st.rows.tsyCpi, 4, "MYEFO extends to June 2030");
 assert.equal(st.rows.oecdCpi, 68);
 assert.equal(st.rows.oecdCpiMed, 840, "846 grid months minus the 2026 months the splice hands to the store era");
 assert.equal(st.rows.oecdCpiGap, 316, "the gap lane runs 1999-09→2025-12 (15 with-both members at its start)");
@@ -687,9 +711,20 @@ assert.deepEqual(doc.unemp.rows[0], { date: "1978-02-28", v: 4.4 }, "8-decimal s
 assert.deepEqual(doc.unemp.rows.at(-1), { date: "2026-09-30", v: 4.4 });
 assert.deepEqual(doc.youthUnemp.rows[0], { date: "1978-02-28", v: 12.3 });
 assert.deepEqual(doc.youthUnemp.rows.at(-1), { date: "2026-09-30", v: 12.3 });
+assert.deepEqual(doc.employmentGrowth.rows[0], { date: "1979-06-30", v: 0 });
+assert.deepEqual(doc.employmentGrowth.rows.at(-1), { date: "2026-09-30", v: 0 });
+assert.deepEqual(doc.realGdpFy.rows[0], { date: "1976-06-30", v: 2.8 }, "financial-year means grow at 1.007⁴, not at a per-capita rate");
+assert.deepEqual(doc.nominalGdpFy.rows[0], { date: "1976-06-30", v: 4.1 });
+assert.equal(doc.realGdpFy.rows.at(-1).date, "2026-06-30");
+assert.equal(doc.nominalGdpFy.rows.at(-1).date, "2026-06-30");
+assert.deepEqual(doc.wpiNominal.rows[0], { date: "1998-09-30", v: 5.1 }, "nominal WPI is 1.0125⁴ annualised");
+assert.equal(doc.wpiNominalLevel.rows.at(-1).date, doc.wpiRealLevel.rows.at(-1).date);
 assert.ok(doc.cashRate.basis.includes("DBnomics indexed 2026-12-01T01:52:05.123Z"));
 assert.ok(smoothRateRows(doc.cashRate.rows).every((r) => r.v === 4.5), "the fixture's right-edge smoothing stays on the target");
-assert.deepEqual(doc.tsyCpi.rows, [{ date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 2.5 }]);
+assert.deepEqual(doc.tsyCpi.rows, [
+  { date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 2.5 },
+  { date: "2029-06-30", v: 2.5 }, { date: "2030-06-30", v: 2.5 },
+]);
 assert.equal(doc.tsyCpi.asOf, "2026-12-11");
 assert.equal(doc.cpiMonthly.rows.at(-1).v, 4.6);
 assert.deepEqual(doc.ausGap.rows[0], { date: "1996-09-30", v: 2.0 }, "the deviation lane opens at the band's adoption quarter, 4.5 − 2.5");
@@ -811,6 +846,15 @@ assert.deepEqual(doc.oecdGiniMed.rows.at(-1), { date: "2023-12-31", v: 0.305 });
   r = run(FIX); // restore the clean tmp run for the idempotency check below
   assert.equal(typeof r.out, "string");
 }
+/* a missing month inside a quarter is never an excuse to average two */
+{
+  const d = fs.mkdtempSync("/tmp/macro-test-employment-gap-");
+  writeFixtures(d);
+  fs.writeFileSync(path.join(d, "abs-employment.csv"), absEmploymentCsv.replace(/[^\n]*,1978-05,[^\n]*\n/, ""));
+  const rr = run(d);
+  assert.equal(rr.status, 2, "incomplete interior quarter must exit 2: " + rr.out);
+  assert.ok(rr.out.includes("incomplete interior quarter 1978-Q2"), rr.out);
+}
 
 /* second run, untouched upstream: writes nothing */
 r = run(FIX);
@@ -846,7 +890,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "youthUnemp", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -869,6 +913,10 @@ assert.ok(live.hhdi.rows[0].date <= "1975-01-01", "household income reaches the 
 assert.equal(live.hhdi.rows.at(-1).date, live.gdppc.rows.at(-1).date, "household income keeps pace with the national accounts");
 assert.ok(live.unemp.rows[0].date <= "1978-03-31", "the unemployment rate reaches its 1978 start");
 assert.equal(live.unemp.rows[0].v.toFixed(1), String(live.unemp.rows[0].v), "the unemp lane files the published 1dp");
+assert.equal(live.employmentGrowth.rows[0].date, "1979-06-30", "employment starts only after a complete quarter a year earlier exists");
+assert.equal(live.realGdpFy.rows[0].date, "1961-06-30", "FY-average real GDP is paired a full financial year behind");
+assert.equal(live.nominalGdpFy.rows[0].date, "1961-06-30", "nominal GDP keeps the same financial-year basis");
+assert.deepEqual(live.tsyCpi.rows.at(-1), { date: "2030-06-30", v: 2.5 }, "the MYEFO CPI forecast extends through 2029–30");
 assert.ok(live.oecdCpi.rows[0].date <= "1975-01-01", "OECD CPI reaches the 70s");
 assert.ok(live.oecdCpiMed.rows[0].date <= "1975-01-01", "OECD member median reaches the 70s");
 assert.ok(live.oecdCpiGap.rows[0].date <= "1999-03-31", "the target-deviation lane opens 1999");

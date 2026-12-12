@@ -391,6 +391,18 @@ const SOURCES = {
     accept: "application/vnd.sdmx.data+csv",
     cite: "ABS Wage Price Index (cat 6345.0), total hourly rates of pay excluding bonuses, persons, total private and public sectors, all industries, Australia, original, index numbers, quarterly — data API ABS,WPI measure 1, index THRPEB",
   },
+  gdpNominalLvl: {
+    fixture: "abs-gdp-nominal.csv",
+    url: `${ABS_BF}/ABS,ANA_AGG,1.0.0/M3.GPM.20.AUS.Q`,
+    accept: "application/vnd.sdmx.data+csv",
+    cite: "ABS Australian National Accounts (cat 5206.0), GDP, current prices, seasonally adjusted — data API ABS,ANA_AGG measure M3, item GPM",
+  },
+  employment: {
+    fixture: "abs-employment.csv",
+    url: `${ABS_BF}/ABS,LF,1.0.0/M3.3.1599.20.AUS.M`,
+    accept: "application/vnd.sdmx.data+csv",
+    cite: "ABS Labour Force (cat 6202.0), employed persons, 15 and over, seasonally adjusted — data API ABS,LF measure M3",
+  },
 };
 
 /* Household gross disposable income: the ABS publishes the household
@@ -729,6 +741,11 @@ const MIN_ROWS = { cpi: 250, cpiMonthly: 6, ausGap: 125, gdppc: 200, rnndi: 200,
    ~90d across a slow December/January stretch — 110d trips only when the
    monthly release feed has truly died. */
 const STALE_DAYS = { cpi: 210, cpiMonthly: 75, ausGap: 75, gdppc: 210, rnndi: 210, unemp: 75, youthUnemp: 75, cashRate: 75, cashRateSmooth: 75, tsyCpi: 240, oecdCpi: 95, oecdCpiMed: 110, oecdCpiGap: 110, oecdGdppc: 300, gdppcLevel: 210, rnndiLevel: 210, hhdi: 210, hhdiLevel: 210, giniHilda: 1460, giniSih: 4000, prod: 210, prodLevel: 210, aweReal: 270, aweRealLevel: 270, wpiReal: 210, wpiRealLevel: 210, prodEaLevel: 210, prodUsLevel: 210, prodJpLevel: 210, prodKrLevel: 210, prodMarketLevel: 210, prodNonMarketLevel: 210, oecdGdpMed: 430, oecdUnempMed: 110, oecdProdMed: 210, oecdWageMed: 450, oecdGiniMed: 1300 };
+Object.assign(BAND, { employmentGrowth: [-15, 20], realGdpFy: [-30, 40], nominalGdpFy: [-30, 40], wpiNominal: [-10, 20], wpiNominalLevel: [1, 1000] });
+Object.assign(MIN_ROWS, { employmentGrowth: 180, realGdpFy: 50, nominalGdpFy: 50, wpiNominal: 100, wpiNominalLevel: 100 });
+// Financial-year averages necessarily finish on the latest complete
+// June year; their cadence must not be judged like the quarterly level rows.
+Object.assign(STALE_DAYS, { employmentGrowth: 180, realGdpFy: 500, nominalGdpFy: 500, wpiNominal: 210, wpiNominalLevel: 210 });
 // The quarterly derived CPI lane and the monthly printed one measure the
 // same series on different bases; overlap quarter-ends must sit within this
 // drift or the ABS has restated a basis we shouldn't silently splice.
@@ -1094,6 +1111,63 @@ function spliceAweLevels(archiveRows, currentRows, cpiLevels) {
     byMonth.set(period, { TIME_PERIOD: period, OBS_VALUE: r.OBS_VALUE });
   }
   return [...byMonth.values()].sort((a, b) => periodOrd(a.TIME_PERIOD) - periodOrd(b.TIME_PERIOD));
+}
+
+/* Average only complete calendar quarters. A partial quarter at either
+   edge is omitted; one inside the record is a source discontinuity, not
+   a reason to shrink the denominator. */
+function quarterMeans(rows, quarterly = false) {
+  const width = quarterly ? 1 : 3, groups = new Map();
+  for (const r of rows) {
+    const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(r.date || "");
+    if (!m) throw guard(`quarter average: invalid row ${r.date}`);
+    const y = Number(m[1]), month = Number(m[2]), q = Math.floor((month - 1) / 3) + 1, key = `${y}-Q${q}`;
+    const start = `${y}-${String((q - 1) * 3 + 1).padStart(2, "0")}-01`, end = periodEnd(key);
+    if (!end || r.date < start || r.date > end || !Number.isFinite(r.v)) throw guard(`quarter average: invalid row ${r.date}`);
+    const g = groups.get(key) || [];
+    if (g.some((p) => p.date === r.date)) throw guard(`quarter average: duplicate month ${r.date}`);
+    g.push({ date: r.date, ord: y * 12 + month - 1, v: r.v });
+    groups.set(key, g);
+  }
+  const keys = [...groups.keys()].sort();
+  return keys.map((key) => {
+    const g = groups.get(key), start = Number(key.slice(0, 4)) * 12 + Number(key.at(-1)) * 3 - width;
+    if (g.length !== width) {
+      if (key !== keys[0] && key !== keys.at(-1)) throw guard(`quarter average: incomplete interior quarter ${key}`);
+      return null;
+    }
+    if (g.some((p, i) => p.ord !== start + i)) throw guard(`quarter average: incomplete interior quarter ${key}`);
+    return { date: periodEnd(key), v: g.reduce((s, p) => s + p.v, 0) / width };
+  }).filter(Boolean);
+}
+
+/* Treasury's GDP forecast compares a financial year's average level with
+   the preceding financial year's average, not June-quarter point growth. */
+function financialYearGrowthRows(rows) {
+  const years = new Map();
+  for (const q of quarterMeans(rows, true)) {
+    const y = Number(q.date.slice(0, 4)) + (Number(q.date.slice(5, 7)) > 6 ? 1 : 0);
+    const g = years.get(y) || [];
+    g.push(q);
+    years.set(y, g);
+  }
+  const keys = [...years.keys()].sort((a, b) => a - b);
+  const out = [];
+  for (const y of keys) {
+    const g = years.get(y);
+    if (g.length !== 4) {
+      if (y === keys[0] || y === keys.at(-1)) continue;
+      throw guard(`financial-year mean: incomplete year ${y - 1}–${String(y).slice(2)}`);
+    }
+    const mean = g.reduce((s, q) => s + q.v, 0) / 4;
+    if (!(mean > 0)) throw guard(`financial-year mean: non-positive level in ${y - 1}–${String(y).slice(2)}`);
+    const prior = years.get(y - 1);
+    if (prior && prior.length === 4) {
+      const last = prior.reduce((s, q) => s + q.v, 0) / 4;
+      out.push({ date: `${y}-06-30`, v: Math.round((mean / last - 1) * 1000) / 10 });
+    }
+  }
+  return out;
 }
 
 /* Real Wage Price Index: each quarter's printed index over that quarter's
@@ -1545,7 +1619,7 @@ function guard(msg) {
 }
 
 // ------------------------------------------------------------------- main
-export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, spliceAweLevels, realWpiLevels, eurostatRows, blsRows, sectorProductivity, MARKET_IND, NON_MARKET_IND, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS };
+export { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, quarterMeans, financialYearGrowthRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane, medianLane, medianGdpPcLane, medianYoyLane, realAweLevels, spliceAweLevels, realWpiLevels, eurostatRows, blsRows, sectorProductivity, MARKET_IND, NON_MARKET_IND, ausGapLane, AUS_TARGET_MID, AUS_TARGET_FROM, parseReleaseTable1, spliceMedianLane, readMedianStore, monthAdd, absFiltered, OECD_MEMBERS, MEMBER_NAMES, MED_MIN, CB_TARGETS, targetOf, medianGapFor, devGapLane, spliceGapLane, DEV_MIN, MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS };
 
 if (!process.env.MACRO_LIB) {
   // Serial, with a breath between hosts: the OECD's NSI gates parallel
@@ -1620,6 +1694,9 @@ if (!process.env.MACRO_LIB) {
   // whole dollars a quarter and as its annual change.
   const hfceRows = absFiltered(parseSdmxCsv(texts.hfce), { DATA_ITEM: "FCE", SECTOR: "PHS", TSEST: 20, REGION: "AUS" });
   const gdpTotRows = absFiltered(parseSdmxCsv(texts.gdpLvl), { MEASURE: "M1", DATA_ITEM: "GPM", TSEST: 20, REGION: "AUS" });
+  const realGdpFy = financialYearGrowthRows(printedRows(gdpTotRows));
+  const nominalGdpLevels = absFiltered(parseSdmxCsv(texts.gdpNominalLvl), { MEASURE: "M3", DATA_ITEM: "GPM", TSEST: 20, REGION: "AUS" });
+  const nominalGdpFy = financialYearGrowthRows(printedRows(nominalGdpLevels));
   let hhdi, hhdiLevel;
   if (hhGdiRows) {
     const hhLevels = hhIncomeLevels(hhGdiRows, hfceRows, gdpTotRows, gdpLevels);
@@ -1642,6 +1719,8 @@ if (!process.env.MACRO_LIB) {
   // lives; the all-age headline flow carries no youth series.
   const youthRows = absFiltered(parseSdmxCsv(texts.youthUnemp), { MEASURE: "M13", SEX: 3, AGE: 1524, TSEST: 20, REGION: "AUS" });
   const youthUnemp = printedRows(youthRows).map((x) => ({ date: x.date, v: Math.round(x.v * 10) / 10 }));
+  const employmentLevels = absFiltered(parseSdmxCsv(texts.employment), { MEASURE: "M3", SEX: 3, AGE: 1599, TSEST: 20, REGION: "AUS" });
+  const employmentGrowth = yoyFromLevels(quarterMeans(printedRows(employmentLevels)).map((r) => ({ TIME_PERIOD: r.date.slice(0, 4) + "-Q" + Math.ceil(Number(r.date.slice(5, 7)) / 3), OBS_VALUE: r.v })), 4);
   const cashSource = rbaCashSource(texts.cashRate);
   const cashRate = cashSource.rows;
   const cashRateSmooth = smoothRateRows(cashRate);
@@ -1687,6 +1766,8 @@ if (!process.env.MACRO_LIB) {
   // quarterly CPI index, quarterly from September 1997; wpiRealLevel is
   // that real index with June quarter 2012 = 100.
   const wpiRows = absFiltered(parseSdmxCsv(texts.absWpi), { MEASURE: 1, INDEX: "THRPEB", SECTOR: 7, INDUSTRY: "TOT", TSEST: 10, REGION: "AUS" });
+  const wpiNominal = yoyFromLevels(wpiRows, 4);
+  const wpiNominalLevel = printedRows(wpiRows);
   const wpiRealLvls = realWpiLevels(wpiRows, cpiLevels);
   if (wpiRealLvls.length < 100) throw guard(`wpi real levels: ${wpiRealLvls.length} rows — the WPI key/basis changed upstream, or the ${WPI_BASE_Q} base quarter is missing?`);
   const wpiReal = yoyFromLevels(wpiRealLvls, 4);
@@ -1742,7 +1823,7 @@ if (!process.env.MACRO_LIB) {
     writeAtomic(MED_STORE, medStoreNext);
   }
 
-  for (const [k, rows] of Object.entries({ cpi, cpiMonthly, ausGap, gdppc, rnndi, unemp, youthUnemp, cashRate, cashRateSmooth, tsyCpi, oecdCpi, oecdCpiMed, oecdCpiGap, oecdGdppc, gdppcLevel, rnndiLevel, hhdi, hhdiLevel, giniHilda, giniSih, prod, prodLevel, aweReal, aweRealLevel, wpiReal, wpiRealLevel, prodEaLevel, prodUsLevel, prodJpLevel, prodKrLevel, prodMarketLevel, prodNonMarketLevel, oecdGdpMed, oecdUnempMed, oecdProdMed, oecdWageMed, oecdGiniMed })) laneGuards(k, rows);
+  for (const [k, rows] of Object.entries({ cpi, cpiMonthly, ausGap, gdppc, rnndi, realGdpFy, nominalGdpFy, unemp, youthUnemp, employmentGrowth, cashRate, cashRateSmooth, tsyCpi, oecdCpi, oecdCpiMed, oecdCpiGap, oecdGdppc, gdppcLevel, rnndiLevel, hhdi, hhdiLevel, giniHilda, giniSih, prod, prodLevel, aweReal, aweRealLevel, wpiReal, wpiRealLevel, wpiNominal, wpiNominalLevel, prodEaLevel, prodUsLevel, prodJpLevel, prodKrLevel, prodMarketLevel, prodNonMarketLevel, oecdGdpMed, oecdUnempMed, oecdProdMed, oecdWageMed, oecdGiniMed })) laneGuards(k, rows);
 
   // Handoff cross-check: where the printed monthly series covers a quarter
   // end (Mar/Jun/Sep/Dec rows), it must sit near the quarterly derived row.
@@ -1764,8 +1845,11 @@ if (!process.env.MACRO_LIB) {
     ausGap: { label: "Australia over its target", basis: "headline CPI minus the RBA's 2–3% band midpoint (computed)", rows: ausGap },
     gdppc: { label: "GDP per capita (annual change)", basis: "derived from ABS levels (chain volume, seasonally adjusted)", rows: gdppc },
     rnndi: { label: "Real net national disposable income per capita (annual change)", basis: "derived from ABS levels (chain volume, seasonally adjusted)", rows: rnndi },
+    realGdpFy: { label: "Real GDP (financial-year average growth)", basis: "Four-quarter mean of ABS chain-volume GDP levels versus the previous financial-year mean (ABS ANA_AGG, M1, GPM)", rows: realGdpFy },
+    nominalGdpFy: { label: "Nominal GDP (financial-year average growth)", basis: "Four-quarter mean of ABS current-price GDP levels versus the previous financial-year mean (ABS ANA_AGG, M3, GPM)", rows: nominalGdpFy },
     unemp: { label: "Unemployment rate", basis: "ABS printed measure (seasonally adjusted)", rows: unemp },
     youthUnemp: { label: "Youth unemployment rate (15–24)", basis: "ABS printed measure (seasonally adjusted)", rows: youthUnemp },
+    employmentGrowth: { label: "Employment (annual change through to the quarter)", basis: "ABS monthly employed persons, seasonally adjusted, averaged within each complete three-month quarter (LF M3)", rows: employmentGrowth },
     cashRate: { label: "RBA cash-rate target", basis: `RBA F1.1 FIRMMCRT, monthly per-cent (DBnomics indexed ${cashSource.indexedAt})`, rows: cashRate },
     cashRateSmooth: { label: "RBA cash-rate target, smoothed", basis: `symmetric exponential kernel, ${CASH_SMOOTH_DAYS}-day half-life over the monthly RBA F1.1 FIRMMCRT target`, rows: cashRateSmooth },
     tsyCpi: { label: "Treasury CPI forecast", basis: "through-the-year growth to the June quarter, 2026–27 MYEFO Table 1.1", asOf: tsyDoc.asOf, sourceName: tsyDoc.name, source: tsyDoc.source, url: tsyDoc.url, rows: tsyCpi },
@@ -1783,6 +1867,8 @@ if (!process.env.MACRO_LIB) {
     prodLevel: { label: "GDP per hour worked (index)", basis: "ABS printed chain-volume index numbers (seasonally adjusted)", rows: prodLevel },
     aweReal: { label: "Real full-time adult ordinary-time weekly earnings (annual change)", basis: "nominal ABS prints deflated by the CPI index (computed; seasonally adjusted; quarterly to May 2012, then half-yearly May/November)", rows: aweReal },
     aweRealLevel: { label: "Real full-time adult ordinary-time weekly earnings (dollars a week)", basis: "nominal ABS prints deflated by the CPI index (computed; seasonally adjusted; quarterly to May 2012, then half-yearly May/November)", rows: aweRealLevel },
+    wpiNominal: { label: "Wage price index (nominal annual change)", basis: "ABS nominal Wage Price Index numbers (original, quarterly)", rows: wpiNominal },
+    wpiNominalLevel: { label: "Wage price index (nominal index)", basis: "ABS printed index numbers (total hourly rates excluding bonuses, original)", rows: wpiNominalLevel },
     wpiReal: { label: "Real wage price index, hourly rates of pay (annual change)", basis: "ABS Wage Price Index (total hourly rates excluding bonuses, original) deflated by the quarterly CPI index (computed)", rows: wpiReal },
     prodEaLevel: { label: "Euro area real GDP per hour worked (index, 2020 = 100)", basis: "Eurostat namq_10_lp_ulc, real labour productivity per hour worked, seasonally and calendar adjusted, euro area (21 countries)", rows: prodEaLevel },
     prodUsLevel: { label: "United States output per hour, nonfarm business sector (index, 2017 = 100)", basis: "BLS labor productivity, nonfarm business sector, seasonally adjusted (PRS85006093) — the business sector, not whole-economy GDP", rows: prodUsLevel },
@@ -1799,7 +1885,7 @@ if (!process.env.MACRO_LIB) {
   };
   const next = JSON.stringify(doc, null, 1) + "\n";
   const changed = !prev || readFileSync(OUT, "utf8") !== next;
-  const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "youthUnemp", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+  const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "realGdpFy", "nominalGdpFy", "unemp", "youthUnemp", "employmentGrowth", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "gdppcLevel", "rnndiLevel", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "wpiNominal", "wpiNominalLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
   const prevByKey = new Map(KEYS.flatMap((k) => (((prev || {})[k] || {}).rows || []).map((x) => [k + "|" + x.date, true])));
   const added = {};
   for (const k of KEYS) added[k] = doc[k].rows.filter((x) => !prevByKey.has(k + "|" + x.date)).map((x) => x.date);

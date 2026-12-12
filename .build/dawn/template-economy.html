@@ -175,8 +175,9 @@
 <section class="sec" id="jobs" data-sec="economy" aria-labelledby="jobs-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="jobs-h">{{jobsHead}}</h2><p class="dek">% of the labour force unemployed, seasonally adjusted</p></header>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <header class="hd"><h2 id="jobs-h">{{jobsHead}}</h2><p class="dek" id="jobs-dek">% of the labour force unemployed, seasonally adjusted</p></header>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><div class="pick"><span class="pl">Measure&nbsp;</span><button type="button" class="pbtn" id="jobs-btn" aria-haspopup="true" aria-expanded="false" aria-controls="jobs-pop"><b id="jobs-name"></b></button><div class="pop" id="jobs-pop" role="group" aria-label="Employment measure" hidden></div></div></div></div>
     <div class="ec-reads" id="jobs-reads"></div>
     <div class="fig" id="jobs-fig"><div class="tip" aria-live="polite"></div><svg id="jobs-svg" tabindex="0" aria-label="Line chart of unemployment in Australia and the median OECD country. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="jobs-src"></p>
@@ -318,6 +319,7 @@ const neg=v=>(v<0?'−':'')+Math.abs(v).toFixed(1);
 const pct=v=>neg(v)+'%';
 const UNIT={idx:{fmt:v=>f1(v),tick:v=>String(v)},pct:{fmt:pct,tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'%':'')},
   aud:{fmt:v=>'$'+Math.round(v).toLocaleString('en-AU'),tick:v=>'$'+Math.round(v).toLocaleString('en-AU')},
+  audb:{fmt:v=>(v<0?'−$':'$')+f1(Math.abs(v))+'b',tick:v=>(v<0?'−$':'$')+f1(Math.abs(v)).replace(/\.0$/,'')+'b'},
   people:{fmt:v=>(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+'m',tick:v=>v+(v?'m':'')},
   count:{fmt:v=>neg(v)+'k',tick:v=>(v<0?'−':'')+Math.abs(v)+(v?'k':'')},
   ratio:{fmt:v=>neg(v),tick:v=>(v<0?'−':'')+Math.abs(v)},whole:{fmt:v=>String(Math.round(v)),tick:v=>String(v)},two:{fmt:v=>v.toFixed(2),tick:v=>String(v)},
@@ -469,6 +471,8 @@ const taxGrey=all=>all.filter(L=>!TAXLIT.has(L.id)&&L.id!=='oecd');
 const taxLanes=()=>taxAbroadOn()?taxLit(taxAll()):DATA.tax[TAX_V];
 /* spending: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
 const SPEND_VIEWS={federal:['Federal government','spendFederal','Australian Government payments as a % of GDP, by financial year; dashed is Treasury’s latest estimates; the grey rule is the 1975–76 to 2018–19 average','Australian Government payments'],
+  cash:['Cash balance, % of GDP',null,'Australian Government underlying cash balance as a % of GDP, by financial year; negative is a deficit; dashed are {outlook} estimates','Australian Government underlying cash balance'],
+  cashAud:['Cash balance, $ billion',null,'Australian Government underlying cash balance in AUD billions, by financial year; negative is a deficit; dashed are {outlook} estimates','Australian Government underlying cash balance, $ billion'],
   long:['Long run','spendLong','Government spending as a % of GDP, back to 1901','Australian government spending'],
   recent:['Since 1990','spendRecent','General government spending as a % of GDP; Australia is dashed where the IMF projects','Government spending, Australia and advanced economies'],
   abroad:['Other countries','spendAbroad','Government spending as a % of GDP; grey lines are other OECD countries','Government spending by country']};
@@ -482,6 +486,8 @@ const spendLanes=()=>spendAbroadOn()?spendLit(spendAll()):DATA.spend[SPEND_V];
 /* debt: [name in the menu, events, dek, the table's caption]; its countries are coloured as the tax chart's are */
 const DEBT_VIEWS={long:['Long run','debtLong','Australia’s gross public debt as a % of GDP, back to 1861','Australia’s gross public debt'],
   recent:['Gross and net','debtRecent','General government debt as a % of GDP; dashed lines are the IMF’s projections','Australia’s gross and net debt'],
+  federal:['Federal net + AGS, % GDP',null,'Australian Government net debt and face-value AGS on issue as a % of GDP, by financial year; dashed are {outlook} estimates','Australian Government net debt and face-value AGS'],
+  federalAud:['Federal net + AGS, $ billion',null,'Australian Government net debt and face-value AGS on issue in AUD billions, by financial year; dashed are {outlook} estimates','Australian Government net debt and face-value AGS, $ billion'],
   abroad:['Other countries','debtAbroad','Gross debt as a % of GDP; grey lines are other OECD countries','Gross debt by country'],
   netAbroad:['Net debt abroad','debtNetAbroad','Net debt as a % of GDP; grey lines are other OECD countries','Net debt by country']};
 let DEBT_V='long';
@@ -491,6 +497,10 @@ const debtAll=()=>DATA.debt[DEBT_V];
 const debtLit=all=>[...DEBTLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+DEBTLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'})).concat(all.filter(L=>L.id==='oecd'));
 const debtGrey=all=>all.filter(L=>!DEBTLIT.has(L.id)&&L.id!=='oecd');
 const debtLanes=()=>debtAbroadOn()?debtLit(debtAll()):DATA.debt[DEBT_V];
+const cashOn=()=>SPEND_V==='cash'||SPEND_V==='cashAud',treasuryDebtOn=()=>DEBT_V==='federal'||DEBT_V==='federalAud';
+const spendUnit=()=>SPEND_V==='cashAud'?'audb':'pct',debtUnit=()=>DEBT_V==='federalAud'?'audb':'pct';
+const spendDek=()=>SPEND_VIEWS[SPEND_V][2].replace('Treasury’s latest estimates',DATA.spend.outlookName+' estimates').replaceAll('{outlook}',DATA.spend.outlookName);
+const debtDek=()=>DEBT_VIEWS[DEBT_V][2].replaceAll('{outlook}',DATA.spend.outlookName);
 /* the readings alone: the projections beyond them are drawn, not read out or tabled */
 const actualOf=L=>{if(L.projX==null)return L;const n=L.line.filter(p=>p[0]<L.projX).length;return {...L,line:L.line.slice(0,n),dates:L.dates.slice(0,n)}};
 /* house prices: [dek, events, the table's caption]; its countries are coloured and sent back as the
@@ -517,17 +527,20 @@ const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOM
 const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV==='actual'?'actual':'rate'];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
+let JOBS_V='unemployment';
+const JOBS_VIEWS={unemployment:['Unemployment rate','% of the labour force unemployed, seasonally adjusted; youth unemployment is the 15–24 labour-force share'],growth:['Employment growth','Annual percentage change in employed persons, using the mean of each quarter’s three monthly readings']};
+const jobsView=()=>JOBS_V==='growth'?DATA.employmentGrowth:DATA.jobs;
 const specs={
   prices:()=>{if(PRICE_V!=='countries')return {ev:PRICE_VIEWS[PRICE_V][1],lanes:priceLanes(),unit:'idx',dots:'prints',ends:'values',...(PRICE_V==='incomes'?{avg:100}:{fromZero:true})};
     const all=rebased();return {ev:'hpCountries',lanes:priceLit(all),grey:all.filter(L=>!HPLIT.has(L.id)),allEnds:true,unit:'idx',avg:100,dots:'prints',ends:'values',quarters:true}},
   tax:()=>({ev:TAX_VIEWS[TAX_V][1],lanes:taxLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(taxAbroadOn()?{grey:taxGrey(taxAll())}:{})}),
-  spend:()=>({ev:SPEND_VIEWS[SPEND_V][1],lanes:spendLanes(),unit:'pct',fromZero:true,years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(spendAbroadOn()?{grey:spendGrey(spendAll()),greyScale:true}:{}),...(SPEND_V==='federal'&&DATA.spend.federalAvg?{avg:DATA.spend.federalAvg.v}:{})}),
-  debt:()=>({ev:DEBT_VIEWS[DEBT_V][1],lanes:debtLanes(),unit:'pct',fromZero:true,zero:DEBT_V==='recent'||DEBT_V==='netAbroad',years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(debtAbroadOn()?{grey:debtGrey(debtAll())}:{})}),
+  spend:()=>({ev:SPEND_VIEWS[SPEND_V][1],lanes:spendLanes(),unit:spendUnit(),fromZero:true,zero:cashOn(),years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(cashOn()?{zeroWords:{up:'▲ Surplus',dn:'▼ Deficit'}}:{}),...(spendAbroadOn()?{grey:spendGrey(spendAll()),greyScale:true}:{}),...(SPEND_V==='federal'&&DATA.spend.federalAvg?{avg:DATA.spend.federalAvg.v}:{})}),
+  debt:()=>({ev:DEBT_VIEWS[DEBT_V][1],lanes:debtLanes(),unit:debtUnit(),fromZero:true,zero:DEBT_V==='recent'||DEBT_V==='netAbroad'||treasuryDebtOn(),years:true,endAtData:true,allEnds:true,dots:'prints',ends:'values',...(debtAbroadOn()?{grey:debtGrey(debtAll())}:{})}),
   consumers:()=>({ev:'consumers',lanes:DATA.consumer.lanes,unit:'idx',neutral:100,band:BANDS.consumers?DATA.consumer.band:null,dots:'conf'}),
   inflation:()=>INFL==='rate'?{ev:'inflation',lanes:DATA.inflation.rate,unit:'pct',zero:true,rbaFrom:DATA.inflation.rbaFrom,dots:'prints',ends:'values'}
     :{ev:'inflation',lanes:DATA.inflation.gap,unit:'pts',zero:true,zeroWords:{up:'▲ Above target',dn:'▼ Below target'},dots:'prints',ends:'values'},
   living:()=>{const m=liveM();return {ev:m.id,lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
-  jobs:()=>({ev:'jobs',lanes:DATA.jobs.lanes,unit:'pct',fromZero:false,dots:'prints',ends:'values'}),
+  jobs:()=>({ev:'jobs',lanes:jobsView().lanes,unit:'pct',fromZero:false,zero:JOBS_V==='growth',dots:'prints',ends:'values'}),
   businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
   population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
     :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
@@ -543,8 +556,8 @@ const notes={
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
   businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
   inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note+' '+DATA.inflation.forecastNote},
-  living:c=>{const m=liveM();$('#living-src').textContent={hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth. The RBA’s forecast is the Wage Price Index after consumer prices, from its November Statement, for the year to each quarter.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:SPLIT==='sectors'?'Whole economy: GDP per hour worked, ABS national accounts. Market and non-market: gross value added by industry (chain volume) over hours actually worked by industry (Labour Account), both ABS. Non-market is public administration and safety, education and training, and health care and social assistance; market is every other industry except ownership of dwellings. Output in the non-market industries is largely measured by what goes into it, so its productivity moves little by construction.':'Australia: GDP per hour worked, ABS national accounts. Euro area: GDP per hour worked, Eurostat. United States: output per hour in the nonfarm business sector, Bureau of Labor Statistics. Japan and Korea: GDP per person employed, OECD.'+(LV==='actual'?'':' The grey line is the median OECD country’s GDP per worker.'),gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
-  jobs:c=>{$('#jobs-src').textContent='ABS monthly labour force survey, seasonally adjusted. '+DATA.jobs.note+' '+DATA.jobs.forecastNote},
+  living:c=>{const m=liveM();$('#living-src').textContent=m.note || {hhdi:'Household disposable income per person, after prices, worked out from the ABS national accounts.',earn:LV==='actual'?'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, and ABS full-time adult average weekly earnings after consumer prices, both worked out here. Weekly earnings also move with hours worked and with who holds a full-time job.':'ABS Wage Price Index (hourly rates of pay, excluding bonuses) after consumer prices, beside full-time adult average weekly earnings after consumer prices; the grey line is the median OECD country’s annual wage growth. The RBA’s forecast is the Wage Price Index after consumer prices, from its November Statement, for the year to each quarter.',gdppc:LV==='actual'?'GDP per person from the ABS national accounts, in real dollars.':'GDP per person from the ABS national accounts; the grey line is the OECD’s household dashboard figure.',prod:SPLIT==='sectors'?'Whole economy: GDP per hour worked, ABS national accounts. Market and non-market: gross value added by industry (chain volume) over hours actually worked by industry (Labour Account), both ABS. Non-market is public administration and safety, education and training, and health care and social assistance; market is every other industry except ownership of dwellings. Output in the non-market industries is largely measured by what goes into it, so its productivity moves little by construction.':'Australia: GDP per hour worked, ABS national accounts. Euro area: GDP per hour worked, Eurostat. United States: output per hour in the nonfarm business sector, Bureau of Labor Statistics. Japan and Korea: GDP per person employed, OECD.'+(LV==='actual'?'':' The grey line is the median OECD country’s GDP per worker.'),gini:'Two surveys, kept apart: the ABS’s runs about 0.02 above HILDA’s, so joining them would show a jump that never happened.'}[m.id]},
+  jobs:c=>{const m=jobsView();$('#jobs-src').textContent=m.note+' '+m.forecastNote},
 };
 const qtr=iso=>MON[+iso.slice(5,7)-1]+' qtr '+iso.slice(0,4),yearTo=iso=>(matchMedia('(max-width:720px)').matches?'to ':'year to ')+MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4);
 /* each coloured country with its latest figure and when it was, removable; and the rest to add */
@@ -570,10 +583,10 @@ const debtKeys=()=>{const all=debtAll(),lit=debtLit(all),rest=debtGrey(all).sort
   return lit.filter(L=>L.id!=='oecd').map(chip).join('')+lit.filter(L=>L.id==='oecd').map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join('')
     +(DEBTLIT.size<COLOURS&&rest.length?`<select class="cy-pick" aria-label="Bring out another country"><option value="">Add a country…</option>${rest.map(L=>`<option value="${L.id}">${esc(L.name)}</option>`).join('')}</select>`:'')};
 const readsFor={
-  spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join('')
+  spend:()=>spendAbroadOn()?spendKeys():spendLanes().map(actualOf).map(L=>printRead(L,spendUnit(),iso=>yrOf(L,iso))).join('')
     /* the federal view's grey rule, keyed beside the line it is read against */
     +(SPEND_V==='federal'&&DATA.spend.federalAvg?`<span style="--c:var(--mute)"><i class="dash"></i><em class="full">${esc(DATA.spend.federalAvg.label)}</em><em class="ab">${esc(DATA.spend.federalAvg.label.replace(/–\d\d/g,''))}</em> <b>${UNIT.pct.fmt(DATA.spend.federalAvg.v)}</b></span>`:''),
-  debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,'pct',iso=>iso.slice(0,4))).join(''),
+  debt:()=>debtAbroadOn()?debtKeys():debtLanes().map(actualOf).map(L=>printRead(L,debtUnit(),iso=>treasuryDebtOn()?yrOf(L,iso):iso.slice(0,4))).join(''),
   tax:()=>taxAbroadOn()?taxKeys():taxLanes().map(L=>printRead(L,'pct',iso=>yrOf(L,iso))).join(''),
   prices:()=>PRICE_V==='countries'?priceKeys():priceLanes().map(L=>printRead(L,'idx',qtr)).join(''),
   housing:()=>HOME_V==='compare'?countryKeys():homeLanes().map(L=>L.id==='stockEstimate'?{...L,line:L.line.slice(0,1),dates:L.dates.slice(0,1)}:L).map(L=>printRead(L,homeUnit(),homeKey()==='stock'?iso=>iso.slice(0,4)+' census':L.id==='oecdStock'?iso=>'around '+iso.slice(0,4):standingOn()?iso=>MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4):yearTo)).join(''),
@@ -582,14 +595,14 @@ const readsFor={
   businesses:()=>DATA.business.lanes.map(confRead).join(''),
   inflation:()=>(INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap).map(L=>printRead(L,INFL==='rate'?'pct':'pts')).join(''),
   living:()=>{const m=liveM();return m.lanes.map(L=>printRead(L,m.unit,m.unit==='gini'?iso=>L.id==='oecdGiniMed'?iso.slice(0,4):(+iso.slice(0,4)-1)+'–'+iso.slice(2,4):null)).join('')},
-  jobs:()=>DATA.jobs.lanes.map(L=>printRead(L,'pct')).join(''),
+  jobs:()=>jobsView().lanes.map(L=>printRead(L,'pct')).join(''),
 };
 const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],businesses:()=>[DATA.business.lanes,'idx','Business confidence'],
-  inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[DATA.jobs.lanes,'pct','Unemployment'],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
+  inflation:()=>[INFL==='rate'?DATA.inflation.rate:DATA.inflation.gap,INFL==='rate'?'pct':'pts','Inflation'],living:()=>[liveM().lanes,liveM().unit,liveM().chip],jobs:()=>[jobsView().lanes,'pct',JOBS_VIEWS[JOBS_V][0]],population:()=>[popLanes(),popUnit(),POP==='change'?'Population growth':'Population'],
   prices:()=>[priceLanes(),'idx',PRICE_VIEWS[PRICE_V][2]],
   tax:()=>[taxLanes(),'pct',TAX_VIEWS[TAX_V][3]],
-  spend:()=>[spendLanes().map(actualOf),'pct',SPEND_VIEWS[SPEND_V][3]],
-  debt:()=>[debtLanes().map(actualOf),'pct',DEBT_VIEWS[DEBT_V][3]],
+  spend:()=>[spendLanes().map(actualOf),spendUnit(),SPEND_VIEWS[SPEND_V][3]],
+  debt:()=>[debtLanes().map(actualOf),debtUnit(),DEBT_VIEWS[DEBT_V][3]],
   housing:()=>[homeLanes(),homeUnit(),standingOn()?STANDING_DEK[HOME_V]:homeKey()==='compareDone'?DONE_VIEW[2]:homeKey()==='stock'?'Flats and social housing among all homes':HOME_VIEWS[HOME_V][4]]};
 const paintExtra=id=>{if(id==='spend')$('#spend-reads').classList.toggle('keys-row',spendAbroadOn());if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt'||id==='spend');
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
@@ -628,9 +641,9 @@ function toggleSpend(id){if(id==='au'||id==='oecd'||!spendAbroadOn())return;if(S
 $('#spend-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleSpend(b.dataset.c)});
 $('#spend-reads').addEventListener('change',e=>{if(e.target.value)toggleSpend(e.target.value)});
 {const btn=$('#spend-btn'),pop=$('#spend-pop'),name=$('#spend-name');
-  const paint=()=>{name.textContent=SPEND_VIEWS[SPEND_V][0];$('#spend-h').textContent=DATA.spend.head[SPEND_V];$('#spend-dek').textContent=SPEND_VIEWS[SPEND_V][2]};
+  const paint=()=>{name.textContent=SPEND_VIEWS[SPEND_V][0];$('#spend-h').textContent=DATA.spend.head[SPEND_V];$('#spend-dek').textContent=spendDek();$('#spend-svg').setAttribute('aria-label','Line chart of '+SPEND_VIEWS[SPEND_V][3]+', year by year. Use the left and right arrow keys to read values.')};
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
-    options:()=>Object.entries(SPEND_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([SPEND_V]),summary:()=>SPEND_VIEWS[SPEND_V][0],
+    options:()=>Object.entries(SPEND_VIEWS).filter(([v])=>DATA.spend[v]).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([SPEND_V]),summary:()=>SPEND_VIEWS[SPEND_V][0],
     onPick:v=>{if(v&&v!==SPEND_V){SPEND_V=v;paint();redraw('spend')}}});
   paint();
 }
@@ -638,9 +651,9 @@ function toggleDebt(id){if(id==='au'||id==='oecd'||!debtAbroadOn())return;if(DEB
 $('#debt-reads').addEventListener('click',e=>{const b=e.target.closest('.cy-chip');if(b&&!b.disabled)toggleDebt(b.dataset.c)});
 $('#debt-reads').addEventListener('change',e=>{if(e.target.value)toggleDebt(e.target.value)});
 {const btn=$('#debt-btn'),pop=$('#debt-pop'),name=$('#debt-name');
-  const paint=()=>{name.textContent=DEBT_VIEWS[DEBT_V][0];$('#debt-h').textContent=DATA.debt.head[DEBT_V];$('#debt-dek').textContent=DEBT_VIEWS[DEBT_V][2]};
+  const paint=()=>{name.textContent=DEBT_VIEWS[DEBT_V][0];$('#debt-h').textContent=DATA.debt.head[DEBT_V];$('#debt-dek').textContent=debtDek();$('#debt-svg').setAttribute('aria-label','Line chart of '+DEBT_VIEWS[DEBT_V][3]+', year by year. Use the left and right arrow keys to read values.')};
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
-    options:()=>Object.entries(DEBT_VIEWS).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([DEBT_V]),summary:()=>DEBT_VIEWS[DEBT_V][0],
+    options:()=>Object.entries(DEBT_VIEWS).filter(([v])=>DATA.debt[v]).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([DEBT_V]),summary:()=>DEBT_VIEWS[DEBT_V][0],
     onPick:v=>{if(v&&v!==DEBT_V){DEBT_V=v;paint();redraw('debt')}}});
   paint();
 }
@@ -685,15 +698,24 @@ $('#pop-view').addEventListener('click',e=>{const b=e.target.closest('button');i
 }
 $('#infl-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===INFL)return;INFL=b.dataset.v;$$('#infl-view button').forEach(q=>q.setAttribute('aria-checked',String(q===b)));
   $('#inflation-dek').textContent=INFL==='rate'?'% change in consumer prices on a year earlier':'Points above or below the central bank’s inflation target';redraw('inflation')});
+{const btn=$('#jobs-btn'),pop=$('#jobs-pop'),name=$('#jobs-name');
+  const paint=()=>{name.textContent=JOBS_VIEWS[JOBS_V][0];$('#jobs-h').textContent=jobsView().head;$('#jobs-dek').textContent=JOBS_VIEWS[JOBS_V][1];
+    $('#jobs-svg').setAttribute('aria-label','Line chart of '+JOBS_VIEWS[JOBS_V][0]+' in Australia. Use the left and right arrow keys to read values.')};
+  filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
+    options:()=>Object.entries(JOBS_VIEWS).filter(([v])=>v==='unemployment'||DATA.employmentGrowth).map(([value,v])=>({label:v[0],value,data:{h:value}})),selected:()=>new Set([JOBS_V]),summary:()=>JOBS_VIEWS[JOBS_V][0],
+    onPick:v=>{if(v&&v!==JOBS_V){JOBS_V=v;paint();redraw('jobs')}}});
+  paint();
+}
 {const btn=$('#living-btn'),pop=$('#living-pop'),name=$('#living-name');
   const paint=()=>{const m=liveM();name.textContent=m.chip;$('#living-h').textContent=m.head;$('#living-dek').textContent=m.dek;
     $('#living-view').hidden=!DATA.livingActual[LIVE];
     $('#living-split').hidden=!DATA.livingSplit[LIVE];
     $$('#living-split button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===SPLIT)));
     $$('#living-view button').forEach(q=>q.setAttribute('aria-checked',String(q.dataset.v===LV)))};
+  const chooseLiving = (v) => { if(v&&v!==LIVE){LIVE=v;paint();redraw('living')} };
   filterSelect({trigger:btn,popup:pop,textElement:name,label:'Measure',multiple:false,
     options:()=>DATA.living.map(m=>({label:m.chip,value:m.id,data:{h:m.id}})),selected:()=>new Set([LIVE]),summary:()=>liveM().chip,
-    onPick:v=>{if(v&&v!==LIVE){LIVE=v;paint();redraw('living')}}});
+    onPick:chooseLiving });
   $('#living-split').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===SPLIT)return;
     SPLIT=b.dataset.v;paint();redraw('living')});
   $('#living-view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===LV)return;

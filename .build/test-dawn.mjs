@@ -2312,9 +2312,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(cash && cash.observed === M.macro.cashRate.rows.at(-1).v, "economy: smoothed cash line keys the unsmoothed latest target");
   eq(cash.line.at(-1)[1], M.macro.cashRateSmooth.rows.at(-1).v, "economy: the plotted cash figure is the renormalised smoothed read");
   const tsyInfl = EC.inflation.rate.find((l) => l.id === "tsyFc");
-  ok(tsyInfl && tsyInfl.dates.length === 3 && tsyInfl.dates[1] === "2027-06-30" && tsyInfl.line.at(-1)[1] === 2.5, "economy: Treasury CPI draws its two June-quarter forecasts, joined to the measured print");
+  ok(tsyInfl && tsyInfl.dates.length === 5 && tsyInfl.dates[1] === "2027-06-30" && tsyInfl.dates.at(-1) === "2030-06-30" && tsyInfl.line.at(-1)[1] === 2.5, "economy: all four Treasury CPI forecasts join the measured print, through June 2030");
   eq(EC.inflation.gap.find((l) => l.id === "tsyFc").line.at(-1)[1], 0, "economy: the same Treasury forecast reads as 0 excess on the 2.5% target-gap view");
-  ok(EC.jobs.forecastNote.includes("December mid-year update") && !EC.jobs.forecastNote.includes("AFR"), "economy: unemployment forecast provenance no longer points to pre-release reporting");
+  ok(EC.jobs.forecastNote.includes("December 2026 mid-year update") && !EC.jobs.forecastNote.includes("AFR"), "economy: unemployment forecast provenance no longer points to pre-release reporting");
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -2803,12 +2803,26 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const jr = fc(EC.jobs.lanes, "rbaFc"), jt = fc(EC.jobs.lanes, "tsyFc"), ir = fc(EC.inflation.rate, "rbaFc"), ig = fc(EC.inflation.gap, "rbaFc");
     eq(jr.line.at(-1)[1] + "," + jr.dates.at(-1), "5.1,2028-12-31", "economy: the RBA's unemployment forecast ends at 5.1 in December 2028");
     eq(jr.dates[jr.dates.indexOf("2028-06-30")] && jr.line[jr.dates.indexOf("2028-06-30")][1], 5, "economy: the RBA has 5.0 by June 2028");
-    eq(jt.line.at(-1)[1] + "," + jt.dates.at(-1), "5.25,2028-06-30", "economy: Treasury's forecast is 5.25 in June 2028");
+    eq(jt.line.at(-1)[1] + "," + jt.dates.at(-1), "4.5,2030-06-30", "economy: Treasury's unemployment forecast extends to June 2030");
     const er = fc(EC.living.find((m) => m.id === "earn").lanes, "rbaFc");
     eq(er.line.at(-1)[1] + "," + er.line[1][1] + "," + er.dates.at(-1), "0.5,-1,2028-12-31", "economy: the RBA's real wage forecast opens at -1.0 and ends at 0.5 in December 2028");
+    const implied = fc(EC.living.find((m) => m.id === "earn").lanes, "tsyRealWpi");
+    eq(implied.line.slice(1).map((r) => r[1]).join(), "0,0.7,0.5,0.7", "economy: Treasury's real-WPI forecast is implied from matched nominal WPI and CPI rows");
+    eq(implied.dates.slice(1).join(), "2027-06-30,2028-06-30,2029-06-30,2030-06-30", "economy: real-WPI forecast keeps the full MYEFO horizon");
     eq(ir.line.at(-1)[1], 2.4, "economy: the RBA's inflation forecast ends at 2.4");
     eq(ig.line.at(-1)[1], -0.1, "economy: its gap from the 2.5 midpoint is -0.1");
     eq([jr, jt, ir, ig].every((l) => l.dash && l.fc > l.line[0][0] && l.dates[0] === EC.jobs.lanes[0].dates.at(-1) || l.dates[0] === EC.inflation.rate[0].dates.at(-1) || l.dates[0] === EC.inflation.gap[0].dates.at(-1)), true, "economy: each forecast is dashed and joins the latest print");
+    const nw = EC.living.find((m) => m.id === "earnNominal");
+    eq(nw.lanes.find((l) => l.id === "tsyNominalWpi").line.slice(1).map((r) => r[1]).join(), "3.5,3.25,3,3.25", "economy: nominal WPI carries each MYEFO estimate through 2029–30");
+    eq(nw.unit, "pct");
+    eq(EC.livingActual.earnNominal.unit, "idx");
+    const fg = EC.living.find((m) => m.id === "gdpFy");
+    eq(fg.when, "2025–26", "economy: total-GDP values use financial-year labels, not per-capita quarter ends");
+    eq(fg.lanes.find((l) => l.id === "tsyRealGdp").line.slice(1).map((r) => r[1]).join(), "1.5,1.75,2.5,2.5", "economy: real-GDP forecast keeps its published financial-year values");
+    eq(fg.lanes.find((l) => l.id === "tsyNominalGdp").line.slice(1).map((r) => r[1]).join(), "5,2.75,4.75,5.25", "economy: nominal-GDP forecast keeps its published financial-year values");
+    const ge = fc(EC.employmentGrowth.lanes, "tsyEmployment");
+    eq(ge.line.slice(1).map((r) => r[1]).join(), "1.25,1.25,1.75,2", "economy: employment growth carries its four June-quarter forecasts");
+    eq(EC.employmentGrowth.head, "Employment grew 1.3% in the year to September quarter 2026");
   }
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
   const earnActual = EC.livingActual.earn;
@@ -2823,6 +2837,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(E.realWageHead(wrows(102.8, 98.3)), "The real Wage Price Index is 4.4% below its level at the end of 2019", "economy: below the end-2019 level");
   eq(E.realWageHead(wrows(100, 103)), "The real Wage Price Index is 3.0% above its level at the end of 2019", "economy: above it");
   eq(E.realWageHead(wrows(100, 99.7)), "The real Wage Price Index is about where it was at the end of 2019", "economy: under half a percent is about the same");
+  assert.deepEqual(E.impliedRealWpiRows([{ date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 3.25 }], [{ date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 2.5 }]), [{ date: "2027-06-30", v: 0 }, { date: "2028-06-30", v: 0.7 }], "real WPI is derived by deflating nominal growth, not subtracting percentages");
+  assert.throws(() => E.impliedRealWpiRows([{ date: "2030-06-30", v: 3.25 }], []), /no CPI row/, "a nominal forecast without same-quarter CPI is refused");
+  eq(E.employmentGrowthHead({ date: "2026-09-30", v: 1.3 }), "Employment grew 1.3% in the year to September quarter 2026");
+  eq(E.gdpFyHead({ date: "2026-06-30", v: 2.3 }, { date: "2026-06-30", v: 5.5 }), "Real GDP grew 2.3% and nominal GDP 5.5% in 2025–26");
   /* the other three measures' Actual views: the ABS levels behind each rate */
   for (const [id, key, mul, unit] of [["hhdi", "hhdiLevel", 4, "aud"], ["gdppc", "gdppcLevel", 4, "aud"]]) {
     const A_ = EC.livingActual[id], src = M.macro[key].rows;

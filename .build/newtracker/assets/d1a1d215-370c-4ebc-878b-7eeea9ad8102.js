@@ -9328,7 +9328,7 @@ function infoTerms(D) {
         DBnomics' RBA mirror) through a symmetric 60-day-half-life exponential smoother,
         renormalised at the right edge; the key reports the unsmoothed target. Treasury's
         dashed forecast is its December 2026 MYEFO's year-ended June-quarter CPI projection
-        for 2026–27 and 2027–28, joined to the latest measured print only as a visual connector.
+        for 2026–27 through 2029–30, joined to the latest measured print only as a visual connector.
         Inflation against target: Australia's figure minus the band's 2.5% midpoint, beside the median
         member's distance from its own central bank's target (computed here from the members'
         OECD-published prints and, since 2026, from the OECD's monthly release table; most
