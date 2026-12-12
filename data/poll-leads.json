@@ -131,6 +131,87 @@
       "house": "McNair Anderson (APOP Gallup)",
       "status": "filed",
       "seen": "filed 2026-12-13: McNair 3-4 Mar 1983 final (SMH 5 Mar p1, Labor 51, Govt 43, Dems 5, others 1; telephone, no n)"
+    },
+    {
+      "year": 1984,
+      "house": "Spectrum (The Australian)",
+      "published": "1984-11-28",
+      "fieldwork": "24-25 Nov",
+      "seen": "Labor 51, coalition 42 (Age 28 Nov 1984 p3, 'Swing to ALP: polls'; published in The Australian)",
+      "why": "within 14 days of the 1 Dec 1984 election, so it would be a final-poll board entry, which needs a self-hosted page; not filed",
+      "status": "HELD: user to download Age 28 Nov 1984 p3 and SMH 30 Nov 1984 p1 (SMH p1 not yet read); then file with final-poll-links/methods"
+    },
+    {
+      "year": 1984,
+      "house": "Spectrum (The Australian)",
+      "seen": "Raw v allocated readings of one series: the Canberra Times (9 Nov) and The Age (15 Nov p1) print 3-4 Nov as Labor 50 / coalition 38 and 10-11 Nov as Labor 49 / 38 with the undecided (7 and 6 per cent) left out; The Age of 21 Nov p1 prints the same two weekends with the undecided allocated as 54/40 and 52/40, and 17-18 Nov as 50/43",
+      "why": "the apparent conflict is raw v allocated, not two polls: 50/(50+38+3+2) = 53.8 and 49/(94) = 52.1. The filed 3-4 Nov and 10-11 Nov rows are the raw printed primaries",
+      "status": "resolved 2026-12-13; no change to rows"
+    },
+    {
+      "year": 1984,
+      "house": "McNair Anderson (APOP Gallup)",
+      "fieldwork": "24-25 Nov",
+      "published": "1984-11-28",
+      "seen": "Labor 54, coalition 38 (Democrats 6), 58/42 after preferences. Canberra Times 29 Nov p1 calls it the APOP Gallup poll in the Melbourne Herald; The Age 28 Nov p3 calls it the Morgan Gallup poll in the Sun",
+      "why": "house label disagrees between papers; figures agree. The SMH table is said to list McNair 58/42 and Herald 58/42 separately (SMH 30 Nov p1 not re-read)",
+      "status": "open: filed as McNair Anderson (APOP) with the Canberra Times label; the Morgan Bulletin wave for the same weekend is a different poll (Labor 51, coalition 40)"
+    },
+    {
+      "year": 1984,
+      "house": "Herald Gallup (APOP)",
+      "seen": "Age 15 Nov 1984 p1: Melbourne Herald's Gallup poll, coalition 36 in October to 38 in November, Labor 56 to 53",
+      "why": "no fieldwork dates or sample printed",
+      "status": "not filed"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (Herald Survey, August 1984 'Budget time')",
+      "seen": "Labor 52, Liberal/National 41, Democrats 6, others 1, n 2,000 (SMH 6 Oct 1984 p6 table, 'intended vote Aug 84')",
+      "why": "no article or fieldwork dates found for the August wave; searches for it on newspapers.com return no Australian page",
+      "status": "open: find the August 1984 SMH/Age report"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick (Age Poll weekly)",
+      "seen": "26-28 Oct (Labor 56, L/NP 39, Dem 4, other 1) and 2-4 Nov (Labor 54, L/NP 36, Dem 9, other 1), n 1,000 each, Age 9 Nov 1984 p3",
+      "why": "the filed 28 Oct row (Labor 57, L/NP 37, Dem 5) and the 11 Nov row (averaged 2-4 and 9-11 Nov block, from the Herald's 23 Nov table) already stand for these weekends with different figures; filing both would double count",
+      "status": "not filed; 19-21 Oct (Labor 58, L/NP 35) filed"
+    },
+    {
+      "year": 1987,
+      "house": "Saulwick (Herald Survey)",
+      "seen": "filed 2026-12-13: Mar 1985, Apr 1985, May 1985, Jun 1985, Jul 1985 (existing), Sep 1985, Oct 1985, Nov 1985, Mar 1986, Apr 1986, May 1986, Jun 1986, Jul 1986, Aug 1986, Sep 1986, Oct 1986, Nov 1986, Feb 1987 (Age), Mar 1987, Apr 1987, 17 Jun 1987, 24 Jun 1987",
+      "status": "filed"
+    },
+    {
+      "year": 1987,
+      "house": "Saulwick (Herald Survey)",
+      "seen": "No August 1985 wave found (the 7 Oct 1985 article says 'a month earlier' Labor 47, Coalition 45, but the Nov 1985 table runs Jul 42/51, Sep 45/46, Oct 47/44); no separate Feb 1986 wave (the 7 Apr 1986 table labels the March poll with the figures the later tables call February); no Dec 1986 or Jan 1987 wave (the Apr 1987 table runs Nov 86, Feb 87)",
+      "why": "a missing wave is not filed from a table label alone",
+      "status": "open"
+    },
+    {
+      "year": 1980,
+      "house": "Gallup/Morgan",
+      "published": "1980-02-24",
+      "seen": "SMH 24 Feb 1980 p11 is a Gallup/Morgan mention in a Hayden profile (Labor 3 ahead on 4), no primaries",
+      "why": "no primaries or fieldwork printed",
+      "status": "not filed"
+    },
+    {
+      "year": 1980,
+      "house": "ANOP (marginal seats)",
+      "published": "1980-10-03",
+      "seen": "SMH 3 Oct 1980 p1: ANOP poll in the Financial Review of the Government's 15 most vulnerable seats (not a national poll)",
+      "why": "marginal-seat poll, no national primaries",
+      "status": "not filed"
+    },
+    {
+      "year": 1990,
+      "house": "AGB McNair",
+      "seen": "data/poll-gaps-1987-2004.csv lists AGB McNair 1990-02-21 (alp 38, lnp 32); newspapers.com searches in 20 Feb-30 Mar 1990 returned SMH 28 Feb p6, 16 Mar p6 and Age 23 Feb p15 hits; Age 23 Feb p15 holds no poll",
+      "status": "open: SMH 28 Feb 1990 p6 and 16 Mar p6 not yet read"
     }
   ]
 }

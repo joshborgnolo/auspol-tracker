@@ -232,6 +232,10 @@ const WAVES = [
     key: "Saulwick",
     note: "The Herald Survey (Irving Saulwick and Associates for the Sydney Morning Herald and The Age, in conjunction with SRG Australia and the Department of Political Science at Melbourne University), taken in two halves of 1,000 over the weekends of 14-16 and 21-23 September 1984 and published in the Sydney Morning Herald of 6 October 1984 (page 6, newspapers.com, headed 'Peacock's campaign boosts Labor vote'): Labor 55, Liberal/National 37, Democrats 7, others 1 after the 6 per cent who did not know were distributed (raw Labor 52, Liberal or National 35, Democrats 6, others 1). The first half read Labor 55, Liberal/National 39, Democrats 6; the second Labor 56, Liberal/National 35, Democrats 8. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1983]). The date is the last fieldwork day.",
     src: "SMH 1984-10-06 p6 (newspapers.com)" },
+  { bucket: "1984", date: "1984-10-21", firm: "Saulwick", lnp: 35, alp: 58, dem: 5, oth: 2, era: "1983", sample: 1000,
+    key: "Saulwick",
+    note: "The Age Poll (Irving Saulwick and Associates, in conjunction with SRG Australia and the Melbourne University Political Science Department), a weekly campaign-time wave of 1,000 voters for the weekend of 19-21 October 1984, as the table 'How we would vote' in The Age of 9 November 1984 (page 3, newspapers.com, headed 'Liberal/NP revival is faltering, poll shows') prints it: Labor 58, Liberal/National 35, Democrats 5, others 2. The table also prints 26-28 October (Labor 56, Liberal/National 39, Democrats 4, others 1) and 2-4 November (Labor 54, Liberal/National 36, Democrats 9, others 1); those waves are not filed here because the 28 October row and the 11 November row already stand for that fortnight on the Herald Survey's own tables. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1983]).",
+    src: "Age 1984-11-09 p3 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
