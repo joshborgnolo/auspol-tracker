@@ -474,6 +474,18 @@ const WAVES = [
   { bucket: "1990", date: "1989-03-01", firm: "Saulwick", lnp: 43, alp: 39, dem: null, oth: 18, sample: 1000, primaryOnly: true, key: "Saulwick",
     note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken Monday Feb 27 and Wednesday Mar 1 among 1,000 voters, as the SMH 3 Mar 1989 p1 reports it: Coalition 43, Labor 39, Democrats 10, others 8; the Coalition's lead widened. Others here are everything but Coalition and Labor (18). The date is the second fieldwork day.",
     src: "SMH 3 Mar 1989 p1 (newspapers.com)" },
+  { bucket: "1996", date: "1994-10-26", firm: "Saulwick", lnp: 42, alp: 39, dem: null, oth: 19, sample: 1000, tpp: [49, 51], key: "Saulwick",
+    note: "The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 25 and 26 October 1994 among 1,000 voters (sampling variance plus or minus three per cent), as the Age 29 Oct 1994 pp3-4 reports it: Labor 39 and the Coalition 42, both steady, Democrats up one to 7 and independents down two to 8; the page's two-party-preferred table prints Labor 49, Coalition 51, carried as the row's 2PP. Others here are everything but Coalition and Labor (19). The date is the second fieldwork day.",
+    src: "Age 29 Oct 1994 pp3-4 (newspapers.com)" },
+  { bucket: "1996", date: "1994-11-30", firm: "Saulwick", lnp: 43, alp: 40, dem: null, oth: 17, sample: 1000, tpp: [51.5, 48.5], key: "Saulwick",
+    note: "The Saulwick Age Poll (Irving Saulwick and Associates, for The Age and the Sydney Morning Herald), national telephone, taken 29 and 30 November 1994 among 1,000 voters, as the Age 3 Dec 1994 p6 prints it: Labor 40, Liberal/National 43, Democrats 5, independents/Greens 9, others 3; the page's two-party-preferred table prints Labor 51.5, Coalition 48.5, carried as the row's 2PP. Others here are everything but Coalition and Labor (17). The date is the second fieldwork day.",
+    src: "Age 3 Dec 1994 p6 (newspapers.com)" },
+  { bucket: "1996", date: "1993-07-28", firm: "Saulwick", lnp: 45, alp: 36, dem: null, oth: 19, sample: 1000, primaryOnly: true, key: "Saulwick",
+    note: "The Saulwick Poll (Irving Saulwick and Associates, for the Sydney Morning Herald and The Age), national telephone, taken 28 July 1993 among 1,000 voters, as the Sydney Morning Herald of 2 Aug 1993 (page 7, 'Fall in support for big parties') prints it: Labor 36 (down three), Coalition 45 (down two), Democrats 5, independents 9, others 5 (minor parties together 19). No 2PP is printed. The date is the fieldwork date the page prints.",
+    src: "SMH 2 Aug 1993 p7 (newspapers.com)" },
+  { bucket: "1990", date: "1989-08-02", firm: "Saulwick", lnp: 40, alp: 39, dem: null, oth: 21, sample: 900, primaryOnly: true, key: "Saulwick",
+    note: "The Saulwick Herald Poll (Irving Saulwick and Associates, for the Sydney Morning Herald), national telephone, taken 31 July and 2 August 1989 among 900 voters, as the Sydney Morning Herald of 4 Aug 1989 (page 4, 'ALP wins back voter support, poll shows') prints it: Labor 39 (up seven in the month), Coalition 40 (Liberal 32, National 8), Democrats 11, others 10, the 10 per cent with no preference distributed. Others here are everything but Coalition and Labor (21). No 2PP is printed. The date is the second fieldwork day.",
+    src: "SMH 4 Aug 1989 p4 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {
