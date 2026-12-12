@@ -567,15 +567,15 @@
       "house": "Saulwick (Herald Poll / Age Poll)",
       "seen": "Monthly national telephone waves from Sep 1987 (first of the new series, n 1,000)",
       "source": "SMH and Age, newspapers.com",
-      "why": "filed 2026-12-13 (c2e7f7f1 and the commit after it): Sep 2, Sep 30, Nov 5 and Dec 1 1987; Mar 30, May 4 and Jun 1 1988; Nov 2 and Nov 30 1988; Feb 1, Apr 5, May 3, May 31, Jul 5 and Aug 30 1989; also filed Nov 1 and Dec 6 1989 (Dec fieldwork Dec 4 and 6 read)",
-      "status": "Not found: the Jan/Feb 1988 wave, the Mar 1988 wave (38/43, only in the Apr table), the Mar 1989 wave (4-point Coalition lead, only mentioned in the Apr 1989 report), the Jun/Jul 1988 wave other than 1988-07-03, any Aug 1989 early wave and the Jan 1990 wave. SMH 6 Mar 1988 p6, 5 Mar 1988 p9, 12 Mar 1988 p7 and Age 12 Mar 1988 p4 are NSW state-election polls. SMH 4 Mar 1989 p6 (leaders), SMH 6 Mar 1989 p4 (housing), SMH 17 Aug 1989 p4 (Budget) and Age 10 Dec 1987 p17 (crash) are topical. The Dec 1989 report was read but its fieldwork dates were blurred."
+      "why": "filed 2026-12-13 (c2e7f7f1 and the commit after it): Sep 2, Sep 30, Nov 5 and Dec 1 1987; Mar 30, May 4 and Jun 1 1988; Nov 2 and Nov 30 1988; Feb 1, Apr 5, May 3, May 31, Jul 5 and Aug 30 1989; also filed Nov 1 and Dec 6 1989 (Dec fieldwork Dec 4 and 6 read); filed Feb 2 1988 (SMH 5 Feb 1988 p3) and Mar 1 1989 (SMH 3 Mar 1989 p1)",
+      "status": "Not found: the early-March 1988 wave (38/43 appears only in the SMH 5 Apr 1988 p3 table, so not filed: the store allows an approximate date only on rows with a 2PP era), a Jan 1990 wave (existing 1990-02-10 and 02-26 rows come from Morgan 1990 retrospective, dates unverified; SMH 9 Feb 1990 p4 is not a poll page). The existing 1988-07-03 row is the 27-28 June 1988 wave (SMH 1 Jul 1988 p8: ALP 44, Lib/Nat 39, Dem 11, other 6), dated by the retrospective, 5 days late."
     },
     {
       "house": "Saulwick (Age Poll) federal 1993-94",
       "seen": "SMH 3 May 1993 p4, Age 7 Jun 1993 p5, SMH 5 Jul 1993 p1, SMH 4 Oct 1993 p4, Age 1 Nov and 6 Dec 1993, Age 7 Feb, 4 Apr, 2 May, 6 Jun, 4 Jul, 1 Aug 1994 (newspapers.com)",
       "source": "SMH and Age, newspapers.com",
-      "why": "filed 2026-12-13: Apr 28, Jun 2, Jul 1 (date approximate), Sep 28, Oct 27, Dec 1 1993; Feb 2, Mar 30, Apr 27, Jun 1, Jun 29, Jul 27 1994",
-      "status": "Still to read: Mar 1994 (Age 7 Mar p2), a 23 May 1994 snap poll after Downer replaced Hewson, SMH 2 Sep 1994 p4, Age 29 Oct, 12 Nov and 3 Dec 1994, and whether the series runs into 1995 (no Saulwick vote-intention hits Jan 1995 to Mar 1996). Mar 1993 and Aug 1993 waves not yet checked. NSW and Victorian state polls excluded."
+      "why": "filed 2026-12-13: Apr 28, Jun 2, Jul 1 (date approximate), Sep 28, Oct 27, Dec 1 1993; Feb 2, Mar 30, Apr 27, Jun 1, Jun 29, Jul 27 1994; Mar 2 1994 (Age 7 Mar 1994 p2); 2PP carried where printed (Jun 1, Jun 29, Jul 27 1994)",
+      "status": "From Aug 1994 the Saulwick pages print two-party preferred only: 30 Aug 1994 wave (n 1,000, ALP 50.4 / Coalition 49.6, SMH 2 Sep 1994 p1) and 27-28 Sep 1994 (n 907, Coalition 51.2 / ALP 48.8, SMH 3 Oct 1994 p1); no primaries found, so not filed (the poll store needs primaries). Not yet read: Age 29 Oct, 12 Nov and 3 Dec 1994. Age 25 May 1994 p1 (Downer v Keating) is a leadership snap poll. No Saulwick vote-intention hits Jan 1995 to Mar 1996. Mar 1993 and Aug 1993 waves unchecked. NSW and Victorian state polls excluded."
     }
   ]
 }
