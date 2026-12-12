@@ -17131,6 +17131,50 @@
         "tppEra": "1980"
       },
       {
+        "date": "1983-02-13",
+        "firm": "ANOP",
+        "lnp": 42,
+        "alp": 51.5,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 1020,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
+        "date": "1983-02-14",
+        "firm": "Spectrum",
+        "lnp": 36,
+        "alp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
+        "date": "1983-02-16",
+        "firm": "Spectrum",
+        "lnp": 38,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "sample": 1871,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1983-02-20",
         "firm": "Spectrum",
         "lnp": 41,
@@ -17786,6 +17830,20 @@
         "tppEra": "1983"
       },
       {
+        "date": "1984-11-11",
+        "firm": "Spectrum",
+        "lnp": 38,
+        "alp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true
+      },
+      {
         "date": "1984-11-18",
         "firm": "Morgan",
         "lnp": 41,
@@ -17989,6 +18047,21 @@
         "tppEra": "1984"
       },
       {
+        "date": "1985-03-31",
+        "firm": "Saulwick",
+        "lnp": 43,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 2,
+        "sample": 2000,
+        "tpp_alp": 53.3,
+        "tpp_lnp": 46.7,
+        "tppEra": "1984"
+      },
+      {
         "date": "1985-04-10",
         "firm": "Morgan",
         "lnp": 46,
@@ -18017,6 +18090,21 @@
         "tppEra": "1984"
       },
       {
+        "date": "1985-04-28",
+        "firm": "Saulwick",
+        "lnp": 44,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 3,
+        "sample": 2027,
+        "tpp_alp": 51.8,
+        "tpp_lnp": 48.2,
+        "tppEra": "1984"
+      },
+      {
         "date": "1985-05-08",
         "firm": "Morgan",
         "lnp": 49,
@@ -18042,6 +18130,21 @@
         "oth": 2,
         "tpp_lnp": 50.7,
         "tpp_alp": 49.3,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1985-05-26",
+        "firm": "Saulwick",
+        "lnp": 44,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "sample": 2000,
+        "tpp_alp": 51.9,
+        "tpp_lnp": 48.1,
         "tppEra": "1984"
       },
       {
@@ -18098,6 +18201,21 @@
         "oth": 1,
         "tpp_lnp": 51.1,
         "tpp_alp": 48.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1985-07-28",
+        "firm": "Saulwick",
+        "lnp": 51,
+        "alp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 1,
+        "sample": 2000,
+        "tpp_alp": 46.2,
+        "tpp_lnp": 53.8,
         "tppEra": "1984"
       },
       {
@@ -18423,6 +18541,21 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-03-30",
+        "firm": "Saulwick",
+        "lnp": 43,
+        "alp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 1,
+        "sample": 2000,
+        "tpp_alp": 54.2,
+        "tpp_lnp": 45.8,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-04-09",
         "firm": "Morgan",
         "lnp": 42,
@@ -18647,6 +18780,21 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-08-31",
+        "firm": "Saulwick",
+        "lnp": 45,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 2,
+        "sample": 2000,
+        "tpp_alp": 50.2,
+        "tpp_lnp": 49.8,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-09-03",
         "firm": "Morgan",
         "lnp": 47,
@@ -18731,6 +18879,20 @@
         "tppEra": "1984"
       },
       {
+        "date": "1986-10-26",
+        "firm": "Saulwick",
+        "lnp": 46,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "tpp_alp": 49.9,
+        "tpp_lnp": 50.1,
+        "tppEra": "1984"
+      },
+      {
         "date": "1986-10-29",
         "firm": "Morgan",
         "lnp": 46,
@@ -18784,6 +18946,21 @@
         "oth": 2,
         "tpp_lnp": 52.1,
         "tpp_alp": 47.9,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1986-11-30",
+        "firm": "Saulwick",
+        "lnp": 48,
+        "alp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 1,
+        "sample": 2000,
+        "tpp_alp": 47.5,
+        "tpp_lnp": 52.5,
         "tppEra": "1984"
       },
       {
@@ -18896,6 +19073,21 @@
         "oth": 3,
         "tpp_lnp": 48.5,
         "tpp_alp": 51.5,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-02-28",
+        "firm": "Saulwick",
+        "lnp": 47,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 2,
+        "sample": 2000,
+        "tpp_alp": 48.9,
+        "tpp_lnp": 51.1,
         "tppEra": "1984"
       },
       {
@@ -19208,6 +19400,21 @@
         "oth": 2,
         "tpp_lnp": 47.2,
         "tpp_alp": 52.8,
+        "tppEra": "1984"
+      },
+      {
+        "date": "1987-06-24",
+        "firm": "Saulwick",
+        "lnp": 40,
+        "alp": 48,
+        "grn": null,
+        "onp": null,
+        "dem": 8,
+        "dlp": null,
+        "oth": 4,
+        "sample": 1000,
+        "tpp_alp": 54.8,
+        "tpp_lnp": 45.2,
         "tppEra": "1984"
       },
       {
@@ -70112,14 +70319,14 @@
     "2019|YouGov-Galaxy Exit": "The 2019 election-day exit poll as filed: Labor 38, Coalition 39, Greens 10 and others 10, adding to 97, with no One Nation figure.",
     "1987|Newspoll": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
     "1987|McNair Anderson": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
-    "1987|Saulwick": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share.",
+    "1987|Saulwick": "Final 1987 wave from the Herald's 13 July table (Dem/Other is one printed column, held in oth). 2PP is implied last-election-flows (FLOW_ERAS[1984]), as for the Morgan 1987 row; the table published no 2PP and no undecided share. [1985-05-26] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), interviewed the weekends of 18-19 and 25-26 May 1985 among some 2,000 voters throughout Australia, published in the Sydney Morning Herald of 3 June 1985 (page 4, newspapers.com): Labor 46, Liberal/National 44, Democrats 8, others 2 after the uncommitted were distributed in line with everyone else. The original intentions were Labor 41, Liberal/National 39, Democrats 7, others 2, not sure 11. The page's table also prints the March 1985 (48/43/7/2) and April 1985 (46/44/7/3) waves, whose fieldwork dates it does not give and which are not filed. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last fieldwork day. [1985-07-28] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), taken during the last two weekends of July 1985 among 2,000 voters throughout Australia, published in the Sydney Morning Herald of 6 August 1985 (page 1, newspapers.com): Labor 42, Liberal/National 51, Democrats 6, others 1, with the 16 per cent who did not know distributed proportionally (original intentions Labor 35, Liberal/National 43, Democrats 5, others 1, don't know 16). The table also prints a June 1985 wave (44/47/8/1), whose fieldwork is not given and which is not filed. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of July. [1986-08-31] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), interviewed in two phases of 1,000 on the weekends of 23-24 and 30-31 August 1986 and published in the Sydney Morning Herald of 6 September 1986 (page 5, newspapers.com): the average of the two weekends was Labor 43, Liberal 38 and National 7 (Liberal/National 45), Democrats 10, others 2. The page's table prints a column for each weekend and an average, but the column headings and the text disagree, so only the average the article states is filed; the article says Labor's vote slumped to 42 in the second weekend. The same table prints a July 1986 wave (44/45/9/2) that is not filed. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last fieldwork day. [1986-10-26] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), a poll conducted on the last two weekends of October 1986 (the second month in succession showing the Government would lose), published in the Sydney Morning Herald of 1 November 1986 (page 3, newspapers.com): Labor 44, Liberal/National 46, Democrats 8, with the no answers distributed in proportion to each party's primary vote; the others figure (2) is from the 6 December 1986 table. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of October. [1986-11-30] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), taken on the last two weekends of November 1986 among 2,000 randomly selected voters in all Federal electorates and published in the Sydney Morning Herald of 6 December 1986 (page 2, newspapers.com): Coalition 48, Labor 42, Democrats 8, other minor parties 1, undecided down from 10 per cent in October to 6 and distributed. The table prints the July 1985, February 1986, August, September and October 1986 waves alongside. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of November. [1985-03-31] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), taken on the last two weekends of March 1985 among some 2,000 voters drawn from every Federal electorate and published in the Sydney Morning Herald of 6 April 1985 (page 5, newspapers.com): Labor 48, Liberal/National 43, Democrats 7, others 2 after the 10 per cent who were undecided were distributed proportionally (before that, 43 per cent said Labor). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last fieldwork day. [1985-04-28] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), taken on the last two weekends of April 1985 among 2,027 voters from every Federal electorate and published in the Sydney Morning Herald of 7 May 1985 (page 4, newspapers.com): Labor 46 (down 2 since the end of March), Liberal/National 44, Democrats 7, others 3. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of April. [1986-03-30] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald, in conjunction with SRG Australia), taken on the last two weekends of March 1986 among 2,000 respondents and published in the Sydney Morning Herald of 7 April 1986 (page 1, newspapers.com): Labor 50, Liberal/National 43, Democrats 6, others 1, with the 11 per cent who gave no answer (7 per cent in February) distributed; raw Labor 44, Liberal/National 38, Democrats 5. The page says the results were very similar to the February poll, and later Herald Survey tables label these same figures February 1986, so a separate February wave is not filed. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of March. [1987-02-28] The Age Poll (Irving Saulwick and Associates, the Herald Survey carried in The Age), conducted among 2,000 randomly selected voters covering all Federal electorates over the last two weekends in February 1987 and published in The Age of 7 March 1987 (page 6, newspapers.com): Labor 43, Liberal 35 and National 12 (Liberal/National 47), Democrats 8, others 2, after the undecided were distributed in proportion to each party's primary vote. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the last weekend of February. [1987-06-24] The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald), a telephone survey of 1,000 people in all States and Territories conducted on the night of Wednesday 24 June 1987, the first after the Labor policy speech, and published in the Sydney Morning Herald of 25 June 1987 (page 1, newspapers.com): Labor 48, Liberal/National 40, Democrats 8, others 4. The week before the figures were Labor 48, Liberal/National 41, Democrats 7, others 4. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1984]). The date is the night the survey was taken, as the page says 'last night'.",
     "1990|Morgan": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. The Herald of 23 March 1990 (p8) says Morgan's poll was based on interviews on Tuesday night, with Labor down 3.5 and the Coalition up 1.5 on the previous weekend, and that a Morgan Gallup poll was released on Wednesday night. Those may be earlier waves than the 23 March figures above; no sample size is printed. The Bulletin's separate final Morgan Gallup (Canberra Times, 24 March 1990, p9) interviewed 2,492 voters on 17–18 March: Labor 43, Coalition 39, Democrats 14.",
     "1990|Newspoll": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. The Herald of 23 March 1990 (p8) reports a Newspoll published in The Australian that day, taken on the Tuesday and Wednesday: Labor up 3 points to 42, the Coalition 39, and the Democrats and Greens together 19. That differs from the 41.5, 39.5, 14 and 5 above (fieldwork 20–22 March); the Herald does not say which wave its figures are, so the Appendix B figures are kept.",
     "1990|AGB McNair": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here.",
     "1990|Saulwick": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share.",
     "1983|McNair Anderson": "The wave before the final one: the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb, 2,183); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-06] The Gallup Poll (Australian Public Opinion Polls) published in the Sydney Sun on 17 February 1983, as the Canberra Times of 18 February (page 2) reports it: about 1,000 interviews on each of the weekends of 5-6 and 12-13 February. The first weekend, just after the election was called, gave Labor 50, the coalition 42, Democrats 8; the second Labor 51, coalition 45, Democrats 4; the two together Labor 51, coalition 43, Democrats 6. The two weekends are filed as separate waves and the pooled figure is not filed. 2PP is implied by last-election flows. [1983-03-04] The McNair APOP Gallup poll taken by telephone on Thursday night and Friday 3-4 March 1983 'on a fairly small sample' (no number printed), as the Sydney Morning Herald of Saturday 5 March (page 1, hosted here) reports it: Labor 51, Government 43, Democrats 5, others 1, against Labor 52 and Government 41 in the same survey the weekend before. The Bulletin's 15 March comparison prints the same figures. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1980]). This is the house's last wave before the election. The date is the second fieldwork day.",
-    "1983|Spectrum": "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-20] The earlier Spectrum Research poll published in The Australian on 23 February 1983 (fieldwork the weekend of 19-20 February), as the Canberra Times of 24 February (page 13) reports it: the Government 41 per cent, Labor 45. No Democrat or other-party figure, undecided share, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
-    "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties.",
+    "1983|Spectrum": "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-20] The earlier Spectrum Research poll published in The Australian on 23 February 1983 (fieldwork the weekend of 19-20 February), as the Canberra Times of 24 February (page 13) reports it: the Government 41 per cent, Labor 45. No Democrat or other-party figure, undecided share, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. [1983-02-14] The Spectrum Research telephone survey of Monday 14 February 1983, reported only as the comparison in the Sydney Morning Herald of 19 February (page 6, newspapers.com): Labor 47 per cent of intended votes, the Government 36. No sample size, Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure. [1983-02-16] The Spectrum Research random national telephone survey (1,871) of Wednesday night 16 February 1983, published in the Weekend Australian of 19 February, as the Sydney Morning Herald of that day (page 6, newspapers.com) reports it: Labor 48 per cent of intended votes, the Government 38, against 47 and 36 in a similar survey the Monday before. No Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
+    "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties. [1983-02-13] The Australian Nationwide Opinion Polls telephone survey 'carried out last weekend' (12-13 February 1983) and published in the National Times that weekend, as the Sydney Morning Herald of 19 February (page 6) reports it: Labor 51.5, the Government 42, from 1,020 voters in six capital cities (sampling error about 3.5 per cent). No Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the second fieldwork day.",
     "1977|ANOP": "Final ANOP wave from the Age's 12 December 1977 round-up (fieldwork 1-2 December, reported in the National Times): Liberal/NCP 43, Labor 42.5, Democrats 11, others 3.5 (DLP included). The Age says the other three houses showed a drift from Labor to the coalition after ANOP's fieldwork. 2PP is implied last-election-flows (FLOW_ERAS[1975]).",
     "1977|McNair Anderson": "The Gallup Poll conducted by Australian Public Opinion Polls (the McNair Anderson house of the 1983 table), published in the Sun and the Herald on Friday 9 December 1977: Liberal/NCP 46, Labor 41, Democrats 10, DLP 1, others 1 (Age, 12 Dec 1977, p15). An earlier release, in the Herald of 8 December, had Labor 42 and others 2 from the same weekend, with the Herald's own two-party figure of 53-47. 2PP here is implied last-election-flows (FLOW_ERAS[1975]).",
     "1977|Saulwick": "The Age Poll, conducted for the Age by Irving Saulwick and Associates (Age, 9 Dec 1977, p1; 12 Dec, p15): Liberal/NCP 47.0, Labor 39.7, Democrats 10.8, DLP 0.8, others 1.7. Sampled the weekend of 3-4 December and re-interviewed 228 voters on Wednesday 7 December, who had been interviewed the previous weekend. The date is the end of the re-interview. 2PP is implied last-election-flows (FLOW_ERAS[1975]). [1977-11-27] The earlier Age/Sydney Morning Herald poll (Irving Saulwick and Associates), fieldwork the weekend of 26-27 November 1977 and published 30 November, as the Canberra Times of 1 December (page 1) reports it: Liberal-NCP 44.3, Labor 42.9, Democrats 9.7, DLP 1.6, others 1.5 after don't-knows were distributed, and 51.4 Government, 48.6 Labor on 2PP (the 7 December wave filed above is the later one). The NSW sub-sample was 746; the national sample is not printed.",
@@ -70130,7 +70337,7 @@
     "2004|Galaxy": "The earlier 2004 waves (2004-07-24, 2004-08-07, 2004-08-21, 2004-08-27, 2004-09-18) come from the aeforecasts mirror: Labor and Coalition primaries and the 2PP as upstream prints them, with its Other column (Greens included) held in oth and no Greens share. Upstream marks the primaries of 2004-07-24, 2004-09-18 as estimated. Dates are upstream's midpoints.",
     "1975|McNair Anderson": "[1975-11-27] The McNair poll published on Thursday 27 November 1975, as the Canberra Times of 29 November (page 2) reports it: Liberal-NCP 51 per cent, Labor 42. No Democrat or other figure, fieldwork dates, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the publication date.",
     "1980|ANOP": "[1980-09-28] ANOP's 3 October 1980 poll (fieldwork the weekend of 27-28 September), as the Canberra Times of 4 October (page 1) reports it: Labor 48 per cent of the primary vote, the coalition 44. No Democrat or other-party figure, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
-    "1984|Spectrum": "[1984-11-04] Spectrum Research's poll for The Australian, published 7 November 1984 (fieldwork 3-4 November), as the Canberra Times of 9 November (page 2) reports it: Labor 50, Liberal and National parties 38, Australian Democrats 3, others 2, with the remaining 7 per cent not indicating a preference (left out, not allocated). 2PP is implied by last-election flows. Later Spectrum waves (10-11 and 17-18 November) are reported only in part and are not filed.",
+    "1984|Spectrum": "[1984-11-04] Spectrum Research's poll for The Australian, published 7 November 1984 (fieldwork 3-4 November), as the Canberra Times of 9 November (page 2) reports it: Labor 50, Liberal and National parties 38, Australian Democrats 3, others 2, with the remaining 7 per cent not indicating a preference (left out, not allocated). 2PP is implied by last-election flows. Later Spectrum waves (10-11 and 17-18 November) are reported only in part and are not filed. [1984-11-11] Spectrum Research's poll for The Australian taken the weekend of 10-11 November 1984, as The Age of 15 November (page 1, newspapers.com) reports it: Labor 49 per cent, against 50 the week before, and the coalition steady at 38. No Democrat or other figure, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
     "1984|McNair Anderson": "[1984-11-25] The Australian Public Opinion Polls (Gallup) poll published in the Melbourne Herald in the last week of the campaign, taken the weekend of 24-25 November before the Canberra debate, as the Canberra Times of 29 November (page 1) reports it: Labor 54, coalition 38, Australian Democrats 6. No others figure or sample size is printed. 2PP is implied by last-election flows. The Herald's earlier 1984 waves are described only as a table average (Labor 54, coalition 38 over seven polls) and are not filed.",
     "1943|Morgan": "Morgan Gallup face-to-face waves, 1940–43; no published pollster 2PP. Implied LEF 2PP uses FLOW_ERAS[1940]. Primaries are results-table percentages (Psephos/Wikipedia); both election 2PP endpoints are Mackerras ESTIMATES, NOT an AEC national preferred-minor or TCP count (1940 50.3 ALP, 1943 58.2); two-party error is NOT the estimator's ±0.6 contemporaneous error budget, and the 1940 opening-era flow set reproduces 1943 +4.08 too high. No 2PP era backtest is a claim of measured preference flows pre-1987: FLOW_ERAS[1940] = {oth:.6302}, solved to 1940's estimate. Old dates carry either actual publication/report dates or dateApprox month; the 15th is only storage. May/June's Others combines minor parties and undecided; no split is invented. The raw 14 August wave is distinct from the true 20 August final, self-hosted under data/early-gallup/. The 1940 baseline and Mackerras-estimated 2PP endpoints are self-hosted with the other evidence under data/early-gallup/ (Psephos_1940_reps1.txt and Mackerras_Julia2010_ch26.pdf), with the +4.08 next-election miss kept explicit; it is never counted as an era backtest match.",
     "1996|Morgan (second series)": "Roy Morgan's second federal series for this term, filed beside the series held as Morgan, from the aeforecasts mirror (Hirst's database; no per-wave metadata upstream). The series name comes only from upstream's firm name (\"Morgan Phone\"): the interview mode of these waves is not established wave by wave, and the sourced Morgan finals show the mode of the plain Morgan series varies by year (1987 telephone, 1990 mixed, 1993 telephone, 1996 telephone, 1998 telephone, 2001 face-to-face, 2004 telephone; see final-poll-methods.json). The two series are held apart so neither stands in for the other. Where upstream prints no 2PP it is left null for the implied-2PP pass; upstream's Other column is held in oth. Dates are upstream's fieldwork midpoints.",
