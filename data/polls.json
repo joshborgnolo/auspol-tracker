@@ -17236,6 +17236,20 @@
         "tppEra": "1980"
       },
       {
+        "date": "1983-03-04",
+        "firm": "McNair Anderson",
+        "lnp": 43,
+        "alp": 51,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 1,
+        "tpp_alp": 54.2,
+        "tpp_lnp": 45.8,
+        "tppEra": "1980"
+      },
+      {
         "date": "1983-03-05",
         "firm": "Election",
         "lnp": 43.6,
@@ -70103,7 +70117,7 @@
     "1990|Newspoll": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. The Herald of 23 March 1990 (p8) reports a Newspoll published in The Australian that day, taken on the Tuesday and Wednesday: Labor up 3 points to 42, the Coalition 39, and the Democrats and Greens together 19. That differs from the 41.5, 39.5, 14 and 5 above (fieldwork 20–22 March); the Herald does not say which wave its figures are, so the Appendix B figures are kept.",
     "1990|AGB McNair": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here.",
     "1990|Saulwick": "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here. Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share.",
-    "1983|McNair Anderson": "Last wave from the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb, 2,183); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-06] The Gallup Poll (Australian Public Opinion Polls) published in the Sydney Sun on 17 February 1983, as the Canberra Times of 18 February (page 2) reports it: about 1,000 interviews on each of the weekends of 5-6 and 12-13 February. The first weekend, just after the election was called, gave Labor 50, the coalition 42, Democrats 8; the second Labor 51, coalition 45, Democrats 4; the two together Labor 51, coalition 43, Democrats 6. The two weekends are filed as separate waves and the pooled figure is not filed. 2PP is implied by last-election flows.",
+    "1983|McNair Anderson": "The wave before the final one: the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb, 2,183); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-06] The Gallup Poll (Australian Public Opinion Polls) published in the Sydney Sun on 17 February 1983, as the Canberra Times of 18 February (page 2) reports it: about 1,000 interviews on each of the weekends of 5-6 and 12-13 February. The first weekend, just after the election was called, gave Labor 50, the coalition 42, Democrats 8; the second Labor 51, coalition 45, Democrats 4; the two together Labor 51, coalition 43, Democrats 6. The two weekends are filed as separate waves and the pooled figure is not filed. 2PP is implied by last-election flows. [1983-03-04] The McNair APOP Gallup poll taken by telephone on Thursday night and Friday 3-4 March 1983 'on a fairly small sample' (no number printed), as the Sydney Morning Herald of Saturday 5 March (page 1, hosted here) reports it: Labor 51, Government 43, Democrats 5, others 1, against Labor 52 and Government 41 in the same survey the weekend before. The Bulletin's 15 March comparison prints the same figures. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1980]). This is the house's last wave before the election. The date is the second fieldwork day.",
     "1983|Spectrum": "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-20] The earlier Spectrum Research poll published in The Australian on 23 February 1983 (fieldwork the weekend of 19-20 February), as the Canberra Times of 24 February (page 13) reports it: the Government 41 per cent, Labor 45. No Democrat or other-party figure, undecided share, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
     "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties.",
     "1977|ANOP": "Final ANOP wave from the Age's 12 December 1977 round-up (fieldwork 1-2 December, reported in the National Times): Liberal/NCP 43, Labor 42.5, Democrats 11, others 3.5 (DLP included). The Age says the other three houses showed a drift from Labor to the coalition after ANOP's fieldwork. 2PP is implied last-election-flows (FLOW_ERAS[1975]).",

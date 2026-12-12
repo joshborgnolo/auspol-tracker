@@ -16,7 +16,7 @@ const NEW = [
   { date: "1983-02-28", firm: "ANOP", alp: 53.5, lnp: 40, dem: 5.5, oth: 1 },
 ];
 const NOTE = {
-  "McNair Anderson": "Last wave from the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none.",
+  "McNair Anderson": "The wave before the final one: the Herald's 4 March 1983 table (APOP Gallup, McNair Anderson, 26-27 Feb); the table says others and undecided were distributed among the parties. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none.",
   Spectrum: "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none.",
   ANOP: "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties.",
 };

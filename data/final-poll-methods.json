@@ -1155,17 +1155,17 @@
     {
       "year": 1983,
       "firm": "McNair Anderson",
-      "mode": null,
-      "modeTier": null,
+      "mode": "Telephone",
+      "modeTier": "stated",
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-      "evidence": "The Herald's 4 March 1983 'How the polls compare' table gives sample size and fieldwork dates but no interview mode, selection design or weighting for McNair Anderson. The Bulletin's 15 March comparison prints ALP 51, L-NCP 43, Democrats 5 and Others 1 for McNair/APOP, whereas the Herald has 52, 41 and 7, with Others blank and others and undecided distributed. Those different published reports remain distinct; neither is used to rewrite the other's chosen figures.",
+      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+      "evidence": "The Herald's 5 March 1983 front page says the McNair APOP Gallup poll was taken on Thursday night and Friday 'on a fairly small sample by telephone'. It gives no sample size, selection design or weighting. The Bulletin's 15 March comparison prints the same figures (ALP 51, L-NCP 43, Democrats 5, others 1).",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-          "label": "Herald, 4 Mar 1983"
+          "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+          "label": "Herald, 5 Mar 1983"
         },
         {
           "url": "https://nla.gov.au/nla.obj-1604878659",

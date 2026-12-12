@@ -789,15 +789,14 @@
     {
       "year": 1983,
       "firm": "McNair Anderson",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf",
-      "title": "Labor moves further ahead as polling day nears — The Sydney Morning Herald, 4 March 1983, page 2",
+      "url": "https://auspoltracker.com/data/Polls_SMH_1983-03-05_page-1.pdf",
+      "title": "Last poll: A late swing — The Sydney Morning Herald, 5 March 1983, page 1",
       "publisher": "The Sydney Morning Herald (scan hosted here)",
-      "published": "1983-03-04",
-      "fieldStart": "1983-02-26",
-      "fieldEnd": "1983-02-27",
-      "n": 2183,
-      "evidence": "The Herald's 'How the polls compare' table (4 March 1983, page 2, hosted here) gives McNair Anderson's APOP Gallup wave of 26–27 February, sample 2,183: Labor 52, Government 41, Democrats 7. Others and undecided are blank in the table, which says they were distributed among the parties. The Herald's 3 March 1983 page 10 ('Latest polls show Labor well ahead', hosted here) reports the same poll: taken 'last weekend from a sample of more than 2,000 voters', Labor 52 to the coalition's 41, with an average swing of 5 per cent in 25 key seats.",
-      "corroboration": "https://auspoltracker.com/data/Polls_SMH_1983-03-03_page-10.pdf"
+      "published": "1983-03-05",
+      "fieldStart": "1983-03-03",
+      "fieldEnd": "1983-03-04",
+      "evidence": "The Herald's election-day front page (Paul Kelly) reports 'another poll, the McNair APOP Gallup taken on Thursday night and yesterday on a fairly small sample by telephone': Labor 51 per cent, Government 43, Democrats 5 and others 1. It calls this a swing back to the Government from the same survey the weekend before, which had Labor 52 and Government 41. No sample size is printed. The Herald's 'How the polls compare' table of 4 March (page 2, hosted here) gives that earlier wave of 26–27 February, sample 2,183, which stays on file.",
+      "corroboration": "https://nla.gov.au/nla.obj-1604878659"
     },
     {
       "year": 1983,

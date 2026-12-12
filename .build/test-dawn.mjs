@@ -1652,7 +1652,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
-  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (second series) 1998,McNair Anderson 1984,Saulwick 1984,Spectrum 1984,McNair Anderson 1983,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977,ANOP 1974", "methods: each house whose report omits interview mode remains explicitly unknown");
+  eq(PR.flatMap((c) => c.rows).filter((r) => !r.mode).map((r) => `${r.firm} ${PR.find((c) => c.rows.includes(r)).year}`).join(","), "Roy Morgan (second series) 1998,McNair Anderson 1984,Saulwick 1984,Spectrum 1984,ANOP 1983,McNair Anderson 1980,Saulwick 1980,Saulwick 1977,McNair Anderson 1977,ANOP 1977,ANOP 1974", "methods: each house whose report omits interview mode remains explicitly unknown");
   eq(methodOf(2013, "Roy Morgan").mode, "SMS, online, and telephone", "methods: Morgan 2013's three channels are not collapsed into a sampling design");
   eq(methodOf(2013, "Roy Morgan").sampling, null, "methods: Morgan 2013 explicitly leaves selection unstated");
   eq(methodOf(2019, "Ipsos").mode, "Telephone", "methods: Ipsos 2019 does not inherit the 2022 or 2025 online arm");
@@ -1672,7 +1672,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(methodOf(2010, "Newspoll").n, 2507, "sources: the original 2010 article's differing sample wording doesn't silently replace main's n");
   ok(run("methodPanel", methodOf(2010, "Newspoll"), 2010).includes("reports 2,500"), "sources: the 2010 sample-wording discrepancy is explicit beside the retained 2,507 sample");
   const bulletin83 = "https://nla.gov.au/nla.obj-1604878659";
-  for (const [firm, n, field, mode] of [["ANOP", 1820, "27–28 Feb", null], ["Spectrum", 2000, "27 Feb", "Telephone"], ["McNair Anderson", 2183, "26–27 Feb", null]]) {
+  for (const [firm, n, field, mode] of [["ANOP", 1820, "27–28 Feb", null], ["Spectrum", 2000, "27 Feb", "Telephone"], ["McNair Anderson", null, "3–4 Mar", "Telephone"]]) {
     const r = methodOf(1983, firm);
     eq(r.n, n, `1983 ${firm}: the Bulletin comparison does not replace the dated row's sample`);
     eq(r.mode, mode, `1983 ${firm}: the published mode is not assigned from a different wave`);
@@ -1825,7 +1825,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1987, "Roy Morgan").field, "8–9 Jul", "fieldwork: Morgan 1987's last wave is Wednesday and Thursday night, 8–9 July");
   eq(fieldOf(1987, "Roy Morgan").v.alp, 46, "fieldwork: Morgan 1987's last-wave ALP figure");
   eq(fieldOf(1987, "Roy Morgan").label, "Morgan–Gallup", "labels: Morgan's 1987 row carries the name the Herald printed");
-  eq(["ANOP", "Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "27–28 Feb|1820|53.5;27 Feb|2000|49;26–27 Feb|2183|52", "fieldwork: the Herald's 4 March 1983 table adds ANOP (1,820), Spectrum (2,000) and McNair Anderson (2,183)");
+  eq(["ANOP", "Spectrum", "McNair Anderson"].map((f) => { const r = fieldOf(1983, f); return [r.field, r.n, r.v.alp].join("|"); }).join(";"), "27–28 Feb|1820|53.5;27 Feb|2000|49;3–4 Mar||51", "fieldwork: the Herald's 4 March 1983 table adds ANOP (1,820) and Spectrum (2,000); its 5 March front page gives McNair Anderson's final 3–4 March telephone wave, no sample printed");
   eq(["ANOP", "McNair Anderson", "Saulwick"].map((f) => { const r = fieldOf(1977, f); return [r.field, r.v.lnp, r.v.alp].join("|"); }).join(";"), "1–2 Dec|43|42.5;3–4 Dec|46|41;3–7 Dec|47|39.7", "fieldwork: the Age's 1977 round-up adds ANOP, the Gallup Poll (APOP) and the Age Poll");
   const agb96 = fieldOf(1996, "AGB McNair");
   eq([agb96.field, agb96.n, agb96.v.alp, agb96.v.lnp, agb96.tpp.pub[0]].join("|"), "26–29 Feb|3000|39|47|47", "fieldwork: the Herald-AGB McNair 1996 final (SMH 1 Mar, p28) is the 26–29 February wave, nearly 3,000, Labor 39, Coalition 47, 2PP 47");

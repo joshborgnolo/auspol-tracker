@@ -553,16 +553,6 @@
    "note": "7% undecided kept in the base."
   },
   {
-   "year": 1983,
-   "firm": "McNair Anderson",
-   "code": "R",
-   "tier": "stated",
-   "source": [
-    "https://auspoltracker.com/data/Polls_SMH_1983-03-04_page-2.pdf"
-   ],
-   "note": "Others and undecided distributed by the pollster's own rule, which is not stated."
-  },
-  {
    "year": 1980,
    "firm": "Saulwick",
    "code": "R",
