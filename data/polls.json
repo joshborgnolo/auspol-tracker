@@ -58066,30 +58066,30 @@
         "oppPpm": null
       },
       {
+        "date": "1984-11-18",
+        "firm": "Saulwick",
+        "pmNet": 55,
+        "oppNet": -15,
+        "pmPpm": 72,
+        "oppPpm": 21
+      },
+      {
         "date": "1984-11-25",
         "firm": "Morgan Gallup",
         "pmNet": 43,
         "oppNet": -13,
         "pmPpm": null,
         "oppPpm": null
-      },
-      {
-        "date": "1984-11-25",
-        "firm": "Saulwick",
-        "pmNet": 55,
-        "oppNet": -15,
-        "pmPpm": null,
-        "oppPpm": null
       }
     ],
     "1984": [
       {
-        "date": "1985-06-15",
+        "date": "1985-06-23",
         "firm": "Saulwick",
         "pmNet": 20,
         "oppNet": 0,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 56,
+        "oppPpm": 31
       },
       {
         "date": "1985-08-15",
@@ -58104,6 +58104,14 @@
         "firm": "Saulwick",
         "pmNet": 32,
         "oppNet": 21,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1985-10-27",
+        "firm": "Saulwick",
+        "pmNet": 32,
+        "oppNet": 14,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58148,10 +58156,10 @@
         "oppPpm": null
       },
       {
-        "date": "1986-03-15",
+        "date": "1986-03-02",
         "firm": "Saulwick",
         "pmNet": 33,
-        "oppNet": -31,
+        "oppNet": -26,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58160,6 +58168,14 @@
         "firm": "Newspoll",
         "pmNet": 14,
         "oppNet": -33,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1986-03-30",
+        "firm": "Saulwick",
+        "pmNet": 33,
+        "oppNet": -31,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58340,6 +58356,14 @@
         "oppPpm": null
       },
       {
+        "date": "1987-05-31",
+        "firm": "Saulwick",
+        "pmNet": 27,
+        "oppNet": -16,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1987-06-07",
         "firm": "Newspoll",
         "pmNet": 12,
@@ -58434,6 +58458,14 @@
         "oppNet": -12,
         "pmPpm": 57,
         "oppPpm": 29
+      },
+      {
+        "date": "1987-07-10",
+        "firm": "Saulwick",
+        "pmNet": 28,
+        "oppNet": 7,
+        "pmPpm": null,
+        "oppPpm": null
       }
     ],
     "1987": [
@@ -58502,6 +58534,14 @@
         "oppPpm": null
       },
       {
+        "date": "1988-03-30",
+        "firm": "Saulwick",
+        "pmNet": 12,
+        "oppNet": -9,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1988-05-01",
         "firm": "Newspoll",
         "pmNet": 0,
@@ -58518,10 +58558,26 @@
         "oppPpm": null
       },
       {
+        "date": "1988-06-01",
+        "firm": "Saulwick",
+        "pmNet": 26,
+        "oppNet": -14,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1988-06-26",
         "firm": "Newspoll",
         "pmNet": 10,
         "oppNet": -24,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1988-06-28",
+        "firm": "Saulwick",
+        "pmNet": 41,
+        "oppNet": -17,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58534,6 +58590,14 @@
         "oppPpm": null
       },
       {
+        "date": "1988-08-02",
+        "firm": "Saulwick",
+        "pmNet": 31,
+        "oppNet": -24,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1988-08-21",
         "firm": "Newspoll",
         "pmNet": 12,
@@ -58542,10 +58606,26 @@
         "oppPpm": null
       },
       {
+        "date": "1988-08-31",
+        "firm": "Saulwick",
+        "pmNet": 34,
+        "oppNet": -20,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1988-09-25",
         "firm": "Newspoll",
         "pmNet": 10,
         "oppNet": -35,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1988-10-08",
+        "firm": "Saulwick",
+        "pmNet": 35,
+        "oppNet": -23,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58564,6 +58644,14 @@
         "oppNet": null
       },
       {
+        "date": "1988-11-05",
+        "firm": "Saulwick",
+        "pmNet": 26,
+        "oppNet": -27,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1988-11-20",
         "firm": "Newspoll",
         "pmNet": 15,
@@ -58580,10 +58668,26 @@
         "oppPpm": null
       },
       {
+        "date": "1989-02-01",
+        "firm": "Saulwick",
+        "pmNet": 27,
+        "oppNet": -19,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-02-19",
         "firm": "Newspoll",
         "pmNet": -1,
         "oppNet": -25,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1989-03-01",
+        "firm": "Saulwick",
+        "pmNet": 8,
+        "oppNet": -23,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58600,6 +58704,14 @@
         "firm": "Newspoll",
         "pmNet": -6,
         "oppNet": -31,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1989-05-03",
+        "firm": "Saulwick",
+        "pmNet": 17,
+        "oppNet": -25,
         "pmPpm": null,
         "oppPpm": null
       },

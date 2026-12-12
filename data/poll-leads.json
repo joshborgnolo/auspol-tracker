@@ -212,6 +212,50 @@
       "house": "AGB McNair",
       "seen": "data/poll-gaps-1987-2004.csv lists AGB McNair 1990-02-21 (alp 38, lnp 32); newspapers.com searches in 20 Feb-30 Mar 1990 returned SMH 28 Feb p6, 16 Mar p6 and Age 23 Feb p15 hits; Age 23 Feb p15 holds no poll",
       "status": "open: SMH 28 Feb 1990 p6 and 16 Mar p6 not yet read"
+    },
+    {
+      "year": 1984,
+      "house": "Morgan Gallup",
+      "published": "1985-09-19",
+      "seen": "Coalition 50 v Government 43; Howard approval 47 against Peacock 52 (the leader question, one reading each)",
+      "source": "The Age 19 Sep 1985 p1 (newspapers.com image 122185086)",
+      "why": "not yet read against the Bulletin/Gallup rows: the leader figures sit in cycleApproval only if the Bulletin table carries them; the vote figures belong to the voting-intention hunt",
+      "status": "open: leader figures not filed (Howard became leader 5 Sep 1985, so 47 is his first approval reading)"
+    },
+    {
+      "year": 1987,
+      "house": "Saulwick",
+      "fieldwork": "Jan 1988 to Jan 1996, roughly monthly",
+      "seen": "Age Poll 'How the leaders rate' tables (very good to very poor) for Hawke, Howard, Peacock, Hewson, Keating on The Age pages",
+      "source": "newspapers.com Age search 'Age Poll' + 'very poor', location Australia: 38 pages 1987-91 (10 read, 1988-03 to 1989-05 filed), 91 pages 1992-2004 (none read). Unread page ids include 120465580 (21 Aug 1992 p4), 120486472 (8 Dec 1992 p3), 120670913 (8 Sep 1992 p6), 120478316 (7 May 1992 p6), 120476622 (5 May 1992 p6), 120433925 (4 Jul 1992 p4), 120703603 (19 Apr 1992 p7), 122890783 (20 Aug 1993 p6), 120758018 (13 Sep 1993 p5), 122956704 (2 Sep 1994 p4)",
+      "why": "a house and question the repo did not carry; each wave needs its table read from the page image",
+      "status": "open: filed to cycleApproval as house Saulwick for Sep 1984 to May 1989 (data/newspapers-leader-ratings.csv); later waves not yet read"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick",
+      "fieldwork": "1984-85",
+      "seen": "Age 3 Nov 1984 p13 (Oct 84 wave filed), Age 21 Feb 1985 p19 is the Victorian state poll (Cain v Kennett), not federal; Age 24 Dec 1985 p1 and 30 Aug 1986 p1 front pages not read; SMH Herald Survey 13 Jan 1986 p2, 6 May 1986 p3, 5 May 1986 p5 and the Oct 1984 SMH pages (6 and 9 Oct 1984) not read",
+      "source": "newspapers.com images 123094205, 122217784 (read), 124650180 (30 Aug 1986 p1), 123995883, 123995625, 122688283, 122689932",
+      "why": "leader tables, where any, duplicate waves already filed or sit in pages not yet opened",
+      "status": "open"
+    },
+    {
+      "year": 1984,
+      "house": "Herald Survey (Saulwick)",
+      "seen": "Better-PM question, Hawke v Peacock: 72-21 (17-18 Nov 1984, SMH 24 Nov 1984 p12) and 56-31 (15-23 June 1985, SMH 6 Jul 1985 p4) filed; Hawke v Howard 47-35 on 7 Sep 1985 is a 600-voter Sydney-and-Melbourne telephone poll and stays in data/newspapers-preferred-pm.csv only",
+      "source": "SMH 9 Sep 1985 p1 (image 123580829)",
+      "why": "not national, so it does not fit the cycleApproval better-PM column",
+      "status": "Sep 1985 held back; the other two filed"
+    },
+    {
+      "year": 1984,
+      "house": "Saulwick",
+      "fieldwork": "1 May 1982 and 1981",
+      "seen": "Age Poll straight leader choice (Fraser 36, Peacock 50, Howard 9 for the Liberal leader; Hayden 31, Hawke 58, Bowen 7 for the Labor leader; Fraser 28/Peacock 60/Hayden 31/Hawke 61 in 1981)",
+      "source": "The Age 3 May 1982 p1 (image 122145581)",
+      "why": "a who-should-lead-the-party choice, not an approval or better-PM measure, so it has no cycleApproval column",
+      "status": "kept in data/newspapers-leader-ratings.csv as party-leader-choice only"
     }
   ]
 }
