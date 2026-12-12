@@ -23,7 +23,7 @@ asserted per frame, the lanes' load-bearing pin.
          columns (score column resolved by header title, the Decile
          column verified beside it; a decile is null where the cube
          publishes no score for the index)
-  demo — the SA1's own 19-cell people row in the app's DM tuple order,
+  demo — the SA1's own 20-cell people row in the app's DM tuple order,
          computed from the GCP SA1 tables with the same member and
          column choices and the same ex-not-stated bases as the district
          people lanes (the frame's own build_nt<yy>_demo.py), so a
@@ -231,6 +231,7 @@ def demo_cells(year):
     newl = gcp_newlanes.load(V["gcp"], prefix="7", era=era)
     arc = gcp_newlanes.load_arc31(V["gcp"], prefix="7", era=era)
     lab = gcp_newlanes.load_lab(V["gcp"], prefix="7", era=era)
+    yth = gcp_newlanes.load_lab_youth(V["gcp"], prefix="7", era=era)
     ind = gcp_newlanes.load_ind(V["gcp"], prefix="7", era=era)
     # the Occupation classes (2026-11-19; None off the 2021 census)
     occ = gcp_newlanes.load_occ(V["gcp"], prefix="7", era=era)
@@ -287,6 +288,8 @@ def demo_cells(year):
             (ancv, ancp, ancns) = arc[code]
         hle = HL.get(code, {}).get("e", 0.0)
         uel, lfd = lab[code]
+        yu = yth[code]
+        yuN, yuD = yu[0] + yu[1], yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         ivd = sum(iv)
         indsh = [safe(v, ivd) for v in iv]
@@ -319,7 +322,7 @@ def demo_cells(year):
                      safe(ceb3, cebt - cebns),
                      safe(hle, p),
                      safe(hiqm, aud),
-                     safe(uel, lfd)],
+                     safe(uel, lfd), safe(yuN, yuD)],
                      [safe(c, den09) for c in cob], rel, ten, anc,
                      indsh, marsh, occsh)
     if len(out) != GCP_NT_ROWS[year]:

@@ -237,6 +237,7 @@ def demo_cells():
     newl = gcp_newlanes.load(GCP_ZIP, prefix="4")
     arc = gcp_newlanes.load_arc31(GCP_ZIP, prefix="4", era="2021")
     lab = gcp_newlanes.load_lab(GCP_ZIP, prefix="4", era="2021")
+    yth = gcp_newlanes.load_lab_youth(GCP_ZIP, prefix="4", era="2021")
     ind = gcp_newlanes.load_ind(GCP_ZIP, prefix="4", era="2021")
     # the Occupation classes (2026-11-19; None off the 2021 census)
     occ = gcp_newlanes.load_occ(GCP_ZIP, prefix="4", era="2021")
@@ -298,6 +299,8 @@ def demo_cells():
             (ancv, ancp, ancns) = arc[code]
         hle = HL.get(code, {}).get("e", 0.0)
         uel, lfd = lab[code]
+        yu = yth[code]
+        yuN, yuD = yu[0] + yu[1], yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         ivd = sum(iv)
         indsh = [safe(v, ivd) for v in iv]
@@ -324,7 +327,7 @@ def demo_cells():
                       safe(ceb3, cebt - cebns),
                       safe(hle, p),
                       safe(hiqm, aud),
-                      safe(uel, lfd)],
+                      safe(uel, lfd), safe(yuN, yuD)],
                      [safe(c, den09) for c in cob],
                      rel, ten, anc, indsh, marsh, occsh)
     print(f"GCP demo cells: {len(out)} SA1s")

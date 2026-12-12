@@ -167,6 +167,8 @@ eq(d.counts.national, {
     lebanese: 0.0102 },
   // the 2026-11-10 labour lane (the 2011 BCP's B42B read)
   unemp: 0.0561,
+  // ages 15–19 + 20–24 unemployed over their summed labour force
+  uny: 0.1216,
   // the industry select lane (the 2011 BCP's B43C/D read)
   ind: { ag: 0.0254, mining: 0.0179, manuf: 0.0919, utils: 0.0118,
          constr: 0.0843, whole: 0.0411, retail: 0.1077, accom: 0.0661,
@@ -178,6 +180,10 @@ eq(d.counts.national, {
      folds in ~3% not-stated, which the share basis excludes) */
   mar: { marr: 0.4878, never: 0.343, sep: 0.0304, div: 0.084,
          wid: 0.0548 },
+  arrv: { bef41: 0.0033, "41_50": 0.0211, "51_60": 0.0743,
+    "61_70": 0.1271, "71_80": 0.1132, "81_90": 0.155,
+    "91_00": 0.1558, "01_05": 0.1152, "06_11": 0.235 },
+  prof: { good: 0.8143, limited: 0.1857 },
   // the Occupation select lane (the OCCP-2digit SA2 TableBuilder export
   // spread onto SA1 over B45B's stated workers -- the 2026-11-19 arc's
   // 2011-edition file; never a partition)
@@ -223,6 +229,7 @@ eq([...d.occKeys], ["socprof", "biztech", "farmer", "farmwrk", "hospmgr",
       indian: 0.0192, filipino: 0.0115, dutch: 0.013, vietnamese: 0.013,
       lebanese: 0.0092 },
     unemp: 0.057,
+    uny: 0.1442,
     ind: { ag: 0.0008, mining: 0.0021, manuf: 0.0406, utils: 0.0054,
       constr: 0.0357, whole: 0.0411, retail: 0.0741, accom: 0.0958,
       transport: 0.0332, media: 0.0629, rental: 0.1027, fin: 0.0188,
@@ -230,6 +237,10 @@ eq([...d.occKeys], ["socprof", "biztech", "farmer", "farmwrk", "hospmgr",
       health: 0.0837, arts: 0.0303, othersvc: 0.0274 },
     mar: { marr: 0.2901, never: 0.5823, sep: 0.0234, div: 0.0793,
       wid: 0.025 },
+    arrv: { bef41: 0.0007, "41_50": 0.0075, "51_60": 0.0233,
+      "61_70": 0.0519, "71_80": 0.077, "81_90": 0.1312,
+      "91_00": 0.1673, "01_05": 0.1465, "06_11": 0.3944 },
+    prof: { good: 0.8227, limited: 0.1773 },
     occ: { socprof: 0.1625, biztech: 0.3554, farmer: 0.0003,
       farmwrk: 0.0013, hospmgr: 0.0499, trades: 0.0199,
       routine: 0.0534 },
@@ -264,6 +275,7 @@ eq([...d.occKeys], ["socprof", "biztech", "farmer", "farmwrk", "hospmgr",
       indian: 0.0081, filipino: 0.01, dutch: 0.0124, vietnamese: 0.003,
       lebanese: 0.0006 },
     unemp: 0.0703,
+    uny: 0.1524,
     ind: { ag: 0.0373, mining: 0.0413, manuf: 0.0405, utils: 0.0114,
       constr: 0.0832, whole: 0.0153, retail: 0.0778, accom: 0.0604,
       transport: 0.0423, media: 0.0086, rental: 0.0071, fin: 0.0115,
@@ -271,6 +283,10 @@ eq([...d.occKeys], ["socprof", "biztech", "farmer", "farmwrk", "hospmgr",
       health: 0.1048, arts: 0.0247, othersvc: 0.0656 },
     mar: { marr: 0.4521, never: 0.4054, sep: 0.0344, div: 0.0726,
       wid: 0.0356 },
+    arrv: { bef41: 0.0006, "41_50": 0.0133, "51_60": 0.0561,
+      "61_70": 0.1226, "71_80": 0.1401, "81_90": 0.1432,
+      "91_00": 0.114, "01_05": 0.1062, "06_11": 0.3038 },
+    prof: { good: 0.8635, limited: 0.1365 },
     occ: { socprof: 0.1315, biztech: 0.1279, farmer: 0.0147,
       farmwrk: 0.0373, hospmgr: 0.041, trades: 0.0942,
       routine: 0.1571 },
@@ -388,6 +404,9 @@ eq(d.incomeCuts, {
       LN(d.counts.national[k], far.counts.national[k]),
       `demoI national ${k}`);
   }
+  eq(d.counts.demoI.national.uny,
+    LN(d.counts.national.uny, far.counts.national.uny),
+    "demoI national uny blends the measured 2011 and 2016 prints");
   for (const [lane, keys] of Object.entries(SELK)) {
     for (const k of keys) {
       eq(d.counts.demoI.national[lane][k],
@@ -411,11 +430,15 @@ eq(d.incomeCuts, {
     eq(LI.demoI[k], LN(LI[k], LNset[k]), `Lingiari demoI ${k}`);
   }
   eq(LI.demoI.incMed, 1504, "Lingiari demoI.incMed nearest side");
+  // Real far-side youth counts must not be treated as a missing side:
+  // 2011 Sydney .1442 -> 2016 .1440; Lingiari .1524 -> .1808
+  eq([divs.get("Sydney").demoI.uny, LI.demoI.uny], [0.1441, 0.1642],
+    "Sydney/Lingiari demoI.uny blend two measured census sides");
   let keyok = true;
   const KEYS = new Set(["persons", "cov", "langOther", "fborn", "uni",
     "blue", "age", "loinc", "hiinc", "hiqinc", "incMed",
     "y12less", "y12", "y10less", "atsci", "u15", "onepar", "rel", "ten", "pt", "noncit",
-    "bigfam", "hl", "anc", "unemp", "ind", "mar"]);
+    "bigfam", "hl", "anc", "unemp", "uny", "ind", "mar"]);
   let nullBoth = 0, blended = 0;
   const farB = new Map(far.booths.map((x) => [`${x.div}|${x.boothId}`, x]));
   for (const b of d.booths) {
@@ -433,7 +456,8 @@ eq(d.incomeCuts, {
     if (!Object.keys(b.demoI).every((k) => KEYS.has(k))) keyok = false;
     blended++;
     for (const k of ["langOther", "fborn", "uni", "blue", "y12less",
-      "y12", "y10less", "atsci", "u15", "onepar", "loinc", "hiqinc"]) {
+      "y12", "y10less", "atsci", "u15", "onepar", "loinc", "hiqinc",
+      "uny"]) {
       const a = b.demo && b.demo[k], fb = farB.get(`${b.div}|${b.boothId}`);
       const x = fb.demo && fb.demo[k];
       if (a != null && x != null) {

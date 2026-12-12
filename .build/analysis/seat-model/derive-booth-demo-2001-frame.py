@@ -217,6 +217,9 @@ def shares(rec):
                         for i, k in enumerate(ANC_KEYS01)}
     if rec.get("lab01") is not None and rec["lab01"][1] > 0:
         s["unemp"] = round(rec["lab01"][0] / rec["lab01"][1], 4)
+    lab_y = rec.get("labY01")
+    s["uny"] = (round((lab_y[0] + lab_y[1]) / (lab_y[2] + lab_y[3]), 4)
+                if lab_y is not None and lab_y[2] + lab_y[3] > 0 else None)
     # the industry picker (2026-11-11): the ANZSIC-1993 divisions'
     # shares of their stated sum — lock-step with the 2004 lane
     if rec.get("inds01") is not None:
@@ -245,7 +248,7 @@ def demo_of(r, inc=None):
                 "loinc": None, "hiinc": None, "hiqinc": None,
                 "incMed": None,
                 "pt": None, "noncit": None, "anc": None,
-                "unemp": None, "ind": None, "mar": None}
+                "unemp": None, "uny": None, "ind": None, "mar": None}
     return shares({
         "pers": r["pers"], "bands": r["bands"], "eng": r["eng"],
         "oth": r["oth"], "aus": r["aus"], "totc": r["totc"],
@@ -269,6 +272,7 @@ def demo_of(r, inc=None):
         "ancP01": r.get("ancp01"),
         "ancNS01": r.get("ancns01"),
         "lab01": r.get("lab01"),
+        "labY01": r.get("labY01"),
         "inds01": r.get("inds01"),
         "mar01": r.get("mar01")})
 
@@ -328,7 +332,7 @@ def main():
                                   "tw01": [0] * 3,
                                   "anc01": [0] * len(ANC_KEYS01),
                                   "ancP01": 0, "ancNS01": 0,
-                                  "lab01": [0] * 2,
+                                  "lab01": [0] * 2, "labY01": [0] * 4,
                                   "inds01": [0] * len(IND_KEYS01),
                                   "mar01": [0] * 5})
     for code, dv in alloc.items():
@@ -377,6 +381,8 @@ def main():
             acc["mar01"][i] += r["mar01"][i]
         acc["lab01"][0] += r["lab01"][0]
         acc["lab01"][1] += r["lab01"][1]
+        for i in range(4):
+            acc["labY01"][i] += r["labY01"][i]
         for i in range(len(IND_KEYS01)):
             acc["inds01"][i] += r["inds01"][i]
     no_lanes_pop = sum(people[c]["pers"] for c in no_lanes)
@@ -408,6 +414,9 @@ def main():
         nat.setdefault("lab01", [0] * 2)
         for i in range(2):
             nat["lab01"][i] += dv["lab01"][i]
+        nat.setdefault("labY01", [0] * 4)
+        for i in range(4):
+            nat["labY01"][i] += dv["labY01"][i]
         nat.setdefault("inds01", [0] * len(IND_KEYS01))
         for i in range(len(IND_KEYS01)):
             nat["inds01"][i] += dv["inds01"][i]
@@ -467,6 +476,9 @@ def main():
                 for i, k in enumerate(ANC_KEYS01)},
         "unemp": (round(nat["lab01"][0] / nat["lab01"][1], 4)
                   if nat["lab01"][1] else None),
+        "uny": (round((nat["labY01"][0] + nat["labY01"][1])
+                      / (nat["labY01"][2] + nat["labY01"][3]), 4)
+                if nat["labY01"][2] + nat["labY01"][3] else None),
         "ind": ({k: round(nat["inds01"][i] / sum(nat["inds01"]), 4)
                  for i, k in enumerate(IND_KEYS01)}
                 if sum(nat["inds01"]) else None),

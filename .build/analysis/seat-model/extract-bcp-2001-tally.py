@@ -325,7 +325,7 @@ def parse_cd(member_name, wb):
                 "cit01": None, "tw01": None, "anc01": None,
                 "ancp01": None, "ancns01": None,
                 "mar01": None,
-                "lab01": None,
+                "lab01": None, "labY01": None,
                 "inds01": None, "inds01ns": None, "inds01tot": None,
                 "shortCd": True}
 
@@ -750,8 +750,11 @@ def parse_cd(member_name, wb):
 
     # ---- B 25 age by labour force status (three stacked M/F/P blocks;
     # the PERSONS block's Total row: col I = total unemployed, col J =
-    # total labour force as stated). 2026-11-10 labour lane.
+    # total labour force as stated). 2026-11-10 labour lane. The youth
+    # cells ride the PERSONS block's 15–19 and 20–24 rows, matched by
+    # their printed labels rather than fragile worksheet positions.
     labU = labLF = None
+    lab_y_rows = {"15-19 years": None, "20-24 years": None}
     if "B 25" in wb.sheetnames:
         sect = None
         for row in sheet_rows("B 25", 1, 13):
@@ -760,9 +763,20 @@ def parse_cd(member_name, wb):
                         and cell.strip().lower() == "persons":
                     sect = "p"
                     break
-            if sect == "p" and label_of(row) == "total":
+            if sect != "p":
+                continue
+            lab = label_of(row)
+            if lab in lab_y_rows:
+                lab_y_rows[lab] = [cell_of(row, 8), cell_of(row, 9)]
+            elif lab == "total":
                 labU, labLF = cell_of(row, 8), cell_of(row, 9)
                 break
+    labY01 = None
+    if all(v is not None for v in lab_y_rows.values()):
+        labY01 = [lab_y_rows["15-19 years"][0],
+                  lab_y_rows["20-24 years"][0],
+                  lab_y_rows["15-19 years"][1],
+                  lab_y_rows["20-24 years"][1]]
 
     # ---- B 26B industry by age by sex, PERSONS (2 of 2) block: the
     # ANZSIC-1993 divisions' col-I Total, rows matched label-by-label.
@@ -819,6 +833,7 @@ def parse_cd(member_name, wb):
                               "tw01": tw01,
                               "ancp": ancp, "ancns": ancns,
                               "labU": labU, "labLF": labLF,
+                              "labY01": labY01,
                               "inds01": inds01,
                               }.items()
                if v is None]
@@ -908,6 +923,7 @@ def parse_cd(member_name, wb):
         "ancp01": ancp, "ancns01": ancns,
         "lab01": ([labU, labLF] if labU is not None
                   and labLF is not None else None),
+        "labY01": labY01,
         "inds01": inds01,
         "inds01ns": (inds_nc + inds_ns if inds01 is not None
                      else None),

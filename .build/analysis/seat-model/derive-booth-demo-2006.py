@@ -309,8 +309,12 @@ def load_bcp():
     b39 = bcp_table("B39_B", B39_COLS)
     b44 = bcp_table("B44_B", B44_COLS)
     # B41_B's opaque cell ids: B5982 = unemployed total, B5992 = stated
-    # labour force (the 2026-11-10 labour lane)
-    b41 = bcp_table("B41_B", ["B5982", "B5992"])
+    # labour force (the 2026-11-10 labour lane). For uny the four
+    # printed cells are B5973/B5974 (P_Unemp_Look_Total_15_19/20_24)
+    # and B5983/B5984 (P_Tot_Lab_Force_15_19/20_24), kept raw until
+    # shares() sums the two age bands.
+    b41 = bcp_table("B41_B", ["B5982", "B5992",
+                              "B5973", "B5974", "B5983", "B5984"])
     # the industry picker's nineteen ANZSIC-2006 divisions (the
     # 2026-11-11 arc): B42 INDUSTRY OF EMPLOYMENT BY AGE BY SEX's
     # Persons total-per-division cells — B42_C carries ag..arts
@@ -411,6 +415,7 @@ def load_bcp():
             "ancns": b08a[code][-1],
             "ancP": b08b[code][0],
             "labU": int(b41[code][0]), "labLF": int(b41[code][1]),
+            "labY": tuple(int(v) for v in b41[code][2:6]),
             # the industry picker's nineteen divisions, IND_KEYS order
             "indn": ((tuple(int(v) for v in b42c[code])
                       + (int(b42d[code][0]),))
@@ -568,6 +573,9 @@ def shares(rec):
     # status-not-stated
     if rec.get("labLF") is not None:
         out["unemp"] = bounded(rec["labU"], rec["labLF"])
+    lab_y = rec.get("labY")
+    out["uny"] = (bounded(lab_y[0] + lab_y[1], lab_y[2] + lab_y[3])
+                  if lab_y is not None else None)
     # the industry picker (2026-11-11): each ANZSIC-2006 division's
     # share of the divisions' stated sum
     if rec.get("indn") is not None:
@@ -648,6 +656,7 @@ def build_year(year, sa1, inc_map, inc_cut, inc_hishare, inc_hiqcut,
                                   "ancn": [0] * len(ANC_KEYS),
                                   "ancns": 0, "ancP": 0,
                                   "labU": 0, "labLF": 0,
+                                  "labY": [0] * 4,
                                   "indn": [0] * len(IND_KEYS),
                                   "marvec": [0] * len(MAR_KEYS),
                                   "arrv": [0] * 4, "arrNS": 0,
@@ -695,6 +704,8 @@ def build_year(year, sa1, inc_map, inc_cut, inc_hishare, inc_hiqcut,
         acc["ancP"] += r["ancP"]
         acc["labU"] += r["labU"]
         acc["labLF"] += r["labLF"]
+        for i in range(4):
+            acc["labY"][i] += r["labY"][i]
         for i in range(len(IND_KEYS)):
             acc["indn"][i] += r["indn"][i]
         for i in range(len(MAR_KEYS)):
@@ -753,6 +764,7 @@ def build_year(year, sa1, inc_map, inc_cut, inc_hishare, inc_hiqcut,
                 "ancn": list(row["ancn"]),
                 "ancns": row["ancns"], "ancP": row["ancP"],
                 "labU": row["labU"], "labLF": row["labLF"],
+                "labY": list(row["labY"]),
                 "indn": (list(row["indn"]) if row["indn"] is not None
                          else None),
                 "marvec": (list(row["marvec"]) if row["marvec"]
@@ -781,6 +793,9 @@ def build_year(year, sa1, inc_map, inc_cut, inc_hishare, inc_hiqcut,
                   "famN", "famD", "ceb3", "cebns", "cebt",
                   "ancns", "ancP", "labU", "labLF"):
             nat[k] += dv[k]
+        nat.setdefault("labY", [0] * 4)
+        for i in range(4):
+            nat["labY"][i] += dv["labY"][i]
         for i in range(len(REL_KEYS)):
             nat.setdefault("relvec", [0] * len(REL_KEYS))
             nat["relvec"][i] += dv["relvec"][i]
@@ -869,6 +884,9 @@ def build_year(year, sa1, inc_map, inc_cut, inc_hishare, inc_hiqcut,
                     for i, k in enumerate(ANC_KEYS)},
             "unemp": (round(nat["labU"] / nat["labLF"], 4)
                       if nat["labLF"] else None),
+            "uny": (round((nat["labY"][0] + nat["labY"][1])
+                          / (nat["labY"][2] + nat["labY"][3]), 4)
+                    if nat["labY"][2] + nat["labY"][3] else None),
             "ind": ({k: round(nat["indn"][i] / sum(nat["indn"]), 4)
                      for i, k in enumerate(IND_KEYS)}
                     if sum(nat["indn"]) else None),

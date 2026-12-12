@@ -1572,8 +1572,8 @@ export function validateMacro() {
   let M = null;
   try { M = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8")); }
   catch { fail("macro.json", "macro-shape", "missing or unparseable"); return errors; }
-  const BAND = { cpi: [-5, 30], cpiMonthly: [-5, 30], ausGap: [-5, 10], gdppc: [-12, 15], rnndi: [-12, 25], unemp: [0, 20], oecdCpi: [-5, 30], oecdCpiMed: [-5, 30], oecdCpiGap: [-5, 15], oecdGdppc: [-15, 15], gdppcLevel: [5000, 60000], rnndiLevel: [5000, 60000], hhdi: [-12, 15], hhdiLevel: [3000, 40000], giniHilda: [0.2, 0.45], giniSih: [0.2, 0.45], prod: [-12, 15], prodLevel: [40, 150], aweReal: [-10, 12], aweRealLevel: [300, 6000], wpiReal: [-10, 10], wpiRealLevel: [60, 140], prodEaLevel: [10, 400], prodUsLevel: [10, 400], prodJpLevel: [10, 400], prodKrLevel: [10, 400], prodMarketLevel: [10, 400], prodNonMarketLevel: [10, 400], oecdGdpMed: [-20, 20], oecdUnempMed: [0, 20], oecdProdMed: [-20, 25], oecdWageMed: [-10, 12], oecdGiniMed: [0.2, 0.45] };
-  const STALE = { cpi: 210, cpiMonthly: 75, ausGap: 75, gdppc: 210, rnndi: 210, unemp: 75, oecdCpi: 95, oecdCpiMed: 110, oecdCpiGap: 110, oecdGdppc: 300, gdppcLevel: 210, rnndiLevel: 210, hhdi: 210, hhdiLevel: 210, giniHilda: 1460, giniSih: 4000, prod: 210, prodLevel: 210, aweReal: 270, aweRealLevel: 270, wpiReal: 210, wpiRealLevel: 210, prodEaLevel: 210, prodUsLevel: 210, prodJpLevel: 210, prodKrLevel: 210, prodMarketLevel: 210, prodNonMarketLevel: 210, oecdGdpMed: 430, oecdUnempMed: 110, oecdProdMed: 210, oecdWageMed: 450, oecdGiniMed: 1300 };
+  const BAND = { cpi: [-5, 30], cpiMonthly: [-5, 30], ausGap: [-5, 10], gdppc: [-12, 15], rnndi: [-12, 25], unemp: [0, 20], youthUnemp: [0, 35], cashRate: [0, 25], cashRateSmooth: [0, 25], tsyCpi: [-5, 30], oecdCpi: [-5, 30], oecdCpiMed: [-5, 30], oecdCpiGap: [-5, 15], oecdGdppc: [-15, 15], gdppcLevel: [5000, 60000], rnndiLevel: [5000, 60000], hhdi: [-12, 15], hhdiLevel: [3000, 40000], giniHilda: [0.2, 0.45], giniSih: [0.2, 0.45], prod: [-12, 15], prodLevel: [40, 150], aweReal: [-10, 12], aweRealLevel: [300, 6000], wpiReal: [-10, 10], wpiRealLevel: [60, 140], prodEaLevel: [10, 400], prodUsLevel: [10, 400], prodJpLevel: [10, 400], prodKrLevel: [10, 400], prodMarketLevel: [10, 400], prodNonMarketLevel: [10, 400], oecdGdpMed: [-20, 20], oecdUnempMed: [0, 20], oecdProdMed: [-20, 25], oecdWageMed: [-10, 12], oecdGiniMed: [0.2, 0.45] };
+  const STALE = { cpi: 210, cpiMonthly: 75, ausGap: 75, gdppc: 210, rnndi: 210, unemp: 75, youthUnemp: 75, cashRate: 75, cashRateSmooth: 75, tsyCpi: 240, oecdCpi: 95, oecdCpiMed: 110, oecdCpiGap: 110, oecdGdppc: 300, gdppcLevel: 210, rnndiLevel: 210, hhdi: 210, hhdiLevel: 210, giniHilda: 1460, giniSih: 4000, prod: 210, prodLevel: 210, aweReal: 270, aweRealLevel: 270, wpiReal: 210, wpiRealLevel: 210, prodEaLevel: 210, prodUsLevel: 210, prodJpLevel: 210, prodKrLevel: 210, prodMarketLevel: 210, prodNonMarketLevel: 210, oecdGdpMed: 430, oecdUnempMed: 110, oecdProdMed: 210, oecdWageMed: 450, oecdGiniMed: 1300 };
   const days = (d) => (Date.now() - Date.parse(d + "T00:00:00Z")) / 864e5;
   const lanes = {};
   for (const k of Object.keys(BAND)) {
@@ -1591,8 +1591,8 @@ export function validateMacro() {
       if (prev && r.date < prev) fail(at, "date-order", `precedes previous row (${prev})`);
       prev = r.date;
     }
-    const newAge = days(lane.rows[lane.rows.length - 1].date);
-    if (newAge > STALE[k]) fail(where, "macro-stale", `newest row ${lane.rows[lane.rows.length - 1].date} is ${Math.round(newAge)}d old (> ${STALE[k]}d)`);
+    const newAge = days(lane.asOf || lane.rows[lane.rows.length - 1].date);
+    if (newAge > STALE[k]) fail(where, "macro-stale", `newest row ${lane.asOf || lane.rows[lane.rows.length - 1].date} is ${Math.round(newAge)}d old (> ${STALE[k]}d)`);
   }
   // the quarterly derived series and the printed monthly one must agree at
   // shared quarter ends, within the extractor's own handoff allowance

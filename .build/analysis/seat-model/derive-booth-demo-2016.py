@@ -273,7 +273,8 @@ def load_gcp16():
                      ir[5],                       # hiq mass (tail)
                      nlt["lab"][code],            # labour counts (tail)
                      nlt["ind"][code],            # industry triple (tail)
-                     nlt["mar"][code])            # marital five (tail)
+                     nlt["mar"][code],           # marital five (tail)
+                     nlt["labY"][code])           # 15–19 + 20–24 labour counts
     print(f"GCP 2016: {len(out)} SA1s "
           f"(G01/G07/G09/G14/G46B/G57B + G28/G29/G33 income)")
     meta = {"loCutWeekly": inc_cut, "hiEdgeWeekly": INC_BANDS[-1][0],
@@ -450,6 +451,13 @@ def shares16(rec):
         s["incMed"] = band_median16(rec["incbh"])
     if rec.get("newL") is not None:
         s.update(voter.emit_new(rec["newL"]))
+    # This comparison family's youth cells sit at GCP-row slot 32,
+    # while acc_row's youth slot is 34. The division accumulator keeps
+    # labY separately already; use those raw counts rather than let an
+    # empty newL basis overwrite the measured share with null.
+    if rec.get("labY") is not None:
+        s["uny"] = d13.bounded(rec["labY"][0] + rec["labY"][1],
+                               rec["labY"][2] + rec["labY"][3])
     return s
 
 
@@ -471,6 +479,7 @@ def gcp_to_rec(row):
             "ten6": list(row[21]),
             "famN": row[22][0], "famD": row[22][1],
             "labU": row[29][0], "labLF": row[29][1],
+            "labY": row[32] if len(row) > 32 else None,
             "indn": list(row[30][0]),
             "marvec": row[31] if len(row) > 31 else None}
 
@@ -525,6 +534,8 @@ def ced_of(gcp, sa11):
 
 def main():
     gcp, meta = load_gcp16()
+    youth_gcp = (sum(r[32][0] + r[32][1] for r in gcp.values())
+                 / sum(r[32][2] + r[32][3] for r in gcp.values()))
     sa11 = d13.load_bcp()
     alloc = ced_of(gcp, sa11)
     store = json.loads(VENUE.read_text(encoding="utf-8"))
@@ -551,7 +562,7 @@ def main():
                                   "inct": 0.0, "incl": 0.0, "inch": 0.0,
                                   "incq": 0.0,
                                   "incbh": [0.0] * len(INC_BANDS),
-                                  "labU": 0, "labLF": 0,
+                                  "labU": 0, "labLF": 0, "labY": [0] * 4,
                                   "newL": voter.acc_new()})
     for code, dv in alloc.items():
         row = gcp.get(code)
@@ -573,6 +584,8 @@ def main():
         acc["incq"] += row[28]
         acc["labU"] += row[29][0]
         acc["labLF"] += row[29][1]
+        for i in range(4):
+            acc["labY"][i] += row[32][i]
         for i in range(len(INC_BANDS)):
             acc["incbh"][i] += row[15][i]
         voter.acc_row(acc["newL"], row, 1.0)
@@ -619,6 +632,9 @@ def main():
         nat.setdefault("incbh", [0.0] * len(INC_BANDS))
         for i in range(len(INC_BANDS)):
             nat["incbh"][i] += dv["incbh"][i]
+        for i in range(4):
+            nat.setdefault("labY", [0] * 4)
+            nat["labY"][i] += dv["labY"][i]
         voter.acc_merge(nat_l, dv["newL"])
     nat_b = sum(nat[b] for b in BANDS)
     nat_eo = nat["eng"] + nat["oth"]
@@ -643,6 +659,10 @@ def main():
         "incMed": band_median16(nat["incbh"]),
         "u15": round((nat["0_4"] + nat["5_14"]) / nat_b, 4),
         **voter.emit_new(nat_l),
+        # this older national_sum path also uses literal new-lane cells;
+        # its emitted null must not overwrite the measured 2016 print
+        "uny": (round((nat["labY"][0] + nat["labY"][1]) / sum(nat["labY"][2:]), 4)
+                if sum(nat["labY"][2:]) else None),
     }
     if len(alloc) != ALLOC_SA1_2016 or abs(
             national["persons"] - ALLOC_PERSONS_2016) > ALLOC_PERSONS_TOL:
@@ -653,6 +673,10 @@ def main():
             abs(national["incMed"] - NAT_INCMED_2016) > 14:
         fail(f"national household median {national['incMed']} vs 2016 "
              f"published ${NAT_INCMED_2016}")
+    # the full-GCP oracle and spatial division universe are 0.1348 and
+    # 0.1347 on this rounded share — one printed-cell's rounding difference
+    if national["uny"] is None or abs(national["uny"] - youth_gcp) > 0.0002:
+        fail(f"national youth unemployment {national['uny']} ({youth_gcp:.6f} on the full GCP universe)")
 
     counts = {
         "booths": len(out_booths),

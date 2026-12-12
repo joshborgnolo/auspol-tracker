@@ -374,8 +374,13 @@ def shares(r):
         vals["unemp"] = round(r["labU"] / r["labLF"], 4)
     else:
         vals["unemp"] = None
+    lab_y = r.get("labY")
+    if lab_y is not None and sum(lab_y[2:]) > 0:
+        vals["uny"] = round(sum(lab_y[:2]) / sum(lab_y[2:]), 4)
+    else:
+        vals["uny"] = None
     for k in ("langOther", "fborn", "uni", "blue", "u15", "pt", "noncit",
-              "unemp"):
+              "unemp", "uny"):
         x = vals[k]
         if x is not None and not (0 <= x <= 1):
             return None
@@ -724,6 +729,12 @@ def build_store(year, census, alloc_name, tally_name, out_name):
             lb = r.get("lab01")
             if lb is not None and len(lb) == 2:
                 r["labU"], r["labLF"] = lb[0], lb[1]
+            ly = r.get("labY01")
+            if ly is not None and len(ly) == 4:
+                r["labY"] = ly
+            elif not r.get("shortCd"):
+                fail("2001 tally lacks labY01; rerun "
+                     "extract-bcp-2001-tally.py before this store")
             # mar01 the marital lane's five counts — same bridging
             # onto the era name (extract-bcp-2001-tally.py's B 04)
             mar01 = r.get("mar01")
@@ -843,7 +854,7 @@ def build_store(year, census, alloc_name, tally_name, out_name):
         "ten": {k: 0 for k in TEN_KEYS}, "tenDen": 0,
         "atsciN": 0, "atsciD": 0, "oneparN": 0, "oneparD": 0,
         "citz": 0, "ptn": 0, "ptot": 0, "ptns": 0,
-        "labU": 0, "labLF": 0,
+        "labU": 0, "labLF": 0, "labY": [0] * 4,
         "ind": {k: 0 for k in IND93_KEYS}, "indDen": 0,
         "mar": [0] * len(MAR_KEYS), "marDen": 0,
         "inc": [0] * len(INC91_ANNUAL_EDGES), "incTot": 0,
@@ -869,6 +880,9 @@ def build_store(year, census, alloc_name, tally_name, out_name):
         for k in ("citz", "ptn", "ptot", "ptns", "labU", "labLF",
                   "incTot"):
             acc[k] += r.get(k) or 0
+        if r.get("labY") is not None:
+            for i in range(4):
+                acc["labY"][i] += r["labY"][i]
         if r.get("inc") is not None:
             for i in range(len(INC91_ANNUAL_EDGES)):
                 acc["inc"][i] += r["inc"][i]
@@ -973,6 +987,9 @@ def build_store(year, census, alloc_name, tally_name, out_name):
                   "indDen",
                   "marDen"):
             nat[k] += dv[k]
+        nat.setdefault("labY", [0] * 4)
+        for i in range(4):
+            nat["labY"][i] += dv["labY"][i]
         for i in range(11):
             nat["bands"][i] += dv["bands"][i]
         for lane_set, lane_key in (("cob", "cob"), ("rel", "rel"),
@@ -1034,6 +1051,9 @@ def build_store(year, census, alloc_name, tally_name, out_name):
                    if nat["pers"] > 0 else None),
         "unemp": (round(nat["labU"] / nat["labLF"], 4)
                   if nat["labLF"] > 0 else None),
+        "uny": (round((nat["labY"][0] + nat["labY"][1])
+                      / (nat["labY"][2] + nat["labY"][3]), 4)
+                if nat["labY"][2] + nat["labY"][3] > 0 else None),
         # the industry picker's national profile (1996/2001 prints);
         # the '91 workspace prints no industry table, so null there
         "ind": ({k: round(nat["ind"][k] / nat["indDen"], 4)

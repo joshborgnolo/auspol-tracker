@@ -319,8 +319,24 @@ def load_assign_map():
         fail(f"join cache {ASSIGN_MAP} missing — run build_sa26_demo.py first")
     with open(ASSIGN_MAP) as f:
         assign = json.load(f)
-    with open(DATA_JSON) as f:
-        names = {d["n"] for d in json.load(f)["divs"]}
+    if os.path.isfile(DATA_JSON):
+        with open(DATA_JSON) as f:
+            names = {d["n"] for d in json.load(f)["divs"]}
+    elif not os.path.isfile(DIST_GEOJSON):
+        # A cached-allocation recovery awaits a fresh frame build, and its
+        # staging JSON may be as unusable as the missing raw boundary. Its
+        # own committed demo store has the same 47-era roster, validated
+        # before the join itself is allowed to feed the people lanes. A
+        # readable boundary never takes this fallback.
+        roster_path = os.path.join(REPO, "data", "sa26-demo.json")
+        with open(roster_path) as f:
+            roster = json.load(f)
+        if roster.get("year") != "sa26" or len(roster.get("demo") or {}) != 47:
+            fail("committed sa26 demo roster cannot identify its era's 47 districts")
+        names = set(roster["demo"])
+        print("join roster: committed sa26-demo.json (raw staging and boundary unreadable)")
+    else:
+        fail("data-sa26.json missing while raw boundary is available; run build_sa26_data.py first")
     only = {k for k, v in assign.items() if v not in names}
     if only:
         fail(f"join cache: {len(only)} SA1s assign to districts data-sa26.json no longer carries ({sorted(only)[:3]}…)")

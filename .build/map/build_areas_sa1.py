@@ -214,6 +214,7 @@ def load_cells(dbf):
     nlt = gcp_newlanes.load(GCP_ZIP, era="2021")
     arc = gcp_newlanes.load_arc31(GCP_ZIP, era="2021")
     lab = gcp_newlanes.load_lab(GCP_ZIP, era="2021")
+    lab_youth = gcp_newlanes.load_lab_youth(GCP_ZIP, era="2021")
     ind = gcp_newlanes.load_ind(GCP_ZIP, era="2021")
     # the Occupation classes (2026-11-19): SA2 export spread onto SA1s
     occ = gcp_newlanes.load_occ(GCP_ZIP, era="2021")
@@ -229,7 +230,7 @@ def load_cells(dbf):
     z.close()
     for tag, d in (("G09F", f09), ("G09G", g09), ("G09H", h09), ("G02", g02),
                    ("nlt", nlt), ("arc", arc), ("inc", inc), ("lab", lab),
-                   ("ind", ind), ("mar", mar)):
+                   ("labYouth", lab_youth), ("ind", ind), ("mar", mar)):
         if set(d) != set(base):
             fail(f"GCP {tag} SA1 universe != G01's ({len(d)} vs {len(base)})")
 
@@ -259,6 +260,7 @@ def load_cells(dbf):
             "incAd": aud, "bandsAd": bands_ad, "hh": hh,
             "ageMed": ageM02, "incMed": incM02,
             "labU": lab[code][0], "labLF": lab[code][1],
+            "labY": lab_youth[code],
             "indv": ind[code][0],
             "occv": occ[code][0] if occ.get(code) else None,
             "occD": occ[code][1] if occ.get(code) else 0,
@@ -346,6 +348,7 @@ SHARES = {
     "noncit": (lambda r: r["p"] - r["citz"], lambda r: r["p"]),
     "bigfam": (lambda r: r["ceb3"], lambda r: r["cebT"] - r["cebNS"]),
     "unemp": (lambda r: r["labU"], lambda r: r["labLF"]),
+    "uny": (lambda r: r["labY"][0] + r["labY"][1], lambda r: r["labY"][2] + r["labY"][3]),
     "a65": (lambda r: r["bands"][8] + r["bands"][9] + r["bands"][10], _bands_sum),
     "a2034": (lambda r: r["bands"][3] + r["bands"][4], _bands_sum),
     "a0018": (lambda r: r["bands"][0] + r["bands"][1] + r["bands"][2] * AGE_0018_OF_1519, _bands_sum),
@@ -414,7 +417,7 @@ def inc_masses(band, cutlo, cuthi):
 
 
 LANE_ORDER = (["lang", "fborn", "uni", "blue", "y12", "y10less", "atsci", "u15", "onepar",
-               "pt", "noncit", "bigfam", "unemp", "loinc", "hiqinc",
+               "pt", "noncit", "bigfam", "unemp", "uny", "loinc", "hiqinc",
                "a65", "a2034", "a0018", "a1824", "a1834", "a3554", "a55", "a75", "a85"]
               + [f"rel.{k}" for k in gcp_newlanes.REL_KEYS]
               + [f"ten.{k}" for k in ["mort", "rent", "own", "rentPub"]]

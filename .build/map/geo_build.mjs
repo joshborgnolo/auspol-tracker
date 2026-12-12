@@ -38,10 +38,48 @@ import * as d3 from "d3";
 import polylabel from "polylabel";
 
 const [, , srcDir, dataDir, outDir, ...rest] = process.argv;
+const key = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
 const MS = process.env.MAPSHAPER || "mapshaper";
 const flag = rest.find((a) => a.startsWith("--years="));
 const YEARS = flag ? flag.slice("--years=".length).split(",") : [2004, 2007, 2010, 2013, 2016, 2019, 2022, 2025];
 if (YEARS.some(y=>Number(y)<=2001)) throw new Error('1993–2001 use handbook_geo.mjs; do not simplify or overwrite the original Handbook geometry');
+// State-census lane refreshes may retain the committed frame's own boundary
+// semantics without reading or redrawing any boundary geometry. This opt-in
+// is ONLY a res serialiser: data+new census lanes from the frame data builders
+// keep their election semantics, while the previous frame's own label anchors
+// ride forward name for name. Never treat it as a boundary simplification —
+// the existing geo files are deliberately neither read nor rewritten.
+if (rest.includes("--reuse-existing-geometry")) {
+  for (const y of YEARS) {
+    const data = JSON.parse(fs.readFileSync(`${dataDir}/data-${y}.json`, "utf8"));
+    const prior = JSON.parse(fs.readFileSync(`${outDir}/res-${y}.json`, "utf8"));
+    if (String(data.year) !== String(y) || String(prior.year) !== String(y)) {
+      throw new Error(`${y}: new and committed res frame ids do not agree`);
+    }
+    const old = new Map();
+    for (const d of prior.divs) {
+      if (old.has(key(d.n))) throw new Error(`${y}: duplicate committed division ${d.n}`);
+      if (!Array.isArray(d.lp) || d.lp.length !== 2 || !d.lp.every(Number.isFinite)) {
+        throw new Error(`${y} ${d.n}: committed label anchor is malformed`);
+      }
+      old.set(key(d.n), d.lp);
+    }
+    const seen = new Set();
+    for (const d of data.divs) {
+      const k = key(d.n);
+      if (seen.has(k)) throw new Error(`${y}: duplicate frame division ${d.n}`);
+      seen.add(k);
+      // an added/dropped district IS a boundary-era change, not cache reuse
+      if (!old.has(k)) throw new Error(`${y} ${d.n}: added district requires the ordinary geometry builder`);
+      d.lp = old.get(k);
+    }
+    if (seen.size !== old.size) throw new Error(`${y}: ${old.size - seen.size} committed districts missing from new data`);
+    if ("boundarySource" in prior) data.boundarySource = prior.boundarySource;
+    fs.writeFileSync(`${outDir}/res-${y}.json`, JSON.stringify(data));
+    console.log(`${y}: serialised ${data.divs.length} divisions with their committed label anchors; boundary shapes not rebuilt`);
+  }
+  process.exit(0);
+}
 // lo tolerance halved 2026-11-08: at interval=1000 the weighted simplifier's
 // layer-wide adaptive weights shifted with each redistribution's junction
 // pattern, so identical source coastlines simplified to visibly different
@@ -50,7 +88,6 @@ if (YEARS.some(y=>Number(y)<=2001)) throw new Error('1993–2001 use handbook_ge
 // source at country zoom for every era, at ~40% more bytes.
 const LEVELS = { lo: { iv: 500, minArea: "2km2" }, hi: { iv: 60, minArea: "0.1km2" } };
 const SEA_YEARS = new Set([2019, 2022, 2025]);
-const key = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 const land = `${outDir}/tmp-land.json`;
 const needsLand = YEARS.some((y) => SEA_YEARS.has(Number(y)));

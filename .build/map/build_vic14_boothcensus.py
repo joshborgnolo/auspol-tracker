@@ -22,7 +22,7 @@ voter-footprint lane (`vdec`, another wave's write) stays null.
          decile verified the column beside it — build_vic14_seifa.py's
          exact reader discipline; a decile is null where the cube
          publishes no score for the index)
-  demo — the SA1's own 19-cell people row in the app's DM tuple order
+  demo — the SA1's own 20-cell people row in the app's DM tuple order
          ([lang, a65, a2034, fborn, uni, blue, loinc, hiinc, y12,
          y10less, atsci, u15, onepar, pt, noncit, bigfam, hl, hiqinc,
          unemp] — build_nsw23_boothcensus.py's fill, at the district
@@ -208,7 +208,7 @@ def seifa_deciles():
 def demo_cells():
     """SA1 code -> (demo row [lang, a65, a2034, fborn, uni, blue, loinc,
     hiinc, y12, y10less, atsci, u15, onepar, pt, noncit, bigfam, hl,
-    hiqinc, unemp], cob row in COB_KEYS order, rel row in REL_KEYS
+    hiqinc, unemp, uny], cob row in COB_KEYS order, rel row in REL_KEYS
     order, ten row in TEN_KEYS order, anc row in ANC_KEYS order, ind row
     in IND_KEYS order, mar row in MAR_KEYS order) with the district
     people lanes' exact bases (build_vic14_demo.py, whose shared helpers
@@ -222,6 +222,7 @@ def demo_cells():
     newl = gcp_newlanes.load(BCP_ZIP, prefix="2", era=ERA)
     arc = gcp_newlanes.load_arc31(BCP_ZIP, prefix="2", era=ERA)
     lab = gcp_newlanes.load_lab(BCP_ZIP, prefix="2", era=ERA)
+    yth = gcp_newlanes.load_lab_youth(BCP_ZIP, prefix="2", era=ERA)
     ind = gcp_newlanes.load_ind(BCP_ZIP, prefix="2", era=ERA)
     # the Occupation classes (2026-11-19 arc per edition)
     occ = gcp_newlanes.load_occ(BCP_ZIP, prefix="2", era=ERA)
@@ -278,6 +279,8 @@ def demo_cells():
             (ancv, ancp, ancns) = arc[code]
         hle = HL.get(code, {}).get("e", 0.0)
         uel, lfd = lab[code]
+        yu = yth[code]
+        yuN, yuD = yu[0] + yu[1], yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         ivd = sum(iv)
         indsh = [safe(v, ivd) for v in iv]
@@ -307,7 +310,7 @@ def demo_cells():
                      safe(ceb3, cebt - cebns),
                      safe(hle, p),
                      safe(hiqm, aud),
-                     safe(uel, lfd)], cob, rel, ten, anc, indsh, marsh, occsh)
+                     safe(uel, lfd), safe(yuN, yuD)], cob, rel, ten, anc, indsh, marsh, occsh)
     if len(out) != BCP_VIC_ROWS:
         fail(f"demo cells {len(out)} != pin {BCP_VIC_ROWS}")
     print(f"BCP {YEAR} demo cells: {len(out)} SA1s")

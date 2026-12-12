@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MACRO = path.join(ROOT, ".build", "macro.mjs");
 
 process.env.MACRO_LIB = "1";
-const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, medianOf, medianCpiLane,
+const { xlsxSeriesRows, hhIncomeLevels, absPageChart, GINI, parseSdmxCsv, periodEnd, periodOrd, yoyFromLevels, printedRows, rbaCashSource, smoothRateRows, CASH_SMOOTH_DAYS, medianOf, medianCpiLane,
         parseReleaseTable1, spliceMedianLane, spliceAweLevels, sectorProductivity, monthAdd, absFiltered, ausGapLane,
         OECD_MEMBERS, MEMBER_NAMES, MED_MIN, targetOf, medianGapFor, spliceGapLane, DEV_MIN,
         MED_HANDOFF, MED_AGG_DRIFT, HANDOFF_DRIFT, MIN_ROWS, BAND, STALE_DAYS } = await import("./macro.mjs");
@@ -78,6 +78,26 @@ assert.deepEqual(printedRows([
   { TIME_PERIOD: "2026-Q1", OBS_VALUE: "1.7" },
   { TIME_PERIOD: "bad", OBS_VALUE: "x" },
 ]), [{ date: "2026-03-31", v: 1.7 }, { date: "2026-06-30", v: 1.9 }]);
+/* the RBA read requires the exact F1.1 monthly Cash Rate Target, units
+   included, and keeps the mirror's indexing vintage as provenance */
+{
+  const doc = { series: { docs: [{ provider_code: "RBA", series_code: "FIRMMCRT", series_name: "Cash Rate Target",
+    dimensions: { FREQ: "M", units: "per-cent" }, indexed_at: "2026-12-01T01:52:05.123Z",
+    period_start_day: ["1990-08-31", "1990-09-30", "1990-10-31"], value: [14, "NA", 12.5] }] } };
+  assert.deepEqual(rbaCashSource(JSON.stringify(doc)), {
+    rows: [{ date: "1990-08-31", v: 14 }, { date: "1990-10-31", v: 12.5 }], indexedAt: "2026-12-01T01:52:05.123Z" });
+  doc.series.docs[0].dimensions.units = "basis-points";
+  assert.throws(() => rbaCashSource(JSON.stringify(doc)), /identity\/units/);
+  doc.series.docs[0].dimensions.units = "per-cent";
+  doc.series.docs[0].indexed_at = null;
+  assert.throws(() => rbaCashSource(JSON.stringify(doc)), /retrieval vintage/, "a missing retrieval vintage is refused");
+  const flat = Array.from({ length: 4 }, (_, i) => ({ date: `2026-0${i + 2}-28`, v: 4.5 }));
+  assert.ok(smoothRateRows(flat).every((r) => r.v === 4.5), "renormalising edge weights holds a flat rate flat");
+  const rows = [{ date: "2026-01-31", v: 0 }, { date: "2026-02-28", v: 10 }, { date: "2026-03-31", v: 20 }];
+  const w = (d) => Math.exp(-Math.LN2 * d / CASH_SMOOTH_DAYS);
+  assert.equal(smoothRateRows(rows).at(-1).v, Math.round((10 * w(31) + 20) / (w(59) + w(31) + 1) * 100) / 100,
+    "right edge averages available observations and normalises only their weights");
+}
 /* key-part filter rides the column names, never the positions */
 assert.equal(absFiltered(parseSdmxCsv(
   "DATAFLOW,MEASURE,INDEX,TSEST,REGION,FREQ,TIME_PERIOD,OBS_VALUE\n" +
@@ -387,6 +407,11 @@ const absUnempCsv = (() => {
   }
   return rows.join("\n") + "\n";
 })();
+const absYouthUnempCsv = absUnempCsv.replaceAll("ABS:LF(", "ABS:LF_AGES(").replaceAll(",1599,", ",1524,").replaceAll("4.44567890", "12.34567890");
+const rbaCashJson = JSON.stringify({ series: { docs: [{ provider_code: "RBA", series_code: "FIRMMCRT", series_name: "Cash Rate Target",
+  dimensions: { FREQ: "M", units: "per-cent" }, indexed_at: "2026-12-01T01:52:05.123Z",
+  period_start_day: Array.from({ length: 436 }, (_, i) => { const y = 1990 + Math.floor((i + 7) / 12), m = (i + 7) % 12 + 1; return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }),
+  value: Array(436).fill(4.5) }] } });
 /* the merged all-areas CPI feed (ONE file: the OECD aggregate rides the
    same pull as every member country's series; the deviation lane rides
    the same month grid through CB_TARGETS).
@@ -586,6 +611,8 @@ const writeFixtures = (dir, { cpiMonthly = CPI_MONTHLY, oecdCpi = OECD_CPI } = {
   fs.writeFileSync(path.join(dir, "abs-hfce.csv"), absHfceCsv);
   fs.writeFileSync(path.join(dir, "abs-hh-gdi.csv"), absHhGdiCsv);
   fs.writeFileSync(path.join(dir, "abs-unemp.csv"), absUnempCsv);
+  fs.writeFileSync(path.join(dir, "abs-youth-unemp.csv"), absYouthUnempCsv);
+  fs.writeFileSync(path.join(dir, "rba-cash.json"), rbaCashJson);
   fs.writeFileSync(path.join(dir, "oecd-cpi.csv"), oecdCpiMerged(oecdCpi));
   fs.writeFileSync(path.join(dir, "oecd-gdppc.csv"), oecdGdppcCsv(77));
   fs.writeFileSync(path.join(dir, "abs-prod.csv"), absProdCsv);
@@ -624,6 +651,10 @@ assert.equal(st.rows.hhdi, 210 - 4);
 assert.equal(st.rows.hhdiLevel, 210);
 assert.equal(st.newest.hhdi, "2026-06-30");
 assert.equal(st.rows.unemp, 584, "the labour-force series 1978-02→2026-09");
+assert.equal(st.rows.youthUnemp, 584, "15–24 rides the detailed age-group labour-force flow");
+assert.equal(st.rows.cashRate, 436);
+assert.equal(st.rows.cashRateSmooth, 436);
+assert.equal(st.rows.tsyCpi, 2);
 assert.equal(st.rows.oecdCpi, 68);
 assert.equal(st.rows.oecdCpiMed, 840, "846 grid months minus the 2026 months the splice hands to the store era");
 assert.equal(st.rows.oecdCpiGap, 316, "the gap lane runs 1999-09→2025-12 (15 with-both members at its start)");
@@ -654,6 +685,12 @@ assert.deepEqual(doc.giniHilda.rows.at(-1), { date: "2023-06-30", v: 0.32 });
 assert.deepEqual(doc.giniSih.rows[0], { date: "1995-06-30", v: 0.32 });
 assert.deepEqual(doc.unemp.rows[0], { date: "1978-02-28", v: 4.4 }, "8-decimal source reads round to the published 4.4");
 assert.deepEqual(doc.unemp.rows.at(-1), { date: "2026-09-30", v: 4.4 });
+assert.deepEqual(doc.youthUnemp.rows[0], { date: "1978-02-28", v: 12.3 });
+assert.deepEqual(doc.youthUnemp.rows.at(-1), { date: "2026-09-30", v: 12.3 });
+assert.ok(doc.cashRate.basis.includes("DBnomics indexed 2026-12-01T01:52:05.123Z"));
+assert.ok(smoothRateRows(doc.cashRate.rows).every((r) => r.v === 4.5), "the fixture's right-edge smoothing stays on the target");
+assert.deepEqual(doc.tsyCpi.rows, [{ date: "2027-06-30", v: 3.5 }, { date: "2028-06-30", v: 2.5 }]);
+assert.equal(doc.tsyCpi.asOf, "2026-12-11");
 assert.equal(doc.cpiMonthly.rows.at(-1).v, 4.6);
 assert.deepEqual(doc.ausGap.rows[0], { date: "1996-09-30", v: 2.0 }, "the deviation lane opens at the band's adoption quarter, 4.5 − 2.5");
 assert.deepEqual(doc.ausGap.rows.at(-1), { date: "2026-09-30", v: 2.1 }, "newest printed month minus the midpoint");
@@ -809,7 +846,7 @@ console.log("2. full pipeline: OK");
 
 /* --------------------------------------- 3. the committed data/macro.json */
 const live = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "macro.json"), "utf8"));
-const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
+const KEYS = ["cpi", "cpiMonthly", "ausGap", "gdppc", "rnndi", "unemp", "youthUnemp", "cashRate", "cashRateSmooth", "tsyCpi", "oecdCpi", "oecdCpiMed", "oecdCpiGap", "oecdGdppc", "hhdi", "hhdiLevel", "giniHilda", "giniSih", "prod", "prodLevel", "aweReal", "aweRealLevel", "wpiReal", "wpiRealLevel", "prodEaLevel", "prodUsLevel", "prodJpLevel", "prodKrLevel", "prodMarketLevel", "prodNonMarketLevel", "oecdGdpMed", "oecdUnempMed", "oecdProdMed", "oecdWageMed", "oecdGiniMed"];
 for (const k of KEYS) {
   assert.ok(live[k], `${k} lane present`);
   const rows = live[k].rows;
@@ -821,7 +858,7 @@ for (const k of KEYS) {
     assert.ok(i === 0 || row.date > rows[i - 1].date, `${k}#${i} ascending`);
     assert.ok(row.v >= lo && row.v <= hi, `${k} ${row.date}: ${row.v} inside [${lo}, ${hi}]`);
   }
-  const age = (Date.now() - Date.parse(rows.at(-1).date + "T00:00:00Z")) / 864e5;
+  const age = (Date.now() - Date.parse((live[k].asOf || rows.at(-1).date) + "T00:00:00Z")) / 864e5;
   assert.ok(age <= STALE_DAYS[k] * 1.5, `${k} newest ${rows.at(-1).date} is current (extractor's stale mark would have been ${STALE_DAYS[k]}d; ${Math.round(age)}d)`);
 }
 /* the deep-history spans the era each lane's documentation promises */

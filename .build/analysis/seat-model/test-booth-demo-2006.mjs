@@ -87,6 +87,8 @@ const NATIONAL = {
          vietnamese: 0.0095, lebanese: 0.01 },
   // the 2026-11-10 labour lane (the 2006 BCP's CD B41 read)
   unemp: 0.0522,
+  // ages 15–19 + 20–24 unemployed over their summed labour force
+  uny: 0.1017,
   // the industry select lane (the 2006 BCP's CD B43C/D read)
   ind: { ag: 0.0316, mining: 0.012, manuf: 0.1074, utils: 0.0101,
          constr: 0.08, whole: 0.0447, retail: 0.1166, accom: 0.0648,
@@ -96,6 +98,8 @@ const NATIONAL = {
   // marital over the 15+ stated-status share (the 2006 BCP's B05)
   mar: { marr: 0.4968, never: 0.3313, sep: 0.031, div: 0.082,
          wid: 0.0589 },
+  arrv: { bef91: 0.6296, "91_95": 0.0842, "96_00": 0.1069, "01_06": 0.1794 },
+  prof: { good: 0.7942, limited: 0.2058 },
   // the Occupation select lane (the OCC06P CD TableBuilder export read
   // at the edition's own unit, no spread -- the 2026-11-19 arc's
   // 2006-edition file; never a partition)

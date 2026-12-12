@@ -38,7 +38,8 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vic13_geo import (DIST_GEOJSON, VINTAGES, VIC_SENTINELS, assign_sa1,  # noqa: E402
-                       load_districts, read_sa1_polygons, write_assign_map)
+                       load_districts, read_sa1_polygons, write_assign_map,
+                       load_assign_map)
 import gcp_newlanes  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -193,6 +194,7 @@ def main():
     nlt = gcp_newlanes.load(GCP_ZIP, prefix="2", era="2016")
     arc = gcp_newlanes.load_arc31(GCP_ZIP, prefix="2", era="2016")
     lab = gcp_newlanes.load_lab(GCP_ZIP, prefix="2", era="2016")
+    yth = gcp_newlanes.load_lab_youth(GCP_ZIP, prefix="2", era="2016")
     ind = gcp_newlanes.load_ind(GCP_ZIP, prefix="2", era="2016")
     # the Occupation classes (2026-11-19 arc per edition)
     occ = gcp_newlanes.load_occ(GCP_ZIP, prefix="2", era="2016")
@@ -200,7 +202,11 @@ def main():
     inc, _inc_cutrec = gcp_newlanes.state_income(GCP_ZIP, "2016", "2")
     HL = gcp_newlanes.hl_alloc_of(2016, "c7")
     sa1 = read_sa1_polygons(YEAR)
-    districts, order = load_districts()
+    cache = gcp_newlanes.cached_boundary("vic18", DIST_GEOJSON)
+    if cache:
+        districts, order = cache["districts"], cache["names"]
+    else:
+        districts, order = load_districts()
 
     # every GCP Vic row must have a polygon (minus the null sentinels) and
     # every polygon a GCP row
@@ -212,7 +218,8 @@ def main():
     if extra:
         fail(f"SA1 polygons without a GCP row: {sorted(extra)[:5]} ({len(extra)})")
 
-    assign = assign_sa1(YEAR)
+    assign = gcp_newlanes.check_cached_assignment(
+        load_assign_map(YEAR), sa1, sent, cache) if cache else assign_sa1(YEAR)
 
     # hand the join to the map's cache: the SEIFA pipeline computes its own
     # per-SA1 pools against the SAME assignment, never a re-derived one
@@ -241,7 +248,7 @@ def main():
                                   "ancN": [0] * len(gcp_newlanes.ANC_KEYS),
                                   "ancP": 0, "ancNS": 0,
                                   "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0, "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-                                  "ueN": 0.0, "lfD": 0.0,
+                                  "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
                                   "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
                                   "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
                                   "marN": [0] * len(gcp_newlanes.MAR_KEYS),
@@ -301,6 +308,9 @@ def main():
         labU, labLF = lab[code]
         a["ueN"] += labU
         a["lfD"] += labLF
+        yu = yth[code]
+        a["yuN"] += yu[0] + yu[1]
+        a["yuD"] += yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         for i in range(len(gcp_newlanes.IND_KEYS)):
             a["indN"][i] += iv[i]
@@ -358,6 +368,7 @@ def main():
                        if a["cebt"] - a["cebns"] > 0 else None),
             "hl": round(a["hlE"] / a["p"], 4) if a["p"] else None,
             "unemp": round(a["ueN"] / a["lfD"], 4) if a["lfD"] else None,
+            "uny": round(a["yuN"] / a["yuD"], 4) if a["yuD"] else None,
             # the industry picker (2026-11-11): ANZSIC-2006 division
             # shares over the divisions' own summed counts
             "ind": ({k: round(a["indN"][i] / indden, 4)
@@ -407,7 +418,7 @@ def main():
               "ancP": 0, "ancNS": 0,
               "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0,
               "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-              "ueN": 0.0, "lfD": 0.0,
+              "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
               "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
               "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
               "marN": [0] * len(gcp_newlanes.MAR_KEYS),
@@ -447,15 +458,15 @@ def main():
         "state": {**st_shares, "persons": state["p"], "sa1": state["n"],
                   "sentinelSa1": len(sent), "sentinelPersons": sentinel_persons},
         "src": {
-            "districtGeojson": {"path": os.path.relpath(DIST_GEOJSON, REPO), "sha16": hash16(DIST_GEOJSON)},
+            "districtGeojson": gcp_newlanes.boundary_provenance("vic18", DIST_GEOJSON, hash16),
             "gcp": {"path": os.path.relpath(GCP_ZIP, REPO), "sha16": hash16(GCP_ZIP),
                     "members": ["G01", "G07", "G08", "G09F", "G09G", "G09H",
                                 "G14", "G24", "G28", "G29", "G33",
-                                "G46B", "G57B", "G59"]},
+                                "G43B", "G46B", "G57B", "G59"]},
             "sa1Shp": {"path": os.path.relpath(V["shp"], REPO), "sha16": hash16(V["shp"])},
             "gcpRows": GCP_ROWS,
         },
-        "about": ("2016 Census GCP G01/G07/G08/G09F/G09G/G09H/G14/G24/G28/G29/G33/G46B/G57B/G59 SA1 tables, pooled to Victoria's "
+        "about": ("2016 Census GCP G01/G07/G08/G09F/G09G/G09H/G14/G24/G28/G29/G33/G43B/G46B/G57B/G59 SA1 tables, pooled to Victoria's "
                   "88 state electoral districts for the 24 November 2018 election (the 2013 "
                   "redistribution's boundaries — vic18 shares vic14's district set, the census "
                   "edition moved). Each SA1 counts whole to the district its "

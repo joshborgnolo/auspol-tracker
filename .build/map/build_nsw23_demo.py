@@ -191,6 +191,7 @@ def main():
     nlt = gcp_newlanes.load(GCP_ZIP, prefix="1")
     arc = gcp_newlanes.load_arc31(GCP_ZIP, prefix="1", era="2021")
     lab = gcp_newlanes.load_lab(GCP_ZIP, prefix="1", era="2021")
+    yth = gcp_newlanes.load_lab_youth(GCP_ZIP, prefix="1", era="2021")
     ind = gcp_newlanes.load_ind(GCP_ZIP, prefix="1", era="2021")
     # the Occupation classes (2026-11-19; None off the 2021 census)
     occ = gcp_newlanes.load_occ(GCP_ZIP, prefix="1", era="2021")
@@ -234,7 +235,7 @@ def main():
                                   "incAud": 0.0, "incLo": 0.0,
                                   "incHi": 0.0, "incHiQ": 0.0,
                                   "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-                                  "ueN": 0.0, "lfD": 0.0,
+                                  "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
                                   "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
                                   "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
                                   "marN": [0] * len(gcp_newlanes.MAR_KEYS),
@@ -294,6 +295,9 @@ def main():
         uel, lfd = lab[code]
         a["ueN"] += uel
         a["lfD"] += lfd
+        yu = yth[code]
+        a["yuN"] += yu[0] + yu[1]
+        a["yuD"] += yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         for i in range(len(gcp_newlanes.IND_KEYS)):
             a["indN"][i] += iv[i]
@@ -354,6 +358,7 @@ def main():
                         if a["ancP"] - a["ancNS"] > 0 else None)
                     for i, k in enumerate(gcp_newlanes.ANC_KEYS)},
             "unemp": round(a["ueN"] / a["lfD"], 4) if a["lfD"] else None,
+            "uny": round(a["yuN"] / a["yuD"], 4) if a["yuD"] else None,
             # the industry picker (2026-11-11): ANZSIC-2006 division
             # shares over the divisions' own summed counts
             "ind": ({k: round(a["indN"][i] / indden, 4)
@@ -400,7 +405,7 @@ def main():
               "ancP": 0, "ancNS": 0,
               "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0,
               "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-              "ueN": 0.0, "lfD": 0.0,
+              "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
               "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
               "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
               "marN": [0] * len(gcp_newlanes.MAR_KEYS),
@@ -440,15 +445,15 @@ def main():
         "state": {**st_shares, "persons": state["p"], "sa1": state["n"],
                   "sentinelSa1": len(NSW_SENTINELS), "sentinelPersons": sentinel_persons},
         "src": {
-            "districtGeojson": {"path": os.path.relpath(DIST_GEOJSON, REPO), "sha16": hash16(DIST_GEOJSON)},
+            "districtGeojson": gcp_newlanes.boundary_provenance("nsw23", DIST_GEOJSON, hash16),
             "gcp": {"path": os.path.relpath(GCP_ZIP, REPO), "sha16": hash16(GCP_ZIP),
                     "members": ["G01", "G07", "G09F", "G09G", "G09H", "G14",
-                                "G32", "G37", "G49B", "G60B"]},
+                                "G32", "G37", "G46B", "G49B", "G60B"]},
             "sa1Shp": {"path": os.path.relpath(SA1_ZIP, REPO), "sha16": hash16(SA1_ZIP)},
             "assignMap": {"path": os.path.relpath(ASSIGN_MAP, REPO), "sha16": hash16(ASSIGN_MAP)},
             "gcpRows": GCP_ROWS,
         },
-        "about": ("2021 Census GCP G01/G07/G09F/G09G/G09H/G14/G32/G37/G49B/G60B SA1 tables, pooled to New South "
+        "about": ("2021 Census GCP G01/G07/G09F/G09G/G09H/G14/G32/G37/G46B/G49B/G60B SA1 tables, pooled to New South "
                   "Wales's 93 state electoral districts for the 25 March 2023 election. "
                   "Each SA1 counts whole to the district its polygon centroid lies in "
                   "(boundary SA1s are not split; the state total is never moved). Bases match "

@@ -39,6 +39,70 @@ _REPO = os.path.abspath(os.path.join(os.path.dirname(
     os.path.abspath(__file__)), "..", ".."))
 
 
+def cached_boundary(frame, boundary_path):
+    """A frame's OWN committed join metadata when its raw boundary is unreadable.
+
+    This is a recovery, never an unconditional geometry bypass: a readable
+    boundary source returns None so the caller takes the ordinary geometry
+    path. Without one, only data/<frame>-demo.json may supply the roster and
+    its recorded boundary hash. Never guess a source hash or cross a frame's
+    allocation roster (or its boundary era) with another store's.
+    """
+    if os.path.isfile(boundary_path):
+        return None
+    p = os.path.join(_REPO, "data", f"{frame}-demo.json")
+    if not os.path.exists(p):
+        _fail(f"{frame}: boundary {boundary_path} is unreadable and "
+              f"the frame store {p} is absent; cannot recover provenance")
+    with open(p, encoding="utf-8") as fh:
+        old = json.load(fh)
+    rec = (old.get("src") or {}).get("districtGeojson") or {}
+    want = os.path.relpath(boundary_path, _REPO)
+    if old.get("year") != frame or rec.get("path") != want:
+        _fail(f"{frame}: committed store cannot vouch for {want}")
+    sha = rec.get("sha16")
+    if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{16}", sha):
+        _fail(f"{frame}: old store lacks the boundary source provenance")
+    demo = old.get("demo")
+    if not isinstance(demo, dict) or not demo:
+        _fail(f"{frame}: old store has no committed district roster")
+    names = list(demo)
+    if len(set(names)) != len(names):
+        _fail(f"{frame}: committed district roster is not unique")
+    print(f"{frame}: boundary input unreadable; reusing its committed "
+          f"SA1 allocation and its own recorded sha16 {sha}")
+    return {"source": {"path": want, "sha16": sha}, "names": names,
+            "districts": [(name, None, None) for name in names]}
+
+
+def check_cached_assignment(assign, sa1_codes, sentinels, cache):
+    """Coverage gate for the cached-join recovery. Exact SA1 identity,
+    no null-geometry sentinels, and exact membership of the old roster."""
+    missing = set(sa1_codes) - set(assign)
+    extra = set(assign) - set(sa1_codes)
+    if missing or extra:
+        _fail(f"cached allocation census coverage drift: missing {sorted(missing)[:3]}, "
+              f"extra {sorted(extra)[:3]}")
+    if set(assign) & set(sentinels):
+        _fail("cached allocation includes a sentinel SA1")
+    bad = sorted(set(assign.values()) - set(cache["names"]))
+    if bad:
+        _fail(f"cached allocation contains districts outside its committed roster: {bad[:5]}")
+    missing_div = sorted(set(cache["names"]) - set(assign.values()))
+    if missing_div:
+        _fail(f"cached allocation leaves committed divisions empty: {missing_div[:5]}")
+    return assign
+
+
+def boundary_provenance(frame, boundary_path, live_hash):
+    """Hash readable proof normally; otherwise only the frame's own recorded hash."""
+    cache = cached_boundary(frame, boundary_path)
+    return cache["source"] if cache else {
+        "path": os.path.relpath(boundary_path, _REPO),
+        "sha16": live_hash(boundary_path),
+    }
+
+
 def hl_alloc_of(ed, form):
     """The homeless lane's est-allocation (2026-10-31 lanes arc):
     {unit: {"e": est, "p": pop}} per edition's key form ("m"
@@ -71,13 +135,13 @@ VINTAGES = {
                         "2021Census_{table}_AUST_SA1.csv",
                  key="SA1_CODE_2021", school="G01", indig="G07",
                  religion="G14", tenure="G37", family="G32",
-                 income_family="G32", income_household="G33"),
+                 income_family="G32", income_household="G33", lab_y="G46B"),
     "2016": dict(rows=GCP16_ROWS,
                  member="2016 Census GCP Statistical Area 1 for AUST/"
                         "2016Census_{table}_AUS_SA1.csv",
                  key="SA1_7DIGITCODE_2016", school="G01", indig="G07",
                  religion="G14", tenure="G33", family="G28",
-                 income_family="G28", income_household="G29"),
+                 income_family="G28", income_household="G29", lab_y="G43B"),
     # the Basic Community Profile is the GCP's pre-2016 form: same
     # concepts, differently-numbered tables (schooling/ages/language/
     # citizenship all ride B01; tenure grid B32; family composition
@@ -94,7 +158,7 @@ VINTAGES = {
                  key="region_id", school="B01", indig="B07",
                  religion="B14", tenure="B32", family="B25",
                  fam_cols=("OPF_Total_P", "Total_P"),
-                 income_family="B26", income_household="B28"),
+                 income_family="B26", income_household="B28", lab_y="B42B"),
 }
 DEMO_BANDS = ["0_4", "5_14", "15_19", "20_24", "25_34", "35_44", "45_54",
               "55_64", "65_74", "75_84", "85ov"]
@@ -357,6 +421,23 @@ def load_lab(gcp_zip, prefix="", era="2021", rows_pin=None,
                pin, prefix)
     print(f"GCP labour cells: {len(g)} SA1s (prefix {prefix or 'AU'}, "
           f"era {era})")
+    return g
+
+
+def load_lab_youth(gcp_zip, prefix="", era="2021", rows_pin=None,
+                   key_col=None):
+    """15–24 labour-force count cells, 15–19 + 20–24 combined only as
+    raw counts per SA1: (unemployed15, unemployed20, labour15, labour20).
+    A later share divides their sums; no band-rate averaging or population
+    denominator can enter this path."""
+    v = VINTAGES[era]
+    un = "P_Unem_look_Tot" if era == "2011" else "P_Tot_Unemp"
+    cols = [f"{un}_{b}" for b in ("15_19", "20_24")]
+    cols += [f"P_Tot_LF_{b}" for b in ("15_19", "20_24")]
+    z = zipfile.ZipFile(gcp_zip)
+    g = _table(z, v["member"].format(table=v["lab_y"]),
+               key_col or v["key"], cols, rows_pin or v["rows"], prefix)
+    print(f"GCP youth labour cells: {len(g)} SA1s (era {era})")
     return g
 
 

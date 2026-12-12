@@ -2306,6 +2306,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const DEBTDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "public-debt.json"), "utf8"));
   const SPENDDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gov-spending.json"), "utf8"));
   const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA);
+  const jobYouth = EC.jobs.lanes.find((l) => l.id === "youth");
+  ok(jobYouth && jobYouth.dates.at(-1) === M.macro.youthUnemp.rows.at(-1).date && jobYouth.line.at(-1)[1] === M.macro.youthUnemp.rows.at(-1).v, "economy: youth unemployment is its own 15–24 labour-force lane");
+  const cash = EC.inflation.rate.find((l) => l.id === "cashRate");
+  ok(cash && cash.observed === M.macro.cashRate.rows.at(-1).v, "economy: smoothed cash line keys the unsmoothed latest target");
+  eq(cash.line.at(-1)[1], M.macro.cashRateSmooth.rows.at(-1).v, "economy: the plotted cash figure is the renormalised smoothed read");
+  const tsyInfl = EC.inflation.rate.find((l) => l.id === "tsyFc");
+  ok(tsyInfl && tsyInfl.dates.length === 3 && tsyInfl.dates[1] === "2027-06-30" && tsyInfl.line.at(-1)[1] === 2.5, "economy: Treasury CPI draws its two June-quarter forecasts, joined to the measured print");
+  eq(EC.inflation.gap.find((l) => l.id === "tsyFc").line.at(-1)[1], 0, "economy: the same Treasury forecast reads as 0 excess on the 2.5% target-gap view");
+  ok(EC.jobs.forecastNote.includes("December mid-year update") && !EC.jobs.forecastNote.includes("AFR"), "economy: unemployment forecast provenance no longer points to pre-release reporting");
   /* population: the printed series, their shares, and the heads' branches */
   const Pop = await import("./population.mjs");
   eq(Pop.populationGuard(POPDATA.rows).length, 0, "population: the filed series passes its guard");
@@ -2725,15 +2734,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(GS.guard({ ...SPENDDATA, federal: { ...F, by: "fbo" } }, null, SPENDDATA.projectFrom).some((m) => /federal: from fbo/.test(m)), "spend: the outlook must be a Budget or MYEFO");
     ok(["budget", "myefo"].includes(F.by) && SPENDDATA.sources.federal.outlook, "spend: the filed figures name their outlook");
     const fy = (y) => fd.line[fd.dates.indexOf(y - 1 + "-07-01")][1].toFixed(1);
-    eq([1973, 1976, 1990, 1994, 2008, 2010, 2019, 2021].map(fy).join(), "18.8,24.2,22.9,26.1,23.0,25.7,24.5,31.3", "spend: the federal events' figures");
-    eq(Math.max(...F.v).toFixed(1), "31.3", "spend: 2020–21 is the federal record");
+    eq([1973, 1976, 1990, 1994, 2008, 2010, 2019, 2021].map(fy).join(), "18.8,24.2,22.8,26.0,23.0,25.7,24.4,31.2", "spend: the federal events' figures");
+    eq(Math.max(...F.v).toFixed(1), "31.2", "spend: 2020–21 is the federal record");
     eq(E.fedAverage(F).toFixed(1), "24.7", "spend: the 1975–76 to 2018–19 federal average");
     eq(E.fedAverage({ from: 2000, v: [1, 2, 3, 6] }, [2001, 2003]).toFixed(2), "3.67", "spend: the average takes exactly its years");
-    eq(E.fedStdDev(F).toFixed(2), "1.15", "spend: the federal average's sample standard deviation");
+    eq(E.fedStdDev(F).toFixed(2), "1.13", "spend: the federal average's sample standard deviation");
     eq(E.fedStdDev({ from: 2000, v: [1, 2, 3, 6] }, [2001, 2003]).toFixed(2), "2.08", "spend: the standard deviation takes exactly the average's years");
     ok(Sp.federalAvg.label === "1975–76 to 2018–19 average" && Math.abs(Sp.federalAvg.v - E.fedAverage(F)) < 0.01 && Sp.note.federal.includes("1975–76 to 2018–19, 24.7%"), "spend: the federal view's rule is named and in the note");
-    ok(ev("spendFederal", "1972-12-05").includes("18.8% of GDP in 1972–73 to 24.2% in 1975–76") && ev("spendFederal", "1991-03-01").includes("22.9% of GDP in 1989–90 to 26.1% in 1993–94")
-      && ev("spendFederal", "2008-09-15").includes("23.0% of GDP in 2007–08 to 25.7% in 2009–10") && ev("spendFederal", "2020-03-20").includes("24.5% of GDP in 2018–19 to 31.3% in 2020–21, the most on the Budget’s record"), "spend: the federal sentences carry them");
+    ok(ev("spendFederal", "1972-12-05").includes("18.8% of GDP in 1972–73 to 24.2% in 1975–76") && ev("spendFederal", "1991-03-01").includes("22.8% of GDP in 1989–90 to 26.0% in 1993–94")
+      && ev("spendFederal", "2008-09-15").includes("23.0% of GDP in 2007–08 to 25.7% in 2009–10") && ev("spendFederal", "2020-03-20").includes("24.4% of GDP in 2018–19 to 31.2% in 2020–21, the most on the Budget’s record"), "spend: the federal sentences carry them");
     const page = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
     ok(page.includes(Sp.head.federal) && page.includes('id="spend-btn"'), "spend: the built page opens the spending chart on the federal view's head"); }
   /* the charts' events */

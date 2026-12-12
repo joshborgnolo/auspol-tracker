@@ -26,11 +26,37 @@ const sources = {source:audit.source, revision:audit.revision,
   licence:'https://creativecommons.org/licenses/by-nc-nd/4.0/',
   terms:'https://www.aph.gov.au/Help/Disclaimer_Privacy_Copyright',
   conversion:'Lossless GeoJSON to unquantized TopoJSON. All polygon coordinates and rings retained; no geometry repairs or simplification. Non-commercial display.',
-  elections:yearsFlag ? JSON.parse(fs.readFileSync(`${out}/historical-boundary-sources.json`)).elections : {}};
+  elections: (yearsFlag || process.argv.includes("--reuse-existing-geometry")) ? JSON.parse(fs.readFileSync(`${out}/historical-boundary-sources.json`)).elections : {}};
 const resState = name => ({'New South Wales':'NSW','Victoria':'VIC','Queensland':'QLD','Western Australia':'WA','South Australia':'SA','Tasmania':'TAS','Australian Capital Territory':'ACT','Northern Territory':'NT'})[name];
 const polygons = g => g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : g.type === 'GeometryCollection' ? g.geometries.flatMap(polygons) : g.type === 'Point' ? [] : (()=>{throw Error(g.type);})();
 
 for (const year of years) {
+  if (process.argv.includes("--reuse-existing-geometry")) {
+    // A census-only refresh keeps both the Handbook geometry and its labels.
+    // Match the current division roster, then carry its existing anchors.
+    const data = JSON.parse(fs.readFileSync(`${out}/data-${year}.json`, "utf8"));
+    const priorFile = fs.existsSync(`${out}/res-${year}.json`) ? `${out}/res-${year}.json` : `${out}/data-${year}.json`;
+    const prior = JSON.parse(fs.readFileSync(priorFile, "utf8"));
+    if (String(data.year) !== String(year) || String(prior.year) !== String(year)) throw Error(`${year}: res frame mismatch`);
+    const old = new Map();
+    for (const d of prior.divs) {
+      if (old.has(d.n)) throw Error(`${year}: duplicate committed division ${d.n}`);
+      if (!Array.isArray(d.lp) || d.lp.length !== 2 || !d.lp.every(Number.isFinite)) throw Error(`${year} ${d.n}: malformed label anchor`);
+      old.set(d.n, d.lp);
+    }
+    const seen = new Set();
+    for (const d of data.divs) {
+      if (seen.has(d.n)) throw Error(`${year}: duplicate frame division ${d.n}`);
+      seen.add(d.n);
+      if (!old.has(d.n)) throw Error(`${year} ${d.n}: added division requires ordinary Handbook geometry`);
+      d.lp = old.get(d.n);
+    }
+    if (seen.size !== old.size) throw Error(`${year}: committed divisions missing from new data`);
+    if ("boundarySource" in prior) data.boundarySource = prior.boundarySource;
+    fs.writeFileSync(priorFile, JSON.stringify(data));
+    console.log(`${year}: serialised with existing Handbook anchors; boundary shapes not rebuilt`);
+    continue;
+  }
   const selection = audit.elections[year].selection;
   const features = [];
   for (const record of selection) {

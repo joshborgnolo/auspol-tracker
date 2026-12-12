@@ -215,6 +215,19 @@ def tally_1991():
         tally[c]["inc"] = [_sub_int(r, f"{b}_hslds") for b in INC91_BANDS]
         tally[c]["incTot"] = _sub_int(r, "tot_hslds")
 
+    # 1991 B20: total unemployed and labour-force counts in the persons
+    # block, split 15–19 and 20–24; no whole-age lane is inferred here.
+    for r in read("b20_age_by_lbr_frc_stat_pt_ft_by_sex_cd_1991.csv"):
+        c = r["cd_code_1991"]
+        if c not in tally:
+            raise SystemExit(f"GUARD: 1991 B20 CD outside the B01 universe: {c}")
+        tally[c]["labY"] = [
+            _sub_int(r, "p_15_19_yrs_unemployed"),
+            _sub_int(r, "p_20_24_yrs_unemployed"),
+            _sub_int(r, "p_15_19_yrs_labour_force"),
+            _sub_int(r, "p_20_24_yrs_labour_force"),
+        ]
+
     return tally
 
 
@@ -345,11 +358,19 @@ def tally_1996():
     # b18b age by labour force status (Persons block): unemployed
     # looking for work over the stated labour force — the 2026-11-10
     # labour lane; 1991's archived workspace prints no labour table,
-    # so only this edition carries the fields
+    # so only this edition carries the fields. labY keeps the four
+    # printed 15–19/20–24 cells as (unemployed15, unemployed20,
+    # labour15, labour20), summed only when the share is taken.
     for r in read("cd_b18b_census_1996.csv"):
         c = r["cd_code"]
         tally[c]["labU"] = _sub_int(r, "persons_total_unemp_tot")
         tally[c]["labLF"] = _sub_int(r, "persons_total_lab_frce")
+        tally[c]["labY"] = [
+            _sub_int(r, "persons_15_19_yrs_unemp_tot"),
+            _sub_int(r, "persons_20_24_yrs_unemp_tot"),
+            _sub_int(r, "persons_15_19_yrs_lab_frce"),
+            _sub_int(r, "persons_20_24_yrs_lab_frce"),
+        ]
 
     # b19a industry of employment by age by sex: the ANZSIC-1993
     # seventeen divisions' printed persons totals (IND96_COLS in the

@@ -71,6 +71,8 @@ eq(c.national, {
   hl: 0.005,
   // the 2026-11-10 labour lane (the 2016 GCP's G43B read)
   unemp: 0.0684,
+  // ages 15–19 + 20–24 unemployed over their summed labour force
+  uny: 0.1347,
   // the industry select lane (the 2016 GCP's G51C/D read)
   ind: { ag: 0.0251, mining: 0.0164, manuf: 0.0674, utils: 0.0101,
          constr: 0.09, whole: 0.0299, retail: 0.1042, accom: 0.0729,
@@ -80,6 +82,8 @@ eq(c.national, {
   // marital over the 15+ stated-status share (the 2016 GCP's G05)
   mar: { marr: 0.4811, never: 0.3499, sep: 0.0318, div: 0.0854,
          wid: 0.0519 },
+  // this comparison family carries no arrival or occupation lanes
+  arrv: null, prof: null, occ: null,
 }, "national row (2016 census)");
 eq(d.ancKeys, ["english", "australian", "irish", "scottish",
   "chinese", "italian", "german", "indian", "filipino", "dutch",
@@ -108,6 +112,11 @@ eq(new Set(d.divisions.map((x) => x.div)),
     S.hiinc, S.incMed],
     [207562, 0.3968, 0.5268, 0.5108, 0.1334, 0.2039, 0.2015, 2015],
     "Sydney row (2016 census)");
+  // Comparison-specific youth contract: slot-32 printed 15–19 + 20–24
+  // labour-force cells must reach pooled division demos, not just the
+  // national literal and direct booth rows (regression for null demoI)
+  eq([S.uny, L.uny], [0.144, 0.1808],
+    "2016 division youth unemployment counts reach the demo rows");
 }
 
 let badShare = 0, badCov = 0, nullDemo = 0;

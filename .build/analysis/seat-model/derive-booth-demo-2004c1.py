@@ -105,6 +105,7 @@ def main():
                                   "ancn": [0] * len(d06.ANC_KEYS),
                                   "ancns": 0, "ancP": 0,
                                   "labU": 0, "labLF": 0,
+                                  "labY": [0] * 4,
                                   "indn": [0] * len(d06.IND_KEYS),
                                   "marvec": [0] * len(d06.MAR_KEYS),
                                   "arrv": [0] * 4, "arrNS": 0,
@@ -146,6 +147,8 @@ def main():
         acc["ancP"] += r["ancP"]
         acc["labU"] += r["labU"]
         acc["labLF"] += r["labLF"]
+        for i in range(4):
+            acc["labY"][i] += r["labY"][i]
         for i in range(len(d06.IND_KEYS)):
             acc["indn"][i] += r["indn"][i]
         for i in range(len(d06.MAR_KEYS)):
@@ -173,6 +176,9 @@ def main():
                   "famD", "ceb3", "cebns", "cebt", "ancns", "ancP",
                   "labU", "labLF"):
             nat[k] += dv[k]
+        nat.setdefault("labY", [0] * 4)
+        for i in range(4):
+            nat["labY"][i] += dv["labY"][i]
         for i in range(len(d06.REL_KEYS)):
             nat.setdefault("relvec", [0] * len(d06.REL_KEYS))
             nat["relvec"][i] += dv["relvec"][i]
@@ -240,6 +246,9 @@ def main():
                 for i, k in enumerate(d06.ANC_KEYS)},
         "unemp": (round(nat["labU"] / nat["labLF"], 4)
                   if nat["labLF"] else None),
+        "uny": (round((nat["labY"][0] + nat["labY"][1])
+                      / (nat["labY"][2] + nat["labY"][3]), 4)
+                if nat["labY"][2] + nat["labY"][3] else None),
         "ind": ({k: round(nat["indn"][i] / sum(nat["indn"]), 4)
                  for i, k in enumerate(d06.IND_KEYS)}
                 if sum(nat["indn"]) else None),
@@ -302,6 +311,7 @@ def main():
                 "ancn": r["ancn"], "ancns": r["ancns"],
                 "ancP": r["ancP"],
                 "labU": r["labU"], "labLF": r["labLF"],
+                "labY": list(r["labY"]),
                 "indn": (list(r["indn"]) if r["indn"] is not None
                          else None),
                 "marvec": (list(r["marvec"]) if r["marvec"] is not None

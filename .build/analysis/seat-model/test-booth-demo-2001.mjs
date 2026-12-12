@@ -88,6 +88,8 @@ eq(c.national, {
     lebanese: 0.0094 },
   // the 2026-11-10 labour lane (the 2001 BCP's B 25 read)
   unemp: 0.0739,
+  // 15–19 and 20–24 unemployed over their summed labour force
+  uny: 0.139,
   // the industry select lane (the 2001 BCP's B 26B read, ANZSIC-1993)
   ind: { ag: 0.0399, mining: 0.0089, manuf: 0.1252, utils: 0.0074,
          constr: 0.069, whole: 0.0541, retail: 0.1501, accom: 0.0506,
@@ -198,6 +200,7 @@ eq(c1c.national, {
     lebanese: 0.01 },
   // the 2026-11-10 labour lane (the 2006 BCP's CD B41 read)
   unemp: 0.0522,
+  uny: 0.1017,
   // the industry select lane (the 2006 BCP's CD B43C/D read, ANZSIC-2006)
   ind: { ag: 0.0316, mining: 0.012, manuf: 0.1074, utils: 0.0101,
          constr: 0.08, whole: 0.0447, retail: 0.1166, accom: 0.0648,
@@ -207,6 +210,8 @@ eq(c1c.national, {
   // marital over the 15+ stated-status share (the 2006 BCP's B05)
   mar: { marr: 0.4968, never: 0.3313, sep: 0.031, div: 0.082,
          wid: 0.0589 },
+  arrv: { bef91: 0.6296, "91_95": 0.0842, "96_00": 0.1069, "01_06": 0.1794 },
+  prof: { good: 0.7942, limited: 0.2058 },
 }, "c1 national (2006 census anchors)");
 eq(c1.incomeCuts, {
   loQuantile: 0.25, loCutWeekly: 603.75,
@@ -277,6 +282,8 @@ ok(!("demoInterp" in c1) && !("incomeCutsI" in c1),
   eq(d.counts.demoI.national.pt, 0.0869, "demoI national pt blend");
   eq(d.counts.demoI.national.noncit, 0.1309,
     "demoI national noncit blend");
+  eq(d.counts.demoI.national.uny, 0.1153,
+    "demoI national youth unemployment blends the two census rates");
   for (const [lane, keys] of [["rel", d.relKeys], ["ten", d.tenKeys],
       ["anc", d.ancKeys], ["mar", d.marKeys]]) {
     for (const k of keys) {
@@ -299,7 +306,7 @@ ok(!("demoInterp" in c1) && !("incomeCutsI" in c1),
   const KEYS = new Set(["persons", "cov", "langOther", "fborn", "uni",
     "blue", "age", "loinc", "hiinc", "hiqinc", "incMed",
     "y12less", "y12", "y10less", "atsci", "u15", "onepar", "rel", "ten",
-    "pt", "noncit", "bigfam", "hl", "anc", "unemp", "ind", "mar"]);
+    "pt", "noncit", "bigfam", "hl", "anc", "unemp", "uny", "ind", "mar"]);
   for (const b of d.booths) {
     const fb = nc1b.get(`${b.div}|${b.boothId}`);
     if (b.demoI === null) {
@@ -316,6 +323,12 @@ ok(!("demoInterp" in c1) && !("incomeCutsI" in c1),
         if (b.demoI[k] !== LN(a, x)) keyok = false;
       } else if (b.demoI[k] !== null) keyok = false;
     }
+    // the 15–24 share blends as a share of summed age-specific counts,
+    // but only where both census sides print the cells
+    const ya = b.demo && b.demo.uny, yb = fb.demo && fb.demo.uny;
+    if (ya != null && yb != null) {
+      if (b.demoI.uny !== LN(ya, yb)) keyok = false;
+    } else if (b.demoI.uny !== null) keyok = false;
     // hi + median are nearest-side pinned (edges differ across the
     // blend's editions): nearest is the 2006 side
     for (const k of ["hiinc", "incMed"]) {

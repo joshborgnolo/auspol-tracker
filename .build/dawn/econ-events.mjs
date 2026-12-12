@@ -60,7 +60,7 @@ export const ECON_EVENTS = [
   { d: "1991-03-01", s: "1990s recession", l: "The early-1990s recession", t: "Tax fell and payments rose: gross debt went from 16.4% of GDP in 1990 to 31.7% in 1994.", on: { spendRecent: 2, spendFederal: 2, debtRecent: 2, debtLong: 2 },
     for: { debtLong: { t: "Tax fell and payments rose: debt went from 16.4% of GDP in 1990 to 31.1% in 1995." },
       spendRecent: { t: "Payments rose as output fell: spending went from 30.4% of GDP in 1990 to 34.1% in 1993." },
-      spendFederal: { t: "Payments rose as output fell: federal payments went from 22.9% of GDP in 1989–90 to 26.1% in 1993–94." } } },
+      spendFederal: { t: "Payments rose as output fell: federal payments went from 22.8% of GDP in 1989–90 to 26.0% in 1993–94." } } },
   { d: "1999-09-21", s: "CGT discount", l: "The capital gains tax discount begins", t: "Only half of a capital gain on an asset held a year was now taxed, in place of an allowance for inflation. Real prices rose 55% from September 1999 to the end of 2003; the timing alone doesn’t show how much the discount did.", on: { hpIncomes: 1, hpReal: 1 } },
   { d: "2000-07-01", s: "GST", l: "The GST begins", t: "A new 10% goods and services tax.", on: { homes: 1, inflation: 1, housing: 2, consumers: 2, businesses: 2, hhdi: 2, taxShare: 1, taxKinds: 1, taxWedge: 1 },
     for: { taxShare: { t: "The GST came with income tax cuts: tax was 30.4% of GDP in 2000–01, its highest, and 28.8% in 2001–02." },
@@ -100,7 +100,7 @@ export const ECON_EVENTS = [
   /* ---------- 2020 on ---------- */
   { d: "2017-12-01", s: "2017–19 fall", l: "Prices turn down", t: "Real prices fell 11% from December 2017 to June 2019.", on: { hpReal: 2 } },
   { d: "2020-03-20", s: "COVID-19", l: "COVID-19: borders close", t: "Australia closed its borders and locked down.", on: { hpIncomes: 1, hpReal: 1, hpCountries: 1, compare: 1, homes: 1, population: 1, housing: 1, consumers: 1, businesses: 1, jobs: 1, gdppc: 1, prod: 1, earn: 1, debtLong: 1, debtRecent: 1, debtAbroad: 1, debtNetAbroad: 1, spendLong: 1, spendRecent: 1, spendAbroad: 1, spendFederal: 1 },
-    for: { spendFederal: { t: "JobKeeper and other lockdown support took federal payments from 24.5% of GDP in 2018–19 to 31.3% in 2020–21, the most on the Budget’s record." },
+    for: { spendFederal: { t: "JobKeeper and other lockdown support took federal payments from 24.4% of GDP in 2018–19 to 31.2% in 2020–21, the most on the Budget’s record." },
       spendLong: { t: "JobKeeper and other lockdown support took spending from 38.9% of GDP in 2019 to 44.4% in 2020, the peak since 1960." },
       spendRecent: { t: "JobKeeper and other lockdown support took spending from 38.7% of GDP in 2019 to 44.3% in 2020." },
       spendAbroad: { t: "From 2019 to 2020 spending rose from 38.7% to 44.3% of GDP in Australia, 38.8% to 41.9% in New Zealand, 35.8% to 44.7% in the US and 38.1% to 49.1% in the UK." },

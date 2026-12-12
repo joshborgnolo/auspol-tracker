@@ -40,7 +40,8 @@ import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qld_geo import (DIST_GEOJSON, QLD_SENTINELS, VINTAGES, assign_sa1,  # noqa: E402
-                     load_districts, read_sa1_polygons, write_assign_map)
+                     load_districts, read_sa1_polygons, write_assign_map,
+                     load_assign_map)
 import gcp_newlanes  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -180,6 +181,7 @@ def demo_main(frame, year):
     nlt = gcp_newlanes.load(V["gcp"], prefix="3", era=str(year))
     arc = gcp_newlanes.load_arc31(V["gcp"], prefix="3", era=str(year))
     lab = gcp_newlanes.load_lab(V["gcp"], prefix="3", era=str(year))
+    yth = gcp_newlanes.load_lab_youth(V["gcp"], prefix="3", era=str(year))
     ind = gcp_newlanes.load_ind(V["gcp"], prefix="3", era=str(year))
     # the Occupation classes (2026-11-19; None off the 2021 census)
     occ = gcp_newlanes.load_occ(V["gcp"], prefix="3", era=str(year))
@@ -189,7 +191,11 @@ def demo_main(frame, year):
         2021, "m") if str(year) == "2021" else gcp_newlanes.hl_alloc_of(
         2016, "c7")
     sa1 = read_sa1_polygons(year)
-    districts, order = load_districts()
+    cache = gcp_newlanes.cached_boundary(frame, DIST_GEOJSON)
+    if cache:
+        districts, order = cache["districts"], cache["names"]
+    else:
+        districts, order = load_districts()
 
     missing = set(gcp) - QLD_SENTINELS[year] - set(sa1)
     extra = set(sa1) - set(gcp)
@@ -198,7 +204,9 @@ def demo_main(frame, year):
     if extra:
         fail(f"SA1 {year} polygons without a GCP row: {sorted(extra)[:5]} ({len(extra)})")
 
-    assign = assign_sa1(sa1, districts)
+    assign = gcp_newlanes.check_cached_assignment(
+        load_assign_map(year), sa1, QLD_SENTINELS[year], cache) if cache \
+        else assign_sa1(sa1, districts)
     write_assign_map(year, assign)
 
     sentinel_persons = sum(gcp[c][0] for c in QLD_SENTINELS[year])
@@ -222,7 +230,7 @@ def demo_main(frame, year):
                                   "marN": [0] * len(gcp_newlanes.MAR_KEYS),
                                   "ancP": 0, "ancNS": 0,
                                   "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0, "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-                                  "ueN": 0.0, "lfD": 0.0,
+                                  "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
                                   "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
                                   "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
                                   "hlE": 0.0})
@@ -281,6 +289,9 @@ def demo_main(frame, year):
         labU, labLF = lab[code]
         a["ueN"] += labU
         a["lfD"] += labLF
+        yu = yth[code]
+        a["yuN"] += yu[0] + yu[1]
+        a["yuD"] += yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         for i in range(len(gcp_newlanes.IND_KEYS)):
             a["indN"][i] += iv[i]
@@ -338,6 +349,7 @@ def demo_main(frame, year):
                        if a["cebt"] - a["cebns"] > 0 else None),
             "hl": round(a["hlE"] / a["p"], 4) if a["p"] else None,
             "unemp": round(a["ueN"] / a["lfD"], 4) if a["lfD"] else None,
+            "uny": round(a["yuN"] / a["yuD"], 4) if a["yuD"] else None,
             # the industry picker (2026-11-11): ANZSIC-2006 division
             # shares over the divisions' own summed counts
             "ind": ({k: round(a["indN"][i] / indden, 4)
@@ -387,7 +399,7 @@ def demo_main(frame, year):
               "ancP": 0, "ancNS": 0,
               "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0,
               "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-              "ueN": 0.0, "lfD": 0.0,
+              "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
               "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
               "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
               "hlE": 0.0}
@@ -431,15 +443,16 @@ def demo_main(frame, year):
         "state": {**st_shares, "persons": persons, "sa1": st_acc["n"],
                   "sentinelSa1": len(QLD_SENTINELS[year]), "sentinelPersons": sentinel_persons},
         "src": {
-            "districtGeojson": {"path": os.path.relpath(DIST_GEOJSON, REPO), "sha16": hash16(DIST_GEOJSON)},
+            "districtGeojson": gcp_newlanes.boundary_provenance(frame, DIST_GEOJSON, hash16),
             "gcp": {"path": os.path.relpath(V["gcp"], REPO), "sha16": hash16(V["gcp"]),
                     "members": ["G01", "G07", "G09F", "G09G", "G09H", "G14",
                                 V["fam_member"], V["ten_member"],
-                                V["uni_member"], V["occ_member"]]},
+                                V["uni_member"], V["occ_member"],
+                                gcp_newlanes.VINTAGES[str(year)]["lab_y"]]},
             "sa1Shp": {"path": os.path.relpath(V["shp"], REPO), "sha16": hash16(V["shp"])},
             "gcpRows": V["gcp_rows"],
         },
-        "about": (f"{year} Census GCP G01/G07/G09F/G09G/G09H/G14/{V['fam_member']}/{V['ten_member']}/{V['uni_member']}/{V['occ_member']} SA1 tables, "
+        "about": (f"{year} Census GCP G01/G07/G09F/G09G/G09H/G14/{V['fam_member']}/{V['ten_member']}/{V['uni_member']}/{V['occ_member']}/{gcp_newlanes.VINTAGES[str(year)]['lab_y']} SA1 tables, "
                   "pooled to Queensland's 93 Legislative Assembly districts"
                   f" for the frame's election date. Each SA1 counts whole to "
                   "the district its polygon centroid lies in (boundary SA1s are "

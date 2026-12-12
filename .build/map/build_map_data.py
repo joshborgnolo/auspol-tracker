@@ -281,7 +281,7 @@ def demo_cells(dm):
             dm["fborn"], dm["uni"], dm["blue"], dm.get("loinc"), dm.get("hiinc"),
             dm.get("y12"), dm.get("y10less"), dm.get("atsci"), dm.get("u15"), dm.get("onepar"),
             dm.get("pt"), dm.get("noncit"), dm.get("bigfam"), dm.get("hl"),
-            dm.get("hiqinc"), dm.get("unemp")]
+            dm.get("hiqinc"), dm.get("unemp"), dm.get("uny")]
 
 
 def cob_cells(dm, keys):
@@ -458,11 +458,13 @@ def demo_interp_of(dm, di):
     figure under the blend's label). persons/cov stay the measured
     side's — they're a pool weight and a coverage, not displayed
     census figures."""
-    if not dm:
+    # A frame can provide the interpolated block without a direct
+    # counterpart, as 1993 does, so use that rather than erase every lane.
+    if not dm and not di:
         return None
     if not di:
         return dict(dm)
-    m = dict(dm)
+    m = dict(dm or {})
     for k, v in di.items():
         if k in ("persons", "cov"):
             continue
@@ -773,7 +775,7 @@ def build_year(year, hist, base2001):
                                **age_shares(dm.get("age")), "cob": dd.get("cob"),
                                "y12": dc[8], "y10less": dc[9], "atsci": dc[10], "u15": dc[11], "onepar": dc[12],
                                "pt": dc[13], "noncit": dc[14], "bigfam": dc[15], "hl": dc[16],
-                               "unemp": dc[18],
+                               "unemp": dc[18], "uny": dc[19],
                                "rel": (dm or {}).get("rel"), "ten": (dm or {}).get("ten"),
                                "anc": (dm or {}).get("anc"),
                                "ind": (dm or {}).get("ind"),
@@ -1011,6 +1013,9 @@ def build_year(year, hist, base2001):
            "arrKeys": (vstore.get("arrKeys") if vstore else None),
            "profKeys": (vstore.get("profKeys")
                         if vstore else None)}
+    # Older federal frames publish no Occupation menu, not a null index.
+    if not occkeys:
+        out.pop("occKeys", None)
     if vstore and vstore.get("demoInterp"):
         # the people-interp blend record (f, c0/c1, nearestSide,
         # nullRule) on interpolated years; the app's demo copy reads

@@ -106,7 +106,7 @@ def load_tally():
     need_new = {"rel01", "rel01ns", "rel01tot",
                 "sch01", "fam01", "ten01", "ind01", "b1ov",
                 "cit01", "tw01", "anc01", "ancp01", "ancns01",
-                "lab01", "inds01", "inds01ns", "inds01tot",
+                "lab01", "labY01", "inds01", "inds01ns", "inds01tot",
                 "mar01"}
     for code, r in d.items():
         if any(k not in r for k in need):
@@ -121,6 +121,8 @@ def load_tally():
             fail(f"2001 tally {code} new-lane widths drift")
         if len(r["tw01"]) != 3 or len(r["anc01"]) != len(ANC_KEYS_01):
             fail(f"2001 tally {code} 2026-10 lane widths drift")
+        if len(r["labY01"]) != 4:
+            fail(f"2001 tally {code} youth-labour width drift")
         if len(r["inds01"]) != len(IND_KEYS_01):
             fail(f"2001 tally {code} industry width drift")
         if r.get("cobn") is None and not r.get("shortCd"):
@@ -188,7 +190,7 @@ def main():
                                   "tw01": [0] * 3,
                                   "anc01": [0] * len(ANC_KEYS_01),
                                   "ancP01": 0, "ancNS01": 0,
-                                  "lab01": [0] * 2,
+                                  "lab01": [0] * 2, "labY01": [0] * 4,
                                   "inds01": [0] * len(IND_KEYS_01),
                                   "mar01": [0] * 5})
     for code, dv in alloc.items():
@@ -237,6 +239,8 @@ def main():
             acc["mar01"][i] += r["mar01"][i]
         acc["lab01"][0] += r["lab01"][0]
         acc["lab01"][1] += r["lab01"][1]
+        for i in range(4):
+            acc["labY01"][i] += r["labY01"][i]
         for i in range(len(IND_KEYS_01)):
             acc["inds01"][i] += r["inds01"][i]
     no_lanes_pop = sum(people[c]["pers"] for c in no_lanes)
@@ -327,6 +331,11 @@ def main():
         # excludes the not-stated
         if rec.get("lab01") is not None and rec["lab01"][1] > 0:
             s["unemp"] = round(rec["lab01"][0] / rec["lab01"][1], 4)
+        lab_y = rec.get("labY01")
+        s["uny"] = (round((lab_y[0] + lab_y[1])
+                          / (lab_y[2] + lab_y[3]), 4)
+                    if lab_y is not None and lab_y[2] + lab_y[3] > 0
+                    else None)
         # the industry picker (2026-11-11): each ANZSIC-1993 division
         # of the divisions' own (stated-industry) sum — B 26B's printed
         # Persons totals; Non-classifiable and Not stated sit out
@@ -375,6 +384,9 @@ def main():
         nat.setdefault("lab01", [0] * 2)
         nat["lab01"][0] += dv["lab01"][0]
         nat["lab01"][1] += dv["lab01"][1]
+        nat.setdefault("labY01", [0] * 4)
+        for i in range(4):
+            nat["labY01"][i] += dv["labY01"][i]
         nat.setdefault("inds01", [0] * len(IND_KEYS_01))
         for i in range(len(IND_KEYS_01)):
             nat["inds01"][i] += dv["inds01"][i]
@@ -431,6 +443,9 @@ def main():
                 for i, k in enumerate(ANC_KEYS_01)},
         "unemp": (round(nat["lab01"][0] / nat["lab01"][1], 4)
                   if nat["lab01"][1] else None),
+        "uny": (round((nat["labY01"][0] + nat["labY01"][1])
+                      / (nat["labY01"][2] + nat["labY01"][3]), 4)
+                if nat["labY01"][2] + nat["labY01"][3] else None),
         "ind": ({k: round(nat["inds01"][i] / sum(nat["inds01"]), 4)
                  for i, k in enumerate(IND_KEYS_01)}
                 if sum(nat["inds01"]) else None),
@@ -469,7 +484,7 @@ def main():
                            "loinc": None, "hiinc": None, "hiqinc": None,
                            "incMed": None,
                            "pt": None, "noncit": None, "anc": None,
-                           "unemp": None, "ind": None}
+                           "unemp": None, "uny": None, "ind": None}
         else:
             inc = inc_map.get(str(key))
             rec["demo"] = shares({
@@ -497,6 +512,7 @@ def main():
                 "ancP01": r.get("ancp01"),
                 "ancNS01": r.get("ancns01"),
                 "lab01": r.get("lab01"),
+                "labY01": r.get("labY01"),
                 "inds01": r.get("inds01"),
                 "mar01": r.get("mar01")})
             if rec["demo"] is None:

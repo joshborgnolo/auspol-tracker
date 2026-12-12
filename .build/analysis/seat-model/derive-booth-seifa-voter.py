@@ -906,6 +906,12 @@ def new_lane_tables(z, idcol="SA1_CODE_2021", era="2021"):
     # excludes the LFS-not-stated, the ex-not-stated house convention
     tbl["lab"] = read_p_cols(z, zpf(mlab), idcol,
                              lab_cols, rows_pin, "lab")
+    mylab = ("2021Census_G46B_AUST_SA1.csv" if era == "2021"
+             else "2016Census_G43B_AUS_SA1.csv")
+    yun = "P_Unem_look_Tot" if era == "2011" else "P_Tot_Unemp"
+    ycols = [f"{yun}_{b}" for b in ("15_19", "20_24")] + [f"P_Tot_LF_{b}" for b in ("15_19", "20_24")]
+    tbl["labY"] = read_p_cols(z, zpf(mylab), idcol,
+                              ycols, rows_pin, "labY")
     # the industry picker (2026-11-11): the nineteen ANZSIC-2006
     # divisions' persons totals — 2021's G54C/G54D, 2016's G51C/G51D,
     # the C file's first eighteen division Tot columns and the D
@@ -1078,8 +1084,8 @@ def load_gcp21():
         if code not in nlt["G01c"] or code not in nlt["Gmtw"] \
                 or code not in nlt["Gceb"] or code not in nlt["G08"]:
             fail(f"GCP G01c/Gmtw/Gceb/G08 SA1 set mismatch at {code}")
-        if code not in nlt["lab"]:
-            fail(f"GCP G43 SA1 set mismatch at {code}")
+        if code not in nlt["lab"] or code not in nlt["labY"]:
+            fail(f"GCP G43/G46 SA1 set mismatch at {code}")
         if code not in nlt["ind"]:
             fail(f"GCP G54 SA1 set mismatch at {code}")
         if code not in nlt["mar"]:
@@ -1114,7 +1120,8 @@ def load_gcp21():
             + (nlt["ind"][code],) \
             + (nlt["mar"][code],) \
             + (nlt["arr"][code],) \
-            + (occ.get(code),)
+            + (occ.get(code),) \
+            + (nlt["labY"][code],)
     print(f"GCP demo: G01 SA1, {n} rows")
     _GCP = (out, {"loCutWeekly": inc_cut, "hiEdgeWeekly": INC_BANDS[-1][0],
                   "hiNationalShare": inc_hishare,
@@ -1235,7 +1242,7 @@ def acc_new():
             "cebN": 0.0, "cebNS": 0.0, "cebT": 0.0,
             "ancN": [0.0] * len(ANC_KEYS), "ancP": 0.0, "ancNS": 0.0,
             "hlE": 0.0,
-            "ueN": 0.0, "lfD": 0.0,
+            "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
             "indN": [0.0] * len(IND_KEYS),
             "indNS": 0.0, "indT": 0.0,
             "marN": [0.0] * len(MAR_KEYS),
@@ -1296,8 +1303,10 @@ def acc_row(acc, r, w):
             acc["marN"][i] += w * r[31][i]
     # slot 32 the Immigration arc's arrival histogram and proficiency
     # pair (2026-11-12): r[32] = (arrv9 bands, arrNsW, arrTot,
-    # (profGood, profPoor)) — counted the same way, GCP-2021-era rows
-    if len(r) > 32:
+    # (profGood, profPoor)) — counted the same way, GCP-2021-era rows.
+    # The 2016 comparison's scalar cells sit here too; a later tuple does
+    # not turn them into an arrival record, so check the known shape.
+    if len(r) > 32 and isinstance(r[32], (list, tuple)) and len(r[32]) == 4 and isinstance(r[32][0], (list, tuple)) and len(r[32][0]) == 9 and isinstance(r[32][3], (list, tuple)) and len(r[32][3]) == 2:
         av, ans_, _at, pr = r[32]
         for i in range(9):
             acc["arrN"][i] += w * av[i]
@@ -1312,6 +1321,10 @@ def acc_row(acc, r, w):
         for i in range(len(OCC_KEYS)):
             acc["occN"][i] += w * ov[i]
         acc["occD"] += w * od
+    # slot 34: four printed 15–19/20–24 labour-force count cells.
+    if len(r) > 34:
+        acc["yuN"] += w * (r[34][0] + r[34][1])
+        acc["yuD"] += w * (r[34][2] + r[34][3])
 
 
 def acc_merge(dst, src):
@@ -1319,7 +1332,7 @@ def acc_merge(dst, src):
               "relNS", "relTot",
               "famN", "famD", "citz", "ptN", "ptT", "ptNS",
               "cebN", "cebNS", "cebT", "ancP", "ancNS", "hlE",
-              "ueN", "lfD", "indNS", "indT",
+              "ueN", "lfD", "yuN", "yuD", "indNS", "indT",
               "arrNsW", "profG", "profP", "occD"):
         dst[k] += src[k]
     for i in range(len(OCC_KEYS)):
@@ -1383,6 +1396,8 @@ def emit_new(acc, era="2021"):
                if acc["pers"] > 0 else None),
         "unemp": (round(acc["ueN"] / acc["lfD"], 4)
                   if acc["lfD"] > 0 else None),
+        "uny": (round(acc["yuN"] / acc["yuD"], 4)
+                if acc["yuD"] > 0 else None),
         # the industry picker (2026-11-11): each ANZSIC-2006 division's
         # share of the weighted divisions' own sum — the weighted
         # COUNTS, never an average of row shares

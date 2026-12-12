@@ -183,6 +183,7 @@ def demo_main(frame):
     nlt = gcp_newlanes.load(V["gcp"], prefix="8", era=str(year))
     arc = gcp_newlanes.load_arc31(V["gcp"], prefix="8", era=str(year))
     lab = gcp_newlanes.load_lab(V["gcp"], prefix="8", era=str(year))
+    yth = gcp_newlanes.load_lab_youth(V["gcp"], prefix="8", era=str(year))
     ind = gcp_newlanes.load_ind(V["gcp"], prefix="8", era=str(year))
     # the Occupation classes (2026-11-19; None off the 2021 census)
     occ = gcp_newlanes.load_occ(V["gcp"], prefix="8", era=str(year))
@@ -223,7 +224,7 @@ def demo_main(frame):
                                   "marN": [0] * len(gcp_newlanes.MAR_KEYS),
                                   "ancP": 0, "ancNS": 0,
                                   "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0, "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-                                  "ueN": 0.0, "lfD": 0.0,
+                                  "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
                                   "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
                                   "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
                                   "hlE": 0.0})
@@ -282,6 +283,9 @@ def demo_main(frame):
         labU, labLF = lab[code]
         a["ueN"] += labU
         a["lfD"] += labLF
+        yu = yth[code]
+        a["yuN"] += yu[0] + yu[1]
+        a["yuD"] += yu[2] + yu[3]
         iv, _ivns, _ivt = ind[code]
         for i in range(len(gcp_newlanes.IND_KEYS)):
             a["indN"][i] += iv[i]
@@ -339,6 +343,7 @@ def demo_main(frame):
                        if a["cebt"] - a["cebns"] > 0 else None),
             "hl": round(a["hlE"] / a["p"], 4) if a["p"] else None,
             "unemp": round(a["ueN"] / a["lfD"], 4) if a["lfD"] else None,
+            "uny": round(a["yuN"] / a["yuD"], 4) if a["yuD"] else None,
             "ind": ({k: round(a["indN"][i] / indden, 4)
                      for i, k in enumerate(gcp_newlanes.IND_KEYS)}
                     if indden else None),
@@ -385,7 +390,7 @@ def demo_main(frame):
               "ancP": 0, "ancNS": 0,
               "incAud": 0.0, "incLo": 0.0, "incHi": 0.0, "incHiQ": 0.0,
               "incBandH": [0] * len(gcp_newlanes.INC_BANDS),
-              "ueN": 0.0, "lfD": 0.0,
+              "ueN": 0.0, "lfD": 0.0, "yuN": 0.0, "yuD": 0.0,
               "indN": [0.0] * len(gcp_newlanes.IND_KEYS),
               "occN": [0.0] * len(gcp_newlanes.OCC_KEYS), "occD": 0.0,
               "hlE": 0.0}
@@ -433,11 +438,12 @@ def demo_main(frame):
             "gcp": {"path": os.path.relpath(V["gcp"], REPO), "sha16": hash16(V["gcp"]),
                     "members": ["G01", "G07", "G09F", "G09G", "G09H", "G14",
                                 V["fam_member"], V["ten_member"],
-                                V["uni_member"], V["occ_member"]]},
+                                V["uni_member"], V["occ_member"],
+                                gcp_newlanes.VINTAGES[str(year)]["lab_y"]]},
             "sa1Shp": {"path": os.path.relpath(V["shp"], REPO), "sha16": hash16(V["shp"])},
             "gcpRows": V["gcp_rows"],
         },
-        "about": (f"{year} Census GCP G01/G07/G09F/G09G/G09H/G14/{V['fam_member']}/{V['ten_member']}/{V['uni_member']}/{V['occ_member']} SA1 tables, "
+        "about": (f"{year} Census GCP G01/G07/G09F/G09G/G09H/G14/{V['fam_member']}/{V['ten_member']}/{V['uni_member']}/{V['occ_member']}/{gcp_newlanes.VINTAGES[str(year)]['lab_y']} SA1 tables, "
                   "pooled to the the ACT's 25 Legislative Assembly"
                   " electoral divisions for the frame's election date. Each "
                   "SA1 counts whole to the division its polygon centroid lies "

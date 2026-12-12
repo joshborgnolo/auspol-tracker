@@ -9323,8 +9323,13 @@ function infoTerms(D) {
         colour and the OECD in grey. Inflation: Australia's headline inflation (the monthly CPI
         era's printed annual change, spliced onto the earlier quarterly series derived from the
         ABS's own published index numbers) beside the OECD-wide average and the median member,
-        with the Reserve Bank's 2–3% target shaded from its adoption in August 1996. Inflation
-        against target: Australia's figure minus the band's 2.5% midpoint, beside the median
+        with the Reserve Bank's 2–3% target shaded from its adoption in August 1996. The
+        cash-rate line is the RBA's monthly Cash Rate Target (F1.1 FIRMMCRT, carried by
+        DBnomics' RBA mirror) through a symmetric 60-day-half-life exponential smoother,
+        renormalised at the right edge; the key reports the unsmoothed target. Treasury's
+        dashed forecast is its December 2026 MYEFO's year-ended June-quarter CPI projection
+        for 2026–27 and 2027–28, joined to the latest measured print only as a visual connector.
+        Inflation against target: Australia's figure minus the band's 2.5% midpoint, beside the median
         member's distance from its own central bank's target (computed here from the members'
         OECD-published prints and, since 2026, from the OECD's monthly release table; most
         members' targets are 2%, taken over the countries carrying both a print and a formal
@@ -9343,16 +9348,17 @@ function infoTerms(D) {
         print takes the May 2012 overlap). Its Increase/Actual switch swaps the annual change
         for real dollars a week from August 1994, a view that leaves the OECD comparator out.
         The annual-change view sits beside the OECD countries' median real-wage year change.
-        Unemployment: the ABS's monthly seasonally adjusted rate, a level rather
-        than an annual change, beside the members'
+        Unemployment: the ABS's monthly seasonally adjusted rates for people 15+ and,
+        separately, 15–24-year-olds — each a level, not an annual change, and each
+        unemployed people divided by that age group's own labour force — beside the members'
         median harmonised rate. Income inequality: the Gini coefficient of household income
         after tax, adjusted for household size (0 would be everyone on the same income, 1 one
         household holding it all), from the HILDA survey every year since 2003–04 and from the
         ABS's own income survey, the official measure, about every second year from 1994–95 to
         2019–20 (no next release is scheduled), beside the OECD members' median coefficient.
         Their levels differ, so they stay two lines, and both run years behind the other charts.
-        Nothing is smoothed, adjusted or estimated — the prints refresh daily from the ABS and
-        OECD.</span>
+        The measured prints refresh daily from the ABS and OECD. The smoothed cash rate and
+        Treasury's forecasts are identified separately, never mixed into an official print.</span>
         <span className="info-p"><b>Context, not a predictor.</b> The series sit below the term’s
         polls because confidence in the economy frames what voters hear; none of them forecasts
         how they’ll answer.</span></>) },

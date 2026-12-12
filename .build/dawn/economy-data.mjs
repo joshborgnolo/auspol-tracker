@@ -1158,9 +1158,14 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const fcLane = (rows, last, f, o) => rows && rows.length && last ? lane([last, ...rows], { ...o, name: f.name, dash: "4 3", fc: r4(isoX(rows[0].date)), src: f.source }) : null;
   const RBA = FORECASTS.rba, TSY = FORECASTS.treasury;
   const rbaCpi = RBA.cpi, rbaGap = RBA.cpi.map((r) => ({ date: r.date, v: Math.round((r.v - 2.5) * 10) / 10 }));
+  const tsyGap = TSY.cpi && TSY.cpi.map((r) => ({ date: r.date, v: Math.round((r.v - 2.5) * 10) / 10 }));
+  const tsyCpiLane = fcLane(TSY.cpi, cpiRows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)" });
+  const tsyGapLane = fcLane(tsyGap, X.ausGap && X.ausGap.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)" });
   const inflation = {
-    rate: [au(cpiRows, "Australia"), oecd("oecdCpiMed", "OECD median"), fcLane(rbaCpi, cpiRows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })].filter(Boolean),
-    gap: [au(X.ausGap && X.ausGap.rows, "Australia"), oecd("oecdCpiGap", "OECD median"), fcLane(rbaGap, X.ausGap && X.ausGap.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" })].filter(Boolean),
+    rate: [au(cpiRows, "Australia"), oecd("oecdCpiMed", "OECD median"),
+      lane(X.cashRateSmooth && X.cashRateSmooth.rows, { id: "cashRate", name: "Cash rate, smoothed", abbr: "Rate", color: "var(--grn)", two: true, observed: X.cashRate && X.cashRate.rows.at(-1).v }),
+      fcLane(rbaCpi, cpiRows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }), tsyCpiLane].filter(Boolean),
+    gap: [au(X.ausGap && X.ausGap.rows, "Australia"), oecd("oecdCpiGap", "OECD median"), fcLane(rbaGap, X.ausGap && X.ausGap.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }), tsyGapLane].filter(Boolean),
     rbaFrom: r4(RBA_FROM),
   };
   const living = LIVING.filter((m) => X[m.k]).map((m) => {
@@ -1255,13 +1260,15 @@ export function economyData(D, base, population, history, peers, prices, tax, de
     consumer: { lanes: lanes("consumer"), band: band("consumer"), bandTerms: bandTerms("consumer"), head: consumerHead(M.consumer.polls, D.confDeep.consumer, asOf) },
     business: { lanes: lanes("business"), band: band("business"), bandTerms: bandTerms("business"), head: businessHead(M.business.latest.v, M.nabBusiness.latest.v) },
     inflation: { ...inflation, head: inflationHead(cpiLatest.v),
-      forecastNote: "The RBA’s forecast is its November Statement’s, for inflation over the year to each quarter.",
+      forecastNote: "The RBA’s forecast is its November Statement’s, for inflation over the year to each quarter. Treasury’s is its December 2026 mid-year update’s, for the year to the June quarter of 2027 and 2028; each dashed connector back to the latest official print is only a visual bridge, not an observation. The cash-rate line is the RBA’s monthly Cash Rate Target (F1.1 FIRMMCRT, via DBnomics’ RBA mirror), smoothed with a symmetric 60-day-half-life exponential kernel whose right-edge weights are renormalised; its key reports the unsmoothed latest target.",
       note: med ? "The median OECD country’s was " + f1(med.v) + "% in the year to " + monthYear(med.date.slice(0, 7)) + "." : "" },
     living,
-    jobs: { lanes: [au(X.unemp.rows, "Australia"), oecd("oecdUnempMed", "OECD median"),
+    jobs: { lanes: [au(X.unemp.rows, "Australia"),
+      au(X.youthUnemp && X.youthUnemp.rows, "Youth, aged 15–24", { id: "youth", abbr: "15–24", color: "var(--on)" }),
+      oecd("oecdUnempMed", "OECD median"),
       fcLane(RBA.unemployment, X.unemp.rows.at(-1), RBA, { id: "rbaFc", abbr: "RBA", color: "var(--kb)" }),
-      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December mid-year update’s, as the AFR and ABC reported it, for the June quarter of each year.", head: unempHead(X.unemp.rows),
-      note: umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "" },
+      fcLane(TSY.unemployment, X.unemp.rows.at(-1), TSY, { id: "tsyFc", abbr: "Treasury", color: "var(--bt)", two: true })].filter(Boolean), forecastNote: "The RBA’s forecast is its November Statement’s, for the quarter’s average rate. Treasury’s is its December mid-year update’s, for the June quarter of each year.", head: unempHead(X.unemp.rows),
+      note: "Youth means ages 15–24. Both Australian lines are each age group’s unemployed share of its own labour force. " + (umed ? "The median OECD country’s rate was " + f1(umed.v) + "% in " + monthYear(umed.date.slice(0, 7)) + "." : "") },
   };
 }
 

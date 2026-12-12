@@ -249,7 +249,9 @@ B32_TEN_COLS = ["O_OR_Total", "O_MTG_Total", "R_Tot_Total",
 # by construction — the lane's ex-not-stated basis, 2026-11-10)
 BCP_B42B = ("2011 Census BCP Statistical Areas Level 1 for AUST/AUST/"
             "2011Census_B42B_AUST_SA1_short.csv")
-B42B_COLS = ["P_Unem_look_Tot_Tot", "P_Tot_LF_Tot"]
+B42B_COLS = ["P_Unem_look_Tot_Tot", "P_Tot_LF_Tot",
+             *[f"P_Unem_look_Tot_{b}" for b in ("15_19", "20_24")],
+             *[f"P_Tot_LF_{b}" for b in ("15_19", "20_24")]]
 # the industry picker's nineteen ANZSIC-2006 divisions (the 2026-11-11
 # arc): B43's industry-of-employment-by-age-by-sex P persons block sits
 # across B43C (first eighteen divisions) and B43D (other-services plus
@@ -494,6 +496,8 @@ def load_bcp():
             "hle": HL_ALLOC.get(code, {}).get("e"),
             "labU": None if row42 is None else row42[0],
             "labLF": None if row42 is None else row42[1],
+            # youth numerator/denominator cells, 15–19 plus 20–24
+            "labY": None if row42 is None else list(row42[2:6]),
             # the industry picker's nineteen divisions (B43C/D's
             # persons block; kept beside labour as indn always in
             # IND_KEYS order)
@@ -854,6 +858,9 @@ def shares(rec):
     # status-not-stated by construction
     if rec.get("labLF") is not None:
         out["unemp"] = bounded(rec["labU"], rec["labLF"])
+    if rec.get("labY") is not None:
+        out["uny"] = bounded(rec["labY"][0] + rec["labY"][1],
+                             rec["labY"][2] + rec["labY"][3])
     # the industry picker (2026-11-11): each ANZSIC-2006 division's
     # share of the divisions' stated sum — the print's ID/NS cells
     # never feed the lane
@@ -970,7 +977,7 @@ def main():
                                   "ancn": [0] * len(ANC_KEYS),
                                   "ancns": 0, "ancP": 0,
                                   "hle": 0.0,
-                                  "labU": 0, "labLF": 0,
+                                  "labU": 0, "labLF": 0, "labY": [0] * 4,
                                   "indn": [0] * len(IND_KEYS),
                                   "marvec": [0] * len(MAR_KEYS),
                                   "arrv": [0] * 9, "arrNS": 0,
@@ -1019,6 +1026,8 @@ def main():
         acc["hle"] += r["hle"] or 0.0
         acc["labU"] += r["labU"]
         acc["labLF"] += r["labLF"]
+        for i in range(4):
+            acc["labY"][i] += r["labY"][i]
         for i in range(len(IND_KEYS)):
             acc["indn"][i] += r["indn"][i]
         for i in range(len(MAR_KEYS)):
@@ -1078,6 +1087,7 @@ def main():
                 "ancns": row["ancns"], "ancP": row["ancP"],
                 "hle": row["hle"],
                 "labU": row["labU"], "labLF": row["labLF"],
+                "labY": list(row["labY"]) if row["labY"] is not None else None,
                 "indn": (list(row["indn"]) if row["indn"] is not None
                          else None),
                 "marvec": (list(row["marvec"]) if row["marvec"] is not None
@@ -1130,6 +1140,9 @@ def main():
         for i in range(9):
             nat.setdefault("arrv", [0] * 9)
             nat["arrv"][i] += dv["arrv"][i]
+        for i in range(4):
+            nat.setdefault("labY", [0] * 4)
+            nat["labY"][i] += dv["labY"][i]
         nat["arrNS"] = nat.get("arrNS", 0) + dv["arrNS"]
         nat["profG"] = nat.get("profG", 0) + dv["profG"]
         nat["profP"] = nat.get("profP", 0) + dv["profP"]
@@ -1200,6 +1213,8 @@ def main():
                     for i, k in enumerate(ANC_KEYS)},
             "unemp": (round(nat["labU"] / nat["labLF"], 4)
                       if nat["labLF"] else None),
+            "uny": (round((nat["labY"][0] + nat["labY"][1]) / sum(nat["labY"][2:]), 4)
+                    if sum(nat["labY"][2:]) else None),
             "ind": ({k: round(nat["indn"][i] / sum(nat["indn"]), 4)
                      for i, k in enumerate(IND_KEYS)}
                     if sum(nat["indn"]) else None),

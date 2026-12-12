@@ -137,7 +137,7 @@ def sum_divisions(alloc, sa1, inc):
                                   "ancn": [0] * len(d13.ANC_KEYS),
                                   "ancns": 0, "ancP": 0,
                                   "hle": 0.0,
-                                  "labU": 0, "labLF": 0,
+                                  "labU": 0, "labLF": 0, "labY": [0] * 4,
                                   "indn": [0] * len(d13.IND_KEYS),
                                   "marvec": [0] * len(d13.MAR_KEYS),
                                   "arrv": [0] * 9, "arrNS": 0,
@@ -187,6 +187,8 @@ def sum_divisions(alloc, sa1, inc):
         acc["hle"] += r["hle"] or 0.0
         acc["labU"] += r["labU"]
         acc["labLF"] += r["labLF"]
+        for i in range(4):
+            acc["labY"][i] += r["labY"][i]
         for i in range(len(d13.IND_KEYS)):
             acc["indn"][i] += r["indn"][i]
         for i in range(len(d13.MAR_KEYS)):
@@ -248,6 +250,9 @@ def national_of(divsum):
         nat["arrNS"] = nat.get("arrNS", 0) + dv["arrNS"]
         nat["profG"] = nat.get("profG", 0) + dv["profG"]
         nat["profP"] = nat.get("profP", 0) + dv["profP"]
+        for i in range(4):
+            nat.setdefault("labY", [0] * 4)
+            nat["labY"][i] += dv["labY"][i]
     nat_b = sum(nat[b] for b in d13.BANDS)
     nat_eo = nat["eng"] + nat["oth"]
     nat_fbd = nat["totc"] - nat["cobns"]
@@ -296,6 +301,8 @@ def national_of(divsum):
                 for i, k in enumerate(d13.ANC_KEYS)},
         "unemp": (round(nat["labU"] / nat["labLF"], 4)
                   if nat["labLF"] else None),
+        "uny": (round((nat["labY"][0] + nat["labY"][1]) / sum(nat["labY"][2:]), 4)
+                if sum(nat["labY"][2:]) else None),
         "ind": ({k: round(nat["indn"][i] / sum(nat["indn"]), 4)
                  for i, k in enumerate(d13.IND_KEYS)}
                 if sum(nat["indn"]) else None),
@@ -401,6 +408,7 @@ def main():
                     "ancns": row["ancns"], "ancP": row["ancP"],
                     "hle": row["hle"],
                     "labU": row["labU"], "labLF": row["labLF"],
+                    "labY": list(row["labY"]) if row["labY"] is not None else None,
                     "indn": (list(row["indn"]) if row["indn"] is not None
                              else None),
                     "marvec": (list(row["marvec"]) if row["marvec"]

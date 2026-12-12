@@ -119,6 +119,14 @@ eq(c.national, {
   },
   // the 2026-11-10 labour lane (the 2001 BCP's B 25 read)
   unemp: 0.0739,
+  // 15–24 unemployed over its own stated labour force
+  uny: 0.139,
+  // the industry select lane (the 2001 BCP's B 26B read, ANZSIC-1993)
+  ind: { ag: 0.0399, mining: 0.0089, manuf: 0.1252, utils: 0.0074,
+         constr: 0.069, whole: 0.0541, retail: 0.1501, accom: 0.0506,
+         transport: 0.0439, comms: 0.0183, fin: 0.0387, propbiz: 0.1138,
+         pubadm: 0.0445, educ: 0.0737, health: 0.0997, arts: 0.0251,
+         othersvc: 0.037 },
   // marital over the 15+ stated-status share (B 04 print again)
   mar: { marr: 0.5146, never: 0.315, sep: 0.0343, div: 0.074,
          wid: 0.062 },

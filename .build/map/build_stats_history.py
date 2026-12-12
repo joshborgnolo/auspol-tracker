@@ -558,7 +558,7 @@ def with_demo(doc, year):
                      'y12': dc[8], 'y10less': dc[9], 'atsci': dc[10],
                      'u15': dc[11], 'onepar': dc[12], 'pt': dc[13],
                      'noncit': dc[14], 'bigfam': dc[15], 'hl': dc[16],
-                     'unemp': dc[18],
+                     'unemp': dc[18], 'uny': dc[19],
                      'rel': dv.get('rel'),
                      'ten': dv.get('ten'),
                      'ind': dv.get('ind'),
