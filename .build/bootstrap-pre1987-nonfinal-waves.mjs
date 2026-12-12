@@ -284,6 +284,10 @@ const WAVES = [
     key: "Saulwick",
     note: "The Age Poll (Irving Saulwick and Associates, for The Age), the first survey in its new series: 2,000 voters in every federal electorate asked how they would vote if an election were held the next day, taken on the last two weekends of July 1984 (the date is the last of them) and published in The Age of 11 August 1984 (page 3, newspapers.com, headed 'Poll gives Labor bigger lead over Opposition'): ALP 54, Liberal/NCP 41, Democrats 4, others 1, against the March 1983 election's 49.5, 43.3, 5.0 and 2.2; the age-group columns are ALP 59, 53, 48 for under 35, 35-44 and 45 and over. The article says that in all 49 per cent said they would vote Labor, before the undecided were allocated. No 2PP is printed here, so it is implied by last-election flows (FLOW_ERAS[1983]).",
     src: "Age 1984-08-11 p3 (newspapers.com)" },
+  { bucket: "1987", date: "1987-05-31", firm: "Saulwick", lnp: 46, alp: 47, dem: 6, oth: 1, era: "1984",
+    key: "Saulwick",
+    note: "The Herald Survey (Irving Saulwick and Associates, for the Sydney Morning Herald), taken on the weekends of 23-24 and 30-31 May 1987 (the date is the last of them) and published in the Sydney Morning Herald of 6 June 1987 (page 1, newspapers.com, 'How we would vote'): Labor 47, Liberal 35 and National 11 (Liberal/National 46), Democrats 6, others 1. The don't-knows, about 7 per cent on the first weekend and 5 per cent on the second, were distributed proportionally among the parties; the Liberal and National parties had closed the gap on Labor from nine points a month earlier (April: 51 to 42) to under two. The same table prints September 1986 to April 1987, matching the filed waves. No sample size or 2PP is printed, so the 2PP is implied by last-election flows (FLOW_ERAS[1984]).",
+    src: "SMH 1987-06-06 p1 (newspapers.com)" },
 ];
 const changes = [];
 for (const w of WAVES) {

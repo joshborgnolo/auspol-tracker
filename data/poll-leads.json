@@ -450,6 +450,32 @@
       "published": "1986-03-10",
       "seen": "filed 2026-12-14: SMH 10 Mar 1986 p1 and p5 ('Labor boosts support to 50pc'): Labor 50, L/NP 43, Dem 6, others 1, n 2,000; exact days not printed (dated end of month)",
       "status": "filed"
+    },
+    {
+      "year": 1987,
+      "house": "Herald Survey",
+      "fieldwork": "23-24 and 30-31 May 1987",
+      "published": "1987-06-06",
+      "seen": "filed 2026-12-14 from SMH 6 Jun 1987 p1 ('How we would vote' table, Sep 1986-May 1987): ALP 47, Lib 35, Nat 11, Dem 6, others 1. The table shows the series ran Sep, Oct, Nov 1986, Feb, Mar, Apr, May 1987 only, so there were no Dec 1986 or Jan 1987 waves; SMH 8 May 1987 p4 and p13 are topical (budget cuts)",
+      "status": "filed; Dec 1986-Jan 1987 closed (no waves)"
+    },
+    {
+      "year": 1983,
+      "house": "Saulwick",
+      "seen": "SMH 10 Feb 1983 p17 ('Companies carve up the election booty'): Saulwick said there was no decision yet about polling the current election; no Saulwick/Age/Herald Survey vote wave found in 5 Jan-5 Mar 1983 (Saulwick-word search over the Age and SMH)",
+      "status": "closed: no Saulwick wave in the 1983 campaign found"
+    },
+    {
+      "year": 1974,
+      "house": "Saulwick (The Age Poll)",
+      "seen": "Age 2 Sep 1974 p5 ('Most think inflation dangerous'): a topical Age Poll, n 2,000 in 80 electorates, no fieldwork date printed (likely the Aug 1974 voting wave's sample); Aug and Sep 1974 vote articles' own fieldwork days remain unprinted in anything found",
+      "status": "open"
+    },
+    {
+      "year": "1983-87",
+      "house": "Spectrum Research",
+      "seen": "2026-12-14 name search 'Spectrum Research' 1983-87 in Au papers: SMH 22 Jul 1986 p7 credits the Herald Survey 'conducted by Irving Saulwick and Associates, on this occasion in conjunction with Spectrum Research' (a fieldwork credit, not a separate Spectrum vote poll); other hits (SMH 11 Mar 1984 p2, Age 5 Aug 1983 p2, SMH/Age 28 Mar 1987, SMH 23 Oct 1986 p7, Age 30 Oct 1986 p15) are Herald Survey/Age Poll topicals or the filed Mar 1987 Spectrum wave",
+      "status": "noted; no new vote waves"
     }
   ]
 }
