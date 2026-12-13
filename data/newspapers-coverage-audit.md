@@ -286,3 +286,11 @@ Viewer reads, no downloads. Decisions:
 - 4 Jul 1990 wave (Age 6 Jul p1/p7, 7 Jul p2, 9 Jul p5): p7 table is voting intention by sex and state (national Labor 34, Lib/Nat 42, Democrat 13, Other 11; fieldwork 2 and 4 July, n 1,000). The 7 Jul page is commentary, 9 Jul p5 is surrogacy. Leader readings absent. The repo row has oth 24; the printed split is Dem 13 + Other 11 (not yet split in the row).
 - 22 Aug 1990 wave (Age 24 Aug p3): Budget reaction poll, no leader table. SMH 24 Aug p4 and p12 seen earlier, none federal. Leader readings absent from the pages opened; 25 and 26 Aug pages not opened.
 - Still open (not read this pass): 21 Dec 1992, 27 Feb 1993, 12 Mar 1993 (pre-election, needs hosted page PDF), and the 1 Jun 1994 Downer disapproval figure (Age 6 Jun 1994 p7, image 123071580, needs zoom).
+
+### 1990–2001, Saulwick leader gaps, third pass (2026-12-14)
+
+- 1 Jun 1994 (Age 6 Jun p7, image 123071580): read in the viewer. Text sums printed: Keating approval 32, disapproval 36; Downer approval 29, disapproval 'a low seven per cent', don't-know 33. Filed as `performance-rating-5pt` rows (Keating 32/36/31, Downer 29/7/31; fair read from dark print); cycleApproval 1994-06-01 pm −4, opp +22 (`bootstrap-saulwick-leaders-1988-94.mjs`, 1803ad42).
+- Jul 1990 row split: Age 6 Jul p7 prints Democrat 13 and Other 11 (Labor 34, Lib/Nat 42; fieldwork 2 and 4 Jul); row now dem 13, oth 11, dateStart 1990-07-02. Same split for 2 Aug 1990 (Dem 12, Other 6) and 22 Aug 1990 (Dem 8, Other 8), printed on SMH 25 Aug 1990 p11 (`fix-saulwick-1990-07-lanes.mjs`).
+- Aug 1990 leader readings: SMH 25 Aug p11, Age 25 Aug p16 (voting story, no leader table), Age 26 Aug p18 (baby-boomer feature) read. Absent.
+- 21 Dec 1992: SMH 21 Dec p1 (image 829141463) carries a Hewson article saying his leadership rating 'has fallen to its lowest point in the Herald Saulwick poll', so a leader reading exists for that wave, but the poll's own article/table page was not found; the viewer stalled before SMH 21 Dec inside pages, 23 Dec p1 (829140498) and Age 23 Dec p3 (123349520) could be opened. Open lead, not filed.
+- Not read: 27 Feb 1993 and 12 Mar 1993 (pages listed in poll-leads.json); the Chrome tab stopped loading new pages (renderer frozen), so these remain open.
