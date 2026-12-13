@@ -942,6 +942,194 @@
    "read": "Melbourne column sums to 101 as printed."
   },
   {
+   "id": "saulwick-1989-06",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-06-02",
+   "page": 2,
+   "newspapersId": 123571649,
+   "pdf": "Polls_SMH_1989-06-02_page-2.pdf",
+   "fieldwork": "29 and 31 May 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 37,
+    "liberal": 37,
+    "national": 7,
+    "coalition": 44,
+    "democrat": 10,
+    "other": 9
+   },
+   "groups": {
+    "Men": [
+     40,
+     35,
+     8,
+     43,
+     9,
+     8
+    ],
+    "Women": [
+     34,
+     39,
+     6,
+     45,
+     11,
+     9
+    ],
+    "Blue collar": [
+     44,
+     31,
+     8,
+     39,
+     9,
+     8
+    ],
+    "White collar": [
+     31,
+     44,
+     7,
+     51,
+     11,
+     7
+    ],
+    "Melbourne": [
+     45,
+     33,
+     2,
+     35,
+     11,
+     9
+    ],
+    "Sydney": [
+     42,
+     35,
+     2,
+     37,
+     10,
+     12
+    ]
+   },
+   "read": "Fieldwork from the 'About the poll' box (1,000 voters, Monday and Wednesday nights). Women and Sydney columns sum to 99 and 101 as printed."
+  },
+  {
+   "id": "saulwick-1989-07",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-07-07",
+   "page": 4,
+   "newspapersId": 121029572,
+   "pdf": "Polls_SMH_1989-07-07_page-4.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 32,
+    "liberal": 34,
+    "national": 6,
+    "coalition": 40,
+    "democrat": 14,
+    "other": 13
+   },
+   "groups": {
+    "Men": [
+     35,
+     35,
+     4,
+     39,
+     13,
+     13
+    ],
+    "Women": [
+     29,
+     34,
+     8,
+     42,
+     15,
+     14
+    ],
+    "Blue collar": [
+     42,
+     24,
+     3,
+     27,
+     13,
+     18
+    ],
+    "White collar": [
+     29,
+     37,
+     6,
+     43,
+     16,
+     13
+    ],
+    "Melbourne": [
+     39,
+     37,
+     2,
+     39,
+     12,
+     11
+    ],
+    "Sydney": [
+     29,
+     37,
+     2,
+     39,
+     17,
+     16
+    ]
+   },
+   "read": "Total column sums to 99 as printed; white collar, Melbourne and Sydney to 101."
+  },
+  {
    "id": "saulwick-1989-08",
    "pollster": "Saulwick",
    "paper": "The Sydney Morning Herald",
@@ -1182,6 +1370,154 @@
     ]
    },
    "read": "Printed Sydney Liberal+National 41 equals 37+4."
+  },
+  {
+   "id": "saulwick-1989-11",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-11-03",
+   "page": 1,
+   "newspapersId": 123603935,
+   "pdf": "Polls_SMH_1989-11-03_page-1.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 36,
+    "liberal": 37,
+    "national": 6,
+    "coalition": 43,
+    "democrat": 11,
+    "other": 10
+   },
+   "groups": {
+    "Blue collar": [
+     38,
+     31,
+     8,
+     39,
+     10,
+     12
+    ],
+    "White collar": [
+     32,
+     38,
+     7,
+     45,
+     12,
+     12
+    ],
+    "Melbourne": [
+     32,
+     47,
+     2,
+     49,
+     11,
+     8
+    ],
+    "Sydney": [
+     38,
+     34,
+     2,
+     36,
+     15,
+     12
+    ]
+   },
+   "read": "No men/women columns on this table, so nothing goes to the group-history store. Page 1 of the SMH."
+  },
+  {
+   "id": "saulwick-1989-12",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-12-08",
+   "page": 4,
+   "newspapersId": 123465553,
+   "pdf": "Polls_SMH_1989-12-08_page-4.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 37,
+    "liberal": 33,
+    "national": 6,
+    "coalition": 39,
+    "democrat": 14,
+    "other": 10
+   },
+   "groups": {
+    "Men": [
+     41,
+     34,
+     5,
+     39,
+     12,
+     9
+    ],
+    "Women": [
+     34,
+     32,
+     7,
+     39,
+     17,
+     11
+    ],
+    "Blue collar": [
+     41,
+     26,
+     6,
+     32,
+     14,
+     12
+    ],
+    "White collar": [
+     35,
+     35,
+     6,
+     41,
+     14,
+     9
+    ]
+   },
+   "read": "Printed headings are Male and Female; no city columns. Men and Women columns sum to 101, blue and white collar to 99."
   },
   {
    "id": "acnielsen-2000-02",
@@ -1981,53 +2317,53 @@
    },
    "textOnly": "SA, WA and Tasmania are in the text only: WA Government 46.9, Labor 41.1; Tasmania (very small sample) Labor 50.9, Government parties 45.8. National Nov 1976 allocated shares (p1 and p4): Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7. Read from the page image in the viewer (no PDF downloaded: the site refused further downloads); the NSW, Vic and Qld columns were legible at viewer zoom; a dash in the Dec 75 DLP/AP cells is null here."
   },
- {
-  "id": "agepoll-1976-11-text-groups",
-  "pollster": "Age Poll (ASRB)",
-  "paper": "The Age",
-  "published": "1976-12-04",
-  "page": 4,
-  "newspapersId": 828528195,
-  "pdf": null,
-  "question": "Federal voting intention by sex and occupation, printed in the text only (no table); Nov 1976",
-  "dims": {
-   "sex": [
-    "Men",
-    "Women"
+  {
+   "id": "agepoll-1976-11-text-groups",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1976-12-04",
+   "page": 4,
+   "newspapersId": 828528195,
+   "pdf": null,
+   "question": "Federal voting intention by sex and occupation, printed in the text only (no table); Nov 1976",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "collar": [
+     "White-collar",
+     "Blue-collar"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lib_ncp"
    ],
-   "collar": [
-    "White-collar",
-    "Blue-collar"
-   ]
-  },
-  "parties": [
-   "alp",
-   "lib_ncp"
-  ],
-  "overall": {
-   "alp": 43.9,
-   "lib_ncp": 49.0
-  },
-  "groups": {
-   "Men": [
-    45.2,
-    47.5
-   ],
-   "Women": [
-    42.5,
-    50.6
-   ],
-   "White-collar": [
-    29.3,
-    62.6
-   ],
-   "Blue-collar": [
-    56.7,
-    36.9
-   ]
-  },
-  "read": "Read at viewer zoom from the text under the state table on Age 4 Dec 1976 p4. Overall line is the don't-knows-distributed result (Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7, others 2.3). Sex and occupation shares as printed. No age table (age in words: government strongest among those aged 60+ 53.5, 35-44 50.5). Fits DEMO_SETS sex only; blue/white collar is not a live class. No PDF hosted, so not in tables."
- }
+   "overall": {
+    "alp": 43.9,
+    "lib_ncp": 49.0
+   },
+   "groups": {
+    "Men": [
+     45.2,
+     47.5
+    ],
+    "Women": [
+     42.5,
+     50.6
+    ],
+    "White-collar": [
+     29.3,
+     62.6
+    ],
+    "Blue-collar": [
+     56.7,
+     36.9
+    ]
+   },
+   "read": "Read at viewer zoom from the text under the state table on Age 4 Dec 1976 p4. Overall line is the don't-knows-distributed result (Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7, others 2.3). Sex and occupation shares as printed. No age table (age in words: government strongest among those aged 60+ 53.5, 35-44 50.5). Fits DEMO_SETS sex only; blue/white collar is not a live class. No PDF hosted, so not in tables."
+  }
  ],
  "notGroupTables": [
   {
