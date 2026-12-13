@@ -55,10 +55,23 @@ Gaps are runs of more than 37 days between consecutive rows of the house. Long g
 - Newspoll federal waves for 1989–91 and the Jun–Jul 1990 window (The Australian is not held).
 - Any Australian poll dated 2002 or later.
 
+## Follow-up round (Australian-only filter, pages opened)
+
+The result list shows only the first 10 hits and does not paginate, so searches were narrowed by date and by the `country=au` URL parameter.
+
+| Search | Hits | What the pages were |
+|---|---|---|
+| `"AGB McNair" poll`, 1990-04 to 1991-12, Australia only | 8 pages: SMH 12 Dec 1991 p27, SMH 21 Dec 1990 p10, Age 1 Apr 1990 p14, SMH 29 Apr 1991 p2, SMH 17 Dec 1990 p23, SMH 10 Aug 1990 p27, SMH 19 Jul 1990 p35, SMH 21 Nov 1991 p6 | Opened Apr 1991 p2 (anti-abortion survey), Nov 1991 p6 (Spastic Centre disability poll), Dec 1990 p23 (media column). Each is a commissioned opinion survey or running-text mention, not a voting-intention or leader wave. Age 1 Apr 1990 p14 is a commentary on polling. The remaining four were not opened. |
+| `Newspoll`, 1991-05-20 to 1991-06-29, Australia only | the same six pages as above | Result-card snippets read: Age 27 May p10 (a Newspoll in The Australian "with a two-percentage-point" gap, i.e. a reference to a wave, no table), SMH 27 May p6 (election post-mortem), SMH 3 Jun p7 (Newspoll for the Melbourne Sun on Kennett and Kirner, a Victorian state poll). No federal Newspoll table is printed. |
+| `Nielsen poll`, 1996-08-26 to 1996-10-05, Australia only | SMH 29 Aug 1996 p4, Age 16 Sep 1996 p20 | Both opened: a Juanita Nielsen inquiry story and a court list. No poll. |
+| `Nielsen poll`, 1997-02-17 to 1997-04-12, Australia only | SMH 7 Mar p22, 25 Feb p38, 10 Apr p37, 8 Apr p22 | Opened 25 Feb (court list) and 8 Apr (column). 7 Mar and 10 Apr not opened. No poll found. |
+
+Result: no new wave was found, so nothing was filed this round. The six orphaned assets were removed in a separate commit after `check-asset-refs --tree HEAD` and `test-downloads` passed.
+
 ## Not done
 
-- Opening every hit for the AGB McNair 1990–91 and Newspoll 1991 searches.
-- Single-month searches for every ACNielsen gap (1996–2001).
+- Four of the eight AGB McNair 1990–91 pages, and hits past the first ten (the list does not paginate).
+- Single-month searches for the ACNielsen gaps from May 1997 to 2001, and two unopened pages in the Feb–Apr 1997 search.
 - A month-by-month leader-rating sweep for every house family.
 - Quadrant gaps before 1993.
 
