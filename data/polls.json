@@ -22178,13 +22178,15 @@
         "alp": 34,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 13,
         "dlp": null,
-        "oth": 24,
+        "oth": 11,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "dateStart": "1990-07-02",
+        "sourceNote": "The Age 6 Jul 1990 p7 (Saulwick Age Poll, telephone, 2 and 4 Jul 1990, 1,000 voters): national Labor 34, Lib/Nat 42, Democrat 13, Other 11 (Other = independents and others, as printed); previously filed with Democrat + Other as 24."
       },
       {
         "date": "1990-07-11",
@@ -22226,13 +22228,14 @@
         "alp": 35,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 12,
         "dlp": null,
-        "oth": 18,
+        "oth": 6,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 12, Other 6 as printed; previously filed with Democrat + Other lumped as 18."
       },
       {
         "date": "1990-08-08",
@@ -22263,13 +22266,14 @@
         "alp": 35,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": 16,
+        "oth": 8,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "The Sydney Morning Herald 25 Aug 1990 p11 (Saulwick Herald Poll): Democrat 8, Other 8 as printed; previously filed with Democrat + Other lumped as 16."
       },
       {
         "date": "1990-08-26",
@@ -62205,6 +62209,14 @@
         "oppNet": 19,
         "pmPpm": 32,
         "oppPpm": 38
+      },
+      {
+        "date": "1994-06-01",
+        "firm": "Saulwick",
+        "pmNet": -4,
+        "oppNet": 22,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1994-06-08",
