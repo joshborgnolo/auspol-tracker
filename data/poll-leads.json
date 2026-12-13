@@ -815,6 +815,18 @@
       "seen": "2026-12-14",
       "source": "newspapers.com search '\"ACNielsen poll\" Labor Coalition men women \"18-24\"' 1996-2001 (not read: downloads blocked)",
       "why": "Candidate group-table pages, with the store's ACNielsen wave each probably carries: SMH 26 Dec 1998 p12 (828744098, no store wave near it), Age 2 Mar 1999 p6 (122915239, wave 1999-02-27), SMH 13 Mar 1999 p7 (123770596, none), SMH 26 Mar 1999 p9 (123437643, none), Age 22 May 1999 p40 (123070594, wave 1999-05-16), SMH 25 May 1999 p4 (829496079), SMH 7 Jun 1999 p1 (829677630, wave 1999-06-05), SMH 22 Jul 1999 p4 (829678278, wave 1999-07-18), SMH 12 Oct 1999 p1 (119689750) and 13 Oct p10 (119691699, wave 1999-10-10), SMH 14 Aug 2001 p6 (121727712, wave 2001-08-12), SMH 25 Sep 2001 p6 (121716293, wave 2001-09-23), SMH 23 Oct 2001 p8 (121733899, wave 2001-10-21). Store ACNielsen months with no wave: Jan-Apr 1996, Mar and Sep-Nov 1996 partly, Jan 1999 and Mar 1999 (a 1999-03-13/26 page may be a Newspoll or state table), Dec 1999 (1999-12-05 present), Jan 2000."
+    },
+    {
+      "house": "ACNielsen (SMH/Age)",
+      "seen": "2026-12-14",
+      "source": "SMH 13 Mar 1999 p7, 26 Mar 1999 p9, 25 May 1999 p4, 26 Dec 1998 p12 (read in the viewer)",
+      "why": "All four are the Herald/ACNielsen NSW state-election series (Kogarah marginal-seat poll 13 Mar; 'Election 99' statewide table with sex, age and region 26 Mar; Carr v Chikarovski 25 May; NSW voting intention and leadership 26 Dec 1998), not federal polls, so no missing federal wave. The 26 Mar 1999 table (Mar 22-24, sample statewide, columns Total, Sydney, rest of NSW, men, women, 18-24/25-39/40-54/55+) is a state group table worth hosting if NSW state polls are ever filed. Federal ACNielsen waves for 1999-2001 near the other leads (Age 2 Mar, 22 May, SMH 7 Jun, 22 Jul, 12-13 Oct 1999; SMH 14 Aug, 25 Sep, 23 Oct 2001) already have store rows; those pages remain group-table candidates for the download queue."
+    },
+    {
+      "house": "McNair Anderson",
+      "seen": "2026-12-14",
+      "source": "Age 5 Mar 1983 p14 table; SMH 5 Mar 1983 p6 opened",
+      "why": "Decision: the store's 1983-02-13 McNair row (51/45/4) stays. The Age's 'What the polls show' column 5-6/12-13 Feb prints 51/43/6, which cannot be assigned to a fieldwork date from that table, and SMH 5 Mar 1983 p6 holds a Gallup voting-intention table, not the McNair series. A McNair release of 12-13 Feb in an SMH 14-15 Feb 1983 copy would settle it."
     }
   ]
 }
