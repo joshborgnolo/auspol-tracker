@@ -4199,6 +4199,86 @@
     ]
    },
    "read": "Saulwick Age Poll (federal). Printed table columns Men, Women, Vic, NSW; the Total column is read from the pie chart (Labor 40, Lib/Nat 43, Democrat 5, Independent 10, Other 2). Lib/Nat is not split. 'High point for federal Labor': first-preference Labor 40 (37.3 before the undecided are distributed, per the text), Coalition 43. Poll row had Democrat + independents + other lumped as 17; now Democrat 5 and independents + other as 12."
+  },
+  {
+   "id": "saulwick-1992-12",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1992-12-07",
+   "page": 4,
+   "newspapersId": 120485691,
+   "pdf": "Polls_Age_1992-12-07_page-4.pdf",
+   "fieldwork": "1 and 2 December 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 44,
+    "liberal": null,
+    "national": null,
+    "coalition": 39,
+    "democrat": 4,
+    "independent": 8,
+    "other": 5
+   },
+   "groups": {
+    "Men": [
+     45,
+     null,
+     null,
+     41,
+     3,
+     7,
+     4
+    ],
+    "Women": [
+     42,
+     null,
+     null,
+     37,
+     6,
+     9,
+     6
+    ],
+    "Victoria": [
+     46,
+     null,
+     null,
+     40,
+     3,
+     6,
+     5
+    ],
+    "NSW": [
+     44,
+     null,
+     null,
+     37,
+     5,
+     10,
+     3
+    ]
+   },
+   "read": "Saulwick Age Poll (federal). Printed table columns Men, Women, Vic, NSW; the Total column is read from the pie chart (Labor 44, Lib/Nat 39, Independent 8, Other 5) and the text ('44 per cent of the primary vote, to the Liberal-National parties' 39'); Democrat 4 is the remainder (matches the store row). Lib/Nat is not split. 'Victoria, and women, put federal ALP ahead'. Poll row had Democrat + independents + other lumped as 17; now Democrat 4 and independents + other as 13."
   }
  ],
  "noGroupTable": [
