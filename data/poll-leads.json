@@ -911,6 +911,12 @@
       "seen": "2026-12-14",
       "source": "newspapers.com ids",
       "why": "Done and hosted (c4812656, e4fb197d): Saulwick Mar, Apr, Jun, Aug, Sep, Oct, Nov 1991 and Feb, Apr 1992 tables with Democrat split on the poll rows. Still to download, read and file (page ids, quoted-phrase 'How you would vote' search): SMH 1 Jun 1992 p7 120267463 (wave 1992-05-28); Age 4 Jul 1992 p4 120433925 / 6 Jul p9 120440484 (1992-07-02); SMH 3 Aug 1992 p2 120314617 (1992-07-30); SMH 7 Sep 1992 p2 120311632 (1992-09-03); Age 2 and 4 Nov 1992 p17/p16 123279788/123280585 (1992-10-29; 1992-10-02 unlocated); Age 5 Dec 1992 p11 120480142 (1992-12-02); Age 1 Feb 1993 p4 120455440 (1993-01-28); SMH 1 Mar 1993 p1 120084605 / Age p15 120498078 (1993-02-27); Age 5 Jul 1993 p6 121092455 (1993-07-01); Age 2 Aug 1993 p6 120730303 (1993-07-28); Age 4 Sep 1993 p4 120741826 (1993-09-01); Age 13 Sep 1993 p5 120758018, 2 Oct 1993 p1 122556155 / 4 Oct p5 122559394 (1993-09-28); Age 29 Oct 1993 p2 124655566 (1993-10-27); 1993-12-01 and all 1994 waves not yet searched. Also unplaced: 1991-05-02 federal wave (SMH 4 May 1991 p1/p7 are the NSW state poll). Downloads were rate-limited after about six in six minutes; roughly 60 s gaps."
+    },
+    {
+      "house": "Saulwick Age Poll Victoria state voting intention, 1-2 Jul 1992",
+      "seen": "2026-12-14",
+      "source": "The Age 4 Jul 1992 p4 (id 120433925)",
+      "why": "State poll (Kirner 21% Labor v Coalition 52%, leaders' ratings, 600 voters), not federal; unfiled. Host and file as a Victorian state series if state polls are in scope. Filed: Saulwick federal waves May, Jul, Jul-30 and Sep 1992 (42ef441a and the next push)."
     }
   ]
 }

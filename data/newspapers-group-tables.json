@@ -3805,6 +3805,320 @@
     ]
    },
    "read": "Printed columns Total, Men, Women, NSW, Vic, with an Independent row. Footnote: the 8 per cent who did not know or would vote informal were distributed proportionally. 'Labor languishing at 29%': Coalition 46 to Labor 29. Poll row had Democrat + independents + other lumped; now Democrat 7 and independents + other as 18."
+  },
+  {
+   "id": "saulwick-1992-07",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1992-07-06",
+   "page": 9,
+   "newspapersId": 120440484,
+   "pdf": "Polls_Age_1992-07-06_page-9.pdf",
+   "fieldwork": "1 and 2 July 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 33,
+    "liberal": null,
+    "national": null,
+    "coalition": 43,
+    "democrat": 7,
+    "independent": 14,
+    "other": 3
+   },
+   "groups": {
+    "Men": [
+     34,
+     null,
+     null,
+     46,
+     5,
+     13,
+     3
+    ],
+    "Women": [
+     31,
+     null,
+     null,
+     40,
+     10,
+     16,
+     3
+    ],
+    "Victoria": [
+     28,
+     null,
+     null,
+     46,
+     7,
+     15,
+     4
+    ],
+    "NSW": [
+     36,
+     null,
+     null,
+     38,
+     6,
+     18,
+     3
+    ]
+   },
+   "read": "Saulwick Age Poll (federal). The printed table has columns Men, Women, Vic, NSW only; the Total column is read from the pie chart (Labor 33, Lib/Nat 43, Independent 14, Other 3) and the text ('43 per cent ... 10 points more than Labor (33)'). The pie's Democrat label is not legible, so Democrat 7 is the remainder of 100 and may be 6 to 8. Lib/Nat is not split. 'Labor gains, coalition still leads'. Poll row had Democrat + independents + other lumped as 24."
+  },
+  {
+   "id": "saulwick-1992-08",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-08-03",
+   "page": 2,
+   "newspapersId": 120314617,
+   "pdf": "Polls_SMH_1992-08-03_page-2.pdf",
+   "fieldwork": "29 and 30 July 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Women",
+     "Men"
+    ],
+    "state": [
+     "NSW"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 32,
+    "liberal": 41,
+    "national": 4,
+    "coalition": 45,
+    "democrat": 8,
+    "independent": 10,
+    "other": 5
+   },
+   "groups": {
+    "Women": [
+     31,
+     38,
+     5,
+     43,
+     8,
+     11,
+     6
+    ],
+    "Men": [
+     33,
+     43,
+     5,
+     48,
+     7,
+     9,
+     3
+    ],
+    "18-24": [
+     37,
+     36,
+     6,
+     42,
+     7,
+     9,
+     6
+    ],
+    "25-39": [
+     35,
+     33,
+     4,
+     38,
+     10,
+     11,
+     7
+    ],
+    "40-54": [
+     29,
+     43,
+     4,
+     46,
+     7,
+     12,
+     5
+    ],
+    "55+": [
+     27,
+     51,
+     5,
+     56,
+     7,
+     9,
+     2
+    ],
+    "NSW": [
+     36,
+     37,
+     6,
+     42,
+     7,
+     11,
+     3
+    ]
+   },
+   "read": "Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, with an Independent row. 'Libs still ahead of Labor as fluctuations level out': Coalition 45 to Labor 32, a 13-point lead. Poll row had Democrat + independents + other lumped as 23; now Democrat 8 and independents + other as 15."
+  },
+  {
+   "id": "saulwick-1992-09",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-09-07",
+   "page": 2,
+   "newspapersId": 120311632,
+   "pdf": "Polls_SMH_1992-09-07_page-2.pdf",
+   "fieldwork": "2 and 3 September 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Women",
+     "Men"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 30,
+    "liberal": 41,
+    "national": 6,
+    "coalition": 47,
+    "democrat": 6,
+    "independent": 12,
+    "other": 5
+   },
+   "groups": {
+    "Women": [
+     27,
+     41,
+     5,
+     46,
+     10,
+     12,
+     5
+    ],
+    "Men": [
+     33,
+     41,
+     6,
+     47,
+     3,
+     13,
+     4
+    ],
+    "18-24": [
+     27,
+     34,
+     9,
+     43,
+     9,
+     12,
+     8
+    ],
+    "25-39": [
+     34,
+     34,
+     3,
+     37,
+     8,
+     15,
+     5
+    ],
+    "40-54": [
+     27,
+     43,
+     9,
+     52,
+     5,
+     13,
+     3
+    ],
+    "55+": [
+     28,
+     52,
+     5,
+     57,
+     3,
+     9,
+     3
+    ],
+    "NSW": [
+     35,
+     40,
+     4,
+     44,
+     4,
+     14,
+     3
+    ],
+    "Victoria": [
+     25,
+     46,
+     3,
+     49,
+     8,
+     14,
+     3
+    ]
+   },
+   "read": "Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, Vic, with an Independent row. 'Coalition increases gap between it and Labor': Coalition 47 to Labor 30, a 17-point lead, the best Coalition result since June. Poll row had Democrat + independents + other lumped as 23; now Democrat 6 and independents + other as 17."
   }
  ],
  "noGroupTable": [

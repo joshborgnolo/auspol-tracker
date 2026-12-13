@@ -23815,13 +23815,14 @@
         "alp": 33,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 7,
         "dlp": null,
-        "oth": 24,
+        "oth": 17,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Age Poll, 1 and 2 July 1992, 1,000 voters by telephone. The Age 6 Jul 1992 p9 (id 120440484) prints Labor 33, Liberal/National 43, Independent 14, other 3 (pie chart); Democrat 7 is the remainder, not printed legibly."
       },
       {
         "date": "1992-07-12",
@@ -23896,13 +23897,14 @@
         "alp": 32,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": 23,
+        "oth": 15,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Herald Poll, 29 and 30 July 1992, 1,000 voters by telephone. SMH 3 Aug 1992 p2 (id 120314617) prints Labor 32, Coalition 45 (Liberal 41, National 4), Democrat 8, Independent 10, other 5."
       },
       {
         "date": "1992-08-02",
@@ -24001,13 +24003,14 @@
         "alp": 30,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 6,
         "dlp": null,
-        "oth": 23,
+        "oth": 17,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Herald Poll, 2 and 3 September 1992, 1,000 voters by telephone. SMH 7 Sep 1992 p2 (id 120311632) prints Labor 30, Coalition 47 (Liberal 41, National 6), Democrat 6, Independent 12, other 5."
       },
       {
         "date": "1992-09-06",
