@@ -276,3 +276,13 @@ Not done: SMH 12 Dec 1977 p15 and p18 (ids 126179278, 126179240) were located bu
 
 ### 1990–2001, AGB McNair 1995–96, ACNielsen Apr 1998, Dec 1996–Jan 1997 (2026-12-14)
 Four Herald-AGB McNair weekend waves of the 1996 campaign (Feb 2–4, 9–11, 16–18, 23–25) were missing from cyclePolls and are filed from the SMH 1 Mar 1996 p28 table (`.build/bootstrap-agb-1996-campaign-waves.mjs`). AGB asked preferred PM only in Jan 1995 and Jan–Feb 1996, so no leader-approval reading exists to file for those months; ACNielsen Apr 1998 (SMH 21 Apr p4) is already filed and its Howard/Beazley performance lines are dashes for April; the eight Dec 1996–Jan 1997 hits are sport and gossip pages. Still open: the remaining Saulwick waves 1990 Mar/Jul/Aug/Oct, 1992-12-21, 1993-02-27, 03-12, 1994-06-01 (the Mar 1 1990 p4 Saulwick piece is life-satisfaction from the Feb 5 and 7 wave already filed); the Chrome extension dropped repeatedly during this pass.
+
+### 1990–2001, Saulwick leader gaps, second pass (2026-12-14)
+
+Viewer reads, no downloads. Decisions:
+
+- 9 Mar 1990 wave (SMH 12 Mar p7, image 122671014): lower half read; voting-intention and preference text only, no leader table. Leader readings absent.
+- 23 Mar 1990 wave (SMH 24 Mar p11, image 126015213): voting-intention table and trends (Labor 40, Lib/Nat 39, Democrat 15, Other 5), 2PP Labor 53.6; no leader table on the page. Leader readings absent from p11; p1 not re-opened.
+- 4 Jul 1990 wave (Age 6 Jul p1/p7, 7 Jul p2, 9 Jul p5): p7 table is voting intention by sex and state (national Labor 34, Lib/Nat 42, Democrat 13, Other 11; fieldwork 2 and 4 July, n 1,000). The 7 Jul page is commentary, 9 Jul p5 is surrogacy. Leader readings absent. The repo row has oth 24; the printed split is Dem 13 + Other 11 (not yet split in the row).
+- 22 Aug 1990 wave (Age 24 Aug p3): Budget reaction poll, no leader table. SMH 24 Aug p4 and p12 seen earlier, none federal. Leader readings absent from the pages opened; 25 and 26 Aug pages not opened.
+- Still open (not read this pass): 21 Dec 1992, 27 Feb 1993, 12 Mar 1993 (pre-election, needs hosted page PDF), and the 1 Jun 1994 Downer disapproval figure (Age 6 Jun 1994 p7, image 123071580, needs zoom).
