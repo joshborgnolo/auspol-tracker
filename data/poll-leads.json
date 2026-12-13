@@ -632,6 +632,12 @@
       "seen": "2026-12-13",
       "source": "newspapers.com SMH/Age pages opened one by one",
       "why": "Voting-wave pages carry no leader table: SMH 19 Feb 1983 p6 (APOP, ANOP, Spectrum, Morgan voting), SMH 5 Mar 1983 p2 (poll-trend chart), Age 5 Mar 1983 p14 (Morgan and Gallup voting), SMH 17 Oct 1980 p1 (US Carter/Reagan Gallup; Age 54.2 Labor box), Age 15 Nov 1984 p1 (Spectrum 49/38, Herald Gallup 53/38) and SMH 15 Nov 1984 p1 (Peacock launch). Spectrum word-hits are noise: Age 14 Sep 1984 p5 (political spectrum), SMH 27 Feb 1984 p14 (IBM research), SMH 23 Apr 1986 p50 (jobs ads); Age 14 Sep 1984 p18, Age 23 Apr 1986 p12, Age 17 Sep 1983 p150 and SMH 1 Jun 1978 p3 could not be re-found by date (single-day searches return only other papers). Age 15 Mar 1984 p18 is a Morgan Gallup poll on wage-accord awareness, not leaders. Searches 'dissatisfied Hawke Gallup' 1983-86 gave only SMH 7 and 3 Mar 1983, 20 Oct 1984, 13 Jun and 28 Aug 1986: none a leader poll. Search is page-level AND on loose word matches ('satisfied Hawke poll' 1983-86 returned election, budget and letters pages), so it cannot confirm absence: the Bulletin Morgan leader ratings stay the likeliest unindexed home for 1983-86 approval figures."
+    },
+    {
+      "house": "McNair Anderson / Gallup (SMH)",
+      "seen": "2026-12-13",
+      "source": "SMH 21 Jul 1985 p2 'PM's support plunges' (newspapers.com id 121141153)",
+      "why": "Voting wave filed (1985-07-14). The article prints Hawke approval 53 (down 7) and Peacock 51 (up 1) with no disapprove or net, so no leader row is filed; look for a companion table. Also swept with no new leader tables: SMH 22 Oct 1978 p23 (Fraser 35 approve, Hayden 56, no disapprove), SMH 18 Aug 1979 p1, SMH 21 Sep 1980 p2, SMH 5 Mar 1983 p1 (voting only)."
     }
   ]
 }
