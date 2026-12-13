@@ -405,3 +405,9 @@ Eleventh pass, part three (McNair Anderson 1986-87, SMH): 'McNair Anderson poll 
 - 1984 Jan–Jul: SMH 5 Feb p16, 17/20 Feb, 4/8/15/21/23 Mar are Morgan Gallup or the NSW state poll; no federal APOP wave.
 - 1987 (Jan–Jun): "Gallup" pages 2 Jan p9, 21 Feb p26, 1 Apr p1, 5/7/12/17/19/26 Jun are Morgan-Gallup, UK Gallup or Cameron's research; the 19 and 26 Jun 'What this week's polls say' tables list Newspoll, Morgan-Gallup, Saulwick and the Advertiser poll, no McNair Anderson. No APOP voting-intention print after Dec 1985 was found.
 - 1983 early-March and Nov–Dec 1984 'poll of polls' graphics: searches ('polls' Gallup Spectrum Saulwick, 1983-02-20..03-04 and 1984-11-01..12-12) returned no pages.
+
+## Fifteenth pass (Aug 1987–1989 houses lists, March 1985)
+
+- Aug–Dec 1987 and 1988–89: McNair Anderson hits are NSW state or issue polls (SMH 14 Aug 1987 p2 Darling Harbour; 23 Feb 1988 p4 and 21 Mar 1988 p8 NSW state election; 19 May 1988 p1 tertiary fees; 1 Jun 1988 p7 ANOP; 7 Jul 1989 p7 SBS audience; 9 Dec 1989 p6 radio ratings). No federal McNair/APOP voting intention was found after Dec 1985. Stored 1987 (from 15 Jul)–1989 houses: Morgan, Newspoll, Saulwick, Quadrant.
+- 'This week's polls say' tables are indexed only for June 1987 (SMH 19 and 26 Jun, list Newspoll, Morgan-Gallup, Saulwick, Advertiser); for 1988–89 the phrase returned only SMH 21 Mar 1988 p8 (NSW) and 10 Aug 1989 p10 (Morgan Gallup, Coalition 43 v ALP 44, already a Morgan wave). Morgan 24 Feb and 29 Sep 1988 pages are Morgan waves.
+- March 1985 Gallup wave: Sundays 3, 10, 17, 24, 31 Mar and Mondays/Tuesdays after searched ('Gallup poll' by three-day window, 'Gallop'): 17 Mar p16 (US poll), 24 Mar p16 and 25 Mar p41 (Morgan), 26 Mar p6 (NSW police), 31 Mar p44 (1981 Morgan) only. The March wave the May 1985 report cites is not in the index text.
