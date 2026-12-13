@@ -196,3 +196,27 @@ Filed to data/polls.json: nothing. Unfinished: the Saulwick leader rows (needs P
 | Page | Outcome |
 |---|---|
 | SMH 5 Feb 1988 p3 (121098875), Age 16 Mar 1988 p4 (120542392), Age 6 May 1988 p4 (120624238) | News stories (ALP secretary race, Queensland inquiry), no poll table; the 1988-02-02, 03-15 and 05-04 Saulwick waves still have no leader reading found. Age 6 Apr 1985 pp1, 4 is the 1985-03-31 voting wave already filed (Mar 1983/Dec 1984/Mar 1985 columns, no leader table); Age 30 Apr 1985 p3 is the Vietnam-war topical. **Unclosed:** about 24 Saulwick waves with voting but no leader reading (list in the 1985–89 rows above); the group-tables evidence file already holds the Aug–Oct 1988 tables. |
+
+### 1972–1989, Saulwick leader-gap sweep (2026-12-13)
+
+Method: for each wave without a leader row, the SMH/Age publication week was searched for `"Herald Survey" Hawke`, and year windows for `Hawke Howard "very poor" "very good"` (which surfaces the 5-point rating tables); every hit page was opened. **Most of the 24 "gaps" were not gaps**: the readings were already filed, but on month-middle dates (`printed-month`) rather than the wave dates.
+
+| Wave(s) | Finding | Action |
+|---|---|---|
+| 1985-06-30, 08-31, 09-29 | Already filed as 06-23, 08-15, 09-15 from the trend table (SMH 8 Oct 1985 p3, Age 8 Oct p5: Hawke Nov84/Jun/Aug/Sep, Peacock Nov84/Jun/Aug, Howard Sep) | dates moved to the wave dates (`.build/fix-saulwick-1985-approval-dates.mjs`) |
+| 1985-03-31, 04-28, 05-26, 07-28, 11-30 | The Oct 1985 table lists only Nov 84, June, Aug, Sep columns; the May/Jun/Aug and Dec 1985 Herald Survey reports (SMH 7 May p4, 3 Jun p4, 6 Aug p1, 16 Dec p3 and the follow-up topicals) carry tax-mix, pension, Australia Card-type topicals, no leader table | **genuinely absent** |
+| 1986-04-27, 07-27, 11-30 | Already filed as 04-15, 07-15, 11-15 (Age 6 May 1986 p19 'last two weekends of April'; Age 4 Aug p5 July v April; Age 8 Dec p3 late Nov) | dates moved |
+| 1986-05-25, 06-29, 09-28, 10-26 | The Age 4 Aug 1986 table is July v April only; the 8 Dec 1986 text compares Nov with the Sep-8 poll as the previous reading | **genuinely absent** (no leader question) |
+| 1987-02-28, 03-29 | Already filed as 02-15, 03-15 (Age 9 Mar 1987 p4; Age 6 Apr 1987 p5; SMH 14 Mar 1988 'a year ago' column equals the Feb 1987 row) | dates moved |
+| 1987-04-26 | Age 6 Jun 1987 p4 prints 'today' (May) and 'three months ago' (March) only | **genuinely absent** |
+| 1987-09-02 | SMH 5 Sep 1987 p4 text: approval Hawke 45 (48 on election eve), Howard 29 (36); the table is blurred and the Age version is not on newspapers.com; PDF download refused ('too many download requests') | archive CSV rows, approval only; **no net, so no cycleApproval row** |
+| 1987-12-01 | SMH 4 Dec 1987 p7 'Approval rating of the leaders' (Total column): Hawke 10/31/39/11/7, Howard 3/18/44/21/12 | **filed** +23 / −12 |
+| 1988-02-02 | 'A month ago' column of SMH 14 Mar 1988 p4 (printed net Hawke +28, though the rounded shares give +26; Howard −14) | **filed** (printed nets) |
+| 1988-03-09 (was dated 03-15) | SMH 14 Mar 1988 p4 / Age 14 Mar p5: fieldwork 7–9 March 1988, n=1,000; Hawke 12/26/37/13/11, Howard 3/15/46/21/12 | **voting row re-dated 03-15 → 03-09; leader row filed** +14 / −15 |
+| 1988-05-04 | Age 7 May 1988 p4 text: Hawke +21, Howard −24 (shares not in the legible part) | **filed**, net only |
+| 1988-11-30 | SMH 6 Dec 1988 p6: Hawke 11/34/34/12/7, Howard 3/13/44/24/14 (printed +26, −22) | **filed** |
+| 1989-04-05 | SMH 8 Apr 1989 p6 'How the leaders rate': Hawke 7/28/41/14/8, Howard 2/13/44/26/13 | **filed** +13 / −24 |
+| 1989-08-02 | SMH 5 Aug 1989 p3 text: Hawke 37 good-or-better / 25 poor-or-worse, Peacock 17 / 38 | **filed** +12 / −21 (Peacock) |
+| 1989-10-09 | SMH 12 Oct 1989 p1 text: Peacock net −29, Hawke +5 (down 11) | **filed**, net only |
+
+`cycleApproval["1987"]` Saulwick rows: 18 → 26. Still open from this slice: 1976-06 and 1980-10 (Age Poll waves, searched next).
