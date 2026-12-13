@@ -929,6 +929,12 @@
       "seen": "2026-12-14",
       "source": "newspapers.com ids",
       "why": "Downloads stayed rate-limited for 10+ minutes after the Dec 1992 page (Download rate limit exceeded), so the rest wait for the limit to clear. Filed so far this stretch: Saulwick Jun 1991-Oct 1992 (every federal wave from the 1991 list through 29 Oct 1992, last push 406f9bfd). Still to download, read and file, page ids as in the earlier Saulwick lead: Age 7 Dec 1992 p4 120485691 (1992-12-02 federal), 1992-12-21, 1993-01-28 (Age 1 Feb p4 120455440), 1993-02-27 (SMH 1 Mar p1 120084605), 1993-07-01, 07-28, 09-01, 09-28, 10-27, 12-01 and all 1994 waves. 1992-10-02 (SMH/Age early Oct 1992) page not located."
+    },
+    {
+      "house": "Saulwick Age Poll 1-2 Dec 1992 (federal), read in the viewer",
+      "seen": "2026-12-14",
+      "source": "The Age 7 Dec 1992 p4 (id 120485691)",
+      "why": "Ready to file once the page downloads. Fieldwork 1 and 2 December 1992, 1,000 voters by telephone. Printed columns Men, Women, Vic, NSW (Labor/Lib-Nat/Democrat/Independent/Other): Men 45/41/3/7/4, Women 42/37/6/9/6, Vic 46/40/3/6/5, NSW 44/37/5/10/3. Total from the pie: Labor 44, Lib/Nat 39, Independent 8, Other 5, so Democrat 4 (matches the store row). The page also lists AGB 46/40, Morgan 45.5/40.5, Newspoll 45/41. Other Dec 1992 and 1993 pages found by a 'Saulwick poll' search: SMH 21 Dec 1992 p1 829141463 (story on Hewson's lowest rating; table not on p2 or p3), SMH 23 Dec p4 829140477, 28 Dec p4/p8 829138029/829137994; 1993: SMH 6 Sep p4 120094597, 7 Sep p4 120094740, 4 Oct p4 120099990, 5 Oct p2 120100097, 3 Nov p8 120100945, 6 Dec p6 120095997, 9 Dec p14 120096411, 20 Aug p1 120601578."
     }
   ]
 }
