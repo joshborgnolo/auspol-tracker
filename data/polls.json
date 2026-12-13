@@ -23662,13 +23662,14 @@
         "alp": 29,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 7,
         "dlp": null,
-        "oth": 25,
+        "oth": 18,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Herald Poll, 27 and 28 May 1992, 1,000 voters by telephone. SMH 1 Jun 1992 p7 (id 120267463) prints Labor 29, Coalition 46 (Liberal 41, National 4), Democrat 7, Independent 13, other 5."
       },
       {
         "date": "1992-05-31",

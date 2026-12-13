@@ -3725,6 +3725,86 @@
     ]
    },
    "read": "Printed columns Total, Men, Wom, 18-24, 25-39, 40-54, 55+, NSW, Vic, Qld, with an Independent row. Total sums to 101 as printed. 'Voter support for Labor growing': Labor 36 (33 a month earlier), Coalition 45 (52). Store row 1992-04-03 had Democrat + independents + other lumped as 19; the poll row now carries Democrat 8 and independents + other as 12."
+  },
+  {
+   "id": "saulwick-1992-06",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-06-01",
+   "page": 7,
+   "newspapersId": 120267463,
+   "pdf": "Polls_SMH_1992-06-01_page-7.pdf",
+   "fieldwork": "27 and 28 May 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 29,
+    "liberal": 41,
+    "national": 4,
+    "coalition": 46,
+    "democrat": 7,
+    "independent": 13,
+    "other": 5
+   },
+   "groups": {
+    "Men": [
+     29,
+     45,
+     5,
+     49,
+     5,
+     12,
+     5
+    ],
+    "Women": [
+     30,
+     38,
+     4,
+     42,
+     9,
+     15,
+     4
+    ],
+    "NSW": [
+     32,
+     36,
+     3,
+     39,
+     8,
+     16,
+     4
+    ],
+    "Victoria": [
+     26,
+     47,
+     4,
+     51,
+     6,
+     12,
+     5
+    ]
+   },
+   "read": "Printed columns Total, Men, Women, NSW, Vic, with an Independent row. Footnote: the 8 per cent who did not know or would vote informal were distributed proportionally. 'Labor languishing at 29%': Coalition 46 to Labor 29. Poll row had Democrat + independents + other lumped; now Democrat 7 and independents + other as 18."
   }
  ],
  "noGroupTable": [
