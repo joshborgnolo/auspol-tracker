@@ -14355,6 +14355,21 @@
         "tppEra": "1975"
       },
       {
+        "date": "1976-04-15",
+        "firm": "McNair Anderson",
+        "lnp": 53,
+        "alp": 41,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "tpp_alp": 43.1,
+        "tpp_lnp": 56.9,
+        "tppEra": "1975",
+        "dateApprox": "month"
+      },
+      {
         "date": "1976-04-17",
         "firm": "Morgan",
         "dateStart": "1976-04-10",
@@ -14465,6 +14480,21 @@
         "tpp_alp": 46,
         "tpp_lnp": 54,
         "tppEra": "1975"
+      },
+      {
+        "date": "1976-06-15",
+        "firm": "McNair Anderson",
+        "lnp": 53,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "tpp_alp": 45.1,
+        "tpp_lnp": 54.9,
+        "tppEra": "1975",
+        "dateApprox": "month"
       },
       {
         "date": "1976-06-23",
@@ -14638,6 +14668,21 @@
         "tppEra": "1975"
       },
       {
+        "date": "1976-10-15",
+        "firm": "McNair Anderson",
+        "lnp": 49,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 5,
+        "tpp_alp": 46.6,
+        "tpp_lnp": 53.4,
+        "tppEra": "1975",
+        "dateApprox": "month"
+      },
+      {
         "date": "1976-10-27",
         "firm": "Morgan",
         "lnp": 50,
@@ -14706,6 +14751,21 @@
         "oth": 6,
         "tpp_lnp": 52,
         "tpp_alp": 48,
+        "tppEra": "1975"
+      },
+      {
+        "date": "1976-12-12",
+        "firm": "McNair Anderson",
+        "lnp": 49,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 2,
+        "oth": 4,
+        "sample": 1980,
+        "tpp_alp": 47.1,
+        "tpp_lnp": 52.9,
         "tppEra": "1975"
       },
       {
@@ -14848,6 +14908,21 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-04-03",
+        "firm": "McNair Anderson",
+        "lnp": 47,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 6,
+        "sample": 1978,
+        "tpp_alp": 47.2,
+        "tpp_lnp": 52.8,
+        "tppEra": "1975"
+      },
+      {
         "date": "1977-04-16",
         "firm": "Morgan",
         "dateStart": "1977-04-09",
@@ -14901,6 +14976,21 @@
         "tppEra": "1975"
       },
       {
+        "date": "1977-05-15",
+        "firm": "McNair Anderson",
+        "lnp": 47,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 3,
+        "oth": 7,
+        "tpp_alp": 46.6,
+        "tpp_lnp": 53.4,
+        "tppEra": "1975",
+        "dateApprox": "month"
+      },
+      {
         "date": "1977-05-25",
         "firm": "Morgan",
         "lnp": 44,
@@ -14926,6 +15016,21 @@
         "oth": 5,
         "tpp_lnp": 50.8,
         "tpp_alp": 49.2,
+        "tppEra": "1975"
+      },
+      {
+        "date": "1977-06-12",
+        "firm": "McNair Anderson",
+        "lnp": 46,
+        "alp": 42,
+        "grn": null,
+        "onp": null,
+        "dem": 4,
+        "dlp": 3,
+        "oth": 5,
+        "sample": 2035,
+        "tpp_alp": 46.7,
+        "tpp_lnp": 53.3,
         "tppEra": "1975"
       },
       {
@@ -15039,6 +15144,21 @@
         "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1731149053-poll-evidence.pdf",
         "sourceId": "historical:1977:1977-08-13:Morgan",
         "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
+        "date": "1977-08-14",
+        "firm": "McNair Anderson",
+        "lnp": 43,
+        "alp": 44,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": 1,
+        "oth": 5,
+        "sample": 1933,
+        "tpp_alp": 49.9,
+        "tpp_lnp": 50.1,
+        "tppEra": "1975"
       },
       {
         "date": "1977-08-24",
@@ -15934,6 +16054,21 @@
         "url": "https://auspoltracker.com/data/historical-polls/bulletin/nla-obj-1758857152-poll-evidence.pdf",
         "sourceId": "historical:1980:1979-04-14:Morgan",
         "sourceNote": "Youth vote helps maintain ALP's steady lead, The Bulletin, 1979-05-22; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
+        "date": "1979-04-15",
+        "firm": "McNair Anderson",
+        "lnp": 44,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "dateApprox": "month"
       },
       {
         "date": "1979-04-22",
@@ -58038,6 +58173,15 @@
         "oppPpm": null
       },
       {
+        "date": "1976-04-15",
+        "firm": "McNair Anderson",
+        "pmNet": 22,
+        "oppNet": -8,
+        "pmPpm": null,
+        "oppPpm": null,
+        "dateApprox": "month"
+      },
+      {
         "date": "1976-04-17",
         "firm": "Morgan Gallup",
         "pmNet": 25,
@@ -58114,6 +58258,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -9,
         "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1976-08-15",
+        "firm": "McNair Anderson",
+        "pmNet": 6,
+        "oppNet": -6,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58246,6 +58398,14 @@
         "oppPpm": null
       },
       {
+        "date": "1976-12-12",
+        "firm": "McNair Anderson",
+        "pmNet": 0,
+        "oppNet": 0,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1976-12-13",
         "firm": "Morgan Gallup",
         "pmNet": -5,
@@ -58334,6 +58494,14 @@
         "oppPpm": null
       },
       {
+        "date": "1977-04-03",
+        "firm": "McNair Anderson",
+        "pmNet": -10,
+        "oppNet": -18,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1977-04-16",
         "firm": "Morgan Gallup",
         "pmNet": -7,
@@ -58370,6 +58538,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -5,
         "oppNet": 0,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1977-06-12",
+        "firm": "McNair Anderson",
+        "pmNet": -5,
+        "oppNet": -2,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58417,6 +58593,14 @@
         "date": "1977-08-13",
         "firm": "Morgan Gallup",
         "pmNet": -11,
+        "oppNet": -5,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1977-08-14",
+        "firm": "McNair Anderson",
+        "pmNet": -6,
         "oppNet": -5,
         "pmPpm": null,
         "oppPpm": null
@@ -58506,6 +58690,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -11,
         "oppNet": -14,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1977-11-13",
+        "firm": "McNair Anderson",
+        "pmNet": -10,
+        "oppNet": -11,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58814,6 +59006,15 @@
         "oppNet": 20,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1979-04-15",
+        "firm": "McNair Anderson",
+        "pmNet": -10,
+        "oppNet": 24,
+        "pmPpm": null,
+        "oppPpm": null,
+        "dateApprox": "month"
       },
       {
         "date": "1979-04-22",
@@ -73517,12 +73718,12 @@
     "1983|Spectrum": "Last wave from the Herald's 4 March 1983 table (27 Feb, 2,000): the 7% undecided are kept in the base, so the printed shares sum to 93. 2PP is implied last-election-flows (FLOW_ERAS[1980]); the table printed none. [1983-02-20] The earlier Spectrum Research poll published in The Australian on 23 February 1983 (fieldwork the weekend of 19-20 February), as the Canberra Times of 24 February (page 13) reports it: the Government 41 per cent, Labor 45. No Democrat or other-party figure, undecided share, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. [1983-02-14] The Spectrum Research telephone survey of Monday 14 February 1983, reported only as the comparison in the Sydney Morning Herald of 19 February (page 6, newspapers.com): Labor 47 per cent of intended votes, the Government 36. No sample size, Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure. [1983-02-16] The Spectrum Research random national telephone survey (1,871) of Wednesday night 16 February 1983, published in the Weekend Australian of 19 February, as the Sydney Morning Herald of that day (page 6, newspapers.com) reports it: Labor 48 per cent of intended votes, the Government 38, against 47 and 36 in a similar survey the Monday before. No Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
     "1983|ANOP": "Last wave from the Herald's 4 March 1983 table (27-28 Feb, 1,820 voters in the capital cities, Labor 53.5 / Government 40; the article gives Labor 56.5 on a two-party basis, which the implied figure replaces for consistency with the other rows). Others and undecided are distributed among the parties. [1983-02-13] The Australian Nationwide Opinion Polls telephone survey 'carried out last weekend' (12-13 February 1983) and published in the National Times that weekend, as the Sydney Morning Herald of 19 February (page 6) reports it: Labor 51.5, the Government 42, from 1,020 voters in six capital cities (sampling error about 3.5 per cent). No Democrat or other figure or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the second fieldwork day. [1983-02-28] The Sydney Morning Herald of 8 March 1983 (page 12, 'ANOP detected late swing', newspapers.com) quotes ANOP's head, Rod Cameron, on the same final survey, run on the Sunday and Monday nights before the election and published in The National Times: it showed a 5 per cent swing to Labor, with the two-party vote split 54.5 to Labor and 45.5 to the Coalition as ANOP printed it, and a swing of about 1 per cent back to the Coalition on the second day. He said the Herald had wrongly compared ANOP's results with other polls taken later in the week. The stored row keeps the Herald table's primary shares and the implied two-party figure for consistency with the other rows; ANOP's own printed two-party split was 54.5 to 45.5.",
     "1977|ANOP": "Final ANOP wave from the Age's 12 December 1977 round-up (fieldwork 1-2 December, reported in the National Times): Liberal/NCP 43, Labor 42.5, Democrats 11, others 3.5 (DLP included). The Age says the other three houses showed a drift from Labor to the coalition after ANOP's fieldwork. 2PP is implied last-election-flows (FLOW_ERAS[1975]).",
-    "1977|McNair Anderson": "The Gallup Poll conducted by Australian Public Opinion Polls (the McNair Anderson house of the 1983 table), published in the Sun and the Herald on Friday 9 December 1977: Liberal/NCP 46, Labor 41, Democrats 10, DLP 1, others 1 (Age, 12 Dec 1977, p15). An earlier release, in the Herald of 8 December, had Labor 42 and others 2 from the same weekend, with the Herald's own two-party figure of 53-47. 2PP here is implied last-election-flows (FLOW_ERAS[1975]). [1976-08-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,895 people aged 18 and over, conducted over the weekends of 7-8 and 14-15 August 1976 (126 electorates), published in the Sun-Herald of 22 August 1976 (page 7, 'Government drifts: Gallup'): Lib-NCP 50, ALP 44, the minor parties together 6 (held in Other; Democrats, DLP and Australia Party are not itemised). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-02-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,880 people aged 18 and over, conducted over the weekends of 5-6 and 12-13 February 1977, published in the Sun-Herald of 20 February 1977 (page 2): coalition 47, Labor 46, minor parties 7 (DLP and Australia Party together; held in Other). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-11-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,953 people aged 18 and over, conducted over the first two weeks of November 1977 (weekends 5-6 and 12-13, all electorates but the Northern Territory), published in the Herald of 19 November 1977 (page 4, 'Voters favour ALP, poll finds'): ALP 46, Liberal-National Country 43; the 11-point remainder is not itemised and is held in Other. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]).",
+    "1977|McNair Anderson": "The Gallup Poll conducted by Australian Public Opinion Polls (the McNair Anderson house of the 1983 table), published in the Sun and the Herald on Friday 9 December 1977: Liberal/NCP 46, Labor 41, Democrats 10, DLP 1, others 1 (Age, 12 Dec 1977, p15). An earlier release, in the Herald of 8 December, had Labor 42 and others 2 from the same weekend, with the Herald's own two-party figure of 53-47. 2PP here is implied last-election-flows (FLOW_ERAS[1975]). [1976-08-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,895 people aged 18 and over, conducted over the weekends of 7-8 and 14-15 August 1976 (126 electorates), published in the Sun-Herald of 22 August 1976 (page 7, 'Government drifts: Gallup'): Lib-NCP 50, ALP 44, the minor parties together 6 (held in Other; Democrats, DLP and Australia Party are not itemised). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-02-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,880 people aged 18 and over, conducted over the weekends of 5-6 and 12-13 February 1977, published in the Sun-Herald of 20 February 1977 (page 2): coalition 47, Labor 46, minor parties 7 (DLP and Australia Party together; held in Other). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-11-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,953 people aged 18 and over, conducted over the first two weeks of November 1977 (weekends 5-6 and 12-13, all electorates but the Northern Territory), published in the Herald of 19 November 1977 (page 4, 'Voters favour ALP, poll finds'): ALP 46, Liberal-National Country 43; the 11-point remainder is not itemised and is held in Other. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1976-04-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork April 1976 (month only; SMH 21 Aug 1977 p37 (121330088), 'How the parties fared' table of Gallup poll results since the December 1975 election): Lib-NCP 53, ALP 41, DLP 2, Australia Party 2, others 2 (Australia Party and others held in Other). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). The date is the middle of the printed month. [1976-06-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork June 1976 (month only; SMH 21 Aug 1977 p37 (121330088), 'How the parties fared' table of Gallup poll results since the December 1975 election): Lib-NCP 53, ALP 43, DLP 2, Australia Party 2, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). The date is the middle of the printed month. [1976-10-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork October 1976 (month only; SMH 21 Aug 1977 p37 (121330088), 'How the parties fared' table of Gallup poll results since the December 1975 election): Lib-NCP 49, ALP 44, DLP 2, Australia Party 3, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). The date is the middle of the printed month. [1976-12-12] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork first two weekends of December 1976, 1,980 people aged 16 and over, published in the Sun-Herald of 26 December 1976 (page 5, 'Public approval of Mr Fraser as Prime Minister and Mr Whitlam ... is now almost equal', 122729642): Lib-NCP 49, ALP 45, DLP 2, Australia Party 2, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-04-03] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork the last weekend of March and first of April 1977, 1,978 people aged 16 and over, published in the Sun-Herald of 17 April 1977 (page 55, 121256184): Lib-NCP 47, ALP 44, DLP 3, Australia Party 4, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-05-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork May 1977 (month only; SMH 21 Aug 1977 p37 (121330088), 'How the parties fared' table of Gallup poll results since the December 1975 election): Lib-NCP 47, ALP 43, DLP 3, Australia Party 4, others 3. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). The date is the middle of the printed month. [1977-06-12] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork first two weekends of June 1977, 2,035 people aged 16 and over; the leader readings were published in the Herald of 25 June 1977 (page 4, 121385156) and the voting figures appear in SMH 21 Aug 1977 p37 (121330088), 'How the parties fared' table of Gallup poll results since the December 1975 election: Lib-NCP 46, ALP 42, Australian Democrats 4, DLP 3, Australia Party 3, others 2 (Australia Party and others held in Other). No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]). [1977-08-14] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork first two weekends of August 1977, 1,933 adults in all electorates except the Northern Territory, published in the Sun-Herald of 21 August 1977 (page 37, 121330088): Lib-NCP 43, ALP 44, Australian Democrats 7, DLP 1, Australia Party 3, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1975]).",
     "1977|Saulwick": "The Age Poll, conducted for the Age by Irving Saulwick and Associates (Age, 9 Dec 1977, p1; 12 Dec, p15): Liberal/NCP 47.0, Labor 39.7, Democrats 10.8, DLP 0.8, others 1.7. Sampled the weekend of 3-4 December and re-interviewed 228 voters on Wednesday 7 December, who had been interviewed the previous weekend. The date is the end of the re-interview. 2PP is implied last-election-flows (FLOW_ERAS[1975]). [1977-11-27] The earlier Age/Sydney Morning Herald poll (Irving Saulwick and Associates), fieldwork the weekend of 26-27 November 1977 and published 30 November, as the Canberra Times of 1 December (page 1) reports it: Liberal-NCP 44.3, Labor 42.9, Democrats 9.7, DLP 1.6, others 1.5 after don't-knows were distributed, and 51.4 Government, 48.6 Labor on 2PP (the 7 December wave filed above is the later one). The NSW sub-sample was 746; the national sample is not printed. [1976-04-04] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), interviewed the weekend of 3-4 April 1976 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory); the figures are the April column of the 'Voting intentions' table in the Age of 4 December 1976 (page 1), the don't-knows distributed: Liberal/NCP 50.4, Labor 43.2, DLP 2.2, Australia Party 1.7 and others 2.5 (the last two folded into others, 4.2). The Age's own text gives the Government's lead as 7.2 per cent. The wave's own report (about 20 April) was not opened for the vote lane; the weekend dates come from the Age of 22 April 1976 (page 12). [1976-06-15] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), the June 1976 wave among 2,000 voters, from the 'Voting intentions' table in the Age of 4 December 1976 (page 1), the don't-knows distributed: Liberal/NCP 50.6, Labor 44.1, DLP 1.5, Australia Party 2.3 and others 1.5 (folded into others, 3.8); the Age's text gives the Government's lead as 6.5 per cent. The fieldwork weekend is not printed in anything opened, so the row carries the month (the date is mid-month). [1976-09-19] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), interviewed the weekend of 18-19 September 1976 among 2,000 voters (Age of 5 October 1976, page 4, for the dates) as the 'Voting intentions' table in the Age of 4 December 1976 (page 1) prints it, the don't-knows distributed: Liberal/NCP 49.8, Labor 44.6, DLP 1.6, Australia Party 2.3 and others 1.7 (folded into others, 4.0); the Government's lead is 5.2 per cent. [1976-11-21] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), interviewed the weekend of 20-21 November 1976, a week before the 17.5 per cent devaluation, among 2,000 voters, reported in the Age of 4 December 1976 (page 1): raw Liberal/NCP 46.0, Labor 41.2, DLP 2.0, Australia Party 2.6, others 2.1 and 6.1 per cent don't know, and 49.0, 43.9, 2.1, 2.7 and 2.3 with the don't-knows distributed (Australia Party and others folded into others, 5.0). The store's row is the distributed figure. [1977-03-06] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), interviewed the weekend of 5-6 March 1977 (after Mr Hayden announced he would stand against Mr Whitlam), 2,000 voters, reported in the Age of 19 March 1977 (page 1): raw Liberal/NCP 44.0, Labor 43.0, DLP 2.5, Australia Party 2.7, others 1.8 and 6.0 per cent don't know; distributed 46.8, 45.7, 2.7, 2.9 and 1.9 (Australia Party and others folded into others, 4.8). The Government's lead is 1.1 per cent. [1977-06-26] The Age Poll (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for The Age), interviewed the weekend of 25-26 June 1977 (while Mr Fraser was in the United States, before Labor's Perth conference), 2,000 voters, reported in the Age of 9 July 1977 (page 1): Liberal/NCP 39.4, Labor 46.5, DLP 1.9, Australian Democrats 8.6 (the 'AP/Centre Party' row of the Age's table: Mr Chipp's party, which had absorbed the Australia Party) and others 3.6, don't-knows distributed. Labor leads by 7.1 per cent.",
     "1998|ARS": "The Age of 5 October 1998 (p4, 'Now for a rare win: the tipsters get it right') tabulates the Bulletin's ARS poll as Coalition 40, Labor 39 and 49.5/50.5 on two-party; the 40/38 and 50 used here are from Morgan's exact-wave table of 30 September–1 October. The Age table prints no sample size.",
     "1998|Quadrant": "The Age of 5 October 1998 (p4) tabulates Quadrant as Coalition 41, Labor 43 and 49/51 on two-party, which matches the 29 September wave; the 42/42 and 50/50 used here are the later 30 September–1 October wave in Morgan's exact-wave table. The Age table prints no sample size.",
     "1980|Saulwick": "The Age Poll, associated with Irving Saulwick in the University of Melbourne's archive. The Age, 17 Oct 1980, p1 prints ALP 49.6, Liberal-NCP 40.8, Australian Democrats 9.0 and others 0.6, and 54.2 Labor / 45.8 Coalition on 2PP. It redistributes don't-knows in line with the preferences of other voters but provides no whole-wave share or preference-flow assumption. Page 4 explicitly says Age Poll interviewed 2,000 people on 11–12 October in all six states and the ACT, including every federal electorate except the Northern Territory; its demographic table prints 2000 (1,001 men, 999 women). Fifteen October's 229 re-interviews are a later subgroup, not a multiplication from its approximate 'more than 11 per cent' wording nor the whole-sample n. ANOP's 15 marginal-seat figures are not national readings and are not entered as such. [1980-04-13] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 12-13 April 1980 among 2,000 voters of voting age in all States and the ACT, published in The Age of 28 April 1980 (page 3, voting intentions) and 29 April (page 4, leaders' ratings): Liberal/NCP 41.7, Labor 48.1, Australian Democrats 5.5, others 4.7 (the Age's own later table groups the DLP with others), the don't-knows distributed in line with each party's existing support, as the Age's table of 9 September 1981 (page 18) lists it. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). [1980-09-28] The Age Poll (Irving Saulwick and Associates, for The Age), taken the weekend of 27-28 September 1980 among 2,000 voters and published in The Age of 4 October 1980 (page 1, 'Poll shows Labor is...'): Liberal/NCP 38.7, Labor 54.6, Australian Democrats 6.0, others 0.7, and 57.4 Labor / 42.6 Coalition 'after preference distribution' as printed. The Age cautions that the sample over-represented blue-collar workers (a sampling anomaly that it says overstated Labor and understated the coalition) and offers 53 Labor / 40 Liberal-NCP as closer to the true figures; the row keeps the printed table. [1978-03-19] The Herald Survey (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for the Sydney Morning Herald and The Age), interviewed the weekend of 18-19 March 1978 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in the Sydney Morning Herald of 17 April 1978 (page 1): Liberal/NCP 44.2, Labor 42.5, Australian Democrats 9.5, DLP 1.8, others 2.0, the don't-knows distributed in line with each party's existing support. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The article's raw shares were Liberal-NCP 41.3, Labor 39.7, Democrats 8.9, DLP 1.7, others 1.9, don't know 6.5. The date is the second fieldwork day. [1978-11-19] The Herald Survey (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for the Sydney Morning Herald and The Age), interviewed the weekend of 18-19 November 1978 among 1,993 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in the Sydney Morning Herald of 2 December 1978 (page 1, with the table on page 4): Liberal/NCP 40.0, Labor 50.4, Australian Democrats 5.6, DLP 2.6, others 1.4, the don't-knows distributed in line with each party's existing support. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the second fieldwork day. [1979-04-22] The Herald Survey (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for the Sydney Morning Herald and The Age), interviewed the weekend of 21-22 April 1979 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in the Sydney Morning Herald of 11 May 1979 (page 1): Liberal/NCP 43.6, Labor 48.0, Australian Democrats 6.1, DLP 1.6, others 0.7, the don't-knows distributed in line with each party's existing support. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The raw shares were Liberal/NCP 39.6, Labor 43.6, Democrats 5.5, DLP 1.4, others 0.7, don't know 9.2. The date is the second fieldwork day. [1979-09-16] The Herald Survey (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for the Sydney Morning Herald and The Age), interviewed the weekend of 15-16 September 1979 among 2,000 voters of voting age in all States and the ACT (every Federal electorate but the Northern Territory), published in the Sydney Morning Herald of 2 October 1979 (page 1): Liberal/NCP 39.6, Labor 50.3, Australian Democrats 6.4, DLP 2.9, others 0.8, the don't-knows distributed in line with each party's existing support. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the second fieldwork day. [1979-11-18] The Herald Survey (Irving Saulwick and Associates in conjunction with Beacon Research and the University of Melbourne's Department of Political Science, for the Sydney Morning Herald and The Age), interviewed the weekend of 17-18 November 1979 among 2,000 voters of voting age in all States and the ACT, published in the Sydney Morning Herald of 1 December 1979 (page 1): raw Liberal-NCP 38.2, Labor 45.1, Democrats 4.3, DLP 2.7, others 1.2, don't know 8.5; with the don't-knows distributed in line with each party's existing support, Liberal/NCP 41.8, Labor 49.4, Democrats 4.6, DLP 3.0, others 1.2. The Age's own tables label this wave Nov '79 (The Age, 28 April 1980 p3 and 9 September 1981 p18). No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the second fieldwork day. [1980-10-15] The Age Poll (Irving Saulwick and Associates with Beacon Research and the University of Melbourne's Department of Political Science, for The Age and the Sydney Morning Herald), 2,000 voters of voting age in all States and the ACT, interviewed 11-12 October 1980 (the weekend before the 18 October election) and published in The Age of 15 October 1980 (pages 1 and 4, newspapers.com, 'Labor in the lead'): Labor 49.6, Liberal/NCP 40.8, Democrats 9.0, others 0.6, distributed; two-party Labor 54.2 to 45.8 as printed.  The row is dated on the report date (15 October); the second fieldwork day was 12 October, which is the date of the leader reading filed from the same wave.",
-    "1980|McNair Anderson": "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Sydney Morning Herald, 17 Oct 1980, p1 lists it with the ANOP marginal-seats poll as one of 'two other check-back polls published today', so it re-interviewed earlier respondents, and says the McNair Gallup poll has Labor 'holding its lead of 53 pc-47 pc', separately from the Age Poll's 54.2. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. These toplines equal the 10 October wave's; it is filed as its own wave because two papers report it, a week later, as a fresh check-back poll, though no report prints its fieldwork. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date. [1980-10-05] The earlier McNair Gallup poll, published in the Melbourne Sun News-Pictorial on 10 October 1980 and reported by the Canberra Times of 11 October (page 1): ALP 49, Liberal-NCP 43, Democrats 6, others 2, and 53 Labor, 47 Coalition after minor-party preferences. It pools the weekends of 27-28 September and 4-5 October; the report gives the 4-5 October weekend alone as about 51-49 on 2PP, without primaries. The row is dated by the second weekend. No sample size is printed. [1978-10-15] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of October 1978 among 1,983 people aged 16 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 22 October 1978 (page 23): Liberal-NCP 40, Labor 49, Australian Democrats 8, DLP 1, others 2. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The article says the Labor lead was 5 per cent more than in the August Gallup Poll. The date is the last fieldwork day. [1979-08-12] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the weekends of 4-5 and 11-12 August 1979 among 1,941 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 18 August 1979 (page 1): Liberal-NCP 41, Labor 48, Australian Democrats 8, DLP 1, others 2. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the last fieldwork day. [1979-10-14] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of October 1979 (6-7 and 13-14), after the South Australian election among 1,923 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 23 October 1979 (page 10): Liberal-NCP 44, Labor 46, Australian Democrats 6, DLP 1, others 3. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the last fieldwork day. [1980-09-14] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of September 1980 (6-7 and 13-14), before the election date was announced among 1,969 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 21 September 1980 (page 2): Liberal-NCP 46, Labor 44, Australian Democrats 7, others 3. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The table groups the DLP with others; 5 per cent recorded no vote. The date is the last fieldwork day. [1980-05-11] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house), interviewed on the first two weekends of May 1980 among 1,933 people aged 18 and over in all Federal electorates and published in the Sydney Morning Herald of 21 May 1980 (page 3): Labor 47 per cent, Liberal-NCP 44; Labor's lead of 3 was 1 point up on the April Gallup Poll. No Democrat or other-party figure or 2PP is printed in the text read, so those lanes are blank. The date is the last fieldwork day. [1978-08-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house) conducted over the first two weekends of August 1978, taken just before the Budget, published in the Sun-Herald of 20 August 1978 (page 33): Lib-NCP 46, ALP 43, Democrats 8, DLP 1, others 2. The table prints the May 1978 Gallup (Lib-NCP 50, ALP 36, Democrats 10, DLP 1, others 3) and the December 1977 election for comparison; that May wave is not filed because its own report has not been found. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]). [1980-06-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,913 people aged 18 and over, conducted over the weekends of 7-8 and 14-15 June 1980, reported in the Herald of 24 June 1980 (page 15, 'Support for Fraser Govt grows') and tabled in the Sun-Herald of 20 July 1980: Liberal-NCP 47, ALP 46, Democrats 5, DLP nil, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]). [1980-07-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house) conducted over the the last fortnight to the weekend of 12-13 July 1980, published in the Sun-Herald of 20 July 1980 (page 5, 'Voters swing to ALP in latest poll'): Liberal-NCP 44, ALP 46, Democrats 6, DLP 1, others 3. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]).",
+    "1980|McNair Anderson": "The McNair Gallup poll (Australian Public Opinion Polls, the McNair Anderson house of the 1977 and 1983 tables), published in Melbourne's Sun News-Pictorial on Friday 17 October 1980. The Sydney Morning Herald, 17 Oct 1980, p1 lists it with the ANOP marginal-seats poll as one of 'two other check-back polls published today', so it re-interviewed earlier respondents, and says the McNair Gallup poll has Labor 'holding its lead of 53 pc-47 pc', separately from the Age Poll's 54.2. The Canberra Times, 18 Oct 1980, p18 gives Labor 49 and Liberal-NCP 43 per cent of the total vote and a two-party estimate of 53 Labor, 47 Coalition after minor-party preferences. These toplines equal the 10 October wave's; it is filed as its own wave because two papers report it, a week later, as a fresh check-back poll, though no report prints its fieldwork. Other is the 8-point remainder, not a printed figure: the reports give no Democrat, other-party or undecided figure, no sample size and no fieldwork dates. The date is the publication date. [1980-10-05] The earlier McNair Gallup poll, published in the Melbourne Sun News-Pictorial on 10 October 1980 and reported by the Canberra Times of 11 October (page 1): ALP 49, Liberal-NCP 43, Democrats 6, others 2, and 53 Labor, 47 Coalition after minor-party preferences. It pools the weekends of 27-28 September and 4-5 October; the report gives the 4-5 October weekend alone as about 51-49 on 2PP, without primaries. The row is dated by the second weekend. No sample size is printed. [1978-10-15] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of October 1978 among 1,983 people aged 16 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 22 October 1978 (page 23): Liberal-NCP 40, Labor 49, Australian Democrats 8, DLP 1, others 2. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The article says the Labor lead was 5 per cent more than in the August Gallup Poll. The date is the last fieldwork day. [1979-08-12] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the weekends of 4-5 and 11-12 August 1979 among 1,941 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 18 August 1979 (page 1): Liberal-NCP 41, Labor 48, Australian Democrats 8, DLP 1, others 2. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the last fieldwork day. [1979-10-14] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of October 1979 (6-7 and 13-14), after the South Australian election among 1,923 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 23 October 1979 (page 10): Liberal-NCP 44, Labor 46, Australian Democrats 6, DLP 1, others 3. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The date is the last fieldwork day. [1980-09-14] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house, 'the Gallup method'), interviewed on the first two weekends of September 1980 (6-7 and 13-14), before the election date was announced among 1,969 people aged 18 and over in all 124 Federal electorates (except the Northern Territory), each handed a ballot paper, published in the Sydney Morning Herald of 21 September 1980 (page 2): Liberal-NCP 46, Labor 44, Australian Democrats 7, others 3. No 2PP is printed, so the 2PP is implied last-election-flows (FLOW_ERAS[1977]). The table groups the DLP with others; 5 per cent recorded no vote. The date is the last fieldwork day. [1980-05-11] The Gallup Poll of Australian Public Opinion Polls (the McNair Anderson house), interviewed on the first two weekends of May 1980 among 1,933 people aged 18 and over in all Federal electorates and published in the Sydney Morning Herald of 21 May 1980 (page 3): Labor 47 per cent, Liberal-NCP 44; Labor's lead of 3 was 1 point up on the April Gallup Poll. No Democrat or other-party figure or 2PP is printed in the text read, so those lanes are blank. The date is the last fieldwork day. [1978-08-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house) conducted over the first two weekends of August 1978, taken just before the Budget, published in the Sun-Herald of 20 August 1978 (page 33): Lib-NCP 46, ALP 43, Democrats 8, DLP 1, others 2. The table prints the May 1978 Gallup (Lib-NCP 50, ALP 36, Democrats 10, DLP 1, others 3) and the December 1977 election for comparison; that May wave is not filed because its own report has not been found. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]). [1980-06-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), 1,913 people aged 18 and over, conducted over the weekends of 7-8 and 14-15 June 1980, reported in the Herald of 24 June 1980 (page 15, 'Support for Fraser Govt grows') and tabled in the Sun-Herald of 20 July 1980: Liberal-NCP 47, ALP 46, Democrats 5, DLP nil, others 2. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]). [1980-07-13] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house) conducted over the the last fortnight to the weekend of 12-13 July 1980, published in the Sun-Herald of 20 July 1980 (page 5, 'Voters swing to ALP in latest poll'): Liberal-NCP 44, ALP 46, Democrats 6, DLP 1, others 3. No 2PP is printed, so it is implied by last-election flows (FLOW_ERAS[1977]). [1979-04-15] The Gallup Poll (Australian Public Opinion Polls, the McNair Anderson house), fieldwork April 1979 (month only; the Herald of Saturday 21 April 1979, page 2, 121303706, 'Popular opinion favours Hayden', prints only ALP 45, Liberal-NCP 44; the poll's other parties are not printed). No 2PP is printed. The date is the middle of the printed month.",
     "2004|Galaxy": "The earlier 2004 waves (2004-07-24, 2004-08-07, 2004-08-21, 2004-08-27, 2004-09-18) come from the aeforecasts mirror: Labor and Coalition primaries and the 2PP as upstream prints them, with its Other column (Greens included) held in oth and no Greens share. Upstream marks the primaries of 2004-07-24, 2004-09-18 as estimated. Dates are upstream's midpoints.",
     "1975|McNair Anderson": "[1975-11-27] The McNair poll published on Thursday 27 November 1975, as the Canberra Times of 29 November (page 2) reports it: Liberal-NCP 51 per cent, Labor 42. No Democrat or other figure, fieldwork dates, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure. The date is the publication date.",
     "1980|ANOP": "[1980-09-28] ANOP's 3 October 1980 poll (fieldwork the weekend of 27-28 September), as the Canberra Times of 4 October (page 1) reports it: Labor 48 per cent of the primary vote, the coalition 44. No Democrat or other-party figure, sample size or 2PP is printed, so those lanes are blank and the row carries no two-party figure.",
