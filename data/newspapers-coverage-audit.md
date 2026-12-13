@@ -332,3 +332,16 @@ Every page below was opened in the viewer (find-text on the search term). **File
 | SMH 14 Oct 1989 p7 special Saulwick Herald Poll | Read in full | 600 voters, Melbourne and Sydney, 13 Oct 1989, on Mr Peacock's tax and welfare package: 23 per cent better off, 15 worse off, 43 no difference; the voting-intention question is listed in the methodology box but no vote shares are printed. No national voting or leader table. Nothing filed. |
 
 **Still unopened in the windows searched:** Morgan Gallup 1984 (about 30 hits) and Jan–Aug 1985 (about 20 hits), and the 1976–82 Morgan hits (about 20, each within days of a stored Morgan wave date). Week-by-week windows were not run (wider windows were used throughout).
+
+## Ninth pass: Morgan Gallup 1984-85 and Gallup (APOP) 1985 (SMH / Age, newspapers.com)
+
+Searched 'Gallup' by window (split under the 10-hit cap) over 1984 (Jan-Dec), 1985 (Jan-Aug, plus Dec) and opened every hit.
+
+- Morgan Gallup 1984 (Bulletin): no federal wave missing. Every federal voting and approval reading matches a stored row. One unresolved item: SMH 14 Sep 1984 reports coalition 43 against stored 41 for the nearest Morgan wave.
+- Morgan Gallup 1985 Jan-Aug: all hits opened (SMH 4, 6, 22, 23 May, 3, 13 Jun, 4, 8, 10, 12, 15, 17, 18 Jul and the classified 'part-time interviewers' ads; Age 15, 22, 23 May, 13 Jun and others). Voting figures agree with stored waves: 8 May 43/49 (SMH 22 and 23 May, Age 23 May 'puts the Government at 43 and the Opposition at 49'), May poll Labor 40 in NSW, Jul 41 (SMH 12 Jul 'Labor 41, eight points behind'). No missing federal Morgan wave.
+- Morgan approval, Dec 1984 - Aug 1985: Bulletin readings appear only as prose in the Age/SMH (Hawke 52 steady, Peacock up to 48, Age 23 May 1985 p3; Hawke 55 / Peacock 47, Age 25 Apr 1985 p5). The Bulletin CSV and cycleApproval stop at 1984-11-25 and these are single net figures without the approve/disapprove split the CSV requires, so they are listed as leads, not filed.
+- NEW, filed: Gallup Poll (Australian Public Opinion Polls, McNair Anderson house) of the weekend 11-12 May 1985, Sun-Herald 19 May 1985 p13 (id 121128114): Labor 45, coalition 45, others 10, n=1,974; row 1985-05-12 (McNair Anderson), 2PP 49.5 implied. The March 1985 comparison wave (Labor 50) was not found in the index. Also in 1984: three Sun-Herald waves filed in 5ba74781 (Jun, Aug, Sep).
+- Evidence not filed (Senate or regional): Morgan Senate Nov 1984 (n=1109 ALP 43, Lib 25, Nat 11, Dem 10, NDP 8; NSW 24-25 Nov ALP 40, Dem 10, NDP 12); Morgan Melbourne region Labor 58 (SMH 30 Nov 1984 p11); Gallup Sep 1984 age fragments; Morgan Victorian state poll (SMH 2 Mar 1985 p5: Labor 51, Liberal 41, Nat 7); NSW Wran approval series (SMH 21 Feb, 16 Mar, 23 Mar 1985).
+- Other hits, no poll: ads, Thatcher/UK Gallup (SMH 17-18 May 1985), 1967 Roy Morgan reference (SMH 30 Apr 1985), AES/Morgan essays (Age 21 Oct, 26 Nov, SMH 14 Dec 1985), Age 19 Jul 1985 p13 (Morgan Gallup gender gap article, no new wave).
+- Not covered in this pass: 1976-82 Morgan Gallup hits (see the next entry if present) and the March 1985 APOP wave.
+- Cause of the first all-FAIL test run: macOS has no `timeout`; the loop prefixed every test with it. Reruns without it pass.
