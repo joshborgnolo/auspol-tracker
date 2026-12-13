@@ -755,6 +755,12 @@
       "seen": "2026-12-14",
       "source": "SMH 2 Apr 1993 p4 hosted Polls_SMH_1993-04-02_page-4.pdf",
       "why": "First Saulwick poll after the 13 Mar 1993 election (Labor 45, Coalition 42, Democrat 5, Independent 4, Other 4; telephone, Tue-Wed 30-31 Mar). Added to cyclePolls['1996'] as a primary-only row (Independent + Other = 8) and as a group wave with sex, 18-24/25-39/40-54/55+ and NSW/Vic. Refit effects (max |Δ| points): 1987 age 0.6, 1990 age 1.1 / state 0.7 / gender 0.4, 1993 gains lines, later terms 0.1–0.5; education, working, housing, location and generation move by 0.1–0.3 because the all-voters line now includes the new poll. Pages read and found to be state-election polls, not federal, so not filed: SMH 3 Oct 1992 p6 (How Victoria will vote), SMH 11 Feb 1994 p6 (NSW ministers' business interests), SMH 17 Jun 1994 p6 (NSW 2PP with ages, Parramatta by-election). Still unread: SMH 17 Jul 1992 p4 (120302725), SMH 10 Jun 1992 p8 (120273576), SMH 17 Aug 1992 p3 (120309677), SMH 13 Mar 1993 p8 (120054210), Age 13 Apr 1993 p6 (126085879), Age 8 Feb 1994 p3 (122927424), Age 1 Feb 1993 p4 (120455440, Victorian news page, no table found)."
+    },
+    {
+      "house": "Saulwick/Age Poll pages opened 2026-12-14 with no federal voting-intention group table",
+      "seen": "2026-12-14",
+      "source": "SMH 17 Jul 1992 p4 (120302725: no vote table found), SMH 10 Jun 1992 p8 (120273576: 'How NSW would vote', state poll), SMH 17 Aug 1992 p3 (120309677: favourite music), SMH 3 Oct 1992 p6 (Victorian state), SMH 11 Feb 1994 p6 and 17 Jun 1994 p6 (NSW state); Age 10 Jan 1977 p5 (828/122368472: trade-union attitudes), Age 28 Mar 1977 p4 (828704001: economic conditions), Age 21 Apr 1978 p5 (123790423: wage index), Age 28 Dec 1978 p4 (121388312: government economic policy), Age 21 Jan 1980 p4 (121826554: attitudes to neighbours)",
+      "why": "Age Poll 1977-80 pages are topical Age Poll tables by sex, collar, age and vote (not voting intention), so not tabulated. Federal Age Poll voting-intention group tables 1976-86 still need their own searches (the 'Age Poll' + 'men women blue collar' search lists these topical pages first). Not yet downloaded: SMH 13 Mar 1993 p8 (120054210), Age 13 Apr 1993 p6 (126085879), Age 8 Feb 1994 p3 (122927424). 1990 no-sex tables (SMH 3 Aug p4, Age 3 Aug p6, Age 25 Aug p16, Age 7 Sep p10) still to transcribe."
     }
   ]
 }
