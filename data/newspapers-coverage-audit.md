@@ -86,3 +86,31 @@ Where this leaves the flagged gaps: the 10-hit limit can be beaten with narrow w
 - Quadrant gaps before 1993.
 
 The claim that nothing is missing is therefore supported for Saulwick and the 1983–86 Saulwick, Spectrum and ANOP waves, the Newspoll post-election break of 1987, and the 1990 Newspoll window. It is **not** shown for the items listed under "Not done".
+
+## 1990–2001 (worker fork, partial)
+
+Method: exact phrase "Nielsen poll", country=au, week-to-quarter windows; hits opened at the highlighted OCR match.
+
+| Window | Hits | Outcome |
+|---|---|---|
+| 1997-06-01 → 10-14 | 7 | SMH 14 Oct 1997 p1 = filed 1997-10-12 (Coalition 40, Labor 36, 2PP 50-50). SMH 19 Aug 1997 p1 topical heroin poll. Rest not polls on their face. |
+| Age 20 Oct 1997 p1 | – | = filed 1997-10-18 (2PP 53-47, 50-50 the week before). Age 17 Nov 1997 p1 is the Mitcham seat poll, not national. |
+| 1998-10-05 → 12-20 | 6 | Age 5–8 Nov 1998: Victorian state poll and republic items; nothing federal. |
+| 1999-01-01 → 02-26 | 4 | Age 26 Jan 1999 p1 republic poll; SMH 8 Feb p17 and Age 20 Feb p4 cite earlier polls only. No federal wave. |
+| 1999-03-01 → 04-10 | 3 | Not opened (p4, p62, p73; no front-page hit). |
+| 1999-06-06 → 07-17 | 2 | Not opened (Age 7 Jun p3, SMH 18 Jun p14). |
+| 1999-08-16 → 10-09 | 5 | SMH 14 Sep 1999 p1 Timor poll (topical). Others not opened. |
+| 1999-10-11 → 12-04 | 6 | Age 25 Oct p6 and 1 Nov p6 republic polls, no vote. Others not opened. |
+| 1999-12-06 → 2000-02-12 | 3 | Not opened. |
+| 2000-02-14 → 05-20 | 11 | Not opened (Age 15 Feb p1, SMH 15 Feb p2 and 28–29 Mar candidates). |
+| 2000-05-22 → 09-23 | 7 | Not opened (SMH 24 Jul p1 candidate). |
+| 2000-09-25 → 2001-02-10 | 4 | Not opened. |
+| 2001-05-28 → 08-11 | 0 | Absent on newspapers.com. |
+
+Filed: nothing. No row, leader reading or demographic table was verified in this slice.
+
+### demographics
+Pages read (SMH 14 Oct 1997 p1 and p10, Age 20 Oct 1997 p1, Age republic pages 1999) printed no vote or rating by sex, age, state, education or the like. p10 SMH carries only Beazley leadership attributes (Nov 96 v Oct 97), not a group table. Nothing to file or lead.
+
+### Not done
+1990–91 AGB McNair and Newspoll windows, Morgan and Galaxy 1996–2001, leader-month gaps, 1996 ACNielsen, and the unopened hits above.
