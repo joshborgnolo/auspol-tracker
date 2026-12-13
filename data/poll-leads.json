@@ -650,6 +650,18 @@
       "seen": "2026-12-13",
       "source": "The Age 7 Jul 1975 p5 (id 123791628); 15 Sep 1975 p13 (id 828559093)",
       "why": "Jul 1975 text gives Whitlam popular with 39% of blue-collar and 27% of white-collar workers, Fraser 28% blue-collar and 41% white-collar, Whitlam by migrant group (southern Europeans 47, UK 39, Australian-born 32) and city/region; not complete tables, schema starts 2006. Aug 1975 p13 carries the full popularity table (filed as leader rows) with state and occupation text not transcribed. Also: Age 16 Dec 1974 p4 prints monthly NSW (base 678) and Vic (base 503) vote tables Oct-Dec 1974 (ALP 40.5/43.7/42.3 NSW, 38.5/42.3/42.7 Vic); Age 25 Nov 1974 p11 prints economic-conditions ratings by state and party vote."
+    },
+    {
+      "house": "Saulwick Herald Poll",
+      "seen": "2026-12-13",
+      "source": "SMH 5 Aug 1988 p5 (id 120413625); SMH 2 Sep 1988 p11 (id 120469775); SMH 7 Oct 1988 p5 (id 120912066)",
+      "why": "Each report prints a Voting intention by groups table (men, women, blue collar, white collar, mainland capitals, other areas), a complete national table that the Who-votes schema (2006 on) cannot take. Aug 1988 (fieldwork 1-2 Aug, ALP/Liberal/National/Lib-NP/Democrat/Other): men 45/37/6/43/7/5, women 44/36/5/41/9/6, blue collar 52/26/6/32/8/9, white collar 39/40/6/46/10/5, mainland capitals 45/40/2/42/7/6, other areas 43/31/13/44/9/5. Sep 1988 (30-31 Aug) ALP row: men 49, women 48, blue 52, white 45, capitals 50, other 46 (rest not transcribed). Oct 1988 (early Oct, n=1,000): ALP men 44, women 41, blue 48, white 40, capitals 45, other 39; Liberal 32/33/28/36/35/28; National 10/8/9/9/3/18 (rest not transcribed)."
+    },
+    {
+      "house": "Age Poll (ASRB, with Melbourne University)",
+      "seen": "2026-12-13",
+      "source": "The Age 15 and 20 Mar 1972 pp1, 5; 6 Nov 1972 p5 (id 121929177); 2 Dec 1972 p1",
+      "why": "1972 Age Poll leader popularity is a Melbourne and Sydney sample (1,000 interviews; Oct 1972 the weekend of 28-29 Oct), not national, so not filed in cycleApproval. Whitlam popular/indifferent/unpopular: Aug 1971 33/31/34, Nov 1971 28/31/38, Mar 1972 29/33/35, Jun 1972 35/32/32, Oct 1972 37/33/29. McMahon: Mar 1972 18/34/46; Oct 1972 26 (Melbourne) and 27 (Sydney) popular, 26 in the 25 marginal seats. Breakdowns printed by sex, age group, university-educated, white and blue collar. Also: Age 2 Dec 1972 p1, a final Age Poll in 25 marginal seats showing a 3.5 per cent swing to Labor and a 250-voter re-interview, which the store treats as a marginal-seats poll."
     }
   ]
 }
