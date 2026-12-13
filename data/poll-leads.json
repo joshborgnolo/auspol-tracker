@@ -887,6 +887,18 @@
       "seen": "2026-12-14",
       "source": "Age 26 Aug 1978 p4 (123416204); Age 19 Aug 1978 p1 (123415109) is the Victorian state-election half",
       "why": "A special Victoria and NSW Age Poll of 1,000 and 1,004 voters with federal intention, so not a national wave: filed as stateSeries agepoll-1978-08-state with hosted page, nothing added to cyclePolls. Audit of Age Poll national waves by search (Apr-Oct 1978, May-Sep 1979, Dec 1979-Mar 1980) found no further unfiled national release; Jun 1978 p11 is a Headey feature."
+    },
+    {
+      "house": "Saulwick/Age Poll hole audit (1974-94)",
+      "seen": "2026-12-14",
+      "source": "Search 'Saulwick' per hole window then viewer: Age 20-21 Sep 1978 p6, 24 May/23 and 30 Jun 1980, 15-16 Dec 1980 p4, 6 Feb 1981; SMH 11 Sep-15 Nov 1982 p2 series, 10 Feb 1983 p17; Age 11 Feb 1982 p5, 19-21 Feb 1985, 14 Dec 1985 p5",
+      "why": "Holes >100 days in the store's Saulwick waves: Dec 1974-Jun 1975, Mar-Nov 1978, Apr-Sep 1979, Apr-Sep 1980, Oct 1980-May 1981, Nov 1981-May 1982, Aug 1982-Jul 1984, Nov 1984-Mar 1985. Pages opened inside 1978-85 holes were all issue pieces from stored waves (Apr 1980 republic/abortion/unions, Sep 1978 growth centres, Dec 1980 civil liberties, Dec 1985 interest rates), Victoria/NSW special polls (Aug 1978, filed as stateSeries), the Victorian marginal-seats poll (Age 21 Feb 1985 p19) or Herald Survey state-government approval (SMH 27 Sep 1982 p2, state only). Age 11 Feb 1982 p5 and SMH 10 Feb 1983 p17 are about pollsters, not polls. From Sep 1982 to mid 1984 the Age/SMH federal polls were McNair (store has them), so the Saulwick gap is real. No missing national wave found; Dec 1974-Jun 1975, Apr-Sep 1979 and 1983-85 summer windows not individually opened beyond the search lists."
+    },
+    {
+      "house": "Saulwick special Sydney/Melbourne poll 1 Jun 1991",
+      "seen": "2026-12-14",
+      "source": "Age 1 Jun 1991 p1 (120490261), hosted as Polls_Age_1991-06-01_page-1.pdf",
+      "why": "'Voters prefer Hawke': a special Saulwick Age Poll of 665 voters in Sydney and Melbourne taken the night of 30 May 1991 (Hawke 66, Keating 18, don't know 16 as better PM; Labor voters 72/20/8, Lib/Nat 60/21/19, Melbourne/Sydney columns), not national and not voting intention; not filed in cyclePolls. Table is on the front page; continued p4 ('Full table and details')."
     }
   ]
 }
