@@ -1182,6 +1182,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const text = fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8");
     eq(popBuild(), text, "group-pop-shares.json rebuilds from the cached counts");
     const P = JSON.parse(text), at = (g, i) => P.series[g][i][1];
+    const projected = (g, x) => { const F = P.fixed[g], [lx, ly] = F.pts.at(-1); return ly + F.trend * (x - lx); };
     /* the roll's counts: House elections from 1949 and the counts between (state), from 1983 (seat type), every year from 2002; each set adds to 100 */
     const years = (g) => P.series[g].map((p) => p[0]);
     for (const [set, from] of [[["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], 1950], [["Inner metro", "Outer metro", "Provincial", "Rural"], 1983.25], [["18–34", "35–54", "55+"], 1982.5]]) {
@@ -1202,21 +1203,22 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     { const w = P.series.Women, real = w.find((p) => p[0] === 1998.75), a = w.find((p) => p[0] === 1997.5), b = w.find((p) => p[0] === 1999.5);
       ok(real && real[1] === 51.8 && Math.abs(real[1] - (a[1] + b[1]) / 2) < 0.3, "gender: the residents' figure runs through the 1998 close of rolls' own count of women (51.8%)");
       ok(P.series.Women.every((q, i) => { const t = q[1] + at("Men", i); return t > 99 && t <= 100.1; }) && P.series.Women.length === P.series.Men.length, "women and men are all but the whole roll"); }
-    ok(Object.keys(P.series).every((g) => P.notes[g] && /^this group’s share of enrolled voters aged 18 and over \(the AEC’s electoral roll/.test(P.notes[g])), "every roll line has its own note");
+    ok(Object.keys(P.series).every((g) => P.notes[g] && /^this group’s share of enrolled voters aged 18 and over \(the AEC’s electoral roll/.test(P.notes[g]) && P.notes[g].includes("held flat since")), "every roll line has its own note and its short tail is explicitly held flat");
     ok(["18–34", "Gen X", "Women"].every((g) => /scaled to the roll/.test(P.notes[g])) && !/scaled to the roll/.test(P.notes.NSW) && /1996 namesake/.test(P.notes.Rural), "the notes say where a line stands in for the roll or borrows a class");
     ok(P.estimated.join() === "Gen Z,Millennials,Gen X,Boomers", "the generations are marked as estimates");
     for (const g of P.estimated) ok(P.series[g].every(([, v]) => v >= 0.5 && v < 50), `${g}: a share of the roll`);
     /* language: citizens, four censuses, TableBuilder's own counts */
     const lang = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-language.json"), "utf8")), OL = P.fixed["Other language"];
-    ok(OL.pts.length === 4 && OL.unit === "% of citizens" && OL.from === OL.pts[0][0] && OL.share === OL.pts.at(-1)[1] && OL.note.includes("2006, 2011, 2016 and 2021 censuses"), "Other language: the four censuses, of citizens");
+    ok(OL.pts.length === 4 && OL.unit === "% of citizens" && OL.from === OL.pts[0][0] && OL.share === OL.pts.at(-1)[1] && OL.trend > 0 && OL.note.includes("2006, 2011, 2016 and 2021 censuses") && OL.note.includes("projected after August 2021 from the 2006–2021 census trend"), "Other language: the four censuses of citizens and their forward trend");
     ok(Object.entries(lang.years).every(([y, v], i) => { const other = v.other.reduce((a, b) => a + b, 0) + v.otherNoProficiency; return OL.pts[i][1] === +(100 * other / (other + v.english)).toFixed(1) && Math.abs(other + v.english + v.bothNotStated - v.printedTotal) < 100; }), "Other language: each census's other-language citizens over everyone who gave a language, the counts adding to their printed total");
     ok(OL.pts.every((p, i) => !i || p[1] > OL.pts[i - 1][1]), "Other language: more with each census");
     /* housing: households by tenure from the ABS survey, moved to adults by the 2011 census's persons aged 18+ */
     const sih = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "sih-tenure.json"), "utf8")), c11 = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "census-2011-tenure.json"), "utf8"));
     const H = ["Own outright", "Mortgage", "Renting"];
-    ok(H.every((g) => P.fixed[g] && P.fixed[g].basis === "survey" && P.fixed[g].pts.length === sih.surveys.length && P.fixed[g].from === 1995 && P.fixed[g].share === P.fixed[g].pts.at(-1)[1] && P.fixed[g].unit === "% of adults" && /Survey of Income and Housing/.test(P.fixed[g].note) && /2011 census/.test(P.fixed[g].note)), "housing: each tenure has a line from 1994–95's survey to the last, held after it");
+    ok(H.every((g) => P.fixed[g] && P.fixed[g].basis === "survey" && P.fixed[g].pts.length === sih.surveys.length && P.fixed[g].from === 1995 && P.fixed[g].share === P.fixed[g].pts.at(-1)[1] && Number.isFinite(P.fixed[g].trend) && P.fixed[g].unit === "% of adults" && /Survey of Income and Housing/.test(P.fixed[g].note) && /2011 census/.test(P.fixed[g].note) && /projected after the 2019–20 one/.test(P.fixed[g].note)), "housing: each tenure has a line from 1994–95's survey to the last, then a described trend projection");
     ok(sih.surveys.length >= 16 && sih.surveys[0].label === "1994–95" && sih.surveys.at(-1).label === "2019–20" && sih.surveys.every((x, i) => !i || x.x > sih.surveys[i - 1].x), "housing: the survey runs 1994–95 to 2019–20, dated in order");
     for (let i = 0; i < sih.surveys.length; i++) ok(Math.abs(H.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `housing: the three shares add to 100 at survey ${i + 1}`);
+    ok(Math.abs(H.reduce((a, g) => a + projected(g, 2026.95), 0) - 100) < 1e-5, "housing: the three trend-projected shares still add to 100 in December 2026");
     ok(P.fixed["Own outright"].pts[0][1] > P.fixed["Own outright"].pts.at(-1)[1] + 10 && P.fixed.Mortgage.pts.at(-1)[1] > P.fixed.Mortgage.pts[0][1] + 5 && P.fixed.Renting.pts.at(-1)[1] > P.fixed.Renting.pts[0][1] + 3, "housing: fewer own outright, more with a mortgage and more renting since 1995");
     { /* a survey that found exactly 2011's households by tenure comes out as 2011's adults by tenure */
       const hh = sih.households2011, T = hh.outright + hh.mortgage + hh.rent, o = tenureShares({ households2011: hh, surveys: [{ label: "2010–11", x: 2011, outright: 100 * hh.outright / T, mortgage: 100 * hh.mortgage / T, rent: 100 * hh.rent / T }] }, c11);
@@ -1231,7 +1233,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const edu = ["University", "TAFE or trade", "Year 12 or less"], work = ["Full time", "Part time"];
     for (const g of edu) {
       const F = P.fixed[g], yrs = F.pts.map((p) => Math.floor(p[0]));
-      ok(F.basis === "census" && yrs.join() === "2001,2006,2011,2016,2021" && F.from === F.pts[0][0] && F.share === F.pts.at(-1)[1] && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: the five censuses, joined and held after the last, with its own note and unit`);
+      ok(F.basis === "census" && yrs.join() === "2001,2006,2011,2016,2021" && F.from === F.pts[0][0] && F.share === F.pts.at(-1)[1] && Number.isFinite(F.trend) && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.note.includes("projected after August 2021 from the 2001–2021 census trend") && F.unit === "% of adults", `${g}: the five censuses, their described forward trend, and its unit`);
       ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 10 && p[1] < 70), `${g}: dated in order, each a share between 10 and 70`);
     }
     /* full and part time ride the Labour Force survey's quarters, set to the census's share at every census night */
@@ -1239,11 +1241,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(lf.quarters[0] === "1978-Q2" && lf.quarters.length > 190 && ["ft1599", "ft1519", "pt1599", "pt1519", "pop1599", "pop1519"].every((k) => lf[k].length === lf.quarters.length && lf[k].every((v) => v > 0)), "labour force: every quarter since 1978 has all six series");
     for (const g of work) {
       const F = P.fixed[g];
-      ok(F.basis === "census" && F.pts.length === lf.quarters.length && F.from === F.pts[0][0] && F.from < 1978.5 && F.share === F.pts.at(-1)[1] && /Labour Force survey/.test(F.note) && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: a line for every labour force quarter, benchmarked to the five censuses`);
+      ok(F.basis === "census" && F.pts.length === lf.quarters.length && F.from === F.pts[0][0] && F.from < 1978.5 && F.share === F.pts.at(-1)[1] && F.trend === undefined && /Labour Force survey/.test(F.note) && F.note.includes("held flat after") && F.note.includes("2001, 2006, 2011, 2016 and 2021 censuses") && F.unit === "% of adults", `${g}: a line for every labour force quarter, benchmarked to the five censuses, with only its short tail held flat`);
       ok(F.pts.every((p, i) => !i || p[0] > F.pts[i - 1][0]) && F.pts.every((p) => p[1] > 5 && p[1] < 60), `${g}: dated in order, each a share between 5 and 60`);
     }
     ok(P.fixed["Full time"].pts[0][1] > P.fixed["Full time"].pts.find((p) => p[0] > 2021.6)[1] + 3 && P.fixed["Part time"].pts[0][1] < P.fixed["Part time"].pts.find((p) => p[0] > 2021.6)[1] - 8, "work: fewer full time and many more part time than in 1978");
     for (let i = 0; i < 5; i++) ok(Math.abs(edu.reduce((a, g) => a + P.fixed[g].pts[i][1], 0) - 100) <= 0.2, `education: the three shares add to 100 at census ${i + 1}`);
+    ok(Math.abs(edu.reduce((a, g) => a + projected(g, 2026.95), 0) - 100) < 1e-5, "education: the three trend-projected shares still add to 100 in December 2026");
     ok(P.fixed.University.pts.every((p, i) => !i || p[1] > P.fixed.University.pts[i - 1][1]) && P.fixed["Year 12 or less"].pts.every((p, i) => !i || p[1] < P.fixed["Year 12 or less"].pts[i - 1][1]), "each census has more graduates and fewer who left at school than the last");
     const E = cen.education.counts, share = (n, d) => 100 * n / d;
     ok(Math.abs(P.fixed.University.share - share(E["Postgraduate Degree Level"] + E["Graduate Diploma and Graduate Certificate Level"] + E["Bachelor Degree Level"], Object.entries(E).filter(([k]) => k !== "Not stated" && k !== "Supplementary Codes").reduce((a, [, v]) => a + v, 0))) < 0.1, "University 2021 is degrees over everyone with a stated level, as TableBuilder counts them");
@@ -1253,7 +1256,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     /* retirees: the ABS's retirement survey, those retired aged 45+ over adults 18+, from November 1997 */
     const ret = JSON.parse(fs.readFileSync(path.join(HERE, "group-pop-src", "retired.json"), "utf8")), R = P.fixed.Retired;
     const early = ret.earlier.filter((e) => e.label !== "1997 Nov"), k = ret.surveys[0].retired / ret.earlier.find((e) => e.label === "1997 Nov").retired;
-    ok(R && R.basis === "survey" && R.pts.length === early.length + ret.surveys.length && ret.surveys[0].label === "1997 Nov" && early[0].label === "1983 Sep" && R.from === early[0].x && R.share === R.pts.at(-1)[1] && R.unit === "% of adults" && /scaled to the other measure/.test(R.note), "Retired: a line from the September 1983 survey, the full-time-work surveys scaled to the labour-force measure, held after the last");
+    ok(R && R.basis === "survey" && R.pts.length === early.length + ret.surveys.length && ret.surveys[0].label === "1997 Nov" && early[0].label === "1983 Sep" && R.from === early[0].x && R.share === R.pts.at(-1)[1] && Number.isFinite(R.trend) && R.unit === "% of adults" && /scaled to the other measure/.test(R.note) && /projected after the 2024-25 one from the 1983–2024-25 survey trend/.test(R.note), "Retired: surveys from September 1983, the early measure scaled, then the described forward trend");
     ok(k > 0.8 && k < 0.9 && early.every((e, i) => R.pts[i][1] === +(100 * e.retired * k * 1000 / e.adults).toFixed(1)), "Retired: the surveys before 1997 are scaled by the two measures' ratio in November 1997 (0.86)");
     ok(ret.surveys.every((s, i) => R.pts[early.length + i][1] === +(100 * s.retired * 1000 / s.adults).toFixed(1)) && R.pts.every((p, i) => p[1] > 15 && p[1] < 25 && (!i || p[0] > R.pts[i - 1][0])), "Retired: each survey's retirees over its quarter's adults, between 15% and 25%");
     ok([...ret.earlier, ...ret.surveys].every((s) => s.adults > 8e6 && s.adults < 23e6 && s.retired > 1500 && s.retired < 5000), "Retired: the cached surveys are of the right size");
@@ -1265,6 +1268,16 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(src.rolls.filter((r) => !r.national).every((r) => { const d = Object.values(r.divisions); return d.length >= 148 && d.length <= 152 && d.every((v) => { if (!v.b) return v.n > 0; const t = v.b.reduce((a, b) => a + b, 0); return v.f + v.m <= t && v.f + v.m > t * 0.99; }); }), "each division's women and men are its enrolment, all but a few");
     const named = fs.readFileSync(path.join(HERE, "dawn", "build.mjs"), "utf8");
     ok(named.includes('side("dawn-groups.json", "groups"') && named.includes("pop: popShares()") && named.includes("notes: p.notes"), "the shares travel with the group figures the page loads");
+    /* all eight stale census/survey series project; current roll/labour-force and definition-based lines do not */
+    const trended = Object.keys(P.fixed).filter((g) => P.fixed[g].trend != null).sort();
+    eq(trended.join("|"), ["Other language", "Retired", "University", "TAFE or trade", "Year 12 or less", "Own outright", "Mortgage", "Renting"].sort().join("|"), "every stale census/survey line, and only those, has a trend");
+    const along = new Function(base.match(/^const along=.*$/m)[0] + ";return along;")();
+    const popAt = new Function("GROUPS", "along", base.match(/^function popAt\(label,x\)\{[\s\S]*?^}/m)[0] + ";return popAt;")({ pop: P }, along);
+    for (const g of trended) ok(Math.abs(popAt(g, 2026.95) - projected(g, 2026.95)) < 1e-9 && /projected/.test(P.fixed[g].note), `${g}: the chart extends the stated trend, not a flat tail`);
+    eq(popAt("Gen Z", 2026.95), P.series["Gen Z"].at(-1)[1], "Gen Z's roll line holds after September 2026, with no age data invented for October or November");
+    for (const g of ["Full time", "Part time"]) eq(popAt(g, 2026.95), P.fixed[g].pts.at(-1)[1], `${g}'s current-survey line holds only after its latest quarter`);
+    eq(popAt("Lower earners (bottom 50%)", 2026.95), 50, "income shares stay true to their definition");
+    eq(popAt("University", 2000), null, "projections never create observations before a line's first source");
   }
   /* a generation's reading, clicked: the page's own helpers lining each generation up by age */
   {

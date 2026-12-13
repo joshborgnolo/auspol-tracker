@@ -64,9 +64,10 @@
    - income: the two groups are slices of adults by income, so their shares
      are the definition;
    - education, work status, language at home: the roll does not record them, so these are the CENSUS's shares,
-     among those who answered, at the 2001, 2006, 2011, 2016 and 2021 censuses, joined by straight lines and held flat
-     after the last. (TableBuilder's census data begins in 2006, and 2001's tables have no citizenship, so language
-     starts in 2006; education starts in 2001, the earliest census table on the ABS API.)
+     among those who answered, at the 2001, 2006, 2011, 2016 and 2021 censuses, joined by straight lines and
+     projected from their observed trend after the last (the labour-force lines instead follow their current
+     survey to its latest quarter). (TableBuilder's census data begins in 2006, and 2001's tables have no
+     citizenship, so language starts in 2006; education starts in 2001, the earliest census table on the ABS API.)
      Education (University: a degree or graduate qualification; TAFE or trade: diploma or certificate; Year 12 or
      less: school only) and work status (full time, part time) come from the ABS's census time-series tables on
      data.api.abs.gov.au (T31 and T33, with the age tables), cached in .build/group-pop-src/census-series.json:
@@ -86,8 +87,9 @@
    - retired: the ABS's Retirement and Retirement Intentions survey (cat. 6238.0, Table 2.1's data sheet): people
      aged 45 and over who have retired from the labour force, over the ABS's residents aged 18 and over, each
      survey from November 1997 (every two years from 2004–05), dated at its middle, cached in
-     .build/group-pop-src/retired.json. Its surveys of 1983–94 count those retired from full-time work, a
-     different measure; November 1997 has both, and their ratio (0.86) scales the earlier ones to the other.
+     .build/group-pop-src/retired.json; it is projected from the whole survey series's trend after its latest
+     wave. Its surveys of 1983–94 count those retired from full-time work, a different measure; November 1997
+     has both, and their ratio (0.86) scales the earlier ones to the other.
    - housing (own outright, mortgage, renting): the ABS's Survey of Income and Housing (Housing Occupancy and
      Costs, Table 1.3), the share of HOUSEHOLDS by tenure, each survey from 1994–95 to 2019–20 (cached in
      .build/group-pop-src/sih-tenure.json), moved from households to adults. TableBuilder Basic has the
@@ -95,7 +97,7 @@
      and tenure together (2006's persons dataset has no age; 2016's and 2021's count dwellings), so 2011's
      adults by tenure over its households by tenure (census-2011-tenure.json; the ABS's time-series table T18)
      gives each tenure's adults-per-household ratio, applied to every survey. Among the three tenures only.
-     No newer survey: the line is held flat after 2019–20.
+     No newer survey: the line is projected from the whole survey series's trend after 2019–20.
    ESTIMATES WHERE THE ROLL HAS NO COUNT. The roll's age counts begin with
    the 2004 election and its gender counts with the 1998 close of rolls (then
    2007): earlier lists by age and gender were searched for (December 2026)
@@ -550,6 +552,15 @@ const SEAT = { "Inner Metropolitan": "Inner metro", "Outer Metropolitan": "Outer
    censuses 2006–2021 (census-series.json, the ABS's time-series tables); the count checked against its printed total is
    TableBuilder's 2021 (census-2021.json), which also says how much of the tables' 15–19 band is 18–19 */
 const r1 = (v) => +v.toFixed(1);
+const trendPerYear = (pts) => {
+  if (pts.length < 2) return 0;
+  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  return +(pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0)).toFixed(6);
+};
+const jointTrends = (series) => {
+  const slopes = Object.values(series).map(trendPerYear), correction = slopes.reduce((a, b) => a + b, 0) / slopes.length;
+  return Object.fromEntries(Object.keys(series).map((g, i) => [g, +(slopes[i] - correction).toFixed(6)]));
+};
 const joined = (list) => (list.length > 1 ? list.slice(0, -1).join(", ") + " and " + list.at(-1) : String(list[0]));
 export function censusShares(c, ts, lang, lf) {
   const sum = (o, keys) => keys.reduce((a, k) => a + o[k], 0), out = {};
@@ -604,11 +615,12 @@ export function censusShares(c, ts, lang, lf) {
     };
     pts[g] = lf.quarters.map((q, i) => [qx(q), r1(100 * L(i, key) * ratioAt(qx(q)))]);
   }
-  const how = `all residents, not only citizens; the ${joined(Y)} censuses, joined by straight lines and held flat after August ${Y.at(-1)}`;
+  const how = `all residents, not only citizens; the ${joined(Y)} censuses, joined by straight lines and projected after August ${Y.at(-1)} from the ${Y[0]}–${Y.at(-1)} census trend`;
   const lastQ = lf.quarters.at(-1), lfHow = `all residents, not only citizens; the ${joined(Y)} censuses, with the ABS’s Labour Force survey’s share of the civilian population aged 18 and over carrying the line between them, before 2001 and since 2021, to the ${["March", "June", "September", "December"][+lastQ.slice(6) - 1]} quarter of ${lastQ.slice(0, 4)}, held flat after`;
+  const educationTrend = jointTrends(Object.fromEntries(["University", "TAFE or trade", "Year 12 or less"].map((g) => [g, pts[g]])));
   for (const [g, p] of Object.entries(pts)) {
     const work = /time$/.test(g);
-    out[g] = { share: p.at(-1)[1], basis: "census", from: p[0][0], pts: p, unit: "% of adults", note: `the census’s share of adults with a stated ${work ? "labour force status" : "level of education"} (${work ? lfHow : how})` };
+    out[g] = { share: p.at(-1)[1], basis: "census", from: p[0][0], pts: p, ...(work ? {} : { trend: educationTrend[g] }), unit: "% of adults", note: `the census’s share of adults with a stated ${work ? "labour force status" : "level of education"} (${work ? lfHow : how})` };
   }
   /* language: Australian citizens aged 18 and over, TableBuilder's counts (census-language.json) – the time-series tables have no
      citizenship. Other language = speaks another language at home (and English very well, well, not well or not at all, or the
@@ -623,7 +635,7 @@ export function censusShares(c, ts, lang, lf) {
   }
   for (const [g, p] of Object.entries(langPts)) {
     if (p.some((q) => q[1] > 60)) continue;
-    out[g] = { share: p.at(-1)[1], basis: "census", from: p[0][0], pts: p, unit: "% of citizens", note: `the census’s share of Australian citizens aged 18 and over who gave a language (the ${joined(LY)} censuses, joined by straight lines and held flat after August ${LY.at(-1)})` };
+    out[g] = { share: p.at(-1)[1], basis: "census", from: p[0][0], pts: p, trend: trendPerYear(p), unit: "% of citizens", note: `the census’s share of Australian citizens aged 18 and over who gave a language (the ${joined(LY)} censuses, joined by straight lines and projected after August ${LY.at(-1)} from the ${LY[0]}–${LY.at(-1)} census trend)` };
   }
   return out;
 }
@@ -643,9 +655,9 @@ export function tenureShares(sih, c11) {
     const w = Object.fromEntries(Object.keys(pts).map((g) => [g, s[key[g]] * k[g]])), T = sum(w, Object.keys(w));
     for (const g of Object.keys(pts)) pts[g].push([s.x, r1(100 * w[g] / T)]);
   }
-  const first = sih.surveys[0].label, last = sih.surveys.at(-1).label, out = {};
+  const first = sih.surveys[0].label, last = sih.surveys.at(-1).label, out = {}, trends = jointTrends(pts);
   for (const [g, p] of Object.entries(pts)) {
-    out[g] = { share: p.at(-1)[1], basis: "survey", from: p[0][0], pts: p, unit: "% of adults", note: `the share of adults living in ${g === "Renting" ? "rented homes" : g === "Mortgage" ? "homes with a mortgage" : "homes owned outright"}: the ABS’s Survey of Income and Housing’s share of households (${first} to ${last}, joined by straight lines and held flat after the ${last} one), moved from households to adults by the 2011 census, the one census whose TableBuilder counts adults by tenure; among those who own outright, have a mortgage or rent` };
+    out[g] = { share: p.at(-1)[1], basis: "survey", from: p[0][0], pts: p, trend: trends[g], unit: "% of adults", note: `the share of adults living in ${g === "Renting" ? "rented homes" : g === "Mortgage" ? "homes with a mortgage" : "homes owned outright"}: the ABS’s Survey of Income and Housing’s share of households (${first} to ${last}, joined by straight lines and projected after the ${last} one from the ${first} to ${last} survey trend), moved from households to adults by the 2011 census, the one census whose TableBuilder counts adults by tenure; among those who own outright, have a mortgage or rent` };
   }
   return out;
 }
@@ -656,7 +668,7 @@ export function retiredShare(r) {
   const both = r.earlier.find((e) => e.label === "1997 Nov"), k = r.surveys[0].retired / both.retired;
   const all = [...r.earlier.filter((e) => e.label !== "1997 Nov").map((e) => ({ ...e, retired: e.retired * k })), ...r.surveys];
   const pts = all.map((s) => [s.x, r1(100 * s.retired * 1000 / s.adults)]), first = all[0].label, last = r.surveys.at(-1).label;
-  return { Retired: { share: pts.at(-1)[1], basis: "survey", from: pts[0][0], pts, unit: "% of adults", note: `the share of adults who have retired: the ABS’s count of people aged 45 and over retired from the labour force, over residents aged 18 and over (its retirement survey, ${first.slice(0, 4)} to ${last}, joined by straight lines and held flat after the ${last} one; the surveys before 1997 count those retired from full-time work, scaled to the other measure by the two in November 1997)` } };
+  return { Retired: { share: pts.at(-1)[1], basis: "survey", from: pts[0][0], pts, trend: trendPerYear(pts), unit: "% of adults", note: `the share of adults who have retired: the ABS’s count of people aged 45 and over retired from the labour force, over residents aged 18 and over (its retirement survey, ${first.slice(0, 4)} to ${last}, joined by straight lines and projected after the ${last} one from the ${first.slice(0, 4)}–${last} survey trend; the surveys before 1997 count those retired from full-time work, scaled to the other measure by the two in November 1997)` } };
 }
 export function shares(src, classes, census, ts, retired, tenure, lang, earlier) {
   const BORN = { "Gen Z": [1997, 2012], Millennials: [1981, 1996], "Gen X": [1965, 1980], Boomers: [1946, 1964] };
@@ -766,11 +778,11 @@ export function shares(src, classes, census, ts, retired, tenure, lang, earlier)
   /* what the chart says about each line */
   const [lastY, lastM] = [src.rolls.at(-1).when.slice(0, 4), +src.rolls.at(-1).when.slice(5)], now = `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][lastM - 1]} ${lastY}`;
   const notes = {}, words = "this group’s share of enrolled voters aged 18 and over";
-  for (const g of Object.keys(STATE)) notes[g] = `${words} (the AEC’s electoral roll: every House election since 1949, the counts between them, then yearly from 2002, to ${now}, held since)`;
-  for (const g of Object.values(SEAT)) notes[g] = `${words} (the AEC’s electoral roll: every House election since 1983, the counts between them, then yearly from 2002, to ${now}, held since; its class lists begin in 1996, so a division before it takes its 1996 namesake’s class and the few with none are left out)`;
-  for (const g of Object.keys(AGE)) notes[g] = `${words} (the AEC’s electoral roll: the 2004 election, then yearly from 2007, to ${now}, held since; before 2004 the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2004)`;
-  for (const g of Object.keys(BORN)) notes[g] = `${words} (the AEC’s electoral roll: the 2004 election, then yearly from 2007, to ${now}, held since, its age bands divided by birth year as the ABS’s residents of each single year of age are; before 2004 the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2004)`;
-  for (const g of ["Women", "Men"]) notes[g] = `${words} (the AEC’s electoral roll: the 1998 close of rolls, then yearly from 2007, to ${now}, held since; otherwise the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2007)`;
+  for (const g of Object.keys(STATE)) notes[g] = `${words} (the AEC’s electoral roll: every House election since 1949, the counts between them, then yearly from 2002, to ${now}, held flat since)`;
+  for (const g of Object.values(SEAT)) notes[g] = `${words} (the AEC’s electoral roll: every House election since 1983, the counts between them, then yearly from 2002, to ${now}, held flat since; its class lists begin in 1996, so a division before it takes its 1996 namesake’s class and the few with none are left out)`;
+  for (const g of Object.keys(AGE)) notes[g] = `${words} (the AEC’s electoral roll: the 2004 election, then yearly from 2007, to ${now}, held flat since; before 2004 the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2004)`;
+  for (const g of Object.keys(BORN)) notes[g] = `${words} (the AEC’s electoral roll: the 2004 election, then yearly from 2007, to ${now}, held flat since, its age bands divided by birth year as the ABS’s residents of each single year of age are; before 2004 the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2004)`;
+  for (const g of ["Women", "Men"]) notes[g] = `${words} (the AEC’s electoral roll: the 1998 close of rolls, then yearly from 2007, to ${now}, held flat since; otherwise the ABS’s residents aged 18 and over, each June, scaled to the roll’s share in 2007)`;
   const fixed = { "Lower earners (bottom 50%)": { share: 50, basis: "by definition" }, "Higher earners (top 15%)": { share: 15, basis: "by definition" }, ...censusShares(census, ts, lang, earlier.lf), ...retiredShare(retired), ...tenureShares(tenure.sih, tenure.c11) };
   return { latest: src.rolls.at(-1).when, series, fixed, estimated: Object.keys(BORN), notes, classYears: used };
 }
@@ -778,7 +790,7 @@ export function build() {
   const json = (f) => JSON.parse(readFileSync(f, "utf8"));
   const out = shares(json(SRC), read("division-classifications.json").elections, json(CENSUS), json(CENSUS_TS), json(RETIRED), { sih: json(SIH_TENURE), c11: json(CENSUS_2011_TENURE) }, json(CENSUS_LANGUAGE), { pre: json(PRE2002), erp: json(ERP_HIST), lf: json(LABOUR) });
   return JSON.stringify({
-    _about: "Each vote group's share (%) of voters aged 18 and over. Built by .build/extract-group-pop-shares.mjs, whose header gives the sources, how generations are estimated, and what is deliberately absent. series: from the AEC's electoral roll, [year as a decimal at the count's month, share]. fixed: every other group, with share = its latest, unit = what it is a share of, note = what the Dawn chart says about it; the income groups are by definition (no pts), the rest carry pts = [year as a decimal at the census night, survey's middle or count, share], read straight between and held after the last, and from = the first. AEC elector counts, CC BY 4.0; ABS Estimated Resident Population, Census of Population and Housing, Survey of Income and Housing and Retirement and Retirement Intentions, CC BY 4.0, © Commonwealth of Australia.",
+    _about: "Each vote group's share (%) of voters aged 18 and over. Built by .build/extract-group-pop-shares.mjs, whose header gives the sources, how generations are estimated, and what is deliberately absent. series: from the AEC's electoral roll, [year as a decimal at the count's month, share]. fixed: every other group, with share = its latest observed share, unit = what it is a share of, note = what the Dawn chart says about it; the income groups are by definition (no pts), the rest carry pts = [year as a decimal at the census night, survey's middle or count, share], read straight between observations, and from = the first. Stale census/survey lines carry trend = annual change fitted to all their observations and centred to sum to zero within the education and tenure sets, applied beyond the last observation; the roll and current labour-force lines are held flat instead. AEC elector counts, CC BY 4.0; ABS Estimated Resident Population, Census of Population and Housing, Survey of Income and Housing and Retirement and Retirement Intentions, CC BY 4.0, © Commonwealth of Australia.",
     ...out,
   }) + "\n";
 }

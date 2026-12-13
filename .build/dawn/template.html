@@ -1265,17 +1265,22 @@ const agesAt=(label,x)=>{const [first,last]=BORN[label];return Math.max(0,Math.f
    re-run on the ticked pollsters week by week */
 const ymX2=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
 /* what share of voters aged 18 and over a group makes up at x (GROUPS.pop, data/group-pop-shares.json):
-   the electoral roll's counts, or a census's, a survey's (pts), read between them and held after
-   the latest; nothing before the first. An income group's share is its definition. Null where nothing
-   counts the group (English only is left off: at 82% it would flatten the party lines). */
+   the electoral roll's counts, or a census's, a survey's (pts), read between them. Stale series carry
+   their observed annual trend beyond the latest; current ones are held flat. Nothing before the first.
+   An income group's share is its definition. Null where nothing counts the group (English only is left off:
+   at 82% it would flatten the party lines). */
 function popAt(label,x){
   const P=GROUPS&&GROUPS.pop;if(!P)return null;
   const s=P.series[label];
   if(s)return x<s[0][0]-1e-6?null:along(s.map(p=>({x:p[0],y:p[1]})),Math.min(x,s[s.length-1][0]));
   const F=P.fixed[label];
   if(!F)return null;
-  /* census and survey lines: straight between the dated counts, held flat after the last */
-  if(F.pts)return x<F.pts[0][0]-1e-6?null:along(F.pts.map(p=>({x:p[0],y:p[1]})),Math.min(x,F.pts[F.pts.length-1][0]));
+  if(F.pts){
+    if(x<F.pts[0][0]-1e-6)return null;
+    const last=F.pts[F.pts.length-1];
+    if(F.trend!=null&&x>last[0])return Math.max(0,Math.min(100,last[1]+F.trend*(x-last[0])));
+    return along(F.pts.map(p=>({x:p[0],y:p[1]})),Math.min(x,last[0]));
+  }
   return F.from&&x<F.from-1e-6?null:F.share;
 }
 function popLine(label,lo,hi){
