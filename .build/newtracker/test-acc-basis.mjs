@@ -167,12 +167,24 @@ for (const c of A.cycles) {
   ok("at least one post-1993 cycle exists to re-score", nonEraCycles.length >= 8,
     `${nonEraCycles.length} cycles`);
   const eraCycles = A.cycles.filter((c) => Number(c.year) < 1993);
-  const eraDrift = [];
+  const eraDrift = [], printedDrift = [];
   for (const c of eraCycles)
-    for (const h of c.houses)
+    for (const h of c.houses) {
+      const raw = (cyclePolls[c.year] || []).find((p) => accCanon(p.firm) === h.firm && p.date === h.date);
+      if (raw && raw.tppEra == null && raw.tpp_alp != null) {
+        /* a pre-1993 row that carries the house's PRINTED 2PP (1990 Saulwick,
+           SMH 24 Mar 1990) is scored like any later house: published = what it
+           printed, implied = its primaries through the term's flow table */
+        const imp = impliedLefAlp2pp(lefFor(Number(c.year)), raw);
+        if (imp == null || h.alp2ppImp !== r1(imp) || h.alp2pp !== r1(share2pp(raw)))
+          printedDrift.push(`${c.year} ${h.firm}: pub ${h.alp2pp} imp ${h.alp2ppImp} vs flows ${imp}`);
+        continue;
+      }
       if (h.alp2ppImp !== h.alp2pp || h.errImp !== h.err)
         eraDrift.push(`${c.year} ${h.firm}: pub ${h.alp2pp}/${h.err} vs imp ${h.alp2ppImp}/${h.errImp}`);
-  ok("pre-1993 era rows: the two bases are the one number", eraDrift.length === 0,
+    }
+  ok("pre-1993 printed-2PP rows: implied = primaries through the term's flows", printedDrift.length === 0, printedDrift.join("; "));
+  ok("pre-1993 era rows without a printed 2PP: the two bases are the one number", eraDrift.length === 0,
     eraDrift.join("; "));
 }
 
