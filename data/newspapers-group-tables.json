@@ -2152,6 +2152,128 @@
    "read": "Lib/Nat only. Age Poll; the Other row is partly obscured on the page (total 4 from the pie and the 100 sum). NSW sums to 101 as printed."
   },
   {
+   "id": "saulwick-1993-04",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1993-04-02",
+   "page": 4,
+   "newspapersId": 119772405,
+   "pdf": "Polls_SMH_1993-04-02_page-4.pdf",
+   "fieldwork": "Tuesday and Wednesday nights, 30 and 31 Mar 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 45,
+    "liberal": null,
+    "national": null,
+    "coalition": 42,
+    "democrat": 5,
+    "independent": 4,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     42,
+     null,
+     null,
+     44,
+     6,
+     4,
+     5
+    ],
+    "Women": [
+     48,
+     null,
+     null,
+     40,
+     5,
+     4,
+     4
+    ],
+    "18-24": [
+     46,
+     null,
+     null,
+     44,
+     8,
+     2,
+     1
+    ],
+    "25-39": [
+     49,
+     null,
+     null,
+     35,
+     4,
+     5,
+     6
+    ],
+    "40-54": [
+     46,
+     null,
+     null,
+     44,
+     4,
+     3,
+     3
+    ],
+    "55+": [
+     39,
+     null,
+     null,
+     47,
+     7,
+     3,
+     4
+    ],
+    "NSW": [
+     46,
+     null,
+     null,
+     41,
+     4,
+     5,
+     4
+    ],
+    "Victoria": [
+     46,
+     null,
+     null,
+     43,
+     6,
+     2,
+     3
+    ]
+   },
+   "read": "Lib/Nat only. Printed first column label is cut at the crop (Labor row read from the 45 total and the text: Labor 45, Coalition 42). Men and Women sum to 101, 18-24 to 101, 25-39 to 99 as printed. First Saulwick poll after the 13 Mar 1993 election; the poll store had no row for it."
+  },
+  {
    "id": "saulwick-1993-06",
    "pollster": "Saulwick",
    "paper": "The Age",

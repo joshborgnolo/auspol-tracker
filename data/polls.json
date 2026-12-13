@@ -24613,6 +24613,23 @@
         "tpp_alp": null
       },
       {
+        "date": "1993-03-31",
+        "firm": "Saulwick",
+        "lnp": 42,
+        "alp": 45,
+        "grn": null,
+        "onp": null,
+        "dem": 5,
+        "dlp": null,
+        "oth": 8,
+        "sample": 1000,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "dateStart": "1993-03-30",
+        "sourceNote": "The Sydney Morning Herald 2 Apr 1993 p4 (Herald Saulwick Poll, telephone, Tuesday and Wednesday nights): Labor 45, Coalition 42, Democrat 5, Independent 4, Other 4 as printed; Independent plus Other filed as 8. Hosted page: Polls_SMH_1993-04-02_page-4.pdf."
+      },
+      {
         "date": "1993-04-04",
         "firm": "Newspoll",
         "lnp": 42,

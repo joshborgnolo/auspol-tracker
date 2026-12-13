@@ -749,6 +749,12 @@
       "seen": "2026-12-14",
       "source": "SMH 3 Feb 1992 p4 (120743108), Age 6 May 1992 p6 (120477530), Age 7 Jun 1993 p5 (120572987); state (NSW, Vic) retro-filed from every earlier table that prints it; 18-24/25-39/40-54/55+ from Feb 1992",
       "why": "24 Saulwick pre-1996 waves in group-history-waves, rebuilt from the evidence tables (oth = Democrat + Independent + Other). Refit, max |Δ| points, other sets unchanged: gender 0.1–0.2 every term; age 0.6 (1987, 1993), 0.4 (1996), 0.2–0.3 (1998–2022); state 2.4 in 1987 (NSW and Vic lines first drawn from 1988–93 data) and 0.1–0.3 in 2004–2022; 1990 and 1993 terms gain state and age lines/dots. Not state-election pages: Age 4 Jul 1992 p4, Age 5 Dec 1992 p11, SMH 12 Mar 1994 p5 (NSW state), which print Victorian/NSW state-election intentions; Age Poll 1992 pages are Victorian. Browser extension dropped on 2026-12-14 with SMH 2 Apr 1993 p4 (printed table with sex, age 18-24/25-39/40-54/55+, NSW, Vic) downloaded and the downloads of Feb 11 1994 p6 (120117761), Oct 3 1992 p6 (120312356), Jul 17 1992 p4 (120302725), Jun 17 1994 p6 (123125949) not done."
+    },
+    {
+      "house": "Saulwick 31 Mar 1993 (SMH 2 Apr 1993 p4, id 119772405) — missing from the poll store, filed",
+      "seen": "2026-12-14",
+      "source": "SMH 2 Apr 1993 p4 hosted Polls_SMH_1993-04-02_page-4.pdf",
+      "why": "First Saulwick poll after the 13 Mar 1993 election (Labor 45, Coalition 42, Democrat 5, Independent 4, Other 4; telephone, Tue-Wed 30-31 Mar). Added to cyclePolls['1996'] as a primary-only row (Independent + Other = 8) and as a group wave with sex, 18-24/25-39/40-54/55+ and NSW/Vic. Refit effects (max |Δ| points): 1987 age 0.6, 1990 age 1.1 / state 0.7 / gender 0.4, 1993 gains lines, later terms 0.1–0.5; education, working, housing, location and generation move by 0.1–0.3 because the all-voters line now includes the new poll. Pages read and found to be state-election polls, not federal, so not filed: SMH 3 Oct 1992 p6 (How Victoria will vote), SMH 11 Feb 1994 p6 (NSW ministers' business interests), SMH 17 Jun 1994 p6 (NSW 2PP with ages, Parramatta by-election). Still unread: SMH 17 Jul 1992 p4 (120302725), SMH 10 Jun 1992 p8 (120273576), SMH 17 Aug 1992 p3 (120309677), SMH 13 Mar 1993 p8 (120054210), Age 13 Apr 1993 p6 (126085879), Age 8 Feb 1994 p3 (122927424), Age 1 Feb 1993 p4 (120455440, Victorian news page, no table found)."
     }
   ]
 }
