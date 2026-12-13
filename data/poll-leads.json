@@ -737,6 +737,12 @@
       "seen": "2026-12-13",
       "source": "The Age 5 May 1989 p10, hosted Polls_Age_1989-05-05_page-10.pdf",
       "why": "Men/women/collar/Melbourne/Sydney table read from the re-crop and filed as gender wave 1989-05-03 (17 pre-2006 gender waves). Refit effect on the gender set: max 0.1 pt in every term 1990–2022; 1987 term gains one more dot per group. Not yet swept: Saulwick 1990–94, 1976–86, 1972–86 Gallup/McNair/ANOP/Spectrum, 1996–2001. Blocker 2026-12-13: newspapers.com search-results URLs opened in fresh browser tabs would not load (four attempts); the page-image route (/image/<id>/ + Save as PDF) still works, so the sweep needs the page ids from a search tab that already loads."
+    },
+    {
+      "house": "Saulwick 1990–91 sex tables read and filed (Jul 1990, Oct 1990, Feb 1991, Jul 1991)",
+      "seen": "2026-12-14",
+      "source": "Age 6 Jul 1990 p7 (120721449), SMH 5 Oct 1990 p4 (121613026), SMH 8 Feb 1991 p6 (120281896), SMH 22 Jul 1991 p2 (120222969); hosted Polls_*.pdf",
+      "why": "Men/women waves 1990-07-04, 1990-10-03, 1991-02-06 and 1991-07-17 filed (21 pre-2006 gender waves). Refit of the gender set, max |Δ| points: 1987 0.2; 1990 gains 16 line/dot values; 1993 0.2; 1996 0.2; 1998–2022 0.1. The Oct 1990 table splits Democrat 13 / Other 10 for the 1990-10-03 row (the poll store has them as one 23). 1990 pages with no numeric table (bar charts only, no sex split): SMH 1 Jun 1990 p5 (123, Total/Blue/White/Sydney/Melbourne bars), SMH 6 Jul 1990 p5 (Male/Female/NSW/Vic bars); SMH 3 Aug 1990 p4 (Total/Blue/White/NSW/Vic), Age 3 Aug 1990 p6, Age 25 Aug 1990 p16 and Age 7 Sep 1990 p10 print tables without sex columns (not yet transcribed). Downloaded and not yet read: Age 4 Jul 1992 p4, Age 5 Dec 1992 p11 (Victorian), Age 8 Jun 1992 p4. Search lists not yet worked: 1991 (Mar–Jun, Aug–Dec), 1992 (Jan–Jun, Aug–Nov), 1993–94. Clean origin/main full npm test passed at 51910d72, so the earlier test-macro MACRO_STATUS failure on my trees did not reproduce there."
     }
   ]
 }

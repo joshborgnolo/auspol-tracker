@@ -1614,6 +1614,342 @@
    "read": "Printed headings are Male and Female; no city columns. Men and Women columns sum to 101, blue and white collar to 99."
   },
   {
+   "id": "saulwick-1990-07",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1990-07-06",
+   "page": 7,
+   "newspapersId": 120721449,
+   "pdf": "Polls_Age_1990-07-06_page-7.pdf",
+   "fieldwork": "2 and 4 Jul 1990",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 34,
+    "liberal": null,
+    "national": null,
+    "coalition": 42,
+    "democrat": 13,
+    "other": 11
+   },
+   "groups": {
+    "Men": [
+     33,
+     null,
+     null,
+     42,
+     12,
+     13
+    ],
+    "Women": [
+     33,
+     null,
+     null,
+     42,
+     15,
+     10
+    ],
+    "Victoria": [
+     23,
+     null,
+     null,
+     49,
+     15,
+     13
+    ],
+    "NSW": [
+     41,
+     null,
+     null,
+     35,
+     15,
+     10
+    ]
+   },
+   "read": "Liberal and National are not split on this table (Lib/Nat only). Total from the printed pie (Labor 34, Lib/Nat 42, Other 11) and the text (Democrats 13). NSW column sums to 101 as printed."
+  },
+  {
+   "id": "saulwick-1990-10",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1990-10-05",
+   "page": 4,
+   "newspapersId": 121613026,
+   "pdf": "Polls_SMH_1990-10-05_page-4.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 30,
+    "liberal": null,
+    "national": null,
+    "coalition": 47,
+    "democrat": 13,
+    "other": 10
+   },
+   "groups": {
+    "Men": [
+     28,
+     null,
+     null,
+     52,
+     12,
+     8
+    ],
+    "Women": [
+     32,
+     null,
+     null,
+     44,
+     13,
+     12
+    ],
+    "Blue collar": [
+     33,
+     null,
+     null,
+     45,
+     12,
+     10
+    ],
+    "White collar": [
+     25,
+     null,
+     null,
+     52,
+     14,
+     9
+    ]
+   },
+   "read": "Lib/Nat only. Women column sums to 101 as printed. The page also prints the 1990 federal election result (2PP Labor 49.8, Lib/Nat 50.2). The poll store's 1990-10-03 row carries Democrat+Other as one 23; this table splits it 13/10."
+  },
+  {
+   "id": "saulwick-1991-02",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-02-08",
+   "page": 6,
+   "newspapersId": 120281896,
+   "pdf": "Polls_SMH_1991-02-08_page-6.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 29,
+    "liberal": 48,
+    "national": 4,
+    "coalition": 52,
+    "democrat": 10,
+    "other": 9
+   },
+   "groups": {
+    "Men": [
+     31,
+     50,
+     3,
+     53,
+     7,
+     9
+    ],
+    "Women": [
+     27,
+     46,
+     5,
+     51,
+     12,
+     10
+    ],
+    "Blue collar": [
+     36,
+     41,
+     1,
+     42,
+     9,
+     13
+    ],
+    "White collar": [
+     24,
+     52,
+     4,
+     56,
+     11,
+     10
+    ],
+    "NSW": [
+     36,
+     44,
+     5,
+     49,
+     9,
+     6
+    ],
+    "Victoria": [
+     22,
+     48,
+     5,
+     53,
+     15,
+     10
+    ]
+   },
+   "read": "Printed column order Total, Women, Men, Blue, White, NSW, Vic (reordered here). White collar sums to 101 as printed."
+  },
+  {
+   "id": "saulwick-1991-07",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-07-22",
+   "page": 2,
+   "newspapersId": 120222969,
+   "pdf": "Polls_SMH_1991-07-22_page-2.pdf",
+   "fieldwork": "17 and 18 Jul 1991",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 35,
+    "liberal": 40,
+    "national": 5,
+    "coalition": 45,
+    "democrat": 9,
+    "other": 10
+   },
+   "groups": {
+    "Men": [
+     37,
+     42,
+     4,
+     45,
+     8,
+     11
+    ],
+    "Women": [
+     34,
+     39,
+     6,
+     45,
+     11,
+     10
+    ],
+    "Blue collar": [
+     48,
+     30,
+     3,
+     32,
+     12,
+     8
+    ],
+    "White collar": [
+     31,
+     46,
+     5,
+     51,
+     8,
+     10
+    ],
+    "NSW": [
+     37,
+     41,
+     4,
+     45,
+     8,
+     10
+    ],
+    "Victoria": [
+     31,
+     44,
+     6,
+     49,
+     11,
+     9
+    ]
+   },
+   "read": "Printed column order Total, Women, Men, Blue, White, NSW, Vic (reordered here). Total sums to 99 and Men to 101 as printed."
+  },
+  {
    "id": "acnielsen-2000-02",
    "pollster": "ACNielsen",
    "paper": "The Sydney Morning Herald",

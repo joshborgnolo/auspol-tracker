@@ -16,7 +16,7 @@ for (const t of f.tables) {
   for (const [g, row] of Object.entries(t.groups)) {
     assert.equal(row.length, t.parties.length, `${t.id} ${g} has a value per party`);
     for (const v of row) assert.ok(v === null || (Number.isInteger(v) && v >= 0 && v <= 100), `${t.id} ${g} value`);
-    const s = row.reduce((a, v, i) => a + (v !== null && !(t.parties[i] === "coalition" && t.parties.includes("liberal")) ? v : 0), 0);
+    const s = row.reduce((a, v, i) => a + (v !== null && !(t.parties[i] === "coalition" && t.parties.includes("liberal") && (row[t.parties.indexOf("liberal")] !== null || row[t.parties.indexOf("national")] !== null)) ? v : 0), 0);
     assert.ok(Math.abs(s - 100) <= 4, `${t.id} ${g} sums to ~100 (got ${s})`);
   }
 }
