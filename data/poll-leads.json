@@ -797,6 +797,12 @@
       "seen": "2026-12-14",
       "source": "Age 3 Dec 1979 p13, 29 Apr 1980 p4, 7 Oct 1980 p4",
       "why": "Leaders' performance tables by sex and party vote filed as leaderTables (waves already in the store: 1979-11-18, 1980-04-13, 1980-09-28). Newspapers.com query '\"Leaders Performance\" Fraser Hayden' also lists SMH 3 Oct 1979 p10, SMH 7 Oct 1980 p2, SMH 12 May 1979 p4 and SMH 4 Dec 1978 p9, the Herald's copies (not read) and Age 11 Jul 1977 p1/p4, 21 Mar 1977 p4, 15 Oct 1977 p5 (download did not complete)."
+    },
+    {
+      "house": "Age Poll (Saulwick)",
+      "seen": "2026-12-14",
+      "source": "newspapers.com download queue (blocked 14 Dec 2026: 'Too many download requests. Please try again later.')",
+      "why": "Leaders' performance/popularity pages found by the query '\"Leaders Performance\" Hawke OR Hayden Fraser \"Very good\"' but not yet downloaded or transcribed: Age 19 May 1981 p4 (121105881), Age 10 Sep 1981 p17 (121247900), Age 11 Dec 1981 p15 (121133350), Age 17 May 1982 p4 (122134222), SMH 19 May 1981 p10 (122700346), SMH 11 Dec 1981 p3 (122711579), SMH 17 May 1982 p1 (122687280); 1977: Age 21 Mar 1977 p4 (828701843), 11 Jul 1977 p1 (828775641) and p4 (828775678), 15 Oct 1977 p5 (828698827). Waves already in the store for these dates (1981-05-03, 1981-11-22, 1982-05-02 and the 1977 Saulwick rows); only the leader tables by sex and party vote are missing. The Age 7 Sep 1990 p10 id is a letters page; the Sept 1990 Saulwick text is on SMH 7 Sep 1990 p5."
     }
   ]
 }
