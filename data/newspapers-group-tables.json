@@ -1851,6 +1851,135 @@
     ]
    },
    "note": "The national Oct and Nov 1974 columns (40.3/51.6 and 41.3/50.5) match the rows already filed as 1974-10-06 and 1974-11-10 (commit 5417ac48); this table corroborates them."
+  },
+  {
+   "id": "agepoll-1976-12-state",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1976-12-04",
+   "page": 4,
+   "newspapersId": 828528195,
+   "pdf": null,
+   "question": "Voting intentions - state by state (Dec 75 actual vote; intended vote Apr, Jun, Sep, Nov 1976; allocated shares)",
+   "parties": [
+    "alp",
+    "lib_ncp",
+    "dlp",
+    "ap",
+    "others"
+   ],
+   "NSW (Jun 744, Sep 719, Nov 713)": {
+    "Dec 75 actual": [
+     45.5,
+     51.4,
+     null,
+     0.4,
+     2.7
+    ],
+    "Apr 76": [
+     46.0,
+     47.3,
+     2.7,
+     1.6,
+     2.4
+    ],
+    "Jun 76": [
+     45.9,
+     49.5,
+     1.7,
+     1.9,
+     1.0
+    ],
+    "Sep 76": [
+     46.9,
+     47.7,
+     1.2,
+     2.5,
+     1.7
+    ],
+    "Nov 76": [
+     44.9,
+     48.8,
+     1.6,
+     2.5,
+     2.2
+    ]
+   },
+   "Vic (Jun 548, Sep 508, Nov 494)": {
+    "Dec 75 actual": [
+     42.1,
+     51.2,
+     4.9,
+     1.0,
+     0.8
+    ],
+    "Apr 76": [
+     43.1,
+     50.9,
+     2.1,
+     2.3,
+     1.6
+    ],
+    "Jun 76": [
+     43.1,
+     49.4,
+     3.1,
+     2.9,
+     1.5
+    ],
+    "Sep 76": [
+     44.0,
+     49.7,
+     2.6,
+     2.3,
+     1.4
+    ],
+    "Nov 76": [
+     41.1,
+     50.9,
+     3.5,
+     3.1,
+     1.4
+    ]
+   },
+   "Qld (Jun 294, Sep 273, Nov 268)": {
+    "Dec 75 actual": [
+     38.8,
+     59.3,
+     null,
+     null,
+     1.9
+    ],
+    "Apr 76": [
+     42.7,
+     52.3,
+     1.5,
+     0.9,
+     2.6
+    ],
+    "Jun 76": [
+     40.4,
+     55.1,
+     0.3,
+     2.9,
+     1.3
+    ],
+    "Sep 76": [
+     41.1,
+     55.3,
+     1.4,
+     0.7,
+     1.5
+    ],
+    "Nov 76": [
+     44.4,
+     50.4,
+     0.7,
+     2.2,
+     2.3
+    ]
+   },
+   "textOnly": "SA, WA and Tasmania are in the text only: WA Government 46.9, Labor 41.1; Tasmania (very small sample) Labor 50.9, Government parties 45.8. National Nov 1976 allocated shares (p1 and p4): Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7. Read from the page image in the viewer (no PDF downloaded: the site refused further downloads); the NSW, Vic and Qld columns were legible at viewer zoom; a dash in the Dec 75 DLP/AP cells is null here."
   }
  ],
  "notGroupTables": [
