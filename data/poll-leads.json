@@ -785,6 +785,12 @@
       "seen": "2026-12-14",
       "source": "Age 5 Mar 1983 p14 ('What the polls show'), Age 13 Sep 1982 p4",
       "why": "5 Mar 1983 aggregate table checked against the store: ANOP, Spectrum, McNair and Morgan rows listed there are already filed (Spectrum 27 Feb 49/39/4/1, ANOP 27-28 Feb 53.5/40/5.5/1, Morgan 26-27 Feb 52/41, McNair 26-27 Feb 52/41/7). Not matched: a Spectrum '23 Feb' column (printed 52/39/3/1/7 undecided) and a McNair 5-6/12-13 Feb column (51/43/6) against store 1983-02-13 McNair 51/45/4; the table was read at low zoom and these need a re-read. 13 Sep 1982 p4 holds the Fraser/Hayden leaders' performance tables by sex and party vote, filed as leaderTables agepoll-1982-09. Newspapers.com query 'Saulwick Labor Liberal poll' for Mar 1983-Jun 1984 returns only the Age and SMH of 5 Mar 1983; the 'Age Poll' + 'voting intention' phrase returns nothing for 1983 because that phrase was not used."
+    },
+    {
+      "house": "Age Poll (Saulwick)",
+      "seen": "2026-12-14",
+      "source": "Age 15 Apr 1978 p4, 4 Dec 1978 p6, 12 May 1979 p4, 13 Sep 1982 p4",
+      "why": "Leaders' popularity/performance tables by sex and party vote filed as leaderTables (waves already in the store: 1978-03-19, 1978-11-19, 1979-04-22, 1982-08-29). Newspapers.com 'Age Poll' + 'per cent' + Fraser + Whitlam/Hayden year searches 1977-79 also list Age 17 Oct 1977 p1, 21 Aug 1978 p1, 27 Oct 1979 p1: front pages with no poll table (the 21 Aug 1978 Wilkes table is the Victorian state leaders). Not read: Age 15 Oct 1977 p5, 11 Jul 1977 p1/p4, 21 Mar 1977 p4, 8 Dec 1977 p4, 15 May and 4/14 Jun 1979, 7 May 1979 p11."
     }
   ]
 }

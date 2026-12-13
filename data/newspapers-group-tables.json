@@ -3181,6 +3181,440 @@
    "textOnly": "Age bands (Whitlam popular 18 of 18–20s v 29 of over-60s) and Southern Europeans in the text."
   },
   {
+   "id": "agepoll-1978-04",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1978-04-15",
+   "page": 4,
+   "newspapersId": 123078645,
+   "pdf": "Polls_Age_1978-04-15_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 18-19 Mar 1978 (the store's 1978-03-19 wave)",
+   "question": "Leaders' popularity (popular, indifferent, unpopular)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 992,
+     "Female": 1008
+    },
+    "Fraser": {
+     "Total": [
+      34,
+      25,
+      39,
+      2
+     ],
+     "Male": [
+      31,
+      26,
+      41,
+      1
+     ],
+     "Female": [
+      37,
+      24,
+      36,
+      3
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      33,
+      35,
+      28,
+      4
+     ],
+     "Male": [
+      35,
+      36,
+      26,
+      3
+     ],
+     "Female": [
+      30,
+      34,
+      30,
+      6
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 741,
+     "ALP": 794,
+     "DEM": 178
+    },
+    "Fraser": {
+     "LIB": [
+      66,
+      25,
+      8,
+      0
+     ],
+     "ALP": [
+      7,
+      20,
+      72,
+      0
+     ],
+     "DEM": [
+      17,
+      42,
+      39,
+      2
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      15,
+      40,
+      42,
+      3
+     ],
+     "ALP": [
+      59,
+      30,
+      9,
+      2
+     ],
+     "DEM": [
+      27,
+      43,
+      28,
+      2
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) is entered as 0. Rounded printed cells, so some columns sum to 98-101."
+  },
+  {
+   "id": "agepoll-1978-12",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1978-12-04",
+   "page": 6,
+   "newspapersId": 123082292,
+   "pdf": "Polls_Age_1978-12-04_page-6.pdf",
+   "sample": 1993,
+   "fieldwork": "about 18-19 Nov 1978 (the store's 1978-11-19 wave; sample 1993 after cleaning)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 1000,
+     "Female": 993
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      20,
+      37,
+      17,
+      18,
+      2
+     ],
+     "Male": [
+      4,
+      20,
+      37,
+      17,
+      20,
+      2
+     ],
+     "Female": [
+      6,
+      21,
+      38,
+      16,
+      17,
+      3
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      7,
+      25,
+      46,
+      10,
+      4,
+      8
+     ],
+     "Male": [
+      7,
+      26,
+      46,
+      10,
+      5,
+      7
+     ],
+     "Female": [
+      6,
+      24,
+      46,
+      9,
+      4,
+      10
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 657,
+     "NCP": 82,
+     "ALP": 930,
+     "DEM": 103
+    },
+    "Fraser": {
+     "LIB": [
+      12,
+      43,
+      39,
+      3,
+      0,
+      3
+     ],
+     "NCP": [
+      10,
+      36,
+      41,
+      9,
+      1,
+      3
+     ],
+     "ALP": [
+      0,
+      5,
+      32,
+      28,
+      34,
+      1
+     ],
+     "DEM": [
+      0,
+      13,
+      51,
+      21,
+      13,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      2,
+      16,
+      51,
+      14,
+      8,
+      9
+     ],
+     "NCP": [
+      1,
+      17,
+      48,
+      16,
+      10,
+      7
+     ],
+     "ALP": [
+      12,
+      35,
+      40,
+      6,
+      1,
+      7
+     ],
+     "DEM": [
+      4,
+      24,
+      55,
+      11,
+      2,
+      4
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) is entered as 0. Rounded printed cells, so some columns sum to 98-101."
+  },
+  {
+   "id": "agepoll-1979-05",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1979-05-12",
+   "page": 4,
+   "newspapersId": 121954190,
+   "pdf": "Polls_Age_1979-05-12_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "about April 1979 (the store's 1979-04-22 wave; fieldwork line not read)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 998,
+     "Female": 1002
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      19,
+      37,
+      16,
+      19,
+      4
+     ],
+     "Male": [
+      5,
+      17,
+      37,
+      18,
+      19,
+      3
+     ],
+     "Female": [
+      5,
+      21,
+      37,
+      15,
+      18,
+      4
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      6,
+      24,
+      48,
+      11,
+      5,
+      7
+     ],
+     "Male": [
+      7,
+      24,
+      47,
+      11,
+      6,
+      5
+     ],
+     "Female": [
+      4,
+      24,
+      50,
+      10,
+      3,
+      8
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 700,
+     "NCP": 92,
+     "ALP": 872,
+     "DEM": 111
+    },
+    "Fraser": {
+     "LIB": [
+      12,
+      38,
+      42,
+      5,
+      2,
+      2
+     ],
+     "NCP": [
+      12,
+      30,
+      38,
+      12,
+      3,
+      4
+     ],
+     "ALP": [
+      0,
+      5,
+      32,
+      25,
+      36,
+      2
+     ],
+     "DEM": [
+      0,
+      11,
+      42,
+      30,
+      16,
+      1
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      1,
+      19,
+      52,
+      16,
+      6,
+      6
+     ],
+     "NCP": [
+      1,
+      13,
+      54,
+      16,
+      14,
+      2
+     ],
+     "ALP": [
+      10,
+      33,
+      47,
+      5,
+      2,
+      4
+     ],
+     "DEM": [
+      4,
+      19,
+      51,
+      19,
+      5,
+      2
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) is entered as 0. Rounded printed cells, so some columns sum to 98-101."
+  },
+  {
    "id": "agepoll-1982-09",
    "pollster": "Age Poll (Saulwick)",
    "paper": "The Age",
