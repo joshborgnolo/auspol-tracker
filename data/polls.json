@@ -27300,6 +27300,17 @@
         "tpp_alp": 48
       },
       {
+        "date": "1996-02-02",
+        "firm": "AGB McNair",
+        "lnp": 50,
+        "alp": 39,
+        "grn": 4,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 55,
+        "tpp_alp": 45
+      },
+      {
         "date": "1996-02-03",
         "firm": "Morgan (second series)",
         "lnp": 46,
@@ -27320,6 +27331,17 @@
         "oth": 9,
         "tpp_lnp": 54,
         "tpp_alp": 46
+      },
+      {
+        "date": "1996-02-09",
+        "firm": "AGB McNair",
+        "lnp": 50,
+        "alp": 36,
+        "grn": 4,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 56,
+        "tpp_alp": 44
       },
       {
         "date": "1996-02-10",
@@ -27344,6 +27366,17 @@
         "tpp_alp": 46
       },
       {
+        "date": "1996-02-16",
+        "firm": "AGB McNair",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 3,
+        "onp": null,
+        "oth": 12,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
+      },
+      {
         "date": "1996-02-17",
         "firm": "Morgan (second series)",
         "lnp": 45,
@@ -27364,6 +27397,17 @@
         "oth": 8,
         "tpp_lnp": 52.5,
         "tpp_alp": 47.5
+      },
+      {
+        "date": "1996-02-23",
+        "firm": "AGB McNair",
+        "lnp": 47,
+        "alp": 39,
+        "grn": 3,
+        "onp": null,
+        "oth": 11,
+        "tpp_lnp": 53,
+        "tpp_alp": 47
       },
       {
         "date": "1996-02-25",

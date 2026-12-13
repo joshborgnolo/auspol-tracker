@@ -718,6 +718,13 @@
       "seen": "SMH 15 Jul 1982 p1 (newspapers.com id 126011342)",
       "source": "https://www.newspapers.com/image/126011342/",
       "why": "ANOP poll for the ALP (Hawke preferred PM >50%; Hayden <10%) and ABC TV Nationwide telephone poll of 608 in Sydney and Melbourne (Labor 55, Liberal-NCP 41 if Hawke led the ALP v Fraser). Hypothetical leadership match-ups in two cities, not a standard voting-intention wave; not filed."
+    },
+    {
+      "house": "Herald-AGB McNair 1995-96 and Herald-ACNielsen Apr 1998",
+      "seen": "2026-12-14",
+      "source": "SMH 30 Jan 1995 pp1, 6 (ids 120365869, 120365890); SMH 1 Mar 1996 p28 (120369948); SMH 30 Jan 1996 p8 (120369559), 31 Jan 1996 p7 (120369669); SMH 21 Apr 1998 pp1, 4 (120549055, 120549120)",
+      "why": "AGB McNair asked preferred PM only in these waves, no performance rating, so there are no 1995-96 leader-approval gaps to fill: Jan 27-28 1995 (n about 2,070) Keating 43 Howard 49 uncommitted 8, Keating 51 Downer 39, Keating 47 Costello 41, with by-support (Coalition/ALP/other) and state/area columns on the same page; the 1996 campaign table gives preferred PM Keating v Howard for Jan 26-28 43/46, Feb 2-4 43/47, 9-11 42/47, 16-18 44/46, 23-25 44/45, 26-27 45/44, 26-29 44/45. The four missing Feb 1996 voting waves (Feb 2-4, 9-11, 16-18, 23-25) are filed from that table (the overnight 26-27 Feb column is not, it sits inside the 26-29 cumulative). Group tables (by state, by area, by support) are printed on SMH 30 Jan 1995 p6 and 1 Mar 1996 p28 and need hosted PDFs before they can go into newspapers-group-tables.json. Herald-ACNielsen 17-19 Apr 1998 (n 2,059) is already filed (1998-04-19); its Howard and Beazley performance rows are dashes for April (asked only Jan 30-Feb 1, Feb 28-Mar 1 and Mar 27-29, all filed), so Apr 1998 has no leader reading. SMH 21 Apr 1998 p4 also prints by-NSW voting intention (Labor 37, Coalition 37, Dem 5, Greens 3, Ind 5, One Nation 11, Other 3). The eight Dec 1996-Jan 1997 hits (SMH 3 Dec 1996 p38, 28 Dec p29, 7 Jan p40, 6 Jan p26, 10 Jan p31; Age 1 Jan p29, 10 Jan p36, 11 Jan p41) are sport or gossip pages, no polls.",
+      "status": "closed for leader readings; group tables open for hosting"
     }
   ]
 }
