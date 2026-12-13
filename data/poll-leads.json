@@ -875,6 +875,18 @@
       "seen": "2026-12-14",
       "source": "SMH 7 Sep 1990 p5 (121387748), Age 7 Sep 1990 p10 (120559010); SMH 25 Aug 1990 p11 (121575540), Age 25 Aug 1990 p16 (120476498)",
       "why": "Settled: Sept 1990 Labor 30 (not 29; Age pie misprint), Democrats 11, other 7; store row 1990-09-06 corrected and evidence table saulwick-1990-09 filed (men/women/blue/white). The 25 Aug pages carry only the national Aug 22 / Jul 30-Aug 2 shares already in the store. All four pages hosted."
+    },
+    {
+      "house": "ACNielsen Feb 2001 One Nation",
+      "seen": "2026-12-14",
+      "source": "SMH 13 Feb 2001 p1 (121421262), hosted as Polls_SMH_2001-02-13_page-1.pdf",
+      "why": "Settled: the release itself prints One Nation 6 in the Federal voting intentions pie (Labor 43, Coalition 35, Democrat 6, Independent 4, Greens 4, One Nation 6, other 2 = 100) and the text says One Nation 'rose two points to 6 per cent'. The store row 2001-02-11 (ON 6, other 12) is right; the later 14 Aug 2001 table's 5 is a misprint there."
+    },
+    {
+      "house": "Age Poll Aug 1978 (Vic and NSW only)",
+      "seen": "2026-12-14",
+      "source": "Age 26 Aug 1978 p4 (123416204); Age 19 Aug 1978 p1 (123415109) is the Victorian state-election half",
+      "why": "A special Victoria and NSW Age Poll of 1,000 and 1,004 voters with federal intention, so not a national wave: filed as stateSeries agepoll-1978-08-state with hosted page, nothing added to cyclePolls. Audit of Age Poll national waves by search (Apr-Oct 1978, May-Sep 1979, Dec 1979-Mar 1980) found no further unfiled national release; Jun 1978 p11 is a Headey feature."
     }
   ]
 }
