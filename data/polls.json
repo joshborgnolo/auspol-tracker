@@ -15069,6 +15069,33 @@
         "sourceNote": "Government and Opposition are neck-and-neck, The Bulletin, 1977-10-08; the displayed national voting intention and the figures quoted by that report. Reported party shares already total 100; the separately reported undecided share is not added to that base. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
+        "date": "1977-09-25",
+        "dateStart": "1977-09-24",
+        "firm": "Saulwick",
+        "lnp": 40.9,
+        "alp": 43.7,
+        "grn": null,
+        "onp": null,
+        "dem": 8.8,
+        "dlp": 3.1,
+        "oth": 3.5,
+        "sample": 2000,
+        "und": 4.6,
+        "undBasis": "raw",
+        "raw": {
+          "alp": 41.7,
+          "lnp": 39.0,
+          "dem": 8.4,
+          "dlp": 3.0,
+          "oth": 3.3
+        },
+        "tpp_alp": 50.2,
+        "tpp_lnp": 49.8,
+        "tppEra": "1975",
+        "url": "https://auspoltracker.com/data/Polls_Age_1977-10-08_page-1.pdf",
+        "sourceNote": "Age Poll (Saulwick), The Age 8 Oct 1977 p1 'Labor loses ground in latest voting trend' (id 828695044) and p4 (828695072): 2,000 voters, weekend of 24-25 Sept 1977. Raw intentions ALP 41.7, Liberal/NCP 39.0, Democrats 8.4, DLP 3.0, other 3.3, don't know 4.6; the printed allocated shares (don't knows distributed in line with other voters' preferences) are entered as the headline: ALP 43.7, Liberal/NCP 40.9, Democrats 8.8, DLP 3.1, others 3.5. 2PP implied by the 1975-era last-election flows (the paper printed none)."
+      },
+      {
         "date": "1977-10-05",
         "firm": "Morgan",
         "lnp": 44,
