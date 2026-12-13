@@ -601,7 +601,7 @@
       "house": "Saulwick Herald Poll, early March 1988 (the 'month ago' column)",
       "seen": "SMH 5 Apr 1988 p3 'Labor support slips 7pc more': a month ago Labor 38, Liberal 35, National 8 (Lib/Nat 43), Democrats 10, Other 8 (sums to 99); now Labor 36, Lib/Nat 48 (the filed 30 Mar row); the earlier note had the Labor and Coalition lanes the wrong way round",
       "source": "SMH 5 Apr 1988 p3",
-      "why": "not filed: no page prints the wave's own dates (March 1988 SMH pages found are NSW state-election polls), and the only store route for an undated wave is an approximate date on a row with a two-party era, which this bucket does not have; the figures are kept here to file if a page dates the wave"
+      "why": "not filed (tried 2026-12-13): a mid-March 1988 row with dateApprox "month" fails validate.mjs (date-approx: only on a tppEra row), and the 1987-90 bucket's Saulwick rows carry no tppEra; the figures (Labor 38, Lib/Nat 43, Democrats 10, others 8, from the 'a month ago' column) stay here"
     },
     {
       "house": "Age Poll (Saulwick)",
