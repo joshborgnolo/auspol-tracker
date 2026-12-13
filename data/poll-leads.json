@@ -851,6 +851,18 @@
       "seen": "2026-12-14",
       "source": "Age 14 Feb 1983 p13 (122222913), col 4 'Tony Eggleton' piece; SMH 12 Jul 1985 p9 (121292606); SMH 6 Feb 1986 p11 (123804922); SMH 9 Jun 1986 p13 (121385299)",
       "why": "Age 14 Feb 1983 p13: Saturday's (12 Feb) Melbourne Herald Gallup had Labor 50, coalition 42, Democrats 8; Hawke 48 v Fraser 37, 15 unsure; 'a much smaller than normal sample'. That is the 5-6 Feb poll (store 1983-02-06), republished, so no 12-13 Feb McNair figures exist in this window and the 51/45/4 v 51/43/6 conflict stays open. Same column: a telephone poll taken Wed-Thu (9-10 Feb) published in Saturday's Australian had ALP 43, coalition 38, Democrats 3, 15 undecided; the similar survey the previous Monday (7 Feb) had Labor 46, coalition 34. Store Spectrum rows nearest are 02-14 47/36 and 02-16 48/38; mapping to the Australian's survey (Spectrum or another house) is unverified, not filed. Other three pages: SMH 12 Jul 1985 p9 = Steketee column citing Morgan Gallup (Labor 41, eight behind; store Morgan 1985-07-03 41/49); SMH 6 Feb 1986 p11 = state election (ANOP for the Australian, ALP 54 Lib/Nat 44), not federal; SMH 9 Jun 1986 p13 = Wran retrospective, no poll."
+    },
+    {
+      "house": "Age Poll (Saulwick) leader tables 1977 and 1981-82",
+      "seen": "2026-12-14",
+      "source": "Age 21 Mar 1977 p4, 11 Jul 1977 p1+p4, 15 Oct 1977 p5; Age 19 May 1981 p4, 10 Sep 1981 p17, 11 Dec 1981 p15, 17 May 1982 p4; SMH copies 19 May 1981 p10, 11 Dec 1981 p3, 17 May 1982 p1",
+      "why": "Downloaded via Entire Page > Save as JPG (Save as PDF does not deliver) and filed as leaderTables agepoll-1977-03/-06/-10 and agepoll-1981-05/-09/-12, agepoll-1982-05 with hosted PDFs. New cycleApproval row Saulwick 1977-09-25 (Fraser -19, Whitlam -19, popularity). Open: the Age Poll of 24-25 Sept 1977 has no voting-intention row in the store; the 15 Oct 1977 p5 page carries popularity only, so the voting-intention release (probably Age 12-14 Oct 1977) still needs finding."
+    },
+    {
+      "house": "ACNielsen 1999-2001 federal",
+      "seen": "2026-12-14",
+      "source": "SMH 13 Oct 1999 p10; SMH 14 Aug, 25 Sep, 23 Oct 2001 p6/p6/p8 (Herald-ACNielsen 'Federal voting intention' tables); Age 2 Mar 1999 p6; Age 22 May 1999 p40; SMH 7 Jun, 22 Jul, 12 Oct 1999",
+      "why": "The 2001 tables list Feb-Oct 2001 waves with primaries, 2PP, Howard/Beazley approval and preferred PM; every wave from Mar 2001 matches the store row for row (e.g. 21-23 Sep 33/49, 2PP 43/57, Howard 65/28). One difference: the 14 Aug 2001 table prints One Nation 5 for Feb 2001 (Labor 43, Coalition 35, Dem 5, Greens 4, Ind 4, ON 5, other 2 = 98) where the store's 2001-02-11 row has ON 6 and others 12; not changed without the Feb article. SMH 13 Oct 1999 p10 is text only (73 per cent endorse Howard on East Timor, approval 61, Beazley 54; store 1999-10-10 net +31 agrees). Age 2 Mar 1999 p6 is a GST-support poll (40 support, 52 oppose; by party) not voting intention. Age 22 May 1999 p40 is Kennett (Victorian) approval. SMH 22 Jul 1999 p4 is the NSW state poll, SMH 7 Jun and 12 Oct 1999 p1 front pages (republic poll). None carries a federal group table; no filing."
     }
   ]
 }

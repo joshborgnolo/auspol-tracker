@@ -3181,6 +3181,355 @@
    "textOnly": "Age bands (Whitlam popular 18 of 18–20s v 29 of over-60s) and Southern Europeans in the text."
   },
   {
+   "id": "agepoll-1977-03",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1977-03-21",
+   "page": 4,
+   "newspapersId": 828701843,
+   "pdf": "Polls_Age_1977-03-21_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 5-6 March 1977 (the store's 1977-03-06 wave)",
+   "question": "Leaders' popularity (popular, indifferent, unpopular)",
+   "leaders": [
+    "Fraser",
+    "Whitlam"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 985,
+     "Female": 1015
+    },
+    "Fraser": {
+     "Total": [
+      29,
+      28,
+      42,
+      1
+     ],
+     "Male": [
+      26,
+      29,
+      45,
+      1
+     ],
+     "Female": [
+      32,
+      28,
+      39,
+      1
+     ]
+    },
+    "Whitlam": {
+     "Total": [
+      29,
+      26,
+      44,
+      1
+     ],
+     "Male": [
+      31,
+      26,
+      41,
+      2
+     ],
+     "Female": [
+      27,
+      25,
+      46,
+      2
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 771,
+     "ALP": 859,
+     "NCP": 108
+    },
+    "Fraser": {
+     "LIB": [
+      58,
+      33,
+      9,
+      0
+     ],
+     "ALP": [
+      5,
+      23,
+      71,
+      0
+     ],
+     "NCP": [
+      45,
+      34,
+      20,
+      0
+     ]
+    },
+    "Whitlam": {
+     "LIB": [
+      5,
+      20,
+      75,
+      0
+     ],
+     "ALP": [
+      58,
+      29,
+      12,
+      0
+     ],
+     "NCP": [
+      6,
+      22,
+      73,
+      0
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Fraser's Total 'unpopular' is printed 38 in the table, which cannot be right (men 45, women 39 weight to 42) and the article text says 42 per cent; 42 is entered, and the store's 1977-03-06 net of -13 (29 - 42) agrees."
+  },
+  {
+   "id": "agepoll-1977-06",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1977-07-11",
+   "page": 4,
+   "newspapersId": 828775678,
+   "pdf": "Polls_Age_1977-07-11_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 25-26 June 1977 (the store's 1977-06-26 wave); page 1 (Polls_Age_1977-07-11_page-1.pdf, id 828775641) carries the front-page story and the popularity trend chart",
+   "question": "Leaders' popularity (popular, indifferent, unpopular)",
+   "leaders": [
+    "Fraser",
+    "Whitlam"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 993,
+     "Female": 1007
+    },
+    "Fraser": {
+     "Total": [
+      26,
+      30,
+      44,
+      0
+     ],
+     "Male": [
+      24,
+      30,
+      45,
+      0
+     ],
+     "Female": [
+      27,
+      30,
+      43,
+      0
+     ]
+    },
+    "Whitlam": {
+     "Total": [
+      29,
+      30,
+      41,
+      0
+     ],
+     "Male": [
+      30,
+      32,
+      38,
+      0
+     ],
+     "Female": [
+      28,
+      28,
+      43,
+      0
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 650,
+     "ALP": 848,
+     "NCP": 69
+    },
+    "Fraser": {
+     "LIB": [
+      59,
+      34,
+      8,
+      0
+     ],
+     "ALP": [
+      4,
+      22,
+      74,
+      0
+     ],
+     "NCP": [
+      46,
+      42,
+      11,
+      1
+     ]
+    },
+    "Whitlam": {
+     "LIB": [
+      7,
+      24,
+      69,
+      0
+     ],
+     "ALP": [
+      55,
+      32,
+      13,
+      0
+     ],
+     "NCP": [
+      2,
+      26,
+      71,
+      1
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells, so some columns sum to 99. The store's 1977-06-26 nets (Fraser -18, Whitlam -12) agree."
+  },
+  {
+   "id": "agepoll-1977-10",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1977-10-15",
+   "page": 5,
+   "newspapersId": 828698827,
+   "pdf": "Polls_Age_1977-10-15_page-5.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 24-25 September 1977 (no Saulwick row before this filing)",
+   "question": "Leaders' popularity ('What we think of them': popular, indifferent, unpopular)",
+   "leaders": [
+    "Fraser",
+    "Whitlam"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 997,
+     "Female": 1003
+    },
+    "Fraser": {
+     "Total": [
+      26,
+      27,
+      45,
+      2
+     ],
+     "Male": [
+      23,
+      26,
+      49,
+      2
+     ],
+     "Female": [
+      29,
+      28,
+      41,
+      2
+     ]
+    },
+    "Whitlam": {
+     "Total": [
+      26,
+      28,
+      45,
+      2
+     ],
+     "Male": [
+      27,
+      31,
+      40,
+      2
+     ],
+     "Female": [
+      25,
+      24,
+      49,
+      2
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 700,
+     "ALP": 834,
+     "DEM": 169
+    },
+    "Fraser": {
+     "LIB": [
+      56,
+      31,
+      11,
+      2
+     ],
+     "ALP": [
+      4,
+      19,
+      75,
+      2
+     ],
+     "DEM": [
+      17,
+      30,
+      52,
+      1
+     ]
+    },
+    "Whitlam": {
+     "LIB": [
+      4,
+      22,
+      73,
+      1
+     ],
+     "ALP": [
+      52,
+      30,
+      16,
+      2
+     ],
+     "DEM": [
+      10,
+      35,
+      54,
+      1
+     ]
+    }
+   },
+   "read": "Read at 300 dpi. Rounded printed cells (Whitlam Total sums to 101). Net popular minus unpopular: Fraser -19, Whitlam -19, filed into cycleApproval as 1977-09-25.",
+   "textOnly": "Third table by class and age (Fraser/Whitlam, n): working class (700) 16/25/57/2 and 37/28/33/2; middle class (914) 32/30/36/2 and 20/27/51/2; aged 21-24 (216) 15/28/54/3 and 25/32/41/2; aged 60+ (368) 32/24/42/2 and 30/21/47/2. Voters' own classification of themselves. No voting-intention table on this page."
+  },
+  {
    "id": "agepoll-1978-04",
    "pollster": "Age Poll (Saulwick)",
    "paper": "The Age",
@@ -4093,6 +4442,591 @@
    },
    "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells, so some columns sum to 98-101.",
    "textOnly": "'Who is the better political leader' (Fraser/Hayden/don't know): Total 47/39/14, Men 47/41/12, Women 48/37/15, Liberal 89/5/7, ALP 19/67/14, Democrat 52/29/19, university 58/32/11, secondary 46/39/15, primary 35/52/13. Sept 1980 trend column: Fraser 7/21/36/17/18/1, Hayden 7/24/44/14/7/4. Good or very good by state (Fraser NSW 32, WA 29, Vic 27, Qld 25, SA 19; Hayden SA 35, WA 33, Qld 32, Vic 31, NSW 28)."
+  },
+  {
+   "id": "agepoll-1981-05",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1981-05-19",
+   "page": 4,
+   "newspapersId": 121105881,
+   "pdf": "Polls_Age_1981-05-19_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 2-3 May 1981 (the store's 1981-05-03 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 1005,
+     "Female": 995
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      19,
+      36,
+      18,
+      21,
+      1
+     ],
+     "Male": [
+      5,
+      18,
+      34,
+      19,
+      23,
+      1
+     ],
+     "Female": [
+      6,
+      20,
+      37,
+      17,
+      19,
+      1
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      5,
+      23,
+      47,
+      15,
+      8,
+      3
+     ],
+     "Male": [
+      5,
+      21,
+      47,
+      16,
+      9,
+      2
+     ],
+     "Female": [
+      5,
+      24,
+      47,
+      14,
+      7,
+      4
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 658,
+     "NCP": 89,
+     "ALP": 925,
+     "DEM": 156
+    },
+    "Fraser": {
+     "LIB": [
+      11,
+      39,
+      40,
+      7,
+      3,
+      0
+     ],
+     "NCP": [
+      12,
+      34,
+      41,
+      7,
+      6,
+      0
+     ],
+     "ALP": [
+      2,
+      5,
+      29,
+      26,
+      38,
+      0
+     ],
+     "DEM": [
+      0,
+      14,
+      50,
+      23,
+      13,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      3,
+      15,
+      49,
+      20,
+      12,
+      2
+     ],
+     "NCP": [
+      1,
+      9,
+      41,
+      25,
+      22,
+      2
+     ],
+     "ALP": [
+      8,
+      32,
+      45,
+      9,
+      4,
+      2
+     ],
+     "DEM": [
+      2,
+      15,
+      54,
+      21,
+      8,
+      0
+     ]
+    }
+   },
+   "read": "Read at 300 dpi from the downloaded JPG; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells. The same tables are printed as the Herald Survey in the SMH of the same day (Polls_SMH_1981-05-19_page-10.pdf, id 122700346). Store nets for 1981-05-03 (Fraser -15, Hayden +5) agree."
+  },
+  {
+   "id": "agepoll-1981-09",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1981-09-10",
+   "page": 17,
+   "newspapersId": 121247900,
+   "pdf": "Polls_Age_1981-09-10_page-17.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 22-23 August 1981 (the store's 1981-08-23 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 989,
+     "Female": 1011
+    },
+    "Fraser": {
+     "Total": [
+      4,
+      18,
+      32,
+      18,
+      27,
+      2
+     ],
+     "Male": [
+      4,
+      18,
+      31,
+      18,
+      28,
+      2
+     ],
+     "Female": [
+      4,
+      18,
+      34,
+      18,
+      26,
+      1
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      5,
+      21,
+      49,
+      15,
+      7,
+      4
+     ],
+     "Male": [
+      5,
+      20,
+      47,
+      17,
+      7,
+      4
+     ],
+     "Female": [
+      4,
+      22,
+      50,
+      13,
+      7,
+      5
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 531,
+     "ALP": 962,
+     "DEM": 238
+    },
+    "Fraser": {
+     "LIB": [
+      10,
+      44,
+      38,
+      5,
+      2,
+      0
+     ],
+     "ALP": [
+      0,
+      5,
+      25,
+      22,
+      45,
+      2
+     ],
+     "DEM": [
+      2,
+      12,
+      42,
+      23,
+      22,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      1,
+      13,
+      51,
+      23,
+      10,
+      2
+     ],
+     "ALP": [
+      8,
+      29,
+      47,
+      8,
+      4,
+      4
+     ],
+     "DEM": [
+      2,
+      14,
+      54,
+      18,
+      7,
+      4
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) is entered as 0. Rounded printed cells, so some columns sum to 99-101. Store nets for 1981-08-23 (Fraser -23, Hayden +4) agree."
+  },
+  {
+   "id": "agepoll-1981-12",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1981-12-11",
+   "page": 15,
+   "newspapersId": 121133350,
+   "pdf": "Polls_Age_1981-12-11_page-15.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 21-22 November 1981 (the store's 1981-11-22 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 989,
+     "Female": 1011
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      19,
+      42,
+      16,
+      17,
+      1
+     ],
+     "Male": [
+      5,
+      18,
+      42,
+      19,
+      17,
+      0
+     ],
+     "Female": [
+      6,
+      21,
+      42,
+      14,
+      17,
+      2
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      4,
+      19,
+      52,
+      15,
+      6,
+      4
+     ],
+     "Male": [
+      4,
+      17,
+      53,
+      17,
+      6,
+      2
+     ],
+     "Female": [
+      4,
+      20,
+      51,
+      13,
+      6,
+      6
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 628,
+     "ALP": 935,
+     "DEM": 171
+    },
+    "Fraser": {
+     "LIB": [
+      12,
+      36,
+      43,
+      6,
+      2,
+      0
+     ],
+     "ALP": [
+      1,
+      8,
+      38,
+      23,
+      29,
+      0
+     ],
+     "DEM": [
+      2,
+      16,
+      50,
+      18,
+      13,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      1,
+      12,
+      53,
+      22,
+      9,
+      4
+     ],
+     "ALP": [
+      7,
+      27,
+      51,
+      9,
+      3,
+      3
+     ],
+     "DEM": [
+      3,
+      16,
+      55,
+      19,
+      6,
+      2
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells. Liberal-voter Fraser 'good' is read 36 (the text puts good or very good among Liberal voters at 48). The Herald Survey front-page copy is Polls_SMH_1981-12-11_page-3.pdf (id 122711579). Store nets for 1981-11-22 (Fraser -9, Hayden +2) agree."
+  },
+  {
+   "id": "agepoll-1982-05",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1982-05-17",
+   "page": 4,
+   "newspapersId": 122134222,
+   "pdf": "Polls_Age_1982-05-17_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 1-2 May 1982 (the store's 1982-05-02 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 989,
+     "Female": 1011
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      22,
+      39,
+      18,
+      14,
+      1
+     ],
+     "Male": [
+      5,
+      22,
+      39,
+      18,
+      15,
+      0
+     ],
+     "Female": [
+      6,
+      22,
+      39,
+      19,
+      13,
+      2
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      4,
+      25,
+      48,
+      12,
+      7,
+      4
+     ],
+     "Male": [
+      5,
+      27,
+      46,
+      12,
+      7,
+      3
+     ],
+     "Female": [
+      3,
+      23,
+      51,
+      12,
+      7,
+      4
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 671,
+     "ALP": 922,
+     "DEM": 164
+    },
+    "Fraser": {
+     "LIB": [
+      13,
+      40,
+      41,
+      4,
+      1,
+      0
+     ],
+     "ALP": [
+      1,
+      10,
+      36,
+      29,
+      23,
+      0
+     ],
+     "DEM": [
+      0,
+      18,
+      43,
+      24,
+      14,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      1,
+      18,
+      50,
+      19,
+      9,
+      3
+     ],
+     "ALP": [
+      6,
+      35,
+      48,
+      6,
+      4,
+      2
+     ],
+     "DEM": [
+      2,
+      26,
+      37,
+      15,
+      10,
+      0
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Men's Hayden 'very good' sits under a stray overprint and is read 5 (the column then sums to 100). Democrat voters' Hayden column prints fair as 37 and sums to 90; the text gives good or very good 28 and poor or very poor 25, which the printed 2/26 and 15/10 match, so fair is probably 47 in the paper. Entered as printed. Herald Survey front-page copy: Polls_SMH_1982-05-17_page-1.pdf (id 122687280). Store nets for 1982-05-02 (Fraser -5, Hayden +10) agree."
   },
   {
    "id": "agepoll-1982-09",
