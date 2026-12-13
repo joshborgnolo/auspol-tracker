@@ -614,6 +614,12 @@
       "seen": "Age Poll topical items on 9 Oct 1982 p19 (honours), 18 Oct p15, 25 Oct p9, 1 Nov p15 (welfare), 8, 15 and 22 Nov",
       "source": "The Age, Oct-Nov 1982 (newspapers.com)",
       "why": "Topical releases only; no voting-intention or leader-performance table found for an Oct 1982 wave, and no Age Poll leader table found for Feb 1983 (Hawke v Fraser). Leader readings after the Aug 1982 wave stay unread."
+    },
+    {
+      "house": "Leader readings, months with none in cycleApproval (2026-12-13 sweep status)",
+      "seen": "1972 Jan/Mar/May/Dec; 1973 Jan-May; 1985 Jan-May and Jul; Jan 1987-91; Apr 1988; Dec 1984",
+      "source": "newspapers.com (Age, SMH), searched by month",
+      "why": "Searched Age/SMH for Hawke, Howard, Peacock, Fraser and Hayden with performance, satisfied or Age Poll terms: Apr 1988 (Age 11 Apr p3 is a Victorian Nationals story) and Feb-Apr 1985 (SMH 26 Feb p4 parliament, Age 12 Apr p1 warships question) returned no national leader table. Dec 1984 needs the Age 1 Dec 1984 p3 and SMH 30 Nov 1984 p1 downloads. 1972-73 and the January months have no Age Poll or Gallup leader table found; Gallup 1972-73 leader questions sit in Trove, not newspapers.com. Pre-1987 Spectrum, ANOP and McNair leader questions on SMH 1978-86 pages not yet read."
     }
   ]
 }
