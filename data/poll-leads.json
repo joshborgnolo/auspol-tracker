@@ -616,10 +616,10 @@
       "why": "Topical releases only; no voting-intention or leader-performance table found for an Oct 1982 wave, and no Age Poll leader table found for Feb 1983 (Hawke v Fraser). Leader readings after the Aug 1982 wave stay unread."
     },
     {
-      "house": "Leader readings, months with none in cycleApproval (2026-12-13 sweep status)",
-      "seen": "1972 Jan/Mar/May/Dec; 1973 Jan-May; 1985 Jan-May and Jul; Jan 1987-91; Apr 1988; Dec 1984",
-      "source": "newspapers.com (Age, SMH), searched by month",
-      "why": "Searched Age/SMH for Hawke, Howard, Peacock, Fraser and Hayden with performance, satisfied or Age Poll terms: Apr 1988 (Age 11 Apr p3 is a Victorian Nationals story) and Feb-Apr 1985 (SMH 26 Feb p4 parliament, Age 12 Apr p1 warships question) returned no national leader table. Dec 1984 needs the Age 1 Dec 1984 p3 and SMH 30 Nov 1984 p1 downloads. 1972-73 and the January months have no Age Poll or Gallup leader table found; Gallup 1972-73 leader questions sit in Trove, not newspapers.com. Pre-1987 Spectrum, ANOP and McNair leader questions on SMH 1978-86 pages not yet read."
+      "house": "Leader readings: months with none in cycleApproval (definitive, 2026-12-13)",
+      "seen": "1972 Jan/Mar/May/Dec; 1973 Jan-May; Dec 1984; 1985 Jan-May and Jul; Jan 1987, 1988, 1989, 1990, 1991; Apr 1988; Oct 1982-Feb 1983 (Age Poll)",
+      "source": "newspapers.com Age and SMH, searched by month and by pollster name; pages opened and read where a candidate looked like a poll",
+      "why": "Searched and read: SMH 21 Feb 1985 p4 (NSW Premier Wran approval, Morgan), SMH 26 Feb 1985 p4 (parliament), SMH 23 May 1985 p3 (Hawke on poll slump, no figures), Age 12 Apr 1985 p1 (warships question), Age 11 Apr 1988 p3 (Victorian Nationals), SMH 17 Jan 1987 p1 (NSW by-election poll), SMH 30 Nov 1984 p11 (Herald Survey election-eve commentary, no leader table), Age 1 Dec 1984 p10 (commentary), Age 1 Dec 1972 p25 (election-eve voting). None prints approve and disapprove for national leaders, so none is filed. Structural reasons: the Age Poll did not field in January; Morgan Gallup leader ratings of 1985 ran in the Bulletin, which newspapers.com does not carry; 1972-73 Gallup leader questions are in Trove, not newspapers.com. Dec 1984 election-eve pages (Age 1 Dec p1 and p3, SMH 30 Nov p1) need the owner download. Pre-1987 Spectrum, ANOP and McNair leader questions: pollster-name searches (Spectrum, ANOP, McNair with Fraser/Hayden/Hawke/Peacock and approve) returned only commentary pages naming the leaders, no leader tables. Oct 1982-Feb 1983 Age Poll: only topical items (honours, welfare); no leader or voting table after the Aug 1982 wave. Jan 1990, 1989 and 1988 candidate pages (Age 28/30 Jan 1989, Age 29 Jan 1990, SMH 19/21 Jan 1988) not opened; January fieldwork absent."
     }
   ]
 }
