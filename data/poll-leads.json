@@ -845,6 +845,12 @@
       "seen": "2026-12-14",
       "source": "Age 19 May 1981 p4 (121105881)",
       "why": "Single download retry at 00:57 IST: Save as PDF showed 'Your PDF download should begin soon' (no 'too many requests' message), but no file reached ~/Downloads in 90 s, the same silent non-delivery as the earlier 1977 and Dec 1981 attempts. Stopped per the rule; the queued pages (Age/SMH 1981-82 leader pages, 1977 pages, 1999-2001 ACNielsen group pages, SMH 25 Aug and 7 Sep 1990 hosting) remain unfiled and need a download that lands, or manual saving by the user."
+    },
+    {
+      "house": "Herald Gallup / The Australian telephone poll",
+      "seen": "2026-12-14",
+      "source": "Age 14 Feb 1983 p13 (122222913), col 4 'Tony Eggleton' piece; SMH 12 Jul 1985 p9 (121292606); SMH 6 Feb 1986 p11 (123804922); SMH 9 Jun 1986 p13 (121385299)",
+      "why": "Age 14 Feb 1983 p13: Saturday's (12 Feb) Melbourne Herald Gallup had Labor 50, coalition 42, Democrats 8; Hawke 48 v Fraser 37, 15 unsure; 'a much smaller than normal sample'. That is the 5-6 Feb poll (store 1983-02-06), republished, so no 12-13 Feb McNair figures exist in this window and the 51/45/4 v 51/43/6 conflict stays open. Same column: a telephone poll taken Wed-Thu (9-10 Feb) published in Saturday's Australian had ALP 43, coalition 38, Democrats 3, 15 undecided; the similar survey the previous Monday (7 Feb) had Labor 46, coalition 34. Store Spectrum rows nearest are 02-14 47/36 and 02-16 48/38; mapping to the Australian's survey (Spectrum or another house) is unverified, not filed. Other three pages: SMH 12 Jul 1985 p9 = Steketee column citing Morgan Gallup (Labor 41, eight behind; store Morgan 1985-07-03 41/49); SMH 6 Feb 1986 p11 = state election (ANOP for the Australian, ALP 54 Lib/Nat 44), not federal; SMH 9 Jun 1986 p13 = Wran retrospective, no poll."
     }
   ]
 }
