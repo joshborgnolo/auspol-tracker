@@ -354,3 +354,10 @@ Searched 'Morgan Gallup Bulletin' by calendar year 1976-1982 (each year under th
 - NEW, filed: Morgan Gallup of 4-5 Oct 1980, Bulletin 14 Oct 1980, reported SMH 15 Oct 1980 p1 (123917204) and 16 Oct 1980 p1 (123917260): Labor 49, Liberal/NCP 43, Democrats 7, others 1; row 1980-10-05 Morgan, 2PP 53.0 implied. The stored Morgan 1980-10-12 row (46.5/44.5/8.5) is a different wave.
 - Not filed (state polls): Morgan Victorian polls (Age 11 Feb, 5 Apr, 8 Oct, 10 Oct 1981-82; SMH 14 Sep 1978 NSW Opposition 29, Age 13 Aug 1981 Thompson approval 62), Wilkes disapproval (Age 13 Dec 1980).
 - Not covered: 1977, 1980 and 1982 searches returned the cap of 10, so unseen hits are possible there; 122679588 unread; March 1985 APOP wave not found.
+
+### Ninth pass, part two addendum (half-year splits of the capped years)
+
+Re-ran 1977 (Jan-Jun, Jul-Dec), 1980 (Jan-Aug, Sep-Oct, Nov-Dec) and 1982 (Jan-Jun, Jul-Dec) as half-year windows, all under the cap, and opened every additional hit: 1977 121216972, 121378350, 126186875, 126192734; 1980 123879976, 121987052, 828494569, 828676412 (ad); 1982 122115872, 122136688, 122679588, 122681745, 122682663, 122687358, 122145568, 122198288, 122297579, 122655653, 123393912.
+- All agree with stored federal waves or are Victorian-state / non-voting (Falklands, abortion, IVF items): Nov 1977 (coalition 47, Labor 40), 20 Nov 1977 (46/42), late Jul 1980 (43/49), Dec 1982 (Labor 50, coalition 41), Sep-Oct 1982.
+- Lead, not changed: SMH 1 Sep 1977 p4 (id 121378350) prints Morgan fieldwork of 13 and 20 Aug 1977, n=1,734: ALP 45, Liberal-NCP 41 (down 2), DLP 3, Australia Party 1, Democrats 7. The stored Morgan 1977-08-24 row reads 45/40/8/5 and 1977-08-13 reads 44/43/7/3, so neither matches the printed figures exactly. Possibly the same wave read differently by the mirror; left unchanged pending a second print source.
+- With this addendum the 1976-82 Morgan windows are exhausted for the 'Morgan Gallup Bulletin' query. Not covered: other query wordings for 1976-79 ('Gallup Poll' without Morgan/Bulletin) and the McNair Anderson/APOP series in the Sun and Sun-Herald before 1984.
