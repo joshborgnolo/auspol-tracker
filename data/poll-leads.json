@@ -827,6 +827,12 @@
       "seen": "2026-12-14",
       "source": "Age 5 Mar 1983 p14 table; SMH 5 Mar 1983 p6 opened",
       "why": "Decision: the store's 1983-02-13 McNair row (51/45/4) stays. The Age's 'What the polls show' column 5-6/12-13 Feb prints 51/43/6, which cannot be assigned to a fieldwork date from that table, and SMH 5 Mar 1983 p6 holds a Gallup voting-intention table, not the McNair series. A McNair release of 12-13 Feb in an SMH 14-15 Feb 1983 copy would settle it."
+    },
+    {
+      "house": "McNair Anderson / Herald Gallup",
+      "seen": "2026-12-14",
+      "source": "SMH 13 Feb 1983 p2 (126102879), Age 17 Feb 1983 p18, SMH 17 Feb 1983 p19; SMH 15/21/23 Mar 1984 p1",
+      "why": "SMH 13 Feb 1983 p2 ('Bob's our man - poll'): the Herald Gallup poll of the weekend of 5-6 Feb (1,096 interviews, half the usual sample) was published on Thursday 10 Feb with Labor 50, Coalition 42, Democrats 8, which is the store's 1983-02-06 row. So the Age 5 Mar table's column '5-6/12-13 Feb' (second figure 51/43/6) must be the 12-13 Feb poll, which differs from the store's 1983-02-13 row (51/45/4, tpp 53.2); the store row's source is not in the repo history, and the 12-13 Feb release (probably the SMH or Age of Thu 17 Feb 1983) was not found in the viewer (SMH 17 Feb p19 and Age 17 Feb p18 hold the Morgan 11-point lead and a market story). Decision pending a contemporaneous source: row unchanged. 15, 21 and 23 Mar 1984 SMH front pages are NSW state-election McNair polls, not federal. Searches '\"Age Poll\" Hawke federal' and 'Herald Survey OR Herald Gallup Hawke' for Apr 1983-Jun 1984 return nothing: no newspapers.com federal wave other than Morgan is indexed in that window."
     }
   ]
 }
