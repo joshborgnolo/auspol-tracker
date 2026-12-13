@@ -839,6 +839,12 @@
       "seen": "2026-12-14",
       "source": "newspapers.com search, 1976-82 and Mar 1983-Jul 1984",
       "why": "Month-window checks found no unfiled federal wave. 'McNair Anderson' + Labor/Liberal/per cent over 1976-82 returns only non-voting surveys (FM radio, ethnic radio, TV ratings, ABC audience, uranium attitudes) plus waves already in the store. 'Saulwick' for 7 Mar 1983-20 Jul 1984 returns 8 matches, none a voting-intention poll (AMA survey, exam lists), so the store's 1984-07-29 start for Saulwick stands. Mar 1984 SMH front pages (15, 21, 23 Mar) are NSW state-election McNair/Gallup polls. Still to do in the 1983-86 window: open the Nov 1983 to 1986 Spectrum/McNair hits (SMH 16 Nov 1983 p8 122629768, SMH 6 Mar 1984 p1 122672296, SMH 12 Jul 1985 p9 121292606, SMH 9 Jun 1986 p13 121385299, SMH 6 Feb 1986 p11 123804922) against the store."
+    },
+    {
+      "house": "newspapers.com download queue",
+      "seen": "2026-12-14",
+      "source": "Age 19 May 1981 p4 (121105881)",
+      "why": "Single download retry at 00:57 IST: Save as PDF showed 'Your PDF download should begin soon' (no 'too many requests' message), but no file reached ~/Downloads in 90 s, the same silent non-delivery as the earlier 1977 and Dec 1981 attempts. Stopped per the rule; the queued pages (Age/SMH 1981-82 leader pages, 1977 pages, 1999-2001 ACNielsen group pages, SMH 25 Aug and 7 Sep 1990 hosting) remain unfiled and need a download that lands, or manual saving by the user."
     }
   ]
 }
