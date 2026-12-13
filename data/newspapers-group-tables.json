@@ -2,6 +2,108 @@
  "_about": "Complete group tables of national voting intention printed in newspaper poll write-ups before the 2006 start of data/group-history-waves.json, read by eye from page images (Newspapers.com page PDFs, hosted beside this file) at 220 dpi, 13 Dec 2026. Evidence layer only: nothing here feeds the site, the vote-by-group model or any download. Values are the printed whole-number percentages (first preference, undecided already distributed by the pollster; Saulwick distributed its undecided in proportion to party support), columns are the printed groups. 'coalition' is the printed Liberal/National subtotal. Democrats are a separate printed party. See data/poll-leads.json (group-tables lead) for the schema change filing them live would need.",
  "tables": [
   {
+   "id": "agepoll-1976-09",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1976-10-02",
+   "page": 4,
+   "newspapersId": 828578252,
+   "pdf": "Polls_Age_1976-10-02_page-4.pdf",
+   "fieldwork": "September 1976",
+   "sample": 2000,
+   "method": "face-to-face (Age Poll, Saulwick with Beacon Research)",
+   "question": "Voting intentions (allocated shares)",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "White collar",
+     "Blue collar"
+    ],
+    "education": [
+     "University",
+     "Some secondary",
+     "Primary"
+    ],
+    "state": [
+     "NSW",
+     "Victoria",
+     "Queensland",
+     "WA"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "other"
+   ],
+   "overall": {
+    "alp": 44.6,
+    "coalition": 49.8,
+    "other": 5.6
+   },
+   "groups": {
+    "Men": [
+     46.2,
+     48.1,
+     5.7
+    ],
+    "Women": [
+     43.0,
+     51.6,
+     5.4
+    ],
+    "White collar": [
+     33.1,
+     61.4,
+     5.5
+    ],
+    "Blue collar": [
+     55.3,
+     39.1,
+     5.6
+    ],
+    "University": [
+     40.5,
+     54.0,
+     5.5
+    ],
+    "Some secondary": [
+     50.4,
+     45.4,
+     4.2
+    ],
+    "NSW": [
+     46.9,
+     47.7,
+     5.4
+    ],
+    "Victoria": [
+     44.0,
+     49.7,
+     6.3
+    ],
+    "Queensland": [
+     41.1,
+     55.3,
+     3.6
+    ],
+    "WA": [
+     42.1,
+     53.5,
+     4.4
+    ],
+    "Primary": [
+     56.4,
+     38.7,
+     4.9
+    ]
+   },
+   "read": "Group shares are in the 'Coalition support continues decline' text (Liberal-NCP and Labor per cent), other = 100 minus the two (derived, not printed), except state: NSW/Vic/Qld from the Sep 76 column of the state table (other = DLP+AP+Others) and WA from the text. Not filed in the evidence rows: age (text gives 18-20 Gov 40.2/Labor 55.4, 21-24 41.2/51.8, 35-44 54/39 only), Tasmania (Gov 56.3, Labor 37.3), SA (not seen). Total 44.6/49.8 matches the store row 1976-09-19. Prose wording of the Gov/Labor figures was read at 330 dpi; Labor 33.1 for white collar and 55.3 for blue collar confirmed against the Gov column (sum with other = 100)."
+  },
+  {
    "id": "saulwick-1988-06",
    "pollster": "Saulwick",
    "paper": "The Age",
@@ -3077,6 +3179,149 @@
     }
    },
    "textOnly": "Age bands (Whitlam popular 18 of 18–20s v 29 of over-60s) and Southern Europeans in the text."
+  },
+  {
+   "id": "agepoll-1982-09",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1982-09-13",
+   "page": 4,
+   "newspapersId": 122200758,
+   "pdf": "Polls_Age_1982-09-13_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "28-29 Aug 1982 weekend onward (article: interviewing 28-29 Aug to 10-11 Sep, as read from the cut-off line)",
+   "question": "Leaders' performance (rating of Fraser as Prime Minister and Hayden as Opposition Leader)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 989,
+     "Female": 1011
+    },
+    "Fraser": {
+     "Total": [
+      6,
+      21,
+      38,
+      17,
+      17,
+      0
+     ],
+     "Male": [
+      5,
+      21,
+      39,
+      16,
+      18,
+      0
+     ],
+     "Female": [
+      7,
+      21,
+      38,
+      19,
+      15,
+      0
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      6,
+      23,
+      49,
+      13,
+      7,
+      2
+     ],
+     "Male": [
+      5,
+      26,
+      48,
+      12,
+      7,
+      2
+     ],
+     "Female": [
+      6,
+      20,
+      49,
+      14,
+      7,
+      3
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 668,
+     "ALP": 910,
+     "DEM": 166
+    },
+    "Fraser": {
+     "LIB": [
+      13,
+      38,
+      42,
+      5,
+      2,
+      0
+     ],
+     "ALP": [
+      2,
+      8,
+      33,
+      26,
+      30,
+      0
+     ],
+     "DEM": [
+      2,
+      16,
+      44,
+      21,
+      17,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      2,
+      16,
+      51,
+      17,
+      12,
+      2
+     ],
+     "ALP": [
+      9,
+      31,
+      47,
+      7,
+      4,
+      2
+     ],
+     "DEM": [
+      3,
+      20,
+      46,
+      22,
+      9,
+      0
+     ]
+    }
+   },
+   "textOnly": "Good or very good: Fraser 27 (men 26, women 27; Sydney 25, Melbourne 28, Brisbane/Adelaide 26, Perth 27; Liberal voters 51, Democrats 18; NCP voters 40), Hayden 29 (men 31, women 27; Melbourne 36, Perth 35, Brisbane 34, Sydney 26, Adelaide 25; ALP voters 40). Poor or very poor: Fraser 34 (men 35, women 34), Hayden 20. The table prints a bullet for Fraser's don't-know, entered as 0.",
+   "read": "Read at 300 dpi. The 'Total' Hayden poor column reads 13 (7 very poor, 2 don't know), summing to 100; the fieldwork line is cut at the page edge. Voting intention for this poll is the 1982-08-29 row already in the store."
   }
  ],
  "stateSeries": [

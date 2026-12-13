@@ -15,7 +15,7 @@ for (const t of f.tables) {
   assert.deepEqual(Object.keys(t.groups).sort(), [...labels].sort(), `${t.id} groups match dims`);
   for (const [g, row] of Object.entries(t.groups)) {
     assert.equal(row.length, t.parties.length, `${t.id} ${g} has a value per party`);
-    for (const v of row) assert.ok(v === null || (Number.isInteger(v) && v >= 0 && v <= 100), `${t.id} ${g} value`);
+    for (const v of row) assert.ok(v === null || ((Number.isInteger(v) || (t.published < "1980" && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9)) && v >= 0 && v <= 100), `${t.id} ${g} value`);
     const s = row.reduce((a, v, i) => a + (v !== null && !(t.parties[i] === "coalition" && t.parties.includes("liberal") && (row[t.parties.indexOf("liberal")] !== null || row[t.parties.indexOf("national")] !== null)) ? v : 0), 0);
     assert.ok(Math.abs(s - 100) <= 4, `${t.id} ${g} sums to ~100 (got ${s})`);
   }
@@ -34,9 +34,9 @@ for (const w of ghw) {
   const t = f.tables.find((x) => w.source.endsWith(x.pdf));
   assert.ok(t, `${w.date}: filed row cites a table in the evidence file`);
   if (w.dims.gender) {
-    assert.equal(w.dims.gender.Men.alp, t.groups.Men[0], `${w.date} men ALP`);
-    assert.equal(w.dims.gender.Women.lnp, t.groups.Women[3], `${w.date} women coalition`);
-  } else assert.equal(w.dims.state.NSW.alp, t.groups.NSW[0], `${w.date} NSW ALP (no sex columns printed)`);
+    assert.equal(w.dims.gender.Men.alp, t.groups.Men[t.parties.indexOf("alp")], `${w.date} men ALP`);
+    assert.equal(w.dims.gender.Women.lnp, t.groups.Women[t.parties.indexOf("coalition")], `${w.date} women coalition`);
+  } else assert.equal(w.dims.state.NSW.alp, t.groups.NSW[t.parties.indexOf("alp")], `${w.date} NSW ALP (no sex columns printed)`);
   assert.equal(w.total.alp, t.overall.alp, `${w.date} total ALP`);
 }
 console.log(`leader tables ${(f.leaderTables || []).length}, filed pre-2006 group rows ${ghw.length} ok`);

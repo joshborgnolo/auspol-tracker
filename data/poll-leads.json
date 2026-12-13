@@ -773,6 +773,18 @@
       "seen": "2026-12-14",
       "source": "Age 2 Oct 1976 p4 (828578252)",
       "why": "Sept 1976 wave prints state table (NSW/Vic/Qld, WA/Tas in prose) and prose group shares (sex, occupation, age, education); not yet transcribed. Age 24 Apr and 17 Aug 1976 p4 hold ABC coverage tables, not voting intention."
+    },
+    {
+      "house": "Saulwick",
+      "seen": "2026-12-14",
+      "source": "SMH 25 Aug 1990 p11, Age 25 Aug 1990 p16, SMH 7 Sep 1990 p5, Age 7 Sep 1990 p10",
+      "why": "22 Aug 1990 wave (35/45/4/49/9/8) is in the store and the Age page prints no group table. The 6 Sep 1990 wave (headline 'Support for Govt plunges to 30%', coalition 52) is stored as ALP 29 with Democrat+Other lumped as 19; the SMH text says Labor 30, Democrat 11 (steady) so other ~8, and Labor blue collar 33, white collar 25, Vic 28, NSW 30, women 26 (from 35), over-40s 26. Not a complete table, so not filed; the 29 v 30 difference needs the Age table (not found on Age 7 Sep p10, a letters page). Age 7 Sep 1990 p10 is not a poll page."
+    },
+    {
+      "house": "Age Poll (Saulwick)",
+      "seen": "2026-12-14",
+      "source": "Age 5 Mar 1983 p14 ('What the polls show'), Age 13 Sep 1982 p4",
+      "why": "5 Mar 1983 aggregate table checked against the store: ANOP, Spectrum, McNair and Morgan rows listed there are already filed (Spectrum 27 Feb 49/39/4/1, ANOP 27-28 Feb 53.5/40/5.5/1, Morgan 26-27 Feb 52/41, McNair 26-27 Feb 52/41/7). Not matched: a Spectrum '23 Feb' column (printed 52/39/3/1/7 undecided) and a McNair 5-6/12-13 Feb column (51/43/6) against store 1983-02-13 McNair 51/45/4; the table was read at low zoom and these need a re-read. 13 Sep 1982 p4 holds the Fraser/Hayden leaders' performance tables by sex and party vote, filed as leaderTables agepoll-1982-09. Newspapers.com query 'Saulwick Labor Liberal poll' for Mar 1983-Jun 1984 returns only the Age and SMH of 5 Mar 1983; the 'Age Poll' + 'voting intention' phrase returns nothing for 1983 because that phrase was not used."
     }
   ]
 }
