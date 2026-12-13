@@ -1980,7 +1980,54 @@
     ]
    },
    "textOnly": "SA, WA and Tasmania are in the text only: WA Government 46.9, Labor 41.1; Tasmania (very small sample) Labor 50.9, Government parties 45.8. National Nov 1976 allocated shares (p1 and p4): Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7. Read from the page image in the viewer (no PDF downloaded: the site refused further downloads); the NSW, Vic and Qld columns were legible at viewer zoom; a dash in the Dec 75 DLP/AP cells is null here."
-  }
+  },
+ {
+  "id": "agepoll-1976-11-text-groups",
+  "pollster": "Age Poll (ASRB)",
+  "paper": "The Age",
+  "published": "1976-12-04",
+  "page": 4,
+  "newspapersId": 828528195,
+  "pdf": null,
+  "question": "Federal voting intention by sex and occupation, printed in the text only (no table); Nov 1976",
+  "dims": {
+   "sex": [
+    "Men",
+    "Women"
+   ],
+   "collar": [
+    "White-collar",
+    "Blue-collar"
+   ]
+  },
+  "parties": [
+   "alp",
+   "lib_ncp"
+  ],
+  "overall": {
+   "alp": 43.9,
+   "lib_ncp": 49.0
+  },
+  "groups": {
+   "Men": [
+    45.2,
+    47.5
+   ],
+   "Women": [
+    42.5,
+    50.6
+   ],
+   "White-collar": [
+    29.3,
+    62.6
+   ],
+   "Blue-collar": [
+    56.7,
+    36.9
+   ]
+  },
+  "read": "Read at viewer zoom from the text under the state table on Age 4 Dec 1976 p4. Overall line is the don't-knows-distributed result (Lib/NCP 49.0, ALP 43.9, DLP 2.1, AP 2.7, others 2.3). Sex and occupation shares as printed. No age table (age in words: government strongest among those aged 60+ 53.5, 35-44 50.5). Fits DEMO_SETS sex only; blue/white collar is not a live class. No PDF hosted, so not in tables."
+ }
  ],
  "notGroupTables": [
   {

@@ -712,6 +712,12 @@
       "source": "SMH 4 May 1990 p4 (id 120704148), 5 Oct 1990 p4 (id 121613026)",
       "why": "Filed the missing 30 Apr and 2 May 1990 wave (Lib 36, Nat 5, Dem 13, Other 7, Labor 39, n 1000; primaries only). Group columns printed with the 5 Oct 1990 VI (Total/Men/Women/Blue collar/White collar: Labor 30/28/32/33/25, Lib/Nat 47/52/44/45/52, Dem 13/12/13/12/14, Other 10/8/12/10/9) are complete but pre-2006, so evidence only.",
       "status": "open: AGB McNair 1995-96 leader months, ACNielsen Apr 1998 and the Dec 1996-Jan 1997 hits not yet opened in this pass"
+    },
+    {
+      "house": "ANOP / ABC Nationwide (hypothetical Hawke-led Labor)",
+      "seen": "SMH 15 Jul 1982 p1 (newspapers.com id 126011342)",
+      "source": "https://www.newspapers.com/image/126011342/",
+      "why": "ANOP poll for the ALP (Hawke preferred PM >50%; Hayden <10%) and ABC TV Nationwide telephone poll of 608 in Sydney and Melbourne (Labor 55, Liberal-NCP 41 if Hawke led the ALP v Fraser). Hypothetical leadership match-ups in two cities, not a standard voting-intention wave; not filed."
     }
   ]
 }
