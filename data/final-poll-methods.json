@@ -1361,6 +1361,23 @@
     },
     {
       "year": 1975,
+      "firm": "McNair Anderson",
+      "mode": null,
+      "modeTier": null,
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://www.newspapers.com/image/123964839/",
+      "evidence": "The Sydney Morning Herald of 6 December 1975 (page 5) reports the Gallup poll published in the Sun the day before, fieldwork the last two weeks of November; it does not state the interview mode, selection design or weighting.",
+      "sources": [
+        {
+          "url": "https://www.newspapers.com/image/123964839/",
+          "label": "Herald, 6 Dec 1975"
+        }
+      ]
+    },
+    {
+      "year": 1975,
       "firm": "Roy Morgan",
       "mode": "Face-to-face",
       "modeTier": "era",
