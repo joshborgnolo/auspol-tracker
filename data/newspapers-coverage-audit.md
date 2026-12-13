@@ -345,3 +345,12 @@ Searched 'Gallup' by window (split under the 10-hit cap) over 1984 (Jan-Dec), 19
 - Other hits, no poll: ads, Thatcher/UK Gallup (SMH 17-18 May 1985), 1967 Roy Morgan reference (SMH 30 Apr 1985), AES/Morgan essays (Age 21 Oct, 26 Nov, SMH 14 Dec 1985), Age 19 Jul 1985 p13 (Morgan Gallup gender gap article, no new wave).
 - Not covered in this pass: 1976-82 Morgan Gallup hits (see the next entry if present) and the March 1985 APOP wave.
 - Cause of the first all-FAIL test run: macOS has no `timeout`; the loop prefixed every test with it. Reruns without it pass.
+
+## Ninth pass, part two: Morgan Gallup 1976-82 (SMH / Age, newspapers.com)
+
+Searched 'Morgan Gallup Bulletin' by calendar year 1976-1982 (each year under the 10-hit cap except 1977, 1980 and 1982 at exactly 10, so those years may hide further hits) and opened the news hits: 1976 828639843; 1977 121233100, 121353546 (referendum), 122605965, 126185920, 828657111, 828660075 (ads 828533247, 828535941, 828538107, 828711604); 1978 121175116 (state), 121231792, 121510936, 122622950, 123335980; 1979 121182761, 121243145, 121244203, 121906894, 121907747, 121959673; 1980 121402052, 121982317, 123499613, 123802229, 123807028, 123917126, 123917131, 123917204, 123917260; 1981 121841792, 121927553, 121931363, 121937700, 122633154, 123435102, 123469174; 1982 122030778, 122078782, 122123065, 122296685, 122297280, 122593583, 122621513, 122658210 (page image blank in the viewer), 126011161. 122679588 (SMH 3 Apr 1982 p13) did not load and is not read.
+
+- Federal voting waves compared against stored rows and agreeing: Nov 1977 (Labor 45, coalition 40, Dem 8), Dec 1977 (43/46), Aug 1978 (51/39), Nov 1978 (51/41), Jul 1979 (52/40), Sep-Oct 1982 (51/40 then 47/45), plus approval rows for Jul 1982 (Hayden 38 net-of-table, Bulletin CSV) and Sep 1981.
+- NEW, filed: Morgan Gallup of 4-5 Oct 1980, Bulletin 14 Oct 1980, reported SMH 15 Oct 1980 p1 (123917204) and 16 Oct 1980 p1 (123917260): Labor 49, Liberal/NCP 43, Democrats 7, others 1; row 1980-10-05 Morgan, 2PP 53.0 implied. The stored Morgan 1980-10-12 row (46.5/44.5/8.5) is a different wave.
+- Not filed (state polls): Morgan Victorian polls (Age 11 Feb, 5 Apr, 8 Oct, 10 Oct 1981-82; SMH 14 Sep 1978 NSW Opposition 29, Age 13 Aug 1981 Thompson approval 62), Wilkes disapproval (Age 13 Dec 1980).
+- Not covered: 1977, 1980 and 1982 searches returned the cap of 10, so unseen hits are possible there; 122679588 unread; March 1985 APOP wave not found.
