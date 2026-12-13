@@ -256,3 +256,20 @@ Not swept in this pass, for the record: the McNair/APOP/Gallup/Morgan/Newspoll w
 ### 1972–1989, fifth pass: Newspoll (worker fork, 2026-12-13)
 `Newspoll` searched on newspapers.com (SMH/Age, country=au) in windows of 1.5 months (Oct 1985–Mar 1986: no good matches), then Mar 1985–Jun 1986 (1 hit), Jul 1986–Mar 1987 (10), Apr–Dec 1987 (10), 1988 (10), 1989 (10). These windows are wider than 7 days and the last four hit the 10-hit cap, so they are samples, not a complete sweep. Opened: SMH 4 Nov 1986 p13 (Newspoll Budget-reaction survey: 57 per cent thought it a good Budget; not voting intention), SMH 6 Nov 1986 p14 (letter quoting the Weekend Australian Queensland state Newspoll: National 37.5, ALP 41.5; state, not federal), SMH 10 Jan 1986 p7 (source list), Age 14 Oct 1986 p18 (Kakadu mining survey). None is a national voting-intention wave missing from the store; the stored Newspoll series comes from The Australian, which is not on newspapers.com. Unopened hits: the Jun–Jul 1987 election-campaign pages (stored Newspoll waves 1987-06 to 07-09), the Feb–Mar 1988 and Mar 1987 pages, and the 1989 pages.
 Morgan Gallup 1983–86 by week, McNair/APOP/Gallup/Spectrum/ANOP/Quadrant 1976–89 by week, and the remaining cited 1978–86 pages were not swept (Chrome extension dropped twice during the pass).
+
+### 1972–1989, sixth pass: named pages and Newspoll hits (worker fork, 2026-12-13)
+Opened in the viewer (SMH/Age, find-text on the search term):
+| Page | Result |
+|---|---|
+| SMH 9 Jul 1977 p75; SMH 18 Nov 1978 p54; SMH 5 Aug 1978 p109 | "McNair Anderson" in Sydney TV-prize notices. Not a poll. |
+| SMH 13 Oct 1980 p7 (id 123917131) | Campaign preview: Herald will publish another Saulwick poll Wednesday, ANOP in the Financial Review, McNair Gallup in The Bulletin mid-week, Morgan poll closer to election day. No figures. |
+| Age 18 Jul 1981 p37; Age 22 Sep 1981 p12; Age 10 Sep 1981 p42; SMH 6 Apr 1981 p4; SMH 31 Dec 1982 p10 | Death notice; a letter citing McNair Nov 1980 and Morgan Jan 1981 on Saturday shopping; radio-ratings mentions; TV ratings. Not voting intention. |
+| SMH 21 Mar 1988 p8 (id 122831684) | NSW state election final polls (Morgan, Newspoll, McNair, Saulwick): state, not federal. |
+| Age 10 Aug 1988 p6; SMH 18 Oct 1988 p20; Age 27 Aug 1988 p5 | Newspoll on Asian immigration (77 per cent agreed it should be slowed) and on the four referendum questions: issues, not voting intention. |
+| SMH 13 Apr 1989 p35; SMH 7 Jul 1989 p7 | Newspoll for Finpac (ozone-friendly packaging); SBS audience survey. Not voting intention. |
+| SMH 4 Nov 1986 p13; SMH 6 Nov 1986 p14; SMH 10 Jan 1986 p7; Age 14 Oct 1986 p18 (fifth pass) | Newspoll Budget survey; Queensland state Newspoll in a letter; source list; mining survey. |
+| SMH 10 Aug 1989 p10 (id 120938579) | A column says the Saulwick Herald Poll showed the ALP slightly ahead (40 per cent) of the Coalition (39) and a Newspoll showed a Labor lead for the first time since Peacock became leader. The stored Saulwick 1989-08-02 row is Labor 39, Coalition 40, read from the SMH 4 Aug 1989 p4 "How you would vote" table (group table saulwick-1989-08), so the store follows the primary table and the column's 40/39 is treated as a transposition. The Newspoll Labor lead is the stored 1989-07-23 wave (42 v 41). No change. |
+
+Newspoll hit lists for Jun–Jul 1987 and the 1988–89 months otherwise fall on dates just after stored Sunday waves (coverage of waves already filed); the unmatched ones are the pages above.
+
+Not done: SMH 12 Dec 1977 p15 and p18 (ids 126179278, 126179240) were located but not opened because the browser extension dropped; the 17 Oct 1980 McNair search returned nothing for that day; the 1976–77 by-age table download was not attempted. The 30 page citations for 1977–1990 in polls.json basis notes are the sources the rows were filed from; no other genuinely unread page was identified from them.
