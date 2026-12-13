@@ -743,6 +743,12 @@
       "seen": "2026-12-14",
       "source": "Age 6 Jul 1990 p7 (120721449), SMH 5 Oct 1990 p4 (121613026), SMH 8 Feb 1991 p6 (120281896), SMH 22 Jul 1991 p2 (120222969); hosted Polls_*.pdf",
       "why": "Men/women waves 1990-07-04, 1990-10-03, 1991-02-06 and 1991-07-17 filed (21 pre-2006 gender waves). Refit of the gender set, max |Δ| points: 1987 0.2; 1990 gains 16 line/dot values; 1993 0.2; 1996 0.2; 1998–2022 0.1. The Oct 1990 table splits Democrat 13 / Other 10 for the 1990-10-03 row (the poll store has them as one 23). 1990 pages with no numeric table (bar charts only, no sex split): SMH 1 Jun 1990 p5 (123, Total/Blue/White/Sydney/Melbourne bars), SMH 6 Jul 1990 p5 (Male/Female/NSW/Vic bars); SMH 3 Aug 1990 p4 (Total/Blue/White/NSW/Vic), Age 3 Aug 1990 p6, Age 25 Aug 1990 p16 and Age 7 Sep 1990 p10 print tables without sex columns (not yet transcribed). Downloaded and not yet read: Age 4 Jul 1992 p4, Age 5 Dec 1992 p11 (Victorian), Age 8 Jun 1992 p4. Search lists not yet worked: 1991 (Mar–Jun, Aug–Dec), 1992 (Jan–Jun, Aug–Nov), 1993–94. Clean origin/main full npm test passed at 51910d72, so the earlier test-macro MACRO_STATUS failure on my trees did not reproduce there."
+    },
+    {
+      "house": "Saulwick 1992–93 tables; age and state now filed (all Saulwick waves)",
+      "seen": "2026-12-14",
+      "source": "SMH 3 Feb 1992 p4 (120743108), Age 6 May 1992 p6 (120477530), Age 7 Jun 1993 p5 (120572987); state (NSW, Vic) retro-filed from every earlier table that prints it; 18-24/25-39/40-54/55+ from Feb 1992",
+      "why": "24 Saulwick pre-1996 waves in group-history-waves, rebuilt from the evidence tables (oth = Democrat + Independent + Other). Refit, max |Δ| points, other sets unchanged: gender 0.1–0.2 every term; age 0.6 (1987, 1993), 0.4 (1996), 0.2–0.3 (1998–2022); state 2.4 in 1987 (NSW and Vic lines first drawn from 1988–93 data) and 0.1–0.3 in 2004–2022; 1990 and 1993 terms gain state and age lines/dots. Not state-election pages: Age 4 Jul 1992 p4, Age 5 Dec 1992 p11, SMH 12 Mar 1994 p5 (NSW state), which print Victorian/NSW state-election intentions; Age Poll 1992 pages are Victorian. Browser extension dropped on 2026-12-14 with SMH 2 Apr 1993 p4 (printed table with sex, age 18-24/25-39/40-54/55+, NSW, Vic) downloaded and the downloads of Feb 11 1994 p6 (120117761), Oct 3 1992 p6 (120312356), Jul 17 1992 p4 (120302725), Jun 17 1994 p6 (123125949) not done."
     }
   ]
 }

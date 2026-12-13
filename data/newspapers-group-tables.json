@@ -1950,6 +1950,288 @@
    "read": "Printed column order Total, Women, Men, Blue, White, NSW, Vic (reordered here). Total sums to 99 and Men to 101 as printed."
   },
   {
+   "id": "saulwick-1992-02",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-02-03",
+   "page": 4,
+   "newspapersId": 120743108,
+   "pdf": "Polls_SMH_1992-02-03_page-4.pdf",
+   "fieldwork": "29 and 30 Jan 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 30,
+    "liberal": 46,
+    "national": 6,
+    "coalition": 52,
+    "democrat": 7,
+    "independent": 6,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     32,
+     46,
+     5,
+     52,
+     7,
+     5,
+     4
+    ],
+    "Women": [
+     29,
+     47,
+     6,
+     53,
+     7,
+     7,
+     5
+    ],
+    "18-24": [
+     24,
+     40,
+     13,
+     53,
+     6,
+     8,
+     9
+    ],
+    "25-39": [
+     39,
+     37,
+     3,
+     40,
+     9,
+     6,
+     6
+    ],
+    "40-54": [
+     24,
+     57,
+     6,
+     63,
+     6,
+     5,
+     2
+    ],
+    "55+": [
+     28,
+     54,
+     5,
+     59,
+     6,
+     6,
+     1
+    ],
+    "Sydney": [
+     37,
+     45,
+     1,
+     46,
+     7,
+     8,
+     2
+    ],
+    "Melbourne": [
+     24,
+     55,
+     1,
+     55,
+     13,
+     4,
+     3
+    ]
+   },
+   "read": "First Saulwick table to split Independents out of Others. Printed order Total, Women, Men, 18-24, 25-39, 40-54, 55+, Syd, Melb (reordered). Total sums to 99, Women 101, Melbourne 99 as printed."
+  },
+  {
+   "id": "saulwick-1992-05",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1992-05-06",
+   "page": 6,
+   "newspapersId": 120477530,
+   "pdf": "Polls_Age_1992-05-06_page-6.pdf",
+   "fieldwork": "29 and 30 Apr 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 33,
+    "liberal": null,
+    "national": null,
+    "coalition": 41,
+    "democrat": 7,
+    "independent": 15,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     36,
+     null,
+     null,
+     39,
+     6,
+     15,
+     4
+    ],
+    "Women": [
+     30,
+     null,
+     null,
+     43,
+     8,
+     15,
+     4
+    ],
+    "Victoria": [
+     26,
+     null,
+     null,
+     47,
+     10,
+     14,
+     3
+    ],
+    "NSW": [
+     39,
+     null,
+     null,
+     36,
+     6,
+     15,
+     5
+    ]
+   },
+   "read": "Lib/Nat only. Age Poll; the Other row is partly obscured on the page (total 4 from the pie and the 100 sum). NSW sums to 101 as printed."
+  },
+  {
+   "id": "saulwick-1993-06",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-06-07",
+   "page": 5,
+   "newspapersId": 120572987,
+   "pdf": "Polls_Age_1993-06-07_page-5.pdf",
+   "fieldwork": "not read from this page",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": null,
+    "national": null,
+    "coalition": 46,
+    "democrat": 6,
+    "independent": 5,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     38,
+     null,
+     null,
+     45,
+     6,
+     7,
+     5
+    ],
+    "Women": [
+     40,
+     null,
+     null,
+     48,
+     6,
+     4,
+     3
+    ],
+    "Victoria": [
+     44,
+     null,
+     null,
+     47,
+     4,
+     4,
+     1
+    ],
+    "NSW": [
+     42,
+     null,
+     null,
+     42,
+     5,
+     7,
+     4
+    ]
+   },
+   "read": "Lib/Nat only. Age Poll after the March 1993 election. Men and Women sum to 101 as printed."
+  },
+  {
    "id": "acnielsen-2000-02",
    "pollster": "ACNielsen",
    "paper": "The Sydney Morning Herald",
