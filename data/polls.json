@@ -57311,6 +57311,14 @@
         "oppPpm": null
       },
       {
+        "date": "1974-11-10",
+        "firm": "Saulwick",
+        "pmNet": -4,
+        "oppNet": -24,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1974-11-15",
         "firm": "Morgan Gallup",
         "pmNet": -20,
@@ -57391,6 +57399,14 @@
         "oppPpm": null
       },
       {
+        "date": "1975-06-21",
+        "firm": "Saulwick",
+        "pmNet": -11,
+        "oppNet": 4,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1975-06-28",
         "firm": "Morgan Gallup",
         "pmNet": -11,
@@ -57427,6 +57443,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -30,
         "oppNet": 31,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1975-08-24",
+        "firm": "Saulwick",
+        "pmNet": -26,
+        "oppNet": 5,
         "pmPpm": null,
         "oppPpm": null
       },

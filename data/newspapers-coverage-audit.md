@@ -114,3 +114,27 @@ Pages read (SMH 14 Oct 1997 p1 and p10, Age 20 Oct 1997 p1, Age republic pages 1
 
 ### Not done
 1990–91 AGB McNair and Newspoll windows, Morgan and Galaxy 1996–2001, leader-month gaps, 1996 ACNielsen, and the unopened hits above.
+
+## 1972–1989
+
+Fork worker, 2026-12-13. Append-only. Search form: `"Age Poll"`, Australia, custom date window; pages opened with the phrase highlighted.
+
+| Window / page | Term | Outcome |
+|---|---|---|
+| Age 4 May 1974 p1 | Age Poll | The known marginal-seat Age Poll, not national. No row. |
+| Age 22 Apr 1974 p10; Age 24 May 1976 p1 | Age Poll | Topical stories, no table. No row. |
+| Age 20 and 22 Jul 1974 (ids 121289202, 121294172, 121294292) | Age Poll | The Jul 1974 popularity table (p5 of 22 Jul) is already in the store (1974-07-07). |
+| 1974-11-01 to 1974-11-30 (8 hits) | Age Poll | Age 18 Nov 1974 p1, p11 opened: **new** Nov 1974 leader reading (Whitlam 35/39, Snedden 23/47; Anthony 25), filed as 1974-11-10 (fieldwork "two weekends ago", inferred). Age 25 Nov 1974 p11 is a state-level economic-confidence poll (NSW/Vic tables, no national vote). Age 4/11/16/21 Nov hits not opened. |
+| 1974-12-09 to 1974-12-18 (7 hits) | Age Poll | Age 16 Dec 1974 p4 opened: the NSW/Vic monthly state vote table (Oct–Dec 1974). The national wave of 8 Dec is already in the store. Age 14 Dec p1 is a news summary. Other hits not opened. |
+| Age 7 Jul 1975 pp1, 5 | Age Poll | **New** Jun 1975 leader reading (Whitlam 33/44, Fraser 34/30, Anthony 28/38), filed as 1975-06-21 (the day of the existing voting row). |
+| Age 15 Sep 1975 pp1, 13 | Age Poll | **New** Aug 1975 reading (Whitlam 24/25/50, Fraser 35/33/30, Anthony 23/31/43), filed as 1975-08-24. |
+
+Filed: three cycleApproval rows, Saulwick, `data/newspapers-leader-ratings.csv` (8 rows), via `.build/bootstrap-age-poll-leaders-1974-75.mjs`.
+
+### Demographics
+
+The Who-votes schema (`data/group-history-waves.json`, `data/demographics.json`) holds primary-vote tables from 2006, in the wave format with state/gender/age dims. It cannot take a 1970s leader-popularity breakdown or a pre-2006 table, so the breakdowns read on the pages above are recorded in `data/poll-leads.json` (leads dated 2026-12-13), not filed.
+
+### Not done in this slice
+
+Week windows for 1972–73 and 1976–89, Quadrant 1988–92, Gallup/Morgan 1983–86 month searches, the six uncited store rows (ANOP 1974-05-05, Spectrum 1987-03-22, Saulwick 1988-08-03, 1988-09-03, 1988-10-04, Quadrant 1989-10-23), and the cited 1978–86 pages. The claim of no missing polls is **not** shown for 1972–89 beyond the pages listed.

@@ -638,6 +638,18 @@
       "seen": "2026-12-13",
       "source": "SMH 21 Jul 1985 p2 'PM's support plunges' (newspapers.com id 121141153)",
       "why": "Voting wave filed (1985-07-14). The article prints Hawke approval 53 (down 7) and Peacock 51 (up 1) with no disapprove or net, so no leader row is filed; look for a companion table. Also swept with no new leader tables: SMH 22 Oct 1978 p23 (Fraser 35 approve, Hayden 56, no disapprove), SMH 18 Aug 1979 p1, SMH 21 Sep 1980 p2, SMH 5 Mar 1983 p1 (voting only)."
+    },
+    {
+      "house": "Age Poll (ASRB/Saulwick)",
+      "seen": "2026-12-13",
+      "source": "The Age 18 Nov 1974 p11 (newspapers.com id 828612366)",
+      "why": "Group breakdowns of leader popularity printed in text, not a complete table, and the Who-votes schema starts in 2006. Nov 1974: Whitlam popular with 40% of men and 31% of women; Snedden 20% of men and 26% of women; Snedden popular 27% of white-collar and 20% of blue-collar workers, unpopular 39% and 53%; Snedden by state Qld 29, Vic 24, SA 22, NSW 20; Whitlam by state NSW 37, Vic 36, Qld 33, SA 30; Anthony popular with 27% of women and 23% of men, white-collar 33, blue-collar 20."
+    },
+    {
+      "house": "Age Poll (ASRB/Saulwick)",
+      "seen": "2026-12-13",
+      "source": "The Age 7 Jul 1975 p5 (id 123791628); 15 Sep 1975 p13 (id 828559093)",
+      "why": "Jul 1975 text gives Whitlam popular with 39% of blue-collar and 27% of white-collar workers, Fraser 28% blue-collar and 41% white-collar, Whitlam by migrant group (southern Europeans 47, UK 39, Australian-born 32) and city/region; not complete tables, schema starts 2006. Aug 1975 p13 carries the full popularity table (filed as leader rows) with state and occupation text not transcribed. Also: Age 16 Dec 1974 p4 prints monthly NSW (base 678) and Vic (base 503) vote tables Oct-Dec 1974 (ALP 40.5/43.7/42.3 NSW, 38.5/42.3/42.7 Vic); Age 25 Nov 1974 p11 prints economic-conditions ratings by state and party vote."
     }
   ]
 }
