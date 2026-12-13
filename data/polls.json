@@ -22392,16 +22392,17 @@
         "date": "1990-09-06",
         "firm": "Saulwick",
         "lnp": 52,
-        "alp": 29,
+        "alp": 30,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 11,
         "dlp": null,
-        "oth": 19,
+        "oth": 7,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Age/Herald Poll, 3-5 Sept 1990, 1,000 voters by telephone. SMH 7 Sep 1990 p5 (id 121387748) 'Support for Govt plunges to 30%' and Age 7 Sep 1990 p10 (id 120559010) 'Support for Labor drops to 30 per cent': Labor 30, Liberal/National 52, Democrats 11, other 7 (pie chart), 9 per cent no preference distributed. The Age pie prints Labor 29 but its headline and text and the SMH say 30, 'dropped five' from 35 in August, and 30+52+11+7 = 100; previously filed 29 with Democrat + other lumped as 19."
       },
       {
         "date": "1990-09-19",

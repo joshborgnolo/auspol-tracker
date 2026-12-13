@@ -869,6 +869,12 @@
       "seen": "2026-12-14",
       "source": "Age 8 Oct 1977 p1 (828695044) and p4 (828695072)",
       "why": "Filed: voting intention for 24-25 Sept 1977 (raw ALP 41.7, L/NCP 39.0, Dem 8.4, DLP 3.0, other 3.3, don't know 4.6; allocated 43.7/40.9/8.8/3.1/3.5), men/women/state group wave, state series and evidence table agepoll-1977-09, with hosted PDFs. Closes the open lead from the 15 Oct 1977 popularity page."
+    },
+    {
+      "house": "Saulwick Sept 1990",
+      "seen": "2026-12-14",
+      "source": "SMH 7 Sep 1990 p5 (121387748), Age 7 Sep 1990 p10 (120559010); SMH 25 Aug 1990 p11 (121575540), Age 25 Aug 1990 p16 (120476498)",
+      "why": "Settled: Sept 1990 Labor 30 (not 29; Age pie misprint), Democrats 11, other 7; store row 1990-09-06 corrected and evidence table saulwick-1990-09 filed (men/women/blue/white). The 25 Aug pages carry only the national Aug 22 / Jul 30-Aug 2 shares already in the store. All four pages hosted."
     }
   ]
 }

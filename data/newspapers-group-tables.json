@@ -2796,6 +2796,68 @@
     ]
    },
    "read": "Read at 300 dpi from the 'National vote men and women' and state tables on page 4 (continued from page 1, Polls_Age_1977-10-08_page-1.pdf). Other is the printed Democrats + DLP + Others, so rows can sum to 99-101 through rounding (Men 101, Women 101, 18-20 101, Blue collar 99). Total 43.7/40.9 matches the new store row 1977-09-25 (page 1 table, Others 3.5, Democrats 8.8, DLP 3.1). Sample bases: men 997, women 1003, 18-20 107, 45-59 473, blue collar 943, white collar 997, NSW 746, Vic 543, Qld 297. Not filed in the group-history rows: age and occupation (partial age bands; occupation is not a modelled dimension)."
+  },
+  {
+   "id": "saulwick-1990-09",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1990-09-07",
+   "page": 10,
+   "newspapersId": 120559010,
+   "pdf": "Polls_Age_1990-09-07_page-10.pdf",
+   "fieldwork": "3 and 5 September 1990",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 30,
+    "coalition": 52,
+    "democrat": 11,
+    "other": 7
+   },
+   "groups": {
+    "Men": [
+     33,
+     53,
+     8,
+     6
+    ],
+    "Women": [
+     26,
+     53,
+     14,
+     8
+    ],
+    "Blue collar": [
+     33,
+     49,
+     10,
+     8
+    ],
+    "White collar": [
+     25,
+     52,
+     15,
+     8
+    ]
+   },
+   "read": "Lib/Nat only. Overall: the Age pie prints Labor 29 but its headline, text and the SMH of the same day (Polls_SMH_1990-09-07_page-5.pdf, id 121387748, 'Support for Govt plunges to 30%') say 30, down five from August's 35 and with Liberal/National up five to 52; 30+52+11+7 = 100, so 30 is entered (the store row now reads 30, previously 29). Women sum to 101 as printed. The August wave (22 Aug) is on Polls_SMH_1990-08-25_page-11.pdf (id 121575540) and Polls_Age_1990-08-25_page-16.pdf (id 120476498) print only national shares (Aug 22 and Jul 30-Aug 2), which match the store rows 1990-08-22 and 1990-08-02."
   }
  ],
  "noGroupTable": [
