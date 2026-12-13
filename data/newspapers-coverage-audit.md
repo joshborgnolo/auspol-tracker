@@ -68,6 +68,16 @@ The result list shows only the first 10 hits and does not paginate, so searches 
 
 Result: no new wave was found, so nothing was filed this round. The six orphaned assets were removed in a separate commit after `check-asset-refs --tree HEAD` and `test-downloads` passed.
 
+### Second follow-up round (windows, terms, hits, outcome)
+
+| Window | Terms | Hits | Outcome |
+|---|---|---|---|
+| 1997-02-17 to 1997-04-12 | `Nielsen poll`, Australia | SMH 7 Mar p22, 25 Feb p38, 10 Apr p37, 8 Apr p22 | All four opened: company vote notice, court list, obituary notices, column. **No poll.** |
+| 1997-05-26 to 1997-08-16 | `ACNielsen`, Australia | 16 matches, 10 listed; SMH pages 215–256 are classified ads, SMH 12 Aug p54 a dining supplement | **No poll.** The term returns research and recruitment notices, not Fairfax poll stories. |
+| 1997-05-26 to 1997-08-16 | `Beazley Howard poll Coalition Labor`, Australia | 33 matches, 10 listed (SMH 28 May p2, 31 May p43, 4 Jul p19, 16 Aug p42; Age 29 May p6, 4 Jun p2, 5 Jul p29, 16 Aug p34) | SMH 28 May p2 is the Fairfax/ACNielsen wave of 23–25 May 1997 (columns Oct 1996, 25–27 Apr, 2–4 May, 23–25 May), already in the store as 1997-05-25. SMH 4 Jul p19 and Age 5 Jul p29 were opened but the image stayed too blurry to read; no ACNielsen wave is dated in the store between 25 May and 17 Aug, and ACNielsen polled about quarterly in 1997. **No missing wave shown; not proven.** |
+
+Where this leaves the flagged gaps: the 10-hit limit can be beaten with narrow windows, but newspapers.com serves most 1990s Australian pages as blurred images with OCR text hidden, so each hit costs several viewer calls. The windows above show no missing ACNielsen wave for Feb–Aug 1997. These gaps have **no audit entry beyond the earlier rounds** and remain open: ACNielsen Aug 1997–2001; Quadrant before 1993; Saulwick 1985–86 and Age Poll/Herald Survey 1983–86; the unread 1978–86 Gallup, Morgan, McNair, Spectrum and ANOP pages; the per-house leader-rating sweep; the four unopened AGB McNair 1990–91 pages.
+
 ## Not done
 
 - Four of the eight AGB McNair 1990–91 pages, and hits past the first ten (the list does not paginate).
