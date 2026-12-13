@@ -1169,14 +1169,34 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(ppmDek(L0), "% preferring each as prime minister, of those who chose one of the two, since the May 2025 election");
   /* the built page and its mode controls */
   const leaderTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-leaders.html"), "utf8");
-  for (const id of ["ratings-view", "fav-view"]) ok(leaderTemplate.includes(`class="flip" id="${id}"`), `${id} uses the shared flip button`);
-  for (const label of ["Show approval only", "Show favourability only"]) ok(leaderTemplate.includes(label), `mode labels include ${label}`);
-  ok(leaderTemplate.includes('id="ratings-view" aria-pressed="false"') && leaderTemplate.includes('id="fav-view" aria-pressed="false"'), "both toggles start in net mode");
+  for (const [id, names] of [["ratings", { net: "Net approval", approval: "Approval only", disapproval: "Disapproval only" }], ["fav", { net: "Net favourability", favourability: "Favourability only", unfavourability: "Unfavourability only" }]]) {
+    ok(leaderTemplate.includes(`class="seg view-switch" id="${id}-view" role="radiogroup"`), `${id} exposes every measure in one segmented switch`);
+    for (const [mode, label] of Object.entries(names)) ok(new RegExp(`role="radio" data-view="${mode}" aria-checked="${mode === "net"}"(?: tabindex="-1")?>${label}</button>`).test(leaderTemplate), `${id}: ${label} is directly selectable`);
+  }
+  ok(!/class="flip" id="(?:ratings|fav)-view"/.test(leaderTemplate) && !leaderTemplate.includes("nextView") && !leaderTemplate.includes("flipLabel"), "neither leadership measure cycles through a next-view flip");
+  ok(leaderTemplate.includes("paintViewChoices(id,M)") && leaderTemplate.includes("b.tabIndex=on?0:-1") && /ArrowLeft','ArrowRight','Home','End/.test(leaderTemplate), "measure choices expose selection state, keyboard focus and arrow/Home/End navigation");
+  ok(/VIEW\[id\]='net';\s*paintWords\(id,'net'\);\s*paintViewChoices\(id,M\)/.test(leaderTemplate), "an unavailable component falls back to net before its choices are redrawn");
+  const choiceSource = leaderTemplate.match(/const paintViewChoices=\(id,M\)=>\{[\s\S]*?^};$/m)[0];
+  const VIEW_NAMES = new Function("return " + leaderTemplate.match(/const VIEW_NAMES=(\{ratings:.*?\});\n/)[1])();
+  for (const id of ["ratings", "fav"]) {
+    for (const selected of Object.keys(VIEW_NAMES[id])) {
+      const VIEW = { [id]: selected }, group = {};
+      const buttons = Object.keys(VIEW_NAMES[id]).map((mode) => ({ dataset: { view: mode }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }));
+      new Function("$", "$$", "VIEW_NAMES", "VIEW", "offersComponent", `${choiceSource};return paintViewChoices;`)(
+        () => group, () => buttons, VIEW_NAMES, VIEW, () => true)(id, {});
+      eq(buttons.filter((b) => b.attrs["aria-checked"] === "true" && b.tabIndex === 0).map((b) => b.dataset.view).join(), selected, `${id}: ${selected} alone is checked and in the tab order`);
+    }
+    const VIEW = { [id]: "net" }, group = {}, buttons = Object.keys(VIEW_NAMES[id]).map((mode) => ({ dataset: { view: mode }, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }));
+    new Function("$", "$$", "VIEW_NAMES", "VIEW", "offersComponent", `${choiceSource};return paintViewChoices;`)(
+      () => group, () => buttons, VIEW_NAMES, VIEW, (M, mode) => false)(id, {});
+    ok(buttons.find((b) => b.dataset.view === "net").tabIndex === 0 && buttons.slice(1).every((b) => b.disabled), `${id}: unavailable side-only choices are disabled, not skipped`);
+  }
   const idxStart = leaderTemplate.indexOf("const idx=[]");
   ok(idxStart > 0 && idxStart < leaderTemplate.indexOf("for(const id of ['ratings','fav'])paintView"), "the first mode render has a month index to read");
   const disagreementTemplate = fs.readFileSync(path.join(HERE, "dawn", "template-disagree.html"), "utf8");
   ok(disagreementTemplate.includes('class="flip" id="lean-base"') && disagreementTemplate.includes('class="flip-label"'), "Against other pollsters uses the same flip formatting");
   const base = fs.readFileSync(path.join(HERE, "dawn", "template.html"), "utf8");
+  ok(base.includes("@media(max-width:560px){.view-switch{display:flex;width:100%}") && base.includes(".view-switch button{flex:1 1 0"), "leadership measure switches share the phone width and wrap their labels");
   /* each group's share of enrolled voters, from the AEC's roll: only what the roll records, adding up as it must */
   {
     const text = fs.readFileSync(path.join(HERE, "..", "data", "group-pop-shares.json"), "utf8");
