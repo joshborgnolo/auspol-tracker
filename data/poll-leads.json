@@ -731,6 +731,12 @@
       "seen": "2026-12-13",
       "source": "SMH 2 Jun 1989 p2 (123571649), 7 Jul p4 (121029572), 3 Nov p1 (123603935), 8 Dec p4 (123465553); hosted Polls_SMH_1989-*.pdf",
       "why": "Four tables added to data/newspapers-group-tables.json. Men/women filed for 1989-05-31, 1989-07-05 and 1989-12-06 (16 pre-2006 gender waves now). 3 Nov prints occupation and city only (no sex), so evidence-only. Refit effect of these three waves on the gender set, max |Δ| points: 1990 0.3, 1993 0.2, 1996–2022 0.1; 1987 term gains three more dots per group. Age 5 May 1989 p10 re-crop and the 1990–94, 1976–86 and 1996–2001 sweeps remain."
+    },
+    {
+      "house": "Saulwick Age 5 May 1989 p10 read (id 122957093)",
+      "seen": "2026-12-13",
+      "source": "The Age 5 May 1989 p10, hosted Polls_Age_1989-05-05_page-10.pdf",
+      "why": "Men/women/collar/Melbourne/Sydney table read from the re-crop and filed as gender wave 1989-05-03 (17 pre-2006 gender waves). Refit effect on the gender set: max 0.1 pt in every term 1990–2022; 1987 term gains one more dot per group. Not yet swept: Saulwick 1990–94, 1976–86, 1972–86 Gallup/McNair/ANOP/Spectrum, 1996–2001. Blocker 2026-12-13: newspapers.com search-results URLs opened in fresh browser tabs would not load (four attempts); the page-image route (/image/<id>/ + Save as PDF) still works, so the sweep needs the page ids from a search tab that already loads."
     }
   ]
 }

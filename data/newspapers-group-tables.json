@@ -942,6 +942,100 @@
    "read": "Melbourne column sums to 101 as printed."
   },
   {
+   "id": "saulwick-1989-05",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1989-05-05",
+   "page": 10,
+   "newspapersId": 122957093,
+   "pdf": "Polls_Age_1989-05-05_page-10.pdf",
+   "fieldwork": "Monday and Wednesday nights before 5 May 1989 (1 and 3 May)",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 42,
+    "liberal": 30,
+    "national": 8,
+    "coalition": 38,
+    "democrat": 13,
+    "other": 7
+   },
+   "groups": {
+    "Men": [
+     43,
+     31,
+     6,
+     37,
+     13,
+     7
+    ],
+    "Women": [
+     41,
+     29,
+     9,
+     38,
+     13,
+     8
+    ],
+    "Blue collar": [
+     50,
+     22,
+     6,
+     28,
+     15,
+     7
+    ],
+    "White collar": [
+     39,
+     31,
+     9,
+     40,
+     13,
+     9
+    ],
+    "Melbourne": [
+     48,
+     28,
+     5,
+     33,
+     15,
+     4
+    ],
+    "Sydney": [
+     36,
+     37,
+     4,
+     41,
+     12,
+     10
+    ]
+   },
+   "read": "Shaded table, columns Men, Women, Blue, White, Melb, Sydney, Total; every column sums to 99-101. Age bands in the text only (18-24: Liberal 17, National 10, ALP 48; 24-39: ALP 47, Opposition 29)."
+  },
+  {
    "id": "saulwick-1989-06",
    "pollster": "Saulwick",
    "paper": "The Sydney Morning Herald",
