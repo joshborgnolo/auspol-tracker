@@ -294,3 +294,13 @@ Viewer reads, no downloads. Decisions:
 - Aug 1990 leader readings: SMH 25 Aug p11, Age 25 Aug p16 (voting story, no leader table), Age 26 Aug p18 (baby-boomer feature) read. Absent.
 - 21 Dec 1992: SMH 21 Dec p1 (image 829141463) carries a Hewson article saying his leadership rating 'has fallen to its lowest point in the Herald Saulwick poll', so a leader reading exists for that wave, but the poll's own article/table page was not found; the viewer stalled before SMH 21 Dec inside pages, 23 Dec p1 (829140498) and Age 23 Dec p3 (123349520) could be opened. Open lead, not filed.
 - Not read: 27 Feb 1993 and 12 Mar 1993 (pages listed in poll-leads.json); the Chrome tab stopped loading new pages (renderer frozen), so these remain open.
+
+### 1990–2001, Saulwick leader gaps, final pass (2026-12-14)
+
+Decisions (viewer reads; each page opened):
+- 21 Dec 1992: SMH 23 Dec p1 (829140498) is the snap poll on the relaunched Fightback (Dec 2 v Dec 21 trend table, VI only: Labor 41, Lib/Nat 48, Dem 4, Ind 5, Other 2). The 'lowest point' Hewson remark on SMH 21 Dec p1 cites the Dec 2 poll, whose leader reading (8 Dec, oppNet −20) is already filed. Leader reading for the 21 Dec wave: absent. Lanes split for 2 and 21 Dec (dem 4; Ind + Other 13 and 7).
+- 27 Feb 1993: SMH 1 Mar p1 (VI 47 v 42) and p6 (GST poll, 'About the poll' lists better/worse off, GST, vote and leaning questions, no leader question). Leader reading: absent.
+- 12 Mar 1993: SMH 13 Mar p1 reports the final poll (Labor 46, Coalition 44, 51–49 after preferences). Already filed and hosted (`data/Saulwick_SMH_1993-03-13_page-8.pdf`, final-poll-links/bases entries exist), so the download I made of p1 was not needed. No leader reading found on the final poll pages.
+- 22 Mar 1990 final poll (SMH 24 Mar p1): already hosted as `data/Polls_SMH_1990-03-24_page-1.pdf` with final-poll-links entry; p11 has no leader table.
+- SMH 22 Aug 1990 p7: ICAC performance question (state), not federal leaders. Absent.
+- Test run: full `npm test` list run command by command on the rebuilt tree: 169 of 170 pass; `test-macro.mjs` fails on CPI store guards (oecdCpiMed, cpiMonthly), unrelated to poll data, not touched. `test-acc-basis.mjs` passed this time.

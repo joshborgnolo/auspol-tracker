@@ -24107,12 +24107,13 @@
         "alp": 44,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 4,
         "dlp": null,
-        "oth": 17,
+        "oth": 13,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "The Sydney Morning Herald 23 Dec 1992 p1 (Herald Saulwick Poll trend table): Democrat 4, Independent plus Other 13 as printed; previously filed with Democrat, Independent and Other lumped as 17."
       },
       {
         "date": "1992-12-06",
@@ -24176,12 +24177,13 @@
         "alp": 41,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 4,
         "dlp": null,
-        "oth": 11,
+        "oth": 7,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "The Sydney Morning Herald 23 Dec 1992 p1 (Herald Saulwick Poll trend table): Democrat 4, Independent plus Other 7 as printed; previously filed with Democrat, Independent and Other lumped as 11."
       },
       {
         "date": "1992-12-23",
