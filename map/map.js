@@ -15568,7 +15568,7 @@ function dawnSync() {
   const s = S.sel;
   document.dispatchEvent(new CustomEvent("dawn-map", { detail: {
     year: S.year, years: YEARS_FED, lanes: FRAME_JUMPS.map(([name, ys]) => ({ name, ys: [...ys].reverse().map((y) => [y, dawnYearLabel(y, name)]) })), lens: S.lens === "senpref" ? "flow" : S.lens, lenses: yearLenses(S.year),
-    level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
+    view: S.view === "list" ? "list" : "map", level: s.level, seat: s.level === "div" || s.level === "booth" ? dn(m.divs[s.div].n) : "",
   } }));
 }
 

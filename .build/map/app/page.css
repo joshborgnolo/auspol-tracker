@@ -842,6 +842,7 @@ button { cursor: pointer; background: none; border: 0; }
   .ls-head { padding-left: 8px; padding-right: 8px; }
   .ls-row { left: 8px; right: 8px; }
   .ls-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+  .ls-bar > * { flex: none; }
   .ls-bar::-webkit-scrollbar { display: none; }
   .ls-count { margin-left: 6px; }
 }
