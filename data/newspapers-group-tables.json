@@ -1,115 +1,1869 @@
 {
-  "_about": "Complete group tables of national voting intention printed in newspaper poll write-ups before the 2006 start of data/group-history-waves.json, read by eye from page images (Newspapers.com page PDFs, hosted beside this file) at 220 dpi, 13 Dec 2026. Evidence layer only: nothing here feeds the site, the vote-by-group model or any download. Values are the printed whole-number percentages (first preference, undecided already distributed by the pollster; Saulwick distributed its undecided in proportion to party support), columns are the printed groups. 'coalition' is the printed Liberal/National subtotal. Democrats are a separate printed party. See data/poll-leads.json (group-tables lead) for the schema change filing them live would need.",
-  "tables": [
-    {
-      "id": "saulwick-1988-08",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1988-08-05", "page": 5, "newspapersId": 120413625,
-      "pdf": "Polls_SMH_1988-08-05_page-5.pdf",
-      "fieldwork": "1–2 Aug 1988", "sample": 1000, "method": "telephone",
-      "question": "Voting intentions – by groups",
-      "dims": { "sex": ["Men", "Women"], "occupation": ["Blue collar", "White collar"], "area": ["Mainland capitals", "Other areas"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 44, "liberal": 36, "national": 6, "coalition": 42, "democrat": 8, "other": 6 },
-      "groups": {
-        "Men": [45, 37, 6, 43, 7, 5], "Women": [44, 36, 5, 41, 9, 6],
-        "Blue collar": [52, 26, 6, 32, 8, 9], "White collar": [39, 40, 6, 46, 10, 5],
-        "Mainland capitals": [45, 40, 2, 42, 7, 6], "Other areas": [43, 31, 13, 44, 9, 5]
-      },
-      "read": "Coalition column printed; Liberal+National rounds differ by up to 1 from it in some columns. Group n not printed."
+ "_about": "Complete group tables of national voting intention printed in newspaper poll write-ups before the 2006 start of data/group-history-waves.json, read by eye from page images (Newspapers.com page PDFs, hosted beside this file) at 220 dpi, 13 Dec 2026. Evidence layer only: nothing here feeds the site, the vote-by-group model or any download. Values are the printed whole-number percentages (first preference, undecided already distributed by the pollster; Saulwick distributed its undecided in proportion to party support), columns are the printed groups. 'coalition' is the printed Liberal/National subtotal. Democrats are a separate printed party. See data/poll-leads.json (group-tables lead) for the schema change filing them live would need.",
+ "tables": [
+  {
+   "id": "saulwick-1988-06",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1988-06-03",
+   "page": 6,
+   "newspapersId": 120592730,
+   "pdf": "Polls_Age_1988-06-03_page-6.pdf",
+   "fieldwork": "31 May–1 Jun 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – overall (sex, occupation, location)",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 45,
+    "liberal": 36,
+    "national": 7,
+    "coalition": 43,
+    "democrat": 8,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     47,
+     35,
+     7,
+     42,
+     7,
+     4
+    ],
+    "Women": [
+     43,
+     37,
+     7,
+     44,
+     10,
+     4
+    ],
+    "Blue collar": [
+     50,
+     26,
+     6,
+     32,
+     11,
+     7
+    ],
+    "White collar": [
+     44,
+     38,
+     8,
+     46,
+     8,
+     3
+    ],
+    "Mainland capitals": [
+     47,
+     37,
+     3,
+     40,
+     9,
+     4
+    ],
+    "Other areas": [
+     40,
+     34,
+     13,
+     47,
+     8,
+     5
+    ]
+   },
+   "read": "The Age prints it as the Saulwick Age Poll with the two panel headings swapped (the group panel is headed 'overall'). Shaded rows are dark: ALP, National and Democrat cells read with the row-sum check (every column sums to 100–101)."
+  },
+  {
+   "id": "saulwick-1988-07",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1988-07-01",
+   "page": 7,
+   "newspapersId": 120558838,
+   "pdf": "Polls_Age_1988-07-01_page-7.pdf",
+   "fieldwork": "27–28 Jun 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 44,
+    "liberal": 32,
+    "national": 7,
+    "coalition": 39,
+    "democrat": 11,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     46,
+     33,
+     6,
+     39,
+     10,
+     5
+    ],
+    "Women": [
+     42,
+     32,
+     7,
+     39,
+     13,
+     6
+    ],
+    "Blue collar": [
+     54,
+     27,
+     3,
+     30,
+     13,
+     3
+    ],
+    "White collar": [
+     38,
+     34,
+     8,
+     42,
+     13,
+     7
+    ],
+    "Mainland capitals": [
+     44,
+     33,
+     3,
+     36,
+     14,
+     5
+    ],
+    "Other areas": [
+     44,
+     31,
+     12,
+     43,
+     7,
+     6
+    ]
+   },
+   "read": "Saulwick Age Poll. Shaded rows are dark; cells checked by column sums (99–100)."
+  },
+  {
+   "id": "saulwick-1988-08",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1988-08-05",
+   "page": 5,
+   "newspapersId": 120413625,
+   "pdf": "Polls_SMH_1988-08-05_page-5.pdf",
+   "fieldwork": "1–2 Aug 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intentions – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 44,
+    "liberal": 36,
+    "national": 6,
+    "coalition": 42,
+    "democrat": 8,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     45,
+     37,
+     6,
+     43,
+     7,
+     5
+    ],
+    "Women": [
+     44,
+     36,
+     5,
+     41,
+     9,
+     6
+    ],
+    "Blue collar": [
+     52,
+     26,
+     6,
+     32,
+     8,
+     9
+    ],
+    "White collar": [
+     39,
+     40,
+     6,
+     46,
+     10,
+     5
+    ],
+    "Mainland capitals": [
+     45,
+     40,
+     2,
+     42,
+     7,
+     6
+    ],
+    "Other areas": [
+     43,
+     31,
+     13,
+     44,
+     9,
+     5
+    ]
+   },
+   "read": "Coalition column printed; Liberal+National rounds differ by up to 1 from it in some columns. Group n not printed."
+  },
+  {
+   "id": "saulwick-1988-09",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1988-09-02",
+   "page": 11,
+   "newspapersId": 120469775,
+   "pdf": "Polls_SMH_1988-09-02_page-11.pdf",
+   "fieldwork": "30–31 Aug 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 49,
+    "liberal": 34,
+    "national": 6,
+    "coalition": 40,
+    "democrat": 8,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     49,
+     34,
+     7,
+     41,
+     8,
+     3
+    ],
+    "Women": [
+     48,
+     34,
+     5,
+     39,
+     8,
+     5
+    ],
+    "Blue collar": [
+     52,
+     29,
+     5,
+     34,
+     10,
+     4
+    ],
+    "White collar": [
+     45,
+     36,
+     8,
+     44,
+     7,
+     4
+    ],
+    "Mainland capitals": [
+     50,
+     34,
+     3,
+     37,
+     8,
+     5
+    ],
+    "Other areas": [
+     46,
+     33,
+     11,
+     44,
+     7,
+     3
+    ]
+   },
+   "read": "Overall column partly read (ALP, Liberal from the table head; Coalition from text)."
+  },
+  {
+   "id": "saulwick-1988-10",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1988-10-07",
+   "page": 5,
+   "newspapersId": 120912066,
+   "pdf": "Polls_SMH_1988-10-07_page-5.pdf",
+   "fieldwork": "4 Oct 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 43,
+    "liberal": 32,
+    "national": 9,
+    "coalition": 41,
+    "democrat": 10,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     44,
+     32,
+     10,
+     42,
+     8,
+     6
+    ],
+    "Women": [
+     41,
+     33,
+     8,
+     41,
+     12,
+     6
+    ],
+    "Blue collar": [
+     48,
+     28,
+     9,
+     37,
+     9,
+     6
+    ],
+    "White collar": [
+     40,
+     36,
+     9,
+     45,
+     9,
+     6
+    ],
+    "Mainland capitals": [
+     45,
+     35,
+     3,
+     38,
+     10,
+     7
+    ],
+    "Other areas": [
+     39,
+     28,
+     18,
+     47,
+     9,
+     5
+    ]
+   },
+   "read": "Men's Liberal+National printed 42 against 32+10; consistent."
+  },
+  {
+   "id": "saulwick-1988-11",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1988-11-04",
+   "page": 6,
+   "newspapersId": 120568106,
+   "pdf": "Polls_SMH_1988-11-04_page-6.pdf",
+   "fieldwork": "31 Oct and 2 Nov 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 47,
+    "liberal": 33,
+    "national": 6,
+    "coalition": 39,
+    "democrat": 8,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     48,
+     34,
+     5,
+     39,
+     8,
+     5
+    ],
+    "Women": [
+     46,
+     33,
+     6,
+     39,
+     8,
+     7
+    ],
+    "Blue collar": [
+     53,
+     28,
+     6,
+     34,
+     8,
+     5
+    ],
+    "White collar": [
+     45,
+     35,
+     4,
+     40,
+     9,
+     7
+    ],
+    "Mainland capitals": [
+     47,
+     36,
+     2,
+     39,
+     10,
+     6
+    ],
+    "Other areas": [
+     50,
+     29,
+     11,
+     40,
+     7,
+     4
+    ]
+   },
+   "read": "Mainland capitals column sums to 102 as printed (National 2, Lib/NP 39). The same page prints the overall series: 1 month ago 43/32/9/41/10/6, 2 months ago 49/34/6/40/8/4, 3 months ago 44/36/6/42/8/6."
+  },
+  {
+   "id": "saulwick-1988-12",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1988-12-02",
+   "page": 4,
+   "newspapersId": 120544560,
+   "pdf": "Polls_SMH_1988-12-02_page-4.pdf",
+   "fieldwork": "28 and 30 Nov 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Voting intention – by groups",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "area": [
+     "Mainland capitals",
+     "Other areas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "liberal": 34,
+    "national": 9,
+    "coalition": 43,
+    "democrat": 11,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     42,
+     34,
+     8,
+     42,
+     10,
+     6
+    ],
+    "Women": [
+     38,
+     34,
+     10,
+     44,
+     12,
+     6
+    ],
+    "Blue collar": [
+     45,
+     31,
+     9,
+     40,
+     10,
+     5
+    ],
+    "White collar": [
+     36,
+     37,
+     8,
+     45,
+     12,
+     6
+    ],
+    "Mainland capitals": [
+     42,
+     35,
+     3,
+     38,
+     13,
+     7
+    ],
+    "Other areas": [
+     37,
+     32,
+     19,
+     51,
+     8,
+     4
+    ]
+   },
+   "read": "Overall series on the same page: 1 month ago 47/33/6/39/8/6, 2 months ago 43/32/9/41/10/6, 3 months ago 49/34/6/40/8/4."
+  },
+  {
+   "id": "saulwick-1989-02",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1989-02-03",
+   "page": 4,
+   "newspapersId": 120556542,
+   "pdf": "Polls_Age_1989-02-03_page-4.pdf",
+   "fieldwork": "31 Jan–1 Feb 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "liberal": 35,
+    "national": 6,
+    "coalition": 41,
+    "democrat": 12,
+    "other": 7
+   },
+   "groups": {
+    "Men": [
+     40,
+     34,
+     7,
+     41,
+     12,
+     8
+    ],
+    "Women": [
+     41,
+     35,
+     5,
+     40,
+     12,
+     7
+    ],
+    "Blue collar": [
+     43,
+     29,
+     6,
+     35,
+     10,
+     12
+    ],
+    "White collar": [
+     37,
+     37,
+     7,
+     44,
+     12,
+     7
+    ],
+    "Melbourne": [
+     44,
+     35,
+     5,
+     40,
+     9,
+     7
+    ],
+    "Sydney": [
+     45,
+     31,
+     4,
+     35,
+     12,
+     8
+    ]
+   },
+   "read": "Saulwick Age Poll, 'How you would vote'; Total column is the first."
+  },
+  {
+   "id": "saulwick-1989-03",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1989-03-03",
+   "page": 15,
+   "newspapersId": 120723417,
+   "pdf": "Polls_Age_1989-03-03_page-15.pdf",
+   "fieldwork": "27 Feb–1 Mar 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": 36,
+    "national": 7,
+    "coalition": 43,
+    "democrat": 10,
+    "other": 8
+   },
+   "groups": {
+    "Men": [
+     40,
+     37,
+     7,
+     44,
+     9,
+     7
+    ],
+    "Women": [
+     37,
+     35,
+     7,
+     42,
+     12,
+     9
+    ],
+    "Blue collar": [
+     43,
+     34,
+     6,
+     40,
+     11,
+     6
+    ],
+    "White collar": [
+     36,
+     37,
+     9,
+     46,
+     11,
+     7
+    ],
+    "Melbourne": [
+     42,
+     37,
+     4,
+     41,
+     13,
+     4
+    ],
+    "Sydney": [
+     34,
+     43,
+     1,
+     44,
+     8,
+     14
+    ]
+   },
+   "read": "Saulwick Age Poll, 'How you would vote'."
+  },
+  {
+   "id": "saulwick-1989-04",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-04-07",
+   "page": 4,
+   "newspapersId": 126128704,
+   "pdf": "Polls_SMH_1989-04-07_page-4.pdf",
+   "fieldwork": "3 and 5 Apr 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 33,
+    "liberal": 37,
+    "national": 8,
+    "coalition": 45,
+    "democrat": 13,
+    "other": 9
+   },
+   "groups": {
+    "Men": [
+     35,
+     39,
+     8,
+     47,
+     10,
+     8
+    ],
+    "Women": [
+     32,
+     35,
+     7,
+     42,
+     16,
+     10
+    ],
+    "Blue collar": [
+     43,
+     25,
+     10,
+     35,
+     13,
+     9
+    ],
+    "White collar": [
+     31,
+     39,
+     7,
+     46,
+     14,
+     9
+    ],
+    "Melbourne": [
+     40,
+     34,
+     4,
+     38,
+     17,
+     6
+    ],
+    "Sydney": [
+     39,
+     34,
+     1,
+     35,
+     15,
+     11
+    ]
+   },
+   "read": "Melbourne column sums to 101 as printed."
+  },
+  {
+   "id": "saulwick-1989-08",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-08-04",
+   "page": 4,
+   "newspapersId": 120935269,
+   "pdf": "Polls_SMH_1989-08-04_page-4.pdf",
+   "fieldwork": "31 Jul–2 Aug 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "city": [
+     "Melbourne",
+     "Sydney"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": 32,
+    "national": 8,
+    "coalition": 40,
+    "democrat": 11,
+    "other": 10
+   },
+   "groups": {
+    "Men": [
+     40,
+     34,
+     8,
+     42,
+     7,
+     12
+    ],
+    "Women": [
+     38,
+     31,
+     8,
+     38,
+     14,
+     9
+    ],
+    "Melbourne": [
+     44,
+     32,
+     4,
+     37,
+     13,
+     7
+    ],
+    "Sydney": [
+     45,
+     32,
+     4,
+     36,
+     9,
+     11
+    ]
+   },
+   "read": "Age and occupation breakdowns are described in the text only (e.g. 25–39 and over-55 Labor gains), no table."
+  },
+  {
+   "id": "saulwick-1989-09",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-09-01",
+   "page": 2,
+   "newspapersId": 120938774,
+   "pdf": "Polls_SMH_1989-09-01_page-2.pdf",
+   "fieldwork": "28 and 30 Aug 1989",
+   "sample": 800,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 38,
+    "liberal": 33,
+    "national": 6,
+    "coalition": 40,
+    "democrat": 11,
+    "other": 11
+   },
+   "groups": {
+    "Men": [
+     37,
+     37,
+     7,
+     43,
+     9,
+     11
+    ],
+    "Women": [
+     39,
+     30,
+     6,
+     36,
+     14,
+     11
+    ],
+    "Blue collar": [
+     47,
+     25,
+     6,
+     30,
+     10,
+     12
+    ],
+    "White collar": [
+     33,
+     36,
+     8,
+     44,
+     11,
+     12
+    ],
+    "Sydney": [
+     36,
+     37,
+     null,
+     37,
+     15,
+     12
+    ],
+    "Melbourne": [
+     45,
+     33,
+     3,
+     36,
+     11,
+     9
+    ]
+   },
+   "read": "Sydney National printed as a dash (null). Text adds age-group Labor shares (under 25: 45 from 33) without a table."
+  },
+  {
+   "id": "saulwick-1989-10",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1989-10-11",
+   "page": 7,
+   "newspapersId": 123454986,
+   "pdf": "Polls_SMH_1989-10-11_page-7.pdf",
+   "fieldwork": "2, 4 and 9 Oct 1989",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 38,
+    "liberal": 34,
+    "national": 7,
+    "coalition": 41,
+    "democrat": 10,
+    "other": 11
+   },
+   "groups": {
+    "Men": [
+     38,
+     33,
+     7,
+     41,
+     10,
+     11
+    ],
+    "Women": [
+     38,
+     35,
+     6,
+     41,
+     11,
+     11
+    ],
+    "Sydney": [
+     38,
+     37,
+     4,
+     41,
+     10,
+     11
+    ],
+    "Melbourne": [
+     39,
+     37,
+     2,
+     39,
+     15,
+     8
+    ]
+   },
+   "read": "Printed Sydney Liberal+National 41 equals 37+4."
+  },
+  {
+   "id": "acnielsen-2000-02",
+   "pollster": "ACNielsen",
+   "paper": "The Sydney Morning Herald",
+   "published": "2000-02-15",
+   "page": 2,
+   "newspapersId": 829157059,
+   "pdf": "Polls_SMH_2000-02-15_page-2.pdf",
+   "fieldwork": "11–13 Feb 2000",
+   "sample": 2061,
+   "method": "telephone",
+   "question": "Federal voting intention and leadership approval, By area",
+   "dims": {
+    "area": [
+     "City",
+     "Rural"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "greens",
+    "independent",
+    "one_nation",
+    "other"
+   ],
+   "overall": {
+    "alp": 44,
+    "coalition": 38,
+    "democrat": 6,
+    "greens": 3,
+    "independent": 4,
+    "one_nation": 2,
+    "other": 2
+   },
+   "groups": {
+    "City": [
+     45,
+     38,
+     7,
+     3,
+     4,
+     2,
+     1
+    ],
+    "Rural": [
+     44,
+     39,
+     6,
+     2,
+     5,
+     3,
+     2
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 55,
+     "coalition": 45
     },
-    {
-      "id": "saulwick-1988-09",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1988-09-02", "page": 11, "newspapersId": 120469775,
-      "pdf": "Polls_SMH_1988-09-02_page-11.pdf",
-      "fieldwork": "30–31 Aug 1988", "sample": 1000, "method": "telephone",
-      "question": "Voting intention – by groups",
-      "dims": { "sex": ["Men", "Women"], "occupation": ["Blue collar", "White collar"], "area": ["Mainland capitals", "Other areas"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 49, "liberal": 34, "coalition": 40 },
-      "groups": {
-        "Men": [49, 34, 7, 41, 8, 3], "Women": [48, 34, 5, 39, 8, 5],
-        "Blue collar": [52, 29, 5, 34, 10, 4], "White collar": [45, 36, 8, 44, 7, 4],
-        "Mainland capitals": [50, 34, 3, 37, 8, 5], "Other areas": [46, 33, 11, 44, 7, 3]
-      },
-      "read": "Overall column partly read (ALP, Liberal from the table head; Coalition from text)."
+    "City": {
+     "alp": 56,
+     "coalition": 44
     },
-    {
-      "id": "saulwick-1988-10",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1988-10-07", "page": 5, "newspapersId": 120912066,
-      "pdf": "Polls_SMH_1988-10-07_page-5.pdf",
-      "fieldwork": "4 Oct 1988", "sample": 1000, "method": "telephone",
-      "question": "Voting intention – by groups",
-      "dims": { "sex": ["Men", "Women"], "occupation": ["Blue collar", "White collar"], "area": ["Mainland capitals", "Other areas"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 43, "liberal": 32, "national": 9, "coalition": 41, "democrat": 10, "other": 6 },
-      "groups": {
-        "Men": [44, 32, 10, 42, 8, 6], "Women": [41, 33, 8, 41, 12, 6],
-        "Blue collar": [48, 28, 9, 37, 9, 6], "White collar": [40, 36, 9, 45, 9, 6],
-        "Mainland capitals": [45, 35, 3, 38, 10, 7], "Other areas": [39, 28, 18, 47, 9, 5]
-      },
-      "read": "Men's Liberal+National printed 42 against 32+10; consistent."
-    },
-    {
-      "id": "saulwick-1989-08",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1989-08-04", "page": 4, "newspapersId": 120935269,
-      "pdf": "Polls_SMH_1989-08-04_page-4.pdf",
-      "fieldwork": "31 Jul–2 Aug 1989", "sample": 1000, "method": "telephone",
-      "question": "How you would vote",
-      "dims": { "sex": ["Men", "Women"], "city": ["Melbourne", "Sydney"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 39, "liberal": 32, "national": 8, "coalition": 40, "democrat": 11, "other": 10 },
-      "groups": {
-        "Men": [40, 34, 8, 42, 7, 12], "Women": [38, 31, 8, 38, 14, 9],
-        "Melbourne": [44, 32, 4, 37, 13, 7], "Sydney": [45, 32, 4, 36, 9, 11]
-      },
-      "read": "Age and occupation breakdowns are described in the text only (e.g. 25–39 and over-55 Labor gains), no table."
-    },
-    {
-      "id": "saulwick-1989-09",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1989-09-01", "page": 2, "newspapersId": 120938774,
-      "pdf": "Polls_SMH_1989-09-01_page-2.pdf",
-      "fieldwork": "28 and 30 Aug 1989", "sample": 800, "method": "telephone",
-      "question": "How you would vote",
-      "dims": { "sex": ["Men", "Women"], "occupation": ["Blue collar", "White collar"], "city": ["Sydney", "Melbourne"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 38, "liberal": 33, "national": 6, "coalition": 40, "democrat": 11, "other": 11 },
-      "groups": {
-        "Men": [37, 37, 7, 43, 9, 11], "Women": [39, 30, 6, 36, 14, 11],
-        "Blue collar": [47, 25, 6, 30, 10, 12], "White collar": [33, 36, 8, 44, 11, 12],
-        "Sydney": [36, 37, null, 37, 15, 12], "Melbourne": [45, 33, 3, 36, 11, 9]
-      },
-      "read": "Sydney National printed as a dash (null). Text adds age-group Labor shares (under 25: 45 from 33) without a table."
-    },
-    {
-      "id": "saulwick-1989-10",
-      "pollster": "Saulwick", "paper": "The Sydney Morning Herald", "published": "1989-10-11", "page": 7, "newspapersId": 123454986,
-      "pdf": "Polls_SMH_1989-10-11_page-7.pdf",
-      "fieldwork": "2, 4 and 9 Oct 1989", "sample": 1000, "method": "telephone",
-      "question": "How you would vote",
-      "dims": { "sex": ["Men", "Women"], "city": ["Sydney", "Melbourne"] },
-      "parties": ["alp", "liberal", "national", "coalition", "democrat", "other"],
-      "overall": { "alp": 38, "liberal": 34, "national": 7, "coalition": 41, "democrat": 10, "other": 11 },
-      "groups": {
-        "Men": [38, 33, 7, 41, 10, 11], "Women": [38, 35, 6, 41, 11, 11],
-        "Sydney": [38, 37, 4, 41, 10, 11], "Melbourne": [39, 37, 2, 39, 15, 8]
-      },
-      "read": "Printed Sydney Liberal+National 41 equals 37+4."
-    },
-    {
-      "id": "acnielsen-2000-02",
-      "pollster": "ACNielsen", "paper": "The Sydney Morning Herald", "published": "2000-02-15", "page": 2, "newspapersId": 829157059,
-      "pdf": "Polls_SMH_2000-02-15_page-2.pdf",
-      "fieldwork": "11–13 Feb 2000", "sample": 2061, "method": "telephone",
-      "question": "Federal voting intention and leadership approval, By area",
-      "dims": { "area": ["City", "Rural"] },
-      "parties": ["alp", "coalition", "democrat", "greens", "independent", "one_nation", "other"],
-      "overall": { "alp": 44, "coalition": 38, "democrat": 6, "greens": 3, "independent": 4, "one_nation": 2, "other": 2 },
-      "groups": { "City": [45, 38, 7, 3, 4, 2, 1], "Rural": [44, 39, 6, 2, 5, 3, 2] },
-      "twoParty": { "overall": { "alp": 55, "coalition": 45 }, "City": { "alp": 56, "coalition": 44 }, "Rural": { "alp": 53, "coalition": 47 } },
-      "read": "Same page also prints Howard/Beazley approval and preferred PM by City/Rural (not filed here)."
+    "Rural": {
+     "alp": 53,
+     "coalition": 47
     }
-  ],
-  "noGroupTable": [
-    { "published": "1990-06-02", "page": 6, "newspapersId": 120764672, "note": "Saulwick: leader ratings Hawke/Hewson only; no group table printed (text mentions groups). Not hosted." }
-  ]
+   },
+   "read": "Same page also prints Howard/Beazley approval and preferred PM by City/Rural (not filed here)."
+  }
+ ],
+ "noGroupTable": [
+  {
+   "published": "1990-06-02",
+   "page": 6,
+   "newspapersId": 120764672,
+   "note": "Saulwick: leader ratings Hawke/Hewson only; no group table printed (text mentions groups). Not hosted."
+  }
+ ],
+ "leaderTables": [
+  {
+   "id": "agepoll-1974-11",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1974-11-18",
+   "page": 11,
+   "pdf": "Polls_Age_1974-11-18_page-11.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 9–10 Nov 1974 (article: 'two weekends ago')",
+   "question": "Popularity of party leaders (mark out of 10: popular 7–10, indifferent 5–6, unpopular 1–4)",
+   "leaders": [
+    "Whitlam",
+    "Snedden",
+    "Anthony"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 998,
+     "Female": 1002
+    },
+    "Whitlam": {
+     "Total": [
+      35,
+      24,
+      39,
+      2
+     ],
+     "Male": [
+      40,
+      24,
+      34,
+      3
+     ],
+     "Female": [
+      31,
+      24,
+      43,
+      2
+     ]
+    },
+    "Snedden": {
+     "Total": [
+      23,
+      28,
+      47,
+      3
+     ],
+     "Male": [
+      20,
+      28,
+      50,
+      3
+     ],
+     "Female": [
+      26,
+      28,
+      44,
+      3
+     ]
+    },
+    "Anthony": {
+     "Total": [
+      25,
+      26,
+      42,
+      7
+     ],
+     "Male": [
+      23,
+      26,
+      46,
+      5
+     ],
+     "Female": [
+      27,
+      27,
+      37,
+      9
+     ]
+    }
+   },
+   "byVote": {
+    "Whitlam": {
+     "ALP": [
+      71,
+      21,
+      6,
+      2
+     ],
+     "LIB": [
+      10,
+      24,
+      65,
+      1
+     ],
+     "CP": [
+      7,
+      23,
+      69,
+      1
+     ]
+    },
+    "Snedden": {
+     "ALP": [
+      5,
+      20,
+      73,
+      2
+     ],
+     "LIB": [
+      43,
+      33,
+      23,
+      1
+     ],
+     "CP": [
+      40,
+      35,
+      24,
+      2
+     ]
+    },
+    "Anthony": {
+     "ALP": [
+      9,
+      22,
+      63,
+      6
+     ],
+     "LIB": [
+      39,
+      30,
+      26,
+      5
+     ],
+     "CP": [
+      66,
+      19,
+      12,
+      3
+     ]
+    }
+   },
+   "textOnly": "Popular share by blue/white collar, city/non-metropolitan and state in the text (Whitlam blue 42, white 26; city 37, non-metro 32; NSW 37, Vic 36, Qld 33, SA 30; Snedden blue 20, white 27, Qld 29, Vic 24, SA 22, NSW 20; Anthony white 33, blue 20, non-metro 27, city 24)."
+  },
+  {
+   "id": "agepoll-1975-07",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1975-07-07",
+   "page": 5,
+   "pdf": "Polls_Age_1975-07-07_page-5.pdf",
+   "sample": 2000,
+   "fieldwork": "not read from this page",
+   "question": "Popularity of leaders",
+   "leaders": [
+    "Whitlam",
+    "Fraser",
+    "Anthony"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 989,
+     "Female": 1011
+    },
+    "Whitlam": {
+     "Total": [
+      33,
+      21,
+      44,
+      2
+     ],
+     "Male": [
+      35,
+      22,
+      42,
+      2
+     ],
+     "Female": [
+      32,
+      21,
+      46,
+      2
+     ]
+    },
+    "Fraser": {
+     "Total": [
+      34,
+      32,
+      30,
+      4
+     ],
+     "Male": [
+      33,
+      34,
+      30,
+      3
+     ],
+     "Female": [
+      36,
+      31,
+      30,
+      4
+     ]
+    },
+    "Anthony": {
+     "Total": [
+      28,
+      30,
+      38,
+      4
+     ],
+     "Male": [
+      26,
+      29,
+      41,
+      3
+     ],
+     "Female": [
+      29,
+      31,
+      35,
+      5
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "ALP": 770,
+     "LIB": 867,
+     "NCP": 162
+    },
+    "Whitlam": {
+     "ALP": [
+      69,
+      20,
+      9,
+      2
+     ],
+     "LIB": [
+      8,
+      20,
+      72,
+      0
+     ],
+     "NCP": [
+      8,
+      19,
+      73,
+      0
+     ]
+    },
+    "Fraser": {
+     "ALP": [
+      11,
+      31,
+      54,
+      4
+     ],
+     "LIB": [
+      57,
+      31,
+      10,
+      2
+     ],
+     "NCP": [
+      42,
+      40,
+      14,
+      3
+     ]
+    },
+    "Anthony": {
+     "ALP": [
+      8,
+      24,
+      64,
+      4
+     ],
+     "LIB": [
+      39,
+      38,
+      20,
+      3
+     ],
+     "NCP": [
+      76,
+      17,
+      7,
+      0
+     ]
+    }
+   },
+   "textOnly": "Blue/white collar, migrant-group and region figures in the text."
+  },
+  {
+   "id": "agepoll-1975-09",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1975-09-15",
+   "page": 13,
+   "pdf": "Polls_Age_1975-09-15_page-13.pdf",
+   "sample": 2000,
+   "fieldwork": "not read from this page",
+   "question": "Popularity of leaders",
+   "leaders": [
+    "Whitlam",
+    "Fraser",
+    "Anthony"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 1002,
+     "Female": 998
+    },
+    "Whitlam": {
+     "Total": [
+      24,
+      25,
+      50,
+      0
+     ],
+     "Male": [
+      26,
+      27,
+      47,
+      0
+     ],
+     "Female": [
+      23,
+      23,
+      53,
+      1
+     ]
+    },
+    "Fraser": {
+     "Total": [
+      36,
+      33,
+      30,
+      2
+     ],
+     "Male": [
+      34,
+      32,
+      33,
+      1
+     ],
+     "Female": [
+      35,
+      34,
+      27,
+      3
+     ]
+    },
+    "Anthony": {
+     "Total": [
+      23,
+      31,
+      43,
+      3
+     ],
+     "Male": [
+      20,
+      29,
+      49,
+      2
+     ],
+     "Female": [
+      26,
+      33,
+      37,
+      5
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "ALP": 691,
+     "LIB": 977,
+     "NCP": 105
+    },
+    "Whitlam": {
+     "ALP": [
+      59,
+      30,
+      11,
+      0
+     ],
+     "LIB": [
+      4,
+      19,
+      76,
+      0
+     ],
+     "NCP": [
+      2,
+      20,
+      78,
+      null
+     ]
+    },
+    "Fraser": {
+     "ALP": [
+      7,
+      32,
+      59,
+      2
+     ],
+     "LIB": [
+      57,
+      32,
+      10,
+      1
+     ],
+     "NCP": [
+      46,
+      31,
+      21,
+      2
+     ]
+    },
+    "Anthony": {
+     "ALP": [
+      6,
+      20,
+      71,
+      3
+     ],
+     "LIB": [
+      33,
+      39,
+      25,
+      3
+     ],
+     "NCP": [
+      67,
+      22,
+      8,
+      2
+     ]
+    }
+   },
+   "textOnly": "Age bands (Whitlam popular 18 of 18–20s v 29 of over-60s) and Southern Europeans in the text."
+  }
+ ],
+ "stateSeries": [
+  {
+   "id": "agepoll-1974-12-state",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1974-12-16",
+   "page": 4,
+   "newspapersId": 121436977,
+   "pdf": "Polls_Age_1974-12-16_page-4.pdf",
+   "question": "Voting intentions–2 (monthly, allocated shares)",
+   "parties": [
+    "alp",
+    "lib_cp",
+    "dlp",
+    "ap",
+    "others"
+   ],
+   "NSW (base 678)": {
+    "Oct 74": [
+     40.5,
+     51.3,
+     0.8,
+     3.3,
+     4.1
+    ],
+    "Nov 74": [
+     43.7,
+     47.9,
+     1.0,
+     3.1,
+     4.3
+    ],
+    "Dec 74": [
+     42.3,
+     49.9,
+     1.3,
+     3.6,
+     2.9
+    ]
+   },
+   "Vic (base 503)": {
+    "Oct 74": [
+     38.5,
+     53.1,
+     1.5,
+     4.1,
+     2.8
+    ],
+    "Nov 74": [
+     42.3,
+     49.7,
+     2.9,
+     2.7,
+     2.4
+    ],
+    "Dec 74": [
+     42.7,
+     50.7,
+     1.9,
+     2.9,
+     1.8
+    ]
+   },
+   "nationalSeries": {
+    "Feb 74": [
+     43.5,
+     49.0,
+     3.0,
+     4.0,
+     0.5
+    ],
+    "May 74 (actual vote)": [
+     49.3,
+     45.8,
+     1.4,
+     2.3,
+     1.2
+    ],
+    "Jul 74": [
+     51.4,
+     44.4,
+     0.9,
+     1.8,
+     1.5
+    ],
+    "Aug 74": [
+     41.9,
+     48.9,
+     1.6,
+     3.0,
+     4.6
+    ],
+    "Sep 74": [
+     41.4,
+     52.3,
+     1.0,
+     1.9,
+     3.4
+    ],
+    "Oct 74": [
+     40.3,
+     51.6,
+     1.3,
+     3.0,
+     3.8
+    ],
+    "Nov 74": [
+     41.3,
+     50.5,
+     1.3,
+     2.9,
+     4.0
+    ],
+    "Dec 74": [
+     41.3,
+     50.8,
+     1.4,
+     2.8,
+     3.7
+    ]
+   },
+   "note": "The national Oct and Nov 1974 columns (40.3/51.6 and 41.3/50.5) match the rows already filed as 1974-10-06 and 1974-11-10 (commit 5417ac48); this table corroborates them."
+  }
+ ],
+ "notGroupTables": [
+  {
+   "published": "1974-11-25",
+   "page": 11,
+   "pdf": "Polls_Age_1974-11-25_page-11.pdf",
+   "note": "Age Poll economic-conditions ratings by state and by voting intention; not voting intention or leader ratings, so not tabulated."
+  },
+  {
+   "published": "1988-03-16",
+   "page": 4,
+   "note": "Saulwick Age Poll on economic feeling ('Voters feel the hard times'); no voting-intention table."
+  }
+ ]
 }

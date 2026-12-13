@@ -21,3 +21,20 @@ for (const t of f.tables) {
   }
 }
 console.log(`newspapers group tables: ${f.tables.length} tables ok`);
+/* leader-popularity tables: each cites a hosted page, rows are four shares of ~100 */
+for (const t of f.leaderTables || []) {
+  assert.ok(t.id && t.published && t.page && t.pdf && fs.existsSync(path.join(ROOT, "data", t.pdf)), `${t.id} cites a hosted page`);
+  for (const [k, v] of Object.entries(t.bySex)) if (k !== "n") for (const [g, row] of Object.entries(v)) {
+    const s = row.reduce((a, x) => a + x, 0); assert.ok(Math.abs(s - 100) <= 3, `${t.id} ${k} ${g} sums to ~100 (got ${s})`);
+  }
+}
+/* every Saulwick row filed into data/group-history-waves.json carries the men/women figures of a table here */
+const ghw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-history-waves.json"), "utf8")).waves.filter((w) => w.date < "2006");
+for (const w of ghw) {
+  const t = f.tables.find((x) => w.source.endsWith(x.pdf));
+  assert.ok(t, `${w.date}: filed row cites a table in the evidence file`);
+  assert.equal(w.dims.gender.Men.alp, t.groups.Men[0], `${w.date} men ALP`);
+  assert.equal(w.dims.gender.Women.lnp, t.groups.Women[3], `${w.date} women coalition`);
+  assert.equal(w.total.alp, t.overall.alp, `${w.date} total ALP`);
+}
+console.log(`leader tables ${(f.leaderTables || []).length}, filed pre-2006 group rows ${ghw.length} ok`);
