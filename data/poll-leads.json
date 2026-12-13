@@ -833,6 +833,12 @@
       "seen": "2026-12-14",
       "source": "SMH 13 Feb 1983 p2 (126102879), Age 17 Feb 1983 p18, SMH 17 Feb 1983 p19; SMH 15/21/23 Mar 1984 p1",
       "why": "SMH 13 Feb 1983 p2 ('Bob's our man - poll'): the Herald Gallup poll of the weekend of 5-6 Feb (1,096 interviews, half the usual sample) was published on Thursday 10 Feb with Labor 50, Coalition 42, Democrats 8, which is the store's 1983-02-06 row. So the Age 5 Mar table's column '5-6/12-13 Feb' (second figure 51/43/6) must be the 12-13 Feb poll, which differs from the store's 1983-02-13 row (51/45/4, tpp 53.2); the store row's source is not in the repo history, and the 12-13 Feb release (probably the SMH or Age of Thu 17 Feb 1983) was not found in the viewer (SMH 17 Feb p19 and Age 17 Feb p18 hold the Morgan 11-point lead and a market story). Decision pending a contemporaneous source: row unchanged. 15, 21 and 23 Mar 1984 SMH front pages are NSW state-election McNair polls, not federal. Searches '\"Age Poll\" Hawke federal' and 'Herald Survey OR Herald Gallup Hawke' for Apr 1983-Jun 1984 return nothing: no newspapers.com federal wave other than Morgan is indexed in that window."
+    },
+    {
+      "house": "Saulwick / McNair / Spectrum / ANOP",
+      "seen": "2026-12-14",
+      "source": "newspapers.com search, 1976-82 and Mar 1983-Jul 1984",
+      "why": "Month-window checks found no unfiled federal wave. 'McNair Anderson' + Labor/Liberal/per cent over 1976-82 returns only non-voting surveys (FM radio, ethnic radio, TV ratings, ABC audience, uranium attitudes) plus waves already in the store. 'Saulwick' for 7 Mar 1983-20 Jul 1984 returns 8 matches, none a voting-intention poll (AMA survey, exam lists), so the store's 1984-07-29 start for Saulwick stands. Mar 1984 SMH front pages (15, 21, 23 Mar) are NSW state-election McNair/Gallup polls. Still to do in the 1983-86 window: open the Nov 1983 to 1986 Spectrum/McNair hits (SMH 16 Nov 1983 p8 122629768, SMH 6 Mar 1984 p1 122672296, SMH 12 Jul 1985 p9 121292606, SMH 9 Jun 1986 p13 121385299, SMH 6 Feb 1986 p11 123804922) against the store."
     }
   ]
 }
