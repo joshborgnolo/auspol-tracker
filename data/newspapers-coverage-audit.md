@@ -182,3 +182,11 @@ Still not done: week windows for 1976–89 beyond those above, the remaining Sau
 ACNielsen Feb 2000 by-area table (city v rural) and the Saulwick Herald Poll group tables of 1989–90 (sex, collar, Sydney/Melbourne) are in data/poll-leads.json with page citations: data/group-history-waves.json starts in 2006 and the group model needs several waves per house, so a one-off 2000 wave would not be read. No Morgan or Newspoll group tables were seen in the pages opened.
 
 Filed to data/polls.json: nothing. Unfinished: the Saulwick leader rows (needs PDF downloads), AGB McNair 1995–96 months, ACNielsen 1998-04.
+
+### 1972–1989, third pass (2026-12-13)
+
+| Window / page | Outcome |
+|---|---|
+| 1974-11-01 to 11-12 (2 hits), 1974-10-14 to 10-31 (10 hits), Age 16 Nov 1974 pp1, 11; 21 Nov p9; 11 Nov p4; 4 Nov p4 | **Two missing national voting waves filed**: Oct 1974 (Age 19 Oct 1974 p1: ALP 40.3, Liberal/CP 51.6, taken 18 days after the Budget; dated 1974-10-06, inferred) and Nov 1974 (Age 16 Nov 1974 p1: ALP 41.3, Liberal/CP 50.5, AP 2.9, DLP 1.3, others 4.0; 1974-11-10), script `.build/bootstrap-age-poll-1974-waves.mjs`. Age 4 Nov p4 (economic confidence), 11 Nov p4 (wage indexation, with by-sex/occupation/vote tables) and 21 Nov p9 (cigarette advertising) are topical. Age 14 Oct and 21 Oct p1 are news-summary teasers; Age 28 Oct p1/p4 the leader-popularity teaser for the wave filed earlier. |
+| 1975-01-01 to 03-15 (7 hits), 03-16 to 05-31 (15), 09-16 to 11-25 (28) | Opened Age 19 Apr 1975 pp1, 3; 5, 12, 15, 26 May; 30 Oct, 3, 4 Nov. The Apr–Nov 1975 Age Poll ran in the capital cities, not nationally: leads only. The Jan–Mar 1975 hits (pp22–30) were not opened. |
+| 1972 archive | The six two-city readings (Whitlam Aug 1971 to Oct 1972; McMahon Mar 1972) are in `data/newspapers-leader-ratings.csv` (voters in Melbourne and Sydney, not in `cycleApproval`). |
