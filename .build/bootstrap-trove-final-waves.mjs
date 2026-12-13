@@ -52,7 +52,7 @@ const PRIMARY_ONLY_1990 = [
   { date: "1990-03-23", firm: "Morgan", lnp: 42, alp: 40, dem: 14, oth: 4 },
   { date: "1990-03-22", firm: "Newspoll", lnp: 39.5, alp: 41.5, dem: 14, oth: 5 },
   { date: "1990-03-22", firm: "AGB McNair", lnp: 41, alp: 42, dem: 13, oth: 4 },
-  { date: "1990-03-23", firm: "Saulwick", lnp: 39, alp: 40, dem: 15, oth: 5 },
+  { date: "1990-03-23", firm: "Saulwick", lnp: 39, alp: 40, dem: 15, oth: 5, tpp: [46.4, 53.6] }, // SMH 24 Mar 1990 p1 prints Labor 53.6, Lib/Nat 46.4
 ];
 for (const n of PRIMARY_ONLY_1990) {
   const rows = D.cyclePolls["1990"], e = D.elections.e1990;
@@ -68,9 +68,16 @@ for (const n of PRIMARY_ONLY_1990) {
   const w = `cyclePolls.1990[${n.firm}, ${n.date}]`;
   if (inserted) log.push(w + " inserted");
   for (const k of ["lnp", "alp", "dem", "oth"]) set(p, k, n[k], w);
-  set(p, "tpp_lnp", null, w);
-  set(p, "tpp_alp", null, w);
-  set(p, "primaryOnly", true, w);
+  if (n.tpp) {
+    /* a PRINTED two-party figure (never inferred from flows): the row stops being primary-only */
+    set(p, "tpp_lnp", n.tpp[0], w);
+    set(p, "tpp_alp", n.tpp[1], w);
+    if ("primaryOnly" in p) { log.push(`${w}.primaryOnly: true → (removed)`); delete p.primaryOnly; }
+  } else {
+    set(p, "tpp_lnp", null, w);
+    set(p, "tpp_alp", null, w);
+    set(p, "primaryOnly", true, w);
+  }
   set(D.cyclePollBases, `1990|${n.firm}`, "Final primary figures from Morgan's July 1990 retrospective, Appendix B Table 2. The printed Australian Democrats share is itemised in dem and the printed Others share in oth, so both are retained without folding them together. Table 2 supplies no national 2PP; it is not inferred here." + (n.firm === "Saulwick" ? " Saulwick's printed total of 99 is preserved verbatim, not completed with an invented undecided share." : ""), "cyclePollBases");
 }
 D.cyclePolls["1990"].sort((a, b) => a.date.localeCompare(b.date));

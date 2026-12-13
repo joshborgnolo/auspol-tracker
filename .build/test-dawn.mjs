@@ -1602,7 +1602,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const primary90 = PR.find((c) => c.year === 1990);
   eq(primary90.primaryOnly, true, "1990: explicitly primary-only");
   eq(primary90.rows.length, 4, "1990: all four sourced final primary tables");
-  ok(primary90.rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: neither published nor implied 2PP is invented");
+  /* only Saulwick's last-night poll prints a two-party figure (SMH 24 Mar 1990 p1: Labor 53.6, Lib/Nat 46.4);
+     the other three finals are primaries only, and none is given one from flows */
+  ok(primary90.rows.filter((r) => r.firm !== "Saulwick").every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: no published or implied 2PP is invented for the three primary-only finals");
+  eq(primary90.rows.find((r) => r.firm === "Saulwick").tpp.pub[0], 53.6, "1990 Saulwick: the printed two-party figure is carried");
   ok(primary90.rows.every((r) => r.und === null && (/19900701-1\.pdf$/.test(r.url) || (r.firm === "Saulwick" && r.url === "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf"))), "1990: no invented undecided share; the source table or Saulwick's verified self-hosted report is linked");
   ok(primary90.rows.every((r) => r.modeTier === (r.firm === "Saulwick" ? "stated" : "era")), "1990: sources support Saulwick's exact mode while the others remain era-only");
   eq(primary90.rows.find((r) => r.firm === "Roy Morgan").mode, "Face-to-face and telephone", "1990 Morgan: preserve the nearby wave's mixed mode rather than claim telephone only");
@@ -1623,8 +1626,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const s = primary90.rows.find((r) => r.firm === "Saulwick");
   eq(Object.values(s.v).reduce((t, v) => t + (v || 0), 0), 99, "1990 Saulwick: preserve its documented printed total, without inventing a missing point");
   const score90 = S.cycles.find((c) => c.year === 1990);
-  ok(score90.houses.every((h) => h.alp2pp === null && h.err === null && h.alp2ppImp === null), "1990: all two-party score fields remain null");
-  ok(!R.cycles.some((c) => c.year === 1990), "1990: no fake zero enters the two-party scoreboard");
+  ok(score90.houses.filter((h) => h.firm !== "Saulwick").every((h) => h.alp2pp === null && h.err === null && h.alp2ppImp === null), "1990: the primary-only finals keep null two-party score fields");
+  const sScore90 = score90.houses.find((h) => h.firm === "Saulwick");
+  ok(sScore90.alp2pp === 53.6 && sScore90.err === 3.7 && sScore90.primaryOnly === false, "1990 Saulwick: scored on its printed 53.6 against the 49.9 count");
+  ok(score90.mean === null && score90.err === null, "1990: no cycle average from one house of four");
+  const board90 = R.cycles.find((c) => c.year === 1990);
+  ok(board90 && board90.houses.length === 1 && board90.houses[0].firm === "Saulwick" && board90.mean === null && !board90.oneWay, "1990: the scoreboard holds the one printed figure, as 1974 and 1984 hold theirs, and never a poll average");
   const count = M.primaryResult({ alp: 40, lnp: 40, grn: 10, onp: 4, oth: 6 });
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: null, oth: 10 }, count).miss.oth, 0, "primaries: One Nation the poll left in its others is scored against the count's with them");
   eq(M.primaryRow({ alp: 42, lnp: 38, grn: 10, onp: 3, oth: 7 }, { ...count, onp: null, oth: 10 }).miss.oth, 0, "primaries: and the other way round");
@@ -1720,7 +1727,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(morgan90.modeTier, "era", "1990: Morgan's mixed mode remains era-only despite the contemporary conflicting reports");
   ok(morgan90.methodEvidence.includes("21–22 March telephone fieldwork") && morgan90.methodEvidence.includes("39.5"), "1990: Morgan's differing contemporary fieldwork and primaries remain documented");
   ok(morgan90.methodLinks.some((q) => q.url === smhUrl && q.label.includes("21–22 Mar Morgan") && q.label.includes("NewsBank text PDF")), "sources: the 1990 Morgan contradiction cites the same saved SMH page");
-  ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
+  ok(PR.find((c) => c.year === 1990).primaryOnly && PR.find((c) => c.year === 1990).rows.filter((r) => r.firm !== "Saulwick").every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null)), "1990: the election result is never turned into a two-party poll or poll average");
   const ageFile93 = "RoyMorgan_TheAge_1993-03-13_page-1.pdf";
   for (const [year, firm, filename] of [[1993, "Roy Morgan", ageFile93], [1993, "Saulwick", ageFile93], [1996, "AGB McNair", "AGBMcNair_TheAge_1996-03-02_page-1.pdf"], [1998, "Quadrant", "Quadrant_CanberraTimes_1998-10-02_page-11.pdf"], [1998, "Quadrant", "Quadrant_CourierMail_1998-10-01_page-1.pdf"]]) {
     const r = methodOf(year, firm), panel = run("methodPanel", r, year);

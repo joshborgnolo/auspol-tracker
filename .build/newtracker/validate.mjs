@@ -634,12 +634,14 @@ export function validate(D) {
   }
   /* dateApprox marks a mirror date that only names the month (the
      accuracy window skips it, the dots print the month alone) – an era-row
-     property, set by .build/fix-1943-58-cycles.mjs and the assimilator. */
+     property, set by .build/fix-1943-58-cycles.mjs and the assimilator; a
+     primary-only row (no 2PP era to carry) may also be month-approximate
+     when its source prints the wave only in a later comparison table. */
   for (const [cycle, rows] of Object.entries(D.cyclePolls || {}))
     for (const p of rows)
-      if (p.dateApprox != null && (p.dateApprox !== "month" || p.tppEra == null))
+      if (p.dateApprox != null && (p.dateApprox !== "month" || (p.tppEra == null && p.primaryOnly !== true)))
         errors.push({ type: "date-approx", poll: `cyclePolls.${cycle} ${p.date} ${p.firm}`,
-          detail: `dateApprox ${JSON.stringify(p.dateApprox)} – only "month", and only on a tppEra row` });
+          detail: `dateApprox ${JSON.stringify(p.dateApprox)} – only "month", and only on a tppEra row or a primary-only row` });
   orientation(D.polls.filter((p) => !p.isElection), "polls[] (current term)", "alp", "tpp_alp");
   for (const [cycle, rows] of Object.entries(D.cyclePolls || {}))
     orientation(rows.filter((p) => p.firm !== "Election"), `cyclePolls.${cycle}`, "alp", "tpp_alp");
