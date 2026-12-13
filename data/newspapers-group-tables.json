@@ -3615,6 +3615,486 @@
    "read": "Read at 300 dpi; a bullet (under 1 per cent) is entered as 0. Rounded printed cells, so some columns sum to 98-101."
   },
   {
+   "id": "agepoll-1979-12",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1979-12-03",
+   "page": 13,
+   "newspapersId": 828508343,
+   "pdf": "Polls_Age_1979-12-03_page-13.pdf",
+   "sample": 2000,
+   "fieldwork": "November 1979 (the store's 1979-11-18 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 996,
+     "Female": 1004
+    },
+    "Fraser": {
+     "Total": [
+      5,
+      19,
+      38,
+      17,
+      19,
+      1
+     ],
+     "Male": [
+      6,
+      19,
+      38,
+      17,
+      19,
+      1
+     ],
+     "Female": [
+      4,
+      18,
+      39,
+      17,
+      20,
+      2
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      5,
+      22,
+      49,
+      13,
+      6,
+      5
+     ],
+     "Male": [
+      5,
+      23,
+      48,
+      15,
+      6,
+      3
+     ],
+     "Female": [
+      4,
+      22,
+      51,
+      11,
+      5,
+      8
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 676,
+     "NCP": 88,
+     "ALP": 902,
+     "DEM": 85
+    },
+    "Fraser": {
+     "LIB": [
+      12,
+      38,
+      42,
+      5,
+      2,
+      1
+     ],
+     "NCP": [
+      9,
+      36,
+      40,
+      8,
+      4,
+      4
+     ],
+     "ALP": [
+      0,
+      5,
+      32,
+      27,
+      36,
+      0
+     ],
+     "DEM": [
+      1,
+      9,
+      50,
+      27,
+      12,
+      1
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      1,
+      16,
+      51,
+      19,
+      9,
+      4
+     ],
+     "NCP": [
+      0,
+      11,
+      44,
+      27,
+      14,
+      3
+     ],
+     "ALP": [
+      9,
+      30,
+      48,
+      7,
+      3,
+      4
+     ],
+     "DEM": [
+      1,
+      26,
+      51,
+      13,
+      2,
+      7
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells, so some columns sum to 98-101.",
+   "textOnly": "Trend table (base 2000), Sept 1979: Fraser 4/18/39/19/19/1, Hayden 7/26/48/10/5/4; Nov 1978 and Apr 1979 repeat the 1978-12 and 1979-05 tables."
+  },
+  {
+   "id": "agepoll-1980-04",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1980-04-29",
+   "page": 4,
+   "newspapersId": 122018787,
+   "pdf": "Polls_Age_1980-04-29_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "April 1980 (the store's 1980-04-13 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 1000,
+     "Female": 1000
+    },
+    "Fraser": {
+     "Total": [
+      7,
+      20,
+      36,
+      16,
+      19,
+      1
+     ],
+     "Male": [
+      7,
+      17,
+      35,
+      18,
+      21,
+      1
+     ],
+     "Female": [
+      7,
+      23,
+      37,
+      15,
+      17,
+      2
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      5,
+      18,
+      47,
+      15,
+      9,
+      6
+     ],
+     "Male": [
+      6,
+      17,
+      46,
+      16,
+      10,
+      4
+     ],
+     "Female": [
+      4,
+      19,
+      48,
+      14,
+      8,
+      7
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 646,
+     "NCP": 98,
+     "ALP": 858,
+     "DEM": 98
+    },
+    "Fraser": {
+     "LIB": [
+      18,
+      39,
+      38,
+      4,
+      1,
+      0
+     ],
+     "NCP": [
+      9,
+      38,
+      48,
+      2,
+      3,
+      0
+     ],
+     "ALP": [
+      0,
+      6,
+      33,
+      25,
+      34,
+      0
+     ],
+     "DEM": [
+      1,
+      14,
+      42,
+      28,
+      14,
+      1
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      2,
+      11,
+      48,
+      18,
+      16,
+      5
+     ],
+     "NCP": [
+      1,
+      10,
+      43,
+      27,
+      16,
+      3
+     ],
+     "ALP": [
+      8,
+      27,
+      48,
+      10,
+      3,
+      4
+     ],
+     "DEM": [
+      1,
+      13,
+      46,
+      23,
+      12,
+      5
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells, so some columns sum to 98-101.",
+   "textOnly": "Good or very good by state in the text: Fraser NSW 32, WA 30, Vic 30, SA 30, Qld 20; Hayden WA 29, SA 26, Vic 24, Qld 23, NSW 21."
+  },
+  {
+   "id": "agepoll-1980-10",
+   "pollster": "Age Poll (Saulwick)",
+   "paper": "The Age",
+   "published": "1980-10-07",
+   "page": 4,
+   "newspapersId": 828435795,
+   "pdf": "Polls_Age_1980-10-07_page-4.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 26-27 September 1980 (the store's 1980-09-28 wave)",
+   "question": "Leaders' performance (very good to very poor)",
+   "leaders": [
+    "Fraser",
+    "Hayden"
+   ],
+   "cols": [
+    "very_good",
+    "good",
+    "fair",
+    "poor",
+    "very_poor",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 1001,
+     "Female": 999
+    },
+    "Fraser": {
+     "Total": [
+      7,
+      21,
+      36,
+      17,
+      18,
+      1
+     ],
+     "Male": [
+      7,
+      20,
+      34,
+      18,
+      21,
+      0
+     ],
+     "Female": [
+      8,
+      22,
+      37,
+      16,
+      16,
+      2
+     ]
+    },
+    "Hayden": {
+     "Total": [
+      7,
+      24,
+      44,
+      14,
+      7,
+      4
+     ],
+     "Male": [
+      7,
+      25,
+      42,
+      15,
+      8,
+      3
+     ],
+     "Female": [
+      6,
+      22,
+      46,
+      13,
+      7,
+      6
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "LIB": 639,
+     "NCP": 87,
+     "ALP": 1024,
+     "DEM": 113
+    },
+    "Fraser": {
+     "LIB": [
+      17,
+      44,
+      32,
+      5,
+      2,
+      0
+     ],
+     "NCP": [
+      11,
+      38,
+      42,
+      4,
+      3,
+      1
+     ],
+     "ALP": [
+      2,
+      6,
+      34,
+      26,
+      31,
+      1
+     ],
+     "DEM": [
+      4,
+      15,
+      50,
+      18,
+      13,
+      0
+     ]
+    },
+    "Hayden": {
+     "LIB": [
+      2,
+      13,
+      45,
+      22,
+      13,
+      4
+     ],
+     "NCP": [
+      1,
+      13,
+      45,
+      23,
+      14,
+      3
+     ],
+     "ALP": [
+      10,
+      33,
+      43,
+      7,
+      3,
+      3
+     ],
+     "DEM": [
+      4,
+      15,
+      47,
+      20,
+      11,
+      4
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a bullet (under 1 per cent) and a dash are entered as 0. Rounded printed cells, so some columns sum to 98-101.",
+   "textOnly": "'Who is the better political leader' (Fraser/Hayden/don't know): Total 47/39/14, Men 47/41/12, Women 48/37/15, Liberal 89/5/7, ALP 19/67/14, Democrat 52/29/19, university 58/32/11, secondary 46/39/15, primary 35/52/13. Sept 1980 trend column: Fraser 7/21/36/17/18/1, Hayden 7/24/44/14/7/4. Good or very good by state (Fraser NSW 32, WA 29, Vic 27, Qld 25, SA 19; Hayden SA 35, WA 33, Qld 32, Vic 31, NSW 28)."
+  },
+  {
    "id": "agepoll-1982-09",
    "pollster": "Age Poll (Saulwick)",
    "paper": "The Age",
