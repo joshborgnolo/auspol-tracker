@@ -686,6 +686,12 @@
       "seen": "2026-12-13",
       "source": "SMH 3 Jun 1991 p5 'Keating offers join the fray' (id 120210274)",
       "why": "One-off intra-party leadership poll, not a voting wave or a PM-v-Opposition rating: Newspoll for the Sunday Herald-Sun, Friday 31 May 1991, 562 voters in five capitals by telephone, Hawke 60 per cent approval as PM, Keating 14. Same page: Saulwick (Herald) Hawke 65, Keating 18; Sunday Age Saulwick Hawke 67, Keating 17; last three Morgan Gallup polls to mid-April had Labor at a record low 32. No schema row for Hawke-v-Keating."
+    },
+    {
+      "house": "Saulwick Herald Poll 1988–89; ACNielsen Feb 2000",
+      "seen": "2026-12-13",
+      "source": "SMH 5 Aug 1988 p5, 2 Sep 1988 p11, 7 Oct 1988 p5, 4 Aug 1989 p4, 1 Sep 1989 p2, 11 Oct 1989 p7, 15 Feb 2000 p2 (Newspapers.com). Filed in data/newspapers-group-tables.json with the pages hosted (Polls_SMH_*.pdf).",
+      "why": "Not in data/group-history-waves.json. Schema change needed: (1) a dims key for occupation (blue/white collar) and a Sydney/Melbourne city dim, plus 'location' labels for capitals/other; (2) party columns: Democrats separate from other, so alp/lnp/oth with grn and onp null (Liberal+National folded; Democrat folded into oth); (3) group-span.mjs and gen-data §7gm to accept waves before 2006 and decide whether a house with 3–6 readings per group (Saulwick: men/women 6, blue/white collar 4, capitals/other 3) earns a slot (houses with <3 readings get none); (4) then re-run the Who-votes before/after and test-group-history/test-demographic-gaps. Until then evidence only. Text-only group figures (no table): Saulwick Aug/Sep 1989 age groups; SMH 2 Jun 1990 p6 prints leader ratings only. Remaining candidates not yet downloaded: Age 18 Nov 1974 p11, 7 Jul 1975 p5, 15 Sep 1975 p13, 16 Dec 1974 p4, 25 Nov 1974 p11."
     }
   ]
 }
