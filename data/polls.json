@@ -58139,6 +58139,14 @@
         "oppPpm": null
       },
       {
+        "date": "1978-11-19",
+        "firm": "Saulwick",
+        "pmNet": -10,
+        "oppNet": 18,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1978-11-25",
         "firm": "Morgan Gallup",
         "pmNet": -5,
@@ -58307,6 +58315,14 @@
         "oppPpm": null
       },
       {
+        "date": "1979-09-16",
+        "firm": "Saulwick",
+        "pmNet": -16,
+        "oppNet": 18,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1979-09-22",
         "firm": "Morgan Gallup",
         "pmNet": -16,
@@ -58342,6 +58358,14 @@
         "date": "1979-11-17",
         "firm": "Morgan Gallup",
         "pmNet": -11,
+        "oppNet": 8,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1979-11-18",
+        "firm": "Saulwick",
+        "pmNet": -12,
         "oppNet": 8,
         "pmPpm": null,
         "oppPpm": null
@@ -58661,6 +58685,14 @@
         "oppPpm": null
       },
       {
+        "date": "1981-05-03",
+        "firm": "Saulwick",
+        "pmNet": -15,
+        "oppNet": 5,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1981-05-10",
         "firm": "Morgan Gallup",
         "pmNet": -32,
@@ -58725,6 +58757,14 @@
         "oppPpm": null
       },
       {
+        "date": "1981-08-23",
+        "firm": "Saulwick",
+        "pmNet": -23,
+        "oppNet": 4,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1981-08-29",
         "firm": "Morgan Gallup",
         "pmNet": -19,
@@ -58777,6 +58817,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -8,
         "oppNet": 8,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1981-11-22",
+        "firm": "Saulwick",
+        "pmNet": -9,
+        "oppNet": 2,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58857,6 +58905,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -11,
         "oppNet": 11,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1982-05-02",
+        "firm": "Saulwick",
+        "pmNet": -5,
+        "oppNet": 10,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -58953,6 +59009,14 @@
         "firm": "Morgan Gallup",
         "pmNet": -9,
         "oppNet": 16,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1982-08-29",
+        "firm": "Saulwick",
+        "pmNet": -7,
+        "oppNet": 9,
         "pmPpm": null,
         "oppPpm": null
       },

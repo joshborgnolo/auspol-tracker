@@ -608,6 +608,12 @@
       "seen": "Apr 1975 and 25-26 Oct 1975 waves; Jul 1975 popularity only",
       "source": "The Age 19 Apr 1975 p1 (id 121972573); The Age 5 Nov 1975",
       "why": "Capital cities (plus Newcastle) only, not national, so not filed. No national Age Poll vote wave found between Jul 1975 and the Dec election poll; the Dec 1975 pages need a user download. Jul 1975 popularity only: Fraser 34, Whitlam 33, Anthony 28."
+    },
+    {
+      "house": "Age Poll (Saulwick), Oct 1982 to Feb 1983",
+      "seen": "Age Poll topical items on 9 Oct 1982 p19 (honours), 18 Oct p15, 25 Oct p9, 1 Nov p15 (welfare), 8, 15 and 22 Nov",
+      "source": "The Age, Oct-Nov 1982 (newspapers.com)",
+      "why": "Topical releases only; no voting-intention or leader-performance table found for an Oct 1982 wave, and no Age Poll leader table found for Feb 1983 (Hawke v Fraser). Leader readings after the Aug 1982 wave stay unread."
     }
   ]
 }
