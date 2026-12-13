@@ -923,6 +923,12 @@
       "seen": "2026-12-14",
       "source": "The Age 5 Dec 1992 p11 (id 120480142; print PDF of the page is in ~/Downloads, 'Honeymoon over for Kennett')",
       "why": "State poll (Labor 40, Liberal/National 42; Kirner v Kennett better premier 49-41, 600 voters), not federal; unfiled alongside the 1-2 Jul 1992 state poll. The federal 2 Dec 1992 wave (store row alp 44, lnp 39) is probably The Age 7 Dec 1992 p4 (id 120485691); download rate-limited at that point."
+    },
+    {
+      "house": "Saulwick 1992-94 group tables: download cap reached 2026-12-14",
+      "seen": "2026-12-14",
+      "source": "newspapers.com ids",
+      "why": "Downloads stayed rate-limited for 10+ minutes after the Dec 1992 page (Download rate limit exceeded), so the rest wait for the limit to clear. Filed so far this stretch: Saulwick Jun 1991-Oct 1992 (every federal wave from the 1991 list through 29 Oct 1992, last push 406f9bfd). Still to download, read and file, page ids as in the earlier Saulwick lead: Age 7 Dec 1992 p4 120485691 (1992-12-02 federal), 1992-12-21, 1993-01-28 (Age 1 Feb p4 120455440), 1993-02-27 (SMH 1 Mar p1 120084605), 1993-07-01, 07-28, 09-01, 09-28, 10-27, 12-01 and all 1994 waves. 1992-10-02 (SMH/Age early Oct 1992) page not located."
     }
   ]
 }
