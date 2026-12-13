@@ -17360,6 +17360,55 @@
         "tppEra": "1980"
       },
       {
+        "date": "1983-02-07",
+        "dateStart": "1983-02-06",
+        "firm": "Spectrum",
+        "lnp": 34,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 3,
+        "dlp": null,
+        "oth": 0,
+        "und": 17,
+        "undBasis": "raw",
+        "sample": 1797,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sourceNote": "The Australian's Spectrum Research telephone poll, 1,797 voters 'last Sunday' (6 Feb), published Thursday 10 Feb: Labor 46, Coalition 34, Democrats 3, 17 uncommitted (SMH 12 Feb 1983 p2 'The opinion polls': 12-point Labor lead, 'Australian's tally' Democrats 3, 17 per cent uncommitted; Age 14 Feb 1983 p13 gives the earlier survey 'last Monday' as Labor 46, Coalition 34). Dated to the Monday per the Age; the SMH says Sunday. Raw shares with undecided kept, as the other raw-basis rows.",
+        "raw": {
+          "alp": 46,
+          "lnp": 34,
+          "dem": 3,
+          "oth": 0
+        }
+      },
+      {
+        "date": "1983-02-10",
+        "dateStart": "1983-02-09",
+        "firm": "Spectrum",
+        "lnp": 38,
+        "alp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 3,
+        "dlp": null,
+        "oth": 1,
+        "und": 15,
+        "undBasis": "raw",
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sourceNote": "The Australian's telephone poll taken Wednesday-Thursday (9-10 Feb), published Saturday 12 Feb: Labor 43, Coalition 38, Democrats 3, 15 undecided (Age 14 Feb 1983 p13; SMH 12 Feb 1983 p2 'The Australian's latest poll, published today, shows ... 38 per cent ... coalition and 43 per cent for Labor'). The Age does not name the house; same Spectrum Research telephone series as the 10 Feb release (SMH 12 Feb p2 names Spectrum for The Australian). Others 1 is the remainder to 100.",
+        "raw": {
+          "alp": 43,
+          "lnp": 38,
+          "dem": 3,
+          "oth": 1
+        }
+      },
+      {
         "date": "1983-02-13",
         "firm": "McNair Anderson",
         "lnp": 45,
