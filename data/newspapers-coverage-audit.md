@@ -220,3 +220,14 @@ Method: for each wave without a leader row, the SMH/Age publication week was sea
 | 1989-10-09 | SMH 12 Oct 1989 p1 text: Peacock net −29, Hawke +5 (down 11) | **filed**, net only |
 
 `cycleApproval["1987"]` Saulwick rows: 18 → 26. Still open from this slice: 1976-06 and 1980-10 (Age Poll waves, searched next).
+
+### 1972–1989, further sweeps (2026-12-13)
+
+| Window / page | Outcome |
+|---|---|
+| Age Poll Oct 1980 (11–12 Oct fieldwork): Age 14, 15 Oct 1980 pp1, 4; SMH 16 Oct p10 | The voting row stays on its report date 1980-10-15 (the final-poll correction script pins it; a basis note records the 11–12 Oct fieldwork); **leader reading filed** on 1980-10-12 from the Herald Survey 'Leaders' performance' table (Fraser 11/24/32/15/18, Hayden 15/29/38/10/6; +2 / +28), script `.build/bootstrap-saulwick-1980-10.mjs` |
+| Age Poll June 1976 (1976-06-15 voting row): `"Age Poll"` 1 Jun–15 Aug 1976 returns no matches; Age 19, 21, 23 Jun pp1, 11 opened (Whitlam profile, Italian election) | **No leader reading obtainable**: the June 1976 wave exists only in the Age's 4 Dec 1976 trend table; no June report is indexed |
+| Age 14, 16, 18 Dec 1974 pp1, 4 | The Dec 1974 national wave (ALP 41.3, L-CP 50.8) is already filed as 1974-12-08; the 16 Dec p4 state table (NSW base 678, Vic 503) is a lead only; 14 and 18 Dec are teasers; the Nov 1974 wave filed earlier (50.5 / 41.3) agrees with the Dec report's 'up 0.3' |
+| Age Poll hits 20 Jan–3 Feb 1975 (7) | Reader polls on the football finals venue; not political |
+| Morgan Gallup March 1985 (8 hits), June 1983, June 1984, March 1986 (3 hits) | Hits are a job advertisement, a NSW state Morgan Gallup graph and letter (SMH 23 Mar 1985 pp7, 22), a TV capital-punishment poll (SMH 3 Mar 1986 p1) and retrospective comparisons; SMH 10 Mar 1986 p1 quotes the mid-Feb 1986 Morgan Gallup (Labor 48, Coalition 46), identical to the stored 1986-02-12 row. No national Morgan wave missing from the store was found; the stored Morgan series is the aeforecasts mirror, and newspaper pages carry only incidental mentions (the national releases ran in The Bulletin) |
+| Week windows for McNair/Spectrum/ANOP/Newspoll/Quadrant 1976–89, further Gallup/Morgan months | **Not swept**: the keyword hits for these houses outside the Age/SMH poll weeks are incidental, and no new national wave was found in the samples above; the 1985 Herald Survey pages (SMH 7 May, 3 Jun, 6 Aug, 16 Dec 1985) were opened for topical content only |
