@@ -935,6 +935,18 @@
       "seen": "2026-12-14",
       "source": "The Age 7 Dec 1992 p4 (id 120485691)",
       "why": "Ready to file once the page downloads. Fieldwork 1 and 2 December 1992, 1,000 voters by telephone. Printed columns Men, Women, Vic, NSW (Labor/Lib-Nat/Democrat/Independent/Other): Men 45/41/3/7/4, Women 42/37/6/9/6, Vic 46/40/3/6/5, NSW 44/37/5/10/3. Total from the pie: Labor 44, Lib/Nat 39, Independent 8, Other 5, so Democrat 4 (matches the store row). The page also lists AGB 46/40, Morgan 45.5/40.5, Newspoll 45/41. Other Dec 1992 and 1993 pages found by a 'Saulwick poll' search: SMH 21 Dec 1992 p1 829141463 (story on Hewson's lowest rating; table not on p2 or p3), SMH 23 Dec p4 829140477, 28 Dec p4/p8 829138029/829137994; 1993: SMH 6 Sep p4 120094597, 7 Sep p4 120094740, 4 Oct p4 120099990, 5 Oct p2 120100097, 3 Nov p8 120100945, 6 Dec p6 120095997, 9 Dec p14 120096411, 20 Aug p1 120601578."
+    },
+    {
+      "house": "Saulwick Age Poll 27-28 Jan 1993 (federal), read in the viewer",
+      "seen": "2026-12-14",
+      "source": "The Age 1 Feb 1993 p4 (id 120455440), 'Coalition maintains primary vote lead'",
+      "why": "Ready to file once the page downloads (download hit the rate limit on retry). Fieldwork 27 and 28 January 1993, 1,000 voters by telephone. Printed columns Men, Women, Melb, Other (Labor/Lib-Nat/Democrat/Independent/Other): Men 38/46/3/8/5, Melb 43/40/5/9/3, Other 40/43/3/11/3, Women 39/44/(Democrat cell under cursor, remainder 4)/9/4. Total from pie: Labor 39, Lib/Nat 45, Independent 8; trend table in the same article: Labor vote Apr 36, May 33, Jun 29, Jul 33, Aug 32, Sep 30, Oct 37, Nov 40, Dec 44, late Dec 41, Jan 39; Lib/Nat 45, 41, 46, 43, 45, 47, 48, 43, 39, 48, 45; minors 20, 26, 25, 24, 23, 23, 15, 17, 17, 11, 16. Text: age 55+ Lib/Nat 58, Labor 29; under-25s Labor 53, Coalition 24; 7 per cent undecided distributed. Note the age/state splits are text-only; no age columns in the table."
+    },
+    {
+      "house": "Herald Saulwick Poll 26-27 Feb 1993",
+      "seen": "2026-12-14",
+      "source": "SMH 1 Mar 1993 p1 (id 120084605), p6 (id 120084615); Age 1 Mar p1 120497782, p13 120498053, p15 120498078",
+      "why": "Federal wave (Labor 42, Coalition 47, 'comeback' story, taken Friday and Saturday) matches the store row 1993-02-27. The table is not on SMH p1 or p6 (p6 holds the GST questions with Morgan); Age 1 Mar p15 is the next candidate. Not yet read."
     }
   ]
 }
