@@ -761,6 +761,18 @@
       "seen": "2026-12-14",
       "source": "SMH 17 Jul 1992 p4 (120302725: no vote table found), SMH 10 Jun 1992 p8 (120273576: 'How NSW would vote', state poll), SMH 17 Aug 1992 p3 (120309677: favourite music), SMH 3 Oct 1992 p6 (Victorian state), SMH 11 Feb 1994 p6 and 17 Jun 1994 p6 (NSW state); Age 10 Jan 1977 p5 (828/122368472: trade-union attitudes), Age 28 Mar 1977 p4 (828704001: economic conditions), Age 21 Apr 1978 p5 (123790423: wage index), Age 28 Dec 1978 p4 (121388312: government economic policy), Age 21 Jan 1980 p4 (121826554: attitudes to neighbours)",
       "why": "Age Poll 1977-80 pages are topical Age Poll tables by sex, collar, age and vote (not voting intention), so not tabulated. Federal Age Poll voting-intention group tables 1976-86 still need their own searches (the 'Age Poll' + 'men women blue collar' search lists these topical pages first). Not yet downloaded: SMH 13 Mar 1993 p8 (120054210), Age 13 Apr 1993 p6 (126085879), Age 8 Feb 1994 p3 (122927424). 1990 no-sex tables (SMH 3 Aug p4, Age 3 Aug p6, Age 25 Aug p16, Age 7 Sep p10) still to transcribe."
+    },
+    {
+      "house": "Saulwick",
+      "seen": "2026-12-14",
+      "source": "SMH 3 Aug 1990 p4 / Age 3 Aug 1990 p6; SMH 13 Mar 1993 p8",
+      "why": "Filed as group evidence: Aug 1990 blue/white collar and NSW/Vic (no sex columns; state filed), 12 Mar 1993 sex and age. Poll rows already in store."
+    },
+    {
+      "house": "Age Poll (Saulwick)",
+      "seen": "2026-12-14",
+      "source": "Age 2 Oct 1976 p4 (828578252)",
+      "why": "Sept 1976 wave prints state table (NSW/Vic/Qld, WA/Tas in prose) and prose group shares (sex, occupation, age, education); not yet transcribed. Age 24 Apr and 17 Aug 1976 p4 hold ABC coverage tables, not voting intention."
     }
   ]
 }

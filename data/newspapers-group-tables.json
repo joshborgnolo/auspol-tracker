@@ -1688,6 +1688,86 @@
    "read": "Liberal and National are not split on this table (Lib/Nat only). Total from the printed pie (Labor 34, Lib/Nat 42, Other 11) and the text (Democrats 13). NSW column sums to 101 as printed."
   },
   {
+   "id": "saulwick-1990-08",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1990-08-03",
+   "page": 4,
+   "newspapersId": 121528197,
+   "pdf": "Polls_SMH_1990-08-03_page-4.pdf",
+   "fieldwork": "30 Jul and 1 Aug 1990",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 35,
+    "liberal": 42,
+    "national": 5,
+    "coalition": 47,
+    "democrat": 12,
+    "independent": null,
+    "other": 6
+   },
+   "groups": {
+    "Blue collar": [
+     32,
+     35,
+     6,
+     41,
+     17,
+     null,
+     10
+    ],
+    "White collar": [
+     32,
+     47,
+     5,
+     52,
+     12,
+     null,
+     5
+    ],
+    "NSW": [
+     39,
+     39,
+     5,
+     44,
+     10,
+     null,
+     7
+    ],
+    "Victoria": [
+     27,
+     48,
+     5,
+     53,
+     15,
+     null,
+     5
+    ]
+   },
+   "read": "No sex columns. The Age 3 Aug 1990 p6 (id 120592659) prints the same figures as a pie plus Blue/White/Vic/NSW table (Lib/Nat only). White collar sums to 101 as printed."
+  },
+  {
    "id": "saulwick-1990-10",
    "pollster": "Saulwick",
    "paper": "The Sydney Morning Herald",
@@ -2150,6 +2230,106 @@
     ]
    },
    "read": "Lib/Nat only. Age Poll; the Other row is partly obscured on the page (total 4 from the pie and the 100 sum). NSW sums to 101 as printed."
+  },
+  {
+   "id": "saulwick-1993-03",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1993-03-13",
+   "page": 8,
+   "newspapersId": 120054210,
+   "pdf": "Polls_SMH_1993-03-13_page-8.pdf",
+   "fieldwork": "12 Mar 1993 (final pre-election poll)",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 46,
+    "liberal": 40,
+    "national": 4,
+    "coalition": 44,
+    "democrat": 5,
+    "independent": 2,
+    "other": 3
+   },
+   "groups": {
+    "Men": [
+     50,
+     37,
+     3,
+     40,
+     5,
+     2,
+     4
+    ],
+    "Women": [
+     43,
+     44,
+     5,
+     48,
+     4,
+     3,
+     2
+    ],
+    "18-24": [
+     47,
+     41,
+     0,
+     41,
+     6,
+     3,
+     2
+    ],
+    "25-39": [
+     51,
+     33,
+     4,
+     38,
+     6,
+     2,
+     4
+    ],
+    "40-54": [
+     46,
+     41,
+     5,
+     45,
+     4,
+     2,
+     3
+    ],
+    "55+": [
+     40,
+     48,
+     5,
+     53,
+     2,
+     3,
+     2
+    ]
+   },
+   "read": "National printed as a dash for 18-24 (0). Printed 25-39 Liberal 33 + National 4 = 37 against a printed Coalition 38. Men 101, 18-24 99, 25-39 101 as printed."
   },
   {
    "id": "saulwick-1993-04",

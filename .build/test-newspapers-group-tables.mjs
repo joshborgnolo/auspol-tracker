@@ -33,8 +33,10 @@ const ghw = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-history-wa
 for (const w of ghw) {
   const t = f.tables.find((x) => w.source.endsWith(x.pdf));
   assert.ok(t, `${w.date}: filed row cites a table in the evidence file`);
-  assert.equal(w.dims.gender.Men.alp, t.groups.Men[0], `${w.date} men ALP`);
-  assert.equal(w.dims.gender.Women.lnp, t.groups.Women[3], `${w.date} women coalition`);
+  if (w.dims.gender) {
+    assert.equal(w.dims.gender.Men.alp, t.groups.Men[0], `${w.date} men ALP`);
+    assert.equal(w.dims.gender.Women.lnp, t.groups.Women[3], `${w.date} women coalition`);
+  } else assert.equal(w.dims.state.NSW.alp, t.groups.NSW[0], `${w.date} NSW ALP (no sex columns printed)`);
   assert.equal(w.total.alp, t.overall.alp, `${w.date} total ALP`);
 }
 console.log(`leader tables ${(f.leaderTables || []).length}, filed pre-2006 group rows ${ghw.length} ok`);
