@@ -687,7 +687,7 @@
       "fieldEnd": "1990-03-23",
       "n": 2000,
       "corroboration": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
-      "evidence": "The contemporaneous 24 March Sydney Morning Herald report explicitly calls this final poll a 'national telephone poll of 2,000 voters', establishing its sample and telephone mode. Morgan's July 1990 Appendix B, Table 2 independently preserves its primaries on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; the report and Morgan are not used to invent a missing point, an undecided share or a national 2PP. The Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5) remain distinct. Selection design, weighting and undecided treatment remain unstated."
+      "evidence": "The contemporaneous 24 March Sydney Morning Herald report explicitly calls this final poll a 'national telephone poll of 2,000 voters', establishing its sample and telephone mode. Morgan's July 1990 Appendix B, Table 2 independently preserves its primaries on 23 March: ALP 40, L-NP 39, Australian Democrats 15 and Others 5. These printed shares total 99; the report and Morgan are not used to invent a missing point, an undecided share or a national 2PP. The Age first edition's different figures (ALP 41, L-NP 37, Democrats 17, Others 5) remain distinct. Selection design, weighting and undecided treatment remain unstated. The page itself prints the two-party-preferred result, Labor 53.6 and Lib/Nat 46.4 (1987 poll: 50.8/49.2), and says Democrat preferences ran about two to one to Labor. The newspapers.com page scan is hosted at https://auspoltracker.com/data/Polls_SMH_1990-03-24_page-1.pdf."
     },
     {
       "year": 1987,
@@ -766,13 +766,13 @@
     {
       "year": 1984,
       "firm": "Spectrum",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
-      "title": "Spectrum voting intention — The Canberra Times, 22 November 1984",
-      "publisher": "The Canberra Times (Trove scan hosted here)",
-      "published": "1984-11-22",
-      "fieldStart": "1984-11-17",
-      "fieldEnd": "1984-11-18",
-      "evidence": "The Spectrum report gives Labor 50 and the Coalition 43 for the preceding weekend, 17–18 November (calendar-resolved), separately from the Morgan poll on the same page. No exact sample size or undecided treatment is stated for this Spectrum poll."
+      "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+      "title": "Spectrum Research poll — The Age, 28 November 1984, page 3",
+      "publisher": "The Age (newspapers.com scan hosted here)",
+      "published": "1984-11-28",
+      "fieldStart": "1984-11-24",
+      "fieldEnd": "1984-11-25",
+      "evidence": "The Age of 28 November 1984 (page 3) reports Spectrum Research's later poll, taken 24–25 November: Labor 51, Liberal/National 42. It replaces the 17–18 November wave (50/43) as this house's last wave before the 1 December election. No Democrat or other figure, sample size or undecided treatment is printed."
     },
     {
       "year": 1983,
@@ -1076,14 +1076,26 @@
     {
       "year": 1984,
       "firm": "Saulwick",
-      "url": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
-      "title": "Labor gaining in House vote, but losing in Senate — The Sydney Morning Herald, 23 November 1984, page 6",
-      "publisher": "The Sydney Morning Herald (scan hosted here)",
-      "published": "1984-11-23",
-      "fieldStart": "1984-11-16",
-      "fieldEnd": "1984-11-18",
+      "url": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+      "title": "Age Poll final: Labor 53, Liberals/NP 40 — The Age, 30 November 1984, page 3",
+      "publisher": "The Age (newspapers.com scan hosted here)",
+      "published": "1984-11-30",
+      "fieldStart": "1984-11-28",
+      "fieldEnd": "1984-11-29",
+      "n": 634,
+      "evidence": "The Age's final Age Poll, carried out by telephone on Wednesday and Thursday nights (28–29 November), prints Labor 53, Liberals/NP 40, Democrats 6, others 1 and, after preferences, Labor 56.3 and the coalition 43.7. It replaces the Herald Survey's 16–18 November wave (55/38/6/1, 58–42, SMH 23 November) as this house's last wave before the 1 December election; the Age Poll of 23–25 November (54/38/7/1, 58–42, n 2,000, Age 28 November p3) sits between them. Selection design, weighting and undecided treatment are not stated."
+    },
+    {
+      "year": 1975,
+      "firm": "Saulwick",
+      "url": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+      "title": "Liberals forge ahead — The Age, 10 December 1975, page 1",
+      "publisher": "The Age (newspapers.com scan hosted here)",
+      "published": "1975-12-10",
+      "fieldStart": "1975-12-06",
+      "fieldEnd": "1975-12-07",
       "n": 2000,
-      "evidence": "The Herald Survey (Irving Saulwick and Associates for the Sydney Morning Herald, with SRG Australia and the Melbourne University Political Science Department), taken among 2,000 voters the weekend of 16-18 November: Labor 55, Liberal/National 38, Democrats 6, others 1, and 58-42 to Labor on two-party as printed. It was published eight days before the 1 December election. Interview mode and the treatment of undecided voters are not stated; the previous Herald Survey wave (2-4 and 9-11 November: 55/36/8/1) is on the same page."
+      "evidence": "The final pre-election Age Poll, interviewed the weekend of 6–7 December 1975 as the campaign entered its final stages: Liberal/NCP 52.8, ALP 40.2, DLP 2.0, Australia Party 1.9, others 3.1 (table base 2,000). The Age of 3 December (29–30 November: 52.3/44.0) is the preceding wave. No 2PP, interview mode, weighting or undecided treatment is printed."
     }
   ]
 }

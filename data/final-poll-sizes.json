@@ -419,6 +419,24 @@
     "https://auspoltracker.com/data/Saulwick_SMH_1990-03-24_page-1.pdf"
    ],
    "note": "The contemporaneous 24 March 1990 SMH report explicitly says 'national telephone poll of 2,000 voters' for this final wave. Its undecided share remains unknown; the printed primary total of 99 is not used to invent one."
+  },
+  {
+   "year": 1984,
+   "firm": "Saulwick",
+   "n": 634,
+   "source": [
+    "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf"
+   ],
+   "note": "The Age's table for the final Age Poll (28–29 November 1984) prints a sample of 634. The earlier 23–25 November wave's 2,000 is not transferred."
+  },
+  {
+   "year": 1975,
+   "firm": "Saulwick",
+   "n": 2000,
+   "source": [
+    "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf"
+   ],
+   "note": "The Age Poll's table base is 2,000 voters."
   }
  ]
 }

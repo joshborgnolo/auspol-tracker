@@ -139,7 +139,7 @@
       "fieldwork": "24-25 Nov",
       "seen": "Labor 51, coalition 42 (Age 28 Nov 1984 p3, 'Swing to ALP: polls'; published in The Australian)",
       "why": "within 14 days of the 1 Dec 1984 election, so it would be a final-poll board entry, which needs a self-hosted page; not filed",
-      "status": "HELD: user to download Age 28 Nov 1984 p3 and SMH 30 Nov 1984 p1 (SMH p1 not yet read); then file with final-poll-links/methods"
+      "status": "FILED: Age 28 Nov 1984 p3 and SMH 30 Nov 1984 p1 downloaded and hosted; Age Poll 23-25 Nov and Spectrum 24-25 Nov 1984 rows filed; the 24-25 Nov McNair/Morgan labelling stays as the existing rows have it (SMH 30 Nov table shows Morgan 2PP 55.5, McNair 58.0)"
     },
     {
       "year": 1984,
@@ -264,7 +264,7 @@
       "published": "1984-12-01",
       "seen": "Labor 53, Liberal/NP 40, Democrats 6 (Age 1 Dec 1984 p1, 'Swing to Labor in three polls'; report on p3). Also a full-sized Age Poll, 2,000 voters, weekend of 23-25 Nov: Labor 54, Liberal/NP 38, Democrats 7, others 1; 58/42 on two-party (Age 30 Nov 1984 p3)",
       "why": "both are within 14 days of the 1 Dec election and would be the house's final board entry, which needs a self-hosted page",
-      "status": "HELD: user to download Age 30 Nov 1984 p3 and Age 1 Dec 1984 pp1,3"
+      "status": "FILED: Age 30 Nov 1984 p3 (final Age Poll, 28-29 Nov, 53/40/6/1, 2PP 56.3) hosted and filed; Age 1 Dec 1984 pp1,3 hosted"
     },
     {
       "year": 1975,
@@ -273,7 +273,7 @@
       "published": "1975-12-03",
       "seen": "Labor 44.0, Liberal/NCP 52.3, DLP 1.0, Australia Party 1.1, others 1.6, n 2,000 (Age 3 Dec 1975 p1, 'Swing to Liberals', coalition lead 8.3). A second national Age Poll was due 'next weekend' (the 6-7 Dec weekend)",
       "why": "within 14 days of the 13 Dec 1975 election, so a final board entry needing a self-hosted page; the same page's table supplies four earlier waves, filed 2026-12-13",
-      "status": "HELD: user to download Age 3 Dec 1975 p1; the second weekend poll (Age ~8-11 Dec p5?) not located"
+      "status": "FILED: Age 3 Dec 1975 p1 (29-30 Nov) and Age 10 Dec 1975 p1 (6-7 Dec) hosted and filed"
     },
     {
       "year": 1975,
@@ -376,7 +376,7 @@
       "published": "1975-12-10",
       "seen": "Age 10 Dec 1975 p1 ('Poll shows Labor 12% behind'): national table n 2,000, 126 electorates: L/NCP 52.8, ALP 40.2, DLP 2.0, AP 1.9, others 3.1 (Nov '75 column 52.3/44.0 also printed). Nov wave figures and notes are in this lead; ready to file as WAVES entries once the pages are hosted.",
       "why": "the house's last poll within 14 days of the 13 Dec 1975 election, so it needs a self-hosted PDF plus final-poll-links/methods records",
-      "status": "held: BOTH Dec 1975 waves are within 14 days of the 13 Dec 1975 election, so each needs a self-hosted PDF; please download Age 10 Dec 1975 p1 (newspapers.com image 122371700) and Age 3 Dec 1975 p1 (image 122370924). Nov wave (29-30 Nov, published Age 3 Dec p1): L/NCP 52.3, ALP 44.0, DLP 1.0, AP 1.1, others 1.6, n 2,000; filing it alone makes it the final poll and fails the methods-record test"
+      "status": "FILED: both Dec 1975 Age Poll waves hosted (Polls_Age_1975-12-03_page-1.pdf, Polls_Age_1975-12-10_page-1.pdf) and filed; the 6-7 Dec wave is the final"
     },
     {
       "year": 1975,

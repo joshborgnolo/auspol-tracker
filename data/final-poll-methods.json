@@ -1000,6 +1000,10 @@
           "label": "SMH, 24 Mar 1990 (NewsBank text PDF)"
         },
         {
+          "url": "https://auspoltracker.com/data/Polls_SMH_1990-03-24_page-1.pdf",
+          "label": "SMH, 24 Mar 1990, p1 (newspapers.com scan hosted here)"
+        },
+        {
           "url": "https://roymorgan-cms-dev.s3.ap-southeast-2.amazonaws.com/wp-content/uploads/2022/11/14043515/19900701-1.pdf",
           "label": "Morgan, 1990 final-poll table"
         },
@@ -1122,12 +1126,12 @@
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
-      "evidence": "The Canberra Times's 22 November 1984 Spectrum report gives ALP 50 and the Coalition 43 for the preceding weekend (17–18 November), but states no interview mode, selection design, weighting or exact sample size.",
+      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+      "evidence": "The Age's 28 November 1984 Spectrum report states no interview mode, selection design, weighting or sample size.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1984-11-22-122529807.pdf",
-          "label": "Canberra Times, 22 Nov 1984, Spectrum report (Trove scan)"
+          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+          "label": "The Age, 28 Nov 1984, p3 (scan hosted here)"
         }
       ]
     },
@@ -1545,17 +1549,42 @@
     {
       "year": 1984,
       "firm": "Saulwick",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null,
+      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+      "evidence": "The Age's 30 November 1984 report says the final Age Poll was carried out by telephone on Wednesday and Thursday nights; it states no selection design, weighting or undecided treatment.",
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-30_page-3.pdf",
+          "label": "The Age, 30 Nov 1984, p3 (scan hosted here)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Polls_Age_1984-11-28_page-3.pdf",
+          "label": "The Age, 28 Nov 1984, p3 (earlier Age Poll wave)"
+        }
+      ]
+    },
+    {
+      "year": 1975,
+      "firm": "Saulwick",
       "mode": null,
       "modeTier": null,
       "sampling": null,
       "weighting": null,
       "weightingTier": null,
-      "methodUrl": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
-      "evidence": "The Herald's 23 November 1984 report (page 6) names the Herald Survey's conductors (Irving Saulwick and Associates, with SRG Australia and the Melbourne University Political Science Department) and gives the 2,000-voter sample, but no interview mode, selection design, weighting or undecided treatment.",
+      "methodUrl": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+      "evidence": "The Age's 10 December 1975 report states no interview mode, selection design or weighting; the 3 December report says the sample was drawn from people of voting age in six States and the ACT, covering every electorate except the Northern Territory.",
       "sources": [
         {
-          "url": "https://auspoltracker.com/data/Polls_SMH_1984-11-23_page-6.pdf",
-          "label": "Herald, 23 Nov 1984, p6 (scan hosted here)"
+          "url": "https://auspoltracker.com/data/Polls_Age_1975-12-10_page-1.pdf",
+          "label": "The Age, 10 Dec 1975, p1 (scan hosted here)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/Polls_Age_1975-12-03_page-1.pdf",
+          "label": "The Age, 3 Dec 1975, p1 (preceding wave)"
         }
       ]
     }
