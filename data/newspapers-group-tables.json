@@ -3046,6 +3046,685 @@
     ]
    },
    "read": "Printed column order Total, Women, Men, Blue collar, White collar, NSW, Vic (reordered here). Blue collar and NSW sum to 100 and 101 as printed. 'Coalition surges ahead of Labor': Coalition 54 to Labor 30 (24 points); the store row 1991-04-02 had Democrat + other lumped as 16, now split 7/9."
+  },
+  {
+   "id": "saulwick-1991-06",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-06-24",
+   "page": 8,
+   "newspapersId": 120236626,
+   "pdf": "Polls_SMH_1991-06-24_page-8.pdf",
+   "fieldwork": "19 June 1991",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 32,
+    "liberal": 43,
+    "national": 7,
+    "coalition": 50,
+    "democrat": 9,
+    "other": 9
+   },
+   "groups": {
+    "Men": [
+     28,
+     45,
+     8,
+     53,
+     10,
+     8
+    ],
+    "Women": [
+     36,
+     41,
+     5,
+     46,
+     9,
+     10
+    ],
+    "Sydney": [
+     31,
+     47,
+     2,
+     49,
+     13,
+     7
+    ],
+    "Melbourne": [
+     37,
+     42,
+     6,
+     48,
+     7,
+     8
+    ]
+   },
+   "read": "Printed column order Total, Men, Women, Syd, Melb (capital-city columns, no occupation or state columns this wave). 'Labor recovers some support': Labor 32 after 28 in early May. The store row 1991-06-19 had Democrat + other lumped as 18, now split 9/9."
+  },
+  {
+   "id": "saulwick-1991-08",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-08-19",
+   "page": 6,
+   "newspapersId": 120294944,
+   "pdf": "Polls_SMH_1991-08-19_page-6.pdf",
+   "fieldwork": "14 and 15 August 1991",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Women",
+     "Men"
+    ],
+    "occupation": [
+     "Blue collar",
+     "White collar"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 34,
+    "liberal": 40,
+    "national": 5,
+    "coalition": 45,
+    "democrat": 11,
+    "other": 9
+   },
+   "groups": {
+    "Women": [
+     34,
+     38,
+     5,
+     43,
+     14,
+     10
+    ],
+    "Men": [
+     35,
+     42,
+     6,
+     48,
+     8,
+     10
+    ],
+    "Blue collar": [
+     42,
+     30,
+     3,
+     33,
+     9,
+     16
+    ],
+    "White collar": [
+     29,
+     44,
+     7,
+     51,
+     12,
+     9
+    ],
+    "NSW": [
+     32,
+     40,
+     7,
+     47,
+     10,
+     12
+    ],
+    "Victoria": [
+     35,
+     43,
+     2,
+     45,
+     12,
+     8
+    ]
+   },
+   "read": "Printed column order Total, Women, Men, Blue collar, White collar, NSW, Vic (reordered here). 'Few pluses in Libs' poll lead': Coalition 45 to Labor 34 (11 points). Store row 1991-08-15 had Democrat + other lumped as 20, now split 11/9."
+  },
+  {
+   "id": "saulwick-1991-09",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-09-16",
+   "page": 4,
+   "newspapersId": 120293796,
+   "pdf": "Polls_SMH_1991-09-16_page-4.pdf",
+   "fieldwork": "week of 9-12 September 1991 ('last week')",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 33.2,
+    "liberal": 41.7,
+    "national": 5.1,
+    "coalition": 46.8,
+    "democrat": 11.4,
+    "other": 8.6
+   },
+   "groups": {
+    "Men": [
+     33.6,
+     40.1,
+     4.8,
+     45.0,
+     12.2,
+     9.2
+    ],
+    "Women": [
+     32.8,
+     43.2,
+     5.3,
+     48.6,
+     10.7,
+     7.9
+    ],
+    "Sydney": [
+     32.1,
+     43.6,
+     0.5,
+     44.2,
+     10.8,
+     12.9
+    ],
+    "Melbourne": [
+     37.7,
+     39.5,
+     2.7,
+     42.2,
+     12.2,
+     7.9
+    ]
+   },
+   "read": "Printed to one decimal in this wave, with columns Total, Men, Women, Syd, Melb (reordered here is the same). 'Coalition increases lead, Democrats holding firm': Coalition 47 to Labor 33 in the text. Store row 1991-09-12 had Democrat + other lumped as 20, now split 11/9 (11.4 and 8.6 rounded).",
+   "decimals": true
+  },
+  {
+   "id": "saulwick-1991-10",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-10-28",
+   "page": 8,
+   "newspapersId": 120287267,
+   "pdf": "Polls_SMH_1991-10-28_page-8.pdf",
+   "fieldwork": "23 and 24 October 1991",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 33,
+    "liberal": 39,
+    "national": 7,
+    "coalition": 46,
+    "democrat": 9,
+    "other": 12
+   },
+   "groups": {
+    "Men": [
+     35,
+     40,
+     6,
+     46,
+     8,
+     12
+    ],
+    "Women": [
+     32,
+     39,
+     7,
+     46,
+     11,
+     12
+    ],
+    "18-24": [
+     35,
+     27,
+     9,
+     36,
+     11,
+     18
+    ],
+    "25-39": [
+     32,
+     36,
+     7,
+     43,
+     11,
+     15
+    ],
+    "40-54": [
+     33,
+     45,
+     7,
+     52,
+     6,
+     10
+    ],
+    "55+": [
+     34,
+     47,
+     5,
+     52,
+     9,
+     5
+    ],
+    "Sydney": [
+     33,
+     38,
+     2,
+     40,
+     10,
+     16
+    ],
+    "Melbourne": [
+     28,
+     44,
+     3,
+     48,
+     13,
+     11
+    ]
+   },
+   "read": "Printed columns Total, Male, Female, 18-24, 25-39, 40-54, 55+, Syd, Melb (no occupation or state columns this wave). 'ALP still trails as Coalition drops point': Coalition 46 to Labor 33 (13 points). Store row 1991-10-24 had Democrat + other lumped as 21, now split 9/12."
+  },
+  {
+   "id": "saulwick-1991-11",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1991-11-27",
+   "page": 4,
+   "newspapersId": 120292244,
+   "pdf": "Polls_SMH_1991-11-27_page-4.pdf",
+   "fieldwork": "22 November 1991",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Women",
+     "Men"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 30,
+    "liberal": 48,
+    "national": 4,
+    "coalition": 52,
+    "democrat": 9,
+    "other": 9
+   },
+   "groups": {
+    "Women": [
+     29,
+     46,
+     5,
+     51,
+     11,
+     9
+    ],
+    "Men": [
+     31,
+     50,
+     4,
+     53,
+     8,
+     8
+    ],
+    "18-24": [
+     33,
+     38,
+     8,
+     46,
+     12,
+     10
+    ],
+    "25-39": [
+     30,
+     45,
+     3,
+     48,
+     11,
+     11
+    ],
+    "40-54": [
+     32,
+     50,
+     3,
+     52,
+     7,
+     8
+    ],
+    "55+": [
+     27,
+     57,
+     5,
+     62,
+     6,
+     6
+    ],
+    "NSW": [
+     27,
+     50,
+     6,
+     56,
+     7,
+     9
+    ],
+    "Victoria": [
+     30,
+     47,
+     2,
+     49,
+     12,
+     9
+    ]
+   },
+   "read": "Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, Vic (no occupation columns this wave). 'Coalition support surges after package': Coalition 52 to Labor 30 after the Fightback package. Store row 1991-11-23 had Democrat + other lumped as 18, now split 9/9."
+  },
+  {
+   "id": "saulwick-1992-03",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-03-02",
+   "page": 4,
+   "newspapersId": 120246742,
+   "pdf": "Polls_SMH_1992-03-02_page-4.pdf",
+   "fieldwork": "27 and 28 February 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 33,
+    "liberal": 46,
+    "national": 5,
+    "coalition": 51,
+    "democrat": 6,
+    "independent": 6,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     35,
+     null,
+     null,
+     49,
+     5,
+     8,
+     4
+    ],
+    "Women": [
+     30,
+     null,
+     null,
+     54,
+     8,
+     5,
+     3
+    ],
+    "NSW": [
+     40,
+     null,
+     null,
+     45,
+     5,
+     7,
+     4
+    ],
+    "Victoria": [
+     26,
+     null,
+     null,
+     59,
+     9,
+     4,
+     2
+    ]
+   },
+   "read": "Printed columns Total, Men, Women, NSW, Vic, with an Independent row added to Labor, Coalition, Democrat and Other and no Liberal/National split in the table; the overall Liberal 46 and National 5 are from the article text ('Labor 33, Liberals 46, Nationals 5, Democrats 6'). 'Hawke's economic advice panel may be dumped': Coalition lead 18 points against 22 at the end of January. Store row 1992-02-28 had Democrat + independents + other lumped as 16; the poll row now carries Democrat 6 and independents + other as 10."
+  },
+  {
+   "id": "saulwick-1992-04",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1992-04-06",
+   "page": 2,
+   "newspapersId": 120270983,
+   "pdf": "Polls_SMH_1992-04-06_page-2.pdf",
+   "fieldwork": "1, 2 and 3 April 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "NSW",
+     "Victoria",
+     "Queensland"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 36,
+    "liberal": 41,
+    "national": 5,
+    "coalition": 45,
+    "democrat": 8,
+    "independent": 8,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     37,
+     39,
+     5,
+     43,
+     7,
+     8,
+     5
+    ],
+    "Women": [
+     34,
+     42,
+     5,
+     47,
+     9,
+     8,
+     3
+    ],
+    "18-24": [
+     39,
+     36,
+     4,
+     39,
+     9,
+     8,
+     4
+    ],
+    "25-39": [
+     36,
+     36,
+     4,
+     40,
+     9,
+     8,
+     6
+    ],
+    "40-54": [
+     36,
+     44,
+     3,
+     48,
+     7,
+     8,
+     3
+    ],
+    "55+": [
+     32,
+     46,
+     7,
+     53,
+     6,
+     8,
+     1
+    ],
+    "NSW": [
+     37,
+     37,
+     4,
+     41,
+     9,
+     10,
+     3
+    ],
+    "Victoria": [
+     31,
+     47,
+     4,
+     52,
+     7,
+     7,
+     4
+    ],
+    "Queensland": [
+     44,
+     30,
+     9,
+     38,
+     7,
+     7,
+     3
+    ]
+   },
+   "read": "Printed columns Total, Men, Wom, 18-24, 25-39, 40-54, 55+, NSW, Vic, Qld, with an Independent row. Total sums to 101 as printed. 'Voter support for Labor growing': Labor 36 (33 a month earlier), Coalition 45 (52). Store row 1992-04-03 had Democrat + independents + other lumped as 19; the poll row now carries Democrat 8 and independents + other as 12."
   }
  ],
  "noGroupTable": [
