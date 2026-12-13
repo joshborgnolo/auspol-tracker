@@ -5322,6 +5322,144 @@
    },
    "textOnly": "Good or very good: Fraser 27 (men 26, women 27; Sydney 25, Melbourne 28, Brisbane/Adelaide 26, Perth 27; Liberal voters 51, Democrats 18; NCP voters 40), Hayden 29 (men 31, women 27; Melbourne 36, Perth 35, Brisbane 34, Sydney 26, Adelaide 25; ALP voters 40). Poor or very poor: Fraser 34 (men 35, women 34), Hayden 20. The table prints a bullet for Fraser's don't-know, entered as 0.",
    "read": "Read at 300 dpi. The 'Total' Hayden poor column reads 13 (7 very poor, 2 don't know), summing to 100; the fieldwork line is cut at the page edge. Voting intention for this poll is the 1982-08-29 row already in the store."
+  },
+  {
+   "id": "agepoll-1975-04",
+   "pollster": "Age Poll (ASRB)",
+   "paper": "The Age",
+   "published": "1975-04-21",
+   "page": 5,
+   "newspapersId": 121977919,
+   "pdf": "Polls_Age_1975-04-21_page-5.pdf",
+   "sample": 2000,
+   "fieldwork": "weekend of 12-13 April 1975 ('a week ago' on Monday 21 April; three weeks after Fraser became Liberal leader)",
+   "question": "Popularity of party leaders (marks out of 10: popular, indifferent, unpopular)",
+   "leaders": [
+    "Whitlam",
+    "Fraser",
+    "Anthony"
+   ],
+   "cols": [
+    "popular",
+    "indifferent",
+    "unpopular",
+    "dont_know"
+   ],
+   "bySex": {
+    "n": {
+     "Male": 977,
+     "Female": 1023
+    },
+    "Whitlam": {
+     "Total": [
+      44,
+      23,
+      32,
+      1
+     ],
+     "Male": [
+      49,
+      24,
+      25,
+      1
+     ],
+     "Female": [
+      38,
+      22,
+      38,
+      1
+     ]
+    },
+    "Fraser": {
+     "Total": [
+      32,
+      39,
+      26,
+      4
+     ],
+     "Male": [
+      30,
+      38,
+      29,
+      4
+     ],
+     "Female": [
+      34,
+      39,
+      23,
+      4
+     ]
+    },
+    "Anthony": {
+     "Total": [
+      26,
+      28,
+      43,
+      3
+     ],
+     "Male": [
+      24,
+      26,
+      48,
+      3
+     ],
+     "Female": [
+      28,
+      30,
+      39,
+      4
+     ]
+    }
+   },
+   "byVote": {
+    "n": {
+     "ALP": 939,
+     "LIB-CP": 883
+    },
+    "Whitlam": {
+     "ALP": [
+      76,
+      18,
+      6,
+      0
+     ],
+     "LIB-CP": [
+      12,
+      27,
+      60,
+      1
+     ]
+    },
+    "Fraser": {
+     "ALP": [
+      17,
+      39,
+      40,
+      4
+     ],
+     "LIB-CP": [
+      50,
+      38,
+      9,
+      3
+     ]
+    },
+    "Anthony": {
+     "ALP": [
+      11,
+      22,
+      63,
+      4
+     ],
+     "LIB-CP": [
+      42,
+      34,
+      22,
+      2
+     ]
+    }
+   },
+   "read": "Read at 300 dpi; a star (under 1 per cent) is entered as 0. Rounded printed cells (Fraser Total sums to 101, Male Whitlam 99). Liberal and Country voters are one column in print (LIB-CP, 883). Headline 'Whitlam keeps popularity lead': 12 points ahead of Fraser and 18 in front of Anthony on the popular share (44 v 32 v 26). Net popular minus unpopular: Whitlam +12, Fraser +6, filed as cycleApproval 1975-04-13. No voting-intention table was found for this April wave (searches of the Age 8-20 April and 22 April-4 May 1975 found none); the same fieldwork's other tables are issue polls: Australia's economic conditions (Age 28 Apr p5), Fraser's election and Liberal unity (Age 5 May p4, Polls_Age_1975-05-05_page-4.pdf, id 828595913), Medibank doctors (12 May p5) and an early federal election (26 May p5)."
   }
  ],
  "stateSeries": [
