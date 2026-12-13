@@ -662,6 +662,30 @@
       "seen": "2026-12-13",
       "source": "The Age 15 and 20 Mar 1972 pp1, 5; 6 Nov 1972 p5 (id 121929177); 2 Dec 1972 p1",
       "why": "1972 Age Poll leader popularity is a Melbourne and Sydney sample (1,000 interviews; Oct 1972 the weekend of 28-29 Oct), not national, so not filed in cycleApproval. Whitlam popular/indifferent/unpopular: Aug 1971 33/31/34, Nov 1971 28/31/38, Mar 1972 29/33/35, Jun 1972 35/32/32, Oct 1972 37/33/29. McMahon: Mar 1972 18/34/46; Oct 1972 26 (Melbourne) and 27 (Sydney) popular, 26 in the 25 marginal seats. Breakdowns printed by sex, age group, university-educated, white and blue collar. Also: Age 2 Dec 1972 p1, a final Age Poll in 25 marginal seats showing a 3.5 per cent swing to Labor and a 250-voter re-interview, which the store treats as a marginal-seats poll."
+    },
+    {
+      "house": "ACNielsen (Herald)",
+      "seen": "2026-12-13",
+      "source": "SMH 15 Feb 2000 p2 'Political blindspots leave Howard bruised', Herald-AC Nielsen poll table (newspapers.com id 829157059)",
+      "why": "Wave 11-13 Feb 2000 already filed (2000-02-13: 38/44/6 Dem/3/2/ind 4/other 2, 2PP 45-55). The table also prints that wave by area, which data/group-history-waves.json cannot take (its history starts 2006 and the group model needs several waves per house): City v Rural primaries Labor 45/44, Coalition 38/39, Democrats 7/6, Greens 3/2, Independent 4/5, One Nation 2/3, Other 1/2; 2PP Labor 56/53 (Coalition 44/47); Howard approve 46/42, disapprove 45/50; Beazley approve 52/51, disapprove 33/37. Same table gives every ACNielsen wave Oct 1998 to Feb 2000 (Oct 1998 election result, Feb 25-27, Apr 9-11, May 14-16, Jun 3-5, Jul 16-18, Aug 13-15, Oct 8-10, Dec 2-5 1999), all already filed, which closes the 1998-10 to 1999-02 gap as a real break (no wave between the election and Feb 1999)."
+    },
+    {
+      "house": "Saulwick (Herald/Age Poll)",
+      "seen": "2026-12-13",
+      "source": "SMH 4 Aug 1989 p4 (id 120935269), SMH 1 Sep 1989 p2 (120938774), SMH 11 Oct 1989 p7 (123454986), SMH 2 Jun 1990 p6 (120764672)",
+      "why": "Voting waves already filed. Each prints a 'How you would vote' table by group, which cyclePolls and the group schema (2006 on) cannot take: Aug 1989 Total/Men/Women/Melbourne/Sydney (and city/country); Sep 1989 Total/Men/Women/Blue collar/White collar/Sydney/Melbourne (Labor 38/37/39/47/33/36/45); Oct 1989 table with sex and city columns. Every Saulwick Herald Poll of 1989-90 appears to carry such a table, so a pre-2004 group schema would unlock a long series."
+    },
+    {
+      "house": "Saulwick (Herald Poll) leader approval",
+      "seen": "2026-12-13",
+      "source": "SMH 5 Aug 1989 p3 'Marginal gain for Peacock' (id 120935536); SMH 12 Oct 1989 p1 (id 123455669); SMH 2 Jun 1990 p6 'Approval of PM falls to low level' (id 120764672)",
+      "why": "No leader row filed for these polls (store has none within 10 days). 5 Aug 1989: Hawke good/very good 37 (30 in July), poor/very poor 25 (28), net +12 (+2 before); Peacock good/very good 17 (14), poor/very poor stated only as 'about 38', net not read, so not filed. 12 Oct 1989 (poll 2, 4, 9 Oct): Peacock net printed minus 29 'down four points' (the 2 Sep row is -21, so the print needs a second reading), Hawke net plus 5, down 11. 2 Jun 1990 (poll about 30 May): table 'How the leaders rate' not read; headline says PM approval at one of its lowest levels. The viewer image is blurred in the lower half of those pages; a PDF download is needed to read the tables. About 34 Saulwick voting waves 1988-94 have no leader row within 10 days (1988-11-30, 1989-04-05, 08-02, 10-09, 1990-02-26, 03-09, 03-23, 05-30, 07-04, 08-22, 10-03, 1991-02-06, 07-17, 1992-01-30, 02-28, 04-03, 05-28, 07-02, 07-30, 10-02, 12-21, 1993-02-10, 02-27, 03-12, 04-28, 06-02, 07-01, 07-28, 1994-03-30, 04-27, 06-01, 06-29, 07-27, 10-26); some are state or seat polls."
+    },
+    {
+      "house": "Newspoll (Sunday Herald-Sun)",
+      "seen": "2026-12-13",
+      "source": "SMH 3 Jun 1991 p5 'Keating offers join the fray' (id 120210274)",
+      "why": "One-off intra-party leadership poll, not a voting wave or a PM-v-Opposition rating: Newspoll for the Sunday Herald-Sun, Friday 31 May 1991, 562 voters in five capitals by telephone, Hawke 60 per cent approval as PM, Keating 14. Same page: Saulwick (Herald) Hawke 65, Keating 18; Sunday Age Saulwick Hawke 67, Keating 17; last three Morgan Gallup polls to mid-April had Labor at a record low 32. No schema row for Hawke-v-Keating."
     }
   ]
 }

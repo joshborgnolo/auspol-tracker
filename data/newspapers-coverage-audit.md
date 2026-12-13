@@ -153,3 +153,30 @@ Week windows for 1972–73 and 1976–89, Quadrant 1988–92, Gallup/Morgan 1983
 Demographics for these pages are in `data/poll-leads.json` (Saulwick by-group tables Aug–Oct 1988, Age Poll leader breakdowns 1972–75); the Who-votes schema starts in 2006 and holds no earlier per-wave `dims`.
 
 Still not done: week windows for 1976–89 beyond those above, the remaining Saulwick waves with voting but no leader reading (1976-06-15, 1980-10-15, 1985-03-31, 04-28, 05-26, 07-28, 08-31, 09-29, 11-30, 1986-05-25, 06-29, 09-28, 10-26, 11-30, 1987-02-28, 03-29, 04-26, 09-02, 12-01, 1988-02-02, 03-15, 05-04, 11-30, 1989-04-05, 08-02, 10-09), Gallup/Morgan 1983–86 month searches, the cited 1978–86 pages, and the unopened Nov–Dec 1974 hits (Age 4, 11, 16, 21, 25 Nov; 14 Dec).
+
+### 1990–2001, second pass (2026-12-13)
+
+| Window / item | Terms | Hits | Outcome |
+|---|---|---|---|
+| 1999-02-27 → 2000-02-13 ACNielsen | "Nielsen poll" | 3–6 per window | Every wave is already filed; the Herald table (SMH 15 Feb 2000 p2) lists them all from the Oct 1998 election: Feb 25-27, Apr 9-11, May 14-16, Jun 3-5, Jul 16-18, Aug 13-15, Oct 8-10, Dec 2-5 1999, Feb 11-13 2000. No wave between Oct 1998 and Feb 1999: genuine break. |
+| 2000-02-14 → 05-20 | "Nielsen poll" | 11 | Age 15 Feb 2000 p1 = filed 2000-02-13 (38/44, 2PP 45-55). Age 6 Apr p17 and Age 28–29 Mar items cite earlier polls. Nothing new. |
+| 2000-05-22 → 09-23 | "Nielsen poll" | 7 | SMH 24 Jul 2000 p1 and p4 are the GM-food poll (topical, by sex and age; no vote). SMH 3 Jun p2 Harbour Bridge walk poll, Age 20 Jun p2 Victorian state poll, Age 19 Jul p17 football poll: topical. |
+| 2000-09-25 → 2001-02-10 | "Nielsen poll", loose | 4 and 16 | Age 17 Oct 2000 p17 cites Age-AC Nielsen 26 Sep (filed 2000-09-24). Age 7–13 Nov 2000 = filed 2000-11-05 and the Victorian state poll. Dec–Jan hits are on pages 23–69: no front-page poll, summer break. |
+| 2001-05-28 → 08-11 | "Nielsen poll", loose | 0 and 1 | SMH 29 Jun 2001 p28 is a web-ratings item. Gap unclosable on newspapers.com. |
+| 1996-08-26 → 10-05 | loose | 2 | SMH 29 Aug 1996 p4 (Juanita Nielsen case), Age 16 Sep p20 (law list). Nothing. |
+| 1996-12-02 → 1997-01-18 | loose | 8 | Pages 26–41 only; not opened, none front page. |
+| 1997-02-17 → 04-12 | loose | 4 | SMH 25 Feb p38 bridge results, 7 Mar p22 Tower Corp notice, 8 Apr p22 TV ratings, 10 Apr p37 deaths. Nothing. |
+| AGB McNair 1990-04 → 1991-12 | "McNair poll", 4-month windows | 4, 2, 3, 3, 1, 2 | Age 1 Apr 1990 p14 is a letter on the 1990 election polls (AGB McNair named, no new wave). Others are TV ratings, an anti-abortion survey (SMH 29 Apr 1991 p2), a disability survey, an RAC mining survey, radio audiences. No national AGB McNair voting wave after the 1990 election: gap 1990-03-22 → 1992-01-06 stands. |
+| Newspoll 1991-05-20 → 06-29 | "Newspoll" | 6 | Mentions of the NSW election result and the 31 May Sunday Herald-Sun leadership poll (lead filed). No extra voting wave; Newspoll ran monthly then (21 Apr, 19 May, 30 Jun). |
+| Newspoll 1989-12-11 → 1990-02-17 | "Newspoll" | 4 | SMH 14 Dec 1989 p1 cites the Newspoll of 13 Dec (filed 1989-12-10 wave). Rest commentary. |
+| Newspoll 1990-06-18 → 07-28, 1990-12-10 → 1991-02-23 | "Newspoll" | 0, 0 | Absent from newspapers.com. |
+| Newspoll 1991-12-09 → 1992-01-18 | "Newspoll" | 7 | Age/SMH 11 Dec 1991 cite the 8 Dec wave (filed). SMH 18 Jan 1992 p1 is The Entrance by-election seat poll. |
+| Newspoll 1989-03-20 → 04-23 | "Newspoll" | 1 | SMH 13 Apr 1989 p35: not a poll. |
+| Morgan 1996–2001 | store check | – | 169 first-series rows with no gap over 35 days; second series gaps (1996-02 → 06, 1998-06 → 09) are covered by the first series. SMH 19 Jul 1998 p1 and Age 6 Jul p1 report waves already filed (1998-07-12). |
+| Galaxy 1991–2001 | "Galaxy poll" | 0 | Absent from newspapers.com. |
+| Leader ratings: month check | cycleApproval v cyclePolls | – | Newspoll none missing; ACNielsen 1998-04; AGB McNair 1990-02/03, 1995-01, 1996-01/02; Morgan never carries leader rows by design (approval-only, see poll-leads). Saulwick: 34 voting waves 1988–94 with no leader row within 10 days. Pages for Aug 1989, Oct 1989 and Jun 1990 opened; blurred lower halves and an inconsistent print (Peacock minus 29) kept them out. Lead filed with the list. |
+
+#### demographics
+ACNielsen Feb 2000 by-area table (city v rural) and the Saulwick Herald Poll group tables of 1989–90 (sex, collar, Sydney/Melbourne) are in data/poll-leads.json with page citations: data/group-history-waves.json starts in 2006 and the group model needs several waves per house, so a one-off 2000 wave would not be read. No Morgan or Newspoll group tables were seen in the pages opened.
+
+Filed to data/polls.json: nothing. Unfinished: the Saulwick leader rows (needs PDF downloads), AGB McNair 1995–96 months, ACNielsen 1998-04.
