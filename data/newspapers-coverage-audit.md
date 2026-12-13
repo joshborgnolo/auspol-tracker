@@ -154,6 +154,8 @@ Demographics for these pages are in `data/poll-leads.json` (Saulwick by-group ta
 
 Still not done: week windows for 1976–89 beyond those above, the remaining Saulwick waves with voting but no leader reading (1976-06-15, 1980-10-15, 1985-03-31, 04-28, 05-26, 07-28, 08-31, 09-29, 11-30, 1986-05-25, 06-29, 09-28, 10-26, 11-30, 1987-02-28, 03-29, 04-26, 09-02, 12-01, 1988-02-02, 03-15, 05-04, 11-30, 1989-04-05, 08-02, 10-09), Gallup/Morgan 1983–86 month searches, the cited 1978–86 pages, and the unopened Nov–Dec 1974 hits (Age 4, 11, 16, 21, 25 Nov; 14 Dec).
 
+| Saulwick waves of 1988: SMH 5 Feb p3, Age 16 Mar p4, Age 6 May p4, SMH 2 Dec 1988 p4 | `Saulwick`, windows 1988-02-03 to 02-08 (8 hits), 03-16 to 03-21 (10), 05-05 to 05-10 (8), 12-01 to 12-06 (16) | Opened the voting reports of the waves of 2 Feb, 15 Mar, 4–5 May and 28–30 Nov 1988. Voting tables and by-group tables only on the parts read (the 28 and 30 Nov wave: 40/43/11/6 against 47/39/8/6 a month earlier, matching the store's 1988-11-30 row); no leader table seen on those pages, so no reading filed. The lower halves of the Feb, Mar and May pages were not scrolled. |
+
 ### 1990–2001, second pass (2026-12-13)
 
 | Window / item | Terms | Hits | Outcome |
