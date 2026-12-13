@@ -24166,13 +24166,14 @@
         "alp": 40,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 5,
         "dlp": null,
-        "oth": 17,
+        "oth": 12,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Age Poll, 28 and 29 October 1992, 1,000 voters by telephone. The Age 2 Nov 1992 p17 (id 123279788) prints Labor 40, Liberal/National 43, Democrat 5, Independent 10, other 2 (pie chart); previously filed with Democrat + independents + other lumped as 17."
       },
       {
         "date": "1992-11-04",

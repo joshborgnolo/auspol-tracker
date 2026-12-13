@@ -4119,6 +4119,86 @@
     ]
    },
    "read": "Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, Vic, with an Independent row. 'Coalition increases gap between it and Labor': Coalition 47 to Labor 30, a 17-point lead, the best Coalition result since June. Poll row had Democrat + independents + other lumped as 23; now Democrat 6 and independents + other as 17."
+  },
+  {
+   "id": "saulwick-1992-11",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1992-11-02",
+   "page": 17,
+   "newspapersId": 123279788,
+   "pdf": "Polls_Age_1992-11-02_page-17.pdf",
+   "fieldwork": "28 and 29 October 1992",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "liberal": null,
+    "national": null,
+    "coalition": 43,
+    "democrat": 5,
+    "independent": 10,
+    "other": 2
+   },
+   "groups": {
+    "Men": [
+     45,
+     null,
+     null,
+     41,
+     5,
+     8,
+     2
+    ],
+    "Women": [
+     36,
+     null,
+     null,
+     45,
+     5,
+     11,
+     3
+    ],
+    "Victoria": [
+     36,
+     null,
+     null,
+     50,
+     3,
+     10,
+     1
+    ],
+    "NSW": [
+     43,
+     null,
+     null,
+     42,
+     4,
+     9,
+     2
+    ]
+   },
+   "read": "Saulwick Age Poll (federal). Printed table columns Men, Women, Vic, NSW; the Total column is read from the pie chart (Labor 40, Lib/Nat 43, Democrat 5, Independent 10, Other 2). Lib/Nat is not split. 'High point for federal Labor': first-preference Labor 40 (37.3 before the undecided are distributed, per the text), Coalition 43. Poll row had Democrat + independents + other lumped as 17; now Democrat 5 and independents + other as 12."
   }
  ],
  "noGroupTable": [
