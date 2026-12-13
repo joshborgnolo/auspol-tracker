@@ -17453,6 +17453,21 @@
         "sourceNote": "Hawke cites figures (poll item: Poll shows Labor lead of llpc), The Canberra Times, 1983-03-02; the displayed national voting intention and the figures quoted by that report. Only 94% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
+        "date": "1983-02-23",
+        "firm": "Spectrum",
+        "lnp": 39,
+        "alp": 52,
+        "grn": null,
+        "onp": null,
+        "dem": 3,
+        "dlp": null,
+        "oth": 1,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "primaryOnly": true,
+        "sourceNote": "The Age 5 Mar 1983 p14, 'What the polls show' (Spectrum, 23 Feb column): ALP 52, Lib/NP 39, Democrats 3, others 1, don't know 6 (undecided left out, as the 27 Feb row). Fieldwork date as printed in the column head; the table's other Spectrum column (27 Feb 49/39/4/1/7) is the 1983-02-27 row. Hosted page to follow (download queue in poll-leads.json)."
+      },
+      {
         "date": "1983-02-27",
         "firm": "Morgan",
         "lnp": 41,

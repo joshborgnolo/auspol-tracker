@@ -803,6 +803,18 @@
       "seen": "2026-12-14",
       "source": "newspapers.com download queue (blocked 14 Dec 2026: 'Too many download requests. Please try again later.')",
       "why": "Leaders' performance/popularity pages found by the query '\"Leaders Performance\" Hawke OR Hayden Fraser \"Very good\"' but not yet downloaded or transcribed: Age 19 May 1981 p4 (121105881), Age 10 Sep 1981 p17 (121247900), Age 11 Dec 1981 p15 (121133350), Age 17 May 1982 p4 (122134222), SMH 19 May 1981 p10 (122700346), SMH 11 Dec 1981 p3 (122711579), SMH 17 May 1982 p1 (122687280); 1977: Age 21 Mar 1977 p4 (828701843), 11 Jul 1977 p1 (828775641) and p4 (828775678), 15 Oct 1977 p5 (828698827). Waves already in the store for these dates (1981-05-03, 1981-11-22, 1982-05-02 and the 1977 Saulwick rows); only the leader tables by sex and party vote are missing. The Age 7 Sep 1990 p10 id is a letters page; the Sept 1990 Saulwick text is on SMH 7 Sep 1990 p5."
+    },
+    {
+      "house": "McNair Anderson / Spectrum",
+      "seen": "2026-12-14",
+      "source": "Age 5 Mar 1983 p14 'What the polls show' (re-read at 300 dpi)",
+      "why": "Added Spectrum 23 Feb 1983 (ALP 52, Lib/NP 39, Dem 3, other 1, 6 don't know). McNair 5-6/12-13 Feb column prints 51/43/6 against the store's 1983-02-13 row 51/45/4 (and the 02-06 row 50/42/8); the column head does not say which fieldwork it is, so the row is left as is. All other columns match the store. Also found: every Age Poll leader net checked (1978-11 to 1982-08 waves: Fraser -10, -11, -16, -12, -8, -7, -7; Hayden +18, +14, +18, +8, -1, +10, +9) already sits in cycleApproval as Saulwick rows, so the leader tables filed as evidence only add the splits by sex and party vote. Pages needing hosting for the viewer-read evidence: see the download-queue lead."
+    },
+    {
+      "house": "ACNielsen (SMH/Age)",
+      "seen": "2026-12-14",
+      "source": "newspapers.com search '\"ACNielsen poll\" Labor Coalition men women \"18-24\"' 1996-2001 (not read: downloads blocked)",
+      "why": "Candidate group-table pages, with the store's ACNielsen wave each probably carries: SMH 26 Dec 1998 p12 (828744098, no store wave near it), Age 2 Mar 1999 p6 (122915239, wave 1999-02-27), SMH 13 Mar 1999 p7 (123770596, none), SMH 26 Mar 1999 p9 (123437643, none), Age 22 May 1999 p40 (123070594, wave 1999-05-16), SMH 25 May 1999 p4 (829496079), SMH 7 Jun 1999 p1 (829677630, wave 1999-06-05), SMH 22 Jul 1999 p4 (829678278, wave 1999-07-18), SMH 12 Oct 1999 p1 (119689750) and 13 Oct p10 (119691699, wave 1999-10-10), SMH 14 Aug 2001 p6 (121727712, wave 2001-08-12), SMH 25 Sep 2001 p6 (121716293, wave 2001-09-23), SMH 23 Oct 2001 p8 (121733899, wave 2001-10-21). Store ACNielsen months with no wave: Jan-Apr 1996, Mar and Sep-Nov 1996 partly, Jan 1999 and Mar 1999 (a 1999-03-13/26 page may be a Newspoll or state table), Dec 1999 (1999-12-05 present), Jan 2000."
     }
   ]
 }
