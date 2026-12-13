@@ -22681,13 +22681,14 @@
         "alp": 35,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": 16,
+        "oth": 8,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Herald Poll, 4 and 6 March 1991, 1,000 voters by telephone. SMH 8 Mar 1991 p4 (id 120278001) prints Labor 35, Coalition 49 (Liberal 45, National 4), Democrat 8, other 8; previously filed with Democrat + other lumped as 16."
       },
       {
         "date": "1991-03-17",
@@ -22718,13 +22719,14 @@
         "alp": 30,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 7,
         "dlp": null,
-        "oth": 16,
+        "oth": 9,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Herald Poll, 2 April 1991, 1,000 voters by telephone. SMH 5 Apr 1991 p4 (id 120222459) prints Labor 30, Coalition 54 (Liberal 49, National 5), Democrat 7, other 9; previously filed with Democrat + other lumped as 16."
       },
       {
         "date": "1991-04-03",
