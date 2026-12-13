@@ -1,0 +1,65 @@
+# Newspapers.com coverage audit
+
+What was searched on newspapers.com for polls missing from `data/polls.json`, what was filed, and what is absent from the site. This audit is **not exhaustive**: newspapers.com search is page-level and loose, and several months below were checked by search counts alone, without opening every hit.
+
+## Scope of the site
+
+- Only **The Age** (to 2000) and **The Sydney Morning Herald** (to 2002) are Australian titles on newspapers.com for 1972 onward. Other Australian titles in its directory end by 1954, apart from The Australian (1824–48, 1878–88).
+- The Bulletin, the Sun-Herald after 1954, The Australian after 1888 and the Australian Financial Review are not on the site. Morgan's Bulletin polls, Newspoll's own releases in The Australian, and ANOP's 1980 marginal-seat poll in the Financial Review cannot be reached here.
+- No Australian pages from 2002 onward.
+
+## Tests at the start of this audit
+
+All of these exited 0 on `f1873526`: validate, build, check-asset-refs (and `--tree HEAD`), test-dawn, test-invariants, test-coverage, test-primary-history, test-2pp-history, test-vote-history-model, test-changelog, test-site-shell, test-downloads, test-historical-final-corrections, test-election-lean, test-demographic-gaps, test-trove-undecided, test-leaner-series, test-pollbludger, test-adjudicate, test-pv-recompute.
+
+## Store activity by house, 1972–2002 (rows in `cyclePolls`)
+
+Gaps are runs of more than 37 days between consecutive rows of the house. Long gaps are where a house did not poll or the paper did not print it.
+
+| House | Rows | First | Last | Gaps over 37 days |
+|---|---|---|---|---|
+| Morgan | 777 | 1972-02 | 2002-12 | 11, all holiday breaks except 1972 (Feb–Apr, Apr–Jun) and 1972-11 to 1973-02 |
+| Newspoll | 367 | 1985-11 | 2002-12 | 10, all January breaks except Jul–Aug 1987, Jun–Jul 1990, May–Jun 1991 |
+| Saulwick | 152 | 1973-09 | 1994-11 | 46 (quarterly series; gaps are real between waves) |
+| AGB McNair | 106 | 1990-02 | 1996-02 | 3, the large one 1990-03 to 1992-01 |
+| ACNielsen | 61 | 1996-05 | 2001-11 | 19 (roughly bimonthly after 1997) |
+| McNair Anderson | 18 | 1973-07 | 1987-07 | 12 (irregular) |
+| Quadrant | 16 | 1988-11 | 1998-12 | 9 |
+| Spectrum | 9 | 1983-02 | 1987-03 | 2 |
+| ANOP | 6 | 1974-05 | 1983-02 | 3 |
+
+## Searches run in this audit
+
+| House and window | Search | Australian hits | Result |
+|---|---|---|---|
+| AGB McNair, 1990-04 to 1991-12 | `"AGB McNair"` | 74 matches, 10 listed | SMH 21 Nov 1990 p2 is a cosmetics story; Age 12 Mar 1991 p11 is a features page; pages 38–65 are TV-ratings sections and were not opened. No AGB McNair voting wave found. |
+| McNair, Labor, Coalition, Hawke, 1990-04 to 1991-12 | all words | 3 matches (Age 12 Mar 1991 p11, Age 1 Nov 1990 p16, Age 1 Apr 1990 p14) | Only the first was opened; it is a media feature. |
+| Saulwick, 1983-03 to 1984-06 | `Saulwick` | Age 2 Apr 1984 p10, SMH 10 Jan 1984 p35 | Age page is an AMA public-relations study quoting a Saulwick researcher, not a poll. SMH page is small print with no poll. **No Saulwick wave exists on the site for this window.** |
+| Newspoll, 1987-07-10 to 1987-08-22 | `Newspoll` | 8 pages, all 10–13 Jul 1987 | All are election-eve and post-election pages. No August hits, so the Jul–Aug 1987 Newspoll gap is the post-election break, not a missing wave. |
+| Newspoll, 1990-06-18 to 1990-07-28 | `Newspoll` | none | **No Australian page mentions Newspoll in the window.** The gap cannot be filled from the site. |
+| Newspoll, 1991-05-20 to 1991-06-29 | `Newspoll` | 6 pages (SMH 27 May p6, 29 May p15, 3 Jun p5 and p7, 14 Jun p4; Age 27 May p10) | SMH 27 May 1991 p6 mentions Newspoll in running text; no figures were readable at the viewer's resolution. The rest were not opened. Earlier passes found June 1991 Newspoll hits to be state polls. |
+
+## Earlier sweeps in this session (summarised from their reports)
+
+- **Saulwick / Age Poll / Herald Survey:** 1973–1994 waves filed from the Age and SMH; the Age Poll leader tables 1971–1994 filed to `cycleApproval`. Nothing found for Oct 1982 to Feb 1983 or for 1995 onward.
+- **McNair Anderson / APOP:** 1978–1985 waves filed; 5 Mar 1983 final hosted.
+- **Morgan Gallup leaders:** six waves 1987–1992 filed where both approve and disapprove were printed; after 1992 the papers print approval only.
+- **ANOP, Spectrum:** national waves for 1983 and 1984 filed; no federal Spectrum or ANOP hits for 1985–1996.
+- **ACNielsen 1997–2001:** pages checked against the store; no missing waves; 1996 and mid-1997 pages did not return on search.
+- **Quadrant:** three 1993 waves filed; Dec 1992 and Feb 1992 polls are reported without figures.
+
+## Known absent from newspapers.com
+
+- Morgan Gallup leader ratings 1985–2001 beyond the tables filed (published in the Bulletin).
+- 1972–73 Gallup leader questions (in Trove).
+- Newspoll federal waves for 1989–91 and the Jun–Jul 1990 window (The Australian is not held).
+- Any Australian poll dated 2002 or later.
+
+## Not done
+
+- Opening every hit for the AGB McNair 1990–91 and Newspoll 1991 searches.
+- Single-month searches for every ACNielsen gap (1996–2001).
+- A month-by-month leader-rating sweep for every house family.
+- Quadrant gaps before 1993.
+
+The claim that nothing is missing is therefore supported for Saulwick and the 1983–86 Saulwick, Spectrum and ANOP waves, the Newspoll post-election break of 1987, and the 1990 Newspoll window. It is **not** shown for the items listed under "Not done".
