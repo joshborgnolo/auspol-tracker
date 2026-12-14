@@ -1070,6 +1070,13 @@
       "source": "Age 5 Dec 1994 p4 (123066088), 'Images of the leaders' panel",
       "why": "Age Poll late Nov 1994 prints a leader-trait panel (arrogance, competence, honesty, intelligence, strength; Keating v Downer, 'very' to 'not at all' bands and averages). Not a voting or approval series; not filed. Also verified SMH 25 Sep 2001 p6 is the ACNielsen 21-23 Sep wave (49/33, 57/43), matching the stored row; SMH 2 Oct 2001 p4 carries no poll. SMH 1 Oct 1998 p12 table re-read: stored ACNielsen primaries, 2PP, approval nets and preferred-PM figures for Oct 1997 to Aug 1998 all match.",
       "next": "Trait panel readable only at higher zoom; read numbers if trait series wanted."
+    },
+    {
+      "house": "Herald-AGB McNair",
+      "seen": "2026-12-14",
+      "source": "SMH 1 Mar 1996 p28 (120369948)",
+      "why": "Election-run table lists seven waves 26-28 Jan to 26-29 Feb 1996; all but 26-27 Feb were stored and matched. Filed 26-27 Feb (41/46, 2PP 48.5/51.5) and preferred-PM rows for 16, 23, 27 and 29 Feb. The table also has by-state and by-area splits for the 26-29 Feb wave, not filed. Newspapers.com search for 'ACNielsen poll' and 'Nielsen poll ... Howard Beazley' over 6 Mar-31 Dec 1996 returns no poll page (one hit, Age 16 Sep 1996 p20, is a notices page).",
+      "next": "1996 post-election ACNielsen/Newspoll/Morgan waves have no indexed print source here; stored rows unverified against print."
     }
   ]
 }

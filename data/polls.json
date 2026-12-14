@@ -28105,6 +28105,18 @@
         "tpp_alp": 46
       },
       {
+        "date": "1996-02-27",
+        "firm": "AGB McNair",
+        "lnp": 46,
+        "alp": 41,
+        "grn": 4,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 51.5,
+        "tpp_alp": 48.5,
+        "sourceNote": "Herald-AGB McNair 26–27 Feb 1996 wave as printed in the SMH of 1 Mar 1996 (p28): Labor 41, Coalition 46, Democrats 6, Greens 4, Independents 3, Other 1; two-party 48.5/51.5. Dated mid-range; the table's date column reads Feb 26-27."
+      },
+      {
         "date": "1996-02-29",
         "firm": "AGB McNair",
         "lnp": 47,
@@ -63602,12 +63614,30 @@
         "oppPpm": 38
       },
       {
+        "date": "1996-02-16",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 46,
+        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 1 Mar 1996 p28); net approval not asked in that table."
+      },
+      {
         "date": "1996-02-18",
         "firm": "Newspoll",
         "pmNet": -19,
         "oppNet": 2,
         "pmPpm": 42,
         "oppPpm": 38
+      },
+      {
+        "date": "1996-02-23",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 45,
+        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 1 Mar 1996 p28); net approval not asked in that table."
       },
       {
         "date": "1996-02-25",
@@ -63618,12 +63648,30 @@
         "oppPpm": 37
       },
       {
+        "date": "1996-02-27",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 44,
+        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 1 Mar 1996 p28); net approval not asked in that table."
+      },
+      {
         "date": "1996-02-29",
         "firm": "Newspoll",
         "pmNet": -18,
         "oppNet": 8,
         "pmPpm": 45,
         "oppPpm": 40
+      },
+      {
+        "date": "1996-02-29",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 45,
+        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 1 Mar 1996 p28); net approval not asked in that table."
       }
     ],
     "1996": [
