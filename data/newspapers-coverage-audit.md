@@ -470,3 +470,27 @@ Stored 1987-01 → 1989-12: Morgan 26–32 a year (fortnightly), Newspoll 6–13
 - August 1981 weekdays (single-day 'poll', SMH and Age): Aug 10, 11, 12, 17, 18, 19, 24, 25, 26, 31 and Sep 1, 2, 7, 8. Opened and rejected: Aug 10 Age p1 (Richmond council poll) and p3 (air traffic controllers' opinion poll), Aug 11 SMH p5 (France) and Age p6, Aug 17 Age p1 (Kew by-election) and SMH p4 (Indonesia), Aug 19 SMH p6, Aug 24 Age p1 (Ulster) and SMH p3 (Hayden: Fraser won't call a poll), Aug 31 SMH p2 (NSW referendum), Sep 1 SMH p1 (bridge as an election issue), Sep 7 Age p1 (Victorian poll, Thompson/Wilkes), Sep 8 Age p1 ('Age Poll', Victorian). No national voting-intention wave; the August 1981 APOP wave is still unfound.
 - 1985: Sundays Jun 2, 9, 16 and Oct 6, 13, 20 (single-day 'poll'). Opened and rejected: Jun 9 p1 and p2 (Sun-Herald exclusive survey on the tax white paper: 46 per cent agree with the shift to indirect taxation, 28.5 per cent better off; no voting intention). Jun 2, Jun 16 and Oct 6 hits are all on pages 14 and later; Oct 13 and 20 returned nothing. The March 1985 wave was covered in the twenty-second pass (Mar 3 to 31, none).
 - Not done: gap-month Sundays 1976-80 and 1986-89 (stored McNair Anderson/AGB McNair months are listed in data/polls.json; about 130 Sundays fall outside them), and the Sundays after each election and budget in that period.
+
+## Closing note (2026-12-15): what this audit does not show, and where to look next
+
+The newspapers.com goal (no missing polls: voting intention, leadership ratings, demographic breakdowns) was stopped here by the user. It was not met and cannot be certified: every sweep kept finding waves earlier sweeps had missed (31 Mar 1993, Spectrum 23 Feb 1983, Sept 1977 Age Poll, ten Gallup waves 1976-82, 1985 Gallup waves, the Aug 1983 wave).
+
+Known gaps
+- Gallup/APOP: August 1981 (cited in the Sun-Herald of 18 Oct 1981 as the 5-point baseline), March 1985 and one more 1985 wave (eight surveys that year, six stored). 1981 (only Oct stored), 1982 Mar-Jul/Sep-Oct/Dec, 1983 Apr-Dec (Aug filed) and 1984 Jan-May/Jul remain thin.
+- Not swept: Sundays 1976-80 and 1986-89 (about 130) with the single-day 'poll' search; Sundays after each election and budget first.
+- Inside-page hits (p20 and later) on the Sunday sweeps were mostly not opened.
+- 1996 Mar-Dec Newspoll and Morgan rows have no indexed print source (Age 27 Sep p6 and 28 Oct p12 AgePoll pages unopened). Newspoll (The Australian) and Morgan (the Bulletin) are not on newspapers.com, so their 1987-2001 rows can only be checked against Age/SMH reprints.
+- Left as stored: Newspoll 23 Sep 2001 (no print source, no 2PP); approval-only prints not filed as nets (Morgan 1985 Hawke/Peacock, Howard 31 Jan 1987, others).
+- Group tables: 1996-2001 pages mostly carry no sex/age/state columns (checked: SMH 14 Oct 1997, Age 5 Oct 1998, SMH 10 Apr and 30 Oct 2001); 1972-86 pollster group tables mostly unfiled.
+
+Search-method lessons
+- The index drops hyphenated 'Gal-lup', and month-wide windows return only ~10 hits, so a 'Gallup' or month search gives false all-clears. Single-day 'poll' searches found the hyphenated wave; use one with a stored wave's Sunday as a positive control.
+- 'McNair' is useless as a keyword. Image pages have no text layer: read tables from screenshots (zoom out 3 clicks if blurred).
+- Printed all-wave retrospective tables are the best gap detector (election-eve, year-end, anniversary pieces): SMH 21 Aug 1977 p37, SMH 21 Sep 1980 p2, Age 5 Mar 1983 p14, SMH 1 Oct 1998 p12, SMH 1 Mar 1996 p28. Look for more (1972, 1974, 1975, 1984, 1987, 1990, 1993, 1996, 2001 election-eve pieces).
+- Downloads: 'Save as JPG' (Print/Download, Entire Page) works until the rate limit trips (~10 pages); one page per download, 60 s gaps. Do not bulk-crawl the account.
+
+Potentially fruitful areas
+- Other retrospective tables as above; Age Poll/Herald Survey anniversary and election-eve pieces.
+- Saulwick Oct-Dec 1996 AgePoll pages.
+- Gallup/APOP Sun-Herald Sundays in the thin months above, via single-day 'poll'.
+- The Age and SMH (Sun-Herald) are the only Australian titles covering 1972+; no Australian pages after about 2001-02.
