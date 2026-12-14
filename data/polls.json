@@ -30804,25 +30804,15 @@
       },
       {
         "date": "1998-10-01",
-        "firm": "ACNielsen",
-        "lnp": 42,
-        "alp": 40,
-        "grn": 2,
-        "onp": 7,
-        "oth": 8,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
-      },
-      {
-        "date": "1998-10-01",
         "firm": "ARS",
         "lnp": 40,
-        "alp": 38,
+        "alp": 39,
         "grn": 3,
         "onp": 7,
-        "oth": 12,
-        "tpp_lnp": 50,
-        "tpp_alp": 50
+        "oth": 11,
+        "tpp_lnp": 49.5,
+        "tpp_alp": 50.5,
+        "sourceNote": "Figures from the Age's 5 Oct 1998 'Tipping the outcome' table of final polls (ARS Bulletin: Coalition 40, Labor 39, two-party 49.5/50.5); Others set so the row sums to 100."
       },
       {
         "date": "1998-10-01",
@@ -30845,6 +30835,18 @@
         "oth": 9,
         "tpp_lnp": 50,
         "tpp_alp": 50
+      },
+      {
+        "date": "1998-10-03",
+        "firm": "Morgan (second series)",
+        "lnp": 37.5,
+        "alp": 46.5,
+        "grn": null,
+        "onp": null,
+        "oth": 16,
+        "tpp_lnp": 44.5,
+        "tpp_alp": 55.5,
+        "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election."
       },
       {
         "date": "1998-10-03",
@@ -32815,7 +32817,8 @@
         "onp": 3,
         "oth": 9,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sourceNote": "Primary shares as stored from the archive series; no printed page for this wave has been found in the Age or Sydney Morning Herald (24–27 Sep 2001, searched on newspapers.com; The Australian is not indexed there), so the two-party split is not filed."
       },
       {
         "date": "2001-10-07",
@@ -64355,14 +64358,6 @@
         "oppNet": 19,
         "pmPpm": 47,
         "oppPpm": 42
-      },
-      {
-        "date": "1998-10-01",
-        "firm": "ACNielsen",
-        "pmNet": 11,
-        "oppNet": 15,
-        "pmPpm": 44,
-        "oppPpm": 43
       },
       {
         "date": "1998-10-01",
