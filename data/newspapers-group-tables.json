@@ -4439,6 +4439,64 @@
     ]
    },
    "read": "Saulwick Age Poll (federal), 'Coalition maintains primary vote lead'. Printed table columns Men, Women, Melb., Other (Melbourne against the rest of Australia, not Victoria). Total column from the pie chart (Labor 39, Lib/Nat 45, Independent 8); the Democrat and Other totals are not legible in the pie. Lib/Nat is not split. Same page: preferred prime minister Keating 42, Hewson 35, undecided 23; Keating approval 31 against disapproval 43 (net -12)."
+  },
+  {
+   "id": "saulwick-1993-02",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-03-01",
+   "page": 15,
+   "newspapersId": 120498078,
+   "pdf": "Polls_Age_1993-03-01_page-15.pdf",
+   "fieldwork": "26 and 27 February 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 42,
+    "liberal": null,
+    "national": null,
+    "coalition": 47,
+    "democrat": 3,
+    "independent": 6,
+    "other": 2
+   },
+   "groups": {
+    "Men": [
+     40,
+     null,
+     null,
+     48,
+     3,
+     6,
+     2
+    ],
+    "Women": [
+     43,
+     null,
+     null,
+     46,
+     4,
+     6,
+     1
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'GST poses threat to Liberals', in the Election '93 pages. Printed table columns Total, M, F; the 11 per cent of undecided voters are distributed in proportion to party support. Lib/Nat is not split. Men sum to 99 as printed. The same page prints 'How voters feel about Fightback and the GST' (now against November 1991): better off 25/38, worse off 45/27, no difference 19/23; good for country 41/56, not good 44/26; favour GST 39/51, oppose 48/32."
   }
  ],
  "noGroupTable": [
