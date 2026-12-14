@@ -26019,13 +26019,14 @@
         "alp": 28,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 7,
         "dlp": null,
-        "oth": 23,
+        "oth": 16,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Herald Saulwick Poll, 30 Nov-1 Dec 1993, 1,000 voters, SMH 6 Dec 1993 p6 (id 120095997): Labor 28, Coalition 49, Democrats 7, Independents 11, Other 4."
       },
       {
         "date": "1993-12-05",
@@ -62794,8 +62795,9 @@
         "firm": "Saulwick",
         "pmNet": -32,
         "oppNet": -23,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 37,
+        "oppPpm": 45,
+        "sourceNote": "SMH 6 Dec 1993 p6: Keating approval 18, disapproval 50; Hewson 16 and 39; preferred prime minister Keating 37, Hewson 45 (30 Nov-1 Dec 1993)."
       },
       {
         "date": "1993-12-11",
