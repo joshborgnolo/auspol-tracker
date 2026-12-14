@@ -26327,13 +26327,14 @@
         "alp": 35,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 9,
         "dlp": null,
-        "oth": 20,
+        "oth": 11,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Herald Saulwick Poll, 1-2 Mar 1994, 1,000 voters, SMH 7 Mar 1994 p2 (id 120904460): Labor 35, Coalition 45, Democrats 9, Independents/Greens 7, Other 4."
       },
       {
         "date": "1994-03-09",
@@ -62979,9 +62980,10 @@
         "date": "1994-03-07",
         "firm": "Saulwick",
         "pmNet": -21,
-        "oppNet": -36,
-        "pmPpm": null,
-        "oppPpm": null
+        "oppNet": -35,
+        "pmPpm": 46,
+        "oppPpm": 37,
+        "sourceNote": "SMH 7 Mar 1994 p2: Keating approval 22, disapproval 43; Hewson 12 and 47 (net -35, earlier stored -36); preferred prime minister Keating 46, Hewson 37 (fieldwork 1-2 Mar 1994)."
       },
       {
         "date": "1994-03-13",

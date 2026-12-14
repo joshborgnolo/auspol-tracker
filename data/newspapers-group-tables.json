@@ -3236,6 +3236,106 @@
    "read": "Herald Saulwick Poll, 'Labor support falls to post-Budget low'. Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately. Text: Labor 28 (26 in August, 35 in October per the lead), Coalition 49; preferred PM Hewson 45, Keating 37; Keating approval 18 / disapproval 50, Hewson 16 / 39. Rows sum to 99-101 as printed."
   },
   {
+   "id": "saulwick-1994-03-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1994-03-07",
+   "page": 2,
+   "newspapersId": 120904460,
+   "pdf": "Polls_SMH_1994-03-07_page-2.pdf",
+   "fieldwork": "1 and 2 March 1994",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 35,
+    "liberal": 39,
+    "national": 6,
+    "coalition": 45,
+    "democrat": 9,
+    "independent": 7,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     37,
+     37,
+     5,
+     41,
+     10,
+     8,
+     5
+    ],
+    "Women": [
+     33,
+     41,
+     7,
+     49,
+     9,
+     7,
+     3
+    ],
+    "18-24": [
+     42,
+     26,
+     7,
+     32,
+     14,
+     8,
+     4
+    ],
+    "25-39": [
+     38,
+     34,
+     4,
+     38,
+     9,
+     11,
+     5
+    ],
+    "40-54": [
+     33,
+     43,
+     7,
+     50,
+     8,
+     5,
+     5
+    ],
+    "55+": [
+     29,
+     50,
+     8,
+     58,
+     9,
+     4,
+     2
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Coalition ahead but support slips'. Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately; the independent row is labelled Indep/Green. Also how the leaders rate (Keating approval 22, disapproval 43; Hewson 12 and 47). Text: preferred PM Keating 46, Hewson 37; the Coalition's lead was 10 points (11 in the previous poll). Rows sum to 99-102 as printed."
+  },
+  {
    "id": "saulwick-1994-09-herald",
    "pollster": "Saulwick",
    "paper": "The Sydney Morning Herald",
