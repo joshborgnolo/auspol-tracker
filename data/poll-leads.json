@@ -1090,6 +1090,12 @@
       "seen": "2026-12-14",
       "source": "Filed: SMH 3 May 1993 p4, Age 5 Jul p6, Age 2 Aug p6, Age 4 Sep p4, Age 4 Oct p5, SMH 4 Oct p4, SMH 6 Sep p4 (trait table), SMH 6 Dec p6. Not federal, not filed: Age 13 Sep 1993 p5 (Victorian Kennett/Brumby poll, 31 Aug), Age 29 Oct 1993 p2 (Victorian poll, 26-27 Oct), SMH 9 Dec 1993 p14 (NSW Fahey/Carr poll).",
       "why": "Download rate limit returned at SMH 3 Oct 1994 p2 (121442388; 'Download rate limit exceeded'). Still to download and read once it clears: SMH 3 Oct 1994 p2 (Sep 1994 group table, Keating/Downer rating tables by sex and age), Age 29 Oct 1994 p3 (123007146), Feb-Apr 1994 leader tables (SMH 4 Feb p4 120116945, SMH 7 Mar p2 120904460, SMH 4 Apr p4 120119046), Age 8 Feb 1994 p3 (122927424), Age 13 Apr 1993 p6 (126085879), SMH 1 Oct 1998 p12 (119647531), Age 7 Dec 1999 ACNielsen, Age Poll leader pages 1977 and 1981-82, 1976-77 by-age tables. The 1 Dec 1993 wave is filed from SMH 6 Dec p6. The 4 Sep and 28 Sep Age tables carry no group wave (pie slices illegible); the 28 Sep wave comes from SMH 4 Oct p4."
+    },
+    {
+      "house": "Morgan/Newspoll 1999-2000; AGB McNair (stored as ACNielsen) 1996",
+      "seen": "2026-12-14",
+      "source": "Age 12 Feb 2000 p35 (123606421); Age 18 Jun 1996 p2 (122996661), Age 2 Jul 1996 p4 (122844051), Age 16 Jul 1996 p4 (122926142), Age 27 Aug 1996 p4 (122977739)",
+      "why": "RESOLVED: the Age 12 Feb 2000 lead is not a Morgan figure. The column says Labor's primary rose 43 to 45 and the Coalition fell 47 to 41 in The Australian's Newspoll (stored 5 Dec 1999 43/47, 6 Feb 2000 45/41, both match); the Bulletin-Morgan Coalition 2PP fell 47.5 to 43.5 (stored 5 Dec 1999 47.5, 30 Jan 2000 43.5, both match). No new wave. 1996 print checks: the stored 'ACNielsen' rows of 1996 are the AGB McNair AgePoll in the Age; verified against the printed tables 2 Jun (35/49, 2PP 45), 16 Jun (36/50, 43), 30 Jun (36/46, 46), 14 Jul (37/49, 44), 11 Aug (39/45) and 25 Aug (36/45); March election column 39/47. Newspoll and Morgan 1996 rows have no Age print (The Australian and the Bulletin are not indexed). No AgePoll page found for Oct-Dec 1996 (searches returned Age 27 Sep p6 and 28 Oct p12 only, not opened). Download limit still refused SMH 3 Oct 1994 p2 on a third attempt."
     }
   ]
 }
