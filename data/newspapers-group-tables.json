@@ -9702,6 +9702,38 @@
    "newspapersId": 126085879,
    "pdf": "Polls_Age_1993-04-13_page-6.pdf",
    "note": "Saulwick Age Poll (1,000 voters, telephone), 'Lifestyle looks like culprit in common ailments': common ailments by sex and age; no voting-intention table (the Apr 1993 federal Saulwick wave is on the Herald page already filed as saulwick-1993-04-herald)."
+  },
+  {
+   "published": "1997-10-14",
+   "page": 10,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 119644626,
+   "pdf": "Polls_SMH_1997-10-14_page-10.pdf",
+   "note": "Herald/AC Nielsen-McNair 10-12 Oct 1997: series table (Mar 1996, Apr, May, Aug, Oct 1997) and leader attributes only, no group columns. Stored 12 Oct 1997 row matches (36/40, 2PP 50/50)."
+  },
+  {
+   "published": "1998-10-05",
+   "page": 48,
+   "paper": "The Age",
+   "newspapersId": 122904843,
+   "pdf": "Polls_Age_1998-10-05_page-48.pdf",
+   "note": "Post-election 'how close were the pollsters' table (final polls v count); no group columns. Stored final-poll rows match."
+  },
+  {
+   "published": "2001-04-10",
+   "page": 4,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121513274,
+   "pdf": "Polls_SMH_2001-04-10_page-4.pdf",
+   "note": "Herald/ACNielsen 6-8 Apr 2001: series table Jul 2000-Apr 2001 with approval and preferred PM; no group columns (age and sex only in prose). Stored 8 Apr row matches (46/31, 2PP 60)."
+  },
+  {
+   "published": "2001-10-30",
+   "page": 8,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121727668,
+   "pdf": "Polls_SMH_2001-10-30_page-8.pdf",
+   "note": "Herald/ACNielsen 26-28 Oct 2001: series table Aug-Oct 2001 with approval and preferred PM; no group columns. Stored 28 Oct row matches (38/46, 2PP 48)."
   }
  ]
 }
