@@ -3336,6 +3336,106 @@
    "read": "Herald Saulwick Poll, 'Coalition ahead but support slips'. Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately; the independent row is labelled Indep/Green. Also how the leaders rate (Keating approval 22, disapproval 43; Hewson 12 and 47). Text: preferred PM Keating 46, Hewson 37; the Coalition's lead was 10 points (11 in the previous poll). Rows sum to 99-102 as printed."
   },
   {
+   "id": "saulwick-1994-03b-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1994-04-04",
+   "page": 4,
+   "newspapersId": 120119046,
+   "pdf": "Polls_SMH_1994-04-04_page-4.pdf",
+   "fieldwork": "29 and 30 March 1994",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 34,
+    "liberal": 41,
+    "national": 7,
+    "coalition": 47,
+    "democrat": 8,
+    "independent": 9,
+    "other": 3
+   },
+   "groups": {
+    "Men": [
+     38,
+     36,
+     5,
+     42,
+     6,
+     11,
+     4
+    ],
+    "Women": [
+     30,
+     45,
+     8,
+     53,
+     9,
+     7,
+     2
+    ],
+    "18-24": [
+     26,
+     50,
+     2,
+     52,
+     1,
+     18,
+     3
+    ],
+    "25-39": [
+     37,
+     33,
+     8,
+     41,
+     9,
+     9,
+     4
+    ],
+    "40-54": [
+     37,
+     40,
+     7,
+     47,
+     9,
+     6,
+     1
+    ],
+    "55+": [
+     31,
+     47,
+     6,
+     53,
+     8,
+     6,
+     2
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Hewson's appeal stays low' (taken days after the Mackellar and Warringah by-elections). Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately. Also how the leaders rate (Keating approval 28, disapproval 36; Hewson 17 and 44). Rows sum to 99-101 as printed; Total Democrat, Independent and Other sum to 20 against 19 left after Labor and Coalition."
+  },
+  {
    "id": "saulwick-1994-09-herald",
    "pollster": "Saulwick",
    "paper": "The Sydney Morning Herald",

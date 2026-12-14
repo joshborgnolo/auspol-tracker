@@ -26409,13 +26409,14 @@
         "alp": 34,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 8,
         "dlp": null,
-        "oth": 19,
+        "oth": 11,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Herald Saulwick Poll, 29-30 Mar 1994, 1,000 voters, SMH 4 Apr 1994 p4 (id 120119046): Labor 34, Coalition 47, Democrats 8, Independents 9, Other 3."
       },
       {
         "date": "1994-04-06",
@@ -63016,10 +63017,11 @@
       {
         "date": "1994-03-30",
         "firm": "Saulwick",
-        "pmNet": -7,
+        "pmNet": -8,
         "oppNet": -27,
         "pmPpm": null,
-        "oppPpm": null
+        "oppPpm": null,
+        "sourceNote": "SMH 4 Apr 1994 p4: Keating approval 28, disapproval 36 (net -8, earlier stored -7); Hewson 17 and 44 (fieldwork 29-30 Mar 1994)."
       },
       {
         "date": "1994-04-13",
