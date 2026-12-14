@@ -6012,6 +6012,113 @@
     }
    },
    "read": "Herald-ACNielsen poll, 'Voters support Timor tax, but boomers flinch'. Age columns 18-24, 25-39, 40-54, 55+; the October 1998 election column is Labor 40.1, Coalition 39.5, Democrat 5.1, Greens 2.1, One Nation 8.5, Other 4.7 (independents in Other). Same page: Howard approval 59 / disapproval 33, Beazley 54 / 35, preferred PM Howard 51, Beazley 36; republic question (57 support, 40 oppose); Timor levy by age. The stored ACNielsen row of 5 Dec 1999 matches (Labor 40, Coalition 42, Greens 4, One Nation 3, 2PP 51/49). Rows sum to 99-101 as printed."
+  },
+  {
+   "id": "agb-1996-02",
+   "pollster": "AGB McNair",
+   "paper": "The Sydney Morning Herald",
+   "published": "1996-03-01",
+   "page": 28,
+   "newspapersId": 120369948,
+   "pdf": "Polls_SMH_1996-03-01_page-28.pdf",
+   "fieldwork": "26-29 February 1996",
+   "sample": "not printed in this table",
+   "method": "telephone",
+   "question": "Federal voting intention, Herald-AGB McNair Poll, by state",
+   "dims": {
+    "state": [
+     "NSW",
+     "Vic",
+     "Qld",
+     "SA",
+     "WA"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "greens",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "coalition": 47,
+    "democrat": 8,
+    "greens": 3,
+    "independent": 2,
+    "other": 1
+   },
+   "groups": {
+    "NSW": [
+     39,
+     47,
+     7,
+     3,
+     2,
+     1
+    ],
+    "Vic": [
+     45,
+     41,
+     9,
+     2,
+     2,
+     1
+    ],
+    "Qld": [
+     33,
+     56,
+     7,
+     2,
+     2,
+     1
+    ],
+    "SA": [
+     37,
+     46,
+     13,
+     2,
+     2,
+     1
+    ],
+    "WA": [
+     36,
+     48,
+     5,
+     5,
+     7,
+     0
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 47,
+     "coalition": 53
+    },
+    "NSW": {
+     "alp": 47,
+     "coalition": 53
+    },
+    "Vic": {
+     "alp": 53,
+     "coalition": 47
+    },
+    "Qld": {
+     "alp": 39,
+     "coalition": 61
+    },
+    "SA": {
+     "alp": 45,
+     "coalition": 55
+    },
+    "WA": {
+     "alp": 45,
+     "coalition": 55
+    }
+   },
+   "read": "'Letters affair helps push Coalition ahead by 6%' (Election '96 page). Group columns are the final Feb 26-29 wave. The same table lists every Herald-AGB McNair wave: Jan 26-28 (Labor 36, Coalition 50, 2PP 43/57), Feb 2-4 (39/50, 45/55), Feb 9-11 (36/50, 44/56), Feb 16-18 (39/47, 47/53), Feb 23-25 (39/47, 47/53), Feb 26-27 (41/46, 48.5/51.5) and Feb 26-29 (39/47, 47/53), with the March 1993 election column (44.9/44.3) and preferred PM by wave and state; every stored AGB McNair row of January-February 1996 matches. Parramatta marginal-seat poll (Feb 28-29, 1,002 voters) on the same page. Rows sum to 99-100 as printed."
   }
  ],
  "noGroupTable": [
