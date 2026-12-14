@@ -26898,12 +26898,13 @@
         "alp": 39,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 6,
         "dlp": null,
-        "oth": 19,
+        "oth": 13,
         "sample": 907,
         "tpp_lnp": 51.2,
-        "tpp_alp": 48.8
+        "tpp_alp": 48.8,
+        "sourceNote": "Herald Saulwick Poll, 27-28 Sep 1994, 907 voters, SMH 3 Oct 1994 p2 (id 121442388): Labor 39, Coalition 42, Democrats 6, Independents 10, Other 3."
       },
       {
         "date": "1994-10-05",

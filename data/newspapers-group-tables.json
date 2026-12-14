@@ -3236,6 +3236,106 @@
    "read": "Herald Saulwick Poll, 'Labor support falls to post-Budget low'. Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately. Text: Labor 28 (26 in August, 35 in October per the lead), Coalition 49; preferred PM Hewson 45, Keating 37; Keating approval 18 / disapproval 50, Hewson 16 / 39. Rows sum to 99-101 as printed."
   },
   {
+   "id": "saulwick-1994-09-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1994-10-03",
+   "page": 2,
+   "newspapersId": 121442388,
+   "pdf": "Polls_SMH_1994-10-03_page-2.pdf",
+   "fieldwork": "27 and 28 September 1994",
+   "sample": 907,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": 35,
+    "national": 6,
+    "coalition": 42,
+    "democrat": 6,
+    "independent": 10,
+    "other": 3
+   },
+   "groups": {
+    "Men": [
+     40,
+     34,
+     6,
+     39,
+     6,
+     11,
+     4
+    ],
+    "Women": [
+     38,
+     37,
+     7,
+     44,
+     7,
+     9,
+     2
+    ],
+    "18-24": [
+     45,
+     31,
+     8,
+     39,
+     2,
+     11,
+     4
+    ],
+    "25-39": [
+     43,
+     29,
+     6,
+     35,
+     7,
+     12,
+     3
+    ],
+    "40-54": [
+     39,
+     34,
+     6,
+     40,
+     7,
+     10,
+     4
+    ],
+    "55+": [
+     31,
+     47,
+     6,
+     54,
+     8,
+     7,
+     2
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Downer's rating falls in leadership poll' (lead on page 1, table on page 2). Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately. Also performance of Keating as Prime Minister and Downer as Leader of the Opposition by the same columns. Text: Keating preferred PM 53 (48 the previous month), Downer 30 (36); poll taken during the ALP national conference. Rows sum to 99-101 as printed."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
