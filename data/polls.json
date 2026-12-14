@@ -25364,13 +25364,14 @@
         "alp": 45,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 3,
         "dlp": null,
-        "oth": 12,
+        "oth": 9,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Herald Saulwick Poll, 28 April 1993, 1,000 voters, SMH 3 May 1993 p4 (id 120051866): Labor 45, Coalition 43, Democrats 3, Independents 5, Other 4; hosted table by sex and state."
       },
       {
         "date": "1993-05-02",

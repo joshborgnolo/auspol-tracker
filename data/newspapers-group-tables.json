@@ -2556,6 +2556,86 @@
    "read": "Lib/Nat only. Printed first column label is cut at the crop (Labor row read from the 45 total and the text: Labor 45, Coalition 42). Men and Women sum to 101, 18-24 to 101, 25-39 to 99 as printed. First Saulwick poll after the 13 Mar 1993 election; the poll store had no row for it."
   },
   {
+   "id": "saulwick-1993-04-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1993-05-03",
+   "page": 4,
+   "newspapersId": 120051866,
+   "pdf": "Polls_SMH_1993-05-03_page-4.pdf",
+   "fieldwork": "28 April 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 45,
+    "liberal": null,
+    "national": null,
+    "coalition": 43,
+    "democrat": 3,
+    "independent": 5,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     46,
+     null,
+     null,
+     42,
+     3,
+     5,
+     4
+    ],
+    "Women": [
+     43,
+     null,
+     null,
+     45,
+     3,
+     5,
+     4
+    ],
+    "Victoria": [
+     49,
+     null,
+     null,
+     43,
+     3,
+     3,
+     2
+    ],
+    "NSW": [
+     43,
+     null,
+     null,
+     43,
+     3,
+     6,
+     5
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Support for big parties stabilises'. Printed columns Total, Men, Women, NSW, Vic; Lib/Nat is not split. About 10 per cent undecided were distributed in proportion to stated support. Text: Labor 45 and the Coalition 43, against 45 and 44 at the end of March."
+  },
+  {
    "id": "saulwick-1993-06",
    "pollster": "Saulwick",
    "paper": "The Age",
