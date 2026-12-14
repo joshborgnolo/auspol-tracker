@@ -1084,6 +1084,12 @@
       "source": "SMH 11 Oct, 31 Oct, 8–12 Nov 2001; SMH 22 Sep 2000 p10; Age 12 Feb 2000 p35; Age 3 Dec 1994 p6",
       "why": "Checked against print: Newspoll 5–7 Oct 2001 (2PP 56.5/43.5), Newspoll 26-28 Oct (48/37), ACNielsen 26-28 Oct (46/38, n 1,925), Newspoll and ACNielsen final week, Morgan 54.5/45.5 and 50/50, final-poll 2PP table (Newspoll 53/47, ACNielsen 52/48, Morgan 45.5/54.5), Morgan Sep 2000 (56.5/43.5). All match stored rows. Age 12 Feb 2000 says Bulletin-Morgan Labor primary rose 43 to 45 and Coalition 2PP fell 47.5 to 43.5 since early December; no stored Morgan wave has Labor 45 with 56.5/43.5 (Jan 30 2000 stored 47/37.5) — possibly the telephone series. Age 3 Dec 1994 p6 also carries Liberal leadership preference by sex, party and state (Howard 42, Costello 26, Downer 18) and men/women/Vic/NSW vote splits.",
       "next": "Identify which Morgan series Age 12 Feb 2000 quotes; file the Dec 1994 leadership and group tables if wanted. Not found: Newspoll 1999–2001 federal pages in the Age (The Australian is not indexed); 1996 post-election waves."
+    },
+    {
+      "house": "Saulwick 1993 (Age and Herald)",
+      "seen": "2026-12-14",
+      "source": "Filed: SMH 3 May 1993 p4, Age 5 Jul p6, Age 2 Aug p6, Age 4 Sep p4, Age 4 Oct p5, SMH 4 Oct p4, SMH 6 Sep p4 (trait table), SMH 6 Dec p6. Not federal, not filed: Age 13 Sep 1993 p5 (Victorian Kennett/Brumby poll, 31 Aug), Age 29 Oct 1993 p2 (Victorian poll, 26-27 Oct), SMH 9 Dec 1993 p14 (NSW Fahey/Carr poll).",
+      "why": "Download rate limit returned at SMH 3 Oct 1994 p2 (121442388; 'Download rate limit exceeded'). Still to download and read once it clears: SMH 3 Oct 1994 p2 (Sep 1994 group table, Keating/Downer rating tables by sex and age), Age 29 Oct 1994 p3 (123007146), Feb-Apr 1994 leader tables (SMH 4 Feb p4 120116945, SMH 7 Mar p2 120904460, SMH 4 Apr p4 120119046), Age 8 Feb 1994 p3 (122927424), Age 13 Apr 1993 p6 (126085879), SMH 1 Oct 1998 p12 (119647531), Age 7 Dec 1999 ACNielsen, Age Poll leader pages 1977 and 1981-82, 1976-77 by-age tables. The 1 Dec 1993 wave is filed from SMH 6 Dec p6. The 4 Sep and 28 Sep Age tables carry no group wave (pie slices illegible); the 28 Sep wave comes from SMH 4 Oct p4."
     }
   ]
 }
