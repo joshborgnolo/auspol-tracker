@@ -151,7 +151,9 @@ const leanerCurrent = rows.find((r) => r.series === "this term" && r.house === "
 assert.ok(leanerCurrent && leanerCurrent.base === "D+L" && leanerCurrent.base_basis === "stated", "a printed leaner exclusion records base D+L");
 const houseBased = rows.find((r) => r.series === "this term" && r.house === "Roy Morgan" && r.undecided);
 assert.ok(houseBased && houseBased.base === "D" && houseBased.base_basis === "house", "a poll with no wave statement takes its house's base, marked as such");
-assert.equal(rows.filter((r) => r.series === "this term" && r.base_basis === "stated").length, 69, "only explicit per-poll evidence is marked stated");
+const statedPolls = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).polls
+  .filter((p) => !p.isElection && (p.undecidedIn != null || p.undecidedLeaner != null));
+assert.equal(rows.filter((r) => r.series === "this term" && r.base_basis === "stated").length, statedPolls.length, "only explicit per-poll evidence is marked stated");
 const unstated = rows.find((r) => r.series === "this term" && r.house === "Wolf & Smith");
 assert.ok(unstated && unstated.base === "", "a house with no statement gets no base");
 

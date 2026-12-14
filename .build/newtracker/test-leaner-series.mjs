@@ -45,7 +45,11 @@ assert.ok(leaner.polls.every((p) => p.basis === "leaner"));
 assert.ok(leaner.polls.every((p) => ["DemosAU", "Essential", "Fox & Hedgehog", "RedBridge/Accent", "Newspoll"].includes(p.pollster)));
 assert.ok(!leaner.polls.some((p) => p.pollster === "EMRS (Tas)"),
   "Tasmanian-only EMRS readings stay out of the national after-leaner series");
-assert.deepEqual([...leaner.houses].sort(), ["DemosAU", "Essential", "Fox & Hedgehog", "Newspoll", "RedBridge/Accent"]);
+/* the card credits only houses with a reading in the six months before the
+   series' newest (gen-data's creditHouses), so the list changes with time */
+const seriesNewest = Math.max(...leaner.polls.map((p) => Date.parse(p.released)));
+assert.deepEqual([...leaner.houses].sort(),
+  [...new Set(leaner.polls.filter((p) => seriesNewest - Date.parse(p.released) <= 183 * 86400000).map((p) => p.pollster))].sort());
 const expected = source.filter((p) => p.pollster !== "EMRS (Tas)" && p.noAgg == null && (p.undecidedLeaner != null || (p.pollster === "Essential" && p.undecidedIn != null)));
 assert.equal(leaner.polls.length, expected.length);
 for (const p of expected) {
