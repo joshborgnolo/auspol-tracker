@@ -5219,6 +5219,87 @@
     ]
    },
    "read": "Herald Saulwick Poll, 'Poll, jobs boost Hewson' (front page), the Herald's own poll the Age's Saulwick Age Poll tables mirror. Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, Vic with Liberals and Nationals shown separately; the printed Coalition line is the sum. Rows sum to 100-101 as printed. Text: preferred prime minister Hewson 43, Keating 41."
+  },
+  {
+   "id": "agbmcnair-1996-02-states",
+   "pollster": "AGB McNair",
+   "paper": "The Sydney Morning Herald",
+   "published": "1996-03-01",
+   "page": 28,
+   "newspapersId": 120369948,
+   "pdf": "AGB-McNair_SMH_1996-03-01_page-28.pdf",
+   "fieldwork": "26 to 29 February 1996",
+   "sample": 3000,
+   "method": "telephone",
+   "question": "Federal voting intention",
+   "dims": {
+    "state": [
+     "NSW",
+     "Vic",
+     "Qld",
+     "SA",
+     "WA"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "green",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "coalition": 47,
+    "democrat": 8,
+    "green": 3,
+    "independent": 2,
+    "other": 1
+   },
+   "groups": {
+    "NSW": [
+     39,
+     47,
+     7,
+     3,
+     2,
+     1
+    ],
+    "Vic": [
+     45,
+     41,
+     9,
+     2,
+     2,
+     1
+    ],
+    "Qld": [
+     33,
+     56,
+     7,
+     2,
+     2,
+     1
+    ],
+    "SA": [
+     37,
+     46,
+     13,
+     2,
+     2,
+     1
+    ],
+    "WA": [
+     36,
+     48,
+     5,
+     5,
+     7,
+     0
+    ]
+   },
+   "read": "Herald-AGB McNair table 'Coalition increases lead', by-state columns of the 26-29 February wave. Sample is approximate ('nearly 3,000', not printed in the table). Columns sum as printed (NSW 99, Vic 100, Qld 101, SA 101, WA 101). Printed two-party Labor/Coalition: total 47/53, NSW 47/53, Vic 53/47, Qld 39/61, SA 45/55, WA 45/55."
   }
  ],
  "noGroupTable": [
