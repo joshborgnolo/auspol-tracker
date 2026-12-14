@@ -4359,6 +4359,86 @@
     ]
    },
    "read": "Saulwick Age Poll (federal). Printed table columns Men, Women, Vic, NSW; the Total column is read from the pie chart (Labor 44, Lib/Nat 39, Independent 8, Other 5) and the text ('44 per cent of the primary vote, to the Liberal-National parties' 39'); Democrat 4 is the remainder (matches the store row). Lib/Nat is not split. 'Victoria, and women, put federal ALP ahead'. Poll row had Democrat + independents + other lumped as 17; now Democrat 4 and independents + other as 13."
+  },
+  {
+   "id": "saulwick-1993-01",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-02-01",
+   "page": 4,
+   "newspapersId": 120455440,
+   "pdf": "Polls_Age_1993-02-01_page-4.pdf",
+   "fieldwork": "27 and 28 January 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "area": [
+     "Melbourne",
+     "Other"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": null,
+    "national": null,
+    "coalition": 45,
+    "democrat": null,
+    "independent": 8,
+    "other": null
+   },
+   "groups": {
+    "Men": [
+     38,
+     null,
+     null,
+     46,
+     3,
+     8,
+     5
+    ],
+    "Women": [
+     39,
+     null,
+     null,
+     44,
+     4,
+     9,
+     4
+    ],
+    "Melbourne": [
+     43,
+     null,
+     null,
+     40,
+     5,
+     9,
+     3
+    ],
+    "Other": [
+     40,
+     null,
+     null,
+     43,
+     3,
+     11,
+     3
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'Coalition maintains primary vote lead'. Printed table columns Men, Women, Melb., Other (Melbourne against the rest of Australia, not Victoria). Total column from the pie chart (Labor 39, Lib/Nat 45, Independent 8); the Democrat and Other totals are not legible in the pie. Lib/Nat is not split. Same page: preferred prime minister Keating 42, Hewson 35, undecided 23; Keating approval 31 against disapproval 43 (net -12)."
   }
  ],
  "noGroupTable": [

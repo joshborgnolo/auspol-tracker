@@ -24926,7 +24926,8 @@
         "oth": 16,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick Age Poll, 27 and 28 January 1993, 1,000 voters by telephone, Age 1 Feb 1993 p4 (id 120455440): Labor 39, Liberal/National 45, Independent 8; Democrat and other not legible in the pie."
       },
       {
         "date": "1993-02-07",
@@ -62340,10 +62341,11 @@
       {
         "date": "1993-01-28",
         "firm": "Saulwick",
-        "pmNet": -16,
+        "pmNet": -12,
         "oppNet": -1,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 42,
+        "oppPpm": 35,
+        "sourceNote": "Age 1 Feb 1993 p4 (Age Poll of 27–28 Jan 1993): Keating approval 31, disapproval 43 (net -12; previously -16); preferred prime minister Keating 42, Hewson 35, undecided 23. Hewson net unchecked."
       },
       {
         "date": "1993-02-03",
