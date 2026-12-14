@@ -25834,13 +25834,14 @@
         "alp": 31,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 6,
         "dlp": null,
-        "oth": 21,
+        "oth": 15,
         "sample": 1000,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sourceNote": "Saulwick poll, 28 Sep 1993, 1,000 voters, SMH 4 Oct 1993 p4 (id 120099990) and Age 4 Oct 1993 p5: Labor 31, Coalition 48, Democrats 6, Independents 8, Other 6."
       },
       {
         "date": "1993-09-29",
@@ -62706,8 +62707,9 @@
         "firm": "Saulwick",
         "pmNet": -33,
         "oppNet": -15,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 37,
+        "oppPpm": 46,
+        "sourceNote": "SMH 4 Oct 1993 p4: preferred prime minister Keating 37, Hewson 46, unsure 17 (28 Sep 1993)."
       },
       {
         "date": "1993-09-29",

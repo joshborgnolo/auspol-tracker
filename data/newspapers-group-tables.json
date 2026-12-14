@@ -3036,6 +3036,106 @@
    "read": "Saulwick Age Poll (federal), 'Keating and team claw their way back'. Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 31, Lib/Nat 48; the small slices are not legible). Lib/Nat is not split. Same page: Keating approval 16 (very good 3, good 13), disapproval 49 (poor 20, very poor 30 in the chart), fair 32; Hewson approval 19, disapproval 34, fair 43. Text: preferred prime minister Hewson 53, Keating 33."
   },
   {
+   "id": "saulwick-1993-09-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1993-10-04",
+   "page": 4,
+   "newspapersId": 120099990,
+   "pdf": "Polls_SMH_1993-10-04_page-4.pdf",
+   "fieldwork": "28 September 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 31,
+    "liberal": 44,
+    "national": 5,
+    "coalition": 48,
+    "democrat": 6,
+    "independent": 8,
+    "other": 6
+   },
+   "groups": {
+    "Men": [
+     34,
+     44,
+     4,
+     48,
+     6,
+     8,
+     5
+    ],
+    "Women": [
+     28,
+     43,
+     6,
+     49,
+     7,
+     9,
+     7
+    ],
+    "18-24": [
+     44,
+     22,
+     4,
+     27,
+     3,
+     18,
+     9
+    ],
+    "25-39": [
+     35,
+     40,
+     5,
+     45,
+     6,
+     7,
+     8
+    ],
+    "40-54": [
+     28,
+     47,
+     5,
+     52,
+     7,
+     8,
+     5
+    ],
+    "55+": [
+     22,
+     57,
+     4,
+     62,
+     9,
+     5,
+     3
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Travel broadens PM's appeal, but Libs lead'. Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately under Coalition. Also performance of Keating as PM and Hewson as Leader of the Opposition by the same columns, and preferred PM Keating 37 / Hewson 46 / unsure 17 (men 40/46/14, women 34/47/20). Rows sum to 99-101 as printed."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
@@ -8164,6 +8264,14 @@
    "published": "1988-03-16",
    "page": 4,
    "note": "Saulwick Age Poll on economic feeling ('Voters feel the hard times'); no voting-intention table."
+  },
+  {
+   "published": "1993-09-06",
+   "page": 4,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 120094597,
+   "pdf": "Polls_SMH_1993-09-06_page-4.pdf",
+   "note": "Herald Saulwick Poll, 31 Aug and 1 Sep 1993, 1,000 voters ('Keating fails test when leadership qualities judged'): mean marks out of 10, Keating / Hewson / Labor voters on Keating / Coalition voters on Hewson: honesty 3.51 / 5.85 / 5.69 / 7.06; understanding ordinary people's needs 3.44 / 4.83 / 5.34 / 5.97; concern for the underprivileged 3.63 / 4.70 / 5.32 / 5.90; ability to manage the economy 3.69 / 5.34 / 5.98 / 6.80. Government as a whole 3.94. Text gives sex splits (women Keating honesty 3.42, men 3.59). Leader trait table, not a voting-intention table; same fieldwork as the Age Poll of 4 Sep 1993."
   }
  ]
 }
