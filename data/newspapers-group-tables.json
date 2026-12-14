@@ -6231,6 +6231,195 @@
    "read": "'Coalition maintains its lead despite Telstra sale doubts' (Election '96 page, first week of the campaign). Printed groups: by state, area, gender and age, with preferred prime minister by group (Keating 43, Howard 46 overall). The Jan 26-28 column of the same table is Labor 36, Coalition 50, 2PP 43/57. Also the Telstra-sale questions (support the sale of a third of Telstra 33, oppose 53). Stored AGB McNair rows of 26 Jan and 2 Feb 1996 match. Rows sum to 99-101 as printed."
   },
   {
+   "id": "agb-1996-02b",
+   "pollster": "AGB McNair",
+   "paper": "The Sydney Morning Herald",
+   "published": "1996-02-12",
+   "page": 7,
+   "newspapersId": 120396440,
+   "pdf": "Polls_SMH_1996-02-12_page-7.pdf",
+   "fieldwork": "9-11 February 1996",
+   "sample": 2075,
+   "method": "telephone",
+   "question": "Federal voting intention and leadership approval, Herald-AGB McNair Poll, by state, gender and age",
+   "dims": {
+    "state": [
+     "NSW",
+     "Vic",
+     "Qld",
+     "SA",
+     "WA"
+    ],
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "greens",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 36,
+    "coalition": 50,
+    "democrat": 5,
+    "greens": 4,
+    "independent": 3,
+    "other": 1
+   },
+   "groups": {
+    "NSW": [
+     34,
+     49,
+     5,
+     5,
+     4,
+     2
+    ],
+    "Vic": [
+     41,
+     49,
+     4,
+     2,
+     2,
+     1
+    ],
+    "Qld": [
+     32,
+     56,
+     4,
+     5,
+     3,
+     0
+    ],
+    "SA": [
+     36,
+     44,
+     12,
+     5,
+     2,
+     1
+    ],
+    "WA": [
+     32,
+     52,
+     5,
+     5,
+     6,
+     1
+    ],
+    "Men": [
+     37,
+     49,
+     5,
+     4,
+     3,
+     2
+    ],
+    "Women": [
+     35,
+     50,
+     6,
+     5,
+     3,
+     1
+    ],
+    "18-24": [
+     40,
+     43,
+     4,
+     7,
+     4,
+     1
+    ],
+    "25-39": [
+     42,
+     42,
+     5,
+     6,
+     3,
+     2
+    ],
+    "40-54": [
+     32,
+     54,
+     7,
+     4,
+     3,
+     1
+    ],
+    "55+": [
+     30,
+     59,
+     5,
+     1,
+     3,
+     1
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 44,
+     "coalition": 56
+    },
+    "NSW": {
+     "alp": 44,
+     "coalition": 56
+    },
+    "Vic": {
+     "alp": 47,
+     "coalition": 53
+    },
+    "Qld": {
+     "alp": 38,
+     "coalition": 62
+    },
+    "SA": {
+     "alp": 46,
+     "coalition": 54
+    },
+    "WA": {
+     "alp": 38,
+     "coalition": 62
+    },
+    "Men": {
+     "alp": 44,
+     "coalition": 56
+    },
+    "Women": {
+     "alp": 44,
+     "coalition": 56
+    },
+    "18-24": {
+     "alp": 51,
+     "coalition": 49
+    },
+    "25-39": {
+     "alp": 51,
+     "coalition": 49
+    },
+    "40-54": {
+     "alp": 40,
+     "coalition": 60
+    },
+    "55+": {
+     "alp": 35,
+     "coalition": 65
+    }
+   },
+   "read": "'Medicare fails to turn tide for ALP' (Election '96 page, week two). Printed columns March 1993 election, Jan 26-28, Feb 2-4, Feb 9-11, then by state, gender and age for the last; preferred PM by group (Keating 42, Howard 47 overall). The Feb 9-11 column of this table matches the stored AGB McNair row of 9 Feb 1996. Rows sum to 99-101 as printed."
+  },
+  {
    "id": "agb-1996-02",
    "pollster": "AGB McNair",
    "paper": "The Sydney Morning Herald",
