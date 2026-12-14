@@ -3336,6 +3336,86 @@
    "read": "Herald Saulwick Poll, 'Downer's rating falls in leadership poll' (lead on page 1, table on page 2). Printed columns Total, Men, Women, 18-24, 25-39, 40-54, 55+; Liberal and National shown separately. Also performance of Keating as Prime Minister and Downer as Leader of the Opposition by the same columns. Text: Keating preferred PM 53 (48 the previous month), Downer 30 (36); poll taken during the ALP national conference. Rows sum to 99-101 as printed."
   },
   {
+   "id": "saulwick-1994-10",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1994-10-29",
+   "page": 4,
+   "newspapersId": 123007159,
+   "pdf": "Polls_Age_1994-10-29_page-4.pdf",
+   "fieldwork": "25 and 26 October 1994",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": null,
+    "national": null,
+    "coalition": 42,
+    "democrat": 7,
+    "independent": 8,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     43,
+     null,
+     null,
+     40,
+     8,
+     6,
+     4
+    ],
+    "Women": [
+     35,
+     null,
+     null,
+     43,
+     7,
+     11,
+     5
+    ],
+    "Victoria": [
+     45,
+     null,
+     null,
+     40,
+     5,
+     5,
+     6
+    ],
+    "NSW": [
+     41,
+     null,
+     null,
+     37,
+     7,
+     11,
+     5
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'PM scared off Liberals' corporate backers: Robb' page with the poll charts; story on p3 (id 123007146, 'Vote puts Downer's leadership to test'). Printed columns Men, Women, Vic, NSW (the independent row is labelled Ind/Green); Total from the p3 text (Labor 39, Coalition 42, Democrats 7, Independents 8). Lib/Nat is not split. Women, Vic and NSW sum to 101 as printed. Chart 2PP Labor 49 / Coalition 51; Keating approval 31 and disapproval 32, Downer 11 and 46; preferred PM Keating 52, Downer 29."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
