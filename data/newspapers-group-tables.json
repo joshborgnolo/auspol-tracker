@@ -9840,6 +9840,14 @@
    "newspapersId": 121330088,
    "pdf": "Polls_SMH_1977-08-21_page-37.pdf",
    "note": "'Lib fear of early poll' continued: Gallup first-preference series April 1976 to August 1977 beside the 1966-75 election results; no group columns in this part (age and state differences in prose). Stored Gallup rows checked: Aug 1976 and Feb 1977 had the DLP folded into 'other'; split on this table."
+  },
+  {
+   "published": "1983-03-05",
+   "page": 14,
+   "paper": "The Age",
+   "newspapersId": 122129713,
+   "pdf": "Polls_Age_1983-03-05_page-14.pdf",
+   "note": "'What the polls show' series table (ANOP, Spectrum, McNair/APOP/Gallup, Morgan Gallup, Oct 1980 result); no group columns. Checked against stored rows: ANOP 28 Feb, Spectrum 23/27 Feb, Morgan 26-27 Feb and 3 Mar, Gallup 26-27 Feb match; ANOP 12-13 Feb now carries Democrats 4.5 and others 2. Gallup 12-13 Feb prints 51/43/6 but the stored row is 51/45/4 (kept: another source)."
   }
  ]
 }

@@ -1109,6 +1109,13 @@
       "seen": "2026-12-14",
       "source": "Filed after the download limit cleared: SMH 3 Oct 1994 p2, Age 29 Oct 1994 pp3-4, SMH 4 Feb, 7 Mar and 4 Apr 1994, Age 8 Feb 1994 p3 (republic), Age 13 Apr 1993 p6 (ailments, no vote table), SMH 1 Oct 1998 p12, SMH 7 Dec 1999 p9",
       "why": "Queue finished. New group tables: Saulwick Sep 1994 (sex, age), Oct 1994 (sex, state), Mar 1994 (sex, age), Mar 29-30 1994 (sex, age); ACNielsen 29 Sep 1998 (state, area, sex, age, 2PP) and 2-5 Dec 1999 (age, 2PP). SMH 4 Feb 1994 (Liberal-leader choice) and Age 8 Feb 1994 (republic) filed as non-voting tables. All stored 1997-98 ACNielsen rows that appear in the 1 Oct 1998 history table match it. Age Poll leader pages 1977 and 1981-82 were already filed as leaderTables (agepoll-1977-03 to agepoll-1982-09; the older lead listing them as not downloaded is stale). The '1976-77 by-age tables' item has no identified page: Age 24 Apr 1976 p4 is ABC coverage (not voting intention), the 1976-10 table has no age columns and 1977-09 has age. Still open: Age 29 Oct 1994 reports no leader table; 12 Oct 1989 and other Saulwick gaps in lead 117's older notes."
+    },
+    {
+      "house": "McNair Anderson/Gallup Feb 1983",
+      "seen": "2026-12-14",
+      "source": "The Age 5 Mar 1983 p14 (newspapers.com id 122129713)",
+      "why": "The Age's 'What the polls show' prints Gallup 12-13 Feb as ALP 51, Lib/NP 43, Democrats 6; the stored 13 Feb row is 51/45/4 (and a 6 Feb row 50/42/8 sits beside it). One of them mis-assigns a wave; needs the SMH or Bulletin print of the 12-13 Feb Gallup to settle. ANOP 12-13 Feb Democrats/others filled from the same table.",
+      "status": "open"
     }
   ]
 }
