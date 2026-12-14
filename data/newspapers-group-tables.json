@@ -6525,6 +6525,80 @@
     }
    },
    "read": "'Letters affair helps push Coalition ahead by 6%' (Election '96 page). Group columns are the final Feb 26-29 wave. The same table lists every Herald-AGB McNair wave: Jan 26-28 (Labor 36, Coalition 50, 2PP 43/57), Feb 2-4 (39/50, 45/55), Feb 9-11 (36/50, 44/56), Feb 16-18 (39/47, 47/53), Feb 23-25 (39/47, 47/53), Feb 26-27 (41/46, 48.5/51.5) and Feb 26-29 (39/47, 47/53), with the March 1993 election column (44.9/44.3) and preferred PM by wave and state; every stored AGB McNair row of January-February 1996 matches. Parramatta marginal-seat poll (Feb 28-29, 1,002 voters) on the same page. Rows sum to 99-100 as printed."
+  },
+  {
+   "id": "gallup-1980-09",
+   "pollster": "Gallup (Australian Public Opinion Polls)",
+   "paper": "The Sydney Morning Herald",
+   "published": "1980-09-21",
+   "page": 2,
+   "newspapersId": 123805805,
+   "pdf": "Polls_SMH_1980-09-21_page-2.pdf",
+   "fieldwork": "first two weekends of September 1980",
+   "sample": 1969,
+   "method": "face-to-face",
+   "question": "First preference vote by State, 'if a Federal election was held today'",
+   "dims": {
+    "state": [
+     "NSW",
+     "Vic",
+     "Qld",
+     "SA",
+     "WA",
+     "Tas"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 44,
+    "coalition": 46,
+    "democrat": 7,
+    "other": 3
+   },
+   "groups": {
+    "NSW": [
+     47,
+     44,
+     5,
+     4
+    ],
+    "Vic": [
+     42,
+     49,
+     5,
+     4
+    ],
+    "Qld": [
+     41,
+     50,
+     8,
+     1
+    ],
+    "SA": [
+     51,
+     36,
+     11,
+     2
+    ],
+    "WA": [
+     39,
+     53,
+     7,
+     1
+    ],
+    "Tas": [
+     47,
+     36,
+     12,
+     5
+    ]
+   },
+   "read": "'Libs inch ahead in the latest Gallup Poll' (Sun-Herald). Printed 'The voting state by state' table: Liberal-NCP, ALP, Australian Democrats, Others for all people and six States; DLP not split here (national DLP under 1). Smaller States carry wider error, as the paper says. Text adds that 18-24s gave the ALP 51 per cent (no full age table). Same page prints the Gallup first-preference series May 1978 to September 1980 beside the 1969-77 election results: all 18 Gallup rows stored for 1978-80 match it. Rows sum to 99-101 as printed."
   }
  ],
  "noGroupTable": [
