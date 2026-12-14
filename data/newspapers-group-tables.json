@@ -5912,6 +5912,106 @@
     }
    },
    "read": "Campaign 98 week five page. Group columns are the final (Sept 29) poll. One Nation is printed 'PH One Nation'; SA independent '<1' entered as 0. The same table carries the full ACNielsen series (Mar 1996 election, Oct 18 and Nov 23 1997, Feb 1, Mar 29, May 24, Jul 18, Aug 15, Sept 1, 9, 16, 23, 29 1998) with Howard and Beazley approval, preferred PM and 2PP; every stored 1997-98 ACNielsen row at those dates matches it (primaries, 2PP). Also a Senate polling table, leader approval ratings 1972-1998 and support for a 10% GST by wave; not filed here. Rows sum to 99-101 as printed."
+  },
+  {
+   "id": "acnielsen-1999-12",
+   "pollster": "ACNielsen",
+   "paper": "The Sydney Morning Herald",
+   "published": "1999-12-07",
+   "page": 9,
+   "newspapersId": 119734030,
+   "pdf": "Polls_SMH_1999-12-07_page-9.pdf",
+   "fieldwork": "2-5 December 1999",
+   "sample": 2066,
+   "method": "telephone",
+   "question": "Federal voting intention and leadership approval, by age",
+   "dims": {
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "greens",
+    "independent",
+    "one_nation",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "coalition": 42,
+    "democrat": 5,
+    "greens": 4,
+    "independent": 4,
+    "one_nation": 3,
+    "other": 2
+   },
+   "groups": {
+    "18-24": [
+     43,
+     38,
+     7,
+     5,
+     3,
+     2,
+     1
+    ],
+    "25-39": [
+     41,
+     40,
+     7,
+     5,
+     4,
+     1,
+     2
+    ],
+    "40-54": [
+     42,
+     40,
+     6,
+     4,
+     4,
+     3,
+     2
+    ],
+    "55+": [
+     37,
+     50,
+     3,
+     1,
+     4,
+     5,
+     1
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 51,
+     "coalition": 49
+    },
+    "18-24": {
+     "alp": 55,
+     "coalition": 45
+    },
+    "25-39": {
+     "alp": 54,
+     "coalition": 46
+    },
+    "40-54": {
+     "alp": 53,
+     "coalition": 47
+    },
+    "55+": {
+     "alp": 42,
+     "coalition": 58
+    }
+   },
+   "read": "Herald-ACNielsen poll, 'Voters support Timor tax, but boomers flinch'. Age columns 18-24, 25-39, 40-54, 55+; the October 1998 election column is Labor 40.1, Coalition 39.5, Democrat 5.1, Greens 2.1, One Nation 8.5, Other 4.7 (independents in Other). Same page: Howard approval 59 / disapproval 33, Beazley 54 / 35, preferred PM Howard 51, Beazley 36; republic question (57 support, 40 oppose); Timor levy by age. The stored ACNielsen row of 5 Dec 1999 matches (Labor 40, Coalition 42, Greens 4, One Nation 3, 2PP 51/49). Rows sum to 99-101 as printed."
   }
  ],
  "noGroupTable": [
