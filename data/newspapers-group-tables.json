@@ -5680,6 +5680,238 @@
     ]
    },
    "read": "Herald-AGB McNair table 'Coalition increases lead', by-state columns of the 26-29 February wave. Sample is approximate ('nearly 3,000', not printed in the table). Columns sum as printed (NSW 99, Vic 100, Qld 101, SA 101, WA 101). Printed two-party Labor/Coalition: total 47/53, NSW 47/53, Vic 53/47, Qld 39/61, SA 45/55, WA 45/55."
+  },
+  {
+   "id": "acnielsen-1998-09",
+   "pollster": "ACNielsen",
+   "paper": "The Sydney Morning Herald",
+   "published": "1998-10-01",
+   "page": 12,
+   "newspapersId": 119647531,
+   "pdf": "Polls_SMH_1998-10-01_page-12.pdf",
+   "fieldwork": "final week of the 1998 campaign (column headed Sept 29 1998)",
+   "sample": "not printed in this table",
+   "method": "telephone",
+   "question": "Federal voting and leadership approval, ACNielsen Poll: by state, by area, by gender, by age (Sept 29 column)",
+   "dims": {
+    "state": [
+     "NSW",
+     "Vic",
+     "Qld",
+     "SA",
+     "WA"
+    ],
+    "area": [
+     "City",
+     "Rural"
+    ],
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "greens",
+    "independent",
+    "one_nation",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "coalition": 42,
+    "democrat": 5,
+    "greens": 2,
+    "independent": 2,
+    "one_nation": 8,
+    "other": 1
+   },
+   "groups": {
+    "NSW": [
+     39,
+     41,
+     5,
+     2,
+     2,
+     9,
+     2
+    ],
+    "Vic": [
+     47,
+     43,
+     4,
+     2,
+     1,
+     3,
+     1
+    ],
+    "Qld": [
+     39,
+     38,
+     3,
+     1,
+     3,
+     14,
+     2
+    ],
+    "SA": [
+     35,
+     47,
+     10,
+     1,
+     0,
+     7,
+     1
+    ],
+    "WA": [
+     35,
+     48,
+     6,
+     3,
+     2,
+     6,
+     2
+    ],
+    "City": [
+     43,
+     40,
+     6,
+     2,
+     1,
+     7,
+     1
+    ],
+    "Rural": [
+     36,
+     46,
+     4,
+     2,
+     3,
+     9,
+     2
+    ],
+    "Men": [
+     38,
+     40,
+     6,
+     2,
+     3,
+     9,
+     1
+    ],
+    "Women": [
+     42,
+     43,
+     4,
+     2,
+     1,
+     6,
+     1
+    ],
+    "18-24": [
+     45,
+     32,
+     6,
+     4,
+     3,
+     9,
+     1
+    ],
+    "25-39": [
+     41,
+     39,
+     6,
+     3,
+     2,
+     8,
+     2
+    ],
+    "40-54": [
+     41,
+     44,
+     5,
+     1,
+     2,
+     6,
+     1
+    ],
+    "55+": [
+     37,
+     47,
+     4,
+     1,
+     1,
+     9,
+     1
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 50,
+     "coalition": 50
+    },
+    "NSW": {
+     "alp": 49,
+     "coalition": 51
+    },
+    "Vic": {
+     "alp": 53,
+     "coalition": 47
+    },
+    "Qld": {
+     "alp": 51,
+     "coalition": 49
+    },
+    "SA": {
+     "alp": 46,
+     "coalition": 54
+    },
+    "WA": {
+     "alp": 43,
+     "coalition": 57
+    },
+    "City": {
+     "alp": 52,
+     "coalition": 48
+    },
+    "Rural": {
+     "alp": 46,
+     "coalition": 54
+    },
+    "Men": {
+     "alp": 49,
+     "coalition": 51
+    },
+    "Women": {
+     "alp": 50,
+     "coalition": 50
+    },
+    "18-24": {
+     "alp": 59,
+     "coalition": 41
+    },
+    "25-39": {
+     "alp": 52,
+     "coalition": 48
+    },
+    "40-54": {
+     "alp": 48,
+     "coalition": 52
+    },
+    "55+": {
+     "alp": 45,
+     "coalition": 55
+    }
+   },
+   "read": "Campaign 98 week five page. Group columns are the final (Sept 29) poll. One Nation is printed 'PH One Nation'; SA independent '<1' entered as 0. The same table carries the full ACNielsen series (Mar 1996 election, Oct 18 and Nov 23 1997, Feb 1, Mar 29, May 24, Jul 18, Aug 15, Sept 1, 9, 16, 23, 29 1998) with Howard and Beazley approval, preferred PM and 2PP; every stored 1997-98 ACNielsen row at those dates matches it (primaries, 2PP). Also a Senate polling table, leader approval ratings 1972-1998 and support for a 10% GST by wave; not filed here. Rows sum to 99-101 as printed."
   }
  ],
  "noGroupTable": [
