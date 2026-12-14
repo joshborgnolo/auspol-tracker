@@ -1103,6 +1103,12 @@
       "source": "Age 4 Jul 1992 p4, 2 Mar 1999 p6, 22 May 1999 p40; SMH 4 May 1991 p7, 7 Jun 1999 p1, 22 Jul 1999 p4, 12 Oct 1999 p1 (downloaded, not hosted)",
       "why": "Read all seven. Only SMH 7 Jun 1999 carries a federal wave (ACNielsen, Labor 41, Coalition 40, 2PP 52/48), already stored as 1999-06-05 and matching. The rest are Victorian or NSW state polls, GST or republic questions, or comment. Filed the unfiled AGB McNair by-state table of 26-29 Feb 1996 (SMH 1 Mar 1996 p28) as an evidence entry.",
       "next": "Nothing further from these pages."
+    },
+    {
+      "house": "Saulwick 1993-94, ACNielsen 1998-99, Age Poll 1977/1981-82",
+      "seen": "2026-12-14",
+      "source": "Filed after the download limit cleared: SMH 3 Oct 1994 p2, Age 29 Oct 1994 pp3-4, SMH 4 Feb, 7 Mar and 4 Apr 1994, Age 8 Feb 1994 p3 (republic), Age 13 Apr 1993 p6 (ailments, no vote table), SMH 1 Oct 1998 p12, SMH 7 Dec 1999 p9",
+      "why": "Queue finished. New group tables: Saulwick Sep 1994 (sex, age), Oct 1994 (sex, state), Mar 1994 (sex, age), Mar 29-30 1994 (sex, age); ACNielsen 29 Sep 1998 (state, area, sex, age, 2PP) and 2-5 Dec 1999 (age, 2PP). SMH 4 Feb 1994 (Liberal-leader choice) and Age 8 Feb 1994 (republic) filed as non-voting tables. All stored 1997-98 ACNielsen rows that appear in the 1 Oct 1998 history table match it. Age Poll leader pages 1977 and 1981-82 were already filed as leaderTables (agepoll-1977-03 to agepoll-1982-09; the older lead listing them as not downloaded is stale). The '1976-77 by-age tables' item has no identified page: Age 24 Apr 1976 p4 is ABC coverage (not voting intention), the 1976-10 table has no age columns and 1977-09 has age. Still open: Age 29 Oct 1994 reports no leader table; 12 Oct 1989 and other Saulwick gaps in lead 117's older notes."
     }
   ]
 }
