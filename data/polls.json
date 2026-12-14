@@ -24988,7 +24988,8 @@
         "onp": null,
         "oth": 14,
         "tpp_lnp": null,
-        "tpp_alp": null
+        "tpp_alp": null,
+        "sourceNote": "Herald Saulwick Poll, Wednesday 10 February 1993, SMH 12 Feb 1993 p1 (id 829130993): Labor 37, Liberal 44, National 5, Democrats 5, Independents 7, Other 2; group table hosted."
       },
       {
         "date": "1993-02-13",
@@ -62366,8 +62367,9 @@
         "firm": "Saulwick",
         "pmNet": -15,
         "oppNet": -3,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 41,
+        "oppPpm": 43,
+        "sourceNote": "SMH 12 Feb 1993 p1 (Herald Saulwick Poll, 10 Feb 1993): preferred prime minister Hewson 43, Keating 41."
       },
       {
         "date": "1993-02-13",

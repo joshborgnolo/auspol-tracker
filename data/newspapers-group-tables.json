@@ -4497,6 +4497,128 @@
     ]
    },
    "read": "Saulwick Age Poll (federal), 'GST poses threat to Liberals', in the Election '93 pages. Printed table columns Total, M, F; the 11 per cent of undecided voters are distributed in proportion to party support. Lib/Nat is not split. Men sum to 99 as printed. The same page prints 'How voters feel about Fightback and the GST' (now against November 1991): better off 25/38, worse off 45/27, no difference 19/23; good for country 41/56, not good 44/26; favour GST 39/51, oppose 48/32."
+  },
+  {
+   "id": "saulwick-1993-02-herald",
+   "pollster": "Saulwick",
+   "paper": "The Sydney Morning Herald",
+   "published": "1993-02-12",
+   "page": 1,
+   "newspapersId": 829130993,
+   "pdf": "Saulwick_SMH_1993-02-12_page-1.pdf",
+   "fieldwork": "Wednesday 10 February 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How Australia would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18-24",
+     "25-39",
+     "40-54",
+     "55+"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 37,
+    "liberal": 44,
+    "national": 5,
+    "coalition": 49,
+    "democrat": 5,
+    "independent": 7,
+    "other": 2
+   },
+   "groups": {
+    "Men": [
+     37,
+     44,
+     3,
+     47,
+     6,
+     8,
+     3
+    ],
+    "Women": [
+     37,
+     45,
+     6,
+     50,
+     5,
+     7,
+     2
+    ],
+    "18-24": [
+     42,
+     35,
+     5,
+     40,
+     7,
+     9,
+     3
+    ],
+    "25-39": [
+     43,
+     37,
+     3,
+     41,
+     6,
+     7,
+     3
+    ],
+    "40-54": [
+     32,
+     47,
+     6,
+     53,
+     5,
+     8,
+     2
+    ],
+    "55+": [
+     30,
+     56,
+     5,
+     60,
+     4,
+     5,
+     1
+    ],
+    "Victoria": [
+     36,
+     50,
+     2,
+     52,
+     4,
+     5,
+     3
+    ],
+    "NSW": [
+     40,
+     38,
+     5,
+     43,
+     4,
+     12,
+     1
+    ]
+   },
+   "read": "Herald Saulwick Poll, 'Poll, jobs boost Hewson' (front page), the Herald's own poll the Age's Saulwick Age Poll tables mirror. Printed columns Total, Women, Men, 18-24, 25-39, 40-54, 55+, NSW, Vic with Liberals and Nationals shown separately; the printed Coalition line is the sum. Rows sum to 100-101 as printed. Text: preferred prime minister Hewson 43, Keating 41."
   }
  ],
  "noGroupTable": [
