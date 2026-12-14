@@ -9734,6 +9734,38 @@
    "newspapersId": 121727668,
    "pdf": "Polls_SMH_2001-10-30_page-8.pdf",
    "note": "Herald/ACNielsen 26-28 Oct 2001: series table Aug-Oct 2001 with approval and preferred PM; no group columns. Stored 28 Oct row matches (38/46, 2PP 48)."
+  },
+  {
+   "published": "2001-10-23",
+   "page": 8,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121733899,
+   "pdf": "Polls_SMH_2001-10-23_page-8.pdf",
+   "note": "Herald/ACNielsen 18-21 Oct 2001: series table with approval and preferred PM; age and sex differences only in prose. Stored 21 Oct row matches (39/45, 2PP 49)."
+  },
+  {
+   "published": "2001-11-12",
+   "page": 4,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 829136825,
+   "pdf": "Polls_SMH_2001-11-12_page-4.pdf",
+   "note": "Post-election final polls v count (Newspoll 53/47, ACNielsen 52/48, Morgan 45.5/54.5, result 50.3/49.7); no group columns."
+  },
+  {
+   "published": "2001-04-07",
+   "page": 4,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121443721,
+   "pdf": "Polls_SMH_2001-04-07_page-4.pdf",
+   "note": "Democrat leadership change page; no poll on it (searched hit was the keyword only)."
+  },
+  {
+   "published": "1977-08-21",
+   "page": 37,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121330088,
+   "pdf": "Polls_SMH_1977-08-21_page-37.pdf",
+   "note": "'Lib fear of early poll' continued: Gallup first-preference series April 1976 to August 1977 beside the 1966-75 election results; no group columns in this part (age and state differences in prose). Stored Gallup rows checked: Aug 1976 and Feb 1977 had the DLP folded into 'other'; split on this table."
   }
  ]
 }
