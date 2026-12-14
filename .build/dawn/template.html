@@ -1153,12 +1153,15 @@ const laneYs=Q=>[...Q.lines.flatMap(l=>l.pts.map(q=>q.y)),...Q.bands.flatMap(b=>
    Within one run of a term only, so never across an election or a quarter nobody polled; a count at a
    term's end stays where it is and the line bends to meet it. Held inside the neighbours' own range, so a
    thin stretch can't send the fitted line past every month it was fitted to */
+/* a point that stays where it is: an election's count, or a group's modelled value on election day (each side of an
+   election holds the same figure, so pinning it is what makes the two terms' lines meet) */
+const pin=p=>!!p.count||p.estAt!=null;
 function smoothRun(pts,sm){
   if(!sm||pts.length<3)return pts;
   const w0=pts.map(p=>p.ci>0?1/(p.ci*p.ci):null),wmax=Math.max(1e-9,...w0.filter(w=>w!=null));
-  const W=w0.map((w,i)=>pts[i].count?4*wmax:w??wmax);
+  const W=w0.map((w,i)=>pin(pts[i])?4*wmax:w??wmax);
   return pts.map(p=>{
-    if(p.count)return p;
+    if(pin(p))return p;
     let S0=0,S1=0,S2=0,T0=0,T1=0,lo=Infinity,hi=-Infinity;
     for(let j=0;j<pts.length;j++){const d=pts[j].x-p.x;if(Math.abs(d)>3*sm)continue;
       const k=Math.exp(-.5*(d/sm)**2)*W[j];S0+=k;S1+=k*d;S2+=k*d*d;T0+=k*pts[j].y;T1+=k*d*pts[j].y;
