@@ -147,8 +147,9 @@ for (const c of A.cycles) {
     "cohort lines print their OTH cell (the feed's party vocabulary)");
   assert.ok(/Undecided [0-9.]+%\./.test(feed),
     "the printed 'Undecided N%.' sentence survives (a clause, not a cell)");
-  assert.ok(feed.includes("2025 dnr voters now:"),
-    "the didn't-vote cohort keeps its printed group label");
+  /* any cohort: the didn't-vote one comes and goes with the waves in the feed's window */
+  assert.ok(/2025 [^:<]+ voters now:/.test(feed),
+    "past-vote cohorts keep their printed group labels");
 }
 
 // ---- T7: the changelog page is a full-share citizen ---------------------------------------
@@ -270,7 +271,9 @@ for (const c of A.cycles) {
 // ---- Newspoll's 2PMP is not the traditional preferred-PM chart pair ---------------
 for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", A.pollsterTable]]) {
   const p = rows.find((q) => q.pollster === "Newspoll" && q.released === "2026-11-19");
-  assert.ok(p, `${label} carries the latest Newspoll`);
+  /* Latest polls keeps only each house's newest release, so this wave leaves it */
+  if (!p && label === "Latest polls") continue;
+  assert.ok(p, `${label} carries the 19 November Newspoll`);
   const twoPmp = p.ppmSets.find((s) => s.label === "Two-PM preferred");
   assert.ok(twoPmp, `${label} names the separate forced-choice contest`);
   assert.deepEqual([twoPmp.alb, twoPmp.taylor, twoPmp.unc], [47, 53, 0], `${label} reports the article's 53–47 2PMP result`);

@@ -492,7 +492,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(expected.test(note), "today's note follows first preferences and the two-party share for either party, above or below 50: total=" + two + ", note=" + note);
   D.nowShares = { ...D.nowShares, alp: 24, lnp: 26 };
   ok(/^Preferences turn Labor’s 2\.0-point deficit against the Coalition on first preferences into a/.test(flowNote(D, "lnp", 52)), "a deficit turned: " + flowNote(D, "lnp", 52));
-  ok(/inside the ±/.test(flowNote(D0, "lnp", 50.6)) === (verdicts(D0).lnp.who === null), "inside the margin exactly when the verdict is level");
+  /* 50.6 prints as a 1.2-point lead, whatever today's own two-party figure is */
+  ok(/inside the ±/.test(flowNote(D0, "lnp", 50.6)) === (1.2 <= verdicts(D0).lnp.margin), "inside the margin exactly when the printed lead is within it");
 }
 
 /* ---- 3. the built page --------------------------------------------------- */
