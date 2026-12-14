@@ -6926,6 +6926,24 @@
       },
       "assimilated": true,
       "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html"
+    },
+    {
+      "date": "2026-12-10",
+      "published": "2026-12-13T20:00",
+      "dateStart": "2026-12-07",
+      "pollster": "Newspoll",
+      "client": "The Australian",
+      "sample": 1232,
+      "alp": 25,
+      "lnp": 26,
+      "grn": 15,
+      "onp": 26,
+      "ind": 8,
+      "oth": null,
+      "tpp_alp": null,
+      "tpp_lnp": null,
+      "undecidedLeaner": 4,
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-record-low-as-coalition-begins-major-comeback/news-story/69e925497ccdb0ac99f8d89446681fa6"
     }
   ],
   "ppm": [
@@ -7880,6 +7898,20 @@
       "han": 26,
       "extra": null,
       "assimilated": true
+    },
+    {
+      "date": "2026-12-10",
+      "firm": "Newspoll",
+      "alb": 42,
+      "opp": 30,
+      "oppName": "Taylor",
+      "han": 28,
+      "extra": [
+        {
+          "alb": 39,
+          "opp": 44
+        }
+      ]
     }
   ],
   "approval": [
@@ -10121,6 +10153,28 @@
         }
       },
       "assimilated": true
+    },
+    {
+      "date": "2026-12-10",
+      "firm": "Newspoll",
+      "alb": -31,
+      "opp": -4,
+      "oppName": "Taylor",
+      "han": 0,
+      "detail": {
+        "alb": {
+          "app": 33,
+          "dis": 64
+        },
+        "opp": {
+          "app": 39,
+          "dis": 43
+        },
+        "han": {
+          "app": 48,
+          "dis": 48
+        }
+      }
     }
   ],
   "ppmHeadToHead": [

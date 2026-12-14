@@ -3,10 +3,20 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 49.1
+      "alp": 48.6
     },
-    "imp": 49.1,
-    "pub": 47.1,
+    "lead2pp": {
+      "alp_lnp": {
+        "basis": "imp",
+        "alp": 48.6
+      },
+      "alp_on": {
+        "basis": "imp",
+        "alp": 49.7
+      }
+    },
+    "imp": 48.6,
+    "pub": 47,
     "on": 49.7,
     "momSig": true,
     "flows": {
@@ -226,7 +236,8 @@
       "2026-11-29|Roy Morgan",
       "2026-12-01|YouGov",
       "2026-12-03|RedBridge/Accent",
-      "2026-12-05|Resolve"
+      "2026-12-05|Resolve",
+      "2026-12-10|Newspoll"
     ],
     "moves": {
       "lnp|education|University": 1,
@@ -234,10 +245,8 @@
       "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
-      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
-      "onp|location|Provincial": -1,
       "onp|state|WA": -1,
       "oth|age|18–34": 1,
       "oth|generation|Gen Z": 1
@@ -257,7 +266,7 @@
         "setLabel": "By housing",
         "model": true,
         "r0": 0.69,
-        "r1": 0.59
+        "r1": 0.6
       },
       "lnp|state|Qld": {
         "party": "lnp",
@@ -283,21 +292,13 @@
         "r0": 1.31,
         "r1": 1.12
       },
-      "onp|education|University": {
-        "party": "onp",
-        "group": "University",
-        "setLabel": "Education",
-        "model": true,
-        "r0": 0.54,
-        "r1": 0.64
-      },
       "onp|generation|Gen Z": {
         "party": "onp",
         "group": "Gen Z",
         "setLabel": "By generation",
         "model": true,
         "r0": 0.28,
-        "r1": 0.47
+        "r1": 0.46
       },
       "onp|location|Inner metro": {
         "party": "onp",
@@ -306,14 +307,6 @@
         "model": true,
         "r0": 0.55,
         "r1": 0.69
-      },
-      "onp|location|Provincial": {
-        "party": "onp",
-        "group": "Provincial",
-        "setLabel": "By location",
-        "model": true,
-        "r0": 1.25,
-        "r1": 1.05
       },
       "onp|state|WA": {
         "party": "onp",
@@ -337,42 +330,42 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.71,
-        "r1": 1.16
+        "r1": 1.15
       }
     },
     "prim": {
-      "alp": 25.3,
-      "grn": 13.3,
-      "lnp": 25.4,
-      "onp": 26.3,
-      "oth": 9.8
+      "alp": 25,
+      "grn": 13.4,
+      "lnp": 26.6,
+      "onp": 25.4,
+      "oth": 9.6
     },
     "leaders": {
-      "alb_fav": -25,
-      "alb_net": -25,
-      "hanson_fav": -2.1,
-      "hanson_net": 1.5,
-      "taylor_fav": 6.2,
-      "taylor_net": 0.6
+      "alb_fav": -25.6,
+      "alb_net": -25.6,
+      "hanson_fav": -0.9,
+      "hanson_net": 3,
+      "taylor_fav": 7,
+      "taylor_net": 1.5
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
         "Essential": -0.4,
-        "Fox & Hedgehog": -0.8,
+        "Fox & Hedgehog": -0.9,
         "Freshwater": -0.5,
-        "Newspoll": 1.7,
+        "Newspoll": 1.6,
         "RedBridge/Accent": -0.3,
-        "Resolve": 0.1,
+        "Resolve": 0.2,
         "Roy Morgan": 0.8,
-        "Spectre Strategy": -1.1,
-        "YouGov": 0.4
+        "Spectre Strategy": -1.2,
+        "YouGov": 0.5
       }
     },
     "dir": {
-      "right": 23.2,
-      "wrong": 62.1,
+      "right": 23.1,
+      "wrong": 62.2,
       "net": -39
     },
     "issLead": {
@@ -397,15 +390,13 @@
     },
     "sig": {
       "iss|climate|alp": -1,
-      "iss|economy|alp": 1,
-      "iss|health|alp": -1,
-      "prim|alp": -1
+      "prim|alp": -1,
+      "prim|lnp": 1
     },
     "sigMeta": {
       "iss|climate|alp": "Labor’s share as the best party on climate change",
-      "iss|economy|alp": "Labor’s share as the best party on economic management",
-      "iss|health|alp": "Labor’s share as the best party on health",
-      "prim|alp": "Labor’s primary vote"
+      "prim|alp": "Labor’s primary vote",
+      "prim|lnp": "the Coalition’s primary vote"
     },
     "conf": {
       "business": 72.1,
@@ -1467,6 +1458,43 @@
       "label": "8 Dec 2026",
       "kind": "conf",
       "text": "Economic sentiment: Roy Morgan business confidence 81.7 → 72.1; NAB business confidence −15 → −19."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "poll",
+      "text": "Newspoll (fieldwork 7–10 Dec, n=1,232) added — the two-party preferred estimate moved 49.1 → 48.6 (Labor v the Coalition, implied flows). Primary votes: Labor 25.3 → 25.0, the Coalition 25.4 → 26.6, One Nation 26.3 → 25.4, the Greens 13.3 → 13.4, others 9.8 → 9.6. Leader ratings: Albanese’s net approval −25.0 → −25.6, Albanese’s net favourability −25.0 → −25.6, Taylor’s net approval +0.6 → +1.5, Taylor’s net favourability +6.2 → +7.0, Hanson’s net approval +1.5 → +3.0, Hanson’s net favourability −2.1 → −0.9. National direction: right track 23.2 → 23.1, wrong track 62.1 → 62.2 (net −39.0 → −39.0). House effect (Labor v the Coalition, implied flows; positive leans Labor): Newspoll +1.7 → +1.6.",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-record-low-as-coalition-begins-major-comeback/news-story/69e925497ccdb0ac99f8d89446681fa6"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "The rise in the Coalition’s primary vote over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month rise in Labor’s share as the best party on economic management is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month fall in Labor’s share as the best party on health is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) no longer show a significant move toward One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "Provincial voters (by location) no longer show a significant move away from One Nation relative to all voters since polling day."
     }
   ]
 }

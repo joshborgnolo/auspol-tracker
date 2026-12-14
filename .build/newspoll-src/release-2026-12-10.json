@@ -1,0 +1,211 @@
+{
+  "cluster": [
+    {
+      "client": "The Australian",
+      "url": "https://infogram.com/federal-newspoll-regular-1h7v4pdj7oj184k",
+      "title": "Infogram live project",
+      "pubIso": "2026-12-13",
+      "reader": "structured Infogram feed",
+      "figures": {
+        "date": "2026-12-10",
+        "dateStart": null,
+        "alp": 25,
+        "lnp": 26,
+        "grn": 15,
+        "onp": 26,
+        "ind": 8,
+        "tpp_alp": null,
+        "tpp_lnp": null,
+        "ppmA": 39,
+        "ppmO": 44,
+        "pmNet": -31,
+        "oppNet": -4,
+        "undecidedLeaner": 4
+      },
+      "missing": [],
+      "refreshed": "2026-12-14T02:17:47.914Z"
+    },
+    {
+      "client": "The Australian",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-record-low-as-coalition-begins-major-comeback/news-story/69e925497ccdb0ac99f8d89446681fa6",
+      "title": "Newspoll: Anthony Albanese’s Labor hits record low as Coalition begins major comeback",
+      "pubIso": "2026-12-13",
+      "reader": "matilda on user-supplied publisher text",
+      "figures": {
+        "date": "2026-12-10",
+        "dateStart": "2026-12-07",
+        "sample": 1232,
+        "oppSurname": "taylor",
+        "alp": 25,
+        "lnp": 26,
+        "grn": 15,
+        "onp": 26,
+        "pmApp": 33,
+        "pmDis": 64,
+        "pmNet": -31
+      },
+      "missing": [
+        "ind",
+        "oth",
+        "tpp_alp",
+        "oppApp",
+        "oppDis",
+        "oppNet",
+        "hanApp",
+        "hanDis",
+        "hanNet",
+        "ppmA",
+        "ppmO",
+        "ppm3A",
+        "ppm3O",
+        "ppm3H",
+        "ppm2A",
+        "ppm2O"
+      ],
+      "verdict": {
+        "alp": "quoted",
+        "lnp": "quoted",
+        "grn": "quoted",
+        "onp": "quoted",
+        "ind": "not stated",
+        "oth": "not stated",
+        "tpp_alp": "not stated",
+        "pmApp": "quoted; earlier figure matches the previous Newspoll",
+        "pmDis": "quoted; earlier figure matches the previous Newspoll",
+        "pmNet": "satisfied − dissatisfied (net not stated)",
+        "oppApp": "not stated",
+        "oppDis": "not stated",
+        "oppNet": "not stated",
+        "hanApp": "not stated",
+        "hanDis": "not stated",
+        "hanNet": "not stated",
+        "ppmA": "not stated",
+        "ppmO": "not stated",
+        "ppm3A": "not stated",
+        "ppm3O": "not stated",
+        "ppm3H": "not stated",
+        "ppm2A": "not stated",
+        "ppm2O": "not stated"
+      }
+    },
+    {
+      "client": "AAP",
+      "url": "https://aapnews.aap.com.au/news/tide-turns-for-coalition-as-labor-hits-new-low-in-poll",
+      "title": "Labor falls to 40-year low in poll as coalition rallies",
+      "pubIso": "2026-12-13",
+      "reader": "matilda",
+      "figures": {
+        "sample": 1232,
+        "lnp": 26,
+        "onp": 26,
+        "pmNet": -31,
+        "oppNet": -4
+      },
+      "missing": [
+        "fieldwork window",
+        "alp",
+        "grn",
+        "others bucket"
+      ],
+      "verdict": {
+        "lnp": "quoted",
+        "onp": "quoted",
+        "pmNet": "quoted; earlier figure matches the previous Newspoll",
+        "oppNet": "quoted"
+      }
+    },
+    {
+      "client": "The Poll Bludger",
+      "url": "https://www.pollbludger.net/2026/12/13/newspoll-labor-25-coalition-26-one-nation-26-open-thread/",
+      "title": "Newspoll: Labor 25, Coalition 26, One Nation 26 (open thread)",
+      "pubIso": "2026-12-13",
+      "reader": "matilda",
+      "figures": {
+        "alp": 25,
+        "lnp": 26,
+        "grn": 15,
+        "onp": 26,
+        "pmApp": 33,
+        "pmDis": 64,
+        "hanApp": 48,
+        "hanDis": 48,
+        "ppm3A": 42,
+        "ppm3O": 30,
+        "ppm3H": 28,
+        "pmNet": -31,
+        "hanNet": 0
+      },
+      "quarantinedFigures": {
+        "oppApp": 39,
+        "oppDis": 42,
+        "oppNet": -3
+      },
+      "missing": [
+        "others bucket",
+        "fieldwork window",
+        "sample"
+      ],
+      "verdict": {
+        "alp": "quoted",
+        "lnp": "quoted",
+        "grn": "quoted",
+        "onp": "quoted",
+        "pmApp": "quoted",
+        "pmDis": "quoted",
+        "hanApp": "quoted",
+        "hanDis": "quoted",
+        "ppm3A": "quoted",
+        "ppm3O": "quoted",
+        "ppm3H": "quoted"
+      }
+    },
+    {
+      "client": "The West Australian",
+      "url": "https://thewest.com.au/politics/federal-politics/australian-politics-live-updates-albo-would-lose-election-if-held-today-c-23294019",
+      "title": "Australian politics live updates",
+      "pubIso": "2026-12-13",
+      "reader": "quoted source text",
+      "figures": {
+        "oppApp": 39,
+        "oppDis": 43,
+        "oppNet": -4
+      },
+      "evidence": "Meanwhile, 43 per cent of voters were dissatisfied with Mr Taylor’s performance compared with 39 per cent who were satisfied and 18 per cent uncommitted."
+    }
+  ],
+  "merged": {
+    "conflicts": [],
+    "date": "2026-12-10",
+    "dateStart": "2026-12-07",
+    "alp": 25,
+    "lnp": 26,
+    "grn": 15,
+    "onp": 26,
+    "ind": 8,
+    "oth": null,
+    "tpp_alp": null,
+    "tpp_lnp": null,
+    "pmNet": -31,
+    "oppNet": -4,
+    "pmApp": 33,
+    "pmDis": 64,
+    "oppApp": 39,
+    "oppDis": 43,
+    "ppmA": 39,
+    "ppmO": 44,
+    "ppmH": null,
+    "hanNet": 0,
+    "hanApp": 48,
+    "hanDis": 48,
+    "ppm3A": 42,
+    "ppm3H": 28,
+    "ppm3O": 30,
+    "sample": 1232,
+    "undecidedLeaner": 4
+  },
+  "adjudications": [
+    "The Poll Bludger's Taylor 39% satisfied / 42% dissatisfied split was quarantined: the structured Infogram and AAP both report net -4, while The West Australian's Newspoll report gives 39% / 43%. Its Hanson 48% / 48% split reconciles exactly with the previous 45% / 49% and the quoted +3 / -1 movement, so it was retained.",
+    "No current-wave static Infogram figures were merged: embed 8b461452-4d45-46fc-8d8f-d1c761a4932e is still the October 26-29 wave.",
+    "No 2PP, forced-choice 2PMP, effective sample or methodology URL was inferred."
+  ]
+}
