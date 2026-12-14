@@ -27023,7 +27023,8 @@
         "oth": 17,
         "sample": 1000,
         "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
+        "tpp_alp": 51.5,
+        "sourceNote": "Age Poll of 29–30 Nov 1994 (n 1,000, telephone), Age 3 Dec 1994 p6: Labor 40, Liberal/National 43, Democrats 5, Independents/Greens 9, Other 3; two-party 51.5/48.5."
       },
       {
         "date": "1994-12-04",
@@ -63211,8 +63212,9 @@
         "firm": "Saulwick",
         "pmNet": 0,
         "oppNet": -40,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 52,
+        "oppPpm": 24,
+        "sourceNote": "Age Poll of 29–30 Nov 1994 (n 1,000, telephone), Age 3 Dec 1994 p6: Keating approval 31, disapproval 31; Downer 12 and 52; preferred prime minister Keating 52, Downer 24, don't know 24."
       },
       {
         "date": "1994-12-04",
