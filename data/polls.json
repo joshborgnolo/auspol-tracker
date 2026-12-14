@@ -25565,18 +25565,20 @@
         "tpp_alp": 51.5
       },
       {
-        "date": "1993-07-01",
+        "date": "1993-06-30",
         "firm": "Saulwick",
         "lnp": 47,
         "alp": 39,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 3,
         "dlp": null,
-        "oth": 14,
+        "oth": 11,
         "tpp_lnp": null,
         "tpp_alp": null,
-        "primaryOnly": true
+        "primaryOnly": true,
+        "sample": 1000,
+        "sourceNote": "Saulwick Age Poll, 30 June 1993, 1,000 voters, Age 5 Jul 1993 p6 (id 121092455): Labor 39, Liberal/National 47, Democrats 3, Independents 7, Other 4. Previously dated 1 July (approximate); fieldwork date is printed."
       },
       {
         "date": "1993-07-07",
@@ -62581,12 +62583,13 @@
         "oppPpm": 30
       },
       {
-        "date": "1993-07-01",
+        "date": "1993-06-30",
         "firm": "Saulwick",
         "pmNet": -20,
         "oppNet": -26,
-        "pmPpm": null,
-        "oppPpm": null
+        "pmPpm": 45,
+        "oppPpm": 40,
+        "sourceNote": "Age 5 Jul 1993 p6: Keating approval 23, Hewson 18; preferred prime minister Keating 45, Hewson 40 (30 June 1993)."
       },
       {
         "date": "1993-07-07",

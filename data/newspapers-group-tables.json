@@ -2716,6 +2716,86 @@
    "read": "Lib/Nat only. Age Poll after the March 1993 election. Men and Women sum to 101 as printed."
   },
   {
+   "id": "saulwick-1993-07",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-07-05",
+   "page": 6,
+   "newspapersId": 121092455,
+   "pdf": "Polls_Age_1993-07-05_page-6.pdf",
+   "fieldwork": "30 June 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "area": [
+     "Melbourne",
+     "Other"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 39,
+    "liberal": null,
+    "national": null,
+    "coalition": 47,
+    "democrat": 3,
+    "independent": 7,
+    "other": 4
+   },
+   "groups": {
+    "Men": [
+     41,
+     null,
+     null,
+     46,
+     3,
+     6,
+     4
+    ],
+    "Women": [
+     37,
+     null,
+     null,
+     47,
+     3,
+     8,
+     5
+    ],
+    "Melbourne": [
+     39,
+     null,
+     null,
+     49,
+     1,
+     6,
+     3
+    ],
+    "Other": [
+     43,
+     null,
+     null,
+     41,
+     3,
+     7,
+     4
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'Libs push ahead in the minds of voters'. Printed columns Men, Women, Melb., Other (Melbourne against the rest of Australia); Total from the pie chart (Labor 39, Lib/Nat 47, Dem 3, Ind 7, Other 4). Lib/Nat is not split. Text: under-40s Labor 44 v 40, over-40s Coalition 52 v 35; Keating approval 23, Hewson 18; preferred prime minister Keating 45 (49 after the election), Hewson 40 (36); men prefer Keating 50-38, women Hewson 43-39."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
