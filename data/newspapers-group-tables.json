@@ -2636,6 +2636,86 @@
    "read": "Lib/Nat only. Age Poll after the March 1993 election. Men and Women sum to 101 as printed."
   },
   {
+   "id": "saulwick-1994-11",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1994-12-03",
+   "page": 6,
+   "newspapersId": 123064665,
+   "pdf": "Polls_Age_1994-12-03_page-6.pdf",
+   "fieldwork": "29 and 30 November 1994",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "liberal": null,
+    "national": null,
+    "coalition": 43,
+    "democrat": 5,
+    "independent": 9,
+    "other": 3
+   },
+   "groups": {
+    "Men": [
+     43,
+     null,
+     null,
+     43,
+     5,
+     10,
+     3
+    ],
+    "Women": [
+     36,
+     null,
+     null,
+     45,
+     5,
+     11,
+     3
+    ],
+    "Victoria": [
+     44,
+     null,
+     null,
+     41,
+     8,
+     4,
+     4
+    ],
+    "NSW": [
+     43,
+     null,
+     null,
+     39,
+     1,
+     14,
+     3
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'Downer deflects difficult questions'. Printed table columns Men, Women, Vic, NSW; Total column read from the pie chart (Labor 40, Lib/Nat 43, Dem 5, Ind/Green 9, Other 3). The Independent column is the printed Ind/Green line. Lib/Nat is not split. Men sum to 104 and Victoria to 101 as printed. Same page: leader approval Keating 31/31, Downer 12/52; Liberal leadership preference by sex, party and state (Howard 42, Costello 26, Downer 18, don't know 14); preferred PM Keating 52, Downer 24."
+  },
+  {
    "id": "acnielsen-2000-02",
    "pollster": "ACNielsen",
    "paper": "The Sydney Morning Herald",
