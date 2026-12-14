@@ -2876,6 +2876,86 @@
    "read": "Saulwick Age Poll (federal), 'Support drops for main parties, poll finds'. Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 36, Lib/Nat 45, Dem 5, Other 5; the independent slice is not legible, about 9 by remainder). Lib/Nat is not split. Rows sum to 100-101 as printed. Text: Keating approval 20 (very good 5, good 15), disapproval 47 (poor 19, very poor 28), fair 31; Hewson approval 15, disapproval 46, fair 38; preferred prime minister Keating 44, Hewson 40."
   },
   {
+   "id": "saulwick-1993-09",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-09-04",
+   "page": 4,
+   "newspapersId": 120741826,
+   "pdf": "Polls_Age_1993-09-04_page-4.pdf",
+   "fieldwork": "31 August and 1 September 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 26,
+    "liberal": null,
+    "national": null,
+    "coalition": 49,
+    "democrat": null,
+    "independent": null,
+    "other": 5
+   },
+   "groups": {
+    "Men": [
+     27,
+     null,
+     null,
+     49,
+     11,
+     9,
+     4
+    ],
+    "Women": [
+     26,
+     null,
+     null,
+     49,
+     12,
+     8,
+     6
+    ],
+    "Victoria": [
+     37,
+     null,
+     null,
+     45,
+     10,
+     6,
+     2
+    ],
+    "NSW": [
+     24,
+     null,
+     null,
+     52,
+     11,
+     10,
+     4
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'Voters vent their anger on Labor' (the Age's Saturday front-page follow). Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 26, Lib/Nat 49, Other 5; the Democrat and Independent slices are not legible and do not sum with the table, so left blank). Lib/Nat is not split. Women and NSW sum to 101 as printed. Same page: Keating approval 14 (very good 3, good 11), disapproval 57 (poor 23, very poor 34), fair 28; Hewson approval 26 (4, 22), disapproval 37 (26, 11), fair 36. Labor 'down 10 points' per the Canberra Times report already cited on the poll row."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
