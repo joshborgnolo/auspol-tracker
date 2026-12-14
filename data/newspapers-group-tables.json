@@ -2953,7 +2953,7 @@
      4
     ]
    },
-   "read": "Saulwick Age Poll (federal), 'Voters vent their anger on Labor' (the Age's Saturday front-page follow). Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 26, Lib/Nat 49, Other 5; the Democrat and Independent slices are not legible and do not sum with the table, so left blank). Lib/Nat is not split. Women and NSW sum to 101 as printed. Same page: Keating approval 14 (very good 3, good 11), disapproval 57 (poor 23, very poor 34), fair 28; Hewson approval 26 (4, 22), disapproval 37 (26, 11), fair 36. Labor 'down 10 points' per the Canberra Times report already cited on the poll row."
+   "read": "Saulwick Age Poll (federal), 'Voters vent their anger on Labor' (the Age's Saturday front-page follow). Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 26, Lib/Nat 49, Other 5; the Democrat and Independent slices are not legible and do not sum with the table, so left blank). Lib/Nat is not split. Women and NSW sum to 101 as printed. Same page: Keating approval 14 (very good 3, good 11), disapproval 57 (poor 23, very poor 34), fair 28; Hewson approval 26 (4, 22), disapproval 37 (26, 11), fair 36. Labor 'down 10 points' per the Canberra Times report already cited on the poll row. Pie at full resolution (re-read 2026-12-14): Labor 26, Lib/Nat 49, Other 5, with the Democrat and Independent wedges labelled 5% and 6-8% in print; those labels cannot sum to 100 with the rest (26+49+5+5+8=93), while the table beside it gives Democrats 11-12 and Independents 8-10, which fill the remaining 20. The table is used; the pie's Democrat label looks like a misprint."
   },
   {
    "id": "saulwick-1993-09b",
@@ -9848,6 +9848,14 @@
    "newspapersId": 122129713,
    "pdf": "Polls_Age_1983-03-05_page-14.pdf",
    "note": "'What the polls show' series table (ANOP, Spectrum, McNair/APOP/Gallup, Morgan Gallup, Oct 1980 result); no group columns. Checked against stored rows: ANOP 28 Feb, Spectrum 23/27 Feb, Morgan 26-27 Feb and 3 Mar, Gallup 26-27 Feb match; ANOP 12-13 Feb now carries Democrats 4.5 and others 2. Gallup 12-13 Feb prints 51/43/6 but the stored row is 51/45/4 (kept: another source)."
+  },
+  {
+   "published": "1984-09-14",
+   "page": 9,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 122723988,
+   "pdf": "Polls_SMH_1984-09-14_page-9.pdf",
+   "note": "Mike Steketee column ('Hawke: flying above and beyond the fray'): prose only. Quotes the latest Morgan Gallup as Labor 50, Coalition 43, Hawke approval 69 v Peacock 37. Stored 5 Sep 1984 Morgan row is 50/41 (approval net 46 and -14 on 8 Sep fits 69 and 37); the Coalition 43 v 41 is logged as a lead."
   }
  ]
 }

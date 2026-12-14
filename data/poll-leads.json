@@ -1116,6 +1116,13 @@
       "source": "The Age 5 Mar 1983 p14 (newspapers.com id 122129713)",
       "why": "The Age's 'What the polls show' prints Gallup 12-13 Feb as ALP 51, Lib/NP 43, Democrats 6; the stored 13 Feb row is 51/45/4 (and a 6 Feb row 50/42/8 sits beside it). One of them mis-assigns a wave; needs the SMH or Bulletin print of the 12-13 Feb Gallup to settle. ANOP 12-13 Feb Democrats/others filled from the same table.",
       "status": "open"
+    },
+    {
+      "house": "Morgan Gallup Sep 1984",
+      "seen": "2026-12-14",
+      "source": "SMH 14 Sep 1984 p9 (newspapers.com id 122723988)",
+      "why": "Steketee prints the latest Morgan Gallup as ALP 50, Coalition 43 (approval Hawke 69, Peacock 37). The stored 5 Sep 1984 Morgan row is 50/41/5/4 and the 8 Sep approval row fits 69 and 37. Coalition 43 versus 41 is unresolved; needs the Bulletin or a table print of that wave.",
+      "status": "open"
     }
   ]
 }
