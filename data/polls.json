@@ -15268,16 +15268,18 @@
       {
         "date": "1977-08-24",
         "firm": "Morgan",
-        "lnp": 40,
+        "lnp": 41,
         "alp": 45,
         "grn": null,
         "onp": null,
-        "dem": 8,
-        "dlp": 2,
-        "oth": 5,
+        "dem": 7,
+        "dlp": 3,
+        "oth": 4,
         "tpp_lnp": 48.4,
         "tpp_alp": 51.6,
-        "tppEra": "1975"
+        "tppEra": "1975",
+        "sample": 1734,
+        "sourceNote": "Poll: Labor victory, The Sydney Morning Herald, 1977-09-01 p4 (Morgan Gallup in The Bulletin, weekends of 13 and 20 August 1977, 1,734 voters): ALP 45, Liberal-NCP 41, DLP 3, Australia Party 1, Democrats 7; other is the Australia Party plus the unprinted remainder (3). Fraser approval 39, Whitlam 41. Replaces 40/45/8/2/5."
       },
       {
         "date": "1977-09-07",

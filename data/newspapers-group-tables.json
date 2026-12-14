@@ -9856,6 +9856,14 @@
    "newspapersId": 122723988,
    "pdf": "Polls_SMH_1984-09-14_page-9.pdf",
    "note": "Mike Steketee column ('Hawke: flying above and beyond the fray'): prose only. Quotes the latest Morgan Gallup as Labor 50, Coalition 43, Hawke approval 69 v Peacock 37. Stored 5 Sep 1984 Morgan row is 50/41 (approval net 46 and -14 on 8 Sep fits 69 and 37); the Coalition 43 v 41 is logged as a lead."
+  },
+  {
+   "published": "1977-09-01",
+   "page": 4,
+   "paper": "The Sydney Morning Herald",
+   "newspapersId": 121378350,
+   "pdf": "Polls_SMH_1977-09-01_page-4.pdf",
+   "note": "'Poll: Labor victory' prose (Morgan Gallup in The Bulletin, 13 and 20 Aug 1977, 1,734): ALP 45, Liberal-NCP 41, DLP 3, Australia Party 1, Democrats 7; Fraser approval 39, Whitlam 41. No group table. Stored 24 Aug 1977 Morgan row corrected from 40/45/8 to 41/45/7."
   }
  ]
 }
