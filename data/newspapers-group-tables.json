@@ -2956,6 +2956,86 @@
    "read": "Saulwick Age Poll (federal), 'Voters vent their anger on Labor' (the Age's Saturday front-page follow). Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 26, Lib/Nat 49, Other 5; the Democrat and Independent slices are not legible and do not sum with the table, so left blank). Lib/Nat is not split. Women and NSW sum to 101 as printed. Same page: Keating approval 14 (very good 3, good 11), disapproval 57 (poor 23, very poor 34), fair 28; Hewson approval 26 (4, 22), disapproval 37 (26, 11), fair 36. Labor 'down 10 points' per the Canberra Times report already cited on the poll row."
   },
   {
+   "id": "saulwick-1993-09b",
+   "pollster": "Saulwick",
+   "paper": "The Age",
+   "published": "1993-10-04",
+   "page": 5,
+   "newspapersId": 122559394,
+   "pdf": "Polls_Age_1993-10-04_page-5.pdf",
+   "fieldwork": "28 September 1993",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "How you would vote",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "Victoria",
+     "NSW"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "coalition",
+    "democrat",
+    "independent",
+    "other"
+   ],
+   "overall": {
+    "alp": 31,
+    "liberal": null,
+    "national": null,
+    "coalition": 48,
+    "democrat": null,
+    "independent": null,
+    "other": null
+   },
+   "groups": {
+    "Men": [
+     34,
+     null,
+     null,
+     48,
+     6,
+     8,
+     5
+    ],
+    "Women": [
+     28,
+     null,
+     null,
+     49,
+     7,
+     9,
+     7
+    ],
+    "Victoria": [
+     36,
+     null,
+     null,
+     50,
+     4,
+     6,
+     5
+    ],
+    "NSW": [
+     31,
+     null,
+     null,
+     48,
+     6,
+     10,
+     6
+    ]
+   },
+   "read": "Saulwick Age Poll (federal), 'Keating and team claw their way back'. Printed columns Men, Women, Vic, NSW; Total from the pie chart (Labor 31, Lib/Nat 48; the small slices are not legible). Lib/Nat is not split. Same page: Keating approval 16 (very good 3, good 13), disapproval 49 (poor 20, very poor 30 in the chart), fair 32; Hewson approval 19, disapproval 34, fair 43. Text: preferred prime minister Hewson 53, Keating 33."
+  },
+  {
    "id": "saulwick-1994-11",
    "pollster": "Saulwick",
    "paper": "The Age",
