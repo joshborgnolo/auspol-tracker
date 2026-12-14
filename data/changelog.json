@@ -3,21 +3,21 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 48.6
+      "alp": 48.2
     },
     "lead2pp": {
       "alp_lnp": {
         "basis": "imp",
-        "alp": 48.6
+        "alp": 48.2
       },
       "alp_on": {
         "basis": "imp",
-        "alp": 49.7
+        "alp": 49.3
       }
     },
-    "imp": 48.6,
-    "pub": 47,
-    "on": 49.7,
+    "imp": 48.2,
+    "pub": 45.9,
+    "on": 49.3,
     "momSig": true,
     "flows": {
       "grn": 88.2,
@@ -237,11 +237,11 @@
       "2026-12-01|YouGov",
       "2026-12-03|RedBridge/Accent",
       "2026-12-05|Resolve",
-      "2026-12-10|Newspoll"
+      "2026-12-10|Newspoll",
+      "2026-12-13|Roy Morgan"
     ],
     "moves": {
       "lnp|education|University": 1,
-      "lnp|housing|Renting": -1,
       "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
@@ -260,14 +260,6 @@
         "r0": 0.98,
         "r1": 1.08
       },
-      "lnp|housing|Renting": {
-        "party": "lnp",
-        "group": "Renting",
-        "setLabel": "By housing",
-        "model": true,
-        "r0": 0.69,
-        "r1": 0.6
-      },
       "lnp|state|Qld": {
         "party": "lnp",
         "group": "Qld",
@@ -282,7 +274,7 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.01,
-        "r1": 1.2
+        "r1": 1.19
       },
       "onp|education|TAFE or trade": {
         "party": "onp",
@@ -290,7 +282,7 @@
         "setLabel": "Education",
         "model": true,
         "r0": 1.31,
-        "r1": 1.12
+        "r1": 1.13
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -298,7 +290,7 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.28,
-        "r1": 0.46
+        "r1": 0.47
       },
       "onp|location|Inner metro": {
         "party": "onp",
@@ -334,11 +326,11 @@
       }
     },
     "prim": {
-      "alp": 25,
+      "alp": 24.6,
       "grn": 13.4,
-      "lnp": 26.6,
+      "lnp": 27.1,
       "onp": 25.4,
-      "oth": 9.6
+      "oth": 9.5
     },
     "leaders": {
       "alb_fav": -25.6,
@@ -356,17 +348,17 @@
         "Fox & Hedgehog": -0.9,
         "Freshwater": -0.5,
         "Newspoll": 1.6,
-        "RedBridge/Accent": -0.3,
-        "Resolve": 0.2,
-        "Roy Morgan": 0.8,
+        "RedBridge/Accent": -0.2,
+        "Resolve": 0.3,
+        "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
         "YouGov": 0.5
       }
     },
     "dir": {
-      "right": 23.1,
-      "wrong": 62.2,
-      "net": -39
+      "right": 22.7,
+      "wrong": 62.3,
+      "net": -39.6
     },
     "issLead": {
       "climate": "",
@@ -389,12 +381,10 @@
       "security": "National security"
     },
     "sig": {
-      "iss|climate|alp": -1,
       "prim|alp": -1,
       "prim|lnp": 1
     },
     "sigMeta": {
-      "iss|climate|alp": "Labor’s share as the best party on climate change",
       "prim|alp": "Labor’s primary vote",
       "prim|lnp": "the Coalition’s primary vote"
     },
@@ -1495,6 +1485,25 @@
       "label": "14 Dec 2026",
       "kind": "finding",
       "text": "Provincial voters (by location) no longer show a significant move away from One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "poll",
+      "text": "Roy Morgan (fieldwork 30 Nov–13 Dec, n=2,714) added — the two-party preferred estimate moved 48.6 → 48.2 (Labor v the Coalition, implied flows). Primary votes: Labor 25.0 → 24.6, the Coalition 26.6 → 27.1, others 9.6 → 9.5. National direction: right track 23.1 → 22.7, wrong track 62.2 → 62.3 (net −39.0 → −39.6). House effect (Labor v the Coalition, implied flows; positive leans Labor): Roy Morgan +0.8 → +0.6.",
+      "url": "https://www.roymorgan.com/findings/10418-federal-voting-intention-december-14-2026"
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "The month-on-month fall in Labor’s share as the best party on climate change is no longer statistically significant."
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14 Dec 2026",
+      "kind": "finding",
+      "text": "Renting voters (by housing) no longer show a significant move away from the Coalition relative to all voters since polling day."
     }
   ]
 }
