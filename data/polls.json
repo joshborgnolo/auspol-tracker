@@ -27026,12 +27026,13 @@
         "alp": 39,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 7,
         "dlp": null,
-        "oth": 19,
+        "oth": 12,
         "sample": 1000,
         "tpp_lnp": 51,
-        "tpp_alp": 49
+        "tpp_alp": 49,
+        "sourceNote": "Saulwick Age Poll, 25-26 Oct 1994, Age 29 Oct 1994 p3 (id 123007146): Labor 39, Coalition 42, Democrats 7, Independents 8, Other 4 (text: Democrats up one to 7, independents down two to 8); 2PP 51/49 Coalition. Group table is on p4 (id 123007159)."
       },
       {
         "date": "1994-11-02",
