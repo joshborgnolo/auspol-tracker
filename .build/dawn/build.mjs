@@ -353,7 +353,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     }
     const order = [...D.parties].sort((a, b) => D.prim[b].v[L] - D.prim[a].v[L]);
     const fillP = { FONT: "/assets/fonts/" + font, pollsHead: "Federal opinion polls",
-                    pollsDek: "From 13 pollsters, with the newest first. Open a poll for details." };
+                    pollsDek: '<span id="poll-action">Click</span> a poll for details.' };
     let ph = fs.readFileSync(path.join(HERE, "template-polls.html"), "utf8");
     ph = ph.replace(/\{\{(FONT|pollsHead|pollsDek)\}\}/g, (m, k) => fillP[k]).replace("{{ORDER}}", () => JSON.stringify(order))
       .replace("{{POLLS}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))

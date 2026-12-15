@@ -11616,6 +11616,22 @@ const cycFinalMeta = (p, c) => {
     ...(m.sampleEffQuote ? { sampleEffNote: m.sampleEffQuote } : {}),
   };
 };
+const CYC_SAMPLE_EVIDENCE = JUR ? {} : (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "cycle-sample-evidence.json"), "utf8")); }
+  catch { return {}; }
+})();
+const cycSampleEvidence = (p, c) => {
+  const e = CYC_SAMPLE_EVIDENCE[`${c.src}|${p.firm}|${p.date}`];
+  if (!e || e.ambiguous) return {};
+  return {
+    ...(p.dateStart == null && e.dateStart ? { dateStart: e.dateStart } : {}),
+    ...(!p.published && e.published ? { published: e.published } : {}),
+    ...(p.sample == null && e.sample != null ? { sample: e.sample } : {}),
+    ...(p.sampleEff == null && e.sampleEff != null ? { sampleEff: e.sampleEff } : {}),
+    ...(e.sampleEffQuote ? { sampleEffNote: e.sampleEffQuote } : {}),
+    ...(e.methodUrl ? { methodUrl: e.methodUrl } : {}),
+  };
+};
 const withCycleYard = (polls) => {
   for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
     const rows = polls.filter((p) => p.firm !== "Election" && p[valueKey] != null)
@@ -11698,7 +11714,7 @@ for (const c of CYC_META) {
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
-      ...cycHistoryMeta(p), ...cycFinalMeta(p, c),
+      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),

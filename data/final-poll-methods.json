@@ -53,7 +53,9 @@
       "methodUrl": "https://www.ipsos.com/sites/default/files/2025-05/Ipsos%20-%20APC%20Long%20Methodology%20Disclosure%20Statement_Poll%20%233.pdf",
       "evidence": "Exact-wave disclosure: online 67%, CATI 33%; online from existing panels, with random digit-dialled mobile numbers for the CATI arm. The RDD claim applies only to CATI, not the online panel.",
       "weighting": "Rim weighting on age by education, gender by AEC region, household income, and past vote",
-      "weightingTier": "stated"
+      "weightingTier": "stated",
+      "sampleEff": 2121,
+      "sampleEffQuote": "Long Methodology Disclosure Statement F2a. Effective sample size after Effective sample size weighting Total sample n= 2,121"
     },
     {
       "year": 2025,
@@ -148,7 +150,9 @@
       "weighting": "Rim and cell weighting on age, gender, and location",
       "weightingTier": "era",
       "weightingSource": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
-      "weightingQuote": "Weighting methodology RIM and cell weighting; Weighting variables Age/Gender/Location/Previous Vote (May 2022 Federal Election); Weighting target source ABS, AEC"
+      "weightingQuote": "Weighting methodology RIM and cell weighting; Weighting variables Age/Gender/Location/Previous Vote (May 2022 Federal Election); Weighting target source ABS, AEC",
+      "sampleEff": 1459,
+      "sampleEffQuote": "Essential exact-period row: 11-May-22 to 17-May-22: 18-May-22 11-May-22 17-May-22 National 1,599 91% 1,459 ±2.6%"
     },
     {
       "year": 2022,
@@ -160,7 +164,9 @@
       "methodUrl": "https://www.ipsos.com/sites/default/files/2022-05/Ipsos%20-%20TAPC%20Methodology%20Disclosure%20Statement_Poll%20%234_FINAL.pdf",
       "evidence": "Exact-wave disclosure: 80% online self-completion from existing panels and 20% CATI (16% landline, 84% mobile). The CATI selection mechanism is not stated and is not called RDD.",
       "weighting": "Rim weighting on age, sex, location, and household income",
-      "weightingTier": "stated"
+      "weightingTier": "stated",
+      "sampleEff": 1865,
+      "sampleEffQuote": "Long Methodology Disclosure Statement F2a. Effective sample size after weighting Effective sample size = Total sample n= 1,865"
     },
     {
       "year": 2022,

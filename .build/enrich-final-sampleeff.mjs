@@ -41,8 +41,9 @@ function essentialPeriodRow(text, link) {
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const stamp = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}-${MON[m - 1]}-${String(y).slice(2)}`; };
   const start = stamp(link.fieldStart), end = stamp(link.fieldEnd);
+  const period = new RegExp("(?:^|\\s)" + start.replace(/-/g, "\\-") + "\\s+" + end.replace(/-/g, "\\-") + "(?=\\s)");
   for (const line of String(text).split(/\r?\n/).map(compact).filter(Boolean)) {
-    if (!line.startsWith(start + " " + end) && !line.endsWith(" " + start + " " + end)) continue;
+    if (!period.test(line)) continue;
     const m = line.match(/\b(\d[\d,]*)\s+\S+%\s+(\d[\d,]*)\s+(?:[-+−±±][\d.]+)%/);
     if (m) return { n: Number(m[2].replace(/,/g, "")), quote: `Essential exact-period row: ${start} to ${end}: ${line}` };
   }

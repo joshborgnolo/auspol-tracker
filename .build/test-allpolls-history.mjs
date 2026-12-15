@@ -67,6 +67,19 @@ assert.equal(pastNewspoll.sample, 2188, "2022 Newspoll raw n remains separately 
 assert.equal(pastNewspoll.sampleEff, 1505, "the 2022 methodology's wrapped effective sample is carried");
 assert(pastNewspoll.sampleEffNote.includes("1505"));
 assert(pastNewspoll.methodUrl.includes("220514-Public-Polling-Methodology-Statement-may-2022.pdf"));
+const essential2022 = cycleSource["2019"].polls.find((p) => p.firm === "Essential" && p.date === "2022-05-17");
+assert.equal(essential2022.sampleEff, 1459, "Essential 2022 uses the disclosure table row for the exact period");
+const youGov2017 = cycleSource["2016"].polls.find((p) => p.firm === "YouGov" && p.date === "2017-12-10");
+assert.equal(youGov2017.sample, 1032, "the Fifty Acres report supplies the raw n");
+assert.equal(youGov2017.dateStart, "2017-12-07");
+assert.equal(youGov2017.published, "2017-12-12");
+assert.equal(youGov2017.sampleEff ?? null, null, "no effective n was printed in that report");
+assert(youGov2017.methodUrl.includes("50AcresResults_171211_Wave17_w.pdf"));
+const { sampleEvidenceOf, fieldPeriodOf } = await import("./cycle-sample-evidence.mjs");
+const wave17Evidence = sampleEvidenceOf("Sample Size: 1032 Australian Adults\nFieldwork: 7th - 10th December 2017");
+assert.equal(wave17Evidence.sample, 1032);
+assert(!("sampleEff" in wave17Evidence), "raw n and effective n stay independent");
+assert.deepEqual(fieldPeriodOf("Fieldwork: 7th - 10th December 2017"), { start: "2017-12-07", end: "2017-12-10" });
 const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").slice(
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
   fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),
@@ -193,7 +206,11 @@ try {
   const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
   for (const f of ["primary", "twopp", "leaders", "direction", "demographics", "confidence"]) assert(pastFacets.includes(f), `2022–25 has its ${f} facet`);
   assert(!pastFacets.includes("issues"), "current-vocabulary issues are not grafted onto older releases");
-  assert.equal(await page.$eval("#vote-mode", (e) => e.hidden), true, "past cycles with no consideration data have no intention/consideration toggle");
+  const noConsider = await page.$eval("#vote-mode", (e) => ({ disabled: e.disabled, hidden: e.hidden, text: e.textContent.trim() }));
+  assert.equal(noConsider.disabled, true);
+  assert.equal(noConsider.hidden, false);
+  assert(noConsider.text.includes("Voting intention (%)"), "voting intention stays as the historical title");
+  assert(await page.$eval("#vote-mode [aria-hidden=\"true\"]", (e) => getComputedStyle(e).display === "none"), "the toggle arrow is absent when there is no consideration measure");
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
@@ -218,6 +235,7 @@ try {
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
+  assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#list .headings").textContent.includes("Lean") && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => /lean[+−0-9]/.test(r.textContent) && /house[+−0-9]/.test(r.textContent))), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
@@ -233,6 +251,19 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
   await page.setViewport({ width: 1280, height: 850 });
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028");
+  const pointerMode = async (mode) => {
+    await page.evaluateOnNewDocument((kind) => {
+      const original = window.matchMedia;
+      window.matchMedia = (query) => kind === "coarse" && query.includes("pointer: coarse")
+        ? { matches: true, media: query, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }
+        : original(query);
+    }, mode);
+    await page.reload({ waitUntil: "networkidle0" });
+  };
+  await pointerMode("fine");
+  assert.equal(await page.$eval(".dek", (e) => e.textContent.trim()), "Click a poll for details.");
+  await pointerMode("coarse");
+  assert.equal(await page.$eval(".dek", (e) => e.textContent.trim()), "Tap a poll for details.");
   assert.deepEqual(errors, [], "no page errors during cycle switches, sorting and details");
   console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, 2028 labels on both layouts, and sortable figures on both sites`);
 } finally {

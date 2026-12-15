@@ -704,7 +704,11 @@ function render(){
   document.body.dataset.f=F;
   const lane=LANES();
   $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
-  $('#vote-mode').hidden=F!=='primary'||archiveRows().every(p=>!p.cons&&!p.consLoose);
+  const hasConsideration=archiveRows().some(p=>p.cons||p.consLoose);
+  $('#vote-mode').hidden=F!=='primary';
+  $('#vote-mode').disabled=F!=='primary'||!hasConsideration;
+  $('#vote-mode').title=F==='primary'&&!hasConsideration?'No voting consideration data for this cycle':(consideration?'Switch to voting intention':'Switch to voting consideration');
+  $('#vote-mode [aria-hidden="true"]').hidden=F!=='primary'||!hasConsideration;
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek'),dek=CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
@@ -714,7 +718,7 @@ function render(){
   $('#measure-plain').textContent=facetTitle[F];
   $('#measure-plain').hidden=F==='primary';
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):'';
-  const noun=fa.noun||'poll',count=house||terms.length?rows.length+' of '+all.length:rows.length;
+  const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';
   const headers=labels.map((label,i)=>{
@@ -863,6 +867,9 @@ async function chooseCycle(id){
     $('#history-retry').addEventListener('click',()=>chooseCycle(id));
   }
 }
+const touchPointer=matchMedia('(pointer: coarse)');
+function pollActionLabel(){ $('#poll-action').textContent=touchPointer.matches?'Tap':'Click'; }
+touchPointer.addEventListener('change',pollActionLabel);pollActionLabel();
 /* arriving from a chart's dot: open that poll, bring it into view, and mark it a moment */
 function arrive(){
   const id=decodeURIComponent(location.hash.slice(1));if(!id.startsWith('p-'))return;
