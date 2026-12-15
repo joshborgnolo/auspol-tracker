@@ -62,6 +62,17 @@ const finalEssential = cycleSource["2022"].polls.find((p) => p.firm === "Essenti
 assert.equal(finalEssential.sampleEff, 1847, "Essential's exact printed effective sample");
 const finalYouGov = cycleSource["2022"].polls.find((p) => p.firm === "YouGov" && p.date === "2025-05-01");
 assert.equal(finalYouGov.sampleEff ?? null, null, "final YouGov never inherits the 11–15 April statement's effective sample");
+const pastNewspoll = cycleSource["2019"].polls.find((p) => p.firm === "Newspoll-YouGov" && p.date === "2022-05-19");
+assert.equal(pastNewspoll.sample, 2188, "2022 Newspoll raw n remains separately recorded");
+assert.equal(pastNewspoll.sampleEff, 1505, "the 2022 methodology's wrapped effective sample is carried");
+assert(pastNewspoll.sampleEffNote.includes("1505"));
+assert(pastNewspoll.methodUrl.includes("220514-Public-Polling-Methodology-Statement-may-2022.pdf"));
+const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").slice(
+  fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function effectiveOf("),
+  fs.readFileSync(path.join(ROOT, ".build/enrich-final-sampleeff.mjs"), "utf8").indexOf("function essentialPeriodRow("),
+);
+const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).replace(/\\s+/g, " ").trim(); ${sampleReader}; effectiveOf("Effective sample size after weighting\\n 1505\\n applied")`);
+assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
 assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
 assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
 assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
@@ -189,6 +200,7 @@ try {
     const text = await page.$eval("tr.poll", (e) => e.textContent);
     assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
     if (f === "demographics") assert(/[+−−-]/.test(text), "historical subgroup gaps draw their stored values");
+    if (f === "confidence") assert(!/eff\. undisclosed/.test(await page.$eval("tr.poll td.sample", (e) => e.textContent)), "confidence does not invent an effective-sample label");
     await page.$eval("tr.poll .expand", (b) => b.click());
     assert(await page.$eval("#list .det", (e) => e.textContent.length > 10), `${f} has a populated expanded row`);
   }
@@ -200,6 +212,9 @@ try {
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
   const pastPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(pastPrimaries.length > 10 && pastPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "historical Coalition figures sort on their heading too");
+  await page.select("#cycle", "2022");
+  await page.waitForFunction(() => [...document.querySelectorAll(".month-title")].some((h) => h.textContent.includes("May 2022")) && !document.querySelector("#list").textContent.includes("Loading historical"));
+  assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("Newspoll-YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
@@ -208,6 +223,9 @@ try {
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => /lean[+−0-9]/.test(r.textContent) && /house[+−0-9]/.test(r.textContent))), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelectorAll("#tabs button").length > 2);
+  await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "confidence");
+  assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => !document.querySelector("#vote-mode").hidden, "current term keeps its intention/consideration toggle");
   await page.setViewport({ width: 390, height: 850 });

@@ -22,8 +22,9 @@ const links = JSON.parse(fs.readFileSync("data/final-poll-links.json", "utf8")).
 const slug = (p) => `${p.year}-${p.firm.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const compact = (s) => String(s || "").replace(/\s+/g, " ").trim();
 function effectiveOf(text) {
-  for (const rawLine of String(text).split(/\r?\n/)) {
-    const line = compact(rawLine);
+  const lines = String(text).split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = compact(lines.slice(i, i + 4).join(" "));
     if (!/effective\s+(?:sample|number of|n\b)|effective\s+sample\s+size/i.test(line)) continue;
     if (/margin of error.*effective sample size|effective sample size.*margin of error/i.test(line)) continue;
     const m = line.match(/(?:effective\s+sample(?:\s+size)?|effective\s+number\s+of\s+(?:respondents|interviews))[^\d]{0,95}(\d[\d,]{2,})/i);

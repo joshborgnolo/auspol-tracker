@@ -171,6 +171,8 @@
       "samplingTier": "stated",
       "methodUrl": "https://commercial.yougov.com/rs/464-VHH-988/images/yougov-au-220514-Public-Polling-Methodology-Statement-may-2022.pdf",
       "evidence": "Exact 13–19 May statement: 100% online from previously recruited online research panels, selected to fill quotas loosely based on weighting frame and past vote. It does not describe the survey as a random/probability sample.",
+      "sampleEff": 1505,
+      "sampleEffQuote": "Effective sample size after weighting applied: 1505",
       "weighting": "Rim weighting on age by gender by location, age by education, and AEC region by household income",
       "weightingTier": "stated"
     },
