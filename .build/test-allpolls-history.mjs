@@ -47,6 +47,10 @@ assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null),
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
+const historicalNewspoll = cycleSource["1996"].polls.find((p) => p.firm === "Newspoll" && p.date === "1997-11-09");
+assert.equal(historicalNewspoll.client, "The Australian", "a historical Newspoll carries its documented publisher");
+const historicalMorgan = cycleSource["2010"].polls.find((p) => p.firm === "Morgan" && p.date === "2011-07-14");
+assert.equal(historicalMorgan?.client, "Self-published", "a self-published house retains its own byline convention");
 const finalNewspoll = cycleSource["2022"].polls.find((p) => p.firm === "Newspoll" && p.date === "2025-05-01");
 assert(finalNewspoll, "final 2025 Newspoll is present");
 assert.equal(finalNewspoll.sample, 1270, "the raw Newspoll n stays distinct");
@@ -88,13 +92,17 @@ const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).repla
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
 const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("function mapHistory("), dawnPolls.indexOf("const archiveRows="));
-const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " Mar"; const MONF = []; const cycleSourceYear = (id) => id;
+const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = []; const cycleSourceYear = (id) => id;
 ${rawMapper}
 mapHistory({1980: {polls: [
   {firm: "Morgan", date: "1983-03-03", dateStart: "1983-03-03"},
-  {firm: "Morgan", date: "1983-03-04", dateStart: "1983-03-03"}
+  {firm: "Morgan", date: "1983-03-04", dateStart: "1983-03-03"},
+  {firm: "Morgan", date: "2011-07-14", dateStart: "2011-07-13"},
+  {firm: "Morgan", date: "2011-08-01", dateStart: "2011-07-30"}
 ]}}, "1980").map(p => p.f)`);
-assert.deepEqual(JSON.parse(JSON.stringify(sameDayFields)), ["3 Mar", "3 Mar–4 Mar"], "single-day fieldwork does not repeat its date while spans stay as ranges");
+assert.deepEqual(JSON.parse(JSON.stringify(sameDayFields)), ["3 Mar", "3–4 Mar", "13–14 Jul", "30 Jul–1 Aug"], "single-day fieldwork is not repeated and same-month spans stay as ranges");
+assert.equal(sameDayFields[2], "13–14 Jul", "same-month fieldwork shares the month instead of repeating it");
+assert.equal(sameDayFields[3], "30 Jul–1 Aug", "a month-crossing span keeps both months");
 assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
 assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
 assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
@@ -249,8 +257,16 @@ try {
   assert(noConsider.text.includes("Voting intention (%)"), "voting intention stays as the historical title");
   assert(await page.$eval("#vote-mode [aria-hidden=\"true\"]", (e) => getComputedStyle(e).display === "none"), "the toggle arrow is absent when there is no consideration measure");
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
+    const expected = { leaders: ["Leadership", "Net approval"], direction: ["National direction", "Right direction or wrong track?"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
+    if (expected) {
+      assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), expected[0], `${f} keeps its title`);
+      assert.equal(await page.$eval("#method-key", (e) => e.textContent), expected[1], `${f} uses the requested subtitle`);
+    }
+    if (f === "confidence") {
+      assert(await page.$eval("#fdek", (e) => e.hidden && !e.textContent.trim()), "confidence has no separate explanatory line above its ledger");
+    }
     const text = await page.$eval("tr.poll", (e) => e.textContent);
     assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
     if (f === "demographics") assert(/[+−−-]/.test(text), "historical subgroup gaps draw their stored values");
@@ -322,6 +338,10 @@ try {
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => /lean[+−0-9]/.test(r.textContent) && /house[+−0-9]/.test(r.textContent))), true, "historical 2PP rows carry computed lean and house lean, not just dashes");
   await page.select("#cycle", "current");
   await page.waitForFunction(() => document.querySelectorAll("#tabs button").length > 2);
+  await page.$eval("#tabs button[data-f=issues]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "issues");
+  assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Party most trusted on issues");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");

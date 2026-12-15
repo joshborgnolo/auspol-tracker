@@ -11637,11 +11637,11 @@ const cycSampleEvidence = (p, c) => {
    only evidence already on file, and only for the matching wave and house. */
 const CYC_REPORT_LINKS = (() => {
   const out = new Map();
-  const add = (cycle, firm, date, url, label) => {
+  const add = (cycle, firm, date, url, label, publisher) => {
     if (!/^https:\/\//.test(url || "") || !firm || !date) return;
     const key = `${cycle}|${firm}|${date}`;
     if (!out.has(key)) out.set(key, []);
-    if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report" });
+    if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report", ...(publisher ? { publisher } : {}) });
   };
   if (!JUR) {
     for (const w of (JSON.parse(fs.readFileSync(path.join(ROOT, "data", "historical-poll-waves.json"), "utf8")).waves || [])) {
@@ -11653,7 +11653,7 @@ const CYC_REPORT_LINKS = (() => {
       for (const file of fs.readdirSync(src)) {
         if (!file.endsWith(".json")) continue;
         for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || [])
-          add(p.cycle, p.firm, p.date, p.source?.url, p.source?.title);
+          add(p.cycle, p.firm, p.date, p.source?.url, p.source?.title, p.source?.publisher);
       }
     } catch {}
     // This is the same public Newspoll table mirrored by the historical
@@ -11662,7 +11662,7 @@ const CYC_REPORT_LINKS = (() => {
       const dates = new Set(fs.readFileSync(path.join(ROOT, "data", "newspoll-primary-vote.csv"), "utf8").split(/\r?\n/).map((r) => r.split(",")[0]).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d)));
       for (const c of CYC_META) for (const p of D.cyclePolls[c.src] || []) {
         if (p.firm === "Newspoll" || p.firm === "Newspoll-YouGov") {
-          if (dates.has(p.date)) add(c.src, p.firm, p.date, "https://e.infogram.com/federal_newspoll_archive?src=embed", "Federal Newspoll Archive — Primary vote");
+          if (dates.has(p.date)) add(c.src, p.firm, p.date, "https://e.infogram.com/federal_newspoll_archive?src=embed", "Federal Newspoll Archive — Primary vote", "The Australian");
         }
       }
     } catch {}
@@ -11777,8 +11777,11 @@ for (const c of CYC_META) {
     const base = cycRowBase(p, c);
     const b = CYC_BASES[c.src + "|" + p.firm];
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[p.firm] = typeof b === "string" ? b : b.note;
+    const sourcePublisher = CYC_REPORT_LINKS.get(`${c.src}|${p.firm}|${p.date}`)?.find((s) => s.publisher)?.publisher;
+    const houseClient = CLIENT_BY_HOUSE.get(p.firm);
     return {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
+      client: houseClient && sourcePublisher?.startsWith(houseClient + " /") ? houseClient : sourcePublisher || houseClient || "Self-published",
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
