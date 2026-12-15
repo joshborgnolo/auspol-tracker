@@ -101,7 +101,7 @@ const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).repla
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
 const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 const rawMapper = dawnPolls.slice(dawnPolls.indexOf("function mapHistory("), dawnPolls.indexOf("const archiveRows="));
-const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = []; const cycleSourceYear = (id) => id;
+const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5, 7)) - 1]; const MONF = [], PK = ["alp", "lnp", "onp", "grn", "oth"]; const cycleSourceYear = (id) => id;
 ${rawMapper}
 mapHistory({1980: {polls: [
   {firm: "Morgan", date: "1983-03-03", dateStart: "1983-03-03"},
@@ -144,6 +144,54 @@ assert.equal(confidenceSourceKeys, 1, "a shared month in two terms does not read
 assert(cycleSource["2022"].demographics?.sets.age, "historical demographic waves are included");
 assert(cycleSource["2007"].direction.length > 5, "direction continues into earlier terms");
 assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.sets || {}).flatMap((g) => Object.values(g).flatMap((r) => r.dots || []))).some((d) => d[1] == null), "the adapter must tolerate historically missing midpoints");
+const adaptHistory = (src, cycle = "2010") => vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], MONF = [], cycleSourceYear = id => id, fday = iso => Number(iso.slice(8,10)) + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(iso.slice(5,7))-1];
+${rawMapper}
+mapHistory(${JSON.stringify(src)}, ${JSON.stringify(cycle)})`, {});
+const dawnPollPayload = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
+const pairSource = dawnPolls.slice(dawnPolls.indexOf("const SPLITS="), dawnPolls.indexOf("/* issues: who voters rate best"));
+const choosePair = vm.runInNewContext(`const PK = ["alp", "lnp", "onp", "grn", "oth"], DATA = {groups: ${JSON.stringify(dawnPollPayload.groups)}}, OFFCUTS = [], offcutSel = {value: ""};
+${pairSource}
+(p, split) => pairOf(p, split)`, {});
+const latestYouGov = dawnPollPayload.polls.find((p) => p.h === "YouGov" && p.d === "2026-12-15");
+assert.equal(choosePair(latestYouGov, "age").lab, "18–34 v 50+", "numeric YouGov bands outrank generation cohorts");
+assert.equal(choosePair({grp: {d: {generation: latestYouGov.grp.d.generation}}}, "age").lab, "Gen Z v boomers", "generations remain available where a wave lacks matching numeric bands");
+const mapped2010 = adaptHistory({2010: cycleSource["2010"]});
+const morganRows = mapped2010.filter((p) => p.h === "Roy Morgan" && p.d === "2013-09-06" && p.dem?.age);
+assert.equal(morganRows.length, 1, "a wave's grouped age dots become one comparison, not three repeated polls");
+assert.equal(morganRows[0].n, 4937, "the whole-poll sample accompanies the common-group row, not a fabricated subgroup n");
+const morganPair = choosePair(morganRows[0], "age");
+assert(morganPair, "Morgan's common age groups need a numeric comparison; stored groups: " + JSON.stringify(morganRows[0].dem.age));
+assert.equal(morganPair.lab, "18–34 v 55+");
+assert.equal(morganPair.gap.alp, morganRows[0].dem.age["18–34"].alp.share - morganRows[0].dem.age["55+"].alp.share, "the age contrast subtracts the retained group shares exactly");
+const oldAgeDot = cycleSource["2010"].demographics.sets.age["18–34"].dots.find((d) => d[0] === "2013-09-06" && d[2] === "Roy Morgan");
+assert.equal(morganRows[0].dem.age["18–34"].onp.share, oldAgeDot[12], "One Nation stays in the generator's third slot");
+assert.equal(morganRows[0].dem.age["18–34"].grn.share, oldAgeDot[13], "Greens stay in the generator's fourth slot");
+assert(morganRows[0].links.some((l) => l.href.includes("5169-")), "the Morgan demographic row retains its archived release 5169");
+assert.equal(morganRows[0].methodMode, "SMS, online, and telephone");
+assert(!morganRows[0].historyNote.startsWith("Published primary shares"), "harmonised historic bands are not labelled as directly published tables");
+const leader = mapped2010.find((p) => p.h === "Newspoll" && p.d === "2013-09-05" && p.ap);
+const leaderPoll = cycleSource["2010"].polls.find((p) => p.firm === "Newspoll" && p.date === "2013-09-05");
+assert(leader && leaderPoll, "the exact historical leadership/poll wave exists");
+assert.equal(leader.c, leaderPoll.client, "leadership inherits the matching wave's client");
+assert(leader.links.some((l) => l.href === (leaderPoll.releaseUrl || leaderPoll.url)), "leadership retains the primary wave's release evidence");
+assert.equal(leader.n, null, "client joins never fill an unstated leadership sample");
+const unmatchedLeader = adaptHistory({2010: {approval: [{firm: "Newspoll", date: "1913-09-05"}]}})[0];
+assert.equal(unmatchedLeader.c ?? null, null, "unmatched leadership never borrows a publisher from another wave");
+assert.equal(unmatchedLeader.links ?? null, null, "unmatched leadership never borrows a source URL");
+const multiDimWaves = Object.entries(cycleSource).flatMap(([year, src]) => {
+  const found = new Map();
+  for (const [dim, sets] of Object.entries(src.demographics?.sets || {})) for (const series of Object.values(sets)) for (const dot of series.dots || []) {
+    const key = dot[2] + "|" + dot[0], wave = found.get(key) || {year, house: dot[2], date: dot[0], dims: new Set()};
+    wave.dims.add(dim); found.set(key, wave);
+  }
+  return [...found.values()];
+});
+const multiDim = multiDimWaves.find((w) => w.dims.size > 1);
+assert(multiDim, "the historical data contains a wave with several demographic dimensions");
+const multiDimRows = adaptHistory({[multiDim.year]: cycleSource[multiDim.year]}, multiDim.year)
+  .filter((p) => p.dem && p.h === multiDim.house && p.d === multiDim.date);
+assert.equal(multiDimRows.length, 1, "all demographic dimensions for a wave occupy one ledger record");
+for (const dim of multiDim.dims) assert(multiDimRows[0].dem[dim], `the combined row retains its ${dim} groups`);
 process.env.RM_LIB = "1";
 const { undecidedFromPdfText } = await import("./extract-roymorgan.mjs");
 assert.equal(undecidedFromPdfText("This week 6.5% (unchanged) of those surveyed can’t say who they would vote for."), 6.5, "PDF table text supplies the latest undecided figure");
@@ -266,15 +314,15 @@ try {
   assert(noConsider.text.includes("Voting intention (%)"), "voting intention stays as the historical title");
   assert(await page.$eval("#vote-mode [aria-hidden=\"true\"]", (e) => getComputedStyle(e).display === "none"), "the toggle arrow is absent when there is no consideration measure");
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
-    const expected = { leaders: ["Leadership", "Net approval"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographics", ""], confidence: ["Confidence", "Consumer and business confidence"] }[f];
+    const expected = { leaders: ["Leadership", "Net approval or favourability"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
     if (expected) {
       assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), expected[0], `${f} keeps its title`);
       assert.equal(await page.$eval("#method-key", (e) => e.textContent), expected[1], `${f} uses the requested subtitle`);
     }
-    if (f === "confidence") {
-      assert(await page.$eval("#fdek", (e) => e.hidden && !e.textContent.trim()), "confidence has no separate explanatory line above its ledger");
+    if (f === "confidence" || f === "demographics") {
+      assert(await page.$eval("#fdek", (e) => e.hidden && !e.textContent.trim()), `${f} has no separate explanatory line above its ledger`);
     }
     const text = await page.$eval("tr.poll", (e) => e.textContent);
     assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
@@ -367,6 +415,14 @@ try {
   assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.waitForFunction(() => !document.querySelector("#vote-mode").hidden, "current term keeps its intention/consideration toggle");
+  await page.$eval("#tabs button[data-f=demographics]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "demographics" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.select("#split", "age");
+  await page.select("#house", "YouGov");
+  const agePairs = await page.$$eval("#list .f.wide .lab", (els) => els.map((e) => e.textContent));
+  assert(agePairs.includes("18–34 v 50+, in points"), "the latest YouGov comparison uses numeric age bands; other cohort-only waves can keep generation fallbacks: " + JSON.stringify(agePairs));
+  await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
+  await page.select("#house", "");
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028", "Dawn’s compact current label is 2028");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");

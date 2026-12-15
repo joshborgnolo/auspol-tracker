@@ -360,12 +360,27 @@ function fillCycles(){
 }
 function cycleSourceYear(id){return id;}
 function mapHistory(source,cycle){
-  const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle);
+  const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
+    houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
+    waveKey=(house,date)=>(houseAlias[house]||house)+'|'+date,
+    sourceMeta=p=>{
+      const url=p.releaseUrl||p.url,links=[];
+      if(url)links.push({k:'release',t:'Source release',href:url});
+      for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
+      if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
+      return {c:p.client||'Self-published',pub:p.published||null,fieldStart:p.dateStart||null,
+        ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
+        methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
+        ...(p.dateEnd||p.fwEnd?{fieldEnd:p.dateEnd||p.fwEnd}:{})};
+    },
+    registerWave=p=>{const key=waveKey(p.firm,p.date),meta=sourceMeta(p);if(!waveMeta.has(key))waveMeta.set(key,meta);else if(JSON.stringify(waveMeta.get(key))!==JSON.stringify(meta))waveMeta.set(key,null)},
+    metaFor=(house,date)=>waveMeta.get(waveKey(house,date));
   for(const [year,src] of Object.entries(source||{})){
     if(cycle!=='all'&&String(year)!==String(sourceYear))continue;
     const cycleYear=Number(year);
     for(const p of src.polls||[]){
       if(p.firm==='Election')continue;
+      registerWave(p);
       const url=p.releaseUrl||p.url,links=[];
       if(url)links.push({k:'release',t:'Source release',href:url});
       for(const s of p.sources||[])if(s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
@@ -384,17 +399,22 @@ function mapHistory(source,cycle){
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
-    (src.approval||[]).forEach((p,i)=>rows.push({k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
+    (src.approval||[]).forEach((p,i)=>rows.push({...metaFor(p.firm,p.date),
+      k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
       h:p.firm,d:p.date,f:p.periodLabel||null,n:p.n||null,
       ap:{pm:typeof p.pmNet==='number'?{net:p.pmNet}:null,opp:typeof p.oppNet==='number'?{net:p.oppNet}:null},
       apMetric:p.metric||'approval',
       ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
       historyNote:'Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',cycle:cycleYear}));
-    (src.direction||[]).forEach((p,i)=>rows.push({k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
-      h:p.firm,d:p.end,start:p.start||null,f:p.start?fday(p.start)+'–'+fday(p.end):null,pub:p.published||null,
-      n:p.n??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
-      historyNote:[p.question,p.note].filter(Boolean).join('. ')+(p.url?' Source: '+p.url:''),cycle:cycleYear,
-      ...(p.url?{links:[{k:'release',t:'Direction source',href:p.url}]}:{})}));
+    (src.direction||[]).forEach((p,i)=>{
+      const links=[{k:'release',t:'Direction source',href:p.url},...(metaFor(p.firm,p.end)?.links||[]),{k:'tables',t:'Fieldwork and sample evidence',href:p.sampleUrl}]
+        .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
+      rows.push({...metaFor(p.firm,p.end),k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
+        h:p.firm,d:p.end,start:p.start||null,f:p.start?fday(p.start)+'–'+fday(p.end):null,pub:p.published||null,
+        n:p.n??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
+        historyNote:[p.question,p.note].filter(Boolean).join('. '),cycle:cycleYear,
+        ...(links.length?{links}:{})});
+    });
     (src.confidence||[]).forEach((p,i)=>{
       const sig=(p.panel||p.conf?.k||p.firm)+'|'+(p.ym||p.month)+'|'+(p.v ?? p.conf?.v);
       if(confidenceSeen.has(sig))return;
@@ -409,14 +429,27 @@ function mapHistory(source,cycle){
         conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business',vs:p.neutral},
         historyNote:p.sourceNote||'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear});
     });
+    const demWaves=new Map();
     for(const [dim,sets] of Object.entries(src.demographics?.sets||{}))for(const [group,series] of Object.entries(sets))
-      (series.dots||[]).forEach((dot,i)=>{
-        const gaps=dot.slice(5,10),shares=dot.slice(10,15),values=Object.fromEntries(['alp','lnp','grn','onp','oth'].map((k,j)=>[k,{g:gaps[j],share:shares[j]}]));
-        rows.push({k:year+'|dem|'+dim+'|'+group+'|'+dot[0]+'|'+dot[2]+'|'+i,
-          h:dot[2],d:dot[0],f:fday(dot[1]||dot[0])+ '–'+fday(dot[0]),n:dot[3]??null,
-          historyNote:'Published primary shares for this subgroup, retained without inventing its subsample size.',
-          dem:{[dim]:{[group]:values,name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:gaps}],m:null}},cycle:cycleYear});
+      (series.dots||[]).forEach((dot)=>{
+        const key=waveKey(dot[2],dot[0])+'|'+(dot[1]||'');
+        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,groups:{}});
+        const w=demWaves.get(key),values=Object.fromEntries(PK.map((k,j)=>[k,{g:dot[5+j],share:dot[10+j]}]));
+        if(w.sample!=null&&dot[3]!=null&&w.sample!==dot[3])w.sample=null;
+        w.groups[dim]||={};if(!w.groups[dim][group])w.groups[dim][group]=values;
       });
+    for(const w of demWaves.values()){
+      const meta=metaFor(w.house,w.date),start=w.start||meta?.fieldStart||w.date,dem={};
+      for(const [dim,values] of Object.entries(w.groups)){
+        const groups=Object.assign({},values);
+        if(Object.keys(values).length===1){const [group,v]=Object.entries(values)[0];Object.assign(groups,{name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:PK.map(k=>v[k].g)}]})}
+        dem[dim]=groups;
+      }
+      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house,h:w.house,d:w.date,
+        f:(start===w.date?fday(start):start.slice(0,7)===w.date.slice(0,7)?Number(start.slice(8,10))+'–'+fday(w.date):fday(start)+'–'+fday(w.date)),n:w.sample,
+        historyNote:'Stored common-group shares from this wave’s historical demographic record; some bands are harmonised rather than directly printed. No subgroup sample is supplied here.',
+        dem,cycle:cycleYear});
+    }
   }
   return rows;
 }
@@ -505,7 +538,7 @@ const OFFCUTS=[
   {id:"stress",label:"Financial stress",sub:"RedBridge/Accent’s one-off cut from the October 2025 report",pairs:[["No stress at all", "A great deal of stress", "No stress v a great deal of stress"]]},
 ];
 const SPLITS=[
-  {id:'age',label:'Age',pairs:[['18–34','55+','18–34 v 55+'],['Gen Z','Boomers','Gen Z v boomers'],['18–34','65+','18–34 v 65+'],['18–34','50+','18–34 v 50+']]},
+  {id:'age',label:'Age',pairs:[['18–34','55+','18–34 v 55+'],['18–34','50+','18–34 v 50+'],['18–34','65+','18–34 v 65+'],['Gen Z','Boomers','Gen Z v boomers']]},
   {id:'gender',label:'Gender',pairs:[['Women','Men','Women v men']]},
   {id:'education',label:'Education',pairs:[['University','School','Uni v school'],['University','Year 12 or less','Uni v Year 12'],['University','No tertiary','Uni v no tertiary'],['University','High School','Uni v high school']]},
   {id:'place',label:'Place',pairs:[['Inner metro','Rural','Inner metro v rural'],['Inner metro','Regional or rural','Inner metro v regional'],['Capital cities','Regional/rural areas','Capital v regional/rural']]},
@@ -513,12 +546,16 @@ const SPLITS=[
   {id:'income',label:'Income',pairs:[['$150k+','Under $50k','$150k+ v <$50k'],['$125k+','Under $45k','$125k+ v <$45k'],['$100k or more','Under $100k','$100k+ v <$100k'],['$3,000+ a week','Under $1,000 a week','$3k+ v <$1k a week']]},
   {id:'country',label:'Offcuts',pairs:OFFCUTS.flatMap(family=>family.pairs)},
 ];
-const groupsOf=p=>{const g=p.grp;if(!g)return null;const m={};for(const rows of Object.values(g.d||{}))for(const [lab,v] of rows)m[lab]=Object.fromEntries(PK.map((k,i)=>[k,v[i]]));
-  (g.v||[]).forEach((v,i)=>{const lab=DATA.groups[i];if(v&&!m[lab]&&!(g.ar||[]).includes(lab))m[lab]=Object.fromEntries(PK.map((k,j)=>[k,v[j]]))});return m};
-const pairOf=(p,split,famId)=>{const raw=p.dem?.[split];if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
-  const sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;if(!m)return null;
-  const family=split==='country'&&(famId||offcutSel.value),pairs=family?OFFCUTS.find(f=>f.id===family).pairs:sp.pairs;
-  for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};return null};
+const groupsOf=p=>{const g=p.grp||{},m={};for(const rows of Object.values(g.d||{}))for(const [lab,v] of rows)m[lab]=Object.fromEntries(PK.map((k,i)=>[k,v[i]]));
+  (g.v||[]).forEach((v,i)=>{const lab=DATA.groups[i];if(v&&!m[lab]&&!(g.ar||[]).includes(lab))m[lab]=Object.fromEntries(PK.map((k,j)=>[k,v[j]]))});
+  for(const groups of Object.values(p.dem||{}))for(const [lab,v] of Object.entries(groups))if(!m[lab]&&PK.some(k=>v?.[k]?.share!=null))m[lab]=Object.fromEntries(PK.map(k=>[k,v[k].share??null]));return m};
+const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;
+  if(sp){
+    const family=split==='country'&&(famId||offcutSel.value),pairs=family?OFFCUTS.find(f=>f.id===family).pairs:sp.pairs;
+    for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};
+  }
+  if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
+  return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
 const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null};
@@ -737,14 +774,14 @@ function render(){
   $('#vote-mode').title=F==='primary'&&!hasConsideration?'No voting consideration data for this cycle':(consideration?'Switch to voting intention':'Switch to voting consideration');
   $('#vote-mode [aria-hidden="true"]').hidden=F!=='primary'||!hasConsideration;
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
-  const fd=$('#fdek'),dek=F==='confidence'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
+  const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
   $('.interval-toggle').hidden=F!=='primary';
-  const measure=showingConsideration?'Voting consideration (%)':facetTitle[F];
+  const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F];
   $('#measure').textContent=measure;
-  $('#measure-plain').textContent=facetTitle[F];
+  $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Net approval',direction:'Right direction or wrong track?',issues:'Party most trusted on issues',confidence:'Consumer and business confidence'};
+  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party most trusted on issues',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
