@@ -3,21 +3,21 @@
     "lead": {
       "pair": "alp_lnp",
       "basis": "imp",
-      "alp": 48.2
+      "alp": 48.3
     },
     "lead2pp": {
       "alp_lnp": {
         "basis": "imp",
-        "alp": 48.2
+        "alp": 48.3
       },
       "alp_on": {
         "basis": "imp",
-        "alp": 49.2
+        "alp": 49.1
       }
     },
-    "imp": 48.2,
-    "pub": 46.2,
-    "on": 49.2,
+    "imp": 48.3,
+    "pub": 46.1,
+    "on": 49.1,
     "momSig": true,
     "flows": {
       "grn": 88.2,
@@ -239,15 +239,18 @@
       "2026-12-05|Resolve",
       "2026-12-10|Newspoll",
       "2026-12-13|Roy Morgan",
+      "2026-12-15|Essential",
       "2026-12-15|YouGov"
     ],
     "moves": {
       "lnp|education|University": 1,
+      "lnp|housing|Renting": -1,
       "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
+      "onp|location|Provincial": -1,
       "onp|state|WA": -1,
       "oth|age|18–34": 1,
       "oth|generation|Gen Z": 1
@@ -260,6 +263,14 @@
         "model": true,
         "r0": 0.98,
         "r1": 1.08
+      },
+      "lnp|housing|Renting": {
+        "party": "lnp",
+        "group": "Renting",
+        "setLabel": "By housing",
+        "model": true,
+        "r0": 0.69,
+        "r1": 0.59
       },
       "lnp|state|Qld": {
         "party": "lnp",
@@ -291,7 +302,7 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.28,
-        "r1": 0.47
+        "r1": 0.48
       },
       "onp|location|Inner metro": {
         "party": "onp",
@@ -299,7 +310,15 @@
         "setLabel": "By location",
         "model": true,
         "r0": 0.55,
-        "r1": 0.68
+        "r1": 0.69
+      },
+      "onp|location|Provincial": {
+        "party": "onp",
+        "group": "Provincial",
+        "setLabel": "By location",
+        "model": true,
+        "r0": 1.25,
+        "r1": 1.05
       },
       "onp|state|WA": {
         "party": "onp",
@@ -315,51 +334,51 @@
         "setLabel": "By age",
         "model": true,
         "r0": 0.82,
-        "r1": 1
+        "r1": 1.01
       },
       "oth|generation|Gen Z": {
         "party": "oth",
         "group": "Gen Z",
         "setLabel": "By generation",
         "model": true,
-        "r0": 0.71,
-        "r1": 1.15
+        "r0": 0.72,
+        "r1": 1.19
       }
     },
     "prim": {
-      "alp": 24.5,
-      "grn": 13.6,
-      "lnp": 26.8,
-      "onp": 25.7,
-      "oth": 9.3
+      "alp": 24.6,
+      "grn": 13.5,
+      "lnp": 26.6,
+      "onp": 26.2,
+      "oth": 9.2
     },
     "leaders": {
-      "alb_fav": -25.1,
-      "alb_net": -25,
+      "alb_fav": -25.9,
+      "alb_net": -25.8,
       "hanson_fav": -0.9,
-      "hanson_net": 3,
-      "taylor_fav": 6.8,
-      "taylor_net": 1.3
+      "hanson_net": 2.9,
+      "taylor_fav": 6,
+      "taylor_net": 0.2
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
-        "Essential": -0.4,
-        "Fox & Hedgehog": -0.8,
+        "Essential": -0.2,
+        "Fox & Hedgehog": -0.9,
         "Freshwater": -0.5,
-        "Newspoll": 1.6,
-        "RedBridge/Accent": -0.2,
-        "Resolve": 0.2,
+        "Newspoll": 1.5,
+        "RedBridge/Accent": -0.3,
+        "Resolve": 0.3,
         "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
         "YouGov": 0.6
       }
     },
     "dir": {
-      "right": 22.7,
-      "wrong": 62.3,
-      "net": -39.6
+      "right": 22.3,
+      "wrong": 62.9,
+      "net": -40.5
     },
     "issLead": {
       "climate": "",
@@ -383,11 +402,13 @@
     },
     "sig": {
       "prim|alp": -1,
-      "prim|lnp": 1
+      "prim|lnp": 1,
+      "prim|oth": -1
     },
     "sigMeta": {
       "prim|alp": "Labor’s primary vote",
-      "prim|lnp": "the Coalition’s primary vote"
+      "prim|lnp": "the Coalition’s primary vote",
+      "prim|oth": "others’ primary vote"
     },
     "conf": {
       "business": 72.1,
@@ -1524,6 +1545,31 @@
       "label": "15 Dec 2026",
       "kind": "finding",
       "text": "No party leads significantly as the best party on health any more (Labor did)."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "poll",
+      "text": "Essential (fieldwork 10–15 Dec) added — the two-party preferred estimate moved 48.2 → 48.3 (Labor v the Coalition, implied flows). Primary votes: Labor 24.5 → 24.6, the Coalition 26.8 → 26.6, One Nation 25.7 → 26.2, the Greens 13.6 → 13.5, others 9.3 → 9.2. Leader ratings: Albanese’s net approval −25.0 → −25.8, Albanese’s net favourability −25.1 → −25.9, Taylor’s net approval +1.3 → +0.2, Taylor’s net favourability +6.8 → +6.0, Hanson’s net approval +3.0 → +2.9. National direction: right track 22.7 → 22.3, wrong track 62.3 → 62.9 (net −39.6 → −40.5). House effect (Labor v the Coalition, implied flows; positive leans Labor): Essential −0.4 → −0.2.",
+      "url": "https://essentialreport.com.au/reports/december-2026"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "finding",
+      "text": "The fall in others’ primary vote over the past month is now statistically significant."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "finding",
+      "text": "Renting voters (by housing) now show a significant move away from the Coalition relative to all voters since polling day (0.69× → 0.59× the national share)."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "finding",
+      "text": "Provincial voters (by location) now show a significant move away from One Nation relative to all voters since polling day (1.25× → 1.05× the national share)."
     }
   ]
 }
