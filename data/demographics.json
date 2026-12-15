@@ -16487,6 +16487,70 @@
    }
   },
   {
+   "pollster": "Essential",
+   "date": "2026-12-15",
+   "dateStart": "2026-12-10",
+   "dateEnd": "2026-12-15",
+   "sample": null,
+   "article": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
+   "source": "https://essentialreport.com.au/reports/december-2026",
+   "read": "published table",
+   "dims": {
+    "age": {
+     "18–34": {
+      "alp": 29,
+      "lnp": 23,
+      "grn": 19,
+      "onp": 21,
+      "oth": 3,
+      "und": 6
+     },
+     "35–54": {
+      "alp": 27,
+      "lnp": 22,
+      "grn": 12,
+      "onp": 29,
+      "oth": 5,
+      "und": 5
+     },
+     "55+": {
+      "alp": 24,
+      "lnp": 31,
+      "grn": 7,
+      "onp": 29,
+      "oth": 5,
+      "und": 3
+     }
+    },
+    "gender": {
+     "Men": {
+      "alp": 29,
+      "lnp": 27,
+      "grn": 10,
+      "onp": 27,
+      "oth": 4,
+      "und": 3
+     },
+     "Women": {
+      "alp": 25,
+      "lnp": 25,
+      "grn": 14,
+      "onp": 27,
+      "oth": 4,
+      "und": 6
+     }
+    }
+   },
+   "total": {
+    "alp": 27,
+    "lnp": 26,
+    "grn": 12,
+    "onp": 27,
+    "oth": 4,
+    "und": 5
+   }
+  },
+  {
    "pollster": "YouGov",
    "date": "2026-12-15",
    "dateStart": "2026-12-08",
