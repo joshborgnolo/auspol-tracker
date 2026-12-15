@@ -306,7 +306,7 @@
         "setLabel": "By state",
         "model": true,
         "r0": 1.19,
-        "r1": 1.01
+        "r1": 1
       },
       "oth|age|18–34": {
         "party": "oth",
@@ -336,7 +336,7 @@
       "alb_fav": -25.6,
       "alb_net": -25.6,
       "hanson_fav": -0.9,
-      "hanson_net": 3,
+      "hanson_net": 2.9,
       "taylor_fav": 7,
       "taylor_net": 1.5
     },
@@ -390,7 +390,7 @@
     },
     "conf": {
       "business": 72.1,
-      "consumer": 67,
+      "consumer": 68.8,
       "demosauConsumer": 38.7,
       "nabBusiness": -19,
       "westpacConsumer": 78.2
@@ -1504,6 +1504,12 @@
       "label": "14 Dec 2026",
       "kind": "finding",
       "text": "Renting voters (by housing) no longer show a significant move away from the Coalition relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-15",
+      "label": "15 Dec 2026",
+      "kind": "conf",
+      "text": "Economic sentiment: ANZ–Roy Morgan consumer confidence 67.0 → 68.8."
     }
   ]
 }
