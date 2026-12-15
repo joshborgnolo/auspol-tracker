@@ -1,0 +1,65 @@
+{
+ "_about": "Native census counts aged 15 and over only; no adult estimates are stored here. Built by .build/extract-group-pop-shares.mjs --fetch-early-census from ABS 1996 Census Time Series Community Profile, T11 (Qualification (Highest) Level by Sex) and T02A/B (Age by Sex), datasource-AU_Govt_ABS_Census-UoM_AURIN_DB_Census1996, national sums of 685 LGAs on the 1996 boundaries. T11's nat_appl is no non-school qualification. ABS census data supplied by AURIN (© Commonwealth of Australia, CC BY 2.5 AU).",
+ "years": {
+  "1986": {
+   "pop": {
+    "p1517": 814256,
+    "p1819": 498233
+   },
+   "education": {
+    "higherDegree": 66929,
+    "postGradDip": 81388,
+    "bachelor": 449221,
+    "diploma": 417278,
+    "skilledVocational": 1169501,
+    "basicVocational": 921103,
+    "inadequatelyDescribed": 485917,
+    "notStated": 1145125,
+    "notApplicable": 7174711,
+    "total": 11911173,
+    "male": 5877696,
+    "female": 6033477
+   }
+  },
+  "1991": {
+   "pop": {
+    "p1517": 755590,
+    "p1819": 550197
+   },
+   "education": {
+    "higherDegree": 124926,
+    "postGradDip": 124704,
+    "bachelor": 736353,
+    "diploma": 679505,
+    "skilledVocational": 1342352,
+    "basicVocational": 429165,
+    "inadequatelyDescribed": 116680,
+    "notStated": 1500365,
+    "notApplicable": 7963079,
+    "total": 13017129,
+    "male": 6399080,
+    "female": 6618049
+   }
+  },
+  "1996": {
+   "pop": {
+    "p1517": 750900,
+    "p1819": 498653
+   },
+   "education": {
+    "higherDegree": 190869,
+    "postGradDip": 183057,
+    "bachelor": 1076771,
+    "diploma": 846390,
+    "skilledVocational": 1482735,
+    "basicVocational": 398694,
+    "inadequatelyDescribed": 124791,
+    "notStated": 1530558,
+    "notApplicable": 8078733,
+    "total": 13912598,
+    "male": 6815475,
+    "female": 7097123
+   }
+  }
+ }
+}
