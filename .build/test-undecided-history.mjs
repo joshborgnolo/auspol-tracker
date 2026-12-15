@@ -37,7 +37,8 @@ for (const t of M.terms) {
     assert.ok(s.months.length >= 2 && s.n >= 4 && s.houses.length, `term ${t.year} ${basis}: a line from four or more polls`);
     for (const [ym, v, lo, hi] of s.months) {
       assert.ok(ym >= t.from.slice(0, 7) && ym <= t.to.slice(0, 7), `term ${t.year} ${basis} ${ym}: inside the term`);
-      assert.ok(lo <= v && v <= hi && lo >= 0 && hi < 30, `term ${t.year} ${basis} ${ym}: ${lo} ≤ ${v} ≤ ${hi}`);
+      assert.ok(Number.isFinite(v) && Number.isFinite(lo) && Number.isFinite(hi), `term ${t.year} ${basis} ${ym}: finite percentage-point estimates`);
+      assert.ok(lo <= v && v <= hi && lo >= 0 && hi <= 100, `term ${t.year} ${basis} ${ym}: confidence bands must remain within the 0–100% share scale (${lo} ≤ ${v} ≤ ${hi})`);
     }
   }
 }

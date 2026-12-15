@@ -1,7 +1,52 @@
 {
   "inserted": [],
   "moved": [],
-  "corrected": [],
+  "corrected": [
+    {
+      "id": "1947-11Morgan",
+      "before": {
+        "date": "1947-11-15",
+        "firm": "Morgan",
+        "lnp": 50,
+        "alp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 4,
+        "tpp_lnp": 51.4,
+        "tpp_alp": 48.6,
+        "tppEra": "1946",
+        "dateApprox": "month"
+      },
+      "after": {
+        "firm": "Morgan",
+        "date": "1947-11-15",
+        "dateApprox": "month",
+        "alp": 46,
+        "lnp": 50,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": 4,
+        "und": 8,
+        "undBasis": "raw",
+        "tppEra": "1946",
+        "tpp_alp": 48.6,
+        "tpp_lnp": 51.4,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf",
+        "sourceId": "early-gallup:1947-11Morgan",
+        "sourceNote": "The canonical series retains the pollster's later adjusted November 1947 estimate: Labor 46, Liberal-Country 50, Independents 4. The January 1948 retrospective explicitly says July and November were adjusted to comply with latest statistics. The contemporaneous 10 November source instead prints raw 44/45/3 with eight uncertain and an original recall allocation of 49/48/3; those bases are separately retained, not added as another aggregate wave. The later Mercury table keeps November and December as distinct observations. Month approximation only: the contemporaneous source says the survey covered the last fortnight, without exact fieldwork dates or a sample size.",
+        "raw": {
+          "alp": 44,
+          "lnp": 45,
+          "dlp": null,
+          "oth": 3
+        }
+      }
+    }
+  ],
   "unchanged": [
     "1943-05Morgan",
     "1943-06Morgan",
@@ -21,6 +66,8 @@
   "hashes": {
     "26357517.html": "afe4887b870cd34c4d36bc57a1de12c535eeb766c7fd4c5defdc7015d64536de",
     "26357517.pdf": "7f69f783df0f571b57a2f01439333dd273c55013b01ef9a589c0c75841fb2bf3",
+    "26451210.html": "26b5ddf5f9685bce31397165a937490f2cf5f8186c6b6cf62af4fa737f769110",
+    "26451210.pdf": "cd5314859552d829600c47c35db6b66f8769da2747cf08342f8d88f1a7960a22",
     "27211202.html": "e0ea692286748790c5b8646ba897c931a58ea4593a71c8647fad423d1faf2dac",
     "27211202.pdf": "3ccfd15f7512c203bd942c651afced0b0be0a4ce62b3ed42ab49cf46e3f0dec2",
     "46765952.html": "019cad4d13fcca4bd547054b91eae0732d09acb21c4e9b6c52e0b82625a23f32",
@@ -29,8 +76,12 @@
     "48764264.pdf": "6090b26ee4c9e5004daad0df0016e7f25fad8b94a2852247e65dccd3b2769004",
     "50096714.html": "5af6faf1baf1b5f1498de57fb5610f1e2d325ab768cea95c06c22038bd8f1d8f",
     "50096714.pdf": "e2269bd8028fc0806c4fa284c68e56f38fca712ddb8e2d98e5c66c567649647d",
+    "103713636.html": "edf34e6b9bdea0c722bd5f09086a472ccf4ade2e8a606512529191312d37b7c3",
+    "103713636.pdf": "9aacba59eddf86e5c0a79c6817032435b402ce02413827039aab50ede2190211",
     "107897499.html": "dec3ba40748c59936462ec09414d203a4a073ebdf90e0299e0651e2927b8b3c9",
     "107897499.pdf": "b3e5fe61e68cd35a1aef4417f1c794b634460d03b2a9512a2e89a9fd82036fb1",
+    "230560271.html": "b8916d2864705ddefd9272f1626e9dfc43f0ad9aa142c150faa3eb7fbb22a57e",
+    "230560271.pdf": "33af5bc797bcc9193603a4b50fb40a7801f4835b370354b6fb3ec50c143eb391",
     "230739836.html": "f66cddc197a0f692859b6c061e008e2c21eee747635d1da257ad122fc8fd6ce2",
     "230739836.pdf": "ceb7c276b0c925af8b61afafe7c49f274012b942821bf491200b4a1556b96cc9",
     "266300910.html": "c0dd44d5051079e9d76d3dd3ad9c86e120d79f3fadc12e487335719e15817296",
@@ -76,6 +127,56 @@
     {
       "id": "1970",
       "reason": "The three identified rows (15 February, 15 June, 31 August) are already present in cyclePolls[1972]. No additional accessible House table was corroborated."
+    },
+    {
+      "id": "1947-11-conflict-230560271",
+      "source": "230560271",
+      "reason": "Contemporaneous nationwide all-State report, published 10 November 1947, gives an allocated 49/48/3 and separately raw 44/45/3 with eight uncertain. The existing month-approximate mirror row for 1947-11-15 is 46/50/4. Same-month identity and the allocation bases have not been proved, so no existing canonical value has been overwritten and no second aggregate wave has been inserted. Raw and allocated source readings remain separately represented in data/trove-primary-vote.csv. Further corroboration or chronology must resolve the identity conflict before a canonical change.",
+      "candidate": {
+        "id": "1947-11Morgan",
+        "cycle": "1949",
+        "date": "1947-11-15",
+        "dateApprox": "month",
+        "firm": "Morgan",
+        "alp": 49,
+        "lnp": 48,
+        "dlp": null,
+        "oth": 3,
+        "raw": {
+          "alp": 44,
+          "lnp": 45,
+          "dlp": null,
+          "oth": 3,
+          "und": 8
+        },
+        "basis": "Nationwide all-State elector cross-section. Printed-month convention because the report says the survey covered the last fortnight and presents an election this month, without precise interview days or sample size. The pollster's recall allocation becomes Labor 49, Liberal 48 and Independents 3. The separately printed current intentions are raw 44/45/3 plus eight uncertain; that allocation is not substituted for the raw figures. The allocated line says Liberal, not a separate new Other category.",
+        "source": "230560271",
+        "evidence": [
+          {
+            "quote": "In July and again this month cross-sections of electors in all States were asked: — If a Federal election were held today, which party would you probably vote for? 5 Per Cent. Swing Comparison of answers; as in the following table, discloses a 5 per cent, (one In 20) swing from Labor to Liberal-Country Party. It is significant that- nearly all of those people said they opposed nationalising the banks. July Today pc pc Labor 49 44 Liberal-Country 40 45 Independents 3 3 Uncertain 8 8",
+            "basis": "raw",
+            "check": {
+              "alp": 44,
+              "lnp": 45,
+              "oth": 3,
+              "und": 8
+            }
+          },
+          {
+            "quote": "Allotting the 8 per cent, of \"undecided\" according to how they remembered voting at the last Federal election a year ago, the prospective vote is now — Labor 49 per cent., Liberal 48 Per cent., Independents 3 per cent. .",
+            "check": {
+              "alp": 49,
+              "lnp": 48,
+              "oth": 3
+            }
+          }
+        ]
+      },
+      "resolution": {
+        "type": "source-only mirror supplement",
+        "sourceId": "early-gallup:1947-11Morgan",
+        "summary": "The original recall allocation is not an additional survey. Primary adjusted values stay 46/50/4; contemporaneous raw 44/45/3 plus eight uncertain and original recall 49/48/3 are separately preserved and source-linked."
+      }
     }
   ],
   "sourceDigests": {
@@ -91,6 +192,19 @@
       "articleUrl": "https://trove.nla.gov.au/newspaper/article/26357517",
       "htmlSha256": "afe4887b870cd34c4d36bc57a1de12c535eeb766c7fd4c5defdc7015d64536de",
       "pdfSha256": "7f69f783df0f571b57a2f01439333dd273c55013b01ef9a589c0c75841fb2bf3"
+    },
+    "26451210": {
+      "articleId": "26451210",
+      "title": "SWING FROM LABOUR MAINTAINED",
+      "publisher": "Mercury (Hobart, Tas.)",
+      "published": "1948-03-05",
+      "header": "Mercury (Hobart, Tas. : 1860 - 1954), Friday 5 March 1948, page 4",
+      "html": "data/early-gallup/Gallup_Mercury_1948-03-05.html",
+      "pdf": "data/early-gallup/Gallup_Mercury_1948-03-05.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Mercury_1948-03-05.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/26451210",
+      "htmlSha256": "26b5ddf5f9685bce31397165a937490f2cf5f8186c6b6cf62af4fa737f769110",
+      "pdfSha256": "cd5314859552d829600c47c35db6b66f8769da2747cf08342f8d88f1a7960a22"
     },
     "27211202": {
       "articleId": "27211202",
@@ -144,6 +258,19 @@
       "htmlSha256": "5af6faf1baf1b5f1498de57fb5610f1e2d325ab768cea95c06c22038bd8f1d8f",
       "pdfSha256": "e2269bd8028fc0806c4fa284c68e56f38fca712ddb8e2d98e5c66c567649647d"
     },
+    "103713636": {
+      "articleId": "103713636",
+      "title": "Gallup Poll FEDERAL WIN FOR LIB. C.P.",
+      "publisher": "Goulburn Evening Post",
+      "published": "1948-01-19",
+      "header": "Goulburn Evening Post (NSW : 1940 - 1954), Monday 19 January 1948, page 1",
+      "html": "data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.html",
+      "pdf": "data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/103713636",
+      "htmlSha256": "edf34e6b9bdea0c722bd5f09086a472ccf4ade2e8a606512529191312d37b7c3",
+      "pdfSha256": "9aacba59eddf86e5c0a79c6817032435b402ce02413827039aab50ede2190211"
+    },
     "107897499": {
       "articleId": "107897499",
       "title": "Election 'jitters' reason shown by survey",
@@ -156,6 +283,19 @@
       "articleUrl": "https://trove.nla.gov.au/newspaper/article/107897499",
       "htmlSha256": "dec3ba40748c59936462ec09414d203a4a073ebdf90e0299e0651e2927b8b3c9",
       "pdfSha256": "b3e5fe61e68cd35a1aef4417f1c794b634460d03b2a9512a2e89a9fd82036fb1"
+    },
+    "230560271": {
+      "articleId": "230560271",
+      "title": "Gallup Poll Tips Chifley Defeat",
+      "publisher": "Sun",
+      "published": "1947-11-10",
+      "header": "Sun (Sydney, NSW : 1910 - 1954), Monday 10 November 1947, page 5",
+      "html": "data/early-gallup/Gallup_Sun_1947-11-10.html",
+      "pdf": "data/early-gallup/Gallup_Sun_1947-11-10.pdf",
+      "url": "https://auspoltracker.com/data/early-gallup/Gallup_Sun_1947-11-10.pdf",
+      "articleUrl": "https://trove.nla.gov.au/newspaper/article/230560271",
+      "htmlSha256": "b8916d2864705ddefd9272f1626e9dfc43f0ad9aa142c150faa3eb7fbb22a57e",
+      "pdfSha256": "33af5bc797bcc9193603a4b50fb40a7801f4835b370354b6fb3ec50c143eb391"
     },
     "230739836": {
       "articleId": "230739836",

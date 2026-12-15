@@ -1,0 +1,1252 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "apop-apr1943-all-party-choices",
+      "articleId": "231728034",
+      "publicationDate": "1943-05-02",
+      "quotes": {
+        "question": "This question in a &quot;sample referendum&quot; was asked: &quot;If you bad a part in selecting the leader of your party in the Federal Parliament, whom would you choose?&quot;",
+        "labor": "LABOR PARTY LEADER? Curtin 64 per cent. Evatt 8 &bdquo; Ward 3 &bdquo; Lang 2 &bdquo; . &bdquo; Beasiey l &bdquo; Hughes. Menzies or Fadden &bdquo; 1 &bdquo; &bdquo; . All others 2 &bdquo; &bdquo; No answer 19 &bdquo; &bdquo; 100 per cent.",
+        "countryHeader": "Fadden 43 per cent. Earle Page 5",
+        "countryMenzies": "Menzies (UAP) 2",
+        "countryHughes": "Hughes (UAP) 1",
+        "countryCurtin": "Curtin (Labor) 1",
+        "uapHeader": "UAP PARTY LEADER? Menzies 34 per cent. Hughes 19",
+        "uapCameron": "Cameron, A. G. 2",
+        "uapCurtin": "Curtin (Labor) 2",
+        "uapMcLeay": "McLeay (Sen.) 1"
+      },
+      "defaults": {
+        "type": "approval",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "dateAnchor": [
+          "leader of your party in the Federal Parliament"
+        ],
+        "note": "April 1943 hypothetical party-leader choice, not preferred PM or job approval. Clearer 2 May reprint of 48910946. Each candidate row is restricted to the base of the quoted party; no answer is left as a blank cell, never inferred as undecided. Fadden-UAP-10 is backed independently by 48910946 because the corresponding 231728034 cell is damaged."
+      },
+      "evidence": [
+        "question",
+        "uapHeader"
+      ],
+      "identityReview": {
+        "john_beasley": "Surname-only Beasley in this OCR, assigned identifier John Augustus (Jack) Beasley by review, not Frank Beasley. The table supplies no first name."
+      },
+      "rows": [
+        {
+          "date": "1943-04-15",
+          "leader": "john_curtin",
+          "approve": 64,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "doc_evatt",
+          "approve": 8,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "eddie_ward",
+          "approve": 3,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "jack_lang",
+          "approve": 2,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "john_beasley",
+          "approve": 1,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "billy_hughes",
+          "approve": 1,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ],
+          "note": "Grouped with Menzies/Fadden at 1 among Labor supporters in the printed party-choice table, not three independent shares."
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "robert_menzies",
+          "approve": 1,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ],
+          "note": "Grouped with Hughes/Fadden at 1 among Labor supporters in the printed party-choice table, not three independent shares."
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "arthur_fadden",
+          "approve": 1,
+          "evidence": [
+            "labor"
+          ],
+          "base": "own-party voters (Labor)",
+          "measureAnchor": [
+            "leader of your party"
+          ],
+          "note": "Grouped with Hughes/Menzies at 1 among Labor supporters in the printed party-choice table, not three independent shares."
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "robert_menzies",
+          "approve": 34,
+          "evidence": [
+            "uapHeader"
+          ],
+          "base": "own-party voters (UAP)",
+          "measureAnchor": [
+            "UAP PARTY LEADER"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "billy_hughes",
+          "approve": 19,
+          "evidence": [
+            "uapHeader"
+          ],
+          "base": "own-party voters (UAP)",
+          "measureAnchor": [
+            "UAP PARTY LEADER"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "archie_cameron",
+          "approve": 2,
+          "evidence": [
+            "uapCameron"
+          ],
+          "base": "own-party voters (UAP)",
+          "measureAnchor": [
+            "UAP PARTY LEADER"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "john_curtin",
+          "approve": 2,
+          "evidence": [
+            "uapCurtin"
+          ],
+          "base": "own-party voters (UAP)",
+          "measureAnchor": [
+            "UAP PARTY LEADER"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "george_mcleay",
+          "approve": 1,
+          "evidence": [
+            "uapMcLeay"
+          ],
+          "base": "own-party voters (UAP)",
+          "measureAnchor": [
+            "UAP PARTY LEADER"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "arthur_fadden",
+          "approve": 43,
+          "evidence": [
+            "countryHeader"
+          ],
+          "base": "own-party voters (Country Party)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "earle_page",
+          "approve": 5,
+          "evidence": [
+            "countryHeader"
+          ],
+          "base": "own-party voters (Country Party)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "robert_menzies",
+          "approve": 2,
+          "evidence": [
+            "countryMenzies"
+          ],
+          "base": "own-party voters (Country Party)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "billy_hughes",
+          "approve": 1,
+          "evidence": [
+            "countryHughes"
+          ],
+          "base": "own-party voters (Country Party)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        },
+        {
+          "date": "1943-04-15",
+          "leader": "john_curtin",
+          "approve": 1,
+          "evidence": [
+            "countryCurtin"
+          ],
+          "base": "own-party voters (Country Party)",
+          "measureAnchor": [
+            "leader of your party"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apop-1943-war-effort-three-waves",
+      "articleId": "97802157",
+      "publicationDate": "1943-05-09",
+      "quotes": {
+        "table": "The following table compares the latest finding with similar sur veys last year. It shows that the 'satisfied majority, which ex ceeded 3 to 1 last June, is now under 2 to 1 for the first time:&mdash; 1942. Feb. June. Now. p.c. p.c. p.c. Satisfied 56 66 58 Dissatisfied 28 20 33 Undecided 16 14 9",
+        "method": "During April the Interviewers for Australian Public Opinion Polls 'took the temperature' of the Labour Government for the third time since it assumed power in October, 1941. The question was: speaking generally, are you satisfied, or dissatisfied, with the way the present Government Is directing our war effort?"
+      },
+      "evidence": [
+        "table",
+        "method"
+      ],
+      "defaults": {
+        "type": "approval",
+        "leader": "curtin_government",
+        "role": "government",
+        "measure": "government-performance",
+        "base": "all",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "table compares"
+        ],
+        "measureAnchor": [
+          "satisfied, or dissatisfied"
+        ],
+        "dateAnchor": [
+          "1942. Feb. June. Now."
+        ],
+        "note": "National Gallup wartime government performance, not national direction. Values follow the printed Feb1942, June1942 and April1943 columns exactly. NSW 63/30 and SA 47/35 state/partisan subsets are deliberately not imported here."
+      },
+      "rows": [
+        {
+          "date": "1942-02-15",
+          "approve": 56,
+          "disapprove": 28,
+          "undecided": 16
+        },
+        {
+          "date": "1942-06-15",
+          "approve": 66,
+          "disapprove": 20,
+          "undecided": 14
+        },
+        {
+          "date": "1943-04-15",
+          "approve": 58,
+          "disapprove": 33,
+          "undecided": 9
+        }
+      ]
+    },
+    {
+      "id": "apop-1943-retrospective-and-public-leader-choice",
+      "articleId": "25985465",
+      "publicationDate": "1943-09-15",
+      "quotes": {
+        "labor": "LABOUR VOTERS' CHOICE Curtin. 74 pe Evatt. 20 pc Ward. 3 pc Beasley.1 pc Others. 1 pc No answer. 1 pc",
+        "uap": "UAP-CP VOTERS' CHOICE",
+        "uapNamesAndValues": "Fadden .. . Hughes .. . Earle Page Others . .</p><p>No answer .</p><p>44 pc 24 pc 18 pc",
+        "everyone": "All people interviewed were also asked to select a leader for &quot;the other party.&quot;",
+        "public": "Thus, if every Australian had a part in electing the Prime Minister from the four Labour members listed, the voting would be something like: Curtin, 56 pc;' Evatt, 31 pc; Ward, 2 pc; and Beasley. 2 pc-the other 9 pc (chiefly UAP-CP supporters) did not answer"
+      },
+      "defaults": {
+        "type": "approval",
+        "date": "1943-08-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "dateAnchor": [],
+        "note": "Public hypothetical party-leader choice immediately before the 1943 federal election, nation-wide APOP survey; no exact fieldwork day inferred. Not preferred PM or job approval. Existing Curtin74/Menzies44 stored retrospective rows are not duplicated."
+      },
+      "evidence": [
+        "uap",
+        "uapNamesAndValues"
+      ],
+      "rows": [
+        {
+          "leader": "doc_evatt",
+          "approve": 20,
+          "base": "own-party voters (Labor)",
+          "evidence": [
+            "labor"
+          ],
+          "measureAnchor": [
+            "LABOUR VOTERS' CHOICE"
+          ]
+        },
+        {
+          "leader": "eddie_ward",
+          "approve": 3,
+          "base": "own-party voters (Labor)",
+          "evidence": [
+            "labor"
+          ],
+          "measureAnchor": [
+            "LABOUR VOTERS' CHOICE"
+          ]
+        },
+        {
+          "leader": "john_beasley",
+          "approve": 1,
+          "base": "own-party voters (Labor)",
+          "evidence": [
+            "labor"
+          ],
+          "measureAnchor": [
+            "LABOUR VOTERS' CHOICE"
+          ]
+        },
+        {
+          "leader": "arthur_fadden",
+          "approve": 24,
+          "base": "own-party voters (UAP-CP)",
+          "evidence": [
+            "uap"
+          ],
+          "measureAnchor": [
+            "UAP-CP VOTERS' CHOICE"
+          ]
+        },
+        {
+          "leader": "billy_hughes",
+          "approve": 18,
+          "base": "own-party voters (UAP-CP)",
+          "evidence": [
+            "uap"
+          ],
+          "measureAnchor": [
+            "UAP-CP VOTERS' CHOICE"
+          ]
+        },
+        {
+          "leader": "john_curtin",
+          "approve": 56,
+          "base": "all",
+          "evidence": [
+            "public"
+          ],
+          "measureAnchor": [
+            "every Australian had a part in electing the Prime Minister"
+          ],
+          "note": "All-elector hypothetical choice among four named Labor parliamentarians, NOT preferred PM; no answer 9 is retained in note not turned into disapproval/undecided automatically."
+        },
+        {
+          "leader": "doc_evatt",
+          "approve": 31,
+          "base": "all",
+          "evidence": [
+            "public"
+          ],
+          "measureAnchor": [
+            "every Australian had a part in electing the Prime Minister"
+          ],
+          "note": "All-elector hypothetical choice among four named Labor parliamentarians, NOT preferred PM; other 9 pc no answer noted as printed."
+        },
+        {
+          "leader": "eddie_ward",
+          "approve": 2,
+          "base": "all",
+          "evidence": [
+            "public"
+          ],
+          "measureAnchor": [
+            "every Australian had a part in electing the Prime Minister"
+          ],
+          "note": "All-elector hypothetical choice among four named Labor parliamentarians, NOT preferred PM; other 9 pc no answer noted as printed."
+        },
+        {
+          "leader": "john_beasley",
+          "approve": 2,
+          "base": "all",
+          "evidence": [
+            "public"
+          ],
+          "measureAnchor": [
+            "every Australian had a part in electing the Prime Minister"
+          ],
+          "note": "All-elector hypothetical choice among four named Labor parliamentarians, NOT preferred PM; other 9 pc no answer noted as printed."
+        }
+      ]
+    },
+    {
+      "id": "morgan-1972-anthony-job-rating",
+      "articleId": "101999513",
+      "publicationDate": "1972-08-16",
+      "quotes": {
+        "rating": "The Deputy Prime Minister, Mr Anthony, is.approved by 44% of people aged over 16. He is disapproved by only 16%. The other 40% have no opinion either way on howhe is hrwidling his job as Mr McMahon's deputy. This is the finding of an Australia-wide Gallup Poll last month.",
+        "partySplits": "Of L-CP voters, 61% said they approved the way Mr Anthony was handling his job as Deputy Prime Minister. ALP voters answered: approve: 34%, disapprove 22%, undecided 44%."
+      },
+      "evidence": [
+        "rating",
+        "partySplits"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1972-07-15",
+        "leader": "doug_anthony",
+        "role": "other",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "people aged over 16"
+        ],
+        "measureAnchor": [
+          "job"
+        ],
+        "dateAnchor": [
+          "last month"
+        ],
+        "note": "Australia-wide July 1972 Anthony approval handling job as Deputy Prime Minister: approve44/disapprove16/undecided40. LCP61 and ALP34/22/44 are voter subgroups excluded from this import; no all-voter sample size is printed."
+      },
+      "rows": [
+        {
+          "approve": 44,
+          "disapprove": 16,
+          "undecided": 40
+        }
+      ]
+    },
+    {
+      "id": "morgan-1971-lcp-public-leadership-choice",
+      "articleId": "110684066",
+      "publicationDate": "1971-10-28",
+      "quotes": {
+        "method": "In this suney. 2,400 people in the cities and towns of all States were asked. &quot;Of the Liberal and Country Party members of Federal Parliament, who would you prefer for Prime Minister -",
+        "table": "L-CP ALP All Voters Voters People rfo % Fn McMahon 35 17 24 Gorton 21 20 19 Sncddcn 12 11 11 Anthony 10 7 8 Others 2 2 2 No choice .. 20 43 36",
+        "date": "The survey was made in ' ihc first week of October"
+      },
+      "evidence": [
+        "method",
+        "table",
+        "date"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1971-10-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "sample_n": 2400,
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "people"
+        ],
+        "measureAnchor": [
+          "who would you prefer for Prime Minister"
+        ],
+        "dateAnchor": [
+          "first week of October"
+        ],
+        "note": "Public preferred L-CP coalition leader question among named MPs, first week October 1971, n=2,400. Base columns are separate all people/LCP/ALP. No-choice shares all36/LCP20/ALP43 are recorded here, not approve/disapprove. This is not a job-rating or general preferred-PM poll."
+      },
+      "rows": [
+        {
+          "leader": "william_mcmahon",
+          "approve": 24,
+          "base": "all"
+        },
+        {
+          "leader": "john_gorton",
+          "approve": 19,
+          "base": "all"
+        },
+        {
+          "leader": "billy_snedden",
+          "approve": 11,
+          "base": "all"
+        },
+        {
+          "leader": "doug_anthony",
+          "approve": 8,
+          "base": "all"
+        },
+        {
+          "leader": "william_mcmahon",
+          "approve": 35,
+          "base": "own-party voters (Liberal-Country Party)"
+        },
+        {
+          "leader": "john_gorton",
+          "approve": 21,
+          "base": "own-party voters (Liberal-Country Party)"
+        },
+        {
+          "leader": "billy_snedden",
+          "approve": 12,
+          "base": "own-party voters (Liberal-Country Party)"
+        },
+        {
+          "leader": "doug_anthony",
+          "approve": 10,
+          "base": "own-party voters (Liberal-Country Party)"
+        },
+        {
+          "leader": "william_mcmahon",
+          "approve": 17,
+          "base": "Labor voters"
+        },
+        {
+          "leader": "john_gorton",
+          "approve": 20,
+          "base": "Labor voters"
+        },
+        {
+          "leader": "billy_snedden",
+          "approve": 11,
+          "base": "Labor voters"
+        },
+        {
+          "leader": "doug_anthony",
+          "approve": 7,
+          "base": "Labor voters"
+        }
+      ]
+    },
+    {
+      "id": "asrb-1973-whitlam-government-expectations",
+      "articleId": "110716151",
+      "publicationDate": "1973-06-25",
+      "quotes": {
+        "question": "A second question asked was: &quot;In general, do you feel the Labor Government has performed better than you expected, the same as you expected or worse than you expected?&quot;",
+        "table": "e'a 22 26 19 24 54 50 59 55 55 21 21 19 19 22 3 3 3 2 4",
+        "methodInfo": "The poil interviewed 2,000 people in 80 electorates, both metropolitan and non-metropolitan, in six States and the ACT. The interviews were conducted three weeks ago."
+      },
+      "evidence": [
+        "question",
+        "table",
+        "methodInfo"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1973-06-15",
+        "leader": "whitlam_government",
+        "role": "government",
+        "measure": "government-performance",
+        "base": "all",
+        "sample_n": 2000,
+        "pollster": "ASRB",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "electorates"
+        ],
+        "measureAnchor": [
+          "performed better than you expected"
+        ],
+        "dateAnchor": [
+          "three weeks ago"
+        ],
+        "note": "ASRB June 1973 national expected-government-performance question, not national direction. Better than expected22/same54/worse21/noopinion3 are printed categories; approve=better, disapprove=worse, undecided=no opinion3, same54 is retained in note rather than smuggled into approval. Interviews described as three weeks before 25 June; exact fieldwork days not supplied."
+      },
+      "rows": [
+        {
+          "approve": 22,
+          "disapprove": 21,
+          "undecided": 3
+        }
+      ]
+    },
+    {
+      "id": "asrb-1973-leader-popularity-not-job-rating",
+      "articleId": "131697191",
+      "publicationDate": "1973-12-10",
+      "quotes": {
+        "method": "People were asked tht same question about each leader, &quot;If you personally had to give him a mark out of 10 for his popularity with you, what mark would you give?&quot; As in previous ASRB Polls, the results were then graded into three categories &mdash; popular (between seven and 10), indifferent (five or six) and unpopular (one to four).",
+        "table": "Popular 42 47 37 23 21 24 28 28 29 Indifferent 23 22 24 30 29 32 29 29 29 Unpopular 33 29 37 43 48 39 35 38 32 Don't know 2 2 2 4 3 5 8 6 10",
+        "methodInfo": "ASRB Poll interviewed 2,000 people in all six States and the ACT. Thp sample came from 80 electorates, both metropolitan and non-metropol itan. The interviews were conducted two weekends ago."
+      },
+      "evidence": [
+        "method",
+        "table",
+        "methodInfo"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1973-11-15",
+        "role": "opposition",
+        "measure": "popularity-rating",
+        "base": "all",
+        "sample_n": 2000,
+        "pollster": "ASRB",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "people in all six States"
+        ],
+        "measureAnchor": [
+          "popularity"
+        ],
+        "dateAnchor": [
+          "two weekends ago"
+        ],
+        "note": "ASRB Nov1973 popularity-marking question, distinct from job approval. Four categories preserved: approve=popular, disapprove=unpopular, undecided=don't know, indifferent retained separately in note. Snedden popular23/indifferent30/unpopular43/DK4; Anthony popular28/indifferent29/unpopular35/DK8. Raw only; exact fieldwork dates/national base beyond adults interviewed are not derived."
+      },
+      "rows": [
+        {
+          "leader": "billy_snedden",
+          "approve": 23,
+          "disapprove": 43,
+          "undecided": 4
+        },
+        {
+          "leader": "doug_anthony",
+          "role": "other",
+          "approve": 28,
+          "disapprove": 35,
+          "undecided": 8
+        }
+      ]
+    },
+    {
+      "id": "anop-1974-leader-performance",
+      "articleId": "250551352",
+      "publicationDate": "1974-05-10",
+      "quotes": {
+        "rating": "But the opinion polls are unaminous as to which of the two lead- ers has the major share of public support. 56% of people interviewed in the latest survey are said to be satisfied with Mr Whitlam's performance, &bull; where as Mr Snedden commands 36%."
+      },
+      "evidence": [
+        "rating"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1974-05-15",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "ANOP",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "people interviewed"
+        ],
+        "measureAnchor": [
+          "performance"
+        ],
+        "dateAnchor": [
+          "latest survey"
+        ],
+        "note": "ANOP May 1974 national leader performance surveyed last weekend (no numeric fieldwork date printed). Only satisfied ratings Whitlam56 and Snedden36 are printed; disapproval/undecided remain blank."
+      },
+      "rows": [
+        {
+          "leader": "gough_whitlam",
+          "approve": 56
+        },
+        {
+          "leader": "billy_snedden",
+          "role": "opposition",
+          "approve": 36
+        }
+      ]
+    },
+    {
+      "id": "gallup-1975-oct25-leader-ratings",
+      "articleId": "102183967",
+      "publicationDate": "1975-11-06",
+      "quotes": {
+        "method": "Taken among 1,848 people throughout Australia in the week ending : October 25",
+        "rating": "the poll shows only 29 ; per cent' approve of Mr Fraser, '53 per cent- disapprove, and. 18 per cent undecided. . - That1 is a fall in Mr Fraser's approval rate of 23 per cent. in six weeks, &quot; while*1 in ' the 'same . time the. disapproval rate bas more than doubled. In the same period approval for Mr Whitlam : rose from. 32 per cent to .39 per cent,. and. dis",
+        "whitlam": "In the same period approval for Mr Whitlam : rose from. 32 per cent to .39 per cent,. and. dis approvals fell from 58 per cent' to 48 per- cent; and . the vote for the Liberal-National Country Party fell from .57 per ;cent-to 49 per^cent, while Labor's rose, from 34 per cent to 44 per cent. . . ."
+      },
+      "evidence": [
+        "method",
+        "rating",
+        "whitlam"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1975-10-25",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "sample_n": 1848,
+        "pollster": "Gallup",
+        "date_basis": "printed",
+        "baseAnchor": [
+          "people throughout Australia"
+        ],
+        "measureAnchor": [
+          "approve"
+        ],
+        "dateAnchor": [
+          "week ending : October 25"
+        ],
+        "note": "Generic-Gallup week-ended25October1975 poll, n=1848; article supplies no Morgan house name so pollster is not upgraded to Morgan. Whitlam39/48 with undecided left blank (not a 100-point remainder), Fraser29/53/18; exact fieldwork boundary is printed."
+      },
+      "rows": [
+        {
+          "leader": "gough_whitlam",
+          "approve": 39,
+          "disapprove": 48
+        },
+        {
+          "leader": "malcolm_fraser",
+          "role": "opposition",
+          "approve": 29,
+          "disapprove": 53,
+          "undecided": 18
+        }
+      ]
+    },
+    {
+      "id": "gallup-1975-pre-double-dissolution-approvals-only",
+      "articleId": "102186212",
+      "publicationDate": "1975-11-18",
+      "quotes": {
+        "rating": "According to his information the figures to be published in The Bulletin on Wednesday, taken at the weekend immediately before the double dissolution, should be ALP 47 per cent (up 3 per cent on the pre* vious fortnight) and Lib-NCP 43 per cent (down 6 per cent). In Approval rates the then Prime Minister, Mr Whitlam, increased considerably, from 39 per cent to 47 per cent, and Mr Frascr also went up, from 29 per cent to 33 per cent."
+      },
+      "evidence": [
+        "rating"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1975-11-15",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "rates"
+        ],
+        "measureAnchor": [
+          "Approval rates"
+        ],
+        "dateAnchor": [
+          "weekend immediately before the double dissolution"
+        ],
+        "note": "Pre-double-dissolution Gallup report on The Bulletin's next figures. Whitlam47/Fraser33 approval endpoints only; disapproval/undecided stay blank. Period phrase, not an invented exact fieldwork day."
+      },
+      "rows": [
+        {
+          "leader": "gough_whitlam",
+          "approve": 47
+        },
+        {
+          "leader": "malcolm_fraser",
+          "role": "opposition",
+          "approve": 33
+        }
+      ]
+    },
+    {
+      "id": "anop-1978-79-fraser-government-performance",
+      "articleId": "230420378",
+      "publicationDate": "1979-05-21",
+      "quotes": {
+        "rating": "In the year from May '78 to May '79 satisfaction with the Fraser Government fell from 43% to 29%. A total of 62% of people said they were dissatisfied"
+      },
+      "evidence": [
+        "rating"
+      ],
+      "defaults": {
+        "type": "approval",
+        "role": "government",
+        "measure": "government-performance",
+        "base": "all",
+        "pollster": "ANOP",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "people"
+        ],
+        "measureAnchor": [
+          "satisfaction with the Fraser Government"
+        ],
+        "dateAnchor": [
+          "May"
+        ],
+        "note": "Australian National Opinion Polls Fraser Government satisfaction/performance measures, raw only not national direction. May1979 satisfaction29/dissatisfaction62; May1978 satisfaction43 only with disapproval blank. Undecided omitted because only the 1979 printed statement provides no remainder."
+      },
+      "rows": [
+        {
+          "date": "1978-05-15",
+          "leader": "fraser_government",
+          "approve": 43
+        },
+        {
+          "date": "1979-05-15",
+          "leader": "fraser_government",
+          "approve": 29,
+          "disapprove": 62
+        }
+      ]
+    },
+    {
+      "id": "gallup-1980-oct05-leader-ratings",
+      "articleId": "125627356",
+      "publicationDate": "1980-10-13",
+      "quotes": {
+        "rating": "In the poll, the first to be published covering the weekend of October 4 and 5, 54 per cent of those polled approved of the way Mr Hayden was handling his ... job, against 43 per cent approval 6 rating for Mr Fraser. The poll, published in Mel bourne at the weekend, also; showed that more people disap proved of Mr Fraser (49 percent). than Mr Hayden (34 per cent).",
+        "sample": "The poll was conducted among 2,071 people in all Federal electorates throughout Australia, excluding the Northern Territory.",
+        "party": "Approval scores showed that while 41 per cent of Liberal-NCP voters approved of Mr Hayden's performance, only 10 per cent of k ALP voters approved of Mr"
+      },
+      "evidence": [
+        "rating",
+        "sample",
+        "party"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1980-10-05",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all federal electorates excluding NT",
+        "sample_n": 2071,
+        "pollster": "Gallup",
+        "date_basis": "printed",
+        "baseAnchor": [
+          "all Federal electorates throughout Australia, excluding the Northern Territory"
+        ],
+        "measureAnchor": [
+          "job"
+        ],
+        "dateAnchor": [
+          "weekend of October 4 and 5"
+        ],
+        "note": "Generic Gallup poll 4-5Oct1980, n=2071 all Federal electorates except NT; never upgraded to Morgan. Hayden approve54/disapprove34 and Fraser43/49. Party/collar/state subsets (LCP Hayden41, ALP Fraser10, white collar Fraser48/blue26, Tasmania Hayden39 Fraser53) are excluded from national-row pool and left for their demographic owner."
+      },
+      "rows": [
+        {
+          "leader": "malcolm_fraser",
+          "approve": 43,
+          "disapprove": 49
+        },
+        {
+          "leader": "bill_hayden",
+          "role": "opposition",
+          "approve": 54,
+          "disapprove": 34
+        }
+      ]
+    },
+    {
+      "id": "morgan-1981-small-party-leader-choices",
+      "articleId": "125635324",
+      "publicationDate": "1981-05-20",
+      "quotes": {
+        "question": "Preference for Liberal Leader: Mr",
+        "lcp": "A smaller Morgan Gallup Poll, published in The Bulletin on May 5, of 739 people, taken two weeks earlier after Mr Peacock resigned but before his explanation and the major decisions, was more supportive toward Mr Fraser, giving him 31 per cent and Mr Peacock 54 per cent. However, Liberal-NCP voters were a little less sure, giving the Prime Minister 57 per cent and Mr Peacock 34 per cent.",
+        "labor": "This poll was also slightly less enthused about the Labor contenderr The total survey figures gave Mr Hawke 57 per cent and Mr Hayden 30 per cent. But among Labor voters the figures were just as depressing for Mr Hayden as in the more recent poll, allotting him 27 per cent and Mr Hawke 68 per cent."
+      },
+      "evidence": [
+        "question",
+        "lcp",
+        "labor"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1981-05-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "sample_n": 739,
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "poll"
+        ],
+        "measureAnchor": [
+          "Preference for Liberal Leader"
+        ],
+        "dateAnchor": [
+          "taken two weeks earlier"
+        ],
+        "note": "Small Morgan Gallup poll of 739 people published 5 May 1981 (two weeks earlier than the Saulwick series), distinguishing from the separately represented Saulwick values. Morgan public leader-choice totals Peacock54/Fraser31 and Hawke57/Hayden30; among Liberal-NCP Peacock34/Fraser57; among Labor Hawke68/Hayden27. Printed-month convention, no precise days inferred."
+      },
+      "rows": [
+        {
+          "leader": "andrew_peacock",
+          "approve": 54,
+          "base": "all"
+        },
+        {
+          "leader": "malcolm_fraser",
+          "approve": 31,
+          "base": "all"
+        },
+        {
+          "leader": "bob_hawke",
+          "approve": 57,
+          "base": "all"
+        },
+        {
+          "leader": "bill_hayden",
+          "approve": 30,
+          "base": "all"
+        },
+        {
+          "leader": "andrew_peacock",
+          "approve": 34,
+          "base": "own-party voters (Liberal-NCP)"
+        },
+        {
+          "leader": "malcolm_fraser",
+          "approve": 57,
+          "base": "own-party voters (Liberal-NCP)"
+        },
+        {
+          "leader": "bob_hawke",
+          "approve": 68,
+          "base": "own-party voters (Labor)"
+        },
+        {
+          "leader": "bill_hayden",
+          "approve": 27,
+          "base": "own-party voters (Labor)"
+        }
+      ]
+    },
+    {
+      "id": "morgan-1985-jul-peacock-hawke-ratings",
+      "articleId": "127206049",
+      "publicationDate": "1985-07-03",
+      "quotes": {
+        "house": "According to the latest Morgan Poll published in today's Bulletin",
+        "rating": "The approval rating for Mr Peacock is up two points to 48 per cent, while Mr Hawke's is down four points to 47 per cent."
+      },
+      "evidence": [
+        "house",
+        "rating"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1985-07-15",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "Poll"
+        ],
+        "measureAnchor": [
+          "approval rating"
+        ],
+        "dateAnchor": [
+          "latest Morgan Poll"
+        ],
+        "note": "Latest Morgan July 1985 reported approval ratings Peacock48 and Hawke47 only. No disapproval/undecided or sample/method detail is inferred beyond the report's month-level series."
+      },
+      "rows": [
+        {
+          "leader": "bob_hawke",
+          "approve": 47
+        },
+        {
+          "leader": "andrew_peacock",
+          "role": "opposition",
+          "approve": 48
+        }
+      ]
+    },
+    {
+      "id": "bulletin-1986-howard-unstated-base-rating",
+      "articleId": "130628033",
+      "publicationDate": "1986-11-14",
+      "quotes": {
+        "rating": "The Bulletin poll this week showed Mr Howard's approval rating falling from 35 to 33 per cent while his disapproval rating rose from 51 to 53 per ccnt."
+      },
+      "evidence": [
+        "rating"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1986-11-14",
+        "leader": "john_howard",
+        "role": "opposition",
+        "measure": "job-rating",
+        "base": "not printed",
+        "pollster": "The Bulletin (pollster not named)",
+        "date_basis": "publication-week",
+        "baseAnchor": [
+          "poll"
+        ],
+        "measureAnchor": [
+          "approval rating"
+        ],
+        "note": "The Bulletin Nov 1986 Howard approval33/disapproval53. This report supplies no national scope/base, fieldwork or sample size, so base is 'not printed', sample_n blank and exact fieldwork unstated. Evidence-only raw row: never feeds cycleApproval; do not infer Morgan or Waite/Spectrum/AGB from the venue."
+      },
+      "rows": [
+        {
+          "approve": 33,
+          "disapprove": 53
+        }
+      ]
+    },
+    {
+      "id": "morgan-1988-feb-ppm-and-part-partial-approvals",
+      "articleId": "101983174",
+      "publicationDate": "1988-03-18",
+      "quotes": {
+        "hawk": "According to the Morgan Poll, Mr Hawke's approval rating has fallen to 48 per cent.",
+        "howard": "Few Labor supporters rate Mr Howard highly, so his overall approval rating is low at only 37.3 percent.",
+        "ppm": "In a head to head contest for the job of Prime Minister, Mr Hawke leaves Mr Howard far behind. When voters were asked &quot;Who would make the better Prime Minister, Mr Hawke or Mr Howard?&quot;, 60.4 per cent said Mr Hawke and only 25.4 per cent Mr Howard.",
+        "period": "In February when Mr Hawke hit his lowest level of overall support of 48 per cent"
+      },
+      "evidence": [
+        "hawk",
+        "howard",
+        "ppm",
+        "period"
+      ],
+      "defaults": {
+        "date": "1988-02-15",
+        "date_basis": "printed-month",
+        "pollster": "Morgan Gallup",
+        "baseAnchor": [
+          "overall approval rating"
+        ],
+        "measureAnchor": [
+          "rating"
+        ],
+        "dateAnchor": [
+          "In February"
+        ],
+        "note": "February 1988 Morgan overall ratings Hawke approve48 and Howard37.3, plus preferred PM Hawke60.4/Howard25.4. Party-specific Hawke79.5/disapp13.2 and Howard50.5/disapp35.6 are excluded; no all-elector disapproval is inferred."
+      },
+      "rows": [
+        {
+          "type": "approval",
+          "leader": "bob_hawke",
+          "role": "pm",
+          "measure": "job-rating",
+          "base": "all",
+          "approve": 48
+        },
+        {
+          "type": "approval",
+          "leader": "john_howard",
+          "role": "opposition",
+          "measure": "job-rating",
+          "base": "all",
+          "approve": 37.3
+        },
+        {
+          "type": "ppm",
+          "candidate_pm": "bob_hawke",
+          "candidate_opposition": "john_howard",
+          "share_pm": 60.4,
+          "share_opposition": 25.4,
+          "measureAnchor": [
+            "better Prime Minister"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "morgan-alternative-labor-leader-choices",
+      "articleId": "101984050",
+      "publicationDate": "1988-03-23",
+      "quotes": {
+        "table": "In the last Morgan poll on alternative Labor leaders, 55 per cent preferred Mr Hawke, 19 per cent Mr Hayden and 6 per cent Mr Keating. But even more import-ant was that Mr Keating was decidedly unpopular with Labor voters. When the question was put to Labor voters the re-sult was Mr Hawke 75 per cent, Mr Hay-den 11 and Mr Keating a very poor third at 6 per cent."
+      },
+      "evidence": [
+        "table"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1988-03-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": [
+          "alternative Labor leaders"
+        ],
+        "measureAnchor": [
+          "preferred"
+        ],
+        "dateAnchor": [
+          "last Morgan poll"
+        ],
+        "note": "Named-as-last-in-series alternative Labor-leader preferences; article offers no exact earlier date so the convention is printed-month against March 1988 commentary and it is not assigned to 12/13 March fieldwork. Total electorate Hawke55/Hayden19/Keating6; among Labor Hawke75/Hayden11/Keating6. Not preferred PM or job approval."
+      },
+      "rows": [
+        {
+          "leader": "bob_hawke",
+          "approve": 55,
+          "base": "all"
+        },
+        {
+          "leader": "bill_hayden",
+          "approve": 19,
+          "base": "all"
+        },
+        {
+          "leader": "paul_keating",
+          "approve": 6,
+          "base": "all"
+        },
+        {
+          "leader": "bob_hawke",
+          "approve": 75,
+          "base": "own-party voters (Labor)"
+        },
+        {
+          "leader": "bill_hayden",
+          "approve": 11,
+          "base": "own-party voters (Labor)"
+        },
+        {
+          "leader": "paul_keating",
+          "approve": 6,
+          "base": "own-party voters (Labor)"
+        }
+      ]
+    },
+    {
+      "id": "morgan-1988-aug14-howard-approval",
+      "articleId": "102045767",
+      "publicationDate": "1988-08-25",
+      "quotes": {
+        "rating": "Mr Howard's personal approval rating dropped by 2 percentage points to 28 per cent, equal to his lowest rating in December, 1986.",
+        "date": "The poll was conducted on the weekends of August 6 and 7 and August 13 and 14"
+      },
+      "evidence": [
+        "rating",
+        "date"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1988-08-14",
+        "leader": "john_howard",
+        "role": "opposition",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": [
+          "poll"
+        ],
+        "measureAnchor": [
+          "approval rating"
+        ],
+        "dateAnchor": [
+          "August 13 and 14"
+        ],
+        "note": "Morgan poll over 6-7 and 13-14 August 1988 after Howard's immigration intervention. Howard approval28 only; no all-voter disapproval/undecided sample is printed."
+      },
+      "rows": [
+        {
+          "approve": 28
+        }
+      ]
+    },
+    {
+      "id": "morgan-1989-oct08-national-partial-ratings",
+      "articleId": "122093891",
+      "publicationDate": "1989-10-21",
+      "quotes": {
+        "ratings": "Mr Hawke's approval rating has dropped to 42 per cent, after being up around 50 per cent for most of this year.",
+        "peacock": "While Mr Hawke's approval ratJng is still substantially higher than -that of his Liberal counterpart, Andrew Peacock, who rates only 26 per -_cent,",
+        "method": "Poll: Morgan Gallup. Number polled: 1964. Coverage: National. Date: September 30-0ctober 1, October 7-8"
+      },
+      "evidence": [
+        "ratings",
+        "peacock",
+        "method"
+      ],
+      "defaults": {
+        "type": "approval",
+        "date": "1989-10-08",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "sample_n": 1964,
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": [
+          "Coverage: National"
+        ],
+        "measureAnchor": [
+          "rating"
+        ],
+        "dateAnchor": [
+          "October 7-8"
+        ],
+        "note": "National Morgan Gallup survey n=1,964 on 30Sep-1Oct and 7-8Oct1989. Approval endpoints Hawke42/Peacock26 only; no disapproval/undecided or PPM inferred. Existing primary VI45.8/46.1/6/2.1 is kept for main's VI handling, not modified here."
+      },
+      "rows": [
+        {
+          "leader": "bob_hawke",
+          "approve": 42
+        },
+        {
+          "leader": "andrew_peacock",
+          "role": "opposition",
+          "approve": 26
+        }
+      ]
+    }
+  ]
+}

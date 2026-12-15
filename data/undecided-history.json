@@ -5,6 +5,42 @@
    "house": "APOP Gallup",
    "era": "face-to-face",
    "start": null,
+   "end": "1946-02-15",
+   "und": 16,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw February wave in the five-wave table reprinted in the Courier-Mail of 16 Aug 1946; distinct from the subsequently allocated cycle figures",
+   "src": "data/trove-primary-vote.csv; Trove article 49356258 (https://trove.nla.gov.au/newspaper/article/49356258)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1946-04-15",
+   "und": 16,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw April wave in the five-wave table reprinted in the Courier-Mail of 16 Aug 1946; distinct from the subsequently allocated cycle figures",
+   "src": "data/trove-primary-vote.csv; Trove article 49356258 (https://trove.nla.gov.au/newspaper/article/49356258)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1946-05-15",
+   "und": 15,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw May wave in the five-wave table reprinted in the Courier-Mail of 16 Aug 1946; distinct from the subsequently allocated cycle figures",
+   "src": "data/trove-primary-vote.csv; Trove article 49356258 (https://trove.nla.gov.au/newspaper/article/49356258)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
    "end": "1946-06-15",
    "und": 11,
    "basis": "first",
@@ -24,6 +60,42 @@
    "dateBasis": "printed-month",
    "note": "Fieldwork end of July; undecided 14pc the swing decider",
    "src": "data/trove-primary-vote.csv; Trove article 35709749 (https://trove.nla.gov.au/newspaper/article/35709749)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1947-07-15",
+   "und": 8,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw July 1947 national House voting intention: Labor 49, Liberal-Country 40, Independents 3, uncertain 8; the separate 1946-vote recall allocation 53/44/3 is retained as its own basis and the distinct July mirror 51/46/3 is not overwritten",
+   "src": "data/trove-primary-vote.csv; Trove article 245092250 (https://trove.nla.gov.au/newspaper/article/245092250)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1947-11-15",
+   "und": 8,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw November 1947 nationwide House voting intention: Labor 44, Liberal-Country 45, Independents 3, uncertain 8. Poll taken during the last fortnight and framed around an election that month; printed-month convention only. The separate recall-based allocation 49/48/3 is filed beside it, not substituted. Exact fieldwork days and sample not printed",
+   "src": "data/trove-primary-vote.csv; Trove article 230560271 (https://trove.nla.gov.au/newspaper/article/230560271)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1948-05-15",
+   "und": 10,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "May 1948 Australia-wide raw Gallup/APOP response. 2000 respondents in nearly 200 districts across all six States: Liberal/Country 46, Labor 42, Independent 2, undecided 10. Separate post-allocation 51/47/2 is not substituted for the raw beta, and existing Other=4 in the cycle coding lane is not silently applied to raw2. No unprinted DLP or filed day inferred.",
+   "src": "data/trove-primary-vote.csv; Trove article 228810785 (https://trove.nla.gov.au/newspaper/article/228810785)"
   },
   {
    "house": "APOP Gallup",
@@ -209,6 +281,30 @@
    "house": "APOP Gallup",
    "era": "face-to-face",
    "start": null,
+   "end": "1953-07-15",
+   "und": 10,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw July 1953 intentions, n=1,700; Independent 1 and undecided 10; the pollster recall allocation 54/45/1 is retained separately and not mixed into this raw series",
+   "src": "data/trove-primary-vote.csv; Trove article 230354385 (https://trove.nla.gov.au/newspaper/article/230354385)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1953-09-15",
+   "und": 8,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw September 1953 post-Budget intentions: Labour 50, LCP 41, Independent 1, undecided 8; the existing pollster-allocated 54/45/1 row remains a separate series and does not replace these raw figures",
+   "src": "data/trove-primary-vote.csv; Trove article 266144603 (https://trove.nla.gov.au/newspaper/article/266144603)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
    "end": "1953-12-15",
    "und": 10,
    "basis": "first",
@@ -228,6 +324,30 @@
    "dateBasis": "printed-month",
    "note": "Raw intentions; Gallup allocated estimate Lab51 LCP47",
    "src": "data/trove-primary-vote.csv; Trove article 47569753 (https://trove.nla.gov.au/newspaper/article/47569753)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1954-03-15",
+   "und": 9,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw March 1954 voting intention reprinted beside the early-May wave: Labour 45, Liberal-CP 44, Independents 2, undecided 9; no allocated March figures are inferred",
+   "src": "data/trove-primary-vote.csv; Trove article 50605326 (https://trove.nla.gov.au/newspaper/article/50605326)"
+  },
+  {
+   "house": "APOP Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1954-05-15",
+   "und": 6,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Raw early-May 1954 national wave, n=2,000, after Petrov and before policy speeches: Labour 46, Liberal-CP 47, Independent 1, undecided 6; distinct from the later 23 May contested-seats row",
+   "src": "data/trove-primary-vote.csv; Trove article 50605326 (https://trove.nla.gov.au/newspaper/article/50605326)"
   },
   {
    "house": "APOP Gallup",
@@ -302,6 +422,18 @@
    "src": "data/trove-primary-vote.csv; Trove article 266353697 (https://trove.nla.gov.au/newspaper/article/266353697)"
   },
   {
+   "house": "Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1962-09-15",
+   "und": 10,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "Australia-wide Gallup during recent 1962 Budget-debate weeks, n=2,000: ALP47/Liberal-Country38/undecided10. DLP/QLP cell is literal OCR kour and stays blank; author even-undecided allocation is not raw VI",
+   "src": "data/trove-primary-vote.csv; Trove article 294828231 (https://trove.nla.gov.au/newspaper/article/294828231)"
+  },
+  {
    "house": "Morgan Gallup",
    "era": "face-to-face",
    "start": "1972-08-19",
@@ -367,6 +499,18 @@
    "note": "Canberra Times 2 Dec 1972 (polling day) \"FEDERAL ELECTION ALP in front, poll shows\". OCR garbled in places; cleanest reading given. \"Last weekend\" = 25-26 Nov (inferred from Saturday publication). ALP 50, L-CP 42, DLP 5, minor 3. Separate wave from the 27 Nov row (different n); the n of 2,836 may be pooled over more than one weekend.",
    "quote": "Last weekend, 2,836 electors were interviewed throughout all of the 125 Federal electorates except the Northern Territory. All except 6% marked ballot papers for the party which would receive their first preference.",
    "src": "Trove newspaper article (https://trove.nla.gov.au/newspaper/article/110623427)"
+  },
+  {
+   "house": "Morgan Gallup",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1973-02-15",
+   "und": 4,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "printed-month",
+   "note": "February 1973 Gallup marked-ballot result, ALP 51/LCP 40/DLP 4/minor parties and independents 5, 4% unmarked; 2,073 people aged 16+ interviewed, of whom 1,770 said they were electors (the sample basis), not 2,073 electors",
+   "src": "data/trove-primary-vote.csv; Trove article 110698809 (https://trove.nla.gov.au/newspaper/article/110698809)"
   },
   {
    "house": "Morgan Gallup",
@@ -2575,6 +2719,18 @@
    "note": "Canberra Times 25 Jan 1993 \"Pollsters say ALP would have won\" (Time Australia poll). Three weekends 2-3, 9-10, 16-17 Jan inferred. ALP 43.5, Coalition 42.5, Dem 4.5.",
    "quote": "The poll was of 3063 voters during the first three weekends of January, and asked who would receive their vote in the House of Representatives. Only 3 per cent of voters were undecided or did not specify their voting intention.",
    "src": "Trove newspaper article (https://trove.nla.gov.au/newspaper/article/126971534)"
+  },
+  {
+   "house": "Ramis Corporation",
+   "era": "face-to-face",
+   "start": null,
+   "end": "1993-03-01",
+   "und": 16,
+   "basis": "first",
+   "basisConf": "documented",
+   "dateBasis": "publication-only",
+   "note": "Sunday Age/Ramis Corporation poll reported 1 Mar 1993: Labor 41/LNP 36/undecided 16; the unspecified remaining seven points are not printed, so Other stays blank and no fieldwork date is invented",
+   "src": "data/trove-primary-vote.csv; Trove article 127198931 (https://trove.nla.gov.au/newspaper/article/127198931)"
   },
   {
    "house": "Roy Morgan",

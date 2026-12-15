@@ -1,0 +1,329 @@
+[
+  {
+    "troveId": "246260369",
+    "articleId": "246260369",
+    "publicationDate": "1951-05-12",
+    "url": "https://trove.nla.gov.au/newspaper/article/246260369",
+    "pollster": "Roy Morgan (named in this account)",
+    "base": "nationwide retrospective, not a fresh prospective voter sample",
+    "reason": "Retrospective Gallup direction says accuracy within1.5 but bare numbers forecast Liberal-CP53 vs actual50.5 =2.5 point gap; final clean52/47/1 wave exists separately and is not rekeyed. Preserve this source arithmetic error alone, no new row from actual votes.",
+    "conflictBasis": "publication 12 May1951 after the completed election; no newer fieldwork",
+    "printedCells": {
+      "forecastLCP": 53,
+      "actualNearingEndLCP": 50.5,
+      "accuracyClaimWithinPoints": 1.5,
+      "printedGap": 2.5
+    },
+    "quotes": [
+      "e 5 POLL WAS RIGHT WITHIN li p.c. Latest election figures, as counting nears its end, show that the Gallup Foil achieved accuracy within 1.5 per cent, in its prediction that the . Liberal-Country Party should win the Federal election with 53 per cent, of the votes. The actual vote was \"50.5 per cent, to the LCP. The rioll director, Mr Roy Morgan, said today that complete accuracy was impossible because 7 per cent, of the people Interviewed were still undecided a week before voting dav— when the poll was taken, Tn a"
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/246260369.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-246260369.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-246260369.pdf"
+    },
+    "rows": [
+      {
+        "date": "1951-05-12",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "26177963",
+    "articleId": "26177963",
+    "publicationDate": "1946-03-28",
+    "url": "https://trove.nla.gov.au/newspaper/article/26177963",
+    "pollster": "Roy Morgan of Australian Public Opinion Polls",
+    "base": "Two groups of 200 Henty electors exactly, an explicitly seat-scoped sample",
+    "reason": "Henty A group sums63+36+1=100, but B group printed Gullett58/Doube51/Undecided1 sums110. The claimed about60 combined estimate does not settle GroupB, so no seat election forecast receives a forced total. Preserve independent A and damaged B as exact tokens; no inferred partner value, exponentiate or reallocation.",
+    "conflictBasis": "Last weekend before 28 March 1946, exact fieldwork days absent",
+    "printedCells": {
+      "groupA_n200": {
+        "Gullett": 63,
+        "Doube": 36,
+        "Undecided": 1,
+        "sum": 100
+      },
+      "groupB_n200": {
+        "Gullett": 58,
+        "Doube": 51,
+        "Undecided": 1,
+        "sum": 110
+      },
+      "textEstimate_gullett": "about60"
+    },
+    "quotes": [
+      "28 Mar 1946 - GALLUP POLL SURVEY TIPS GULLETT FOR HENTY SEAT Mercury (Hobart, Tas. : 1860 - 1954), Thursday 28 March 1946, page 5 GALLUP POLL SURVEY TIPS GULLETT FOR HENTY SEAT Major Gullett, Liberal candi-date, will win thc Henty byelection on Saturday, judging: by a small experimental survey made by the Gallup Poll last weekend. Gallup Polls throughout the world have often demonstrated accuracy within 3 pc with \"sampling refer-endums\" of about 2.000 interviews, which is the size of the cross-sec-tions normally co"
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/26177963.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-26177963.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-26177963.pdf"
+    },
+    "rows": [
+      {
+        "date": "1946-03-28",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "292260868",
+    "articleId": "292260868",
+    "publicationDate": "2013-08-30",
+    "url": "https://trove.nla.gov.au/newspaper/article/292260868",
+    "pollster": "Translated secondary report says ‘The Newspoll’, but Morgan already represents the primary pair and Newspoll the two-party pair",
+    "base": "Unspecified national claim/base and no original interview sample or dates",
+    "reason": "Document's ‘Newspoll’ label conflicts with primary Labor34/Liberal43 exactly matching existing independent Morgan, while historical Newspoll has33/46; two-party 46/54 is explicitly Newspoll. Do not reassign by arithmetic or merge houses. Keep mixed attribution and no clean primary candidate or unanchored date.",
+    "conflictBasis": "Publication30 Aug 2013 only, no fieldwork or wave established",
+    "printedCells": {
+      "sourceLabel": "Newspoll",
+      "primaryLabor": 34,
+      "primaryLiberal": 43,
+      "primaryMatchesHouse": "Morgan",
+      "currentNewspollLabor": 33,
+      "currentNewspollLiberal": 46,
+      "twoPartyLabor": 46,
+      "twoPartyLiberal": 54,
+      "twoPartyAttributedTo": "Newspoll"
+    },
+    "quotes": [
+      "confirm the Labor party is rapidly plummeting whilst Liberal is steadily increasing. Recently, The Newspoll conducted for The Australian showed Labor&rsquo;s primary vote was standing just at 34 per cent whilst Liberal was at an increasing 43 per cent. This is a steady decline from the beginning of the election. The two-party-preferred basis polls showed Labor had again dropped by two points, now standing at 46 per cent whilst Liberal had again climbed in its votes and was now standing at a positive 54 per cent putting"
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/292260868.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-292260868.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-292260868.pdf"
+    },
+    "rows": [
+      {
+        "date": "2013-08-30",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "47533187",
+    "articleId": "47533187",
+    "publicationDate": "1953-01-08",
+    "url": "https://trove.nla.gov.au/newspaper/article/47533187",
+    "pollster": "Gallup Poll (Australian Public Opinion Polls)",
+    "base": "cross-section, all voters; separately party/state subgroup bases kept, exact fieldwork absent",
+    "reason": "Approve48/OCR-disapprove39/Undecided14 =101, while the clean account249184916 has48/38/14. Do not correct 39 to38. Party bases remain separately preserved rather than resolving Menzies' contradictory ratings into a canonical job score.",
+    "conflictBasis": "published 8 Jan 1953; same series, no exact fieldwork day",
+    "printedCells": {
+      "approve": 48,
+      "disapproveOCR": 39,
+      "undecided": 14,
+      "printedSum": 101,
+      "partyApprovals_liberalCP": 76,
+      "partyApprovals_labour": 22,
+      "partyDisapprovals_liberalCP": 14,
+      "partyDisapprovals_labour": 62
+    },
+    "quotes": [
+      "Advertiser (Adelaide, SA : 1931 - 1954), Thursday 8 January 1953, page 4 Gallup Poll Mr. Menzies's Good Job Public opinion is inclined to believe that Mr. Menzies has done a good job as Prime Minister. the Gallup Poll finds. -' This is how a cross-section answered: — 48 ri.c. said 'Mr. Menzies has done a good job as PM.' 39 p.c. said 'No, he hasn't'; and 14 p.c. were undecided. Opinion is evenly divided in NSW, Victoria, and SA. In Queensland, Tasmania, and WA, however, about 60 p.c. said, 'He has done a good job."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/47533187.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-47533187.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-47533187.pdf"
+    },
+    "rows": [
+      {
+        "date": "1953-01-08",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "47626909",
+    "articleId": "47626909",
+    "publicationDate": "1954-12-04",
+    "url": "https://trove.nla.gov.au/newspaper/article/47626909",
+    "pollster": "Roy Morgan at Australian Public Opinion Polls",
+    "base": "1,850 electors, November 1954 relative month, exact interviewing days unprinted",
+    "reason": "Senate yes37 / no OCR28 / couldn't say37 =102. Same-masthead family supplies26 for 100; residual arithmetic would merely hide the bad copy. Retain institutional Senate-rating record unresolved with all relevant printed cells, not eliminated because its sum is damaged.",
+    "conflictBasis": "printed relative month (November 1954), not a made-up day",
+    "printedCells": {
+      "satisfactoryYes37": 37,
+      "unsatisfactoryNoOCR": 28,
+      "couldNotSay": 37,
+      "printedSum": 102,
+      "sourceMonthRelative": "last month before4 Dec1954, exactly November",
+      "sample": 1850
+    },
+    "quotes": [
+      "A total of 1,850 electors, interviewed last month were asked whether, in their opinion, the Senate was doing its job satisfactorily, or not. 37 p.c. said, -'Yes, it is.', 28'p;c.-flaid,M^No;-'it isn%»« ;.,'and '.'*' ..:' '::;'; ''Z'y\\ 37 p.c. couldn't say."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/47626909.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-47626909.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-47626909.pdf"
+    },
+    "rows": [
+      {
+        "date": "1954-12-04",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "133333436",
+    "articleId": "133333436",
+    "publicationDate": "1995-02-06",
+    "url": "https://trove.nla.gov.au/newspaper/article/133333436",
+    "pollster": "Morgan Gallup Poll",
+    "base": "National Morgan sample exactly as printed with no other parties in short article",
+    "reason": "Short report specifically calls ALP44.5/Coalition41 a two-party-preferred vote, but shares total85.5. Existing 28 January Morgan cycle row has those figures on the primary line with ALP52 on 2PPPublished2pp, so primary-vote form must not be silently exchanged for an asserted 2PP. No repair or secondary 100 normalisation.",
+    "conflictBasis": "fieldwork explicitly 28–29 January 1995, published6 February 1995",
+    "printedCells": {
+      "ALP": 44.5,
+      "Coalition": 41,
+      "printedSum": 85.5,
+      "reportedMeasure": "two-party preferred"
+    },
+    "quotes": [
+      "Alexander Downer's resignation as Liberal Party leader lifted coalition electoral stocks but the Labor Government maintained a 4 percentage point gap in the two-party preferred vote, the latest Morgan Gallup Poll has found. The poll was taken the week end of January 28-29, after Mr Downer resigned but before John Howard officially replaced him as Opposition Leader and before the Government suffered a series of setbacks over forest and economic policy. ALP support was 44.5 per cent, the Coalition 41 per cent."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/133333436.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-133333436.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-133333436.pdf"
+    },
+    "rows": [
+      {
+        "date": "1995-02-06",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "133932951",
+    "articleId": "133932951",
+    "publicationDate": "1992-02-24",
+    "url": "https://trove.nla.gov.au/newspaper/article/133932951",
+    "pollster": "Sunday Age Saulwick Poll",
+    "base": "About600 telephone respondents in the federal seat of Wills, Friday before 24 Feb1992",
+    "reason": "Wills Saulwick two-party-preferred Labor44/Liberal-National58 =102. With almost one-third of600 undecided and a 14-point anti-Labor swing, no reliable way to derive a different 2PP total. Preserve exact finite conflict, do not guess 56 or54. This is marginal-seat-only evidence and not a national substitute.",
+    "conflictBasis": "Friday before publication 24 February1992; conditional subset only",
+    "printedCells": {
+      "Labor2PP": 44,
+      "LiberalNational2PP": 58,
+      "printedSum": 102,
+      "undecided": "nearly one-third",
+      "sample": 600,
+      "antiLaborSwing": 14
+    },
+    "quotes": [
+      "A Sunday Age Saulwick poll indir cated a 14 per cent swing against Labor in the north-suburban Melbourne seat. In a two-party preferred vote Labor scored 44 per cent and the Liberal-National Party 58 per cent. Nearly a third of the 600 people who responded to the telephone poll on Friday were still undecided how they would vote."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/133932951.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-133932951.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-133932951.pdf"
+    },
+    "rows": [
+      {
+        "date": "1992-02-24",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "troveId": "145539151",
+    "articleId": "145539151",
+    "publicationDate": "1949-11-23",
+    "url": "https://trove.nla.gov.au/newspaper/article/145539151",
+    "pollster": "Gallup Poll",
+    "base": "Coming1949 election forecast as restated in an editorial, without a measured base/sample/exact polling day named",
+    "reason": "The 23 November 1949 editorial calls Labor vote48, while same-event companion reports print46. Existing raw series separates penultimate 46/52 from final 48/50. Do not choose a convenient wave/date or silently overwrite it: the exact wave identity remains unresolved.",
+    "conflictBasis": "publication 23 Nov 1949 before10 Dec election, but not assigned to 11–13 November or2–4 December retrospectively",
+    "printedCells": {
+      "editorialLabourVote": 48,
+      "companionSourceLabourVote": 46,
+      "comparisonActual1946Vote": 54
+    },
+    "quotes": [
+      "According to the poll, Labor can expect only. 48 ' per cent, of votes at the coming election, as against 54 per cent. In 1946."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/145539151.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-145539151.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-145539151.pdf"
+    },
+    "rows": [
+      {
+        "date": "1949-11-23",
+        "measure": "conflict-preserved-not-imported",
+        "cycleEligible": false
+      }
+    ]
+  },
+  {
+    "articleId": "127223003",
+    "troveId": "127223003",
+    "dateUnresolved": true,
+    "reason": "Only a retrospective report about the 1983 leadership change is evidenced. It supplies neither an exact polling month nor an exact day. A fixed date is deliberately not fabricated; this still holds the two source-documented choice readings 71/10, with unknown base/sample and unprinted opponent detail.",
+    "publicationDate": "1984-08-31",
+    "url": "https://trove.nla.gov.au/newspaper/article/127223003",
+    "pollster": "Australian Public Opinion Poll",
+    "base": "not printed",
+    "measure": "party-leader-choice",
+    "role": "party",
+    "basis": "1983 leadership change era; publication 31 Aug 1984 is not taken as 1983 fieldwork",
+    "cycleEligible": false,
+    "unresolvedApprovalRows": [
+      {
+        "leader": "andrew_peacock",
+        "approve": 71,
+        "base": "not printed",
+        "evidence": [
+          "q0"
+        ],
+        "role": "party",
+        "measure": "party-leader-choice",
+        "sample_n": null
+      },
+      {
+        "leader": "john_howard",
+        "approve": 10,
+        "base": "not printed",
+        "evidence": [
+          "q0"
+        ],
+        "role": "party",
+        "measure": "party-leader-choice",
+        "sample_n": null
+      }
+    ],
+    "rows": [
+      {
+        "date": null,
+        "date_basis": "unresolved-month-and-day",
+        "reason": "No month evidenced, so this row cannot enter the ordinary generator’s dated raw approval records",
+        "cycleEligible": false
+      }
+    ],
+    "printedCells": {
+      "andrew_peacock": 71,
+      "john_howard": 10
+    },
+    "quotes": [
+      "At the time of the 1983 election for the leadership, Mr Howard's image was at an all-time low. He had had five long years as Treas-urer defending the coalition Gov-ernment's economic policies as the economy went from bad to worse. The downturn in the world economy and the drought could hardly be blamed on him, but in an election atmosphere govern-ments must expect to take full blame for the state of the economy. But Mr Howard had an addi-tional problem. After the coali-tion's election defeat the new La-bor Government made much of internal Treasury projections of the deficit for 1983-84 of $9,600 million, a figure much higher than the $6,000 million the coalition used during the campaign. Mr Howard was regarded as a staunch supporter of the former Prime Minister, Mr Fraser, while Mr Peacock had the image of the critical small \"l\" liberal who would take the party in a new direction. An Australian Public Opinion Poll of the day reported that 71 percent of those polled believed Mr Peacock would be the best Leader of the Opposition, while only 10 per cent favoured Mr Howard."
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/127223003.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-127223003.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-127223003.pdf"
+    }
+  }
+]

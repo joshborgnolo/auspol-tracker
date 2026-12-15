@@ -1,0 +1,997 @@
+{
+  "scope": "Read-only supplemental Trove source-body review for the nominal 1980–2004 selector. Every supplied id is adjudicated once from its complete cached corrected-OCR document, including later question and table sections. Dates are sourced publication dates, never invented fieldwork dates. Three supplied documents published after 2004 are retained and accounted for rather than silently discarded.",
+  "fromYear": 1980,
+  "toYear": 2004,
+  "targetIds": [
+    "262747560", "110582104", "250610230", "259474932", "125627254", "125626127", "125647837", "126826693", "125642953", "134419766", "127051796", "259979514", "126851038", "126912448", "126884428", "259561260", "116472785", "261322608", "130831283", "259561384", "130826854", "259568526", "261340087", "263314255", "116390811", "116391783", "261454814", "259491265", "127002590", "122531644", "261646349", "122485167", "122506339", "122471285", "127011211", "122519820", "122520930", "122520902", "128255707", "132369609", "132374063", "118177782", "259552315", "259551327", "118108809", "263223599", "259551102", "118197426", "131836496", "118267160", "118271997", "263197509", "136297198", "136296679", "261466942", "261462781", "118142042", "101984418", "230427434", "263330459", "281693722", "230427827", "120906050", "120912448", "122267636", "122286072", "122094705", "120861647", "259489096", "120862950", "284168106", "120864259", "131181635", "131180766", "131180599", "208238492", "120887103", "120894073", "122303919", "122302961", "122318511", "122315976", "122315485", "122321649", "122330987", "259488323", "122357336", "122378564", "122379982", "122391477", "122401016", "122394512", "122400167", "118164367", "118166737", "133931144", "122408374", "122408028", "137169419", "196908287", "126945161", "126947173", "126951077", "126964572", "126978454", "126973588", "127199116", "127199197", "127199227", "127200994", "127512731", "127510715", "127511607", "118174769", "118188659", "118290518", "118293867", "118291301", "118290095", "130535708", "127263422", "130552578", "130548975", "127281601", "130564227", "130572679", "130570971", "261723447", "260915046", "261744998", "262906140", "263058465", "292260868"
+  ],
+  "records": [
+    {
+      "id": "262747560", "year": 1980, "date": "1980-01-11",
+      "url": "https://trove.nla.gov.au/newspaper/article/262747560",
+      "status": "non_eligible",
+      "reason": "Israeli Prime Minister Menachem Begin's job satisfaction and an Israeli leader-popularity report are foreign measures, not Australian federal leadership evidence.",
+      "evidence": "A public opinion poll conducted by &ldquo;Haaretz&rdquo; by Pori Institute shows that only 28.7 percent of Israelis are satisfied with Mr. Menachem Begin as Prime Minister."
+    },
+    {
+      "id": "110582104", "year": 1980, "date": "1980-03-12",
+      "url": "https://trove.nla.gov.au/newspaper/article/110582104",
+      "status": "non_eligible",
+      "reason": "The polling passage concerns British voting intention, Thatcher-government satisfaction and economic expectations, all outside the Australian federal series.",
+      "evidence": "Six out of ten British voters are unhappy with Prime Minister Mrs Thatcher's conservative Government, an opinion poll in the London Evening Standard said yesterday."
+    },
+    {
+      "id": "250610230", "year": 1980, "date": "1980-10-20",
+      "url": "https://trove.nla.gov.au/newspaper/article/250610230",
+      "status": "non_eligible",
+      "reason": "This is post-election analysis of the completed 1980 federal result and earlier unspecified polling, not a source-grade poll reading with a question, house or figure.",
+      "evidence": "But he retained Government — and comfortably so."
+    },
+    {
+      "id": "259474932", "year": 1980, "date": "1980-10-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/259474932",
+      "status": "non_eligible",
+      "reason": "British Labour's lead and dissatisfaction with the Thatcher government are foreign measures.",
+      "evidence": "Two recent opinion polls gave Labour an eleven per cent lead."
+    },
+    {
+      "id": "125627254", "year": 1980, "date": "1980-10-13",
+      "url": "https://trove.nla.gov.au/newspaper/article/125627254",
+      "status": "non_eligible",
+      "reason": "The body is campaign commentary. Its only poll reference is a contents pointer without a house, question, base or numeric endpoint, so it contributes no adjudicable reading.",
+      "evidence": "Hayden more popular than Fraser, poll finds. — Page 8."
+    },
+    {
+      "id": "125626127", "year": 1980, "date": "1980-10-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/125626127",
+      "status": "non_eligible",
+      "reason": "Senator Chipp's recollection of unspecified recent polls gives only a claimed four-point country-area change, with no pollster, current vote level, sample or original voting question. It is not a usable demographic wave.",
+      "evidence": "Recent opinion polls indicated that Uhe Democrats' popularity had \"taken ;a 4 per cent boost\" in country areas"
+    },
+    {
+      "id": "125647837", "year": 1981, "date": "1981-01-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/125647837",
+      "status": "non_eligible",
+      "reason": "The only opinion material is UK economic-issue concern and government popularity, not an Australian federal target measure.",
+      "evidence": "According to rccent opinion polls, which show declining popularity for the Government as it presses on with its tight-money anti-inflation policies, voters are far more worried about unemployment than inflation."
+    },
+    {
+      "id": "126826693", "year": 1981, "date": "1981-03-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/126826693",
+      "status": "non_eligible",
+      "reason": "The Sunday Times question and party figures concern a hypothetical UK Social Democratic candidate, not Australian federal voting intention.",
+      "evidence": "People were asked, \"If a candidate for a new Social Democratic Party were to stand in your constituency which of these parties would you vote for?\". The answers were: Labour 35 per cent, Conservative 27 per cent, Social Democratic 23 per cent, Liberal 13 per cent and others, 2 per cent."
+    },
+    {
+      "id": "125642953", "year": 1981, "date": "1981-06-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/125642953",
+      "status": "non_eligible",
+      "reason": "This is an Israeli pre-election Likud vote and seat-projection report, not an Australian poll.",
+      "evidence": "The poll, in The Jerusalem Post, taken after Israel's air attack on an Iraqi nuclear reactor, gives Mr Begin's Likud bloc coalition 41 per cent of the vote"
+    },
+    {
+      "id": "134419766", "year": 1981, "date": "1981-06-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/134419766",
+      "status": "non_eligible",
+      "reason": "The document is Polish political commentary. Its survey estimate concerns Polish Communist Party support under hypothetical free elections, not Australia.",
+      "evidence": "This estimate was on the basis of an opinion poll which purported to show that only 3% of Poles would support the ruling Party if free elections were allowed."
+    },
+    {
+      "id": "127051796", "year": 1981, "date": "1981-07-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/127051796",
+      "status": "non_eligible",
+      "reason": "The numeric national poll is Britain's SDP-Liberal alliance; the later Australian editorial section concerns parliamentary pay and supplies no poll reading.",
+      "evidence": "Their alliance with the Liberals, announced on June 16, has 39 per cent of the electorate, which gives it a 7-point lead over Labour and a 12-point lead over the Conservatives."
+    },
+    {
+      "id": "259979514", "year": 1981, "date": "1981-09-09",
+      "url": "https://trove.nla.gov.au/newspaper/article/259979514",
+      "status": "non_eligible",
+      "reason": "The figures are NSW state-election voting intention after distribution of don't-knows, not a federal poll.",
+      "evidence": "A Sydney Morning « Herald opinion poll published last Saturday showed the ALP with 65%, the Liberal-Country Party coalition with 28%, and the Democrats with 8%, after distribution of \"don't knows\"."
+    },
+    {
+      "id": "126851038", "year": 1981, "date": "1981-10-11",
+      "url": "https://trove.nla.gov.au/newspaper/article/126851038",
+      "status": "non_eligible",
+      "reason": "The brief says only that Victoria's Thompson Government lost support in unnamed polls. It prints no numeric, house, question or base and is state-scoped in any event.",
+      "evidence": "The move follows recent public-opinion polls showing the Thompson Government has lost sup port."
+    },
+    {
+      "id": "126912448", "year": 1982, "date": "1982-03-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/126912448",
+      "status": "non_eligible",
+      "reason": "The party figures are Tasmanian state-election support; the referendum percentage is an actual result rather than a federal opinion measure.",
+      "evidence": "The latest polls show the Liberals with 40 per cent, Labor with 38 per cent and the rest divided between the Australian Democrats and Independents."
+    },
+    {
+      "id": "126884428", "year": 1982, "date": "1982-07-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/126884428",
+      "status": "non_eligible",
+      "reason": "This is ALP caucus-ballot and campaign commentary. Anticipated future use of Hawke's waning poll popularity supplies no actual numeric rating, house, question or wave.",
+      "evidence": "After that, the party expects the first shots to be drawing attention to opinion poll results showing Mr Hawke's popularity waning."
+    },
+    {
+      "id": "259561260", "year": 1982, "date": "1982-08-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/259561260",
+      "status": "non_eligible",
+      "reason": "The Hayden remark characterises media treatment of rising and falling poll ratings but supplies no figure, house, question or fieldwork detail.",
+      "evidence": "When his popularity as measured by opinion polls goes down he makes the front page headlines."
+    },
+    {
+      "id": "116472785", "year": 1982, "date": "1982-09-29",
+      "url": "https://trove.nla.gov.au/newspaper/article/116472785",
+      "status": "non_eligible",
+      "reason": "Michael Foot's approval and the Conservative-Labour comparison are British measures. The later Australian industrial-relations editorial has no polling result.",
+      "evidence": "BRITAIN'S Leader of the Opposition, Mr Michael Foot, now has a personal-approval rating in the country of only 14 p»er cent"
+    },
+    {
+      "id": "261322608", "year": 1982, "date": "1982-10-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/261322608",
+      "status": "non_eligible",
+      "reason": "Unspecified Israeli polls about Begin and his government's popularity are foreign and have no numeric endpoint here.",
+      "evidence": "In view of the current opinion polls which indicate that Begin and Government were still way ahead in popularity"
+    },
+    {
+      "id": "130831283", "year": 1982, "date": "1982-11-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/130831283",
+      "status": "non_eligible",
+      "reason": "Marplan's figures are British Conservative, Labour and SDP-Liberal voting intention.",
+      "evidence": "It said the Tories would get 46 per cent of votes in a general election now, the Labour Party 34, the Liberal-Social Democratic Party (SDP) Alliance 18 and others 2."
+    },
+    {
+      "id": "259561384", "year": 1982, "date": "1982-11-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/259561384",
+      "status": "non_eligible",
+      "reason": "The Bulletin figures are for the South Australian state election, not a federal poll or demographic split of one.",
+      "evidence": "A Bulletin opinion poll published last week showed 53 percentwould vote Labor, 34% for the Liberals and ten percent for the Democrats."
+    },
+    {
+      "id": "130826854", "year": 1982, "date": "1982-11-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/130826854",
+      "status": "non_eligible",
+      "reason": "The editorial is explicitly about South Australia's state election and state/private polling; no federal voting or leadership reading is printed.",
+      "evidence": "There is little comfort in the public opinion polls showing the ALP 10 percentage points ahead of the Liberals"
+    },
+    {
+      "id": "259568526", "year": 1983, "date": "1983-05-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/259568526",
+      "status": "non_eligible",
+      "reason": "The Daily Star voting figures and leadership context are British.",
+      "evidence": "A poll in the Daily Star last week showed the Tories with 46 percent of votes, Labour with 31% and the Liberal-Social Democrat Alliance with 21%."
+    },
+    {
+      "id": "261340087", "year": 1983, "date": "1983-06-17",
+      "url": "https://trove.nla.gov.au/newspaper/article/261340087",
+      "status": "non_eligible",
+      "reason": "The 58% disapproval figure is for Israel's Begin Government, not an Australian federal government-performance measure.",
+      "evidence": "The poll showed that 58 percent of those questioned disapprove of the way the Government handles the nation’s problems."
+    },
+    {
+      "id": "263314255", "year": 1983, "date": "1983-07-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/263314255",
+      "status": "non_eligible",
+      "reason": "Likud and Labor seat projections are for an Israeli election and do not enter Australian evidence.",
+      "evidence": "If elections were held now, the Likud would win 51 seats, a drop of two from the previous opinion poll held in May, while Labor would take 47 seats."
+    },
+    {
+      "id": "116390811", "year": 1984, "date": "1984-02-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/116390811",
+      "status": "non_eligible",
+      "reason": "The percentages are early actual-count returns in three federal by-elections, not opinion-survey voting intention. The accompanying Hawke popularity reference has no figure or house.",
+      "evidence": "A swing against the Labor Government of about 3 per cent was apparent in early counting in the three by-elections yesterday"
+    },
+    {
+      "id": "116391783", "year": 1984, "date": "1984-02-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/116391783",
+      "status": "non_eligible",
+      "reason": "The editorial invokes Hawke's high poll rating only qualitatively and contributes no numeric leader reading, question, base or pollster identity.",
+      "evidence": "Mr Hawke's high personal rating in the opinion polls"
+    },
+    {
+      "id": "261454814", "year": 1984, "date": "1984-04-13",
+      "url": "https://trove.nla.gov.au/newspaper/article/261454814",
+      "status": "non_eligible",
+      "reason": "Labour's 21-point lead over Likud is an Israeli party-poll measure.",
+      "evidence": "The latest opinion polls give Labour a 21 per cent lead over the Likud"
+    },
+    {
+      "id": "259491265", "year": 1984, "date": "1984-05-02",
+      "url": "https://trove.nla.gov.au/newspaper/article/259491265",
+      "status": "non_eligible",
+      "reason": "The Sunday Times figures are British miners' support for a strike and satisfaction with Scargill, not Australian federal voting or leader approval.",
+      "evidence": "a recent Sunday Times poll showed that 68% of miners would now vote for a national strike, and 67% are satisfied with Scargill's leadership."
+    },
+    {
+      "id": "127002590", "year": 1984, "date": "1984-06-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/127002590",
+      "status": "non_eligible",
+      "reason": "National-vote and preferred-PM figures are from New Zealand, not Australian federal polling.",
+      "evidence": "In the latest public-opinion poll, j published on Tuesday night, the j National Party had 44 per cent support J against Labour's 43 per cent."
+    },
+    {
+      "id": "122531644", "year": 1984, "date": "1984-12-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/122531644",
+      "status": "eligible_candidate",
+      "reason": "Raw Peacock personal-popularity evidence: 54%, reportedly up 17 points, read by Peacock from The Australian's front page. The research house is not printed and The Australian is not promoted to pollster; no job-approval pair or preferred-PM matchup is inferred. Current late-1984 Morgan and Bulletin approvals have different named-house values, so this remains a separate unassigned raw reading rather than an overwrite.",
+      "evidence": "\"I don't take much notice of polls... but I think it is around about 54,\" Mr Peacock said, looking through a paper. \"I can't find it, yes there we are, 'improved a staggering 17 per cent to 54 per cent', third paragraph, front page in The Aus tralian.\""
+    },
+    {
+      "id": "261646349", "year": 1985, "date": "1985-01-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/261646349",
+      "status": "non_eligible",
+      "reason": "The sampled population and government-performance measure are Israeli, and the later response is an economic-freeze issue question.",
+      "evidence": "The poll showed that just over half of the adult Jewish population — 50.7 percent — was dissatisfied in November, down from 69.2 percent in October."
+    },
+    {
+      "id": "122485167", "year": 1985, "date": "1985-02-21",
+      "url": "https://trove.nla.gov.au/newspaper/article/122485167",
+      "status": "non_eligible",
+      "reason": "The voting figures concern France's right-wing opposition and Socialists, not Australia.",
+      "evidence": "58 per cent of voters would support the Opposition and 40 the Left."
+    },
+    {
+      "id": "122506339", "year": 1985, "date": "1985-03-30",
+      "url": "https://trove.nla.gov.au/newspaper/article/122506339",
+      "status": "non_eligible",
+      "reason": "This is a New Zealand nuclear-warship issue response, not an Australian federal vote, leader rating or genuine national-direction measure.",
+      "evidence": "52 per cent of New Zealanders approved of the Government's ban on nuclearpowered warships while 41 per cent disapproved."
+    },
+    {
+      "id": "122471285", "year": 1985, "date": "1985-04-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/122471285",
+      "status": "non_eligible",
+      "reason": "All numeric polling and leadership material concerns Britain's Thatcher, Conservatives and Labour Party.",
+      "evidence": "Three polls published in the past week, all in newspapers broadly sympathetic to the Government, show Mrs Thatcher's parly trailing Labour oy up to 6.5 per cent"
+    },
+    {
+      "id": "127011211", "year": 1985, "date": "1985-05-20",
+      "url": "https://trove.nla.gov.au/newspaper/article/127011211",
+      "status": "eligible_candidate",
+      "reason": "Raw conditional federal-government voting evidence at the actual Perth/State-research scope. The survey has 600 Western Australian respondents overall but no printed Perth subgroup n or research-house name. Preserve the 52/29/19 conditional split only as responses to land-rights legislation; do not turn it into primary voting intention, national direction or a national wave. Burke and Hassell's remaining ratings are WA State measures and are not promoted.",
+      "evidence": [
+        "A telephone survey of 600 Western\" Australian voters by a Melbourne-based research organisation made at the request of the morning daily, The West Australian, found that Mr Burke and his men were \"by no means safe\".",
+        "Fifty-two per cent of voters interviewed in Perth said they would vote against the Federal Government if it introduced land-rights legislation. Twentynine said they would not and 19 per cent were unsure."
+      ]
+    },
+    {
+      "id": "122519820", "year": 1985, "date": "1985-08-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/122519820",
+      "status": "non_eligible",
+      "reason": "The editorial merely calls the Hawke Government's popularity falling without a figure, question, sample or identified house.",
+      "evidence": "The Hawkc Government, its popularity falling according to the public-opinion polls"
+    },
+    {
+      "id": "122520930", "year": 1985, "date": "1985-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/122520930",
+      "status": "duplicate/already_represented",
+      "reason": "The roughly 42% Labor level, two points below June, matches the already represented late-July Sydney Morning Herald/Saulwick wave: ALP 42, down from June's 44. The current wave's house and complete 42/51/6/1 allocation need not be reconstructed from this shorter commentary; its added approximate wording supplies no new cell.",
+      "evidence": "The Sydney Morning Herald's latest political survey shows that support for Labor has fallen to about 42 per cent, some two percentage points down on June and 5.5 points less than in the election last December."
+    },
+    {
+      "id": "122520902", "year": 1985, "date": "1985-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/122520902",
+      "status": "non_eligible",
+      "reason": "Hayden's lecture describes only an unquantified fall and constituency leakage in current polls. There is no printed pollster, figure, base or question to add.",
+      "evidence": "Mr Hayden said that current publicopinion polls indicated a heft)- fall in support for the Labor Party"
+    },
+    {
+      "id": "128255707", "year": 1985, "date": "1985-09-17",
+      "url": "https://trove.nla.gov.au/newspaper/article/128255707",
+      "status": "eligible_candidate",
+      "reason": "Raw federal-division evidence, not an ACT Assembly or national all-voter wave. Radio station 2XX's 14–15 August telephone survey sampled 720 people registered in the federal electorate of Canberra; Labor 36% is the only complete current party-share level printed, with 49% being recalled 1984 Labor support. Retain the separate 86% of 1984 Liberal voters who would vote Liberal again as voter-retention evidence, not as a coalition primary. Missing parties and undecided stay unknown.",
+      "evidence": [
+        "A telephone survey by radio station 2XX has indicated a drop in support for the Labor Party among residents in the electorate of Canberra",
+        "The survey was on August 14 and 15, before the change of leadership in the Liberal Party.",
+        "Of the 720 people questioned, 36 per cent said they would vote Labor if an election were held that day, compared with 49 per cent who said that they had voted Labor in 1984. Of 1984 Liberal voters, 86 per cent said they would vote Liberal again.",
+        "The survey was carried out between 6pm and 9pm on the two days and those surveyed were selected randomly from the Canberra district telephone directory. Interviewers were advised to ask to speak to someone registered to vote in the electorate of Canberra."
+      ]
+    },
+    {
+      "id": "132369609", "year": 1985, "date": "1985-10-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/132369609",
+      "status": "non_eligible",
+      "reason": "The 39/32/27 party figures are for British Labour, Conservatives and the SDP-Liberal alliance.",
+      "evidence": "The poll showed 39 per cent supporting Labour, 32 per cent the Conservatives and 27 per cent the Liberal-Social Democratic alliance."
+    },
+    {
+      "id": "132374063", "year": 1985, "date": "1985-10-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/132374063",
+      "status": "non_eligible",
+      "reason": "The polling allusion is only qualitative and belongs to WA Premier Burke's state re-election context; no target reading is printed.",
+      "evidence": "recent opinion polls have it well behind the Government for popularity"
+    },
+    {
+      "id": "118177782", "year": 1985, "date": "1985-12-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/118177782",
+      "status": "non_eligible",
+      "reason": "This editorial uses the completed South Australian state-election swing, not an opinion-survey reading. Howard's national rating is not quantified or sourced here.",
+      "evidence": "The election produced a general swing to the Labor Parly of 3 per cent"
+    },
+    {
+      "id": "259552315", "year": 1986, "date": "1986-02-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/259552315",
+      "status": "non_eligible",
+      "reason": "The poll reference concerns New Zealand's Lange Government and ANZUS attitudes, with no Australian measure or numeric poll result.",
+      "evidence": "A public opinion poll last week showed that the Lange government has increased its popularity rating."
+    },
+    {
+      "id": "259551327", "year": 1986, "date": "1986-02-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/259551327",
+      "status": "non_eligible",
+      "reason": "Dutch coalition support and cruise-missile issue commentary are foreign and supply no Australian target measure.",
+      "evidence": "Opinion polls conducted in January show decreasing popularity for the CDA government."
+    },
+    {
+      "id": "118108809", "year": 1986, "date": "1986-03-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/118108809",
+      "status": "non_eligible",
+      "reason": "Lange and McLay's preferred-PM figures and party support are New Zealand measures.",
+      "evidence": "From a high of 75 per cent in his post-electoral honeymoon, Lange's rating as preferred Prime Minister is down to 32."
+    },
+    {
+      "id": "263223599", "year": 1986, "date": "1986-04-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/263223599",
+      "status": "non_eligible",
+      "reason": "Smith Research Centre's tables cover Israel's government, ministers and Knesset parties among Jewish voters, not Australian federal measures.",
+      "evidence": "The survey was conducted among 1,245 Jewish voters representing all segments of the population, including development towns and kibbutzim."
+    },
+    {
+      "id": "259551102", "year": 1986, "date": "1986-04-30",
+      "url": "https://trove.nla.gov.au/newspaper/article/259551102",
+      "status": "non_eligible",
+      "reason": "The Brisbane figures concern support for cooperation to end Queensland's gerrymander, an electoral-system issue, not party voting or leader approval.",
+      "evidence": "A recent opinion poll indicated that 72% of Brisbane voters want the Liberal and Labor parties to cooperate in order to end the Queensland gerrymander."
+    },
+    {
+      "id": "118197426", "year": 1986, "date": "1986-04-12",
+      "url": "https://trove.nla.gov.au/newspaper/article/118197426",
+      "status": "non_eligible",
+      "reason": "The two-thirds result concerns Israeli coalition power-sharing, not an Australian leadership rating or national direction.",
+      "evidence": "opinion polls show that twothirds of the country's voters want the sides to follow through a power-sharing agreement"
+    },
+    {
+      "id": "131836496", "year": 1986, "date": "1986-09-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/131836496",
+      "status": "non_eligible",
+      "reason": "This is a uranium-sales issue poll. The 7% is only an intention to change an unspecified vote in response; no party, leader, current party choice or direction is measured, so it is not recoded as voting intention.",
+      "evidence": "Fifty-eight per cent of voters disapprove of the Government's decision to sell uranium to France, according to poll results issued yesterday. Seven per cent said they intended to change their votes at the next election in response."
+    },
+    {
+      "id": "118267160", "year": 1986, "date": "1986-10-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/118267160",
+      "status": "eligible_candidate",
+      "reason": "Eligible only as a scoped Sydney complement, not another national wave. The national 41/47/11 figures are already represented by the existing 28 September Sydney Morning Herald/Saulwick wave. The unrepresented printed subgroup is Sydney: Labor 37 and Liberals 47, with no subgroup sample or research house independently printed here. Do not infer national values or replace the existing national row; Labor's separate 50% February figure is retrospective context.",
+      "evidence": [
+        "Only 41 per cent of voters said they would have voted for the ALP, compared to the Liberal-National coalition's 47 per cent and a strong showing by the Democrats at 11 per cent",
+        "The poll says Labor's vote is specially poor in Sydney, where it scored only 37 per cent of the votes compared with the Liberals' 47 per cent."
+      ]
+    },
+    {
+      "id": "118271997", "year": 1986, "date": "1986-10-30",
+      "url": "https://trove.nla.gov.au/newspaper/article/118271997",
+      "status": "non_eligible",
+      "reason": "The Toowong poll is a Queensland state-seat result measure, not federal voting intention or a federal demographic split.",
+      "evidence": "The poll shows support for the Liberal Party at 44 per cent, compared with support for the National Party at 26 per cent."
+    },
+    {
+      "id": "263197509", "year": 1987, "date": "1987-02-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/263197509",
+      "status": "non_eligible",
+      "reason": "The 367-person sample is members of four Mapam-linked Israeli kibbutzim voting in an Israeli election, wholly outside Australian evidence.",
+      "evidence": "They show that less than half of the 367 kibbutz members polled - 46 per cent - would vote for Mapam if elections were held today."
+    },
+    {
+      "id": "136297198", "year": 1987, "date": "1987-03-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/136297198",
+      "status": "non_eligible",
+      "reason": "Marplan's national and southern-England figures concern British party support.",
+      "evidence": "The Marplan poll, published in the Today newspaper, indicates the Alliance is level-pegging the official Labour Opposition on 31 percent, with the Conservative Government of Prime Minister Thatcher only five points ahead at 36 per cent."
+    },
+    {
+      "id": "136296679", "year": 1987, "date": "1987-03-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/136296679",
+      "status": "non_eligible",
+      "reason": "This is editorial speculation that Howard's rating might decline later. It supplies no present poll figure, question or pollster.",
+      "evidence": "if Mr Howard's popularity declines in the opinion polls later this year as the election draws closer"
+    },
+    {
+      "id": "261466942", "year": 1987, "date": "1987-05-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/261466942",
+      "status": "non_eligible",
+      "reason": "PORI's 1,200 Jewish voters and its Labor-Likud coalition trends are Israeli measures, with no Australian reading.",
+      "evidence": "The poll, conducted by the Public Opinion Research Institute (PORI) among 1,200 Jewish voters confirmed a trend of dissatisfaction with the government."
+    },
+    {
+      "id": "261462781", "year": 1987, "date": "1987-07-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/261462781",
+      "status": "non_eligible",
+      "reason": "Peres, Rabin and Shamir's ratings and PORI's poll are Israeli, not Australian leadership evidence.",
+      "evidence": "Only 38.4 percent of the respondents were pleased with Peres’ performance as Foreign Minister, down from 50 percent when he first took that office."
+    },
+    {
+      "id": "118142042", "year": 1987, "date": "1987-07-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/118142042",
+      "status": "eligible_candidate",
+      "reason": "Two distinct federal marginal-seat poll readings, preserved at exactly their printed scopes. The Sun-Herald result is Lowe and Barton in Sydney, Government 44/Opposition 43, with no research house independently inferred. The Times on Sunday/Reark Research result spans eight marginal electorates, Labor 43.4/Opposition 42.6, with no named seat list or sample. Neither is national all-voter evidence; earlier 10-day movement does not supply a current full party vector.",
+      "evidence": "According to opinion polls at the weekend, the Liberal Party has reduced the Labor's lead to 1 percent. A Sun-Herald poll held in the Sydney marginal electorates of Lowe and Barton shows the Government at 44 per cent and the Opposition at 43 per cent. The Times on Sunday/Reark Research poll of eight marginal electorates confirmed the trend. It gives Labor a lead of 43.4 per cent to 42.6 per cent. This was down on Labor's S per cent lead in a similar poll held 10 days earlier."
+    },
+    {
+      "id": "101984418", "year": 1988, "date": "1988-03-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/101984418",
+      "status": "non_eligible",
+      "reason": "The long Financial Times report concerns New Zealand's Labour government and economic reform, and contains no Australian poll reading.",
+      "evidence": "A series of opinion polls has shown waning support for Labour and Mr Lange."
+    },
+    {
+      "id": "230427434", "year": 1988, "date": "1988-06-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/230427434",
+      "status": "non_eligible",
+      "reason": "The 74% result is ALP voters' support for retaining free education in four marginal seats, an issue-only subgroup and not a voting, preferred-PM or job-rating measure.",
+      "evidence": "The poll found that 74% of ALP voters believe the ALP should maintain it's free education platform."
+    },
+    {
+      "id": "263330459", "year": 1988, "date": "1988-08-12",
+      "url": "https://trove.nla.gov.au/newspaper/article/263330459",
+      "status": "non_eligible",
+      "reason": "Israel's undecided-voter campaigning and internal Labour research do not contribute an Australian federal reading.",
+      "evidence": "According to a telephone poll conducted by Labour, such people favour a political solution to the security situation in the administered territories"
+    },
+    {
+      "id": "281693722", "year": 1988, "date": "1988-08-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/281693722",
+      "status": "non_eligible",
+      "reason": "The 70% assertion concerns Asian migration policy, an issue-only national attitude, not national direction or party/leader measurement.",
+      "evidence": "more than 70 per cent of Australians are demanding a cut in Asian migration"
+    },
+    {
+      "id": "230427827", "year": 1988, "date": "1988-10-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/230427827",
+      "status": "non_eligible",
+      "reason": "This is economic satire about the J-curve and hypothetical future poll coverage, not an actual poll result.",
+      "evidence": "This leads to the inevitable opinion polls on the Treasurer's popularity, and thousands of interviews with the Prime Minister, solely on the probability of the Treasurer becoming Prime Minister"
+    },
+    {
+      "id": "120906050", "year": 1989, "date": "1989-01-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/120906050",
+      "status": "non_eligible",
+      "reason": "Sunday Mail-Channel 9 figures and Goss/Ahern/Innes ratings concern Queensland state politics.",
+      "evidence": "The polls showed Mr Goss was the most popular leader with an approval rating of 69 per cent, Premier Mike Ahem had 51 per cent and Mr Innes 48 percent."
+    },
+    {
+      "id": "120912448", "year": 1989, "date": "1989-02-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/120912448",
+      "status": "non_eligible",
+      "reason": "The editorial concerns undecided and informal voting in the ACT Legislative Assembly election, not federal voting intention.",
+      "evidence": "CANBERRA electors have plainly not yet made up their mind about who to vote for"
+    },
+    {
+      "id": "122267636", "year": 1989, "date": "1989-06-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/122267636",
+      "status": "eligible_candidate",
+      "reason": "Raw approve-only personal-popularity reading for Andrew Peacock, 26%, in the first poll over two weekends after he took the leadership. The research house is unnamed and the question/base is not printed; do not recode it as preferred PM or party-leader choice, and do not derive an opposing value. The coalition's separate three-point fall has no printed current level and remains movement-only, not a complete primary row. Existing Morgan preferred-PM and Newspoll job-rating values are different measures or periods and do not cover this report.",
+      "evidence": "The first poll, taken over the two weekends immediately after Andrew Peacock skulked to the leadership, showed that his personal popularity sank, like an unsuccessful souffle, to 26 per cent. The same poll showed a drop of 3 per cent in support for the coalition since the last poll taken while Mr Howard was leading it, and both of these results seemed to reflect some outrage over the smugness of Mr Peacock's co-conspirators on the Four Corners program."
+    },
+    {
+      "id": "122286072", "year": 1989, "date": "1989-07-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/122286072",
+      "status": "non_eligible",
+      "reason": "The Sunday Mail/Channel Nine result and Goss, Ahern and Innes ratings are Queensland state measures.",
+      "evidence": "The poll, conducted by The Sunday Mail and Channel Nine, gave Labor a 15 per cent gain to 54 per cent in Brisbane, with Mr Goss given a personal approval rating of 66 per cent, Mr Ahern 43 per cent and the Liberal Leader, Angus Innes, 54 percent."
+    },
+    {
+      "id": "122094705", "year": 1989, "date": "1989-10-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/122094705",
+      "status": "non_eligible",
+      "reason": "The 50% Labor and 55% metropolitan figures are Queensland state-election support, not federal polling.",
+      "evidence": "Latest opinion polls show Labor has a 50 per cent approval rating compared with the 42 per cent it gained in the 1986 election, with a 55 per cent rate in the metropolitan area."
+    },
+    {
+      "id": "120861647", "year": 1989, "date": "1989-11-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/120861647",
+      "status": "non_eligible",
+      "reason": "Morgan Gallup and ABC-TV figures are South Australian state and Hayward-seat polling, not federal evidence.",
+      "evidence": "A Morgan Gallup poll, to be published in today's Bulletin, has Labor and the Liberals running neck and neck, each with 45 per cent of voter support."
+    },
+    {
+      "id": "259489096", "year": 1989, "date": "1989-11-08",
+      "url": "https://trove.nla.gov.au/newspaper/article/259489096",
+      "status": "non_eligible",
+      "reason": "Thatcher's rating and British party support are foreign measures and have no numeric source-grade result in this article.",
+      "evidence": "The resignations last week of the British Chancellor Nigel Lawson, and of Mrs Thatcher's economic adviser, Sir Alan Walters, have left the Conservative government looking very shaky with Mrs Thatcher's opinion poll rating . at its lowest ever."
+    },
+    {
+      "id": "120862950", "year": 1989, "date": "1989-11-28",
+      "url": "https://trove.nla.gov.au/newspaper/article/120862950",
+      "status": "non_eligible",
+      "reason": "The 54% ALP figure is Queensland state support. The article's separate federal comments supply no specific national reading or party table.",
+      "evidence": "As Mr Cooper was speaking he clutched a copy of the Liberal Party's how-to- vote card in the scat of Albert, just south of Brisbane, where the Liberals have directed their preferences toward the ALP rather than the National Party candidate. Mr Cooper's comments come as a state-wide poll shows support for the ALP at 54 per cent"
+    },
+    {
+      "id": "284168106", "year": 1989, "date": "1989-12-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/284168106",
+      "status": "non_eligible",
+      "reason": "The Port Lincoln Times survey and final returns concern the South Australian state seat of Flinders, with actual results used to validate a local pre-election poll, not a federal measure.",
+      "evidence": "The Times survey, in which just under one per cent of the electorate was asked which candidate would get their first vote, correctly predicted Mr Blacker's strong lead. With 18.7 per cent of respondents undecided at the time of the survey, Mr Blacker registered 44.4%, Mr Kelly 25.7%, Mr Krieg 5.8% and Mr Blood 1.8%."
+    },
+    {
+      "id": "120864259", "year": 1989, "date": "1989-12-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/120864259",
+      "status": "eligible_candidate",
+      "reason": "Raw approximate city-scoped federal support evidence only. In the article's Brisbane state/federal comparison, unspecified polls put federal ALP support at about 45%, against just over 60% for the State ALP in Brisbane. Keep this as an approximate Brisbane federal comparator at unknown sample, house and question, not a national reading or a derived voter-switching matrix. The party-polling seat forecasts elsewhere in the article add no numeric cell.",
+      "evidence": "The volatility of the electorate in Queensland is best shown by the vote for the ALP in Brisbane of slightly over 60 per cent, while polls show support for the ALP federally at around 45 per cent, meaning that at least 15 per cent of Brisbane is prepared to vote for the ALP in a state election, then change to the Liberal Party at a federal election."
+    },
+    {
+      "id": "131181635", "year": 1990, "date": "1990-02-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/131181635",
+      "status": "eligible_candidate",
+      "reason": "Raw Market Measures federal voting intention at the exact five-marginal-seat, five-capital scope: St George, Forde, Deakin, Hawker and Stirling. Labor fell from 35 to 31, Liberals 24 to 29, Democrats 6 and undecided 33; one residual point and all other parties remain unassigned. The printed figures are not a national all-voter wave and are not conflated with concurrent Morgan polling. Sample size is not printed, and economic-issue responses remain separate from voting intention.",
+      "evidence": [
+        "Support for the Labor Party slipped four points to 31 per cent and undecided voters remained at a high 33 per cent in the first week of the federal election campaign, according to a poll in today's Sun-Herald. Support for the Liberals rose to 29 percent from 24 per cent in the same seven days, according to the poll taken on Thursday evening after Treasurer Paul Keating unveiled Labor's $50-a-week wages and tax package.",
+        "The day after the election was called, the ALP recorded a first-preference vote of 35 per cent but support fell to 31 per cent over the week, the week-by-week poll showed.",
+        "The Market Measures poll was conducted among a sample of voters in the marginal seats of St George in Sydney, Forde in Brisbane, Deakin in Melbourne, Hawker in Adelaide and Stirling in Perth.",
+        "Democrats support remained at 6 per cent."
+      ]
+    },
+    {
+      "id": "131180766", "year": 1990, "date": "1990-02-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/131180766",
+      "status": "eligible_candidate",
+      "reason": "Raw WA subgroup of federal voting intention: Labor 42 and Coalition 41 in a poll conducted for The West Australian. Changes are +3 and -4 points respectively. No research house is printed and no state subsample n is supplied; this is not inflated into a national wave or assigned to Morgan, Newspoll or any State-election series. The separate Bulletin statement has no figures to add.",
+      "evidence": "PERTH: Support for the federal Labor Party has risen in Western Australia since the state changed premiers, according to a poll conducted for The West Australian newspaper. The former premier, Peter Dowding, resigned last week, allowing Dr Carmen Lawrence to take over. The poll showed support for Labor rose three points to 42 per cent while support for the Coalition dropped four points to 41 per cent."
+    },
+    {
+      "id": "131180599", "year": 1990, "date": "1990-02-21",
+      "url": "https://trove.nla.gov.au/newspaper/article/131180599",
+      "status": "non_eligible",
+      "reason": "The main text contains no polling result. A contents pointer says only that Peacock's popularity fell six points, without identifying the poll, measure, base or endpoint; that is not enough for a separate reading.",
+      "evidence": "THE OPPOSITION: Andrew Peacock, whose popularity has fallen 6 per cent in a poll, challenges the Prime Minister to follow his lead and cut unemployment benefits after nine months"
+    },
+    {
+      "id": "208238492", "year": 1990, "date": "1990-02-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/208238492",
+      "status": "non_eligible",
+      "reason": "Deloraine-area voting and water/irrigation responses are local/state measures, not federal evidence; the text explicitly compares the result with the last State election.",
+      "evidence": "56% of those surveyed would vote Liberal, while only 24% would vote Labor, and 12% would vote Green Independent."
+    },
+    {
+      "id": "120887103", "year": 1990, "date": "1990-03-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/120887103",
+      "status": "non_eligible",
+      "reason": "Mid-Staffordshire voting and poll-tax responses are British by-election and issue measures.",
+      "evidence": "opinion polls now show them trailing the Opposition Labour Party by 27 per cent, with 19 per cent undecided or voting for minor parties."
+    },
+    {
+      "id": "120894073", "year": 1990, "date": "1990-06-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/120894073",
+      "status": "non_eligible",
+      "reason": "The National Party's 4% figure is NSW state support, not a federal vote reading.",
+      "evidence": "He rejected a recent opinion poll which put support for the National Party in the state at just 4 per cent"
+    },
+    {
+      "id": "122303919", "year": 1990, "date": "1990-08-12",
+      "url": "https://trove.nla.gov.au/newspaper/article/122303919",
+      "status": "non_eligible",
+      "reason": "The coalition lead is Victorian state polling in commentary about the next State election, with no house, question or base supplied.",
+      "evidence": "Some opinion polls put the Coalition ahead of Labor by up to 38 per cent."
+    },
+    {
+      "id": "122302961", "year": 1990, "date": "1990-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/122302961",
+      "status": "eligible_candidate",
+      "reason": "Raw national John Hewson job-performance endpoint: 35% good or very good, versus 27% two months earlier. Hawke is only a few points higher, so no Hawke value is derived. The research house, disapproval and undecided are not printed. Approve-only evidence remains raw and is not merged into the already represented 12 August Morgan 54% wave, whose dates and values differ.",
+      "evidence": "An opinion poll published last week showed that Dr Hewson is gaining popularity with the clector- . ate at large, 35 per cent of those; surveyed saying that he was doing a' good or very good job. Two months\", ago, the percentage was 27 per ccnt."
+    },
+    {
+      "id": "122318511", "year": 1990, "date": "1990-10-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/122318511",
+      "status": "non_eligible",
+      "reason": "Evans's recollection says only that Beazley was preferred over Keating in unspecified polls. It provides no house, figure, sample or original leader-choice wording, and must not be inflated into a new preferred-PM wave.",
+      "evidence": "He is riding high in the opinion polls and he is the preferred Prime Minister to [the Treasurer, Paul] Keating."
+    },
+    {
+      "id": "122315976", "year": 1990, "date": "1990-10-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/122315976",
+      "status": "non_eligible",
+      "reason": "This is another account of Evans's qualitative remark about an unnamed newspaper poll, without a numeric result or original base. It contributes no independently adjudicable Beazley-Keating reading.",
+      "evidence": "A spokesman for Senator Evans said the Senator's comment had not been an opinion — he had simply been noting a newspaper poll show ing Mr Beazley ahead of Mr Keating in popularity."
+    },
+    {
+      "id": "122315485", "year": 1990, "date": "1990-10-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/122315485",
+      "status": "non_eligible",
+      "reason": "Kinnock's readiness and Labour's lead are British political measures.",
+      "evidence": "Opinion polls show Labour leading the Conservatives by up to 19 per cent, but 52 per cent don't think Mr Kinnock, who has never held a cabinet post, is ready to be Prime Minis ter."
+    },
+    {
+      "id": "122321649", "year": 1990, "date": "1990-11-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/122321649",
+      "status": "non_eligible",
+      "reason": "The figures are actual NSW by-election count returns and swings, not opinion-poll voting intention.",
+      "evidence": "At the close of counting on Saturday night, the National Party's Andrew Fraser held 36.8 per cent' of the .primary vote and the ALP's Bruce Clarke 31.8 per cent, with 79 per cent of-the vote counted."
+    },
+    {
+      "id": "122330987", "year": 1990, "date": "1990-12-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/122330987",
+      "status": "unresolved",
+      "reason": "A concrete 35% Democrats figure is printed, but the source does not supply the pollster, sample, geography, fieldwork or question needed to establish whether it is a federal vote, State support, an age-eligible voting base or another support measure. The 14–18 age band itself includes non-voters. No national, Victorian, federal-primary or all-voter vector is inferred; primary OCR leaves these material attributes unavailable rather than merely hard to read.",
+      "evidence": "She said another poll had shown support for the Democrats among 14 to 18 year olds was up to 35 per cent."
+    },
+    {
+      "id": "259488323", "year": 1991, "date": "1991-02-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/259488323",
+      "status": "non_eligible",
+      "reason": "Kirner's 23% rating belongs to Victorian state politics and State-supply commentary, not federal leadership.",
+      "evidence": "With an opinion poll rating of only 23%, Kirner recently announced a Cabinet reshuffle"
+    },
+    {
+      "id": "122357336", "year": 1991, "date": "1991-04-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/122357336",
+      "status": "non_eligible",
+      "reason": "The article's figures are Geraldton State by-election results and later federal/state editorial speculation, not a poll reading.",
+      "evidence": "The Labor seat was lost to the Liberals in a poll in a 30 per cent swing that left Labor with only 17 per cent of the primary vote."
+    },
+    {
+      "id": "122378564", "year": 1991, "date": "1991-08-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/122378564",
+      "status": "eligible_candidate",
+      "reason": "Raw partial alternative preferred-PM movement: Saulwick's Saturday 17 August poll has Hawke's advantage over former Treasurer Keating halved since the failed leadership bid 10 weeks earlier. No current endpoint, uncommitted share or complete PPM pair is printed, so retain only this measured movement and the exact Hawke-versus-Keating matchup, not the contemporaneous Hawke-Hewson Morgan series or a complete preferred-PM wave. No same Saulwick/date/matchup reading is represented in the current raw preferred-PM file.",
+      "evidence": "A Saulwick poll published on Saturday showed Mr Hawke's advantage over Mr Keating had halved since the former treasurer's failed leadership bid 10 weeks ago."
+    },
+    {
+      "id": "122379982", "year": 1991, "date": "1991-08-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/122379982",
+      "status": "non_eligible",
+      "reason": "The column forecasts future polling responses to the Budget and Coalition performance, but prints no current poll figure, leader rating or voting-intention result.",
+      "evidence": "The immediate public reaction would ?' suggest that the Government's popularity will be in decline in the next round of opinion polls"
+    },
+    {
+      "id": "122391477", "year": 1991, "date": "1991-11-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/122391477",
+      "status": "non_eligible",
+      "reason": "The 34–35% Labor support and 50% second-preference share are explicitly the columnist's guesses about polls, not a quoted poll result with house, base and fieldwork. They are not admitted as new waves.",
+      "evidence": "As best as I can guess from the opinion polls, Labor at an election held today would be lucky to get 34 or 35 per cent of the vote."
+    },
+    {
+      "id": "122401016", "year": 1991, "date": "1991-12-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/122401016",
+      "status": "non_eligible",
+      "reason": "Canberra Times-Datacol's detailed results concern the ACT Legislative Assembly and electoral-system referendum, not federal polling.",
+      "evidence": "The publication last week of the results of a Canberra Tmies-Datacol opinion poll should give small comfort to ACT politicians."
+    },
+    {
+      "id": "122394512", "year": 1991, "date": "1991-12-02",
+      "url": "https://trove.nla.gov.au/newspaper/article/122394512",
+      "status": "non_eligible",
+      "reason": "Bolger's 7% standing is New Zealand leadership material, and the later 75% figure concerns whether Andries should be returned and 'lynched', an issue response.",
+      "evidence": "At 7 per cent it is just above the inflation rate."
+    },
+    {
+      "id": "122400167", "year": 1991, "date": "1991-12-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/122400167",
+      "status": "non_eligible",
+      "reason": "Morgan Gallup's 18-point lead is for the Victorian State coalition against the Kirner Government, not a federal wave.",
+      "evidence": "The Morgan Gallup poll put the Coalition parties 18 per cent ahead of Labor in November"
+    },
+    {
+      "id": "118164367", "year": 1992, "date": "1992-01-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/118164367",
+      "status": "non_eligible",
+      "reason": "AGB Australia's 665-person survey and its Carr/Greiner ratings are NSW state measures, not federal polling.",
+      "evidence": "The state-wide poll gave the ALP 44 per cent support, the Coalition 42 per cent. Democrats three, Independents nine and others one."
+    },
+    {
+      "id": "118166737", "year": 1992, "date": "1992-01-28",
+      "url": "https://trove.nla.gov.au/newspaper/article/118166737",
+      "status": "non_eligible",
+      "reason": "Datacol's CATI table and its original question explicitly concern the February ACT Legislative Assembly election.",
+      "evidence": "The question on voting preference was, \"In the ACT Legislative Assembly election in February this year, which party or candidate or independent will get your first preference vote?\""
+    },
+    {
+      "id": "133931144", "year": 1992, "date": "1992-02-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/133931144",
+      "status": "non_eligible",
+      "reason": "Datacol's first and second preferences are ACT Assembly poll evidence and d'Hondt seat speculation, not federal measures.",
+      "evidence": "The poll put Labor at 36 per cent, Liberals at 27, Democrats 4, Rally 4, Moore 3 and Stevenson 3."
+    },
+    {
+      "id": "122408374", "year": 1992, "date": "1992-04-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/122408374",
+      "status": "eligible_candidate",
+      "reason": "Eligible for the currently missing Morgan preferred-PM complement on an existing wave, not for a new wave. Morgan's national primary 40/44.5 is already represented at 25 March; the separate AGB PPM 38/37 is also already represented in the April AGB record. The unrepresented cell is Morgan Gallup preferred PM: Keating 42, Hewson 44, with fieldwork described only as the last two weekends of March. Keep AGB and Morgan separate, and do not derive any approval triplet from preferred-PM figures.",
+      "evidence": "The Morgan Gallup poll, to be published today in Time Australia, shows that 42 per cent of people asked who would make the better prime minister preferred Paul Keating and 44 per cent Dr Hewson. That represented no change for Dr Hewson since the last poll, early in March, but a one-point decline for Mr Keating. An AGB poll, to be published in The Bulletin, also had Dr Hewson regaining the lead, 38 per cent to 37 per cent. Mr Keating had held a two-point lead in the last poll, in early March. Support for the Keating Government increased slightly last week but still trails, according to the Morgan Gallup poll. According to The Bulletin's poll, the Coalition has pulled ahead after trailing. The Morgan Gallup poll, conducted on the last two weekends of March, has the Government improving by half a point to be favoured by 40 per cent and the Coalition declining by a point to 44.5 per cent."
+    },
+    {
+      "id": "122408028", "year": 1992, "date": "1992-04-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/122408028",
+      "status": "non_eligible",
+      "reason": "The numeric vote is the actual Ashburton WA by-election count; the separate polls about Lawrence's State Government are not independently presented.",
+      "evidence": "With 70 per cent of the vote counted, Labor's Fred Riebeling had polled 3868 votes to the Liberals' Joy West on 3106 on a two-party preferred ba sis."
+    },
+    {
+      "id": "137169419", "year": 1992, "date": "1992-08-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/137169419",
+      "status": "non_eligible",
+      "reason": "The Bulletin figures are Kirner Government versus Victorian Opposition support in the State campaign, not federal voting intention.",
+      "evidence": "The poll says the Labor Party's support is down three percentage points since last month to 26 per cent, while the Opposition is steady on 49 per cent."
+    },
+    {
+      "id": "196908287", "year": 1992, "date": "1992-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/196908287",
+      "status": "non_eligible",
+      "reason": "Bannon's State Government has support only described as below 30%, with no named house, exact level, question or federal scope.",
+      "evidence": "In response to weekend opinion polls which put Labor's support below 30 percent, Mr Bannon admitted his party was not basking in public glory."
+    },
+    {
+      "id": "126945161", "year": 1992, "date": "1992-09-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/126945161",
+      "status": "non_eligible",
+      "reason": "Campaign-timing commentary says only that Labor was behind and later dropped again, with no pollster, figure, base or exact wave.",
+      "evidence": "Although opinion polls two weeks ago showed Labor making ground, subsequent surveys had ALP support dropping again."
+    },
+    {
+      "id": "126947173", "year": 1992, "date": "1992-10-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/126947173",
+      "status": "non_eligible",
+      "reason": "John Major's record-low rating and the Sunday newspaper surveys are British measures, with no numeric leader result reproduced.",
+      "evidence": "An opinion poll in the Sunday Times newspaper showed Mr Major's popularity has crashed to its lowest level since he replaced Margaret Thatcher as prime minister two years ago."
+    },
+    {
+      "id": "126951077", "year": 1992, "date": "1992-10-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/126951077",
+      "status": "non_eligible",
+      "reason": "This is ACIL economic modelling and campaign commentary. Keating's rising approval is mentioned without an endpoint, poll house or base, and the 90% figure is Hewson's claim about worker preferences rather than a leader rating.",
+      "evidence": "Dr Hewson repeated that he was not concerned about opinion polls which showed a rising approval rating for the Prime Minister, Paul Keating."
+    },
+    {
+      "id": "126964572", "year": 1992, "date": "1992-12-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/126964572",
+      "status": "non_eligible",
+      "reason": "Hewson's rising popularity is a qualitative campaign aside; no poll figure, base or research identity is printed.",
+      "evidence": "Dr Hewson, boosted by his rising popularity in the opinion polls, wel comed Mr Keating's renewed hints of an election by March."
+    },
+    {
+      "id": "126978454", "year": 1993, "date": "1993-02-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/126978454",
+      "status": "non_eligible",
+      "reason": "Bond-market commentary gives only a 6–9 point lead range across unnamed newspaper polls; no specific house, party shares, question or base supports a new wave. It is not genuine national-direction evidence either.",
+      "evidence": "Newspaper opinion polls issued this week show the Coalition with a 6-9 percentage point lead over the Labor Gov ernment."
+    },
+    {
+      "id": "126973588", "year": 1993, "date": "1993-02-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/126973588",
+      "status": "non_eligible",
+      "reason": "The 90% figure is support for Sydney's Olympic bid, an issue-only response, not voting intention, leader approval or national direction.",
+      "evidence": "According to the latest government opinion polls, 90 per cent of people living in Sydney support the bid, while the figure in Canberra and Adelaide is slightly higher."
+    },
+    {
+      "id": "127199116", "year": 1993, "date": "1993-03-02",
+      "url": "https://trove.nla.gov.au/newspaper/article/127199116",
+      "status": "non_eligible",
+      "reason": "The campaign editorial describes shifts toward Labor and closure of the party gap without printing a specific numeric poll reading or house/base beyond already-common commentary.",
+      "evidence": "it has taken the negative campaigning on the Coalition's GST to start closing the gap between the parties."
+    },
+    {
+      "id": "127199197", "year": 1993, "date": "1993-03-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/127199197",
+      "status": "non_eligible",
+      "reason": "The article concerns Hewson's GST radio appearance and refers only qualitatively to four polls showing a swing back to Labor. No poll result is reproduced.",
+      "evidence": "the program followed publication of four polls showing a swing back to Labor, which is aided by an antiGST scare campaign."
+    },
+    {
+      "id": "127199227", "year": 1993, "date": "1993-03-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/127199227",
+      "status": "non_eligible",
+      "reason": "The page's briefing recapitulates the same GST radio story and other news items; it has no independent poll reading, house or numeric voting result.",
+      "evidence": "As the polls showed a surge in support for Labor, the Leader of the Coalition, John Hewson, ran into a wave of concern yesterday about his proposed goods-and-services tax."
+    },
+    {
+      "id": "127200994", "year": 1993, "date": "1993-03-11",
+      "url": "https://trove.nla.gov.au/newspaper/article/127200994",
+      "status": "non_eligible",
+      "reason": "This business profile mentions Keating Government popularity only as background to Fightback policy, with no current poll figure or distinct question/base.",
+      "evidence": "so too did the increasing political pressure being exerted by the dramatic revival in the Keating Government's popularity in the opinion polls."
+    },
+    {
+      "id": "127512731", "year": 1993, "date": "1993-10-21",
+      "url": "https://trove.nla.gov.au/newspaper/article/127512731",
+      "status": "non_eligible",
+      "reason": "Rabuka's 71% rating is a Fijian Prime Minister reading by Tebbut Research for the Fiji Times, not Australian federal evidence.",
+      "evidence": "Fiji's first major public opinion poll has given the Prime Minister, Sitiveni Rabuka, a 71 percent positive approval rating."
+    },
+    {
+      "id": "127510715", "year": 1993, "date": "1993-10-11",
+      "url": "https://trove.nla.gov.au/newspaper/article/127510715",
+      "status": "non_eligible",
+      "reason": "Coalition poll ratings are only qualitative, and the one specified latest-poll proposition is that a republic is inevitable, an issue attitude rather than a target measure.",
+      "evidence": "The latest opinion poll, for example, shows that most people believe a republic is inevitable."
+    },
+    {
+      "id": "127511607", "year": 1993, "date": "1993-10-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/127511607",
+      "status": "non_eligible",
+      "reason": "Bishop leading Hewson in unspecified preferred-leader surveys is a qualitative statement without figures, pollster, base or date. Keating's preferred-PM lead likewise supplies no numeric result.",
+      "evidence": "Bishop continues to lead Hcwson in surveys about the preferred leader of the Liberal Party."
+    },
+    {
+      "id": "118174769", "year": 1994, "date": "1994-06-28",
+      "url": "https://trove.nla.gov.au/newspaper/article/118174769",
+      "status": "non_eligible",
+      "reason": "Robb and North's figures are a Washington Post poll for Virginia's US Senate race.",
+      "evidence": "A Washington Post poll shows Democrat Senator Charles Robb leading with a 36 per cent following. North has the support of 26 per cent of those polled."
+    },
+    {
+      "id": "118188659", "year": 1994, "date": "1994-07-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/118188659",
+      "status": "eligible_candidate",
+      "reason": "Eligible for Morgan's currently unrepresented end-June preferred-PM and sample evidence on an existing national wave. Downer 46 and Keating 39 are not present in the current Morgan PPM record. Primary 42/46.5 and two-party 48/52 already exist at 22 June and must not be duplicated; n=3,142 is retained from this source without pretending it dates fieldwork more precisely than 'end of June'. No AGB figures are imported or inferred.",
+      "evidence": "The Morgan survey conducted at the end of June, which is to be pub lished in the next edition of Time Australia magazine, puts Mr Downer 7 per cent ahead of Mr Keating. -Mr Downer had the backing of 46 per cent of the 3142 electors surveyed, an increase of 3 per cent, compared with Mr Keating's 39 per cent — down 2 per cent. Although Mr Downer's support was up, endorsement of the LiberalNational Coalition was down slightly from 47 per cent to 46.5 per cent. The poll rating for the Labor Party increased by 1 per cent to 42 per cent. The Coalition's support on a twoparty-preferred basis was down 2 per cent to 52 per cent, but the ALP's rating rose by 1 per cent to 48 per cent."
+    },
+    {
+      "id": "118290518", "year": 1994, "date": "1994-10-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/118290518",
+      "status": "eligible_candidate",
+      "reason": "Eligible for AGB McNair's currently unrepresented preferred-PM complement: Keating 47, Downer 23. The same article's ALP 47/Coalition 39 primary is already represented at 5 October and is not filed again. Do not confuse this AGB result with Newspoll's separate 9 October 51/23 or Morgan's other October reports, and do not use earlier movements to construct any missing cells.",
+      "evidence": "This week's AGB McNair poll . in the Bulletin puts . Mr Downer's rating as preferred Prime Minister down 5 percentage points to 23 .'per cent and Prime Minister Paul ;Keating's rating up 3 points to 47 'pef Cent. The poll also shows Labor . ahead of the Coalition, 47 per cent \"to 39 per cent - an increase of 2 points for the ALP and a drop of 2 points for the Coalition."
+    },
+    {
+      "id": "118293867", "year": 1994, "date": "1994-10-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/118293867",
+      "status": "non_eligible",
+      "reason": "This is a Downer interview describing ratings as abysmal without printing a poll house, figure, base or question.",
+      "evidence": "FOR A POLITICAL leader whose opinion-poll ratings re-main abysmal,, and who is be-ing told he has just six months to get his act together"
+    },
+    {
+      "id": "118291301", "year": 1994, "date": "1994-10-14",
+      "url": "https://trove.nla.gov.au/newspaper/article/118291301",
+      "status": "non_eligible",
+      "reason": "Allensbach's coalition, party and undecided figures are German election polling.",
+      "evidence": "The Allensbach poll of voters who gave, a party preference gave 42 per cent to Dr Kohl's Christian Democrat-Christian Social Union conservative alliance and 8 per cent to the centrist Free Democrats"
+    },
+    {
+      "id": "118290095", "year": 1994, "date": "1994-10-08",
+      "url": "https://trove.nla.gov.au/newspaper/article/118290095",
+      "status": "non_eligible",
+      "reason": "Kennett's account of approaches to replace Downer is leadership speculation, not an opinion-survey measure, and no poll figure is printed.",
+      "evidence": "His admission is sure to be another embarrassment for Opposition Leader Alexander Downer, whose opinion poll rating has been on the skids since his win over John Hewson in May."
+    },
+    {
+      "id": "130535708", "year": 1994, "date": "1994-11-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/130535708",
+      "status": "non_eligible",
+      "reason": "Gallup's 56/21.5 figures are British Labour and Conservative support.",
+      "evidence": "The Gallup survey gave Labour 56 per cent, up 2.5 per cent since the start of October. The Conservatives were down 4 per cent at 21.5 per cent."
+    },
+    {
+      "id": "127263422", "year": 1994, "date": "1994-12-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/127263422",
+      "status": "eligible_candidate",
+      "reason": "Raw retrospective evidence of a January 1994 Coalition-leader choice: Bronwyn Bishop 35, John Hewson 13. This is party-leader choice, not job approval or preferred PM. The year-end review does not name the house, base or precise poll day, so its publication date is not used as a fieldwork date and no complete candidate vector is inferred. Current January Morgan and AGB preferred-PM/job-rating rows are different measures and do not cover this 35/13 choice.",
+      "evidence": "One opinion poll found 35 per cent support for Bishop as Coalition leader against 13 per cent for Hewson."
+    },
+    {
+      "id": "130552578", "year": 1995, "date": "1995-05-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/130552578",
+      "status": "duplicate/already_represented",
+      "reason": "The exact national cells are already covered by the 21 May Newspoll row (Coalition 48, ALP 39; Howard 44, Keating 39) and the 20 May McNair primary row (Coalition 47, ALP 39). The McNair preferred-PM sentence adds only an unquantified belief that Howard improved, so there is no additional numeric cell to file.",
+      "evidence": "Newspoll, in The Australian, has the Coalition at 48 per cent, one per-centage point up, and the ALP down two points at 39, compared with the last pre-budget survey. The McNair poll, in The Age and The Sydney Morning Herald, has the Coalition at 47 per cent and Labor at 39, again a marginal widening of the gap after Labor had narrowed it a little in the previous survey. The standing of the Prime Minis-ter, Paul Keating, against Opposition Leader John Howard has also weak-ened in both polls. In the Newspoll, Mr Keating is down two percentage points to 39 as \"better prime minis-ter\". Mr Howard has jumped five points to 44, regaining the lead."
+    },
+    {
+      "id": "130548975", "year": 1995, "date": "1995-05-08",
+      "url": "https://trove.nla.gov.au/newspaper/article/130548975",
+      "status": "eligible_candidate",
+      "reason": "Eligible for Morgan's currently missing preferred-PM complement on the existing 26 April wave: Howard 46 steady, Keating 42 down one. The 37.5/47.5 primary figures are already represented and must not create another wave. Keep this as preferred PM, not job rating, with no sample, uncommitted or approval/disapproval pair inferred from the brief Bulletin/Channel 9 account.",
+      "evidence": "Labor support dropped two percentage points to 37.5 per cent in the poll, while the Coalition's support rose one point to 47.5 per cent. Mr Howard's rating as preferred prime minister was steady at 46 per cent, but the rating of Prime Minister Paul Keating dropped one point to 42 per cent."
+    },
+    {
+      "id": "127281601", "year": 1995, "date": "1995-09-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/127281601",
+      "status": "non_eligible",
+      "reason": "Beazley's remarks about economic insecurity and poor polling are political commentary, not a genuine country right-direction/wrong-track reading or a numeric federal poll result. Economic sentiment is not recoded as national direction.",
+      "evidence": "Australians were experiencing a sense of economic insecurity be-cause of the massive changes in the economy, with negative political consequences for the Federal Gov-ernment, according to Acting Prime Minister Kim Beazley."
+    },
+    {
+      "id": "130564227", "year": 1995, "date": "1995-10-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/130564227",
+      "status": "eligible_candidate",
+      "reason": "Raw Morgan second-preference-flow evidence at the printed base: respondents intending to vote for a minor party. ALP 55 and Liberal/National 45, each moving five points away from the previous side. This is not a primary vote or a national all-voter preferred-PM/approval cell and does not infer first preferences, minor-party identities, sample size or the national two-party figure. It complements rather than duplicates the existing October Morgan wave.",
+      "evidence": "Only 55 per cent of the people surveyed who said they intended to vote for a minor party would give their second vote to the ALP. Those intending to direct their second preferences to the Liberal/National parties increased by five points to 45 per cent, the survey shows."
+    },
+    {
+      "id": "130572679", "year": 1995, "date": "1995-11-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/130572679",
+      "status": "eligible_candidate",
+      "reason": "Raw AMR:Quantum HARRIS federal marginal-seat movement: an 8.9-point swing away from the ALP across Dickson in Queensland and Macarthur in NSW, published in the Financial Review. The article prints no current party levels, per-seat split or sample, so the swing is not expanded into a national or complete vote vector. Its 54% 'Labor on the wrong track' and 61% 'tired/time for a change' figures are Government evaluations, not national direction or economic direction, and stay separate.",
+      "evidence": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government."
+    },
+    {
+      "id": "130570971", "year": 1995, "date": "1995-11-17",
+      "url": "https://trove.nla.gov.au/newspaper/article/130570971",
+      "status": "non_eligible",
+      "reason": "Juppe's low standing and welfare-confidence vote are French politics; the 463–87 vote is a parliamentary result, not a public poll.",
+      "evidence": "His standing in opinion polls at record lows, the Prime Minister also needed to court public approval of spending curbs and a new tax to wipe out the social security system's debts."
+    },
+    {
+      "id": "261723447", "year": 1998, "date": "1998-07-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/261723447",
+      "status": "non_eligible",
+      "reason": "This editorial discusses Australian and Israeli election timing without any numeric poll result. Threat from One Nation and Israeli political vulnerability are qualitative commentary, not target readings.",
+      "evidence": "Given the opinion poll ratings showing the threat to the Coalition parties from the appalling One Nation Party"
+    },
+    {
+      "id": "260915046", "year": 1999, "date": "1999-01-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/260915046",
+      "status": "non_eligible",
+      "reason": "The hypothetical head-to-head figure concerns Israel's Lipkin-Shahak against Netanyahu, not an Australian preferred-PM or vote measure.",
+      "evidence": "various polls indicate he would receive more than 50 percent of the vote if he went head to head with Prime Minister Binyamin Netanyahu"
+    },
+    {
+      "id": "261744998", "year": 1999, "date": "1999-01-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/261744998",
+      "status": "non_eligible",
+      "reason": "The Sydney-masthead version of the Shahak feature is likewise about an Israeli hypothetical leadership contest, not Australian federal evidence.",
+      "evidence": "polls indicate he would receive more than 50 percent of the vote if he went head-to-head with Prime Minister Netanyahu"
+    },
+    {
+      "id": "262906140", "year": 2007, "date": "2007-09-14",
+      "url": "https://trove.nla.gov.au/newspaper/article/262906140",
+      "status": "duplicate/already_represented",
+      "reason": "The interview refers to a latest-poll Labor two-party share of 59%, which already exists as the 1 September Newspoll 59/41 wave. The 14 September publication is not used to invent a new fieldwork wave or overwrite the distinct 15 September 55/45 poll, and no primaries are present in this document.",
+      "evidence": "Newspoll figures indicate that the ALP will sweep to power with a commanding majority. The latest polls show that Labor has 59 per cent of the two-party preferred vote."
+    },
+    {
+      "id": "263058465", "year": 2008, "date": "2008-10-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/263058465",
+      "status": "non_eligible",
+      "reason": "This column concerns US presidential politics and American Jewish voters, including issue priorities, not Australian federal voting, leadership or direction.",
+      "evidence": "while the latest polls indicate that Barack Obama is winning them back to historical levels of Democrat support"
+    },
+    {
+      "id": "292260868", "year": 2013, "date": "2013-08-30",
+      "url": "https://trove.nla.gov.au/newspaper/article/292260868",
+      "status": "duplicate/already_represented",
+      "reason": "The article reproduces the 17 August Newspoll already represented in current series: ALP primary 34, Liberal/Coalition 43 in this secondary report but 47 in the current verified table, two-party 46/54 and Rudd 43/Abbott 41 preferred PM. The primary discrepancy is not silently overwritten; the current verified row stands and this secondary article adds no new wave or cell. The supplied id is outside the nominal 2004 endpoint but is still reconciled here as required.",
+      "evidence": [
+        "Recently, The Newspoll conducted for The Australian showed Labor’s primary vote was standing just at 34 per cent whilst Liberal was at an increasing 43 per cent.",
+        "The two-party-preferred basis polls showed Labor had again dropped by two points, now standing at 46 per cent whilst Liberal had again climbed in its votes and was now standing at a positive 54 per cent",
+        "Although Kevin Rudd is still standing on the edge of a win, with present votes at 43 to 41 of Mr Tony Abbott"
+      ]
+    }
+  ],
+  "summary": {
+    "nominalSelectorYears": [1980, 2004],
+    "actualPublicationDateRange": ["1980-01-11", "2013-08-30"],
+    "outsideNominalRangeIds": ["262906140", "263058465", "292260868"],
+    "targetCount": 133,
+    "uniqueTargetIds": 133,
+    "records": 133,
+    "accountedExactlyOnce": true,
+    "missingTargetIds": [],
+    "unexpectedIds": [],
+    "duplicateRecordIds": [],
+    "statusCounts": {
+      "non_eligible": 110,
+      "duplicate/already_represented": 4,
+      "eligible_candidate": 18,
+      "unresolved": 1
+    },
+    "eligibleCandidateIds": ["122531644", "127011211", "128255707", "118267160", "118142042", "122267636", "120864259", "131181635", "131180766", "122302961", "122378564", "122408374", "118188659", "118290518", "127263422", "130548975", "130564227", "130572679"],
+    "unresolvedIds": ["122330987"],
+    "currentCoverageComparison": {
+      "checkedAgainst": ["data/polls.json cyclePolls and source notes", "data/trove-primary-vote.csv", "data/trove-leader-approval.csv", "data/trove-preferred-pm.csv", "data/newspoll-primary-vote.csv", "data/newspoll-two-party-preferred.csv", "data/newspoll-better-pm.csv", "data/leader-splits.csv", "data/demographics.json and data/newspapers-group-tables.json"],
+      "rule": "A national row already present is not re-filed. A genuinely different printed base, subgroup, matchup or flow is retained as a scoped complement at that base; an unprinted house is never supplied from publication venue."
+    },
+    "quoteVerification": {
+      "status": "passed",
+      "executed": true,
+      "recordsChecked": 133,
+      "evidenceFragmentsChecked": 143,
+      "recordsWithOrderedEvidenceFragments": 5,
+      "quoteFailureIds": [],
+      "canonicalUrlFailureIds": [],
+      "decoder": "Named import sourceText from .build/build-trove-leadership.mjs",
+      "cache": ".matilda/trove-harvest/text/<id>.txt",
+      "rule": "Each string, and each element of an evidence array, was independently tested as a literal contiguous substring of sourceText(cached HTML). No case folding, OCR correction, ellipsis insertion or cross-paragraph stitching was accepted. Three initial transcription mismatches (122531644, 126951077, 127200994) were repaired from their own cached documents and all 143 fragments then passed revalidation."
+    }
+  }
+}

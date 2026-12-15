@@ -1,0 +1,22 @@
+{
+  "kind": "native-image-transcription",
+  "articleId": "118164139",
+  "url": "https://trove.nla.gov.au/newspaper/article/118164139",
+  "pdf": "data/historical-polls/reports/trove-118164139-native.pdf",
+  "pdf_sha256": "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3",
+  "masthead": "Canberra Times (ACT : 1926 - 1995), Wednesday 15 January 1992, page 1",
+  "title": "Morgan Gallup Poll (taken Jan. 3-5, published in Time Magazine.)",
+  "note": "The Trove corrected-OCR document contains only '?'. This is a literal transcription of the retained native facsimile's printed table, independently re-read against that image. It is not OCR output and does not substitute a fabricated XML zone. Values, parenthetical movements and fieldwork wording are read from the readable image. Sample size and disapproval are not printed; nothing is inferred by subtraction.",
+  "approval": [
+    "Approval Rating",
+    "Prime Minister Paul Keating 25%",
+    "Opposition Leader John Hewson 62%"
+  ],
+  "intentions": [
+    "Voter Intentions",
+    "ALP 35% *(+3.5)",
+    "Lib/Nat 49% *(-3.5)",
+    "Dem 7% *(+1)",
+    "Other 9% *(-1)"
+  ]
+}

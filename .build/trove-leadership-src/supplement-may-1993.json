@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "supplement": {
+    "id": "may1993-incremental-supplements",
+    "articleId": "126986330",
+    "publicationDate": "1993-05-03",
+    "quote": "His disapproval rating was unchanged on 57 per cent. The face-toface poll of 2475 voters conducted over the last two weekends in April indicated support for Labor was up a point to 48 per cent while that for the",
+    "ppmQuote": "Mr Keating stayed well ahead of Dr Hewson in the preferred Prime Minister stakes by 53 per cent to 34 per cent with 13 per cent undecidcd or naming another candidate.",
+    "targets": [
+      {
+        "leader": "john_hewson",
+        "article_id": "126987379",
+        "measure": "job-rating",
+        "date": "1993-05-08",
+        "values": { "disapprove": 57 },
+        "noteAppend": " Hewson's previously OCR-damaged S7 disapproval is source-proven as 57 by article 126986330; no invented new wave. Same poll also documents PPM other/undecided13; all other existing approve/PPM values stay intact."
+      },
+      {
+        "leader": "paul_keating",
+        "article_id": "126987379",
+        "ppm": true,
+        "measure": "preferred-pm",
+        "date": "1993-05-08",
+        "candidate_opposition": "john_hewson",
+        "values": { "uncommitted": 13 },
+        "noteAppend": " PPM other/undecided=13 supported explicitly by article 126986330, which independently reproduces Keating53/Hewson34 for this Morgan wave."
+      }
+    ]
+  }
+}

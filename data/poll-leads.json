@@ -1123,6 +1123,24 @@
       "source": "SMH 14 Sep 1984 p9 (newspapers.com id 122723988)",
       "why": "Steketee prints the latest Morgan Gallup as ALP 50, Coalition 43 (approval Hawke 69, Peacock 37). The stored 5 Sep 1984 Morgan row is 50/41/5/4 and the 8 Sep approval row fits 69 and 37. Coalition 43 versus 41 is unresolved; needs the Bulletin or a table print of that wave.",
       "status": "open"
+    },
+    {
+      "year": 1971,
+      "house": "Gallup (secondary two-weekend account; party wording damaged)",
+      "fieldwork": "Two weekends either side of Gorton's Defence-ministry departure, discussed in the 31 August 1971 analysis",
+      "seen": "The writer reports an average about 43.5 per cent for one party, 43 per cent for another and 4.5 per cent for independents; the corrected OCR damages party wording and the DLP cell. The same account separately mentions 754 electors in the first weekend and 1,102 in the second, but does not print a complete ordinary survey vector or a reliable undecided basis.",
+      "source": "https://trove.nla.gov.au/newspaper/article/110671548 (retained corrected OCR and the available native page capture)",
+      "why": "The corrected OCR garbles the party wording in this average, and the available facsimile cuts off before resolving the damaged continuation. This is explicitly a two-weekend average, not a complete weekly party-primary wave. Existing Morgan 45/42 data cannot repair the missing party labels or damaged DLP figure. Retain it as quoted, unresolved evidence rather than assigning an unprinted party vector.",
+      "status": "open"
+    },
+    {
+      "year": 1971,
+      "house": "Gallup (secondary monthly summaries; identity and base unresolved)",
+      "fieldwork": "March, April and June summaries in the same 31 August article; individual fieldwork days and complete sample/base details are not printed",
+      "seen": "Secondary narrative gives Government 45, ALP 44, DLP 8 and Independents 3 across those month-labelled reports. The commentary also recalls August 1968 Government 48/ALP 43 and April 1969 Government 51/ALP 40 as secondary support comparisons, not new national primary waves.",
+      "source": "https://trove.nla.gov.au/newspaper/article/110671548 (same source as the recovered ANOP reading, but a separate narrative and a different poll series)",
+      "why": "These are commentary summaries and possible averages, not a complete contemporaneous wave table with confirmed identity/window/base. They cannot be merged with the separately sourced ANOP wave or with Morgan's different monthly figures. Month and party text is retained here for later wave-specific corroboration rather than repeatedly filing three secondary claims as primary rows.",
+      "status": "open"
     }
   ]
 }

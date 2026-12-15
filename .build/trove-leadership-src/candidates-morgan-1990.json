@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1989-12-preferred-pm",
+      "articleId": "120870138",
+      "publicationDate": "1990-01-03",
+      "quotes": { "main": "Fifty-nine per cent of respondents (up three percentage points) said Mr Hawke would make the better prime minister, with 26 per cent preferring Mr Peacock.", "context": "Published in the latest issue of the Bulletin, one poll conducted in December" },
+      "evidence": ["main", "context"],
+      "defaults": { "date": "1989-12-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["respondents"], "measureAnchor": ["better prime minister"], "dateAnchor": ["conducted in December"], "note": "December 1989 Morgan preferred-PM reading, printed-month date convention. Hawke's Fifty-nine is an exact English cardinal (59), not OCR damage; Peacock 26 is directly printed. This complements, rather than duplicates, the fuller 17 Dec job-rating source." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 59, "share_opposition": 26 }
+      ]
+    },
+    {
+      "id": "morgan-1989-12-17-full-ratings",
+      "articleId": "120870865",
+      "publicationDate": "1990-01-06",
+      "quotes": { "main": "Poll: Morgan Gallup. Sample: 3,085. Date: Dec 9-10, 16-17. Method: Telephone. ALP 43%. Lib-NP 43%. AD 10%. Others 4%. Hawke: approval 46%, disapproval 44%, undecided 10%. Peacock: app 31%, disapp 54%, undecid 15%." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1989-12-17", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 3085, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["Poll: Morgan Gallup"], "measureAnchor": ["approval"], "dateAnchor": ["Dec 9-10, 16-17"], "note": "Morgan Gallup national poll table with sample 3,085 on 9-10 and 16-17 Dec 1989. Full printed approval/disapproval/undecided triplets are preserved." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 46, "disapprove": 44, "undecided": 10 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 31, "disapprove": 54, "undecided": 15 }
+      ]
+    },
+    {
+      "id": "morgan-1990-01-28-preferred-pm",
+      "articleId": "131177045",
+      "publicationDate": "1990-02-07",
+      "quotes": { "main": "The poll was conducted over two weekends &mdash; January 20-21 and January 27-28. On these results, Labor would have been returned to office with the aid of minor party preferences, the Bulletin said. The Opposition health policy was launched on January 25. Asked who would make the better prime minister, 62 per cent (up two points) said Bob Hawke while 26 per cent (unchanged) said Andrew Peacock, with 12 per cent nominating others. Approval ratings remained largely unchanged but Mr Peacock's disapproval rating rose three points to 58 per cent, the report said." },
+      "evidence": ["main"],
+      "defaults": { "date": "1990-01-28", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["poll"], "measureAnchor": ["better prime minister"], "dateAnchor": ["January 27-28"], "note": "Morgan poll over 20-21 and 27-28 Jan 1990. Hawke/Peacock approval levels are only described as unchanged, not numerically printed, so those cells stay blank; Peacock's explicit 58 disapproval is included." },
+      "rows": [
+        { "type": "approval", "leader": "andrew_peacock", "role": "opposition", "measure": "job-rating", "base": "all", "disapprove": 58, "measureAnchor": ["disapproval rating"] },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 62, "share_opposition": 26, "uncommitted": 12 }
+      ]
+    },
+    {
+      "id": "morgan-1990-02-11-approval",
+      "articleId": "131181515",
+      "publicationDate": "1990-02-24",
+      "quotes": { "main": "The poll showed the Prime Minister's approval rating up 1 per cent to 51, well up on the record low of 41 per cent late last year. Meanwhile, Andrew Peacock's approval rating fell 6 per cent to 23 per cent and his disapproval rating climbed 6 per cent to 64.", "method": "According to the latest Morgan Gallup poll published in The Bulletin, Labor has maintained its lead over the Coalition. The poll of 2293 electors conducted on the weekends of Febru ary 3-4 and 10-11" },
+      "evidence": ["main", "method"],
+      "defaults": { "type": "approval", "date": "1990-02-11", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2293, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["electors"], "measureAnchor": ["approval rating"], "dateAnchor": ["Febru ary 3-4 and 10-11"], "note": "Morgan Gallup poll of 2,293 electors over 3-4 and 10-11 Feb 1990. Hawke disapproval and all undecided values are not printed and stay blank." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 51 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 23, "disapprove": 64 }
+      ]
+    },
+    {
+      "id": "morgan-1990-02-24-full-leadership",
+      "articleId": "120882147",
+      "publicationDate": "1990-03-03",
+      "quotes": { "main": "After reaching 51 percent on February 17, it dived to 44 per cent last, weekend. His disapproval rating climbed eight percentage points to 46. Meanwhile, Mr Peacock made minor improvements in a week when he was judged by the media to have performed well. His approval rating climbed three percentage points from February 17 to 28 per cent, and his disapproval rating dropped to 59 per cent. On the presidential-style question of who would make a better Prime Minister, 59 per cent said Mr Hawke, down two percentage points; while 26 per cent nominated Mr Peacock, which was an improvement of three points.", "method": "The poll was published in the latest Bulletin magazine and conducted over the weekend of February 23-24." },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1990-02-24", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["poll"], "measureAnchor": ["rating"], "dateAnchor": ["February 23-24"], "note": "Morgan poll over 23-24 Feb 1990. Sample_n is blank because the later 1,274 figure belongs to the separate NSW marginal-seat survey. Undecided is not printed." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 44, "disapprove": 46 },
+        { "type": "approval", "leader": "andrew_peacock", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 28, "disapprove": 59 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 59, "share_opposition": 26, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-03-11-approval",
+      "articleId": "120884893",
+      "publicationDate": "1990-03-14",
+      "quotes": { "main": "The approval rating of the Prime Minister, Bob Hawke, has risen two points to 49 per cent and Opposition Leader Andrew. Peacock's is up one to-29 per cent.' The poll was taken last weekend, after the two policy launches." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1990-03-11", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["poll"], "measureAnchor": ["approval rating"], "dateAnchor": ["last weekend"], "note": "Morgan poll taken the weekend before the 14 Mar 1990 report (9-11 March, dated to the Sunday). Approval only; no disapproval, undecided or exact sample is printed." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 49 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 29 }
+      ]
+    },
+    {
+      "id": "morgan-1990-03-18-full-approval",
+      "articleId": "120887629",
+      "publicationDate": "1990-03-24",
+      "quotes": { "main": "Leadership approval ratings hardly varied. The approval rating of the Prime Minister, Bob Hawke, dropped one point to 48 per cent, with a disapproval rating of 42 per cent and 10 percent undecided. Coalition leader Andrew Peacock's approval rating remained at 29 per cent, while his disapproval rating climbed one point to 60 per cent with 11 percent undecided.", "method": "The survey of 2492 voters conducted on March 17-18 indicated Democrat support was unchanged at 14 per cent." },
+      "evidence": ["main", "method"],
+      "defaults": { "type": "approval", "date": "1990-03-18", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2492, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["voters"], "measureAnchor": ["approval rating"], "dateAnchor": ["March 17-18"], "note": "National Morgan poll of 2,492 voters on 17-18 Mar 1990. Directly printed triplets only; preferred-PM values are not printed in this article." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 48, "disapprove": 42, "undecided": 10 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 29, "disapprove": 60, "undecided": 11 }
+      ]
+    },
+    {
+      "id": "morgan-1990-04-leadership-and-ratings",
+      "articleId": "122245251",
+      "publicationDate": "1990-05-05",
+      "quotes": {
+        "ratings": "In the personality stakes, the Prime Minister, Bob Hawke, saw his approval rating remain high at 56 per cent (up three percentage points), his disapproval rating steady at 37 per cent and 7 per cent of respondents undecided. Dr Hewson has made a good start in leadership with an approval rating of 54 per cent, up 11 points since the last poll. However Mr Hawke was still preferred as Prime Minister by 51 per cent of interviewees, 31 per cent nominating Dr Hewson as the best man for the job.",
+        "method": "Voting intention polls conducted over the April 14-15 and 21-22 weekends showed support for Labor up half a percentage point to 43.5 per cent. The Coalition received 41.5 per cent of the sample of 1910",
+        "liberal": "Thirty-five per cent of the 946 electors interviewed on April 14-15 said he would be the best leader of the Liberal Party. Preference for election leader Andrew Peacock has dropped from 35 per cent in December 1988 to just 5 per cent. Fred Chaney, former Senator and now a Member, remained at around 8 per cent. The only &quot;old&quot; face to gain more approval was former leader John Howard, who came in second with 21 per cent, down from 28 per cent in January 1990 but up from 17 per cent in December 1988.",
+        "labor": "On the Labor side, Mr Hawke remained the clearly preferred leader with 49 per cent. The Treasurer, Paul Keating, rated only 9 per cent and the Minister for Industry, Technology and Commerce, Senator John Button, 7 per cent"
+      },
+      "evidence": ["ratings", "method", "liberal", "labor"],
+      "defaults": { "date": "1990-04-22", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["April 14-15 and 21-22"], "note": "Morgan poll over 14-15 and 21-22 Apr 1990, sample 1,910 for job ratings and preferred PM; separate all-voter preferred-current-party-leader table on 14-15 Apr, sample 946. Successor-only figures are excluded rather than mixed with current-leader choices." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 1910, "approve": 56, "disapprove": 37, "undecided": 7 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "sample_n": 1910, "approve": 54 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 51, "share_opposition": 31, "sample_n": "" },
+        { "type": "approval", "date": "1990-04-15", "leader": "john_hewson", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 35, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "andrew_peacock", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 5, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "fred_chaney", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": "", "approve": 8, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "john_howard", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 21, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "bob_hawke", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 49, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "paul_keating", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 9, "dateAnchor": ["April 14-15"] },
+        { "type": "approval", "date": "1990-04-15", "leader": "john_button", "role": "party", "measure": "party-leader-choice", "base": "all", "sample_n": 946, "approve": 7, "dateAnchor": ["April 14-15"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-05-06-full-leadership",
+      "articleId": "122248157",
+      "publicationDate": "1990-05-19",
+      "quotes": { "main": "Responses showed the popularity of the leaders following a similar path to that of the parties. The approval rating of the Prime Minister, Bob Hawke, dropped five points to 51 per cent - the lowest rating since the eve of the election. His disapproval rating increased two points to 39 per cent, with 10 per cent undecided. In contrast, the Leader of the Opposition; John Hewson, saw his approval rating rise 3 percentage points to 48 percent. His disapproval rating dropped by 1 point to 12 per cent, with 40 per cent still undecided. However Mr Hawke was still seen as the preferred Prime Minister by 49 per cent of respondents. Dr Hewson was nominated by 32 per cent, with 19 per cent choosing an &quot;other candidate&quot;.", "method": "The poll of 2238 electors was conducted over the April 28-29 and May 5-6 weekends." },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1990-05-06", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2238, "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["April 28-29 and May 5-6"], "note": "Morgan poll of 2,238 electors over 28-29 Apr and 5-6 May 1990. Full printed approval triplets and the 'other candidate' preferred-PM remainder are retained verbatim." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 51, "disapprove": 39, "undecided": 10 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 48, "disapprove": 12, "undecided": 40 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 49, "share_opposition": 32, "uncommitted": 19, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-06-03-full-leadership",
+      "articleId": "120892006",
+      "publicationDate": "1990-06-13",
+      "quotes": { "main": "In the latest Morgan Gallup poll, published in today's Bulletin, Dr Hewson received a 50 per cent approval rating, compared with Mr Hawke's 49 per cent. But while Dr Hcwson's approval rating was unchanged over the previous poll, Mr Hawke's increased 2 per cent from 47 percent. Dr Hewson's disapproval rating was 17 per cent and Mr Hawke's 43 per cent. Dr Hewson, who took over from Andrew Peacock after the Coalition's federal election loss, is still an unknown quantity for much of the electorate. While 9 per cent of those polled could not decide whether they approved or disapproved of Mr Hawke, 33 per cent were undecided about Dr Hewson. And 48 per cent still preferred Mr Hawke as Prime Minister (50 per cent previously), while 35 per cent preferred Dr Hewson (35 per cent).", "method": "The latest Morgan Gallup poll, of 3130 voters, was conducted on the weekends of May 26-27 and June 2-3." },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1990-06-03", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 3130, "baseAnchor": ["voters"], "measureAnchor": ["approval rating"], "dateAnchor": ["May 26-27 and June 2-3"], "note": "Morgan poll of 3,130 voters over 26-27 May and 2-3 Jun 1990. Only printed job-rating and preferred-PM values are used; uncommitted PPM is blank because it is not printed." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 49, "disapprove": 43, "undecided": 9 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 50, "disapprove": 17, "undecided": 33 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 48, "share_opposition": 35, "sample_n": "" , "measureAnchor": ["preferred Mr Hawke as Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-06-later-full-leadership",
+      "articleId": "120895580",
+      "publicationDate": "1990-06-30",
+      "quotes": { "main": "The Prime Minister, Bob Hawkc, saw his personal approval rating drop a further three percentage points to 46 per cent while his disapproval rating rose by the same margin to 45 per cent. Nine per cent remained undecided. The Leader of the Opposition, John Hcwson, continued his good run in polls with his approval rating steady at 50 per cent and a disapproval rating up slightly to 19 per cent. Thirty-one per cent of the respondents were still undecided. In the head-to-head contest for preferred Prime Minister, Mr Hawke still led by 49 per cent to Dr Hewson's 34 percent. Seventeen per cent opted for other candidates." },
+      "evidence": ["main"],
+      "defaults": { "date": "1990-06-30", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["respondents"], "measureAnchor": ["approval rating"], "note": "Sixth post-election Morgan poll, source dated 30 Jun 1990 and publication-date keyed because the fieldwork weekends are not printed. The 27 Jun summary of the same readings is logged duplicate. Nine=9, Thirty-one=31 and PPM-other Seventeen=17 are exact printed English cardinals, not derived remainders." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 46, "disapprove": 45, "undecided": 9 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 50, "disapprove": 19, "undecided": 31 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 49, "share_opposition": 34, "uncommitted": 17, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-09-23-full-leadership",
+      "articleId": "122314618",
+      "publicationDate": "1990-10-03",
+      "quotes": { "ppm": "However, the poll showed that Bob Hawke was still the preferred Prime Minister over Opposition leader John Hewson by 45 per cent to 39 per cent.", "ratings": "Mr Hawke's approval rating was up one percentage point to 44 per cent, his disapproval rate down one point to 46 per cent and 10 per cent were undecided. Dr Hewson's support remained at 54 per cent and his disapproval rating dropped two percentage points to 20 per cent, with his undecided vote up two points to 26 per cent. The poll of 3221 voters was conducted on September 15-16 and . 22-23." },
+      "evidence": ["ppm", "ratings"],
+      "defaults": { "date": "1990-09-23", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 3221, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["September 15-16"], "note": "Morgan poll of 3,221 voters on 15-16 and 22-23 Sep 1990. Full printed job-rating triplets and PPM values are retained." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 44, "disapprove": 46, "undecided": 10 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 54, "disapprove": 20, "undecided": 26 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 45, "share_opposition": 39, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-10-partial-leadership",
+      "articleId": "122317573",
+      "publicationDate": "1990-10-18",
+      "quotes": { "main": "Mr Hawke's approval rating fell from 44 per cent of those surveyed to 38 per cent. His previous lowest rating was 41 per cent in November, 1989. His six-point lead as the preferred Prime Minister has been cut to 2 per cent. He is on 43 per cent and the Leader of the Opposition, John Hewson, on 41 per cent. A small saving grace for the Government was that Dr Hewson's personal approval rating fell from 54 to SO per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1990-10-18", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["surveyed"], "measureAnchor": ["rating"], "note": "Morgan poll covering late Sep/early Oct, publication-date keyed to 18 Oct 1990. Only explicit Hawke approval and PPM values are imported; Hewson's OCR 'SO' approval is left unresolved and disapproval/undecided remain blank." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 38 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 43, "share_opposition": 41, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1990-11-17-second-weekend",
+      "articleId": "122327260",
+      "publicationDate": "1990-12-01",
+      "quotes": { "main": "While the ratings of both leaders rose slightly over the first weekend, Dr Hewson's fell by seven points to 48 per cent on the second weekend and his disapproval rating rose by nine points to 22 per cent. Mr Hawke also saw his approval rating fall on the second weekend to a low of 33 per cent and his disapproval rating up four points to 57 per cent. When asked who would make the better Prime Minister, respondents gave Mr Hewson a 43-40 per cent lead on the second weekend, which was a narrower contest than on the first weekend.", "method": "Published in The Bulletin magazine this week, the poll of 2188 voters found support for the Hawke Government at a record low of 32 per cent, 1 point less than thp incf noil Sunnnrt for the Coalition was up two points to an equal high of 50 per cent. Conducted over the weekends of November 10 and 17" },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1990-11-17", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n:": "", "sample_n": 2188, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["November 10 and 17"], "note": "Morgan poll of 2,188 voters on 10 and 17 Nov 1990; rows are explicitly for the second weekend (17 Nov), not a pooled average. PPM is stored incumbent-first: Hawke 40, Hewson 43, reversing the article's lead-order wording only." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 33, "disapprove": 57 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 48, "disapprove": 22 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 40, "share_opposition": 43, "measureAnchor": ["better Prime Minister"] }
+      ]
+    }
+  ]
+}

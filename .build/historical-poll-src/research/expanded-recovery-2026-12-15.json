@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "namespace": "trove-expanded-recovery/2026-12-15",
+  "boundedReview": true,
+  "fullCorpusAdjudicationClaim": false,
+  "method": "Independent saved-OCR quotations and current-store checks for the accepted supplement only. Raw candidates stay outside cyclePolls and the historical-wave manifest. Demographic evidence is composed in memory by .build/test-trove-expanded-recovery.mjs; the canonical demographic store is not migrated. Every accepted numeric cell is tied to a saved quote and its actual printed scope/base. Article dates are publication dates, not inferred fieldwork dates unless the source explicitly prints them.",
+  "november1947": {
+    "status": "completed-before-this-expansion-and-unchanged",
+    "waveId": "1947-11Morgan",
+    "aggregateSourceSupplement": "46/50/4",
+    "contemporaneousRaw": "44/45/3 plus uncertain 8",
+    "originalRecallAllocation": "49/48/3",
+    "sharedSource": "103713636",
+    "newUse": "Only the January 1948 raw response and its separate Now estimate were appended; no November 1947 canonical value, source, basis or prior candidate was changed."
+  },
+  "acceptedRecoveredCandidates": [
+    "raw-1948-01-apop-raw",
+    "raw-1948-01-apop-retrospective-allocation",
+    "raw-1948-02-apop-three-candidate",
+    "raw-1948-02-apop-restatement",
+    "raw-1948-05-apop-raw",
+    "raw-1948-05-apop-equal-split-allocation",
+    "raw-1949-02-apop-three-candidate",
+    "raw-1949-02-apop-restatement",
+    "raw-1949-03-apop-raw",
+    "raw-1949-07-apop-recall-allocation",
+    "raw-1950-02-apop-raw",
+    "raw-1950-04-apop-raw",
+    "raw-1950-05-apop-raw",
+    "raw-1950-05-apop-allocation",
+    "raw-1950-11-apop-raw",
+    "raw-1950-11-apop-allocation",
+    "raw-1958-10-unattributed-gallup-partial",
+    "raw-1974-04-asrb-25-seat-vi",
+    "corroborate-1974-04-asrb-fieldwork-and-base",
+    "raw-1987-05-mcnair-sydney-melbourne-decided",
+    "raw-1993-10-morgan-early-month-partial",
+    "raw-1993-07-morgan-damaged-partial-and-2pp",
+    "raw-1995-09-morgan-published-2pp-only"
+  ],
+  "acceptedCandidateCount": 23,
+  "proofGroupCount": 22,
+  "acceptedDemographicTables": [
+    {"lane": "tables", "id": "trove-asrb-1974-apr-25-seat-vi-110776633", "troveId": "110776633", "verifiedNumericCells": 12},
+    {"lane": "tables", "id": "trove-apop-1949-july-allocated-state-estimates-49677307", "troveId": "49677307", "verifiedNumericCells": 14},
+    {"lane": "leaderTables", "id": "trove-asrb-1974-apr-leader-popularity-110776937", "troveId": "110776937", "verifiedNumericCells": 60},
+    {"lane": "leaderTables", "id": "trove-asrb-1972-oct-leader-popularity-110619003", "troveId": "110619003", "verifiedNumericCells": 41},
+    {"lane": "leaderTables", "id": "trove-apop-1954-evatt-petrov-action-subgroups-124428169", "troveId": "124428169", "verifiedNumericCells": 10},
+    {"lane": "rawTables", "id": "trove-apop-1953-labor-vote-by-age-periods-230720167", "troveId": "230720167", "verifiedNumericCells": 18},
+    {"lane": "rawTables", "id": "trove-apop-1946-party-in-power-by-vote-cohort-245533790", "troveId": "245533790", "verifiedNumericCells": 17},
+    {"lane": "rawTables", "id": "trove-local-1949-lawson-candidate-first-preferences-112844716", "troveId": "112844716", "verifiedNumericCells": 4}
+  ],
+  "acceptedDemographicCellCount": 176,
+  "checkedExclusionsAndHolds": [
+    {
+      "troveId": "230067580",
+      "status": "duplicate-existing-wave-and-groups",
+      "reason": "The 12 Apr 1951 article is itself precise: interviewing was 12 days earlier, after Chifley's policy speech. Its 49/44/1/6 raw slate and 51/47, 42/45, 1/1, 6/7 sex table are the already represented late-March wave and the existing 45699273 demographic cells. No early-April duplicate was filed."
+    },
+    {
+      "troveId": "110833850",
+      "status": "duplicate-existing-mirror-wave",
+      "reason": "The post-devaluation 50/45 majors report supplies no new minor-party, sample or fieldwork cells. The current Bonham mirror already has 18 Dec 1976 F2F Morgan 50/45, Democrats 2 and Other 3; no second raw wave was created."
+    },
+    {
+      "troveId": "122303778",
+      "status": "wave-identity-held-no-new-primary-row",
+      "reason": "The printed 47.5 Coalition/38.5 ALP/11 Democrats account already occurs twice in the mirror with different wave identities (25 Jul and 8 Aug 1990). Its uncertain identity was not used to create another raw or cycle row. Its preferred-PM and approval ratings are separate measures outside this VI/demographic-cell supplement."
+    },
+    {
+      "troveId": "94825900",
+      "status": "duplicate-existing-switch-cells",
+      "reason": "The May 1942 recalled-Labour 84/6/9/1 and recalled-UAP-Country 76/9/13/2 rows are already generated from 245193944. The reprint is not badged as another switch table."
+    },
+    {
+      "troveId": "162728042",
+      "status": "duplicate-existing-government-performance-cells",
+      "reason": "The Liberal-Country 73/15/12 and Labour 43/40/17 government-performance triplets already exist through 26731243. The separate issue-reason percentages in the commentary were not promoted to a new measure."
+    },
+    {
+      "troveId": "50153299",
+      "status": "already-represented-reprint",
+      "reason": "No additional demographic row: the December 1942 Labour and non-Labour Curtin rating bases are already represented by 230585805."
+    },
+    {
+      "troveId": "245553875",
+      "status": "already-represented-reprint",
+      "reason": "No additional demographic row: July 1946 national figures and male 12/female 17 undecided are already represented by 35709749."
+    },
+    {
+      "troveId": "49327398",
+      "status": "already-represented-reprint",
+      "reason": "No additional demographic row: May 1947 government-performance overall and age cells are already represented by 35983295."
+    },
+    {
+      "troveId": "246281661",
+      "status": "already-represented-reprint",
+      "reason": "No additional demographic row: final-August-1943 male Labour 48/UAP-CP 35/Others 17 is already represented by 46767447."
+    },
+    {
+      "troveId": "48763639",
+      "status": "corroboration-already-used",
+      "reason": "No duplicate age table: this source corroborates the already represented July/August 1943 age table rather than supplying a new wave."
+    },
+    {
+      "troveId": "95178121",
+      "status": "already-represented-reprint",
+      "reason": "No duplicate recalled-1940 transition matrix: the existing switch evidence is sourced to 231755064."
+    },
+    {
+      "troveId": "110776633",
+      "status": "numeric-dlp-cell-held",
+      "reason": "The 25-seat scope, 2,000 sample, 46.7/44.7 majors, Australia Party 3.8 and printed demographic splits are accepted. The DLP token is exactly '4,1%'. The established bounded-number replay does not admit numeric 4.1 from this comma-decimal token, so DLP remains null; no residual is derived."
+    },
+    {
+      "troveId": "110619003",
+      "status": "internal-source-conflict-logged",
+      "reason": "The final demographic table prints Whitlam Total 37/33/29/1, which is the accepted overall row. The earlier trend table's October OCR says unpopular 19; it is recorded as a conflict, not used to overwrite the 29 and not resolved by arithmetic or outside inference."
+    },
+    {
+      "troveId": "127242427",
+      "status": "partial-only-damaged-primary",
+      "reason": "Clean Coalition 44.5, Democrats 4, Greens 4 and published 2PP Coalition 50.5/ALP 49.5 are accepted as raw-only evidence. Primary ALP '42.S' remains null and no full-wave date/sample/remainder is inferred."
+    },
+    {
+      "troveId": "236327793",
+      "status": "partial-secondary-report",
+      "reason": "Allocated ALP 44, Liberal-Country 47 and separate undecided 11 are raw-only. No DLP/other/sample is derived and the printed Gallup identity is not expanded to Morgan Gallup."
+    },
+    {
+      "troveId": "127280159",
+      "status": "published-2pp-only",
+      "reason": "Only the source-labelled Coalition 54.5/ALP 45.5 two-party pair is appended. Primary 38/47 is not duplicated and the late-August/early-September wording stays publication-only rather than becoming an exact fieldwork day."
+    }
+  ],
+  "generationAndMutationContract": {
+    "captureIndex": ".build/historical-poll-src/captured-sources.json was regenerated only through prepare-historical-poll-evidence.mjs for the 17 new source ids and is stable on rerun.",
+    "recoveredEvidence": "17 new canonical historical source captures (HTML/PDF) under data/historical-polls/reports/ for the appended raw candidates, plus existing corroboration files.",
+    "demographicEvidence": "Eight new trove-demographics-<id> HTML/PDF captures were generated through fetch-trove-source.mjs with TROVE_OFFLINE=1 and cached corrected OCR.",
+    "demographicBuilder": "build-trove-demographics.mjs and its established lists were not edited. The new supplement is verified and composed in memory by test-trove-expanded-recovery.mjs. data/newspapers-group-tables.json is unchanged; adopting the supplement into that store and its count-pinning validator is a main-adjudication step, not a hidden migration here.",
+    "canonicalStoresUntouched": [
+      "data/polls.json",
+      "data/newspapers-group-tables.json",
+      "data/group-history-waves.json",
+      "data/trove-primary-vote.csv",
+      "data/early-gallup-waves.json",
+      "data/historical-poll-waves.json",
+      "data/undecided-history.json"
+    ]
+  },
+  "residue": {
+    "count": 132,
+    "meaning": "These eligible/unresolved ledger ids are not accepted by this bounded supplement and are not adjudicated as ineligible. Some may duplicate another mirror or house source that has no simple article-id registry entry. They need independent source and wave review before any import. No full-corpus or exhaustive-omission claim is made.",
+    "byLedger": {
+      "trove-coverage-review-1940-1947.json": [
+        "231725665:eligible_candidate",
+        "245352020:eligible_candidate",
+        "245959669:eligible_candidate",
+        "26174586:eligible_candidate",
+        "26182088:eligible_candidate",
+        "42028876:eligible_candidate",
+        "79614861:eligible_candidate"
+      ],
+      "trove-coverage-review-1948-1954.json": [
+        "112850919:unresolved",
+        "132285908:unresolved",
+        "230738738:eligible_candidate",
+        "230846328:eligible_candidate",
+        "244149286:unresolved",
+        "244149288:eligible_candidate",
+        "244164423:unresolved",
+        "244258579:eligible_candidate",
+        "247302706:eligible_candidate",
+        "248148127:eligible_candidate",
+        "248325083:eligible_candidate",
+        "248922106:unresolved",
+        "26636470:eligible_candidate",
+        "26657075:eligible_candidate",
+        "267909742:eligible_candidate",
+        "271336269:unresolved",
+        "271346059:unresolved",
+        "279453302:unresolved",
+        "36676398:unresolved",
+        "47533187:unresolved",
+        "48130322:eligible_candidate",
+        "48280808:eligible_candidate",
+        "50541800:unresolved",
+        "50574290:unresolved",
+        "50611464:unresolved",
+        "74658389:unresolved",
+        "78291918:unresolved",
+        "79826022:unresolved",
+        "82912594:unresolved",
+        "99587637:unresolved"
+      ],
+      "trove-coverage-review-1955-1979.json": [
+        "101996943:eligible_candidate",
+        "102003071:eligible_candidate",
+        "102190047:eligible_candidate",
+        "102191254:eligible_candidate",
+        "104285396:eligible_candidate",
+        "105877276:eligible_candidate",
+        "105883193:eligible_candidate",
+        "106946099:eligible_candidate",
+        "106977679:eligible_candidate",
+        "106983183:eligible_candidate",
+        "106983853:eligible_candidate",
+        "106984546:eligible_candidate",
+        "106990125:eligible_candidate",
+        "106994008:eligible_candidate",
+        "107034653:eligible_candidate",
+        "107891097:eligible_candidate",
+        "107897669:eligible_candidate",
+        "107897683:eligible_candidate",
+        "110344430:eligible_candidate",
+        "110618796:eligible_candidate",
+        "110623074:eligible_candidate",
+        "110665006:eligible_candidate",
+        "110713222:eligible_candidate",
+        "110733645:eligible_candidate",
+        "110748963:eligible_candidate",
+        "110778573:eligible_candidate",
+        "110778849:eligible_candidate",
+        "110876762:eligible_candidate",
+        "110882174:eligible_candidate",
+        "131855944:eligible_candidate",
+        "230417106:eligible_candidate",
+        "236325824:eligible_candidate",
+        "236920179:eligible_candidate",
+        "236923883:eligible_candidate",
+        "237865972:unresolved",
+        "250392148:eligible_candidate",
+        "263025195:eligible_candidate",
+        "266325253:unresolved",
+        "266352594:eligible_candidate",
+        "266353272:eligible_candidate",
+        "266354713:eligible_candidate",
+        "281573306:eligible_candidate",
+        "282092511:unresolved",
+        "283180941:eligible_candidate",
+        "283925471:eligible_candidate",
+        "288590949:eligible_candidate",
+        "293887866:unresolved",
+        "293888023:unresolved",
+        "294828231:eligible_candidate",
+        "295488163:eligible_candidate",
+        "295688902:eligible_candidate"
+      ],
+      "trove-coverage-review-1980-1995.json": [
+        "101984028:eligible_candidate",
+        "102040917:unresolved",
+        "116377828:unresolved",
+        "118147524:unresolved",
+        "118196286:unresolved",
+        "118212030:unresolved",
+        "120872150:unresolved",
+        "122244895:unresolved",
+        "122278292:eligible_candidate",
+        "122279549:eligible_candidate",
+        "122299123:eligible_candidate",
+        "122315289:eligible_candidate",
+        "122319372:unresolved",
+        "122339750:eligible_candidate",
+        "122347668:eligible_candidate",
+        "122363636:eligible_candidate",
+        "122365240:eligible_candidate",
+        "122373421:eligible_candidate",
+        "122397571:unresolved",
+        "122402366:unresolved",
+        "122409797:eligible_candidate",
+        "122410621:eligible_candidate",
+        "122519383:unresolved",
+        "122529129:eligible_candidate",
+        "122531650:eligible_candidate",
+        "126883403:eligible_candidate",
+        "126930855:eligible_candidate",
+        "126956873:eligible_candidate",
+        "126971694:unresolved",
+        "127200473:eligible_candidate",
+        "127281920:unresolved",
+        "128289260:eligible_candidate",
+        "129094481:eligible_candidate",
+        "130557151:eligible_candidate",
+        "132376331:eligible_candidate",
+        "132377114:unresolved",
+        "132456545:unresolved",
+        "134158354:eligible_candidate",
+        "136296893:eligible_candidate",
+        "136921256:unresolved",
+        "261363540:unresolved",
+        "282058157:unresolved",
+        "282058630:unresolved",
+        "282058784:unresolved"
+      ]
+    }
+  }
+}

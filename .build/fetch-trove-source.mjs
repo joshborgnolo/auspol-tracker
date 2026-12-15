@@ -7,11 +7,18 @@
    Existing files are never replaced; this keeps an evidence capture stable.
    Trove's native article-PDF route returns 500 for some articles. In that
    case the PDF is explicitly a TEXT RENDITION generated from the saved OCR
-   HTML, not a facsimile of the newspaper page. */
+   HTML, not a facsimile of the newspaper page.
+
+   For an audited local cache instead of live fetches, set TROVE_OFFLINE=1 and
+   TROVE_CACHE_DIR to a directory of <article-id>.txt OCR renditions. This
+   always generates a text-rendition PDF and requires a real zone-based OCR
+   document; a bot challenge is never accepted as source evidence. */
 import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { writeAtomic } from "./atomic-write.mjs";
+import { TroveOcrClient } from "./trove-ocr-fetch.mjs";
 
+const ocrClient = new TroveOcrClient({ cacheDir: ".matilda/trove-harvest/text" });
 const ENDPOINT = "https://trove.nla.gov.au/newspaper/rendition";
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -23,7 +30,7 @@ async function responseBytes(response, label) {
 }
 
 async function nativePdf(id, zoom) {
-  const prep = await responseBytes(await fetch(`${ENDPOINT}/nla.news-article${id}/level/${zoom}/prep`), "PDF preparation");
+  const prep = await responseBytes(await ocrClient.resource(`${ENDPOINT}/nla.news-article${id}/level/${zoom}/prep`), "PDF preparation");
   const prepId = prep.toString("utf8").trim();
   if (!prepId || prepId.length > 500 || /[<>]/.test(prepId)) throw new Error(`${id}: invalid PDF preparation token`);
 
@@ -31,13 +38,13 @@ async function nativePdf(id, zoom) {
   const ping = `${ENDPOINT}/nla.news-article${id}.${zoom}.ping?followup=${encodeURIComponent(prepId)}`;
   for (let attempt = 0; attempt < 6 && !ready; attempt++) {
     await pause(attempt ? 1500 : 500);
-    const r = await fetch(ping);
+    const r = await ocrClient.resource(ping);
     if (r.ok) ready = true;
     else if (r.status !== 423) throw new Error(`PDF readiness: HTTP ${r.status}`);
   }
   if (!ready) throw new Error(`${id}: PDF was not ready after six checks`);
   const url = `${ENDPOINT}/nla.news-article${id}.${zoom}.pdf?followup=${encodeURIComponent(prepId)}`;
-  const pdf = await responseBytes(await fetch(url), "PDF download");
+  const pdf = await responseBytes(await ocrClient.resource(url), "PDF download");
   if (pdf.subarray(0, 5).toString() !== "%PDF-") throw new Error(`${id}: download is not a PDF`);
   return pdf;
 }
@@ -62,6 +69,9 @@ async function textRenditionPdf(htmlFile) {
 export async function fetchTroveSource(id, outputBase, zoom = 3) {
   if (!/^\d+$/.test(id)) throw new Error(`invalid Trove article id: ${id}`);
   if (path.extname(outputBase)) throw new Error("outputBase must not have an extension");
+  const offline = process.env.TROVE_OFFLINE === "1";
+  const cacheDir = process.env.TROVE_CACHE_DIR;
+  const cached = cacheDir ? path.join(cacheDir, `${id}.txt`) : null;
   const out = {
     html: `${outputBase}.html`,
     pdf: `${outputBase}.pdf`,
@@ -69,18 +79,25 @@ export async function fetchTroveSource(id, outputBase, zoom = 3) {
   };
   mkdirSync(path.dirname(outputBase), { recursive: true });
 
-  const text = await responseBytes(await fetch(`${ENDPOINT}/nla.news-article${id}.txt`), "OCR rendition");
-  if (!text.toString("utf8").includes("<html")) throw new Error(`${id}: OCR rendition is not its HTML document`);
+  let text = cached && readFileExists(cached) ? readFileSync(cached) : null;
+  if (!text && offline) throw new Error(`${id}: no cached OCR at ${cached}`);
+  if (!text) text = Buffer.from(await ocrClient.text(id));
+  if (!/<div\s+class=['"]zone['"]/.test(text.toString("utf8"))) throw new Error(`${id}: OCR rendition is not its HTML document`);
   if (!readFileExists(out.html)) writeAtomic(out.html, text);
 
   if (!readFileExists(out.pdf)) {
-    try {
-      writeAtomic(out.pdf, await nativePdf(id, zoom));
-      out.pdfKind = "article-facsimile";
-    } catch (error) {
-      console.error(`${id}: native PDF unavailable (${error.message}); saving the Trove text rendition instead`);
+    if (offline) {
       writeAtomic(out.pdf, await textRenditionPdf(out.html));
       out.pdfKind = "trove-text-rendition";
+    } else {
+      try {
+        writeAtomic(out.pdf, await nativePdf(id, zoom));
+        out.pdfKind = "article-facsimile";
+      } catch (error) {
+        console.error(`${id}: native PDF unavailable (${error.message}); saving the Trove text rendition instead`);
+        writeAtomic(out.pdf, await textRenditionPdf(out.html));
+        out.pdfKind = "trove-text-rendition";
+      }
     }
   }
   if (readFileSync(out.pdf).subarray(0, 5).toString() !== "%PDF-") throw new Error(`${out.pdf}: existing file is not a PDF`);

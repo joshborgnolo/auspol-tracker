@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "apop-1945-labor-leader-choice",
+      "articleId": "278976863",
+      "publicationDate": "1945-07-07",
+      "quotes": {
+        "table": "A N Australia-wide Gallup Poll taken ^ just before the death of Mr. Curtin showed that, in a cross-section of Labor voters Interviewed. Mr. Curtin was first choice of 58 per cent, for Prime Minister. Dr. Evatt came next with 20 per cent;. Five per cent, favored Mr. Cliifley, 4 per cent. Mr. Ward and 3 per cent-. Mr. Forde."
+      },
+      "evidence": ["table"],
+      "defaults": { "type": "approval", "date": "1945-06-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["cross-section of Labor voters"], "measureAnchor": ["first choice"], "dateAnchor": ["just before the death of Mr. Curtin"], "note": "Australia-wide poll of Labor voters, published 7 Jul 1945 just after Curtin's death; same wave and printed-month convention as the existing Curtin 58 row. First choice only; no disapproval or undecided value is derived." },
+      "rows": [
+        { "leader": "doc_evatt", "approve": 20 },
+        { "leader": "ben_chifley", "approve": 5 },
+        { "leader": "eddie_ward", "approve": 4 },
+        { "leader": "frank_forde", "approve": 3 }
+      ]
+    },
+    {
+      "id": "apop-1947-other-leader-choices",
+      "articleId": "243847056",
+      "publicationDate": "1947-12-17",
+      "quotes": {
+        "labor": "LABOR FIRST PREFERENCES June, 46 Today p.c. p.c. Chifley . . 55 ' 62 Evatt . . 31 23 Ward ... 5 9 Forde . . 4 Calwell . - 1 Dedman .2 1 No ans. 3 4",
+        "liberal": "LIBERAL/CP 1st PREFERENCES June, '46 Today p.e. p.c. . Menzies . , 44 41 Casey ... 34 40 Fadden . . 10 . 10 Earle Page 5 . 4 Spender . . 3 ' 2 No ans. . . 4 3"
+      },
+      "defaults": { "type": "approval", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "pollster": "APOP Gallup", "date_basis": "printed-month", "dateAnchor": ["Today"], "note": "National Australia-wide own-party first-preference table, published 17 Dec 1947. Wave dates retain the existing table leaders' printed-month convention (Jun 1946 and Oct 1947, the latter labelled October in the later retrospective); other values and remainders are not derived." },
+      "rows": [
+        { "date": "1946-06-15", "leader": "eddie_ward", "approve": 5, "evidence": ["labor"], "baseAnchor": ["LABOR FIRST PREFERENCES"], "measureAnchor": ["FIRST PREFERENCES"] },
+        { "date": "1946-06-15", "leader": "frank_forde", "approve": 4, "evidence": ["labor"], "baseAnchor": ["LABOR FIRST PREFERENCES"], "measureAnchor": ["FIRST PREFERENCES"] },
+        { "date": "1946-06-15", "leader": "arthur_fadden", "approve": 10, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] },
+        { "date": "1946-06-15", "leader": "earle_page", "approve": 5, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] },
+        { "date": "1946-06-15", "leader": "percy_spender", "approve": 3, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "eddie_ward", "approve": 9, "evidence": ["labor"], "baseAnchor": ["LABOR FIRST PREFERENCES"], "measureAnchor": ["FIRST PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "arthur_calwell", "approve": 1, "evidence": ["labor"], "baseAnchor": ["LABOR FIRST PREFERENCES"], "measureAnchor": ["FIRST PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "john_dedman", "approve": 1, "evidence": ["labor"], "baseAnchor": ["LABOR FIRST PREFERENCES"], "measureAnchor": ["FIRST PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "arthur_fadden", "approve": 10, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "earle_page", "approve": 4, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] },
+        { "date": "1947-10-15", "leader": "percy_spender", "approve": 2, "evidence": ["liberal"], "baseAnchor": ["LIBERAL/CP"], "measureAnchor": ["1st PREFERENCES"] }
+      ]
+    },
+    {
+      "id": "apop-1946-dedman-clear-retrospective",
+      "articleId": "243675354",
+      "publicationDate": "1949-08-27",
+      "quotes": { "labor": "LABOR 1st PREFERENCES To-1946 1947 day p.c. p.c. p.c. Chifley .... 65 62 78 Evatt 31 23 16-Ward .... 5 9 2 Calwcll .... &mdash; l 2 Detlman . . 2 1 2 Forde 4 &mdash; &mdash; No answer ... 3 4 &mdash;" },
+      "evidence": ["labor"],
+      "defaults": { "type": "approval", "date": "1946-06-15", "leader": "john_dedman", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "approve": 2, "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["LABOR"], "measureAnchor": ["1st PREFERENCES"], "dateAnchor": ["1946"], "note": "The 1947 table's Dedman cell is '.2'; use the clearer 1949 retrospective Labor first-preference table, which prints 1946 Dedman as 2. This avoids resolving OCR punctuation arithmetically. Date follows the existing June-1946 wave convention." },
+      "rows": [{}]
+    },
+    {
+      "id": "apop-1949-other-leader-choices",
+      "articleId": "243675354",
+      "publicationDate": "1949-08-27",
+      "quotes": {
+        "labor": "LABOR 1st PREFERENCES To-1946 1947 day p.c. p.c. p.c. Chifley .... 65 62 78 Evatt 31 23 16-Ward .... 5 9 2 Calwcll .... &mdash; l 2 Detlman . . 2 1 2 Forde 4 &mdash; &mdash; No answer ... 3 4 &mdash;",
+        "liberal": "Liberal-CP 1st Preference To-1946 1947 day S.c. p.c. p.C. 4 41 53 Casey 34 40 37 Fadaen 10 10 10 Earle Page .5 4 5 Harrison .... &mdash; - 3 Spender .... 3 2 &mdash; No answer ... 4 3 2"
+      },
+      "defaults": { "type": "approval", "date": "1949-06-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "pollster": "APOP Gallup", "date_basis": "printed-month", "dateAnchor": ["day"], "note": "Own-party first preferences in the 27 Aug 1949 Australia-wide Gallup table; same June-1949 wave/date convention as the existing Chifley and Menzies rows. Casey's 37 here conflicts with 27 in the 1951 retrospective and is left unresolved, not imported." },
+      "rows": [
+        { "leader": "doc_evatt", "approve": 16, "evidence": ["labor"], "baseAnchor": ["LABOR"], "measureAnchor": ["1st PREFERENCES"] },
+        { "leader": "eddie_ward", "approve": 2, "evidence": ["labor"], "baseAnchor": ["LABOR"], "measureAnchor": ["1st PREFERENCES"] },
+        { "leader": "arthur_calwell", "approve": 2, "evidence": ["labor"], "baseAnchor": ["LABOR"], "measureAnchor": ["1st PREFERENCES"] },
+        { "leader": "john_dedman", "approve": 2, "evidence": ["labor"], "baseAnchor": ["LABOR"], "measureAnchor": ["1st PREFERENCES"] },
+        { "leader": "arthur_fadden", "approve": 10, "evidence": ["liberal"], "baseAnchor": ["Liberal-CP"], "measureAnchor": ["1st Preference"] },
+        { "leader": "earle_page", "approve": 5, "evidence": ["liberal"], "baseAnchor": ["Liberal-CP"], "measureAnchor": ["1st Preference"] },
+        { "leader": "eric_harrison", "approve": 3, "evidence": ["liberal"], "baseAnchor": ["Liberal-CP"], "measureAnchor": ["1st Preference"] }
+      ]
+    },
+    {
+      "id": "apop-1951-other-leader-choices",
+      "articleId": "248326367",
+      "publicationDate": "1951-03-17",
+      "quotes": {
+        "method": "These facts emerge from a recent Gallup Poll, in which 1700 electors were handed cards listing the names of 10 leading members of Federal Parliament&mdash; 5 Liberal-CP and 5 Labor.",
+        "labor": "Labor&mdash; First Choice 1947 1949 1951 p.c. p.c. p.c. Chifley .... 62 78 83 Evatt ..... 23 16 9 Ward 9 2 3 Calwell .... 1 2 2 McKenna . . &mdash; &mdash; i Others .... 5 2 2",
+        "liberal": "Liberal-CP&mdash; First Choice 1947 1949 1951 p.c. p.c. p.c. Menzies .. ,. 41 53 75 Casey 40 27 18 Fadden .. .. 10 10 4 Page 4 5 1 Harrison ... &mdash; 3 1 Others 5 2 1"
+      },
+      "evidence": ["method"],
+      "defaults": { "type": "approval", "date": "1951-02-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "sample_n": 1700, "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["First Choice"], "measureAnchor": ["First Choice"], "dateAnchor": ["1951"], "note": "Own-party first choice in a national 1,700-elector Gallup table. The table has no month label; these candidates retain the existing Chifley/Menzies February-1951 wave convention rather than inventing fieldwork. McKenna's bare OCR 'i' is left unresolved, not read as 1." },
+      "rows": [
+        { "leader": "doc_evatt", "approve": 9, "evidence": ["labor"] },
+        { "leader": "eddie_ward", "approve": 3, "evidence": ["labor"] },
+        { "leader": "arthur_calwell", "approve": 2, "evidence": ["labor"] },
+        { "leader": "richard_casey", "approve": 18, "evidence": ["liberal"] },
+        { "leader": "arthur_fadden", "approve": 4, "evidence": ["liberal"] },
+        { "leader": "earle_page", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "eric_harrison", "approve": 1, "evidence": ["liberal"] }
+      ]
+    },
+    {
+      "id": "apop-1952-other-leader-choices",
+      "articleId": "47404486",
+      "publicationDate": "1952-10-17",
+      "quotes": {
+        "method": "These facts emerge from a recent Gallup Poll in which 1,800 electors were handed cards listing the names of 12 prominent members of Federal Parliament&mdash; 6 Liberal-CP and 6 Labor.",
+        "table": "Liberal-CP &mdash; First Choice Menzies ? 72 p.c. Casey ? 18 p.c Fadden ? 4 p.c Holt ? 3 p.c. McBride ? 2 p.c. Harrison .... f. .. 1 p.c After allocating the second preferences of Menzies' supporters, Casey goes to 57 p.c. and Fadden to 24 p.c. Evatt is 'tops' with three out of every four Labor voters: Labor &mdash; First'Choice Evatt ? 75 p.c. Calwll ? 11 p.c McKenna ? 5 p.c. Fraser ? 4 p.c Clarey ? 3 p.c Pollard ? 2 p.c"
+      },
+      "evidence": ["method", "table"],
+      "defaults": { "type": "approval", "date": "1952-09-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "sample_n": 1800, "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["Labor voters"], "measureAnchor": ["First Choice"], "dateAnchor": ["recent Gallup Poll"], "note": "Own-party first choices from the clearer 17 Oct 1952 Advertiser table, national sample 1,800. Other candidates share the existing Menzies/Evatt September wave convention; no exact fieldwork day is invented." },
+      "rows": [
+        { "leader": "richard_casey", "approve": 18 },
+        { "leader": "arthur_fadden", "approve": 4 },
+        { "leader": "harold_holt", "approve": 3 },
+        { "leader": "philip_mcbride", "approve": 2 },
+        { "leader": "eric_harrison", "approve": 1 },
+        { "leader": "arthur_calwell", "approve": 11 },
+        { "leader": "nick_mckenna", "approve": 5 },
+        { "leader": "jim_fraser", "approve": 4 },
+        { "leader": "percy_clarey", "approve": 3 },
+        { "leader": "reg_pollard", "approve": 2 }
+      ]
+    },
+    {
+      "id": "apop-1953-other-leader-choices",
+      "articleId": "48915822",
+      "publicationDate": "1953-11-07",
+      "quotes": {
+        "liberal": "Liberal-CP First Choice Menzies ? 82 p.c. Casey ? 12 p.c. Fadden ? 2 p.c. Holt ? 2 p.c. McEwcn ? 1 p.c. Harrison .... 1 p.c.",
+        "labor": "Labor First Choice Evatt ? 79 p.c. Calwell ? 8 p.c. Fraser ? 4 p.c. Ward ? 4 p.c. McKenna .... 3 p.c. Clarey ? 2 p.c."
+      },
+      "defaults": { "type": "approval", "date": "1953-10-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "sample_n": "", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["First Choice"], "measureAnchor": ["First Choice"], "dateAnchor": ["First Choice"], "note": "Own-party first choices, national Gallup poll of nearly 2,000 electors. Sample_n is blank here because only the approximate count is printed; these candidates retain the existing October-1953 wave/date convention. No second-preference figures are imported." },
+      "rows": [
+        { "leader": "richard_casey", "approve": 12, "evidence": ["liberal"] },
+        { "leader": "arthur_fadden", "approve": 2, "evidence": ["liberal"] },
+        { "leader": "harold_holt", "approve": 2, "evidence": ["liberal"] },
+        { "leader": "john_mcewen", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "eric_harrison", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "arthur_calwell", "approve": 8, "evidence": ["labor"] },
+        { "leader": "jim_fraser", "approve": 4, "evidence": ["labor"] },
+        { "leader": "eddie_ward", "approve": 4, "evidence": ["labor"] },
+        { "leader": "nick_mckenna", "approve": 3, "evidence": ["labor"] },
+        { "leader": "percy_clarey", "approve": 2, "evidence": ["labor"] }
+      ]
+    },
+    {
+      "id": "apop-1954-other-leader-choices",
+      "articleId": "50629257",
+      "publicationDate": "1954-11-06",
+      "quotes": {
+        "method": "The 1800 electors interviewed in this survey in the second half of October were handed cards listing 12 prominent members of Federal Parliament &mdash; six Laboui and six L.C.P.",
+        "liberal": "LIBERAL-C.P. LEADER Year ago. Oct, p.c. p.c. Menzics 82 87 Casey 12 7 Fadden 2 2 Holt 2 1 McEwan 1 1 Harrison 1 1 Page &mdash; 1",
+        "labor": "LABOUR LEADER Year ago. Oct. p.c. p.c. Evatl 79 66 Calwcll 8 10 Ward 4 6 Frascr 4 4 McKenna 3 4 Makin ? 4 Clarey ' 2 2 Others ? 4"
+      },
+      "evidence": ["method"],
+      "defaults": { "type": "approval", "date": "1954-10-15", "role": "party", "measure": "party-leader-choice", "base": "own-party voters", "sample_n": 1800, "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["LEADER"], "measureAnchor": ["LEADER"], "dateAnchor": ["Oct"], "note": "Current (Oct) column of the national own-party first-choice table, 1,800 electors interviewed in the second half of October 1954; the year-ago column is not re-imported. First choices only." },
+      "rows": [
+        { "leader": "richard_casey", "approve": 7, "evidence": ["liberal"] },
+        { "leader": "arthur_fadden", "approve": 2, "evidence": ["liberal"] },
+        { "leader": "harold_holt", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "john_mcewen", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "eric_harrison", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "earle_page", "approve": 1, "evidence": ["liberal"] },
+        { "leader": "arthur_calwell", "approve": 10, "evidence": ["labor"] },
+        { "leader": "eddie_ward", "approve": 6, "evidence": ["labor"] },
+        { "leader": "jim_fraser", "approve": 4, "evidence": ["labor"] },
+        { "leader": "nick_mckenna", "approve": 4, "evidence": ["labor"] },
+        { "leader": "norman_makin", "approve": 4, "evidence": ["labor"] },
+        { "leader": "percy_clarey", "approve": 2, "evidence": ["labor"] }
+      ]
+    },
+    {
+      "id": "apop-1954-government-promises",
+      "articleId": "245144694",
+      "publicationDate": "1954-03-18",
+      "quotes": {
+        "rating": "Do you think the Federal Government has. or has not, carried out the promises on which it was elected?&quot; Of 1000 electors ..Interviewed: 50 per cent, said &quot;Yes, they have kept their promises.&quot; 38 per cent, said &quot;No, they haven't,&quot; and 12 per cent, wouldn't commit themselves."
+      },
+      "evidence": ["rating"],
+      "defaults": { "type": "approval", "date": "1954-03-18", "role": "government", "measure": "government-performance", "base": "all", "sample_n": 1000, "pollster": "APOP Gallup", "date_basis": "publication-week", "baseAnchor": ["1000 electors"], "measureAnchor": ["carried out the promises"], "note": "Specific government promise-keeping question, kept distinct from leader job-rating and party-leader-choice measures. Publication-date keying; no fieldwork dates printed." },
+      "rows": [
+        { "leader": "menzies_government", "approve": 50, "disapprove": 38, "undecided": 12 }
+      ]
+    }
+  ]
+}

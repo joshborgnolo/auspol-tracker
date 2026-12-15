@@ -1,0 +1,132 @@
+[
+  {
+    "articleId": "47343509",
+    "reason": "The Curtin national job-rating wave is already represented in data/trove-leader-approval.csv; this clearer reprint was used only to confirm that it is not a new wave.",
+    "quote": "Out of each 100 interviewed 35 chose &quot;Mr Curtin has done an excellent job as Prime Minister in these difficult times.&quot; 43 chose &quot;He has made some mistakes, but on the whole is doing I a fairly good job.&quot;",
+    "rows": [
+      { "date": "1942-08-01", "leader": "john_curtin", "measure": "job-rating", "representedBy": "data/trove-leader-approval.csv:245198753" }
+    ]
+  },
+  {
+    "articleId": "249184916",
+    "reason": "Menzies's 1953 good-job result is already represented with both approval and disapproval in the Trove approval store.",
+    "quote": "Mr Mcnzies has done a good job as Prime Minister 48 per cent, of Australians say. But 38 per cent, think he hasn't, and 14 per cent, are undecided",
+    "rows": [
+      { "date": "1953-01-08", "leader": "robert_menzies", "measure": "job-rating", "representedBy": "data/trove-leader-approval.csv:249184916" }
+    ]
+  },
+  {
+    "articleId": "122275160",
+    "reason": "The pooled 22-23 and 29-30 July 1989 Morgan wave already has complete national approve/disapprove ratings in origin/main's newspaper store (Hawke 46/44, Peacock 31/49). Only those two approval rows are duplicate. The pooled wave's national preferred-PM 57/29 is absent from every existing store and is accepted separately under measure preferred-pm-pooled; it is distinct from the later single-week raw-only 56/31 wave.",
+    "quote": "Mr Peacock's personal-approval rating slipped 1 per cent to 31 per cent and his disapproval rating rose 3 per cent to 49 per cent, its highest level since he took over from John Howard.",
+    "rows": [
+      { "date": "1989-08-06", "leader": "bob_hawke", "measure": "approve-disapprove", "representedBy": "data/newspapers-leader-ratings.csv:120938163", "values": "46/44" },
+      { "date": "1989-08-06", "leader": "andrew_peacock", "measure": "approve-disapprove", "representedBy": "data/newspapers-leader-ratings.csv:120938163", "values": "31/49" }
+    ]
+  },
+  {
+    "articleId": "120870138",
+    "reason": "The short 3 Jan 1990 article's approval readings are the same December 1989 wave as the richer 6 Jan national table. Its separate preferred-PM reading is accepted elsewhere with the exact printed cardinal Fifty-nine=59; only these two approval rows duplicate the fuller job-rating source.",
+    "quote": "Prime Minister Bob Hawke's approval rating was up three points to 46 per cent, the highest since mid-September. His dis-approval rating fell three points to 44 per cent. Opposition leader Andrew Peacock's approval rating was unchanged at 31 per cent.",
+    "rows": [
+      { "date": "1989-12-17", "leader": "bob_hawke", "measure": "job-rating", "representedBy": "candidate:morgan-1989-12-17-full-ratings", "values": "46/44" },
+      { "date": "1989-12-17", "leader": "andrew_peacock", "measure": "job-rating", "representedBy": "candidate:morgan-1989-12-17-full-ratings", "values": "31 (54/15 supplied by the richer table)" }
+    ]
+  },
+  {
+    "articleId": "120894862",
+    "reason": "The 27 Jun 1990 summary and the 30 Jun table carry the same latest-poll values. The 30 Jun source is retained as the canonical table for this import, including its exact cardinal undecided and PPM-other values.",
+    "quote": "In the &quot;preferred Prime Minister&quot; category Mr Hawke improved a.point to 49 per cent while Dr Hewson dropped by the same margin to 34 per cent.",
+    "rows": [
+      { "date": "1990-06-30", "leader": "bob_hawke", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1990-06-later-full-leadership", "values": "46/45; PPM 49/34" },
+      { "date": "1990-06-30", "leader": "john_hewson", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1990-06-later-full-leadership", "values": "50/19; PPM 34/49" }
+    ]
+  },
+  {
+    "articleId": "122411097",
+    "reason": "This is a shorter report of the early-April 1992 Morgan wave retained from the 25 Apr article, which has exact fieldwork days, sample and PPM-other values.",
+    "quote": "On the question of preferred prime minister, Mr Keating and Dr Hewson dead-heated: 44 per cent each.",
+    "rows": [
+      { "date": "1992-04-12", "leader": "paul_keating", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1992-04-12-full-leadership", "values": "40/48/12; PPM 44" },
+      { "date": "1992-04-12", "leader": "john_hewson", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1992-04-12-full-leadership", "values": "46/41/13; PPM 44" }
+    ]
+  },
+  {
+    "articleId": "126929912",
+    "reason": "Hewson's June 1992 Morgan rating is already in origin/main's newspaper store. The complementary PPM reading is not a duplicate and is accepted separately; Keating's divergent reading is unresolved, not treated as either an accepted row or a duplicate.",
+    "quote": "Mr Keating's approval rose half a point to 45 per cent while the approval rating of the Opposition leader, John Hewson, was down four points to 39 per cent and his disapproval rating was up two points to 44 per",
+    "rows": [
+      { "date": "1992-06-16", "leader": "john_hewson", "measure": "approve-disapprove", "representedBy": "data/newspapers-leader-ratings.csv:120582738", "values": "39/44" }
+    ]
+  },
+  {
+    "articleId": "127223003",
+    "reason": "The 1983 APOP leadership-choice wave is retained in the existing national/group records under source 116375970, including Peacock 71 and Howard 10, rather than duplicated as a new wave. The later article discusses that same first-two-weekends poll after Peacock became Liberal leader.",
+    "quote": "An Australian Public Opinion Poll of the day reported that 71 percent of those polled believed Mr Peacock would be the best Leader of the Opposition, while only 10 per cent favoured Mr Howard.",
+    "rows": [
+      { "leader": "andrew_peacock", "measure": "party-leader-choice", "representedBy": "source 116375970 and its existing national/group record", "values": 71 },
+      { "leader": "john_howard", "measure": "party-leader-choice", "representedBy": "source 116375970 and its existing national/group record", "values": 10 }
+    ]
+  },
+  {
+    "articleId": "126923489",
+    "reason": "Keating's28 approval/50 disapproval from this January1994 AGB poll are already represented as the1994-01-05 AGB entry in data/leader-splits.csv. They are not duplicated in the long approval CSV. Hewson's distinct25/43 rating is accepted.",
+    "quote": "Mr Keating's personal approval rat-ing rose three points to 28, his disap- proval dropped four to 50.",
+    "rows": [
+      { "leader": "paul_keating", "measure": "job-rating", "representedBy": "data/leader-splits.csv:1994-01-05:agb", "values": "28/50" }
+    ]
+  },
+  {
+    "articleId": "48910946",
+    "reason": "This is the same April 1943 public party-leader-choice survey as the clearer 2 May 1943 Sun reprint 231728034. All imported named candidate shares use that clearer source so there is one wave, not two. Included duplicate shares: Labor Curtin64/Evatt8/Ward3/Lang2/Beasley1/Hughes-Menzies-Fadden1 each; UAP Menzies34/Hughes19/Fadden10/Cameron2/Curtin2/McLeay1; CountryParty Fadden43/Page5/Menzies2/Hughes1/Curtin1.",
+    "quote": "LABOR PARTI LEADER? | Jf****? 64 per cent. Evatt a *? ?? Wart 3 ? -Vs?g % ** ** Beasley 1 ** ? Hughes, Men-dcs, or Fadden .. 1 - -All others .... 2 ? ?&gt; No answer .... 19 ** *? 100 per cent.",
+    "rows": [
+      { "leader": "john_curtin", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "doc_evatt", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "eddie_ward", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "jack_lang", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "john_beasley", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "billy_hughes", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "robert_menzies", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "arthur_fadden", "measure": "party-leader-choice", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "robert_menzies", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "billy_hughes", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "arthur_fadden", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "archie_cameron", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "john_curtin", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "george_mcleay", "measure": "party-leader-choice-UAP", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "arthur_fadden", "measure": "party-leader-choice-CountryParty", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "earle_page", "measure": "party-leader-choice-CountryParty", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "robert_menzies", "measure": "party-leader-choice-CountryParty", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "billy_hughes", "measure": "party-leader-choice-CountryParty", "representedBy": "candidate:apop-apr1943-all-party-choices" },
+      { "leader": "john_curtin", "measure": "party-leader-choice-CountryParty", "representedBy": "candidate:apop-apr1943-all-party-choices" }
+    ]
+  },
+  {
+    "articleId": "25985465",
+    "reason": "The Curtin74/Menzies44 retrospective cells were already represented in the Trove approval store; those two table cells are duplicates, while other candidates and the distinct hypothetical all-elector four-name leadership choice are imported separately.",
+    "quote": "LABOUR VOTERS' CHOICE Curtin. 74 pe Evatt. 20 pc Ward. 3 pc Beasley.1 pc Others. 1 pc No answer. 1 pc",
+    "rows": [
+      { "leader": "john_curtin", "measure": "party-leader-choice", "representedBy": "data/trove-leader-approval.csv:50611956" },
+      { "leader": "robert_menzies", "measure": "party-leader-choice", "representedBy": "data/trove-leader-approval.csv:50611956" }
+    ]
+  },
+  {
+    "articleId": "132380481",
+    "reason": "Hewson preferred-PM44 here is the same early-May1992 Morgan wave detailed by 132381586, which supplies sample size and all ratings. Use the richer reprint rather than duplicate this PPM row. Keating's PPM endpoint is not computed from movements inside this partial account.",
+    "quote": "The latest poll to be published in Timt magazine today shows Dr Hewson as the preferred Prime Minister with 44 percenl of those surveyed, up 2 per cent.",
+    "rows": [{ "leader": "paul_keating/john_hewson", "measure": "preferred-pm", "representedBy": "candidate:morgan-1992-early-may-ppm-and-ratings" }]
+  },
+  {
+    "articleId": "126931663",
+    "reason": "This is the same June 1992 Morgan PPM45/40 wave as 126932862, whose detailed text also supplies approval 33/57 and 40/44 plus elector count. It is one wave, not a new one by publication or primary value.",
+    "quote": "The Morgan poll has Mr Keating's approval rating down slightly to 33 per cent and Dr Hewson's up slightly to 40 per dent Asked who would make the better Prime Minister, the poll of almost 3500 voters last weekend found 45 per cent support for Dr Hewson compared with 40 per cent for Mr Keating.",
+    "rows": [{ "leader": "paul_keating/john_hewson", "measure": "preferred-pm", "representedBy": "candidate:morgan-1992-june-full-leadership" }]
+  },
+  {
+    "articleId": "126947104",
+    "reason": "The September Morgan poll repeats PPM44/43 from 126948101. The latter supplies matching 35/54 and38/47 approval data plus n=2057 and exact fieldwork dates, so it is the retained proof source without a second wave. Other earlier approval columns are not independent current readings.",
+    "quote": "In the poll of more than 3300 electors, conducted around Australia over the last two weekends of September, Mr Keating scored a two point increase to 44 per cent on the question of who would make the better prime minister. Dr Hewson's rating as better prime minister was unchanged at 43 per cent.",
+    "rows": [{ "leader": "paul_keating/john_hewson", "measure": "preferred-pm", "representedBy": "candidate:morgan-1992-sept27-full-leadership" }]
+  }
+]

@@ -1,0 +1,735 @@
+[
+  {
+    "articleId": "110692577",
+    "reason": "The June42 Hawke figure is a comparator in the separate ACTU-president series, not a new McMahon/Whitlam leadership wave. As requested, it is not promoted into a new all-voter political-leader row; the existing Hawke ACTU waves remain untouched.",
+    "quotes": [
+      "The following percentage tabic shows that disapproval of Mr Hawke, which was 50 per cent in August, is now down to 40 per cent, with 38 per cent approving and 22 per cent undecided: App Dis Undec April 42 30 28 August 30 50 20 Sept 34 43 23 Nov 38 40 22",
+      "App App App Mc- WhitMahon lam Hawke June .. 53 38 42"
+    ],
+    "rows": [{ "date": "1971-06-15", "leader": "bob_hawke", "role": "other", "measure": "ACTU-president comparison only", "approve": 42, "accepted": false }]
+  },
+  {
+    "articleId": "110713171",
+    "reason": "May1973 party-voter approval cells are subgroup evidence for the demographic owner, not all-voter rows and not replacements for the immutable complete national 51/27/22 and37/28/35 readings. Whitlam ALP77/LCP24; Snedden LCP49/Labor30 are kept on their respected printed bases.",
+    "handoff": "demographics",
+    "quotes": [
+      "Of Labor voters,. 77% approved of Mr Whitlam's handling of his job. Of Liberal-Country Party voters, only 24% approved the way-Mr Whitlam was handling his job.",
+      "Of L-CP voters 49% approved the way Mr Snedden was handling his job, but only 30% of Labor voters approved."
+    ],
+    "rows": [
+      { "date": "1973-05-15", "leader": "gough_whitlam", "measure": "job-rating", "base": "Labor voters", "approve": 77 },
+      { "date": "1973-05-15", "leader": "gough_whitlam", "measure": "job-rating", "base": "Liberal-Country Party voters", "approve": 24 },
+      { "date": "1973-05-15", "leader": "billy_snedden", "measure": "job-rating", "base": "Liberal-Country Party voters", "approve": 49 },
+      { "date": "1973-05-15", "leader": "billy_snedden", "measure": "job-rating", "base": "Labor voters", "approve": 30 }
+    ]
+  },
+  {
+    "articleId": "131697191",
+    "reason": "The ASRB November1973 sex and intended-vote tables are retained as machine-readable demographic handoff evidence. They are popularity-marking results on the four-part Popular/Indifferent/Unpopular/DK scale, not national job approval. Only the separately printed whole-base Whitlam/Snedden/Anthony totals belong in the national raw store.",
+    "handoff": "demographics",
+    "quotes": [
+      "Rated by sex Whitlam Snedden Anthony Total Male Female Total Male Female Total Male Female (2000) (998) (1002) (2000) (998) (1002) (2000) (998) (1002) % % % % % Co % % % Popular 42 47 37 23 21 24 28 28 29 Indifferent 23 22 24 30 29 32 29 29 29 Unpopular 33 29 37 43 48 39 35 38 32 Don't know 2 2 2 4 3 5 8 6 10",
+      "Rated by intended vote Whitlara Snedden Anthony Will Will Will Will Will Will Will Will Will vote vote vote vote . vote vote vote vote vote ALP Lib CP ALP Lib OP ALP Lib CP (840) (787) (113) (840) (787) (M3) (840) (787) C113) % % % % % % % % % Popular 74 15 10 7 41 29 11 43 68 Indifferent 19 22 27 26 34 40 28 31 25 Unpopular 6 61 58 64 22 25 54 20 4 Don't know 1 1 5 3 3 6 7 7 3"
+    ],
+    "rows": [
+      { "leader": "gough_whitlam", "base": "men", "approve": 47, "indifferent": 22, "disapprove": 29, "undecided": 2 },
+      { "leader": "gough_whitlam", "base": "women", "approve": 37, "indifferent": 24, "disapprove": 37, "undecided": 2 },
+      { "leader": "billy_snedden", "base": "men", "approve": 21, "indifferent": 29, "disapprove": 48, "undecided": 3 },
+      { "leader": "billy_snedden", "base": "women", "approve": 24, "indifferent": 32, "disapprove": 39, "undecided": 5 },
+      { "leader": "doug_anthony", "base": "men", "approve": 28, "indifferent": 29, "disapprove": 38, "undecided": 6 },
+      { "leader": "doug_anthony", "base": "women", "approve": 29, "indifferent": 29, "disapprove": 32, "undecided": 10 },
+      { "leader": "gough_whitlam", "base": "ALP voters", "approve": 74, "indifferent": 19, "disapprove": 6, "undecided": 1 },
+      { "leader": "gough_whitlam", "base": "Liberal voters", "approve": 15, "indifferent": 22, "disapprove": 61, "undecided": 1 },
+      { "leader": "gough_whitlam", "base": "Country Party voters", "approve": 10, "indifferent": 27, "disapprove": 58, "undecided": 5 },
+      { "leader": "billy_snedden", "base": "ALP voters", "approve": 7, "indifferent": 26, "disapprove": 64, "undecided": 3 },
+      { "leader": "billy_snedden", "base": "Liberal voters", "approve": 41, "indifferent": 34, "disapprove": 22, "undecided": 3 },
+      { "leader": "billy_snedden", "base": "Country Party voters", "approve": 29, "indifferent": 40, "disapprove": 25, "undecided": 6 },
+      { "leader": "doug_anthony", "base": "ALP voters", "approve": 11, "indifferent": 28, "disapprove": 54, "undecided": 7 },
+      { "leader": "doug_anthony", "base": "Liberal voters", "approve": 43, "indifferent": 31, "disapprove": 20, "undecided": 7 },
+      { "leader": "doug_anthony", "base": "Country Party voters", "approve": 68, "indifferent": 25, "disapprove": 4, "undecided": 3 }
+    ]
+  },
+  {
+    "articleId": "47597805",
+    "reason": "The Evatt Petrov-appearance question is action-approval, not job approval. Its all-voter31/40/29 row is already immutable and is not refiled. Men36/45/no-opinion19, Labor47/23/30 and LCP disapprove-only59 are subgroup handoff evidence; missing subgroup cells stay blank.",
+    "handoff": "demographics",
+    "quotes": [
+      "Among men, 45 p.c said that Dr Evatt should not have appeared. 36 p.c. approved his appearance, and 19 p.c. had no opinion.",
+      "Of LCP voters. 59 p.c. said that Dr. Evatt should not have appeared. Labor voters, however, were inclinded to agree with his action, and answered: &mdash; Approve 47 p.c disapprove 23 p.c and no opinion 30 p.c."
+    ],
+    "rows": [
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "men", "approve": 36, "disapprove": 45, "undecided": 19 },
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "Labor voters", "approve": 47, "disapprove": 23, "undecided": 30 },
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "LCP voters", "approve": "", "disapprove": 59, "undecided": "" }
+    ]
+  },
+  {
+    "articleId": "236920782",
+    "reason": "The dismissal-approval figures are expressly a survey of swinging voters, not an all-voter national sample. They remain scope-quarantined demographic evidence and never become a national Fraser job-rating row.",
+    "handoff": "demographics",
+    "quote": "A survey of swinging voters shows that the tide is running against Fraser as the election campaign opens in earnest 56 per cent of those surveyed thought Labor deserved to win and only 29 per cent thought the Liberal-National Country Parties should . Ten percent favored neither , and 5 per cent were unsure . 72 per cent disapproved of the way Fraser became Prime Minister, while only 20 per cent approved.",
+    "rows": [{ "leader": "malcolm_fraser", "measure": "dismissal-approval", "base": "swinging voters", "approve": 20, "disapprove": 72, "pollster": "ANOP", "accepted": false }]
+  },
+  {
+    "articleId": "245156697",
+    "reason": "Only preferred-PM subgroups are legible in this damaged 1953 OCR. The national total row is not recovered. Labor-voter Evatt is OCR 'G1' and stays blank; no national Evatt share, subgroup sample or missing value is inferred by residue. Sex-group total wording is also too damaged to provide a national pair.",
+    "handoff": "demographics",
+    "quotes": [
+      "These people's presences for Prime Minls-F.wcre; Menzies. 91 per &laquo;nt.; Evatt, 2 per cent. No. choice, 7 per cent.",
+      "Tlicsc . preferred for L'me Minister: Evatt, G1 &quot; cent,; Menzies, 24 per no choice, 15 per",
+      "Jdplc who snld they &raquo;oti- nndecidcd in &quot; their .J'JiR intentions today Mcuzies, 44 petto!;; J3vn,t- 18 per cent.; Dteterencc, 38 por cent."
+    ],
+    "rows": [
+      { "candidate_pm": "robert_menzies", "candidate_opposition": "doc_evatt", "measure": "preferred-pm-by-party-vote", "base": "Liberal-CP voters", "share_pm": 91, "share_opposition": 2, "uncommitted": 7 },
+      { "candidate_pm": "robert_menzies", "candidate_opposition": "doc_evatt", "measure": "preferred-pm-by-party-vote", "base": "Labor voters", "share_pm": 24, "share_opposition": "", "uncommitted": 15, "unreadableOppositionToken": "G1" },
+      { "candidate_pm": "robert_menzies", "candidate_opposition": "doc_evatt", "measure": "preferred-pm-by-party-vote", "base": "undecided voting-intention voters", "share_pm": 44, "share_opposition": 18, "uncommitted": 38 }
+    ]
+  },
+  {
+    "articleId": "245961448",
+    "reason": "The 1 May1943 Herald directly prints UAP Menzies31, while the existing 231728034 candidate (and 46756203 reprint) prints34 for the same April party-choice wave. The other UAP cells corroborate. A second wave is not invented and 31 is not silently substituted for the existing generated34; the conflicting Menzies cell remains unresolved for native/source adjudication. All other named values and no-answer bases are already represented by the existing party-choice import.",
+    "quote": "It.A.P. PARTY LEADER? Menzies 31 ncr cent. Hughes 19 &bdquo; &bdquo; Fadden 10 &bdquo; &bdquo; Cameron, A. O. . 2 &bdquo; &bdquo; Curtin (Labor) 2 &bdquo; &bdquo; McLeay (Sen.) 1 &bdquo; &bdquo; Local members . 3 ., &bdquo; All others ... 4 &bdquo; ,. No answer ... 25 &bdquo; &bdquo; 100 per cent.",
+    "conflictingArticleId": "231728034",
+    "conflictingQuote": "UAP PARTY LEADER? Menzies 34 per cent. Hughes 19",
+    "rows": [{ "date": "1943-04-15", "leader": "robert_menzies", "measure": "party-leader-choice", "base": "own-party voters (UAP)", "approve": 31, "conflictingApprove": 34, "accepted": false }]
+  },
+  {
+    "articleId": "101983174",
+    "reason": "The February1988 79.5/13.2 Hawke and50.5/35.6 Howard figures are respectively Labor-voter and Liberal-voter subgroups, not all-elector disapproval. They are handed to the demographic store with their exact bases and are not used to complete the all-voter approve-only Morgan records.",
+    "handoff": "demographics",
+    "quotes": [
+      "In February when Mr Hawke hit his lowest level of overall support of 48 per cent, he still kept a 79.5 per cent approval rating with Labor voters. Only 13.2 per cent of Labor voters expressed disapproval of his handling of his job.",
+      "Opposition, Mr Howard, was only 50.5 per cent with Liberal voters and his disapproval rating was a high 35.6 per cent."
+    ],
+    "rows": [
+      { "date": "1988-02-15", "leader": "bob_hawke", "measure": "job-rating", "base": "Labor voters", "approve": 79.5, "disapprove": 13.2 },
+      { "date": "1988-02-15", "leader": "john_howard", "measure": "job-rating", "base": "Liberal voters", "approve": 50.5, "disapprove": 35.6 }
+    ]
+  },
+  {
+    "articleId": "122264854",
+    "reason": "Preferred-PM party and sex subgroups on 12 May1989 are demographic evidence only. Female uncommitted is not derived as 14, and subgroup samples are not assigned the national n=1,016. Separately, the retrospective March1984 Peacock13 conflicts with the older immutable partial14 report, which remains untouched.",
+    "handoff": "demographics",
+    "quotes": [
+      "In the May. 12 poll, published in today's edition of The Bulletin, 89 per cent of ALP voters supported Mr Hawke for Prime Minister, compared with 5 per cent for the Opposition leader. Six per cent could not say.",
+      "Of Liberal voters, 69 per cent said Mr Peacock, 18 per cent said Mr Hawke and 13 per cent could not say or named someone else.",
+      "Mr Peacock's support was higher among National Party voters with 84 per cent, compared with 10 per cent for Mr Hawke. Six per cent could not say.",
+      "Among male voters, 52 per cent supported Mr Hawke, 36 per cent Mr Peacock, with 12 per cent unable to say. Fifty-one per cent of women preferred Mr Hawke and 35 per cent Mr Peacock."
+    ],
+    "rows": [
+      { "base": "ALP voters", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 89, "share_opposition": 5, "uncommitted": 6 },
+      { "base": "Liberal voters", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 18, "share_opposition": 69, "uncommitted": 13 },
+      { "base": "National Party voters", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 10, "share_opposition": 84, "uncommitted": 6 },
+      { "base": "men", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 52, "share_opposition": 36, "uncommitted": 12 },
+      { "base": "women", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 51, "share_opposition": 35, "uncommitted": "" }
+    ]
+  },
+  {
+    "articleId": "120885810",
+    "reason": "The n=1,421 preferred-PM paragraph follows The Australian's Newspoll marginal-seat discussion, not the national Morgan n=2,286 job-rating table. It is therefore excluded from national Morgan PPM. The native facsimile reads Hawke52/Peacock23/undecided23; 25 is not manufactured as a residual, and the marginal-seat base is preserved for demographic/scope review.",
+    "handoff": "demographics",
+    "pdfVerified": "trove-120885810-leadership.pdf native facsimile: Hawke52, Peacock23, undecided23",
+    "quote": "The survey of 1421 voters found that $2 per cent preferred Mr Hawke as Prime Minister, 23 per cent Mr Peacock with;2.3 per cent were undecided.",
+    "rows": [{ "date": "1990-03-11", "pollster": "Newspoll", "base": "10 marginal seats", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 52, "share_opposition": 23, "uncommitted": 23, "sample_n": 1421, "acceptedNationally": false }]
+  },
+  {
+    "articleId": "122325170",
+    "reason": "The Keating48/Beazley35 successor-choice values are Sydney ALP supporters only. They are not nationalised or combined with the national n=991 Beazley51/Keating29 successor-choice rows.",
+    "handoff": "demographics",
+    "quote": "Among Sydney ALP supporters, however, Mr Keating was the preferred prime minister &mdash; 48 per cent to Mr Beazley's 35.",
+    "rows": [
+      { "leader": "paul_keating", "measure": "party-leader-successor-choice", "base": "Sydney ALP supporters", "approve": 48 },
+      { "leader": "kim_beazley", "measure": "party-leader-successor-choice", "base": "Sydney ALP supporters", "approve": 35 }
+    ]
+  },
+  {
+    "articleId": "122332497",
+    "reason": "Newspoll successor subgroups stay in the demographic handoff. Source wording assigns LNP Beazley28/Keating9/Dawkins13 and ALP Beazley20/Keating40/Dawkins7; the supplied LNP Keating20 lead is not used because20 belongs to ALP Beazley in the article. These cells never enter national successor or PPM rows.",
+    "handoff": "demographics",
+    "quotes": [
+      "Twenty-eight per cent of Liberal-National supporters thought Mr Beazley should succeed Mr Hawke, compared with 20 per cent of ALP supporters.",
+      "Forty per cent of ALP supporters believed Mr Keating should follow Mr Hawke, while 20 per cent wanted Mr Beazley as successor. Only seven per cent of ALP voters chose Mr Dawkins.",
+      "Mr Dawkins was preferred as successor to Mr Hawke by 13 per cent of Liberal-National supporters, while 9 per cent said they preferred Mr Keating."
+    ],
+    "rows": [
+      { "leader": "kim_beazley", "base": "Liberal-National supporters", "approve": 28 },
+      { "leader": "paul_keating", "base": "Liberal-National supporters", "approve": 9 },
+      { "leader": "john_dawkins", "base": "Liberal-National supporters", "approve": 13 },
+      { "leader": "kim_beazley", "base": "ALP supporters", "approve": 20 },
+      { "leader": "paul_keating", "base": "ALP supporters", "approve": 40 },
+      { "leader": "john_dawkins", "base": "ALP supporters", "approve": 7 }
+    ]
+  },
+  {
+    "articleId": "125635324",
+    "reason": "The Saulwick total-survey Hawke token is OCR 'Hawke6l', not a verified Arabic61. It remains null in the unresolved ledger, and no total-share wave is completed using the clear Labor-subgroup69 or by subtraction. The explicitly requested own-party Saulwick rows are accepted separately; Peacock60/Fraser28/Hayden31 remain visible here as source evidence without a national all-voter candidate set.",
+    "quote": "Preference for Labor Leader: Mr Hawke6l and'Mr Hayden 31 in the total figures (with fewer don't knows): but those numbers were actually worse for the incumbent among Labor voters, who have Mr Haydcn 27 and Mr Hawke 69.",
+    "rows": [
+      { "leader": "andrew_peacock", "base": "all", "approve": 60 },
+      { "leader": "malcolm_fraser", "base": "all", "approve": 28 },
+      { "leader": "bob_hawke", "base": "all", "approve": "", "unreadableToken": "6l" },
+      { "leader": "bill_hayden", "base": "all", "approve": 31 }
+    ]
+  },
+  {
+    "articleId": "110754297",
+    "reason": "Whitlam's October1973 undecided cell is damaged/incomplete in the table layout. Only approval49 and disapproval46 are imported. The visible trailing5 is not promoted into an undecided5 value, and no residue is calculated; undecided stays null with this explicit ledger reason.",
+    "quote": "36 6 49 46 5 joh as Prime Minister, and the way Mr Sneddon was handling his job as Opposition Leader.",
+    "rows": [{ "date": "1973-10-15", "leader": "gough_whitlam", "measure": "job-rating undecided", "undecided": "", "unreadableTableToken": "5 in broken row layout" }]
+  },
+  {
+    "articleId": "102021563",
+    "reason": "Late-April1972 LCP/ALP leader-approval splits are party-voter subgroup records, not complete all-voter ratings. They are preserved for the demographic owner with missing cells blank; no party figures replace or augment the immutable national26/54/20 McMahon and37/40/23 Whitlam readings.",
+    "handoff": "demographics",
+    "quotes": [
+      "Early Apr. 37 44 19 Late Apr. 40 38 22 Of ALP voters 15 per cent approved of Mr Mc",
+      "Of L-CP voters 22 per cent now approve of Mr Whitlam. compared with 23 per cent in earlv April",
+      "Early Apr. 52 26 22 Late Apr. 54 23 23"
+    ],
+    "rows": [
+      { "date": "1972-04-29", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 40, "disapprove": 38, "undecided": 22 },
+      { "date": "1972-04-29", "leader": "william_mcmahon", "base": "ALP voters", "approve": 15 },
+      { "date": "1972-04-29", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 22 },
+      { "date": "1972-04-29", "leader": "gough_whitlam", "base": "ALP voters", "approve": 54, "disapprove": 23, "undecided": 23 }
+    ]
+  },
+  {
+    "articleId": "101993031",
+    "reason": "Early-June1972 leader-approval party splits are subgroup handoff evidence only. National all-voter values already exist immutably from this source and are not recomputed from party bases.",
+    "handoff": "demographics",
+    "quotes": [
+      "Early April . 37 44 19 Late April . 40 38 22 June .. ., 48 31 21 Of- ALP voters 17% approved of Mr McMahon.",
+      "Of L-CP voters 28% now approve of Mr Whitlam, compared with 22r,o in late April.",
+      "Late April , . 54 23 23 June .. . . 52 25 23"
+    ],
+    "rows": [
+      { "date": "1972-06-10", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 48, "disapprove": 31, "undecided": 21 },
+      { "date": "1972-06-10", "leader": "william_mcmahon", "base": "ALP voters", "approve": 17 },
+      { "date": "1972-06-10", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 28 },
+      { "date": "1972-06-10", "leader": "gough_whitlam", "base": "ALP voters", "approve": 52, "disapprove": 25, "undecided": 23 }
+    ]
+  },
+  {
+    "articleId": "101997658",
+    "reason": "July1972 party-approval splits remain subgroup evidence. The clearer August reprint supports LCP-McMahon44/36/20; the local narrative directly proves approval44 and its damaged table proves36/20. No national figure is inferred by reweighting these party bases.",
+    "handoff": "demographics",
+    "quotes": [
+      "The next table shows that among L-CP voters, approval of Mr McMahon fell by 4% to 44% in July",
+      "February '72 42 34 24 April .. .. .'7 44 19 .1! 21 July .. .. 36 20 Of ALP voters, an almost unchanged 16% approve of Mr McMahon.",
+      "ALP Tolera on Mr Whitlam Approve Dis- Unde approve cided Cfc Cr April *71 .. 61 19 20 August .. .. 56 24 20 November 48 27 25 February *72 47 24 29 early April . 52 26 22 late April 54 23 23 O 25 23 July 55 19 26 Of L-CP voters 25% now approve of Mr Whitlam, compared with 28% in June."
+    ],
+    "rows": [
+      { "date": "1972-07-15", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 44, "disapprove": 36, "undecided": 20 },
+      { "date": "1972-07-15", "leader": "william_mcmahon", "base": "ALP voters", "approve": 16 },
+      { "date": "1972-07-15", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 25 },
+      { "date": "1972-07-15", "leader": "gough_whitlam", "base": "ALP voters", "approve": 55, "disapprove": 19, "undecided": 26 }
+    ]
+  },
+  {
+    "articleId": "102003520",
+    "reason": "August1972 party splits stay demographic handoff. ALP-on-McMahon is only 'almost 17%', not an exact17, so its approve value is blank in the machine-readable evidence rather than rounded. Other listed cells are directly printed; none supply all-voter replacements.",
+    "handoff": "demographics",
+    "quotes": [
+      "The next table shows that among Libcral-Country Party voters, approval of Mr McMahon rose by 2% to 46% in August.",
+      ".Time 48 31 21 July 44 36 20 August 4rt 35 19 Of Labor voters, almost 17% approved of Mr McMahon.",
+      "The next table shows that Mr Whitlam is now approved by 54% of Labor voters, 1% less than in July. Labor voters on Mr Whitlam April, 1971, 62f/r, approved J9r/r disapproved, 20To undecided. August, 1971 56 24 2(1 November, l'V7I 4N 27 February, 1972 47 24 29 April 52 2&lt;&gt; June 52 25 23 August 54 24 22 July 55 19 26 Of Liberal-Country Party voters, 28% now approve of Mr Whitlam, compared with 25% in July."
+    ],
+    "rows": [
+      { "date": "1972-08-15", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 46, "disapprove": 35, "undecided": 19 },
+      { "date": "1972-08-15", "leader": "william_mcmahon", "base": "ALP voters", "approve": "", "printedDescription": "almost 17%" },
+      { "date": "1972-08-15", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 28 },
+      { "date": "1972-08-15", "leader": "gough_whitlam", "base": "ALP voters", "approve": 54, "disapprove": 24, "undecided": 22 }
+    ]
+  },
+  {
+    "articleId": "102008378",
+    "reason": "September1972 LCP/ALP approval splits are demographic handoff, not all-voter series records. National n=2,173 belongs to the whole poll, not separately to each subgroup; subgroup sample counts are left unstated and missing cells stay blank.",
+    "handoff": "demographics",
+    "quotes": [
+      "July 44 36 20 Aug 46 35 19 Sept 50 32 18 Of ALP voters, an almost unchanged 16% approve of Mr McMahon.",
+      "ALP voters on Mr Whitlam: App Disapp Undcc *71 April 61 19 20 Nov 56 24 20 '72 Feb 47 24 29 April 52 26 22 June 52 25 23 July 55 19 26 Auk 54 24 22 Sept 57 23 20 Of L-C-P voters, 26 % now approve of Mr Whitlam, compared with 28% in August."
+    ],
+    "rows": [
+      { "date": "1972-09-15", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 50, "disapprove": 32, "undecided": 18 },
+      { "date": "1972-09-15", "leader": "william_mcmahon", "base": "ALP voters", "approve": 16 },
+      { "date": "1972-09-15", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 26 },
+      { "date": "1972-09-15", "leader": "gough_whitlam", "base": "ALP voters", "approve": 57, "disapprove": 23, "undecided": 20 }
+    ]
+  },
+  {
+    "articleId": "110622798",
+    "reason": "Mid-November1972 party splits are preserved without repairing OCR. LCP-on-McMahon disapproval is '2J' and remains blank; undecided18 and approval57 are independently printed. ALP-McMahon14, LCP-Whitlam30 and ALP-Whitlam61/14/25 are subgroup handoff only.",
+    "handoff": "demographics",
+    "quotes": [
+      "July 44 36 20 September 50 32 18 October 53 27 20 November 57 2J 18 Mr McMahon is approved by only 14% of ALP voters, compared with 16% in September and October.",
+      "App. Dlsapp. Undec. % % % April 52 26 22 June 32 25 &quot;23 July 55 19 26 September 57 23 20 Ociobcr 61 18 21 November 61 14 25 Of L-CP. voters, 30% now approve of Mr Whitlam, compared with 26% in September."
+    ],
+    "rows": [
+      { "date": "1972-11-15", "leader": "william_mcmahon", "base": "L-CP voters", "approve": 57, "disapprove": "", "undecided": 18, "unreadableDisapprovalToken": "2J" },
+      { "date": "1972-11-15", "leader": "william_mcmahon", "base": "ALP voters", "approve": 14 },
+      { "date": "1972-11-15", "leader": "gough_whitlam", "base": "L-CP voters", "approve": 30 },
+      { "date": "1972-11-15", "leader": "gough_whitlam", "base": "ALP voters", "approve": 61, "disapprove": 14, "undecided": 25 }
+    ]
+  },
+  {
+    "articleId": "102040917",
+    "reason": "Hawke70 is a preferred-PM value with no named opponent, so this schema cannot name a valid pair. Peacock45 and Keating43 are an alternative ballot explicitly removing Hawke, not an incumbent-vs-opposition wave. Sample 952 and mid-July scope are retained as research context without creating a conventional preferred-PM row.",
+    "url": "https://trove.nla.gov.au/newspaper/article/102040917",
+    "quotes": [
+      "A Morgan Gallup poll, published in today's Bulletin, surveyed 952 people throughout Australia in mid-July.",
+      "Seventy per cent preferred Mr Hawke for the top. With him aside, 45 per ccnt preferred Mr Peacock and 43 per ccnt Mr Keating."
+    ],
+    "rows": [
+      { "candidate": "bob_hawke", "measure": "one-sided preferred-pm without printed opponent", "share": 70, "accepted": false },
+      { "candidate": "andrew_peacock/paul_keating", "measure": "alternative-pm-matchup with Hawke removed", "share_peacock": 45, "share_keating": 43, "accepted": false }
+    ]
+  },
+  {
+    "articleId": "116377828",
+    "reason": "ANOP's post-election city-only analysis describes relative male/female ALP support but supplies no national vote or leadership endpoint. It remains scoped demographic evidence rather than a national wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/116377828",
+    "handoff": "demographics",
+    "quote": "Speaking after the first meeting of the ALP's national executive since the Federal election, the party's national secretary, Mr Bob McMullan, said that traditionally female support for the ALP had lagged at least 1.5 and sometimes 3 or 4 per cent behind male",
+    "rows": [{ "scope": "city-only sex comparison; no percentages supplied", "accepted": false }]
+  },
+  {
+    "articleId": "118147524",
+    "reason": "The Saulwick sample is 665 Sydney/Melbourne voters, not a national preferred-PM or party-leader result. The same article separately prints Hawke65/Keating24 for leading Labor to the next election and Keating18 in a paired PM comparison; wording, scope and missing endpoints are retained without combining the two questions.",
+    "url": "https://trove.nla.gov.au/newspaper/article/118147524",
+    "handoff": "demographics",
+    "quotes": [
+      "Only 18 per cent of voters chose Mr Keating, and 16 per cent could not choose between them.",
+      "The poll of 665 voters from both cities was published in yesterday's Age and had 65 per cent supporting Mr Hawke as the person to lead Labor into the 1993 federal election, while Mr Keating scored 24 per"
+    ],
+    "rows": [
+      { "base": "Sydney and Melbourne voters", "candidate": "bob_hawke", "measure": "Labor leader into 1993 election", "approve": 65, "acceptedNationally": false },
+      { "base": "Sydney and Melbourne voters", "candidate": "paul_keating", "measure": "Labor leader into 1993 election", "approve": 24, "acceptedNationally": false },
+      { "base": "Sydney and Melbourne voters", "candidate": "paul_keating", "measure": "preferred-pm comparator", "approve": 18, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "118196286",
+    "reason": "The national March 1986 ALP token is OCR '5Q'. Liberal support is only just over a third, National below10 and Democrats6. No cell or complete wave is reconstructed.",
+    "url": "https://trove.nla.gov.au/newspaper/article/118196286",
+    "quote": "According to the latest Sydney Morning Herald poll, the Australian Labor Party would have taken office with 5Q per cent of the votes if an election had been held late last month.",
+    "rows": [{ "party": "ALP", "value": "", "unreadableToken": "5Q", "accepted": false }]
+  },
+  {
+    "articleId": "118212030",
+    "reason": "Post-Budget Newspoll prose says Labor regained the lead but prints no complete national endpoints. It cannot identify a new wave or prove duplication of an established one.",
+    "url": "https://trove.nla.gov.au/newspaper/article/118212030",
+    "quote": "The new uproar came as a Newspoll in today's Australian, based on interviews after last week's Budget, found that Labor has regained a lead over the Coali",
+    "rows": [{ "measure": "movement-only description; no endpoints", "accepted": false }]
+  },
+  {
+    "articleId": "120872150",
+    "reason": "National support is only described as closer to6 in a Morgan poll, without a fieldwork window or matching party slate. It cannot be assigned to a distinct voting wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/120872150",
+    "quote": "Now, according to the Morgan Gallup poll, it is closer to 6 per cent nationally, and if anything the Nationals are in a worse position than the figures indicate.",
+    "rows": [{ "party": "Nationals", "value": "closer to 6", "exactValue": "", "accepted": false }]
+  },
+  {
+    "articleId": "122244895",
+    "reason": "Private Liberal analysis of Morgan panels reports an aged-vote Coalition share moving from64 to60 without poll waves or a sampling basis. This is a subgroup lead only, not a source-grade national wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122244895",
+    "handoff": "demographics",
+    "quote": "Liberal Party strategist Graham Morris confirmed yesterday that party analysis of Morgan Gallup polls since 1985 had shown the Coalition's share of the primary aged vote slipped from 64 per cent to 60 per cent",
+    "rows": [
+      { "base": "aged voters", "party": "Coalition", "date": "1985", "share": 64, "accepted": false },
+      { "base": "aged voters", "party": "Coalition", "date": "1990 commentary", "share": 60, "accepted": false }
+    ]
+  },
+  {
+    "articleId": "122319372",
+    "reason": "The reported 1990 Labor34/Coalition48 account conflicts with a mirror at33/49 and its fieldwork identity remains unsettled. Publication timing alone is not enough to create another wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122319372",
+    "quote": "Last week's Morgan Gallup poll published in The Bulletin magazine showed the Government trailing the Coalition 48 per cent to 34 per cent",
+    "rows": [{ "party": "ALP/Coalition", "values": "34/48", "conflictingValues": "33/49 in mirror", "accepted": false }]
+  },
+  {
+    "articleId": "122397571",
+    "reason": "Hawke53/Keating34 is a special Friday-night Saulwick poll limited to Sydney and Melbourne. It is a metropolitan preferred-PM/leader comparison, not a national preferred-PM or party-leader-choice wave; the earlier 66/18 comparison is likewise scoped.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122397571",
+    "handoff": "demographics",
+    "quotes": [
+      "A special Saulwick Age Poll taken on Friday night in Melbourne and Sydney showed that 53 per cent of voters thought Mr Hawke would make a better Prime Minister, compared with 34 per cent for Mr Keating.",
+      "On the eve of Mr Keating's failed challenge in early June, Mr Hawke's lead was 66 per cent to 18 per cent."
+    ],
+    "rows": [
+      { "base": "Sydney and Melbourne voters", "candidate": "bob_hawke", "measure": "preferred-pm", "share": 53, "acceptedNationally": false },
+      { "base": "Sydney and Melbourne voters", "candidate": "paul_keating", "measure": "preferred-pm", "share": 34, "acceptedNationally": false },
+      { "base": "Sydney and Melbourne voters", "candidate": "bob_hawke/paul_keating", "measure": "pre-challenge comparator", "values": "66/18", "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "122402366",
+    "reason": "Wills and nationwide figures must not be merged. Keating approval33/32 is labelled, but Hewson is merely said to be seen more critically44/56, which does not establish a uniformly named approval or disapproval measure. Local and national preferred-PM comparisons stay scoped rather than becoming a new national wave here.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122402366",
+    "handoff": "demographics",
+    "quotes": [
+      "Prime Minister Paul Keating's approval rating in Wills, 33 per cent, was about the same as in the rest of the country, at 32 per ccnt. Opposition Leader John Hewson was seen more critically, with 44 per cent compared with 56 per cent nationally.",
+      "In the choice of Prime Minister, 39 per cent of respondents preferred Mr Keating, compared with 37 per ccnt nationally, and 40 per cent preferred Dr Hewson, compared with 47 per cent nationally."
+    ],
+    "rows": [
+      { "base": "Wills", "leader": "paul_keating", "measure": "job-rating", "approve": 33, "acceptedNationally": false },
+      { "base": "rest of Australia", "leader": "paul_keating", "measure": "job-rating", "approve": 32, "accepted": false },
+      { "base": "Wills/rest of Australia", "leader": "john_hewson", "measure": "seen-more-critically wording; measure unassigned", "values": "44/56", "accepted": false }
+    ]
+  },
+  {
+    "articleId": "122519383",
+    "reason": "An internal ANOP result is only a four-to-six-point decline since the election. No current party endpoints, fieldwork or sample can be reconstructed.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122519383",
+    "quote": "Support for the Hawke Government has plummeted by between 4 and 6 per cent since the last election, according to the results of a recent poll by Australian National Opinion Poll now in the Government's hands.",
+    "rows": [{ "measure": "movement-only", "change_min": -6, "change_max": -4, "accepted": false }]
+  },
+  {
+    "articleId": "126971694",
+    "reason": "A late-December1992 Morgan Democrats share of 2.5 has no full table or fieldwork identity and may duplicate a represented wave. It remains unresolved rather than being assumed a new or duplicate wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/126971694",
+    "quote": "A Morgan poll published in late December last year showed support for the Democrats at a niggardly 2.5 per cent Pollster Gary Morgan has anticipated that the forthcoming federal election could leave the minor parties with fewer votes than at any time since the 1960s.",
+    "rows": [{ "party": "Australian Democrats", "value": 2.5, "waveIdentity": "unresolved", "accepted": false }]
+  },
+  {
+    "articleId": "127242427",
+    "reason": "Labor's token is OCR 42.S and Liberal-National support is 44.5. The damaged cell is not converted to42.5 and no total or residual is inferred.",
+    "url": "https://trove.nla.gov.au/newspaper/article/127242427",
+    "quote": "The polL, to be published in this week's Time magazine, shows that support for Labor was down from 44.5 per cent in mid-July to 42.S, and Liberal-National Party support up from 42.5 to 44.5 per cent.",
+    "rows": [{ "party": "ALP", "value": "", "unreadableToken": "42.S", "accepted": false }]
+  },
+  {
+    "articleId": "127281920",
+    "reason": "Coalition54/ALP36 lacks an explicit primary versus two-party basis. It matches the repository's unresolved-note requirement for the original Bulletin table and cannot be imported as a known measure.",
+    "url": "https://trove.nla.gov.au/newspaper/article/127281920",
+    "quote": "The federal Coalition extend-ed its lead over the ALP with support increasing by six points in the latest Morgan poll pub-lished in this week's Bulletin magazine.",
+    "rows": [{ "party": "Coalition/ALP", "values": "54/36", "measure": "primary-or-2pp unresolved", "accepted": false }]
+  },
+  {
+    "articleId": "132377114",
+    "reason": "The AGB preferred-PM information is only a two-point lead, and its ALP39/Coalition42 account differs from the fuller late-April/early-May40/40 report. Wave identity and both PPM endpoints remain unresolved.",
+    "url": "https://trove.nla.gov.au/newspaper/article/132377114",
+    "quote": "It says the ALP and the Coalition have each lost 2 points, with the Government at 39 per cent and the Opposition on 42.",
+    "rows": [{ "measure": "preferred-pm", "lead": 2, "share_pm": "", "share_opposition": "", "accepted": false }]
+  },
+  {
+    "articleId": "132456545",
+    "reason": "The December1994 ALP share is 48.5 but the Coalition cell is implausible OCR 11.5. It is not corrected to41.5; sample 2,190 does not repair the damaged party figure.",
+    "url": "https://trove.nla.gov.au/newspaper/article/132456545",
+    "quote": "The first Bulletin Morgan Poll for the year, published in this week's edition found ALP support had slipped two points to 48.5 per cent while support for the Liber-al-National Party Coalition had climbed half a point to 11.5 per cent. The poll was conducted in December with 2190 electors sur-veyed.",
+    "rows": [{ "party": "Coalition", "value": "", "unreadableToken": "11.5", "accepted": false }]
+  },
+  {
+    "articleId": "136921256",
+    "reason": "Six Morgan polls are summarised only as Labor50+ and Coalition around40. These are not discrete dated waves and no undecided, other share or wave endpoint is inferred.",
+    "url": "https://trove.nla.gov.au/newspaper/article/136921256",
+    "quote": "The last six Morgan Gallup polls, for example, have shown Labor with 50 per cent or more of the vote in its own right. The coalition has been hovering around the 40 percent mark, while the Australian Democrats and others make up the balance.",
+    "rows": [{ "measure": "six-wave composite prose only", "accepted": false }]
+  },
+  {
+    "articleId": "261363540",
+    "reason": "Secondary economic commentary says a Gallup poll put Hewson and the Coalition ahead on approval but supplies no ratings, fieldwork or sample. There is no importable numeric leadership reading.",
+    "url": "https://trove.nla.gov.au/newspaper/article/261363540",
+    "quote": "A GALLUP Poll published recently in The Bulletin magazine showed that the federal coalition&rsquo;s tax package had put the approval rating of John Hewson and his party ahead of Bob Hawke and the ALP.",
+    "rows": [{ "measure": "qualitative approval comparison only", "accepted": false }]
+  },
+  {
+    "articleId": "282058157",
+    "reason": "Only the rounding note survives in relevant OCR; the poll question and numeric cells are absent or unreadable. Nothing can be imported.",
+    "url": "https://trove.nla.gov.au/newspaper/article/282058157",
+    "quote": "_All percentages rounded to nearest whole number",
+    "rows": [{ "measure": "OCR table absent", "accepted": false }]
+  },
+  {
+    "articleId": "282058630",
+    "reason": "Only the Saulwick 'How you would vote' heading survives; the vote-table figures are absent from corrected OCR. The caption supplies no measurement.",
+    "url": "https://trove.nla.gov.au/newspaper/article/282058630",
+    "quote": "&prime; 【 SAUIWICK POLL How you would vote",
+    "rows": [{ "measure": "OCR table absent", "accepted": false }]
+  },
+  {
+    "articleId": "282058784",
+    "reason": "The Saulwick leader-rating heading is present but its numeric leader table is absent from the saved OCR. No values can be recovered from the caption alone.",
+    "url": "https://trove.nla.gov.au/newspaper/article/282058784",
+    "quote": "【 ` &deg;`^ ~&prime; 첵 SAULWICK POLL HOW the leaders rate 튤",
+    "rows": [{ "measure": "leader table absent", "accepted": false }]
+  },
+  {
+    "articleId": "237865972",
+    "reason": "OCR reports McMahon popularity as -18, but its sign and relation to the established 26–28 approval waves cannot be resolved from text. It is not silently made positive18, a net rating or an existing approval figure.",
+    "url": "https://trove.nla.gov.au/newspaper/article/237865972",
+    "quote": "McMahon's popularity rating of -18 per cent in the i latest gallup poll",
+    "rows": [{ "leader": "william_mcmahon", "measure": "popularity-rating", "approve": "", "unresolvedOCRToken": "-18", "accepted": false }]
+  },
+  {
+    "articleId": "266325253",
+    "reason": "The raw table prints L-CP51, Labour88, Independent1 and undecided10, conflicting with the following allocated56/43/1 estimates. The 88 is not corrected to38 and the two bases are not reconciled.",
+    "url": "https://trove.nla.gov.au/newspaper/article/266325253",
+    "quote": ". would now vote at a Federal election. 51 per cent said LOP. 88 per cent said Labour, 1 per cent Independent, aii 10 per cent undecided. Further questioning of the un-decided people indicated that pre-; sent party support is: Liberal-CP . . , . „ , „ . 56 per cent Labour „ 43 per cent ' Independents .... „ 1 per cent",
+    "rows": [{ "party": "Labour", "value": "", "unresolvedOCRToken": "88", "accepted": false }]
+  },
+  {
+    "articleId": "282092511",
+    "reason": "Calwell26 and Allan Fraser23 are conditional alternatives if Evatt were unavailable, but the year is OCR November195? and the base is unspecified. No exact wave year, own-party versus all-elector base or regular PPM row is assigned.",
+    "url": "https://trove.nla.gov.au/newspaper/article/282092511",
+    "quote": "People were asked to show their preferences if Dr. Evatt was not available. Mr. Calwell received 26% of the vote and Mr. Fraser won 23% of public support",
+    "rows": [
+      { "leader": "arthur_calwell", "measure": "conditional party-leader-choice", "approve": 26, "date": "November 195?", "base": "unprinted", "accepted": false },
+      { "leader": "allan_fraser", "measure": "conditional party-leader-choice", "approve": 23, "date": "November 195?", "base": "unprinted", "accepted": false }
+    ]
+  },
+  {
+    "articleId": "293887866",
+    "reason": "The claimed Labor swing is OCR 43 while the linked printing blurs it to4&. No choice among43,4.3,4,4.5 or4.8 is permitted without adjudication.",
+    "url": "https://trove.nla.gov.au/newspaper/article/293887866",
+    "quote": "The latest Gallup Poll shows a SKing to Labor of 43 percent compared with the posikion at the same stage of the campa‘gn three Fears ago.",
+    "rows": [{ "party": "ALP", "swing": "", "unresolvedOCRToken": "43", "accepted": false }]
+  },
+  {
+    "articleId": "293888023",
+    "reason": "Companion OCR of the same claimed swing reads4& and further blurs the wording. It neither resolves nor corroborates the alternative43 reading.",
+    "url": "https://trove.nla.gov.au/newspaper/article/293888023",
+    "quote": "The latest Gallup Poll shows a swing to Labor of 4& percent compared with the posikion at the same stage of the campaign three years ago",
+    "rows": [{ "party": "ALP", "swing": "", "unresolvedOCRToken": "4&", "accepted": false }]
+  },
+  {
+    "articleId": "122368401",
+    "reason": "Beazley45/Keating39 is an explicitly hypothetical alternative-PM ballot after Hawke's departure, not an ordinary Hawke-vs-opposition preferred-PM pair and not a current party-leader nominee total. The all-elector and ALP-voter nominee lists are accepted separately with their proper measures/bases.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122368401",
+    "quote": "When asked to choose between Mr Beazley and Mr Keating for Prime Minister, 45 per cent of all electors voted for the former and 39 per cent for the latter.",
+    "rows": [
+      { "candidate": "kim_beazley", "measure": "alternative-pm-matchup after Hawke departure", "share": 45, "accepted": false },
+      { "candidate": "paul_keating", "measure": "alternative-pm-matchup after Hawke departure", "share": 39, "accepted": false }
+    ]
+  },
+  {
+    "articleId": "122385652",
+    "reason": "Current Hawke is printed only as the single lexical OCR token 'Fiftysix', not an independently valid numeric56 under the generator's bounded verification, so that cell is unresolved. Labor-voter69 and women59 are subgroup readings and never nationalised; Keating31 and the retrospective all-elector52/30 pair are accepted separately.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122385652",
+    "handoff": "demographics",
+    "quotes": [
+      "Fiftysix per cent supported Mr Hawke over 31 per cent for Mr Keating &mdash; a four-point improvement for the Prime Minister compared with last month, when the result was 52 per cent for Mr Hawke and 30 per cent for the former Treasurer.",
+      "Labor voters and women increased their support for the PM, with Labor voters' preference jumping 10 points to 69 per cent and women's support up from 52 to 59 per cent."
+    ],
+    "rows": [
+      { "base": "all", "leader": "bob_hawke", "measure": "party-leader-choice", "approve": "", "unresolvedOCRToken": "Fiftysix", "accepted": false },
+      { "base": "ALP voters", "leader": "bob_hawke", "measure": "party-leader-choice", "approve": 69, "acceptedNationally": false },
+      { "base": "women", "leader": "bob_hawke", "measure": "party-leader-choice", "approve": 59, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "122393513",
+    "reason": "Beazley38/Keating43 is expressly a preferred-PM matchup after Hawke departs, not an ordinary incumbent preferred-PM or current Labor-leader nominee figure. Only the current nominee list is accepted into party-leader-choice.",
+    "url": "https://trove.nla.gov.au/newspaper/article/122393513",
+    "quote": "In June 45 per cent preferred Mr Beazley to 39 per cent for Mr Keating, but now 43 per cent favour Mr Keating and only 38 per cent Mr Beazley.",
+    "rows": [
+      { "candidate": "kim_beazley", "measure": "alternative-pm-matchup after Hawke departure", "share": 38, "accepted": false },
+      { "candidate": "paul_keating", "measure": "alternative-pm-matchup after Hawke departure", "share": 43, "accepted": false }
+    ]
+  },
+  {
+    "articleId": "129105357",
+    "reason": "The all-elector Beazley54/Keating27 comparison is an alternative PM ballot, not a sitting-PM preferred-PM wave. Keating's separate Labor-voter7, and Labor-voter Keating46/Beazley42, are party-base evidence only. All-elector party-leader arrays and the separately unattributed Hawke/Hewson poll are imported independently.",
+    "url": "https://trove.nla.gov.au/newspaper/article/129105357",
+    "handoff": "demographics",
+    "quotes": [
+      "Published in The Bulletin, the survey found the man considered most likely to succeed Mr Hawke, the Treasurer, Paul Keating, was preferred by only 6 per cent of respondents and 7 per cent of Labor voters.",
+      "When the poll gave a choice of Mr Beazley or Mr Keating, 54 per cent preferred Mr Beazley and 27 per cent Mr Keating. However, among Labor voters Mr Keating was ahead 46 per cent to 42 per cent."
+    ],
+    "rows": [
+      { "base": "all", "candidate": "kim_beazley/paul_keating", "measure": "alternative-pm-matchup", "values": "54/27", "accepted": false },
+      { "base": "ALP voters", "candidate": "paul_keating/kim_beazley", "measure": "alternative-pm-matchup", "values": "46/42", "acceptedNationally": false },
+      { "base": "ALP voters", "leader": "paul_keating", "measure": "party-leader-choice", "approve": 7, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "134299310",
+    "reason": "Bishop/Hewson strength, intelligence and arrogance are separate multi-response leader attributes, not generic approval or preferred PM. Their repeated same-source leader/measure identities cannot coexist in the long CSV without a trait discriminator, so only the explicitly scoped leader-choice arrays are accepted and the attribute cells remain recorded here rather than being collapsed or dropped.",
+    "url": "https://trove.nla.gov.au/newspaper/article/134299310",
+    "quotes": [
+      "The Saulwick poll, published in The Age and The Sydney Morning Herald, found that 52 per cent of voters saw Senator Bishop as very strong, while only 6 per cent believed Dr Hewson was very strong.",
+      "Senator Bishop also rated highly in voters' minds on intelligence compared with Dr Hewson &mdash; 37 per cent thought she was very intelligent compared with 20 per cent for Dr Hewson.",
+      "But she was seen as very arrogant on 21 per centcompared with 7 per cent for Dr Hewson."
+    ],
+    "rows": [
+      { "leader": "bronwyn_bishop/john_hewson", "measure": "leadership-attribute strength", "values": "52/6", "accepted": false },
+      { "leader": "bronwyn_bishop/john_hewson", "measure": "leadership-attribute intelligence", "values": "37/20", "accepted": false },
+      { "leader": "bronwyn_bishop/john_hewson", "measure": "leadership-attribute arrogance", "values": "21/7", "accepted": false }
+    ]
+  },
+  {
+    "articleId": "246276548",
+    "reason": "The Labour not-success cell is OCR 'I', not a verified numeral1, so the Labour disapprove total stays blank. Only Labour approval95 from printed52+43 and the fully printed other-voter47/47 categories enter the long store; damaged/no-answer cells are not repaired by residue.",
+    "url": "https://trove.nla.gov.au/newspaper/article/246276548",
+    "quote": "Chose No. 3 (another P.M. might ' do better) 4 31 Chose N'o. 4 (not a success) ...... I 16",
+    "rows": [{ "leader": "john_curtin", "base": "Labor voters", "measure": "job-rating disapproval", "disapprove": "", "unreadableNotSuccessToken": "I", "accepted": false }]
+  },
+  {
+    "articleId": "101994736",
+    "reason": "The film-censorship performance question is accepted separately. The Little Red Schoolbook41/37/22 and multi-racial-society49/37/14 are different issue/policy questions and would collide with it on the undifferentiated performance identity; they are not aggregated into generic job approval, preferred PM or a second wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/101994736",
+    "quotes": [
+      "Forty-one per cent approved of Mr Chipp's handling of 'The Little Red Schoolbook'. 37% disapproved and 22% were undecided.",
+      "Overall. 49 % disapproved. 37% approved and 14% were undecided."
+    ],
+    "rows": [
+      { "leader": "don_chipp", "measure": "issue-specific handling: Little Red Schoolbook", "approve": 41, "disapprove": 37, "undecided": 22, "accepted": false },
+      { "measure": "multi-racial-society policy support, not Chipp job rating", "approve": 37, "disapprove": 49, "undecided": 14, "accepted": false }
+    ]
+  },
+  {
+    "articleId": "110619003",
+    "reason": "The ASRB 28–29 October1972 sample is 2,500 people in 25 marginal electorates, not an all-Australia rating. McMahon popular26/indifferent33/unpopular40/DK1 and Whitlam popular37/indifferent33/unpopular29/DK1 keep their printed four-category scale and marginal scope. The damaged earlier Whitlam unpopular token19 is not substituted for the clear29 total in the sex table.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110619003",
+    "handoff": "demographics",
+    "quotes": [
+      "His overall popularity rating in the 25 marginal electorates sampled also was 26%.",
+      "Overall Mr Whitlam was popular with 37% of those interviewed, 11% more than the Prime Minister.",
+      "The poll interviewed 2,500 people in 25 mar-ginal electorates in six States. Twenty of the elec-torates were metropolitan and five non-metropolitan.",
+      "McMAHON Aug Nov Mar Jne Oct .71 '71 '72 '72 -72 Pop . .. 31 23 18 16 26 Tndlff .. 28 32 34 32 33 Unpnp . 39 43 46 51 40",
+      "Total (2,500) % . 37 33 29 1"
+    ],
+    "rows": [
+      { "base": "25 marginal electorates", "leader": "william_mcmahon", "measure": "popularity-rating", "approve": 26, "indifferent": 33, "disapprove": 40, "undecided": 1, "acceptedNationally": false },
+      { "base": "25 marginal electorates", "leader": "gough_whitlam", "measure": "popularity-rating", "approve": 37, "indifferent": 33, "disapprove": 29, "undecided": 1, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "110776937",
+    "reason": "ASRB's 27–28 April1974 popularity study covers 2,000 people in 25 marginal electorates, not all Australia. Whitlam46/indifferent22/unpopular31/DK1, Snedden27/indifferent30/unpopular42/DK1 and Anthony35/indifferent27/unpopular34/DK4 preserve scale and scope rather than becoming national job approval or PPM.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110776937",
+    "handoff": "demographics",
+    "quotes": [
+      "The poll interviewed 2,000 people in 25 marginal electorates in five States &mdash;those on which the outcome of the May 18 election largely rests.",
+      "POPULARITY OF PARTY LEADERS 1 . . . RATED BY SEX Whiilam Snedden Anthony Total Male Fern Total Male Fem Total Male Fem (2000) 978 1022 (2000) 978 1022 (2000) 978 1022 % % % to % % % % % Popular 46 51 41 27 24 30 35 34 35 Indifferent 22 22 22 30 31 29 27 26 29 Unpopular -31 27 35 42 44 39 34 37 31 Don't know 1 1 2 1 1 2 4 3 6"
+    ],
+    "rows": [
+      { "base": "25 marginal electorates", "leader": "gough_whitlam", "measure": "popularity-rating", "approve": 46, "indifferent": 22, "disapprove": 31, "undecided": 1, "acceptedNationally": false },
+      { "base": "25 marginal electorates", "leader": "billy_snedden", "measure": "popularity-rating", "approve": 27, "indifferent": 30, "disapprove": 42, "undecided": 1, "acceptedNationally": false },
+      { "base": "25 marginal electorates", "leader": "doug_anthony", "measure": "popularity-rating", "approve": 35, "indifferent": 27, "disapprove": 34, "undecided": 4, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "110778849",
+    "reason": "The current ASRB 11–12 May1974 popularity figures actually printed in this source are Whitlam50/30, Snedden29/44 and Anthony31/41 popular/unpopular among 25 marginal electorates, not national all-voter ratings and not the earlier-campaign46/31,27/42,35/34 comparison. The era-review shorthand values are not used as proof; party and demographic splits remain scoped.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110778849",
+    "handoff": "demographics",
+    "quotes": [
+      "Mr Whitlam is now popular with 50% of people in marginal electorates and unpopular with 30%.",
+      "While Mr Sneddon's popularity has rised 1% in the same period, he is still popular with only 29% of those in marginal electorates, and unpopular with 44%.",
+      "Mr Anthony is now popular with 31%, and unjxjpular with, 41%. At the beginning of the campaign he was popular with 35% and unpopular with 34%.",
+      "The jioll inerviewed 2,000 people in 25 marginal electorates in five States, those on which the outcome of tomorrow's election largely rests."
+    ],
+    "rows": [
+      { "base": "25 marginal electorates", "leader": "gough_whitlam", "measure": "popularity-rating", "approve": 50, "disapprove": 30, "acceptedNationally": false },
+      { "base": "25 marginal electorates", "leader": "billy_snedden", "measure": "popularity-rating", "approve": 29, "disapprove": 44, "acceptedNationally": false },
+      { "base": "25 marginal electorates", "leader": "doug_anthony", "measure": "popularity-rating", "approve": 31, "disapprove": 41, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "110665006",
+    "reason": "This is movement-only prose: a national swing to Labor of four over the past month and Fraser popularity down18 since becoming Opposition leader. No approval or popularity endpoint is printed, so no new leader level or wave is invented.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110665006",
+    "quote": "His mood was due in part to the Gallup Poll published yesterday, showing a 4 per cent swing to Labor and a drop of 18 per cent in the popularity of the Leader of the Opposition, Mr Fraser.",
+    "rows": [{ "leader": "malcolm_fraser", "measure": "popularity movement only", "change": -18, "approve": "", "accepted": false }]
+  },
+  {
+    "articleId": "110713222",
+    "reason": "The article reports Government support changes only: down four in the latest month and six since December. Whitlam and Snedden personal ratings are movement descriptions without endpoint figures; nothing becomes a regular approval level or new wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110713222",
+    "quotes": [
+      "The very substantial drop in Mr Whitlam's popularity wais measured in the same sampling as, showed that, according to the Gallup Poll, the Government's popularityhad had dropped 4% since. April, and 6% since the December election.",
+      "The one consolation for Mr Whitlam in the latest result is that the popularity of the Liberal Leader, Mr Snedden, declined also, though only marginally."
+    ],
+    "rows": [{ "leader": "gough_whitlam/billy_snedden", "measure": "personal-rating movement without levels", "accepted": false }]
+  },
+  {
+    "articleId": "110748963",
+    "reason": "ASRB Whitlam popularity is stated only as down four over three months. No approval or popularity endpoint is printed and no exact level is carried over from a different house or wave.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110748963",
+    "quote": "The popularity of the Prime Minister, Mr ' Whitlam, with voters has fallen 4% in the past three months, an ASRB poll shows.",
+    "rows": [{ "leader": "gough_whitlam", "measure": "popularity movement only", "change": -4, "approve": "", "accepted": false }]
+  },
+  {
+    "articleId": "110882174",
+    "status": "non_eligible",
+    "reason": "After-election editorial commentary, not a source-grade leader-rating table. The genuine body sentence merely attributes movement among Democrat voters to Fraser and Whitlam without any leader-rating level, dated survey wave, party vote table or preferred-PM pair, so no leader/vote figures or rating aliases are imported.",
+    "url": "https://trove.nla.gov.au/newspaper/article/110882174",
+    "quote": "If, as suggested by the most recent Morgan Gallup poll, Democrat voters' approval for Mr Fraser has dropped Six per cent, in the past week, while approval for Mr Whitlam has risen by nine per cent, Mr Fraser can blame only himself.",
+    "rows": [
+      { "scope": "editorial commentary only; no source-grade leader-rating record", "accepted": false }
+    ]
+  },
+  {
+    "articleId": "245352020",
+    "reason": "The national 32/43/21 Fadden Government war-effort reading is already represented by 47164125 and is not refiled. This original print adds only economic, location and party-voter cohort evidence, whose bases and unable-to-give-opinion categories stay scoped rather than becoming all-voter leadership rows.",
+    "url": "https://trove.nla.gov.au/newspaper/article/245352020",
+    "handoff": "demographics",
+    "quotes": [
+      "Satisfied 32 per cent. Dissatisfied 43 per cent. Undecided 21 per cent. Unnble to give opinion . . 4 per cent.",
+      "Lowest Artisans Bettor Incomes, etc. OH. p.c. p.c. p.c. Sntlsflctl 26 32 35 i Dissatisfied 38 43 44 Undecided 28 21 18 Unable to give opinion 8 4 3",
+      "Labor Other Voters. Voters p.c. p.c. Satisfied 20 30 Dissatisfied 48 37 Undecided 21 20 Unable to give opinion .... 5 4"
+    ],
+    "rows": [
+      { "leader": "fadden_government", "base": "Labour voters", "approve": 20, "disapprove": 48, "undecided": 21, "unable": 5, "acceptedNationally": false },
+      { "leader": "fadden_government", "base": "Other voters", "approve": 30, "disapprove": 37, "undecided": 20, "unable": 4, "acceptedNationally": false },
+      { "leader": "fadden_government", "base": "lowest incomes", "approve": 26, "disapprove": 38, "undecided": 28, "unable": 8, "acceptedNationally": false },
+      { "leader": "fadden_government", "base": "artisans", "approve": 32, "disapprove": 43, "undecided": 21, "unable": 4, "acceptedNationally": false },
+      { "leader": "fadden_government", "base": "better-off", "approve": 35, "disapprove": 44, "undecided": 18, "unable": 3, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "245959669",
+    "reason": "The April1943 national 58/33/9 government-performance wave already exists and is not duplicated. NSW63/30 and SA47/35 satisfaction/dissatisfaction are state cohorts; the party trend is 15→22 dissatisfied among Labour and26→44 among UAP/CP voters, not approval values for those bases.",
+    "url": "https://trove.nla.gov.au/newspaper/article/245959669",
+    "handoff": "demographics",
+    "quotes": [
+      "In N.S.W. the &quot;satisfied&quot; majority Is now 63 to 30, and In Victoria, Tasmania and W.A. only a few points lower. In S.A., however, It Is down to 47 to 35",
+      "In the past 10 months the nationwide &quot;dissatisfied&quot; vote has risen from 15 p.c. to 22 p.c. among Labor Party supporters, and from 26 p.c. to 44 p.c. among people who vote U.A.P. or Country Party."
+    ],
+    "rows": [
+      { "leader": "curtin_government", "base": "NSW", "approve": 63, "disapprove": 30, "acceptedNationally": false },
+      { "leader": "curtin_government", "base": "South Australia", "approve": 47, "disapprove": 35, "acceptedNationally": false },
+      { "leader": "curtin_government", "base": "Labour voters", "measure": "government-performance disapproval", "previousDisapprove": 15, "disapprove": 22, "acceptedNationally": false },
+      { "leader": "curtin_government", "base": "UAP-CP voters", "measure": "government-performance disapproval", "previousDisapprove": 26, "disapprove": 44, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "49327398",
+    "reason": "The complete national May1947 government rating remains42/47/11 from the existing source. Only the age cohorts are new: 40-and-over37/52/11 and under-40 45/42/13 satisfied/dissatisfied/undecided. Neither cohort is nationalised or used to repair the national row.",
+    "url": "https://trove.nla.gov.au/newspaper/article/49327398",
+    "handoff": "demographics",
+    "quotes": [
+      "Average vote of the '40 and overs' is: 37 per cent, 'satisfied,' 52 per cent, 'dissatisfied,' 11 per cent, undecided.'",
+      "Average of those under 40: &mdash; 45 per cent, 'satisfied.' 42 per cent, 'dissatisfied,' and 13 per cent, undecided."
+    ],
+    "rows": [
+      { "leader": "chifley_government", "base": "40 and over", "approve": 37, "disapprove": 52, "undecided": 11, "acceptedNationally": false },
+      { "leader": "chifley_government", "base": "under 40", "approve": 45, "disapprove": 42, "undecided": 13, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "79614861",
+    "reason": "July1947 conditional leader-swap voting is not ordinary party primary, preferred PM or leader job approval. Labour voters were asked about switching to Liberal/Country if Menzies were removed (would10/perhaps8/would-not82); Liberal-Country voters about Labour if Chifley were removed (3/5/92). Later reweighted total-electorate categories remain separately based and are not converted into new survey waves.",
+    "url": "https://trove.nla.gov.au/newspaper/article/79614861",
+    "handoff": "demographics",
+    "quotes": [
+      "10 per cent, said they WOULD vote Liberal or Country Party if Mr. Menzies were not leader, 8 per cent, said PERHAPS they would vote Liberal or Country Party, and 82 per cent, said they would NOT vote Liberal or Country Party whether Mr. Menzies were leader or not.",
+      "Liberal and Country Party supporters, who represent 44 per cent of the electorate, answered: &mdash; 3 per cent said they WOULD vote Labour if Mr. Chiffey were not leader, 5 per cent said PERHAPS they would vote Labour, and 92 per cent said they would not vote Labour.",
+      "Of Labour and Independent Voters 6 per cent would vote Liberal/Cp if Menzies not leader. 4 per cent Blight vote Liberal/ CP, .46 per cent would not change. Of Liberal-Country Voters 1 per cent would vote Labour if Chifley not leader, 2 per cent might vote Labour, 41 per cent would not change."
+    ],
+    "rows": [
+      { "question": "conditional vote if Menzies removed", "base": "Labour voters", "would": 10, "perhaps": 8, "wouldNot": 82, "acceptedNationally": false },
+      { "question": "conditional vote if Chifley removed", "base": "Liberal-Country voters", "would": 3, "perhaps": 5, "wouldNot": 92, "acceptedNationally": false },
+      { "question": "reweighted total-electorate presentation", "base": "Labour and Independent voters", "would": 6, "perhaps": 4, "wouldNot": 46, "acceptedNationally": false },
+      { "question": "reweighted total-electorate presentation", "base": "Liberal-Country voters", "would": 1, "perhaps": 2, "wouldNot": 41, "acceptedNationally": false }
+    ]
+  },
+  {
+    "articleId": "202117005",
+    "reason": "The ALP-only 39-per-cent preference for Howard over Crean is explicitly subgroup evidence. It is not merged with the separate all-voter Crean21 one-sided preferred-PM reading and cannot supply Howard's missing all-voter endpoint.",
+    "url": "https://trove.nla.gov.au/newspaper/article/202117005",
+    "quote": "Even more mindboggling was the result that, when you look just at ALP voters, 39% still prefer Howard over their own leader.",
+    "handoff": "demographics",
+    "rows": [{ "base": "ALP voters", "candidate": "john_howard", "measure": "preferred-pm over own leader", "share": 39, "acceptedNationally": false }]
+  }
+]

@@ -157,9 +157,64 @@ export function historicalWaveFromEvidence(entry, result, capture, bounds) {
   return { poll: p, evidence: { primary: primarySourceId, supplementary: cross.sources, reportedPublication: cross.published, ...(c.chronologyReview ? { chronologyReview: c.chronologyReview } : {}) } };
 }
 
+function historicalEnrichmentFromEvidence(entry, result, capture, D) {
+  const c = fromQuotedResult(entry, result);
+  const detail = c.enrichment || {};
+  assert(actualISODate(c.date) && c.cycle === entry.cycle && c.firm === entry.firm, `${entry.date}: malformed enrichment target`);
+  const existing = (D.cyclePolls[c.cycle] || []).filter((p) => p.date === c.date && p.firm === canonicalFirm(c.firm));
+  assert.equal(existing.length, 1, `${c.date}|${c.firm}: an enrichment needs exactly one represented wave`);
+  const target = existing[0];
+  const detailOnly = new Set(detail.detailOnly || []);
+  const precision = new Set(detail.primaryPrecision || []);
+  const changes = {};
+  for (const key of PARTY_KEYS) {
+    if (c[key] == null || detailOnly.has(key)) continue;
+    const current = target[key] ?? null;
+    if (precision.has(key)) {
+      assert(current != null && Math.abs(current - c[key]) <= 0.5, `${c.date}: ${key} precision change exceeds the existing rounding interval`);
+      if (current !== c[key]) changes[key] = c[key];
+      continue;
+    }
+    assert(current === c[key], `${c.date}|${c.firm}: ${key} ${c[key]} conflicts with the represented ${current}`);
+  }
+  const cross = combineQuotedMetadata(result, c);
+  const sample = cross.sample;
+  if (sample != null) {
+    assert(target.sample == null || target.sample === sample, `${c.date}: sample ${sample} conflicts with represented ${target.sample}`);
+    if (target.sample == null) changes.sample = sample;
+  }
+  if (detail.sample != null) assert.equal(detail.sample, sample, `${c.date}: enrichment sample disagrees with its verified source`);
+  if (detail.und != null) {
+    assert.equal(detail.und, c.raw?.und, `${c.date}: enrichment undecided lacks its printed raw figure`);
+    changes.und = detail.und;
+    changes.undBasis = detail.undBasis;
+  }
+  const primarySourceId = result.verifiedQuotes[0]?.id || entry.sources[0].id;
+  const source = capture.sources[primarySourceId];
+  assert(source, `${c.date}: enrichment source capture is missing`);
+  const published2pp = c.published2pp == null ? null : { alp: c.published2pp, lnp: c.pairedLnp ?? ROUND(100 - c.published2pp) };
+  if (published2pp) assert(Math.abs(published2pp.alp + published2pp.lnp - 100) < 0.05, `${c.date}: malformed published 2PP pair`);
+  const note = detail.note || "Direct source evidence attached to the already represented wave; no duplicate wave is created.";
+  return {
+    cycle: c.cycle, date: c.date, firm: canonicalFirm(c.firm), kind: "same-wave-enrichment",
+    dateBasis: c.dateBasis || null,
+    ...(Object.keys(changes).length ? { changes } : {}),
+    ...(published2pp ? { published2pp } : {}),
+    ...(detail.fieldwork ? { fieldwork: detail.fieldwork } : {}),
+    ...(detail.responseBasis ? { responseBasis: detail.responseBasis } : {}),
+    ...(detail.interviewedPeople != null ? { sampleScope: { interviewedPeople: detail.interviewedPeople, electors: detail.electorSample } } : {}),
+    ...(detailOnly.size ? { detailOnly: [...detailOnly] } : {}),
+    raw: Object.fromEntries(RAW_KEYS.filter((key) => c.raw?.[key] != null).map((key) => [key, c.raw[key]])),
+    sourceId: `historical-enrichment:${c.cycle}:${c.date}:${canonicalFirm(c.firm)}:${primarySourceId}`,
+    url: source.url,
+    sourceNote: `${source.title}, ${source.publisher}${source.published ? `, ${source.published}` : ""}. ${note} Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.`,
+    evidence: { primary: primarySourceId, supplementary: cross.sources, reportedPublication: cross.published },
+  };
+}
+
 export function assembleHistoricalWaves(results, capture, D, { refuseOnConflict = true } = {}) {
   const bounds = cycleBoundaries(D);
-  const waves = [], excluded = [], seen = new Set();
+  const waves = [], enrichments = [], excluded = [], seen = new Set();
   for (const result of results) {
     const entry = result.entry;
     try {
@@ -170,6 +225,13 @@ export function assembleHistoricalWaves(results, capture, D, { refuseOnConflict 
       }
       const cycleRows = D.cyclePolls[entry.cycle];
       if (!Array.isArray(cycleRows)) throw new Error(`${entry.date}: no existing cycle boundaries for ${entry.cycle}`);
+      if (entry.sources[0]?.candidate.enrichOnly) {
+        const enrichment = historicalEnrichmentFromEvidence(entry, result, capture, D);
+        if (seen.has(`enrichment|${enrichment.sourceId}`)) throw new Error("a duplicate same-wave enrichment is present");
+        enrichments.push(enrichment);
+        seen.add(`enrichment|${enrichment.sourceId}`);
+        continue;
+      }
       const wave = historicalWaveFromEvidence(entry, result, capture, bounds);
       if (seen.has(`${entry.cycle}|${wave.poll.date}|${wave.poll.firm}`)) throw new Error("a duplicate same-date house wave is present in the accepted evidence");
       const existing = cycleRows.filter((p) => p.date === wave.poll.date && p.firm === wave.poll.firm);
@@ -181,5 +243,5 @@ export function assembleHistoricalWaves(results, capture, D, { refuseOnConflict 
       seen.add(`${entry.cycle}|${wave.poll.date}|${wave.poll.firm}`);
     } catch (error) { excluded.push({ cycle: entry.cycle, date: entry.date, firm: entry.firm, reason: error.message, sources: entry.sources.map((s) => s.id) }); }
   }
-  return { waves, excluded };
+  return { waves, enrichments, excluded };
 }

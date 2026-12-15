@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1990-jul14-approval-only",
+      "articleId": "122300837",
+      "publicationDate": "1990-07-28",
+      "quotes": { "rating": "In the approval rating for the two leaders, Mr Hawke improved his position for the first time in a month by one point to record 44 per cent popularity. That compared to Dr Hewson's rating of 49 per cent, a drop of one point.", "method": "Conducted on the weekends of July 7 and July 14", "sample": "The poll of 2371 voters" },
+      "evidence": ["rating", "method", "sample"],
+      "defaults": { "type": "approval", "date": "1990-07-14", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2371, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["July 7 and July 14"], "note": "Morgan 7 and 14 July 1990 poll n=2371. Hawke approval44, Hewson approval49 only; disapproval and undecided are blank because no values are printed." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 44 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 49 }
+      ]
+    },
+    {
+      "id": "morgan-1990-oct21-ppm-and-ratings",
+      "articleId": "122321254",
+      "publicationDate": "1990-11-03",
+      "quotes": { "ppm": "The Morgan Gallup poll published in The Bulletin magazine on Wednesday showed 43 per cent of 2203 voters polled on the weekends of October 13-14 and October 20-21 preferred Dr Hewson as Prime Minister to Mr Hawke on 41 per cent.", "ratings": "Mr Hawke's general disapproval rating among voters rose five percentage points to 57 per cent, with 34 per cent approving, while Dr Hewson's disapproval rating dropped one point to 23 per cent and his approval rating rose one point to 51 per cent." },
+      "evidence": ["ppm", "ratings"],
+      "defaults": { "date": "1990-10-21", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2203, "baseAnchor": ["voters"], "measureAnchor": ["preferred"], "dateAnchor": ["October 20-21"], "note": "Morgan poll on 13-14 and 20-21Oct1990, n=2203. Dr Hewson is preferred Prime Minister43 to Hawke41, stored incumbent-first Hawke41/Hewson43. Approval/disapproval Hawke34/57, Hewson51/23; no remainder is derived." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 41, "share_opposition": 43 },
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 34, "disapprove": 57 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 51, "disapprove": 23 }
+      ]
+    },
+    {
+      "id": "morgan-1991-mar-apr-partial-ratings",
+      "articleId": "122358194",
+      "publicationDate": "1991-04-20",
+      "quotes": { "ratings": "Both the Prime Minister, Bob Hawke, and the Leader of the Opposition, John Hewson, made small gains in their personal approval ratings &mdash; Mr Hawke up,one points to 41 per cent and Dr Hewson up one point to 47 per cent. Just over half expressed disapproval of Mr Hawke's performance while only 30 per cent were disappointed in Dr Hewson.", "method": "In federal politics, a poll of 2157 voters conducted in late March-early April" },
+      "evidence": ["ratings", "method"],
+      "defaults": { "type": "approval", "date": "1991-04-15", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2157, "pollster": "Morgan Gallup", "date_basis": "printed-month", "baseAnchor": ["voters"], "measureAnchor": ["approval ratings"], "dateAnchor": ["late March-early April"], "note": "Morgan late March/early April 1991 federal poll of 2,157 voters. Hawke approval41, Hewson approval47 plus explicit Hewson disapproval30. Hawke's disapproval is only described as 'just over half'; no numeric value is invented." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 41 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 47, "disapprove": 30 }
+      ]
+    },
+    {
+      "id": "morgan-1991-apr21-ppm-only",
+      "articleId": "122359978",
+      "publicationDate": "1991-05-04",
+      "quotes": { "ppm": "In the preferred-prime minister stakes, Mr Hawke was level pegging with Dr Hewson, as both men were nominated by 43 per cent of respondents as their preferred choice. This was the first time in seven polls that Mr Hawke had not led Dr Hewson.", "method": "The national poll of 2417 voters was conducted on the weekends of April 13 to 14 and 20 to 21." },
+      "evidence": ["ppm", "method"],
+      "defaults": { "date": "1991-04-21", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2417, "baseAnchor": ["respondents"], "measureAnchor": ["preferred choice"], "dateAnchor": ["weekends of April 13 to 14 and 20 to 21"], "note": "Morgan poll on 13-14 and 20-21Apr1991, n=2417, preferred-PM-only addition Hawke43/Hewson43. The corresponding Hawke37/Hewson49 approval is already in origin/main so no duplicate approval row is created." },
+      "rows": [{ "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 43, "share_opposition": 43 }]
+    },
+    {
+      "id": "morgan-1991-mid-may-full-leadership",
+      "articleId": "118147117",
+      "publicationDate": "1991-06-01",
+      "quotes": { "ppm": "However, Mr Hawke remained the more popular choice when voters weft: asked who would make a better prime minister. He led Dr Hewson by 44 perc.eflt to 41 per cent &mdash; the figures unchanged since the last poll &mdash; while 15 per cent of voters named someone other than either leader.", "ratings": "The Prime Minister's approval rating in the job was also the same, 36 per cent, although his disapproval rating rose one point to 55 per cent, and 9 per cent were undecided. Dr Hewson's approval rose'by a point to 49 per cent, with disapproval the same (29 per cent) and 22 per cent undecided." },
+      "evidence": ["ppm", "ratings"],
+      "defaults": { "date": "1991-05-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["better prime minister"], "dateAnchor": ["unchanged since the last poll"], "note": "Mid-May 1991 Morgan national poll. PPM incumbent-first Hawke44/Hewson41/other15; job ratings direct printed Hawke36/55/9 and Hewson49/29/22. Exact fieldwork days not supplied beyond mid-May." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 44, "share_opposition": 41, "uncommitted": 15 },
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 36, "disapprove": 55, "undecided": 9 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 49, "disapprove": 29, "undecided": 22 }
+      ]
+    },
+    {
+      "id": "morgan-1991-jun02-ppm-and-partial-approvals",
+      "articleId": "118150872",
+      "publicationDate": "1991-06-15",
+      "quotes": { "ppm": "Mr Hawke has also increased his lead in the preferred prime minister stakes to a healthy 48-40 point lead. Dr Hewson has now been preferred by 40 or 41 per cent of Morgan samples since April. Twelve per cent of those polled were unable to give an opinion.", "ratings": "The fortunes of the parties were mirrored in approval ratings for their respective leaders as Mr Hawke saw his rating rise to 44 per cent and the Leader of the Opposi-tion, John Hewson, saw his fall to 46 per cent.", "sample": "a survey of 3091 voters over May 25-26 and June 1-2" },
+      "evidence": ["ppm", "ratings", "sample"],
+      "defaults": { "date": "1991-06-02", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 3091, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["June 1-2"], "note": "Morgan poll over 25-26 May and 1-2 June 1991 n=3091. Preferred PM Hawke48/Hewson40/unable-to-give-opinion12; approval endpoints Hawke44 Hewson46 only, no disapproval inferred." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 48, "share_opposition": 40, "uncommitted": 12 },
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 44 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 46 }
+      ]
+    },
+    {
+      "id": "morgan-1991-oct20-leadership",
+      "articleId": "122388141",
+      "publicationDate": "1991-11-02",
+      "quotes": { "ratings": "The bad news for Dr Hewson is that his disapproval rating has reached an all-time high, but a 40 per cent disapproval still looks good compared to Bob Hawkc's whose disapproval rating reached 53 per cent. Dr Hewson's approval rating is 44 per cent, down one percentage point, and Mr Hawke's approval has dropped three percentage points to 38 per cent. Mr Hawke also lost points on the question of who would make a better prime minister, dropping to 46 per cent, although he still leads Dr Hewson in this arep. Dr Hewson remained steady on 39 per cent Fifteen per cent of voters nominated other politicians as better prime-ministerial prospects.", "method": "The poll canvassed ftie opinion of 2346 voters who were interviewed on the weekends of October 12 to 13 and 19 to 20." },
+      "evidence": ["ratings", "method"],
+      "defaults": { "date": "1991-10-20", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2346, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["weekends of October 12 to 13 and 19 to 20"], "note": "Morgan poll on 12-13 and 19-20Oct1991 n=2346. Hawke approval38/disapprove53, Hewson approval44/disapprove40. PPM Hawke46/Hewson39/other15; VI-by-sex detail belongs to demographics, not this import. Corrects no pre-existing figure." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 38, "disapprove": 53 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 44, "disapprove": 40 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 46, "share_opposition": 39, "uncommitted": 15 }
+      ]
+    },
+    {
+      "id": "morgan-1991-nov03-ppm-and-partial-disapproval",
+      "articleId": "122391117",
+      "publicationDate": "1991-11-16",
+      "quotes": { "ppm": "Mr Hawke remains the preferred prime min ister, however, but Dr Hewson has narrowed the gap with Mr Hawke, polling one percentage point lower in this area than last month. Dr Hewson is steady on 39 per cent, Mr Hawke is on 45 per cent.", "ratings": "The latest Bulletin Morgan Gallop poll shows that approval for both Bob Hawke and the Leader of the Opposition, John Hewson, have reached their lowest level for the year, with Mr Hawke's disapproval on 55 per cent and Dr Hewson's at 41 per cent.", "method": "The poll was conducted among 2339 electors interviewed face-to-face Australia-wide on October 26 and 27 and November 2 and 3." },
+      "evidence": ["ppm", "ratings", "method"],
+      "defaults": { "date": "1991-11-03", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2339, "baseAnchor": ["electors"], "measureAnchor": ["preferred prime min"], "dateAnchor": ["November 2 and 3"], "note": "Morgan 26-27Oct and 2-3Nov1991 n=2339 nationwide. PPM Hawke45/Hewson39; only the disapproval endpoints Hawke55 Hewson41 are added here, not the approval fields already complete in other tables. No extra values computed." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 45, "share_opposition": 39 },
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "disapprove": 55 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "disapprove": 41 }
+      ]
+    },
+    {
+      "id": "morgan-1991-nov17-ppm-leadership-and-damaged-hewson-approval",
+      "articleId": "122394064",
+      "publicationDate": "1991-11-30",
+      "quotes": { "ratings": "The poll, in which 3079 electors throughout Australia were interviewed facc-to-facc on the weekends of Novcnibbr 9-10 and 16-17 found also that support fpr the major parties was virtually unchanged from the previous fortnight.", "ppm": "Mr Hawke increased his preferred prime minister lead with 47 per cent (up two percentage points) opting for hin1 over others. Thirty-eight per cent named Dr Hewson and 15 per cent chose other.; or were unable to say.", "hawke": "Mr Hawke's disapproval rating was steady on 55 per cent, with an approval rating of 36 per cent and an undent&quot;.1 vote of 9 per cent.", "hewson": "Dr Hewson's approval rating was do\\} ii one percentage point to a new low of SO per cent, with his disapproval ratihg steady on 41 per cent and 19 per cent undecided.", "labor": "He was found to be down six piynts sincc the poll was last conducted in June to &bull;'31 percent, a far cry from his halcyon days of 72 per cent preference in April 1984. Paul Keating has meanwhile received encouraging news &mdash; his rating as preferred prime minister has climbed six points to 20 per cent sincc the last pott wns taken in June. Mr Keating is Mr Hawke's nearestfiyal, but still lags 11 percentage points behind him. 1990." },
+      "evidence": ["ratings", "ppm", "hawke", "hewson", "labor"],
+      "defaults": { "date": "1991-11-17", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 3079, "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["Novcnibbr 9-10 and 16-17"], "note": "Morgan 9-10/16-17Nov1991 poll n=3079. PPM Hawke47/Hewson38/other15. Hawke job36/55/9. Hewson disapproves41 and undecided19 only; OCR approval SO stays unresolved not corrected to50. Separate special current-Labor-leader preference: Hawke31 Keating20, not PPM." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 47, "share_opposition": 38, "uncommitted": 15 },
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 36, "disapprove": 55, "undecided": 9 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "disapprove": 41, "undecided": 19 },
+        { "type": "approval", "leader": "bob_hawke", "role": "party", "measure": "party-leader-choice", "base": "all", "approve": 31, "evidence": ["labor"] },
+        { "type": "approval", "leader": "paul_keating", "role": "party", "measure": "party-leader-choice", "base": "all", "approve": 20, "evidence": ["labor"] }
+      ]
+    }
+  ]
+}

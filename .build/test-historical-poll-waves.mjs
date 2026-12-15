@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { insertHistoricalManifest, generateHistoricalManifest, CYCLES } from "./assimilate-historical-poll-waves.mjs";
 import { validate } from "./newtracker/validate.mjs";
+import { curateCandidate } from "./historical-curation.mjs";
 
 const base = () => {
   const out = { cyclePolls: { 1969: [{ date: "1969-10-25", firm: "Election" }] } };
@@ -77,16 +78,38 @@ const missingRawErrors = validate(changedRawBasis(undefined)).errors;
 assert(missingRawErrors.some(e => e.type === "und-basis" && /raw undecided share/.test(e.detail)), "missing raw evidence returns a basis error, not an exception");
 const missingRawMajorErrors = validate(changedRawBasis({ alp: 50, oth: 40, und: 10 })).errors;
 assert(missingRawMajorErrors.some(e => e.type === "und-basis" && /both reported raw major-party shares/.test(e.detail)), "a raw basis cannot borrow a missing major from the allocated row");
+const chronologyCandidate = {
+  date: "1971-03-07", dateStart: null,
+  source: { quote: "separate poll-specific timing" },
+};
+const anopChronology = curateCandidate({ ...chronologyCandidate, firm: "ANOP" }, "trove-The-Canberra-Times-1971-08-31-110671548");
+assert.equal(anopChronology.date, "1971-03-07", "the ANOP report's March dismissal comparison must not inherit the Gallup re-dating");
+assert.equal(anopChronology.dateStart, null);
+const gallupChronology = curateCandidate({ ...chronologyCandidate, firm: "Gallup" }, "trove-The-Canberra-Times-1971-08-31-110671548");
+assert.equal(gallupChronology.date, "1971-08-08");
+assert.equal(gallupChronology.dateStart, "1971-08-07");
 const auditDoc = JSON.parse(fs.readFileSync(".build/historical-poll-src/native-cell-quote-audit.json", "utf8"));
 const hashOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 assert.equal(actualManifest.schema, 1);
-assert.equal(actualManifest.waves.length, 66);
-assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-08-08:ANOP").length, 1);
+assert.equal(actualManifest.waves.length, 71);
+assert(currentPolls.cyclePolls["1990"].some(row => row.sourceId === "historical:1990:1989-10-08:Morgan"), "recovered 1989 wave is actually present in the live cycle");
+assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-03-07:ANOP").length, 1);
+assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-08-08:ANOP").length, 0);
+const recoveredWaveIds = new Set([
+  "historical:1987:1985-12-15:Gallup",
+  "historical:1990:1989-09-24:Morgan",
+  "historical:1990:1989-10-22:Morgan",
+  "historical:1993:1992-01-05:Morgan",
+]);
 for (const wave of actualManifest.waves) {
   const p = wave.poll, key = Number(p.sourceId.split(":")[1]);
   assert(CYCLES.includes(key), `${p.sourceId}: outside the requested fourteen cycles`);
   assert(p.date < currentPolls.cyclePolls[key].find(r => r.firm === "Election").date, `${p.sourceId}: excluded response wave`);
   const row = currentPolls.cyclePolls[key].find(r => r.sourceId === p.sourceId);
+  if (!row) {
+    assert(recoveredWaveIds.has(p.sourceId), `${p.sourceId}: only the source-verified recovered wave may await insertion`);
+    continue;
+  }
   assert.deepStrictEqual(row, p, `${p.sourceId}: canonical row differs from its verified manifest`);
   if (p.raw?.und != null) assert.equal(p.und, p.raw.und, `${p.sourceId}: raw undecided lost`);
   if (p.dateApprox) {
@@ -94,6 +117,51 @@ for (const wave of actualManifest.waves) {
     assert(p.tppEra, `${p.sourceId}: approximate date used as exact without a supported era vector`);
   }
 }
+const waveAt = (sourceId) => {
+  const wave = actualManifest.waves.find((entry) => entry.poll.sourceId === sourceId);
+  assert(wave, `${sourceId}: exact recovered wave present`);
+  return wave;
+};
+const anopWave = waveAt("historical:1972:1971-03-07:ANOP");
+const beforeAnopCorrection = structuredClone(currentPolls);
+const anopIndex = beforeAnopCorrection.cyclePolls["1972"].findIndex(p => p.sourceId === anopWave.poll.sourceId);
+assert(anopIndex >= 0, "the corrected ANOP wave is present in the live cycle");
+Object.assign(beforeAnopCorrection.cyclePolls["1972"][anopIndex], {
+  date: "1971-08-08", dateStart: "1971-08-07",
+  sourceId: "historical:1972:1971-08-08:ANOP",
+});
+const numericChangeFixture = structuredClone(beforeAnopCorrection);
+const identityReport = insertHistoricalManifest(beforeAnopCorrection, actualManifest);
+assert.deepEqual(identityReport.reidentified, [{ from: "historical:1972:1971-08-08:ANOP", to: anopWave.poll.sourceId }]);
+assert.equal(beforeAnopCorrection.cyclePolls["1972"].filter(p => p.firm === "ANOP").length, 1);
+assert.deepStrictEqual(beforeAnopCorrection.cyclePolls["1972"].find(p => p.firm === "ANOP"), anopWave.poll);
+const alteredAnop = structuredClone(actualManifest);
+alteredAnop.waves.find(w => w.poll.sourceId === anopWave.poll.sourceId).poll.alp += 1;
+assert.throws(() => insertHistoricalManifest(numericChangeFixture, alteredAnop), /identity correction cannot change any vote, sample or raw figure/);
+const imageWave = waveAt("historical:1993:1992-01-05:Morgan");
+assert.equal(imageWave.evidence.primary, "trove-The-Canberra-Times-1992-01-15-118164139", "the wave retains its primary Trove article evidence");
+assert.deepEqual([imageWave.poll.date, imageWave.poll.dateStart, imageWave.poll.alp, imageWave.poll.lnp, imageWave.poll.dem, imageWave.poll.oth, imageWave.poll.sample ?? null], ["1992-01-05", "1992-01-03", 35, 49, 7, 9, null]);
+assert.equal(imageWave.raw?.und, undefined, "the illustrated table has no undecided value");
+assert.equal(hashOf("data/historical-polls/reports/trove-118164139-native.pdf"), "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3");
+const decemberGallup = waveAt("historical:1987:1985-12-15:Gallup").poll;
+assert.deepEqual(
+  { date: decemberGallup.date, start: decemberGallup.dateStart, firm: decemberGallup.firm, alp: decemberGallup.alp, lnp: decemberGallup.lnp, oth: decemberGallup.oth, sum: decemberGallup.sum, primaryOnly: decemberGallup.primaryOnly },
+  { date: "1985-12-15", start: "1985-12-07", firm: "Gallup", alp: 50, lnp: 40, oth: null, sum: 90, primaryOnly: true },
+);
+assert.equal(decemberGallup.sample, undefined, "unprinted December Gallup sample is not supplied");
+assert.match(decemberGallup.sourceNote, /first two weekends of December 1985.*does not name Morgan Gallup or McNair Anderson/);
+const septemberMorgan = waveAt("historical:1990:1989-09-24:Morgan").poll;
+assert.deepEqual(
+  { date: septemberMorgan.date, start: septemberMorgan.dateStart, alp: septemberMorgan.alp, lnp: septemberMorgan.lnp, dem: septemberMorgan.dem, oth: septemberMorgan.oth, sample: septemberMorgan.sample, raw: septemberMorgan.raw },
+  { date: "1989-09-24", start: "1989-09-16", alp: 43.5, lnp: 42.5, dem: 10, oth: 4, sample: 2266, raw: { alp: 43.5, lnp: 42.5, dem: 10, oth: 4 } },
+);
+assert.match(septemberMorgan.sourceNote, /16–17 and 23–24 September.*not a continuous nine-day interviewing claim/);
+const octoberMorgan = waveAt("historical:1990:1989-10-22:Morgan").poll;
+assert.deepEqual(
+  { date: octoberMorgan.date, start: octoberMorgan.dateStart, alp: octoberMorgan.alp, lnp: octoberMorgan.lnp, dem: octoberMorgan.dem, oth: octoberMorgan.oth, sample: octoberMorgan.sample, raw: octoberMorgan.raw },
+  { date: "1989-10-22", start: "1989-10-14", alp: 41, lnp: 46, dem: 9, oth: 4, sample: 2614, raw: { alp: 41, lnp: 46, dem: 9, oth: 4 } },
+);
+assert.match(octoberMorgan.sourceNote, /14–15 and 21–22 October.*Queensland and British tables.*not national inputs/);
 const agb = actualManifest.waves.find(w => w.poll.date === "1990-02-17" && w.poll.firm === "AGB McNair");
 assert(agb, "the separate AGB McNair wave is retained");
 const agbSource = actualManifest.sources.find(s => s.id === agb.evidence.primary);
@@ -102,7 +170,7 @@ assert(agb.poll.sourceNote.startsWith("Verified native-report excerpts — AGB M
 assert.match(agb.poll.url, /AGB-McNair|AGB_McNair/);
 assert.equal(agb.poll.oth, null, "no residual Other for the AGB wave");
 assert.equal(agb.poll.primaryOnly, true, "the partial AGB primary never acquires an inferred two-party share");
-const required = new Set(actualManifest.waves.flatMap(w => [w.evidence.primary, ...w.evidence.supplementary || []]));
+const required = new Set([...actualManifest.waves, ...actualManifest.enrichments].flatMap(w => [w.evidence.primary, ...w.evidence.supplementary || []]));
 assert.deepStrictEqual(actualManifest.sources.map(s => s.id).sort(), [...required].sort());
 for (const source of actualManifest.sources) {
   assert.equal(hashOf(source.local), source.sha256, `${source.id}: self-hosted source hash`);
@@ -116,12 +184,64 @@ for (const source of actualManifest.sources) {
     }
   }
 }
+assert.equal(actualManifest.enrichments.length, 13);
+assert.equal(new Set(actualManifest.enrichments.map(e => e.sourceId)).size, 13);
+const enrichmentAt = (date, firm = "Morgan") => {
+  const result = actualManifest.enrichments.find(e => e.date === date && e.firm === firm);
+  assert(result, `${date}|${firm}: recovered enrichment present`);
+  return result;
+};
+assert.deepEqual(enrichmentAt("1971-11-15").responseBasis, { answeredBallots: 94, unansweredBallots: 6, undecidedFiled: false, note: "94% of ballots were answered; the unanswered residue is not relabelled as a printed undecided share" });
+assert.equal(enrichmentAt("1972-02-15").responseBasis.answeredBallots, 92);
+assert.deepEqual(enrichmentAt("1973-02-15").changes, { sample: 1770, und: 4, undBasis: "decided" });
+assert.deepEqual(enrichmentAt("1973-02-15").sampleScope, { interviewedPeople: 2073, electors: 1770 });
+assert.equal(enrichmentAt("1989-08-06").changes.sample, 1144);
+assert.deepEqual(enrichmentAt("1989-08-06").fieldwork, { start: "1989-08-05", end: "1989-08-06", basis: "printed 5–6 August single weekend" });
+assert.match(enrichmentAt("1989-08-06").sourceNote, /Liberal 38 and National 7/);
+assert.equal(enrichmentAt("1989-09-06").changes.alp, 43.5);
+assert.deepEqual(enrichmentAt("1989-09-06").fieldwork.days, ["1989-09-02", "1989-09-09"]);
+assert.equal(enrichmentAt("1989-11-01").changes.sample, 2499);
+assert.equal(enrichmentAt("1989-11-01").detailOnly[0], "dem");
+assert.deepEqual(enrichmentAt("1989-11-01").fieldwork.days, ["1989-10-28", "1989-10-29", "1989-11-04", "1989-11-05"]);
+assert.equal(enrichmentAt("1989-11-01").raw.oth, undefined, "OCR-damaged Other is left unfilled");
+assert.match(enrichmentAt("1989-11-01").sourceNote, /Others is retained as OCR 'S per cent', unresolved and null/);
+assert.equal(enrichmentAt("1989-11-15").changes.sample, 2167);
+assert.equal(enrichmentAt("1989-11-15").detailOnly[0], "dem");
+assert.equal(enrichmentAt("1989-11-15").raw.oth, undefined, "unprinted Other is not inferred as a residual");
+assert.deepEqual(enrichmentAt("1992-08-26").published2pp, { alp: 51, lnp: 49 });
+assert.deepEqual(enrichmentAt("1992-10-07").published2pp, { alp: 49, lnp: 51 });
+assert.deepEqual(enrichmentAt("1992-11-18").published2pp, { alp: 53, lnp: 47 });
+assert.equal(enrichmentAt("1992-11-18").changes.sample, 3245);
+assert.deepEqual(enrichmentAt("1992-11-18").fieldwork, { start: "1992-11-14", end: "1992-11-22", basis: "printed 14–15 and 21–22 November weekends" });
+assert.deepEqual(enrichmentAt("1993-01-09").published2pp, { alp: 51, lnp: 49 });
+assert.deepEqual(enrichmentAt("1993-01-27").published2pp, { alp: 52.5, lnp: 47.5 });
+assert.equal(enrichmentAt("1993-01-27").changes.sample, 2513);
+const anopPublished = enrichmentAt("1977-12-02", "ANOP");
+assert.deepEqual(anopPublished.published2pp, { alp: 49, lnp: 51 }, "National Times preferred vote is Coalition 51/Labor 49, never reversed");
+const anopTarget = currentPolls.cyclePolls["1977"].find(p => p.date === "1977-12-02" && p.firm === "ANOP");
+assert.equal(anopTarget.tpp_alp, 49.6, "existing model-implied ANOP value remains separately stored");
+assert.equal(anopTarget.tppEra, "1975");
+for (const id of ["102003260", "102007983", "110879239", "102185897", "102188641", "110576294", "110620248", "102003633", "118149112", "127198931"]) {
+  const held = actualManifest.excluded.find(e => (e.sources || []).some(s => s.endsWith(id)));
+  assert(held, `${id}: deliberate source-backed hold present`);
+  assert(held.reason.length > 40, `${id}: hold explains the unresolved source/date/scope dimension`);
+}
 const recreated = generateHistoricalManifest(currentPolls, { writeNativeProofs: false });
 assert.deepStrictEqual(recreated, actualManifest, "deterministic replay must reproduce the exact current manifest");
-const replay = insertHistoricalManifest(currentPolls, actualManifest);
-assert.deepEqual(replay.changed, []);
-assert.equal(replay.identical.length, actualManifest.waves.length);
+const pollsBytesBefore = fs.readFileSync("data/polls.json");
+// Admit the new rows to a copy without them, independently of replay against
+// the live store, which may already contain all four.
+const beforeRecovery = structuredClone(currentPolls);
+for (const [year, rows] of Object.entries(beforeRecovery.cyclePolls))
+  beforeRecovery.cyclePolls[year] = rows.filter(row => !recoveredWaveIds.has(row.sourceId));
+assert(beforeRecovery.cyclePolls["1993"].every(p => p.sourceId !== "historical:1993:1992-01-05:Morgan"), "image-backed wave is absent from the replay baseline");
+const replay = insertHistoricalManifest(beforeRecovery, actualManifest);
+assert.deepEqual(replay.changed, [...recoveredWaveIds].sort(), "only the four source-verified recovered waves join the otherwise historical baseline");
+assert.equal(replay.identical.length, 67, "all previous historical rows are byte-identical before applying the four new rows");
+assert.deepEqual(insertHistoricalManifest(currentPolls, actualManifest).changed, [], "live insertion is idempotent after the recovered waves land in memory");
+assert.equal(insertHistoricalManifest(currentPolls, actualManifest).identical.length, actualManifest.waves.length);
 assert(actualManifest.excluded.some(e => e.date === "2004-09-07" && /publication/.test(e.reason)), "publication-only Galaxy 7 September must remain excluded");
 assert(actualManifest.excluded.some(e => e.date === "1974-04-25" && /Senate/.test(e.reason)), "House/Senate duplicate conflict must remain held");
+assert(fs.readFileSync("data/polls.json").equals(pollsBytesBefore), "verifier never applies recovered rows to data/polls.json");
 console.log("Historical manifest: insertion idempotency, legacy preservation, partial rows, undecided and date guards passed.");
-console.log(`Live proof: ${actualManifest.waves.length} rows, ${actualManifest.sources.length} retained source groups, exact deterministic replay`);
+console.log(`Live proof: ${actualManifest.waves.length} rows, ${actualManifest.enrichments.length} enrichments, ${actualManifest.sources.length} retained source groups, exact deterministic replay`);

@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1995-jun-preferred-pm-only",
+      "articleId": "127528758",
+      "publicationDate": "1995-06-05",
+      "quotes": { "method": "Prime Minister Paul Keating has overtaken Opposition Leader John Howard as preferred prime minister, according to the latest Morgan poll.", "ppm": "Mr Keating was preferred prime minister by 45 per cent of voters, an increase of 2 per cent, while Mr Howard was preferred by 43 per cent of voters, a fall of 3 per cent." },
+      "evidence": ["method", "ppm"],
+      "defaults": { "date": "1995-06-05", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["preferred prime minister"], "dateAnchor": ["latest Morgan poll"], "note": "Latest Morgan poll reported 5 June 1995: PPM Keating45/Howard43 only. It has no printed disapproval/uncommitted leader figures or exact days beyond report date." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 45, "share_opposition": 43 }]
+    },
+    {
+      "id": "morgan-1995-aug28-preferred-pm-only",
+      "articleId": "130560395",
+      "publicationDate": "1995-08-28",
+      "quotes": { "ppm": "But despite losing two points to Mr Keating, whose rating rose to 43 per cent, Mr How-ard remained the preferred prime minister with 45 per cent opting for him." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1995-08-28", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["per cent"], "measureAnchor": ["preferred prime minister"], "dateAnchor": [], "note": "Morgan poll issued 28 Aug 1995. Howard45/Keating43 stored incumbent-first Keating43/Howard45. No alignment to 1995 Nov or September waves by primary swindles." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 43, "share_opposition": 45 }]
+    },
+    {
+      "id": "morgan-1995-sept-preferred-pm-only",
+      "articleId": "127283632",
+      "publicationDate": "1995-09-25",
+      "quotes": { "ppm": "Paul Keating's fortunes in the preferred prime ministerial stakes jumped by 2 per cent to 43 per cent while John Howard's declined 1 per cent to 45." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1995-09-25", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["stakes"], "measureAnchor": ["preferred prime ministerial stakes"], "dateAnchor": ["preferred prime ministerial stakes"], "note": "Bulletin Morgan poll released in the week of 25 Sep 1995. Howard45/Keating43 preferred-PM only, source quote verbatim. Uncommitted PPM residues stay unprinted." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 43, "share_opposition": 45 }]
+    },
+    {
+      "id": "bulletin-1995-nov-keating-only-unbranded",
+      "articleId": "130573202",
+      "publicationDate": "1995-11-27",
+      "quotes": { "ppm": "The latest Bulletin poll, issued last night, shows the Government, on 46 points, still eight points behind the Opposition on 54. Mr Keating, with 46 per cent, is two points up on, Mr Howard as preferred prime minister." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1995-11-27", "date_basis": "publication-week", "pollster": "The Bulletin (pollster not named)", "baseAnchor": ["poll"], "measureAnchor": ["preferred prime minister"], "dateAnchor": ["issued last night"], "note": "The Bulletin poll issued 27 Nov 1995. Keating PPM 46 as printed, but Howard's endpoint is NOT printed; the two-point-lead wording cannot be used to solve one candidate's missing value. Pollster not named, so do not relabel to Morgan. Raw only." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 46, "share_opposition": "", "partial": true }]
+    },
+    {
+      "id": "morgan-1995-mar-partial-approvals",
+      "articleId": "127517547",
+      "publicationDate": "1995-03-13",
+      "quotes": { "rating": "The Morgan poll, to be published in The Bulletin magazine this week, shows Mr Howard's approval rating fell by four percentage points since the last poll, down to 53 per cent. However, he still rated more highly than Mr Keating, whose approval rating rose by one point to 34 per cent." },
+      "evidence": ["rating"],
+      "defaults": { "type": "approval", "date": "1995-03-13", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["rating"], "measureAnchor": ["approval rating"], "dateAnchor": ["The Morgan poll"], "note": "Morgan poll in the week of 13Mar1995. Keating approval34, Howard approval53. These endpoints are preserved even with contradictory current 2PP chronology claims; no leader reading is deleted or redated by a VI disagreement. Disapproval not printed." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 34 },
+        { "leader": "john_howard", "role": "opposition", "approve": 53 }
+      ]
+    },
+    {
+      "id": "morgan-1995-july-partial-preferred-pm",
+      "articleId": "128285108",
+      "publicationDate": "1995-07-03",
+      "quotes": { "ppm": "John Howard has also managed to take the lead as preferred Prime Minister, up 1 per cent to 45 per cent compared with Prime Minister Paul Keating's drop of 2 per cent to 42 per cent." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1995-07-03", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["per cent"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": [], "note": "Bulletin Morgan poll reported 3 July 1995. Howard45/Keating42, incumbent-first columns share_pm42 and opposition45. Distinct 2PP account remains independent of this PPM raw wave." },
+      "rows": [{"type":"ppm","candidate_pm":"paul_keating","candidate_opposition":"john_howard","share_pm":42,"share_opposition":45}]
+    },
+    {
+      "id": "morgan-1995-aug14-pref-pm-only",
+      "articleId": "130557462",
+      "publicationDate": "1995-08-14",
+      "quotes": { "method": "The federal Labor Party has suffered a slump 1n support with Prime Minister Paul Keating falling behind Opposi-tion Leader John Howard in the preferred prime minister stakes, according to the latest Morgan poll.", "ppm": "Mr Keating lost his tempo-rary lead on Mr Howard, drop-ping 3 per cent to 41 per cent. Mr Howard picked up 4 per cent, taking him to 47 per cent" },
+      "evidence": ["method", "ppm"],
+      "defaults": { "date": "1995-08-14", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["poll"], "measureAnchor": ["preferred prime minister"], "dateAnchor": ["latest Morgan poll"], "note": "Latest Morgan poll reported 14 Aug 1995. PPM Howard47/Keating41, no approval rows and no made-up no-decision figure. Stored incumbent-first like existing Trove PPM schema." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 41, "share_opposition": 47 }]
+    },
+    {
+      "id": "reuters-1995-sept-composite-unassigned-ppm",
+      "articleId": "127280750",
+      "publicationDate": "1995-09-13",
+      "quotes": { "polls": "The analysis, prepared by Reuters, shows Government support is generally slipping, with the Opposition's lead over Labor in-creasing to nine in the latest surveys from seven previously.", "ppm": "Mr Howard also leads Prime Minister Paul Keating as preferred PM, with 48 per cent (up one point) to 39 per cent (un-changed)." },
+      "evidence": ["polls", "ppm"],
+      "defaults": { "date": "1995-09-15", "date_basis": "printed-month", "pollster": "Reuters composite (pollster not named)", "baseAnchor": ["surveys"], "measureAnchor": ["preferred PM"], "dateAnchor": ["latest surveys"], "note": "Reuters multi-poll analysis dated 13 Sep 1995. PPM Howard48/Keating39 only, pollster not assigned to any one house by inference. Do not fold this composite into Morgan or AGB; it remains a separate raw unidentified-house record." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 39, "share_opposition": 48 }]
+    }
+  ]
+}

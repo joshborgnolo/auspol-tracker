@@ -80,7 +80,35 @@ export function applyEarlyGallup(D, E) {
     const wanted = pollFor(w, E.sources);
     D.cyclePolls[w.cycle] ||= [];
     const target = D.cyclePolls[w.cycle];
-    if (w.action === "move") {
+    if (w.action === "supplementMirror") {
+      const prior = target.filter((p) => p.date === w.date && p.firm === w.firm);
+      if (prior.length !== 1) throw new Error(`${w.id}: a mirror supplement needs one exact unsourced row`);
+      if (sameWave(prior[0], wanted)) {
+        report.unchanged.push(w.id);
+      } else {
+        const expected = w.expectedExisting;
+        if (!expected || typeof expected !== "object") throw new Error(`${w.id}: a mirror supplement must declare the exact unsourced row it replaces`);
+        // Provenance-only action: canonical values and an existing source identity
+        // may not be changed. Missing raw/undecided evidence may be completed.
+        const immutable = ["date", "firm", "alp", "lnp", "dlp", "oth", "tppEra", "tpp_alp", "tpp_lnp"];
+        const allowed = new Set([...immutable, "dateApprox", "sample", "sourceId", "url", "sourceNote"]);
+        if (!expected || !Object.keys(expected).every(key => allowed.has(key))
+          || immutable.some(key => !Object.hasOwn(expected, key) || JSON.stringify(expected[key] ?? null) !== JSON.stringify(prior[0][key] ?? null) || JSON.stringify(expected[key] ?? null) !== JSON.stringify(wanted[key] ?? null)))
+          throw new Error(`${w.id}: mirror supplement must match the exact unsourced row and all canonical values`);
+        for (const key of ["dateApprox", "sample"])
+          if (JSON.stringify(expected[key] ?? null) !== JSON.stringify(prior[0][key] ?? null) || JSON.stringify(expected[key] ?? null) !== JSON.stringify(wanted[key] ?? null))
+            throw new Error(`${w.id}: mirror supplement changes ${key}`);
+        if (expected.sourceId != null || expected.url != null) throw new Error(`${w.id}: mirror supplement cannot declare an unrelated existing source`);
+        // New raw/undecided evidence may only fill an unsourced row's empty slots.
+        if (prior[0].sourceId || prior[0].url || prior[0].sourceNote) throw new Error(`${w.id}: existing source identity cannot be replaced`);
+        for (const key of ["raw", "und", "undBasis"]) {
+          const before = prior[0][key];
+          if (before != null && JSON.stringify(before) !== JSON.stringify(wanted[key] ?? null)) throw new Error(`${w.id}: mirror supplement cannot replace an existing ${key}`);
+        }
+        target.splice(target.indexOf(prior[0]), 1, wanted);
+        report.corrected.push({ id: w.id, before: prior[0], after: wanted });
+      }
+    } else if (w.action === "move") {
       const from = D.cyclePolls[w.fromCycle];
       if (!from) throw new Error(`${w.id}: missing source bucket ${w.fromCycle}`);
       const here = from.filter((p) => p.date === w.matchDate && p.firm === w.firm);

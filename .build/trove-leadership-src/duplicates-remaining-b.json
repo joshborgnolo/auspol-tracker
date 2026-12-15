@@ -1,0 +1,386 @@
+[
+  {
+    "id": "alias-127263422",
+    "articleId": "127263422",
+    "url": "https://trove.nla.gov.au/newspaper/article/127263422",
+    "publicationDate": "1994-12-31",
+    "reason": "Unnamed January 1994 Coalition-leader choice remains duplicate; no candidate-wave rekey. data/trove-leader-approval.csv 1994-01-15 Bishop 35 and Hewson 13, exact unknown base",
+    "rows": [
+      {
+        "date": "1994-01-15",
+        "measure": "party-leader-choice",
+        "base": "not printed",
+        "bronwyn_bishop": 35,
+        "john_hewson": 13
+      }
+    ],
+    "representedBy": "data/trove-leader-approval.csv 1994-01-15 Bishop 35 and Hewson 13, exact unknown base",
+    "scope": "Unnamed January 1994 Coalition-leader choice remains duplicate; no candidate-wave rekey.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/127263422.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-127263422.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-127263422.pdf"
+    },
+    "quotes": [
+      "One opinion poll found 35 per cent support for Bishop as Coalition leader against 13 per cent for Hewson.",
+      "Bronwyn Bishop rated higher than Paul Keating as preferred PM:"
+    ]
+  },
+  {
+    "id": "alias-128289260",
+    "articleId": "128289260",
+    "url": "https://trove.nla.gov.au/newspaper/article/128289260",
+    "publicationDate": "1995-07-24",
+    "reason": "Exact unchanged primary support row including movement-only context. data/trove-primary-vote.csv 1995-07-24 Bulletin-Morgan ALP 41/Coalition 51",
+    "rows": [
+      {
+        "date": "1995-07-24",
+        "measure": "primary support",
+        "base": "all respondents as currently stored",
+        "ALP": 41,
+        "Coalition": 51
+      }
+    ],
+    "representedBy": "data/trove-primary-vote.csv 1995-07-24 Bulletin-Morgan ALP 41/Coalition 51",
+    "scope": "Exact unchanged primary support row including movement-only context.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/128289260.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-128289260.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-128289260.pdf"
+    },
+    "quotes": [
+      "Mr Ferguson's political spirits will not be buoyed by this week's The Bulletin-Morgan poll which shows the ALP down two points to 41 per cent support and the Coalition up three points to 51 per cent."
+    ]
+  },
+  {
+    "id": "alias-130548975",
+    "articleId": "130548975",
+    "url": "https://trove.nla.gov.au/newspaper/article/130548975",
+    "publicationDate": "1995-05-08",
+    "reason": "Exact preferred-PM complement retains uncommitted blank; current primary is represented separately. data/trove-preferred-pm.csv 1995-04-26 Morgan Howard 46/Keating 42",
+    "rows": [
+      {
+        "date": "1995-04-26",
+        "measure": "preferred-pm",
+        "candidate_pm": "paul_keating",
+        "share_pm": 42,
+        "candidate_opposition": "john_howard",
+        "share_opposition": 46,
+        "uncommitted": null
+      }
+    ],
+    "representedBy": "data/trove-preferred-pm.csv 1995-04-26 Morgan Howard 46/Keating 42",
+    "scope": "Exact preferred-PM complement retains uncommitted blank; current primary is represented separately.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/130548975.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-130548975.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-130548975.pdf"
+    },
+    "quotes": [
+      "The Coalition has extended its lead over the Government, according to the latest Morgan opinion poll. Opposition Leader John Howard remains the preferred prime minister. Labor support dropped two percentage points to 37.5 per cent in the poll, while the Coalition's support rose one point to 47.5 per cent. Mr Howard's rating as preferred prime minister was steady at 46 per cent, but the rating of Prime Minister Paul Keating dropped one point to 42 per cent."
+    ]
+  },
+  {
+    "id": "alias-130557151",
+    "articleId": "130557151",
+    "url": "https://trove.nla.gov.au/newspaper/article/130557151",
+    "publicationDate": "1995-08-12",
+    "reason": "Primary and one-sided 2PP corroboration already represented, without inventing counterpart or fieldwork. trove-recovered-vi research corroboration: Morgan July primary 40.5/about45 and 2PP52",
+    "rows": [
+      {
+        "comparisonDate": "1995-07-19",
+        "measure": "primary corroboration plus one-sided2PP",
+        "ALP": 40.5,
+        "CoalitionPrimary": "around45",
+        "Coalition2PP": 52,
+        "ALP2PP": null
+      }
+    ],
+    "representedBy": "trove-recovered-vi research corroboration: Morgan July primary 40.5/about45 and 2PP52",
+    "scope": "Primary and one-sided 2PP corroboration already represented, without inventing counterpart or fieldwork.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/130557151.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-130557151.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-130557151.pdf"
+    },
+    "quotes": [
+      "The latest Morgan poll showed the Government's primary vote stuck at 40.5 per cent — up slightly over the previous two months but well below the 44.9 per cent with which it scraped back in, in March. 1993, when the economic picture was far less rosy. By comparison, the Coalition is keeping its primary vote around 45 per cent and its two-party preferred vote is at 52 per cent — more than sufficient to be elected."
+    ]
+  },
+  {
+    "id": "alias-130572679",
+    "articleId": "130572679",
+    "url": "https://trove.nla.gov.au/newspaper/article/130572679",
+    "publicationDate": "1995-11-24",
+    "reason": "Same scoped swing already handled as a two-marginal-seat movement; wrong track/tired are not national direction. trove-recovery-evidence-a.json AMR:Quantum Harris Dickson/Macarthur swing 8.9 and government evaluation54/61",
+    "rows": [
+      {
+        "measure": "two-marginal-seat ALP swing and government attributes",
+        "seats": [
+          "Dickson",
+          "Macarthur"
+        ],
+        "swingAwayFromALP": 8.9,
+        "perceivedWrongTrack": 54,
+        "tiredTimeForChange": 61
+      }
+    ],
+    "representedBy": "trove-recovery-evidence-a.json AMR:Quantum Harris Dickson/Macarthur swing 8.9 and government evaluation54/61",
+    "scope": "Same scoped swing already handled as a two-marginal-seat movement; wrong track/tired are not national direction.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/130572679.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-130572679.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-130572679.pdf"
+    },
+    "quotes": [
+      "The one glimmer of hope for Labor in the latest opinion polls &bull;is. that Keating seems to be edging .ahead of Howard .in personal popularity. Just at the moment, the three main national polls — Morgan, Newspoll and AGB Kl'cNair — all have Keating in ty;ont on the \"bette",
+      "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government."
+    ]
+  },
+  {
+    "id": "alias-131180766",
+    "articleId": "131180766",
+    "url": "https://trove.nla.gov.au/newspaper/article/131180766",
+    "publicationDate": "1990-02-22",
+    "reason": "WA only 42/41 is already captured, with +3/−4 movements explicitly not converted to additional levels. data/newspapers-group-tables.json rawTables: trove-residue-1990-wa-federal-majors-131180766",
+    "rows": [
+      {
+        "measure": "WA-scoped federal primary",
+        "ALP": 42,
+        "Coalition": 41,
+        "movements": [
+          3,
+          -4
+        ],
+        "scope": "WesternAustralia; not national"
+      }
+    ],
+    "representedBy": "data/newspapers-group-tables.json rawTables: trove-residue-1990-wa-federal-majors-131180766",
+    "scope": "WA only 42/41 is already captured, with +3/−4 movements explicitly not converted to additional levels.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/131180766.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-131180766.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-131180766.pdf"
+    },
+    "quotes": [
+      "PERTH: Support for the federal Labor Party has risen in Western Australia since the state changed premiers, according to a poll conducted for The West Australian newspaper. The former premier, Peter Dowding, resigned last week, allowing Dr Carmen Lawrence to take over. The poll showed support for Labor rose three points to 42 per cent while support for the Coalition dropped four points to 41 per cent."
+    ]
+  },
+  {
+    "id": "alias-131181635",
+    "articleId": "131181635",
+    "url": "https://trove.nla.gov.au/newspaper/article/131181635",
+    "publicationDate": "1990-02-25",
+    "reason": "Five-seat scoped31/29/6/33 is already stored. Its sum99 intentionally remains incomplete, plus day-after-called35/24 separately preserved. data/newspapers-group-tables.json rawTables: trove-residue-1990-five-marginal-seats-131181635",
+    "rows": [
+      {
+        "measure": "five-marginal-seat first preference",
+        "firstWeek": {
+          "ALP": 31,
+          "Liberal": 29,
+          "Democrats": 6,
+          "undecided": 33
+        },
+        "dayAfterCalled": {
+          "ALP": 35,
+          "Liberal": 24,
+          "others": null
+        }
+      }
+    ],
+    "representedBy": "data/newspapers-group-tables.json rawTables: trove-residue-1990-five-marginal-seats-131181635",
+    "scope": "Five-seat scoped31/29/6/33 is already stored. Its sum99 intentionally remains incomplete, plus day-after-called35/24 separately preserved.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/131181635.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-131181635.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-131181635.pdf"
+    },
+    "quotes": [
+      "Support for the Labor Party slipped four points to 31 per cent and undecided voters remained at a high 33 per cent in the first week of the federal election campaign, according to a poll in today's Sun-Herald. Support for the Liberals rose to 29 percent from 24 per cent in the same seven days, according to the poll taken on Thursday evening after Treasurer Paul Keating unveiled Labor's $50-a-week wages and tax package. The Sun-Herald said the poll, conducted in marginal seats in five state capitals, suggested the centrepiece of Labor's re-election strategy failed to impress voters. The day after the election was called, the ALP recorded a first-preference vote of 35 per cent but support fell to 31 per cent over the week, the week-by-week poll showed. This drop confirmed private Liberal Party polling which indicated a 2 per cent drop in Labor support at the end of the first week and left the two major parties neck-in-neck for the election. &bull; The Market Measures poll was conducted among a sample of voters in the marginal seats of St George in Sydney, Forde in Brisbane, Deakin in Melbourne, Hawker in Adelaide and Stirling in Perth. While these results confirmed last weekend's trend that an unprecedented number of voters were unhappy with Prime Minister Bob Hawke and Andrew Peacock's parties, they did not seem to have transferred support to the Australian Democrats or other parties. Democrats support remained at 6 per cent."
+    ]
+  },
+  {
+    "id": "alias-134398579",
+    "articleId": "134398579",
+    "url": "https://trove.nla.gov.au/newspaper/article/134398579",
+    "publicationDate": "1977-04-26",
+    "reason": "ALOP and Roy Morgan Gallup stay distinct. Morgan approve-only Whitlam34 is not re-added and Morgan damaged ALP cell stays null. remaining-A leadership candidate(s) at ALOP Fraser38/Whitlam42 and Morgan Whitlam34; Morgan Fraser39 separately represented",
+    "rows": [
+      {
+        "pollster": "ALOP as printed",
+        "satisfaction": {
+          "Fraser": 38,
+          "Whitlam": 42
+        },
+        "primaryPartial": {
+          "Liberals": 47,
+          "Labor": 49
+        }
+      },
+      {
+        "pollster": "Roy Morgan Gallup",
+        "ratings": {
+          "Fraser": 39,
+          "Whitlam": 34
+        },
+        "primaryPartial": {
+          "Liberals": 49,
+          "Labor": null
+        },
+        "damagedDescendant": "gu v^... OCR unreadable"
+      }
+    ],
+    "representedBy": "remaining-A leadership candidate(s) at ALOP Fraser38/Whitlam42 and Morgan Whitlam34; Morgan Fraser39 separately represented",
+    "scope": "ALOP and Roy Morgan Gallup stay distinct. Morgan approve-only Whitlam34 is not re-added and Morgan damaged ALP cell stays null.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/134398579.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-134398579.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-134398579.pdf"
+    },
+    "quotes": [
+      "The- National Times on March 14 printed the results of an ALOP survey which showed that 38% of the sample was satisfied with Fraser as PM and 42% was satisfied with Whitlam as Opposition leader; .47% intended to vote Liberal, 49% intended to vote Labor.",
+      "The Bulletin of March 19 published what the. Roy Morgan Gallup polls had to say. ' 39% of their goobies approved of Fraser, while: 34% approved of Whitlam. 49% wanted the Liberals in 'A C C/. n m f n-4 * li n A T D gu v^iiun^ii i.j tw /o watiicu tnv; r-v ,"
+    ]
+  },
+  {
+    "id": "alias-136296893",
+    "articleId": "136296893",
+    "url": "https://trove.nla.gov.au/newspaper/article/136296893",
+    "publicationDate": "1987-03-26",
+    "reason": "Same unknown-Herald primary evidence already handled; pollster is not inferred from the city masthead. trove-recovery-evidence-a.json unknown Herald49/43 and comparator Morgan45.5/45.5",
+    "rows": [
+      {
+        "pollster": "unknown Herald house",
+        "ALP": 49,
+        "Coalition": 43
+      },
+      {
+        "pollster": "Morgan Gallup",
+        "ALP": 45.5,
+        "Coalition": 45.5
+      }
+    ],
+    "representedBy": "trove-recovery-evidence-a.json unknown Herald49/43 and comparator Morgan45.5/45.5",
+    "scope": "Same unknown-Herald primary evidence already handled; pollster is not inferred from the city masthead.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/136296893.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-136296893.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-136296893.pdf"
+    },
+    "quotes": [
+      "If Mr Hawke is considering an early election he got conflicting messages from two polls published yesterday. The Morgan Gallup Poll published in The Bulletin estimated Labor support to be 45.5 per cent, level-pegging with 'Put party first' call to Young Nationals. - Page 3. the coalition. On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition. The result raises once again the question of the polls' accuracy. The polls were conducted on the same two weekends and the difference in the results is bcyohd the margin of error"
+    ]
+  },
+  {
+    "id": "alias-27016429",
+    "articleId": "27016429",
+    "url": "https://trove.nla.gov.au/newspaper/article/27016429",
+    "publicationDate": "1951-04-13",
+    "reason": "All eight occupational cells already represented under the current demographic input. The source’s clerks token fri is left damaged rather than silently overwritten with 61. trove-apop-1951-house-occupation-45701295 plus corroboration 230069271",
+    "rows": [
+      {
+        "group": "professional/executive/big business",
+        "cells": [
+          14,
+          79,
+          7
+        ]
+      },
+      {
+        "group": "farm owners",
+        "cells": [
+          17,
+          75,
+          8
+        ]
+      },
+      {
+        "group": "clerks/shop assistants",
+        "cells": [
+          32,
+          "fri",
+          7
+        ],
+        "caveat": "do not silently replace fri with 61"
+      },
+      {
+        "group": "small business owners",
+        "cells": [
+          43,
+          49,
+          8
+        ]
+      },
+      {
+        "group": "farm hands",
+        "cells": [
+          51,
+          46,
+          3
+        ]
+      },
+      {
+        "group": "skilled workers",
+        "cells": [
+          59,
+          34,
+          7
+        ]
+      },
+      {
+        "group": "semi-skilled",
+        "cells": [
+          64,
+          29,
+          7
+        ]
+      },
+      {
+        "group": "unskilled",
+        "cells": [
+          75,
+          18,
+          7
+        ]
+      }
+    ],
+    "representedBy": "trove-apop-1951-house-occupation-45701295 plus corroboration 230069271",
+    "scope": "All eight occupational cells already represented under the current demographic input. The source’s clerks token fri is left damaged rather than silently overwritten with 61.",
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/27016429.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-27016429.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-27016429.pdf"
+    },
+    "quotes": [
+      "Professional, executive, and big \"' business .. 14 79 7 Farm owners 17 75 8 Clerks, shop assist- ants .... 32 fri 7 Small busi- ness owners 43 49 8 Farm hands . 51. 46. 3 Skilled workers .. 59 34 7 Semi-skilled . 64 29 7 Unskilled .. 75 18 7 In these figures, 1 p.c. for Inde-pendents has been included with the undecided."
+    ]
+  },
+  {
+    "id": "duplicate-25920044",
+    "articleId": "25920044",
+    "publicationDate": "1942-06-02",
+    "url": "https://trove.nla.gov.au/newspaper/article/25920044",
+    "representedBy": "trove-apop-1942-recalled-1940-retention-245193944, independently corroborated by 50120202 printed84/6/9/1 and76/9/13/2",
+    "reason": "Ambiguous ‘S I’ and ‘? Vt’ switch-copy cells remain unresolved in this damaged masthead. Companion 50120202 proves the same May 1942 recalled-cohort reading, already in the 245193944 switch table. This file provides corroboration only; no damaged cell is replaced by the companion’s numeric values and no new cohort reading is created.",
+    "rows": [
+      {
+        "date": "1942-06-02",
+        "date_basis": "printed-relative May 1942",
+        "ambiguousCells": [
+          "S I",
+          "? Vt"
+        ],
+        "preservedOther15Percent": 15,
+        "sourceId": "25920044"
+      }
+    ],
+    "sourceEvidence": {
+      "correctOcr": ".matilda/trove-harvest/text/25920044.txt",
+      "html": "data/historical-polls/reports/trove-remaining-b-25920044.html",
+      "pdf": "data/historical-polls/reports/trove-remaining-b-25920044.pdf"
+    },
+    "quotes": [
+      "Thrquestion put to a cross-section of people in all Australian electoral divisions was: \"If a Federal election were held today would you vote thc way you did last election?\" In U.S.A., England and Canada the Gallup Polls regularly conduct surveys to disclose any changes in political sentiment since the last election. Newspaper articles based on those \"sample referendums\" are a recognised feature of American political life. They help to main-tain the public's interest in politics, between .elections. Of each 100 people interviewed in the Australian poll who said they had voted Labour in November, 1940: SI would again vote Labour, 0 would change to U.A.P. or Country Party, 9 were undecided and 1 did not answer. Of each 100 who had voted U.A.P.or Country Party: ? Vt would again vote non La hour, D would change to Labour. 13 were undecided, and 2 did not answer. These figures, which show a slight swing to Labour, account for Sa per cent of the people interviewed. The other 15 p.c. consisted of:"
+    ]
+  }
+]

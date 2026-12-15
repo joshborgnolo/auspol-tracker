@@ -25,6 +25,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyShell, shellOptsFor } from "./site-shell.mjs";
+import { FIGURES, pollsterFor, supplementalTroveIds, troveRecordText } from "./trove-candidates.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -33,22 +34,6 @@ const OUT_MONTHLY = path.join(ROOT, "data", "trove-mentions-monthly.csv");
 const OUT_ARTICLES = path.join(ROOT, "data", "trove-poll-articles.csv");
 const OUT_TEXT = path.join(ROOT, "data", "trove-text.jsonl");
 const OUT_PAGE = path.join(ROOT, "archives", "trove", "index.html");
-
-/* named-pollster patterns — deliberately strict so surnames like Morgan and
-   AGB don't false-positive on crime news. Order = the column's label. */
-const POLLSTERS = [
-  [/roy morgan|morgan gallup|morgan research|morgan poll/i, "Morgan"],
-  [/gallup poll/i, "Gallup"],
-  [/a\.?\s?c\.?\s?nielsen|nielsen poll/i, "Nielsen"],
-  [/newspoll/i, "Newspoll"],
-  [/saulwick|age poll/i, "Saulwick"],
-  [/spectrum research/i, "Spectrum"],
-  [/\banop\b/i, "ANOP"],
-  [/a\.?\s?g\.?\s?b\.?\s*(mcnair|poll|survey)/i, "AGB McNair"],
-  [/quadrant research/i, "Quadrant"],
-  [/harrison poll/i, "Harrison"],
-];
-const FIGURES = /\b(opinion poll|two[- ]party[ -]?preferred|primary votes?\b|voting intention|poll results?|party support|polls? (?:gave|give|shows?|showed|put|puts?)\b)/i;
 
 const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
 const MONTH_NAME = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -78,6 +63,8 @@ const monthly = {};          // "YYYY-MM" → { articles, figures }
 const mastheads = new Map(); // name → count
 const pollRows = [];         // pollster-matched articles
 const seenIds = new Set();   // concurrent harvesters could duplicate ids across files
+const supplementalIds = supplementalTroveIds();
+const joinedSupplementIds = new Set();
 let total = 0, gazNote = 0;
 for (const f of files) {
   const ym = f.slice(5, 12);
@@ -85,23 +72,28 @@ for (const f of files) {
   for (const line of fs.readFileSync(path.join(HARVEST, f), "utf8").split("\n")) {
     if (!line.trim()) continue;
     const r = JSON.parse(line);
-    if (seenIds.has(r.id)) continue;
-    seenIds.add(r.id);
+    const id = String(r.id);
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
     cell.articles++; total++;
-    const hay = `${r.title} ${r.abstrct} ${(r.snippets || []).join(" ")}`;
+    const hay = troveRecordText(r);
     const paper = r.newspaper || "(unknown)";
     mastheads.set(paper, (mastheads.get(paper) || 0) + 1);
     if (FIGURES.test(hay)) cell.figures++;
-    for (const [re, house] of POLLSTERS) {
-      if (re.test(hay)) {
-        pollRows.push({
-          id: r.id, iso: isoDate(r.date) || r.date, date: r.date, paper,
-          title: r.title, page: r.page, words: r.wordCount, house,
-        });
-        break;
-      }
+    const house = pollsterFor(hay);
+    if (house || supplementalIds.has(id)) {
+      if (supplementalIds.has(id)) joinedSupplementIds.add(id);
+      pollRows.push({
+        id: r.id, iso: isoDate(r.date) || r.date, date: r.date, paper,
+        title: r.title, page: r.page, words: r.wordCount,
+        house: house || "Unattributed in metadata",
+      });
     }
   }
+}
+if (joinedSupplementIds.size !== supplementalIds.size) {
+  const missing = [...supplementalIds].filter(id => !joinedSupplementIds.has(id));
+  throw new Error(`Supplemental review IDs missing from the metadata harvest: ${missing.join(", ")}`);
 }
 
 /* ---- committed CSVs ---- */
@@ -304,7 +296,7 @@ pre.cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size
   <p>This page keeps that record in one place, for safekeeping and so the tracker's older figures can be checked against where they first appeared. <a href="https://trove.nla.gov.au">Trove</a>'s coverage sets the limits: state papers to the mid-1950s, The Canberra Times to 1995, and little after that but government gazettes.</p>
 
   <h2>Coverage over time</h2>
-  <p class="rm-sub">Articles that match "poll", by decade. "About polling" counts those written in the language of poll results (opinion poll, two-party preferred, primary vote, and so on), and "Poll reports" those that name a pollster. The 1990s stop at 1995 because later papers are still in copyright, not because polling stopped.</p>
+  <p class="rm-sub">Articles that match "poll", by decade. "About polling" counts those written in the language of poll results (opinion poll, two-party preferred, primary vote, and so on), and "Poll reports" those selected by pollster name or the supplemental metadata review. The 1990s stop at 1995 because later papers are still in copyright, not because polling stopped.</p>
   <div class="rm-scroll sh-wide"><table class="rm">
     <tr class="head"><th class="tl">Decade</th><th>Articles</th><th>About polling</th><th>Poll reports</th></tr>
 ${decRows}
@@ -318,7 +310,7 @@ ${paperRows}
   </table></div>
 
   <h2>The poll reports</h2>
-  <p class="rm-sub">The ${fmt(pollRows.length)} articles that name a pollster. Each links to the article on Trove, where the page scan and its corrected text are free to read. The full list is in <a href="/data/trove-poll-articles.csv">trove-poll-articles.csv</a>, and the monthly counts behind the first table are in <a href="/data/trove-mentions-monthly.csv">trove-mentions-monthly.csv</a>.${textNote !== "none fetched" ? ` The machine-read text of ${esc(textNote.split(",")[0])} is copied in <a href="/data/trove-text.jsonl">trove-text.jsonl</a>.` : ""}</p>
+  <p class="rm-sub">The ${fmt(pollRows.length)} pollster-named reports and reviewed recall candidates. Each links to the article on Trove, where the page scan and its corrected text are free to read. The ${joinedSupplementIds.size} supplemental leads are labelled "Unattributed in metadata" where the metadata names no pollster. The full list is in <a href="/data/trove-poll-articles.csv">trove-poll-articles.csv</a>, and the monthly counts behind the first table are in <a href="/data/trove-mentions-monthly.csv">trove-mentions-monthly.csv</a>.${textNote !== "none fetched" ? ` The machine-read text of ${esc(textNote.split(",")[0])} is copied in <a href="/data/trove-text.jsonl">trove-text.jsonl</a>.` : ""}</p>
 ${yearSecs ? `  <div class="rm-scroll sh-wide"><table class="rm">
     <tr class="head"><th class="tl">Earlier years</th><th></th></tr>
 ${yearSecs}

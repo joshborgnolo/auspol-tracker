@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "duplicates": [
+    {
+      "articleId": "122278292",
+      "reason": "This 24 August 1989 brief repeats the 12–13 August Peacock31 approval/54 disapproval reading already accepted from 122278166. It is corroboration of the same weekend wave, not another poll and not a Hawke/Peacock pair completion.",
+      "url": "https://trove.nla.gov.au/newspaper/article/122278292",
+      "quotes": [
+        "The latest Morgan Gallup poll, pub-lished in yesterday's Bulletin, showed Mr Peacock's approval rating had slumped six percentage points to 31 per cent, the same rating he recorded in late July.",
+        "The poll, taken over the weekend of August 12-13, found Mr Peacock's disap-proval rating had jumped seven points to 54 per cent, his worst since returning to the leadership in early May."
+      ],
+      "rows": [
+        { "date": "1989-08-13", "leader": "andrew_peacock", "measure": "job-rating", "approve": 31, "disapprove": 54, "representedBy": "candidate:morgan-1989-aug13-full-ratings", "sourceArticleId": "122278166" }
+      ]
+    },
+    {
+      "articleId": "129094481",
+      "reason": "The 6 February 1991 report's latest Hawke50 is the same first-weekends-after-the-Gulf-war-began leader-approval wave retained from 129095248 on 9 February. It supplies no different fieldwork, disapproval or undecided cell and therefore adds no wave.",
+      "url": "https://trove.nla.gov.au/newspaper/article/129094481",
+      "quote": "The latest Morgan Gallup Poll, in today's Bulletin magazine, shows that Mr Hawke's personal popularity has increased by an extraordinary 15 percentage points to 50 per cent since the war began. In mid-November, his personal approval had slumped to 33 per cent, and it had not grown beyond 35 per cent since!",
+      "rows": [
+        { "date": "1991-02-09", "leader": "bob_hawke", "measure": "job-rating", "approve": 50, "representedBy": "immutable candidate source 129095248" }
+      ]
+    },
+    {
+      "articleId": "122347668",
+      "reason": "The 7 March 1991 brief is an approve-only reprint of the late-February Hawke48/undecided8 values carried in full by 122348310. That independent 9 March report supplies Hawke48/44/8, Hewson52/27/21 and PPM48/38, so this partial reprint adds neither a wave nor a new cell.",
+      "url": "https://trove.nla.gov.au/newspaper/article/122347668",
+      "quote": "According to the Morgan Gallup poll in the Bulletin, approval of Prime Minister Bob Hawke has declined by 2 per cent to 48 per cent, and disapproval increased by 4 per cent, 8 per cent undecided.",
+      "rows": [
+        { "date": "1991-03-09", "leader": "bob_hawke", "measure": "job-rating", "approve": 48, "undecided": 8, "representedBy": "candidate:census-morgan-1991-feb-full-leadership", "sourceArticleId": "122348310" }
+      ]
+    },
+    {
+      "articleId": "122395849",
+      "reason": "Only the retrospective comparator in this source is duplicate: last week's Hawke47/Hewson38 PPM is already represented by the 9–10 and16–17 November table 122394064 (including other15). The current 23–24 November Hewson53 and PPM45/43 are accepted separately and are not suppressed by this duplicate record.",
+      "url": "https://trove.nla.gov.au/newspaper/article/122395849",
+      "quote": "Forty-five per cent prefer Dr Hewson, 43 per cent prefer Mr Hawke, compared with 38 per cent and 47 per cent, respectively, last week.",
+      "rows": [
+        { "date": "1991-11-17", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "measure": "preferred-pm", "share_pm": 47, "share_opposition": 38, "representedBy": "immutable candidate source 122394064" }
+      ]
+    }
+  ]
+}

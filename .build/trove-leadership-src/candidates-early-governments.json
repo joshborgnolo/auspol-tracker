@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "apop-1941-fadden-government-war-effort",
+      "articleId": "47164125",
+      "publicationDate": "1941-10-08",
+      "quotes": {
+        "rating": "The last Government's war effort was one of several public questions covered in the first Australia-wide survey made by Australian Public Opinion Polls (the Gallup method) at the end of September. The question put to a cross-section of electors in all parts of Australia was: &quot;Are you satisfied with the way the present Government is conducting our war effort?&quot; An. analysis of the result of the poll is as follows:Satisfied .. . .. .. 32 per cent. Dissatisfied ....... ....43 per cent. Undecided----------21 per cent. Unable to give opinion .. 4 per cent."
+      },
+      "evidence": ["rating"],
+      "defaults": { "type": "approval", "leader": "fadden_government", "role": "government", "measure": "government-performance", "base": "all", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["cross-section of electors in all parts of Australia"], "measureAnchor": ["conducting our war effort"], "dateAnchor": ["end of September"], "note": "Fadden/UAP-CP Government war-effort performance at the end of September 1941 (article 8 Oct). Raw government-performance only, NOT national direction. Four printed categories retained in this note: satisfied 32, dissatisfied 43, undecided 21, unable-to-give-opinion 4 (CSV has no unable field); approve=satisfied, disapprove=dissatisfied, undecided is the separately printed undecided 21, sample_n blank. No invented fieldwork dates." },
+      "rows": [{ "date": "1941-09-15", "approve": 32, "disapprove": 43, "undecided": 21 }]
+    },
+    {
+      "id": "apop-1942-curtin-job-rating",
+      "articleId": "230585805",
+      "publicationDate": "1942-12-28",
+      "quotes": { "timing": "A Gallup survey, taken f-his month, shows that eight out of 10 people are satisfied", "rating": "Each person interviewed tor Australian Public Opinion Polls was asked to say which of four statements in a printed list came nearest to expressing his or her feelings about Mr. Curtin, as Prime Minister. Of each 100 people interviewed: 37 chose &quot;Mr. Curtin has done an excellent job as Prime Minister in these difficult times.&quot; 43 chose &quot;He has made some mistakes, but on the whole is doing a fairly good job.&quot; 14 chose &quot;He has done some good things, but another Prime Minister might do a better- job.&quot; 3 chose &quot;He has not been a success as Prime Minister&quot;; and 3 did not answer" },
+      "evidence": ["timing", "rating"],
+      "defaults": { "type": "approval", "date": "1942-12-15", "leader": "john_curtin", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["Of each 100 people interviewed"], "measureAnchor": ["feelings about Mr. Curtin, as Prime Minister"], "dateAnchor": ["taken f-his month"], "note": "National all-respondent APOP Gallup survey taken in December 1942 (reported 28 Dec; no exact fieldwork days printed). approve is 37 excellent + 43 fairly good = 80; disapprove is 14 another-PM + 3 failure = 17; undecided=3 no-answer. Do not import the party-supporter breakdown." },
+      "rows": [{ "approve": 80, "approveTerms": [37, 43], "disapprove": 17, "disapproveTerms": [14, 3], "undecided": 3 }]
+    },
+    {
+      "id": "apop-1943-curtin-august-job-rating",
+      "articleId": "46768091",
+      "publicationDate": "1943-09-03",
+      "quotes": { "method": "People interviewed were asked to say which of four statements best expressed their feelings about Mr Curtin as Prime Minister.", "table": "July Dec. Aug. 1942 1942 1943 1. Mr Curtn has done an excellent job as Prime Pc. p.C. pc. Minister in these difficult times ......... 36 38 31 2. He has made some mistakes, but on the whole is doing a fairly good job .......... .... 45 44 41 3. He has done some good things but another Prime Minister might do a better job .. 14 15 20 4. He has not been a success as Prime Minister .. 5 3 8" },
+      "evidence": ["method", "table"],
+      "defaults": { "type": "approval", "date": "1943-08-15", "leader": "john_curtin", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["People interviewed"], "measureAnchor": ["feelings about Mr Curtin as Prime Minister"], "dateAnchor": ["Aug."], "note": "August 1943 column of the printed APOP comparison during the election campaign. approve=31 excellent+41 fairly-good=72; disapprove=20 another-PM+8 failure=28; undecided blank because no undecided row or remainder is printed/exported here. No zero or sample_n is inferred." },
+      "rows": [{ "approve": 72, "approveTerms": [31, 41], "disapprove": 28, "disapproveTerms": [20, 8] }]
+    },
+    {
+      "id": "apop-1947-chifley-government-performance",
+      "articleId": "35983295",
+      "publicationDate": "1947-06-21",
+      "quotes": { "rating": "In May, Gallup Poll interviewers throughout Australia asked a representative sample of men and women : &mdash; Speaking generally, are you satisfied, or dissatisfied, -with what the Federal Government has done in the last year or two? Of the whole cross-section interviewed: 42 per cent, are satisfied; 47 per cent, are dissatisfied; and 11 per cent, are undecided." },
+      "evidence": ["rating"],
+      "defaults": { "type": "approval", "leader": "chifley_government", "role": "government", "measure": "government-performance", "base": "all", "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["whole cross-section interviewed"], "measureAnchor": ["what the Federal Government has done"], "dateAnchor": ["In May"], "note": "May 1947 Chifley Federal Government satisfied42/dissatisfied47/undecided11 across the whole national cross-section. Government-performance only, NOT national direction or leader job-rating. No fieldwork dates or sample_n printed." },
+      "rows": [{ "date": "1947-05-15", "approve": 42, "disapprove": 47, "undecided": 11 }]
+    }
+  ]
+}

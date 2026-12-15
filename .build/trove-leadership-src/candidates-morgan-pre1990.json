@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "anop-1972-hawke-unstated-base",
+      "articleId": "102006636",
+      "publicationDate": "1972-09-30",
+      "quotes": {
+        "scope": "publication of a public opinion poll on the rating of Mr Bob Hawke, President of the ACTU",
+        "popularity": "Mr Hawkc's popularity rating had gone down a lot",
+        "main": "This week the ANOP poll showed Mr Hawke's ratine as having improved from 28% a year ago, and 55% in July to 60% in August."
+      },
+      "evidence": ["scope", "popularity", "main"],
+      "defaults": { "type": "approval", "leader": "bob_hawke", "role": "other", "measure": "popularity-rating", "base": "not printed", "pollster": "ANOP", "date_basis": "printed-month", "baseAnchor": ["ANOP poll"], "measureAnchor": ["rating"], "dateAnchor": ["July"], "note": "ANOP Hawke (ACTU president) popularity-rating printed 30 Sep 1972. This report supplies no national scope/base or sample size, so base is 'not printed' and sample_n is blank. Evidence-only raw row: never feeds cycleApproval. Printed-month keying follows the named reporting months; no fieldwork dates are invented." },
+      "rows": [
+        { "date": "1971-08-15", "approve": 28 },
+        { "date": "1972-07-15", "approve": 55 },
+        { "date": "1972-08-15", "approve": 60 }
+      ]
+    },
+    {
+      "id": "morgan-1986-01-national",
+      "articleId": "118204647",
+      "publicationDate": "1986-02-13",
+      "quotes": { "context": "The ALP would have won easily in a Federal election and in a Victorian State election if they had been held last month, but less easily in NSW, according to the latest Morgan Gallup polls.", "main": "Personal support for the Prime Minister, Mr Hawke, went down one point to 61 per cent, and for the Leader of the Opposition, Mr Howard, rose one point to 34 per cent. But 66 per cent (down two points) said they preferred Mr Hawke as Prime Minister and only 19 per ccnt (down one point) preferred Mr Howard for the job." },
+      "evidence": ["context", "main"],
+      "defaults": { "date": "1986-01-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["preferred"], "measureAnchor": ["support"], "dateAnchor": ["last month"], "note": "National Morgan Gallup poll reported as taken last month (January 1986); the earlier almost-3,000 sample is approximate, so sample_n is blank. Disapproval and undecided are not printed." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 61 },
+        { "type": "approval", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 34 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 66, "share_opposition": 19, "measureAnchor": ["preferred Mr Hawke as Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1986-02-15-national",
+      "articleId": "118208145",
+      "publicationDate": "1986-02-27",
+      "quotes": { "main": "It showed that Mr Hawke's approval rating fell '4 per cent to 57 per ccnt, while support for his party had dropped two points to 48 per cent since the previous poll taken on the weekends of January 25 and February 1. The Opposition's popularity rose 4 per cent to 46 per cent, while that of its leader, Mr Howard, slipped by two points to 32 per ccnt. Last November Mr Howard's approval rating had been as high as 44 per ccnt. The poll showed that 60 per ccnt of men (down 3 per cent) approved of the way Mr Hawke was doing his job, compared with 54 per cent of women (down 5 per ccnt). The poll surveyed 2,864 electors.", "fieldwork": "the weekends of February 8 and 15" },
+      "evidence": ["main", "fieldwork"],
+      "defaults": { "type": "approval", "date": "1986-02-15", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2864, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["electors"], "measureAnchor": ["approval rating"], "dateAnchor": ["February 8 and 15"], "note": "National poll of 2,864 electors over the weekends of 8 and 15 February 1986. Only national approval is imported; the sex breakdowns and voting intention figures are excluded. Disapproval and undecided are blank as printed values are absent." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 57 },
+        { "leader": "john_howard", "role": "opposition", "approve": 32 }
+      ]
+    },
+    {
+      "id": "morgan-1986-07-06-national",
+      "articleId": "118132239",
+      "publicationDate": "1986-07-17",
+      "quotes": { "main": "Mr Hawke's approval was up one point to 54 per cent overall, and the Opposition Leader, Mr Howard, moved up a point to 32 per cent. Mr Howard also increased support among coalition voters - 41 per cent approved of the way he was doing his job, an improvement of 3 percentage points. Of all voters asked who would make the better Prime Minister, 69 per cent answered Mr Hawke and 18 Mr Howard.", "fieldwork": "The poll was taken on the weekends of June 28, 29 and July 5, 6" },
+      "evidence": ["main", "fieldwork"],
+      "defaults": { "date": "1986-07-06", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["approval"], "dateAnchor": ["June 28, 29 and July 5, 6"], "note": "Fieldwork June 28-29 and July 5-6, 1986. Coalition-only Howard approval is excluded as a voter subgroup. Disapproval, undecided and exact sample size are not printed." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 54 },
+        { "type": "approval", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 32 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 69, "share_opposition": 18, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "gallup-1986-07-first-fortnight",
+      "articleId": "118134699",
+      "publicationDate": "1986-07-30",
+      "quotes": { "main": "The poll, taken during the first fortnight of July and published in yesterday's Sun News-Pictorial, showed Mr Hawkc's approval rating was 56 per ccnt, down from 61 per cent in April. The rating of the Leader of the Opposition, Mr Howard, dropped from 37 per ccnt in April to 34 per ccnt in July." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1986-07-15", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Gallup", "date_basis": "printed-month", "baseAnchor": ["poll"], "measureAnchor": ["approval rating"], "dateAnchor": ["first fortnight of July"], "note": "National July 1986 Gallup report; the article names only 'a Gallup Poll', so pollster is not upgraded to Morgan Gallup by inference. First-fortnight fieldwork, printed-month convention; disapproval and undecided are blank." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 56 },
+        { "leader": "john_howard", "role": "opposition", "approve": 34 }
+      ]
+    },
+    {
+      "id": "morgan-1987-05-24-national",
+      "articleId": "118295925",
+      "publicationDate": "1987-06-04",
+      "quotes": { "main": "The Prime Minister, Mr Hawkc, was well out in front with a 60 per cent personal rating -his highest sincc May last year. Mr Hawke's standing among ALP voters was up 3 per cent to 86 per cent, among male voters up 4 per cent to 63 per cent and among women voters up 1 per cent to 56 percent. People asked to say whether they preferred Mr Hawkc to the Opposition Leader, Mr Howard, for Prime Minister placed Mr Hawke ahead by 68 per cent to 18 percent.", "fieldwork": "when the poll was taken on the weekend of May 23 and 24" },
+      "evidence": ["main", "fieldwork"],
+      "defaults": { "date": "1987-05-24", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["People"], "measureAnchor": ["personal rating"], "dateAnchor": ["May 23 and 24"], "note": "Morgan poll taken 23-24 May 1987. Only the national Hawke personal-rating measure and all-voter preferred-PM figures are imported; party and sex subgroups are excluded. The printed personal rating is not reclassified as a job-performance rating." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "popularity-rating", "base": "all", "approve": 60 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 68, "share_opposition": 18, "measureAnchor": ["preferred Mr Hawkc"] }
+      ]
+    },
+    {
+      "id": "morgan-1987-07-final-campaign",
+      "articleId": "118142424",
+      "publicationDate": "1987-07-08",
+      "quotes": { "main": "The personal approval rating of the Prime Minister, Mr Hawke, dropped two points to 56 per cent, while the Opposition Leader, Mr Howard, gained an extra one percentage point to 41 percent. Mr Howard also gained three extra points on the question of who would make the better Prime Minister, but at 28 per cent still lagged heavily behind Mr Hawke's 60 per cent, down four points.", "sample": "The Opposition closed the gap on Labor in the survey of 4199 voters, a larger sample than usual, but there were still four percentage points between them." },
+      "evidence": ["main", "sample"],
+      "defaults": { "date": "1987-07-08", "date_basis": "publication-week", "pollster": "Morgan Gallup", "sample_n": 4199, "baseAnchor": ["voters"], "measureAnchor": ["approval rating"], "note": "Final 1987 campaign Morgan poll, publication-date keyed because no exact fieldwork day is printed in this article. Sample 4,199; disapproval and undecided are blank." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 56 },
+        { "type": "approval", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 41 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 60, "share_opposition": 28, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1988-03-successor-choice",
+      "articleId": "101985438",
+      "publicationDate": "1988-03-30",
+      "quotes": { "main": "A total of 38 per cent of those polled nominated Mr Keating as the ideal replacement, compared with 35 per ccnt who opted for Mr Hayden, according to the Bulletin magazine. Since the last poll taken in December, Mr Keating's popularity has risen by 8 per cent, while Mr Hayden has dropped by 8 percent More than 900 voters were polled on March 12 and 13. Although Mr Peacock's popularity as a possible Opposition Leader has dropped by 3 per cent since December, at 29 per cent he still beats Mr Howard (24 per cent)." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1988-03-13", "role": "party", "measure": "party-leader-choice", "base": "all", "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["those polled"], "measureAnchor": ["possible Opposition Leader"], "dateAnchor": ["March 12 and 13"], "note": "All-voter public leadership-successor preference, kept as party-leader-choice and not as preferred PM or job approval. More than 900 voters on 12-13 March 1988; sample_n and disapproval/undecided stay blank because no exact values are printed." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 38 },
+        { "leader": "bill_hayden", "approve": 35 },
+        { "leader": "andrew_peacock", "approve": 29 },
+        { "leader": "john_howard", "approve": 24 }
+      ]
+    },
+    {
+      "id": "morgan-1988-06-howard-approval",
+      "articleId": "101989630",
+      "publicationDate": "1988-06-18",
+      "quotes": { "main": "a perception reflected in the latest Morgan Gallup poll which gave him an approval rating of only 33 per cent, 17 points behind Mr Iiawke and 18 behind Paul Keating. Worse, since voters more easily say &quot;no&quot; to approval questions than actively declare disapproval of a politician, a massive S3 per cent disapproved of him." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1988-06-18", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 33, "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["voters"], "measureAnchor": ["approval rating"], "note": "Latest Morgan Gallup poll reported 18 Jun 1988; publication-date keyed. Only Howard's explicit national 33 approval is imported. The article's 'S3' disapproval is OCR-ambiguous and Hawke/Keating values are not derived from the printed gaps." },
+      "rows": [{}]
+    },
+    {
+      "id": "morgan-1988-09-24-national",
+      "articleId": "102012487",
+      "publicationDate": "1988-10-05",
+      "quotes": { "main": "Mr Hawke's personal approval rating has risen 2 per cent to 59 percent. But only If per cent 01 voters approve of the way the Leader of the Opposition, Mr Howard, is handling his job. More than two-thirds of voters &mdash; 68 per cent &mdash; believe that Mr Hawke makes a better Prime Minister than Mr Howard. Only 20 per cent of voters favoured Mr Howard &mdash; a 1 per cent fall since the last poll taken early in September. A little more than 2000 electors were interviewed for the poll, which was conducted on the weekends of September 17 and 24." },
+      "evidence": ["main"],
+      "defaults": { "date": "1988-09-24", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["approval rating"], "dateAnchor": ["September 17 and 24"], "note": "Poll over 17 and 24 September 1988, a little more than 2,000 electors; exact sample_n is blank. Howard's OCR-damaged approval and all disapproval/undecided values remain blank." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 59 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 68, "share_opposition": 20, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1988-10-approval",
+      "articleId": "102015907",
+      "publicationDate": "1988-10-19",
+      "quotes": { "main": "The poll, in this week's Bulletin magazine, showed that while Mr Hawke's approval rating dropped to 55 per cent, that of the Leader of the Opposition, Mr Howard, remained unchanged at 29 per cent" },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1988-10-19", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["poll"], "measureAnchor": ["approval rating"], "note": "Morgan Gallup report published 19 Oct 1988; no fieldwork day is printed, so publication-week dating. Disapproval and undecided are blank; the Liberal-only Howard subgroup is excluded." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 55 },
+        { "leader": "john_howard", "role": "opposition", "approve": 29 }
+      ]
+    },
+    {
+      "id": "morgan-1988-11-mid-national",
+      "articleId": "110618010",
+      "publicationDate": "1988-11-30",
+      "quotes": { "context": "SYDNEY: The Federal Leader of the Opposition, John Howard, would have led his party to another defeat against Labor had an election been called in mid November, according to the latest Morgan Gallup Poll.", "main": "The survey of 2740 voters published in The Bulletin yesterday put support for the ALP at 47 per cent, up three points in a fortnight, with the Liberals down three points at 43 per cent. Mr Howard was the preferred Prime Minister for just 18 per cent, down one point, while the preference rating for the Prime Minister, Bob Hawke, was a steady 68 per cent. Mr Hawke also gained another two points in the approval ratings, with 58 per cent of the population now believing he is doing a good job. However, the survey showed that 59 per cent of voters disapprove of the way Mr Howard is handling his job as Opposition Leader." },
+      "evidence": ["context", "main"],
+      "defaults": { "date": "1988-11-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "sample_n": 2740, "baseAnchor": ["voters"], "measureAnchor": ["approval"], "dateAnchor": ["mid November"], "note": "National survey of 2,740 voters reported as mid-November 1988; printed-month date convention. Howard's approval and Hawke's disapproval/undecided are not printed and stay blank." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 58 },
+        { "type": "approval", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "disapprove": 59 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 68, "share_opposition": 18, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1988-12-03-national",
+      "articleId": "102037674",
+      "publicationDate": "1988-12-14",
+      "quotes": { "main": "The leader of the Opposition, John Howard, who is counting on the manifesto to revive his fortunes, had an approval rate of 30 per cent (up one point) and a disapproval rating of60 percent. In contrast, approval of the Prime Minister, Bob Hawke, also rose one point to 59 per cent, with 31 percent disapproval. Some 69 per cent of voters (up one point) thought Mr Hawke would make the better Prime Minister, while just 18 per cent (down one point) preferred Mr Howard.", "fieldwork": "The poll, taken on December 3" },
+      "evidence": ["main", "fieldwork"],
+      "defaults": { "date": "1988-12-03", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["approval"], "dateAnchor": ["December 3"], "note": "Morgan Gallup poll taken 3 Dec 1988. Only figures printed for approval/disapproval and preferred PM are used; undecided is not derived." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 59, "disapprove": 31 },
+        { "type": "approval", "leader": "john_howard", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 30, "disapprove": 60 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": 69, "share_opposition": 18, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1989-04-approval",
+      "articleId": "122255457",
+      "publicationDate": "1989-04-19",
+      "quotes": { "hawke": "The personal approval rating of the Prime Minister, Bob Hawkc, has risen by 2 percentage points to 49 per cent, the first rise in six months, according to the latest Morgan Gallup poll.", "howard": "Conducted earlier this month, the poll showed the Coalition's approval rating dropped by 1.5 points to 44.5 percent. The personal approval rating of the Leader of the Opposition, John Howard, remained static at 35 percent." },
+      "evidence": ["hawke", "howard"],
+      "defaults": { "type": "approval", "date": "1989-04-15", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "printed-month", "baseAnchor": ["poll"], "measureAnchor": ["personal approval rating"], "dateAnchor": ["earlier this month"], "note": "Morgan poll conducted earlier in April 1989, printed-month date convention. Approval only; disapproval, undecided and exact fieldwork sample/date are not printed." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 49 },
+        { "leader": "john_howard", "role": "opposition", "approve": 35 }
+      ]
+    },
+    {
+      "id": "morgan-1989-07-approval",
+      "articleId": "122282234",
+      "publicationDate": "1989-07-12",
+      "quotes": { "main": "Mr Hawke's approval rating dropped 3 per cent to 44 per cent between June 10 and the week ending July His disapproval rating climbed one percentage point to 46 per cent, only one point below his highest ever. Mr Peacock's approval rating rose three percentage points over the same period to 34 per cent; his disapproval rating also rose, by two points to 45 per cent." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1989-07-12", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["rating"], "measureAnchor": ["approval rating"], "note": "Morgan report published 12 Jul 1989; publication-date keyed because the fieldwork sentence loses its terminal day in OCR. National approval and disapproval as printed; undecided remains blank." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 44, "disapprove": 46 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 34, "disapprove": 45 }
+      ]
+    },
+    {
+      "id": "morgan-1989-07-30-pooled-preferred-pm",
+      "articleId": "122275160",
+      "publicationDate": "1989-08-09",
+      "quotes": {
+        "ppm": "Asked who would make a better prime minister, 57 per cent nominated Mr Hawke (up 2 per cent), while 29 per cent named Mr Peacock (down 2 per cent).",
+        "fieldwork": "The survey of 2643 electors was conducted over the weekends of July 22-23 and July 29-30 after the launch of the Government's environment strategy on July 20."
+      },
+      "evidence": ["ppm", "fieldwork"],
+      "defaults": { "date": "1989-08-06", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2643, "baseAnchor": ["electors"], "measureAnchor": ["better prime minister"], "dateAnchor": ["July 22-23 and July 29-30"], "note": "Pooled 22-23 and 29-30 July 1989 Morgan poll, 2,643 electors. Preferred PM only: Hawke 57, Peacock 29. No approval row is added because existing cycleApproval has this pooled wave's Hawke 46/44 and Peacock 31/49 from the newspaper store. Distinct from the following single-week 5-6 Aug wave, whose 56/31 PPM is raw-only." },
+      "rows": [
+        { "type": "ppm", "measure": "preferred-pm-pooled", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 57, "share_opposition": 29 }
+      ]
+    },
+    {
+      "id": "morgan-1989-08-06-national",
+      "articleId": "122276562",
+      "publicationDate": "1989-08-16",
+      "quotes": { "main": "The poll found support for the Coalition was significantly higher than in the 1987 election in Victoria, South Australia, and Western Australia, while it was six points in NSW and Tasmania. The approval rating of the Prime Minister, Bob Hawke, climbed one point to 47 per cent, while his disapproval fell a point to 43 per cent. Mr Peacock registered an improvement in a head-to-head contest as preferred Prime Minister, gaining two points to 31 per cent, while Mr Hawke fell one point to 56 per cent.", "peacock": "Mr Peacock's disapproval rating also fell twp percentage points to 47 per cent after the dry-run campaign through NSW, Victoria, Queensland, South Australia and Tasmania. The poll of 1144 electors interviewed on August 5 and 6, found support for the Liberal-National Party rose two", "peacockApproval": "The poll, published in The Bulletin magazine, showed a six percentagepoint improvement in Mr Peacock's approval rating to 37 per cent, his highest rating since taking the leadership from John Howard." },
+      "evidence": ["main", "peacock", "peacockApproval"],
+      "defaults": { "date": "1989-08-06", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 1144, "baseAnchor": ["electors"], "measureAnchor": ["approval"], "dateAnchor": ["August 5 and 6"], "note": "National poll of 1,144 electors on 5-6 Aug 1989. Approval/disapproval and preferred PM as printed; undecided remains blank. This follows, and is distinct from, the already-covered 30 July wave." },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 47, "disapprove": 43 },
+        { "type": "approval", "leader": "andrew_peacock", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 37, "disapprove": 47 },
+        { "type": "ppm", "measure": "preferred-pm-single-week", "candidate_pm": "bob_hawke", "candidate_opposition": "andrew_peacock", "share_pm": 56, "share_opposition": 31, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1989-09-09-national",
+      "articleId": "120854728",
+      "publicationDate": "1989-09-23",
+      "quotes": { "main": "The poll shows Prime Minister Bob Hawke's approval rating has dropped to 50 per cent from 54 per cent, and the Leader of the Opposition, Andrew Peacock's approval rating has dropped to 28 per cent from 34 per cent.", "method": "The poll, taken between September 2 and 9 and involving 1861 voters Australia-wide, shows support for the ALP at 43 per cent and the coalition at 45 per cent" },
+      "evidence": ["main", "method"],
+      "defaults": { "type": "approval", "date": "1989-09-09", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 1861, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["voters Australia-wide"], "measureAnchor": ["approval rating"], "dateAnchor": ["September 2 and 9"], "note": "Australia-wide poll of 1,861 voters between 2 and 9 Sep 1989. Approval only; disapproval, undecided and preferred PM are not printed." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 50 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 28 }
+      ]
+    },
+    {
+      "id": "morgan-1989-11-approval",
+      "articleId": "120863185",
+      "publicationDate": "1989-11-29",
+      "quotes": { "main": "Prime Minister Bob Hawke's personal approval rating fell 3 per cent to 41 per cent, his lowest rating ever recorded by the Morgan organisation. Disapproval of Mr Hawke climbed 4 per cent to 49 per cent. Opposition Leader Andrew Peacock's approval rating rose 2 per cent to 31 per cent, while his disapproval rating fell 1 per cent to 54 per cent." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1989-11-29", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["approval rating"], "measureAnchor": ["approval rating"], "note": "Morgan Gallup results published 29 Nov 1989; publication-date keyed because fieldwork dates are not printed. Undecided remains blank." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 41, "disapprove": 49 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 31, "disapprove": 54 }
+      ]
+    },
+    {
+      "id": "morgan-1989-12-03-approval",
+      "articleId": "120866974",
+      "publicationDate": "1989-12-16",
+      "quotes": {
+        "main": "The Morgan Gallup Poll shows Prime Minister Bob Hawkc's ap proval'rating at 43 per cent while m Opposition leader Andrew&quot; Pea/ cock's is at 31 per cent",
+        "measureSupport": "Newspoll shows' Mr Hawke's approval rating at 41 per cent and Mr Peacock's at 28 per cent.",
+        "method": "Poll: Morgan Gallup. Date: Nov 25-26, Dec 2-3. Method: telephone. Sample: 4092. Coverage: National."
+      },
+      "evidence": ["main", "measureSupport", "method"],
+      "defaults": { "type": "approval", "date": "1989-12-03", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 4092, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["Coverage: National"], "measureAnchor": ["proval'rating"], "dateAnchor": ["Dec 2-3"], "note": "National Morgan Gallup telephone poll, 4,092 sample over 25-26 Nov and 2-3 Dec 1989. Only printed approval values are imported; disapproval/undecided are blank." },
+      "rows": [
+        { "leader": "bob_hawke", "approve": 43 },
+        { "leader": "andrew_peacock", "role": "opposition", "approve": 31 }
+      ]
+    }
+  ]
+}

@@ -79,7 +79,7 @@ export function verifyEarlyGallupEvidence(E, { digest = false } = {}) {
       const text = sourceText.get(id);
       assert(q.quote?.length >= 25, `${w.id}: evidence is a quotation, not just bare figures`);
       assert(text.includes(normaliseEvidence(q.quote)), `${w.id}: verbatim quotation is in self-hosted ${id}: ${q.quote}`);
-      const basis = ["raw", "printed"].includes(q.basis) ? w[q.basis] : w;
+      const basis = ["raw", "printed", "originalAllocation"].includes(q.basis) ? w[q.basis] : w;
       assert(basis, `${w.id}: quoted basis is present`);
       for (const [key, value] of Object.entries(q.check || {})) {
         assert(["alp", "lnp", "dlp", "oth", "und"].includes(key), `${w.id}: unknown checked field ${key}`);

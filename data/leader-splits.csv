@@ -25,6 +25,12 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1972-11-15,morgan,pm,McMahon,32,47,Trove,0,0
 1973-02-15,morgan,pm,Whitlam,62,18,Trove,0,0
 1973-05-15,morgan,pm,Whitlam,51,27,Trove,0,0
+1973-10-15,gallup,pm,Whitlam,49,46,Trove,0,0
+1975-10-25,gallup,opp,Fraser,29,53,Trove,0,0
+1975-10-25,gallup,pm,Whitlam,39,48,Trove,0,0
+1977-01-07,gallup,pm,Fraser,36,49,Trove,0,0
+1977-09-15,morgan,opp,Whitlam,41,43,Trove,0,0
+1977-09-15,morgan,pm,Fraser,39,47,Trove,0,0
 1982-04-15,morgan,pm,Fraser,32,53,Trove,0,0
 1982-11-06,morgan,opp,Hayden,42,36,Trove,0,0
 1982-11-06,morgan,pm,Fraser,38,47,Trove,0,0
@@ -135,6 +141,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1988-11-06,newspoll,pm,,54,39,emma-chisit PM,0,0
 1988-11-12,newspoll,pm,,54,39,AEForecasts,0,0
 1988-11-20,newspoll,opp,Howard,30,61,Mumble,0,0
+1988-12-03,morgan,opp,Howard,30,60,Trove,0,0
+1988-12-03,morgan,pm,Hawke,59,31,Trove,0,0
 1988-12-04,newspoll,pm,,53,40,emma-chisit PM,1,1
 1988-12-11,newspoll,opp,Howard,31,57,Mumble,0,0
 1989-02-05,newspoll,pm,,46,47,emma-chisit PM,0,0
@@ -156,8 +164,14 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1989-06-25,newspoll,opp,Peacock,28,49,Mumble,0,0
 1989-06-25,newspoll,pm,,34,59,emma-chisit PM,1,1
 1989-07-09,newspoll,pm,,40,52,emma-chisit PM,0,0
+1989-07-12,morgan,opp,Peacock,34,45,Trove,0,0
+1989-07-12,morgan,pm,Hawke,44,46,Trove,0,0
 1989-07-15,newspoll,pm,,40,52,AEForecasts,0,0
 1989-07-23,newspoll,opp,Peacock,26,54,Mumble,0,0
+1989-08-06,morgan,opp,Peacock,37,47,Trove,0,0
+1989-08-06,morgan,pm,Hawke,47,43,Trove,0,0
+1989-08-13,morgan,opp,Peacock,31,54,Trove,0,0
+1989-08-13,morgan,pm,Hawke,50,40,Trove,0,0
 1989-08-13,newspoll,pm,,45,49,emma-chisit PM,0,0
 1989-08-19,newspoll,pm,,45,49,AEForecasts,0,0
 1989-08-27,newspoll,opp,Peacock,27,57,Mumble,0,0
@@ -170,13 +184,26 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1989-11-18,newspoll,pm,,38,54,AEForecasts,0,0
 1989-11-26,newspoll,opp,Peacock,29,55,Mumble,0,0
 1989-11-26,newspoll,pm,,38,54,emma-chisit PM,0,0
+1989-11-29,morgan,opp,Peacock,31,54,Trove,0,0
+1989-11-29,morgan,pm,Hawke,41,49,Trove,0,0
 1989-12-03,newspoll,pm,,41,51,emma-chisit PM,1,1
 1989-12-10,newspoll,opp,Peacock,28,56,Mumble,0,0
+1989-12-17,morgan,opp,Peacock,31,54,Trove,0,0
+1989-12-17,morgan,pm,Hawke,46,44,Trove,0,0
 1990-02-04,newspoll,pm,,43,49,emma-chisit PM,0,0
 1990-02-10,newspoll,pm,,43,49,AEForecasts,0,0
+1990-02-11,morgan,opp,Peacock,23,64,Trove,0,0
 1990-02-18,newspoll,opp,Peacock,24,62,Mumble,0,0
+1990-02-24,morgan,opp,Peacock,28,59,Trove,0,0
+1990-02-24,morgan,pm,Hawke,44,46,Trove,0,0
 1990-03-04,newspoll,opp,Peacock,24,65,Mumble,0,0
 1990-03-04,newspoll,pm,,41,52,emma-chisit PM,1,1
+1990-03-07,morgan,opp,Peacock,28,61,Trove,0,0
+1990-03-07,morgan,pm,Hawke,47,42,Trove,0,0
+1990-03-11,morgan,opp,Peacock,29,59,Trove,0,0
+1990-03-11,morgan,pm,Hawke,49,41,Trove,0,0
+1990-03-18,morgan,opp,Peacock,29,60,Trove,0,0
+1990-03-18,morgan,pm,Hawke,48,42,Trove,0,0
 1990-03-18,newspoll,opp,Peacock,23,67,Mumble,0,0
 1990-03-18,newspoll,pm,,40,53,emma-chisit PM,1,1
 1990-03-22,newspoll,opp,Peacock,27,64,Mumble,0,0
@@ -184,13 +211,24 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1990-04-01,newspoll,opp,Peacock,29,62,Mumble,0,0
 1990-04-01,newspoll,pm,,43,50,emma-chisit PM,0,0
 1990-04-11,newspoll,pm,,43,50,AEForecasts,0,0
+1990-04-22,morgan,pm,Hawke,56,37,Trove,0,0
+1990-05-06,morgan,opp,Hewson,48,12,Trove,0,0
+1990-05-06,morgan,pm,Hawke,51,39,Trove,0,0
 1990-05-06,newspoll,pm,,43,51,emma-chisit PM,0,0
 1990-05-12,newspoll,pm,,43,51,AEForecasts,0,0
+1990-05-20,morgan,opp,Hewson,50,17,Trove,0,0
+1990-05-20,morgan,pm,Hawke,47,43,Trove,0,0
 1990-05-20,newspoll,opp,Hewson,42,19,Mumble,0,0
+1990-06-03,morgan,opp,Hewson,50,17,Trove,0,0
+1990-06-03,morgan,pm,Hawke,49,43,Trove,0,0
 1990-06-03,newspoll,pm,,38,53,emma-chisit PM,0,0
 1990-06-09,newspoll,pm,,38,53,AEForecasts,0,0
 1990-06-17,newspoll,opp,Hewson,46,21,Mumble,0,0
+1990-06-30,morgan,opp,Hewson,50,19,Trove,0,0
+1990-06-30,morgan,pm,Hawke,46,45,Trove,0,0
 1990-07-14,newspoll,pm,,37,55,AEForecasts,0,0
+1990-07-28,morgan,opp,Hewson,50,19,Trove,0,0
+1990-07-28,morgan,pm,Hawke,42,47,Trove,0,0
 1990-07-29,newspoll,opp,Hewson,43,23,Mumble,0,0
 1990-07-29,newspoll,pm,,37,55,emma-chisit PM,0,0
 1990-08-12,newspoll,pm,,40,52,emma-chisit PM,0,0
@@ -198,10 +236,16 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1990-08-26,newspoll,opp,Hewson,48,25,Mumble,0,0
 1990-09-15,newspoll,pm,,38,54,AEForecasts,0,0
 1990-09-21,newspoll,pm,,38,54,emma-chisit PM,0,0
+1990-09-23,morgan,opp,Hewson,54,20,Trove,0,0
+1990-09-23,morgan,pm,Hawke,44,46,Trove,0,0
 1990-09-23,newspoll,opp,Hewson,48,24,Mumble,0,0
 1990-10-17,newspoll,pm,,31,62,AEForecasts,0,0
+1990-10-21,morgan,opp,Hewson,51,23,Trove,0,0
+1990-10-21,morgan,pm,Hawke,34,57,Trove,0,0
 1990-10-26,newspoll,pm,,31,62,emma-chisit PM,0,0
 1990-10-28,newspoll,opp,Hewson,47,26,Mumble,0,0
+1990-11-17,morgan,opp,Hewson,48,22,Trove,0,0
+1990-11-17,morgan,pm,Hawke,33,57,Trove,0,0
 1990-11-17,newspoll,pm,,31,59,AEForecasts,0,0
 1990-11-23,newspoll,pm,,31,59,emma-chisit PM,0,0
 1990-11-25,newspoll,opp,Hewson,45,26,Mumble,0,0
@@ -211,19 +255,32 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1991-02-22,newspoll,pm,,40,52,emma-chisit PM,1,1
 1991-02-24,newspoll,opp,Hewson,46,27,Mumble,0,0
 1991-03-03,newspoll,pm,,38,56,emma-chisit PM,0,0
+1991-03-09,morgan,opp,Hewson,52,27,Trove,0,0
+1991-03-09,morgan,pm,Hawke,48,44,Trove,0,0
 1991-03-09,newspoll,pm,,38,56,AEForecasts,0,0
 1991-03-17,newspoll,opp,Hewson,45,29,Mumble,0,0
+1991-03-24,morgan,opp,Hewson,47,29,Trove,0,0
+1991-03-24,morgan,pm,Hawke,38,52,Trove,0,0
 1991-04-07,newspoll,pm,,32,62,emma-chisit PM,0,0
 1991-04-13,newspoll,pm,,32,62,AEForecasts,0,0
+1991-04-15,morgan,opp,Hewson,47,30,Trove,0,0
 1991-04-21,newspoll,opp,Hewson,41,35,Mumble,0,0
+1991-05-01,morgan,opp,Hewson,48,29,Trove,0,0
+1991-05-01,morgan,pm,Hawke,36,54,Trove,0,0
 1991-05-05,newspoll,pm,,34,59,emma-chisit PM,0,0
 1991-05-11,newspoll,pm,,34,59,AEForecasts,0,0
+1991-05-15,morgan,opp,Hewson,49,29,Trove,0,0
+1991-05-15,morgan,pm,Hawke,36,55,Trove,0,0
 1991-05-19,newspoll,opp,Hewson,43,33,Mumble,0,0
 1991-06-16,newspoll,pm,,38,56,emma-chisit PM,0,0
 1991-06-22,newspoll,pm,,38,56,AEForecasts,0,0
+1991-06-30,morgan,opp,Hewson,45,33,Trove,0,0
+1991-06-30,morgan,pm,Hawke,38,52,Trove,0,0
 1991-06-30,newspoll,opp,Hewson,38,39,Mumble,0,0
 1991-07-14,newspoll,pm,,34,57,emma-chisit PM,0,0
 1991-07-20,newspoll,pm,,34,57,AEForecasts,0,0
+1991-07-27,morgan,opp,Hewson,46,32,Trove,0,0
+1991-07-27,morgan,pm,Hawke,37,52,Trove,0,0
 1991-07-28,newspoll,opp,Hewson,46,31,Mumble,0,0
 1991-08-11,newspoll,pm,,34,57,emma-chisit PM,0,0
 1991-08-17,newspoll,pm,,34,57,AEForecasts,0,0
@@ -232,54 +289,87 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1991-09-27,newspoll,pm,,36,57,emma-chisit PM,0,0
 1991-09-29,newspoll,opp,Hewson,41,40,Mumble,0,0
 1991-10-13,newspoll,pm,,32,61,emma-chisit PM,1,1
+1991-10-17,morgan,opp,Hewson,45,37,Trove,0,0
+1991-10-17,morgan,pm,Hawke,41,50,Trove,0,0
+1991-10-20,morgan,opp,Hewson,44,40,Trove,0,0
+1991-10-20,morgan,pm,Hawke,38,53,Trove,0,0
 1991-10-20,newspoll,opp,Hewson,39,43,Mumble,0,0
 1991-11-10,newspoll,pm,,33,59,emma-chisit PM,1,1
+1991-11-13,morgan,pm,Hawke,35,55,Trove,0,0
+1991-11-17,morgan,pm,Hawke,36,55,Trove,0,0
 1991-11-17,newspoll,opp,Hewson,36,42,Mumble,0,0
 1991-11-24,newspoll,opp,Hewson,50,33,Mumble,0,0
 1991-11-24,newspoll,pm,,30,61,emma-chisit PM,1,1
+1991-12-01,morgan,opp,Hewson,56,30,Trove,0,0
+1991-12-01,morgan,pm,Hawke,31,59,Trove,0,0
 1991-12-01,newspoll,pm,,27,64,emma-chisit PM,1,1
 1991-12-08,newspoll,opp,Hewson,51,31,Mumble,0,0
-1992-01-06,agb,pm,,17,40,AEForecasts,0,0
+1992-01-09,agb,opp,Hewson,53,27,Trove,0,0
+1992-01-09,agb,pm,Keating,17,40,Trove,1,1
 1992-01-15,agb,pm,,15,39,AEForecasts,0,0
 1992-01-19,newspoll,opp,Hewson,55,28,Mumble,0,0
 1992-01-19,newspoll,pm,,21,42,emma-chisit PM,1,1
 1992-01-29,agb,pm,,19,41,AEForecasts,0,0
+1992-02-02,morgan,pm,Keating,31,43,Trove,0,0
 1992-02-02,newspoll,opp,Hewson,52,32,Mumble,0,0
 1992-02-02,newspoll,pm,,27,45,emma-chisit PM,1,1
 1992-02-12,agb,pm,,22,39,AEForecasts,0,0
+1992-02-16,morgan,pm,Keating,32,42,Trove,0,0
 1992-02-16,newspoll,opp,Hewson,47,36,Mumble,0,0
 1992-02-16,newspoll,pm,,27,47,emma-chisit PM,1,1
 1992-02-26,agb,pm,,24,41,AEForecasts,0,0
+1992-03-01,morgan,opp,Hewson,55,30,Trove,0,0
 1992-03-01,newspoll,opp,Hewson,48,36,Mumble,0,0
 1992-03-01,newspoll,pm,,35,46,emma-chisit PM,1,1
 1992-03-11,agb,pm,,27,45,AEForecasts,0,0
+1992-03-14,morgan,opp,Hewson,50,35,Trove,0,0
 1992-03-15,newspoll,opp,Hewson,45,39,Mumble,0,0
 1992-03-15,newspoll,pm,,37,47,emma-chisit PM,1,1
 1992-03-25,agb,pm,,29,42,AEForecasts,0,0
 1992-03-29,newspoll,opp,Hewson,46,37,Mumble,0,0
 1992-03-29,newspoll,pm,,37,49,emma-chisit PM,1,1
 1992-04-08,agb,pm,,31,40,AEForecasts,0,0
+1992-04-12,morgan,opp,Hewson,46,41,Trove,0,0
+1992-04-12,morgan,pm,Keating,40,48,Trove,0,0
 1992-04-12,newspoll,opp,Hewson,40,41,Mumble,0,0
 1992-04-12,newspoll,pm,,35,50,emma-chisit PM,1,1
 1992-04-22,agb,pm,,28,43,AEForecasts,0,0
+1992-04-26,morgan,opp,Hewson,46,39,Trove,0,0
+1992-04-26,morgan,pm,Keating,39,49,Trove,0,0
 1992-05-03,newspoll,opp,Hewson,41,44,Mumble,0,0
 1992-05-03,newspoll,pm,,29,61,emma-chisit PM,1,1
 1992-05-06,agb,pm,,28,48,AEForecasts,0,0
+1992-05-10,morgan,opp,Hewson,42,43,Trove,0,0
+1992-05-10,morgan,pm,Keating,33,57,Trove,0,0
+1992-05-15,agb,opp,Hewson,30,36,Trove,0,0
+1992-05-15,agb,pm,Keating,28,48,Trove,0,0
 1992-05-17,newspoll,opp,Hewson,39,45,Mumble,0,0
 1992-05-17,newspoll,pm,,30,60,emma-chisit PM,1,1
 1992-05-20,agb,pm,,26,48,AEForecasts,0,0
+1992-05-24,morgan,opp,Hewson,43,42,Trove,0,0
+1992-05-24,morgan,pm,Keating,34.5,56,Trove,0,0
 1992-05-31,newspoll,opp,Hewson,40,44,Mumble,0,0
 1992-05-31,newspoll,pm,,29,60,emma-chisit PM,1,1
 1992-06-03,agb,pm,,28,48,AEForecasts,0,0
 1992-06-14,newspoll,opp,Hewson,37,48,Mumble,0,0
 1992-06-14,newspoll,pm,,27,63,emma-chisit PM,1,1
-1992-06-17,agb,pm,,26,47,AEForecasts,0,0
+1992-06-15,agb,opp,Hewson,30,36,Trove,0,0
+1992-06-15,agb,pm,Keating,26,47,Trove,1,1
+1992-06-15,morgan,opp,Hewson,40,44,Trove,0,0
+1992-06-15,morgan,pm,Keating,33,57,Trove,0,0
 1992-06-28,newspoll,opp,Hewson,38,46,Mumble,0,0
 1992-06-28,newspoll,pm,,32,58,emma-chisit PM,1,1
 1992-07-01,agb,pm,,28,47,AEForecasts,0,0
 1992-07-12,newspoll,opp,Hewson,35,51,Mumble,0,0
 1992-07-12,newspoll,pm,,24,68,emma-chisit PM,1,1
-1992-07-15,agb,pm,,23,54,AEForecasts,0,0
+1992-07-15,agb,opp,Hewson,29,37,Trove,0,0
+1992-07-15,agb,pm,Keating,28,47,Trove,1,0
+1992-07-15,morgan,opp,Hewson,40,45,Trove,0,0
+1992-07-15,morgan,pm,Keating,33,57,Trove,0,0
+1992-07-19,agb,opp,Hewson,31,36,Trove,0,0
+1992-07-19,agb,pm,Keating,23,54,Trove,0,0
+1992-07-19,morgan,opp,Hewson,39,46,Trove,0,0
+1992-07-19,morgan,pm,Keating,29,61,Trove,0,0
 1992-07-26,newspoll,opp,Hewson,38,49,Mumble,0,0
 1992-07-26,newspoll,pm,,28,64,emma-chisit PM,1,1
 1992-07-29,agb,pm,,24,52,AEForecasts,0,0
@@ -292,12 +382,18 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1992-09-06,newspoll,opp,Hewson,33,53,Mumble,0,0
 1992-09-06,newspoll,pm,,29,62,emma-chisit PM,1,1
 1992-09-09,agb,pm,,26,48,AEForecasts,0,0
+1992-09-13,morgan,opp,Hewson,38,47,Trove,0,0
+1992-09-13,morgan,pm,Keating,34,56,Trove,0,0
 1992-09-20,newspoll,opp,Hewson,35,51,Mumble,0,0
 1992-09-20,newspoll,pm,,29,61,emma-chisit PM,1,1
 1992-09-23,agb,pm,,26,45,AEForecasts,0,0
+1992-09-27,morgan,opp,Hewson,38,47,Trove,0,0
+1992-09-27,morgan,pm,Keating,35,54,Trove,0,0
 1992-10-07,agb,pm,,28,45,AEForecasts,0,0
 1992-10-11,newspoll,opp,Hewson,41,44,Mumble,0,0
 1992-10-11,newspoll,pm,,31,59,emma-chisit PM,1,1
+1992-10-15,agb,opp,Hewson,28,38,Trove,0,0
+1992-10-15,agb,pm,Keating,28,45,Trove,0,0
 1992-10-21,agb,pm,,27,45,AEForecasts,0,0
 1992-10-25,newspoll,opp,Hewson,31,53,Mumble,0,0
 1992-10-25,newspoll,pm,,33,56,emma-chisit PM,1,1
@@ -305,6 +401,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1992-11-08,newspoll,opp,Hewson,33,53,Mumble,0,0
 1992-11-08,newspoll,pm,,35,54,emma-chisit PM,1,1
 1992-11-18,agb,pm,,30,42,AEForecasts,0,0
+1992-11-22,morgan,pm,Keating,40,49,Trove,0,0
 1992-11-22,newspoll,opp,Hewson,29,56,Mumble,0,0
 1992-11-22,newspoll,pm,,31,56,emma-chisit PM,1,1
 1992-12-02,agb,pm,,32,44,AEForecasts,0,0
@@ -312,10 +409,14 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1992-12-06,newspoll,pm,,34,58,emma-chisit PM,1,1
 1992-12-13,newspoll,opp,Hewson,32,56,Mumble,0,0
 1992-12-13,newspoll,pm,,35,55,emma-chisit PM,1,1
+1992-12-15,agb,opp,Hewson,25,45,Trove,0,0
+1992-12-15,agb,pm,Keating,30,42,Trove,0,0
 1992-12-19,agb,pm,,29,46,AEForecasts,0,0
-1992-12-20,newspoll,opp,Hewson,35,49,Mumble,0,0
-1992-12-20,newspoll,pm,,32,59,emma-chisit PM,1,1
+1992-12-20,newspoll,opp,Hewson,35,49,Mumble,1,1
+1992-12-20,newspoll,pm,Keating,32,59,emma-chisit PM,2,2
 1992-12-30,agb,pm,,31,44,AEForecasts,0,0
+1993-01-15,morgan,opp,Hewson,39,46,Trove,0,0
+1993-01-15,morgan,pm,Keating,39,51,Trove,0,0
 1993-01-16,agb,pm,,31,43,AEForecasts,0,0
 1993-01-24,newspoll,opp,Hewson,38,48,Mumble,0,0
 1993-01-24,newspoll,pm,,34,57,emma-chisit PM,1,1
@@ -343,18 +444,26 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1993-04-04,newspoll,opp,Hewson,29,60,Mumble,0,0
 1993-04-04,newspoll,pm,,43,47,emma-chisit PM,1,1
 1993-04-05,agb,pm,,37,38,AEForecasts,0,0
-1993-04-15,agb,pm,,38,39,AEForecasts,0,0
+1993-04-15,agb,opp,Hewson,29,43,Trove,0,0
+1993-04-15,agb,pm,Keating,37,38,Trove,1,1
+1993-04-15,morgan,opp,Hewson,37,51,Trove,0,0
+1993-04-15,morgan,pm,Keating,46,43,Trove,0,0
 1993-04-18,newspoll,opp,Hewson,30,57,Mumble,0,0
 1993-04-18,newspoll,pm,,43,45,emma-chisit PM,1,1
 1993-04-28,agb,pm,,37,40,AEForecasts,0,0
 1993-05-02,newspoll,opp,Hewson,25,59,Mumble,0,0
 1993-05-02,newspoll,pm,,40,48,emma-chisit PM,1,1
+1993-05-08,morgan,opp,Hewson,29,57,Trove,0,0
+1993-05-08,morgan,pm,Keating,46,43,Trove,0,0
 1993-05-12,agb,pm,,36,41,AEForecasts,0,0
 1993-05-16,newspoll,opp,Hewson,33,51,Mumble,0,0
 1993-05-16,newspoll,pm,,38,52,emma-chisit PM,1,1
+1993-05-23,morgan,opp,Hewson,31,55,Trove,0,0
+1993-05-23,morgan,pm,Keating,41,49,Trove,0,0
 1993-05-26,agb,pm,,33,45,AEForecasts,0,0
 1993-05-30,newspoll,opp,Hewson,30,53,Mumble,0,0
 1993-05-30,newspoll,pm,,32,57,emma-chisit PM,1,1
+1993-06-06,morgan,pm,Keating,37,52,Trove,0,0
 1993-06-09,agb,pm,,32,44,AEForecasts,0,0
 1993-06-13,newspoll,opp,Hewson,26,59,Mumble,0,0
 1993-06-13,newspoll,pm,,32,57,emma-chisit PM,1,1
@@ -373,10 +482,12 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1993-08-17,agb,pm,,24,56,AEForecasts,0,0
 1993-08-22,newspoll,opp,Hewson,39,46,Mumble,0,0
 1993-08-22,newspoll,pm,,17,74,emma-chisit PM,1,1
+1993-08-30,morgan,opp,Hewson,39,47,Trove,0,0
 1993-09-01,agb,pm,,20,59,AEForecasts,0,0
 1993-09-05,newspoll,opp,Hewson,35,54,Mumble,0,0
 1993-09-05,newspoll,pm,,18,75,emma-chisit PM,1,1
 1993-09-15,agb,pm,,20,60,AEForecasts,0,0
+1993-09-15,morgan,pm,Keating,25,67,Trove,0,0
 1993-09-19,newspoll,opp,Hewson,37,50,Mumble,0,0
 1993-09-19,newspoll,pm,,21,70,emma-chisit PM,1,1
 1993-09-26,newspoll,opp,Hewson,37,47,Mumble,0,0
@@ -397,9 +508,14 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1993-12-05,newspoll,opp,Hewson,33,52,Mumble,0,0
 1993-12-05,newspoll,pm,,26,65,emma-chisit PM,1,1
 1993-12-11,agb,pm,,25,54,AEForecasts,0,0
+1993-12-15,agb,opp,Hewson,25,40,Trove,0,0
+1993-12-15,agb,pm,Keating,25,54,Trove,0,0
+1993-12-15,morgan,opp,Hewson,32,54,Trove,0,0
+1993-12-15,morgan,pm,Keating,30,62,Trove,0,0
 1993-12-19,newspoll,opp,Hewson,30,56,Mumble,0,0
 1993-12-19,newspoll,pm,,26,63,emma-chisit PM,1,1
 1994-01-05,agb,pm,,28,50,AEForecasts,0,0
+1994-01-15,agb,opp,Hewson,25,43,Trove,0,0
 1994-01-15,agb,pm,,30,46,AEForecasts,0,0
 1994-01-16,newspoll,opp,Hewson,27,55,Mumble,0,0
 1994-01-16,newspoll,pm,,34,55,emma-chisit PM,1,1
@@ -414,13 +530,21 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1994-03-02,agb,pm,,31,47,AEForecasts,0,0
 1994-03-13,newspoll,opp,Hewson,22,64,Mumble,0,0
 1994-03-13,newspoll,pm,,35,52,emma-chisit PM,1,1
+1994-03-15,morgan,opp,Hewson,25,63,Trove,0,0
+1994-03-15,morgan,pm,Keating,35,57,Trove,0,0
 1994-03-16,agb,pm,,31,44,AEForecasts,0,0
 1994-03-27,newspoll,opp,Hewson,28,57,Mumble,0,0
 1994-03-27,newspoll,pm,,34,57,emma-chisit PM,1,1
 1994-03-30,agb,pm,,32,44,AEForecasts,0,0
+1994-04-03,thebulletinpollsternotnamed,opp,Hewson,20,46,Trove,0,0
+1994-04-03,thebulletinpollsternotnamed,pm,Keating,32,44,Trove,0,0
+1994-04-04,morgan,opp,Hewson,24,62,Trove,0,0
+1994-04-04,morgan,pm,Keating,38,52,Trove,0,0
 1994-04-13,agb,pm,,33,42,AEForecasts,0,0
 1994-04-17,newspoll,opp,Hewson,25,58,Mumble,0,0
 1994-04-17,newspoll,pm,,37,52,emma-chisit PM,1,1
+1994-04-24,morgan,opp,Hewson,25,61,Trove,0,0
+1994-04-24,morgan,pm,Keating,42,48,Trove,0,0
 1994-04-27,agb,pm,,33,42,AEForecasts,0,0
 1994-05-01,newspoll,opp,Hewson,22,59,Mumble,0,0
 1994-05-01,newspoll,pm,,35,52,emma-chisit PM,1,1
@@ -445,6 +569,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1994-08-03,agb,pm,,30,46,AEForecasts,0,0
 1994-08-07,newspoll,opp,Downer,34,41,Mumble,0,0
 1994-08-07,newspoll,pm,,37,53,emma-chisit PM,1,1
+1994-08-15,morgan,opp,Downer,34,40,Trove,0,0
 1994-08-17,agb,pm,,32,46,AEForecasts,0,0
 1994-08-21,newspoll,opp,Downer,37,40,Mumble,0,0
 1994-08-21,newspoll,pm,,33,56,emma-chisit PM,1,1
@@ -452,10 +577,13 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1994-09-04,newspoll,opp,Downer,24,55,Mumble,0,0
 1994-09-04,newspoll,pm,,38,50,emma-chisit PM,1,1
 1994-09-14,agb,pm,,35,42,AEForecasts,0,0
+1994-09-15,morgan,opp,Downer,23,58,Trove,0,0
 1994-09-18,newspoll,opp,Downer,23,58,Mumble,0,0
 1994-09-18,newspoll,pm,,43,46,emma-chisit PM,1,1
 1994-09-25,newspoll,opp,Downer,24,59,Mumble,0,0
 1994-09-25,newspoll,pm,,42,47,emma-chisit PM,1,1
+1994-10-03,morgan,opp,Downer,22,60,Trove,0,0
+1994-10-03,morgan,pm,Keating,42,47,Trove,0,0
 1994-10-05,agb,pm,,37,40,AEForecasts,0,0
 1994-10-09,newspoll,opp,Downer,22,63,Mumble,0,0
 1994-10-09,newspoll,pm,,41,51,emma-chisit PM,1,1
@@ -463,6 +591,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1994-10-23,newspoll,opp,Downer,22,61,Mumble,0,0
 1994-10-23,newspoll,pm,,40,48,emma-chisit PM,1,1
 1994-10-26,agb,pm,,35,40,AEForecasts,0,0
+1994-10-31,morgan,opp,Downer,21,62,Trove,0,0
+1994-10-31,morgan,pm,Keating,41,50,Trove,0,0
 1994-11-06,newspoll,opp,Downer,24,60,Mumble,0,0
 1994-11-06,newspoll,pm,,41,51,emma-chisit PM,1,1
 1994-11-09,agb,pm,,37,39,AEForecasts,0,0

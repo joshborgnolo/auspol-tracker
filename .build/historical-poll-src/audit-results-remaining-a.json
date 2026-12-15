@@ -1,0 +1,1882 @@
+[
+  {
+    "entry": {
+      "date": "1988-02-15",
+      "firm": "Morgan Gallup",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1988-03-23-101984028",
+          "candidate": {
+            "recordId": "remaining-a-101984028",
+            "type": "voting-intention",
+            "period": "1988",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "101984028",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/101984028",
+              "publicationDate": "1988-03-23",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: Morgan February 1988 ALP 43 / coalition 36",
+              "question": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent.",
+              "url": "https://trove.nla.gov.au/newspaper/article/101984028",
+              "date": "1988-03-23",
+              "quote": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent."
+            },
+            "pollster": "Morgan Gallup",
+            "base": "national respondents; sample not printed",
+            "measure": "federal primary support",
+            "date_basis": "printed-month February 1988",
+            "fieldwork": "February 1988",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/101984028",
+            "numericCells": {
+              "ALP": 43,
+              "coalition": 36,
+              "printedPreviousALP": 41,
+              "printedPreviousCoalition": 39
+            },
+            "evidence": [
+              {
+                "quote": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent.",
+                "url": "https://trove.nla.gov.au/newspaper/article/101984028"
+              }
+            ],
+            "notes": "Raw February 1988 candidate only after identity adjudication. Keep 43/36 current and 41/39 comparator separate; do not reconstruct other parties or use publication day for fieldwork.",
+            "scopeRestrictions": [
+              "Incomplete primary vector, not automatic canonical aggregate."
+            ],
+            "cycle": "raw",
+            "date": "1988-02-15",
+            "firm": "Morgan Gallup",
+            "dateBasis": "printed-month",
+            "alp": 43,
+            "lnp": 36,
+            "oth": null,
+            "raw": {
+              "alp": 43,
+              "lnp": 36
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1988-03-23",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1988-03-23-101984028",
+        "candidate": {
+          "recordId": "remaining-a-101984028",
+          "type": "voting-intention",
+          "period": "1988",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "101984028",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/101984028",
+            "publicationDate": "1988-03-23",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: Morgan February 1988 ALP 43 / coalition 36",
+            "question": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent.",
+            "url": "https://trove.nla.gov.au/newspaper/article/101984028",
+            "date": "1988-03-23",
+            "quote": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent."
+          },
+          "pollster": "Morgan Gallup",
+          "base": "national respondents; sample not printed",
+          "measure": "federal primary support",
+          "date_basis": "printed-month February 1988",
+          "fieldwork": "February 1988",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/101984028",
+          "numericCells": {
+            "ALP": 43,
+            "coalition": 36,
+            "printedPreviousALP": 41,
+            "printedPreviousCoalition": 39
+          },
+          "evidence": [
+            {
+              "quote": "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent.",
+              "url": "https://trove.nla.gov.au/newspaper/article/101984028"
+            }
+          ],
+          "notes": "Raw February 1988 candidate only after identity adjudication. Keep 43/36 current and 41/39 comparator separate; do not reconstruct other parties or use publication day for fieldwork.",
+          "scopeRestrictions": [
+            "Incomplete primary vector, not automatic canonical aggregate."
+          ],
+          "cycle": "raw",
+          "date": "1988-02-15",
+          "firm": "Morgan Gallup",
+          "dateBasis": "printed-month",
+          "alp": 43,
+          "lnp": 36,
+          "oth": null,
+          "raw": {
+            "alp": 43,
+            "lnp": 36
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1988-03-23",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "It found ALP support increased 2 per cent, from 41 per cent to 43 per cent in February, and support for the Liberal-National Party coalition fell three percentage points — from 39 per cent to 36 per cent."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1966-11-14",
+      "firm": "Australian Gallup poll conducted by Roy Morgan",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1966-11-14-106946099",
+          "candidate": {
+            "recordId": "remaining-a-106946099",
+            "type": "voting-intention",
+            "period": "1966",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "106946099",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/106946099",
+              "publicationDate": "1966-11-14",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: 1966 Morgan swing against ALP only",
+              "question": "Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 &mdash; when it was heavily defeated by the Liberal-Country Party Government.",
+              "url": "https://trove.nla.gov.au/newspaper/article/106946099",
+              "date": "1966-11-14",
+              "quote": "Australian Gal lup poll conducted :by Mr Roy Morgan, of Melbourne, has done much to influ: ence the course of the : present election campaign. | Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 — when it was heavily defeated by the Liberal-Country Party Government."
+            },
+            "pollster": "Australian Gallup poll conducted by Roy Morgan",
+            "base": "national respondents; sample not printed",
+            "measure": "party-support movement only, not a vote level",
+            "date_basis": "printed-relative: earlier in 1966",
+            "fieldwork": "earlier in 1966",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/106946099",
+            "numericCells": {
+              "swingAgainstALPFrom1963Position": 6,
+              "ALPLevel": null,
+              "coalitionLevel": null
+            },
+            "evidence": [
+              {
+                "quote": "| Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 — when it was heavily defeated by the Liberal-Country Party Government. That result has helped influence the announced policies of both parties.",
+                "url": "https://trove.nla.gov.au/newspaper/article/106946099"
+              }
+            ],
+            "notes": "Retain movement-only six-point swing against ALP; no current party levels, sample or fieldwork.",
+            "scopeRestrictions": [
+              "Movement only, not primary wave or aggregate."
+            ],
+            "cycle": "raw",
+            "date": "1966-11-14",
+            "firm": "Australian Gallup poll conducted by Roy Morgan",
+            "dateBasis": "printed-relative",
+            "alp": null,
+            "lnp": null,
+            "oth": null,
+            "raw": {},
+            "allocated": false,
+            "published2pp": null,
+            "published": "1966-11-14",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1966-11-14-106946099",
+        "candidate": {
+          "recordId": "remaining-a-106946099",
+          "type": "voting-intention",
+          "period": "1966",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "106946099",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/106946099",
+            "publicationDate": "1966-11-14",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: 1966 Morgan swing against ALP only",
+            "question": "Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 &mdash; when it was heavily defeated by the Liberal-Country Party Government.",
+            "url": "https://trove.nla.gov.au/newspaper/article/106946099",
+            "date": "1966-11-14",
+            "quote": "Australian Gal lup poll conducted :by Mr Roy Morgan, of Melbourne, has done much to influ: ence the course of the : present election campaign. | Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 — when it was heavily defeated by the Liberal-Country Party Government."
+          },
+          "pollster": "Australian Gallup poll conducted by Roy Morgan",
+          "base": "national respondents; sample not printed",
+          "measure": "party-support movement only, not a vote level",
+          "date_basis": "printed-relative: earlier in 1966",
+          "fieldwork": "earlier in 1966",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/106946099",
+          "numericCells": {
+            "swingAgainstALPFrom1963Position": 6,
+            "ALPLevel": null,
+            "coalitionLevel": null
+          },
+          "evidence": [
+            {
+              "quote": "| Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 — when it was heavily defeated by the Liberal-Country Party Government. That result has helped influence the announced policies of both parties.",
+              "url": "https://trove.nla.gov.au/newspaper/article/106946099"
+            }
+          ],
+          "notes": "Retain movement-only six-point swing against ALP; no current party levels, sample or fieldwork.",
+          "scopeRestrictions": [
+            "Movement only, not primary wave or aggregate."
+          ],
+          "cycle": "raw",
+          "date": "1966-11-14",
+          "firm": "Australian Gallup poll conducted by Roy Morgan",
+          "dateBasis": "printed-relative",
+          "alp": null,
+          "lnp": null,
+          "oth": null,
+          "raw": {},
+          "allocated": false,
+          "published2pp": null,
+          "published": "1966-11-14",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "Australian Gal lup poll conducted :by Mr Roy Morgan, of Melbourne, has done much to influ: ence the course of the : present election campaign. | Earlier this year Mr Morgan Had found there had been a six per cent swing against the Labor Party from its position in 1963 — when it was heavily defeated by the Liberal-Country Party Government."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1969-09-08",
+      "firm": "not named",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1969-09-08-107891097",
+          "candidate": {
+            "recordId": "remaining-a-107891097",
+            "type": "voting-intention",
+            "period": "1969",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "107891097",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/107891097",
+              "publicationDate": "1969-09-08",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: 1969 editorial national ALP 43 and party movement",
+              "question": "Last week's poll findings were of more than usual interest, firstly because there will be a Federal election within six weeks, and secondly because they revealed a 2 per cent movement of voters to the ALP. Since this followed a 1 per cent movement in the same direction at: the time of the previous poll in June there will be many Labor supporters who see in these trends the beginning of a groundswell in public opinion which could carry the Labor Party on to the Treasury benches",
+              "url": "https://trove.nla.gov.au/newspaper/article/107891097",
+              "date": "1969-09-08",
+              "quote": "Even if the recent poll's estimate of 43 per cent for Labor's present electoral following is accepted, there remains an as yet unconverted 7 per cent — almost 450,000 voters — to.be won over between now and election day."
+            },
+            "pollster": "not named",
+            "base": "national poll as described in editorial; sample not printed",
+            "measure": "ALP level and party-support movement, not full primary wave",
+            "date_basis": "publication-relative: last week’s findings before 8 September 1969",
+            "fieldwork": "last week’s findings before publication",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/107891097",
+            "numericCells": {
+              "ALP": 43,
+              "latestALPMovement": 2,
+              "previousJuneALPMovement": 1,
+              "latestGovernmentFall": 2
+            },
+            "evidence": [
+              {
+                "quote": "Last week's poll findings were of more than usual interest, firstly because there will be a Federal election within six weeks, and secondly because they revealed a 2 per cent movement of voters to the ALP. Since this followed a 1 per cent movement in the same direction at: the time of the previous poll in June there will be many Labor supporters who see in these trends the beginning of a groundswell in public opinion which could carry the Labor Party on to the Treasury benches",
+                "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+              },
+              {
+                "quote": "Such groundswells have existed: one of them carried the Liberal and Country Parties to power .20 years ago, and another just lacked the impetus to put Mr Calwell in The Lodge in 1961. But there does not appear to be the same kind of mobilisation of public opinion occurring now &bull;— and in any case Labor's electoral position today is a particularly weak one from which to attempt the climb to power. Even if the recent poll's estimate of 43 per cent for Labor's present electoral following is accepted, there remains an as yet unconverted 7 per cent — almost 450,000 voters — to.be won over between now and election day.",
+                "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+              },
+              {
+                "quote": "To begin with, the Country Party, which could see'the end of the coalition in sight should Mr Gorton find himself after October 25 with an absolute majority of. Liberals, will breathe freely again. A drop of .2. per cent in the Government's following will ensure that the Country Party will maintain its profitable balance-of-power position.",
+                "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+              },
+              {
+                "quote": "A drop in support following one of the most kindly Budgets for years can only, they will be saying, mean that the electorate is reacting to the Prime Minister himself. They can produce other evidence to support this point of view. Another poll, which has charted public feeling about the performances of the Prime Minister and the Leader of the Opposition, has reported a substantial drop in the proportion approving of the way Mr Gorton has., been handling his job as Prime Minister. The decline was much the same among Liberal and Country Party voters as it was among Labor voters.",
+                "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+              }
+            ],
+            "notes": "Keep ALP 43 with printed +2 movement and +1 in June and Government fall of two, not a new vote vector. House, sample, counterpart and exact fieldwork remain unknown. Do not silently merge with 1969-08-15 or October waves.",
+            "scopeRestrictions": [
+              "Movement/incomplete-vector raw only; no canonical aggregate."
+            ],
+            "cycle": "raw",
+            "date": "1969-09-08",
+            "firm": "not named",
+            "dateBasis": "publication-relative",
+            "alp": 43,
+            "lnp": null,
+            "oth": null,
+            "raw": {
+              "alp": 43
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1969-09-08",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1969-09-08-107891097",
+        "candidate": {
+          "recordId": "remaining-a-107891097",
+          "type": "voting-intention",
+          "period": "1969",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "107891097",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/107891097",
+            "publicationDate": "1969-09-08",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: 1969 editorial national ALP 43 and party movement",
+            "question": "Last week's poll findings were of more than usual interest, firstly because there will be a Federal election within six weeks, and secondly because they revealed a 2 per cent movement of voters to the ALP. Since this followed a 1 per cent movement in the same direction at: the time of the previous poll in June there will be many Labor supporters who see in these trends the beginning of a groundswell in public opinion which could carry the Labor Party on to the Treasury benches",
+            "url": "https://trove.nla.gov.au/newspaper/article/107891097",
+            "date": "1969-09-08",
+            "quote": "Even if the recent poll's estimate of 43 per cent for Labor's present electoral following is accepted, there remains an as yet unconverted 7 per cent — almost 450,000 voters — to.be won over between now and election day."
+          },
+          "pollster": "not named",
+          "base": "national poll as described in editorial; sample not printed",
+          "measure": "ALP level and party-support movement, not full primary wave",
+          "date_basis": "publication-relative: last week’s findings before 8 September 1969",
+          "fieldwork": "last week’s findings before publication",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/107891097",
+          "numericCells": {
+            "ALP": 43,
+            "latestALPMovement": 2,
+            "previousJuneALPMovement": 1,
+            "latestGovernmentFall": 2
+          },
+          "evidence": [
+            {
+              "quote": "Last week's poll findings were of more than usual interest, firstly because there will be a Federal election within six weeks, and secondly because they revealed a 2 per cent movement of voters to the ALP. Since this followed a 1 per cent movement in the same direction at: the time of the previous poll in June there will be many Labor supporters who see in these trends the beginning of a groundswell in public opinion which could carry the Labor Party on to the Treasury benches",
+              "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+            },
+            {
+              "quote": "Such groundswells have existed: one of them carried the Liberal and Country Parties to power .20 years ago, and another just lacked the impetus to put Mr Calwell in The Lodge in 1961. But there does not appear to be the same kind of mobilisation of public opinion occurring now &bull;— and in any case Labor's electoral position today is a particularly weak one from which to attempt the climb to power. Even if the recent poll's estimate of 43 per cent for Labor's present electoral following is accepted, there remains an as yet unconverted 7 per cent — almost 450,000 voters — to.be won over between now and election day.",
+              "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+            },
+            {
+              "quote": "To begin with, the Country Party, which could see'the end of the coalition in sight should Mr Gorton find himself after October 25 with an absolute majority of. Liberals, will breathe freely again. A drop of .2. per cent in the Government's following will ensure that the Country Party will maintain its profitable balance-of-power position.",
+              "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+            },
+            {
+              "quote": "A drop in support following one of the most kindly Budgets for years can only, they will be saying, mean that the electorate is reacting to the Prime Minister himself. They can produce other evidence to support this point of view. Another poll, which has charted public feeling about the performances of the Prime Minister and the Leader of the Opposition, has reported a substantial drop in the proportion approving of the way Mr Gorton has., been handling his job as Prime Minister. The decline was much the same among Liberal and Country Party voters as it was among Labor voters.",
+              "url": "https://trove.nla.gov.au/newspaper/article/107891097"
+            }
+          ],
+          "notes": "Keep ALP 43 with printed +2 movement and +1 in June and Government fall of two, not a new vote vector. House, sample, counterpart and exact fieldwork remain unknown. Do not silently merge with 1969-08-15 or October waves.",
+          "scopeRestrictions": [
+            "Movement/incomplete-vector raw only; no canonical aggregate."
+          ],
+          "cycle": "raw",
+          "date": "1969-09-08",
+          "firm": "not named",
+          "dateBasis": "publication-relative",
+          "alp": 43,
+          "lnp": null,
+          "oth": null,
+          "raw": {
+            "alp": 43
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1969-09-08",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "Even if the recent poll's estimate of 43 per cent for Labor's present electoral following is accepted, there remains an as yet unconverted 7 per cent — almost 450,000 voters — to.be won over between now and election day."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1972-10-15",
+      "firm": "Age Poll (ASRB)",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1972-11-04-110618796",
+          "candidate": {
+            "recordId": "remaining-a-110618796",
+            "type": "voting-intention",
+            "period": "1972",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "110618796",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/110618796",
+              "publicationDate": "1972-11-04",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: ASRB October 1972 25-marginal raw and distributed intentions",
+              "question": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796",
+              "date": "1972-11-04",
+              "quote": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests … % Liberal-CP 40.4 ALP 50.0 DLP 3.7 Others.T. . 2.3 Don't know 3.6 … Liberal-CP 41.9 ALP _ 51.9 DLP _ 3.8 Others . 2.4"
+            },
+            "pollster": "ASRB with Melbourne University Political Science Department",
+            "base": "2,500 voters in 25 federal marginals; not all-Australia",
+            "measure": "marginal-electorate federal voting intention (raw and pollster-distributed)",
+            "date_basis": "publication-relative-weekend: last Saturday and Sunday before 4 November 1972",
+            "fieldwork": "last Saturday and Sunday before publication, October 1972",
+            "sample_n": 2500,
+            "key": "https://trove.nla.gov.au/newspaper/article/110618796",
+            "numericCells": {
+              "raw": {
+                "Liberal-CP": 40.4,
+                "ALP": 50,
+                "DLP": 3.7,
+                "others": 2.3,
+                "dont_know": 3.6
+              },
+              "allocated": {
+                "Liberal-CP": 41.9,
+                "ALP": 51.9,
+                "DLP": 3.8,
+                "others": 2.4
+              }
+            },
+            "evidence": [
+              {
+                "quote": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              },
+              {
+                "quote": "The 2,500 respondents were asked, &quot;If a Federal election were, held tomorrow, for which political party would you probably vote?&quot;",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              },
+              {
+                "quote": "% Liberal-CP 40.4 ALP 50.0 DLP 3.7 Others.T. . 2.3 Don't know 3.6",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              },
+              {
+                "quote": "Liberal-CP 41.9 ALP _ 51.9 DLP _ 3.8 Others . 2.4",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              },
+              {
+                "quote": "Support for the Government was considerably stronger in nonmetropolitan electorates (45.9%) than in metropolitan ones (41%). It was also stronger in Sydney electorates (43.9%) than in those in either Brisbane (39.1%) or Melbourne (35.7%).",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              },
+              {
+                "quote": "Support for the Government was stronger among women (44%) than men (37%). For Labor the reverse was true: 54% of men but only 46% of women said they would have voted ALP.",
+                "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+              }
+            ],
+            "notes": "Distinct end-October scoped raw and demographic wave, not another national aggregate. Its allocated 41.9/51.9/3.8/2.4 equals 110623133’s Oct-72 panel; keep raw versus allocation and this wave versus later 110623074 distinct.",
+            "scopeRestrictions": [
+              "Marginal-seat and subgroup evidence only; no group-history."
+            ],
+            "cycle": "raw",
+            "date": "1972-10-15",
+            "firm": "Age Poll (ASRB)",
+            "dateBasis": "printed-month",
+            "alp": 50,
+            "lnp": 40.4,
+            "oth": 2.3,
+            "raw": {
+              "alp": 50,
+              "lnp": 40.4,
+              "dlp": 3.7,
+              "oth": 2.3,
+              "und": 3.6
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1972-11-04",
+            "sample": 2500,
+            "dlp": 3.7
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1972-11-04-110618796",
+        "candidate": {
+          "recordId": "remaining-a-110618796",
+          "type": "voting-intention",
+          "period": "1972",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "110618796",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/110618796",
+            "publicationDate": "1972-11-04",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: ASRB October 1972 25-marginal raw and distributed intentions",
+            "question": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests",
+            "url": "https://trove.nla.gov.au/newspaper/article/110618796",
+            "date": "1972-11-04",
+            "quote": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests … % Liberal-CP 40.4 ALP 50.0 DLP 3.7 Others.T. . 2.3 Don't know 3.6 … Liberal-CP 41.9 ALP _ 51.9 DLP _ 3.8 Others . 2.4"
+          },
+          "pollster": "ASRB with Melbourne University Political Science Department",
+          "base": "2,500 voters in 25 federal marginals; not all-Australia",
+          "measure": "marginal-electorate federal voting intention (raw and pollster-distributed)",
+          "date_basis": "publication-relative-weekend: last Saturday and Sunday before 4 November 1972",
+          "fieldwork": "last Saturday and Sunday before publication, October 1972",
+          "sample_n": 2500,
+          "key": "https://trove.nla.gov.au/newspaper/article/110618796",
+          "numericCells": {
+            "raw": {
+              "Liberal-CP": 40.4,
+              "ALP": 50,
+              "DLP": 3.7,
+              "others": 2.3,
+              "dont_know": 3.6
+            },
+            "allocated": {
+              "Liberal-CP": 41.9,
+              "ALP": 51.9,
+              "DLP": 3.8,
+              "others": 2.4
+            }
+          },
+          "evidence": [
+            {
+              "quote": "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            },
+            {
+              "quote": "The 2,500 respondents were asked, &quot;If a Federal election were, held tomorrow, for which political party would you probably vote?&quot;",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            },
+            {
+              "quote": "% Liberal-CP 40.4 ALP 50.0 DLP 3.7 Others.T. . 2.3 Don't know 3.6",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            },
+            {
+              "quote": "Liberal-CP 41.9 ALP _ 51.9 DLP _ 3.8 Others . 2.4",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            },
+            {
+              "quote": "Support for the Government was considerably stronger in nonmetropolitan electorates (45.9%) than in metropolitan ones (41%). It was also stronger in Sydney electorates (43.9%) than in those in either Brisbane (39.1%) or Melbourne (35.7%).",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            },
+            {
+              "quote": "Support for the Government was stronger among women (44%) than men (37%). For Labor the reverse was true: 54% of men but only 46% of women said they would have voted ALP.",
+              "url": "https://trove.nla.gov.au/newspaper/article/110618796"
+            }
+          ],
+          "notes": "Distinct end-October scoped raw and demographic wave, not another national aggregate. Its allocated 41.9/51.9/3.8/2.4 equals 110623133’s Oct-72 panel; keep raw versus allocation and this wave versus later 110623074 distinct.",
+          "scopeRestrictions": [
+            "Marginal-seat and subgroup evidence only; no group-history."
+          ],
+          "cycle": "raw",
+          "date": "1972-10-15",
+          "firm": "Age Poll (ASRB)",
+          "dateBasis": "printed-month",
+          "alp": 50,
+          "lnp": 40.4,
+          "oth": 2.3,
+          "raw": {
+            "alp": 50,
+            "lnp": 40.4,
+            "dlp": 3.7,
+            "oth": 2.3,
+            "und": 3.6
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1972-11-04",
+          "sample": 2500,
+          "dlp": 3.7
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "Instead of interviewing only Sydney and Melbourne voters as previously, the ASRB Poll this time interviewed a representative sample of 2,500 voters in 25 marginal electorates, those on which the outcome of the December 2 election largely rests",
+            "% Liberal-CP 40.4 ALP 50.0 DLP 3.7 Others.T. . 2.3 Don't know 3.6",
+            "Liberal-CP 41.9 ALP _ 51.9 DLP _ 3.8 Others . 2.4"
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1972-11-26",
+      "firm": "Age Poll (ASRB)",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1972-11-30-110623074",
+          "candidate": {
+            "recordId": "remaining-a-110623074",
+            "type": "voting-intention",
+            "period": "1972",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "110623074",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/110623074",
+              "publicationDate": "1972-11-30",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: ASRB late-November 1972 25-marginal raw and distributed intentions",
+              "question": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined.",
+              "url": "https://trove.nla.gov.au/newspaper/article/110623074",
+              "date": "1972-11-30",
+              "quote": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined. … % Liberal-CP 39.5 ALP 48.0 DLP 4.7 Others 3.2 Don't know 4.6 … Liberal-CP 41.4. ALP 50.3 DLP 5.0 Others . ,3.3"
+            },
+            "pollster": "ASRB with Melbourne University Political Science Department",
+            "base": "2,500 voters in the same 25 marginals; not all-Australia",
+            "measure": "later marginal-electorate federal voting intention (raw and pollster-distributed)",
+            "date_basis": "publication-relative-weekend: last weekend before 30 November 1972",
+            "fieldwork": "25–26 November 1972; weekend before election",
+            "sample_n": 2500,
+            "key": "https://trove.nla.gov.au/newspaper/article/110623074",
+            "numericCells": {
+              "raw": {
+                "Liberal-CP": 39.5,
+                "ALP": 48,
+                "DLP": 4.7,
+                "others": 3.2,
+                "dont_know": 4.6
+              },
+              "allocated": {
+                "Liberal-CP": 41.4,
+                "ALP": 50.3,
+                "DLP": 5,
+                "others": 3.3
+              }
+            },
+            "evidence": [
+              {
+                "quote": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined.",
+                "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+              },
+              {
+                "quote": "% Liberal-CP 39.5 ALP 48.0 DLP 4.7 Others 3.2 Don't know 4.6",
+                "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+              },
+              {
+                "quote": "Liberal-CP 41.4. ALP 50.3 DLP 5.0 Others . ,3.3",
+                "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+              },
+              {
+                "quote": "Of those who said they had made up their minds in the last week, 51.8% said they would vote for the Liberal and Country Par ties and a further 12% said they would vote DLP. Only 30.8% of these late deciders said they would vote ALP.",
+                "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+              }
+            ],
+            "notes": "Distinct late-November scoped-raw candidate: own raw 48.0/39.5/4.7/3.2/4.6 and allocated 50.3/41.4/5.0/3.3. 110623133 carries older 41.9/51.9 October allocated figures, so do not collapse or overwrite them or existing 1972-11-26 data. Wave-identity adjudication remains open.",
+            "scopeRestrictions": [
+              "Scoped raw only; no national or group-history integration."
+            ],
+            "cycle": "raw",
+            "date": "1972-11-26",
+            "firm": "Age Poll (ASRB)",
+            "dateBasis": "publication-relative-weekend",
+            "alp": 48,
+            "lnp": 39.5,
+            "oth": 3.2,
+            "raw": {
+              "alp": 48,
+              "lnp": 39.5,
+              "dlp": 4.7,
+              "oth": 3.2,
+              "und": 4.6
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1972-11-30",
+            "sample": 2500,
+            "dlp": 4.7
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1972-11-30-110623074",
+        "candidate": {
+          "recordId": "remaining-a-110623074",
+          "type": "voting-intention",
+          "period": "1972",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "110623074",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/110623074",
+            "publicationDate": "1972-11-30",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: ASRB late-November 1972 25-marginal raw and distributed intentions",
+            "question": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined.",
+            "url": "https://trove.nla.gov.au/newspaper/article/110623074",
+            "date": "1972-11-30",
+            "quote": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined. … % Liberal-CP 39.5 ALP 48.0 DLP 4.7 Others 3.2 Don't know 4.6 … Liberal-CP 41.4. ALP 50.3 DLP 5.0 Others . ,3.3"
+          },
+          "pollster": "ASRB with Melbourne University Political Science Department",
+          "base": "2,500 voters in the same 25 marginals; not all-Australia",
+          "measure": "later marginal-electorate federal voting intention (raw and pollster-distributed)",
+          "date_basis": "publication-relative-weekend: last weekend before 30 November 1972",
+          "fieldwork": "25–26 November 1972; weekend before election",
+          "sample_n": 2500,
+          "key": "https://trove.nla.gov.au/newspaper/article/110623074",
+          "numericCells": {
+            "raw": {
+              "Liberal-CP": 39.5,
+              "ALP": 48,
+              "DLP": 4.7,
+              "others": 3.2,
+              "dont_know": 4.6
+            },
+            "allocated": {
+              "Liberal-CP": 41.4,
+              "ALP": 50.3,
+              "DLP": 5,
+              "others": 3.3
+            }
+          },
+          "evidence": [
+            {
+              "quote": "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined.",
+              "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+            },
+            {
+              "quote": "% Liberal-CP 39.5 ALP 48.0 DLP 4.7 Others 3.2 Don't know 4.6",
+              "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+            },
+            {
+              "quote": "Liberal-CP 41.4. ALP 50.3 DLP 5.0 Others . ,3.3",
+              "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+            },
+            {
+              "quote": "Of those who said they had made up their minds in the last week, 51.8% said they would vote for the Liberal and Country Par ties and a further 12% said they would vote DLP. Only 30.8% of these late deciders said they would vote ALP.",
+              "url": "https://trove.nla.gov.au/newspaper/article/110623074"
+            }
+          ],
+          "notes": "Distinct late-November scoped-raw candidate: own raw 48.0/39.5/4.7/3.2/4.6 and allocated 50.3/41.4/5.0/3.3. 110623133 carries older 41.9/51.9 October allocated figures, so do not collapse or overwrite them or existing 1972-11-26 data. Wave-identity adjudication remains open.",
+          "scopeRestrictions": [
+            "Scoped raw only; no national or group-history integration."
+          ],
+          "cycle": "raw",
+          "date": "1972-11-26",
+          "firm": "Age Poll (ASRB)",
+          "dateBasis": "publication-relative-weekend",
+          "alp": 48,
+          "lnp": 39.5,
+          "oth": 3.2,
+          "raw": {
+            "alp": 48,
+            "lnp": 39.5,
+            "dlp": 4.7,
+            "oth": 3.2,
+            "und": 4.6
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1972-11-30",
+          "sample": 2500,
+          "dlp": 4.7
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "The latest poll was conducted last weekend among 2,500 elec tors chosen fit random from the 25 marginal- seats in which the result of next Saturday's elec tion will be determined.",
+            "% Liberal-CP 39.5 ALP 48.0 DLP 4.7 Others 3.2 Don't know 4.6",
+            "Liberal-CP 41.4. ALP 50.3 DLP 5.0 Others . ,3.3"
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1982-07-10",
+      "firm": "Australian Public Opinion Poll for Government item",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1982-07-10-126883403",
+          "candidate": {
+            "recordId": "remaining-a-126883403",
+            "type": "voting-intention",
+            "period": "1982",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "126883403",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/126883403",
+              "publicationDate": "1982-07-10",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: June 1982 APOP Government nearly 46 and Labor State leads",
+              "question": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria.",
+              "url": "https://trove.nla.gov.au/newspaper/article/126883403",
+              "date": "1982-07-10",
+              "quote": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria."
+            },
+            "pollster": "Australian Public Opinion Poll for Government item",
+            "base": "APOP respondents; n and complete base not printed beyond State-leading comparison",
+            "measure": "partial APOP Government support, not whole primary vector",
+            "date_basis": "first two weekends of June 1982 for APOP period",
+            "fieldwork": "first two weekends of June 1982",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/126883403",
+            "numericCells": {
+              "governmentSupport": {
+                "value": 46,
+                "qualifier": "nearly"
+              },
+              "ALPLevel": null,
+              "laborLeadingStates": [
+                "NSW",
+                "Victoria"
+              ]
+            },
+            "evidence": [
+              {
+                "quote": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria.",
+                "url": "https://trove.nla.gov.au/newspaper/article/126883403"
+              }
+            ],
+            "notes": "Retain APOP nearly46 Government support and Labor-leading-only NSW/Vic context. No national ALP level or sample inferred. Preferred-PM Fraser50/Hayden31 is already Morgan source 126883006 at 1982-06-15 and is not filed again.",
+            "scopeRestrictions": [
+              "APOP is not silently renamed Morgan; partial raw only."
+            ],
+            "cycle": "raw",
+            "date": "1982-07-10",
+            "firm": "Australian Public Opinion Poll for Government item",
+            "dateBasis": "publication-relative-weekend",
+            "alp": null,
+            "lnp": null,
+            "oth": null,
+            "raw": {},
+            "allocated": false,
+            "published2pp": null,
+            "published": "1982-07-10",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1982-07-10-126883403",
+        "candidate": {
+          "recordId": "remaining-a-126883403",
+          "type": "voting-intention",
+          "period": "1982",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "126883403",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/126883403",
+            "publicationDate": "1982-07-10",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: June 1982 APOP Government nearly 46 and Labor State leads",
+            "question": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria.",
+            "url": "https://trove.nla.gov.au/newspaper/article/126883403",
+            "date": "1982-07-10",
+            "quote": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria."
+          },
+          "pollster": "Australian Public Opinion Poll for Government item",
+          "base": "APOP respondents; n and complete base not printed beyond State-leading comparison",
+          "measure": "partial APOP Government support, not whole primary vector",
+          "date_basis": "first two weekends of June 1982 for APOP period",
+          "fieldwork": "first two weekends of June 1982",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/126883403",
+          "numericCells": {
+            "governmentSupport": {
+              "value": 46,
+              "qualifier": "nearly"
+            },
+            "ALPLevel": null,
+            "laborLeadingStates": [
+              "NSW",
+              "Victoria"
+            ]
+          },
+          "evidence": [
+            {
+              "quote": "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria.",
+              "url": "https://trove.nla.gov.au/newspaper/article/126883403"
+            }
+          ],
+          "notes": "Retain APOP nearly46 Government support and Labor-leading-only NSW/Vic context. No national ALP level or sample inferred. Preferred-PM Fraser50/Hayden31 is already Morgan source 126883006 at 1982-06-15 and is not filed again.",
+          "scopeRestrictions": [
+            "APOP is not silently renamed Morgan; partial raw only."
+          ],
+          "cycle": "raw",
+          "date": "1982-07-10",
+          "firm": "Australian Public Opinion Poll for Government item",
+          "dateBasis": "publication-relative-weekend",
+          "alp": null,
+          "lnp": null,
+          "oth": null,
+          "raw": {},
+          "allocated": false,
+          "published2pp": null,
+          "published": "1982-07-10",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "The public-opinion problem began destabilising the conference a fortnight ago when a Morgan Gallup Poll showed Labor four points down in late May and the first week in June. An Australian Public Opinion Poll over the first two weekends in June was even worse for Labor, showing Government support at nearly 46 per cent, and Labor leading in only NSW and Victoria."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1995-11-24",
+      "firm": "AMR:Quantum HARRIS (Financial Review)",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1995-11-24-130572679",
+          "candidate": {
+            "recordId": "remaining-a-130572679",
+            "type": "voting-intention",
+            "period": "1995",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "130572679",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/130572679",
+              "publicationDate": "1995-11-24",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: AMR:Quantum HARRIS Dickson and Macarthur swing 8.9",
+              "question": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government.",
+              "url": "https://trove.nla.gov.au/newspaper/article/130572679",
+              "date": "1995-11-24",
+              "quote": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government."
+            },
+            "pollster": "AMR:Quantum HARRIS (Financial Review)",
+            "base": "respondents in Dickson and Macarthur; individual bases and n not printed",
+            "measure": "two-seat swing away from ALP plus government evaluations; not national direction",
+            "date_basis": "publication-week only; fieldwork not printed",
+            "fieldwork": null,
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/130572679",
+            "numericCells": {
+              "swingAwayFromALP": 8.9,
+              "ALPLevel": null,
+              "coalitionLevel": null,
+              "laborWrongTrack": 54,
+              "laborTiredTimeForChange": 61
+            },
+            "evidence": [
+              {
+                "quote": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government.",
+                "url": "https://trove.nla.gov.au/newspaper/article/130572679"
+              }
+            ],
+            "notes": "Retain two-marginal-seat 8.9 swing only. No current party levels. Wrong-track54 and tired/time-for-change61 are government evaluations at the two-seat base, not national direction.",
+            "scopeRestrictions": [
+              "Movement and scoped evaluation only, never canonical aggregate."
+            ],
+            "cycle": "raw",
+            "date": "1995-11-24",
+            "firm": "AMR:Quantum HARRIS (Financial Review)",
+            "dateBasis": "publication-week",
+            "alp": null,
+            "lnp": null,
+            "oth": null,
+            "raw": {},
+            "allocated": false,
+            "published2pp": null,
+            "published": "1995-11-24",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1995-11-24-130572679",
+        "candidate": {
+          "recordId": "remaining-a-130572679",
+          "type": "voting-intention",
+          "period": "1995",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "130572679",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/130572679",
+            "publicationDate": "1995-11-24",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: AMR:Quantum HARRIS Dickson and Macarthur swing 8.9",
+            "question": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government.",
+            "url": "https://trove.nla.gov.au/newspaper/article/130572679",
+            "date": "1995-11-24",
+            "quote": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government."
+          },
+          "pollster": "AMR:Quantum HARRIS (Financial Review)",
+          "base": "respondents in Dickson and Macarthur; individual bases and n not printed",
+          "measure": "two-seat swing away from ALP plus government evaluations; not national direction",
+          "date_basis": "publication-week only; fieldwork not printed",
+          "fieldwork": null,
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/130572679",
+          "numericCells": {
+            "swingAwayFromALP": 8.9,
+            "ALPLevel": null,
+            "coalitionLevel": null,
+            "laborWrongTrack": 54,
+            "laborTiredTimeForChange": 61
+          },
+          "evidence": [
+            {
+              "quote": "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government.",
+              "url": "https://trove.nla.gov.au/newspaper/article/130572679"
+            }
+          ],
+          "notes": "Retain two-marginal-seat 8.9 swing only. No current party levels. Wrong-track54 and tired/time-for-change61 are government evaluations at the two-seat base, not national direction.",
+          "scopeRestrictions": [
+            "Movement and scoped evaluation only, never canonical aggregate."
+          ],
+          "cycle": "raw",
+          "date": "1995-11-24",
+          "firm": "AMR:Quantum HARRIS (Financial Review)",
+          "dateBasis": "publication-week",
+          "alp": null,
+          "lnp": null,
+          "oth": null,
+          "raw": {},
+          "allocated": false,
+          "published2pp": null,
+          "published": "1995-11-24",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "Underlining that message were the results of a detailed poll of .two key marginal seats — Dickson in Queensland and Macarthur in NSW — by AMR:Quautum HARRIS, published by the .Financial Review this week. It showed a swing away from the ALP of 8.9 per cent in those seats. Worse, from Labor's viewpoint, it found that 54 per cent of respondents believed Labor was '\"on the wrong track\" and that 61 per cent felt it was \"tired\" and that it was time for a change of government."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1987-03-26",
+      "firm": "not named",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-The-Canberra-Times-1987-03-26-136296893",
+          "candidate": {
+            "recordId": "remaining-a-136296893",
+            "type": "voting-intention",
+            "period": "1987",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "136296893",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/136296893",
+              "publicationDate": "1987-03-26",
+              "publisher": "The Canberra Times",
+              "title": "Remainder A recovery: Herald/Melbourne March 1987 national ALP 49 / coalition 43",
+              "question": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition.",
+              "url": "https://trove.nla.gov.au/newspaper/article/136296893",
+              "date": "1987-03-26",
+              "quote": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition."
+            },
+            "pollster": "not named",
+            "base": "national respondents; sample not printed",
+            "measure": "national federal primary party support in a separately unidentified Herald-published poll",
+            "date_basis": "publication-day / same two weekends as separate Morgan comparison",
+            "fieldwork": "same two weekends as comparison poll; exact days not supplied",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/136296893",
+            "numericCells": {
+              "ALP": 49,
+              "coalition": 43
+            },
+            "evidence": [
+              {
+                "quote": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition.",
+                "url": "https://trove.nla.gov.au/newspaper/article/136296893"
+              },
+              {
+                "quote": "The polls were conducted on the same two weekends and the difference in the results is bcyohd the margin of error which the pollsters claim.",
+                "url": "https://trove.nla.gov.au/newspaper/article/136296893"
+              }
+            ],
+            "notes": "Preserve separate Herald ALP49/Coalition43 and unknown pollster. Never infer Morgan/Saulwick/McNair from city or initials. Existing Morgan45.5/45.5 at 1987-03-11 is not blended or overwritten.",
+            "scopeRestrictions": [
+              "Unknown house and incomplete vector, raw only."
+            ],
+            "cycle": "raw",
+            "date": "1987-03-26",
+            "firm": "not named",
+            "dateBasis": "publication-day only",
+            "alp": 49,
+            "lnp": 43,
+            "oth": null,
+            "raw": {
+              "alp": 49,
+              "lnp": 43
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1987-03-26",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-The-Canberra-Times-1987-03-26-136296893",
+        "candidate": {
+          "recordId": "remaining-a-136296893",
+          "type": "voting-intention",
+          "period": "1987",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "136296893",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/136296893",
+            "publicationDate": "1987-03-26",
+            "publisher": "The Canberra Times",
+            "title": "Remainder A recovery: Herald/Melbourne March 1987 national ALP 49 / coalition 43",
+            "question": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition.",
+            "url": "https://trove.nla.gov.au/newspaper/article/136296893",
+            "date": "1987-03-26",
+            "quote": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition."
+          },
+          "pollster": "not named",
+          "base": "national respondents; sample not printed",
+          "measure": "national federal primary party support in a separately unidentified Herald-published poll",
+          "date_basis": "publication-day / same two weekends as separate Morgan comparison",
+          "fieldwork": "same two weekends as comparison poll; exact days not supplied",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/136296893",
+          "numericCells": {
+            "ALP": 49,
+            "coalition": 43
+          },
+          "evidence": [
+            {
+              "quote": "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition.",
+              "url": "https://trove.nla.gov.au/newspaper/article/136296893"
+            },
+            {
+              "quote": "The polls were conducted on the same two weekends and the difference in the results is bcyohd the margin of error which the pollsters claim.",
+              "url": "https://trove.nla.gov.au/newspaper/article/136296893"
+            }
+          ],
+          "notes": "Preserve separate Herald ALP49/Coalition43 and unknown pollster. Never infer Morgan/Saulwick/McNair from city or initials. Existing Morgan45.5/45.5 at 1987-03-11 is not blended or overwritten.",
+          "scopeRestrictions": [
+            "Unknown house and incomplete vector, raw only."
+          ],
+          "cycle": "raw",
+          "date": "1987-03-26",
+          "firm": "not named",
+          "dateBasis": "publication-day only",
+          "alp": 49,
+          "lnp": 43,
+          "oth": null,
+          "raw": {
+            "alp": 49,
+            "lnp": 43
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1987-03-26",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "On the other hand, the poll published in The Herald, Melbourne, estimated that 49 per cent supported Labor, compared with 43 per cent for the coalition."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1948-05-15",
+      "firm": "APOP Gallup",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-Sun-Sydney-1948-05-25-228810785",
+          "candidate": {
+            "recordId": "remaining-a-228810785",
+            "type": "voting-intention",
+            "period": "1948",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "228810785",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/228810785",
+              "publicationDate": "1948-05-25",
+              "publisher": "Sun (Sydney)",
+              "title": "Remainder A recovery: APOP May 1948 raw federal intentions with undecided",
+              "question": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? &quot; As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided.",
+              "url": "https://trove.nla.gov.au/newspaper/article/228810785",
+              "date": "1948-05-25",
+              "quote": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? \" As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided."
+            },
+            "pollster": "Australian Public Opinion Polls / Roy Morgan Gallup",
+            "base": "fully representative cross-section of 2,000 in nearly 200 districts across all six States",
+            "measure": "raw federal voting intention and separately allocated estimate",
+            "date_basis": "printed-month May 1948",
+            "fieldwork": "May 1948; no exact days",
+            "sample_n": 2000,
+            "key": "https://trove.nla.gov.au/newspaper/article/228810785",
+            "numericCells": {
+              "raw": {
+                "Liberal-CP": 46,
+                "ALP": 42,
+                "Independent": 2,
+                "undecided": 10
+              },
+              "allocated": {
+                "Liberal-CP": 51,
+                "ALP": 47,
+                "others": 2,
+                "undecided": null
+              }
+            },
+            "evidence": [
+              {
+                "quote": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? &quot; As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided.",
+                "url": "https://trove.nla.gov.au/newspaper/article/228810785"
+              },
+              {
+                "quote": "Gallup Poll&mdash; 1947 July 46 51 3 Nov. 50 46 4 1948 Feb. 50 46 4 May 51 47 2",
+                "url": "https://trove.nla.gov.au/newspaper/article/228810785"
+              }
+            ],
+            "notes": "Newly supported raw 1948-05-15 vector 46/42/2/10. Do not replace raw with 51/47/2 allocation. Existing allocated cycle 51/47/Other=4 lane is not edited and does not change raw2. No DLP or residual and no exact day inferred.",
+            "scopeRestrictions": [
+              "Raw and allocation remain distinct bases; no second wave by arithmetic."
+            ],
+            "cycle": "raw",
+            "date": "1948-05-15",
+            "firm": "APOP Gallup",
+            "dateBasis": "printed-month",
+            "alp": 42,
+            "lnp": 46,
+            "oth": 2,
+            "raw": {
+              "alp": 42,
+              "lnp": 46,
+              "oth": 2,
+              "und": 10
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1948-05-25",
+            "sample": 2000,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-Sun-Sydney-1948-05-25-228810785",
+        "candidate": {
+          "recordId": "remaining-a-228810785",
+          "type": "voting-intention",
+          "period": "1948",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "228810785",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/228810785",
+            "publicationDate": "1948-05-25",
+            "publisher": "Sun (Sydney)",
+            "title": "Remainder A recovery: APOP May 1948 raw federal intentions with undecided",
+            "question": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? &quot; As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided.",
+            "url": "https://trove.nla.gov.au/newspaper/article/228810785",
+            "date": "1948-05-25",
+            "quote": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? \" As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided."
+          },
+          "pollster": "Australian Public Opinion Polls / Roy Morgan Gallup",
+          "base": "fully representative cross-section of 2,000 in nearly 200 districts across all six States",
+          "measure": "raw federal voting intention and separately allocated estimate",
+          "date_basis": "printed-month May 1948",
+          "fieldwork": "May 1948; no exact days",
+          "sample_n": 2000,
+          "key": "https://trove.nla.gov.au/newspaper/article/228810785",
+          "numericCells": {
+            "raw": {
+              "Liberal-CP": 46,
+              "ALP": 42,
+              "Independent": 2,
+              "undecided": 10
+            },
+            "allocated": {
+              "Liberal-CP": 51,
+              "ALP": 47,
+              "others": 2,
+              "undecided": null
+            }
+          },
+          "evidence": [
+            {
+              "quote": "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? &quot; As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided.",
+              "url": "https://trove.nla.gov.au/newspaper/article/228810785"
+            },
+            {
+              "quote": "Gallup Poll&mdash; 1947 July 46 51 3 Nov. 50 46 4 1948 Feb. 50 46 4 May 51 47 2",
+              "url": "https://trove.nla.gov.au/newspaper/article/228810785"
+            }
+          ],
+          "notes": "Newly supported raw 1948-05-15 vector 46/42/2/10. Do not replace raw with 51/47/2 allocation. Existing allocated cycle 51/47/Other=4 lane is not edited and does not change raw2. No DLP or residual and no exact day inferred.",
+          "scopeRestrictions": [
+            "Raw and allocation remain distinct bases; no second wave by arithmetic."
+          ],
+          "cycle": "raw",
+          "date": "1948-05-15",
+          "firm": "APOP Gallup",
+          "dateBasis": "printed-month",
+          "alp": 42,
+          "lnp": 46,
+          "oth": 2,
+          "raw": {
+            "alp": 42,
+            "lnp": 46,
+            "oth": 2,
+            "und": 10
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1948-05-25",
+          "sample": 2000,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "With the referendum impending, the Gallup Poll asked a fully representative cross-section ol men and women: If a Federal election were held today, which party would you probably vote for? \" As usual in Gallup Polls, 2000 were interviewed in nearly 200 districts throughout all six States. 46 out of every 100 answered Liberal or County Party. 42 said Labor. 2 said Independent, and 10 were undecided."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1943-08-20",
+      "firm": "Australian Public Opinion Polls",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-Sun-Sydney-1943-08-21-231732598",
+          "candidate": {
+            "recordId": "remaining-a-231732598",
+            "type": "voting-intention",
+            "period": "1943",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "231732598",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/231732598",
+              "publicationDate": "1943-08-21",
+              "publisher": "Sun (Sydney)",
+              "title": "Remainder A recovery: APOP 1943 follow-up three-major preference 51/49",
+              "question": "Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: &mdash; &quot;Of the three major par ties. which would you pre fer?&quot; Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:&mdash; 51 prefer Labor. 49 prefer UAP-CP.",
+              "url": "https://trove.nla.gov.au/newspaper/article/231732598",
+              "date": "1943-08-21",
+              "quote": "the Gallup Poll of Australia — began its final pre-election sur- vey on the question: — \"If a Federal election were held today, which party wnuld you like to win In your district?\" Of each 100 civilian voters In terviewed: — 45 said they wanted Labor to win. 38 favored CAP-CP, and 17 selected minor parties or Independents. These answers, of course, re flect only first preferences, and in many electorates the second ary preferences will decide the issue. Thus, the percentages given do not give a definite indication of the division of seats. Final Preferences Preference votes cast at to day's election will not be counted unless the leading candidate In a division Is short of an absolute majority. Por this reason, and because both Labor and UAP-CP are not contesting all divisions, there will be no way of ascertain ing officially how the nation wide House of Representives vote (after excluding minor parties and Independents), divides be tween Labor and UAP-CP. Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: — \"Of the three major par ties. which would you pre fer?\" Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:— 51 prefer Labor. 49 prefer UAP-CP."
+            },
+            "pollster": "Australian Public Opinion Polls",
+            "base": "civilian respondents with minor-party/independent selectors additionally asked to choose among three major parties; sample not printed",
+            "measure": "follow-up three-major final preference, separate from initial raw primary",
+            "date_basis": "publication-relative: final survey began one week before 21 August 1943 election",
+            "fieldwork": "final survey began one week before 21 August 1943 election",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/231732598",
+            "numericCells": {
+              "followup": {
+                "ALP": 51,
+                "UAP-CP": 49
+              },
+              "duplicateInitialPrimary": {
+                "ALP": 45,
+                "UAP-CP": 38,
+                "otherCandidates": 17
+              }
+            },
+            "evidence": [
+              {
+                "quote": "At today's election for the House of Representa tives, Labor is likely to re ceive 45 pc of the civilian first preference votes, UAP-CP 38 pc, and other candidates 17 pc, according to a Gallup survey.",
+                "url": "https://trove.nla.gov.au/newspaper/article/231732598"
+              },
+              {
+                "quote": "Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: &mdash; &quot;Of the three major par ties. which would you pre fer?&quot; Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:&mdash; 51 prefer Labor. 49 prefer UAP-CP.",
+                "url": "https://trove.nla.gov.au/newspaper/article/231732598"
+              }
+            ],
+            "notes": "45/38/17 initial primary already matches 1943-08-20Morgan source 48764264, no wave. Only scoped follow-up is new: combined final preference ALP51/UAP-CP49 when minor-party/independent selectors prefer among three majors. Not ordinary primary/allocation or July three-party wave.",
+            "scopeRestrictions": [
+              "Forced-major-party response basis only, not canonical primary or undecided allocation."
+            ],
+            "cycle": "raw",
+            "date": "1943-08-20",
+            "firm": "Australian Public Opinion Polls",
+            "dateBasis": "publication-relative",
+            "alp": null,
+            "lnp": null,
+            "oth": null,
+            "raw": {},
+            "allocated": false,
+            "published2pp": null,
+            "published": "1943-08-21",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-Sun-Sydney-1943-08-21-231732598",
+        "candidate": {
+          "recordId": "remaining-a-231732598",
+          "type": "voting-intention",
+          "period": "1943",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "231732598",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/231732598",
+            "publicationDate": "1943-08-21",
+            "publisher": "Sun (Sydney)",
+            "title": "Remainder A recovery: APOP 1943 follow-up three-major preference 51/49",
+            "question": "Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: &mdash; &quot;Of the three major par ties. which would you pre fer?&quot; Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:&mdash; 51 prefer Labor. 49 prefer UAP-CP.",
+            "url": "https://trove.nla.gov.au/newspaper/article/231732598",
+            "date": "1943-08-21",
+            "quote": "the Gallup Poll of Australia — began its final pre-election sur- vey on the question: — \"If a Federal election were held today, which party wnuld you like to win In your district?\" Of each 100 civilian voters In terviewed: — 45 said they wanted Labor to win. 38 favored CAP-CP, and 17 selected minor parties or Independents. These answers, of course, re flect only first preferences, and in many electorates the second ary preferences will decide the issue. Thus, the percentages given do not give a definite indication of the division of seats. Final Preferences Preference votes cast at to day's election will not be counted unless the leading candidate In a division Is short of an absolute majority. Por this reason, and because both Labor and UAP-CP are not contesting all divisions, there will be no way of ascertain ing officially how the nation wide House of Representives vote (after excluding minor parties and Independents), divides be tween Labor and UAP-CP. Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: — \"Of the three major par ties. which would you pre fer?\" Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:— 51 prefer Labor. 49 prefer UAP-CP."
+          },
+          "pollster": "Australian Public Opinion Polls",
+          "base": "civilian respondents with minor-party/independent selectors additionally asked to choose among three major parties; sample not printed",
+          "measure": "follow-up three-major final preference, separate from initial raw primary",
+          "date_basis": "publication-relative: final survey began one week before 21 August 1943 election",
+          "fieldwork": "final survey began one week before 21 August 1943 election",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/231732598",
+          "numericCells": {
+            "followup": {
+              "ALP": 51,
+              "UAP-CP": 49
+            },
+            "duplicateInitialPrimary": {
+              "ALP": 45,
+              "UAP-CP": 38,
+              "otherCandidates": 17
+            }
+          },
+          "evidence": [
+            {
+              "quote": "At today's election for the House of Representa tives, Labor is likely to re ceive 45 pc of the civilian first preference votes, UAP-CP 38 pc, and other candidates 17 pc, according to a Gallup survey.",
+              "url": "https://trove.nla.gov.au/newspaper/article/231732598"
+            },
+            {
+              "quote": "Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: &mdash; &quot;Of the three major par ties. which would you pre fer?&quot; Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:&mdash; 51 prefer Labor. 49 prefer UAP-CP.",
+              "url": "https://trove.nla.gov.au/newspaper/article/231732598"
+            }
+          ],
+          "notes": "45/38/17 initial primary already matches 1943-08-20Morgan source 48764264, no wave. Only scoped follow-up is new: combined final preference ALP51/UAP-CP49 when minor-party/independent selectors prefer among three majors. Not ordinary primary/allocation or July three-party wave.",
+          "scopeRestrictions": [
+            "Forced-major-party response basis only, not canonical primary or undecided allocation."
+          ],
+          "cycle": "raw",
+          "date": "1943-08-20",
+          "firm": "Australian Public Opinion Polls",
+          "dateBasis": "publication-relative",
+          "alp": null,
+          "lnp": null,
+          "oth": null,
+          "raw": {},
+          "allocated": false,
+          "published2pp": null,
+          "published": "1943-08-21",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "the Gallup Poll of Australia — began its final pre-election sur- vey on the question: — \"If a Federal election were held today, which party wnuld you like to win In your district?\" Of each 100 civilian voters In terviewed: — 45 said they wanted Labor to win. 38 favored CAP-CP, and 17 selected minor parties or Independents. These answers, of course, re flect only first preferences, and in many electorates the second ary preferences will decide the issue. Thus, the percentages given do not give a definite indication of the division of seats. Final Preferences Preference votes cast at to day's election will not be counted unless the leading candidate In a division Is short of an absolute majority. Por this reason, and because both Labor and UAP-CP are not contesting all divisions, there will be no way of ascertain ing officially how the nation wide House of Representives vote (after excluding minor parties and Independents), divides be tween Labor and UAP-CP. Interviewers for Australian Public Opinion Polls, however, put the following additional question to people who said they wanted minor parties or Inde pendents to win in their dis tricts: — \"Of the three major par ties. which would you pre fer?\" Answers to this question are combined in the next table, with first preferences for major par ties, Figures are per 100 inter views:— 51 prefer Labor. 49 prefer UAP-CP."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1975-12-03",
+      "firm": "Morgan Gallup",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-Tribune-Sydney-1975-12-03-236920179",
+          "candidate": {
+            "recordId": "remaining-a-236920179",
+            "type": "voting-intention",
+            "period": "1975",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "236920179",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/236920179",
+              "publicationDate": "1975-12-03",
+              "publisher": "Tribune (Sydney)",
+              "title": "Remainder A recovery: Morgan 3 December 1975 full party primary vector",
+              "question": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent.",
+              "url": "https://trove.nla.gov.au/newspaper/article/236920179",
+              "date": "1975-12-03",
+              "quote": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent."
+            },
+            "pollster": "Morgan Gallup",
+            "base": "national respondents; sample and fieldwork not printed",
+            "measure": "complete said-party primary vector; wave not admitted to canonical aggregates",
+            "date_basis": "publication-day only: 3 December 1975",
+            "fieldwork": null,
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/236920179",
+            "numericCells": {
+              "LiberalCountryParty": 48,
+              "ALP": 43,
+              "DLP": 3,
+              "AustraliaParty": 1,
+              "otherParties": 5
+            },
+            "evidence": [
+              {
+                "quote": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent.",
+                "url": "https://trove.nla.gov.au/newspaper/article/236920179"
+              }
+            ],
+            "notes": "Morgan printed Liberal-Country 48, ALP 43, DLP 3, Australia Party 1 and other parties 5. The source does not provide a single composite Other cell; raw repository aggregate oth is null, while all five named/labelled cells are retained. No sample or fieldwork is inferred. Existing research holds this report pending a determining Morgan table.",
+            "scopeRestrictions": [
+              "Pending Morgan table determination; not autonomous aggregate admission."
+            ],
+            "cycle": "raw",
+            "date": "1975-12-03",
+            "firm": "Morgan Gallup",
+            "dateBasis": "publication-day only",
+            "alp": 43,
+            "lnp": 48,
+            "oth": null,
+            "raw": {
+              "alp": 43,
+              "lnp": 48,
+              "dlp": 3,
+              "australiaParty": 1,
+              "otherParties": 5
+            },
+            "allocated": false,
+            "published2pp": null,
+            "published": "1975-12-03",
+            "sample": null,
+            "dlp": 3
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-Tribune-Sydney-1975-12-03-236920179",
+        "candidate": {
+          "recordId": "remaining-a-236920179",
+          "type": "voting-intention",
+          "period": "1975",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "236920179",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/236920179",
+            "publicationDate": "1975-12-03",
+            "publisher": "Tribune (Sydney)",
+            "title": "Remainder A recovery: Morgan 3 December 1975 full party primary vector",
+            "question": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent.",
+            "url": "https://trove.nla.gov.au/newspaper/article/236920179",
+            "date": "1975-12-03",
+            "quote": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent."
+          },
+          "pollster": "Morgan Gallup",
+          "base": "national respondents; sample and fieldwork not printed",
+          "measure": "complete said-party primary vector; wave not admitted to canonical aggregates",
+          "date_basis": "publication-day only: 3 December 1975",
+          "fieldwork": null,
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/236920179",
+          "numericCells": {
+            "LiberalCountryParty": 48,
+            "ALP": 43,
+            "DLP": 3,
+            "AustraliaParty": 1,
+            "otherParties": 5
+          },
+          "evidence": [
+            {
+              "quote": "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent.",
+              "url": "https://trove.nla.gov.au/newspaper/article/236920179"
+            }
+          ],
+          "notes": "Morgan printed Liberal-Country 48, ALP 43, DLP 3, Australia Party 1 and other parties 5. The source does not provide a single composite Other cell; raw repository aggregate oth is null, while all five named/labelled cells are retained. No sample or fieldwork is inferred. Existing research holds this report pending a determining Morgan table.",
+          "scopeRestrictions": [
+            "Pending Morgan table determination; not autonomous aggregate admission."
+          ],
+          "cycle": "raw",
+          "date": "1975-12-03",
+          "firm": "Morgan Gallup",
+          "dateBasis": "publication-day only",
+          "alp": 43,
+          "lnp": 48,
+          "oth": null,
+          "raw": {
+            "alp": 43,
+            "lnp": 48,
+            "dlp": 3,
+            "australiaParty": 1,
+            "otherParties": 5
+          },
+          "allocated": false,
+          "published2pp": null,
+          "published": "1975-12-03",
+          "sample": null,
+          "dlp": 3
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "The Morgan Gallup Poll published in The Bulletin today, shows the Liberal-Country Party leading with 48 per cent, Labor with 43 per cent, the DLP with three per cent, Australia Party one per cent and other parties with five per cent."
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  },
+  {
+    "entry": {
+      "date": "1950-08-15",
+      "firm": "APOP Gallup",
+      "cycle": "raw",
+      "sources": [
+        {
+          "id": "trove-Herald-Melbourne-1950-09-02-244258579",
+          "candidate": {
+            "recordId": "remaining-a-244258579",
+            "type": "voting-intention",
+            "period": "1950",
+            "rawOnly": true,
+            "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+            "source": {
+              "articleId": "244258579",
+              "sourceUrl": "https://trove.nla.gov.au/newspaper/article/244258579",
+              "publicationDate": "1950-09-02",
+              "publisher": "Herald (Melbourne)",
+              "title": "Remainder A recovery: 1950 anti-Communist Bill conditional intentions",
+              "question": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937",
+              "url": "https://trove.nla.gov.au/newspaper/article/244258579",
+              "date": "1950-09-02",
+              "quote": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937"
+            },
+            "pollster": "Australian Gallup Poll/Roy Morgan (APOP)",
+            "base": "respondents to conditional onus-of-proof double-dissolution question; sample not printed",
+            "measure": "conditional anti-Communist Bill election intention and separate allocation, never standard primary",
+            "date_basis": "printed-month August 1950 allocated table; conditional raw exact days not printed",
+            "fieldwork": "August 1950 for allocated table",
+            "sample_n": null,
+            "key": "https://trove.nla.gov.au/newspaper/article/244258579",
+            "numericCells": {
+              "conditionalRaw": {
+                "Liberal-CP": 53,
+                "ALP": 38,
+                "Independent": 1,
+                "undecided": 8
+              },
+              "allocated": {
+                "Liberal-CP": 57,
+                "ALP": 42,
+                "others": 1,
+                "undecided": null
+              }
+            },
+            "evidence": [
+              {
+                "quote": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937",
+                "url": "https://trove.nla.gov.au/newspaper/article/244258579"
+              },
+              {
+                "quote": "Gallup Polls&mdash; VCD. .. .. 5b 44 &mdash; Mar 54 46 &mdash; May .... 54 45 1-Aug. .... 57 42 1",
+                "url": "https://trove.nla.gov.au/newspaper/article/244258579"
+              }
+            ],
+            "notes": "Retain conditional raw53/38/1/8, with anti-Communist Bill onus-of-proof conditional fully explicit. Existing allocated 57/42/1 at 1950-08-15 is already represented and is not refiled or used as raw. No fieldwork/sample.",
+            "scopeRestrictions": [
+              "Conditional untitled scenario only, never ordinary primary aggregate."
+            ],
+            "cycle": "raw",
+            "date": "1950-08-15",
+            "firm": "APOP Gallup",
+            "dateBasis": "printed-month",
+            "alp": null,
+            "lnp": null,
+            "oth": null,
+            "raw": {},
+            "allocated": false,
+            "published2pp": null,
+            "published": "1950-09-02",
+            "sample": null,
+            "dlp": null
+          }
+        }
+      ]
+    },
+    "proof": null,
+    "verifiedQuotes": [
+      {
+        "id": "trove-Herald-Melbourne-1950-09-02-244258579",
+        "candidate": {
+          "recordId": "remaining-a-244258579",
+          "type": "voting-intention",
+          "period": "1950",
+          "rawOnly": true,
+          "scope": "scoped remaining-A proof, not an automatic canonical aggregate wave",
+          "source": {
+            "articleId": "244258579",
+            "sourceUrl": "https://trove.nla.gov.au/newspaper/article/244258579",
+            "publicationDate": "1950-09-02",
+            "publisher": "Herald (Melbourne)",
+            "title": "Remainder A recovery: 1950 anti-Communist Bill conditional intentions",
+            "question": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937",
+            "url": "https://trove.nla.gov.au/newspaper/article/244258579",
+            "date": "1950-09-02",
+            "quote": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937"
+          },
+          "pollster": "Australian Gallup Poll/Roy Morgan (APOP)",
+          "base": "respondents to conditional onus-of-proof double-dissolution question; sample not printed",
+          "measure": "conditional anti-Communist Bill election intention and separate allocation, never standard primary",
+          "date_basis": "printed-month August 1950 allocated table; conditional raw exact days not printed",
+          "fieldwork": "August 1950 for allocated table",
+          "sample_n": null,
+          "key": "https://trove.nla.gov.au/newspaper/article/244258579",
+          "numericCells": {
+            "conditionalRaw": {
+              "Liberal-CP": 53,
+              "ALP": 38,
+              "Independent": 1,
+              "undecided": 8
+            },
+            "allocated": {
+              "Liberal-CP": 57,
+              "ALP": 42,
+              "others": 1,
+              "undecided": null
+            }
+          },
+          "evidence": [
+            {
+              "quote": "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937",
+              "url": "https://trove.nla.gov.au/newspaper/article/244258579"
+            },
+            {
+              "quote": "Gallup Polls&mdash; VCD. .. .. 5b 44 &mdash; Mar 54 46 &mdash; May .... 54 45 1-Aug. .... 57 42 1",
+              "url": "https://trove.nla.gov.au/newspaper/article/244258579"
+            }
+          ],
+          "notes": "Retain conditional raw53/38/1/8, with anti-Communist Bill onus-of-proof conditional fully explicit. Existing allocated 57/42/1 at 1950-08-15 is already represented and is not refiled or used as raw. No fieldwork/sample.",
+          "scopeRestrictions": [
+            "Conditional untitled scenario only, never ordinary primary aggregate."
+          ],
+          "cycle": "raw",
+          "date": "1950-08-15",
+          "firm": "APOP Gallup",
+          "dateBasis": "printed-month",
+          "alp": null,
+          "lnp": null,
+          "oth": null,
+          "raw": {},
+          "allocated": false,
+          "published2pp": null,
+          "published": "1950-09-02",
+          "sample": null,
+          "dlp": null
+        },
+        "quote": {
+          "method": "quotation",
+          "fragments": [
+            "te the proportional representation voting system. Gallup Poll interviewers first reminded people of the discussions on whether or not the Government should have to prove its case, if a person \"declared\" a Communist refused to give sworn evidence in the Appeal Court. Interviewers then asked: — // the onus o/ proof clause in the Bill to dissolve the Communist Party caused a Federal election, which party would you prohahly vote for? 53 in the 100 said they would vote Liberal-CP. 38 in the 100 said Labor. 1 in the 100 Independent and 8 in the 100 were undecided. Past Compared After dividing the undecided people (either proportionately or according to how they voted last December) the prospective Liberal-CP vote in August reaches the extraordinarily high Altai nf Cff nnn tr Aw. ut ui jci uciiu. xuu nave to go back to the depression to find Labor's fortunes at such a low ebb — if they ever were so low. FIRST PREFERENCE VOTES Lib-CP Lab. Others Elections p.c, d.c, n.c. 1934 .... 51 43 6 1937"
+          ]
+        }
+      }
+    ],
+    "problems": [],
+    "supplementalProblems": []
+  }
+]

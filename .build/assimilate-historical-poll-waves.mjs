@@ -10,6 +10,9 @@ export const MANIFEST_PATH = "data/historical-poll-waves.json";
 export const CYCLES = [1972, 1974, 1975, 1977, 1980, 1983, 1984, 1987, 1990, 1993, 1996, 1998, 2001, 2004];
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const rowKey = (p) => `${p.date}|${p.firm}`;
+export const RE_IDENTIFIED_WAVES = new Map([
+  ["historical:1972:1971-08-08:ANOP", "historical:1972:1971-03-07:ANOP"],
+]);
 
 function withoutOurRows(D) {
   return { ...D, cyclePolls: Object.fromEntries(Object.entries(D.cyclePolls).map(([year, rows]) => [year, CYCLES.includes(Number(year)) ? rows.filter(r => !r.sourceId?.startsWith("historical:")) : rows])) };
@@ -30,8 +33,9 @@ export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}
     scope: "Non-final national House voting-intention polls, 1970–2004, in their existing past-cycle collections",
     canonicalYears: CYCLES,
     sourceAudit: { file: ".build/historical-poll-src/native-cell-quote-audit.json", sha256: sha256(fs.readFileSync(".build/historical-poll-src/native-cell-quote-audit.json")) },
-    sources: publicSources(result.capture, waves),
+    sources: publicSources(result.capture, [...waves, ...result.assembly.enrichments]),
     waves,
+    enrichments: result.assembly.enrichments,
     excluded: result.exclusions,
   };
 }
@@ -39,7 +43,7 @@ export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}
 export function insertHistoricalManifest(D, manifest) {
   assert.equal(manifest.schema, 1);
   const bounds = cycleBoundaries(D);
-  const changed = [], retained = [], addedByCycle = {}, identical = [], basisCorrections = [];
+  const changed = [], retained = [], addedByCycle = {}, identical = [], basisCorrections = [], reidentified = [];
   for (const year of CYCLES) {
     const rows = D.cyclePolls[year];
     assert(Array.isArray(rows), `${year}: missing cycle`);
@@ -53,11 +57,20 @@ export function insertHistoricalManifest(D, manifest) {
     const insertion = [], corrections = new Map();
     for (const p of wanted.values()) {
       const sourceId = p.sourceId;
-      const duplicate = rows.filter(r => r.date === p.date && r.firm === p.firm);
+      const duplicate = rows.filter(r => (r.date === p.date && r.firm === p.firm) || RE_IDENTIFIED_WAVES.get(r.sourceId) === sourceId);
       if (duplicate.length) {
         assert.equal(duplicate.length, 1, `${year} ${rowKey(p)}: existing house/date duplicates need adjudication`);
-        assert(duplicate[0].sourceId === sourceId, `${year} ${rowKey(p)}: preserve the different existing legacy row`);
         const prior = duplicate[0];
+        if (prior.sourceId !== sourceId) {
+          assert.equal(RE_IDENTIFIED_WAVES.get(prior.sourceId), sourceId, `${year} ${rowKey(p)}: preserve the different existing legacy row`);
+          const withoutIdentity = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => !["date", "dateStart", "sourceId", "sourceNote"].includes(key)));
+          assert.deepStrictEqual(withoutIdentity(prior), withoutIdentity(p), `${year} ${rowKey(p)}: identity correction cannot change any vote, sample or raw figure`);
+          corrections.set(rowKey(prior), p);
+          reidentified.push({ from: prior.sourceId, to: sourceId });
+          identical.push(sourceId);
+          continue;
+        }
+        assert(duplicate[0].sourceId === sourceId, `${year} ${rowKey(p)}: preserve the different existing legacy row`);
         const basisOnly = (prior.undBasis === "raw" || prior.undBasis == null) && ["decided", "partial"].includes(p.undBasis) && p.und === prior.und;
         const incompleteSumOnly = prior.undBasis == null && p.undBasis == null && p.primaryOnly && p.oth == null && prior.sum == null && Number.isFinite(p.sum) && p.sum < 98;
         if (basisOnly || incompleteSumOnly) {
@@ -94,7 +107,7 @@ export function insertHistoricalManifest(D, manifest) {
   const accepted = [...changed, ...identical, ...basisCorrections].sort();
   assert.deepStrictEqual(accepted, selections, "approval/insertion manifest mismatch");
   for (const year of CYCLES) assert(D.cyclePolls[year].filter(p => p.firm === "Election").length >= 1, `${year}: closing sentinel lost`);
-  return { changed, identical, basisCorrections, addedByCycle };
+  return { changed, identical, basisCorrections, addedByCycle, reidentified };
 }
 
 export function readManifest(file = MANIFEST_PATH) {
@@ -103,18 +116,24 @@ export function readManifest(file = MANIFEST_PATH) {
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
   const apply = process.argv.includes("--apply");
+  const writeManifestOnly = process.argv.includes("--write-manifest");
+  assert(!(apply && writeManifestOnly), "--write-manifest is a check-only alternative to --apply");
   const ref = process.argv.find((arg) => arg.startsWith("--baseline-ref="))?.split("=")[1];
   if (ref && !/^[\w/.:-]+$/.test(ref)) throw new Error(`invalid baseline ref ${ref}`);
   const D = ref ? JSON.parse(execFileSync("git", ["show", `${ref}:data/polls.json`], { encoding: "utf8", maxBuffer: 100 * 1024 * 1024 })) : JSON.parse(fs.readFileSync("data/polls.json", "utf8"));
   const before = new Map([MANIFEST_PATH, "data/polls.json"].map(file => [file, fs.existsSync(file) ? fs.readFileSync(file) : null]));
   const manifest = generateHistoricalManifest(D, { writeNativeProofs: apply });
   const report = insertHistoricalManifest(D, manifest);
-  console.log(JSON.stringify({ apply, baseline: ref || "working tree", newRows: report.changed.length, identical: report.identical.length, basisCorrections: report.basisCorrections?.length || 0, byCycle: report.addedByCycle, excluded: manifest.excluded.length, retainedSourceProofs: manifest.sources.length }, null, 2));
-  if (apply) {
-    writeAtomic(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
-    writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
-  } else for (const [file, expected] of before) {
+  console.log(JSON.stringify({ apply, writeManifestOnly, baseline: ref || "working tree", newRows: report.changed.length, identical: report.identical.length, basisCorrections: report.basisCorrections?.length || 0, reidentified: report.reidentified, enrichments: manifest.enrichments.length, byCycle: report.addedByCycle, excluded: manifest.excluded.length, retainedSourceProofs: manifest.sources.length }, null, 2));
+  if (apply || writeManifestOnly) writeAtomic(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
+  if (apply) writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
+  for (const [file, expected] of before) {
+    if (file === MANIFEST_PATH && (apply || writeManifestOnly)) continue;
     const actual = fs.existsSync(file) ? fs.readFileSync(file) : null;
+    if (apply && file === "data/polls.json") {
+      assert(actual?.equals(Buffer.from(JSON.stringify(D, null, 2) + "\n")), "applied result differs from the planned result");
+      continue;
+    }
     if (expected == null) assert.equal(actual, null, `dry run unexpectedly created ${file}`);
     else assert(actual?.equals(expected), `dry run changed ${file}`);
   }

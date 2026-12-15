@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { merge } from "./extract-leader-splits.mjs";
+import { parseCsv } from "./build-trove-leadership.mjs";
+
+const names = {
+  john_gorton: "Gorton", william_mcmahon: "McMahon", gough_whitlam: "Whitlam",
+  bill_snedden: "Snedden", malcolm_fraser: "Fraser", bill_hayden: "Hayden",
+  bob_hawke: "Hawke", andrew_peacock: "Peacock", john_howard: "Howard",
+  paul_keating: "Keating", john_hewson: "Hewson", alexander_downer: "Downer",
+};
+const records = (file) => {
+  const rows = parseCsv(fs.readFileSync(file, "utf8"));
+  const header = rows.shift();
+  return rows.map(cells => Object.fromEntries(header.map((key, i) => [key, cells[i]])));
+};
+const raw = records("data/trove-leader-approval.csv");
+const derived = records("data/leader-splits.csv");
+const eligible = raw.filter(row => row.base === "all" && row.measure === "job-rating"
+  && row.date >= "1971" && ["pm", "opposition"].includes(row.role)
+  && names[row.leader] && row.approve !== "" && row.disapprove !== "");
+assert.ok(eligible.length >= 60, "complete all-voter Trove ratings enter the derived reader");
+for (const row of eligible) {
+  const match = derived.some(out => out.date === row.date
+    && out.leader === names[row.leader]
+    && out.role === (row.role === "pm" ? "pm" : "opp")
+    && Number(out.approve) === Number(row.approve)
+    && Number(out.disapprove) === Number(row.disapprove));
+  assert.ok(match, `derived split missing ${row.date}/${row.leader}/${row.role}`);
+}
+assert.ok(!derived.some(row => row.house === "anop" && row.date === "1972-08-15"), "unstated-base ANOP never enters national splits");
+const keating = derived.find(row => row.date === "1992-12-20" && row.role === "pm" && row.house === "newspoll");
+assert.equal(keating?.leader, "Keating", "identical corroborated Trove figures supply the missing leader name");
+assert.equal(Number(keating?.approve), 32, "name enrichment cannot change approval");
+assert.equal(Number(keating?.disapprove), 59, "name enrichment cannot change disapproval");
+const conflict = merge([
+  { rank: 1, date: "1992-12-20", house: "newspoll", role: "pm", leader: "", app: 32, dis: 59, source: "previous source" },
+  { rank: 3, date: "1992-12-20", house: "newspoll", role: "pm", leader: "Keating", app: 32, dis: 61, source: "Trove" },
+]);
+assert.equal(conflict.length, 1);
+assert.equal(conflict[0].leader, "", "conflicting figures never borrow a Trove leader name");
+assert.equal(conflict[0].dis, 59, "conflicting figures are never changed to adopt the named source");
+console.log(`Leader splits: all ${eligible.length} eligible Trove ratings represented; subgroup bases excluded`);

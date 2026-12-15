@@ -1,0 +1,336 @@
+[
+ {
+  "troveId": "122526447",
+  "status": "rejected-source-inconsistency",
+  "scope": "1984 Age Poll Government support by sex",
+  "reason": "The article says Government support was stronger among men than women 'by 59 to 35 per cent', while its raw national Labor share is 55 per cent. The 35 per cent female share cannot be reconciled with that national level under any ordinary sex split. This is not repaired by OCR or arithmetic and no sex cell is imported.",
+  "quote": "Fifty-five per cent said they would vote Labor, 35 per cent for the Opposition, 4 per cent for the Democrats, I per cent for other candidates and 5 per cent were undecided. The poll found support for the Government was stronger among men than women by 59 to 35 per cent."
+ },
+ {
+  "troveId": "133931123",
+  "status": "partially-accepted-ambiguous-cells-excluded",
+  "scope": "Keating NSW/men/women figures in the 1992-02-15 article",
+  "reason": "The sentence says support remained strong in NSW (24 per cent), and was 21 per cent among men and 16 among women, but does not identify whether these are approval or preferred-PM figures. The clear 55+ voting-intention cells and clear 40–54/55+ preferred-PM cells are filed separately; these three ambiguous measures are not.",
+  "quote": "Mr Keating's support remained strong in NSW (24 per cent) and he continued to be more popular among men (21 per cent) than women (16 per cent)."
+ },
+ {
+  "troveId": "230739836",
+  "status": "corroborated-conflict-logged-raw-matrix-seat-bands-excluded",
+  "scope": "Victoria likely Labour vote, 1946-recall/current composition and seat-band estimates in the 1949-12-09 final APOP poll",
+  "reason": "The Sun cached OCR prints Victoria 40, whereas The Herald article 244149295 and Courier-Mail article 49710478 print 49. The imported 49 is anchored specifically to The Herald's clear quote, not to a silent preference for the primary Sun article. The discrepancy remains visible in the table read note and here. Six joint-share cells for current Liberal-Country and Labour intentions are separately raw evidence, not within-origin rates; independent2 and undecided6 stay in the established overall row. Marginal-seat/Labour-line and Liberal-line seat-band estimates are excluded under the no-marginal-crosstab rule.",
+  "quote": "Victoria 51 40",
+  "resolutionSourceId": "244149295",
+  "resolutionQuote": "Victoria ... 51 49",
+  "excludedCells": ["seatBandEstimates"]
+ },
+ {
+  "troveId": "45699273",
+  "status": "partially-accepted-damaged-topline-excluded",
+  "scope": "National raw voting-intention sentence in the 1951-04-12 article",
+  "reason": "The national prose before the sex table is OCR-damaged ('19', '14', 'I' sequences), and is not imported. The sex table itself is clearly printed and is the only accepted measure in the generated row.",
+  "quote": "19 in the 100 said they intended to vote Liberal-CP. 14 in the 100 Labor. I in the 100 Independent, and I in the 100 were still undecided."
+ },
+ {
+  "troveId": "249184916",
+  "status": "corroborated-ocr-conflict-logged",
+  "scope": "Liberal-Country voters' Menzies disapproval in the 1953-01-08 article",
+  "reason": "The Herald's sentence is damaged across a line break and does not expose a reliable L-CP disapproval number. Dubbo Liberal article 132604973 clearly prints 14 per cent, which is used for that cell with its own quote anchor. Other cells come from the primary article.",
+  "resolutionSourceId": "132604973",
+  "resolutionQuote": "On the other hand, 62 per cent of Labor voters and .14 per cent of Liberal-CP voters said, 'Mr. Menzies has not done a good job.'"
+ },
+ {
+  "troveId": "278976863",
+  "status": "partially-accepted-damaged-table-not-used",
+  "scope": "Successor-choice table lower in the 1945-07-07 article",
+  "reason": "This article's successor table has damaged names and values. Only its clearly worded Curtin-inclusive first-choice candidate paragraph is used. The complete successor table is instead sourced independently to the clear 11 Jul 1945 Goulburn Evening Post article 103220293.",
+  "quote": "Evatt .. .. 50 , Ward . S ' Chilley. n Others . 1 Fordo .. .. 11 | No Choice .... IS"
+ },
+ {
+  "troveId": "107899001",
+  "status": "rejected-second-hand-unpublished-breakdown",
+  "scope": "1969 State breakdown reports",
+  "reason": "The State table was unpublished and the article labels the numbers as circulating party-official reports, including one it calls incredible. Although it repeats some alleged levels as well as swings, these are not printed poll-table cells suitable for the verified evidence store. No figures are imported."
+ },
+ {
+  "troveId": "110881704",
+  "status": "rejected-swings-not-levels",
+  "scope": "1977 ANOP State breakdown",
+  "reason": "The article gives Queensland 8.7 and NSW 3.2 per cent swings and a projected 62–62 seat result, not State voting-intention shares. The store does not infer levels from swings or seat projections."
+ },
+ {
+  "troveId": "116451408",
+  "status": "rejected-no-subgroup-values",
+  "scope": "1983 Hawke age and State claims",
+  "reason": "The article says Hawke rated more highly among young people and won outside NSW/SA, but prints no age or State subgroup values. Its national job-rating and preferred-PM rows already exist elsewhere; no demographic cells are filed."
+ },
+ {
+  "troveId": "122274329",
+  "status": "rejected-generic-issue-pool",
+  "scope": "1989 economy/party-vote proposal split",
+  "reason": "The national economy direction reading has no direction subgroup. The 50 per cent Labor-voter figure concerns agreement with Peacock's interest-tax proposal, not national direction, voting intention, decidedness, leadership rating or preferred PM. Generic issue-pool crosstabs are not imported as demographics of those measures."
+ },
+ {
+  "troveId": "127231079",
+  "status": "rejected-exit-survey",
+  "scope": "1993 Morgan election-day/actual-vote survey",
+  "reason": "This is an after-polls-closed survey of reported actual votes, including its clear sex and age percentages. It is deliberately not converted into a pre-election voting-intention table. A separately labelled exit-survey schema would be required, which this task does not add."
+ },
+ {
+  "troveId": "127203077",
+  "status": "rejected-exit-survey",
+  "scope": "1993 AGB McNair polling-booth exit survey",
+  "reason": "The article explicitly reports interviews as voters left polling booths on election day, including decision timing and reported votes. Those measures are outside the pre-election voting-intention evidence model and are not relabelled as intention or decidedness subgroups."
+ },
+ {
+  "troveId": "47334943",
+  "status": "rejected-qualitative-only-occupation-claims",
+  "scope": "1942 occupational switching descriptions",
+  "reason": "The article gives numeric recall switching by previous party vote but describes occupation only qualitatively (farmers, white-collar, skilled workers). There is no occupational numeric cell to import, and generic issue/movement prose is not converted into a demographic table."
+ },
+ {
+  "troveId": "47164125",
+  "status": "partially-accepted-damaged-subgroup-tables",
+  "scope": "1941 UAP-CP Government war-effort location and Labour/Other-voter tables",
+  "reason": "Official saved OCR supports every national and income response category, but not all location and party response rows. Only two complete response values per area, Rural unable-to-answer 3, and party dissatisfied/unable values are filed. Missing satisfied and undecided cells remain null, including all three area-undecided cells; damaged Other-Capital/Centre unable cells also remain null. Clear 25921327 and separate three-response 25891700 are admitted separately rather than overwriting these or the earlier 2/2 and lowest-income 5/8 cells.",
+  "quote": "Other Caisitals. Centres. Ruralt. P.c. P.C. P.c. Satisfied ..... .. 33 30 37 Dissatisfied. .42 45 38Undecided , . 20 26 Unable to give opinion ..., a5 &deg; 5 3",
+  "unreadableCells": [
+   "byArea.UAP-CP Government.Other Capitals.undecided",
+   "byArea.UAP-CP Government.Other Capitals.unable_to_give_opinion",
+   "byArea.UAP-CP Government.Centres.undecided",
+   "byArea.UAP-CP Government.Centres.unable_to_give_opinion",
+   "byArea.UAP-CP Government.Rural.undecided",
+   "byVote.UAP-CP Government.Labour voters.satisfied",
+   "byVote.UAP-CP Government.Labour voters.undecided",
+   "byVote.UAP-CP Government.Other voters.satisfied",
+   "byVote.UAP-CP Government.Other voters.undecided"
+  ]
+ },
+ {
+  "troveId": "45701295",
+  "status": "resolved-by-clear-corroborating-reprint",
+  "scope": "April 1951 House voting intention by occupation",
+  "reason": "The primary Advertiser OCR damages Farm owners, Farm hands, Skilled workers and Semi-skilled. Clear source 230069271 independently prints those same four rows as 17/75/8, 51/46/3, 59/34/7 and 64/29/7 in the table's Labour/Liberal-CP/Undecided columns. Only those corroborated rows supplement the original four; no residual or Independent number is derived.",
+  "quote": "Professional executive and big business .... 14 79 7 Farm owners ..17 75 I Clerks, shop as_ sistants .... 32 61 7 Small business owners ? 43 49 8 ?arm hands ..51 46 ' Skilled workers . 59 34 Semi-skilled ..64 % ' Unskilled .... 75 18 7",
+  "resolutionSourceId": "230069271",
+  "resolutionQuote": "Farm owners 17 75 8 Clerks, shop assistants 32 61 7 Small business owners 43 49 . 8 Farm -h'ahds ... 51 46 3 Skilled workers 59 34 7 Semi-skilled 64 29 7"
+ },
+ {
+  "troveId": "35983295",
+  "status": "accepted-bounded-substring-ocr-anomaly",
+  "scope": "May 1947 government-performance satisfied share among 40-and-over respondents",
+  "reason": "The saved official OCR has an impossible leading 1 before the 37 per cent cell ('137 per cent, satisfied'). The source anchor deliberately begins at the immediately following printed substring '37 per cent, satisfied.', yielding the supplied 37 rather than treating 137 as a share or solving from totals. This anomaly is documented, not silently discarded as a whole-table conflict.",
+  "quote": "137 per cent, 'satisfied.\" 52 per cent, ?dissatisfied.\" 11 per cent, undecided.",
+  "acceptedSubstring": "37 per cent, 'satisfied.\" 52 per cent, ?dissatisfied.\" 11 per cent, undecided."
+ },
+ {
+  "troveId": "42019253",
+  "status": "resolved-by-clear-corroborating-reprint",
+  "scope": "July–August 1943 five-age federal voting intention",
+  "reason": "The original Sun table's final 60+ Others glyph was not safe to use by itself. The clear West Australian reprint 46765952 directly prints that cell as 11, so only this null is completed. No wave, party or residual cell is inferred, and the separate final-preference 50/50 measure remains excluded.",
+  "quote": "U.A.P. C.P. Others Aged 21-29 56 33 11 Aged 30-39 50 39 11 Aged 40-49 45 42 13 Aged 50-59 41 43 16 Aged 60 and up 38 51 ' 11",
+  "resolutionSourceId": "46765952",
+  "resolutionQuote": "The figures are: UAP CP. Others. Aged 21-29 . . . 56 33 11 Aged 30-39 . . . 50 39 11 Aged 40-49 . . . 45 42 13 Aged 50-59 . . . 41 43 16 Aged 60 and up 38 51 11"
+ },
+ {
+  "troveId": "110336571",
+  "status": "accepted-printed-sum-anomaly",
+  "scope": "June 1969 national professional/business/managers occupational row",
+  "reason": "The printed professional/business-owner/managers row is 66 L-CP, 20 Labor, 15 Other = 101. The three figures and the anomaly are retained verbatim, not corrected to 100. The clerical/sales Other cell is unprinted and remains null, not 13 by subtraction. The article is secondary discussion of the national poll within a different ACT-candidate study."
+ },
+ {
+  "troveId": "110619300",
+  "status": "partially-accepted-damaged-party-level-cell",
+  "scope": "October 1972 ALP voters approving of McMahon",
+  "reason": "LCP-on-McMahon is readable 53/27/20, but the ALP approve cell degenerates into 'l&laquo;%'. No reliable 16 token can be read from retained OCR. That cell stays null instead of importing the lead's 16. Whitlam's ALP 61 and L-CP 21 approvals are retained separately; disapproval/undecided categories unprinted in those party bases stay null.",
+  "quote": "October . 53 27 20 Of ALP Totcrs. nil unchanucd l&laquo;% approve of Mr McMahon.",
+  "unreadableCells": ["byVote.McMahon.ALP voters.approve"]
+ },
+ {
+  "troveId": "110715076",
+  "status": "partially-accepted-damaged-sex-cell",
+  "scope": "June 1973 ASRB Anthony popularity among women",
+  "reason": "The printed Anthony sex row ends in OCR '3fi', not a readable digit sequence. The supplied female 36 is not treated as proof. All Anthony women's response categories remain null, while Anthony total34 and men33 are anchored independently. This is leader popularity, not PPM or a party-leader alternative measure.",
+  "quote": "Popular ... 48 54 41 30 29 31 34 33 3fi",
+  "unreadableCells": ["bySex.Anthony.Women.popular", "bySex.Anthony.Women.indifferent", "bySex.Anthony.Women.unpopular", "bySex.Anthony.Women.dont_know"]
+ },
+ {
+  "troveId": "110748929",
+  "status": "accepted-literal-OCR-suffix-note",
+  "scope": "September 1973 male ALP vote with unusual two-decimal string",
+  "reason": "The male ALP token is embedded in '(48.69?-)' and gives the literal 48.69, whereas the lead offered 48.6. The literal saved 48.69 is kept with the suffix anomaly, not re-normalised to 48.6 or forced to the lead's convention of tenths. No other category is inferred from it.",
+  "quote": "Support for Labor was stronger among males (48.69?-) than females (42.3%)."
+ },
+ {
+  "troveId": "126948101",
+  "status": "reviewed-no-additional-demographic-cells",
+  "scope": "October 1992 AGB and Morgan national preferred-PM and vote results",
+  "reason": "Read separately at the preservation cross-check: only national cohort-level results are printed, not a new subgroup cell. No invented December records or extra sex/party cells are filed for this id.",
+  "quote": "The poll interviewed 2057 electors face-to-face on September 18-20 and 25-27.",
+  "unreadableCells": []
+ },
+ {
+  "troveId": "126942162",
+  "status": "conditional-lead-no-evidence-cited",
+  "scope": "Possible additional December source, but not supported by a named cell in the census request",
+  "reason": "Kept outside generated evidence: the request explicitly did not provide a supported December measure to import. No table is invented from an article id alone.",
+  "unreadableCells": []
+ },
+ {
+  "troveId": "126949968",
+  "status": "conditional-lead-no-evidence-cited",
+  "scope": "Possible additional December source, but not supported by a named cell in the census request",
+  "reason": "Kept outside generated evidence: the request allowed addition only if additional evidence appeared after 'and', with no actual numeric authority. None is inferred or invented."
+ },
+ {
+  "troveId": "245092250",
+  "status": "lead-identifier-does-not-contain-conditional-table",
+  "scope": "July 1947 Menzies/Chifley conditional party switching",
+  "reason": "Cached article 245092250 contains only the ordinary July Federal vote and historic trend table, not the conditional leader question. The actual conditional evidence is separately captured in 26417974 and stored in rawTables. No supplied value is assigned to 245092250.",
+  "resolutionSourceId": "26417974"
+ },
+ {
+  "troveId": "25891700",
+  "status": "accepted-separate-response-basis-conflict-logged",
+  "scope": "1941 pre-fall Government performance table",
+  "reason": "This retrospective article prints a three-response satisfied/not-satisfied/undecided table (Labour 25/50/25, Others 40/37/23), distinct from the four-response September releases. It is kept separate rather than used to overwrite cells in 47164125 or 25921327.",
+  "quote": "Labour Voters 25 50 25 Others. 40 37 23"
+ },
+ {
+  "troveId": "46767447",
+  "status": "accepted-male-cell-only",
+  "scope": "Final 1943 pre-election male voting-intention count",
+  "reason": "The article gives a separate count for men only (Labour 48, UAP-CP 35, Others 17). No female figure is exposed and none is derived by subtracting men from the national estimate.",
+  "unreadableCells": ["groups.Women"]
+ },
+ {
+  "troveId": "266335911",
+  "status": "accepted-raw-responses-allocation-unresolved",
+  "scope": "August 1955 leader-or-other-party-leader proxy",
+  "reason": "Only 55 Menzies-or-other-LCP-leader, 40 Evatt-or-other-Labour-leader and 5 nobody are admitted as raw response shares. The subsequent estimated Labour vote is OCR-damaged as 'Labour 7 W per cent'; its value and State allocation stay unresolved.",
+  "quote": "Labour 7 W per cent",
+  "unreadableCells": ["estimatedLabourShare"]
+ },
+ {
+  "troveId": "266352723",
+  "status": "federal-current-column-only",
+  "scope": "November 1955 current Federal Labour by State",
+  "reason": "The article prints 1954 Federal, current Federal and current State Labour columns. Only the six current Federal cells are admitted. The other columns and publication-to-fieldwork inference are left unresolved rather than creating another wave."
+ },
+ {
+  "troveId": "102003520",
+  "status": "partially-accepted-approximate-cell-excluded",
+  "scope": "August 1972 ALP voters approving McMahon",
+  "reason": "The article says 'almost 17%' rather than an exact level. The ALP-voter approval/disapproval/undecided cells remain null, while the complete LCP McMahon, ALP Whitlam and cross-party cells are separately anchored.",
+  "quote": "Of Labor voters, almost 17% approved of Mr McMahon.",
+  "unreadableCells": ["byVote.McMahon.ALP voters"]
+ },
+ {
+  "troveId": "110622798",
+  "status": "partially-accepted-damaged-disapproval-cell",
+  "scope": "November 1972 LCP voters disapproving McMahon",
+  "reason": "LCP November prints 57 approve, '2J' disapprove and 18 undecided. The damaged disapproval cell is null, not inferred from the other two responses or supplied as a remembered number.",
+  "quote": "November 57 2J 18",
+  "unreadableCells": ["byVote.McMahon.L-CP voters.1"]
+ },
+ {
+  "troveId": "110709127",
+  "status": "partially-accepted-unreadable-NSW-cell",
+  "scope": "April 1973 current Federal ALP share in NSW",
+  "reason": "The NSW row is 'S2 40 47' and does not support a clean current Federal ALP cell. NSW remains null. Victoria45, Queensland44, South Australia53, Western Australia51 and Tasmania60, plus national48 and sample3785, are independently anchored; State-election cells are not used.",
+  "quote": "NSW . S2 40 47",
+  "unreadableCells": ["groups.NSW.0"]
+ },
+ {
+  "troveId": "131697191",
+  "status": "complete-printed-table-with-source-layout-anomalies",
+  "scope": "November 1973 ASRB leader popularity",
+  "reason": "All 72 response cells, sample2000 and five printed subgroup bases are retained. The OCR contains the stray label 'OP' and 'M3'/'C113' in repeated Country Party base labels, so shared groupN is anchored to the first clear 113 and repeated once, not interpreted separately per leader.",
+  "unreadableCells": []
+ },
+ {
+  "troveId": "136968493",
+  "status": "partially-accepted-damaged-DLP-cell",
+  "scope": "March 1973 hypothetical 16–20 party choice",
+  "reason": "The DLP number is damaged as '(>'/n'. DLP remains null and is never inferred from a residual. ALP55, LCP33, Others6, nonresponse4 and young-person sample270 are admitted with their literal OCR quotes. The alphanumeric main elector base is separately 1896, not the 270-person hypothetical subgroup.",
+  "quote": "(&gt;'/n DLP",
+  "unreadableCells": ["rows.0.cells.2"]
+ },
+ {
+  "troveId": "236920782",
+  "status": "partially-accepted-unprinted-residual",
+  "scope": "November 1975 Fraser accession rating among swinging voters",
+  "reason": "The source prints 20 approve and 72 disapprove among swinging voters, but no 8-per-cent undecided/residual cell. That third cell is null; no balance from 100 is added and no all-elector base is substituted.",
+  "unreadableCells": ["byCohort.Fraser.Swinging voters.2"]
+ },
+ {
+  "troveId": "26677364",
+  "status": "accepted-two-period-labour-only-matrix",
+  "scope": "1949 age table for recalled 1946 and current Labour vote",
+  "reason": "Only Labour is printed per cohort. Too-young-in-1946 has a dash for the recall column, retained as null. The other five age rows have both printed time-specific cells. No other party or general-age total is completed."
+ },
+ {
+  "troveId": "101997658",
+  "status": "accepted-with-damaged-table-cells-anchored-by-prose",
+  "scope": "July 1972 LCP McMahon subgroup",
+  "reason": "The table loses the July approve44 and some earlier rows, but the article's own sentence directly prints approval44 and the row prints36/20. Those three cells are admitted with separate anchors; no nearly-2500 description is converted into an exact sample."
+ },
+ {
+  "troveId": "101968750",
+  "status": "accepted-current-cells-prior-values-left-unfiled",
+  "scope": "January 1988 own-party approval",
+  "reason": "Current Liberal-voter Howard24 and ALP-voter Hawke75 are admitted. The 41 and80 values are printed only as previous-poll references in 'from/to' clauses and are not made into a new historical wave with an unprinted date."
+ },
+ {
+  "troveId": "102015907",
+  "status": "accepted-single-article-no-duplicate-wave",
+  "scope": "October 1988 Howard approval among Liberal voters",
+  "reason": "This article supports one 39-per-cent Liberal-voter approval cell. There is only this source id and no additional week count to establish a second late-October record, so one is not constructed."
+ },
+ {
+  "troveId": "120873568",
+  "status": "partially-accepted-unprinted-WA-ALP-and-rounded-SA-ALP",
+  "scope": "January 1990 State voting intention",
+  "reason": "WA ALP is represented only by a 15.5-point fall, not a current level, so it is null. South Australian ALP44 is explicitly the article's rounded 'around 44' and labelled as such. Combined Democrat/Other is kept separate from the party columns; marginal-seat projections and the foreign Mori table are excluded.",
+  "unreadableCells": ["groups.Western Australia.0"]
+ },
+ {
+  "troveId": "118121359",
+  "status": "accepted-raw-scenario-label-corrected-from-source",
+  "scope": "February 1987 alternative party-system scenario",
+  "reason": "The supplied lead called the 30-per-cent option ALP, but the source actually says a new party led by Sir Joh and Mr Peacock. The actual new-party30, Howard-Liberals17 and Sinclair-Nationals3 labels are preserved. This is not ordinary ALP or Coalition voting intention."
+ },
+ {
+  "troveId": "125626515",
+  "status": "accepted-morgan-undecided-only",
+  "scope": "Morgan Gallup undecided share reported 9 October 1980",
+  "reason": "Morgan Gallup8 is directly printed. The neighbouring Saulwick6 is not folded into the Morgan cell. No September fieldwork, national-party vector, subgroup value or sample count is inferred from the article's forward reference to the 18 October election."
+ },
+ {
+  "troveId": "120849584",
+  "status": "accepted-NSW-only-party-leader-choice",
+  "scope": "September 1989 Howard/Peacock preferred Liberal leader",
+  "reason": "NSW Howard51 and Peacock33 are directly printed and kept as a party-leader-choice table. The national contest and the separate economic-issue percentages are neither demographic PPM nor vote intention and are not imported."
+ },
+ {
+  "troveId": "120887349",
+  "status": "rejected-no-cached-official-ocr",
+  "scope": "Proposed January/February 1990 marginal-subgroup follow-up",
+  "reason": "No .matilda/trove-harvest/text/120887349.txt or retained trove-demographics-120887349 capture exists in this checkout. The article cannot be re-read or quoted, so no cells, wave date or marginal subgroup value are admitted. No live fetch is substituted for the required cached official OCR."
+ },
+ {
+  "troveId": "133930376",
+  "status": "unresolved-conflicting-morgan-ppm-preprints",
+  "scope": "Morgan preferred Prime Minister in the 25–26 January and 1–2 February 1992 poll, n=2461",
+  "reason": "Article 133930376 prints Keating35 and Hewson49 preferred-PM; 133931123 prints Keating45 and Hewson49 for identical sample and fieldwork. Do not select a convenient 35 or 45. Keating's already represented31/43/26 job rating is untouched and no PPM pair is created. The separate Bulletin28/36 pairing is not silently assigned to Morgan.",
+  "quote": "&quot;Die Leader of the Opposition, John Hewson, is the preferred Prime Minister, with 49 per cent of those questioned favouring him and 35 per cent Mr Keating.",
+  "conflictingArticleId": "133931123",
+  "conflictingQuote": "Leader of the Opposition, John Hewson, for the job of prime minister 49 per cent to Mr Keating's 45 per cent."
+ },
+ {
+  "troveId": "200473300",
+  "status": "unresolved-unidentified-newspoll-wave-and-base",
+  "scope": "Unanchored Newspoll state-average and federal-Labor claims in Bob Ellis's commentary",
+  "reason": "The columnist supplies a 60-per-cent state-Labor average and 52-per-cent federal Labor claim plus a 44-44 voting claim, but supplies no identifiable wave, sample, fieldwork or shared base. The author's preference allocation is not a 2PP poll result. No cell is admitted to any national primary or preferred-PM store.",
+  "quote": "Because if they were right, and if, as they said, sixty percent of Australians on average were favouring Labor in the states and only fifty-two percent federally"
+ }
+]

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "agb-1992-07-keating-hewson-ratings",
+      "articleId": "126935593",
+      "publicationDate": "1992-07-15",
+      "quotes": { "method": "The latest AGB Australia Bulletin poll conducted in early July", "ratings": "According to the poll, support for the Government continued to be strongest in NSW, where Labor was ahead by 10 points, however Labor was lagging significantly in Victoria, South Australia and Western Australia. The good news for the Prime Minister, Paul Keating, is that the poll showed a marginal improvement in his approval rating, up two points to 28 per cent, although a steady 47 per cent disapproved and 25 per cent, down two points, were uncommitted. Support for the Leader of the Opposition, John Hewson, dropped one point to 29 per cent, his disapproval rose one point to 37 per cent while 34 per cent of those polled remained un committed." },
+      "evidence": ["method", "ratings"],
+      "defaults": { "type": "approval", "date": "1992-07-15", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "AGB Australia (Bulletin)", "date_basis": "printed-month", "baseAnchor": ["those polled"], "measureAnchor": ["approval rating"], "dateAnchor": ["early July"], "cycleEligible": false, "note": "AGB Australia Bulletin poll conducted in early July 1992; do not merge with Morgan Gallup. Printed-month keying because source gives no exact fieldwork days or sample_n. Each national rating includes its separately printed uncommitted share: Keating 28/47/25, Hewson 29/37/34. Preserved collision: conflicts with existing 1992-07-15 AEForecasts AGB pm reading 23/54, so these are raw archive values only, not a cycleApproval correction or a source erasure." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 28, "disapprove": 47, "undecided": 25 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 29, "disapprove": 37, "undecided": 34 }
+      ]
+    },
+    {
+      "id": "bulletin-1992-12-preferred-pm-house-unstated",
+      "articleId": "126966898",
+      "publicationDate": "1993-01-04",
+      "quotes": { "context": "SYDNEY: The latest Bulletin poll has confirmed other surveys' findings on the success of the federal Coalition's re-launch of its Fightback package in mid-December.", "ppm": "In the preferred prime minister category, Paul Hearing rated 41 per cent (down two points) and John Hewson 36 per cent (up three)." },
+      "evidence": ["context", "ppm"],
+      "defaults": { "date": "1993-01-04", "date_basis": "publication-week", "cycleEligible": false, "pollster": "The Bulletin (pollster not named)", "baseAnchor": ["preferred prime minister"], "measureAnchor": ["preferred prime minister"], "note": "Preferred-PM reading associated with the mid-December 1992 Fightback re-launch from the 'latest Bulletin poll', published 4 January 1993. Fieldwork and wave identity are unestablished and no exact period ending is asserted or forced to 1992-12-04. This article does not name AGB/McNair or any other pollster; house stays unknown and row is raw-only, never aggregated. The ALP45 primary conflicts with stored 43 and is held unresolved in the source ledger, not corrected." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 41, "share_opposition": 36 }]
+    },
+    {
+      "id": "agb-1993-04-keating-hewson-leadership",
+      "articleId": "126982099",
+      "publicationDate": "1993-04-14",
+      "quotes": { "method": "The poll, taken earlier this month, showed that Mr Keating had opened up an 18-point lead over Dr Hewson.", "ppm": "Forty-nine per cent of respondents gave the nod to Mr Keating, up one point, while Dr Hewson's support slumped two points to 31 per cent.", "ratings": "Mr Keating's personal approval rating declined by one point to 37 per cent and his disapproval rating was also down one point to 38 per cent. Dr Hewson's approval rating declined by three points to 29 per cent and his disapproval rating was steady at 43 per cent." },
+      "evidence": ["method", "ppm", "ratings"],
+      "defaults": { "date": "1993-04-15", "date_basis": "printed-month", "pollster": "AGB McNair (Bulletin)", "baseAnchor": ["respondents"], "measureAnchor": ["rating"], "dateAnchor": ["earlier this month"], "note": "Bulletin AGB-McNair poll taken earlier in April 1993, printed-month convention as exact dates/n are not printed. Do not merge with Morgan Gallup. Preferred PM Keating49/Hewson31 plus national job ratings 37/38 and29/43; missing undecided cells remain blank rather than derived." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 49, "share_opposition": 31 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 37, "disapprove": 38 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 29, "disapprove": 43 }
+      ]
+    },
+    {
+      "id": "agb-1994-01-hewson-job-rating",
+      "articleId": "126923489",
+      "publicationDate": "1994-01-19",
+      "quotes": { "method": "Conducted over the first two week-ends of January", "rating": "Dr Hewson's personal approval rat-ing remained steady on 25, his disap- proval rose three to 43." },
+      "evidence": ["method", "rating"],
+      "defaults": { "type": "approval", "date": "1994-01-15", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "pollster": "AGB McNair (Bulletin)", "date_basis": "printed-month", "measureAnchor": ["personal approval rat-ing"], "baseAnchor": ["approval"], "dateAnchor": ["January"], "note": "First two weekends of January 1994 AGB-McNair national poll; printed-month placeholder, no precise days invented. Only Hewson's previously absent 25 approval/43 disapproval is imported. Keating's28/50 from this source is already represented in data/leader-splits.csv as the1994-01-05 AGB record and is logged duplicate; his job row is not duplicated here. Uncommitted is not derived." },
+      "rows": [{ "approve": 25, "disapprove": 43 }]
+    },
+    {
+      "id": "agb-1994-05-downer-preferred-pm",
+      "articleId": "118169471",
+      "publicationDate": "1994-06-08",
+      "quotes": { "ppm": "In the preferred Prime Minister stakes, Mr Downer was doing far better in the Bulletin poll than his predecessor John Hcwson. Mr Keating's support fell three points to 39 per cent while Mr Downer's support at 34 per cent was eight points higher than Dr Hewson's last rating. A high 27 per cent were uncommitted.", "fieldwork": "The iate May poll, conducted for the magazine by AGB-McNair" },
+      "evidence": ["ppm", "fieldwork"],
+      "defaults": { "date": "1994-05-15", "date_basis": "printed-month", "pollster": "AGB McNair (Bulletin)", "baseAnchor": ["preferred Prime Minister"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["iate May poll"], "note": "AGB-McNair Bulletin late-May1994 national PPM reading Keating39/Downer34, explicitly printed 27 uncommitted. Exact fieldwork days are not given for this wave, so printed-month keying; do not overwrite the mirror's later/current primary. Its ALP44/Coalition43 primary conflicts with the mid-June article's41/46 and is preserved only in unresolved.json." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 39, "share_opposition": 34, "uncommitted": 27 }]
+    },
+    {
+      "id": "agb-1994-07-downer-preferred-pm",
+      "articleId": "118192180",
+      "publicationDate": "1994-07-20",
+      "quotes": { "context": "SYDNEY: Federal Opposition Leader Alexander Downer has jumped to a nine-poiht lead over Paul Keating as preferred Prime Minister, according to the latest AGB-McNair poll in this week's Bulletin magazine.", "ppm": "The poll indicates Mr Downer's rating has risen one point to 42 per cent. Mr Keating's support dropped two points to 33 per cent. According to the pollster's analysis of face-to-face interviews with 2014 people nation-wide between July 1 and 3, uncommitted voters are swinging behind Mr Downer." },
+      "evidence": ["context", "ppm"],
+      "defaults": { "date": "1994-07-03", "date_basis": "printed", "pollster": "AGB McNair (Bulletin)", "sample_n": 2014, "baseAnchor": ["people nation-wide"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["July 1 and 3"], "note": "AGB-McNair poll of2014 people nationwide face-to-face between1and3Jul1994. PPM printed opposition-first Downer42 v Keating33, stored incumbent-first Keating33/Downer42 as the series requires. Uncommitted is blank rather than derived from100." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 33, "share_opposition": 42 }]
+    }
+  ]
+}

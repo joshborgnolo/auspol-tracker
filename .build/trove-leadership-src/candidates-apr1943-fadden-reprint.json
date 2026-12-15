@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "apop-apr1943-fadden-uap-reprint-48910946",
+      "articleId": "48910946",
+      "publicationDate": "1943-05-01",
+      "quotes": {
+        "paragraph": "The following table shows that one UAP supporter in 10 selected Mr. Fadden. who is a Country Party member:-' -UJ-P. PARTY LEADER?"
+      },
+      "evidence": ["paragraph"],
+      "defaults": {
+        "type": "approval", "date": "1943-04-15", "leader": "arthur_fadden", "role": "party", "measure": "party-leader-choice", "base": "own-party voters (UAP)", "approve": 10,
+        "pollster": "APOP Gallup", "date_basis": "printed-month", "baseAnchor": ["one UAP supporter"], "measureAnchor": ["who is a Country Party member"], "dateAnchor": ["The following table shows"],
+        "note": "April 1943 own-party leadership-first-choice question in APOP Gallup. Fadden share 10 among UAP supporters comes from explicit text and table in 48910946; do not use the damaged corresponding cell in the other 231728034 reprint as proof. Same survey wave, separate citation, not a new poll count or preferred-PM reading."
+      },
+      "rows": [{ "date": "1943-04-15", "leader": "arthur_fadden", "approve": 10 }]
+    }
+  ]
+}

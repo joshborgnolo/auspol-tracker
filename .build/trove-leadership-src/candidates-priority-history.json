@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1971-leader-approval-comparison-table",
+      "articleId": "110692577",
+      "publicationDate": "1971-12-06",
+      "quotes": {
+        "method": "For the fourth time since April, a different but similar Australia-wide crosssection of more than 2.000 people have been asked: &quot;Do you approve, or disapprove. the wav Mr Havvkc is handling his job as president of the Australian Council of Trade Unions?&quot;",
+        "comparison": "The lien table shows that Mr Hawke now runs slightly ahead of both Mr McMahon and Mr Whit- | lam in political popularity. App App App Mc- WhitMahon lam Hawke June .. 53 38 42 August . 37 38 30 Sept. .. 35 38 34 Nov. ..37 36 38",
+        "house": "(c) Roy Morgan and Australian Public Opinion Polls."
+      },
+      "evidence": ["method", "comparison", "house"],
+      "defaults": {
+        "type": "approval",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["Australia-wide"],
+        "measureAnchor": ["approve"],
+        "dateAnchor": ["June"],
+        "note": "National Morgan Gallup leader-approval comparison table. The Hawke column concerns his separate ACTU-president role and its June42 comparator is not filed as an additional wave. McMahon/Whitlam entries are approval-only here; their disapproval and undecided cells stay blank."
+      },
+      "rows": [
+        { "date": "1971-06-15", "leader": "william_mcmahon", "role": "pm", "approve": 53, "base": "all" },
+        { "date": "1971-06-15", "leader": "gough_whitlam", "role": "opposition", "approve": 38, "base": "all" },
+        { "date": "1971-09-15", "leader": "william_mcmahon", "role": "pm", "approve": 35, "base": "all", "dateAnchor": ["Sept."] },
+        { "date": "1971-09-15", "leader": "gough_whitlam", "role": "opposition", "approve": 38, "base": "all", "dateAnchor": ["Sept."] },
+        { "date": "1971-11-15", "leader": "william_mcmahon", "role": "pm", "approve": 37, "base": "all", "dateAnchor": ["Nov."] },
+        { "date": "1971-11-15", "leader": "gough_whitlam", "role": "opposition", "approve": 36, "base": "all", "dateAnchor": ["Nov."] }
+      ]
+    },
+    {
+      "id": "gallup-1971-aug7-mcmahon-approval",
+      "articleId": "110679543",
+      "publicationDate": "1971-09-29",
+      "quotes": {
+        "main": "Mr McMahon's election as leader was followed by a jump in the public standing of the Liberal leader: from about 44 per cent (Mr Gorton) to 55 per cent (Mr McMahon). It was not the world's longest honey-moon. In June he had the sup-port of 53 per cent, on August 7 only 44 per cent, and a week later, just after the Budget, a risible 37 per cent.",
+        "approvalContext": "By October in that year, just before the elections, this approval was felt by just over two in five, and it stayed at about that level thereafter."
+      },
+      "evidence": ["main", "approvalContext"],
+      "defaults": {
+        "type": "approval",
+        "date": "1971-08-07",
+        "leader": "william_mcmahon",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "approve": 44,
+        "pollster": "Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["public standing"],
+        "measureAnchor": ["approval"],
+        "dateAnchor": ["August 7"],
+        "note": "Generic Gallup commentary explicitly dates this McMahon approval reading to 7 August 1971. The following week's 37 is the wave already held from 102200546 and is logged duplicate, not used to overwrite or complete this approve-only row. June53 independently corroborates 110692577 and is not a second June wave."
+      },
+      "rows": [{}]
+    },
+    {
+      "id": "morgan-1972-pre-election-leader-approvals",
+      "articleId": "110624886",
+      "publicationDate": "1972-12-11",
+      "quotes": {
+        "method": "For the seventh time in two years, a different but similar Australia - wide cross-section of more than 2,000 people was inter viewed last month and asked, &quot;Do you approve, or disapprove, o&pound; the way Mr Hawke is handling his job as president of the Australian Council of Trade Unions?&quot;",
+        "comparison": "The next table compares- Mr Hawke's &quot;approval rating&quot; in Gallup Polls with those of Mr Whitlam and Mr McMahon in the weekend before the Federal election. It will be seen that Mr Whitlam caught up with Mr Hawke before winning the election. Aug ... 38 30 37 Nov ... 36 38 37 1972: Feb ... . 34 39 28 July . ... 39 48 48 Nov .... 48 48 34",
+        "house": "(C) Roy Morgan and Australian Public Opinion Polls."
+      },
+      "evidence": ["method", "comparison", "house"],
+      "defaults": {
+        "type": "approval",
+        "date": "1972-11-15",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "cycleEligible": false,
+        "baseAnchor": ["Australia"],
+        "measureAnchor": ["approval rating"],
+        "dateAnchor": ["weekend before the Federal election"],
+        "note": "Weekend-before-election November 1972 comparison: Whitlam48 and McMahon34 are the only leader endpoints imported from this source. No disapproval or undecided is borrowed from the later retrospective 110699589, which independently corroborates these approvals and the pre-election wave. Kept distinct from 110622798's mid-November 44/32 monthly rows and excluded from cycle assimilation rather than collapsing the two periods onto a raw month key."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "opposition", "approve": 48 },
+        { "leader": "william_mcmahon", "role": "pm", "approve": 34 }
+      ]
+    },
+    {
+      "id": "gallup-1973-oct-leader-ratings",
+      "articleId": "110754297",
+      "publicationDate": "1973-10-30",
+      "quotes": {
+        "main": "A poll this month showed that &lt;19 per cent of people approved Mr Whillam's performance, while the figure for' Mi Snedden was 36 pei cent. Another 46 per cent disapproved Mr Whitlam's handling of his job, but 54 per cent disapproved Mr Sneddon's.",
+        "method": "The survey was conducted among a representative Australia-wide cross section of 2,101 people aged 16 and over. They were asked whether they approved or disapproved of the way Mr Whitlam was handling his",
+        "whitlamTable": "36 6 49 46 5 joh as Prime Minister, and the way Mr Sneddon was handling his job as Opposition Leader.",
+        "snedden": "1973 &mdash; Sneddcn February 38 23 39 May 37 28 35 July 47 39 14 Aupust 45 44 11 September 41 45 14 October 36 54 10"
+      },
+      "evidence": ["main", "method", "whitlamTable", "snedden"],
+      "defaults": {
+        "type": "approval",
+        "date": "1973-10-15",
+        "measure": "job-rating",
+        "base": "all",
+        "sample_n": 2101,
+        "pollster": "Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["Australia-wide"],
+        "measureAnchor": ["approved"],
+        "dateAnchor": ["this month"],
+        "note": "Australia-wide October 1973 Gallup poll of 2,101 people aged16+. Whitlam approval49 and disapproval46 are explicit; his damaged/incomplete undecided cell remains blank, not read from the broken layout or derived as a residue. Snedden 36/54/10 is fully printed. The source names Gallup, not Morgan by inference."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "pm", "approve": 49, "disapprove": 46 },
+        { "leader": "billy_snedden", "role": "opposition", "approve": 36, "disapprove": 54, "undecided": 10 }
+      ]
+    },
+    {
+      "id": "gallup-1975-july-whitlam-fraser-approval",
+      "articleId": "110648269",
+      "publicationDate": "1975-07-21",
+      "quotes": {
+        "main": "He was commenting on the latest Gallup Poll which showed that Mr Whitlam's popularity had fallen to a record low rating. Only 34 per cent of Australians approved of the way Mr Whitlam was handling his job as Prime Minister. The 64 per cent rating of approval which the Opposition Leader, Mr Eraser, received is higher than Mr Whitlam has ever achieved since becoming Prime Minister in December, 1972."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1975-07-21",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["Australians"],
+        "measureAnchor": ["approved"],
+        "note": "Latest generic Gallup report published 21 July 1975. Whitlam34 and Fraser64 approvals only. No exact fieldwork date is supplied, so publication-week keying is used rather than assigning a day to July. The house remains Gallup, not Morgan, and disapproval/undecided stay blank."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "pm", "approve": 34 },
+        { "leader": "malcolm_fraser", "role": "opposition", "approve": 64 }
+      ]
+    },
+    {
+      "id": "morgan-1977-sept-full-leader-ratings",
+      "articleId": "110869916",
+      "publicationDate": "1977-10-06",
+      "quotes": {
+        "main": "In a Morgan Gallup Poll published last month a cross-section of our masses was asked whether they thought Mr Frascr was doing a good job or. a bad job and whether they thought Mr Whitlam was doing a good job or a bad job.",
+        "ratings": "Thirty-nine per cent of Australian sheep and lemmings approved the way Mr Frascr was doing his job, and 47 per cent disapproved. Forty-one per cent thought Mr Whitlam was doing a good job and 43 per cent were spiteful enough to say that no, they didn't think he was doing a very good job, so there.",
+        "undecided": "But the most important statistics for this story arc that only 14 per cent of sheep and lemmings had no opinion at all on Mr Fraser's performance, and only 16 per cent had no point of view about how Mr Whitlam was going."
+      },
+      "evidence": ["main", "ratings", "undecided"],
+      "defaults": {
+        "type": "approval",
+        "date": "1977-09-15",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["Australian"],
+        "measureAnchor": ["doing a good job"],
+        "dateAnchor": ["last month"],
+        "note": "Morgan Gallup poll published in September 1977 (reported 6 October as last month). All-voter Australian job readings: Fraser39/47/no-opinion14, Whitlam41/43/no-opinion16. Exact fieldwork days and sample are not printed."
+      },
+      "rows": [
+        { "leader": "malcolm_fraser", "role": "pm", "approve": 39, "disapprove": 47, "undecided": 14 },
+        { "leader": "gough_whitlam", "role": "opposition", "approve": 41, "disapprove": 43, "undecided": 16 }
+      ]
+    },
+    {
+      "id": "asrb-1973-nov-whitlam-popularity",
+      "articleId": "131697191",
+      "publicationDate": "1973-12-10",
+      "quotes": {
+        "method": "People were asked tht same question about each leader, &quot;If you personally had to give him a mark out of 10 for his popularity with you, what mark would you give?&quot; As in previous ASRB Polls, the results were then graded into three categories &mdash; popular (between seven and 10), indifferent (five or six) and unpopular (one to four).",
+        "table": "Popular 42 47 37 23 21 24 28 28 29 Indifferent 23 22 24 30 29 32 29 29 29 Unpopular 33 29 37 43 48 39 35 38 32 Don't know 2 2 2 4 3 5 8 6 10",
+        "sample": "ASRB Poll interviewed 2,000 people in all six States and the ACT."
+      },
+      "evidence": ["method", "table", "sample"],
+      "defaults": {
+        "type": "approval",
+        "date": "1973-11-15",
+        "leader": "gough_whitlam",
+        "role": "pm",
+        "measure": "popularity-rating",
+        "base": "all",
+        "sample_n": 2000,
+        "pollster": "ASRB",
+        "date_basis": "printed-month",
+        "baseAnchor": ["people in all six States"],
+        "measureAnchor": ["popularity"],
+        "note": "ASRB November 1973 personal-popularity scale, not a job-rating revision. Whitlam total popular42/indifferent23/unpopular33/DK2; approve=popular42, disapprove=unpopular33, undecided=DK2. The full four-category label set, including indifferent23, is retained here. Sex and intended-vote tables are demographic handoff evidence, never nationalised."
+      },
+      "rows": [{ "approve": 42, "disapprove": 33, "undecided": 2 }]
+    },
+    {
+      "id": "apop-1955-own-party-current-leader-choice",
+      "articleId": "266308099",
+      "publicationDate": "1955-04-19",
+      "quotes": {
+        "main": "People were asked which Party they would;! now vote for at a Federal election, and whom !| they favoured for leader of their party in!; Federal Parliament. ;; Labour voters were asked: &quot;Dr. Evatt or j; someone else?&quot; ; ' Dr. Bvatt , said 51 per cent. &lt; Someone else, said 26 per cent. !; Couldn't say , said 23 per cent. ;; Few of the 26 per cent for someone else ; ; could say whom they favoured. _ ;! LCP voters were asked: &quot;Mr. Menzies, or&lt;! someone else?&quot; - ! Mr. Menzies, qaid 90 per cent. !; Someone else, said 3 per cent. J; Couldn't say, said 7 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1955-04-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["voters were asked"],
+        "measureAnchor": ["favoured for leader"],
+        "dateAnchor": ["now vote"],
+        "note": "Australia-wide Gallup poll in the week before Easter 1955, printed-month convention. Own-party retain/replace-current-leader choice, not preferred PM or a job rating. Labour voters: Evatt51/someone-else26/couldn't-say23; LCP voters: Menzies90/someone-else3/couldn't-say7. Only the named leaders' shares are rows; alternative/no-answer categories remain in this note."
+      },
+      "rows": [
+        { "leader": "doc_evatt", "approve": 51, "base": "own-party voters (Labor)" },
+        { "leader": "robert_menzies", "approve": 90, "base": "own-party voters (Liberal-Country Party)" }
+      ]
+    },
+    {
+      "id": "apop-1955-opposition-performance-by-party",
+      "articleId": "266336236",
+      "publicationDate": "1955-08-22",
+      "quotes": {
+        "question": "The second question was: &quot;And Dr. Evatt's Labour Party in Federal Parliament &mdash; do you think they are ' doing fairly well or not?&quot;",
+        "party": "The percentage who approve the work of the Oppo- ; ! sition fall short of a majority among Labour voters: &mdash; , LCP Labour voters voters I &quot; pe. p.c. ; Fairly well 22 \\ 49 Not well 57 27 ; No idea 21 24"
+      },
+      "evidence": ["question", "party"],
+      "defaults": {
+        "type": "approval",
+        "date": "1955-08-22",
+        "leader": "evatt_labor_opposition",
+        "role": "other",
+        "measure": "government-performance",
+        "pollster": "APOP Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["doing fairly well"],
+        "note": "Evatt Labour Party opposition-institution performance among partisan voter bases, not personal PM approval. LCP voters fairly-well22/not-well57/no-idea21; Labour voters49/27/24. The all-voter approval/disapproval cells remain unresolved because OCR reads S3/W; no national figure is reconstructed from these subgroups or a residue."
+      },
+      "rows": [
+        { "base": "own-party voters (Liberal-Country Party)", "approve": 22, "disapprove": 57, "undecided": 21 },
+        { "base": "Labor voters", "approve": 49, "disapprove": 27, "undecided": 24 }
+      ]
+    },
+    {
+      "id": "apop-1943-combined-nonlabour-leader-choice",
+      "articleId": "46756203",
+      "publicationDate": "1943-05-15",
+      "quotes": {
+        "question": "If you had a part in selecting the leader of your party in the Federal Parliament, whom would you choose?",
+        "combined": "Combining the selections of nonLabour people there were 46 voters for Mr Menzies, to each 28 foar Mr Fadden and each 26 for Mr Hughes.",
+        "noAnswers": "but four out of five Labour Party supporters named their choice for leader. As this table shows, two out of three of them selected Mr Curtin, who received 4 times as much support as all other Labour members together: per cent curtin .... ......... ..64 Evatt .... .. .. .. .... 8 Ward ............ .. 3 Lang ............. 2 Beasley ............ .. 1 Hughes. Menzies or Padden 1 All others ... ....... 2 No answer .. ......... 19 100"
+      },
+      "evidence": ["question", "combined", "noAnswers"],
+      "defaults": {
+        "type": "approval",
+        "date": "1943-04-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "base": "non-Labour voters",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["nonLabour people"],
+        "measureAnchor": ["selecting the leader"],
+        "note": "April 1943 public party-leader selection among combined non-Labour people: Menzies46/Fadden28/Hughes26. These are ratios per 100 selections as printed, not an all-elector preferred-PM contest and not a third UAP/Country subgroup wave. The separate tables' no-answer shares Labour19/UAP25/Country40 stay in their own bases and are not smeared onto this combined base."
+      },
+      "rows": [
+        { "leader": "robert_menzies", "approve": 46 },
+        { "leader": "arthur_fadden", "approve": 28 },
+        { "leader": "billy_hughes", "approve": 26 }
+      ]
+    },
+    {
+      "id": "apop-1945-nonlabour-labour-leader-choice",
+      "articleId": "26137021",
+      "publicationDate": "1945-07-07",
+      "quotes": {
+        "question": "In the past few weeks Gallup Poll'. Interviewers throughout Australia &quot; have collected a cross section of opin- ion on.the question:-&gt; If you had to choose, who would be your choice for leader of the Labour Party?",
+        "nonlabour": "Four out of five non-Labour people interviewed also said;whom they liked best as Labour leader, and.their&quot;answers were:-. &iexcl;. Mr Curtin .. ;. ...... 55 pc. Dr Evatt .. .. .. 26 pc. Mr Chifley .. .. .. '.. .. .. 11 pc. Mr Forde .... _..... 5 pc. Mr Ward. 1 &iquest;,c. Others .. .. . /.. .... 2 pC."
+      },
+      "evidence": ["question", "nonlabour"],
+      "defaults": {
+        "type": "approval",
+        "date": "1945-06-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "base": "non-Labour voters",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["non-Labour people"],
+        "measureAnchor": ["choice for leader"],
+        "dateAnchor": ["past few weeks"],
+        "note": "Non-Labour respondents' choice for Labour leader in the same pre-Curtin-death survey period as the existing June 1945 own-Labour table. Direct printed shares: Curtin55/Evatt26/Chifley11/Forde5/Ward1/others2. It is neither an all-voter preferred-PM figure nor a duplication of the Labour-voter base."
+      },
+      "rows": [
+        { "leader": "john_curtin", "approve": 55 },
+        { "leader": "doc_evatt", "approve": 26 },
+        { "leader": "ben_chifley", "approve": 11 },
+        { "leader": "frank_forde", "approve": 5 },
+        { "leader": "eddie_ward", "approve": 1 }
+      ]
+    },
+    {
+      "id": "apop-1945-aug2-nonlabour-first-choice",
+      "articleId": "278980146",
+      "publicationDate": "1945-08-02",
+      "quotes": {
+        "method": "Each person interviewed was asked to make a selection from five LiberalCountry members listed. Mr. Menzies was first choice of six out of 10 persons who said they had voted non-Labor in 1943.",
+        "table": "Non-Labor first choice analysed gave this result:&mdash; Per cent. Per cent. Menzics .... 59 McEwcn .... 3 Fnrtdcn ...... 15 Others. 3 Cameron ... 4 No choice ... 13 Harrison ... 3"
+      },
+      "evidence": ["method", "table"],
+      "defaults": {
+        "type": "approval",
+        "date": "1945-08-02",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "base": "non-Labour voters",
+        "pollster": "APOP Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["non-Labor"],
+        "measureAnchor": ["first choice"],
+        "note": "Nationwide non-Labor Liberal-Country first-choice table published 2 August 1945, publication-week keyed because no exact fieldwork day is printed. Missing candidates added here: Fadden15/Cameron4/Harrison3/McEwen3, with others3/no-choice13 retained only in this note. Menzies59 already exists in the June own-party series and is logged for comparison, not used to redate or repair that immutable row."
+      },
+      "rows": [
+        { "leader": "arthur_fadden", "approve": 15 },
+        { "leader": "archie_cameron", "approve": 4 },
+        { "leader": "eric_harrison", "approve": 3 },
+        { "leader": "john_mcewen", "approve": 3 }
+      ]
+    },
+    {
+      "id": "apop-1946-conditional-second-preferences",
+      "articleId": "245547233",
+      "publicationDate": "1946-07-13",
+      "quotes": {
+        "method": "In its latest survey of political sentiment, the Gallup Poll asked people how they were likely to vote In September, and then asked them , 'to select their party leaders from lists of five Labor men and five Liberal-Country men.;",
+        "labor": "Analysis of second preferences of Labor voters discloses: (1) In a straight-out /contest between Chifley and Evatt, about 60 per cent. ;of the Labor voters interviewed would have voted for Chifley, and (2) If Chifley had. been excluded, Evatt would have received 61 per cent, of the first preferences, compared with 14 per cent, for Forde. 12 per cent, for Ward, and 6 per cent, for Dcdman, with 7 per cent, undecided.",
+        "coalition": "Second preferences of people who are voting Liberal or Country show : (1) A straightout contest between Menzies and Casey would go to Menzies. with a majority of about 5 to 4. (2) If Casey had not been in the vote; Menzies would have received 63 per cent., against Fadden 15 per cent... Earle &gt; Page 9 per cent., and Spender 7 per cent., with G per cent, undecided. (3) Without Menzies. Casey would have led with 56 per cent., against Fadden 24 per cent.. Enrle Page 8 per cent., and Spender 5 per cent., with 7 per cent, undecided."
+      },
+      "evidence": ["method", "labor", "coalition"],
+      "defaults": {
+        "type": "approval",
+        "date": "1946-06-15",
+        "role": "party",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["party leaders"],
+        "measureAnchor": ["second preferences"],
+        "dateAnchor": ["latest survey"],
+        "note": "Conditional second-preference allocations in the June 1946 own-party leadership-choice survey, kept separate from first choices. The straight-out Chifley figure is only 'about 60' and is deliberately not filed as an exact 60. The independent reprint 74636268 is corroboration, not another wave."
+      },
+      "rows": [
+        { "leader": "doc_evatt", "measure": "party-leader-choice-second-preference-without-chifley", "base": "own-party voters (Labor)", "approve": 61 },
+        { "leader": "frank_forde", "measure": "party-leader-choice-second-preference-without-chifley", "base": "own-party voters (Labor)", "approve": 14 },
+        { "leader": "eddie_ward", "measure": "party-leader-choice-second-preference-without-chifley", "base": "own-party voters (Labor)", "approve": 12 },
+        { "leader": "john_dedman", "measure": "party-leader-choice-second-preference-without-chifley", "base": "own-party voters (Labor)", "approve": 6 },
+        { "leader": "robert_menzies", "measure": "party-leader-choice-second-preference-without-casey", "base": "own-party voters (Liberal-Country Party)", "approve": 63 },
+        { "leader": "arthur_fadden", "measure": "party-leader-choice-second-preference-without-casey", "base": "own-party voters (Liberal-Country Party)", "approve": 15 },
+        { "leader": "earle_page", "measure": "party-leader-choice-second-preference-without-casey", "base": "own-party voters (Liberal-Country Party)", "approve": 9 },
+        { "leader": "percy_spender", "measure": "party-leader-choice-second-preference-without-casey", "base": "own-party voters (Liberal-Country Party)", "approve": 7 },
+        { "leader": "richard_casey", "measure": "party-leader-choice-second-preference-without-menzies", "base": "own-party voters (Liberal-Country Party)", "approve": 56 },
+        { "leader": "arthur_fadden", "measure": "party-leader-choice-second-preference-without-menzies", "base": "own-party voters (Liberal-Country Party)", "approve": 24 },
+        { "leader": "earle_page", "measure": "party-leader-choice-second-preference-without-menzies", "base": "own-party voters (Liberal-Country Party)", "approve": 8 },
+        { "leader": "percy_spender", "measure": "party-leader-choice-second-preference-without-menzies", "base": "own-party voters (Liberal-Country Party)", "approve": 5 }
+      ]
+    },
+    {
+      "id": "apop-1945-curtin-successor-second-preferences",
+      "articleId": "103220293",
+      "publicationDate": "1945-07-11",
+      "quotes": {
+        "method": "The people consulted had voted Labour in 1943, land they made their selections out of Dr. Evatt, Mr. Chifley, Mr.. Forde, and Mr. Ward. 1 The selections, made in an Australia-wide survey, two weeks ago, were: Evatt.. . . 50 per cent. Chifley ..... 17 Forde ...... 11 Ward .' . .. 8 .. Others ...... .1 ,, No choice .... 13 Each person interviewed was handed a card, . on which was printed those four names and that of Mr. Curtin. They were asked to make a first and second choice -for party .leader, and the above figures .include second preferences of Curtin supporters, together with first preferences for the other' four men.",
+        "nonlabour": "Non-Labour voters questioned on the. same subject made these selections: Evatt,- 38. per cent; Chifley, 24 per cent; ,Forde, 12 per cent; Ward, 2 per cent; others, 2 per cent; no answer, 23 per cent."
+      },
+      "evidence": ["method", "nonlabour"],
+      "defaults": {
+        "type": "approval",
+        "date": "1945-06-15",
+        "role": "party",
+        "measure": "party-leader-choice-second-preference",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["Australia-wide"],
+        "measureAnchor": ["second preferences"],
+        "dateAnchor": ["two weeks ago"],
+        "note": "Curtin-successor plurality choices after allocating Curtin supporters' second preferences, not another first-choice wave and not preferred PM. Labour 1943 voters: Evatt50/Chifley17/Forde11/Ward8/others1/no-choice13; non-Labour: Evatt38/Chifley24/Forde12/Ward2/others2/no-answer23. This complements 26137021's distinct first-choice table and never double-counts its values."
+      },
+      "rows": [
+        { "leader": "doc_evatt", "base": "own-party voters (Labor)", "approve": 50 },
+        { "leader": "ben_chifley", "base": "own-party voters (Labor)", "approve": 17 },
+        { "leader": "frank_forde", "base": "own-party voters (Labor)", "approve": 11 },
+        { "leader": "eddie_ward", "base": "own-party voters (Labor)", "approve": 8 },
+        { "leader": "doc_evatt", "base": "non-Labour voters", "approve": 38 },
+        { "leader": "ben_chifley", "base": "non-Labour voters", "approve": 24 },
+        { "leader": "frank_forde", "base": "non-Labour voters", "approve": 12 },
+        { "leader": "eddie_ward", "base": "non-Labour voters", "approve": 2 }
+      ]
+    },
+    {
+      "id": "apop-1953-second-preference-leader-choice",
+      "articleId": "48915822",
+      "publicationDate": "1953-11-07",
+      "quotes": {
+        "method": "People were handed cards listing 12 prominent Federal members, and asked for their first and second choice for leader of their party in Federal Parliament.",
+        "liberal": "After allocating second preferences of Menzies supporters, Casey goes to 54 p.c. and Fadden to 26 p.c, almost the same as a year ago.",
+        "labor": "With second preferences of Evatt supporters, Calwell goes to 35 p.c. (26 p.c. last year) and Ward to 24 p.c."
+      },
+      "evidence": ["method", "liberal", "labor"],
+      "defaults": {
+        "type": "approval",
+        "date": "1953-10-15",
+        "role": "party",
+        "measure": "party-leader-choice-second-preference",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["leader of their party"],
+        "measureAnchor": ["second preferences"],
+        "dateAnchor": ["last year"],
+        "note": "October 1953 own-party leadership second-preference allocations, separate from the first-choice rows sourced from the same article. Liberal-CP: Casey54/Fadden26 after Menzies supporters' second preferences; Labor: Calwell35/Ward24 after Evatt supporters' second preferences. No first-preference value is replaced or averaged."
+      },
+      "rows": [
+        { "leader": "richard_casey", "base": "own-party voters (Liberal-Country Party)", "approve": 54 },
+        { "leader": "arthur_fadden", "base": "own-party voters (Liberal-Country Party)", "approve": 26 },
+        { "leader": "arthur_calwell", "base": "own-party voters (Labor)", "approve": 35 },
+        { "leader": "eddie_ward", "base": "own-party voters (Labor)", "approve": 24 }
+      ]
+    }
+  ]
+}

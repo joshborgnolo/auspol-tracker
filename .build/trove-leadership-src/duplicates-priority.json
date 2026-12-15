@@ -1,0 +1,47 @@
+[
+  {
+    "articleId": "110679543",
+    "reason": "Two comparisons in this commentary are corroboration rather than new waves. June McMahon53 is the same June reading retained from the national table 110692577; the week-after-7-August McMahon37 is the existing August 1971 Morgan row sourced from 102200546. Only the distinct 7 August 44 endpoint is accepted as a new raw record, and no approval figure is completed by subtraction or interpolation.",
+    "quote": "In June he had the sup-port of 53 per cent, on August 7 only 44 per cent, and a week later, just after the Budget, a risible 37 per cent.",
+    "rows": [
+      { "date": "1971-06-15", "leader": "william_mcmahon", "measure": "job-rating approval comparator", "representedBy": "candidate:morgan-1971-leader-approval-comparison-table", "values": 53 },
+      { "date": "1971-08-15", "leader": "william_mcmahon", "measure": "job-rating approval comparator", "representedBy": "immutable source 102200546", "values": 37 }
+    ]
+  },
+  {
+    "articleId": "110699589",
+    "reason": "This independent February 1973 table corroborates the weekend-before-election approvals imported from 110624886: McMahon34 and Whitlam48. Its fuller retrospective disapproval/undecided cells are not smeared back into that approve-only candidate. Only the same-wave comparison is logged; no second pre-election wave is created.",
+    "quote": "Since the Federal election on December 2 . Mr Whitlam's appro val rating in the Gallup Polls has risen sharply from 48% to 62%. Mr Snedden's approval rating is only 38%, but that is better than Mr McMahon'.s rating of 34% before the election.",
+    "rows": [
+      { "date": "1972-11-15", "leader": "william_mcmahon", "measure": "job-rating approval comparison", "representedBy": "candidate:morgan-1972-pre-election-leader-approvals", "values": 34 },
+      { "date": "1972-11-15", "leader": "gough_whitlam", "measure": "job-rating approval comparison", "representedBy": "candidate:morgan-1972-pre-election-leader-approvals", "values": 48 }
+    ]
+  },
+  {
+    "articleId": "120892754",
+    "reason": "This POLL WATCH rendering is textually the same 3,130-person 26–27 May and 2–3 June 1990 Morgan wave as 120892006. The already accepted 120892006 table supplies all job-rating triplets and PPM, so the duplicate reprint adds no rows or additional wave weight.",
+    "quote": "The poll of 3130 voters was conducted on the weekends of May 26-27 and June 2-3. Dr Hewson's approval rating remained static since the last poll while Mr Hawke's increased from 47 per cent last time. The Opposition leader also had a substantially smaller disapproval rating at 17 per cent to Mr Hawke's 43 per cent.",
+    "rows": [
+      { "date": "1990-06-03", "leader": "bob_hawke", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1990-06-03-full-leadership", "values": "49/43/9; PPM48" },
+      { "date": "1990-06-03", "leader": "john_hewson", "measure": "job-rating+preferred-pm", "representedBy": "candidate:morgan-1990-06-03-full-leadership", "values": "50/17/33; PPM35" }
+    ]
+  },
+  {
+    "articleId": "278980146",
+    "reason": "Menzies59 in this 2 August 1945 non-Labour table is compared with, not used to repair or redate, the immutable June own-party Menzies59 row from 50611956. The source supplies no exact fieldwork day that would justify rewriting that HEAD record. The four previously missing named candidate shares remain publication-week rows from 278980146 itself.",
+    "quote": "Non-Labor first choice analysed gave this result:&mdash; Per cent. Per cent. Menzics .... 59 McEwcn .... 3",
+    "rows": [
+      { "leader": "robert_menzies", "measure": "party-leader-choice comparison", "representedBy": "immutable 1945-06-15 source 50611956", "values": 59 }
+    ]
+  },
+  {
+    "articleId": "74636268",
+    "reason": "The Advertiser reprint carries the same 1946 conditional second-preference allocations as the clearer 245547233 Herald table used by the accepted candidate. It is corroboration only, not a second poll wave. No approximate straight-out Chifley/about-60 value is converted into an exact reading.",
+    "quote": "If Mr. Chifley had been excluded. Dr. Evatt would have re- .' ceived Cl per cent, of the first, preferences, compared with 14 per cent, for Mr. Forde, 12 per cent, for Mr. Ward, snd 6 per",
+    "rows": [
+      { "leader": "doc_evatt/frank_forde/eddie_ward/john_dedman", "measure": "conditional Labour second preferences", "representedBy": "candidate:apop-1946-conditional-second-preferences", "values": "61/14/12/6 in clearer 245547233" },
+      { "leader": "robert_menzies/arthur_fadden/earle_page/percy_spender", "measure": "conditional Liberal-Country second preferences without Casey", "representedBy": "candidate:apop-1946-conditional-second-preferences", "values": "63/15/9/7" },
+      { "leader": "richard_casey/arthur_fadden/earle_page/percy_spender", "measure": "conditional Liberal-Country second preferences without Menzies", "representedBy": "candidate:apop-1946-conditional-second-preferences", "values": "56/24/8/5" }
+    ]
+  }
+]

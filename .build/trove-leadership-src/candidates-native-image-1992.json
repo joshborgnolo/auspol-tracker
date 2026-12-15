@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1992-01-05-native-image-ratings",
+      "articleId": "118164139",
+      "publicationDate": "1992-01-15",
+      "imageEvidence": "image-evidence-118164139.json",
+      "quotes": {
+        "approval": "taken Jan. 3-5, published in Time Magazine.) Approval Rating Prime Minister Paul Keating 25% Opposition Leader John Hewson 62%"
+      },
+      "evidence": ["approval"],
+      "defaults": {
+        "type": "approval",
+        "date": "1992-01-05",
+        "measure": "job-rating",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "base": "not printed",
+        "cycleEligible": false,
+        "sample_n": "",
+        "measureAnchor": ["Approval Rating"],
+        "dateAnchor": ["taken Jan. 3-5"],
+        "note": "Native image provides only Approval Rating percentages, not disapproval or preferred-PM figures. Taken Jan 3-5 in the pictured Morgan Gallup Poll. It supplies no national scope/base or sample size, so sample_n is blank, base is 'not printed', and it never feeds cycleApproval. Primary Trove article and retained native facsimile are linked by the image transcription, with an independent re-read of the same table. Both share values are sourced by explicit names and the printed Approval Rating label."
+      },
+      "rows": [
+        { "role": "pm", "leader": "paul_keating", "approve": 25 },
+        { "role": "opposition", "leader": "john_hewson", "approve": 62 }
+      ]
+    }
+  ]
+}

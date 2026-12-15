@@ -1,0 +1,206 @@
+[
+  {
+    "articleId": "243675354",
+    "reason": "The 1949 Casey own-party first-choice value is 37 in this table but 27 in the 1951 retrospective (article 248326367). The two printings conflict; no arithmetic, memory or majority vote is used to choose one.",
+    "quote": "Liberal-CP 1st Preference To-1946 1947 day S.c. p.c. p.C. 4 41 53 Casey 34 40 37 Fadaen 10 10 10",
+    "rows": [{ "date": "1949-06-15", "leader": "richard_casey", "measure": "party-leader-choice" }]
+  },
+  {
+    "articleId": "248326367",
+    "reason": "McKenna's 1951 share is printed by OCR as a bare 'i', not an Arabic numeral. It is not converted to 1 from context or from the party sum.",
+    "quote": "Labor&mdash; First Choice 1947 1949 1951 p.c. p.c. p.c. Chifley .... 62 78 83 Evatt ..... 23 16 9 Ward 9 2 3 Calwell .... 1 2 2 McKenna . . &mdash; &mdash; i Others .... 5 2 2",
+    "rows": [{ "date": "1951-02-15", "leader": "nick_mckenna", "measure": "party-leader-choice" }]
+  },
+  {
+    "articleId": "266336236",
+    "reason": "The Labor Party opposition rating has OCR 'S3' for approve and 'W' for disapprove. Neither is recovered arithmetically from the government series or from the printed no-idea value.",
+    "quote": "The second question was: &quot;And Dr. Evatt's Labour Party in Federal Parliament &mdash; do you think they are ' doing fairly well or not?&quot; Fairly well S3 per cent Not well W per cent No idea / 25 per cent",
+    "rows": [{ "date": "1955-08-22", "leader": "evatt_labor_opposition", "measure": "government-performance" }]
+  },
+  {
+    "articleId": "102040917",
+    "reason": "The 70 Hawke figure has no named alternative in its sentence, while the 45 Peacock/43 Keating ballot explicitly removes Hawke and therefore is not the incumbent-first preferred-PM series. No opponent or value is inferred; this is a missing-alternative/nonstandard-matchup exclusion, not number ambiguity.",
+    "quote": "Seventy per cent preferred Mr Hawke for the top. With him aside, 45 per ccnt preferred Mr Peacock and 43 per ccnt Mr Keating.",
+    "rows": [
+      { "leader": "bob_hawke", "measure": "preferred-pm", "printedValue": 70 },
+      { "leader": "andrew_peacock/paul_keating", "measure": "non-incumbent leadership matchup", "printedValue": "45/43" }
+    ]
+  },
+  {
+    "articleId": "101989630",
+    "reason": "Howard's disapproval is OCR 'S3'. It is not normalised to 53, and Hawke/Keating approvals are not calculated from his 33 and the two printed gaps.",
+    "quote": "a massive S3 per cent disapproved of him.",
+    "rows": [{ "leader": "john_howard", "measure": "job-rating disapproval" }]
+  },
+  {
+    "articleId": "102012487",
+    "reason": "Howard's approval is OCR 'If', which is not a verified number. No value is inferred from his 39 Liberal-voter subgroup figure or from the following poll.",
+    "quote": "But only If per cent 01 voters approve of the way the Leader of the Opposition, Mr Howard, is handling his job.",
+    "rows": [{ "leader": "john_howard", "measure": "job-rating approval" }]
+  },
+  {
+    "articleId": "122317573",
+    "reason": "Hewson's approval is OCR 'SO', not an Arabic number. Hawke's separate explicit 38 and the PPM pair are independently source-verified and accepted.",
+    "quote": "A small saving grace for the Government was that Dr Hewson's personal approval rating fell from 54 to SO per cent.",
+    "rows": [{ "leader": "john_hewson", "measure": "job-rating approval" }]
+  },
+  {
+    "articleId": "134163746",
+    "reason": "The article says 'support ... as Labor leader' and 'support ... as Leader of the Opposition', not approval/job-rating and not an explicit leader-choice question. Those 38 and 44 values are not reclassified; only the explicit PPM pair is accepted.",
+    "quote": "The poll, published in The Bulletin magazine, shows support for Bob Hawke as Labor leader declining by three percentage points to 38 per cent. Support for John Hewson as Leader of the Opposition also declined, by one point to 44 per cent.",
+    "rows": [
+      { "leader": "bob_hawke", "measure": "unclassified leader support" },
+      { "leader": "john_hewson", "measure": "unclassified leader support" }
+    ]
+  },
+  {
+    "articleId": "122394842",
+    "reason": "Hewson's approval is OCR 'S3'. The nearby PPM and Hawke approval are directly printed and accepted, but this cell is not filled from the following week's 56.",
+    "quote": "Mr Hawke's approval rating dropped 1 percentage point to 35 per cent while the approval rating of the Leader of the Opposition, John Hewson, leapt an astonishing 13 points to S3 per cent.",
+    "rows": [{ "leader": "john_hewson", "measure": "job-rating approval" }]
+  },
+  {
+    "articleId": "133930376",
+    "reason": "Preferred-PM Keating is 35 here but 45 in article 133931123's account of the same 25-26 Jan/1-2 Feb wave (Hewson 49 in both). Keating's independent 31/43/26 approval triplet is accepted; both PPM printings stay unresolved.",
+    "quote": "&quot;Die Leader of the Opposition, John Hewson, is the preferred Prime Minister, with 49 per cent of those questioned favouring him and 35 per cent Mr Keating.",
+    "rows": [{ "leader": "paul_keating/john_hewson", "measure": "preferred-pm", "conflictingArticleId": "133931123" }]
+  },
+  {
+    "articleId": "122403706",
+    "reason": "Keating's disapproval is OCR '4b'. His approval 37 and undecided 17 are independently imported, but disapproval remains blank rather than converted to 46.",
+    "quote": "His disapproval rating was up four points to 4b per cent.",
+    "rows": [{ "leader": "paul_keating", "measure": "job-rating disapproval" }]
+  },
+  {
+    "articleId": "122409275",
+    "reason": "The March 21-22/28-29 Morgan table differs sharply from origin/main's 1992-03-28 Morgan store rows (Keating 29/42, Hewson 35/31 and PPM 37/38): this source has Keating 40/47, Hewson 50/35 and PPM 42/44. It is unresolved whether these are separate Time/Bulletin series or a wave-label conflict; none of these figures is merged over the existing store.",
+    "quote": "Prime Minister Paul Keating's approval rating was 40 per cent, while his disapproval rating dropped for the first time sincc February, from 48 per cent to 47 per cent. The Opposition Leader John Hcwson's approval rating was unchanged, at 50 per ccnt, as was his disapproval rating at 35 per ccnt. On the question of who would make the better Prime Minister, 42 per cent preferred Mr Keating, down a point, while support for Dr Hcwson remained unchanged at 44 per cent.",
+    "rows": [
+      { "leader": "paul_keating", "measure": "job-rating+preferred-pm" },
+      { "leader": "john_hewson", "measure": "job-rating+preferred-pm" },
+      { "leader": "paul_keating/john_hewson", "measure": "preferred-pm" }
+    ]
+  },
+  {
+    "articleId": "126929912",
+    "reason": "Trove prints Keating approval 45 for this wave, while origin/main's Morgan row for 1992-06-16 prints 35/55. The values are not averaged or declared a correction. Hewson 39/44 is already covered, and only the non-duplicated PPM 42/43 is accepted.",
+    "quote": "Mr Keating's approval rose half a point to 45 per cent while the approval rating of the Opposition leader, John Hewson, was down four points to 39 per cent",
+    "rows": [{ "leader": "paul_keating", "measure": "job-rating", "conflictingStoreDate": "1992-06-16" }]
+  },
+  {
+    "articleId": "126971534",
+    "reason": "The 25 Jan report prints PPM Keating 47/Hewson 40; the 30 Jan report of the same 3,063-person, three-weekend January wave prints Hewson 49/Kaating 35. Both preferred-PM pairs are withheld. The independently consistent job-rating values, including Forty-six=46, are accepted.",
+    "quote": "As to who would make the better prime minister, 47 per cent chose Mr Keating, the same as last time. Dr Hewson's support was down 5 to 40 per cent.",
+    "conflictingQuote": "To the question asking who would make the better Prime Minister, the Morgan Poll found 49 per cent saying Dr Hewson, and only 35 per cent for Mr Keating. This poll was taken over three weekends in January.",
+    "conflictingArticleId": "126972749",
+    "rows": [{ "leader": "paul_keating/john_hewson", "measure": "preferred-pm" }]
+  },
+  {
+    "articleId": "126987379",
+    "reason": "Hewson's disapproval is OCR 'S7'. His 29 approval and 34 PPM are imported, but the disapproval cell remains blank rather than guessed as 57.",
+    "quote": "Disapproval for Dr Hewson was steady at S7 per cent and the percentage of people who chose him as preferred prime minister dropped by one point to 34 per cent.",
+    "rows": [{ "leader": "john_hewson", "measure": "job-rating disapproval" }]
+  },
+  {
+    "articleId": "126966898",
+    "reason": "The mid-December preferred-PM 41/36 is independently source-verified and accepted, but this article prints ALP45 primary whereas the stored Morgan wave has43. The primary discrepancy stays a source conflict and is NOT corrected or merged; there is no new VI row here and no inferred pollster house in the OCR.",
+    "quote": "The Bulletin poll found support for the ALP steady at 45 per cent, while the Coalition's approval rating was up two percentage points to 42 per cent, Channel Nine reported last night.",
+    "rows": [{ "measure": "voting-intention-conflict; VI import excluded", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "approvedValue": "ALP45 versus stored43; do not overwrite" }]
+  },
+  {
+    "articleId": "118169471",
+    "reason": "Late-May preferred-PM Keating39/Downer34/uncommitted27 is accepted independently. ALP44/Coalition43 primary conflicts with the mid-June source's41/46 and is not used to overwrite that primary mirror. Only the conflict is unresolved; no leader tuple is lost from the accepted PPM row.",
+    "quote": "Labor had 44 per cent support (down one point since mid-May) to the Coalition's 43 per cent (up two), Democrats four (stable), Greens three (stable), independents three (down one) and others three (stable).",
+    "conflictingArticleId": "118173238",
+    "conflictingQuote": "The poll also found that LiberalNational Party support was up three points to 46 per cent in midJune, while ALP support dipped three points to 41 per cent.",
+    "rows": [{ "measure": "voting-intention-conflict; VI import excluded", "approvedValue": "ALP44/Coalition43 versus mirror41/46" }]
+  },
+  {
+    "articleId": "118173238",
+    "reason": "The source provides preferred-PM by sex only, not national all-voter PPM. Women Downer40/Keating32 and men Keating43/Downer33 remain out of this national import and out of aggregates; the demographics worker may use its own source and conventions rather than these being forced into national PPM.",
+    "quote": "Forty per cent of females pre ferred Alexander Downer as Prime Minister and 32 per cent Paul Keating. Mr Keating was more popular with males, 43 per cent to 33 per cent.",
+    "rows": [
+      { "measure": "preferred-pm-by-sex excluded from national import", "base": "women", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 32, "share_opposition": 40 },
+      { "measure": "preferred-pm-by-sex excluded from national import", "base": "men", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 43, "share_opposition": 33 }
+    ]
+  },
+  {
+    "articleId": "126935593",
+    "reason": "The AGB early-July 1992 newspaper reading Keating 28/47 and Hewson 29/37 conflicts with the AEForecasts/Australia-wide existing 1992-07-15 AGB cycle PM reading 23/54 (pmNet −31). The source's exact sample and fieldwork dates are not printed, so these cannot safely be declared identical or used to overwrite one another. The newly captured AGB report remains in the raw archive with every figure quoted, but both leaders stay out of cycleApproval under the preserved collision verdict.",
+    "quote": "The good news for the Prime Minister, Paul Keating, is that the poll showed a marginal improvement in his approval rating, up two points to 28 per cent, although a steady 47 per cent disapproved and 25 per cent, down two points, were uncommitted. Support for the Leader of the Opposition, John Hewson, dropped one point to 29 per cent, his disapproval rose one point to 37 per cent while 34 per cent of those polled remained un committed.",
+    "rows": [{ "leader": "paul_keating", "measure": "job-rating conflict; raw-only" }, { "leader": "john_hewson", "measure": "job-rating conflict; raw-only" }]
+  },
+  {
+    "articleId": "126926304",
+    "reason": "Keating26/Hewson31 are separately printed leadership approval ratings in a 2 June 1992 article, but only publication timing is supplied and no exact fieldwork window. They may overlap with the fuller early-to-mid-May AGB wave of 1264 (Keating28/48, Hewson30/36), but the article does not identify that n=1264 survey conclusively. The distinct full May wave is retained. These partial readings are publication-only 1992-06-02 raw evidence, cycleEligible=false, not a forced late-May wave or an overwrite. The date/period identity itself stays unresolved instead of either silently merging two different reports or discarding the quoted values.",
+    "quote": "Tomorrow's Bulletin magazine poll shows the Opposition's support up 1 to 41 with the Government steady at 40. It says Mr Keating's approval rating has fallen 2 to 26, and Dr Hewson's was up 1 to 31.",
+    "rows": [
+      { "leader": "paul_keating", "measure": "wave-period-unresolved partial job-rating", "date": "1992-06-02", "approve": 26 },
+      { "leader": "john_hewson", "measure": "wave-period-unresolved partial job-rating", "date": "1992-06-02", "approve": 31 }
+    ]
+  },
+  {
+    "articleId": "97802157",
+    "reason": "State-level subsets are not all-electorates and must not roll up into a national government-performance figure. NSW63/30 and SouthAustralia47/35 are retained only as audited subgroup evidence versus the three genuinely national waves filed under this candidate elsewhere.",
+    "quote": "In N.S.W the 'satisfied' ma lorlty is now 63 to 30. and in Vic toria, Tasmania, and W.A. only a few points lower. In S.A., how ever, it is down to 47 to 35",
+    "rows": [
+      { "leader": "curtin_government", "measure": "government-performance-by-state", "base": "NSW", "approve": 63, "disapprove": 30 },
+      { "leader": "curtin_government", "measure": "government-performance-by-state", "base": "South Australia", "approve": 47, "disapprove": 35 }
+    ]
+  },
+  {
+    "articleId": "101999513",
+    "reason": "Party-voter subgroup approval cells stay out of the all-aged16+ main table. LCP61 and ALP34/22/44 are not used to construct or weight a second favourability national measure; the actual all-person printed 44/16/40 row is preserved separately.",
+    "quote": "Of L-CP voters, 61% said they approved the way Mr Anthony was handling his job as Deputy Prime Minister. ALP voters answered: approve: 34%, disapprove 22%, undecided 44%.",
+    "rows": [
+      { "leader": "doug_anthony", "measure": "job-rating-subgroup not for national import", "base": "own-party voters (L-CP)", "approve": 61 },
+      { "leader": "doug_anthony", "measure": "job-rating-subgroup not for national import", "base": "own-party voters (ALP)", "approve": 34, "disapprove": 22, "undecided": 44 }
+    ]
+  },
+  {
+    "articleId": "122308145",
+    "reason": "August1990 sex-subgroup leadership ratings (Hawke men47 women43, Hewson men58 women50) must not become national job-rating rows. The demographics worker owns these; they remain unresolved for the national table and are never merged into all-elector data or disapproval endpoints.",
+    "quote": "According to the poll, published in the Bulletin, 47 per cent of men com pared with 43 per cent of women approved of the way Mr Hawke was handling his job as Prime Minister. Dr Hewson had the approval of 58 per cent of men, compared with 50 per cent of women.",
+    "rows": [
+      { "leader": "bob_hawke", "measure": "sex-subgroup-job-rating", "base": "men", "approve": 47 },
+      { "leader": "bob_hawke", "measure": "sex-subgroup-job-rating", "base": "women", "approve": 43 },
+      { "leader": "john_hewson", "measure": "sex-subgroup-job-rating", "base": "men", "approve": 58 },
+      { "leader": "john_hewson", "measure": "sex-subgroup-job-rating", "base": "women", "approve": 50 }
+    ]
+  },
+  {
+    "articleId": "122394064",
+    "reason": "Hewson approval is OCR SO, which is unreadable and must be left blank. Do not silently substitute50. The distinct quoted disapproval41 and undecided19, plus Hawke's own 36/55/9, are still independently source-verified and filed.",
+    "quote": "Dr Hewson's approval rating was do\\} ii one percentage point to a new low of SO per cent, with his disapproval ratihg steady on 41 per cent and 19 per cent undecided.",
+    "rows": [{ "leader": "john_hewson", "measure": "job-rating unreadable approval token SO", "approve": "" }]
+  },
+  {
+    "articleId": "118166580",
+    "reason": "This narrative juxtaposes a December Morgan-labelled Hawke26/Hewson59 retrospective with a later possibly AGB Hewson53/Keating17 report. Their brand/period identities do not agree, so no value is assigned to the current Morgan table or 'corrected' from another memorial series. All remain for primary-source adjudication, not silent integration.",
+    "quote": "He referred to a Morgan Gallup Poll in the December issue of The Bulletin showing the South Australian Premier, John Bannon, with an approval rating of 45; Tasmania's Michael Field at 42; Opposition leader, John Hewson, at 59 and the former Prime Minister, Bob Hawke, at 26. A later poll showed Mr Hewson at 53 and the Prime Minister, Paul Keating, at 17.",
+    "rows": [
+      { "leader": "bob_hawke", "measure": "ambig-source-retrospective-approval", "approve": 26 },
+      { "leader": "john_hewson", "measure": "ambig-source-retrospective-approval", "approve": 59 },
+      { "leader": "john_hewson", "measure": "ambig-source-later-approval", "approve": 53 },
+      { "leader": "paul_keating", "measure": "ambig-source-later-approval", "approve": 17 }
+    ]
+  },
+  {
+    "articleId": "118112924",
+    "reason": "Nationwide March25-27/April1-3 verdict is independently proven under an explicitly unbranded Bulletin house: preferred-PM Keating41/Hewson26 and approval triplets Keating32/44/24, Hewson20/46/34. Its branding/possible mirror conflict with the current AGB store is unresolved, but cannot be 'fixed' by an AGB assignment, primary replacement, row merge or deletion; the unknown house remains raw-only provenance.",
+    "quote": "Federal Labor has edged further ahead of the Coalition in the latest Bulletin poll. Labor support increased one point to 44 per cent, ahead of the Liberal-National Coalition's unchanged 42 per cent.",
+    "rows": [{ "measure": "primary-mirror-conflict and unassigned-house ambiguity", "leader": "AGB or unknown house", "acceptedSeparately": "118112924 unbranded PPM/ratings; review only" }]
+  },
+  {
+    "articleId": "25985465",
+    "reason": "Earle Page's UAP-CP cell is OCR '(i pc', not an unambiguous 6 in this cached file. Do not resolve it from the row sum, historical recall or a replaced numeral. Fadden24 and Hughes18 each remain directly supported. Keep Earle Page unresolved pending a clear parent OCR reprint.",
+    "quote": "(i pc",
+    "rows": [{ "leader": "earle_page", "measure": "party-leader-choice", "base": "own-party voters (UAP-CP)", "printedToken": "(i pc" }]
+  },
+  {
+    "articleId": "127238975",
+    "reason": "Preferred-PM Keating50/Hewson36 is direct and accepted independently. Do not let a conflicting primary figure determine its pollster or erase leadership: the related VI report remains outside this task and stays unchanged for main to resolve.",
+    "quote": "A Morgan Poll published yesterday showed the Government's popularity dipping slightly, down 1.5 percentage points to 43.5 per cent, while the Opposition's stocks improved 1.5 points to 42.5 per cent.",
+    "rows": [{ "measure": "primary-report-conflict; accepted PPM kept separate", "leader": "paul_keating/john_hewson", "voteIntegersNotImported": true }]
+  }
+]

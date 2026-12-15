@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1994-jan-preferred-pm-only",
+      "articleId": "126924512",
+      "publicationDate": "1994-01-24",
+      "quotes": { "ppm": "Keating was the preferred prime minister for 48 per cent, up four points, with Hewson preferred by 37 per cent, a fall of three points." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1994-01-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["preferred prime minister"], "measureAnchor": ["preferred prime minister"], "dateAnchor": [], "note": "Morgan January 1994 poll to be published in Time, preferred PM Keating48/Hewson37 only; no Hawke-history comparisons are imported as a wave here. No exact fieldwork days are printed." },
+      "rows": [{"type":"ppm","candidate_pm":"paul_keating","candidate_opposition":"john_hewson","share_pm":48,"share_opposition":37}]
+    },
+    {
+      "id": "morgan-1994-feb-standard-and-alternative-pm-contests",
+      "articleId": "134303460",
+      "publicationDate": "1994-02-21",
+      "quotes": { "ppm": "However, when Mr Keating was lined up against the Opposition Leader, John Hewson, Mr Keating came out well in front, outpolling him 50 per cent to 35 per cent.", "alternative": "Of the 1003 voters interviewed on February 12-13, 43 per cent favoured Senator Bishop as prime minister compared with 45 per cent for Mr Keating.", "subgroups": "The poll found that women voters preferred Senator Bishop clearly (48 per cent) to Mr Keating (37 per cent) and among Coalition supporters of both sexes she rated 67 per cent to 21 percent." },
+      "evidence": ["ppm", "alternative"],
+      "defaults": { "date": "1994-02-13", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 1003, "baseAnchor": ["voters"], "measureAnchor": ["Opposition Leader, John Hewson"], "dateAnchor": ["February 12-13"], "note": "Morgan poll n=1003 on 12-13Feb1994. Canonical preferred-PM = Keating50/Hewson35. Alternative PM contest is a separate measure=alternative-pm-matchup with candidate Paul Keating45/Bronwyn Bishop43, not a current leader-choice for Hewson and not netted or relabelled as a standard PPM wave. Women Bishop48/Keating37 and Coalition Bishop67/Keating21 are subgroup records in newspapers-group-tables.json, not national PPM rows, and are not used by completeJobRatingsForMainReview." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 50, "share_opposition": 35 },
+        { "type": "ppm", "measure": "alternative-pm-matchup", "candidate_pm": "paul_keating", "candidate_opposition": "bronwyn_bishop", "share_pm": 45, "share_opposition": 43, "measureAnchor": ["favoured Senator Bishop as prime minister"] }
+      ]
+    },
+    {
+      "id": "bulletin-march-occupant-pm-unbranded",
+      "articleId": "118157878",
+      "publicationDate": "1994-03-14",
+      "quotes": { "ppm": "the Bulletin poll released last night that had Mr Keating leading Dr Hewson by", "ppmValues": "17 points, 41 per cent to 24 per cent, as preferred Prime Minister." },
+      "evidence": ["ppm", "ppmValues"],
+      "defaults": { "date": "1994-03-14", "date_basis": "publication-week", "pollster": "The Bulletin (pollster not named)", "baseAnchor": ["preferred Prime Minister"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["last night"], "note": "The Bulletin mid-March 1994 preferred PM Keating41/Hewson24, no named pollster in source; never upgraded to Morgan. Printed publication-week convention with no invented fieldwork dates." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 41, "share_opposition": 24 }]
+    },
+    {
+      "id": "morgan-1994-mar-full-leadership",
+      "articleId": "118159281",
+      "publicationDate": "1994-03-21",
+      "quotes": { "ppm": "As preferred Prime Minister, Mr Keating led 48 to 36 per cent.", "hewson": "The poll shows that only 25 per cent of electors &mdash; down three points since late February &mdash; ap-proved of the way he was handling his job, 63 per cent disapproved &mdash; up three points &mdash; and 12 per cent were undecided. Mr Keating's approval rating dropped two points to 35 per cent, with his disapproval up two points to 57 per cent." },
+      "evidence": ["ppm", "hewson"],
+      "defaults": { "date": "1994-03-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["electors"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["late February"], "note": "Time Morgan March1994 poll. PPM Keating48/Hewson36; Keating approve35/disapprove57, Hewson approve25/disapprove63/undecided12. All printed values only; no experimental alternative comparisons imported as the canonical series." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 48, "share_opposition": 36 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 35, "disapprove": 57 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 25, "disapprove": 63, "undecided": 12 }
+      ]
+    },
+    {
+      "id": "morgan-1994-may-pref-pm-only",
+      "articleId": "118211799",
+      "publicationDate": "1994-05-16",
+      "quotes": { "ppm": "An unchanged 53 per cent of voters preferred Paul Keating as Prime Minister, compared with 31 per cent for Dr Hewson." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1994-05-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["Prime Minister"], "dateAnchor": [], "note": "Time Morgan May 1994 poll, preferred PM Keating53/Hewson31 only. The sentence also notes unchanged from prior wave; no exact fieldwork date is inferred from early-May publication wording." },
+      "rows": [{ "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 53, "share_opposition": 31 }]
+    },
+    {
+      "id": "morgan-1994-jul-partial-leader-approval-only",
+      "articleId": "118191748",
+      "publicationDate": "1994-07-18",
+      "quotes": { "rating": "Approval of the way Mr Downer is handling his job jumped 6 percentage points to 54 per cent while Mr Keating's approval rating stayed unchanged on 38 per cent in the Morgan poll to be published in Time this week." },
+      "evidence": ["rating"],
+      "defaults": { "type": "approval", "date": "1994-07-18", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["rating"], "measureAnchor": ["handling his job"], "dateAnchor": ["in Time this week"], "note": "Morgan poll reported in Time week of 18 July1994. Keating approval38 and Downer approval54 only, without any disapproval or uncommitted values produced by arithmetic." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 38 },
+        { "leader": "alexander_downer", "role": "opposition", "approve": 54 }
+      ]
+    },
+    {
+      "id": "morgan-1994-early-oct-full-leadership",
+      "articleId": "118288986",
+      "publicationDate": "1994-10-03",
+      "quotes": { "ppm": "As preferred Prime Minis-ter, Paul Keating was at 55 per cent - the best result he has yet achieved - while Mr Downer could only get the support of 29 per cent. As leader, Mr Keating was ap-proved by 42 per cent of respon-dents and had a disapproval rating of 47. per cijnt, ? wtyle for Mr Downer 22 per cent approved and 60 per cent disapproved, both new records." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1994-10-03", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["respon-dents"], "measureAnchor": ["leader"], "dateAnchor": ["best result"], "note": "Time Morgan poll published 3Oct1994. PPM Keating55/Downer29; Keating approval42/disapproval47 and Downer approval22/disapproval60. Exact fieldwork days and undecided are not inferred; publication-week keying, not a shared monthly wave with the separate 31 October report." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 55, "share_opposition": 29 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 42, "disapprove": 47 },
+        { "type": "approval", "leader": "alexander_downer", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 22, "disapprove": 60 }
+      ]
+    },
+    {
+      "id": "morgan-1994-late-oct-partial-ratings",
+      "articleId": "118294981",
+      "publicationDate": "1994-10-31",
+      "quotes": { "rating": "His approval rating remained steady on a very low 21 per cent; his disapproval rating increased slightly from 61 per cent to 62 per cent.", "keating": "The disapproval rating of Prime Minister Paul Keating also rose, from 45 per cent to 50 per cent and his approval rating dropped from 43 per cent to 41 per cent." },
+      "evidence": ["rating", "keating"],
+      "defaults": { "type": "approval", "date": "1994-10-31", "role": "pm", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["rating"], "measureAnchor": ["approval rating"], "dateAnchor": ["from 45 per cent to 50 per cent and his approval rating dropped from 43 per cent to 41 per cent"], "note": "Time Morgan poll published31Oct1994. Keating approval41/disapprove50, Downer approval21/disapprove62 only; uncommitted is not computed and no preferred-PM result is manufactured. Publication-week keying, not a shared monthly wave with the separate 3 October report." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 41, "disapprove": 50 },
+        { "leader": "alexander_downer", "role": "opposition", "approve": 21, "disapprove": 62 }
+      ]
+    },
+    {
+      "id": "morgan-1994-late-nov-partial-leadership",
+      "articleId": "130540552",
+      "publicationDate": "1994-11-28",
+      "quotes": { "ppm": "The poll shows Mr Downer has fallen five percentage points to 24 per cent and Mr Keating has risen five points to 60 per cent.", "ratings": "Heating's approval rating rose five points to 46 per cent and Mr Dowr r's fell three points to a new low of 20 per cent." },
+      "evidence": ["ppm", "ratings"],
+      "defaults": { "date": "1994-11-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["poll"], "measureAnchor": ["approval rating"], "dateAnchor": [], "note": "Time Morgan poll reported 28Nov1994. Preferred PM Keating60/Downer24; approval-only Keating46/Downer20, no disapproval/undecided filled in from older low points or arithmetic." },
+      "rows": [
+        {"type":"ppm","candidate_pm":"paul_keating","candidate_opposition":"alexander_downer","share_pm":60,"share_opposition":24},
+        {"type":"approval","leader":"paul_keating","role":"pm","measure":"job-rating","base":"all","approve":46},
+        {"type":"approval","leader":"alexander_downer","role":"opposition","measure":"job-rating","base":"all","approve":20}
+      ]
+    },
+    {
+      "id": "bulletin-1994-early-apr-unknown-house-leadership",
+      "articleId": "118112924",
+      "publicationDate": "1994-04-13",
+      "quotes": { "ppm": "Paul Keating remained preferred Prime Minister, up two points to 41 per cent against Coalition leader John Hewson, whose support rose one point to 26 per cent. Mr Keating's approval rating rose one point to 32, his disapproval rating was unchanged at 44, and 24 per cent (down one point) were uncommitted. Dr Hewson's approval fating fell one point to 20. His disapproval rating fell one point to 46 and 34 per cent (up two points) were uncommitted.", "method": "The poll was conducted in face-to-face interviews of 2077 electors nation-wide on March 25-27 and April 1-3. It has a 2 per cent margin of error. &mdash; aap" },
+      "evidence": ["ppm", "method"],
+      "defaults": { "date": "1994-04-03", "date_basis": "printed", "pollster": "The Bulletin (pollster not named)", "sample_n": 2077, "baseAnchor": ["electors nation-wide"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["April 1-3"], "note": "Nationwide Bulletin poll on March25-27 andApril1-3 1994, sample2077. PPM Keating41/Hewson26, Keating32/44/24, Hewson20/46/34. No AGB or Morgan house name printed, so it is kept separate from the current mirror; associated VI disagreements remain in unresolved.json and are not overwritten." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 41, "share_opposition": 26 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 32, "disapprove": 44, "undecided": 24 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 20, "disapprove": 46, "undecided": 34 }
+      ]
+    },
+    {
+      "id": "morgan-1994-sept-ppm-and-downer-rating-only",
+      "articleId": "118138647",
+      "publicationDate": "1994-09-19",
+      "quotes": { "ppm": "The Time Morgan Poll in this week's Time magazine shows a 10 percentage point drop in Mr Downer's approval rating from 33 per cent to 23 per cent and a 14 point increase in his disapproval rating to 58 per cent. A total 50 per cent of those surveyed pre-ferred the Prime Minister, Paul Keating, to head the country and 34 per cent preferred Mr Downer." },
+      "evidence": ["ppm"],
+      "defaults": { "date": "1994-09-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["those surveyed"], "measureAnchor": ["preferred"], "dateAnchor": ["Time Morgan Poll"], "note": "Time Morgan September1994 poll. PPM Keating50/Downer34 and Downer approval23/disapproval58 only. Changing 2PP/primary accounts stay separate and do not erase the distinct leadership measure." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 50, "share_opposition": 34 },
+        { "type": "approval", "leader": "alexander_downer", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 23, "disapprove": 58 }
+      ]
+    },
+    {
+      "id": "morgan-1994-dec-ppm-and-partial-ratings",
+      "articleId": "127259940",
+      "publicationDate": "1994-12-12",
+      "quotes": { "ppm": "Mr Keating's approval rating also dropped a point to 45 per cent, but 61 per cent of those polled said he would make a better prime minister compared to 23 per cent who plumped for Mr Downer.", "ratings": "A new Time Morgan poll issued last night is expected to prompt further soul searching in Liberal ranks. It shows Mr Downer's approval rating sliding to a new low of 19 per cent, down from a high of 54 per cent in July." },
+      "evidence": ["ppm", "ratings"],
+      "defaults": { "date": "1994-12-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["polled"], "measureAnchor": ["approval"], "dateAnchor": ["July"], "note": "Time Morgan December1994 poll. PPM Keating61/Downer23 and partial approvals Keating45/Downer19 only. Undecided/disapproval figures are not inferred from old ratings or other surveys." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 61, "share_opposition": 23 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 45 },
+        { "type": "approval", "leader": "alexander_downer", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 19 }
+      ]
+    },
+    {
+      "id": "morgan-1994-dec-opposition-leader-choice",
+      "articleId": "132461577",
+      "publicationDate": "1995-01-25",
+      "quotes": { "choice": "The nationwide Morgan poll of 1064 people, conducted in mid-December, found Mr Downer was preferred as Op-position Leader by 9 per cent of all electors, down from 35 per cent in July. Mr Howard was chosen by 19 per cent of respondents (up seven points since July, 1994), followed by Deputy Opposition Leader Costello on 12 per cent (up seven points) and former NSW Premier Nick Greiner, al-so on 12 per cent (up three points)." },
+      "evidence": ["choice"],
+      "defaults": { "type": "approval", "date": "1994-12-15", "role": "party", "measure": "party-leader-choice", "base": "all", "pollster": "Morgan Gallup", "sample_n": 1064, "date_basis": "printed-month", "baseAnchor": ["all electors"], "measureAnchor": ["Op-position Leader"], "dateAnchor": ["mid-December"], "note": "Morgan nationwide poll n=1064 conducted mid-Dec1994. Party-leader-choice should not be conflated with preferred PM or job rating. Howard19, Costello12, Greiner12, Downer9 as printed. Publication occurred Jan1995 but date convention remains mid-December fieldwork, not invented January." },
+      "rows": [
+        { "leader": "john_howard", "approve": 19 },
+        { "leader": "peter_costello", "approve": 12 },
+        { "leader": "nick_greiner", "approve": 12 },
+        { "leader": "alexander_downer", "approve": 9 }
+      ]
+    }
+  ]
+}

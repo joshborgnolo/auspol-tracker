@@ -6,8 +6,9 @@ const RAW_COMPONENTS = new Map([
 ]);
 const POCKET_CORRECTIONS = new Map([
   ["trove-The-Canberra-Times-1971-08-31-110671548|1971-03-07", {
+    firm: "Gallup",
     date: "1971-08-08", dateStart: "1971-08-07",
-    chronologyReview: "The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August.",
+    chronologyReview: "Only the separate Gallup paragraph refers to Gorton's removal from the ministry. The Parliamentary Handbook (Ministry/48) dates that Defence-ministry departure to 12 August 1971, making the preceding weekend 7–8 August; this does not re-date the ANOP paragraph's clearly separate March dismissal comparison.",
   }],
   ["nla.obj-1638878363|1979-02-03", { dlp: 1, oth: 2 }],
   ["nla.obj-1638987138|1979-03-03", { dlp: 1, oth: 2 }],
@@ -29,15 +30,15 @@ const WITHHELD = new Map([
 const UNPRINTED_RESIDUALS = new Set(["Galaxy|2004-08-08", "Galaxy|2004-08-22", "Galaxy|2004-09-07"]);
 
 export function holdReasonFor(candidate, sourceId) {
-  return WITHHELD.get(`${candidate.documentSourceId || sourceId}|${candidate.date}|${candidate.firm}`) || null;
+  return candidate.exclusionReason || WITHHELD.get(`${candidate.documentSourceId || sourceId}|${candidate.date}|${candidate.firm}`) || null;
 }
 
 export function curateCandidate(candidate, sourceId) {
   const key = `${candidate.documentSourceId || sourceId}|${candidate.date}`;
   const raw = RAW_COMPONENTS.get(key);
-  const correction = POCKET_CORRECTIONS.get(key);
+  const { firm: scopedFirm, ...correction } = POCKET_CORRECTIONS.get(key) || {};
   const output = {
-    ...candidate, ...(correction || {}),
+    ...candidate, ...(!scopedFirm || scopedFirm === candidate.firm ? correction : {}),
     ...(raw ? { raw: { ...candidate.raw, ...raw } } : {}),
   };
   const pair = output.published2pp;

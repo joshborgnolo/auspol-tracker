@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "age-smh-1977-leader-popularity",
+      "articleId": "110854436",
+      "publicationDate": "1977-07-12",
+      "quotes": {
+        "house": "Age, Melbourne, and The Syd ney Morning Herald",
+        "main": "showed Mr Fraser with a popularity of 26 per cent of voters, down three percentage points in the past three months. Mr Whitlam's popularity remained steady at 29 per cent. According to the poll, Mr Fraser is unpopular with 44 per . cent - 2 per cent more than in March. Mr Whitlam is unpopular with 41 per cent - 3 per cent less than in March."
+      },
+      "evidence": ["house", "main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1977-07-12",
+        "measure": "popularity-rating",
+        "base": "all",
+        "pollster": "The Age and The Sydney Morning Herald (survey)",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["popularity"],
+        "note": "Current jointly conducted Age/Sydney Morning Herald survey reported 12 July 1977: personal popularity and unpopularity among voters, not job approval or preferred PM. Fraser26/44 and Whitlam29/41; no unprinted no-opinion denominator is inferred. Three-month movements in the quotation are not converted into extra exact-wave rows."
+      },
+      "rows": [
+        { "leader": "malcolm_fraser", "role": "pm", "approve": 26, "disapprove": 44 },
+        { "leader": "gough_whitlam", "role": "opposition", "approve": 29, "disapprove": 41 }
+      ]
+    },
+    {
+      "id": "morgan-end-june-1994-ppm",
+      "articleId": "118188659",
+      "publicationDate": "1994-07-04",
+      "quotes": {
+        "method": "Opposition Leader Alexander Downer has increased his Morgan opinion poll lead over Paul Keating as preferred prime minister.",
+        "main": "The Morgan survey conducted at the end of June, which is to be pub lished in the next edition of Time Australia magazine, puts Mr Downer 7 per cent ahead of Mr Keating. -Mr Downer had the backing of 46 per cent of the 3142 electors surveyed, an increase of 3 per cent, compared with Mr Keating's 39 per cent — down 2 per cent."
+      },
+      "evidence": ["method", "main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1994-06-22",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "alexander_downer",
+        "share_pm": 39,
+        "share_opposition": 46,
+        "pollster": "Morgan Gallup",
+        "date_basis": "existing-cycle-key",
+        "measureAnchor": ["preferred prime minister"],
+        "dateAnchor": ["end of June"],
+        "sample_n": 3142,
+        "note": "End-June 1994 Morgan survey for Time Australia: Downer46/Keating39, n=3,142. The 22 June key is the existing primary/2PP Morgan wave to which this preferred-PM complement belongs; the article prints only end of June, not a 22 June fieldwork day. Uncommitted stays blank. Primary 42/46.5 and 2PP 48/52 are separately represented and are not duplicated."
+      },
+      "rows": [{}]
+    },
+    {
+      "id": "unnamed-1989-peacock-personal-popularity",
+      "articleId": "122267636",
+      "publicationDate": "1989-06-04",
+      "quotes": {
+        "main": "The first poll, taken over the two weekends immediately after Andrew Peacock skulked to the leadership, showed that his personal popularity sank, like an unsuccessful souffle, to 26 per cent. The same poll showed a drop of 3 per cent in support for the coalition since the last poll taken while Mr Howard was leading it"
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1989-06-04",
+        "leader": "andrew_peacock",
+        "role": "opposition",
+        "measure": "popularity-rating",
+        "base": "not printed",
+        "approve": 26,
+        "pollster": "not named",
+        "date_basis": "publication-week",
+        "measureAnchor": ["personal popularity"],
+        "note": "Raw personal-popularity reading 26 for Peacock in the first unnamed poll over two weekends after his return to the leadership. The source supplies no national scope/base, sample or research-house identity, so this never feeds cycleApproval and is not recoded as preferred PM, job approval or party-leader choice. The separate coalition three-point fall has no printed level."
+      },
+      "rows": [{}]
+    },
+    {
+      "id": "unnamed-1990-hewson-good-job-series",
+      "articleId": "122302961",
+      "publicationDate": "1990-08-07",
+      "quotes": {
+        "main": "An opinion poll published last week showed that Dr Hewson is gaining popularity with the clector- . ate at large, 35 per cent of those; surveyed saying that he was doing a' good or very good job.",
+        "comparison": "Two months\", ago, the percentage was 27 per ccnt."
+      },
+      "evidence": ["main", "comparison"],
+      "defaults": {
+        "type": "approval",
+        "leader": "john_hewson",
+        "role": "opposition",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "not named",
+        "baseAnchor": ["at large"],
+        "measureAnchor": ["good or very good job"],
+        "note": "Unnamed opinion poll reports only good-or-very-good responses. Disapproval, undecided, house, sample and exact fieldwork are unprinted; Hawke's value is not inferred from 'a few points below'. The current and two-month comparison readings retain separate date bases rather than forcing one exact fieldwork date."
+      },
+      "rows": [
+        { "date": "1990-08-07", "approve": 35, "date_basis": "publication-week" },
+        { "date": "1990-06-15", "approve": 27, "date_basis": "printed-month", "dateAnchor": ["Two months"] }
+      ]
+    },
+    {
+      "id": "unnamed-1984-peacock-personal-popularity",
+      "articleId": "122531644",
+      "publicationDate": "1984-12-01",
+      "quotes": {
+        "main": "Mr Peacock, who has always played down opinion polls in this campaign, was quick to point out that Mr Hinch was wrong when he said his popularity was 38 per cent. \"I don't take much notice of polls... but I think it is around about 54,\" Mr Peacock said, looking through a paper. \"I can't find it, yes there we are, 'improved a staggering 17 per cent to 54 per cent', third paragraph, front page in The Aus tralian.\""
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1984-12-01",
+        "leader": "andrew_peacock",
+        "role": "opposition",
+        "measure": "popularity-rating",
+        "base": "not printed",
+        "approve": 54,
+        "pollster": "not named",
+        "date_basis": "publication-week",
+        "measureAnchor": ["popularity"],
+        "note": "Peacock quotes an unnamed poll's 54 per cent personal-popularity figure, improved by 17 points, from The Australian's front page. The Australian is not promoted to pollster; the source supplies no national scope/base, disapproval, undecided, sample or preferred-PM wording, so this never feeds cycleApproval."
+      },
+      "rows": [{}]
+    },
+    {
+      "id": "unnamed-january-1994-coalition-leader-choice",
+      "articleId": "127263422",
+      "publicationDate": "1994-12-31",
+      "quotes": {
+        "main": "One opinion poll found 35 per cent support for Bishop as Coalition leader against 13 per cent for Hewson."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1994-01-15",
+        "role": "party",
+        "measure": "party-leader-choice",
+        "base": "not printed",
+        "pollster": "not named",
+        "date_basis": "printed-month",
+        "measureAnchor": ["Coalition leader"],
+        "note": "January 1994 Coalition-leader choice recounted in the 31 December year review: Bishop35 and Hewson13. This is party-leader choice, not job approval, preferred PM or current primary voting intention. The source supplies no national scope/base, sample, house, exact day or complete candidate set, so it never feeds cycleApproval."
+      },
+      "rows": [
+        { "leader": "bronwyn_bishop", "approve": 35 },
+        { "leader": "john_hewson", "approve": 13 }
+      ]
+    },
+    {
+      "id": "morgan-april-1995-ppm-complement",
+      "articleId": "130548975",
+      "publicationDate": "1995-05-08",
+      "quotes": {
+        "main": "The Coalition has extended its lead over the Government, according to the latest Morgan opinion poll. Opposition Leader John Howard remains the preferred prime minister. Labor support dropped two percentage points to 37.5 per cent in the poll, while the Coalition's support rose one point to 47.5 per cent. Mr Howard's rating as preferred prime minister was steady at 46 per cent, but the rating of Prime Minister Paul Keating dropped one point to 42 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1995-04-26",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "john_howard",
+        "share_pm": 42,
+        "share_opposition": 46,
+        "pollster": "Morgan Gallup",
+        "date_basis": "existing-cycle-key",
+        "measureAnchor": ["preferred prime minister"],
+        "note": "Morgan preferred-PM complement to the existing 26 April 1995 primary wave: Howard46 steady, Keating42 down one. The 22-point primary figures 37.5/47.5 are already represented and create no second wave. No sample, uncommitted or exact fieldwork day is added to the existing key."
+      },
+      "rows": [{}]
+    },
+    {
+      "id": "unnamed-april-1975-leader-popularity",
+      "articleId": "251042558",
+      "publicationDate": "1975-04-11",
+      "quotes": {
+        "main": "The personal popularity &bull; of the Prime Minister, Mr Whitlam, has risen 7 percent to 46 percent. The new Opposition Leader, Mr Fraser, rates only 38 percent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1975-04-11",
+        "measure": "popularity-rating",
+        "base": "not printed",
+        "pollster": "not named",
+        "date_basis": "publication-week",
+        "measureAnchor": ["personal popularity"],
+        "note": "Latest unnamed public-opinion poll reported 11 April 1975: personal popularity only, Whitlam46 (up seven) and Fraser38. The source supplies no national scope/base, house, sample, preferred-PM pairing or job-approval wording, so this never feeds cycleApproval; party-share levels are not inferred from 'up' and 'down'."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "pm", "approve": 46 },
+        { "leader": "malcolm_fraser", "role": "opposition", "approve": 38 }
+      ]
+    },
+    {
+      "id": "gallup-september-1952-labor-successor-choice",
+      "articleId": "267909742",
+      "publicationDate": "1952-11-18",
+      "quotes": {
+        "conditional": "It shows that if Dr. Evatt were not available as Labour Leader the people's choice in his place would be Mr. Calwell, with Allan Fraser and Senator McKenna placed equal next.",
+        "main": "The ppinion poll was taken in September and represented .'i sampling of the views of 1,800 electors distributed through all States.",
+        "choices": "People^were asked which Labour^ man the^ould prefer a. Leader the absferfite of-Dr. Evatt. Mr. CalweH reeeived 26 per cent, of the votes, Fraser and Senator McKenna 23 per cent each and the remaining 28 per cent, was spread over other members of the Party."
+      },
+      "evidence": ["conditional", "main", "choices"],
+      "defaults": {
+        "type": "approval",
+        "date": "1952-09-15",
+        "role": "party",
+        "measure": "party-leader-successor-choice",
+        "base": "all",
+        "sample_n": 1800,
+        "pollster": "Gallup Poll",
+        "date_basis": "printed-month",
+        "baseAnchor": ["1,800 electors distributed through all States"],
+        "measureAnchor": ["not available as Labour Leader"],
+        "dateAnchor": ["September"],
+        "note": "Conditional September 1952 Labor succession choice in the absence of Evatt, not current approval or preferred PM. Australia-wide 1,800-elector sample with capital/country/farming coverage: Calwell26, Allan Fraser23, McKenna23, other members28. No extra candidate is manufactured from the residual other-members category."
+      },
+      "rows": [
+        { "leader": "arthur_calwell", "approve": 26 },
+        { "leader": "allan_fraser", "approve": 23 },
+        { "leader": "nick_mckenna", "approve": 23 }
+      ]
+    }
+  ]
+}

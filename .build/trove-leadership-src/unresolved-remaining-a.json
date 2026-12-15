@@ -1,0 +1,30 @@
+[
+  {
+    "articleId": "133930376",
+    "reason": "For the same 2,461-voter Morgan poll conducted 25–26 January and 1–2 February 1992, this report prints Keating 35 v Hewson 49 preferred-PM, while 133931123 prints Keating45 v Hewson49. Preserve the unresolved pair rather than select a convenient result or average. Keating's independent31/43/26 approval triplet is already represented by 133931123, whose richer row is canonical. The separate Bulletin pair28/36 is not silently attributed to Morgan or merged into this issue. No uncommitted value or PPM wave is produced.",
+    "quotes": [
+      "The poll of 2,461 voters shows that 31 per cent in late January approved of Mr Keating as Prime Minister, a rise of 3 percentage points over the last poll in mid-January.",
+      "&quot;Die Leader of the Opposition, John Hewson, is the preferred Prime Minister, with 49 per cent of those questioned favouring him and 35 per cent Mr Keating.",
+      "However, a new high of 43 per cent disapprove of the way he is handling the job, a jump of 6 points.",
+      "The poll shows that more people arc making up their minds about Mr Keating, with only 26 per cent undecided about their attitude compared with 35 per cent in mid-January and 45 per cent in the first poll after he took on the job.",
+      "The poll was conducted over January 25 and 26 and February 1 and 2."
+    ],
+    "conflictingArticleId": "133931123",
+    "conflictingQuote": "Leader of the Opposition, John Hewson, for the job of prime minister 49 per cent to Mr Keating's 45 per cent.",
+    "rows": [
+      { "date": "1992-02-02", "leader": "paul_keating/john_hewson", "measure": "preferred-pm", "base": "all", "share_pm": "", "share_opposition": 49, "pollster": "Morgan Gallup", "conflictingArticleId": "133931123", "conflictingSharePm": 45 },
+      { "date": "1992-02-02", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 31, "disapprove": 43, "undecided": 26, "pollster": "Morgan Gallup", "representedBy": "candidate:morgan-1992-02-02-keating-rating" }
+    ]
+  },
+  {
+    "articleId": "200473300",
+    "reason": "Bob Ellis describes Newspoll as claiming 60% favoured Labor in the states on average and 52% federally, plus an unanchored 44–44 contest. No identifiable wave, printed final base, sample or fieldwork is given, and the columnist's own preference arithmetic is not a two-party preferred result. These claims cannot be assigned to a Newspoll wave on publication timing alone. Preserve both claims as unresolved, without creating a national primary or preferred-PM reading.",
+    "quotes": [
+      "Because if they were right, and if, as they said, sixty percent of Australians on average were favouring Labor in the states and only fifty-two percent federally",
+      "A 44-44 vote is 'PARTIES NECK AND NECK&trade;, although the 3 percent Green vote, added to Labor in preferences, plus 60 percent of the five percent that vote Democrat, also added to Labor, and the 50 percent of the Independents added to Labor, gives Labor a"
+    ],
+    "rows": [
+      { "date": "2000-10-09", "leader": "alp/coalition", "measure": "unanchored-voting-intention-claims", "base": "not printed", "pollster": "Newspoll as characterised by columnist", "shareAlp": "", "shareCoalition": "", "sample_n": "", "date_basis": "publication-week only; no fieldwork or wave established" }
+    ]
+  }
+]

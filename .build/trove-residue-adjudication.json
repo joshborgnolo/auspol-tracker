@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "scope": "Independent adjudication of the 70 eligible_candidate and 20 unresolved sources in trove-coverage-review-remaining-residue.json, using cached primary OCR and the existing generators only. No aggregate-cycle or polls.json write was applied.",
+  "coverage": {
+    "eligibleReviewed": 70,
+    "eligibleUnprocessed": 0,
+    "unresolvedReviewed": 20,
+    "unresolvedUnprocessed": 0
+  },
+  "acceptedCounts": {
+    "leadershipCandidates": 274,
+    "leadershipApprovalRows": 607,
+    "leadershipPreferredPmRows": 138,
+    "leadershipAcceptedTotal": 745,
+    "completeJobRatingsForMainReview": 131,
+    "completePreferredPmForMainReview": 119,
+    "leadershipUnresolvedReviewRows": 205,
+    "leadershipUnresolvedSourceDocuments": 99,
+    "trovePrimaryVoteCsvRows": 100,
+    "recoveredViCandidates": 187,
+    "recoveredViRawProofGroups": 70,
+    "recoveredViReviewRecords": 83,
+    "recoveredViReadyReviewRecords": 29,
+    "demographicVotingTables": 46,
+    "demographicLeaderTables": 87,
+    "demographicSwitchTables": 4,
+    "demographicRawTables": 41,
+    "demographicNumericCells": 1507,
+    "demographicPrimarySources": 148,
+    "undecidedHistoryWaves": 1467,
+    "undecidedTroveWaves": 38
+  },
+  "increments": {
+    "leadershipApprovalRowsAdded": 13,
+    "leadershipPreferredPmRowsAdded": 2,
+    "primaryVoteRowsAdded": 15,
+    "recoveredViRecordsAdded": 66,
+    "recoveredViReviewRecordsAdded": 51,
+    "demographicRawTablesAdded": 28,
+    "demographicNumericCellsAdded": 91,
+    "demographicPrimarySourcesAdded": 20,
+    "literalUndecidedWavesAdded": 1,
+    "canonicalCycleWavesAdded": 0,
+    "nationalDirectionRecordsAdded": 0
+  },
+  "primaryVoteRowsAddedBySource": [
+    "101996943",
+    "102188493",
+    "102190047:Gallup",
+    "102190047:Courier-Mail poll (separate poll, not merged)",
+    "102191254",
+    "105877276",
+    "110733645",
+    "118267160 (February 1986 comparison only)",
+    "128289260",
+    "131855944",
+    "236923883:1975-11-08",
+    "236923883:1975-11-15",
+    "250392148",
+    "288590949",
+    "294828231"
+  ],
+  "leadershipRowsAddedBySource": {
+    "110854436": "2 popularity ratings (Fraser 26/44 and Whitlam 29/41)",
+    "118188659": "1 complete Morgan preferred-PM pair, Keating 39/Downer 46, n=3142, existing-cycle-key end June",
+    "122267636": "1 approve-only Peacock popularity reading, no printed base",
+    "122302961": "2 approve-only Hewson good-job readings at separate current/comparison bases",
+    "122531644": "1 approve-only Peacock popularity reading, no printed base or pollster",
+    "127263422": "2 Coalition leader-choice readings, Bishop 35 and Hewson 13, no printed base",
+    "130548975": "1 complete Morgan preferred-PM complement, Keating 42/Howard 46, existing 26 April key",
+    "251042558": "2 approve-only leader-personal-popularity readings, Whitlam 46 and Fraser 38",
+    "267909742": "3 conditional Labor succession choices, Calwell 26, Allan Fraser 23, McKenna 23, n=1800"
+  },
+  "demographicResidue": {
+    "recordIdsSource": ".build/trove-demographics-src/residue-2026-12-15.mjs",
+    "rawTablesAdded": 28,
+    "numericCellsAdded": 91,
+    "explicitScopeClasses": [
+      "Senate-only national and State-cohort measures",
+      "Federal marginal-electorate, division, city and student scopes",
+      "conditional second-preference and recalled-vote bases",
+      "leader personal-popularity, local-member job and leadership-attribute scopes",
+      "self-selected reply-card, issue-specific conditional and party-sponsored surveys",
+      "damaged and bounded partial readings retained with nulls rather than residuals"
+    ],
+    "noGroupHistoryOrAllVoterModelAdmission": true
+  },
+  "directionAdjudication": {
+    "acceptedNationalDirection": 0,
+    "reason": "No unresolved-residue source prints a compatible right-direction/wrong-track measure. Government performance, one-off action approval, government-blame attribution, economic commentary/confidence and elector advantage remain their own measures and are not renamed national direction."
+  },
+  "unresolvedDispositions": [
+    {
+      "id": "112850919",
+      "disposition": "conflict-retained-no-new-wave",
+      "evidence": "Liberal-CP satisfied 42 conflicts with selected 52; Labor 78/11/11 and overall figures already represented. No correction or new wave.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json and conflict record in .build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "122330987",
+      "disposition": "scope-unresolved-no-import",
+      "evidence": "Democrats 35 among 14–18-year-olds lacks pollster, sample, geography, fieldwork, question and voting-eligible base; no federal, State or age-eligible vector inferred.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "132285908",
+      "disposition": "damaged-conditional-row-no-new-wave",
+      "evidence": "Liberal-CP dissatisfied is question marks; overall figures exist independently. No complementary cell is restored.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json"
+    },
+    {
+      "id": "230436100",
+      "disposition": "non-numeric-personal-support-claim-excluded",
+      "evidence": "One-in-three Hanson claim has no exact figure, question, sample or poll date and is neither party vote nor preferred PM.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json"
+    },
+    {
+      "id": "244149286",
+      "disposition": "image-dependent-graph-unresolved",
+      "evidence": "Damaged 5iM,| and OCR-fragment graph cells are not used to reconstruct a series; final/postcard waves remain independently sourced.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "244164423",
+      "disposition": "damaged-undecided-token-no-new-wave",
+      "evidence": "Undecided is D, not numeric 9; the clear 49742878 source independently proves the raw value.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "248922106",
+      "disposition": "damaged-switching-copy-no-vector",
+      "evidence": "National and recalled-vote cells are damaged; no current or recalled vote matrix is filled from cleaner companion printings.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "271336269",
+      "disposition": "sample-only-damaged-party-cells",
+      "evidence": "Only n=1700 and question are retained; 113/190/ill/dOO party cells are not converted to figures. Clean late-March source stays primary.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "271346059",
+      "disposition": "damaged-conditional-leader-preferences",
+      "evidence": "Evatt 00 and Casey 01 tokens are not converted to numeric values; existing October first-choice records remain unchanged.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json"
+    },
+    {
+      "id": "279453302",
+      "disposition": "image-dependent-conflicting-graph-no-series",
+      "evidence": "Mid-November 40 conflicts with clean 46 and remaining graph text is layout-damaged; no reconstructed vote series or duplicate final wave.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "279827921",
+      "disposition": "scope-and-undecided-conflict-unresolved",
+      "evidence": "48/46/1/6 sums to 101 and forecasts Labor 51, versus existing undecided 5. The scope is not established by this copy, so neither 5 nor 6 is selected and no second wave is created.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "36676398",
+      "disposition": "decision-timing-cell-conflict-retained",
+      "evidence": "Always-same-way 34 is retained as a conflict with clear 54 in 26636470 and other reprints; no decision-timing wave or undecided substitute.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "50541800",
+      "disposition": "damaged-LCP-approve-cell-no-new-wave",
+      "evidence": "Recalled Liberal-CP approval reads 7G; direct 76 comes from 230846328, not a repair of this copy.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json"
+    },
+    {
+      "id": "50574290",
+      "disposition": "damaged-raw-table-no-reconstruction",
+      "evidence": "Raw table headers/party cells remain damaged; the separate 49/49/2 allocation is not used as a residual or new raw row.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "50611464",
+      "disposition": "damaged-action-approval-copy-no-job-rating",
+      "evidence": "Overall no-opinion 2!-, LCP 5!) and Labour '0 remain unreadable. Existing 124428169 action-approval evidence is not duplicated or relabelled.",
+      "ledger": ".build/trove-leadership-src/unresolved-residue.json"
+    },
+    {
+      "id": "74658389",
+      "disposition": "damaged-sex-table-no-new-cells",
+      "evidence": "The final 1949 national wave is independently represented, but this copy's sex table cannot corroborate its cells and is left unresolved.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "78291918",
+      "disposition": "damaged-LCP-share-no-import",
+      "evidence": "Liberal-CP share reads %6; no repair to 46 and no expected-outcome issue responses reclassified as vote or direction.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "79826022",
+      "disposition": "partial-preference-flow-admitted-with-nulls",
+      "evidence": "Only Liberal-to-Labour 19/uncertain 9 and Country-Party-to-Liberal 85 are admitted. '? 12', HI and S remain null; no completed flow matrix.",
+      "ledger": ".build/trove-demographics-src/residue-2026-12-15.mjs plus conflict record in .build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "82912594",
+      "disposition": "LCP43-conflict-retained-no-new-wave",
+      "evidence": "42/43/2/14 sums to 101; clean late-March LCP 42 is not overwritten with this 43 copy.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    },
+    {
+      "id": "99587637",
+      "disposition": "damaged-Lawson-reprint-no-reconstruction",
+      "evidence": "Party shares and projected vote counts are unreadable; approximate 2,000 is not an exact sample. The independent clear 112844716 seat-scoped table remains primary.",
+      "ledger": ".build/historical-poll-src/research/trove-recovered-vi.json"
+    }
+  ],
+  "canonicalHandoff": {
+    "dataWriteBackFilesForMainReview": [
+      "data/trove-primary-vote.csv",
+      "data/trove-leader-approval.csv",
+      "data/trove-preferred-pm.csv",
+      "data/newspapers-group-tables.json",
+      "data/undecided-history.json",
+      "data/undecided-history-model.json",
+      ".build/trove-leadership-src/assimilation-report.json",
+      ".build/historical-poll-src/captured-sources.json"
+    ],
+    "deliberatelyNotWrittenByThisWriter": [
+      "data/polls.json",
+      "data/historical-poll-waves.json",
+      "data/group-history-waves.json"
+    ],
+    "nextStep": "Main must inspect and apply compatible complete records through its normal single-cycle review; raw-only, conditional, no-base, conflict and scoped evidence stays inert unless independently accepted."
+  },
+  "knownCommandIssues": {
+    "repairedDuringWork": [
+      "Leadership and residue quotation misses were fixed against direct cached OCR, never supplied from the review reason.",
+      "The capture helper initially overwrote the native-image 118164139 pointer; it was corrected to retain native transcription evidence through sourceRecords and the primary test now passes.",
+      "A dry-run typing mistake targeted wt25 once; no file was created or changed there and the command was rerun correctly in wt45.",
+      "One 1962 Trove undecided-wave addition required updating actual source-backed expectations, not model constants; importer rerun is idempotent."
+    ],
+    "outstanding": [
+      "Broad prepare-historical-poll-evidence runs still retain unrelated failures for two missing cached Trove texts (110671548, 282085883), live Bulletin OCR responses that returned HTML, and two textless Morgan PDFs. The residue-only captures are present and all tests for this writer's sources pass.",
+      "Unrelated source-capture failures remain in .build/historical-poll-src/captured-sources.json after partial reruns; main should distinguish those from the verified residue set and not treat this writer's offline captures as failed."
+    ]
+  }
+}

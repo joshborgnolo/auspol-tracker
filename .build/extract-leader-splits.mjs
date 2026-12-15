@@ -229,9 +229,9 @@ function sources() {
   for (const r of csv(path.join(DATA, "acnielsen-polls.csv"))) for (const [who, a, d, role] of [["pm", "pm_approve", "pm_disapprove", "pm"], ["opp_leader", "ol_approve", "ol_disapprove", "opp"]])
     if (r[who] && r[a] && r[d]) add(3, "AC Nielsen", { house: "nielsen", date: r.date, role, leader: cap(r[who]), app: +r[a], dis: +r[d] });
   /* the Morgan Gallup ratings mined from Trove's newspapers (data/trove-leader-approval.csv) */
-  const SURNAME = { john_gorton: "Gorton", william_mcmahon: "McMahon", gough_whitlam: "Whitlam", bill_snedden: "Snedden", malcolm_fraser: "Fraser", bill_hayden: "Hayden", bob_hawke: "Hawke", andrew_peacock: "Peacock" };
+  const SURNAME = { john_gorton: "Gorton", william_mcmahon: "McMahon", gough_whitlam: "Whitlam", bill_snedden: "Snedden", malcolm_fraser: "Fraser", bill_hayden: "Hayden", bob_hawke: "Hawke", andrew_peacock: "Peacock", john_howard: "Howard", paul_keating: "Keating", john_hewson: "Hewson", alexander_downer: "Downer" };
   for (const r of csv(path.join(DATA, "trove-leader-approval.csv"))) {
-    if (r.measure !== "job-rating" || !r.approve || !r.disapprove || r.date < "1971" || !/^(pm|opposition)$/.test(r.role) || !SURNAME[r.leader]) continue;
+    if (r.base !== "all" || r.measure !== "job-rating" || !r.approve || !r.disapprove || r.date < "1971" || !/^(pm|opposition)$/.test(r.role) || !SURNAME[r.leader]) continue;
     add(3, "Trove", { house: houseKey(r.pollster), date: r.date, role: r.role === "pm" ? "pm" : "opp", leader: SURNAME[r.leader], app: +r.approve, dis: +r.disapprove });
   }
   for (const r of csv(path.join(SRC, "aeforecasts-government-leader.csv"))) add(4, "AEForecasts", { house: houseKey(r.firm), date: r.mid_date, role: "pm", leader: "", app: +r.approve, dis: +r.disapprove });
@@ -247,7 +247,16 @@ export function merge(rows) {
     const k = r.house + "|" + r.role, list = by.get(k) || by.set(k, []).get(k);
     const twin = list.filter((q) => Math.abs(day(q.date) - day(r.date)) <= 3 && !q.seen.has(r.source) && (!r.leader || !q.leader || r.leader === q.leader))
       .sort((a, b) => Math.abs(day(a.date) - day(r.date)) - Math.abs(day(b.date) - day(r.date)))[0];
-    if (twin) { twin.seen.add(r.source); twin.others++; if (Math.abs(twin.app - r.app) <= 1 && Math.abs(twin.dis - r.dis) <= 1) twin.agree++; continue; }
+    if (twin) {
+      twin.seen.add(r.source);
+      twin.others++;
+      if (Math.abs(twin.app - r.app) <= 1 && Math.abs(twin.dis - r.dis) <= 1) {
+        twin.agree++;
+        // A named corroborating source may fill a blank label, never a figure.
+        if (!twin.leader && r.source === "Trove" && r.leader) twin.leader = r.leader;
+      }
+      continue;
+    }
     if (list.some((q) => q.date === r.date && q.app === r.app && q.dis === r.dis)) continue;
     const o = { ...r, seen: new Set([r.source]), others: 0, agree: 0 }; list.push(o); kept.push(o);
   }

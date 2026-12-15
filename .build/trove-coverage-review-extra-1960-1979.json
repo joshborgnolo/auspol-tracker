@@ -1,0 +1,797 @@
+{
+  "scope": "Audit of the 51 supplemental Trove articles listed in .matilda/trove-supplement-1960-1979.ids, using only their cached corrected OCR. Federal voting intention, leadership ratings/preferred-PM, general national direction and scoped subgroup evidence were adjudicated; issue-only and economic-confidence readings were not substituted for them.",
+  "fromYear": 1960,
+  "toYear": 1979,
+  "targetIds": [
+    "294457098",
+    "294456986",
+    "286157960",
+    "105821615",
+    "105890186",
+    "105890257",
+    "107031243",
+    "263016033",
+    "263030675",
+    "250292499",
+    "251518053",
+    "107891755",
+    "107900536",
+    "250228046",
+    "110459273",
+    "110436425",
+    "110344692",
+    "110681615",
+    "250211672",
+    "102010424",
+    "110618412",
+    "110751681",
+    "131695386",
+    "250274729",
+    "282284088",
+    "250552639",
+    "136991214",
+    "110790980",
+    "262508403",
+    "116338405",
+    "251042558",
+    "102188493",
+    "102188299",
+    "102186701",
+    "102189616",
+    "102189062",
+    "254809602",
+    "134398579",
+    "110854436",
+    "131853615",
+    "110907988",
+    "110926639",
+    "136980852",
+    "110939682",
+    "110945809",
+    "110953758",
+    "259555158",
+    "259554813",
+    "259554617",
+    "262740019",
+    "259552574"
+  ],
+  "records": [
+    {
+      "id": "294457098",
+      "sourceYear": 1962,
+      "sourceDate": "1962-04-12",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/294457098",
+      "status": "non_eligible",
+      "reason": "Telegraph poll about the Queensland state election, not federal voting intention. Its city figures are state-election cohorts, not national evidence.",
+      "evidence": [
+        "More Queenslanders would vote this week for lhe A.L.P. than the Government in five important areas of the Stake, according to a public opinion .poll taken by the Telegraph.",
+        "The result was: GoV-ERNMENT 39 percent, LABOR 45 percent. Q.L.P. and undecided 16 percent."
+      ]
+    },
+    {
+      "id": "294456986",
+      "sourceYear": 1962,
+      "sourceDate": "1962-04-12",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/294456986",
+      "status": "duplicate/already_represented",
+      "reason": "Alternate same-day OCR of the Telegraph state-election poll in 294457098, represented there rather than treated as another poll. The 39/45 figures in that record appear here with OCR damage to the first share.",
+      "representedBy": "294457098",
+      "evidence": [
+        "More Queenslanders would vote this week kor the A.L.P. than the Government in five important areas of the Skate, according to a public opinion poil taken by the Telegraph.",
+        "The result was: GOV-ERNMIENT Z9 percent, LABOR 45 percent. Q.L.P. and undecided 16 percent."
+      ]
+    },
+    {
+      "id": "286157960",
+      "sourceYear": 1964,
+      "sourceDate": "1964-05-09",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/286157960",
+      "status": "non_eligible",
+      "reason": "British municipal election returns and a British party-popularity report, not an Australian poll.",
+      "evidence": [
+        "LONDON, Friday. (A.A.P.-Reuters). — Britain's Labour Opposition leaders today hailed their party's successes in nation-wide municipal balloting as a forerunner to a landslide Labour victory in the autumn general election.",
+        "They comclded with new public opinion poll figures giving tiie Labour opposition a 17 per cent, popularity lend over Sir Douglas-Home's Conservar tive Government."
+      ]
+    },
+    {
+      "id": "105821615",
+      "sourceYear": 1965,
+      "sourceDate": "1965-01-04",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/105821615",
+      "status": "non_eligible",
+      "reason": "British voting and leader-popularity polling only.",
+      "evidence": [
+        "Latest opinion polls gave the Labour Party a 1(1 per cent lead over the Conservatives — enough to provide a majority of about 10 seats in the House of Commons if the nation voted that way in a general election.",
+        "The polls showed that most voters were satisfied with Mr. Wilson as a national leader"
+      ]
+    },
+    {
+      "id": "105890186",
+      "sourceYear": 1966,
+      "sourceDate": "1966-03-05",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/105890186",
+      "status": "non_eligible",
+      "reason": "British Gallup lead reported during the UK election campaign; no Australian measure.",
+      "evidence": [
+        "The Daily Telegraph reported that its latest Gallup Poll put Labour 11 per cent ahead of the Conscr- j va lives I"
+      ]
+    },
+    {
+      "id": "105890257",
+      "sourceYear": 1966,
+      "sourceDate": "1966-03-07",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/105890257",
+      "status": "non_eligible",
+      "reason": "British election polling only, with no Australian reading.",
+      "evidence": [
+        "Newspaper polls show the Labour Party holding a 9 to 11 per cent popularity edge - enough to win a 100-seat majority."
+      ]
+    },
+    {
+      "id": "107031243",
+      "sourceYear": 1967,
+      "sourceDate": "1967-03-10",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/107031243",
+      "status": "non_eligible",
+      "reason": "British Gallup and by-election report, not an Australian poll.",
+      "evidence": [
+        "The Labour Government puts its popularity to the test in three major by-elections today — as one opinion poll reported an 11&pound; per cent swing against it in four weeks.",
+        "The poll put Mr Wilson's Labour Party on level terras with Mr Heath's Conservative Opposition"
+      ]
+    },
+    {
+      "id": "263016033",
+      "sourceYear": 1968,
+      "sourceDate": "1968-06-21",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/263016033",
+      "status": "non_eligible",
+      "reason": "Israeli student poll on Israeli politicians, outside Australian scope; its student base is not an Australian subgroup.",
+      "evidence": [
+        "Mr. Dayan, the Defence Minister, was first choice os’ future Prime Minister in a popularity poll conducted among Israeli students by \"Durban&rdquo; the student weekly Journal.",
+        "A total of 95.3 per cent of the students expressed satisfaction with Mr. Dayan’s conduct of affairs as Defence Minister."
+      ]
+    },
+    {
+      "id": "263030675",
+      "sourceYear": 1969,
+      "sourceDate": "1969-07-25",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/263030675",
+      "status": "non_eligible",
+      "reason": "Israeli PORI polling of Golda Meir's performance, not Australian leadership evidence.",
+      "evidence": [
+        "The popiilaHiy of Mra; Golds Meir, the Israeli Prime Minister, has reached an all-time peak.",
+        "89.8 per cent, of' those questioned. approved of. thp way she was carrying out her duties as Prime Minister; 5.5 per dent, thought she was performing, them farly good: 1.3 ner cent said"
+      ]
+    },
+    {
+      "id": "250292499",
+      "sourceYear": 1969,
+      "sourceDate": "1969-08-01",
+      "date_basis": "publication-only; no poll fieldwork date supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/250292499",
+      "status": "unresolved",
+      "reason": "An unnamed current poll is said to show government support holding and Country Party support rising, but no shares, question, sample or fieldwork window identify a wave. The article's separate statement that Roy Morgan was Harold Holt's friend does not identify this pollster or turn the report into Morgan Gallup evidence.",
+      "evidence": [
+        "A public opinion poll suggests that the Government's popularity is holding up well — even that it could poll as solidly as in the 1966 landslide.",
+        "Mr Holt was an avid student of the public opinion polls, possibly because of a life-long friendship with Mr Roy Morgan, who introduced the Gallup Poll system to Australia.",
+        "Strangely,, the' latest public opinion poll suggests an upward trend in support for the Country Party."
+      ]
+    },
+    {
+      "id": "251518053",
+      "sourceYear": 1969,
+      "sourceDate": "1969-08-01",
+      "date_basis": "publication-only; no poll fieldwork date supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/251518053",
+      "status": "duplicate/already_represented",
+      "reason": "Same-day alternate OCR of the unresolved commentary in 250292499, with the same unnamed poll and no numerical lead; represented by that record rather than counted as another wave.",
+      "representedBy": "250292499",
+      "evidence": [
+        "A public opinion poll suggests that the Government's popularity is holding up well — even that it could poll as solidly ais in the 1966 landslide.",
+        "Strangely, the\" latest public opinion poll suggests an upward trend in support for the Country Party."
+      ]
+    },
+    {
+      "id": "107891755",
+      "sourceYear": 1969,
+      "sourceDate": "1969-09-11",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/107891755",
+      "status": "non_eligible",
+      "reason": "Issue-attitude polling on health, Vietnam, the F-111, pensions and other policies, not voting intention, leadership or general national direction.",
+      "evidence": [
+        "During the afternoon, members on both sides were surprised by the results of an opinion poll which revealed 58 per cent public support for Labor's com",
+        "An impressive 62 per ccnt want to cancci the F-lll contract. Sixty-eight per cent want to abolish the pensions means test over six years as Labor proposes."
+      ]
+    },
+    {
+      "id": "107900536",
+      "sourceYear": 1969,
+      "sourceDate": "1969-10-29",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/107900536",
+      "status": "non_eligible",
+      "reason": "New York mayoral election polling, outside Australian federal scope.",
+      "evidence": [
+        "The Mayor, Mr John Lindsay, still holds a commanding lead in New York's hardfought election campaign, according to the latest New York Daily News poll.",
+        "The survey showed Mr Lindsay, the Liberal candidate, with 45 per cent of support in the clcction"
+      ]
+    },
+    {
+      "id": "250228046",
+      "sourceYear": 1970,
+      "sourceDate": "1970-06-01",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/250228046",
+      "status": "non_eligible",
+      "reason": "British voting-intention and leader-popularity polling, not Australian evidence.",
+      "evidence": [
+        "A clear conflict in two weekend opinion polls — one showing Labor ahead by 5.5 per cent and the other putting the Conservatives on top by 2 per cent — stirred new comment about the political volatility of the British public.",
+        "Their elation was lessened by a section in the polls relating to personal popularity, showing Mr Wilson still enjoying a wide edge over Opposition Leader, Mr Edward Ii'eath."
+      ]
+    },
+    {
+      "id": "110459273",
+      "sourceYear": 1970,
+      "sourceDate": "1970-09-05",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110459273",
+      "status": "non_eligible",
+      "reason": "US House election polling and historical returns, not Australian voting intention.",
+      "evidence": [
+        "On top of this, both the Gallup and Harris national Public opinion polls show that the Democrats have a 54 to 46 per cent lead over Republicans in the 1970 House election race.",
+        "This eight-point difference is computed after the undecided votes are divided equally between the parties."
+      ]
+    },
+    {
+      "id": "110436425",
+      "sourceYear": 1970,
+      "sourceDate": "1970-11-03",
+      "date_basis": "publication-only; poll fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/110436425",
+      "status": "eligible_candidate",
+      "reason": "Quasi-scoped raw one-sided party-support reading: unnamed polling showed Labor on 48 per cent during the Senate campaign. The article does not supply a counterparty, sample or exact question and does not clearly establish whether the poll base was national or NSW/Victoria; the comparison to the previous NSW/Victorian House result and the Senate-campaign setting must not be silently converted into a national all-voter House vector.",
+      "measure": "one-sided ALP support, scope unresolved between the reported Senate-campaign context and the NSW/Victoria comparison",
+      "evidence": [
+        "Mr Whitlam's confidence appears to have originated in public opinion poll findings which show that the Labor Party has",
+        "48 per cent support, 1 per cent more than it achieved in the House of Representatives elections last year in NSW. and Victoria.",
+        "Its prospects are rated up to 4 per cent higher than a year ago."
+      ],
+      "lead": "Raw ALP 48 per cent support only; retain the article's Senate/NSW-Victoria context and leave pollster, base and fieldwork unidentified."
+    },
+    {
+      "id": "110344692",
+      "sourceYear": 1971,
+      "sourceDate": "1971-03-24",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110344692",
+      "status": "non_eligible",
+      "reason": "British party and politician-popularity polling, not Australian evidence.",
+      "evidence": [
+        "Britain's Labour Party Opposition has taken a 10.5 per cent lead over the Conservative Government in an opinion poll published here yesterday.",
+        "The popularity of the Prime Minister, Mr. Heath, had also slumped to' to 40 per cent, and Labour Leader, Mr Wilson, was rated as the country's most' popular politician."
+      ]
+    },
+    {
+      "id": "110681615",
+      "sourceYear": 1971,
+      "sourceDate": "1971-10-12",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110681615",
+      "status": "non_eligible",
+      "reason": "West German Bremen state-election returns and commentary, not an Australian survey wave.",
+      "evidence": [
+        "Chancellor Brandt's coalition in Bonn gained a big boost with an unexpected victory for his Social Democratic Party in State elections in Bremen over the weekend.",
+        "The Social Democrats' national party manager, Mr Hans-Juergen Wischnewski, described the 55 per cent of votes given to the Social Democrats in the poll yesterday as a \"vote of confidence\""
+      ]
+    },
+    {
+      "id": "250211672",
+      "sourceYear": 1972,
+      "sourceDate": "1972-02-28",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/250211672",
+      "status": "non_eligible",
+      "reason": "Campaign commentary invoking unspecified polls without a voting share, sample, date or question; the DLP matter itself concerns Senate support for legislation, not an electorate measure.",
+      "evidence": [
+        "The Federal Leader, Senator Gair, said that unless the Government intervened in the amalgamation of a group of metal trades unions, the DLP would vote in the Senate to defeat the new industrial relations legislation.",
+        "Recent polls show that, without strong DLP support, the Government would be in real danger of defeat at this year's Federal election."
+      ]
+    },
+    {
+      "id": "102010424",
+      "sourceYear": 1972,
+      "sourceDate": "1972-10-25",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/102010424",
+      "status": "non_eligible",
+      "reason": "A letter writer's unsourced and unquantified popularity jibe, not a reproducible poll reading.",
+      "evidence": [
+        "Sir, - Perhaps the. Prime Minister's marginal increase in popularity in recent so-called public opinion polls (for which he seems to claim personal kudos), should also be \"seasonally adjusted\"."
+      ]
+    },
+    {
+      "id": "110618412",
+      "sourceYear": 1972,
+      "sourceDate": "1972-11-02",
+      "date_basis": "publication date plus printed relative fieldwork: last Saturday; no exact fieldwork day asserted here",
+      "url": "https://trove.nla.gov.au/newspaper/article/110618412",
+      "status": "eligible_candidate",
+      "reason": "Scoped party-commissioned Eden-Monaro candidate/first-preference evidence, not a national poll. It supplies the sponsor, pollster, towns, collection procedure and relative fieldwork day, but only an ordering and qualitative changes rather than numerical party shares. No missing shares or sample size can be supplied.",
+      "measure": "Eden-Monaro hypothetical-election first-preference ordering",
+      "evidence": [
+        "The Australian Labor Party would have won the seat of EdenMonaro on first preferences if an election had been held last weekend, according to an opinion poll survey.",
+        "The poll was conducted for the ALP by Independent Opinion Polls Ltd.",
+        "A poll spokesman, Mr David Lowrey, said shoppers m Cooma, Queanbeyan and Goulburn had been asked last Saturday to make their voting preferences on a card and drop it into a sealed box.",
+        "The poll showed the Libera! Party would have come second with a greatly reduced vote on the 1969 figures. Country Party support had ? come mainly from the Liberal vote."
+      ],
+      "lead": "Retain only as a local ALP-first, Liberal-second poll with ALP sponsorship and Independent Opinion Polls Ltd attribution; not a national wave or a numerical share vector."
+    },
+    {
+      "id": "110751681",
+      "sourceYear": 1973,
+      "sourceDate": "1973-10-11",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110751681",
+      "status": "non_eligible",
+      "reason": "British conference commentary and British party polling only.",
+      "evidence": [
+        "Long a minority third party in British politics, the Liberals are now running neck and neck with the two big parties in latest opinion polls."
+      ]
+    },
+    {
+      "id": "131695386",
+      "sourceYear": 1973,
+      "sourceDate": "1973-11-30",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/131695386",
+      "status": "non_eligible",
+      "reason": "British polls and actual by-election returns, with no Australian survey measure.",
+      "evidence": [
+        "In the four by-elections this month Labour gained 19.6% of all votes cast &bull; compared with 39.1% for the Government and 30.9% for the Liberals.",
+        "Opinion polls taken before this month's by-elections, showing Labour support hovering between 34% and 39%, a tew percentage points ahead of the Government and the Liberals, are not much comfort for the parly."
+      ]
+    },
+    {
+      "id": "250274729",
+      "sourceYear": 1974,
+      "sourceDate": "1974-02-11",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/250274729",
+      "status": "non_eligible",
+      "reason": "British voting-intention figures, not Australian evidence.",
+      "evidence": [
+        "Meanwhile the ruling Conservative Party, 'has been boosted by a public opinion poll giving them an almost 8% lead over the Labor Party.",
+        "The latest opinion poll has given the Conservatives 44.9% of the ( vote and Labor 37.2%,"
+      ]
+    },
+    {
+      "id": "282284088",
+      "sourceYear": 1974,
+      "sourceDate": "1974-05-10",
+      "date_basis": "publication date plus printed relative fieldwork: Tuesday/this week and last Tuesday/Wednesday; no fieldwork day normalised beyond the printed wording",
+      "url": "https://trove.nla.gov.au/newspaper/article/282284088",
+      "status": "eligible_candidate",
+      "reason": "Scoped ALP-sponsored Goulburn and Queanbeyan candidate-preference poll within Eden-Monaro, with city-specific shares and interviews. It is neither a national all-voter wave nor a preferred-PM pair. The final OCR renders interview and interviewer counts as 27(1 and 2(1, so those damaged values must remain verbatim rather than being silently corrected.",
+      "measure": "city-scoped hypothetical-election candidate support",
+      "evidence": [
+        "A public opinion poll conducted by the Labor Party in Queanbeyan and Goulburn shows the ALP candidate for Eden-Monaro, Bob Whan, has almost 60% support.",
+        "But the poll, conducted on Tuesday this week showed a swing away from Labor by the \"older voter'! with main support coming from the younger residents.",
+        "In Goulburn Mr. Whan would have polled 59.7%; the combined Liberal Country Party vote would have totalled 36% with 4.3% of the voters being undecided, or showing a preference for one of the minor parties.",
+        "in Queanbeyan Mr. Whan was favoured by 58.9% and the Liberal-Countrv Parties by 36.7%.",
+        "The survey was conducted this week by a group of social scientists t it s u [) p o r t o f t h e Australian Labor Parly, lit Queanbeyan 27(1 interviews were conducted by 2(1 interviewers nd 208 in Goulburn bv 12 persons."
+      ],
+      "lead": "Goulburn: Whan 59.7, combined Liberal/Country 36, undecided-or-minor 4.3. Queanbeyan: Whan 58.9, Liberal-Country 36.7. City cohorts only; interview-count OCR is damaged and no national inference or age-share vector is warranted."
+    },
+    {
+      "id": "250552639",
+      "sourceYear": 1974,
+      "sourceDate": "1974-05-17",
+      "date_basis": "publication-only; poll fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/250552639",
+      "status": "eligible_candidate",
+      "reason": "Two distinct Australian pre-election readings are printable as scoped raw evidence: an otherwise unidentified poll's Labor/coalition/DLP/Australia Party figures, and a separate poll explicitly based on 25 marginal electorates. The national-scope poll's printed shares total 102 per cent and the marginal-seat poll is not national; neither may be silently repaired or merged. The 1972 result elsewhere in the article is an actual election return, not a poll wave.",
+      "measure": "federal voting intention, plus a separate marginal-electorate poll and flow-based estimates",
+      "evidence": [
+        "Now one opinion poll gives Labor 52% of the vote, with 46% for the Liberal and Country Parties, 1% for the DLP and 3% for the new centrist Australia Party.",
+        "After distribution of preferences experts here expect this would give Labor 52% of the vote.",
+        "Another poll of 25 marginal electorates gave 52.3% support to Labor, 41.9% for the Opposition coalition, and 2.7% and 2.1% for the DLP and Australia Parties.",
+        "Distribution of the preferences a c. c o r d i n g to established votingpatterns would give Labor 54.2% of the vote and the Liberal and Country Parties 45.46% in this poll."
+      ],
+      "lead": "Unidentified poll: Labor 52, Liberal/Country 46, DLP 1, Australia Party 3, printed as-is despite sum 102. Separate 25-marginal-electorate poll: Labor 52.3, coalition 41.9, DLP 2.7, Australia Party 2.1; preserve both that order and its marginal-seat scope. Preference-distribution statements remain derived commentary, not extra poll questions."
+    },
+    {
+      "id": "136991214",
+      "sourceYear": 1974,
+      "sourceDate": "1974-10-14",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/136991214",
+      "status": "non_eligible",
+      "reason": "Speculation about a hypothetical poll threshold for forcing an election, not an observed poll reading.",
+      "evidence": [
+        "It actually is a pretty terrifying prospect, unless Mr Snedden simply means that when the publicopinion polls show the Labor Government with less than a certain percentage of public support (a level which would absolutely guarantee an Opposition election victory) that would be the time to act."
+      ]
+    },
+    {
+      "id": "110790980",
+      "sourceYear": 1974,
+      "sourceDate": "1974-12-04",
+      "date_basis": "1974 publication of a secondary retrospective explicitly discussing the 1954 context; 1954 poll fieldwork day not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/110790980",
+      "status": "eligible_candidate",
+      "reason": "A historical one-sided House voting-intention lead: the reviewed book reports that polling before the 1954 election assigned Labor a probable 52 per cent. This 1974 review must not be dated as a 1974 wave, but the one-sided 1954 reading can be checked against the contemporaneous 1954 corpus without inventing a counterparty, pollster or exact fieldwork day.",
+      "measure": "retrospective one-sided ALP House vote estimate for the 1954 context",
+      "evidence": [
+        "In the Senate elections of 1953, it gained 50.6 per cent of the votes, and by 1954 had won five seats from the Liberals in by-elections.",
+        "A public-opinion poll had assigned to Labor a probable 52 per cent of the votes for the next House of Representatives elec- tion."
+      ],
+      "lead": "Historical raw lead only: probable ALP 52 per cent for the next House election in the 1954 context. Verify against contemporaneous sources before deciding whether an existing 1954 wave already represents it."
+    },
+    {
+      "id": "262508403",
+      "sourceYear": 1975,
+      "sourceDate": "1975-03-27",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/262508403",
+      "status": "non_eligible",
+      "reason": "Israeli politician-popularity polling, outside Australian scope.",
+      "evidence": [
+        "The popularity of the Prime Minister/Yitzhak Rabin, has dropped considerably in the last six months; according ,to a public .opinion poll conducted for Haaretz.",
+        "Last September, 64.8% were in favour- of the Prime Minister, in February, 1975; only 32.2% were in favour of him,."
+      ]
+    },
+    {
+      "id": "116338405",
+      "sourceYear": 1975,
+      "sourceDate": "1975-03-17",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/116338405",
+      "status": "non_eligible",
+      "reason": "British party and Thatcher/Wilson popularity polling, not Australian evidence.",
+      "evidence": [
+        "Mrs Thatcher, the Leader . of ' ,'the Conservative Party, had a 10 per cent higher personal popularity than Mr.;\\Vilson, the Leader of the Labour. Party, in a poll by Louis Harris International published last week.",
+        "The Conservative Party had a popularity 8 per cent Higher than the Labour Party*"
+      ]
+    },
+    {
+      "id": "251042558",
+      "sourceYear": 1975,
+      "sourceDate": "1975-04-11",
+      "date_basis": "publication-only; poll fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/251042558",
+      "status": "eligible_candidate",
+      "reason": "Raw Australian leader-popularity readings from an unnamed latest poll: Whitlam 46 per cent, up seven, and Fraser 38 per cent. They are not automatically a preferred-PM question or net approval because the actual question is not printed. The article gives no party-vote shares, only directions for Labor and the Opposition.",
+      "measure": "leader personal-popularity ratings, not adjudicated preferred-PM",
+      "evidence": [
+        "The Federal Labor Government would win again if an election were held in Australia now, the latest public opinion poll shows.",
+        "The personal popularity &bull; of the Prime Minister, Mr Whitlam, has risen 7 percent to 46 percent.",
+        "The new Opposition Leader, Mr Fraser, rates only 38 percent.",
+        "The overall . figure for Labor is up and for the Opposition it is down."
+      ],
+      "lead": "Whitlam personal popularity 46 (reported seven-point rise), Fraser 38; retain as raw leader-popularity evidence with no inferred net approval, preferred-PM question or party-share vector."
+    },
+    {
+      "id": "102188493",
+      "sourceYear": 1975,
+      "sourceDate": "1975-11-28",
+      "date_basis": "publication date plus printed relative fieldwork: last weekend; no exact fieldwork day asserted",
+      "url": "https://trove.nla.gov.au/newspaper/article/102188493",
+      "status": "eligible_candidate",
+      "reason": "Nationwide Gallup voting intention with sample and printed relative fieldwork: coalition 51, Labor 42, interviewed 1,027. Gallup is retained as printed, not silently relabelled Morgan. The 47/43 expected-winner split is a separate expectation measure, not voting intention, and the 17-point change-of-mind figure belongs to the duplicate article 102188299 rather than being inserted here.",
+      "measure": "national federal voting intention plus separately labelled expected-winner result",
+      "evidence": [
+        "The latest Gallup opinion poll indicates a strong swing to the Liberal-Country Party coalition after the dismissal of the former Prime Minister, Mr Whitlam.",
+        "The poll gives the coalition 51 per cent of the vote against Labor's 42 per cent.",
+        "The poll was taken nation-wide last weekend. In contrast to their voting intentions, most of the 1,027 people interviewed thought Labor would win the elec tion.",
+        "Those who thought Labor would win were 47 per cent, compared with 43 per cent who thought the coalition would win.",
+        "But Labor's 42 per cent of voting support was down 2 per cent on the Gallup poll result obtained just before Mr Whitlara was dismissed.",
+        "The coalition's popularity Jumped 3 per cent in the same period."
+      ],
+      "lead": "Gallup nationwide last-weekend poll: coalition 51, Labor 42; n=1,027. Expected winner: Labor 47, coalition 43, kept separate from vote intention. Use printed 'last weekend', not an invented exact fieldwork date."
+    },
+    {
+      "id": "102188299",
+      "sourceYear": 1975,
+      "sourceDate": "1975-11-28",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/102188299",
+      "status": "duplicate/already_represented",
+      "reason": "Same-day report of the identical 51/42 latest poll represented by 102188493, not an independent wave. Its additional 17 per cent possible change-of-mind statement is a softness qualification on that poll, not a new voting series.",
+      "representedBy": "102188493",
+      "evidence": [
+        "Mr Fraser also had a boost today from the latest opinion poll, confirming a poll trend reported earlier in the week.",
+        "The poll indicated a vote of 51 per cent for the coalition and 42 per cent for Labor although 17 per cent indicated that they could change their muds."
+      ]
+    },
+    {
+      "id": "102186701",
+      "sourceYear": 1975,
+      "sourceDate": "1975-11-20",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/102186701",
+      "status": "non_eligible",
+      "reason": "New Zealand national-election polling, outside Australian scope.",
+      "evidence": [
+        "The latest nationwide public opinion poll shows the National Party is only 2 per cent ahead of the Labour Government. It had a lead of 13 per cent about a month ago."
+      ]
+    },
+    {
+      "id": "102189616",
+      "sourceYear": 1975,
+      "sourceDate": "1975-12-04",
+      "date_basis": "publication-only; poll fieldwork and sample not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/102189616",
+      "status": "eligible_candidate",
+      "reason": "Scoped NSW Senate voting intention: coalition 51.6 and ALP 45.5 among New South Welshpeople. This is raw state-cohort Senate evidence, not a national all-voter House wave. The article names neither pollster nor sample and supplies no exact fieldwork day.",
+      "measure": "NSW subgroup Senate voting intention",
+      "evidence": [
+        "Though theoretically a swing to Labor of 0.7 per cent would be enough to give Labor six Senate seats in NSW, the latest opinion poll indicated that 51.6 per cent of New South Welsh-men intend to vote for Liberal National Country Party Senate candidates as opposed to 45.5 per cent for the ALP."
+      ],
+      "lead": "NSW Senate cohort only: Liberal/National Country Party 51.6, ALP 45.5. Preserve its chamber and state base; no pollster, sample or missing share is inferred."
+    },
+    {
+      "id": "102189062",
+      "sourceYear": 1975,
+      "sourceDate": "1975-12-02",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/102189062",
+      "status": "non_eligible",
+      "reason": "Second-hand union-newspaper campaign claim with no poll figures, question or identifiable survey.",
+      "evidence": [
+        "Copies of the first edition of a union-produced election newspaper, the National Citizen, were distributed in Melbourne today, and the leading story said that top Liberal moves to dump Mr Fraser as party leader because of his declining popularity in the opinion polls had backfired."
+      ]
+    },
+    {
+      "id": "254809602",
+      "sourceYear": 1977,
+      "sourceDate": "1977-02-02",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/254809602",
+      "status": "non_eligible",
+      "reason": "A senator's qualitative electoral claim, alongside actual NSW and Tasmanian state-election victories, without a poll figure or usable wave identity.",
+      "evidence": [
+        "Support for Labor, as evidenced both in the opinion polls and in Labor's election victories in NSW and Tasmania, was climbing steadily and had not yet peaked"
+      ]
+    },
+    {
+      "id": "134398579",
+      "sourceYear": 1977,
+      "sourceDate": "1977-04-26",
+      "date_basis": "secondary 1977-04-26 publication citing The National Times 1977-03-14 and The Bulletin 1977-03-19; fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/134398579",
+      "status": "eligible_candidate",
+      "reason": "Two separately sourced raw poll readings. The National Times/printed-ALOP survey reports leader satisfaction and Liberal/Labor vote intention; The Bulletin/Roy Morgan Gallup report supplies one-sided Fraser and Whitlam approval. Satisfaction or approval must not be turned into a preferred-PM pair or net approval. The trailing Morgan voting-intention line is OCR-damaged and no Labor share should be reconstructed for it; the printed ALOP name is likewise not silently corrected.",
+      "measure": "leader satisfaction/approval and voting intention from two distinct reported polls",
+      "evidence": [
+        "National Times on March 14 printed the results of an ALOP survey which showed that 38% of the sample was satisfied with Fraser as PM and 42% was satisfied with Whitlam as Opposition leader; .47% intended to vote Liberal, 49% intended to vote Labor.",
+        "The Bulletin of March 19 published what the. Roy Morgan Gallup polls had to say. ' 39% of their goobies approved of Fraser, while: 34% approved of Whitlam."
+      ],
+      "lead": "Printed ALOP survey: Fraser satisfaction 38, Whitlam satisfaction 42; intended Liberal 47, Labor 49 (printed '; .47%' retained in evidence). Bulletin/Roy Morgan Gallup: Fraser approval 39, Whitlam approval 34. These are two different houses and measures, not one net-approval or preferred-PM table."
+    },
+    {
+      "id": "110854436",
+      "sourceYear": 1977,
+      "sourceDate": "1977-07-12",
+      "date_basis": "publication-only; current poll fieldwork not supplied, with printed three-month comparison",
+      "url": "https://trove.nla.gov.au/newspaper/article/110854436",
+      "status": "eligible_candidate",
+      "reason": "Age/Sydney Morning Herald leader-popularity/unpopularity readings among voters: Fraser 26/44 and Whitlam 29/41, including three-month movements. These are raw leader-favourability measures, not a preferred-PM pairing and not permission to invent an unprinted no-opinion denominator.",
+      "measure": "leader popularity and unpopularity among voters",
+      "evidence": [
+        "The survey, conducted by The \\ Age, Melbourne, and The Syd ney Morning Herald, showed Mr Fraser with a popularity of 26 per cent of voters, down three percentage points in the past three months. Mr Whitlam's popularity remained steady at 29 per cent.",
+        "According to the poll, Mr Fraser is unpopular with 44 per . cent - 2 per cent more than in March. Mr Whitlam is unpopular with 41 per cent - 3 per cent less than in March."
+      ],
+      "lead": "Fraser popular 26 (down three points) and unpopular 44 (up two since March); Whitlam popular 29 (steady) and unpopular 41 (down three since March). Keep popularity wording and voter base; do not infer preferred-PM."
+    },
+    {
+      "id": "131853615",
+      "sourceYear": 1978,
+      "sourceDate": "1978-05-17",
+      "date_basis": "publication-only; fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/131853615",
+      "status": "eligible_candidate",
+      "reason": "Scoped ANU Survey Research Centre feeling-thermometer evidence from 453 Canberra respondents, covering 13 public figures. It offers rankings and methodological identity, not national all-voter ratings or numerical thermometer scores. The party-sympathiser comment is likewise a scoped cohort observation, not a national party-base percentage.",
+      "measure": "Canberra-cohort political-figure feeling-thermometer ratings and rankings",
+      "evidence": [
+        "Senator Ryan and the Member for Fraser, Mr Fry, have topped a popularity poll conducted by the ANU Survey Research Centre.",
+        "According to the results of the poll, published in this month's ANU Reporter, the Prime Minister, Mr Fraser, the Deputy Prime Minister, Mr Anthony, and the former Federal Treasurer, Mr Lynch, generated the least favourable responses from the Canberra people surveyed.",
+        "The Leader of the Opposition, Mr Hayden, and the GovernorGeneral, Sir Zelman Cowen, rated among the most popular",
+        "Thirteen public figures were considered in the poll, which was taken from interviews with 453 people.",
+        "The ANU Reporter stated that a device known as a \"feeling thermometer\" was used to get an indication of feelings toward the national and local political fig ures."
+      ],
+      "lead": "Canberra-only, n=453, ANU feeling-thermometer ratings of 13 figures: Ryan/Fry top, Hayden/Cowen among most popular and Fraser/Anthony/Lynch least favourable. No numerical rating or national base is printed here."
+    },
+    {
+      "id": "110907988",
+      "sourceYear": 1978,
+      "sourceDate": "1978-09-09",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110907988",
+      "status": "non_eligible",
+      "reason": "British voting-intention polling only.",
+      "evidence": [
+        "An opinion poll in The Daily Express this week said 47 per cent of Britons would vote Conservative, and 45 per cent would vote Labour."
+      ]
+    },
+    {
+      "id": "110926639",
+      "sourceYear": 1978,
+      "sourceDate": "1978-12-02",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110926639",
+      "status": "non_eligible",
+      "reason": "Hayden's unsourced qualitative description of poll movement, without a reading or survey identity.",
+      "evidence": [
+        "Of Labor's party popularity, he said the opinion polls were encouraging. There had been an \"enormous\" swing to Labor since the December 1977, election."
+      ]
+    },
+    {
+      "id": "136980852",
+      "sourceYear": 1979,
+      "sourceDate": "1979-02-17",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/136980852",
+      "status": "non_eligible",
+      "reason": "British party support and Callaghan/Thatcher personal-following report, not Australian evidence.",
+      "evidence": [
+        "The newspaper reported that Mr Callaghan trailed the leader of the Opposition, Mrs Thatcher, in personal following and that the Conservative Party had 53 per cent support, the Labour Party 33 per cent and the Liberal Party II per cent."
+      ]
+    },
+    {
+      "id": "110939682",
+      "sourceYear": 1979,
+      "sourceDate": "1979-04-09",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110939682",
+      "status": "non_eligible",
+      "reason": "British voting intention and preferred-PM-style personality choice, outside Australian scope.",
+      "evidence": [
+        "It gave voting intentions as 54.5 per cent for the Tories, 33.5 per cent for Labour and 9 per cent for the Liberals.",
+        "The poll, carried out by Research Service Ltd, indicated that on per-sonality, 44.5 per cent of British voters still favoured Mr Callaghan, as Prime Minister, against 41.5 per cent for the Conservative Party lead-er, Mrs Thatcher."
+      ]
+    },
+    {
+      "id": "110945809",
+      "sourceYear": 1979,
+      "sourceDate": "1979-05-13",
+      "date_basis": "publication date with source described as The National Times 'this week'; fieldwork not supplied",
+      "url": "https://trove.nla.gov.au/newspaper/article/110945809",
+      "status": "eligible_candidate",
+      "reason": "ANOP multi-candidate best-Prime-Minister question with n=1,800 and full named shares, plus a coalition-voter subgroup reading for Hawke. This is a multi-candidate best-PM/party-leader choice, not a two-person preferred-PM pair or job-approval table. Wran and Peacock are included, so reducing it to Hawke versus the incumbent would destroy the question context.",
+      "measure": "multi-candidate best-Prime-Minister choice, national sample and coalition-voter subgroup",
+      "evidence": [
+        "The Prime Minister, Mr Fraser, has run fourth in an opinion poll designed to find out who Australians think would make the best Prime Minister.",
+        "Details of the ANOP poll, published in The National Times this week show that 31 per cent of the 1,800 polled favour the president of the ACTU, Mr Hawke, as Prime Minister.",
+        "Nearly 20 per cent of LiberalNational, Country Party voters think Mr Hawke would be the best Prime Minister.",
+        "Mr Hawkc was distantly followed by the NSW Premier, Mr Wran, with 17 per cent; the Minister for Foreign Affairs, Mr Peacock, 16 per cent; the Prime Minister, Mr Fraser, 12 per cent; and Federal Labor Opposition Leader, Mr Hayden, 11 per cent."
+      ],
+      "lead": "ANOP best-PM question, n=1,800: Hawke 31, Wran 17, Peacock 16, Fraser 12, Hayden 11. Separately, nearly 20 per cent of Liberal-National/Country Party voters chose Hawke; that subgroup is not an all-voter share. No forced two-candidate preferred-PM pair."
+    },
+    {
+      "id": "110953758",
+      "sourceYear": 1979,
+      "sourceDate": "1979-06-25",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/110953758",
+      "status": "non_eligible",
+      "reason": "British Gallup vote intention and Budget-attitude polling, not Australian evidence.",
+      "evidence": [
+        "The Gallup survey, published in The Daily Telegraph, showed that the Government, after defeating the Labour Party in the May 3 general election with a lead of 7 per cent, now trails Labour in popularity by 1.5 per Cent.",
+        "And 43.5 per cent said they would vote Labour if there was a general election tomorrow, while only 42 per cent said they would support the Conservatives again, with the remainder choosing other parties."
+      ]
+    },
+    {
+      "id": "259555158",
+      "sourceYear": 1979,
+      "sourceDate": "1979-07-11",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/259555158",
+      "status": "non_eligible",
+      "reason": "Partisan conference commentary giving qualitative poll trends and actual election results, not a reproducible poll wave.",
+      "evidence": [
+        "But that won't be the only influence, by a long shot. A Labor victory in 1980 is, of course, no foregone conclusion, though the rise in support for Labor in the opinion polls, the landslide in NSW, the results of the ACT vote . and the Grayndler by-election, and the anticipated swing in' Tasmania's snap election are strong evidence of electoral trends."
+      ]
+    },
+    {
+      "id": "259554813",
+      "sourceYear": 1979,
+      "sourceDate": "1979-08-08",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/259554813",
+      "status": "non_eligible",
+      "reason": "Queensland state-election commentary without figures; separate Senate-ticket discussion does not turn the state support statement into a federal poll reading.",
+      "evidence": [
+        "Opinion , polls show increased Labor support, though insufficient to overcome the gerrymander if the election due towards the end of 1980 were held now.",
+        "The Redcliffe by-election, one of two coming up, will show how that support is shaping."
+      ]
+    },
+    {
+      "id": "259554617",
+      "sourceYear": 1979,
+      "sourceDate": "1979-09-19",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/259554617",
+      "status": "non_eligible",
+      "reason": "South Australian state-election analysis: the 54 per cent pre-election Labor figure concerns the SA government and is followed by actual state-election returns, not federal voting intention.",
+      "evidence": [
+        "Labor lost office with a massive swing of nearly 13 per cent against it in the Adelaide metropolitan area.",
+        "When former premier Des Corcoran called the snap election just after the federal budget, everyone, including the Liberals, thought the Labor government would be returned. An opinion poll published then ' showed Labor support at 54 per cent, and the Labor campaigners were working on tactics to win the formerly marginal Liberal seat of Mt Gambier."
+      ]
+    },
+    {
+      "id": "262740019",
+      "sourceYear": 1979,
+      "sourceDate": "1979-10-05",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/262740019",
+      "status": "non_eligible",
+      "reason": "Israeli PORI voting intention with a registered-voter base, outside Australian scope; the 1977 Israeli result is likewise not an Australian election comparator.",
+      "evidence": [
+        "A PORI Institute poll, conducted at the request of the Ha’aretz newspaper, showed 18.1 percent of those surveyed would vote for Begin’s Likud party if elections were held, now.",
+        "The poll showed the Labor Party would receive 38,4 percent of the vote in an election now — 20.3 percentage points higher than the Likud.",
+        "Of the 1,200 registered voters. polled, 27.4 percent said they were undecided whom they would support."
+      ]
+    },
+    {
+      "id": "259552574",
+      "sourceYear": 1979,
+      "sourceDate": "1979-11-14",
+      "date_basis": "publication-only",
+      "url": "https://trove.nla.gov.au/newspaper/article/259552574",
+      "status": "non_eligible",
+      "reason": "Queensland National Party poll about Premier Bjelke-Petersen among swinging voters, not federal leadership or an Australian national cohort. The second strong-leader statement has no figure.",
+      "evidence": [
+        "Brisbane: An opinion poll by Bjelke-Petersen's own National Party has found that 79 per cent of swinging voters consider him too dictatorial. But, they say, his image as a strong leader is very high."
+      ]
+    }
+  ],
+  "summary": {
+    "totalTargetIds": 51,
+    "recordsAccountedFor": 51,
+    "statusCounts": {
+      "non_eligible": 35,
+      "duplicate/already_represented": 3,
+      "eligible_candidate": 12,
+      "unresolved": 1
+    },
+    "eligibleCandidateIds": [
+      "110436425",
+      "110618412",
+      "282284088",
+      "250552639",
+      "110790980",
+      "251042558",
+      "102188493",
+      "102189616",
+      "134398579",
+      "110854436",
+      "131853615",
+      "110945809"
+    ],
+    "duplicateAlreadyRepresentedIds": [
+      "294456986",
+      "251518053",
+      "102188299"
+    ],
+    "unresolvedIds": [
+      "250292499"
+    ],
+    "unaccountedIds": [],
+    "notes": [
+      "All dates attached to records are source publication dates unless a printed relative fieldwork clause or retrospective context is expressly named; no exact fieldwork day has been manufactured.",
+      "Eligible candidate status includes scoped raw and one-sided readings. It does not assert that a complete canonical wave can be built, and it does not turn local, Senate, party-base or Canberra cohorts into national all-voter estimates.",
+      "Generic Gallup labels remain Gallup. Only 134398579's explicitly printed Roy Morgan Gallup attribution is treated as Morgan; the Morgan friendship discussion in 250292499 is not a poll attribution.",
+      "Expected-winner, issue-attitude, legislative-vote and actual-election figures are distinguished from voting intention; leader popularity, satisfaction, approval and best-PM choices are not silently conflated with net approval or a two-person preferred-PM series.",
+      "Eligible records are leads for main to verify through the source builder, not poll-store imports. No raw poll store was written."
+    ]
+  }
+}

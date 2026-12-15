@@ -617,6 +617,18 @@
       }
     },
     {
+      "id": "trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
+      "title": "Fraser, Whitlam both tip victory",
+      "publisher": "Papua New Guinea Post-Courier",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
+      "local": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.html",
+      "sha256": "80f07efbc902083c9f726356e8d72aa4e8e02be3422396c121d97173a58a8f43",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
+        "sha256": "3fc7ec0fc6a566ad6fd3ab04446e2d6ce4c3daf996e90859476de4db32039c4f"
+      }
+    },
+    {
       "id": "trove-The-Canberra-Times-1971-08-31-110671548",
       "title": "Unravelling the riddles of the opinion polls",
       "publisher": "The Canberra Times",
@@ -629,6 +641,42 @@
       }
     },
     {
+      "id": "trove-The-Canberra-Times-1971-11-29-110690898",
+      "title": "PM's US visit did not affect polls greatly",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.html",
+      "sha256": "baa05f16cc2ced3059d2c6e96d69881ec61374c360b57052072cdccbc6f59a51",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
+        "sha256": "305e6e358f1df9a71c8cf1e266ab855b4c3b6afea0ffe1f864658f1e04d40221"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1972-02-28-101758911",
+      "title": "Support for Liberals slumps",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.html",
+      "sha256": "cc175feb2c0b5dde979750e3d8155492dacf34630c3607093243e7a162eca1f7",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
+        "sha256": "f8018e665404b0f8e43bafcbc8d108efc074a49485b0ab9576116eff88d22c4f"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1973-02-19-110698809",
+      "title": "Poll puts ALP another 1% ahead",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.html",
+      "sha256": "c2e54cd8b5a73fb2177e16de341b018f2f66e50a56dbfe933cde27dbd9327e0f",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
+        "sha256": "7153bac84c691ef30f75fa7ecd19c1fb7cd377b1cb19286847ed3a55e763bae5"
+      }
+    },
+    {
       "id": "trove-The-Canberra-Times-1973-04-20-136971420",
       "title": "ALP increases popularity",
       "publisher": "The Canberra Times",
@@ -638,6 +686,18 @@
       "pdf": {
         "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-04-20-136971420.pdf",
         "sha256": "fcbe4aaff13c519aa5dc65d36ddae024e6bf32b7816c0a75e01e7773ebc0dbf7"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1973-05-07-110708443",
+      "title": "Support for ALP down 2% since election",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.html",
+      "sha256": "5bd318acae176b4ce9c70bd1319ceecca6005113f062f162af85a1714a365436",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1973-05-07-110708443.pdf",
+        "sha256": "034040b4ea53682d0342a556142fbe9e986ffae9c8a59c9761e78e5c1220fec2"
       }
     },
     {
@@ -809,6 +869,18 @@
       }
     },
     {
+      "id": "trove-The-Canberra-Times-1985-12-30-118182189",
+      "title": "By-election embarrassing: Howard",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.html",
+      "sha256": "35c0ed63eba05ff74561fed7c747e99b5dad925fc6266c1620ab91cb94f442c5",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
+        "sha256": "ac5280b542af6b7f40629fb64265fed7a4c20e2e5fbf9f8517424f234b5a842d"
+      }
+    },
+    {
       "id": "trove-The-Canberra-Times-1987-03-29-136297561",
       "title": "Coalition support ignores reality",
       "publisher": "The Canberra Times",
@@ -876,6 +948,42 @@
       }
     },
     {
+      "id": "trove-The-Canberra-Times-1989-08-16-122276562",
+      "title": "Peacock popularity up",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.html",
+      "sha256": "361870aa718b1f63bc2073257c0deb9254c2fdd333f52617a13235de34f07224",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
+        "sha256": "cc023c20178e41b9ddebd4b258f855247fcdde9a93f5527eeae7c4e62a06450b"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-09-20-120853921",
+      "title": "Patience wears at talk of Christmas",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.html",
+      "sha256": "41f726749e1f811ff5066cca6e384a73f9a263dd2105044b5f7813d821f87ed8",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
+        "sha256": "a9a2f9cc8280d049cf7de6ccb7aeec9652f57935696fdcb757df3dbdba06cc4f"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-10-07-122090639",
+      "title": "Even struggle between parties — Poll Watch",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.html",
+      "sha256": "69ba65d6bc7a34502c0220bbd87695211f1f2b3f7f65c0f1b30b07d75635a171",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+        "sha256": "893c4bf3d8ae11b7f0acf32135c0c9d2583b6f13c82433ed5eb9bc91430e8c56"
+      }
+    },
+    {
       "id": "trove-The-Canberra-Times-1989-10-14-122092367|1989-10-09|Saulwick",
       "title": "Verified native-report excerpts — Saulwick, 1989-10-09",
       "publisher": "The Canberra Times",
@@ -893,6 +1001,54 @@
           "url": "https://trove.nla.gov.au/newspaper/article/122092367"
         }
       ]
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-10-21-122093891",
+      "title": "Hawke's fading popularity a problem facing the ALP",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.html",
+      "sha256": "44413c77e8d92932a70ae9f22113fc2e7fd7ae7d90d93232d96cbdc8d2dae7d6",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+        "sha256": "b402229b7b06ffcb79371adfa459b1692a9e3c5b61f25041190db53023fd0780"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-11-04-120857686",
+      "title": "Swimming against a tide of unfavourable opinion — Poll Watch",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.html",
+      "sha256": "b0e45b67820557e3a9048b29d5f7b2da8f23b2fe9897ccbcc5ed23d6880a75e3",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+        "sha256": "5abb8540853715d227862909c4d4a017781769b94902407880da05c7c476cfc0"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-11-15-120860034",
+      "title": "Government approval up",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.html",
+      "sha256": "d4a8a81167761207c7f4d7bc72c2557db82d727e5a0ada811d32668ff1cc46b0",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
+        "sha256": "5a9d2e921d75202b5084d1066e9ca718b2c13c15bbb6a2ffb1b3c3fa6e290540"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1989-12-02-120863946",
+      "title": "Labor looking good to win the Queensland election",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.html",
+      "sha256": "9b015159ec4f7576057f31578771a392a4b5c804de5007cd15f66a1ac67efe24",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
+        "sha256": "48731a754eafd514236a99ca2d184dabfe075ec689a11d2e08c368afda806149"
+      }
     },
     {
       "id": "trove-The-Canberra-Times-1989-12-16-120866974|1989-12-03|Morgan",
@@ -1017,6 +1173,18 @@
       }
     },
     {
+      "id": "trove-The-Canberra-Times-1992-01-15-118164139",
+      "title": "Morgan Gallup Poll",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-118164139-native.pdf",
+      "local": "data/historical-polls/reports/trove-118164139-voter-intents-transcript.html",
+      "sha256": "14c401dfe7d7b32482c3c5c1e8c49bf22dc4158c3fe96630d92230cb44439016",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-118164139-native.pdf",
+        "sha256": "00e14837e4425650237e297456403ca25e335114c37a5ad05d16b9edd9fe9dd3"
+      }
+    },
+    {
       "id": "trove-The-Canberra-Times-1992-06-20-126929912",
       "title": "Coalition ahead but Hewson slides: poll",
       "publisher": "The Canberra Times",
@@ -1038,6 +1206,66 @@
       "pdf": {
         "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-08-10-137171832.pdf",
         "sha256": "6a873fd9c58a728d4ebfc11395b6dee2906f31f380de10123ff5d8827c5114f8"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1992-09-12-126942162",
+      "title": "PM bounces back — or does he?",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.html",
+      "sha256": "bf361969d69188c4122710d55f9a97e4583300ef220296e7d21afe5d996c5f85",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
+        "sha256": "569e5a127ba36439afca7b8b1ff281f1293bc9c3fbb508dad3d850baaa1165f1"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1992-10-19-126949968",
+      "title": "Keating warns of pay losses",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.html",
+      "sha256": "8c71965c93797ee08f25ca63074718cfafb502ca0ed63b42b042f3a6f266f4e8",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
+        "sha256": "05cb1c64848647d0b07fc13ea0bc5b8abdf4ed2ff01ef3d92f177bc2f1517503"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1992-11-30-126958678",
+      "title": "Labor's support up again",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.html",
+      "sha256": "399fd98299e7acba7292fc40767f165242a81af71358258b5697ba9865645616",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
+        "sha256": "fad24cd7c3d4dd6b7a37fbd100b9ef8f9895bf024c46bf0d2e06c2139af42c20"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1993-01-25-126971578",
+      "title": "BRIEFING — ALP would win",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.html",
+      "sha256": "02645d7a9a7d402764cb8c0e537d28aafa252acbe3578721eae96a2f3d05ad43",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
+        "sha256": "08218ea2e0400a1bc5b31875cfa21f6b30a4a345a2e950567f966acfc791e35e"
+      }
+    },
+    {
+      "id": "trove-The-Canberra-Times-1993-02-08-126974562",
+      "title": "Labor holds popularity poll lead",
+      "publisher": "The Canberra Times",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
+      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.html",
+      "sha256": "39c826253b654ad41f69f9de8bfa15059ac91ec4ba7c6d464f18914bc7a9244b",
+      "pdf": {
+        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
+        "sha256": "13a5279f096061e682762654da74118a3b750465c7c5f447ad00b5a4b011e4f7"
       }
     },
     {
@@ -1109,9 +1337,8 @@
   "waves": [
     {
       "poll": {
-        "date": "1971-08-08",
+        "date": "1971-03-07",
         "firm": "ANOP",
-        "dateStart": "1971-08-07",
         "alp": 45,
         "lnp": 47,
         "grn": null,
@@ -1129,8 +1356,8 @@
           "oth": 2
         },
         "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
-        "sourceId": "historical:1972:1971-08-08:ANOP",
-        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceId": "historical:1972:1971-03-07:ANOP",
+        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
         "primary": "trove-The-Canberra-Times-1971-08-31-110671548",
@@ -1139,8 +1366,7 @@
         ],
         "reportedPublication": [
           "1971-08-31"
-        ],
-        "chronologyReview": "The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August."
+        ]
       }
     },
     {
@@ -2753,6 +2979,39 @@
     },
     {
       "poll": {
+        "date": "1985-12-15",
+        "firm": "Gallup",
+        "dateStart": "1985-12-07",
+        "alp": 50,
+        "lnp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 50,
+          "lnp": 40
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
+        "sourceId": "historical:1987:1985-12-15:Gallup",
+        "sum": 90,
+        "sourceNote": "By-election embarrassing: Howard, The Canberra Times, 1985-12-30; the displayed national voting intention and the figures quoted by that report. The source says the first two weekends of December 1985, which are 7–8 and 14–15 December. The final Sunday is the endpoint key; the source does not name Morgan Gallup or McNair Anderson. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1985-12-30-118182189",
+        "supplementary": [
+          "trove-The-Canberra-Times-1985-12-30-118182189"
+        ],
+        "reportedPublication": [
+          "1985-12-30"
+        ],
+        "chronologyReview": "The source says the first two weekends of December 1985, which are 7–8 and 14–15 December. The final Sunday is the endpoint key; the source does not name Morgan Gallup or McNair Anderson."
+      }
+    },
+    {
+      "poll": {
         "date": "1987-03-22",
         "firm": "Spectrum",
         "dateStart": "1987-03-21",
@@ -2921,6 +3180,76 @@
     },
     {
       "poll": {
+        "date": "1989-09-24",
+        "firm": "Morgan",
+        "dateStart": "1989-09-16",
+        "alp": 43.5,
+        "lnp": 42.5,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 4,
+        "sample": 2266,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 43.5,
+          "lnp": 42.5,
+          "dem": 10,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+        "sourceId": "historical:1990:1989-09-24:Morgan",
+        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-10-07-122090639",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-10-07-122090639"
+        ],
+        "reportedPublication": [
+          "1989-10-07"
+        ],
+        "chronologyReview": "Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim."
+      }
+    },
+    {
+      "poll": {
+        "date": "1989-10-08",
+        "firm": "Morgan",
+        "dateStart": "1989-09-30",
+        "alp": 45.8,
+        "lnp": 46.1,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2.1,
+        "sample": 1964,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 45.8,
+          "lnp": 46.1,
+          "dem": 6,
+          "oth": 2.1
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+        "sourceId": "historical:1990:1989-10-08:Morgan",
+        "sourceNote": "Hawke's fading popularity a problem facing the ALP, The Canberra Times, 1989-10-21; the displayed national voting intention and the figures quoted by that report. Printed discrete fieldwork days are 30 September–1 October and 7–8 October 1989; 8 October is only the final-day key, not a claim of continuous interviewing from 30 September. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-10-21-122093891",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-10-21-122093891"
+        ],
+        "reportedPublication": [
+          "1989-10-21"
+        ],
+        "chronologyReview": "Printed discrete fieldwork days are 30 September–1 October and 7–8 October 1989; 8 October is only the final-day key, not a claim of continuous interviewing from 30 September."
+      }
+    },
+    {
+      "poll": {
         "date": "1989-10-09",
         "firm": "Saulwick",
         "alp": 38,
@@ -2945,6 +3274,41 @@
           "1989-10-14"
         ],
         "chronologyReview": "Stated federal phone interviews on 2,4,9 October 1989; not an inferred continuous window. No raw or undecided split and no published 2PP are printed."
+      }
+    },
+    {
+      "poll": {
+        "date": "1989-10-22",
+        "firm": "Morgan",
+        "dateStart": "1989-10-14",
+        "alp": 41,
+        "lnp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 4,
+        "sample": 2614,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 41,
+          "lnp": 46,
+          "dem": 9,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+        "sourceId": "historical:1990:1989-10-22:Morgan",
+        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-11-04-120857686",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-11-04-120857686"
+        ],
+        "reportedPublication": [
+          "1989-11-04"
+        ],
+        "chronologyReview": "The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs."
       }
     },
     {
@@ -3208,6 +3572,33 @@
     },
     {
       "poll": {
+        "date": "1992-01-05",
+        "firm": "Morgan",
+        "dateStart": "1992-01-03",
+        "alp": 35,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 9,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-118164139-native.pdf",
+        "sourceId": "historical:1993:1992-01-05:Morgan",
+        "sourceNote": "Morgan Gallup Poll, The Canberra Times, 1992-01-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1992-01-15-118164139",
+        "supplementary": [
+          "trove-The-Canberra-Times-1992-01-15-118164139"
+        ],
+        "reportedPublication": [
+          "1992-01-15"
+        ]
+      }
+    },
+    {
+      "poll": {
         "date": "1992-06-07",
         "firm": "Morgan",
         "dateStart": "1992-05-30",
@@ -3448,6 +3839,419 @@
       }
     }
   ],
+  "enrichments": [
+    {
+      "cycle": "1972",
+      "date": "1971-11-15",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-month-key",
+      "responseBasis": {
+        "answeredBallots": 94,
+        "unansweredBallots": 6,
+        "undecidedFiled": false,
+        "note": "94% of ballots were answered; the unanswered residue is not relabelled as a printed undecided share"
+      },
+      "raw": {
+        "alp": 45,
+        "lnp": 45,
+        "dlp": 7,
+        "oth": 3
+      },
+      "sourceId": "historical-enrichment:1972:1971-11-15:Morgan:trove-The-Canberra-Times-1971-11-29-110690898",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-11-29-110690898.pdf",
+      "sourceNote": "PM's US visit did not affect polls greatly, The Canberra Times, 1971-11-29. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1971-11-29-110690898",
+        "supplementary": [
+          "trove-The-Canberra-Times-1971-11-29-110690898"
+        ],
+        "reportedPublication": [
+          "1971-11-29"
+        ]
+      }
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-02-15",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-month-key",
+      "responseBasis": {
+        "answeredBallots": 92,
+        "unansweredBallots": 8,
+        "undecidedFiled": false,
+        "note": "92% of ballots were answered; no 8% undecided value is inferred"
+      },
+      "raw": {
+        "alp": 49,
+        "lnp": 40,
+        "dlp": 7,
+        "oth": 4
+      },
+      "sourceId": "historical-enrichment:1972:1972-02-15:Morgan:trove-The-Canberra-Times-1972-02-28-101758911",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1972-02-28-101758911.pdf",
+      "sourceNote": "Support for Liberals slumps, The Canberra Times, 1972-02-28. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1972-02-28-101758911",
+        "supplementary": [
+          "trove-The-Canberra-Times-1972-02-28-101758911"
+        ],
+        "reportedPublication": [
+          "1972-02-28"
+        ]
+      }
+    },
+    {
+      "cycle": "1974",
+      "date": "1973-02-15",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-month-key",
+      "changes": {
+        "sample": 1770,
+        "und": 4,
+        "undBasis": "decided"
+      },
+      "sampleScope": {
+        "interviewedPeople": 2073,
+        "electors": 1770
+      },
+      "raw": {
+        "lnp": 40,
+        "dlp": 4,
+        "oth": 5,
+        "und": 4
+      },
+      "sourceId": "historical-enrichment:1974:1973-02-15:Morgan:trove-The-Canberra-Times-1973-02-19-110698809",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1973-02-19-110698809.pdf",
+      "sourceNote": "Poll puts ALP another 1% ahead, The Canberra Times, 1973-02-19. Direct source evidence attached to the already represented wave; no duplicate wave is created. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1973-02-19-110698809",
+        "supplementary": [
+          "trove-The-Canberra-Times-1973-02-19-110698809",
+          "trove-The-Canberra-Times-1973-05-07-110708443"
+        ],
+        "reportedPublication": [
+          "1973-02-19",
+          "1973-05-07"
+        ]
+      }
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-12-02",
+      "firm": "ANOP",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-anop-wave",
+      "published2pp": {
+        "alp": 49,
+        "lnp": 51
+      },
+      "raw": {},
+      "sourceId": "historical-enrichment:1977:1977-12-02:ANOP:trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431.pdf",
+      "sourceNote": "Fraser, Whitlam both tip victory, Papua New Guinea Post-Courier, 1977-12-09. The report says the earlier National Times ANOP poll gave the Coalition Government a 51–49 preferred-vote lead. Therefore ALP 49/LNP 51, not ALP 51/LNP 49. This direct reading is stored separately from the existing model-implied 49.6/50.4. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431",
+        "supplementary": [
+          "trove-Papua-New-Guinea-Post-Courier-1977-12-09-250325431"
+        ],
+        "reportedPublication": [
+          "1977-12-09"
+        ]
+      }
+    },
+    {
+      "cycle": "1990",
+      "date": "1989-08-06",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "printed-single-weekend",
+      "changes": {
+        "sample": 1144
+      },
+      "fieldwork": {
+        "start": "1989-08-05",
+        "end": "1989-08-06",
+        "basis": "printed 5–6 August single weekend"
+      },
+      "raw": {
+        "alp": 43,
+        "lnp": 45
+      },
+      "sourceId": "historical-enrichment:1990:1989-08-06:Morgan:trove-The-Canberra-Times-1989-08-16-122276562",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-08-16-122276562.pdf",
+      "sourceNote": "Peacock popularity up, The Canberra Times, 1989-08-16. Single-weekend n=1,144 with Liberal 38 and National 7 components keyed in the research supplement; no Other remainder is inferred. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-08-16-122276562",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-08-16-122276562"
+        ],
+        "reportedPublication": [
+          "1989-08-16"
+        ]
+      }
+    },
+    {
+      "cycle": "1990",
+      "date": "1989-09-06",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-rolling-midpoint",
+      "changes": {
+        "alp": 43.5
+      },
+      "fieldwork": {
+        "days": [
+          "1989-09-02",
+          "1989-09-09"
+        ],
+        "basis": "printed discrete Saturdays"
+      },
+      "raw": {
+        "alp": 43.5,
+        "lnp": 45
+      },
+      "sourceId": "historical-enrichment:1990:1989-09-06:Morgan:trove-The-Canberra-Times-1989-09-20-120853921",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-09-20-120853921.pdf",
+      "sourceNote": "Patience wears at talk of Christmas, The Canberra Times, 1989-09-20. Direct 43.5/45 reading supplies half-point ALP precision to the existing rounded 43/45 2–9 September wave; it is not another poll Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-09-20-120853921",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-09-20-120853921"
+        ],
+        "reportedPublication": [
+          "1989-09-20"
+        ]
+      }
+    },
+    {
+      "cycle": "1990",
+      "date": "1989-11-01",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-rolling-midpoint",
+      "changes": {
+        "sample": 2499
+      },
+      "fieldwork": {
+        "days": [
+          "1989-10-28",
+          "1989-10-29",
+          "1989-11-04",
+          "1989-11-05"
+        ],
+        "basis": "printed October 28–29 and November 4–5 weekends"
+      },
+      "detailOnly": [
+        "dem"
+      ],
+      "raw": {
+        "alp": 43,
+        "lnp": 42
+      },
+      "sourceId": "historical-enrichment:1990:1989-11-01:Morgan:trove-The-Canberra-Times-1989-11-15-120860034",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-15-120860034.pdf",
+      "sourceNote": "Government approval up, The Canberra Times, 1989-11-15. n=2,499 and Democrats 10 are exact. Others is retained as OCR 'S per cent', unresolved and null; no Other 5 is supplied from the previous poll or a residual. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-11-15-120860034",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-11-15-120860034"
+        ],
+        "reportedPublication": [
+          "1989-11-15"
+        ]
+      }
+    },
+    {
+      "cycle": "1990",
+      "date": "1989-11-15",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-rolling-midpoint",
+      "changes": {
+        "sample": 2167
+      },
+      "fieldwork": {
+        "start": "1989-11-11",
+        "end": "1989-11-18",
+        "basis": "printed November 11–18 span"
+      },
+      "detailOnly": [
+        "dem"
+      ],
+      "raw": {
+        "alp": 43,
+        "lnp": 45
+      },
+      "sourceId": "historical-enrichment:1990:1989-11-15:Morgan:trove-The-Canberra-Times-1989-12-02-120863946",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-12-02-120863946.pdf",
+      "sourceNote": "Labor looking good to win the Queensland election, The Canberra Times, 1989-12-02. n=2,167 and Democrats 8 are directly printed; the unprinted Other remainder is not inferred from the legacy combined 12 Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1989-12-02-120863946",
+        "supplementary": [
+          "trove-The-Canberra-Times-1989-12-02-120863946"
+        ],
+        "reportedPublication": [
+          "1989-12-02"
+        ]
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1992-08-26",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-wave-late-august",
+      "published2pp": {
+        "alp": 51,
+        "lnp": 49
+      },
+      "raw": {
+        "alp": 39.5,
+        "lnp": 42
+      },
+      "sourceId": "historical-enrichment:1993:1992-08-26:Morgan:trove-The-Canberra-Times-1992-09-12-126942162",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-09-12-126942162.pdf",
+      "sourceNote": "PM bounces back — or does he?, The Canberra Times, 1992-09-12. Direct late-August Morgan 51/49 published 2PP attached to the existing 39.5/42 primary wave; no model implication or new wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1992-09-12-126942162",
+        "supplementary": [
+          "trove-The-Canberra-Times-1992-09-12-126942162"
+        ],
+        "reportedPublication": [
+          "1992-09-12"
+        ]
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1992-10-07",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-wave-early-october",
+      "published2pp": {
+        "alp": 49,
+        "lnp": 51
+      },
+      "raw": {
+        "alp": 41,
+        "lnp": 44
+      },
+      "sourceId": "historical-enrichment:1993:1992-10-07:Morgan:trove-The-Canberra-Times-1992-10-19-126949968",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-10-19-126949968.pdf",
+      "sourceNote": "Keating warns of pay losses, The Canberra Times, 1992-10-19. Direct early-October Morgan 49/51 published 2PP on the existing 41/44 primary wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1992-10-19-126949968",
+        "supplementary": [
+          "trove-The-Canberra-Times-1992-10-19-126949968"
+        ],
+        "reportedPublication": [
+          "1992-10-19"
+        ]
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1992-11-18",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-rolling-midpoint",
+      "changes": {
+        "sample": 3245
+      },
+      "published2pp": {
+        "alp": 53,
+        "lnp": 47
+      },
+      "fieldwork": {
+        "start": "1992-11-14",
+        "end": "1992-11-22",
+        "basis": "printed 14–15 and 21–22 November weekends"
+      },
+      "raw": {
+        "alp": 45.5,
+        "lnp": 40.5
+      },
+      "sourceId": "historical-enrichment:1993:1992-11-18:Morgan:trove-The-Canberra-Times-1992-11-30-126958678",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1992-11-30-126958678.pdf",
+      "sourceNote": "Labor's support up again, The Canberra Times, 1992-11-30. The existing 18 November rolling midpoint is retained; literal fieldwork ended 22 November. Do not insert a second wave at 22 November. Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1992-11-30-126958678",
+        "supplementary": [
+          "trove-The-Canberra-Times-1992-11-30-126958678"
+        ],
+        "reportedPublication": [
+          "1992-11-30"
+        ]
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-01-09",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-early-january-wave",
+      "published2pp": {
+        "alp": 51,
+        "lnp": 49
+      },
+      "raw": {},
+      "sourceId": "historical-enrichment:1993:1993-01-09:Morgan:trove-The-Canberra-Times-1993-01-25-126971578",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-01-25-126971578.pdf",
+      "sourceNote": "BRIEFING — ALP would win, The Canberra Times, 1993-01-25. Direct first-Morgan-poll-of-the-year 51/49 2PP attached to the existing early-January wave; the source prints no exact fieldwork day Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1993-01-25-126971578",
+        "supplementary": [
+          "trove-The-Canberra-Times-1993-01-25-126971578"
+        ],
+        "reportedPublication": [
+          "1993-01-25"
+        ]
+      }
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-01-27",
+      "firm": "Morgan",
+      "kind": "same-wave-enrichment",
+      "dateBasis": "existing-rolling-midpoint",
+      "changes": {
+        "sample": 2513
+      },
+      "published2pp": {
+        "alp": 52.5,
+        "lnp": 47.5
+      },
+      "fieldwork": {
+        "start": "1993-01-23",
+        "end": "1993-01-31",
+        "basis": "printed 23–24 and 30–31 January weekends"
+      },
+      "detailOnly": [
+        "dem"
+      ],
+      "raw": {
+        "alp": 43.5,
+        "lnp": 42,
+        "dem": 4.5,
+        "oth": 10
+      },
+      "sourceId": "historical-enrichment:1993:1993-01-27:Morgan:trove-The-Canberra-Times-1993-02-08-126974562",
+      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1993-02-08-126974562.pdf",
+      "sourceNote": "Labor holds popularity poll lead, The Canberra Times, 1993-02-08. Published 52.5/47.5 2PP, n=2,513, Democrats 4.5 and Others 10 belong to the existing 43.5/42 rolling wave keyed 27 January; literal fieldwork ended 31 January, not a new wave Existing model-implied values remain distinct from directly published evidence. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+      "evidence": {
+        "primary": "trove-The-Canberra-Times-1993-02-08-126974562",
+        "supplementary": [
+          "trove-The-Canberra-Times-1993-02-08-126974562"
+        ],
+        "reportedPublication": [
+          "1993-02-08"
+        ]
+      }
+    }
+  ],
   "excluded": [
     {
       "sourceId": "nla.obj-1617370667 (issue OCR nla.obj-1336596040)",
@@ -3496,6 +4300,96 @@
       "date": "2004-09-07",
       "firm": "Galaxy",
       "reason": "‘Today’s’ supplies only 7 September publication; no fieldwork or sample. Other 15 was a residual and stays null."
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-08-26",
+      "firm": "Morgan",
+      "reason": "Direct 19–26 August report (46/43/DLP 6/Others 5 including Australia Party 2, n=1,885, 6% unmarked) conflicts with the existing mirror's 43/46 August row. Exact fieldwork identifies the source account but does not make the conflicting figure another wave; preserve both accounts without merging or overwriting.",
+      "sources": [
+        "trove-The-Canberra-Times-1972-09-08-102003260"
+      ]
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-09-15",
+      "firm": "ANOP",
+      "reason": "Post-Budget ANOP 52/40 is a distinct direct national account, but only the two majors are printed and the report gives no exact fieldwork day or sample. Kept as raw month evidence, not a normal historical wave.",
+      "sources": [
+        "trove-The-Canberra-Times-1972-09-12-102003633"
+      ]
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-09-15",
+      "firm": "Morgan",
+      "reason": "Direct September 46/45/DLP 5/Others 4 incl Australia Party 2 and 5% unmarked conflicts with the legacy mirror 45/46 and retrospective Other 4.5. Kept as a fully quoted conflict account and a note on the raw row; no cell is silently replaced.",
+      "sources": [
+        "trove-The-Canberra-Times-1972-10-09-102007983"
+      ]
+    },
+    {
+      "cycle": "1972",
+      "date": "1972-10-15",
+      "firm": "ANOP",
+      "reason": "End-of-October ANOP 50/Coalition 42 is directly evidenced, but no exact fieldwork day, sample or minor-party slate is printed. Retained as a raw majors-only month observation, excluded from regular historical-wave insertion.",
+      "sources": [
+        "trove-The-Canberra-Times-1972-11-14-110620248"
+      ]
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-03-22",
+      "firm": "Morgan",
+      "reason": "The report uses approval rating/popularity for ALP 49 and Liberal-Country 44 although it also says the Government would retain office. It does not print an unambiguous voting-intention question, so the fieldwork is retained but the cells are not verified as federal primary VI or inserted as a regular wave.",
+      "sources": [
+        "trove-The-Canberra-Times-1975-04-02-116340727"
+      ]
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-11-11",
+      "firm": "Morgan",
+      "reason": "Editorial report of a Gallup poll 'just before' the 11 November dismissal gives ALP 44/L-NCP 48 but no exact polling day, sample or full slate. Event-relative timing alone does not establish a regular-wave date or a distinct wave from nearby Morgan polls.",
+      "sources": [
+        "trove-The-Canberra-Times-1975-11-15-102185897"
+      ]
+    },
+    {
+      "cycle": "1975",
+      "date": "1975-11-26",
+      "firm": "Morgan",
+      "reason": "The 29 November commentary says a Gallup poll 'on Wednesday' moved Labor 47 to 44 and Liberal-NCP 43 to 46, but the report does not establish fieldwork dates or a full national slate. Do not turn the publication week's Wednesday into a proven measured wave.",
+      "sources": [
+        "trove-The-Canberra-Times-1975-11-29-102188641"
+      ]
+    },
+    {
+      "cycle": "1977",
+      "date": "1977-11-13",
+      "firm": "Morgan",
+      "reason": "The report corroborates the existing published 51/49 2PP and gives Labor 45/L-NCP 40/Democrats 7/DLP 4/Australia Party 1/Others 3. The existing row instead exposes Democrats 8 and Others 3; retain the direct split as conflict/provenance evidence rather than rewriting lanes by combining AP with Democrats or Other.",
+      "sources": [
+        "trove-The-Canberra-Times-1977-11-23-110879239"
+      ]
+    },
+    {
+      "cycle": "1980",
+      "date": "1979-08-20",
+      "firm": "Morgan",
+      "reason": "The 20 August editorial gives latest Gallup Labor 48 with a seven-point lead, hence L-NCP 41 by the printed comparison, but supplies no polling day, fieldwork span, sample or full slate. Publication day is editorial timing, not an established wave date.",
+      "sources": [
+        "trove-The-Canberra-Times-1979-08-20-110576294"
+      ]
+    },
+    {
+      "cycle": "1980",
+      "date": "1980-10-09",
+      "firm": "Morgan",
+      "reason": "The saved official report does not print the proposed Labour 51/LCP 42/Others 7 primary slate. It prints Morgan two-party-preferred Labor 53, separately reported don't-know 8 and Australian Democrats 5 only. No primary result can be reconstructed from those measures.",
+      "sources": [
+        "trove-The-Canberra-Times-1980-10-09-125626515"
+      ]
     },
     {
       "cycle": "1983",
@@ -3607,6 +4501,15 @@
     },
     {
       "cycle": "1987",
+      "date": "1986-07-15",
+      "firm": "Gallup",
+      "reason": "The first-fortnight report supports a raw month reading only. Exact fieldwork day, sample and the ten unprinted points are missing, and generic Gallup is not relabelled Morgan Gallup or McNair Anderson for a regular historical row.",
+      "sources": [
+        "trove-The-Canberra-Times-1986-07-30-118134699"
+      ]
+    },
+    {
+      "cycle": "1987",
       "date": "1986-07-20",
       "firm": "Newspoll",
       "reason": "an existing wave at 1986-07-20|Newspoll is present; no historical overwrite is allowed (candidate 1986-07-20|Newspoll)",
@@ -3666,6 +4569,15 @@
       "reason": "an existing wave at 1987-02-08|Newspoll is present; no historical overwrite is allowed (candidate 1987-02-08|Newspoll)",
       "sources": [
         "newspoll-federal-archive"
+      ]
+    },
+    {
+      "cycle": "1987",
+      "date": "1987-02-28",
+      "firm": "Morgan",
+      "reason": "The actual current poll is Coalition 48/Government 42 and matches the already represented wave; no duplicate is created. The 30% is explicitly for a new Sir Joh Bjelke-Petersen/Andrew Peacock party, not ALP; Howard's Liberals 17 and Sinclair's Nationals 3 are a separate conditional scenario and cannot be aggregated with the actual poll.",
+      "sources": [
+        "trove-The-Canberra-Times-1987-02-26-118121359"
       ]
     },
     {
@@ -3823,6 +4735,15 @@
     },
     {
       "cycle": "1993",
+      "date": "1991-06-08",
+      "firm": "Newspoll",
+      "reason": "The actual national 40/45/9/6 slate and n=1,139 are source-verified, but 8 June is publication only and exact fieldwork is unprinted. The separate hypothetical under-Keating ALP 32 is counterfactual. Both limitations remain explicit; no regular wave is generated.",
+      "sources": [
+        "trove-The-Canberra-Times-1991-06-08-118149112"
+      ]
+    },
+    {
+      "cycle": "1993",
       "date": "1991-10-02",
       "firm": "Morgan",
       "reason": "an existing wave at 1991-10-02|Morgan is present; no historical overwrite is allowed (candidate 1991-10-02|Morgan)",
@@ -3855,6 +4776,15 @@
       "reason": "an existing wave at 1993-02-21|Morgan is present; no historical overwrite is allowed (candidate 1993-02-21|Morgan)",
       "sources": [
         "pdf-Roy-Morgan-Research-Centre-1993-03-12-finding-2396-19930301-1"
+      ]
+    },
+    {
+      "cycle": "1993",
+      "date": "1993-03-01",
+      "firm": "Ramis Corporation",
+      "reason": "Sunday Age/Ramis Corporation 41/36/undecided 16 is directly reported, but 1 March is publication only and the remaining seven points are unspecified. No Other=7 inference, no house rename and no regular-wave date.",
+      "sources": [
+        "trove-The-Canberra-Times-1993-03-01-127198931"
       ]
     },
     {

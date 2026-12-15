@@ -1,0 +1,60 @@
+[
+  {
+    "articleId": "112850919",
+    "reason": "The Gilgandra government-performance reprint gives Liberal-CP satisfied 42 where the selected complete reprints give 52. Preserve this conflict explicitly; do not overwrite the clean 1952 national or conditional row. The all-voter 55/31/14 and Labor subgroup figures are already represented and are not duplicated as another wave.",
+    "quotes": [
+      "Dissatisfied ... ... 34 78 &bull; Satisfied 42 11 -No opinion ... 14 11 :",
+      "Dissatisfied: 55 per cent. Satisfied: 31 per cent. No opinion: 14 per cent."
+    ],
+    "rows": [
+      { "date": "1952-07-15", "leader": "menzies_government", "measure": "government-performance", "base": "own-party voters (Liberal-Country Party)", "satisfied": 42, "dissatisfied": 34, "no_opinion": 14 },
+      { "date": "1952-07-15", "leader": "menzies_government", "measure": "government-performance", "base": "own-party voters (Labor)", "satisfied": 11, "dissatisfied": 78, "no_opinion": 11 }
+    ]
+  },
+  {
+    "articleId": "132285908",
+    "reason": "The Dubbo copy of the government-performance table drops the Liberal-CP dissatisfied cell into question marks. The overall 55/31/14 values and other complete reprints are already represented, but this copy cannot independently verify the conditional row. No residual, arithmetic complement or borrowed clean-printing cell is admitted here.",
+    "quote": "Actual percentages are: Lib-CP Lab pc pc , Dissatisfied ? ? ? 78 Satisfied ? 52 11 No opinion ? 14 11 This criticism comes from .a representative sample of LiberalCP and Labor voters spread over all States Dissatisfied: 55 ner cent. - Satisfied: 31 per cent. No opinion: 14 per cent.",
+    "rows": [
+      { "date": "1952-07-15", "leader": "menzies_government", "measure": "government-performance", "base": "own-party voters (Liberal-Country Party)", "satisfied": "", "dissatisfied": "", "no_opinion": "", "printedToken": "? ? ?" }
+    ]
+  },
+  {
+    "articleId": "230436100",
+    "reason": "A student letter claims one in three people support Pauline Hanson according to a Morgan poll, but supplies no party question, exact figure, sample, poll date or formal preferred-PM/approval wording. This is a non-numeric personal-support claim, not One Nation voting intention or an established leadership measure, and is not converted into 33.3 per cent.",
+    "quote": "like the one in three people who support Pauline Hanson, according to a Morgan poll",
+    "rows": [
+      { "date": "1997-09-16", "leader": "pauline_hanson", "role": "other", "measure": "personal-support-unresolved", "base": "not printed", "approve": "", "disapprove": "", "undecided": "", "pollster": "Morgan as claimed in a student letter" }
+    ]
+  },
+  {
+    "articleId": "271346059",
+    "reason": "The first-choice retrospective matches existing October 1947 leader choices, but later conditional-preference rows are damaged: Labour Evatt appears as 00 and Casey's conditional share as 01. Keep those tokens unresolved instead of silently choosing 60/61 or another value, and do not file a second conditional wave beside the clean existing sources.",
+    "quotes": [
+      "If Chifley had been excluded, Evatt voiild have received 00 per cent, of lie votes, with 2d .per cent, for Ward, 5 per cent, for Dedmau, 5 per ^ cent. :or Calwcll, and 0 per cent, undecided.",
+      "Without Menzies, Casey would also have received- an -albs'olutc -majority, with 01 per cent, in his favor, compared v.-itli Fadden 2.T per cent., Earle Pago 7 per cent., Spender 5 per cent, and undecided 4 per cent."
+    ],
+    "rows": [
+      { "date": "1947-10-15", "leader": "doc_evatt", "role": "party", "measure": "party-leader-choice-second-preference-without-chifley", "base": "own-party voters (Labor)", "approve": "", "printedToken": "00 per cent" },
+      { "date": "1947-10-15", "leader": "richard_casey", "role": "party", "measure": "party-leader-choice-second-preference-without-menzies", "base": "own-party voters (Liberal-Country Party)", "approve": "", "printedToken": "01 per cent" }
+    ]
+  },
+  {
+    "articleId": "50541800",
+    "reason": "The Courier-Mail Menzies job-rating reprint OCRs recalled Liberal-CP approval as 7G. The damaged cell is left blank; the independent Sun reprint 230846328 directly prints 76 and supplies the same conditional row. This damaged copy cannot vouch for 76 itself, and the already represented national 48/38/14 is not duplicated.",
+    "quote": "Throughout Australia, approval was expressed by 7G per cent of people who voted Liberal-CP at the last Federal election, and by 22 per cent of those who say they voted Labour. 'Switchers' On the other hand, 62 per cent of Labour voters and 14 per cent of Liberal-CP voters said, 'Mr. Menzies has not done a good job.'",
+    "rows": [
+      { "date": "1953-01-08", "leader": "robert_menzies", "role": "pm", "measure": "job-rating", "base": "own-party voters (Liberal-Country Party)", "approve": "", "disapprove": 14, "undecided": "", "printedToken": "7G" }
+    ]
+  },
+  {
+    "articleId": "50611464",
+    "reason": "The Petrov-appearance question is issue-specific action approval, not a leader job rating or national direction. Clear article 124428169 already supplies national 31/40/29 and subgroup values. In this copy overall no-opinion is 2!-, LCP disapproval 5!) and Labour no-opinion '0, so those damaged cells stay unresolved and do not create another action-approval wave.",
+    "quote": "Forty per cent said Dr. Kvatt, 'the Federal Opposition Leader, should not have appeared as a barrister at the Petrov inquiry; 31 per cent approved his appearance; anil 2!- per cent expressed no opinion. PARTY DIVISION Of Liberal-Country Party, voters, 5!) per cent said Dr Evatt should not have appeared. Of Labour voters, 47 per cent approved, 23 per cent disapproved and '0 per cent had no opinion.",
+    "rows": [
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "all", "approve": 31, "disapprove": 40, "undecided": "", "printedToken": "2!-" },
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "own-party voters (Liberal-Country Party)", "approve": "", "disapprove": "", "undecided": "", "printedToken": "5!)" },
+      { "date": "1954-09-04", "leader": "doc_evatt", "measure": "action-approval", "base": "own-party voters (Labor)", "approve": 47, "disapprove": 23, "undecided": "", "printedToken": "'0" }
+    ]
+  }
+]

@@ -1,0 +1,1499 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "census-morgan-1984-feb-government-and-hawke-popularity",
+      "articleId": "116391786",
+      "publicationDate": "1984-02-24",
+      "quotes": {
+        "hawke": "At the end of 1976 the then Prime Minister, Malcolm Fraser, had a popularity rating as measured by the Morgan poll of 36 per ccnt. Today Mr Hawke has a rating more than double this at 73 per ccnt.",
+        "government": "Of more direct relevance to Labor's chances in elections than the Prime Minister's personal popularity is the assessment of the Government's performance. The Morgan poll gives the Government a 57 per ccnt approval rating."
+      },
+      "evidence": ["hawke", "government"],
+      "defaults": {
+        "type": "approval",
+        "date": "1984-02-24",
+        "base": "all",
+        "pollster": "Morgan",
+        "date_basis": "publication-week",
+        "baseAnchor": ["Morgan poll"],
+        "measureAnchor": ["rating"],
+        "cycleEligible": false,
+        "note": "Contemporary 24 February 1984 Morgan report, publication-week keyed because no fieldwork days are printed. Hawke73 is a popularity rating and Government57 is government performance, not a preferred-PM or national-direction import. It neither replaces the distinct January73 nor the following 25 February70 job-rating record."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "measure": "popularity-rating", "approve": 73 },
+        { "leader": "hawke_government", "role": "government", "measure": "government-performance", "approve": 57 }
+      ]
+    },
+    {
+      "id": "census-morgan-1986-jul-hawke-howard-approval",
+      "articleId": "118129552",
+      "publicationDate": "1986-07-03",
+      "quotes": {
+        "main": "SYDNEY: Approval of.the Prime Minister, Mr Hawke, dropped significantly, and support for Hid 'government continued to fall, according to the latest Morgan Gallup. Pi&gt;ll. The poll, taken during the two weekends after Mr Hawke's addrcss,lo,the nation on June 11 and published in yesterday's Bulletin magazine, showed a 5 per cent drop ih approval for Mr Hawke to 53 per centi Opposition Leader Mr Howard's fating remained unchanged at 31 &quot;per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1986-07-03",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["approval"],
+        "note": "Latest Morgan Gallup federal leader approvals reported 3 July 1986: Hawke53 and Howard31 only. The two weekends after the 11 June address are not assigned invented exact dates; disapproval and undecided stay blank."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "approve": 53 },
+        { "leader": "john_howard", "role": "opposition", "approve": 31 }
+      ]
+    },
+    {
+      "id": "census-morgan-1994-mar7-ppm",
+      "articleId": "118156295",
+      "publicationDate": "1994-03-07",
+      "quotes": {
+        "main": "Mr Keating was the preferred Prime Minister of 49 per cent of those surveyed (down 1 per cent), and 35 per cent (unchanged) preferred Dr Hewson."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1994-03-07",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["those surveyed"],
+        "measureAnchor": ["preferred Prime Minister"],
+        "note": "Time-Morgan preferred-PM report published 7 March 1994: Keating49/Hewson35. Fieldwork, sample and uncommitted are not printed here. The neighbouring primary figures belong to the already represented 23 February wave and are not imported."
+      },
+      "rows": [{ "share_pm": 49, "share_opposition": 35 }]
+    },
+    {
+      "id": "census-morgan-1994-feb-leader-attributes",
+      "articleId": "118157758",
+      "publicationDate": "1994-03-14",
+      "quotes": {
+        "method": "Those surveyed for the poll on the last weekend in February, were asked to gauge a number of political figures using a list of seven positive, and nine negative, characteristics.",
+        "positive": "Mrs Bishop, who resigned from the Senate last month to contest the by-election for the safe Liberal seat of Mackellar on Sydney's northshore, was given at least one positive description by 66 per cent of those surveyed. This compared to 52 per cent for Mr Keating and 51 per cent for both Dr Hewson and Australian Demo crats leader Cheryl Kernot.",
+        "negative": "Only 30 per cent of people registered at least one negative trait for Mrs Bishop, compared to 69 per cent for Mr Keating, 68 per cent for Dr Hewson and 12 per cent for Senator Kernot."
+      },
+      "evidence": ["method", "positive", "negative"],
+      "defaults": {
+        "type": "approval",
+        "date": "1994-02-15",
+        "measure": "leadership-attribute",
+        "base": "all",
+        "pollster": "Morgan",
+        "date_basis": "printed-month",
+        "baseAnchor": ["Those surveyed"],
+        "measureAnchor": ["positive", "negative"],
+        "dateAnchor": ["last weekend in February"],
+        "cycleEligible": false,
+        "note": "Morgan late-February 1994 character-trait survey, printed-month convention. approve is at least one positive description and disapprove is at least one negative description; these are multi-response traits, not job approval, satisfaction or preferred PM. Other individual traits remain in the source and are not forced into the same leader/measure identity."
+      },
+      "rows": [
+        { "leader": "bronwyn_bishop", "role": "other", "approve": 66, "disapprove": 30 },
+        { "leader": "paul_keating", "role": "pm", "approve": 52, "disapprove": 69 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 51, "disapprove": 68 },
+        { "leader": "cheryl_kernot", "role": "party", "approve": 51, "disapprove": 12 }
+      ]
+    },
+    {
+      "id": "census-aca-1992-keating-prepost-attributes",
+      "articleId": "118166179",
+      "publicationDate": "1992-01-25",
+      "quotes": {
+        "before": "Before the interview on Monday, 70 per cent of a special pre-show survey of 1062 people commissioned by A Current Affair thought Mr Keating was &quot;arrogant&quot;, 64 per cent believed he was &quot;evasive&quot;, only 38 per cent considered him &quot;sincere&quot; or &quot;credible&quot;, and 56 per cent said he was &quot;aggressive&quot;.",
+        "after": "After the interview, 400 of the original survey group responded to the post-show survey, and the results were somewhat better for the new Prime Minister only 33 per cent still thought he was &quot;arrogant&quot;, 55 per cent believed he was &quot;evasive&quot;, 53 per cent considered him &quot;sincere&quot;, 48 per cent said he was &quot;credible&quot;, and only 13 per cent could still see him as &quot;aggressive&quot;."
+      },
+      "evidence": ["before", "after"],
+      "defaults": {
+        "type": "approval",
+        "date": "1992-01-25",
+        "leader": "paul_keating",
+        "role": "pm",
+        "measure": "leadership-attribute",
+        "base": "not printed",
+        "pollster": "A Current Affair special survey",
+        "date_basis": "publication-week",
+        "baseAnchor": ["special pre-show survey"],
+        "measureAnchor": ["arrogant"],
+        "cycleEligible": false,
+        "note": "Special A Current Affair viewer-panel pre/post attribute survey, publication-week grouped because this supplies no national scope/base and never feeds cycleApproval. The imported disapprove value is pre-show arrogant70; pre-show evasive64/aggressive56 and post-show arrogant33/evasive55/aggressive13 stay documented in this record rather than becoming additional national waves. The source prints panel sizes 1,062 and 400, but sample_n is blank in accordance with the unstated-base contract and no population inference is made."
+      },
+      "rows": [{ "disapprove": 70 }]
+    },
+    {
+      "id": "census-morgan-1987-apr-pm-suitability",
+      "articleId": "118187549",
+      "publicationDate": "1987-04-29",
+      "quotes": {
+        "main": "Today, yet another opinion poll will come out which shows that Mr Peacock, one of the men he consigned to the back bench, is still more popular than he is. The Morgan Gallup Poll, in today's Bulletin magazine, shows that 59 per cent of those surveyed think that Mr Peacock would be a good Prime Minister, while only 33 per cent thought similarly of Mr Howard."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1987-04-29",
+        "measure": "leadership-attribute",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["those surveyed"],
+        "measureAnchor": ["would be a good Prime Minister"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup Prime-Minister-suitability attributes reported 29 April 1987: Peacock59 and Howard33. This is independently evaluated leadership suitability, not a standard incumbent-first preferred-PM pair and not a job-approval triplet."
+      },
+      "rows": [
+        { "leader": "andrew_peacock", "role": "other", "approve": 59 },
+        { "leader": "john_howard", "role": "opposition", "approve": 33 }
+      ]
+    },
+    {
+      "id": "census-saulwick-1994-aug-down-preference-and-keating-approval",
+      "articleId": "118260367",
+      "publicationDate": "1994-08-04",
+      "quotes": {
+        "main": "The Saulwick poll showed Downer's popularity rating had dipped for the first time since becoming leader, from ? high of 54 per cent to 49 per cent as preferred Prime Minister. Keating, who has become used to some savaging at the hands of poll interviewees, received a minor reassurance with a lift from 31 to 36 per cent approval."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "date": "1994-08-04",
+        "pollster": "Saulwick",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred Prime Minister"],
+        "cycleEligible": false,
+        "note": "Saulwick report published 4 August 1994, publication-week because only 'previous week' timing is supplied. The poll supplies no national scope/base and never feeds cycleApproval. Downer49 is a one-sided preferred-PM endpoint; Keating's preferred-PM counterpart is not printed and stays blank. Keating36 is separately an approve-only personal approval reading, not assumed to be his PPM share."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "not printed", "approve": 36 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": "", "share_opposition": 49, "partial": true }
+      ]
+    },
+    {
+      "id": "census-morgan-1994-aug-leader-attributes",
+      "articleId": "118265729",
+      "publicationDate": "1994-08-29",
+      "quotes": {
+        "method": "In the poll, to be published in Time Australia magazine, 994 people were asked to select from a range of char acteristics they felt best applied to the two leaders.",
+        "strong": "Thirty-two per cent thought Mr Keating was a strong leader, compared with 10 per cent for Mr Downer. But Mr Downer was seen as friendly and likeable by 26 per cent of those questioned, while only 4 per cent saw Mr Keating in that light.",
+        "date": "The poll was conducted on the weekend of August 6 and 7."
+      },
+      "evidence": ["method", "strong", "date"],
+      "defaults": {
+        "type": "approval",
+        "date": "1994-08-07",
+        "measure": "leadership-attribute",
+        "base": "all",
+        "sample_n": 994,
+        "pollster": "Morgan",
+        "date_basis": "printed",
+        "baseAnchor": ["994 people"],
+        "measureAnchor": ["strong leader"],
+        "dateAnchor": ["August 6 and 7"],
+        "cycleEligible": false,
+        "note": "Morgan character survey of 994 people on 6–7 August 1994. Imported attribute is strong leader: Keating32/Downer10. Friendly/likeable26 versus4 and the other printed traits are not separate job ratings or another leader/measure wave."
+      },
+      "rows": [
+        { "leader": "paul_keating", "role": "pm", "approve": 32 },
+        { "leader": "alexander_downer", "role": "opposition", "approve": 10 }
+      ]
+    },
+    {
+      "id": "census-unattributed-1987-jun-hawke-leadership",
+      "articleId": "118300478",
+      "publicationDate": "1987-06-27",
+      "quotes": {
+        "main": "His approval rating stands at a remarkably high 56 per cent. More than 60 per cent of the electorate prefer him as Prime Minister while only 24 percent want Mr Howard."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "date": "1987-06-27",
+        "pollster": "Pollster not named",
+        "date_basis": "publication-week",
+        "baseAnchor": ["electorate"],
+        "measureAnchor": ["Prime Minister"],
+        "cycleEligible": false,
+        "note": "Unattributed 27 June 1987 campaign commentary. Hawke has exact approval56, but his preferred-PM figure is only the lower-bound phrase 'More than 60', not an exact60 and therefore stays blank. Howard24 is the one exact PPM endpoint and is retained raw-only. No house is inferred from the separate retrospective Morgan comparisons elsewhere in the article."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 56 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_howard", "share_pm": "", "share_opposition": 24, "partial": true }
+      ]
+    },
+    {
+      "id": "census-morgan-1990-jul28-full-leadership",
+      "articleId": "122303778",
+      "publicationDate": "1990-08-11",
+      "quotes": {
+        "method": "Mr Hawke dropped four percentage points to 44 per cent in the poll of 2211 voters taken over the weekends of July 21-22 and July 27-28 while the Leader of the Opposition, John Hewson, remained steady as a preferred Prime Minister on 37 per cent.",
+        "ratings": "Mr Hawke's overall approval rating dropped two points to 42 per cent with his disapproval rating increasing by one to 47 per cent. Dr Hewson's personal standing increased marginally to 50 per cent while his disapproval rating was steady at 19 per cent."
+      },
+      "evidence": ["method", "ratings"],
+      "defaults": {
+        "date": "1990-07-28",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "sample_n": 2211,
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["July 27-28"],
+        "note": "Federal Morgan Gallup poll of 2,211 voters on 21–22 and 27–28 July 1990. Hawke approval42/disapproval47 and PPM44; Hewson approval50/disapproval19 and PPM37. Undecided is not computed. The separate Saulwick Victorian figures are state-only and excluded."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 42, "disapprove": 47 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 50, "disapprove": 19 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 44, "share_opposition": 37, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1990-nov-two-weekend-approvals",
+      "articleId": "122326434",
+      "publicationDate": "1990-11-28",
+      "quotes": {
+        "main": "Held 011 November 10-11 and 17-18, the polls showed that the Prime Minister's approval rat-ing at the first weekend increased by 2 per cent to 37 (since the October 27-November 3 poll) but fell to a record-low 33 at the second. Opposition leader John Hewson's approval peaked at 55 per cent on the first weekend (up 1 per cent) and was 48 per cent at the second."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["polls"],
+        "measureAnchor": ["approval"],
+        "note": "Two separate Morgan Gallup November 1990 weekend leader-approval readings retained separately, not averaged: 10–11 November Hawke37/Hewson55 and 17–18 November Hawke33/Hewson48. Disapproval and undecided are not printed."
+      },
+      "rows": [
+        { "date": "1990-11-11", "leader": "bob_hawke", "role": "pm", "approve": 37, "dateAnchor": ["November 10-11"] },
+        { "date": "1990-11-11", "leader": "john_hewson", "role": "opposition", "approve": 55, "dateAnchor": ["November 10-11"] },
+        { "date": "1990-11-18", "leader": "bob_hawke", "role": "pm", "approve": 33, "dateAnchor": ["17-18"] },
+        { "date": "1990-11-18", "leader": "john_hewson", "role": "opposition", "approve": 48, "dateAnchor": ["17-18"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1990-dec16-full-leadership",
+      "articleId": "122334729",
+      "publicationDate": "1991-01-03",
+      "quotes": {
+        "method": "The poll, conducted oyer the December 8-9 and December 15-16 weekends, was compiled from interviews with 3781 electors.",
+        "ratings": "Approval for the Prime Minister rose for the third consecutive poll by two points to 38 per cent, while the approval rating of the Leader of the Opposition, John Hewson, increased by a point to 54 per cent.",
+        "ppm": "Asked who would make a better Prime Minister, 45 per cent opted for Dr Hewson and 42 per cent for Mr Hawke."
+      },
+      "evidence": ["method", "ratings", "ppm"],
+      "defaults": {
+        "date": "1990-12-16",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "sample_n": 3781,
+        "baseAnchor": ["electors"],
+        "measureAnchor": ["approval"],
+        "dateAnchor": ["December 15-16"],
+        "note": "Morgan Gallup poll of 3,781 electors over 8–9 and 15–16 December 1990. Hawke approve38 and Hewson approve54; preferred PM is Hewson45/Hawke42. Disapproval and uncommitted remain blank."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 38 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 54 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 42, "share_opposition": 45, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-feb-full-leadership",
+      "articleId": "122348310",
+      "publicationDate": "1991-03-09",
+      "quotes": {
+        "ratings": "Both the Prime Minister, Bob Hawke, and the Leader of the Opposition, John Hewson, lost ground in terms of their personal popularity. Mr Hawke's approval rating was down two points to 48 per cent while his disapproval rating was up four points to 44 per cent. Eight per cent was un decided. Approval of Dr Hewson was down five points to 52 per cent while his disapproval rating was up six points to 27 per cent, with 21 per cent of those polled undecided.",
+        "ppm": "Asked who would make the better prime minister, a steady 48 per cent supported Mr Hawke, while Dr Hewson's rating was down one point to 38 per cent."
+      },
+      "evidence": ["ratings", "ppm"],
+      "defaults": {
+        "date": "1991-03-09",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["those polled"],
+        "measureAnchor": ["rating"],
+        "note": "Late-February 1991 Morgan Gallup leadership wave reported 9 March: Hawke48/44/8 and Hewson52/27/21; PPM Hawke48/Hewson38. Fieldwork days and sample are not printed. The unresolved primary chronology in the era ledger does not prevent these independently complete leadership figures being retained."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 48, "disapprove": 44, "undecided": 8 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 52, "disapprove": 27, "undecided": 21 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 48, "share_opposition": 38, "measureAnchor": ["better prime minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-mar10-full-leadership",
+      "articleId": "122351189",
+      "publicationDate": "1991-03-23",
+      "quotes": {
+        "method": "The poll of 2295 voters was conducted , on the first two weekends of March and -found that support for Labor had re mained steady at 35 per cent while the &quot; Liberal-National Coalition had moved up -one percentage point to 48 per cent.",
+        "ratings": "Mr Hawke's rating fell three points to 45' per cent, while Dr Hewson's approval rat- ' ing fell four points to 48 per cent.",
+        "ppm": "In the &quot;better prime minister&quot; stakes, 47 -per cent of those interviewed opted for Mr , Hawke &mdash; down one point from the previ ous survey in February &mdash; and 40 per cent &bull; for Dr Hewson, an improvement of two points."
+      },
+      "evidence": ["method", "ratings", "ppm"],
+      "defaults": {
+        "date": "1991-03-10",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "sample_n": 2295,
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["first two weekends of March"],
+        "note": "Morgan Gallup poll of 2,295 voters over the first two March 1991 weekends, end-dated 10 March. Approve-only Hawke45/Hewson48 and PPM Hawke47/Hewson40. Disapproval, undecided and uncommitted are not derived."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 45 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 48 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 47, "share_opposition": 40, "measureAnchor": ["better prime minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1990-nov-labor-leader-choice",
+      "articleId": "122358244",
+      "publicationDate": "1991-04-21",
+      "quotes": {
+        "main": "In fact, the last time any of us was consulted about our views on Labor's leadership was back in November last year, when a Morgan Gallup poll showed 34 per cent in support of Hawke as Prime Minister while Keating rated a miserable 7 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1990-11-15",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["consulted"],
+        "measureAnchor": ["Labor's leadership"],
+        "dateAnchor": ["back in November last year"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup November 1990 Labor-leadership comparison: Hawke34 and Keating7. It is a current party-leader choice, not a preferred-PM pair or general job rating; exact days and sample are not printed."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "approve": 34 },
+        { "leader": "paul_keating", "role": "party", "approve": 7 }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-may-hawke-and-government",
+      "articleId": "122359109",
+      "publicationDate": "1991-05-01",
+      "quotes": {
+        "main": "The Morgan Gallup poll in the Bulletin magazine has his rating at 37 per cent, down 4 percentage points, and his Government's by 2 points to 32 per cent"
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-05-01",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["rating"],
+        "note": "Morgan Gallup report published 1 May 1991: Hawke personal popularity37 and Government approval32. Personal popularity and government performance remain separate measures; disapproval, undecided and exact fieldwork are absent."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "measure": "popularity-rating", "approve": 37 },
+        { "leader": "hawke_government", "role": "government", "measure": "government-performance", "approve": 32 }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-jun-labor-leader-choices",
+      "articleId": "122368401",
+      "publicationDate": "1991-07-06",
+      "quotes": {
+        "all": "The latest Morgan Gallup poll, published in The Bulletin, found that in midJune 37 per cent of voters named Mr Hawke as their preferred Prime Minister. Conducted two weeks after Paul Keating's failed leadership challenge, Mr Hawke s support was down six points since January, but this was still well above support for Mr Keating, which was 14 per cent &mdash; up eight points over the same period. The poll also found about 9 per cent of electors preferred the new Treasurer, John Kerin, as Prime Minister and 8 per cent nominated the Minister for Transport and Communications, Kim Beazley.",
+        "labor": "Among Labor voters, Mr Hawke held a clear lead in popularity, with 61 per cent support, compared with 68 per cent last year. Mr Keating rated 16 per cent among Labor voters, Mr Beazley 5 per cent ana the new Deputy Prime Minister, Brian Howe, 1 per cent.",
+        "pair": "When asked to choose between Mr Beazley and Mr Keating for Prime Minister, 45 per cent of all electors voted for the former and 39 per cent for the latter."
+      },
+      "evidence": ["all", "labor", "pair"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-06-15",
+        "measure": "party-leader-choice",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["preferred"],
+        "dateAnchor": ["midJune"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup mid-June 1991 Labor-leader nominee lists after the failed challenge, printed-month convention. All-elector choices: Hawke37, Keating14, Kerin9, Beazley8; Labor-voter choices: Hawke61, Keating16, Beazley5, Howe1. These are party-leader choices, not a standard Hawke-vs-Opposition preferred-PM pair. The separate Beazley45/Keating39 hypothetical post-Hawke matchup remains in unresolved-priority and is not relabelled as incumbent PPM."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "base": "all", "approve": 37 },
+        { "leader": "paul_keating", "role": "party", "base": "all", "approve": 14 },
+        { "leader": "john_kerin", "role": "party", "base": "all", "approve": 9 },
+        { "leader": "kim_beazley", "role": "party", "base": "all", "approve": 8 },
+        { "leader": "bob_hawke", "role": "pm", "base": "own-party voters (Labor)", "approve": 61, "baseAnchor": ["Among Labor voters"] },
+        { "leader": "paul_keating", "role": "party", "base": "own-party voters (Labor)", "approve": 16, "baseAnchor": ["Among Labor voters"] },
+        { "leader": "kim_beazley", "role": "party", "base": "own-party voters (Labor)", "approve": 5, "baseAnchor": ["Among Labor voters"] },
+        { "leader": "brian_howe", "role": "party", "base": "own-party voters (Labor)", "approve": 1, "baseAnchor": ["Among Labor voters"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-jun-liberal-leader-choice",
+      "articleId": "122368403",
+      "publicationDate": "1991-07-06",
+      "quotes": {
+        "main": "The latest Morgan Gallup Poll, published in The Bulletin this week, shows a significant slump in the proportion of respondents who voted for Dr Hewson as their preferred Leader of the Opposition. In January, he was preferred by 42 per cent of voters. This had fallen dramatically last month to 34 per cent. The slump was clear, too, among Liberal-National Party voters &mdash; in January, 54 per cciit of them had registered a preference for Dr Hewson. Last month, only 49 per cent of conservative voters registered a preference for him."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-06-15",
+        "leader": "john_hewson",
+        "role": "opposition",
+        "measure": "party-leader-choice",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "measureAnchor": ["preferred Leader of the Opposition"],
+        "dateAnchor": ["last month"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup June 1991 current Liberal-leader preference: Hewson34 among all voters and49 among Liberal-National voters. The January42/54 retrospective comparisons stay in this note and are not converted into extra approval or preferred-PM waves."
+      },
+      "rows": [
+        { "base": "all", "approve": 34, "baseAnchor": ["voters"] },
+        { "base": "own-party voters (Coalition)", "approve": 49, "baseAnchor": ["conservative voters"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-jul-leader-attributes",
+      "articleId": "122371334",
+      "publicationDate": "1991-07-18",
+      "quotes": {
+        "main": "The poll, published in The Bulletin, found that 37 per cent of voters considered Mr Keating capable and intelligent, compared with 35 per cent for Dr Hewson and only 28 per cent for Mr Hawke. Mr Keating was rated as a strong leader by 26 per cent of respondents, 1 percentage point ahead of Mr Hawke. Dr Hewson was rated a strong leader by only 10 per cent",
+        "other": "Mr Keating was the winner among those asked about who was positive, with clear policies. He scored a rating of 22 per cent, while Dr Hewson got 13 per cent and Mr Hawke could rally only 7 per cent. But the poll showed Mr Keating was still personally unpopular with voters. Mr Hawke was shown to be the most likeable and friendly of the major politicians (23 percent) while Mr Keating was judged likeable and friendly by only 3 per cent of respondents. Dr Hewson scored 17 per cent."
+      },
+      "evidence": ["main", "other"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-07-18",
+        "measure": "leadership-attribute",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["capable and intelligent"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup multi-response leadership attributes reported 18 July 1991. Imported attribute is capable and intelligent: Keating37, Hewson35, Hawke28. Strong-leader26/10/25, clear-policies22/13/7 and friendly23/3/17 are separate traits, not job approval or extra preferred-PM readings."
+      },
+      "rows": [
+        { "leader": "paul_keating", "role": "party", "approve": 37 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 35 },
+        { "leader": "bob_hawke", "role": "pm", "approve": 28 }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-jul24-partial-ppm",
+      "articleId": "122372732",
+      "publicationDate": "1991-07-24",
+      "quotes": {
+        "main": "The Morgan Gallup Poll in The Bulletin shows he is the preferred Prime Minister of 43 per cent of respondents &mdash; up 4 percentage points and only 1 point behind the Prime Minister, Bob Hawkc, whose rating has dropped 2 points."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1991-07-24",
+        "candidate_pm": "bob_hawke",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["respondents"],
+        "measureAnchor": ["preferred Prime Minister"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup preferred-PM report published 24 July 1991. Hewson43 is printed; Hawke is described only as one point ahead, so his unprinted endpoint stays blank rather than being reconstructed as44. No uncommitted or job-approval share is inferred."
+      },
+      "rows": [{ "share_pm": "", "share_opposition": 43, "partial": true }]
+    },
+    {
+      "id": "census-morgan-1991-late-jul-partial-ppm",
+      "articleId": "122376030",
+      "publicationDate": "1991-08-07",
+      "quotes": {
+        "main": "The poll, carried out over the last two weekends of July and published in the latest edition of the Bulletin magazine, found that 41 per cent of people questioned would prefer Dr Hewson as the country's prime minister compared with 43 per cent at the beginning of the month."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1991-07-28",
+        "candidate_pm": "bob_hawke",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["people questioned"],
+        "measureAnchor": ["prime minister"],
+        "dateAnchor": ["last two weekends of July"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup preferred-PM poll over the last two July 1991 weekends: only Hewson41 is current and exact. The43 belongs to the earlier beginning-of-July comparator and is not used as Hawke's endpoint. Hawke's share is unprinted; uncommitted stays blank."
+      },
+      "rows": [{ "share_pm": "", "share_opposition": 41, "partial": true }]
+    },
+    {
+      "id": "census-morgan-1991-aug22-partial-ppm",
+      "articleId": "122379321",
+      "publicationDate": "1991-08-22",
+      "quotes": {
+        "main": "According to the figures disclosed in this week's Bulletin magazine, 44 per cent of voters surveyed said the Leader of the Opposition, John Hewson, was the preferred prime minister - three per cent ahead of Mr Hawke. It is the first time he has been more popular this year."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1991-08-22",
+        "candidate_pm": "bob_hawke",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters surveyed"],
+        "measureAnchor": ["preferred prime minister"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup preferred-PM report published 22 August 1991. Hewson44 is exact and Hawke is only described as three points behind, so Hawke's unprinted endpoint stays blank rather than being solved as41."
+      },
+      "rows": [{ "share_pm": "", "share_opposition": 44, "partial": true }]
+    },
+    {
+      "id": "census-saulwick-1991-aug-labor-leader-choice",
+      "articleId": "122381118",
+      "publicationDate": "1991-08-31",
+      "quotes": {
+        "main": "After the interview, a couple of Keating men were winding up the week in a ministe-rial office when a new Saulwick &quot;preferred leader&quot; poll slid off the fax machine. Keating's percentage score was 30; Hawke's 51. The previous Saulwick poll &mdash; though it used different methodology &mdash; had them 27 points farther apart than that."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-08-31",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "pollster": "Saulwick",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred leader"],
+        "cycleEligible": false,
+        "note": "New Saulwick preferred-leader report received during the week ending 31 August 1991: Hawke51/Keating30. This is a Labor party-leader choice, not an ordinary incumbent-vs-opposition preferred-PM wave or job rating; the previous differently-designed poll is not reverse-engineered from the 27-point comparison."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "approve": 51 },
+        { "leader": "paul_keating", "role": "party", "approve": 30 }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-aug24-ppm",
+      "articleId": "122381791",
+      "publicationDate": "1991-09-04",
+      "quotes": {
+        "measure": "regain his position as preferred Prime Minister.",
+        "main": "Mr Hawke scores 45 per cent compared with 41 per cent for the Leader of the Opposition, John Hewson, in the poll published in today's Bulletin.",
+        "date": "The poll was taken during the week of August 17-24."
+      },
+      "evidence": ["measure", "main", "date"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1991-08-24",
+        "candidate_pm": "bob_hawke",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred Prime Minister"],
+        "dateAnchor": ["August 17-24"],
+        "note": "Morgan Gallup preferred-PM poll during 17–24 August 1991: Hawke45/Hewson41. The same two shares are not duplicated as job approval, and no sample or uncommitted is inferred."
+      },
+      "rows": [{ "share_pm": 45, "share_opposition": 41 }]
+    },
+    {
+      "id": "census-morgan-1991-sep8-full-leadership",
+      "articleId": "122384890",
+      "publicationDate": "1991-09-18",
+      "quotes": {
+        "ratings": "The personal ratings of Mr Hawke and the Opposition Leader, John Hewson, each lost one percentage point &mdash; down to 38 per cent for Mr Hawke and to 47 per cent for Dr Hewson, the survey found. The poll was conducted in the first two weekends of the month.",
+        "ppm": "However, it said there was no change on the question of who was seen as making the better prime minister, with 45 percent of voters attracted to Mr Hawke and 41 per cent opting for Dr Hewson."
+      },
+      "evidence": ["ratings", "ppm"],
+      "defaults": {
+        "date": "1991-09-08",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["first two weekends of the month"],
+        "note": "Morgan Gallup poll over the first two September 1991 weekends, end-dated 8 September. Personal popularity ratings Hawke38/Hewson47 are separate from preferred PM Hawke45/Hewson41; disapproval, undecided and uncommitted are blank."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "popularity-rating", "base": "all", "approve": 38 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "popularity-rating", "base": "all", "approve": 47 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 45, "share_opposition": 41, "measureAnchor": ["better prime minister"] }
+      ]
+    },
+    {
+      "id": "census-saulwick-1991-sep-labor-leader-choice",
+      "articleId": "122385652",
+      "publicationDate": "1991-09-21",
+      "quotes": {
+        "main": "In another Saulwick Poll this week, voters continued to express a clear preference for Bob Hawke over Paul Keating as ALP leader. Fiftysix per cent supported Mr Hawke over 31 per cent for Mr Keating &mdash; a four-point improvement for the Prime Minister compared with last month, when the result was 52 per cent for Mr Hawke and 30 per cent for the former Treasurer."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-09-21",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "pollster": "Saulwick",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["ALP leader"],
+        "cycleEligible": false,
+        "note": "Saulwick current and retrospective all-elector Labor-leader choices. September Keating31 is exact, but current Hawke is printed only as the unhyphenated lexical token 'Fiftysix' and is left unresolved rather than asserted as a verified56. The retrospective August pair is Hawke52/Keating30. Labor-voter69 and women59 are scoped subgroup evidence and are not nationalised."
+      },
+      "rows": [
+        { "leader": "paul_keating", "role": "party", "approve": 31 },
+        { "date": "1991-08-15", "date_basis": "printed-month", "leader": "bob_hawke", "role": "pm", "approve": 52, "dateAnchor": ["last month"] },
+        { "date": "1991-08-15", "date_basis": "printed-month", "leader": "paul_keating", "role": "party", "approve": 30, "dateAnchor": ["last month"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-nov-labor-leader-choice",
+      "articleId": "122393513",
+      "publicationDate": "1991-11-28",
+      "quotes": {
+        "main": "Although still favoured as Labor leader, support for Mr Hawke has dropped six points since June to:31 per cent &mdash; way below the 72 per cent preference he recorded in April, 1984. Meanwhile, support for former Treasurer Paul Keating as Labor leader has climbed six points to 20 per cent. The poll of 1126 voters, published in the latest Bulletin magazine, showed no other current Labor MPs as viable alternatives to Mr Hawke. Preference for the Treasurer, John Kcrin, fell one point since June to 8 per cent, support for Kim Beazley fell one point to 7 per cent, and preference for John Button was up one point to 7 per cent. The Deputy Prime Minister, Brian Howe, was preferred as Labor leader by only 2 per cent of the electorate.",
+        "alternative": "A poll asking electors to choose between Mr Beazley and Mr Keating as preferred Prime Minister after Mr Hawke's departure has revealed a shift to the former Treasurer. In June 45 per cent preferred Mr Beazley to 39 per cent for Mr Keating, but now 43 per cent favour Mr Keating and only 38 per cent Mr Beazley."
+      },
+      "evidence": ["main", "alternative"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-11-28",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "sample_n": 1126,
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["electorate"],
+        "measureAnchor": ["Labor leader"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup national Labor-leader nominee poll of 1,126 voters reported 28 November 1991: Hawke31, Keating20, Kerin8, Beazley7, Button7, Howe2. This is not a job rating or a Hawke-vs-Hewson PPM pair. The post-Hawke Beazley38/Keating43 hypothetical matchup is separately logged unresolved and never becomes an incumbent preferred-PM wave."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "approve": 31 },
+        { "leader": "paul_keating", "role": "party", "approve": 20 },
+        { "leader": "john_kerin", "role": "party", "approve": 8 },
+        { "leader": "kim_beazley", "role": "party", "approve": 7 },
+        { "leader": "john_button", "role": "party", "approve": 7 },
+        { "leader": "brian_howe", "role": "party", "approve": 2 }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-nov24-full-leadership",
+      "articleId": "122395849",
+      "publicationDate": "1991-12-07",
+      "quotes": {
+        "method": "A Bulletin Morgan Gallup poll conducted on the weekend of November 23-24, immediately after the package was published, put the Opposition in a 10-percentagc-point lead over the Labor Government &mdash; up 2.5 points on the last poll.",
+        "approval": "Dr Hcwson's personal-approval rating was up 13 points to 53 per ccnt &mdash; back where he was a year ago.",
+        "ppm": "His recovery al so extended to the preference for Prime Minister. Last week he was nine points behind Bob Hawke as the electors' choicc; this week he has streaked ahead, leaving Mr Hawke two points behind. Forty-five per cent prefer Dr Hewson, 43 per cent prefer Mr Hawke, compared with 38 per cent and 47 per cent, respectively, last week.",
+        "sample": "The poll, which surveyed 1315 electors face-to-face throughout Australia, shows the Liberals and Nationals' vote up 2.5 points to 47 per cent"
+      },
+      "evidence": ["method", "approval", "ppm", "sample"],
+      "defaults": {
+        "date": "1991-11-24",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "sample_n": 1315,
+        "baseAnchor": ["throughout Australia"],
+        "measureAnchor": ["Prime Minister"],
+        "dateAnchor": ["November 23-24"],
+        "note": "Morgan Gallup poll of 1,315 electors throughout Australia on 23–24 November 1991. Hewson approve53; PPM Hewson45/Hawke43. Hawke has no job-rating value printed here. Last week's Hawke47/Hewson38 PPM belongs to the already represented 16–17 November wave and is logged duplicate, not filed again."
+      },
+      "rows": [
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 53 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 43, "share_opposition": 45 }
+      ]
+    },
+    {
+      "id": "census-gallup-1981-oct-fraser-peacock-alternative-ppm",
+      "articleId": "126852997",
+      "publicationDate": "1981-10-21",
+      "quotes": {
+        "main": "SYDNEY: Forty-six per cent of Australians would prefer Mr Fraser as their Prime Minister rather than Mr Peacock, according to the latest Gallup Poll. Thirty-eight per cent favour Mr Peacock and 16 per cent are undecided. The poll was taken on the first two weekends of this month."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1981-10-11",
+        "candidate_pm": "malcolm_fraser",
+        "candidate_opposition": "andrew_peacock",
+        "measure": "alternative-pm-matchup",
+        "pollster": "Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["Australians"],
+        "measureAnchor": ["prefer Mr Fraser as their Prime Minister"],
+        "dateAnchor": ["first two weekends of this month"],
+        "cycleEligible": false,
+        "note": "Generic Gallup poll over the first two October 1981 weekends: incumbent Fraser46, fellow-Liberal alternative Peacock38, undecided16. This is explicitly an alternative Liberal PM matchup, not a Fraser-vs-Hayden ordinary preferred-PM wave and not upgraded to Morgan."
+      },
+      "rows": [{ "share_pm": 46, "share_opposition": 38, "uncommitted": 16 }]
+    },
+    {
+      "id": "census-morgan-1992-early-jul-full-leadership",
+      "articleId": "126935141",
+      "publicationDate": "1992-07-13",
+      "quotes": {
+        "attributes": "The number of respondents who used at least one positive description for Mr Keating also fell 6 per cent to 51 per cent Dr Hewson's image had improved with 61 per cent (up 3 per cent) giving at least one positive description.",
+        "timing": "The Morgan poll showed that the Opposition would have won an election held in early July, even before the release of the latest record unemployment figures.",
+        "ratings": "Approval ratings for the j leaders remained much the same: 33 per cent approved of Mr Keating, against 57 per cent who disap-~ proved. Forty per cent approved of Dr Hewson, against 45 per cent who disapproved (up 1 per cent).",
+        "ppm": "Asked who would make the better PM, 41 per cent said Keating (up 1 per cent), while 44 per cent said Hew son (down 1 per cent).",
+        "sample": "The 1044 poll respondents were asked to describe federal political leaders from a table of seven positive and nine negative descriptions."
+      },
+      "evidence": ["attributes", "timing", "ratings", "ppm", "sample"],
+      "defaults": {
+        "date": "1992-07-15",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "sample_n": 1044,
+        "baseAnchor": ["respondents"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["early July"],
+        "note": "Morgan early-July 1992 poll of 1,044 respondents, printed-month because only early-July timing is supplied. Job ratings Keating33/57 and Hewson40/45; PPM Keating41/Hewson44. Independently, 51 and61 per cent offered at least one positive leader description, kept as leadership attributes. Undecided and uncommitted are not computed."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 33, "disapprove": 57 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 40, "disapprove": 45 },
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "leadership-attribute", "base": "all", "approve": 51, "disapprove": "" },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "leadership-attribute", "base": "all", "approve": 61, "disapprove": "" },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 41, "share_opposition": 44, "measureAnchor": ["better PM"] }
+      ]
+    },
+    {
+      "id": "census-agb-1992-early-sep-full-leadership",
+      "articleId": "126945240",
+      "publicationDate": "1992-09-26",
+      "quotes": {
+        "method": "In the federal arena, a Bulletin poll, held by AGB Australia, has shown the Prime Minister, Paul Keating, to be gaining on the Opposition Leader, John Hewson.",
+        "ratings": "Mr Keating's approval rating has increased three points to 26 per cent, while Dr Hewson's dropped two points to 30 per cent. On the question of who is the preferred Prime Minister, Mr Keating and Dr Hewson are neck and neck with 36 per cent each with 28 per cent uncommitted.",
+        "timing": "If an election had been held early this month, the Government would been returned on preferences."
+      },
+      "evidence": ["method", "ratings", "timing"],
+      "defaults": {
+        "date": "1992-09-15",
+        "pollster": "AGB Australia (Bulletin)",
+        "date_basis": "printed-month",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["early this month"],
+        "note": "Bulletin/AGB Australia early-September 1992 federal poll, printed-month convention. Approval-only Keating26/Hewson30 and PPM36/36 with uncommitted28. The separate Saulwick Victorian premier and leadership ratings are state-only and excluded."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 26 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 30 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 36, "share_opposition": 36, "uncommitted": 28, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-newspoll-1992-dec20-full-leadership",
+      "articleId": "126964950",
+      "publicationDate": "1992-12-26",
+      "quotes": {
+        "timing": "The Federal Government would have won an election held last weekend, despite the release of the Coalition's revamped Fightback package.",
+        "ratings": "The number of respondents satisfied with the way the Prime Minister, Paul Keating, is handling his job dropped three points to 32 per cent, while the number dissatisfied rose four points to 59 per cent.",
+        "hewsonApproval": "Thirty-five per cent of respondents to the poll were satisfied with the Leader of the Opposition, John Hcwson, an increase of 3 per cent,",
+        "hewsonDisapproval": "while the number dissatisfied dropped seven points to 49 per cent.",
+        "ppm": "On the question of preferred prime minister, 38 per cent preferred Mr Keating, a drop of five points, and 35 pcrcent preferred Dr Hewson, an increase of only one point."
+      },
+      "evidence": ["timing", "ratings", "hewsonApproval", "hewsonDisapproval", "ppm"],
+      "defaults": {
+        "date": "1992-12-20",
+        "pollster": "Newspoll",
+        "date_basis": "printed",
+        "baseAnchor": ["respondents"],
+        "measureAnchor": ["satisfied"],
+        "dateAnchor": ["last weekend"],
+        "note": "Newspoll published 22 December 1992 on fieldwork from the previous weekend, end-dated 20 December. Satisfaction/dissatisfaction Keating32/59 and Hewson35/49; PPM Keating38/Hewson35. Undecided and uncommitted are not derived."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 32, "disapprove": 59 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 35, "disapprove": 49 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 38, "share_opposition": 35, "measureAnchor": ["preferred prime minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1993-jul-leader-attributes",
+      "articleId": "127238973",
+      "publicationDate": "1993-07-12",
+      "quotes": {
+        "method": "The annual Morgan Poll, which asked 1228 voters nation-wide to describe the leaders from a list of seven positive and nine negative qualities, found that the number of the people offering at least one positive attribute about Dr Hewson fell 9 per cent to 52 per cent, while those offering a negative comment rose 22 per cent to 70 per cent.",
+        "keating": "He outranked Dr Hewson on qualities such as capability, leadership and clarity of policies. A high proportion of voters saw Mr Keating as capable and intelligent (33 per cent, up 3 per cent) and as a strong leader (33 per cent, up 4 per cent). However, Mr Keating was also seen as untrustworthy by 36 per cent, a 13 per cent increase."
+      },
+      "evidence": ["method", "keating"],
+      "defaults": {
+        "type": "approval",
+        "date": "1993-07-12",
+        "measure": "leadership-attribute",
+        "base": "all",
+        "sample_n": 1228,
+        "pollster": "Morgan",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters nation-wide"],
+        "measureAnchor": ["attribute"],
+        "cycleEligible": false,
+        "note": "Annual Morgan nationwide multi-response attribute poll of 1,228 voters. Hewson has at-least-one-positive52 and at-least-one-negative70. Keating's imported value is strong leader33; his capable/intelligent33 and untrustworthy36 remain separate traits rather than being forced into job approval."
+      },
+      "rows": [
+        { "leader": "john_hewson", "role": "opposition", "approve": 52, "disapprove": 70 },
+        { "leader": "paul_keating", "role": "pm", "approve": 33 }
+      ]
+    },
+    {
+      "id": "census-morgan-1993-nov28-ppm",
+      "articleId": "127252502",
+      "publicationDate": "1993-12-06",
+      "quotes": {
+        "main": "Mr Keating's preferred PM rating rose one to 43 while Dr Hewson's fell three to 40, with 17 per cent undecided or naming someone else. The poll of 3147 electors interviewed face-to-face was held over the weekends of November 20-21 and 27-28."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1993-11-28",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["electors"],
+        "measureAnchor": ["preferred PM"],
+        "dateAnchor": ["27-28"],
+        "note": "Morgan poll of 3,147 electors interviewed face-to-face over 20–21 and 27–28 November 1993: Keating43/Hewson40, with17 undecided or naming someone else."
+      },
+      "rows": [{ "share_pm": 43, "share_opposition": 40, "uncommitted": 17 }]
+    },
+    {
+      "id": "census-morgan-1995-sep11-ppm",
+      "articleId": "127280159",
+      "publicationDate": "1995-09-11",
+      "quotes": {
+        "main": "The poll was held in late August/early Septem-ber after two weeks of Parliament had been dominated by Carmen Lawrence's role in the Easton Affair. Primary support for La- bor was down two points to 38 per cent, while the Coalition gained 1.5 points to 47 per cent. On the question of preferred prime minister, support for John Howard was up a point to 46 per cent and Paul Keating dropped two points to 41 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1995-09-11",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "john_howard",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred prime minister"],
+        "note": "Morgan preferred-PM report published 11 September 1995: Howard46/Keating41. Fieldwork is only identified as late August/early September, so publication-week is used rather than an invented exact fieldwork day. Uncommitted is blank; primary and 2PP figures are not leadership rows."
+      },
+      "rows": [{ "share_pm": 41, "share_opposition": 46 }]
+    },
+    {
+      "id": "census-morgan-1993-oct11-full-leadership",
+      "articleId": "127510647",
+      "publicationDate": "1993-10-11",
+      "quotes": {
+        "main": "The Morgan poll in this week's Time Australia magazine showed support for the federal Coalition dipped one percentage point in early Octobcr, but the Opposition remained clearly ahead of Labor. The poll indicated that the ALP's support climbed two points to 36 per ccnt since the previous survey, while Coalition support dropped one point to 46 per ccnt. Prime Minister Paul Kcating's approval rose four points to 29 per ccnt, while approval for Opposition Leader John Hewson fell two points to 36 per cent. But Dr Hewson remained preferred Prime Minister with 43 per cent (down three points) compared to Mr Kcating's 42 percent (up two)."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "date": "1993-10-11",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["approval"],
+        "note": "Morgan early-October wave reported 11 October 1993: approve-only Keating29/Hewson36 and PPM Keating42/Hewson43. This is distinct from the later 25 October report's different primary and approval values; publication-week dates avoid inventing one shared exact fieldwork day."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 29 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 36 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 42, "share_opposition": 43, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1993-oct25-approvals",
+      "articleId": "127513683",
+      "publicationDate": "1993-10-25",
+      "quotes": {
+        "main": "The poll, published in this week's Time Australia magazine, says voter support for the Coalition rose 1 percentage point to 49 per cent in early October. Support for the ALP and Australian Democrats remained steady on 39 per cent and 6.5 per cent respectively, but support for the two WA Greens senators dropped one point from late last month to 3.5 per cent. Mr Keating's approval rating dipped one point to 26 per cent, while that for Dr Hewson remained unchanged at 36 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1993-10-25",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["approval rating"],
+        "note": "Later Morgan early-October report published 25 October 1993: approval-only Keating26/Hewson36. Distinct from the 11 October wave's Keating29 and different primary figures; no disapproval, undecided, preferred-PM or WA-subgroup national figure is manufactured."
+      },
+      "rows": [
+        { "leader": "paul_keating", "role": "pm", "approve": 26 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 36 }
+      ]
+    },
+    {
+      "id": "census-saulwick-agb-1993-nov-liberal-choice",
+      "articleId": "127521866",
+      "publicationDate": "1993-11-03",
+      "quotes": {
+        "main": "The Saulwick Poll, in The Age and The Sydney Morning Herald, found that a massive 42 per cent believed she would make the bet-ter Liberal leader, double Hew-son's score. The AGB McNair-Bulletin poll had Hewson (31 per cent) only marginally ahead of Bishop (29 per cent) as &quot;pre-ferred&quot; leader."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1993-11-03",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["leader"],
+        "cycleEligible": false,
+        "note": "Two separately named November 1993 Liberal-leader polls are preserved. Saulwick: Bishop42 is exact but Hewson is only described as 'double Hewson's score', so his share stays blank rather than being calculated as21. AGB McNair-Bulletin: Hewson31/Bishop29. Neither is a preferred-PM wave or job rating."
+      },
+      "rows": [
+        { "leader": "bronwyn_bishop", "role": "other", "pollster": "Saulwick", "approve": 42 },
+        { "leader": "john_hewson", "role": "opposition", "pollster": "Saulwick", "approve": "" },
+        { "leader": "john_hewson", "role": "opposition", "pollster": "AGB McNair (Bulletin)", "approve": 31 },
+        { "leader": "bronwyn_bishop", "role": "other", "pollster": "AGB McNair (Bulletin)", "approve": 29 }
+      ]
+    },
+    {
+      "id": "census-morgan-1993-nov8-ppm",
+      "articleId": "127522880",
+      "publicationDate": "1993-11-08",
+      "quotes": {
+        "main": "The Morgan poll, taken in late October as controversy brewed over Mabo and Senator Bishop's move to the lower House, showed Mr Keating jumping four percentage points as preferred PM to capture 43 per cent of popular support. Dr Hewson's support dropped three to 42 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1993-11-08",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "john_hewson",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["popular support"],
+        "measureAnchor": ["preferred PM"],
+        "note": "Morgan late-October 1993 preferred-PM report: Keating43/Hewson42. Publication-week date because only late-October fieldwork is stated; no uncommitted or separate job-rating pair is inferred."
+      },
+      "rows": [{ "share_pm": 43, "share_opposition": 42 }]
+    },
+    {
+      "id": "census-morgan-1985-nov-approval-series",
+      "articleId": "127541020",
+      "publicationDate": "1985-11-28",
+      "quotes": {
+        "main": "Mr Howard had an approval rating of 50 per cent in the last poll at the week ending November 2. This dropped to 44 per cent in the week ending November 17 while the rating of the Prime Minister, Mr Hawke, remained steady on 57 per cent."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["rating"],
+        "measureAnchor": ["approval rating"],
+        "note": "Morgan Gallup November 1985 approval reports: Howard50 at the week ending2 November and Howard44/Hawke57 at the week ending17 November. Only the directly printed current Hawke57 is imported for17 November; an additional retrospective Hawke wave and disapproval/undecided cells are not inferred."
+      },
+      "rows": [
+        { "date": "1985-11-02", "leader": "john_howard", "role": "opposition", "approve": 50, "dateAnchor": ["week ending November 2"] },
+        { "date": "1985-11-17", "leader": "john_howard", "role": "opposition", "approve": 44, "dateAnchor": ["week ending November 17"] },
+        { "date": "1985-11-17", "leader": "bob_hawke", "role": "pm", "approve": 57, "dateAnchor": ["week ending November 17"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1991-feb-party-choices",
+      "articleId": "129105357",
+      "publicationDate": "1991-02-23",
+      "quotes": {
+        "labor": "A Morgan Gallup poll of 1096 voters found that Mr Hawke was the preferred Labor Prime Minister for 43 per cent of voters - well ahead of the Minister for Transport and Communications, Kim Beazley, on 11 per cent and the Minister for Industry, Technology and Commerce, Senator John Button, on 9 per cent.",
+        "keating": "Published in The Bulletin, the survey found the man considered most likely to succeed Mr Hawke, the Treasurer, Paul Keating, was preferred by only 6 per cent of respondents and 7 per cent of Labor voters.",
+        "liberal": "On the Coalition side of politics, Dr Hewson was a clear leader, with 42 per cent, compared with former leaders John Howard (13 per cent) and Andrew Peacock (7 per cent). The present Deputy Leader, Peter Reith, was preferred by only 1 per cent of respondents.",
+        "alternative": "When the poll gave a choice of Mr Beazley or Mr Keating, 54 per cent preferred Mr Beazley and 27 per cent Mr Keating. However, among Labor voters Mr Keating was ahead 46 per cent to 42 per cent."
+      },
+      "evidence": ["labor", "keating", "liberal", "alternative"],
+      "defaults": {
+        "type": "approval",
+        "date": "1991-02-23",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "sample_n": 1096,
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["preferred"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup poll of 1,096 voters, publication-week Labor and Coalition party-leader nominee lists. All-elector Labor: Hawke43, Beazley11, Button9, Keating6; Coalition: Hewson42, Howard13, Peacock7, Reith1. Keating's separate Labor-voter7 and the conditional Beazley54/Keating27 matchup are scoped/alternative evidence, not additional national PPM or approval waves."
+      },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "approve": 43 },
+        { "leader": "kim_beazley", "role": "party", "approve": 11 },
+        { "leader": "john_button", "role": "party", "approve": 9 },
+        { "leader": "paul_keating", "role": "party", "approve": 6 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 42 },
+        { "leader": "john_howard", "role": "other", "approve": 13 },
+        { "leader": "andrew_peacock", "role": "other", "approve": 7 },
+        { "leader": "peter_reith", "role": "party", "approve": 1 }
+      ]
+    },
+    {
+      "id": "census-unattributed-1991-feb23-approval-and-ppm",
+      "articleId": "129105357",
+      "publicationDate": "1991-02-23",
+      "quotes": {
+        "ppm": "In a separate political poll, Mr Hawke made further gains on Dr Hewson in the preferred Prime Minister stakes to lead by 48 per cent to 39 per cent - likely a result of his performance during the Gulf war.",
+        "approval": "Both leaders maintained the personal-approval gains they have acquired since the Gulf war began, with Mr Hawke steady on 50 per cent and Dr Hewson down one point on 57 per cent."
+      },
+      "evidence": ["ppm", "approval"],
+      "defaults": {
+        "date": "1991-02-23",
+        "pollster": "Pollster not named",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["per cent"],
+        "cycleEligible": false,
+        "note": "A separate political poll in the same 23 February 1991 report is not assigned back to the named Morgan leader-choice poll without an explicit house label. PPM Hawke48/Hewson39 and approve-only Hawke50/Hewson57 are retained with pollster not named; fieldwork and disapproval are not inferred."
+      },
+      "rows": [
+        { "type": "approval", "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "base": "all", "approve": 50 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 57 },
+        { "type": "ppm", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 48, "share_opposition": 39, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-newspoll-1994-nov-liberal-choice",
+      "articleId": "130539448",
+      "publicationDate": "1994-11-23",
+      "quotes": {
+        "method": "Forty-three per cent of voters surveyed in a new Newspoll thought the federal Opposition Leader, Alexander Downer, should resign from the job and about the same number thought he should stay on.",
+        "main": "A former leader, John Howard, was nominated by 20 per cent as preferred leader, against Mr Downer's 18 per cent, former NSW Premier Nick Greiner's 14 and Bronwyn Bishop's 13."
+      },
+      "evidence": ["method", "main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1994-11-23",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "pollster": "Newspoll",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred leader"],
+        "cycleEligible": false,
+        "note": "Newspoll Liberal-leader nominee list reported 23 November 1994: Howard20, Downer18, Greiner14, Bishop13. This is not preferred PM or job approval; the 43-per-cent resignation opinion is not forced into those measures either."
+      },
+      "rows": [
+        { "leader": "john_howard", "role": "other", "approve": 20 },
+        { "leader": "alexander_downer", "role": "opposition", "approve": 18 },
+        { "leader": "nick_greiner", "role": "other", "approve": 14 },
+        { "leader": "bronwyn_bishop", "role": "other", "approve": 13 }
+      ]
+    },
+    {
+      "id": "census-unattributed-1994-nov23-ppm",
+      "articleId": "130539448",
+      "publicationDate": "1994-11-23",
+      "quotes": {
+        "main": "Another poll said preferred prime minister ratings were: Paul Keating 51 per cent, Mr Downer 21."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "1994-11-23",
+        "candidate_pm": "paul_keating",
+        "candidate_opposition": "alexander_downer",
+        "pollster": "Pollster not named",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["preferred prime minister"],
+        "cycleEligible": false,
+        "note": "A separate, unattributed preferred-PM poll cited on 23 November 1994: Keating51/Downer21. The wording 'Another poll' prevents silently assigning it to Newspoll or Morgan; uncommitted and fieldwork are blank."
+      },
+      "rows": [{ "share_pm": 51, "share_opposition": 21 }]
+    },
+    {
+      "id": "census-saulwick-1994-feb-liberal-choice",
+      "articleId": "134299310",
+      "publicationDate": "1994-02-04",
+      "quotes": {
+        "main": "Senator Bishop was regarded as the best leader by 42 per cent, compared with 20 per cent for Dr Hewson. The Saulwick poll follows a Morgan poll issued earlier this week in which Senator Bishop was much more popular than Dr Hewson &mdash; 34 per cent thought she should- be Liberal leader compared with 13 per cent for him."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1994-02-04",
+        "measure": "party-leader-choice",
+        "base": "all",
+        "date_basis": "publication-week",
+        "baseAnchor": ["poll"],
+        "measureAnchor": ["leader"],
+        "cycleEligible": false,
+        "note": "Current Saulwick Liberal-leader preference: Bishop42/Hewson20, reported 4 February 1994. Separate earlier-week Morgan comparison: Bishop34/Hewson13, retained under its own house rather than averaged. Strength, intelligence and arrogance attributes remain outside generic job rating and are listed in unresolved-priority because this schema cannot distinguish repeated leader-attribute identities in one source wave."
+      },
+      "rows": [
+        { "leader": "bronwyn_bishop", "role": "other", "pollster": "Saulwick", "approve": 42 },
+        { "leader": "john_hewson", "role": "opposition", "pollster": "Saulwick", "approve": 20 },
+        { "leader": "bronwyn_bishop", "role": "other", "pollster": "Morgan Gallup", "approve": 34 },
+        { "leader": "john_hewson", "role": "opposition", "pollster": "Morgan Gallup", "approve": 13 }
+      ]
+    },
+    {
+      "id": "census-newspoll-1992-jul26-leadership",
+      "articleId": "137167355",
+      "publicationDate": "1992-08-01",
+      "quotes": {
+        "main": "The survey of 1127 electors, held on July 24-26, showed voter satisfaction with Mr Keating had risen four points to 28 per cent and his disapproval rating fell four points from a high of 68. Thirty-five per cent (up from 32 per cent a fortnight earlier) of those polled said Mr Keating would make a better Prime Minister than the Opposition Leader, John Hewson. Thirty-nine per cent (up one point) opted for Dr Hewson."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "date": "1992-07-26",
+        "pollster": "Newspoll",
+        "date_basis": "printed",
+        "sample_n": 1127,
+        "baseAnchor": ["electors"],
+        "measureAnchor": ["satisfaction"],
+        "dateAnchor": ["July 24-26"],
+        "note": "Newspoll of 1,127 electors on 24–26 July 1992. Keating satisfaction28; his current disapproval is only given as a four-point fall from68 and is not reconstructed as64. PPM Keating35/Hewson39. No current Hewson job rating is printed in this table."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 28 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 35, "share_opposition": 39, "measureAnchor": ["better Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-agb-1992-jul19-full-leadership",
+      "articleId": "137167355",
+      "publicationDate": "1992-08-01",
+      "quotes": {
+        "main": "A Bulletin poll.of 2029 electors on July 10-12 and 17-19, held by AGB Australia, showed Mr Keating's disapproval rating was 54 per cent with an approval rating of just 23 per cent. Dr Hewson's disapproval rating was 36 per cent while his approval; rating was 31 percent. On the question of preferred Prime Minister, 39 per cent of those polled chose Dr Hewson while 32 per cent chose Mr Keating."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "date": "1992-07-19",
+        "pollster": "AGB Australia (Bulletin)",
+        "date_basis": "printed",
+        "sample_n": 2029,
+        "baseAnchor": ["electors"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["17-19"],
+        "note": "Separate AGB Australia/Bulletin poll of 2,029 electors on 10–12 and 17–19 July 1992. Keating approval23/disapproval54 and Hewson31/36; PPM Keating32/Hewson39. Undecided and uncommitted remain blank. This is not merged with the neighbouring Newspoll or Morgan series."
+      },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 23, "disapprove": 54 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 31, "disapprove": 36 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 32, "share_opposition": 39, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1992-jul19-approvals",
+      "articleId": "137167355",
+      "publicationDate": "1992-08-01",
+      "quotes": {
+        "keating": "A Morgan poll, published in Time Australia and held on July 11-12 and 18-19, showed Mr Keating's disapproval rating was 61 per cent, with an approval rating of 29 per cent.",
+        "hewson": "Dr Hewson's approval rating was 39 per cent, his disapproval rating 46 per cent."
+      },
+      "evidence": ["keating", "hewson"],
+      "defaults": {
+        "type": "approval",
+        "date": "1992-07-19",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["rating"],
+        "measureAnchor": ["rating"],
+        "dateAnchor": ["18-19"],
+        "note": "Separate Morgan/Time poll on 11–12 and 18–19 July 1992: Keating approval29/disapproval61 and Hewson39/46. No preferred-PM pair or undecided value is printed here and none is inferred."
+      },
+      "rows": [
+        { "leader": "paul_keating", "role": "pm", "approve": 29, "disapprove": 61 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 39, "disapprove": 46 }
+      ]
+    },
+    {
+      "id": "census-saulwick-2003-crean-one-sided-ppm",
+      "articleId": "202117005",
+      "publicationDate": "2003-07-11",
+      "quotes": {
+        "main": "Only in the hallucinatory world of party politics could an ongoing leadership position for Simon Crean seem tenable. The most recent Saulwick poll suggested that just 21% of voters preferred him as PM over Howard. Even more mindboggling was the result that, when you look just at ALP voters, 39% still prefer Howard over their own leader."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "ppm",
+        "date": "2003-07-11",
+        "candidate_pm": "john_howard",
+        "candidate_opposition": "simon_crean",
+        "pollster": "Saulwick",
+        "date_basis": "publication-week",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["preferred him as PM over Howard"],
+        "cycleEligible": false,
+        "note": "Most recent Saulwick preferred-PM comparison cited 11 July 2003. All-voter Crean21 is exact, but Howard's counterpart is not printed and stays blank; this is a partial raw-only pair, not a completed 79-by-residue result and not an invented fieldwork date. ALP-only Howard39 remains a scoped demographic handoff and is not merged with the all-voter reading."
+      },
+      "rows": [{ "share_pm": "", "share_opposition": 21, "partial": true }]
+    },
+    {
+      "id": "census-apop-1943-aug-curtin-party-bases",
+      "articleId": "246276548",
+      "publicationDate": "1943-08-30",
+      "quotes": {
+        "method": "People Interviewed were asked to say which of four statements best expressed their feelings about Mr Curtln as Prime Minister.",
+        "table": "In all three surveys &mdash; a year ago, nine months ago and this month-nine out of 10 Labor Party supporters Interviewed said that Mr Curtin had done a fairly good, or excellent job. Last December the same answer was given by three out of four non-Labor people, and, as the following analysis shows, the proportion did not fall much below 50 per cent., even in the heat of the election campaign. Labor Other Voters People P.C. P.C. Chose No. 1 (excellent job) 52 9 Chose No. 2 (fairly good job) . . . 43 38 Chose No. 3 (another P.M. might ' do better) 4 31 Chose N'o. 4 (not a success) ...... I 16"
+      },
+      "evidence": ["method", "table"],
+      "defaults": {
+        "type": "approval",
+        "date": "1943-08-15",
+        "leader": "john_curtin",
+        "role": "pm",
+        "measure": "job-rating",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "measureAnchor": ["excellent job", "not a success"],
+        "dateAnchor": ["this month"],
+        "cycleEligible": false,
+        "note": "August 1943 four-statement Curtin rating by party-vote base, never an all-voter approval or preferred-PM import. Labour: excellent52+fairly-good43=approve95; another-PM4 is printed but the final not-success cell is OCR 'I', so its disapprove total stays blank rather than being repaired as a numeral. Other voters:9+38=approve47;31+16=disapprove47. Unprinted no-answer cells remain blank."
+      },
+      "rows": [
+        { "base": "Labor voters", "approve": 95, "approveTerms": [52, 43], "baseAnchor": ["Labor"] },
+        { "base": "non-Labour voters", "approve": 47, "approveTerms": [9, 38], "disapprove": 47, "disapproveTerms": [31, 16], "baseAnchor": ["Other"] }
+      ]
+    },
+    {
+      "id": "census-apop-1941-nov-war-effort-performance",
+      "articleId": "41939637",
+      "publicationDate": "1941-11-24",
+      "quotes": {
+        "main": "j.uaif io wic uuuiii&pound; in uii -nuRbrmltl'' wide survey taken in the last three weeks by Australian Public Opinion Polls&mdash; the Gallup Poll of Australia A cross-section of people in all walks of life in hundreds of represents tiva centres in all States were asked:&mdash; '/* Australia doing Piiough towards winning the war?' Eight out of 10 people interviewed expressed opinions one way or the other, and, as this table shows, the vote was about equal: &mdash; AUSTRALIA-WIDE OPINION Per Cent Yes (Australia doing enough) 42 No (Australia not doing enough) 41 Undecided 17' 100"
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1941-11-24",
+        "leader": "curtin_government",
+        "role": "government",
+        "measure": "government-performance",
+        "base": "all",
+        "pollster": "APOP Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["AUSTRALIA-WIDE OPINION"],
+        "measureAnchor": ["Australia doing enough"],
+        "note": "Australia-wide APOP/Gallup war-effort assessment published 24 November 1941: doing-enough42, not-enough41, undecided17. This is government/war-effort performance, not national right-direction/wrong-track or a personal Curtin job rating; publication-week keying follows the last-three-weeks fieldwork description."
+      },
+      "rows": [{ "approve": 42, "disapprove": 41, "undecided": 17 }]
+    },
+    {
+      "id": "census-apop-1942-jul-curtin-party-bases",
+      "articleId": "50126932",
+      "publicationDate": "1942-08-14",
+      "quotes": {
+        "method": "Several weeks ago Australian Public Opinion Polls asked a crosssection of electors in about 250 districts to select one of four statements as coming nearest to sxpressinc their feelings about Mr. Curtin.",
+        "table": "The following table shows that both Labour Party supporters and non-Labour voters agree that Mr. Curtin has done at least a fairly good iob (despite some mistakes) and that Labour voters are not alone among those who believe he has done an excellent job:&mdash; Non Labourvoters voters voters p.c. p.c. Chose No. 1 (excellent job) 48 21 Chose No. 2 (fairly good) 39 47 Chose No. 3 (another P.M. might do better) 6 21 Chose No. 4 (not a success) 3 7 No answer ' 4 4"
+      },
+      "evidence": ["method", "table"],
+      "defaults": {
+        "type": "approval",
+        "date": "1942-07-15",
+        "leader": "john_curtin",
+        "role": "pm",
+        "measure": "job-rating",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["excellent job", "not a success"],
+        "dateAnchor": ["Several weeks ago"],
+        "cycleEligible": false,
+        "note": "July 1942 Curtin four-statement job rating by recalled party support, with party bases kept out of national all-voter ratings. Labour: excellent48+fairly-good39=approve87, another-PM6+not-success3=disapprove9, no-answer4. Non-Labour:21+47=approve68,21+7=disapprove28, no-answer4. Categories are printed directly; nothing is completed from a residue."
+      },
+      "rows": [
+        { "base": "Labor voters", "approve": 87, "approveTerms": [48, 39], "disapprove": 9, "disapproveTerms": [6, 3], "undecided": 4, "baseAnchor": ["Labour Party supporters"] },
+        { "base": "non-Labour voters", "approve": 68, "approveTerms": [21, 47], "disapprove": 28, "disapproveTerms": [21, 7], "undecided": 4, "baseAnchor": ["non-Labour voters"] }
+      ]
+    },
+    {
+      "id": "census-apop-1942-dec-curtin-party-bases",
+      "articleId": "50153299",
+      "publicationDate": "1942-12-28",
+      "quotes": {
+        "timing": "The survev. taken this month.",
+        "method": "Each person interviewed for Australian Public Opinion Polls vas asked to say which of four itatements in a printed list came learest to expressing his or her 'eelings about Mr. Curtin, as Prime Minister.",
+        "table": "Each' person 'interviewed'' was asked whether he or she had voted Labour or non-Labour at the last Commonwealth election. Attitudes toward Mr. Curtin are analysed under those headings in the following table.It It shows that 9 out of 10 Labour Party supporters thought he had done a fairly good or excellent job. Three out of four IT.A.P. or C.P. voters also considered he had done a fair job, or better. The vote of Labour supporters is the same as five months earlier, ?while that of non -Labour people is slightly more favourable : &mdash; Opinions of Party Supporters Non Labourvoters, voters, voters, p.c. p.c. Chose No. 1 (excellent job) 49 24 Chose No. 2 (fairly good) 39 48 Chose No. 3 (another P.M. might do better) 7 22 Chose No. 4 (not a success) 2 3 No answer 3 3"
+      },
+      "evidence": ["timing", "method", "table"],
+      "defaults": {
+        "type": "approval",
+        "date": "1942-12-15",
+        "leader": "john_curtin",
+        "role": "pm",
+        "measure": "job-rating",
+        "pollster": "APOP Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["excellent job", "not a success"],
+        "dateAnchor": ["taken this month"],
+        "cycleEligible": false,
+        "note": "December 1942 Curtin four-statement job rating by recalled Labour/non-Labour support. Labour: excellent49+fairly-good39=approve88, another-PM7+not-success2=disapprove9, no-answer3. Non-Labour:24+48=approve72,22+3=disapprove25, no-answer3. The party cohorts never replace the complete national row from 230585805."
+      },
+      "rows": [
+        { "base": "Labor voters", "approve": 88, "approveTerms": [49, 39], "disapprove": 9, "disapproveTerms": [7, 2], "undecided": 3, "baseAnchor": ["Labour Party supporters"] },
+        { "base": "non-Labour voters", "approve": 72, "approveTerms": [24, 48], "disapprove": 25, "disapproveTerms": [22, 3], "undecided": 3, "baseAnchor": ["non -Labour people"] }
+      ]
+    },
+    {
+      "id": "census-morgan-1971-whitlam-alp-approval-series",
+      "articleId": "110692006",
+      "publicationDate": "1971-12-03",
+      "quotes": {
+        "table": "ALP voters on Whitlam: % App Disapp Undec. Apr . 61 19 20 Jun . 51 23 26 Aug . 56 24 20 Sept . 54 24 22 Nov . 48 27 25",
+        "method": "&quot;He's doing alright&quot; was often said by those who approve of Mr Whitlam's work a: Leader of the Opposition.",
+        "house": "(c) Roy Morgan and Australian Public Opinion Polls."
+      },
+      "evidence": ["table", "method", "house"],
+      "defaults": {
+        "type": "approval",
+        "leader": "gough_whitlam",
+        "role": "opposition",
+        "measure": "job-rating",
+        "base": "Labor voters",
+        "pollster": "Morgan Gallup",
+        "date_basis": "printed-month",
+        "baseAnchor": ["ALP voters"],
+        "measureAnchor": ["App"],
+        "cycleEligible": false,
+        "note": "Morgan Gallup 1971 Whitlam job-approval series among ALP voters only, never substituted for the separate all-voter readings. Tables print April61/19/20, June51/23/26, August56/24/20, September54/24/22 and November48/27/22 approve/disapprove/undecided. The almost-unchanged L-CP27 statement supplies no per-wave exact series and is not imported."
+      },
+      "rows": [
+        { "date": "1971-04-15", "approve": 61, "disapprove": 19, "undecided": 20, "dateAnchor": ["Apr"] },
+        { "date": "1971-06-15", "approve": 51, "disapprove": 23, "undecided": 26, "dateAnchor": ["Jun"] },
+        { "date": "1971-08-15", "approve": 56, "disapprove": 24, "undecided": 20, "dateAnchor": ["Aug"] },
+        { "date": "1971-09-15", "approve": 54, "disapprove": 24, "undecided": 22, "dateAnchor": ["Sept"] },
+        { "date": "1971-11-15", "approve": 48, "disapprove": 27, "undecided": 25, "dateAnchor": ["Nov"] }
+      ]
+    },
+    {
+      "id": "census-asrb-1973-jun-own-party-popularity",
+      "articleId": "110714995",
+      "publicationDate": "1973-06-18",
+      "quotes": {
+        "method": "Mr Whitlam's popular- ity with Australian voters has risen sharply in the six months since he became Prime Minister, according to an ASRB poll this month.",
+        "main": "The poll also found that while Mr Whitlam, was popular with 78% of Labor voters, and Mr An- thony with 79% of Coun-try Party voters, Mr Snedden was popular with only 48% of Liberal voters."
+      },
+      "evidence": ["method", "main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1973-06-15",
+        "measure": "popularity-rating",
+        "pollster": "ASRB",
+        "date_basis": "printed-month",
+        "baseAnchor": ["voters"],
+        "measureAnchor": ["popular"],
+        "dateAnchor": ["this month"],
+        "cycleEligible": false,
+        "note": "ASRB June 1973 own-party personal-popularity figures, not national job approval or preferred PM: Whitlam78 among Labor voters, Snedden48 among Liberal voters and Anthony79 among Country Party voters. Party bases are preserved and no all-voter total is inferred."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "pm", "base": "Labor voters", "approve": 78 },
+        { "leader": "billy_snedden", "role": "opposition", "base": "own-party voters (Liberal-Country Party)", "approve": 48 },
+        { "leader": "doug_anthony", "role": "party", "base": "own-party voters (Country Party)", "approve": 79 }
+      ]
+    },
+    {
+      "id": "census-gallup-1974-may-leader-popularity",
+      "articleId": "110778262",
+      "publicationDate": "1974-05-14",
+      "quotes": {
+        "main": "The overall results of a poll on the first weekend of May, wilh the fipure for a similar prill in April in parentheses are: Mr Whitlam 57% (4990 approve: Mr Snedden. 40?&pound; (39^1. Jn the lfitest poll 53% approved of Mr Anthony."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1974-05-05",
+        "measure": "popularity-rating",
+        "base": "not printed",
+        "pollster": "Gallup",
+        "date_basis": "printed",
+        "baseAnchor": ["overall results"],
+        "measureAnchor": ["approved"],
+        "dateAnchor": ["first weekend of May"],
+        "cycleEligible": false,
+        "note": "Gallup first-weekend-of-May 1974 leader-popularity report: Whitlam57, Snedden40 and Anthony53 approve/popular only. It supplies no national scope/base or sample in this OCR and never feeds cycleApproval. The damaged own-party values are not recovered; these are not preferred-PM or full approve/disapprove triplets."
+      },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "pm", "approve": 57 },
+        { "leader": "billy_snedden", "role": "opposition", "approve": 40 },
+        { "leader": "doug_anthony", "role": "party", "approve": 53 }
+      ]
+    },
+    {
+      "id": "census-gallup-1977-jan-fraser-approval",
+      "articleId": "110833850",
+      "publicationDate": "1977-01-07",
+      "quotes": {
+        "main": "Mr 1 Fraser's approval rating dropped 6 per cent to 36 per ccnt, and 49' per ccnt of respondents disapproved of him."
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "date": "1977-01-07",
+        "leader": "malcolm_fraser",
+        "role": "pm",
+        "measure": "job-rating",
+        "base": "all",
+        "pollster": "Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["respondents"],
+        "measureAnchor": ["approval rating"],
+        "note": "Latest generic Gallup post-devaluation poll reported 7 January 1977: Fraser approval36 and disapproval49. Undecided and exact fieldwork are not printed, and the house is not upgraded to Morgan. Party support and anti-snap-election commentary stay separate."
+      },
+      "rows": [{ "approve": 36, "disapprove": 49 }]
+    },
+    {
+      "id": "census-gallup-1969-gorton-popularity",
+      "articleId": "283249044",
+      "publicationDate": "1969-10-22",
+      "quotes": {
+        "main": "It came too, on the ; same day as another; Gallop Poll announce- i ment that the Prime! Minister's personal pop- &bull; ularity had slumped from 64 per cent to an incredible 44 per cent since last April"
+      },
+      "evidence": ["main"],
+      "defaults": {
+        "type": "approval",
+        "leader": "john_gorton",
+        "role": "pm",
+        "measure": "popularity-rating",
+        "base": "not printed",
+        "pollster": "Gallup",
+        "baseAnchor": ["personal pop-"],
+        "measureAnchor": ["personal pop-"],
+        "cycleEligible": false,
+        "note": "Generic Gallup personal-popularity comparison reported 22 October 1969: Gorton64 in April and44 in the latest report. This source supplies no national scope/base for this separate poll and never feeds cycleApproval; it is not a job approval/disapproval triplet, preferred PM or a quoted 20-point exact current change converted to new cells."
+      },
+      "rows": [
+        { "date": "1969-04-15", "date_basis": "printed-month", "approve": 64, "dateAnchor": ["last April"] },
+        { "date": "1969-10-22", "date_basis": "publication-week", "approve": 44 }
+      ]
+    },
+    {
+      "id": "census-morgan-1972-chipp-film-censorship-performance",
+      "articleId": "101994736",
+      "publicationDate": "1972-07-15",
+      "quotes": {
+        "method": "An Australia-wide crosssection of 2.299 men and women aged 16 and over was asked, &quot;Do you approve. or disapprove, the way the Minister for Customs, Mr Chipp. has recently handled film censorship?&quot;",
+        "rating": "Fifty-one per cent approved. 24% disapproved and 25% were undecided."
+      },
+      "evidence": ["method", "rating"],
+      "defaults": {
+        "type": "approval",
+        "date": "1972-07-15",
+        "leader": "don_chipp",
+        "role": "other",
+        "measure": "performance-rating",
+        "base": "all",
+        "pollster": "Morgan Gallup",
+        "date_basis": "publication-week",
+        "baseAnchor": ["Australia-wide"],
+        "measureAnchor": ["handled film censorship"],
+        "cycleEligible": false,
+        "note": "Australia-wide Morgan Gallup issue-specific performance question on Don Chipp's handling of film censorship: approve51, disapprove24, undecided25. This is not general job approval, preferred PM or a multi-issue aggregate. The other two questions have different issue bases/measures and remain in unresolved-priority rather than being collapsed into a duplicate row identity. The source's sample token is OCR '2.299', so sample_n stays blank rather than normalising it to a guessed 2,299."
+      },
+      "rows": [{ "approve": 51, "disapprove": 24, "undecided": 25 }]
+    }
+  ]
+}

@@ -60,6 +60,29 @@ for (const w of E.waves) {
 for (const [cycle, sourceId] of [["1943", "Mackerras_Julia2010_ch26.pdf"], ["1946", "26357517"], ["1949", "230739836"], ["1951", "50096714"], ["1954", "27211202"], ["1955", "266354012"], ["1969", "107897499"]]) {
   assert(D.cyclePollBases[`${cycle}|Morgan`].includes(sourceId), `${cycle}: basis note includes its new source evidence`);
 }
+const mirrorD = clone(D);
+const expectedMirror = E.waves.find(w => w.id === "1947-11Morgan").expectedExisting;
+mirrorD.cyclePolls["1949"] = mirrorD.cyclePolls["1949"].filter(p => !(p.date === expectedMirror.date && p.firm === expectedMirror.firm));
+mirrorD.cyclePolls["1949"].push(structuredClone(expectedMirror));
+const mirrorApplication = applyEarlyGallup(mirrorD, clone(E));
+const novemberSupplement = mirrorApplication.corrected.find(({ id }) => id === "1947-11Morgan");
+assert(novemberSupplement, "the contemporaneous source enriches, rather than replaces, the adjusted November mirror");
+for (const key of ["alp", "lnp", "dlp", "oth", "tppEra", "tpp_alp", "tpp_lnp", "dateApprox"])
+  assert.equal(novemberSupplement.after[key], novemberSupplement.before[key], `mirror supplementation cannot alter ${key}`);
+assert.equal(novemberSupplement.after.sourceId, "early-gallup:1947-11Morgan");
+assert.equal(novemberSupplement.after.url, "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf");
+assert.deepEqual(novemberSupplement.after.raw, { alp: 44, lnp: 45, dlp: null, oth: 3 });
+assert.equal(novemberSupplement.after.und, 8);
+assert.equal(novemberSupplement.after.undBasis, "raw");
+assert.deepEqual(E.waves.find(w => w.id === "1947-11Morgan").originalAllocation, { alp: 49, lnp: 48, oth: 3 },
+  "the original recall allocation remains a distinct documented basis, not an additional aggregate wave");
+const changedPrimary = clone(mirrorD);
+changedPrimary.cyclePolls["1949"].find(p => p.date === "1947-11-15" && p.firm === "Morgan").alp = 47;
+assert.throws(() => applyEarlyGallup(changedPrimary, clone(E)), /mirror supplement must match/, "mirror supplementation cannot change an existing primary value");
+const alreadySourced = clone(mirrorD);
+alreadySourced.cyclePolls["1949"].find(p => p.date === "1947-11-15" && p.firm === "Morgan").sourceNote = "existing source identity which must be preserved";
+assert.throws(() => applyEarlyGallup(alreadySourced, clone(E)), /existing source identity cannot be replaced/, "mirror supplementation cannot displace an existing citation");
+
 const second = applyEarlyGallup(D, E);
 assert.equal(second.inserted.length, 0, "second application inserts nothing");
 assert.equal(second.moved.length, 0, "second application rekeys nothing");

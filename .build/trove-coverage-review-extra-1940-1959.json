@@ -1,0 +1,519 @@
+{
+  "scope": "Supplemental individual full-body Trove source review for 1940–1959 candidates, including sourced out-of-range items in the assigned id list; review-only, with no import or aggregate instruction",
+  "fromYear": 1940,
+  "toYear": 1959,
+  "targetIds": [
+    "9811877", "67085203", "156879335", "15267891", "148290315", "244448508", "71161002", "188493579",
+    "21662333", "148353862", "113675177", "237428050", "106366506", "47183341", "25907205", "25956399",
+    "48895599", "245120639", "71443090", "272110595", "272110032", "272111016", "272110368", "272110691",
+    "2645764", "50002890", "50266877", "98297163", "231583177", "77816532", "251994582", "67834289",
+    "265064797", "99130226", "42532550", "236746848", "62993297", "151440434", "272974868", "272974976",
+    "279343887", "274453583", "274453262", "274453710", "274453491", "274453042", "274453086", "279490877",
+    "18146180", "167111755", "157871584", "50039240", "248411676", "42693432", "212595798", "204956387",
+    "48636071", "45778101", "256841034", "23171746", "205406370", "27134823", "57834978", "252018041",
+    "251022379", "195651745", "253267721", "210258742", "251393608", "257127464", "279827921", "50594730",
+    "49952800", "287776475"
+  ],
+  "records": [
+    {
+      "id": "9811877", "publicationYear": 1903, "publicationDate": "1903-07-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/9811877", "status": "non_eligible",
+      "reason": "Outside the requested years and not a voting survey: a Caulfield councillor speculates about a hypothetical federal-capital poll; no federal party vote, leadership or national-direction reading.",
+      "evidence": "7.4 per cent, of the population would vote against the establishment of a federal city were a poll taken now."
+    },
+    {
+      "id": "67085203", "publicationYear": 1903, "publicationDate": "1903-08-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/67085203", "status": "non_eligible",
+      "reason": "Outside the requested years and a masthead reprint of the same councillor's speculative federal-capital claim, not measured federal voting intention or a leadership/national-direction survey.",
+      "evidence": "75 per cent. of the population would vote agailnst the establishment of a federal city were a poll taken now."
+    },
+    {
+      "id": "156879335", "publicationYear": 1903, "publicationDate": "1903-12-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/156879335", "status": "non_eligible",
+      "reason": "Outside the requested years; ballot-paper instructions and partisan electioneering for an imminent election, not an opinion poll.",
+      "evidence": "HOW. TO VOTE. SAMPLE BALLOT PAPERS."
+    },
+    {
+      "id": "15267891", "publicationYear": 1911, "publicationDate": "1911-08-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/15267891", "status": "non_eligible",
+      "reason": "Outside the requested years; a letter analysing State by-election organisation and land policy, with no national survey reading.",
+      "evidence": "The recent by-election of Liverpool Plants offers a lesson to the Liberal party which should be taken to heart."
+    },
+    {
+      "id": "148290315", "publicationYear": 1917, "publicationDate": "1917-05-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/148290315", "status": "non_eligible",
+      "reason": "Outside the requested years; campaign anecdotes and actual State-election votes, not a measured federal voting or leadership series.",
+      "evidence": "After a thorough canvas they reckoned on ISO votes for Labor. The poll showed 196."
+    },
+    {
+      "id": "244448508", "publicationYear": 1929, "publicationDate": "1929-04-09",
+      "url": "https://trove.nla.gov.au/newspaper/article/244448508", "status": "non_eligible",
+      "reason": "Outside the requested years and British rather than Australian; the figures are Stock Exchange election speculation, not an Australian survey.",
+      "evidence": "The latest figures , in Stock Exchange speculation on the result of the poll"
+    },
+    {
+      "id": "71161002", "publicationYear": 1929, "publicationDate": "1929-10-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/71161002", "status": "non_eligible",
+      "reason": "Outside the requested years; a campaign narrative using State by-election results, not a distinct national survey wave.",
+      "evidence": "The Ashfield by-election was very satisfactory to Labor, even if not such a triumph as some enthusiasts have claimed."
+    },
+    {
+      "id": "188493579", "publicationYear": 1930, "publicationDate": "1930-01-09",
+      "url": "https://trove.nla.gov.au/newspaper/article/188493579", "status": "non_eligible",
+      "reason": "Outside the requested years; miscellaneous local notices, enrolment and referendum administration, with no target survey measure.",
+      "evidence": "The list of ratepayers of the Barooga Water Trust entitled to vole for ye?rJ930 has J:een, prepared and is open for inspection."
+    },
+    {
+      "id": "21662333", "publicationYear": 1931, "publicationDate": "1931-01-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/21662333", "status": "non_eligible",
+      "reason": "Outside the requested years; redistribution analysis applies electorate boundaries to previous actual election results, not a new voting-intention poll.",
+      "evidence": "On the basis of the voting at the last Federal election, the alterations to the Oxley Division involve a loss of about 800 votes to the Nationalist member (Mr. J. Q-, Bayley), who retained the seat by the nar-row margin of 100 votes at the last election."
+    },
+    {
+      "id": "148353862", "publicationYear": 1931, "publicationDate": "1931-11-13",
+      "url": "https://trove.nla.gov.au/newspaper/article/148353862", "status": "non_eligible",
+      "reason": "Outside the requested years and a Perth mayoral campaign appeal, not a federal poll.",
+      "evidence": "Labor support in the poll on No vein- i ber 25 is being sought by Sir. T. G. Anstruther Molloy, who is contesting the Mayoralty against Sir William Lathlain."
+    },
+    {
+      "id": "113675177", "publicationYear": 1933, "publicationDate": "1933-02-16",
+      "url": "https://trove.nla.gov.au/newspaper/article/113675177", "status": "non_eligible",
+      "reason": "Outside the requested years; a party organiser's advocacy for a State upper-house referendum, not national direction or federal voting intention.",
+      "evidence": "Mr. Grogan emphasised the desire of the U.A.P. for a decisive \"yes\" vote in the State-wide referendum"
+    },
+    {
+      "id": "237428050", "publicationYear": 1937, "publicationDate": "1937-12-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/237428050", "status": "non_eligible",
+      "reason": "Outside the requested years; actual Sydney City Council ward results, not a national opinion survey.",
+      "evidence": "THE outetandingTeature of the City Council elections held yes-ferday was the amazing comparative vote recorded by the Labor candidates"
+    },
+    {
+      "id": "106366506", "publicationYear": 1939, "publicationDate": "1939-04-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/106366506", "status": "non_eligible",
+      "reason": "Outside the requested years; editorial analysis of State by-election results and party leadership, with no federal survey measurement.",
+      "evidence": "Last Saturday's poll gave 11,394 votes to Labour and 6042 to the U.A.P."
+    },
+    {
+      "id": "47183341", "publicationYear": 1942, "publicationDate": "1942-03-04",
+      "url": "https://trove.nla.gov.au/newspaper/article/47183341", "status": "non_eligible",
+      "reason": "Issue-specific approval of pegging wages and prices, not government-performance approval, party voting intention or national direction.",
+      "evidence": "Do you approve or disapprove the new regulation to stop both wages and prices from going higher than they are now?"
+    },
+    {
+      "id": "25907205", "publicationYear": 1942, "publicationDate": "1942-08-12",
+      "url": "https://trove.nla.gov.au/newspaper/article/25907205", "status": "duplicate/already_represented",
+      "reason": "Same Curtin four-statement job-rating wave and national/state/party bases as the richer 10 August source 245198753; this printing adds no second wave. Its damaged party-table cell is not needed to adjudicate the represented reading.",
+      "evidence": "Two weeks ago Australian Public Opinion Polls asked a cross-section of elector» In about 250 districts to select one of four statements as coming near-est to expressing their feelings about Mr. Curtin.",
+      "representedBy": {"sourceId": "245198753", "wave": "Curtin four-statement job rating reported August 1942", "basis": "national all-respondent, state-summary and recalled-party-vote detail"}
+    },
+    {
+      "id": "25956399", "publicationYear": 1942, "publicationDate": "1942-12-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/25956399", "status": "duplicate/already_represented",
+      "reason": "Same December 1942 Curtin four-statement job-rating wave as source 230585805, including national figures, State summary and party-support descriptions; reprinting does not create another wave.",
+      "evidence": "Of each 100 people interviewed, 37 chose \"Mr Curtin has done an excellent job as Prime Minister in these difficult times.\" 43 chose \"He has made some mis- takes, but on the whole is doing a fairly good job.\" 14 chose \"He has done some good things, but another Prime Minister might do a better job.\" 3 chose \"He has not been a suc- cess as Prime Minister\"; and 3 did not answer.",
+      "representedBy": {"sourceId": "230585805", "wave": "December 1942 Curtin four-statement job rating", "basis": "national all-respondent percentages and separate party-supporter table"}
+    },
+    {
+      "id": "48895599", "publicationYear": 1942, "publicationDate": "1942-12-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/48895599", "status": "duplicate/already_represented",
+      "reason": "Another same-day printing of the December 1942 Curtin wave represented by 230585805; the damaged later table supplies no distinct wave or subgroup basis.",
+      "evidence": "Eight Out Of Ten Voters Satisfied With Job Done By Prime Minister",
+      "representedBy": {"sourceId": "230585805", "wave": "December 1942 Curtin four-statement job rating", "basis": "national all-respondent percentages and separate party-supporter table"}
+    },
+    {
+      "id": "245120639", "publicationYear": 1942, "publicationDate": "1942-12-23",
+      "url": "https://trove.nla.gov.au/newspaper/article/245120639", "status": "duplicate/already_represented",
+      "reason": "A further printing of the December 1942 Curtin job-rating wave represented by 230585805; national and party-supporter material belongs to that wave and does not add a wave.",
+      "evidence": "A Gallup survey, taken this month, shows that eight out of 10 people arc satisfied, or more than satisfied, with the job he has done.",
+      "representedBy": {"sourceId": "230585805", "wave": "December 1942 Curtin four-statement job rating", "basis": "national all-respondent percentages and separate party-supporter table"}
+    },
+    {
+      "id": "71443090", "publicationYear": 1943, "publicationDate": "1943-03-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/71443090", "status": "non_eligible",
+      "reason": "Actual Mackay State by-election count and commentary, not a federal survey.",
+      "evidence": "Latest figures are: F. D. Graham (Lab.) .. 2638"
+    },
+    {
+      "id": "272110595", "publicationYear": 1943, "publicationDate": "1943-06-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/272110595", "status": "non_eligible",
+      "reason": "British test-election poll, not Australian federal voting intention; its damaged Conservative figure is not relevant to the Australian corpus.",
+      "evidence": "TEST POLL IN BRITAIN FAVORS LABOR PARTY"
+    },
+    {
+      "id": "272110032", "publicationYear": 1943, "publicationDate": "1943-06-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/272110032", "status": "non_eligible",
+      "reason": "British test-election poll, not an Australian federal measure.",
+      "evidence": "TEST POLL IN BRITAIN FAVORS LABOR PARTY"
+    },
+    {
+      "id": "272111016", "publicationYear": 1943, "publicationDate": "1943-06-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/272111016", "status": "non_eligible",
+      "reason": "Another OCR rendering of the same British test-election item, not Australian evidence.",
+      "evidence": "TEST POLL IN BRITAIN FAVORS LABOR PARTY"
+    },
+    {
+      "id": "272110368", "publicationYear": 1943, "publicationDate": "1943-06-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/272110368", "status": "non_eligible",
+      "reason": "Another OCR rendering of the British test-election item, not Australian evidence.",
+      "evidence": "TEST POLL IN BRITAIN FAVORS LABOR PARTY"
+    },
+    {
+      "id": "272110691", "publicationYear": 1943, "publicationDate": "1943-06-26",
+      "url": "https://trove.nla.gov.au/newspaper/article/272110691", "status": "non_eligible",
+      "reason": "Page-three rendering of the same British test-election item, not an Australian federal poll.",
+      "evidence": "TEST POLL IN BRITAIN FAVORS LABOR PARTY"
+    },
+    {
+      "id": "2645764", "publicationYear": 1943, "publicationDate": "1943-08-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/2645764", "status": "non_eligible",
+      "reason": "Journalistic Eden-Monaro electorate preview using candidate assessments and historical results, not a sampled national voting-intention measurement.",
+      "evidence": "As far as a survey could be made of the electorate from Canberra, reports point to the final issues lying between Mr.. Perkins, Brigadier Macarthur-Onslow and Mr. Fraser."
+    },
+    {
+      "id": "50002890", "publicationYear": 1945, "publicationDate": "1945-06-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/50002890", "status": "non_eligible",
+      "reason": "British election commentary and an unquantified statement about Churchill's popularity, not an Australian leadership rating.",
+      "evidence": "An early election was also impor-tant for Conservatives as Public Opinion polls hat! shown that the popularity of the Prime Minister was on the wane."
+    },
+    {
+      "id": "50266877", "publicationYear": 1945, "publicationDate": "1945-07-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/50266877", "status": "non_eligible",
+      "reason": "British Gallup voting intention for the United Kingdom election, not Australian federal intent.",
+      "evidence": "A Gallup public opinion poll indicates that 41 per cent of the people will vote for Government candi dates at to-morrow s poll, compared vifh 47 per cent for Labour."
+    },
+    {
+      "id": "98297163", "publicationYear": 1945, "publicationDate": "1945-11-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/98297163", "status": "non_eligible",
+      "reason": "Hollywood entertainers' popularity poll, unrelated to political voting or leadership.",
+      "evidence": "According to art allAmeri11 can popularity poll conducted by the lex Office Magazine, Greer Gorton and Ring Gretby are the 1945 favourites."
+    },
+    {
+      "id": "231583177", "publicationYear": 1946, "publicationDate": "1946-08-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/231583177", "status": "non_eligible",
+      "reason": "Federal referendum issue polling on employment power and other constitutional questions, not party voting intention or national direction.",
+      "evidence": "55 per cent of voters questioned said they would lavor it at the referendum on September 28."
+    },
+    {
+      "id": "77816532", "publicationYear": 1946, "publicationDate": "1946-08-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/77816532", "status": "duplicate/already_represented",
+      "reason": "The same end-July 1946 national wave, five-month raw table, allocations, sex split and 1943-recall detail are carried by 35709749. This printing does not add a wave; its OCR 'A per cent' UAP-CP recall cell is preserved rather than repaired.",
+      "evidence": "The survey was made at the end of July and voting intentions were given as: — Labour . . .... 46 per cent. Liberal Country 36 „ „ ' Independents . .. 4 „ „ . Undecided ....... 14 „ „ Twelve per cent, of men electors and 17 per cent, of women made up the 14 per cent, who were undecided. In 1943, 8 per- cent, of them voted Labour, A per cent, voted U.A.P.-C.P., and the other 2 per cent, did not vote.",
+      "representedBy": {"sourceId": "35709749", "wave": "end-July 1946 voting intentions", "basis": "raw national percentages, allocation alternatives, sex split and previous-election recall; the same source also prints the February–May raw trend table"}
+    },
+    {
+      "id": "251994582", "publicationYear": 1946, "publicationDate": "1946-09-14",
+      "url": "https://trove.nla.gov.au/newspaper/article/251994582", "status": "non_eligible",
+      "reason": "Short referendum-issue letter about Federal employment power, not a party vote or national-direction measure.",
+      "evidence": "Latest public opinion polls carry the surprise that the number who intend to vote the Federal Parliament power to control employment, under the third referendum question, has risen 3 per cent, since June."
+    },
+    {
+      "id": "67834289", "publicationYear": 1946, "publicationDate": "1946-09-10",
+      "url": "https://trove.nla.gov.au/newspaper/article/67834289", "status": "non_eligible",
+      "reason": "Another printing of the referendum-issue letter, not federal party voting intention.",
+      "evidence": "the number who intend to vote the Federal Parliament' power to control 'employment, under - the third referendum question, has risen 3 per cent, since June."
+    },
+    {
+      "id": "265064797", "publicationYear": 1946, "publicationDate": "1946-09-21",
+      "url": "https://trove.nla.gov.au/newspaper/article/265064797", "status": "duplicate/already_represented",
+      "reason": "The same 7 September 1946 national first-preference wave represented by 26357517; surrounding election commentary does not add a survey row.",
+      "evidence": "The survey resulted—Labour '54. per cent.; Liberal-Country, 43; Independents, 3.",
+      "representedBy": {"sourceId": "26357517", "wave": "7 September 1946 voting intentions", "basis": "national first preferences among respondents who named a party"}
+    },
+    {
+      "id": "99130226", "publicationYear": 1946, "publicationDate": "1946-09-09",
+      "url": "https://trove.nla.gov.au/newspaper/article/99130226", "status": "non_eligible",
+      "reason": "The tail of a campaign column repeats referendum employment-power opinion, not a party voting-intention result.",
+      "evidence": "Latest public opinion polls carry the surprise that the number who intend to vote Federal Parliament power to control employment, under the third referendum question, has risen three per cent since June."
+    },
+    {
+      "id": "42532550", "publicationYear": 1946, "publicationDate": "1946-09-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/42532550", "status": "non_eligible",
+      "reason": "Same referendum-employment-power report in another masthead; issue polling only.",
+      "evidence": "latest public opinion polls carry the surprise that the number who intend to vote Federal Parliament power to control employaient, under the third referendum' question, has risen threa psr centj since June."
+    },
+    {
+      "id": "236746848", "publicationYear": 1946, "publicationDate": "1946-09-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/236746848", "status": "duplicate/already_represented",
+      "reason": "A one-sided Labor-only reference to the final election-eve poll already represented in full by source 78267350 for 21 September fieldwork; no counterpart figures or new wave can be inferred.",
+      "evidence": "the latest public opinion polls show that 54 per cent, of Australians are still likely to vote for Labor.",
+      "representedBy": {"sourceId": "78267350", "wave": "21 September 1946 final pre-election voting intentions", "basis": "national decided-answer first preferences; this source prints only the Labor side"}
+    },
+    {
+      "id": "62993297", "publicationYear": 1946, "publicationDate": "1946-10-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/62993297", "status": "non_eligible",
+      "reason": "Menzies's post-election assessment of actual votes and seats, not a pre-election opinion-poll reading.",
+      "evidence": "A change of only two or three per cent, of the votes cast would molt certainly put Labour out a t the next election, declared Mr. Menzie* to-day, in hit firit lengthy statement since Saturday's polling."
+    },
+    {
+      "id": "151440434", "publicationYear": 1946, "publicationDate": "1946-10-03",
+      "url": "https://trove.nla.gov.au/newspaper/article/151440434", "status": "non_eligible",
+      "reason": "Another post-election-seat analysis from Menzies using actual returns, not survey evidence.",
+      "evidence": "MELBOURNE, Octobcr 2.— 'A change of only two or three per cent, of the voles cait would most certainly put Labour out at the next election,' declared tiie Oppoatioi, Leader (Mr. Menzies). to-day, in his first lengthy statement since Saturday s polling."
+    },
+    {
+      "id": "272974868", "publicationYear": 1947, "publicationDate": "1947-03-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/272974868", "status": "non_eligible",
+      "reason": "United States presidential vote and Truman popularity, not Australian evidence.",
+      "evidence": "President Truman's personal popularity has risen six points"
+    },
+    {
+      "id": "272974976", "publicationYear": 1947, "publicationDate": "1947-03-19",
+      "url": "https://trove.nla.gov.au/newspaper/article/272974976", "status": "non_eligible",
+      "reason": "Another OCR rendering of the same United States political column, not an Australian poll.",
+      "evidence": "President Truman's personal popularity has risen six points"
+    },
+    {
+      "id": "279343887", "publicationYear": 1948, "publicationDate": "1948-06-14",
+      "url": "https://trove.nla.gov.au/newspaper/article/279343887", "status": "duplicate/already_represented",
+      "reason": "The allocated Labor side of the May 1948 national Gallup wave already represented by 247296423, whose source also carries the raw party/undecided figures and allocation basis.",
+      "evidence": "Tiie poll showed that Labor Party candidates would now receive only 47 per cent, of the first preference votes compared witli 53 per cent, at the last Federal election.",
+      "representedBy": {"sourceId": "247296423", "wave": "May 1948 conditional federal voting intention", "basis": "national raw party/undecided figures and separately printed 50-50 allocation"}
+    },
+    {
+      "id": "274453583", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453583", "status": "non_eligible",
+      "reason": "Party-organisation amalgamation opinion among Liberal and Country supporters, not electoral voting intention, party identification or a leadership rating.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "274453262", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453262", "status": "non_eligible",
+      "reason": "Another OCR copy of the party-amalgamation organisational issue report, not a federal target measure.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "274453710", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453710", "status": "non_eligible",
+      "reason": "Party-amalgamation opinion only, not party vote intention or party identification.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "274453491", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453491", "status": "non_eligible",
+      "reason": "Same party-amalgamation organisational opinion report, not a target electoral measure.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "274453042", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453042", "status": "non_eligible",
+      "reason": "Same party-amalgamation organisational opinion report, not a target electoral measure.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "274453086", "publicationYear": 1948, "publicationDate": "1948-08-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/274453086", "status": "non_eligible",
+      "reason": "Same party-amalgamation organisational opinion report, not a target electoral measure.",
+      "evidence": "a public opinion poll which showed that 73 per cent, of Liberal Party supporters and 71 per cent, of Country Party supporters desired amalgamation"
+    },
+    {
+      "id": "279490877", "publicationYear": 1949, "publicationDate": "1949-02-24",
+      "url": "https://trove.nla.gov.au/newspaper/article/279490877", "status": "duplicate/already_represented",
+      "reason": "The February 1949 three-candidate national question and its printed restatement are represented by 26498068. This shorter printing adds no wave and its truncated 'no selec' wording is not completed by inference.",
+      "evidence": "People interviewed were asked bow they would vote if they bad tbe choice of a Labor, Liberal or Country Party candidate. Forty-nine per' cent, said Labor, 36 per cent. Liberal and 10 per cent. Country Party. Five per cent, made no selec",
+      "representedBy": {"sourceId": "26498068", "wave": "February 1949 conditional three-candidate voting intention", "basis": "Labor/Liberal/Country/no-selection responses and separately printed restated estimates"}
+    },
+    {
+      "id": "18146180", "publicationYear": 1950, "publicationDate": "1950-02-18",
+      "url": "https://trove.nla.gov.au/newspaper/article/18146180", "status": "non_eligible",
+      "reason": "News-Chronicle polling for the British general election, not Australian federal intent.",
+      "evidence": "LONDON, Feb. 17.-A \"News-Chronicle\" public opinion survey for the British general election on February 23 shows that the Labour Party is slightly ahead in public favour."
+    },
+    {
+      "id": "167111755", "publicationYear": 1950, "publicationDate": "1950-02-28",
+      "url": "https://trove.nla.gov.au/newspaper/article/167111755", "status": "non_eligible",
+      "reason": "Gosford/Woy Woy voluntary ballot on world government and convention representation, a local issue vote rather than a national political series.",
+      "evidence": "The vote showed 4402, or 95.24 per cent, in favour of the first question, and 4273, or 94.47 per cent, in favour of the second question."
+    },
+    {
+      "id": "157871584", "publicationYear": 1950, "publicationDate": "1950-09-20",
+      "url": "https://trove.nla.gov.au/newspaper/article/157871584", "status": "non_eligible",
+      "reason": "A party analysis of actual 1949 New South Wales election results, not a contemporary survey or national voting-intention wave.",
+      "evidence": "The Liberal Party recently put out an analysis of the voting in N.S.W. at the 1949 Federal election which reveals how delicately balanced between the two major political groups in Australia was the N.S.W. verdict."
+    },
+    {
+      "id": "50039240", "publicationYear": 1950, "publicationDate": "1950-11-27",
+      "url": "https://trove.nla.gov.au/newspaper/article/50039240", "status": "duplicate/already_represented",
+      "reason": "The November 1950 national wave, n=1,550 over three weeks, is already the eligible source 244339502; its raw and allocated series, including retrospective month rows, are reprints rather than new waves.",
+      "evidence": "In the last three weeks 1550 were interviewed. 45 in the 100 said they would vote Liberal-C.P. 43 in the 100 said Labour. 1 in the 100 said Independent, and11 11 in the 100 were undecided.",
+      "representedBy": {"sourceId": "244339502", "wave": "November 1950 conditional federal voting intention", "basis": "national raw responses and separately printed allocations/retrospective table"}
+    },
+    {
+      "id": "248411676", "publicationYear": 1950, "publicationDate": "1950-12-15",
+      "url": "https://trove.nla.gov.au/newspaper/article/248411676", "status": "duplicate/already_represented",
+      "reason": "An advertisement's unattributed seven-point electoral-popularity recession repeats the movement in the August-to-November 1950 Gallup comparison represented by 244339502; it identifies no separate wave, question or sample.",
+      "evidence": "NOTE: Public Opinion Polls show a 7 per cent, recession in electoral popularity of Federal Government.",
+      "representedBy": {"sourceId": "244339502", "wave": "August-to-November 1950 allocated-vote comparison", "basis": "government-party electoral-popularity movement, not an additional poll"}
+    },
+    {
+      "id": "42693432", "publicationYear": 1951, "publicationDate": "1951-02-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/42693432", "status": "non_eligible",
+      "reason": "British Labour-government popularity and UK election prospects, not Australian government performance.",
+      "evidence": "PUBLIC OPINION POLL IN BRITAIN."
+    },
+    {
+      "id": "212595798", "publicationYear": 1951, "publicationDate": "1951-02-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/212595798", "status": "non_eligible",
+      "reason": "Another report of British government popularity and UK election prospects, not an Australian reading.",
+      "evidence": "U.K. Govt. prestige slumps"
+    },
+    {
+      "id": "204956387", "publicationYear": 1951, "publicationDate": "1951-02-20",
+      "url": "https://trove.nla.gov.au/newspaper/article/204956387", "status": "non_eligible",
+      "reason": "British Conservative campaign analysis and UK Labour vote figures, not Australian federal evidence.",
+      "evidence": "public opinion poll indications that Labor's vote lias fallen to below 40 per cent, of the -clcctorat, compared with 46 per cent, in October."
+    },
+    {
+      "id": "48636071", "publicationYear": 1951, "publicationDate": "1951-03-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/48636071", "status": "non_eligible",
+      "reason": "A British report about Attlee government popularity, not Australian government performance.",
+      "evidence": "Public opinion polls continue to show a deterioration in the Attlee Government's ? popularity."
+    },
+    {
+      "id": "45778101", "publicationYear": 1951, "publicationDate": "1951-10-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/45778101", "status": "non_eligible",
+      "reason": "Daily Express polling of the British party contest, not Australian voting intention.",
+      "evidence": "According to a 'Daily Express' public opinion poll the Conservatives now lead Labor by 8 p.c. compared with 12 p.c. last week."
+    },
+    {
+      "id": "256841034", "publicationYear": 1951, "publicationDate": "1951-10-22",
+      "url": "https://trove.nla.gov.au/newspaper/article/256841034", "status": "non_eligible",
+      "reason": "A private poll of British newspaper editors' seat predictions, not an Australian voter survey.",
+      "evidence": "The editors, who were questioned in a privately-run opinion poll, forecast hat the Labour Party would r lose 47 seats."
+    },
+    {
+      "id": "23171746", "publicationYear": 1952, "publicationDate": "1952-04-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/23171746", "status": "non_eligible",
+      "reason": "Explicitly British voting intention, not an Australian federal poll; damaged foreign figures are not relevant here.",
+      "evidence": "People were asked: \"If there were a general election tomorrow how would you vole?\""
+    },
+    {
+      "id": "205406370", "publicationYear": 1952, "publicationDate": "1952-06-09",
+      "url": "https://trove.nla.gov.au/newspaper/article/205406370", "status": "non_eligible",
+      "reason": "Evatt's numerical support claim is tied to actual by-election and local-government results, while the unnamed recent poll has no separate printed figure, pollster, base or wave suitable for a distinct survey record.",
+      "evidence": ["those of recent months, showed that three-fifths of the electors were supporting Labor.", "The striking figures revealed by, a recent public-opinion poll, indicated such strong support for Labor that Liberal and Country p a r, ty) . members in Canberra were startled."]
+    },
+    {
+      "id": "27134823", "publicationYear": 1953, "publicationDate": "1953-01-08",
+      "url": "https://trove.nla.gov.au/newspaper/article/27134823", "status": "duplicate/already_represented",
+      "reason": "This editorial's approve-only majority statement is the same Menzies good-job wave for which 249184916 prints the complete job-rating result; no percentage can be derived from this summary.",
+      "evidence": "majority of people consider the Prime Minister (Mr. Menzies) has done a good job.",
+      "representedBy": {"sourceId": "249184916", "wave": "January 1953 Menzies good-job rating", "basis": "national all-respondent job rating with complete printed responses"}
+    },
+    {
+      "id": "57834978", "publicationYear": 1953, "publicationDate": "1953-07-25",
+      "url": "https://trove.nla.gov.au/newspaper/article/57834978", "status": "eligible_candidate",
+      "reason": "Eligible as raw federal-government popularity-direction evidence only: it reports an increase without an approval level or margin. It is not national direction, a canonical job rating or a numeric voting-intention wave. Seven later selected printings repeat this same report.",
+      "sourceQuestionContext": "A syndicated Canberra column discusses the returning federal leaders and explicitly attributes an increase in Government popularity to a new public opinion poll; no verbatim questionnaire is printed.",
+      "house": "new public opinion poll; no polling house is named and none is inferred",
+      "measure": "federal-government popularity direction, labelled separately from job approval and national direction",
+      "populationBase": "Poll respondents in an Australian federal-politics context; exact base, denominator and sample are not printed",
+      "dateBasis": "publication-only report on 25 July 1953; survey fieldwork days and printed month are not supplied",
+      "printedFigures": "No approval level, disapproval level, movement magnitude, party vote or seat count is printed. The only reported poll direction is an increase in Government popularity, alongside the unquantified warning that Labor could still swing enough seats to remove the Government.",
+      "evidence": "a new public opinion poll shows an -increase in Government popularity, but a warning ! to complacent Government members that Labor ; could still quite easily swing enough seats to put-the Government out."
+    },
+    {
+      "id": "252018041", "publicationYear": 1953, "publicationDate": "1953-08-08",
+      "url": "https://trove.nla.gov.au/newspaper/article/252018041", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978, not a new measurement.",
+      "evidence": "increase In Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "251022379", "publicationYear": 1953, "publicationDate": "1953-08-01",
+      "url": "https://trove.nla.gov.au/newspaper/article/251022379", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978; repetition creates no wave.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "195651745", "publicationYear": 1953, "publicationDate": "1953-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/195651745", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978; repetition creates no wave.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "253267721", "publicationYear": 1953, "publicationDate": "1953-08-06",
+      "url": "https://trove.nla.gov.au/newspaper/article/253267721", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph, here with 'publie' OCR damage, captured for review at 57834978; no additional poll.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "210258742", "publicationYear": 1953, "publicationDate": "1953-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/210258742", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978; repetition creates no wave.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "251393608", "publicationYear": 1953, "publicationDate": "1953-08-07",
+      "url": "https://trove.nla.gov.au/newspaper/article/251393608", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978; repetition creates no wave.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "257127464", "publicationYear": 1953, "publicationDate": "1953-08-05",
+      "url": "https://trove.nla.gov.au/newspaper/article/257127464", "status": "duplicate/already_represented",
+      "reason": "Same syndicated Government-popularity-direction paragraph captured for review at 57834978; repetition creates no wave.",
+      "evidence": "increase in Government popularity",
+      "representedBy": {"sourceId": "57834978", "wave": "new public opinion poll reported in the July/August 1953 Canberra column", "basis": "unquantified federal-government popularity direction"}
+    },
+    {
+      "id": "279827921", "publicationYear": 1954, "publicationDate": "1954-05-28",
+      "url": "https://trove.nla.gov.au/newspaper/article/279827921", "status": "unresolved",
+      "reason": "The cached corrected OCR prints Labor 48, Liberal-CP 46, Independents 1 and undecided 6, totalling 101, then recalls two-thirds for Labor and forecasts Labor 51. The represented 23 May contested-seat source 230779504 instead prints undecided 5. Do not silently choose 5 or 6, infer the scope, or rewrite the Labor forecast; this needs main-source adjudication.",
+      "sourceQuestionContext": "An election-eve Gallup item gives national-sounding vote shares, previous Senate-vote recall among undecided respondents, and a conditional next-day Labor estimate; no fieldwork samples or dates are printed in this item.",
+      "house": "Gallup Poll",
+      "measure": "conditional federal first-preference voting intention and recall-based Labor forecast, kept separate from canonical aggregated waves",
+      "populationBase": "The item says 'the electorate' without identifying its exact denominator; source 230779504 explicitly uses the 114 contested seats, so geographical equivalence must not be assumed here",
+      "printedFigures": "As OCR'd: Labor 48, Liberal-CP 46, Independents one, undecided 6; two out of three undecided said Labor at the previous Senate election; conditional Labor forecast 51. The apparent inconsistency is retained exactly rather than numerically repaired.",
+      "unresolvedScope": "The undecided cell and its dependent recall-based forecast, plus whether this is the 23 May 114-contested-seat wave or a differently scoped report. No missing table is inferred and no digit is guessed.",
+      "evidence": ["| Meanwhile.the Gallup [Poll shows that Labor i has so far attracted 48 I per cent, of the elector ate; Liberal-C.P., 46 per [cent.; Independents, one : per cent., and 6 per cent, j are still undecided.", "| Two out of three of the I undecided people said that I they voted Labor at the ; Senate election a year ago. | If they vote that way again tomorrow. Labor i will probably receive 51 p.c. cl the vote."]
+    },
+    {
+      "id": "50594730", "publicationYear": 1954, "publicationDate": "1954-05-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/50594730", "status": "non_eligible",
+      "reason": "Evatt's interpretation of actual post-election returns and swing, not a new Gallup voting-intention wave.",
+      "evidence": "Saturday's poll showed the Labour Party received 52.4 per cent of votes and Liberal and Country Party candidates only 47.1 per cent."
+    },
+    {
+      "id": "49952800", "publicationYear": 1954, "publicationDate": "1954-05-31",
+      "url": "https://trove.nla.gov.au/newspaper/article/49952800", "status": "non_eligible",
+      "reason": "Another report of actual election-night returns and Evatt's consequence claims, not a survey.",
+      "evidence": "Saturday's poll showed that the Labor Party re-ceived 52.4 per cent of votes and Liberal and Country Party candidates only ' 47.1 per cent;"
+    },
+    {
+      "id": "287776475", "publicationYear": 1954, "publicationDate": "1954-08-02",
+      "url": "https://trove.nla.gov.au/newspaper/article/287776475", "status": "eligible_candidate",
+      "reason": "Eligible raw demographic/scoped evidence: recent public-opinion polls are reported for distinct occupational subgroups after review of last May's federal election. These Liberal-only occupational cells must not be discarded merely because national totals exist, but they are not a new current-intention wave or an all-voter national aggregate row.",
+      "sourceQuestionContext": "After the Federal Executive reviewed last May's elections, the federal president reported recent public-opinion-poll support among trade-union-related voter groups. No questionnaire wording or fieldwork date is printed.",
+      "house": "recent public opinion polls; no polling house is named and generic Gallup attribution is not inferred",
+      "measure": "reported/recalled federal-election Liberal vote by occupational subgroup, labelled demographic/scoped rather than current voting intention",
+      "populationBase": "Separate white-collar-worker and skilled-worker voter subgroups; subgroup denominators, all-voter base, counterparts and remainders are not printed",
+      "dateBasis": "publication report on 2 August 1954 concerning recent polls and last May's election behaviour; exact survey dates are not printed",
+      "printedFigures": "60 per cent of white collar workers voted Liberal; 40 per cent of skilled workers voted Liberal. No Labor/other share, remainder, uncommitted share or subgroup n is inferred.",
+      "evidence": ["The Federal Executive of the party decided this today after reviewing the re-suit of last May's elections.", "Recent public opinion polls showed that 60 per cent, of/white collar workers and 40 per cent, of skilled workers voted Liberal and this trend was likely to increase."]
+    }
+  ],
+  "summary": {
+    "recordCount": 74,
+    "uniqueIdCount": 74,
+    "missingIds": [],
+    "extraIds": [],
+    "countsByStatus": {
+      "non_eligible": 52,
+      "duplicate/already_represented": 19,
+      "eligible_candidate": 2,
+      "unresolved": 1
+    },
+    "eligibleCandidateIds": ["57834978", "287776475"],
+    "unresolvedIds": ["279827921"],
+    "reviewNotes": [
+      "Every record corresponds to one assigned cached corrected-OCR body read through its available zones, including later tables. Evidence was selected only after sourceText normalisation from .build/build-trove-leadership.mjs.",
+      "Publication dates are masthead dates, not invented fieldwork dates. Unspecified wave days, samples, counterparts, uncommitted shares and remainders remain unspecified.",
+      "Statuses marked eligible_candidate are raw-evidence review candidates only; they authorise no import, model change or aggregate wave."
+    ]
+  }
+}

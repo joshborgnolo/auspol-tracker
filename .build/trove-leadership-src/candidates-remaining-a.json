@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "remaining-a-134398579-alop-satisfaction-whitlam",
+      "articleId": "134398579",
+      "publicationDate": "1977-04-26",
+      "quotes": { "main": "National Times on March 14 printed the results of an ALOP survey which showed that 38% of the sample was satisfied with Fraser as PM and 42% was satisfied with Whitlam as Opposition leader; .47% intended to vote Liberal, 49% intended to vote Labor." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1977-03-14", "date_basis": "printed", "pollster": "ALOP (as printed)", "baseAnchor": ["sample"], "measureAnchor": ["satisfied"], "dateAnchor": ["March 14"], "note": "Secondary 26 Apr 1977 citation of The National Times, 14 Mar 1977: printed ALOP satisfaction question, not job approval and not a preference. Whitlam42 only; the article supplies no national scope/base, so this never feeds cycleApproval and no disapproval, exact fieldwork day or pool is inferred. Morgan is a different house." },
+      "rows": [
+        { "leader": "gough_whitlam", "role": "opposition", "measure": "leader-satisfaction", "base": "not printed", "approve": 42, "cycleEligible": false },
+        { "leader": "malcolm_fraser", "role": "pm", "measure": "leader-satisfaction", "base": "not printed", "approve": 38, "cycleEligible": false }
+      ]
+    },
+    {
+      "id": "remaining-a-134398579-morgan-whitlam-approve-only",
+      "articleId": "134398579",
+      "publicationDate": "1977-04-26",
+      "quotes": { "main": "The Bulletin of March 19 published what the. Roy Morgan Gallup polls had to say. ' 39% of their goobies approved of Fraser, while: 34% approved of Whitlam. 49% wanted the Liberals in 'A C C/. n m f n-4 * li n A T D" },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1977-03-19", "date_basis": "printed", "pollster": "Morgan Gallup", "base": "not printed", "measureAnchor": ["approved"], "dateAnchor": ["March 19"], "note": "The Bulletin, 19 Mar 1977: Roy Morgan Gallup approve-only leader measure, not preferred PM or a completed job-rating triplet. Whitlam34 approve with disapproval, undecided and sample not printed. supplies no national scope/base and never feeds cycleApproval; sample remains unknown." },
+      "rows": [{ "leader": "gough_whitlam", "role": "opposition", "measure": "job-rating", "approve": 34, "cycleEligible": false }]
+    },
+    {
+      "id": "remaining-a-110945809-anop-best-pm",
+      "articleId": "110945809",
+      "publicationDate": "1979-05-13",
+      "quotes": { "main": "The Prime Minister, Mr Fraser, has run fourth in an opinion poll designed to find out who Australians think would make the best Prime Minister. Details of the ANOP poll, published in The National Times this week show that 31 per cent of the 1,800 polled favour the president of the ACTU, Mr Hawke, as Prime Minister. Nearly 20 per cent of LiberalNational, Country Party voters think Mr Hawke would be the best Prime Minister. Mr Hawkc was distantly followed by the NSW Premier, Mr Wran, with 17 per cent; the Minister for Foreign Affairs, Mr Peacock, 16 per cent; the Prime Minister, Mr Fraser, 12 per cent; and Federal Labor Opposition Leader, Mr Hayden, 11 per cent." },
+      "evidence": ["main"],
+      "defaults":  { "type": "approval", "date": "1979-05-13", "date_basis": "publication-week", "pollster": "ANOP", "base": "all", "sample_n": 1800, "measure": "multi-candidate-best-pm", "baseAnchor": ["Australians"], "measureAnchor": ["best Prime Minister"], "note": "ANOP national multi-candidate best-PM question n=1,800. This is not a two-candidate preferred-PM pair or a job approval question. National readings Hawke31, Wran17, Peacock16, Fraser12, Hayden11; no residual candidate/other response is inferred. Coalition-voter Hawke nearly20 remains subgroup-only and is not filed here.", "cycleEligible": false },
+      "rows": [
+        { "leader": "bob_hawke", "role": "other", "approve": 31 },
+        { "leader": "neville_wran", "role": "other", "approve": 17 },
+        { "leader": "andrew_peacock", "role": "other", "approve": 16 },
+        { "leader": "malcolm_fraser", "role": "pm", "approve": 12 },
+        { "leader": "bill_hayden", "role": "opposition", "approve": 11 }
+      ]
+    },
+    {
+      "id": "remaining-a-118165579-prepost-keating-attributes",
+      "articleId": "118165579",
+      "publicationDate": "1992-01-22",
+      "quotes": { "panel": "The show commissioned special prcand post-interview polls to find whether a television interview can change voters' perceptions of a politician. It appears it can. One thousand and sixty-two people nationwide were asked for their voting intentions and their impressions of Mr Keating, then were asked again after the interview. Four hundred of the original group responded to the second survey.", "ratings": "Those who found Mr Keating arrogant dropped from 70 to 33 per cent, those who thought him sincere rose from 38 to 5}, and evasive from 64 to 55, while those who perceived him as aggressive fell from 56 to 13; credible increased from 38 to 48 per cent." },
+      "evidence": ["panel", "ratings"],
+      "defaults": { "type": "approval", "date": "1992-01-22", "leader": "paul_keating", "role": "pm", "measure": "leadership-attribute", "base": "all", "pollster": "not named", "date_basis": "publication-week", "baseAnchor": ["people nationwide"], "measureAnchor": ["perceptions"], "note": "A Current Affair commissioned nationwide pre/post television-interview panel. Initial n=1062, post n=400 of the original group; do not merge samples or call the result a poll-wave aggregate. Attribute row 1992-01-22 publication-week only, no invented fieldwork day. Post sincere OCR 5} remains null, not guessed to a number. The respondent bases are precisely the separately printed nationwide cohorts, but this scoped attribute measure is not a national job-rating wave and never feeds cycleApproval.", "cycleEligible": false },
+      "rows": [
+        { "approve": 70, "measure": "leadership-attribute-arrogant-pre", "noteAppend": " attribute=arrogant; phase=pre; n=1062", "sample_n": 1062 },
+        { "approve": 33, "measure": "leadership-attribute-arrogant-post", "noteAppend": " attribute=arrogant; phase=post; n=400", "sample_n": 400 },
+        { "approve": 38, "measure": "leadership-attribute-sincere-pre", "noteAppend": " attribute=sincere; phase=pre; n=1062", "sample_n": 1062 },
+        { "approve": "", "measure": "leadership-attribute-sincere-post", "noteAppend": " attribute=sincere; phase=post; n=400; printed token 5}", "sample_n": 400 },
+        { "approve": 64, "measure": "leadership-attribute-evasive-pre", "noteAppend": " attribute=evasive; phase=pre; n=1062", "sample_n": 1062 },
+        { "approve": 55, "measure": "leadership-attribute-evasive-post", "noteAppend": " attribute=evasive; phase=post; n=400", "sample_n": 400 },
+        { "approve": 56, "measure": "leadership-attribute-aggressive-pre", "noteAppend": " attribute=aggressive; phase=pre; n=1062", "sample_n": 1062 },
+        { "approve": 13, "measure": "leadership-attribute-aggressive-post", "noteAppend": " attribute=aggressive; phase=post; n=400", "sample_n": 400 },
+        { "approve": 38, "measure": "leadership-attribute-credible-pre", "noteAppend": " attribute=credible; phase=pre; n=1062", "sample_n": 1062 },
+        { "approve": 48, "measure": "leadership-attribute-credible-post", "noteAppend": " attribute=credible; phase=post; n=400", "sample_n": 400 }
+      ]
+    },
+    {
+      "id": "remaining-a-122279549-peacock-negative-descriptions",
+      "articleId": "122279549",
+      "publicationDate": "1989-08-30",
+      "quotes": { "main": "Slome 66 per cent of those surveyed gave one or more negative descriptions of Mr Peacock (up 21 per cent)." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1989-08-30", "leader": "andrew_peacock", "role": "opposition", "measure": "leadership-attribute", "base": "not printed", "pollster": "Morgan Gallup", "date_basis": "publication-week", "baseAnchor": ["those surveyed"], "measureAnchor": ["descriptions"], "note": "Morgan Gallup multi-response leadership descriptions reported 30 Aug 1989: Peacock one-or-more negative descriptions 66, up21. Negative descriptions are not job approval, disapproval or preferred-PM values; supplies no national scope/base and never feeds cycleApproval. Sample, positive response, uncommitted and exact fieldwork remain missing." },
+      "rows": [{ "approve": 66, "attribute": "one-or-more-negative-descriptions" }]
+    },
+    {
+      "id": "remaining-a-122363636-morgan-late-april-full-ratings",
+      "articleId": "122363636",
+      "publicationDate": "1991-05-18",
+      "quotes": { "period": "These results suggest that had a poll been held in late April or early May the Hawke Labor Government would have been easily defeated.", "ratings": "Approval of the way the Prime Minister was handling his job dropped one point to 36 per cent in the poll, while 54 per cent of those polled (up two points) disapproved and 10 per cent were undecided. However, the approval rating for the Leader of the Opposition, John Hcwson, also dropped one point, to 48 per cent, while 29 per cent disapproved and 23 per cent were undecided. On who would make the belter Prime Minister, 44 per cent (up one) of those polled suggested Bob Hawke, while 41 per cent (down one) suggested John Hewson." },
+      "evidence": ["period", "ratings"],
+      "defaults": { "type": "approval", "date": "1991-05-01", "date_basis": "printed-month", "pollster": "Morgan Gallup", "base": "all", "baseAnchor": ["those polled"], "measureAnchor": ["approval rating"], "dateAnchor": ["late April or early May"], "note": "Pre-mid-May 1991 Morgan national report with only late-April/early-May timing, not another May15 wave. Hawke36/54/10; Hewson48/29/23; sample not printed. Related PPM44/41 is already represented separately in 118147117 and is not duplicated. Primary ALP32/coalition49 matches existing 1991-05-01 cycle row and is not refilled into primary. Hawke disapproval54 differs from mid-May source55 and Hewson48 differs from49, so do not collapse these contemporaneous Morgan readings." },
+      "rows": [
+        { "leader": "bob_hawke", "role": "pm", "measure": "job-rating", "approve": 36, "disapprove": 54, "undecided": 10 },
+        { "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "approve": 48, "disapprove": 29, "undecided": 23 }
+      ]
+    },
+    {
+      "id": "remaining-a-122373421-ppm-complement-hawke44",
+      "articleId": "122373421",
+      "publicationDate": "1991-07-27",
+      "quotes": { "main": "The Morgan Poll held much more joy for Dr Hewson. When electors were asked who would make the better Prime Minister, 44 per cent (down two) opted for Bob Hawke and 43 per cent (up four) named Dr Hewson." },
+      "evidence": ["main"],
+      "defaults": { "type": "ppm", "date": "1991-07-24", "candidate_pm": "bob_hawke", "candidate_opposition": "john_hewson", "share_pm": 44, "share_opposition": 43, "pollster": "Morgan Gallup", "date_basis": "existing-cycle-key", "baseAnchor": ["electors"], "measureAnchor": ["better Prime Minister"], "omitGeneratedRow": true, "note": "Publication-week complement to the already represented 24 July 1991 Morgan poll. Existing source 122372732 prints Hewson43 and says Hawke leads by one point without printing Hawke's exact endpoint. This 27 Jul independent report explicitly supplies Hawke44 and Hewson43, supporting the incumbent-first pair without subtraction. Uncommitted unprinted. This is NOT the distinct later 1991-07-27 wave n=3229 whose Hewson41 is in 122376759; primary 34/48 belongs to 1991-07-10 and is not duplicated here." },
+      "rows": [{}]
+    },
+    {
+      "id": "remaining-a-118290518-agb-ppm-complement",
+      "articleId": "118290518",
+      "publicationDate": "1994-10-10",
+      "quotes": { "main": "This week's AGB McNair poll . in the Bulletin puts . Mr Downer's rating as preferred Prime Minister down 5 percentage points to 23 .'per cent and Prime Minister Paul ;Keating's rating up 3 points to 47 'pef Cent. The poll also shows Labor . ahead of the Coalition, 47 per cent \"to 39 per cent - an increase of 2 points for the ALP and a drop of 2 points for the Coalition." },
+      "evidence": ["main"],
+      "defaults": { "type": "ppm", "date": "1994-10-05", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 47, "share_opposition": 23, "pollster": "AGB McNair (Bulletin)", "date_basis": "existing-cycle-key", "baseAnchor": ["poll"], "measureAnchor": ["preferred Prime Minister"], "dateAnchor": ["This week's AGB McNair poll"], "note": "Complete preferred-PM complement on existing 1994-10-05 AGB McNair primary wave ALP47/Coalition39/Greens3: Keating47/Downer23. Article publishes 10 Oct 1994 and says this week's poll but provides no fieldwork day or sample; do not infer either from the existing 5 Oct wave key. Uncommitted stays blank and no primary row is repeated." },
+      "rows": [{}]
+    },
+    {
+      "id": "remaining-a-122408374-morgan-ppm-complement",
+      "articleId": "122408374",
+      "publicationDate": "1992-04-07",
+      "quotes": { "ppm": "The Morgan Gallup poll, to be published today in Time Australia, shows that 42 per cent of people asked who would make the better prime minister preferred Paul Keating and 44 per cent Dr Hewson.", "primary": "The Morgan Gallup poll, conducted on the last two weekends of March, has the Government improving by half a point to be favoured by 40 per cent and the Coalition declining by a point to 44.5 per cent." },
+      "evidence": ["ppm", "primary"],
+      "defaults": { "type": "ppm", "date": "1992-03-25", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 42, "share_opposition": 44, "pollster": "Morgan Gallup", "date_basis": "existing-cycle-key", "baseAnchor": ["people asked"], "measureAnchor": ["better prime minister"], "dateAnchor": ["last two weekends of March"], "note": "Complete preferred-PM complement on existing 1992-03-25 Morgan primary wave ALP40/Coalition44.5: Keating42/Hewson44. Last two weekends in March 1992; publication 7 Apr is not fieldwork and this article supplies no Morgan sample or uncommitted. Independent richer 122409275 repeats PPM42/44 and primary40/44.5 with n3270 on 21–22 and 28–29 March but strict builder evidence forbids concatenation. Distinct AGB 37/38 pair and disputed 1992-03-28 Morgan-labelled ratings are not merged or changed." },
+      "rows": [{}]
+    }
+  ]
+}

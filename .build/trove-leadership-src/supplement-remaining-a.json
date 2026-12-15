@@ -1,0 +1,65 @@
+[
+  {
+    "id": "remaining-a-ppm-jul1991-complement",
+    "articleId": "122373421",
+    "supplement": {
+      "id": "remaining-a-ppm-jul1991-complement",
+      "articleId": "122373421",
+      "quote": "The Morgan Poll held much more joy for Dr Hewson. When electors were asked who would make the better Prime Minister, 44 per cent (down two) opted for Bob Hawke and 43 per cent (up four) named Dr Hewson.",
+      "ppmQuote": "The Morgan Poll held much more joy for Dr Hewson. When electors were asked who would make the better Prime Minister, 44 per cent (down two) opted for Bob Hawke and 43 per cent (up four) named Dr Hewson.",
+      "targets": [
+        {
+          "leader": "bob_hawke",
+          "article_id": "122372732",
+          "ppm": true,
+          "date": "1991-07-24",
+          "candidate_opposition": "john_hewson",
+          "values": { "share_pm": 44 },
+          "noteAppend": " Independent proof 122373421 supplies incumbent Hawke44 and Hewson43 on the same 24 Jul wave; no uncommitted cell is invented. Distinct from the later n3229 row at 1991-07-27 (122376759), where Hewson41."
+        }
+      ]
+    }
+  },
+  {
+    "id": "remaining-a-ppm-oct1994-complement",
+    "articleId": "118290518",
+    "supplement": {
+      "id": "remaining-a-ppm-oct1994-complement",
+      "articleId": "118290518",
+      "quote": "This week's AGB McNair poll . in the Bulletin puts . Mr Downer's rating as preferred Prime Minister down 5 percentage points to 23 .'per cent and Prime Minister Paul ;Keating's rating up 3 points to 47 'pef Cent. The poll also shows Labor . ahead of the Coalition, 47 per cent \"to 39 per cent - an increase of 2 points for the ALP and a drop of 2 points for the Coalition.",
+      "ppmQuote": "This week's AGB McNair poll . in the Bulletin puts . Mr Downer's rating as preferred Prime Minister down 5 percentage points to 23 .'per cent and Prime Minister Paul ;Keating's rating up 3 points to 47 'pef Cent. The poll also shows Labor . ahead of the Coalition, 47 per cent \"to 39 per cent - an increase of 2 points for the ALP and a drop of 2 points for the Coalition.",
+      "targets": [
+        {
+          "leader": "paul_keating",
+          "article_id": "118290518",
+          "ppm": true,
+          "date": "1994-10-05",
+          "candidate_opposition": "alexander_downer",
+          "values": { "share_pm": 47, "share_opposition": 23 },
+          "noteAppend": " Both preferred-PM shares are supplied by direct AGB McNair evidence 118290518 and attached to the existing 1994-10-05 primary wave, never merged with Morgan/Newspoll October rows. No uncommitted or sample is inferred."
+        }
+      ]
+    }
+  },
+  {
+    "id": "remaining-a-ppm-mar1992-complement",
+    "articleId": "122408374",
+    "supplement": {
+      "id": "remaining-a-ppm-mar1992-complement",
+      "articleId": "122408374",
+      "quote": "The Morgan Gallup poll, to be published today in Time Australia, shows that 42 per cent of people asked who would make the better prime minister preferred Paul Keating and 44 per cent Dr Hewson.",
+      "ppmQuote": "The Morgan Gallup poll, to be published today in Time Australia, shows that 42 per cent of people asked who would make the better prime minister preferred Paul Keating and 44 per cent Dr Hewson.",
+      "targets": [
+        {
+          "leader": "paul_keating",
+          "article_id": "122408374",
+          "ppm": true,
+          "date": "1992-03-25",
+          "candidate_opposition": "john_hewson",
+          "values": { "share_pm": 42, "share_opposition": 44 },
+          "noteAppend": " Morgan PPM complement 42/44 on existing 1992-03-25 primary wave. Last two weekends of March 1992, no uncommitted or sample printed. 122409275 separately reproduces PPM42/44 and primary 40/44.5 with n3270. Not merged with AGB38/37 or Morgan-labelled 50/35."
+        }
+      ]
+    }
+  }
+]

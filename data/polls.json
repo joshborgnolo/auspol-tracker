@@ -11106,19 +11106,30 @@
         "dateApprox": "month"
       },
       {
-        "date": "1947-11-15",
         "firm": "Morgan",
-        "lnp": 50,
+        "date": "1947-11-15",
+        "dateApprox": "month",
         "alp": 46,
+        "lnp": 50,
         "grn": null,
         "onp": null,
         "dem": null,
         "dlp": null,
         "oth": 4,
-        "tpp_lnp": 51.4,
-        "tpp_alp": 48.6,
+        "und": 8,
+        "undBasis": "raw",
         "tppEra": "1946",
-        "dateApprox": "month"
+        "tpp_alp": 48.6,
+        "tpp_lnp": 51.4,
+        "url": "https://auspoltracker.com/data/early-gallup/Gallup_GoulburnEveningPost_1948-01-19.pdf",
+        "sourceId": "early-gallup:1947-11Morgan",
+        "sourceNote": "The canonical series retains the pollster's later adjusted November 1947 estimate: Labor 46, Liberal-Country 50, Independents 4. The January 1948 retrospective explicitly says July and November were adjusted to comply with latest statistics. The contemporaneous 10 November source instead prints raw 44/45/3 with eight uncertain and an original recall allocation of 49/48/3; those bases are separately retained, not added as another aggregate wave. The later Mercury table keeps November and December as distinct observations. Month approximation only: the contemporaneous source says the survey covered the last fortnight, without exact fieldwork dates or a sample size.",
+        "raw": {
+          "alp": 44,
+          "lnp": 45,
+          "dlp": null,
+          "oth": 3
+        }
       },
       {
         "date": "1947-12-15",
@@ -12887,6 +12898,29 @@
         "tppEra": "1969"
       },
       {
+        "date": "1971-03-07",
+        "firm": "ANOP",
+        "alp": 45,
+        "lnp": 47,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": 6,
+        "oth": 2,
+        "tppEra": "1969",
+        "tpp_alp": 47.5,
+        "tpp_lnp": 52.5,
+        "raw": {
+          "alp": 45,
+          "lnp": 47,
+          "dlp": 6,
+          "oth": 2
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
+        "sourceId": "historical:1972:1971-03-07:ANOP",
+        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1971-03-10",
         "firm": "Morgan",
         "lnp": 43,
@@ -12928,30 +12962,6 @@
         "tpp_alp": 47.5,
         "tppEra": "1969",
         "dateApprox": "month"
-      },
-      {
-        "date": "1971-08-08",
-        "firm": "ANOP",
-        "dateStart": "1971-08-07",
-        "alp": 45,
-        "lnp": 47,
-        "grn": null,
-        "onp": null,
-        "dem": null,
-        "dlp": 6,
-        "oth": 2,
-        "tppEra": "1969",
-        "tpp_alp": 47.5,
-        "tpp_lnp": 52.5,
-        "raw": {
-          "alp": 45,
-          "lnp": 47,
-          "dlp": 6,
-          "oth": 2
-        },
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1971-08-31-110671548.pdf",
-        "sourceId": "historical:1972:1971-08-08:ANOP",
-        "sourceNote": "Unravelling the riddles of the opinion polls, The Canberra Times, 1971-08-31; the displayed national voting intention and the figures quoted by that report. The source says Gorton's removal from the ministry, not his replacement as prime minister in March. The Parliamentary Handbook (Ministry/48) dates the Defence ministry to 12 August 1971, making the preceding weekend 7–8 August. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1971-08-10",
@@ -19619,6 +19629,27 @@
         "tppEra": "1984"
       },
       {
+        "date": "1985-12-15",
+        "firm": "Gallup",
+        "dateStart": "1985-12-07",
+        "alp": 50,
+        "lnp": 40,
+        "grn": null,
+        "onp": null,
+        "dem": null,
+        "dlp": null,
+        "oth": null,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 50,
+          "lnp": 40
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1985-12-30-118182189.pdf",
+        "sourceId": "historical:1987:1985-12-15:Gallup",
+        "sum": 90,
+        "sourceNote": "By-election embarrassing: Howard, The Canberra Times, 1985-12-30; the displayed national voting intention and the figures quoted by that report. The source says the first two weekends of December 1985, which are 7–8 and 14–15 December. The final Sunday is the endpoint key; the source does not name Morgan Gallup or McNair Anderson. Only 90% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1986-01-15",
         "firm": "Morgan",
         "lnp": 43,
@@ -22312,6 +22343,29 @@
         "tpp_alp": null
       },
       {
+        "date": "1989-09-24",
+        "firm": "Morgan",
+        "dateStart": "1989-09-16",
+        "alp": 43.5,
+        "lnp": 42.5,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 4,
+        "sample": 2266,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 43.5,
+          "lnp": 42.5,
+          "dem": 10,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-07-122090639.pdf",
+        "sourceId": "historical:1990:1989-09-24:Morgan",
+        "sourceNote": "Even struggle between parties — Poll Watch, The Canberra Times, 1989-10-07; the displayed national voting intention and the figures quoted by that report. Fieldwork was 16–17 and 23–24 September. The 24 September endpoint is not a continuous nine-day interviewing claim. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      {
         "date": "1989-10-04",
         "firm": "Morgan",
         "lnp": 43,
@@ -22321,6 +22375,29 @@
         "oth": 15.5,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1989-10-08",
+        "firm": "Morgan",
+        "dateStart": "1989-09-30",
+        "alp": 45.8,
+        "lnp": 46.1,
+        "grn": null,
+        "onp": null,
+        "dem": 6,
+        "dlp": null,
+        "oth": 2.1,
+        "sample": 1964,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 45.8,
+          "lnp": 46.1,
+          "dem": 6,
+          "oth": 2.1
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-10-21-122093891.pdf",
+        "sourceId": "historical:1990:1989-10-08:Morgan",
+        "sourceNote": "Hawke's fading popularity a problem facing the ALP, The Canberra Times, 1989-10-21; the displayed national voting intention and the figures quoted by that report. Printed discrete fieldwork days are 30 September–1 October and 7–8 October 1989; 8 October is only the final-day key, not a claim of continuous interviewing from 30 September. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1989-10-09",
@@ -22370,6 +22447,29 @@
         "oth": 15,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1989-10-22",
+        "firm": "Morgan",
+        "dateStart": "1989-10-14",
+        "alp": 41,
+        "lnp": 46,
+        "grn": null,
+        "onp": null,
+        "dem": 9,
+        "dlp": null,
+        "oth": 4,
+        "sample": 2614,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 41,
+          "lnp": 46,
+          "dem": 9,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1989-11-04-120857686.pdf",
+        "sourceId": "historical:1990:1989-10-22:Morgan",
+        "sourceNote": "Swimming against a tide of unfavourable opinion — Poll Watch, The Canberra Times, 1989-11-04; the displayed national voting intention and the figures quoted by that report. The national poll used 14–15 and 21–22 October, method face-to-face. The separate Queensland and British tables in this article are not national inputs. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1989-11-01",
@@ -23917,6 +24017,22 @@
         "oth": 16,
         "tpp_lnp": null,
         "tpp_alp": null
+      },
+      {
+        "date": "1992-01-05",
+        "firm": "Morgan",
+        "dateStart": "1992-01-03",
+        "alp": 35,
+        "lnp": 49,
+        "grn": null,
+        "onp": null,
+        "dem": 7,
+        "dlp": null,
+        "oth": 9,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-118164139-native.pdf",
+        "sourceId": "historical:1993:1992-01-05:Morgan",
+        "sourceNote": "Morgan Gallup Poll, The Canberra Times, 1992-01-15; the displayed national voting intention and the figures quoted by that report. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       {
         "date": "1992-01-06",
@@ -61315,6 +61431,14 @@
         "oppPpm": null
       },
       {
+        "date": "1988-02-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 60.4,
+        "oppPpm": 25.4
+      },
+      {
         "date": "1988-02-28",
         "firm": "Newspoll",
         "pmNet": -2,
@@ -61427,6 +61551,14 @@
         "oppPpm": null
       },
       {
+        "date": "1988-09-24",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 68,
+        "oppPpm": 20
+      },
+      {
         "date": "1988-09-25",
         "firm": "Newspoll",
         "pmNet": 10,
@@ -61465,6 +61597,14 @@
         "oppPpm": null
       },
       {
+        "date": "1988-11-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 68,
+        "oppPpm": 18
+      },
+      {
         "date": "1988-11-20",
         "firm": "Newspoll",
         "pmNet": 15,
@@ -61479,6 +61619,14 @@
         "oppNet": -22,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1988-12-03",
+        "firm": "Morgan Gallup",
+        "pmNet": 28,
+        "oppNet": -30,
+        "pmPpm": 69,
+        "oppPpm": 18
       },
       {
         "date": "1988-12-11",
@@ -61503,6 +61651,14 @@
         "oppNet": -25,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1989-02-26",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 64,
+        "oppPpm": 23
       },
       {
         "date": "1989-03-01",
@@ -61553,6 +61709,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-05-12",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 51,
+        "oppPpm": 35
+      },
+      {
         "date": "1989-05-21",
         "firm": "Newspoll",
         "pmNet": -8,
@@ -61567,6 +61731,14 @@
         "oppNet": -9,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1989-06-18",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 53,
+        "oppPpm": 29
       },
       {
         "date": "1989-06-18",
@@ -61593,6 +61765,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-07-12",
+        "firm": "Morgan Gallup",
+        "pmNet": -2,
+        "oppNet": -11,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-07-23",
         "firm": "Newspoll",
         "pmNet": -12,
@@ -61613,6 +61793,14 @@
         "firm": "Morgan Gallup",
         "pmNet": 2,
         "oppNet": -18,
+        "pmPpm": 57,
+        "oppPpm": 29
+      },
+      {
+        "date": "1989-08-13",
+        "firm": "Morgan Gallup",
+        "pmNet": 10,
+        "oppNet": -23,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -61681,6 +61869,14 @@
         "oppPpm": null
       },
       {
+        "date": "1989-11-29",
+        "firm": "Morgan Gallup",
+        "pmNet": -8,
+        "oppNet": -23,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1989-12-05",
         "firm": "Saulwick",
         "pmNet": 2,
@@ -61697,10 +61893,42 @@
         "oppPpm": null
       },
       {
+        "date": "1989-12-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 59,
+        "oppPpm": 26
+      },
+      {
+        "date": "1989-12-17",
+        "firm": "Morgan Gallup",
+        "pmNet": 2,
+        "oppNet": -23,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-01-28",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 62,
+        "oppPpm": 26
+      },
+      {
         "date": "1990-02-06",
         "firm": "Saulwick",
         "pmNet": 22,
         "oppNet": -26,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-02-11",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": -41,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -61713,6 +61941,14 @@
         "oppPpm": null
       },
       {
+        "date": "1990-02-24",
+        "firm": "Morgan Gallup",
+        "pmNet": -2,
+        "oppNet": -31,
+        "pmPpm": 59,
+        "oppPpm": 26
+      },
+      {
         "date": "1990-03-04",
         "firm": "Newspoll",
         "pmNet": -11,
@@ -61721,12 +61957,44 @@
         "oppPpm": 22
       },
       {
+        "date": "1990-03-07",
+        "firm": "Morgan Gallup",
+        "pmNet": 5,
+        "oppNet": -33,
+        "pmPpm": 60,
+        "oppPpm": 26
+      },
+      {
+        "date": "1990-03-11",
+        "firm": "Morgan Gallup",
+        "pmNet": 8,
+        "oppNet": -30,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1990-03-18",
+        "firm": "Morgan Gallup",
+        "pmNet": 6,
+        "oppNet": -31,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1990-03-18",
         "firm": "Newspoll",
         "pmNet": -13,
         "oppNet": -44,
         "pmPpm": 54,
         "oppPpm": 20
+      },
+      {
+        "date": "1990-03-21",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 60,
+        "oppPpm": 26
       },
       {
         "date": "1990-03-22",
@@ -61738,6 +62006,14 @@
       }
     ],
     "1990": [
+      {
+        "date": "1990-04-22",
+        "firm": "Morgan Gallup",
+        "pmNet": 19,
+        "oppNet": null,
+        "pmPpm": 51,
+        "oppPpm": 31
+      },
       {
         "date": "1990-04-22",
         "firm": "Newspoll",
@@ -61753,6 +62029,22 @@
         "oppNet": 17,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1990-05-06",
+        "firm": "Morgan Gallup",
+        "pmNet": 12,
+        "oppNet": 36,
+        "pmPpm": 49,
+        "oppPpm": 32
+      },
+      {
+        "date": "1990-05-20",
+        "firm": "Morgan Gallup",
+        "pmNet": 4,
+        "oppNet": 33,
+        "pmPpm": 50,
+        "oppPpm": 35
       },
       {
         "date": "1990-05-20",
@@ -61771,12 +62063,44 @@
         "oppPpm": null
       },
       {
+        "date": "1990-06-03",
+        "firm": "Morgan Gallup",
+        "pmNet": 6,
+        "oppNet": 33,
+        "pmPpm": 48,
+        "oppPpm": 35
+      },
+      {
         "date": "1990-06-17",
         "firm": "Newspoll",
         "pmNet": -15,
         "oppNet": 25,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1990-06-30",
+        "firm": "Morgan Gallup",
+        "pmNet": 1,
+        "oppNet": 31,
+        "pmPpm": 49,
+        "oppPpm": 34
+      },
+      {
+        "date": "1990-07-14",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 37
+      },
+      {
+        "date": "1990-07-28",
+        "firm": "Morgan Gallup",
+        "pmNet": -5,
+        "oppNet": 31,
+        "pmPpm": 44,
+        "oppPpm": 37
       },
       {
         "date": "1990-07-29",
@@ -61795,6 +62119,14 @@
         "oppPpm": null
       },
       {
+        "date": "1990-08-12",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 39
+      },
+      {
         "date": "1990-08-26",
         "firm": "Newspoll",
         "pmNet": -12,
@@ -61811,12 +62143,44 @@
         "oppPpm": null
       },
       {
+        "date": "1990-09-22",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 40
+      },
+      {
+        "date": "1990-09-23",
+        "firm": "Morgan Gallup",
+        "pmNet": -2,
+        "oppNet": 34,
+        "pmPpm": 45,
+        "oppPpm": 39
+      },
+      {
         "date": "1990-09-23",
         "firm": "Newspoll",
         "pmNet": -16,
         "oppNet": 24,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1990-10-18",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 41
+      },
+      {
+        "date": "1990-10-21",
+        "firm": "Morgan Gallup",
+        "pmNet": -23,
+        "oppNet": 28,
+        "pmPpm": 41,
+        "oppPpm": 43
       },
       {
         "date": "1990-10-28",
@@ -61833,6 +62197,14 @@
         "oppNet": 21,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1990-11-17",
+        "firm": "Morgan Gallup",
+        "pmNet": -24,
+        "oppNet": 26,
+        "pmPpm": 40,
+        "oppPpm": 43
       },
       {
         "date": "1990-11-25",
@@ -61859,12 +62231,36 @@
         "oppPpm": null
       },
       {
+        "date": "1990-12-16",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 45
+      },
+      {
+        "date": "1991-02-02",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 40,
+        "oppPpm": 44
+      },
+      {
         "date": "1991-02-06",
         "firm": "Saulwick",
         "pmNet": 8,
         "oppNet": 17,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1991-02-09",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 46,
+        "oppPpm": 39
       },
       {
         "date": "1991-02-24",
@@ -61876,11 +62272,27 @@
       },
       {
         "date": "1991-03-09",
+        "firm": "Morgan Gallup",
+        "pmNet": 4,
+        "oppNet": 25,
+        "pmPpm": 48,
+        "oppPpm": 38
+      },
+      {
+        "date": "1991-03-09",
         "firm": "Saulwick",
         "pmNet": 4,
         "oppNet": 12,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1991-03-10",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 40
       },
       {
         "date": "1991-03-17",
@@ -61891,10 +62303,26 @@
         "oppPpm": null
       },
       {
+        "date": "1991-03-24",
+        "firm": "Morgan Gallup",
+        "pmNet": -14,
+        "oppNet": 18,
+        "pmPpm": 44,
+        "oppPpm": 42
+      },
+      {
         "date": "1991-04-02",
         "firm": "Saulwick",
         "pmNet": -6,
         "oppNet": 9,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1991-04-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": 17,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -61908,9 +62336,25 @@
       },
       {
         "date": "1991-04-21",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 43
+      },
+      {
+        "date": "1991-04-21",
         "firm": "Newspoll",
         "pmNet": -30,
         "oppNet": 6,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1991-05-01",
+        "firm": "Morgan Gallup",
+        "pmNet": -18,
+        "oppNet": 19,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -61923,6 +62367,14 @@
         "oppPpm": null
       },
       {
+        "date": "1991-05-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -19,
+        "oppNet": 20,
+        "pmPpm": 44,
+        "oppPpm": 41
+      },
+      {
         "date": "1991-05-19",
         "firm": "Newspoll",
         "pmNet": -25,
@@ -61931,12 +62383,36 @@
         "oppPpm": null
       },
       {
+        "date": "1991-06-02",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 48,
+        "oppPpm": 40
+      },
+      {
+        "date": "1991-06-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 49,
+        "oppPpm": 38
+      },
+      {
         "date": "1991-06-19",
         "firm": "Saulwick",
         "pmNet": 11,
         "oppNet": 18,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1991-06-30",
+        "firm": "Morgan Gallup",
+        "pmNet": -14,
+        "oppNet": 12,
+        "pmPpm": 46,
+        "oppPpm": 39
       },
       {
         "date": "1991-06-30",
@@ -61955,12 +62431,36 @@
         "oppPpm": null
       },
       {
+        "date": "1991-07-24",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 43
+      },
+      {
+        "date": "1991-07-27",
+        "firm": "Morgan Gallup",
+        "pmNet": -15,
+        "oppNet": 14,
+        "pmPpm": 44,
+        "oppPpm": 41
+      },
+      {
         "date": "1991-07-28",
         "firm": "Newspoll",
         "pmNet": -23,
         "oppNet": 15,
         "pmPpm": 38,
         "oppPpm": 35
+      },
+      {
+        "date": "1991-08-11",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 41,
+        "oppPpm": 44
       },
       {
         "date": "1991-08-20",
@@ -61971,12 +62471,28 @@
         "oppPpm": null
       },
       {
+        "date": "1991-08-24",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 41
+      },
+      {
         "date": "1991-08-25",
         "firm": "Newspoll",
         "pmNet": -23,
         "oppNet": 11,
         "pmPpm": 40,
         "oppPpm": 35
+      },
+      {
+        "date": "1991-09-08",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 41
       },
       {
         "date": "1991-09-12",
@@ -61995,6 +62511,22 @@
         "oppPpm": 33
       },
       {
+        "date": "1991-10-17",
+        "firm": "Morgan Gallup",
+        "pmNet": -9,
+        "oppNet": 8,
+        "pmPpm": 48,
+        "oppPpm": 39
+      },
+      {
+        "date": "1991-10-20",
+        "firm": "Morgan Gallup",
+        "pmNet": -15,
+        "oppNet": 4,
+        "pmPpm": 46,
+        "oppPpm": 39
+      },
+      {
         "date": "1991-10-20",
         "firm": "Newspoll",
         "pmNet": -29,
@@ -62009,6 +62541,38 @@
         "oppNet": 0,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1991-10-30",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 46,
+        "oppPpm": 39
+      },
+      {
+        "date": "1991-11-03",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 39
+      },
+      {
+        "date": "1991-11-13",
+        "firm": "Morgan Gallup",
+        "pmNet": -20,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1991-11-17",
+        "firm": "Morgan Gallup",
+        "pmNet": -19,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 38
       },
       {
         "date": "1991-11-17",
@@ -62028,11 +62592,35 @@
       },
       {
         "date": "1991-11-24",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 45
+      },
+      {
+        "date": "1991-11-24",
         "firm": "Newspoll",
         "pmNet": -31,
         "oppNet": 17,
         "pmPpm": 32,
         "oppPpm": 40
+      },
+      {
+        "date": "1991-12-01",
+        "firm": "Morgan Gallup",
+        "pmNet": -28,
+        "oppNet": 26,
+        "pmPpm": 39,
+        "oppPpm": 46
+      },
+      {
+        "date": "1991-12-04",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 45
       },
       {
         "date": "1991-12-08",
@@ -62049,10 +62637,26 @@
         "oppNet": null
       },
       {
+        "date": "1992-01-09",
+        "firm": "AGB McNair",
+        "pmNet": -23,
+        "oppNet": 26,
+        "pmPpm": 25,
+        "oppPpm": 40
+      },
+      {
         "date": "1992-01-15",
         "firm": "AGB McNair",
         "pmNet": -24,
         "oppNet": null
+      },
+      {
+        "date": "1992-01-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 35,
+        "oppPpm": 48
       },
       {
         "date": "1992-01-19",
@@ -62078,6 +62682,14 @@
       },
       {
         "date": "1992-02-02",
+        "firm": "Morgan Gallup",
+        "pmNet": -12,
+        "oppNet": null,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1992-02-02",
         "firm": "Newspoll",
         "pmNet": -18,
         "oppNet": 20,
@@ -62089,6 +62701,22 @@
         "firm": "AGB McNair",
         "pmNet": -17,
         "oppNet": null
+      },
+      {
+        "date": "1992-02-15",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 45
+      },
+      {
+        "date": "1992-02-16",
+        "firm": "Morgan Gallup",
+        "pmNet": -10,
+        "oppNet": null,
+        "pmPpm": 37,
+        "oppPpm": 47
       },
       {
         "date": "1992-02-16",
@@ -62106,6 +62734,14 @@
       },
       {
         "date": "1992-03-01",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": 25,
+        "pmPpm": 39,
+        "oppPpm": 46
+      },
+      {
+        "date": "1992-03-01",
         "firm": "Newspoll",
         "pmNet": -11,
         "oppNet": 12,
@@ -62117,6 +62753,14 @@
         "firm": "AGB McNair",
         "pmNet": -18,
         "oppNet": null
+      },
+      {
+        "date": "1992-03-14",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": 15,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1992-03-15",
@@ -62131,6 +62775,14 @@
         "firm": "AGB McNair",
         "pmNet": -13,
         "oppNet": null
+      },
+      {
+        "date": "1992-03-25",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 44
       },
       {
         "date": "1992-03-28",
@@ -62164,6 +62816,14 @@
       },
       {
         "date": "1992-04-12",
+        "firm": "Morgan Gallup",
+        "pmNet": -8,
+        "oppNet": 5,
+        "pmPpm": 44,
+        "oppPpm": 44
+      },
+      {
+        "date": "1992-04-12",
         "firm": "Newspoll",
         "pmNet": -15,
         "oppNet": -1,
@@ -62171,10 +62831,26 @@
         "oppPpm": 35
       },
       {
+        "date": "1992-04-15",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 38,
+        "oppPpm": 37
+      },
+      {
         "date": "1992-04-22",
         "firm": "AGB McNair",
         "pmNet": -15,
         "oppNet": null
+      },
+      {
+        "date": "1992-04-26",
+        "firm": "Morgan Gallup",
+        "pmNet": -10,
+        "oppNet": 7,
+        "pmPpm": 43,
+        "oppPpm": 42
       },
       {
         "date": "1992-04-30",
@@ -62199,6 +62875,22 @@
         "oppNet": null
       },
       {
+        "date": "1992-05-10",
+        "firm": "Morgan Gallup",
+        "pmNet": -24,
+        "oppNet": -1,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1992-05-15",
+        "firm": "AGB McNair",
+        "pmNet": -20,
+        "oppNet": -6,
+        "pmPpm": 37,
+        "oppPpm": 36
+      },
+      {
         "date": "1992-05-17",
         "firm": "Newspoll",
         "pmNet": -30,
@@ -62211,6 +62903,14 @@
         "firm": "AGB McNair",
         "pmNet": -22,
         "oppNet": null
+      },
+      {
+        "date": "1992-05-24",
+        "firm": "Morgan Gallup",
+        "pmNet": -21.5,
+        "oppNet": 1,
+        "pmPpm": 42,
+        "oppPpm": 45
       },
       {
         "date": "1992-05-28",
@@ -62235,12 +62935,36 @@
         "oppNet": null
       },
       {
+        "date": "1992-06-07",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 43
+      },
+      {
         "date": "1992-06-14",
         "firm": "Newspoll",
         "pmNet": -36,
         "oppNet": -11,
         "pmPpm": 32,
         "oppPpm": 38
+      },
+      {
+        "date": "1992-06-15",
+        "firm": "AGB McNair",
+        "pmNet": -21,
+        "oppNet": -6,
+        "pmPpm": 35,
+        "oppPpm": 36
+      },
+      {
+        "date": "1992-06-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -24,
+        "oppNet": -4,
+        "pmPpm": 40,
+        "oppPpm": 45
       },
       {
         "date": "1992-06-16",
@@ -62293,6 +63017,30 @@
         "oppNet": null
       },
       {
+        "date": "1992-07-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -24,
+        "oppNet": -5,
+        "pmPpm": 41,
+        "oppPpm": 44
+      },
+      {
+        "date": "1992-07-19",
+        "firm": "AGB McNair",
+        "pmNet": -31,
+        "oppNet": -5,
+        "pmPpm": 32,
+        "oppPpm": 39
+      },
+      {
+        "date": "1992-07-19",
+        "firm": "Morgan Gallup",
+        "pmNet": -32,
+        "oppNet": -7,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1992-07-26",
         "firm": "Newspoll",
         "pmNet": -36,
@@ -62315,6 +63063,14 @@
         "oppPpm": null
       },
       {
+        "date": "1992-08-02",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 40,
+        "oppPpm": 45
+      },
+      {
         "date": "1992-08-09",
         "firm": "Newspoll",
         "pmNet": -36,
@@ -62329,12 +63085,28 @@
         "oppNet": null
       },
       {
+        "date": "1992-08-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 40,
+        "oppPpm": 45
+      },
+      {
         "date": "1992-08-23",
         "firm": "Newspoll",
         "pmNet": -43,
         "oppNet": -6,
         "pmPpm": 31,
         "oppPpm": 40
+      },
+      {
+        "date": "1992-08-24",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 40,
+        "oppPpm": 45
       },
       {
         "date": "1992-08-26",
@@ -62365,6 +63137,38 @@
         "oppNet": null
       },
       {
+        "date": "1992-09-12",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 35,
+        "oppPpm": 38
+      },
+      {
+        "date": "1992-09-12",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 43
+      },
+      {
+        "date": "1992-09-13",
+        "firm": "Morgan Gallup",
+        "pmNet": -22,
+        "oppNet": -9,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1992-09-15",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 36,
+        "oppPpm": 36
+      },
+      {
         "date": "1992-09-20",
         "firm": "Newspoll",
         "pmNet": -32,
@@ -62377,6 +63181,14 @@
         "firm": "AGB McNair",
         "pmNet": -19,
         "oppNet": null
+      },
+      {
+        "date": "1992-09-27",
+        "firm": "Morgan Gallup",
+        "pmNet": -19,
+        "oppNet": -9,
+        "pmPpm": 44,
+        "oppPpm": 43
       },
       {
         "date": "1992-10-02",
@@ -62399,6 +63211,22 @@
         "oppNet": -3,
         "pmPpm": 34,
         "oppPpm": 38
+      },
+      {
+        "date": "1992-10-15",
+        "firm": "AGB McNair",
+        "pmNet": -17,
+        "oppNet": -10,
+        "pmPpm": 41,
+        "oppPpm": 34
+      },
+      {
+        "date": "1992-10-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 41
       },
       {
         "date": "1992-10-21",
@@ -62443,6 +63271,22 @@
         "oppNet": null
       },
       {
+        "date": "1992-11-21",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 38,
+        "oppPpm": 34
+      },
+      {
+        "date": "1992-11-22",
+        "firm": "Morgan Gallup",
+        "pmNet": -9,
+        "oppNet": null,
+        "pmPpm": 49,
+        "oppPpm": 38
+      },
+      {
         "date": "1992-11-22",
         "firm": "Newspoll",
         "pmNet": -25,
@@ -62481,6 +63325,22 @@
         "oppPpm": 34
       },
       {
+        "date": "1992-12-15",
+        "firm": "AGB McNair",
+        "pmNet": -12,
+        "oppNet": -20,
+        "pmPpm": 42,
+        "oppPpm": 31
+      },
+      {
+        "date": "1992-12-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 50,
+        "oppPpm": 37
+      },
+      {
         "date": "1992-12-19",
         "firm": "AGB McNair",
         "pmNet": -17,
@@ -62499,6 +63359,14 @@
         "firm": "AGB McNair",
         "pmNet": -13,
         "oppNet": null
+      },
+      {
+        "date": "1993-01-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -12,
+        "oppNet": -7,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1993-01-16",
@@ -62603,6 +63471,14 @@
         "oppPpm": 42
       },
       {
+        "date": "1993-03-08",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 47
+      },
+      {
         "date": "1993-03-11",
         "firm": "AGB McNair",
         "pmNet": -16,
@@ -62658,7 +63534,17 @@
         "date": "1993-04-15",
         "firm": "AGB McNair",
         "pmNet": -1,
-        "oppNet": null
+        "oppNet": -14,
+        "pmPpm": 49,
+        "oppPpm": 31
+      },
+      {
+        "date": "1993-04-15",
+        "firm": "Morgan Gallup",
+        "pmNet": 3,
+        "oppNet": -14,
+        "pmPpm": 53,
+        "oppPpm": 37
       },
       {
         "date": "1993-04-18",
@@ -62691,6 +63577,14 @@
         "oppPpm": 30
       },
       {
+        "date": "1993-05-08",
+        "firm": "Morgan Gallup",
+        "pmNet": 3,
+        "oppNet": -28,
+        "pmPpm": 53,
+        "oppPpm": 34
+      },
+      {
         "date": "1993-05-12",
         "firm": "AGB McNair",
         "pmNet": -5,
@@ -62703,6 +63597,14 @@
         "oppNet": -18,
         "pmPpm": 44,
         "oppPpm": 31
+      },
+      {
+        "date": "1993-05-23",
+        "firm": "Morgan Gallup",
+        "pmNet": -8,
+        "oppNet": -24,
+        "pmPpm": 53,
+        "oppPpm": 35
       },
       {
         "date": "1993-05-26",
@@ -62723,6 +63625,14 @@
         "firm": "Saulwick",
         "pmNet": -17,
         "oppNet": -22,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
+        "date": "1993-06-06",
+        "firm": "Morgan Gallup",
+        "pmNet": -15,
+        "oppNet": null,
         "pmPpm": null,
         "oppPpm": null
       },
@@ -62778,6 +63688,14 @@
         "oppPpm": 36
       },
       {
+        "date": "1993-07-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 50,
+        "oppPpm": 36
+      },
+      {
         "date": "1993-07-21",
         "firm": "AGB McNair",
         "pmNet": -23,
@@ -62815,6 +63733,14 @@
         "oppPpm": 31
       },
       {
+        "date": "1993-08-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 41
+      },
+      {
         "date": "1993-08-17",
         "firm": "AGB McNair",
         "pmNet": -32,
@@ -62827,6 +63753,14 @@
         "oppNet": -7,
         "pmPpm": 27,
         "oppPpm": 43
+      },
+      {
+        "date": "1993-08-30",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": -8,
+        "pmPpm": 40,
+        "oppPpm": 46
       },
       {
         "date": "1993-09-01",
@@ -62855,6 +63789,14 @@
         "firm": "AGB McNair",
         "pmNet": -40,
         "oppNet": null
+      },
+      {
+        "date": "1993-09-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -42,
+        "oppNet": null,
+        "pmPpm": 40,
+        "oppPpm": 46
       },
       {
         "date": "1993-09-19",
@@ -62896,6 +63838,14 @@
         "oppPpm": 39
       },
       {
+        "date": "1993-10-11",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 43
+      },
+      {
         "date": "1993-10-13",
         "firm": "AGB McNair",
         "pmNet": -32,
@@ -62932,10 +63882,26 @@
         "oppPpm": 36
       },
       {
+        "date": "1993-11-08",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 42
+      },
+      {
         "date": "1993-11-10",
         "firm": "AGB McNair",
         "pmNet": -27,
         "oppNet": null
+      },
+      {
+        "date": "1993-11-14",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 43
       },
       {
         "date": "1993-11-21",
@@ -62950,6 +63916,14 @@
         "firm": "AGB McNair",
         "pmNet": -24,
         "oppNet": null
+      },
+      {
+        "date": "1993-11-28",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 40
       },
       {
         "date": "1993-12-05",
@@ -62975,6 +63949,14 @@
         "oppNet": null
       },
       {
+        "date": "1993-12-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -32,
+        "oppNet": -22,
+        "pmPpm": 44,
+        "oppPpm": 40
+      },
+      {
         "date": "1993-12-19",
         "firm": "Newspoll",
         "pmNet": -37,
@@ -62992,7 +63974,15 @@
         "date": "1994-01-15",
         "firm": "AGB McNair",
         "pmNet": -16,
-        "oppNet": null
+        "oppNet": -18
+      },
+      {
+        "date": "1994-01-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 48,
+        "oppPpm": 37
       },
       {
         "date": "1994-01-16",
@@ -63054,6 +64044,14 @@
       },
       {
         "date": "1994-03-07",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 49,
+        "oppPpm": 35
+      },
+      {
+        "date": "1994-03-07",
         "firm": "Saulwick",
         "pmNet": -21,
         "oppNet": -35,
@@ -63068,6 +64066,14 @@
         "oppNet": -42,
         "pmPpm": 46,
         "oppPpm": 25
+      },
+      {
+        "date": "1994-03-15",
+        "firm": "Morgan Gallup",
+        "pmNet": -22,
+        "oppNet": -38,
+        "pmPpm": 48,
+        "oppPpm": 36
       },
       {
         "date": "1994-03-16",
@@ -63099,6 +64105,14 @@
         "sourceNote": "SMH 4 Apr 1994 p4: Keating approval 28, disapproval 36 (net -8, earlier stored -7); Hewson 17 and 44 (fieldwork 29-30 Mar 1994)."
       },
       {
+        "date": "1994-04-04",
+        "firm": "Morgan Gallup",
+        "pmNet": -14,
+        "oppNet": -38,
+        "pmPpm": 50,
+        "oppPpm": 33
+      },
+      {
         "date": "1994-04-13",
         "firm": "AGB McNair",
         "pmNet": -9,
@@ -63111,6 +64125,14 @@
         "oppNet": -33,
         "pmPpm": 44,
         "oppPpm": 29
+      },
+      {
+        "date": "1994-04-24",
+        "firm": "Morgan Gallup",
+        "pmNet": -6,
+        "oppNet": -36,
+        "pmPpm": null,
+        "oppPpm": null
       },
       {
         "date": "1994-04-27",
@@ -63139,6 +64161,22 @@
         "firm": "AGB McNair",
         "pmNet": -8,
         "oppNet": null
+      },
+      {
+        "date": "1994-05-15",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 34
+      },
+      {
+        "date": "1994-05-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 53,
+        "oppPpm": 31
       },
       {
         "date": "1994-05-15",
@@ -63191,6 +64229,14 @@
         "oppNet": null
       },
       {
+        "date": "1994-06-22",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 46
+      },
+      {
         "date": "1994-06-26",
         "firm": "Newspoll",
         "pmNet": -26,
@@ -63205,6 +64251,14 @@
         "oppNet": 31,
         "pmPpm": null,
         "oppPpm": null
+      },
+      {
+        "date": "1994-07-03",
+        "firm": "AGB McNair",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 33,
+        "oppPpm": 42
       },
       {
         "date": "1994-07-06",
@@ -63257,6 +64311,14 @@
         "oppPpm": null
       },
       {
+        "date": "1994-08-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": -6,
+        "pmPpm": 45,
+        "oppPpm": 41
+      },
+      {
         "date": "1994-08-17",
         "firm": "AGB McNair",
         "pmNet": -14,
@@ -63299,6 +64361,14 @@
         "oppNet": null
       },
       {
+        "date": "1994-09-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": -35,
+        "pmPpm": 50,
+        "oppPpm": 34
+      },
+      {
         "date": "1994-09-18",
         "firm": "Newspoll",
         "pmNet": -3,
@@ -63323,10 +64393,20 @@
         "oppPpm": 30
       },
       {
+        "date": "1994-10-03",
+        "firm": "Morgan Gallup",
+        "pmNet": -5,
+        "oppNet": -38,
+        "pmPpm": 55,
+        "oppPpm": 29
+      },
+      {
         "date": "1994-10-05",
         "firm": "AGB McNair",
         "pmNet": -3,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 23
       },
       {
         "date": "1994-10-09",
@@ -63365,6 +64445,14 @@
         "oppPpm": 29
       },
       {
+        "date": "1994-10-31",
+        "firm": "Morgan Gallup",
+        "pmNet": -9,
+        "oppNet": -41,
+        "pmPpm": null,
+        "oppPpm": null
+      },
+      {
         "date": "1994-11-06",
         "firm": "Newspoll",
         "pmNet": -10,
@@ -63377,6 +64465,14 @@
         "firm": "AGB McNair",
         "pmNet": -2,
         "oppNet": null
+      },
+      {
+        "date": "1994-11-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 60,
+        "oppPpm": 24
       },
       {
         "date": "1994-11-20",
@@ -63414,6 +64510,14 @@
         "firm": "AGB McNair",
         "pmNet": -3,
         "oppNet": null
+      },
+      {
+        "date": "1994-12-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 61,
+        "oppPpm": 23
       },
       {
         "date": "1994-12-18",
@@ -63524,6 +64628,14 @@
         "oppPpm": 39
       },
       {
+        "date": "1995-04-26",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 46
+      },
+      {
         "date": "1995-05-06",
         "firm": "AGB McNair",
         "pmNet": -14,
@@ -63566,6 +64678,14 @@
         "oppPpm": 41
       },
       {
+        "date": "1995-06-05",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 43
+      },
+      {
         "date": "1995-06-17",
         "firm": "AGB McNair",
         "pmNet": -18,
@@ -63592,6 +64712,14 @@
         "oppNet": 15,
         "pmPpm": 38,
         "oppPpm": 44
+      },
+      {
+        "date": "1995-07-03",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 45
       },
       {
         "date": "1995-07-15",
@@ -63636,6 +64764,14 @@
         "oppPpm": 40
       },
       {
+        "date": "1995-08-14",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 41,
+        "oppPpm": 47
+      },
+      {
         "date": "1995-08-26",
         "firm": "AGB McNair",
         "pmNet": -21,
@@ -63648,6 +64784,14 @@
         "oppNet": 14,
         "pmPpm": 38,
         "oppPpm": 43
+      },
+      {
+        "date": "1995-08-28",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 45
       },
       {
         "date": "1995-09-09",
@@ -63664,6 +64808,14 @@
         "oppPpm": 43
       },
       {
+        "date": "1995-09-11",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 41,
+        "oppPpm": 46
+      },
+      {
         "date": "1995-09-23",
         "firm": "AGB McNair",
         "pmNet": -19,
@@ -63676,6 +64828,14 @@
         "oppNet": 2,
         "pmPpm": 36,
         "oppPpm": 38
+      },
+      {
+        "date": "1995-09-25",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 43,
+        "oppPpm": 45
       },
       {
         "date": "1995-10-07",
@@ -63718,6 +64878,14 @@
         "oppNet": -2,
         "pmPpm": 40,
         "oppPpm": 37
+      },
+      {
+        "date": "1995-11-15",
+        "firm": "Morgan Gallup",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 45,
+        "oppPpm": 42
       },
       {
         "date": "1995-11-18",
@@ -63845,20 +65013,20 @@
       },
       {
         "date": "1996-02-29",
-        "firm": "Newspoll",
-        "pmNet": -18,
-        "oppNet": 8,
-        "pmPpm": 45,
-        "oppPpm": 40
-      },
-      {
-        "date": "1996-02-29",
         "firm": "AGB McNair",
         "pmNet": null,
         "oppNet": null,
         "pmPpm": 44,
         "oppPpm": 45,
         "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 1 Mar 1996 p28); net approval not asked in that table."
+      },
+      {
+        "date": "1996-02-29",
+        "firm": "Newspoll",
+        "pmNet": -18,
+        "oppNet": 8,
+        "pmPpm": 45,
+        "oppPpm": 40
       }
     ],
     "1996": [

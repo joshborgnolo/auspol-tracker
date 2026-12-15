@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "candidates": [
+    {
+      "id": "morgan-1992-01-first-keating",
+      "articleId": "118164138",
+      "publicationDate": "1992-01-15",
+      "quotes": { "approval": "SYDNEY: The Prime Minister, Paul Keating, has scored an approval rating of only 25 per cent in the first Morgan Gallup Poll since he deposed Bob Hawke as Labor Party leader. But voter support for the Government is up more than 3 percentage points. The results, to be published in Time magazine today, show that the Leader of the Opposition, John Hewson, has lifted his approval rating by three points to 62 per cent.", "ppm": "Head-to-head in the preferred Prime Minister poll, Dr Hewson was favoured by 48 per cent of voters (down from 51 per cent against Mr Hawke in December) and Mr Keating by 35 per cent." },
+      "evidence": ["approval", "ppm"],
+      "defaults": { "date": "1992-01-15", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["voters"], "measureAnchor": ["rating"], "note": "First Morgan Gallup poll after Keating became PM, published 15 Jan 1992 and publication-date keyed. Approval only (no disapproval/undecided values) and PPM as printed; the Hawke-v-Keating historical footnote is not a current-office PPM matchup and is excluded." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 25 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 62 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 35, "share_opposition": 48, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-02-02-keating-rating",
+      "articleId": "133931123",
+      "publicationDate": "1992-02-15",
+      "quotes": { "main": "In a Morgan Gallup poll, conducted on January 25-26 and February 1 -2,31 per cent of voters approved of the way he was handling his job, a rise of three points, but a new high of 43 per cent disapproved, up six points. Twenty-six per cent of the 2461 voters polled were undecided, down from 45 per cent in early January." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1992-02-02", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2461, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["voters"], "measureAnchor": ["approved of the way"], "dateAnchor": ["February 1 -2"], "note": "Morgan poll of 2,461 voters on 25-26 Jan and 1-2 Feb 1992. Keating's printed 31/43/26 triplet only. PPM is deliberately not imported because the 12 Feb report prints 35 for Keating while this 15 Feb report prints 45 against the same Hewson 49; that conflict is unresolved." },
+      "rows": [{ "approve": 31, "disapprove": 43, "undecided": 26 }]
+    },
+    {
+      "id": "morgan-1992-02-16-leadership",
+      "articleId": "133933981",
+      "publicationDate": "1992-02-29",
+      "quotes": { "main": "In the poll, conducted on February 8-9 and 15-16 with 2286 voters, approval of&gt; the way Mr Keating was handling his job, was found to have risen a point to 32 per cent, while his disapproval dropped a point to 42 per cent. His preferred-PM rating also rose, two. points to 37 per cent. Approval of John Hewson as Opposition Leader dropped ;j point to 56 per cent and the number who preferred him as PM dropped two points to 47 per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1992-02-16", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2286, "baseAnchor": ["voters"], "measureAnchor": ["Approval"], "dateAnchor": ["February 8-9 and 15-16"], "note": "Morgan poll of 2,286 voters on 8-9 and 15-16 Feb 1992. Explicit approval figures and PPM only; undecided is not derived. Keating 32/42 has undecided blank despite the prior wave's printed 26." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 32, "disapprove": 42 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 56 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 37, "share_opposition": 47, "measureAnchor": ["preferred-PM"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-03-01-one-nation",
+      "articleId": "122403706",
+      "publicationDate": "1992-03-14",
+      "quotes": { "main": "After the statement his approval rating was up four points to 37 per cent. It has risen 12 points from 25 per cent since his first poll in January. The proportion of people undecided about Mr Keating dropped eight points to 17 per cent. Voters' comments included, &quot;Keating is taking us in a bold new direction&quot;. There was a corresponding increase in the proportion of people critical of how the Prime Minister was handling his job. His disapproval rating was up four points to 4b per cent. Comments included, &quot;His remarks about the Queen and the British were uncalled for&quot; and &quot;He is arrogant&quot;. In the same period, Opposition Leader John Hewson's approval rating remained steady at 55 per cent but his disapproval rating rose one point to 30 per cent. There was a one point decrease, to 15 percent in those undecided. On the question of preferred PM, Mr Keating was up three points to.39 per cent while Dr Hewson slipped two points to 46 '-per cent. The proportion that chose others or was undecided dropped one point to 15 per cent.", "method": "According to the poll, conducted with 1135 voters throughout Australia on February 22-23 and 1181 on February 29 to March 1" },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1992-03-01", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 1181, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["February 29 to March 1"], "note": "Post-One Nation Morgan wave on 29 Feb-1 Mar 1992, sample 1,181 for that second weekend. Keating approval 37 and undecided 17 are imported but his OCR '4b' disapproval is not. Hewson's 55/30/15 and PPM 39/46/15 are fully printed." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 37, "undecided": 17 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 55, "disapprove": 30, "undecided": 15 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 39, "share_opposition": 46, "uncommitted": 15, "measureAnchor": ["preferred PM"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-03-14-hewson-rating",
+      "articleId": "122406468",
+      "publicationDate": "1992-03-28",
+      "quotes": { "main": "The poll, conducted on March 7 and 14, showed that the Liberal-National Coalition would have won an election held in early March by 6 percentage points over Labor, with 45.5 per cent intending to vote for the Coalition compared with 39.5 per cent for the Govern ment. Significantly, Dr Hewson's personal approval had also slipped, falling 5 percentage points to 50 per cent, an overall drop of 12 percentage points since January, with disapproval increasing 5 percentage points to 35 per ccnt." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1992-03-14", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["poll"], "measureAnchor": ["personal approval"], "dateAnchor": ["March 7 and 14"], "note": "Morgan wave on 7 and 14 Mar 1992. Only its explicit Morgan Hewson 50/35 national figures are imported. The 27/34 figures earlier in this article belong to AGB Australia, not Morgan, and are excluded." },
+      "rows": [{ "approve": 50, "disapprove": 35 }]
+    },
+    {
+      "id": "morgan-1992-04-12-full-leadership",
+      "articleId": "122411995",
+      "publicationDate": "1992-04-25",
+      "quotes": { "main": "Mr Keating's approval rating remained steady at 40 per cent but more disapproved of the way he was handling his job - up a point at 48 per cent -and 12 per cent of respondents were undecided. For the Leader of the Opposition, John Hcwson, the approval figures are worrying. In the wake of his accusation that Mr Keating's faction, the NSW Right, was &quot;the nearest thing this country has had to the Mafia in decades&quot;, his approval rating was down four points to 46 per cent and his disapproval figure up six points to 41 per cent. Thirteen per cent were undecided. In January, Dr Hewson had a 62 per cent approval rating. For the first time in his prime-ministership, Mr Keating has equalled Dr Hcwson as preferred PM on 44 per ccnt. Twelve per cent named someone else or could not say.", "method": "In the poll, conducted with 2503 electors throughc -t Australia, face-to-facc on the weekends of April 4-5 and 11-12" },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1992-04-12", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2503, "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["April 4-5 and 11-12"], "note": "Morgan poll of 2,503 electors on 4-5 and 11-12 Apr 1992. This fuller fieldwork table is used instead of the 21 Apr summary of the same readings. Keating's triplet and PPM-other are Arabic numerals; Hewson undecided Thirteen is the exact printed English cardinal 13." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 40, "disapprove": 48, "undecided": 12 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 46, "disapprove": 41, "undecided": 13 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 44, "share_opposition": 44, "uncommitted": 12, "measureAnchor": ["preferred PM"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-04-26-full-leadership",
+      "articleId": "132377816",
+      "publicationDate": "1992-05-09",
+      "quotes": { "main": "Approval of the way Mr Keating was handling his job slipped one percentage point to 39 per cent, and disapproval rose by the same margin to 49 percent Dr Hewson's approval rating was steady at 46 per cent and his disapproval rating fell two percentage points to 39 per cent.", "ppm": "The poll, conducted with 2245 electors interviewed face-to-face on April 18-19 and 25-26, found that 43 per cent of those polled preferred Mr Keating, down one percentage point, and Dr Hewson was preferred by 42 per cent, down two percentage points.The The number preferring another person,or or unable to say, increased from 12 to 15 per cent." },
+      "evidence": ["main", "ppm"],
+      "defaults": { "date": "1992-04-26", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2245, "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["April 18-19 and 25-26"], "note": "Morgan poll of 2,245 electors on 18-19 and 25-26 Apr 1992. Approval undecided remains blank because it is not printed; the PPM other/unable-to-say 15 is explicit. Later AGB figures in the same article are excluded." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 39, "disapprove": 49 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 46, "disapprove": 39 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 43, "share_opposition": 42, "uncommitted": 15, "measureAnchor": ["preferred Mr Keating"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-05-24-full-leadership",
+      "articleId": "126927150",
+      "publicationDate": "1992-06-06",
+      "quotes": { "main": "Despite the loss of support for the Government, the approval rating of the Prime Minister, Paul Keating, increased from 33 per cent to 34.5 per cent, the first increase since March, and his disapproval rating decreased from 57 per cent to 56. The undecided stood at 9.5 per cent, down from 10 per cent. Opposition leader John Hewson's approval was up from 42 to 43 per cent &mdash; the first increase since January when he recorded his highest rating, 62 per cent. His disapproval rating declined from 43 to 42 per cent. Dr Hewson maintained a three-point lead over Mr Keating on the question of preferred prime minister &mdash; 45 per ccnt and 42 per cent respectively - both up 1 per ccnt. Thirteen per ccnt, 2 per cent fewer, named someone else, or could not say.", "method": "The poll published in the latest Time Australia magazine, and conducted by face-to-face interviews of2403 electors throughout Australia on the weekends of May 16-17 and 23-24" },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1992-05-24", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2403, "baseAnchor": ["electors"], "measureAnchor": ["rating"], "dateAnchor": ["May 16-17 and 23-24"], "note": "Morgan poll of 2,403 electors on 16-17 and 23-24 May 1992. Decimal 34.5 and 9.5 values are preserved exactly. Hewson undecided is blank because it is not printed; PPM-other Thirteen is the literal cardinal 13, not a derived remainder." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 34.5, "disapprove": 56, "undecided": 9.5 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 43, "disapprove": 42 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 42, "share_opposition": 45, "uncommitted": 13, "measureAnchor": ["preferred prime minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-06-07-preferred-pm",
+      "articleId": "126929912",
+      "publicationDate": "1992-06-20",
+      "quotes": { "main": "For the federal poll, 2695 electors were interviewed face-to-face throughout Australia on May 30-31 and June 6-7. On the &quot; question of who would make a better prime minister; Dr Hewson's lead over Mr Keating narrowed by two points to 43-42 per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1992-06-07", "date_basis": "printed", "pollster": "Morgan Gallup", "baseAnchor": ["electors"], "measureAnchor": ["better prime minister"], "dateAnchor": ["June 6-7"], "note": "Morgan poll of 2,695 electors on 30-31 May and 6-7 Jun 1992. Only the missing PPM measure is imported; Hewson 39/44 is already in origin/main and Trove's Keating 45 conflicts with its 35/55 row, which remains unresolved. PPM is incumbent-first 42/43." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 42, "share_opposition": 43 }
+      ]
+    },
+    {
+      "id": "morgan-1992-08-02-leadership",
+      "articleId": "137171832",
+      "publicationDate": "1992-08-10",
+      "quotes": { "main": "The poll was taken on July 25 and 26 and August 1 and 2, and questioned 2369 voters. It followed the Government's and Opposition's youth-jobs summits and included Senator Powell's unexpected resignation on July 31. The summits, which revealed significant differences between Labor and Liberals on youth wages and training, appear to have had little impact According to the poll, personal approval for the Opposition Leader, John Hewson, was unchanged at 39 per cent compared with a 1 percent increase for the Prime Minister, Paul Keating, to 30 per cent Dr Hewson was preferred as prime minister by 45 per cent of voters (unchanged), compared with 40 per cent support for Mr Keating, up 1 per cent Fifteen per cent of those polled were undecided." },
+      "evidence": ["main"],
+      "defaults": { "date": "1992-08-02", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 2369, "baseAnchor": ["voters"], "measureAnchor": ["approval"], "dateAnchor": ["August 1 and 2"], "note": "Morgan poll of 2,369 voters on 25-26 Jul and 1-2 Aug 1992. Explicit approval and PPM pair only; disapproval is not printed. PPM undecided Fifteen is the literal printed cardinal 15, not a derived value." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 30 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 39 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 40, "share_opposition": 45, "uncommitted": 15, "measureAnchor": ["preferred as prime minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-08-mid-leadership",
+      "articleId": "137175205",
+      "publicationDate": "1992-08-24",
+      "quotes": { "main": "While the Government's approval rating is sagging, Mr Heating's continues to increase. It was up from 30 per cent to 33 in mid-August. However, the Opposition Leader, John Hewson, has a healthy advantage. His approval rating also increased from 39 per cent to 42. There was no change on who would make the best Prime Minister: Dr Hewson had 45 per cent and Mr Keating had 40 per cent. The Government's major problem is in Victoria, where its support languishes at 29 per cent (down 1), compared with 54 per cent for the Coalition. The Morgan poll was taken of 2301 electors who were interviewed face-to-face over two weekends earlier this month." },
+      "evidence": ["main"],
+      "defaults": { "date": "1992-08-24", "date_basis": "publication-week", "pollster": "Morgan Gallup", "sample_n": 2301, "baseAnchor": ["electors"], "measureAnchor": ["approval rating"], "dateAnchor": ["mid-August"], "note": "Morgan poll of 2,301 electors over two weekends earlier in August 1992. Approval and PPM as printed; disapproval and undecided are blank. The 24 Aug publication date keys this sourced wave; no exact fieldwork day is invented or merged with the later 12 Sep report." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 33 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 42 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 40, "share_opposition": 45, "measureAnchor": ["best Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1992-09-13-full-approval",
+      "articleId": "126944215",
+      "publicationDate": "1992-09-21",
+      "quotes": { "main": "Approval of the way Mr Keating is handling the prime ministership was up one point since late August at 34 per cent, and 56 per cent of electors, a one point drop, disapproved of him and 10 per cent were undecided. Dr Hewson's approval in the polls slipped three points to 38 per cent. His disapproval rating rose two points to 47 per cent, and 15 per cent were unde cided. The poll was based on face-to-facc interviews of2345 electors on the week ends ofSeptember 5-6 and 12-13." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1992-09-13", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2345, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["electors"], "measureAnchor": ["Approval"], "dateAnchor": ["September 5-6 and 12-13"], "note": "Morgan poll of 2,345 electors on 5-6 and 12-13 Sep 1992. Directly printed complete job-rating triplets only; PPM is not printed in this report." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 34, "disapprove": 56, "undecided": 10 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 38, "disapprove": 47, "undecided": 15 }
+      ]
+    },
+    {
+      "id": "morgan-1992-12-early-preferred-pm",
+      "articleId": "126963602",
+      "publicationDate": "1992-12-19",
+      "quotes": { "main": "The Morgan Poll published in Time Australia shows that the Federal Government would have won an election held in early December. The Government's support had declined from 45.5 per cent in the previous poll to 45 per cent. However, it was still ahead of the Opposition, which enjoyed an increase from 40.5 to 42 per cent. Mr Keating was preferred as prime minister by 50 per cent of respondents and Dr Hewson by 37 per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1992-12-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["respondents"], "measureAnchor": ["preferred as prime minister"], "dateAnchor": ["early December"], "note": "Early-December 1992 Morgan PPM reading, printed-month convention. The neighbouring AGB approval figures are a different house and are excluded." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 50, "share_opposition": 37 }
+      ]
+    },
+    {
+      "id": "morgan-1993-01-approval-only",
+      "articleId": "126971534",
+      "publicationDate": "1993-01-25",
+      "quotes": { "main": "Approval of the way Paul Keating is handling the job of prime minister was unchanged in January from the 39 per cent recorded in December, but 51 per cent disapproved and 10 percent were undecided. Oppositiqp leader John Hewson's approval rating was also 39 per cent in January, worse than his 43 per cent post-Fightback II rating but still 7 better than a poll taken earlier in December. Forty-six per cent of electors disapproved of Dr Hewson and 15 per cent were undecided.", "method": "The poll was of 3063 voters during the first three weekends of January" },
+      "evidence": ["main", "method"],
+      "defaults": { "type": "approval", "date": "1993-01-15", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 3063, "pollster": "Morgan Gallup", "date_basis": "printed-month", "baseAnchor": ["electors"], "measureAnchor": ["Approval"], "dateAnchor": ["January"], "note": "Morgan poll of 3,063 voters over the first three weekends of January 1993, printed-month convention. Keating and Hewson each have their complete printed 39/51/10 and 39/Forty-six/15 job-rating triplets respectively (Forty-six=46). PPM is withheld: this report prints 47/40 for Keating/Hewson while the 30 Jan report of the same 3,063-person wave prints 35/49." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 39, "disapprove": 51, "undecided": 10 },
+        { "leader": "john_hewson", "role": "opposition", "approve": 39, "disapprove": 46, "undecided": 15 }
+      ]
+    },
+    {
+      "id": "morgan-1993-05-08-leadership",
+      "articleId": "126987379",
+      "publicationDate": "1993-05-08",
+      "quotes": { "main": "Support for the federal Opposition Leader, John Hewson, has dropped three points to a new low of 29 per cent, according to the latest Morgan poll, published in Time magazine. Disapproval for Dr Hewson was steady at S7 per cent and the percentage of people who chose him as preferred prime minister dropped by one point to 34 per cent. The popularity rating of the Prime Minister, Paul Keating, dropped by one point to 46 per cent, his disapproval rating dropped by one to 43 per cent and the percentage of people who chose him as preferred prime minister dropped by one point to 53 per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1993-05-08", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["people"], "measureAnchor": ["rating"], "note": "Morgan poll published 8 May 1993, publication-date keyed because fieldwork/sample are not printed. Hewson disapproval 'S7' is left blank rather than guessed as 57; all other printed leadership values are retained." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 46, "disapprove": 43 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 29 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 53, "share_opposition": 34, "measureAnchor": ["preferred prime minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1993-05-23-full-leadership",
+      "articleId": "127230754",
+      "publicationDate": "1993-06-05",
+      "quotes": { "main": "Support for federal Opposition leader John Hewson rose to 31 pcrccnt, up two points from an all-time low, according to the latest Morgan poll in Time magazine. Dr Hewson's disapproval rating fell by three points lo 55 per cent during May. In the same period, support for the Prime Minister: Paul Keating, fell by six'points to 41'per cent and his disapproval rating rose five points to 49 per cent in early May, then down one point. Mr Keating was still way ahead in the preferred prime minister stakes. Asked who would be the better prime minister, a steady 53 per ccnl between April and late May opted for Mr Keating and 35 per cent, up one point, chose Dr Hewson.", "method": "The Morgan poll used data from 3399 face-to-face interviews with voters across Australia, conducted on May 15 to 16 and May 22 to 23." },
+      "evidence": ["main", "method"],
+      "defaults": { "date": "1993-05-23", "date_basis": "printed", "pollster": "Morgan Gallup", "sample_n": 3399, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "dateAnchor": ["May 22 to 23"], "note": "Morgan poll of 3,399 voters on 15-16 and 22-23 May 1993. Explicit 41/49 Keating and 31/55 Hewson ratings plus 53/35 PPM. Undecided is not derived; AGB state/Senate figures are excluded." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 41, "disapprove": 49 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 31, "disapprove:": "", "disapprove": 55 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 53, "share_opposition": 35, "measureAnchor": ["better prime minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1993-06-06-keating-rating",
+      "articleId": "127232662",
+      "publicationDate": "1993-06-14",
+      "quotes": { "main": "The poll of 2302 electors was conducted in face-to-face interviews nationally on the weekends of May 29-30 and June 5-6 - with controversy over the budget deficit, broken election promises, continuing high unemployment and the fall out from the High Court's Mabo case. It showed the personal approval rating for the Prime Minister, Paul Keating, fell four points to 37 per cent, his disapproval rating rose four points to 52 per cent and 11 per cent were undecided." },
+      "evidence": ["main"],
+      "defaults": { "type": "approval", "date": "1993-06-06", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2302, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["electors"], "measureAnchor": ["approval rating"], "dateAnchor": ["June 5-6"], "note": "National Morgan poll of 2,302 electors on 29-30 May and 5-6 Jun 1993. Only Keating's explicitly printed 37/52/11 triplet is available." },
+      "rows": [{ "approve": 37, "disapprove": 52, "undecided": 11 }]
+    },
+    {
+      "id": "morgan-1994-03-late-full-leadership",
+      "articleId": "118111114",
+      "publicationDate": "1994-04-04",
+      "quotes": { "method": "The poll of 2249 voters across Australia was taken after Carmen Lawrence's win in the Fremantle by-election, and was completed after the resignation of former Health Minister Graham Richardson.", "leadership": "The Prime Minister, Paul Keating, remained preferred prime minister with 50 per cent support, up two points, compared with 33 per cent (down three points) for the Opposition Leader, John Hewson. Mr Keating's approval rating also rose three points to 38 per cent, while his disapproval rating dipped five points to 52 per cent. Dr Hewson's approval rating dropped one point to its lowest ever at 24 per cent, and his disapproval dropped one point to 62 percent" },
+      "evidence": ["method", "leadership"],
+      "defaults": { "date": "1994-04-04", "date_basis": "publication-week", "pollster": "Morgan Gallup", "sample_n": 2249, "baseAnchor": ["voters"], "measureAnchor": ["rating"], "note": "Morgan poll across the final two weeks of March 1994, published 4 Apr and publication-date keyed because exact fieldwork days are not printed. Sample 2,249; undecided is not derived." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 38, "disapprove": 52 },
+        { "type": "approval", "leader": "john_hewson", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 24, "disapprove": 62 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_hewson", "share_pm": 50, "share_opposition": 33, "measureAnchor": ["preferred prime minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1994-04-24-full-approval",
+      "articleId": "118208888",
+      "publicationDate": "1994-05-02",
+      "quotes": { "main": "The personal approval rating of Prime Minister Paul Keating was unchanged from the previous survey at 42 per cent, however his disapproval rating dropped one point to 48 per cent. Approval for the way John Hewson was handling his job as Opposition Leader fell to 25 per cent and his disapproval rating rose two points to 61 per cent.", "method": "The survey, based on interviews with 2269 electors on the weekends of April 16-17 and April 23-24" },
+      "evidence": ["main", "method"],
+      "defaults": { "type": "approval", "date": "1994-04-24", "role": "pm", "measure": "job-rating", "base": "all", "sample_n": 2269, "pollster": "Morgan Gallup", "date_basis": "printed", "baseAnchor": ["electors"], "measureAnchor": ["Approval"], "dateAnchor": ["April 16-17 and April 23-24"], "note": "Morgan survey of 2,269 electors on 16-17 and 23-24 Apr 1994. Approval/disapproval as printed; undecided and preferred PM are not supplied." },
+      "rows": [
+        { "leader": "paul_keating", "approve": 42, "disapprove": 48, "undecided": "" },
+        { "leader": "john_hewson", "role": "opposition", "approve": 25, "disapprove": 61 }
+      ]
+    },
+    {
+      "id": "morgan-1994-08-downer-leadership",
+      "articleId": "118262577",
+      "publicationDate": "1994-08-15",
+      "quotes": { "main": "The Morgan poll, to be published in the next issue of Time Australia magazine, showed that between late July and early August Mr Downer's personal approval rating fell 19 points to 34 per cent. His disapproval rating rose 17 points to 40 per cent. In the same period, the approval rating of the Prime Minister, Paul Keating, fell one point to 38 per cent. This meant that instead of being 14 points behind Mr Downer's approval rating, Mr Keating was four points in front. On the measure of preferred Prime Minister, Mr Keating scored 45 per cent compared with Mr Downer's rating of 41 per cent." },
+      "evidence": ["main"],
+      "defaults": { "date": "1994-08-15", "date_basis": "publication-week", "pollster": "Morgan Gallup", "baseAnchor": ["poll"], "measureAnchor": ["rating"], "note": "Morgan poll between late July and early Aug 1994, publication-date keyed to 15 Aug because exact fieldwork days are not printed. Keating disapproval and undecided figures are blank; PPM 45/41 is incumbent-first." },
+      "rows": [
+        { "type": "approval", "leader": "paul_keating", "role": "pm", "measure": "job-rating", "base": "all", "approve": 38 },
+        { "type": "approval", "leader": "alexander_downer", "role": "opposition", "measure": "job-rating", "base": "all", "approve": 34, "disapprove": 40 },
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "alexander_downer", "share_pm": 45, "share_opposition": 41, "measureAnchor": ["preferred Prime Minister"] }
+      ]
+    },
+    {
+      "id": "morgan-1995-11-preferred-pm",
+      "articleId": "130571710",
+      "publicationDate": "1995-11-20",
+      "quotes": { "main": "The poll of 2041 electors, published in The Bulletin magazine, showed support for Labor on a two-party preferred basis was down 3.5 points to 45 per cent while the Opposition gained 3.5 points to 55 per cent. But on the question of preferred prime minister, Paul Keating continued to head Opposition Leader John Howard, although the margin had been reduced by a point. Mr Keating was preferred by 45 per cent of those surveyed &mdash; a one-point drop from the previous poll &mdash; and Mr Howard gained a point to 42 per cent with 13 per cent undecided. The poll was held on the first two weekends of this month." },
+      "evidence": ["main"],
+      "defaults": { "date": "1995-11-15", "date_basis": "printed-month", "pollster": "Morgan Gallup", "baseAnchor": ["those surveyed"], "measureAnchor": ["preferred prime minister"], "dateAnchor": ["first two weekends of this month"], "note": "Morgan poll of 2,041 electors over the first two weekends of November 1995, printed-month convention. PPM only: Keating 45, Howard 42, undecided 13. The 45/55 figures earlier in the quoted report are two-party vote, not leadership values." },
+      "rows": [
+        { "type": "ppm", "candidate_pm": "paul_keating", "candidate_opposition": "john_howard", "share_pm": 45, "share_opposition": 42, "uncommitted": 13 }
+      ]
+    }
+  ]
+}

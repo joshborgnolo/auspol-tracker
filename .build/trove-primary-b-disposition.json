@@ -1,0 +1,97 @@
+{
+  "schema": "trove-remaining-b-primary-disposition/v1",
+  "scope": "Primary-derived B sources: actual new raw observations, duplication, historical vote proof and conditional/raw holds. No full-electoral or cycle claim.",
+  "input": ".matilda/trove-primary-b-import.json; current data/trove-primary-vote.csv at write time",
+  "csvObservationCountBefore": 112,
+  "observationsQualified": 4,
+  "newCSVrows": 0,
+  "duplicateAlreadyRepresentedCount": 4,
+  "retainedDispositions": [
+    {
+      "id": "247304074",
+      "status": "duplicate/already-represented",
+      "owner": "247304074 cohort demographic table only",
+      "representsCurrentWave": "228810785 / May1948 / APOP Gallup / ALP42 / LCP46 / Independent2 / undecided10",
+      "statement": "May 1948 APOP/Gallup raw national reading is a same-May, same-house reprint of the already stored 25 May report, corroborated by separately documented 2,000 respondents/nearly 200 districts/all six States and raw46/42/2/10. Herald 12 Jun explicitly says 'In May' and quotes that raw distribution plus Labour47 after half-allocation. No different fieldwork/base or housing claim establishes a second national wave. Retain only its six distinct seat-band cohort anthropometry here, not a second national observation or another undecided wave. Leave 228810785 undecided 10 untouched."
+    },
+    {
+      "id": "26725079",
+      "status": "scoped-conditional-proof",
+      "owner": "reviewed conditional raw evidence, not ordinary nationwide primary",
+      "statement": "The question is explicitly conditional: 'If the onus of proof clause in the bill to dissolve the Communist Party had caused a Federal election...' It cannot be admitted as ordinary primary VI. The verbatim raw53/38/1/8 and allocated57/42/1 remain in a devoted conditional disposition. As a partial current series already covers August1950, no new unconditional wave or undecided-model observation is added."
+    },
+    {
+      "id": "144751187",
+      "status": "duplicate/already-represented-historical-vote-proof",
+      "owner": "May1948 corroboration ledger",
+      "statement": "Daily Advertiser8 Jun reprint of generic Gallup 51 Liberal-Country/47 Labour/2 Others allocation. Its exact figures corroborate the independent25 May APOP source's allocation, not another full wave. Current228810785 note already says allocated51/47/2 separately; do not add an alloCenters row or rekey this report to6 June. Its full actual base/date/samples stay as printed, never manufactured from count100-51/47 or companions."
+    },
+    {
+      "id": "77823503",
+      "status": "duplicate/already-represented-historical-vote-proof",
+      "owner": "245555262 June1946 primary row",
+      "statement": "Direct proof of raw48/38/3/11 and separate recall allocation54/42/4 matches the current 245555262 row, which now contains independents3 and undecided11. No urgency to 'fill' a blank which no longer exists. No additional re keyed July wave and no fieldwork sample inventing. This proof strengthens the exact original June wave's raw3 rather than the later July mirror 36/46/14."
+    }
+  ],
+  "rowSampleBasis": [
+    {
+      "id": "126976175",
+      "recordId": "b-1993-02-agb-mcnair-published-primary",
+      "date": "1993-02-15",
+      "house": "AGB McNair",
+      "alp": "43",
+      "coalition": "44",
+      "publicationDate": "1993-02-15",
+      "printedQualifier": "The 15 February 1993 Canberra Times separately prints AGB-McNair Coalition44/Labour43 and Morgan Coalition44/ALP42.5. Publication-day/time-of-report identity only; neither house pick-up assigns the other house's fieldwork, sample or exact weekend. Other parties/minors, Independents, undecided and sample are unprinted and stay blank. No residual or whole-wave date field is inferred.",
+      "inferredFields": null,
+      "inferredDates": null,
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126976175",
+      "undecidedModelNewWaveCount": 0
+    },
+    {
+      "id": "126976175",
+      "recordId": "b-1993-02-morgan-published-primary",
+      "date": "1993-02-15",
+      "house": "Morgan Gallup",
+      "alp": "42.5",
+      "coalition": "44",
+      "publicationDate": "1993-02-15",
+      "printedQualifier": "The 15 February 1993 Canberra Times separately prints AGB-McNair Coalition44/Labour43 and Morgan Coalition44/ALP42.5. Publication-day/time-of-report identity only; neither house pick-up assigns the other house's fieldwork, sample or exact weekend. Other parties/minors, Independents, undecided and sample are unprinted and stay blank. No residual or whole-wave date field is inferred.",
+      "inferredFields": null,
+      "inferredDates": null,
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/126976175",
+      "undecidedModelNewWaveCount": 0
+    },
+    {
+      "id": "136296683",
+      "recordId": "b-1987-03-morgan-level-pegging",
+      "date": "1987-03-25",
+      "house": "Morgan Gallup",
+      "alp": "45.5",
+      "coalition": "45.5",
+      "publicationDate": "1987-03-25",
+      "printedQualifier": "Direct Morgan Gallup report on25 March 1987: Government and Opposition level-pegging on45.5 per cent. Exact one-number tie is not converted to two separate polls, and no additional party/residual cell is computed. Publication only, no exact polling day or sample printed. This is separate from the already recorded unknown-Herald49/43 report at136296893 (same two weekends), preserving its distinct house and numeric evidence without substitution.",
+      "inferredFields": null,
+      "inferredDates": null,
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/136296683",
+      "undecidedModelNewWaveCount": 0
+    },
+    {
+      "id": "145352967",
+      "recordId": "b-1950-03-gallup-one-sided-lcpsupport",
+      "date": "1950-03-13",
+      "house": "Gallup",
+      "alp": null,
+      "coalition": "55",
+      "publicationDate": "1950-03-13",
+      "printedQualifier": "Gallup poll taken last week before the 13 March 1950 commentary. The one-sided Liberal-Country Government support is literally approximately55, not a fabricated Labor45 or a 100-count ghost wave. ALP, Independent/Other parties, sample and undecided remain blank; no value is derived by subtraction. Seats-from-48-to35 is retained as a projection, never a vote result. Publication context, not a synthetic exact fieldwork day. Generic Gallup identity as printed, not Morgan.",
+      "inferredFields": null,
+      "inferredDates": null,
+      "evidenceUrl": "https://trove.nla.gov.au/newspaper/article/145352967",
+      "undecidedModelNewWaveCount": 0
+    }
+  ],
+  "rowsAfterIfWrite": 112,
+  "canonicalCycleClaim": false,
+  "undecidedModelIsNotRegenerated": true
+}

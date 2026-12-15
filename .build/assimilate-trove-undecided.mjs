@@ -8,6 +8,8 @@ import { writeAtomic } from "./atomic-write.mjs";
 
 const APPLY = process.argv.includes("--apply");
 const FIELDNAMES = "date,election,alp,coalition,lib,nat,greens,one_nation,nxt,family_first,democrats,independents,other_parties,other,undecided,mode,dlp,pollster,date_basis,note,article_id,url".split(",");
+// All three documented ASRB waves are 25-marginal-seat samples, not national population estimates.
+const SCOPED_MARGINAL_IDS = new Set(["110618796", "110623074", "110623133"]);
 const parseRow = (line) => {
   const cells = [];
   let cell = "", quoted = false;
@@ -27,7 +29,7 @@ const parsed = parseCsv(readFileSync("data/trove-primary-vote.csv", "utf8"));
 const expected = parsed.length - 1;
 if (parsed[0].join(",") !== FIELDNAMES.join(",")) throw new Error("trove-primary-vote.csv header/schema changed");
 const records = parsed.map((r) => Object.fromEntries(r.map((v, i) => [FIELDNAMES[i], v])));
-const waves = records.slice(1).filter((r) => r.date && !r.election && r.undecided).map((r) => {
+const waves = records.slice(1).filter((r) => r.date && !r.election && r.undecided && !SCOPED_MARGINAL_IDS.has(r.article_id)).map((r) => {
   const und = Number(r.undecided);
   if (!(r.pollster && und > 0 && und < 30 && /^\d{4}-\d{2}-\d{2}$/.test(r.date))) throw new Error(`invalid undecided row ${r.date}: ${r.undecided}`);
   return {

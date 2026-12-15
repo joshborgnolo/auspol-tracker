@@ -22,7 +22,7 @@ const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function researchReports() {
-  return fs.readdirSync(REPORT_DIR).filter((f) => /^(?:\d{4}-\d{4}|\d{4}-\d{2}|newsbank-discovery)\.json$/.test(f))
+  return fs.readdirSync(REPORT_DIR).filter((f) => /^(?:\d{4}-\d{4}|\d{4}-\d{2}|newsbank-discovery|trove-recovered-vi)\.json$/.test(f))
     .map((name) => ({ name, ...JSON.parse(fs.readFileSync(path.join(REPORT_DIR, name), "utf8")) }));
 }
 
@@ -56,6 +56,8 @@ export function sourceRecords() {
     };
     const variant = `${candidate.date}|${candidate.firm}`;
     if (!entry.usedBy.includes(variant)) entry.usedBy.push(variant);
+    if (candidate.source.evidenceKind === "native-image-transcription" && candidate.source.html && candidate.source.pdf)
+      entry.nativeEvidence = { html: candidate.source.html, pdf: candidate.source.pdf, evidenceKind: candidate.source.evidenceKind };
     if (entry.externalUrl.includes("infogram.com/federal-newspoll-archive-1"))
       entry.externalUrl = "https://e.infogram.com/federal_newspoll_archive?src=embed";
     out.set(id, entry);
@@ -241,7 +243,13 @@ export async function captureSources({ only = null } = {}) {
       console.error(`capture ${record.id} (${record.usedBy.length} candidate${record.usedBy.length === 1 ? "" : "s"})`);
       const handlers = { trove: captureTrove, bulletin: captureBulletin, infogram: captureInfogram, pdf: capturePdf, web: captureWeb };
       fs.mkdirSync(path.join(EVIDENCE_DIR, ["pdf", "trove"].includes(record.kind) ? "reports" : record.kind), { recursive: true });
-      captured[record.id] = { ...record, ...(await handlers[record.kind](record)) };
+      const native = record.nativeEvidence ? {
+        ...record.nativeEvidence,
+        header: sourceHeader(fs.readFileSync(record.nativeEvidence.html, "utf8")),
+        articleUrl: record.externalUrl,
+        url: `https://auspoltracker.com/${record.nativeEvidence.pdf}`,
+      } : null;
+      captured[record.id] = { ...record, ...(native ?? await handlers[record.kind](record)) };
       if (captured[record.id].html) captured[record.id].htmlSha256 = sha256(fs.readFileSync(captured[record.id].html));
       if (captured[record.id].pdf) captured[record.id].pdfSha256 = sha256(fs.readFileSync(captured[record.id].pdf));
       if (captured[record.id].json) captured[record.id].jsonSha256 = sha256(fs.readFileSync(captured[record.id].json));

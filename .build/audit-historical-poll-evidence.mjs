@@ -18,6 +18,7 @@ const inRoot = (file) => {
 export function historicalCandidates() {
   const byKey = new Map();
   for (const report of researchReports()) for (const c of report.candidates || []) {
+    if (c.rawOnly && !c.enrichOnly) continue;
     const key = `${c.cycle}|${c.date}|${c.firm}`;
     const entry = byKey.get(key) || { cycle: c.cycle, date: c.date, firm: c.firm, sources: [], reportNames: [] };
     const sourceId = sourceIdOf(c);
@@ -143,13 +144,18 @@ export function auditQuoted(candidate, s, text, quoteOverride = null) {
   }
   if (candidate.published2pp != null) {
     assert(Number.isFinite(candidate.published2pp) && candidate.published2pp >= 0 && candidate.published2pp <= 100, `${candidate.date}|${candidate.firm}: published 2PP is outside the share range`);
-    const context = parts.filter((p, index) => /\b2pp\b|two[-\s]+party(?:[-\s]+preferred)?/i.test(p)
-      || (/\b2pp\b|two[-\s]+party(?:[-\s]+preferred)?/i.test(parts[index - 1] || "")
+    const contextRe = candidate.published2ppKind === "preferred-vote"
+      ? /\b2pp\b|two[-\s]+party(?:[-\s]+preferred)?|preferred\s+vote/i
+      : /\b2pp\b|two[-\s]+party(?:[-\s]+preferred)?/i;
+    const context = parts.filter((p, index) => contextRe.test(p)
+      || (contextRe.test(parts[index - 1] || "")
         && /^\s*(?:[A-Za-z]+\s+)?\d+(?:[/-]\d+)*(?:\s+\d+(?:\.\d+)?%?)+\s*\.?\s*$/.test(p)));
     if (!context.length) throw new Error(`${candidate.date}|${candidate.firm}: published 2PP needs a two-party-preferred source context`);
     const literalTie = candidate.published2pp === 50 && context.some((p) => /dead[-\s]+heat|tied|tie\b|evenly split|level-pegging/i.test(p));
     if (!literalTie && !context.some((p) => containsNumeric(p, candidate.published2pp)))
       throw new Error(`${candidate.date}|${candidate.firm}: published 2PP ${candidate.published2pp} is absent from the two-party evidence`);
+    if (candidate.pairedLnp != null && !context.some((p) => containsNumeric(p, candidate.pairedLnp)))
+      throw new Error(`${candidate.date}|${candidate.firm}: published Coalition 2PP ${candidate.pairedLnp} is absent from the two-party evidence`);
   }
   if (candidate.sample != null) {
     assert(Number.isInteger(candidate.sample) && candidate.sample > 0, `${candidate.date}|${candidate.firm}: sample must be a positive integer`);

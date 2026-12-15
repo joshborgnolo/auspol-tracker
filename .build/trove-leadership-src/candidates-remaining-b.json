@@ -1,0 +1,227 @@
+{
+  "schema": "staged-generated-from-verified-trove-plans/v1",
+  "readOnly": true,
+  "generatedFrom": [
+    ".matilda/trove-recovery-evidence-b.json",
+    ".matilda/trove-recovery-evidence-alternate-b.json"
+  ],
+  "role": "typed raw evidence inputs; no automatic import, poll assimilation, cycle redating, aggregate redistribution or canonical rewrite authorised",
+  "centralIntegration": "Hold under .matilda/typed-b-inputs until existing central first-half writer is complete; then adopt via explicit reviewed import wiring.",
+  "candidates": [
+    {
+      "id": "staged-alternateB-126922110",
+      "articleId": "126922110",
+      "publicationDate": "1994-01-12",
+      "defaults": {
+        "type": "approval",
+        "measure": "job-rating",
+        "pollster": "“Bulletin-KGB McNair” as printed (not silently normalised to AGB)",
+        "base": "all",
+        "article_id": "126922110",
+        "date_basis": "printed-month",
+        "cycleEligible": false,
+        "sample_n": null,
+        "note": "Preserve this printed KGB attribution verbatim; no AGB/Morgan collection substitution. Approval/disapproval/uncommitted are three separately printed fields for each full raw rating. Late-December fieldwork is stated but not an exact weekend. NSW support figures are state-scope only and are not imported to a federal measure. Date 1993-12-15 is conventional mid-month PLACEMENT of the explicitly printed late-December 1993 reading, not an asserted fieldwork day. No weekend is supplied. The separate PM and Opposition Leader ratings use the same late-December question/sample but separate role identities; they are not joined as a preferred-PM index.",
+        "date": "1993-12-15"
+      },
+      "url": "https://trove.nla.gov.au/newspaper/article/126922110",
+      "fieldwork": "Late December 1993, issued 11 January before publication 12 January 1994; no precise weekend printed.",
+      "sourceEvidence": {
+        "correctOcr": ".matilda/trove-harvest/text/126922110.txt",
+        "html": "data/historical-polls/reports/trove-remaining-b-126922110.html",
+        "pdf": "data/historical-polls/reports/trove-remaining-b-126922110.pdf"
+      },
+      "quotes": {
+        "q0": "The federal Coalition increased its lead over Labor to seven percentage points in the latest Bulletin-KGB McNair poll issued yesterday, with the Opposition Leader, John Hewson, also increasing his approval rating. The Coalition led the ALP 45 percent to 38 per cent in the late December poll, compared with a 44-41 lead a month earlier. Support for the Australian Democrats rose one point to 6 per cent, the Greens were steady on 4 per cent, and Independents and others rose one to seven. The approval rating of the Prime Minister, Paul Keating, dropped two points to 25 and his disapproval rating rose three to 54 with 21 per cent uncommitted. Dr Hewson's approval rating rose three points to 25 and his disapproval rating fell five to 40 with 35 per cent uncommitted.",
+        "q1": "The same poll found the NSW Coalition Government of Premier John Fahey holds a four point lead over Labor. Support for the Coalition in December was 43 per cent, unchanged since the previous month, with Labor support slipping from 42 to 39 per cent. Democrat support rose two points to 5 per cent, with Independents up two to seven and others down one to six."
+      },
+      "rows": [
+        {
+          "leader": "paul_keating",
+          "approve": 25,
+          "disapprove": 54,
+          "undecided": 21,
+          "base": "all",
+          "evidence": [
+            "q0"
+          ],
+          "role": "pm"
+        },
+        {
+          "leader": "john_hewson",
+          "approve": 25,
+          "disapprove": 40,
+          "undecided": 35,
+          "base": "all",
+          "evidence": [
+            "q0"
+          ],
+          "role": "opposition"
+        }
+      ]
+    },
+    {
+      "id": "staged-alternateB-132285908",
+      "articleId": "132285908",
+      "publicationDate": "1952-07-30",
+      "defaults": {
+        "type": "approval",
+        "role": "government",
+        "measure": "government-performance",
+        "pollster": "Gallup Poll",
+        "base": "all",
+        "article_id": "132285908",
+        "date_basis": "printed-month",
+        "cycleEligible": false,
+        "sample_n": null,
+        "note": "Government-performance 34? No - exactly satisfied31/dissatisfied55/no opinion14. This is not national direction. The party/state table is otherwise scoped; Liberal-CP dissatisfied is unreadable and stays null, matching unresolved-damaged-copy, never overwritten from clearer companion47405432. Women59/Women51 is an explicit source conflict. Date 1952-07-15 is conventional mid-month PLACEMENT of the report’s July 1952 month evidence, not a claimed interviewing day; no exact fieldwork is printed.",
+        "date": "1952-07-15"
+      },
+      "url": "https://trove.nla.gov.au/newspaper/article/132285908",
+      "fieldwork": "Latest Gallup survey published 30 July 1952, asking about the Government’s record over the last year; no exact fieldwork days/sample printed.",
+      "sourceEvidence": {
+        "correctOcr": ".matilda/trove-harvest/text/132285908.txt",
+        "html": "data/historical-polls/reports/trove-remaining-b-132285908.html",
+        "pdf": "data/historical-polls/reports/trove-remaining-b-132285908.pdf"
+      },
+      "quotes": {
+        "q0": "In its latest Australiaii-ividc survey ' the Gallup Poll has found almost two out of every five Liberal-CP voters and four out of every five La.bor voters dissatisfied with the Federal Government'^ record in the last year. 'The Government has failed to checK inflation' and 'They have not kept their promises,' are the chief reasons given. Actual percentages are: Lib-CP Lab pc pc , Dissatisfied ? ? ? 78 Satisfied ? 52 11 No opinion ? 14 11 This criticism comes from .a representative sample of LiberalCP and Labor voters spread over all States Dissatisfied: 55 ner cent. - Satisfied: 31 per cent. No opinion: 14 per cent. The 'dissatisfied' figure comprises 59 per cent, of women and 51 per cent, of women. State figures show: ? ? No Dissat. Satis. Op. pc pc pc Vic. ...... 63 , 25 12 NSW ..... 56 13 13 SA ..... t . F4 T.T 17 WA ...... 52 32 1(1 Qld. ...... 45 39 lfi Tas. .? . . . . -. 44 42 14 Other reasons for dissatisfaction are:"
+      },
+      "rows": [
+        {
+          "leader": "menzies_government",
+          "approve": 31,
+          "disapprove": 55,
+          "undecided": 14,
+          "base": "all",
+          "evidence": [
+            "q0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staged-alternateB-148418667",
+      "articleId": "148418667",
+      "publicationDate": "1942-03-20",
+      "defaults": {
+        "type": "approval",
+        "role": "government",
+        "measure": "government-performance",
+        "pollster": "Gallup poll as printed",
+        "base": "not printed",
+        "article_id": "148418667",
+        "date_basis": "publication-week",
+        "cycleEligible": false,
+        "sample_n": null,
+        "note": "Approve-only: two in three people with opinions were satisfied with the government’s war effort. The ratio is retained literally and never folded into66.7 or another precision. This supplies no national scope/base for a full all-elector rating; it is the restricted people-with-opinions group. It never feeds cycleApproval. All-party structural preference45/45/10 is not ordinary primary intention and is separately excluded from this measure. Date records report publication, not interviewing; people with opinions is the approve-only base, not an inferred all-elector base.",
+        "date": "1942-03-20"
+      },
+      "url": "https://trove.nla.gov.au/newspaper/article/148418667",
+      "fieldwork": "Poll reported 20 March 1942; no interview days/sample printed.",
+      "sourceEvidence": {
+        "correctOcr": ".matilda/trove-harvest/text/148418667.txt",
+        "html": "data/historical-polls/reports/trove-remaining-b-148418667.html",
+        "pdf": "data/historical-polls/reports/trove-remaining-b-148418667.pdf"
+      },
+      "quotes": {
+        "q0": "A poll taken on the question:; &quot;Which do you prefer—the present Government or an all-party Government?&quot;",
+        "q1": "People inter viewed were also asked whether thve were satisfied with the way the pre sent Government is organising our war effort, and two out of three people with opinions on the subjer-1 answered that they were satisfied."
+      },
+      "rows": [
+        {
+          "leader": "curtin_government",
+          "approve": null,
+          "disapprove": null,
+          "undecided": null,
+          "printedSatisfied": "two out of three people with opinions",
+          "base": "not printed",
+          "evidence": [
+            "q0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staged-alternateB-126956855",
+      "articleId": "126956855",
+      "publicationDate": "1992-11-21",
+      "defaults": {
+        "type": "ppm",
+        "measure": "preferred-pm",
+        "pollster": "AGB-Bulletin",
+        "base": "Latest AGB-Bulletin respondents; PPM uncommitted and sample not printed",
+        "article_id": "126956855",
+        "date_basis": "publication-week",
+        "cycleEligible": false,
+        "sample_n": null,
+        "note": "AGB-Bulletin preferred-PM pair Keating38/Hewson34. Morgan early-November primary 44.5/40.5 is separately represented. In the same AGB source, Hewson’s disapproval token is4!, not silently recoded41 or used for net approval. PPM remains raw and house-specific. Date records this report’s publication week, not a Morgan interview interval.",
+        "date": "1992-11-21"
+      },
+      "url": "https://trove.nla.gov.au/newspaper/article/126956855",
+      "fieldwork": "Morgan early November 1992 before unemployment release; AGB “latest” by 21 November 1992, with no exact PPM fieldwork dates printed.",
+      "sourceEvidence": {
+        "correctOcr": ".matilda/trove-harvest/text/126956855.txt",
+        "html": "data/historical-polls/reports/trove-remaining-b-126956855.html",
+        "pdf": "data/historical-polls/reports/trove-remaining-b-126956855.pdf"
+      },
+      "quotes": {
+        "q0": "The Morgan poll published in Time Australia and the AGB Bulletin poll both found that support for the Keating Government is up. The Morgan poll found that Labor would have won an election held in early November. Support for the Government was up 4 points to 44.5 per cent, while backing for the Opposition had dropped 3.5 points to 40.5 per cent.",
+        "q1": "The latest AGB Bulletin poll shows that the personal approval rating of the Prime Minister, Paul Keating, had risen one point to 28 per cent, placing him two points ahead of the Leader of the Opposition, John Hewson. Dr Hewson's approval rating fell one point to 26 per cent while his disapproval rating rose one point to 4! per cent. Mr Keating's disapproval rating was up also by one point to 46 per cent. Mr Keating remained preferred Prime Minister with 38 per cent support compared with the 34 per cent for Dr Hewson."
+      },
+      "rows": [
+        {
+          "candidate_pm": "paul_keating",
+          "candidate_opposition": "john_hewson",
+          "share_pm": 38,
+          "share_opposition": 34,
+          "uncommitted": null,
+          "partial": false,
+          "evidence": [
+            "q1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staged-alternateB-127200349",
+      "articleId": "127200349",
+      "publicationDate": "1993-03-08",
+      "defaults": {
+        "type": "ppm",
+        "measure": "preferred-pm",
+        "pollster": "Morgan (Time magazine)",
+        "base": "National Morgan respondents; uncommitted and sample not printed",
+        "article_id": "127200349",
+        "date_basis": "publication-week",
+        "cycleEligible": false,
+        "sample_n": null,
+        "note": "Preferred-PM complementary reading only: Hewson47/Keating39. Existing Morgan primary42.5/45.5 and opposition 51/Government49 remain separately represented, and the live debate people meter is not ordinary VI. Date records publication, not interviewing; only the latest Morgan wording is supplied.",
+        "date": "1993-03-08"
+      },
+      "url": "https://trove.nla.gov.au/newspaper/article/127200349",
+      "fieldwork": "Latest Morgan poll issued for publication week of 8 March 1993; no exact fieldwork days/sample in this article.",
+      "sourceEvidence": {
+        "correctOcr": ".matilda/trove-harvest/text/127200349.txt",
+        "html": "data/historical-polls/reports/trove-remaining-b-127200349.html",
+        "pdf": "data/historical-polls/reports/trove-remaining-b-127200349.pdf"
+      },
+      "quotes": {
+        "q0": "The latest Morgan poll has the Opposition two points ahead on a two-party preferred basis. The Opposition hopes to build on that momentum with further public rallies this week, including what is expected to be a large rally today in Sydney. Mr Keating had appealed on Saturday for voters not to punish the Government and warned that the community would be worse off under Fightback. He stepped up the attack earlier yesterday, saying a GST introduced by a Coalition Government would remain \"for eternity\". \"It collects an amount equal to over half the income tax of Australia,\" he said. \"Once it's in and spent, there's no way of being rid of it. \"It's a GST for eternity, for the country's history.\" Mr Keating said in last night's debate that oncc the GST was introduced, it was \"there for ever\". Government officials said it would be politically impossible to remove the GST, conceding that a Coalition Government would have introduced the tax along with a cut in income tax and petrol prices and the abolition of wholesale sales tax. Dr Hewson appeared more uncomfortable than during the other two debates, and the \"people meter\" on the Nine Network scored Mr Keating the winner. Dr Hewson said Australia was a \"country of queues\", criticising the long dole queues, hospital waiting lists and the high numbers of people not able to enter tertiary education. He said no further exemptions would be granted by a Coalition Government from the GST, follow ing the promised community sum mit to discuss the tax's implementation. Dr Hewson repeated his warning that Australia could return to recession, but Mr Keating said that after 15 months of growth, the economy had \"turned the corner\". Mr Keating did not respond with a direct apology to the community for the damage of the recession, when invited to do so. After the debate, Mr Keating said he \"felt comfortable\" and had been able to \"put across some hard data and argument about growth, activity, employment\" and industrial relations under Labor. \"I think that the community getting to understand that change from the Liberals doesn't mean change for the better, it means change for the worst,\" he said. \"It means survival of the fittest, it means dog-eat-dog policies and the whole camaraderie and fellowship of the Australian community is sort of forsaken.\" The people meter had shown that the GST remained \"an unexplained tax\". Last night, he had been unable to explain how it would affect rents and body corporate fees. He scoffed at post-debate comments by the Liberal Party's federal director, Andrew Robb, that the debate content was skewed away from the Government's record. \"Mr Robb has these twee, silly little lines for anyone around gullible always to listen to them,\" he said. Continued on Page 2 Further election reports. - Pages 4, 5 and 7. Editorial, Sharpe's view. - Page 10. Keating ups ante on GST as Hewson dismisses 'worm' Continued from Page 1 However, Dr Hewson said he had extracted from Mr Keating the \"most significant concession\" of the campaign: that unemployment would go up in the next three years. \"Labour force growth will outstrip the 500,000 jobs in Accord Mark VII so even if you accept their estimates that they can create 500,000 jobs ... he admitted the labour force would grow faster and that unemployment would go up,\" Dr Hewson said. He had \"felt a bit like the Government tonight and not the Leader of the Opposition because. I reckon about 90 per cent of the debate was on our policies\", which showed that the Coalition had a plan and Labor did not. He was not surprised the Nine Network people meter had shown a significant lead to Mr Keating, given that the debate had focused on Coalition poli cies. Asked whether his comparatively poor showing on the people meter \"worm\" could influence voters he answered, \"What, a worm-driven election? 1 doubt it.\" Dr Hewson was more circumspect than Mr Robb on the question of fairness, saying he thought Kerry O'Brien had been a fair moderator although he had been occasionally \"interrupted when I was trying to just answer and it was either Kerry or Paul\". Mr Keating had been \"very shaky\" when suggesting doctors' fees would rise under the revised Medicare, given that only 3 per cent of GPs now charged the AMA fee. Before the debate, Mr Keating had brushed aside questions as he entered the ABC studios. Dr Hewson, suffering from a \"lurgy\" that many on the campaign trail have picked up, stopped only to chat briefly. Mr Robb said it was \"two against one most of the time\" and there was no focus of any consequence on the Govern ment's record. Another Opposition strategist said, \"the total focus was on our policies but our man held his own, there was no king hit.\" ABC moderator Kerry O'Brien denied last night he had been biased in his questioning. O'Brien said as he left the ABC stu dios after the debate he felt he had been fair to both leaders. Labor officials believed Mr Keating had \"won on style and substance\" and shown himself to be the better performer under pressure. The \"people meters\" which the Nine Network said were operated by 100 swinging voters in each of Sydney and Melbourne, put Mr Keating ahead, 24 to 21, on a progressive count. Asked at the end to summarise, 54 per cent of the people said Mr Keating did better, 33 per cent gave the debate to Dr Hewson and 13 per cent were unde cided. The Morgan poll, to be published in this week's Time magazine, has support for the Opposition up 3.5 points to 45.5 per cent. Support for the Government has fallen 2.5 points to 42.5 per cent. On a two-party preferred basis, the Opposition leads 51 to 49, compared to a 50-all draw in the previous survey. The poll also shows Dr Hewson has increased his lead as preferred prime minister. It says 47 per cent of voters, an increase of 4 points, prefer Dr Hewson as prime minister, while 39 per cent prefer Mr Keating, down 7 points."
+      },
+      "rows": [
+        {
+          "candidate_pm": "paul_keating",
+          "candidate_opposition": "john_hewson",
+          "share_pm": 39,
+          "share_opposition": 47,
+          "uncommitted": null,
+          "partial": false,
+          "evidence": [
+            "q0"
+          ]
+        }
+      ]
+    }
+  ]
+}
