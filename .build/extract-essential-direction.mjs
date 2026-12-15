@@ -110,7 +110,15 @@ const main = () => {
   for (const cl of clusters) {
     const cells = {}; // visual -> cell
     for (const v of visuals) {
-      const hits = cl.dates.filter((d) => byDate.get(d)[v]);
+      let hits = cl.dates.filter((d) => byDate.get(d)[v]);
+      // A backfilled chart can repeat an existing band cell under its TOTAL's
+      // wave date. Coalesce only an exact reprint on that anchor, never two
+      // differing readings or two TOTAL dates.
+      if (v !== "total" && hits.length > 1 && cells.total) {
+        const anchored = hits.filter((d) => d === cells.total.date);
+        const signature = (d) => JSON.stringify(Object.values(ANSWERCOL).map((a) => byDate.get(d)[v][a]));
+        if (anchored.length === 1 && hits.every((d) => signature(d) === signature(hits[0]))) hits = anchored;
+      }
       if (hits.length !== 1) {
         guards.push(`${v} on ${cl.dates.join(",")}: ${hits.length ? "printed twice inside one wave" : "band missing a wave the TOTAL window spans"}`);
         continue;

@@ -64,7 +64,7 @@ const writeCsv = (tmp, lines) => {
   const r = runIn({});
   assert.equal(r.code, 0, `clean run: ${r.status}`);
   const st = JSON.parse(r.status.slice("ESS_DIR_STATUS ".length));
-  assert.equal(st.waves, 53, "53 mood clusters in the committed CSV");
+  assert.equal(st.waves, 54, "54 mood clusters in the committed CSV");
   assert.equal(st.reconciled, Object.keys(STORE.waves).length, "every wave reconciles against polls.json");
   assert.equal(st.guards, 0);
   assert.equal(r.written, true, "first run writes");
@@ -107,7 +107,8 @@ const writeCsv = (tmp, lines) => {
     dirRow: "2026-01-23",
   }, "the csv-5 curated outlier resolves its row");
 
-  // the latest wave (a standalone mood-and-approval report, with no VI chart)
+  // the November standalone mood-and-approval report, whose 55+ cell is
+  // repeated under 2026-11-24 and the other bands' 2026-11-25 anchor date
   assert.deepEqual(STORE.waves["2026-11-24"], {
     csv: "2026-11-25",
     Men: { r: 26, w: 60, u: 14 },
@@ -117,6 +118,17 @@ const writeCsv = (tmp, lines) => {
     "55+": { r: 20, w: 68, u: 12 },
     total: { r: 24, w: 60, u: 16 },
     dirRow: "2026-11-24",
+  }, "the November wave coalesces its identical 55+ reprint");
+
+  assert.deepEqual(STORE.waves["2026-12-15"], {
+    csv: "2026-12-16",
+    Men: { r: 26, w: 62, u: 12 },
+    Women: { r: 18, w: 64, u: 17 },
+    "18–34": { r: 24, w: 57, u: 20 },
+    "35–54": { r: 20, w: 66, u: 14 },
+    "55+": { r: 22, w: 66, u: 12 },
+    total: { r: 22, w: 63, u: 15 },
+    dirRow: "2026-12-15",
   }, "latest wave figures");
 
   // every wave carries a cell for every band with shares that sum to print
@@ -185,6 +197,28 @@ const writeCsv = (tmp, lines) => {
   assert.equal(r.code, 2, `a scattered band guards: ${r.status}`);
   assert.match(r.stdout, /ESS_DIR_GUARD/, "the scatter trips a guard");
   assert.match(r.stdout, /unprinted|printed twice|missing a wave/, "the guard names the cluster break");
+  assert.equal(r.written, false, "nothing written");
+  r.cleanup(); fs.rmSync(cTmp, { recursive: true, force: true });
+
+  // (d) an exact band reprint under its TOTAL's date coalesces, but changing
+  // one figure in that reprint still trips the duplicate-cell guard
+  const reprint = NLINES.flatMap((l) => {
+    if (!l.startsWith("national_mood,E563,National mood (55+ Trend),55+,") || !l.includes(",2022-06-15,")) return [l];
+    return [l, l.replace(",2022-06-15,", ",2022-06-16,")];
+  });
+  assert.equal(reprint.length, NLINES.length + 3, "fixture sanity: three reprinted cells added");
+  cTmp = csvTmp();
+  r = runIn({ ESS_DIR_CSV: csvIn(cTmp, reprint) });
+  assert.equal(r.code, 0, `an exact anchored reprint coalesces: ${r.status}`);
+  assert.deepEqual(r.store.waves, STORE.waves, "the reprint changes no stored figure or wave date");
+  r.cleanup(); fs.rmSync(cTmp, { recursive: true, force: true });
+
+  const conflict = reprint.map((l) => l.startsWith("national_mood,E563,National mood (55+ Trend),55+,Wrong track,") && l.includes(",2022-06-16,")
+    ? l.replace(/,\d+,$/, ",30,") : l);
+  cTmp = csvTmp();
+  r = runIn({ ESS_DIR_CSV: csvIn(cTmp, conflict) });
+  assert.equal(r.code, 2, `a conflicting reprint still guards: ${r.status}`);
+  assert.match(r.stdout, /55\+.*printed twice inside one wave/, "the guard names the conflicting band");
   assert.equal(r.written, false, "nothing written");
   r.cleanup(); fs.rmSync(cTmp, { recursive: true, force: true });
 

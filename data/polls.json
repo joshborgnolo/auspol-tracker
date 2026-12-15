@@ -1597,6 +1597,15 @@
       "right": 20.5,
       "wrong": 64,
       "unsure": 15.5
+    },
+    {
+      "date": "2026-12-15",
+      "dateStart": "2026-12-10",
+      "pollster": "Essential",
+      "right": 22,
+      "wrong": 63,
+      "unsure": 15,
+      "url": "https://essentialreport.com.au/reports/december-2026"
     }
   ],
   "polls": [
@@ -6994,6 +7003,24 @@
       "samplePending": true,
       "published": "2026-12-16T05:00",
       "url": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e"
+    },
+    {
+      "date": "2026-12-15",
+      "dateStart": "2026-12-10",
+      "pollster": "Essential",
+      "client": "The Guardian",
+      "sample": null,
+      "alp": 27,
+      "lnp": 26,
+      "grn": 12,
+      "onp": 27,
+      "ind": 4,
+      "undecidedIn": 5,
+      "oth": null,
+      "tpp_alp": 42,
+      "tpp_lnp": 53,
+      "releaseUrl": "https://essentialreport.com.au/reports/december-2026",
+      "assimilated": true
     }
   ],
   "ppm": [
@@ -10250,6 +10277,24 @@
         "opp": {
           "app": 40,
           "dis": 43
+        }
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "firm": "Essential",
+      "alb": -27,
+      "opp": -4,
+      "oppName": "Taylor",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 33,
+          "dis": 60
+        },
+        "opp": {
+          "app": 37,
+          "dis": 41
         }
       }
     }
