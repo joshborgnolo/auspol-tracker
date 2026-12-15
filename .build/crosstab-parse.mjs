@@ -56,8 +56,8 @@ export function ygGroup(h) {
   // bare "35 - 49" (24 Aug), "Aged 18-34" (Sep on)
   if ((m = s.match(/^(?:age:?|aged|net)?\s*(\d+)\s*-\s*(\d+)$/i))) return ["age", `${m[1]}–${m[2]}`];
   if ((m = s.match(/^(?:age:?|aged|net)?\s*(\d+)\s*\+$/i))) return ["age", `${m[1]}+`];
-  // "Generation: GenZ", or the bare names (24 Mar: "Gen Z", "Boomer", "Silent Generation")
-  if ((m = s.match(/^generation:\s*(.+)$/i) || s.match(/^(gen\s?[zx]|millennials?|boomers?|silent(?: generation)?)$/i))) {
+  // "Generation: GenZ" or "Generation GenZ", or the bare names
+  if ((m = s.match(/^generation:?\s*(.+)$/i) || s.match(/^(gen\s?[zx]|millennials?|boomers?|silent(?: generation)?)$/i))) {
     const g = m[1].toLowerCase().replace(/\s+/g, "");
     return ["generation", /millen/.test(g) ? "Millennials" : /boomer/.test(g) ? "Boomers" : /silent/.test(g) ? "Silent"
       : /^(gen)?z$/.test(g) ? "Gen Z" : /^(gen)?x$/.test(g) ? "Gen X" : m[1].trim()];

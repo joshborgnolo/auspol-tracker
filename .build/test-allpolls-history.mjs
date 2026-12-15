@@ -266,7 +266,7 @@ try {
   assert(noConsider.text.includes("Voting intention (%)"), "voting intention stays as the historical title");
   assert(await page.$eval("#vote-mode [aria-hidden=\"true\"]", (e) => getComputedStyle(e).display === "none"), "the toggle arrow is absent when there is no consideration measure");
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
-    const expected = { leaders: ["Leadership", "Net approval"], direction: ["National direction", "Right direction or wrong track?"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
+    const expected = { leaders: ["Leadership", "Net approval"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographics", ""], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
     if (expected) {

@@ -15573,7 +15573,7 @@
    "date": "2026-11-17",
    "dateStart": "2026-11-10",
    "dateEnd": "2026-11-17",
-   "sample": 1500,
+   "sample": 1555,
    "article": "https://www.news24.com.au/politics/australian-politics/labor-falls-to-jointrecord-low-primary-vote-with-just-one-in-five-voters-backing-the-government-on-its-handling-of-the-costofliving-crisis/news-story/304fb361a9e6e88a934d384edcc8fb13",
    "source": "https://e.infogram.com/_/IxLtdVUD1MQnMnZN8PTr",
    "read": "published table",
@@ -16533,6 +16533,43 @@
       "onp": 32,
       "grn": 7,
       "oth": 7
+     }
+    },
+    "generation": {
+     "Gen Z": {
+      "alp": 20,
+      "lnp": 13,
+      "onp": 16,
+      "grn": 34,
+      "oth": 17
+     },
+     "Millennials": {
+      "alp": 24,
+      "lnp": 19,
+      "onp": 24,
+      "grn": 21,
+      "oth": 11
+     },
+     "Gen X": {
+      "alp": 22,
+      "lnp": 23,
+      "onp": 34,
+      "grn": 11,
+      "oth": 10
+     },
+     "Boomers": {
+      "alp": 23,
+      "lnp": 36,
+      "onp": 29,
+      "grn": 6,
+      "oth": 7
+     },
+     "Silent": {
+      "alp": 32,
+      "lnp": 44,
+      "onp": 20,
+      "grn": 2,
+      "oth": 1
      }
     },
     "state": {

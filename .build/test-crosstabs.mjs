@@ -70,6 +70,9 @@ const HEADERS = {
   "Aged 18-34": ["age", "18–34"], "Aged 35 - 49": ["age", "35–49"], "Aged 50+": ["age", "50+"],    // Sep on
   Male: ["gender", "Men"], Female: ["gender", "Women"],
   "Generation: GenZ": ["generation", "Gen Z"], "Generation: Boomer": ["generation", "Boomers"],
+  "Generation GenZ": ["generation", "Gen Z"], "Generation Millennials": ["generation", "Millennials"],
+  "Generation GenX": ["generation", "Gen X"], "Generation Boomer": ["generation", "Boomers"],
+  "Generation Silent": ["generation", "Silent"],                                                    // 15 Dec 2026
   "Gen Z": ["generation", "Gen Z"], Boomer: ["generation", "Boomers"], "Silent Generation": ["generation", "Silent"], // 24 Mar
   "Up to Year 12 education": ["education", "Year 12 or less"], "TAFE/College education": ["education", "TAFE or college"],
   "Tertiary Education": ["education", "University"],
@@ -109,6 +112,16 @@ const HEADERS = {
   "Voted Labor in 2025": null,
 };
 for (const [h, want] of Object.entries(HEADERS)) assert.deepEqual(ygGroup(h), want, `header "${h}"`);
+
+// News24 15 Dec 2026: generation headers have no colon. Canonical id and
+// fieldwork stay on the same row; the source read, not a backfill, supplies them.
+const latest = wave("YouGov", "2026-12-15");
+assert.ok(latest, "the new YouGov wave stays in the demographics store");
+assert.deepEqual(Object.keys(latest.dims.generation), ["Gen Z", "Millennials", "Gen X", "Boomers", "Silent"],
+  "all five generation cohorts survive the read");
+assert.equal(dimsProblem(latest.dims), null, "every latest group passes the shared field gates");
+assert.equal(totalProblem(latest.total, poll("YouGov", "2026-12-15")), null, "latest National column still matches the poll row's primaries");
+
 // the 24 Aug wave's place, housing and language columns
 assert.deepEqual(d.dims.state.Qld, { alp: 27, lnp: 22, onp: 34, grn: 10, oth: 7 });
 assert.deepEqual(Object.keys(d.dims.state), ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"]);

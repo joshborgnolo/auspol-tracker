@@ -272,6 +272,11 @@ const KNOWN_DROP = {
   // the 3 Nov 2026 PV table (saved capture) prints no other-language column
   // beside "Only English spoken at home" – the pair ran Jun 2025–20 Oct 2026
   "YouGov|language|Other language|2026-11-03": "the 3 Nov 2026 PV table has no Other-language column (checked against the saved capture)",
+  // 15 Dec 2026 returns to four income brackets and prints no language column:
+  // checked against its published primary-vote table, not these older fields
+  "YouGov|income|Under $100k|2026-12-15": "News24's 15 Dec PV table again prints four brackets – under $50k, 50–99k, 100–149k and 150k+ – not the under/over-$100k pair of prior waves",
+  "YouGov|income|$100k or more|2026-12-15": "News24's 15 Dec PV table again prints four brackets – under $50k, 50–99k, 100–149k and 150k+ – not the under/over-$100k pair of prior waves",
+  "YouGov|language|English only|2026-12-15": "News24's 15 Dec 2026 PV table has no Only English spoken at home column (exact header checked)",
 };
 
 /* Roy Morgan breakdowns, hand-entered from the releases (see the house note
