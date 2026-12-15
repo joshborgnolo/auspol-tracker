@@ -29,22 +29,29 @@ try {
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
   await browser.defaultBrowserContext().overridePermissions(`http://127.0.0.1:${port}`, ["clipboard-read", "clipboard-write"]);
+  await page.waitForSelector("#pv .pr .rv.rest .rl-t");
   const expected = await page.$eval("#pv .pr", (row) => {
     const range = document.createRange();
     range.selectNodeContents(row);
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    return { value: row.querySelector(".pval .sr").textContent, change: row.querySelector(".pd .sr").textContent };
+    return { value: row.querySelector(".pval .rl-t").textContent, change: row.querySelector(".pd .rl-t").textContent };
   });
-  assert.ok(await page.$eval("#pv .pval .rv", (el) => getComputedStyle(el).userSelect === "none"), "the visible primary reel cannot be selected");
-  assert.ok(await page.$eval("#pv .pd .rv", (el) => getComputedStyle(el).userSelect === "none"), "the visible change reel cannot be selected");
+  assert.ok(await page.$eval("#pv .pval .rl-t", (el) => getComputedStyle(el).userSelect === "text" && getComputedStyle(el).opacity === "1"), "the settled visible primary value highlights");
+  assert.ok(await page.$eval("#pv .pd .rl-t", (el) => getComputedStyle(el).userSelect === "text" && getComputedStyle(el).opacity === "1"), "the settled visible change highlights");
+  assert.ok(await page.$eval("#pv .pval .sr", (el) => getComputedStyle(el).userSelect === "none"), "the longer screen-reader reading stays out of the selection");
   assert.ok(await page.evaluate(() => document.execCommand("copy")), "the selected row exposes a browser copy");
   const selected = await page.evaluate(() => getSelection().toString()), copied = await page.evaluate(() => navigator.clipboard.readText());
-  assert.ok(selected.includes(expected.value) && selected.includes(expected.change), "a selected row carries its readable value and change: " + JSON.stringify({ selected, expected }));
-  assert.ok(copied.includes(expected.value) && copied.includes(expected.change), "a copied row carries its readable value and change: " + JSON.stringify({ copied, expected }));
-  assert.equal(copied.split(expected.value).length - 1, 1, "the readable primary value arrives once, without its reel frames");
+  assert.ok(selected.includes(expected.value) && selected.includes(expected.change), "a selected row carries its visible value and change: " + JSON.stringify({ selected, expected }));
+  assert.ok(copied.includes(expected.value + "%") && copied.includes(expected.change), "a copied row carries its visible value and change: " + JSON.stringify({ copied, expected }));
+  assert.equal(copied.split(expected.value + "%").length - 1, 1, "the primary value and one percent sign arrive once, without reel frames");
+  assert.doesNotMatch(copied, /%%|ranked (?:equal )?\d|since 2025/, "the hidden rank and per-row since-2025 readings do not leak into a copy: " + copied);
   assert.doesNotMatch(copied, /[0-9]\r?\n[0-9]\r?\n[0-9]\r?\n[0-9]/, "none of the odometer's consecutive frames leak into a copy");
+  await page.click("#replay");
+  await page.waitForFunction((value) => document.querySelector("#pv .pr .pval .rl-t").textContent !== value, {}, expected.value);
+  await page.click("#replay");
+  await page.waitForFunction(() => document.querySelector("#replay").getAttribute("aria-pressed") === "false" && document.querySelectorAll("#pv .rv.rest").length === 10);
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
   const plot = await page.$eval("#tpp-svg", (el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width * 0.45, y: r.y + r.height * 0.5 }; });
@@ -107,11 +114,13 @@ try {
   assert.deepEqual(rules, Array(3).fill(["rgb(42, 92, 180)", "3px"]).concat(Array(3).fill(["rgb(220, 106, 22)", "3px"])), "Coalition-blue and One-Nation-orange rules now replace the column-header border");
   for (const route of ["leadership-ratings", "mood", "vote-switching"]) {
     await page.goto(`http://127.0.0.1:${port}/${route}/`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector(".rv.rl");
-    assert.ok(await page.$$eval(".rv.rl", (els) => els.every((el) => getComputedStyle(el).userSelect === "none")), `${route}: shared odometers are unselectable too`);
+    await page.waitForFunction(() => {
+      const els = [...document.querySelectorAll(".rv .rl-t")];
+      return els.length && els.every((el) => getComputedStyle(el).userSelect === "text" && getComputedStyle(el).opacity === "1");
+    });
   }
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: odometer copies carry readable figures only; 2PP hover and contest switching retain their behaviour");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

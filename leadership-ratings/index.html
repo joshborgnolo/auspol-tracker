@@ -151,7 +151,11 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .rp .i2,.rp[aria-pressed=true] .i1{display:none}
 .rp[aria-pressed=true] .i2{display:block}
 .pv{position:relative}
-.rl{display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
+.rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
+/* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
+.rl-t{position:absolute;inset:0;opacity:0;white-space:pre;text-align:inherit;-webkit-user-select:text;user-select:text}
+.rl.rest .rl-t{opacity:1}
+.rl.rest .dg,.rl.rest .fx{opacity:0}
 .rl .fx{display:inline-block}
 .rl .dg{position:relative;display:inline-block;clip-path:inset(-.06em 0);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 .rl .dg .ph{visibility:hidden}
@@ -1344,27 +1348,37 @@ function ratingScene(M,narrow){
 /* ---------- the leaders, highest first, rolled week by week ---------- */
 const DIG=[...'0123456789'],MINUS='−';
 const strip=a=>a.map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+function restText(el,ms=90){
+  clearTimeout(el._restT);el.classList.remove('rest');
+  el._restT=setTimeout(()=>el.classList.add('rest'),ms);
+}
+function readerOnly(rt){for(const sr of rt.parentElement.querySelectorAll(':scope > .sr')){sr.style.webkitUserSelect=sr.style.userSelect='none'}}
 function mkRoll(el,spec){
-  el.classList.add('rl');el._spec=spec;el._pos=spec.map(()=>null);
-  el.innerHTML=spec.map(s=>s.fx!==undefined?`<span class="fx">${s.fx}</span>`:`<span class="dg${s.l?' l':''}"><span class="ph">${s.ph||'0'}</span><i>${strip(s.cyc?[...s.a,...s.a,...s.a]:s.a)}</i></span>`).join('');
+  readerOnly(el);el.classList.add('rl');el._spec=spec;el._pos=spec.map(()=>null);
+  el.innerHTML=spec.map(s=>s.fx!==undefined?`<span class="fx">${s.fx}</span>`:`<span class="dg${s.l?' l':''}"><span class="ph">${s.ph||'0'}</span><i>${strip(s.cyc?[...s.a,...s.a,...s.a]:s.a)}</i></span>`).join('')+'<span class="rl-t" aria-hidden="true"></span>';
+  el._t=el.querySelector('.rl-t');
   el._st=[...el.children].map(c=>c.classList.contains('dg')?c.lastChild:null);
   el._st.forEach((st,i)=>{if(st&&spec[i].cyc)st.addEventListener('transitionend',()=>{const n=spec[i].a.length,p=el._pos[i],q=((p%n)+n)%n+n;if(q!==p){st.style.transition='none';st.style.transform=`translateY(${-q}em)`;st.offsetHeight;st.style.transition='';el._pos[i]=q}})});
 }
 function rollTo(el,chars,instant){
+  el._t.textContent=chars.join('');let moving=false;
   el._spec.forEach((s,i)=>{
     const st=el._st[i];if(!st)return;let k=Math.max(0,s.a.indexOf(chars[i]));
     if(s.cyc){const n=s.a.length,cur=el._pos[i];if(cur===null||instant)k+=n;else{const b=cur-(((cur%n)+n)%n);let best=b+k;for(const c of [b+k-n,b+k+n])if(Math.abs(c-cur)<Math.abs(best-cur))best=c;k=best}}
     if(el._pos[i]===k)return;
+    moving=true;
     if(instant||el._pos[i]===null)st.style.transition='none';
     st.style.transform=`translateY(${-k}em)`;
     if(instant||el._pos[i]===null){st.offsetHeight;st.style.transition=''}
     el._pos[i]=k;
   });
+  if(moving||instant)restText(el,instant?0:520);
 }
 function mkOdo(el,signed){
-  el.classList.add('rl','odo');el._sg=signed;
+  readerOnly(el);el.classList.add('rl','odo');el._sg=signed;
   const dg=a=>`<span class="dg"><span class="ph">0</span><i>${strip(a)}</i></span>`;
-  el.innerHTML=(signed?dg([' ','+',MINUS,'±']):'')+dg([' ',...DIG.slice(1),' '])+dg([...DIG,'0'])+'<span class="fx">.</span>'+dg([...DIG,'0']);
+  el.innerHTML=(signed?dg([' ','+',MINUS,'±']):'')+dg([' ',...DIG.slice(1),' '])+dg([...DIG,'0'])+'<span class="fx">.</span>'+dg([...DIG,'0'])+'<span class="rl-t" aria-hidden="true"></span>';
+  el._t=el.querySelector('.rl-t');
   el._s=[...el.querySelectorAll('i')];
   if(signed){el._s[0].style.transition='transform .35s cubic-bezier(.45,0,.2,1)';el._z=el._s[1].firstChild}
 }
@@ -1375,6 +1389,8 @@ function odoSet(el,w,pm=false){
     if(el._g!==g){el._z.textContent=g===' '?' ':g;el._g=g}
     if(el._k!==lead){s[0].style.transform=`translateY(${-lead}em)`;el._k=lead}}
   s[o].style.transform=`translateY(${-tp}em)`;s[o+1].style.transform=`translateY(${-(u%10+c1)}em)`;s[o+2].style.transform=`translateY(${-p0}em)`;
+  const sign=o?(pm?'±':a<.5?'':w<0?MINUS:'+'):'';
+  el._t.textContent=sign+(a/10).toFixed(1);restText(el);
 }
 /* the columns' scale: every week's figure and interval, so a replay never leaves it */
 /* fitted to every week's figure and today's intervals: room for the widest early interval would leave
