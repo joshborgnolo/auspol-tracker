@@ -386,6 +386,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(pollHeading({ ...E, c: "Self-published" }).includes("published by Essential"), "a self-published wave names its house, not Self-published");
   ok(pollHeading({ ...E, c: "NEWS24" }).includes("published by the NEWS24"), "an unlisted client takes the article, as on the main ledger");
   ok(pollHeading({ ...E, c: "News24" }).includes("published by News24"), "bare client names do not acquire an article");
+  ok(pollHeading({ ...E, c: "Crikey", pub: null }).endsWith("published by Crikey."), "Crikey does not acquire an article in the expanded poll source line");
   ok(pollHeading({ ...E, c: "Blueprint Institute" }).includes("commissioned by the Blueprint Institute"), "a non-masthead client commissions a poll, named with the main ledger's article");
   ok(pollHeading({ ...E, tbc: true }).startsWith("Conducted on dates TBC from a sample"), "pending fieldwork uses the main header's exact form");
   ok(pollHeading({ ...E, n: null }).includes("an unpublished sample") && !pollHeading({ ...E, n: null }).includes("null"), "a withheld sample stays unpublished, not zero or null");
