@@ -362,6 +362,7 @@ function mapHistory(source,cycle){
   const rows=[],sourceYear=cycleSourceYear(cycle);
   for(const [year,src] of Object.entries(source||{})){
     if(cycle!=='all'&&String(year)!==String(sourceYear))continue;
+    const cycleYear=Number(year);
     for(const p of src.polls||[]){
       if(p.firm==='Election')continue;
       const url=p.releaseUrl||p.url,links=[];
@@ -378,8 +379,30 @@ function mapHistory(source,cycle){
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         ...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
-        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:Number(year)});
+        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
+    (src.approval||[]).forEach((p,i)=>rows.push({k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
+      h:p.firm,d:p.date,f:p.periodLabel||null,n:p.n||null,
+      ap:{pm:typeof p.pmNet==='number'?{net:p.pmNet}:null,opp:typeof p.oppNet==='number'?{net:p.oppNet}:null},
+      apMetric:p.metric||'approval',
+      ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
+      historyNote:'Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',cycle:cycleYear}));
+    (src.direction||[]).forEach((p,i)=>rows.push({k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
+      h:p.firm,d:p.end,start:p.start||null,f:p.start?fday(p.start)+'–'+fday(p.end):null,pub:p.published||null,
+      n:p.n??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
+      historyNote:[p.question,p.note].filter(Boolean).join('. ')+(p.url?' Source: '+p.url:''),cycle:cycleYear,
+      ...(p.url?{links:[{k:'release',t:'Direction source',href:p.url}]}:{})}));
+    (src.confidence||[]).forEach((p,i)=>rows.push({k:year+'|confidence|'+p.firm+'|'+p.panel+'|'+p.ym+'|'+i,
+      h:p.firm,d:p.ym+'-01',month:p.ym,n:null,conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business'},
+      historyNote:'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear}));
+    for(const [dim,sets] of Object.entries(src.demographics?.sets||{}))for(const [group,series] of Object.entries(sets))
+      (series.dots||[]).forEach((dot,i)=>{
+        const gaps=dot.slice(5,10),shares=dot.slice(10,15),values=Object.fromEntries(['alp','lnp','grn','onp','oth'].map((k,j)=>[k,{g:gaps[j],share:shares[j]}]));
+        rows.push({k:year+'|dem|'+dim+'|'+group+'|'+dot[0]+'|'+dot[2]+'|'+i,
+          h:dot[2],d:dot[0],f:fday(dot[1]||dot[0])+ '–'+fday(dot[0]),n:dot[3]??null,
+          historyNote:'Published primary shares for this subgroup, retained without inventing its subsample size.',
+          dem:{[dim]:{[group]:values,name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:gaps}],m:null}},cycle:cycleYear});
+      });
   }
   return rows;
 }
@@ -453,7 +476,7 @@ const shareMoe=(p,v)=>{const n=nEff(p);if(v==null||!n)return null;const s=Math.m
 const diffMoe=(p,a,b)=>{const n=nEff(p);if(a==null||b==null||!n)return null;const x=+a/100,y=+b/100;return 196*Math.sqrt(Math.max(0,x+y-(x-y)*(x-y))/n)};
 /*{{SIGTRIANGLE}}*/
 const DEM_SHARE={Women:.51,Men:.49,'18–34':.30,'55+':.36,'65+':.22,'50+':.44,'Gen Z':.21,Boomers:.21,University:.26,School:.45,'Year 12 or less':.45,'High School':.45,'No tertiary':.74,'Inner metro':.30,Rural:.24,'Regional or rural':.40,'Capital cities':.67,'Regional/rural areas':.33,Renting:.31,'Renting and other':.33,'Own outright':.31};
-const gapMoe=(p,pr,k)=>{const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(!sa||!sb||va==null||vb==null||!n)return null;if(p.u&&p.u.label==='excluded'&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
+const gapMoe=(p,pr,k)=>{if(!pr.a||!pr.b)return null;const sa=DEM_SHARE[pr.a],sb=DEM_SHARE[pr.b],va=pr.A[k],vb=pr.B[k];let n=nEff(p);if(!sa||!sb||va==null||vb==null||!n)return null;if(p.u&&p.u.label==='excluded'&&p.u.v>0)n*=1-p.u.v/100;const x=va/100,y=vb/100;return 196*Math.sqrt(x*(1-x)/(n*sa)+y*(1-y)/(n*sb))};
 
 /* ---------- the facets' readings: the site's rules ---------- */
 /* the vote by group: two of a poll's own groups, tried in order (d1a1d215 DEM_SPLITS / demPairOf) */
@@ -478,7 +501,8 @@ const SPLITS=[
 ];
 const groupsOf=p=>{const g=p.grp;if(!g)return null;const m={};for(const rows of Object.values(g.d||{}))for(const [lab,v] of rows)m[lab]=Object.fromEntries(PK.map((k,i)=>[k,v[i]]));
   (g.v||[]).forEach((v,i)=>{const lab=DATA.groups[i];if(v&&!m[lab]&&!(g.ar||[]).includes(lab))m[lab]=Object.fromEntries(PK.map((k,j)=>[k,v[j]]))});return m};
-const pairOf=(p,split,famId)=>{const sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;if(!m)return null;
+const pairOf=(p,split,famId)=>{const raw=p.dem?.[split];if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
+  const sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;if(!m)return null;
   const family=split==='country'&&(famId||offcutSel.value),pairs=family?OFFCUTS.find(f=>f.id===family).pairs:sp.pairs;
   for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};return null};
 /* issues: who voters rate best on the six issues most waves ask (d1a1d215 ISS_MAP / issOwnOf / issLeadOf) */
@@ -487,8 +511,10 @@ const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return
 const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>[k,+own[k]]).sort((a,b)=>b[1]-a[1]);if(!ps.length)return null;const lead=ps.length>1?ps[0][1]-ps[1][1]:null;return {who:ps[0][0],v:ps[0][1],b:ps[1]?ps[1][1]:null,lead,level:lead!=null&&lead<.5}};
 /* leaders: each net from its own approve and disapprove; better PM the first question the house asked */
 const LEAD=[['alb','Albanese','alp'],['taylor','Taylor','lnp'],['hanson','Hanson','on']];
-const netOf=(p,k)=>{const a=p.ap&&p.ap[k];return a&&a.app!=null&&a.dis!=null?{v:a.app-a.dis,m:diffMoe(p,a.app,a.dis),fav:p.ap.mb&&p.ap.mb[k]&&p.ap.mb[k]!=='approval'}:null};
-const ppmOf=p=>{const s=(p.ppms&&p.ppms[0])||p.ppm;if(!s)return null;const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v '))}:null};
+const netOf=(p,k)=>{const a=p.ap&&p.ap[k];if(typeof a?.net==='number')return {v:a.net,fav:p.apMetric==='fav'};return a&&a.app!=null&&a.dis!=null?{v:a.app-a.dis,m:diffMoe(p,a.app,a.dis),fav:p.ap.mb&&p.ap.mb[k]&&p.ap.mb[k]!=='approval'}:null};
+const leaderDefs=p=>CYCLE==='current'?LEAD:CYCLE==='all'?[['pm','PM','alp'],['opp','Opposition','lnp'],...LEAD]:[['pm','PM','alp'],['opp','Opposition','lnp']];
+const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s;return {ks:['PM','Opposition'],s,lab:'Preferred prime minister',history:true}}
+  const s=(p.ppms&&p.ppms[0])||p.ppm;if(!s)return null;const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v '))}:null};
 
 /* ---------- facets ---------- */
 let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age';
@@ -521,28 +547,29 @@ const FACETS={
     cols:()=>LANES()?['2PP','Lean','House lean','2PP','Lean','House lean']:['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],
     fig:p=>LANES()?[...tpCells(p,'lnp'),...tpCells(p,'on')]:tpCells(p,CONTEST),
     hay:p=>LANES()?[p[tpKeyOf('lnp')],p[tpKeyOf('on')]].filter(v=>v!=null).map(num).join(' '):num(p[tpKey()])},
-  leaders:{label:'Leaders',rows:()=>POLLS.filter(p=>ppmOf(p)||LEAD.some(([k])=>netOf(p,k))),cols:()=>['Better PM','Alb','Tay','Han'],
-    fig:p=>{const pp=ppmOf(p);const cells=[`<span class="f"><i>better PM</i>${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${LEAD.find(l=>l[0]===k)[2]})">${num(pp.s[k])}</b>`).join('')+`<span class="lab">${esc(pp.lab)}</span>`:'<b>–</b><span class="lab">not asked</span>'}</span>`];
-      LEAD.forEach(([k,nm,c])=>{const n=netOf(p,k);cells.push(`<span class="f"><i>${nm}</i><b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}${n&&n.fav?'<span class="lab">favourability</span>':''}</span>`)});return cells},
-    hay:p=>LEAD.map(([k])=>{const n=netOf(p,k);return n?n.v:''}).join(' ')},
-  direction:{label:'Direction',rows:()=>POLLS.filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
+  leaders:{label:'Leaders',rows:()=>archiveRows().filter(p=>ppmOf(p)||leaderDefs(p).some(([k])=>netOf(p,k))),cols:()=>['Better PM',...leaderDefs().map(([,label])=>label)],
+    fig:p=>{const pp=ppmOf(p);const cells=[`<span class="f"><i>better PM</i>${pp?(pp.history?`<b>${num(pp.s.PM)} – ${num(pp.s.Opposition)}</b>`:pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${LEAD.find(l=>l[0]===k)[2]})">${num(pp.s[k])}</b>`).join(''))+`<span class="lab">${esc(pp.lab)}</span>`:'<b>–</b><span class="lab">not asked</span>'}</span>`];
+      leaderDefs().forEach(([k,nm,c])=>{const n=netOf(p,k);cells.push(`<span class="f"><i>${nm}</i><b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}${n&&n.fav?'<span class="lab">favourability</span>':''}</span>`)});return cells},
+    hay:p=>leaderDefs().map(([k])=>{const n=netOf(p,k);return n?n.v:''}).join(' ')},
+  direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
     fig:p=>{const d=p.dir;
       return [`<span class="f"><i>right</i><b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}</span>`,`<span class="f"><i>wrong</i><b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}</span>`,`<span class="f"><i>unsure</i><b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}</span>`
         ,`<span class="f"><i>net</i><b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
-  issues:{label:'Issues',rows:()=>POLLS.filter(p=>ISS.some(id=>issOwn(p,id))),cols:()=>ISS.map(id=>ISSL[id]),
+  issues:{label:'Issues',rows:()=>CYCLE==='current'?POLLS.filter(p=>ISS.some(id=>issOwn(p,id))):[],cols:()=>ISS.map(id=>ISSL[id]),
     fig:p=>ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
       const c=CV[L.who],bars=['alp','onp','lnp','grn','oth'].filter(k=>own[k]!=null).map(k=>`<i style="width:${own[k]}%;background:var(--${CV[k]})"></i>`).join('');
       return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`}),
     hay:p=>ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
-  demographics:{label:'Demographics',rows:()=>POLLS.filter(p=>pairOf(p,SPLIT)),cols:()=>[...ORDER.map(k=>ABBR[k]),'Groups'],
+  demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:()=>[...ORDER.map(k=>ABBR[k]),'Groups'],
     fig:p=>{const pr=pairOf(p,SPLIT);return [...ORDER.map(k=>{const g=pr.gap[k];return `<span class="f" style="--c:var(--${CV[k]})"><i>${ABBR[k]}</i><b>${g==null?'–':sg(Math.round(g*10)/10)}</b>${g==null?'':pm(gapMoe(p,pr,k))}</span>`}),`<span class="f wide"><span class="lab" style="text-align:left">${esc(pr.lab)}, in points</span></span>`]},
     hay:p=>{const pr=pairOf(p,SPLIT);return pr?pr.lab:''}},
-  confidence:{label:'Confidence',rows:()=>CONF,cols:()=>['Figure','Change','Series'],noun:'release',
+  confidence:{label:'Confidence',rows:()=>CYCLE==='current'?CONF:archiveRows().filter(p=>p.conf),cols:()=>['Figure','Change','Series'],noun:'release',
     fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${esc(p.conf.lab)}${p.conf.vs?' · neutral at '+p.conf.vs:''}</span></span>`],
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
 const FDEK={issues:'The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level.',demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
+const HIST_FDEK={leaders:'Preferred prime minister and net approval or favourability, from the term’s own leader ratings. Compare figures only where the question and wording agree.',direction:'National direction readings and each source’s wording, which varies across the record.',demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
@@ -551,7 +578,12 @@ function sampleMarkup(p){
 const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
 offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
-function drawTabs(){tabs.innerHTML=Object.entries(FACETS).filter(([id])=>CYCLE==='current'||id==='primary'||id==='twopp').map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('')}
+function drawTabs(){
+  if(CYCLE!=='current'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
+  tabs.innerHTML=Object.entries(FACETS).filter(([,f])=>f.rows().length).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
+  if(!FACETS[F]?.rows().length)F=Object.entries(FACETS).find(([,f])=>f.rows().length)[0];
+  $$('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===F)));
+}
 drawTabs();
 splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${s.id==='country'?'Offcuts':'Split by '+s.label.toLowerCase()}</option>`).join('');
 function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
@@ -609,6 +641,7 @@ function monthLabel(ym){
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
 }
 function dateCells(p){
+  if(p.month)return {main:monthLabel(p.month),sub:'Monthly release',mobile:monthLabel(p.month)};
   const published=sortSelect.value==='publication',ym=sortDate(p).slice(0,7);
   const field=fieldDate(p),stamp=p.pub||'';
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
@@ -627,8 +660,8 @@ function measureSortValue(p,index){
     return V;
   }
   if(F==='leaders'){
-    if(index===0){const pp=ppmOf(p);return pp?pp.s.alb??pp.s.taylor??pp.s.hanson??null:null}
-    return netOf(p,LEAD[index-1][0])?.v;
+    if(index===0){const pp=ppmOf(p);return pp?(pp.history?pp.s.PM:pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
+    return netOf(p,leaderDefs()[index-1]?.[0])?.v;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
   if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;
@@ -672,7 +705,7 @@ function render(){
   $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
   $('#vote-mode').hidden=F!=='primary'||archiveRows().every(p=>!p.cons&&!p.consLoose);
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
-  const fd=$('#fdek');fd.hidden=!FDEK[F];fd.textContent=FDEK[F]||'';
+  const fd=$('#fdek'),dek=CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
   $('.interval-toggle').hidden=F!=='primary';
   const measure=showingConsideration?'Voting consideration (%)':facetTitle[F];
@@ -772,7 +805,7 @@ function detail(p){
   return (first?first[1]:'')+historyNote+more+'<details><summary>Sources and fieldwork</summary><div>'+b.join('')+'</div></details>'+sec.map(([k,html])=>'<details><summary>'+esc(facetTitle[k])+'</summary><div>'+html+'</div></details>').join('');
 }
 function toggle(li,open){
-  const btn=$('button',li),d=li.nextElementSibling,pool=F==='confidence'?CONF:archiveRows(),p=pool.find(r=>r.k===li.dataset.poll);if(!p)return;
+  const btn=$('button',li),d=li.nextElementSibling,pool=F==='confidence'&&CYCLE==='current'?CONF:archiveRows(),p=pool.find(r=>r.k===li.dataset.poll);if(!p)return;
   const on=open==null?btn.getAttribute('aria-expanded')!=='true':open;
   if(on&&!$('.det',d).hasChildNodes())$('.det',d).innerHTML=detail(p);
   li.classList.toggle('open',on);
@@ -805,7 +838,7 @@ $$('.seg[data-for=twopp] button').forEach(b=>b.addEventListener('click',()=>{con
 async function chooseCycle(id){
   const token=++historyToken;
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
-  ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p[k]!=null));
+  ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
   if(CYCLE!=='current'&&!['primary','twopp'].includes(F))F='primary';
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');rival.textContent='Coalition';
@@ -818,11 +851,12 @@ async function chooseCycle(id){
     const rows=mapHistory(await response.json(),id);HISTORY_CACHE.set(id,rows);
     if(token!==historyToken)return;
     HISTORY=rows;
-    ORDER=ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p[k]!=null));
+    ORDER=ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
     document.body.style.setProperty('--partyN',ORDER.length);
     drawTabs();fillHouses();render();
   }catch(e){
-    if(token!==historyToken)return;
+    if(token!==historyToken)throw e;
+    console.error('Historical facet load failed',e.stack||e);
     historyError=true;
     $('#list').innerHTML='<p class="empty">The historical polls did not load. <button type="button" class="vote-flip" id="history-retry">Try again</button></p>';
     $('#history-retry').addEventListener('click',()=>chooseCycle(id));

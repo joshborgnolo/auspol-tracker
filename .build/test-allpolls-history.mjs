@@ -56,6 +56,18 @@ assert(finalNewspoll.methodUrl.includes("newspoll-methodology-statement-2-may-20
 assert.equal(finalNewspoll.sampleBase, "D+L");
 assert(finalNewspoll.yd && Number.isFinite(finalNewspoll.yd.lnp.v) && Number.isFinite(finalNewspoll.yd.lnp.he), "historical lean and house lean are measured within the term");
 assert(Number.isFinite(finalNewspoll.yd.imp.v) && Number.isFinite(finalNewspoll.yd.imp.he));
+const finalDemosau = cycleSource["2022"].polls.find((p) => p.firm === "DemosAU" && p.date === "2025-04-30");
+assert.equal(finalDemosau.sampleEff, 2871, "DemosAU's exact printed effective sample");
+const finalEssential = cycleSource["2022"].polls.find((p) => p.firm === "Essential" && p.date === "2025-04-27");
+assert.equal(finalEssential.sampleEff, 1847, "Essential's exact printed effective sample");
+const finalYouGov = cycleSource["2022"].polls.find((p) => p.firm === "YouGov" && p.date === "2025-05-01");
+assert.equal(finalYouGov.sampleEff ?? null, null, "final YouGov never inherits the 11–15 April statement's effective sample");
+assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
+assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
+assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
+assert(cycleSource["2022"].demographics?.sets.age, "historical demographic waves are included");
+assert(cycleSource["2007"].direction.length > 5, "direction continues into earlier terms");
+assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.sets || {}).flatMap((g) => Object.values(g).flatMap((r) => r.dots || []))).some((d) => d[1] == null), "the adapter must tolerate historically missing midpoints");
 process.env.RM_LIB = "1";
 const { undecidedFromPdfText } = await import("./extract-roymorgan.mjs");
 assert.equal(undecidedFromPdfText("This week 6.5% (unchanged) of those surveyed can’t say who they would vote for."), 6.5, "PDF table text supplies the latest undecided figure");
@@ -167,8 +179,20 @@ try {
   await page.select("#cycle", "2025");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025" && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2025", "an older cycle is labelled by the election that ended it");
-  assert.equal(await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f).join(",")), "primary,twopp");
+  const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
+  for (const f of ["primary", "twopp", "leaders", "direction", "demographics", "confidence"]) assert(pastFacets.includes(f), `2022–25 has its ${f} facet`);
+  assert(!pastFacets.includes("issues"), "current-vocabulary issues are not grafted onto older releases");
   assert.equal(await page.$eval("#vote-mode", (e) => e.hidden), true, "past cycles with no consideration data have no intention/consideration toggle");
+  for (const f of ["leaders", "direction", "demographics", "confidence"]) {
+    await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
+    await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
+    const text = await page.$eval("tr.poll", (e) => e.textContent);
+    assert(!text.includes("undefined") && !text.includes("NaN"), `${f} renders coherent historical values`);
+    if (f === "demographics") assert(/[+−−-]/.test(text), "historical subgroup gaps draw their stored values");
+    await page.$eval("tr.poll .expand", (b) => b.click());
+    assert(await page.$eval("#list .det", (e) => e.textContent.length > 10), `${f} has a populated expanded row`);
+  }
+  await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => r.textContent.includes("Newspoll") && r.textContent.includes("eff. 980"))), true, "final 2025 Newspoll shows effective n=980");
   await page.$$eval(".poll .expand", (bs) => { const b = bs.find((x) => x.textContent.includes("Newspoll") && !x.closest(".extra")); if (b) b.click(); });
   await page.waitForFunction(() => [...document.querySelectorAll(".det")].some((d) => d.textContent.includes("Interview mode:")));

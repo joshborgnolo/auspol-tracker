@@ -11649,6 +11649,42 @@ const cycRowBase = (p, c) => {
   if (Math.abs(sum - 100) <= 2) return {};            // rounding, as §8c reads it
   return b && b.undecided && sum < 100 ? { und: r1(100 - sum) } : { sum: r1(sum) };
 };
+
+/* The historical facets keep each source's own reading, including its labels,
+   sample information when it has some, and blanks when it has none. */
+const cycFacetRange = (c) => ({
+  from: c.eDate,
+  to: CYC_META.filter((x) => x.year > c.year && x.eDate).sort((a, b) => a.year - b.year)[0]?.eDate,
+});
+const cycBetween = (date, range) => date && (!range.from || date > range.from) && (!range.to || date <= range.to);
+const CYC_DIRECTION_HISTORY = JUR ? [] : (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "direction-history.json"), "utf8")).waves || []; }
+  catch { return []; }
+})();
+const CYC_DEM_HISTORY = JUR ? {} : (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(OUT_DIR, "group-history.json"), "utf8")).terms || {}; }
+  catch { return {}; }
+})();
+const cycFacetData = (c) => {
+  const range = cycFacetRange(c), ymIn = (ym) => (range.from || "").slice(0, 7) <= ym && ym <= (range.to || "9999-12").slice(0, 7);
+  return {
+    direction: CYC_DIRECTION_HISTORY.filter((p) => cycBetween(p.end, range)).map((p) => ({
+      end: p.end, start: p.start || null, published: p.published || null, firm: p.pollster,
+      right: p.right ?? null, wrong: p.wrong ?? null, unsure: p.unsure ?? null,
+      n: p.sample ?? null, question: p.question || null, note: p.source || null,
+      url: p.url || null, sampleUrl: p.sampleUrl || null,
+    })),
+    confidence: Object.entries(confDeep).flatMap(([id, points]) => {
+      const firm = id === "nabBusiness" ? "NAB" : id === "westpacConsumer" ? "Westpac" : id === "business" ? "ACCI" : "Roy Morgan";
+      return points.map((p, i) => ({
+        ym: p.ym, firm, measure: id.toLowerCase().includes("business") ? "business" : "consumer",
+        panel: id, family: p.family || null, v: p.v ?? null, chg: i ? r1(p.v - points[i - 1].v) : null, lab: 100,
+      })).filter((p) => ymIn(p.ym));
+    }),
+    demographics: CYC_DEM_HISTORY[c.year] || Object.values(CYC_DEM_HISTORY).find((t) => t.year === c.year) || null,
+  };
+};
+
 for (const c of CYC_META) {
   if (c.current) continue;
   const mo = (d) => Math.round(monthsSince(d, c.eDate) * 10) / 10;
@@ -11683,6 +11719,7 @@ for (const c of CYC_META) {
     };
   });
   cycleSource[c.year] = {
+    ...cycFacetData(c),
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
     polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),

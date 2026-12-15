@@ -10,6 +10,8 @@
       "samplingTier": "stated",
       "methodUrl": "https://demosau.com/wp-content/uploads/2025/05/DemosAU-Report-Final-Poll-May-2025-Australian-Election-1.pdf",
       "evidence": "Methodology: 'Online via Internet panels'; 'Internet Panels (100%)'. Rim weighting is separate.",
+      "sampleEff": 2871,
+      "sampleEffQuote": "Effective sample size after weighting 2,871",
       "weighting": "Rim weighting on age by gender, education, income, state by region, housing tenure, and partisan support",
       "weightingTier": "era"
     },
@@ -22,6 +24,8 @@
       "samplingTier": "stated",
       "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2025/04/Essential-Report-Disclosure-Statement-29_04_25-Full-Questionnaire.pdf",
       "evidence": "Exact 29 April disclosure: online panel supplied by Qualtrics, 100% online and quotas on age, gender and location. Later PureProfile methodology is not carried back to this wave.",
+      "sampleEff": 1847,
+      "sampleEffQuote": "29-Apr-25 24-Apr-25 27-Apr-25 | National 2,241 | 82% | 1,847 | ±2.3%",
       "weighting": "Rim and cell weighting on age, gender, location, and previous vote",
       "weightingTier": "stated"
     },
