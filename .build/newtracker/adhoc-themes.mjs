@@ -512,6 +512,14 @@ export const THEME_OF = {
   "labor-second-term-expectations": "trust-democracy",
   // news24
   "australia-stronger-or-weaker": "trust-democracy",
+  "minister-portfolio-ratings": "trust-democracy",
+  "albanese-portfolio-rating": "trust-democracy",
+  "chalmers-portfolio-rating": "trust-democracy",
+  "wong-portfolio-rating": "trust-democracy",
+  "wells-portfolio-rating": "trust-democracy",
+  "oneil-portfolio-rating": "trust-democracy",
+  "burke-portfolio-rating": "trust-democracy",
+  "bowen-portfolio-rating": "trust-democracy",
   // news24+resolve
   "most-important-issue": "trust-democracy",
   // newspoll
