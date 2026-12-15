@@ -50,8 +50,8 @@ for (const [d, v] of mrps.map(({ p }) => [p.released, p.undecidedLeaner ?? p.und
   assert.equal(v, null, `${d}: source and display agree that no remaining share is published`);
 
 const src = readFileSync(".build/newtracker/assets/rd-allpolls.jsx", "utf8");
-assert.ok(src.indexOf('className="rd-ap-th rd-ap-undhead"') > src.indexOf('prims.map((k)'),
-  "the UND header follows the party headers, with OTH last among them");
+assert.ok(src.indexOf('th("Und", "und"') > src.indexOf('prims.map((k)'),
+  "the sortable UND header follows the party headers, with OTH last among them");
 assert.ok(src.includes('className="rd-ap-sub">{und.label}</span>'),
   "desktop cells read the shared inclusion or forced-choice label");
 assert.match(src, /<b>\{rdApPrimFig\(und\.v\)\}<\/b>.*, \{und\.label\}/,
@@ -61,7 +61,7 @@ for (const [released, display, source] of [["2026-08-18", 3, 3.2], ["2026-02-19"
   assert.equal(row.u.v, display, `${released}: the UND table rounds to the nearest half point`);
   assert.equal(row.p.undecidedLeaner, source, `${released}: the ledger/source keeps its original precision`);
 }
-assert.ok(src.includes('title="Undecided share, rounded to the nearest half point'),
+assert.ok(src.includes('title: "Undecided share, rounded to the nearest half point'),
   "the header states the display rounding rule");
 
 console.log(`PASS: UND cells preserve included, excluded and forced-choice bases (${cells.length} archive rows)`);

@@ -1368,7 +1368,9 @@ ${ssTail(esc, sources)}
         ${VIC ? `${DATA.elections[JV.baseline].date.slice(0, 4)} Victorian` : "May 2025 federal"} election &#8211;
         ${L.pollsTracked} polls from ${L.housesTracked} polling houses, most recently
         <time datetime="${esc(L.updatedISO)}">${esc(L.updated)}</time>. The live page filters them by house,
-        measure and fieldwork date; each wave's full published ledger opens from its row.</p>
+        measure and fieldwork date; each wave's full published ledger opens from its row.${VIC ? "" : `
+        An election-cycle selector opens the historical primary-vote and two-party record, term by term
+        or across every past term from the 1940 election onwards.`}</p>
 
       <h2>Latest polls</h2>
       <p class="ss-cap" id="ss-tab-polls-cap">Most recent published ${esc(VIC ? JV.adj : "national")} polls &#8211; the
@@ -1387,6 +1389,10 @@ ${ssTail(esc, sources)}
         average the waves whose fieldwork closed within them. A &#8220;&#8212;&#8221; in any column means
         the pollster didn&#8217;t ask that question. Primary votes, two-party figures, leadership
         ratings and each poll&#8217;s links to its source release are all carried on the row.</p>
+${VIC ? "" : `
+      <p>Historical rows keep the facts the older record carries; where its fieldwork dates or sample
+        were not published, they stay blank. Historical implied two-party figures use the preference
+        flows counted at the election that opened each term, not today&#8217;s flows.</p>`}
 
 ${ssTail(esc, sources)}
     </article>`;
@@ -2585,7 +2591,7 @@ const gz = zlib.gzipSync(html, { level: 6 }).length;
 console.log(`built ${path.basename(OUT)}`);
 console.log(`  ${(size / 1024 / 1024).toFixed(2)} MB raw · ${(gz / 1024).toFixed(0)} KB over the wire (gzipped)`);
 console.log(`  + assets/fonts · ${[...fontKeep].length} faces, ${(FONTS.reduce((n, f) => n + fs.statSync(path.join(HERE, "fonts", f.file)).size, 0) / 1024).toFixed(0)} KB, cached by hash`);
-console.log(`  + assets/${cycleSrcName} · ${(Buffer.byteLength(cycleSourceJson) / 1024).toFixed(0)} KB, fetched only by Past cycles`);
+console.log(`  + assets/${cycleSrcName} · ${(Buffer.byteLength(cycleSourceJson) / 1024).toFixed(0)} KB, fetched on demand by Past cycles and historical All polls`);
 console.log(`built feed.xml · ${feedWaves.length} waves, newest ${feedWaves[0].date} ${feedWaves[0].house}`);
 console.log(`built sitemap.xml · lastmod ${dataStamp}`);
 console.log("built robots.txt");

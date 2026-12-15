@@ -6061,6 +6061,7 @@ function rdEffEstimate(p) {
 function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
   const { D } = window.AP;
   const { ShareBar, NetVal, tppContests, tppFlag, ppmContests, ppmContestSegs, ppmFlag } = window;
+  const cycleOptions = !window.JUR && window.rdApCycleOptions ? window.rdApCycleOptions(D) : [];
   const pubBasis = tppBasis === "resp";
   /* "YouGov (MRP)" is YouGov: a parenthetical method tag names a product,
      never another pollster, and both the filter panel and the pollster
@@ -6280,6 +6281,10 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
       range: ["12", "6", "3"].includes(get("t", "when")) ? get("t", "when") : "all",
       facet: view,
       split: DEM_BY_URL[get("g")] || "age",
+      cycle: (() => {
+        const cy = get("cy");
+        return cy === "all" || D.cycles.some((c) => !c.current && String(c.year) === cy) ? cy : "current";
+      })(),
       /* "explicit" means the reader (or a shared link) said something about
          the scope. Absent that, the facet seeds it and keeps seeding it as
          the basis moves. */
@@ -6289,6 +6294,23 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
       scopeExplicit: sExplicit,
     };
   })();
+
+  const [cycle, setCycle] = useState(urlInit.cycle);
+  const [historyAttempt, setHistoryAttempt] = useState(0);
+  const [historyStatus, setHistoryStatus] = useState(() => Object.keys(D.cycleSource || {}).length ? "ready" : "idle");
+  React.useEffect(() => {
+    if (cycle === "current" || !cycleOptions.length) return undefined;
+    let live = true;
+    setHistoryStatus("loading");
+    D.loadCycleSource().then((j) => { if (live) setHistoryStatus(Object.keys(j || {}).length ? "ready" : "failed"); });
+    return () => { live = false; };
+  }, [cycle, historyAttempt]);
+  const chooseCycle = (id) => {
+    if (id === cycle) return;
+    setCycle(id); setOpen(null); setPop(null); setQ(""); setSel(new Set()); setLead("all");
+    setMeasure(DEFAULT_MEASURE); setConsM(false); setConfBus(false); setRange("all"); setTagSel(new Set());
+    setFacet("primary"); setSort({ key: "pub", dir: -1 }); setScopeSet(false); setScope(false);
+  };
 
   /* Whether the reader has said anything about the scope. Until they have,
      it follows the basis on the 2PP facet — flip the table to published and
@@ -6320,7 +6342,7 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
      Published half carries the live sort; facet hops reset to the same
      default (onFacet below). */
   const [sort, setSort] = useState({ key: "pub", dir: -1 });
-  const [facet, setFacet] = useState(urlInit.facet);
+  const [facet, setFacet] = useState(urlInit.cycle === "current" ? urlInit.facet : "primary");
   const [demSplit, setDemSplit] = useState(urlInit.split);   // the demographics facet's split
   const [open, setOpen] = useState(null);     // expanded ROW
   const [pop, setPop] = useState(null);       // open filter popover
@@ -6341,6 +6363,7 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
      leadership columns rather than on 2PP. */
   React.useEffect(() => {
     if (!focus) return;
+    setCycle("current");
     setScope(false); setQ(""); setSel(new Set()); setLead("all"); setMeasure(DEFAULT_MEASURE);
     setConsM(false);
     setRange("all"); setTagSel(new Set());
@@ -6670,11 +6693,12 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
            where the wave filed more than one (p.consLoose over p.cons,
            2026-10-17; a wave that printed none of that party sinks,
            exactly like a null elsewhere) */
-        case "p.alp": return consM ? (p.cons && ((p.consLoose || p.cons).alp != null) ? (p.consLoose || p.cons).alp : -Infinity) : p.p.alp;
-        case "p.lnp": return consM ? (p.cons && ((p.consLoose || p.cons).lnp != null) ? (p.consLoose || p.cons).lnp : -Infinity) : p.p.lnp;
-        case "p.grn": return consM ? (p.cons && ((p.consLoose || p.cons).grn != null) ? (p.consLoose || p.cons).grn : -Infinity) : p.p.grn;
-        case "p.onp": return consM ? (p.cons && ((p.consLoose || p.cons).onp != null) ? (p.consLoose || p.cons).onp : -Infinity) : p.p.onp;
-        case "p.oth": return consM ? (p.cons && ((p.consLoose || p.cons).oth != null) ? (p.consLoose || p.cons).oth : -Infinity) : p.p.oth;
+        case "p.alp": return consM ? (p.cons && ((p.consLoose || p.cons).alp != null) ? (p.consLoose || p.cons).alp : -Infinity) : p.p.alp ?? -Infinity;
+        case "p.lnp": return consM ? (p.cons && ((p.consLoose || p.cons).lnp != null) ? (p.consLoose || p.cons).lnp : -Infinity) : p.p.lnp ?? -Infinity;
+        case "p.grn": return consM ? (p.cons && ((p.consLoose || p.cons).grn != null) ? (p.consLoose || p.cons).grn : -Infinity) : p.p.grn ?? -Infinity;
+        case "p.onp": return consM ? (p.cons && ((p.consLoose || p.cons).onp != null) ? (p.consLoose || p.cons).onp : -Infinity) : p.p.onp ?? -Infinity;
+        case "p.oth": return consM ? (p.cons && ((p.consLoose || p.cons).oth != null) ? (p.consLoose || p.cons).oth : -Infinity) : p.p.oth ?? -Infinity;
+        case "und": { const u = D.undecidedCellOf(p); return u && u.v != null ? u.v : -Infinity; }
         case "appr.albNet": return p.appr.albNet != null ? p.appr.albNet : -Infinity;
         case "appr.taylorNet": return p.appr.taylorNet != null ? p.appr.taylorNet : -Infinity;
         case "appr.hansonNet": return p.appr.hansonNet != null ? p.appr.hansonNet : -Infinity;
@@ -6779,9 +6803,10 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
   const MEAS_BY_ID = { lnp: "c", onp: "o", lnponp: "lo", "3cp": "3" };    // matchup → URL letter; the page's default matchup is omitted
   const LEAD_BY_ID = { alp: "a", lnp: "l", onp: "o" };                    // holder → URL letter; "all" is the omitted default
   React.useEffect(() => {
-    const OWNED = ["q", "w", "t", "h", "v", "l", "f", "s", "g", "k", "b", "who", "when", "has", "vs", "lead", "view", "scope"];
+    const OWNED = ["q", "w", "t", "h", "v", "l", "f", "s", "g", "k", "b", "cy", "who", "when", "has", "vs", "lead", "view", "scope"];
     const p = new URLSearchParams(window.location.search);
     OWNED.forEach((k) => p.delete(k));
+    if (cycle !== "current") p.set("cy", cycle);
     if (ql) p.set("q", q.trim());
     if (sel.size) p.set("w", archMask(URL_HOUSES, sel));
     if (range !== "all") p.set("t", range);
@@ -6876,6 +6901,14 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
     `auspol-tracker-polls-${D.latest.updatedISO}.csv`,
     [CSV_COLS.map((c) => c[0]), ...sorted.map((p) => CSV_COLS.map((c) => c[1](p)))]);
 
+  if (window.AP.rd && cycle !== "current") return (
+    <div className="view view-allpolls">
+      <window.RdAllPollsHistory cycle={cycle} onCycle={chooseCycle} options={cycleOptions}
+        sourceStatus={historyStatus} onRetry={() => setHistoryAttempt((n) => n + 1)}
+        tppBasis={tppBasis} setTppBasis={setTppBasis} downloadCsv={downloadCsv} />
+    </div>
+  );
+
   /* The redesign draws the table itself (rd-allpolls);
      everything above - the filters, their counts, the address bar, the sort,
      the open row, the export - is shared with it. */
@@ -6889,7 +6922,8 @@ function AllPollsView({ focus, onBack, backLabel, tppBasis, setTppBasis }) {
         tagSel={tagSel} setTagSel={setTagSelT} toggleTag={toggleTag} pop={pop} setPop={setPop}
         pills={pills} clearAll={clearAll} sort={sort} onSort={onSort} open={open} setOpen={setOpen}
         focus={focus} onBack={onBack} backLabel={backLabel} exportCsv={exportCsv} bodyRef={bodyRef}
-        ofTotal={totalAll} ofHouses={housesAll.length} demSplit={demSplit} setDemSplit={setDemSplit} />
+        ofTotal={totalAll} ofHouses={housesAll.length} demSplit={demSplit} setDemSplit={setDemSplit}
+        cycle={cycle} onCycle={chooseCycle} cycleOptions={cycleOptions} />
     </div>
   );
 
@@ -9448,17 +9482,21 @@ function infoTerms(D) {
       ] },
     { id: "s-allpolls", title: "All polls", nav: "All polls",
       lead: { id: "all-polls", body: (
-        <>Every national poll since the 2025 election, newest first, each linked to its source. Its
+        <>This term’s national polls, newest first, each linked to its source. Its
         views give each poll’s two-party figures, primary votes, leader ratings, national
         direction, issues, and group breakdowns (a party’s vote in one of the poll’s groups minus its
-        vote in another).
-        <span className="info-p">The two-party view reads every poll’s primary votes through the
+        vote in another). The election-cycle selector opens the primary-vote and two-party record
+        for every past term back to 1940, or all past terms together; older rows keep whatever dates,
+        samples and source links their record carries.
+        <span className="info-p">The current term’s two-party view reads every poll’s primary votes through the
         2025 flows, so the polls compare like for like, with the pollster’s own figure beneath
         where it published one. Those flows carry the same doubt for every poll, so each poll’s
         interval is sampling error alone. A poll’s {xref("poll-lean", "all polls", "lean")} is how
         far it sits from the other polls fielded within three weeks of it, averaged as the headline
         is. Open a row for the poll’s full breakdown, and use
-        Download CSV for the polls the table is showing.</span></>) },
+        Download CSV for the polls the table is showing.</span>
+        <span className="info-p">Historical implied two-party figures instead use the preference flows
+        counted at the election that opened each term.</span></>) },
       entries: [
         { id: "poll-lean", term: "Poll lean", body: (
           <>How far one poll sits from the other polls fielded around the same time, averaged as the

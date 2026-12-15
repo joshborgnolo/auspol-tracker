@@ -1,0 +1,139 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const source = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8");
+const cycleSource = JSON.parse(source);
+const jsx = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-allpolls.jsx"), "utf8");
+const between = (name, next) => {
+  const a = jsx.indexOf(`function ${name}(`), b = jsx.indexOf(`function ${next}(`, a);
+  assert(a >= 0 && b > a, `${name} remains extractable`);
+  return jsx.slice(a, b);
+};
+const helpers = vm.runInNewContext(`${between("rdApCycleOptions", "RdApCycleSelect")}\n${between("rdApHistoryRows", "rdApHistoryCsv")}\n${between("rdApHistoryCsv", "RdAllPollsHistory")}\n({ rdApCycleOptions, rdApHistoryRows, rdApHistoryCsv })`, {});
+
+const options = helpers.rdApCycleOptions({ cycles: [
+  { year: 1940 }, { year: 1943 }, { year: 2022 }, { year: 2025, current: true },
+] });
+assert.equal(JSON.stringify(options.map((o) => [o.id, o.label])), JSON.stringify([
+  ["current", "This term (2025–)"], ["2022", "2022–25"], ["1943", "1943–22"], ["1940", "1940–43"], ["all", "All past terms"],
+]));
+const fixture = {
+  1940: { polls: [
+    { firm: "Morgan", date: "1943-05-15", dlp: 8, imp_alp: 55 },
+    { firm: "Election", date: "1943-08-21", alp: 50 },
+  ], notes: { Morgan: "Month only" } },
+  2022: { polls: [{ firm: "Newspoll", date: "2022-06-01", sample: 1500, tpp_alp: 52, imp_alp: 53 }] },
+};
+const all = helpers.rdApHistoryRows(fixture, "all");
+assert.equal(all.length, 2, "election counts never become poll rows");
+assert.equal(all[0].termNote, "Month only", "the term's source note rides its row");
+assert.equal(helpers.rdApHistoryRows(fixture, "2022").length, 1, "a single term selects only its rows");
+const csv = helpers.rdApHistoryCsv(all);
+assert.equal(csv.length, 3);
+for (const label of ["Primary DLP", "Primary undecided", "Published 2PP ALP", "Implied 2PP ALP", "Source URL"])
+  assert(csv[0].includes(label), `historical CSV carries ${label}`);
+const emitted = helpers.rdApHistoryRows(cycleSource, "all");
+assert(emitted.length > 3000, "the full historical record reaches the adapter");
+assert(emitted.every((p) => p.firm !== "Election"));
+assert(emitted.filter((p) => p.sample != null).length > 1000, "metadata joins supply samples");
+assert(emitted.filter((p) => p.dateStart != null).length > 1000, "metadata joins supply fieldwork starts");
+assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null), "historic minor-party lanes survive");
+assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
+const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
+assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
+
+const rdAsset = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
+assert(rdAsset.includes('case "und":'), "the current table has an undecided sort key");
+assert(jsx.includes('th("Und", "und"'), "the current Und heading is clickable");
+
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+assert(CHROME, "Set CHROME for the historical archive browser regression");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  if (p.includes("..")) { res.writeHead(400); res.end(); return; }
+  if (p.endsWith("/")) p += "index.html";
+  const file = path.join(ROOT, p);
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream" });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-background-networking"] });
+const errors = [];
+try {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(45000);
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.setViewport({ width: 1280, height: 850 });
+  await page.goto(`http://127.0.0.1:${port}/old/allpolls/`, { waitUntil: "networkidle0", timeout: 90000 });
+  await page.waitForSelector('select[aria-label="Election cycle"]');
+  assert.equal(await page.$eval('select[aria-label="Election cycle"]', (e) => e.value), "current");
+
+  await page.select('select[aria-label="Election cycle"]', "2022");
+  await page.waitForSelector(".rd-ap-hist-table tbody tr");
+  assert.match(await page.$eval(".rd-ap-hist-table caption", (e) => e.textContent), /2022–25/);
+  assert.equal(await page.$$eval(".rd-ap-tabs button", (bs) => bs.map((b) => b.textContent)).then((a) => a.includes("Direction")), false);
+  const headers = () => page.$$eval(".rd-ap-hist-table thead th", (hs) => hs.map((h) => h.textContent));
+  for (const h of ["Pollster", "Fieldwork", "Published", "Sample", "Coalition", "One Nation", "Labor", "Greens", "Others", "Undecided"])
+    assert((await headers()).some((x) => x.startsWith(h)), `${h} is a historical column`);
+
+  const numericRows = (name) => page.$$eval(".rd-ap-hist-table tbody tr:not(.rd-ap-hist-month):not(.rd-ap-hist-detail)", (rs) => rs.map((r) => {
+    const v = r.children[4].textContent.trim();
+    return v === "—" ? null : Number(v);
+  }));
+  await page.$$eval(".rd-ap-hist-table thead th button", (bs) => bs.find((b) => b.textContent.startsWith("Coalition")).click());
+  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table thead th:nth-child(5)").getAttribute("aria-sort") === "descending");
+  const coalition = await numericRows();
+  const knownCoalition = coalition.filter((v) => v != null);
+  assert(knownCoalition.length > 10 && knownCoalition.every((v, i, a) => i === 0 || a[i - 1] >= v), "Coalition sorts descending by its printed figure");
+  assert.equal(coalition.findIndex((v) => v == null) < 0 || coalition.every((v, i, a) => i <= coalition.findIndex((x) => x == null) || v == null), true, "missing figures sink");
+  await page.$$eval(".rd-ap-hist-table thead th button", (bs) => bs.find((b) => b.textContent.startsWith("Undecided")).click());
+  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("Undecided") && h.getAttribute("aria-sort") === "descending"));
+
+  await page.$$eval(".rd-ap-tabs button", (bs) => bs.find((b) => b.textContent === "2PP").click());
+  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("ALP 2PP")));
+  assert((await headers()).some((h) => h.startsWith("Coalition 2PP")));
+  assert.equal(await page.$("th[aria-sort]") != null, true);
+  const basis0 = await page.$eval(".rd-ap-hist-basis button", (e) => e.textContent);
+  await page.click(".rd-ap-hist-basis button");
+  assert.notEqual(await page.$eval(".rd-ap-hist-basis button", (e) => e.textContent), basis0, "the historical 2PP basis switch works");
+  await page.click(".rd-ap-hist-open");
+  await page.waitForSelector(".rd-ap-hist-detail");
+
+  await page.select('select[aria-label="Election cycle"]', "all");
+  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("All past electoral cycles"));
+  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hist-table thead th")].some((h) => h.textContent.startsWith("Undecided")));
+  const allHeaders = await headers();
+  assert(allHeaders.some((h) => h.startsWith("Democrats")) && allHeaders.some((h) => h.startsWith("DLP")), "all-history preserves the Democrats and DLP columns");
+  await page.select('select[aria-label="Election cycle"]', "1940");
+  await page.waitForFunction(() => document.querySelector(".rd-ap-hist-table caption").textContent.includes("1940–43"));
+  assert(await page.$eval(".rd-ap-hist-table tbody", (e) => !e.textContent.includes("Election count")));
+  await page.waitForFunction(() => location.search.includes("cy=1940"));
+  await page.reload({ waitUntil: "networkidle0" });
+  await page.waitForSelector(".rd-ap-hist-table caption");
+  assert.match(await page.$eval(".rd-ap-hist-table caption", (e) => e.textContent), /1940–43/);
+  for (const w of [320, 390, 561, 640, 900, 1440]) {
+    await page.setViewport({ width: w, height: 850 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no document overflow at ${w}px in historical mode`);
+  }
+  await page.setViewport({ width: 1280, height: 850 });
+  await page.select('select[aria-label="Election cycle"]', "current");
+  await page.waitForSelector(".rd-ap-table .rd-ap-hrow");
+  assert.equal(await page.$(".rd-ap-hist-table"), null, "returning to This term restores the live table");
+  assert.equal(await page.evaluate(() => new URLSearchParams(location.search).has("cy")), false);
+  await page.$$eval(".rd-ap-hrow button", (bs) => bs.find((b) => b.textContent.startsWith("Und")).click());
+  await page.waitForFunction(() => [...document.querySelectorAll(".rd-ap-hrow button")].some((b) => b.textContent.startsWith("Und") && b.getAttribute("aria-sort") === "descending"));
+  assert.deepEqual(errors, [], "no page errors during cycle switches, sorting and details");
+  console.log(`PASS: historical All-polls cycle selector, ${emitted.length} source rows, sortable figures, 2PP bases, CSV and responsive layout`);
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

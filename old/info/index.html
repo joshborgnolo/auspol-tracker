@@ -50,8 +50,8 @@
   <link rel="preload" href="../../assets/js/explained.c41a0d59.js" as="script">
   <link rel="preload" href="../../assets/js/react.d949f1c3.js" as="script">
   <link rel="preload" href="../../assets/js/react-dom.35f4f974.js" as="script">
-  <link rel="preload" href="../../assets/js/data.0bbbf62f.js" as="script">
-  <link rel="preload" href="../../assets/js/data-late.99a54725.js" as="script">
+  <link rel="preload" href="../../assets/js/data.5e0e8466.js" as="script">
+  <link rel="preload" href="../../assets/js/data-late.4b636f84.js" as="script">
   <link rel="preload" href="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.a49c2405.js" as="script">
   <link rel="preload" href="../../assets/js/np-project.e5d67d57.js" as="script">
   <link rel="preload" href="../../assets/js/pv-agg.0e299c6f.js" as="script">
@@ -62,14 +62,14 @@
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js" as="script">
   <link rel="preload" href="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js" as="script">
   <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js" as="script">
-  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.aac1b9d9.js" as="script">
+  <link rel="preload" href="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.1409a0a4.js" as="script">
   <link rel="preload" href="../../assets/js/wm-story.63f19861.js" as="script">
   <link rel="preload" href="../../assets/js/rd.a0430ee7.js" as="script">
   <link rel="preload" href="../../assets/js/rd-hero.3a8d8d04.js" as="script">
   <link rel="preload" href="../../assets/js/rd-panels.5bfb3dd0.js" as="script">
   <link rel="preload" href="../../assets/js/rd-polls.ab0830ee.js" as="script">
   <link rel="preload" href="../../assets/js/rd-cycles.628fcb42.js" as="script">
-  <link rel="preload" href="../../assets/js/rd-allpolls.001e36dd.js" as="script">
+  <link rel="preload" href="../../assets/js/rd-allpolls.6b250991.js" as="script">
   <link rel="preload" href="../../assets/js/rd-public-opinion.876cdb54.js" as="script">
   <link rel="preload" href="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js" as="script">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"auspol tracker","alternateName":"auspoltracker.com","url":"https://auspoltracker.com/","description":"auspol tracker averages every published Australian federal opinion poll. As of 14 December 2026, the Coalition leads Labor 51.8–48.2 two-party preferred on implied preference flows (±1.5), from 203 polls by 13 pollsters. Primary votes, every poll, and the last thirty-two elections for comparison.","inLanguage":"en-AU","publisher":{"@type":"Organization","name":"auspol tracker","url":"https://auspoltracker.com/","logo":"https://auspoltracker.com/assets/favicon-192.png"}}</script>
@@ -5809,6 +5809,41 @@ body.rd .rd-ap-search input::-webkit-search-cancel-button { display: none; }
   body.rd .rd-ap-search input { font-size: 16px; }
 }
 body.rd .rd-ap-x { all: unset; cursor: pointer; font-size: 18px; line-height: 1; color: var(--ink-3); padding: 0 2px; }
+body.rd .rd-ap-cycle { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; font-size: 12px; color: var(--ink-3); }
+body.rd .rd-ap-cycle select { max-width: 180px; }
+body.rd .rd-ap-history .rd-ap-tabs { margin-bottom: 0; }
+body.rd .rd-ap-hist-basis { display: flex; align-items: center; gap: 9px; margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+body.rd .rd-ap-hist-wrap { max-width: 100%; margin-top: 18px; overflow-x: auto; overscroll-behavior-x: contain; border-top: 1px solid var(--line); }
+body.rd .rd-ap-hist-table { width: 100%; min-width: 850px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+body.rd .rd-ap-hist-table caption { padding: 0 0 11px; text-align: left; font-size: 15px; font-weight: 650; color: var(--ink); }
+body.rd .rd-ap-hist-table th, body.rd .rd-ap-hist-table td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+body.rd .rd-ap-hist-table thead th { padding-top: 12px; color: var(--ink-3); font-size: 11px; font-weight: 600; }
+body.rd .rd-ap-hist-table thead th button { all: unset; cursor: pointer; color: inherit; font: inherit; }
+body.rd .rd-ap-hist-table thead th button:hover, body.rd .rd-ap-hist-table thead th button:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+body.rd .rd-ap-hist-table thead th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body.rd .rd-ap-hist-table tbody th[scope="row"] { max-width: 190px; white-space: normal; font-weight: 600; }
+body.rd .rd-ap-hist-table .num { text-align: right; }
+body.rd .rd-ap-hist-table small { display: block; margin-top: 2px; font-size: 10px; font-weight: 400; color: var(--ink-3); }
+body.rd .rd-ap-hist-open { all: unset; cursor: pointer; color: var(--ink); font-weight: 650; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+body.rd .rd-ap-hist-open:hover { text-decoration-color: currentColor; }
+body.rd .rd-ap-hist-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+body.rd .rd-ap-hist-month th { padding: 15px 9px 7px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink-3); font-size: 11px; font-weight: 650; letter-spacing: .025em; text-transform: uppercase; }
+body.rd .rd-ap-hist-detail td { padding: 0; background: var(--surface-2); white-space: normal; }
+body.rd .rd-ap-hist-detail td > div { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 15px 18px 17px; font-size: 13px; line-height: 1.45; }
+body.rd .rd-ap-hist-detail a { color: var(--ink); }
+body.rd .rd-ap-hist-status { min-height: 140px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line); color: var(--ink-3); }
+body.rd .rd-ap-hist-housefilter { display: inline-flex; }
+body.rd .rd-ap-history .rd-note { max-width: 760px; margin-top: 16px; }
+@media (max-width: 900px) {
+  body.rd .rd-ap-bar { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  body.rd .rd-ap-cycle { width: 100%; justify-content: space-between; }
+  body.rd .rd-ap-cycle select { max-width: none; }
+  body.rd .rd-ap-history .rd-ap-search { width: 100%; }
+  body.rd .rd-ap-hist-table { min-width: 780px; font-size: 12px; }
+  body.rd .rd-ap-hist-basis { align-items: flex-start; flex-direction: column; }
+}
 body.rd .rd-ap-pops { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 body.rd .rd-ap-bar .ap-popbtn, body.rd .rd-pv-head .ap-popbtn,
 body.rd .rd-wv-gap-choice .ap-popbtn, body.rd .rd-cwin-tools .ap-popbtn {
@@ -7042,15 +7077,15 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
        JSX) because the plain scripts define the window aliases the components
        rely on; it is not expressed here. -->
   <script>window.AP_INITIAL_TAB="info";</script>
-  <script>window.AP_CYCLE_SRC="/assets/cycle-source.4d76a1fa.json";</script>
+  <script>window.AP_CYCLE_SRC="/assets/cycle-source.11584333.json";</script>
   <script>window.AP_GROUP_HIST="/assets/group-history.babcb1be.json";</script>
   <script>window.AP_ISSUES_HIST="/assets/issues-history.024a92fc.json";</script>
   <script>window.AP_ONEOFF_SRC="/assets/oneoffs-source.7b5dbeb9.json";</script>
   <script src="../../assets/js/explained.c41a0d59.js"></script>
   <script src="../../assets/js/react.d949f1c3.js"></script>
   <script src="../../assets/js/react-dom.35f4f974.js"></script>
-  <script src="../../assets/js/data.0bbbf62f.js"></script>
-  <script src="../../assets/js/data-late.99a54725.js"></script>
+  <script src="../../assets/js/data.5e0e8466.js"></script>
+  <script src="../../assets/js/data-late.4b636f84.js"></script>
   <script src="../../assets/js/ed2260de-5b11-4bd5-8a8d-a391156c05ee.a49c2405.js"></script>
   <script src="../../assets/js/np-project.e5d67d57.js"></script>
   <script src="../../assets/js/pv-agg.0e299c6f.js"></script>
@@ -7061,14 +7096,14 @@ body.rd #cyc-summary > h2.sr-only + .rd-cc { margin-top: 0; }
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310.4354f871.js"></script>
   <script src="../../assets/js/a11e1559-f455-44d5-8a31-6699de4ef310-late.7339bdf5.js"></script>
   <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102.beedce36.js"></script>
-  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.aac1b9d9.js"></script>
+  <script src="../../assets/js/d1a1d215-370c-4ebc-878b-7eeea9ad8102-late.1409a0a4.js"></script>
   <script src="../../assets/js/wm-story.63f19861.js"></script>
   <script src="../../assets/js/rd.a0430ee7.js"></script>
   <script src="../../assets/js/rd-hero.3a8d8d04.js"></script>
   <script src="../../assets/js/rd-panels.5bfb3dd0.js"></script>
   <script src="../../assets/js/rd-polls.ab0830ee.js"></script>
   <script src="../../assets/js/rd-cycles.628fcb42.js"></script>
-  <script src="../../assets/js/rd-allpolls.001e36dd.js"></script>
+  <script src="../../assets/js/rd-allpolls.6b250991.js"></script>
   <script src="../../assets/js/rd-public-opinion.876cdb54.js"></script>
   <script src="../../assets/js/73de0c58-f11f-4793-9f90-77e583ab051b.3767d7ff.js"></script>
 

@@ -11550,6 +11550,40 @@ const troveByTerm = (() => {
    a total, so an era row's `sum` goes out bare. A row with only the majors
    (no remainder to total) carries nothing, as validate.mjs §8c skips it. */
 const CYC_BASES = D.cyclePollBases || {};
+/* The historical model's auxiliary store carries the dates and samples that
+   cyclePolls mostly leaves out. Join metadata only: voting figures and the
+   two-party bases stay with cyclePolls. Exact end-day matches under these
+   declared house names are the whole join; similar dates or competing waves
+   never fill one another. */
+const CYC_HOUSE_ALIASES = {
+  Morgan: "Roy Morgan", "Roy Morgan": "Roy Morgan",
+  ACNielsen: "Nielsen", Nielsen: "Nielsen", "Newspoll-YouGov": "Newspoll",
+  "Freshwater Strategy": "Freshwater", "Resolve Strategic": "Resolve",
+  "RedBridge Group": "RedBridge", "RedBridge/Accent": "RedBridge",
+};
+const CYC_HISTORY_META = (() => {
+  const out = new Map();
+  if (JUR) return out;
+  try {
+    const rows = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "history-polls-2004-2025.json"), "utf8")).polls || [];
+    for (const p of rows) {
+      const k = p.house + "|" + p.end;
+      if (!out.has(k)) out.set(k, p);
+      else out.set(k, null);       // an ambiguous join fills nothing
+    }
+  } catch {}
+  return out;
+})();
+const cycHistoryMeta = (p) => {
+  const h = CYC_HISTORY_META.get((CYC_HOUSE_ALIASES[p.firm] || p.firm) + "|" + p.date);
+  return h ? {
+    ...(p.dateStart == null && h.start ? { dateStart: h.start } : {}),
+    ...(p.sample == null && h.n != null ? { sample: h.n } : {}),
+    ...(p.sampleEff == null && h.nEff != null ? { sampleEff: h.nEff } : {}),
+    ...(p.sampleBase == null && h.base ? { sampleBase: h.base } : {}),
+    ...(p.published == null && h.published ? { published: h.published } : {}),
+  } : {};
+};
 const CYC_LANES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
 const cycRowBase = (p, c) => {
   if (p.firm === "Election" || p.alp == null || p.lnp == null) return {};
@@ -11570,6 +11604,10 @@ for (const c of CYC_META) {
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[p.firm] = typeof b === "string" ? b : b.note;
     return {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
+      ...(p.dateStart ? { dateStart: p.dateStart } : {}),
+      ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
+      ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
+      ...cycHistoryMeta(p),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
@@ -11577,7 +11615,7 @@ for (const c of CYC_META) {
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
       ...(p.sourceNote ? { sourceNote: p.sourceNote } : {}),
       ...(p.raw ? { raw: p.raw } : {}),
-      ...(p.url ? { url: p.url } : {}),
+      ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
       tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
       // the figure the term's line is built from (cycleTppImp): each wave's
       // primaries at the opening election's flows; the house's own published
@@ -12509,12 +12547,12 @@ window.AUSPOL = (function () {
      Past-cycles download that makes the charts checkable rather than just
      assertions.
 
-     At ~240KB it is the largest thing the page could carry, and nothing
-     outside that one tab reads it. It used to ride in the document as an inert
+     At ~1MB it is too large to ship to every visitor, and only Past cycles
+     and All polls' historical mode read it. It used to ride in the document as an inert
      <script type="application/json"> block: cheap to PARSE, since the HTML
      parser skips it, but every visitor still paid to DOWNLOAD it whether or
-     not they ever opened Past cycles. So it is a file now, fetched when the
-     tab opens, named by a hash of its own bytes so it caches immutably.
+     not they ever opened either view. So it is a file now, fetched when a
+     view asks for it, named by a hash of its own bytes so it caches immutably.
 
      Two doors, deliberately. loadCycleSource() is the async one the tab calls
      on mount; D.cycleSource stays a plain synchronous read so the render path
