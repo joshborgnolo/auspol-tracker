@@ -16485,6 +16485,283 @@
      }
     }
    }
+  },
+  {
+   "pollster": "YouGov",
+   "date": "2026-12-15",
+   "dateStart": "2026-12-08",
+   "dateEnd": "2026-12-15",
+   "sample": null,
+   "article": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e",
+   "source": "https://e.infogram.com/_/UBmpmEumvS21zWNwyaUu",
+   "read": "published table",
+   "dims": {
+    "gender": {
+     "Men": {
+      "alp": 23,
+      "lnp": 25,
+      "onp": 27,
+      "grn": 15,
+      "oth": 10
+     },
+     "Women": {
+      "alp": 23,
+      "lnp": 23,
+      "onp": 26,
+      "grn": 17,
+      "oth": 10
+     }
+    },
+    "age": {
+     "18–34": {
+      "alp": 21,
+      "lnp": 15,
+      "onp": 17,
+      "grn": 34,
+      "oth": 13
+     },
+     "35–49": {
+      "alp": 25,
+      "lnp": 20,
+      "onp": 25,
+      "grn": 16,
+      "oth": 15
+     },
+     "50+": {
+      "alp": 23,
+      "lnp": 31,
+      "onp": 32,
+      "grn": 7,
+      "oth": 7
+     }
+    },
+    "state": {
+     "NSW": {
+      "alp": 23,
+      "lnp": 22,
+      "onp": 24,
+      "grn": 18,
+      "oth": 13
+     },
+     "Vic": {
+      "alp": 21,
+      "lnp": 28,
+      "onp": 24,
+      "grn": 20,
+      "oth": 7
+     },
+     "Qld": {
+      "alp": 19,
+      "lnp": 24,
+      "onp": 30,
+      "grn": 13,
+      "oth": 14
+     },
+     "SA": {
+      "alp": 25,
+      "lnp": 24,
+      "onp": 35,
+      "grn": 11,
+      "oth": 5
+     },
+     "WA": {
+      "alp": 30,
+      "lnp": 21,
+      "onp": 25,
+      "grn": 12,
+      "oth": 11
+     },
+     "ACT/NT/Tas": {
+      "alp": 22,
+      "lnp": 23,
+      "onp": 29,
+      "grn": 15,
+      "oth": 11
+     }
+    },
+    "location": {
+     "Inner metro": {
+      "alp": 25,
+      "lnp": 28,
+      "onp": 16,
+      "grn": 23,
+      "oth": 8
+     },
+     "Outer metro": {
+      "alp": 24,
+      "lnp": 24,
+      "onp": 28,
+      "grn": 14,
+      "oth": 11
+     },
+     "Provincial": {
+      "alp": 23,
+      "lnp": 21,
+      "onp": 28,
+      "grn": 16,
+      "oth": 12
+     },
+     "Rural": {
+      "alp": 18,
+      "lnp": 21,
+      "onp": 38,
+      "grn": 10,
+      "oth": 13
+     }
+    },
+    "children": {
+     "Children under 18": {
+      "alp": 27,
+      "lnp": 19,
+      "onp": 26,
+      "grn": 13,
+      "oth": 15
+     },
+     "Children 18+": {
+      "alp": 22,
+      "lnp": 32,
+      "onp": 35,
+      "grn": 6,
+      "oth": 6
+     },
+     "No children": {
+      "alp": 20,
+      "lnp": 21,
+      "onp": 19,
+      "grn": 28,
+      "oth": 12
+     }
+    },
+    "working": {
+     "Full time": {
+      "alp": 26,
+      "lnp": 21,
+      "onp": 28,
+      "grn": 14,
+      "oth": 10
+     },
+     "Part time": {
+      "alp": 22,
+      "lnp": 22,
+      "onp": 25,
+      "grn": 22,
+      "oth": 8
+     },
+     "Retired": {
+      "alp": 22,
+      "lnp": 38,
+      "onp": 26,
+      "grn": 6,
+      "oth": 8
+     }
+    },
+    "income": {
+     "Under $50k": {
+      "alp": 26,
+      "lnp": 20,
+      "onp": 28,
+      "grn": 16,
+      "oth": 9
+     },
+     "$50–99k": {
+      "alp": 21,
+      "lnp": 26,
+      "onp": 30,
+      "grn": 15,
+      "oth": 8
+     },
+     "$100–149k": {
+      "alp": 24,
+      "lnp": 23,
+      "onp": 24,
+      "grn": 16,
+      "oth": 13
+     },
+     "$150k+": {
+      "alp": 22,
+      "lnp": 24,
+      "onp": 27,
+      "grn": 15,
+      "oth": 12
+     }
+    },
+    "education": {
+     "Year 12 or less": {
+      "alp": 21,
+      "lnp": 23,
+      "onp": 31,
+      "grn": 17,
+      "oth": 8
+     },
+     "TAFE or college": {
+      "alp": 20,
+      "lnp": 23,
+      "onp": 31,
+      "grn": 13,
+      "oth": 13
+     },
+     "University": {
+      "alp": 28,
+      "lnp": 26,
+      "onp": 16,
+      "grn": 19,
+      "oth": 11
+     }
+    },
+    "housing": {
+     "Own outright": {
+      "alp": 24,
+      "lnp": 34,
+      "onp": 26,
+      "grn": 8,
+      "oth": 8
+     },
+     "Mortgage": {
+      "alp": 22,
+      "lnp": 24,
+      "onp": 30,
+      "grn": 13,
+      "oth": 11
+     },
+     "Renting": {
+      "alp": 23,
+      "lnp": 13,
+      "onp": 26,
+      "grn": 26,
+      "oth": 13
+     }
+    },
+    "class": {
+     "Well off": {
+      "alp": 34,
+      "lnp": 24,
+      "onp": 22,
+      "grn": 13,
+      "oth": 8
+     },
+     "Middle class": {
+      "alp": 23,
+      "lnp": 31,
+      "onp": 20,
+      "grn": 16,
+      "oth": 10
+     },
+     "Working class": {
+      "alp": 22,
+      "lnp": 18,
+      "onp": 33,
+      "grn": 16,
+      "oth": 11
+     }
+    }
+   },
+   "total": {
+    "alp": 23,
+    "lnp": 24,
+    "onp": 27,
+    "grn": 16,
+    "oth": 10
+   }
   }
  ],
  "skipped": [

@@ -6976,6 +6976,24 @@
       },
       "url": "https://www.roymorgan.com/findings/10418-federal-voting-intention-december-14-2026",
       "undecided": 6.5
+    },
+    {
+      "date": "2026-12-15",
+      "dateStart": "2026-12-08",
+      "pollster": "YouGov",
+      "client": "News24",
+      "sample": null,
+      "alp": 23,
+      "lnp": 24,
+      "grn": 16,
+      "onp": 27,
+      "ind": 3,
+      "oth": 7,
+      "tpp_alp": 49,
+      "tpp_lnp": 51,
+      "samplePending": true,
+      "published": "2026-12-15T21:00",
+      "url": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e"
     }
   ],
   "ppm": [
@@ -7944,6 +7962,15 @@
           "opp": 44
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "firm": "YouGov",
+      "alb": 42,
+      "opp": 38,
+      "oppName": "Taylor",
+      "han": null,
+      "extra": null
     }
   ],
   "approval": [
@@ -10207,6 +10234,24 @@
           "dis": 48
         }
       }
+    },
+    {
+      "date": "2026-12-15",
+      "firm": "YouGov",
+      "alb": -31,
+      "opp": -3,
+      "oppName": "Taylor",
+      "han": null,
+      "detail": {
+        "alb": {
+          "app": 32,
+          "dis": 63
+        },
+        "opp": {
+          "app": 40,
+          "dis": 43
+        }
+      }
     }
   ],
   "ppmHeadToHead": [
@@ -10359,6 +10404,12 @@
       "firm": "YouGov",
       "alb": 48,
       "han": 42
+    },
+    {
+      "date": "2026-12-15",
+      "firm": "YouGov",
+      "alb": 49,
+      "han": 41
     }
   ],
   "altTpp": [
@@ -10798,6 +10849,12 @@
       "date": "2026-12-13",
       "firm": "Roy Morgan",
       "alpVsOnp_alp": 52,
+      "lnpVsOnp_lnp": null
+    },
+    {
+      "date": "2026-12-15",
+      "firm": "YouGov",
+      "alpVsOnp_alp": 53,
       "lnpVsOnp_lnp": null
     }
   ],
