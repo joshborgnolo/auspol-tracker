@@ -11664,6 +11664,9 @@ const CYC_REPORT_LINKS = (() => {
         if (p.firm === "Newspoll" || p.firm === "Newspoll-YouGov") {
           if (dates.has(p.date)) add(c.src, p.firm, p.date, "https://e.infogram.com/federal_newspoll_archive?src=embed", "Federal Newspoll Archive — Primary vote", "The Australian");
         }
+        if (p.firm === "Quadrant" && p.date === "1998-10-01") {
+          add(c.src, p.firm, p.date, "https://auspoltracker.com/data/Quadrant_CourierMail_1998-10-01_page-1.pdf", "The Courier-Mail, 1 October 1998 — Quadrant Research poll", "The Courier-Mail");
+        }
       }
     } catch {}
   }
@@ -11672,6 +11675,56 @@ const CYC_REPORT_LINKS = (() => {
 const cycReportLinks = (p, c) => {
   const links = CYC_REPORT_LINKS.get(`${c.src}|${p.firm}|${p.date}`);
   return links ? { sources: links } : {};
+};
+
+/* Publication/client is part of the historical record, not of today's house.
+   The exact-wave file wins over the period file. Both keep their own source
+   evidence, and an explicit no-client statement is not an unknown to guess at. */
+const CYC_CLIENT_FACTS = (() => {
+  const out = new Map();
+  if (JUR) return out;
+  const read = (file, field, value) => {
+    try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8")); }
+    catch { return value; }
+  };
+  const periods = read("poll-eras.json", { rules: [] }).rules || [];
+  const facts = read("poll-wave-facts.json", { waves: [] }).waves || [];
+  const methodLinks = new Map();
+  for (const r of facts) if (r.field === "method_url") {
+    if (!methodLinks.has(`${r.house}|${r.end}`)) methodLinks.set(`${r.house}|${r.end}`, r.value);
+  }
+  for (const r of facts.filter((r) => r.field === "client")) {
+    const k = `${r.house}|${r.end}`, url = methodLinks.get(k);
+    if (out.has(k) && out.get(k).client !== r.value) {
+      // An unresolved same-wave disagreement supplies no client at all.
+      out.set(k, null);
+    } else {
+      out.set(k, { client: r.value, ...(url ? { url } : {}) });
+    }
+  }
+  return { exact: out, periods: periods.filter((r) => r.field === "client") };
+})();
+const cycleClient = (p, c) => {
+  if (p.client) return { client: p.client === "—" ? "Self-published" : p.client };
+  const fact = CYC_CLIENT_FACTS.exact.get(`${p.firm}|${p.date}`);
+  if (fact) {
+    return {
+      client: fact.client === "—" ? "Self-published" : fact.client,
+      ...(fact.url ? { sources: [{ url: fact.url, label: fact.client === "—" ? "Commission/publication statement" : fact.client, publisher: fact.client === "—" ? null : fact.client }] } : {}),
+    };
+  }
+  if (fact === undefined) {
+    const r = CYC_CLIENT_FACTS.periods.find((r) => r.houses?.includes(p.firm)
+      && p.date >= r.from && p.date <= r.to
+      && (!r.outsideCampaigns || !c.eDate || ddays(Date.parse(c.eDate), Date.parse(p.date)) > 60));
+    if (r) {
+      return {
+        client: r.value === "—" ? "Self-published" : r.value,
+        ...(r.source?.startsWith("https://") ? { sources: [{ url: r.source, label: r.value === "—" ? "Commission/publication statement" : r.value, publisher: r.value === "—" ? null : r.value }] } : {}),
+      };
+    }
+  }
+  return {};
 };
 const withCycleYard = (polls) => {
   for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
@@ -11778,14 +11831,17 @@ for (const c of CYC_META) {
     const b = CYC_BASES[c.src + "|" + p.firm];
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[p.firm] = typeof b === "string" ? b : b.note;
     const sourcePublisher = CYC_REPORT_LINKS.get(`${c.src}|${p.firm}|${p.date}`)?.find((s) => s.publisher)?.publisher;
-    const houseClient = CLIENT_BY_HOUSE.get(p.firm);
+    const clientFields = cycleClient(p, c);
+    const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || [])].map((s) => [s.url, s])).values()];
+    const houseClient = CLIENT_BY_HOUSE.get(CYC_HOUSE_ALIASES[p.firm] || p.firm);
     return {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
-      client: houseClient && sourcePublisher?.startsWith(houseClient + " /") ? houseClient : sourcePublisher || houseClient || "Self-published",
+      client: houseClient && sourcePublisher?.startsWith(houseClient + " /") ? houseClient : p.client || clientFields.client || sourcePublisher || houseClient || "Self-published",
+      ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
-      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c), ...cycReportLinks(p, c),
+      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),

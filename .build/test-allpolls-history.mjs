@@ -51,6 +51,15 @@ const historicalNewspoll = cycleSource["1996"].polls.find((p) => p.firm === "New
 assert.equal(historicalNewspoll.client, "The Australian", "a historical Newspoll carries its documented publisher");
 const historicalMorgan = cycleSource["2010"].polls.find((p) => p.firm === "Morgan" && p.date === "2011-07-14");
 assert.equal(historicalMorgan?.client, "Self-published", "a self-published house retains its own byline convention");
+const acNielsen = cycleSource["1996"].polls.find((p) => p.firm === "ACNielsen");
+assert.equal(acNielsen?.client, "SMH/Age", "AC Nielsen identifies the documented Fairfax publication clients");
+const quadrant = cycleSource["1996"].polls.find((p) => p.firm === "Quadrant" && p.date === "1998-09-29");
+assert.equal(quadrant?.client, "Courier-Mail", "the final 1998 Quadrant keeps its exact documented client");
+assert(quadrant?.sources.length > 0 && quadrant.sources.every((s) => /^https:\/\//.test(s.url)), "its matched report link is available without attaching another wave’s PDF");
+const ars = cycleSource["1996"].polls.find((p) => p.firm === "ARS" && p.date === "1998-10-01");
+assert.equal(ars?.client, "The Bulletin", "ARS keeps its actual publication client, not the Age table that cites it");
+assert.equal(ars?.sourceNote, "Figures from the Age's 5 Oct 1998 'Tipping the outcome' table of final polls (ARS Bulletin: Coalition 40, Labor 39, two-party 49.5/50.5); Others set so the row sums to 100.", "typography never changes the stored citation");
+for (const p of emitted.filter((r) => r.firm === "Newspoll-YouGov")) assert.equal(p.client, "The Australian", "aliased Newspoll rows use the named publisher, not a compound directory label");
 const finalNewspoll = cycleSource["2022"].polls.find((p) => p.firm === "Newspoll" && p.date === "2025-05-01");
 assert(finalNewspoll, "final 2025 Newspoll is present");
 assert.equal(finalNewspoll.sample, 1270, "the raw Newspoll n stays distinct");
@@ -300,6 +309,17 @@ try {
   assert(oldDetail.includes("Federal Newspoll Archive — Primary vote"), "the proper archive source is named in the detail");
   assert.equal(await page.$$eval(".det a", (links) => links.some((a) => a.href.includes("e.infogram.com/federal_newspoll_archive"))), true, "the proper archive source stays linkable inside the details");
   assert(!oldDetail.includes("Rim weighting on age by gender by location") && !oldDetail.includes("methodology ↗︎"), "no modern weighting or method link is fabricated for old Newspoll waves");
+  await page.select("#cycle", "1996");
+  await page.waitForSelector('tr.poll[data-poll*="ARS|1998-10-01"]');
+  const arsDetail = await page.evaluate(() => {
+    const row = document.querySelector('tr.poll[data-poll*="ARS|1998-10-01"]');
+    row.querySelector(".expand").click();
+    return row.nextElementSibling.querySelector(".det").textContent;
+  });
+  assert(arsDetail.includes("Age’s"), "expanded-note possessive apostrophes are curly");
+  assert(arsDetail.includes("‘Tipping the outcome’"), "expanded-note article quoting uses curly opening and closing marks");
+  assert(!arsDetail.includes("Age's") && !arsDetail.includes("'Tipping the outcome'"), "the ledger does not retain flat quotation marks");
+  assert(arsDetail.includes("The Bulletin"), "ARS records its true client, not the secondary Age table");
   await page.select("#sort", "fieldwork");
   await page.select("#cycle", "2019");
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });

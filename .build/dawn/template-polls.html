@@ -336,6 +336,10 @@ const fday=iso=>{const [,m,d]=iso.slice(0,10).split('-').map(Number);return d+' 
 const f1=v=>(Math.round(v*10)/10).toFixed(1);
 const num=v=>v==null?'–':Number.isInteger(+v)?String(v):f1(v);
 const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'')+(Math.abs(v)<10&&!Number.isInteger(Math.round(v*10)/10)?f1(Math.abs(v)):num(Math.abs(Math.round(v*10)/10)));
+const typographicText=s=>String(s==null?'':s)
+  .replace(/(?<=[\p{L}\p{N}])'/gu,'’')
+  .replace(/(^|[\s([{])'(?![\d])/gu,'$1‘').replace(/'/g,'’')
+  .replace(/(^|[\s([{])"(?=[\p{L}\p{N}])/gu,'$1“').replace(/"/g,'”');
 const pm=m=>m==null||!isFinite(m)||m<=0?'':`<em>±${m.toFixed(1)}</em>`;
 const POLLS=DATA.polls,CONF=DATA.conf,CYCLE_TERMS=DATA.cycleTerms||[];
 let CYCLE='current',HISTORY=[],historyError=false,historyToken=0;
@@ -831,7 +835,7 @@ function detail(p){
   const first=sec.shift();
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
-  const historyNote=p.historyNote?`<p>${esc(p.historyNote)}</p>`:'';
+  const historyNote=p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'';
   return (first?first[1]:'')+historyNote+more+'<details><summary>Sources and fieldwork</summary><div>'+b.join('')+'</div></details>'+sec.map(([k,html])=>'<details><summary>'+esc(facetTitle[k])+'</summary><div>'+html+'</div></details>').join('');
 }
 function toggle(li,open){
