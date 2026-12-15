@@ -546,7 +546,7 @@ function mapHistory(source,cycle){
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
       rows.push({k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
-        f:p.dateStart?fday(p.dateStart)+'–'+fday(p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
+        f:p.dateStart?(p.dateStart===p.date?fday(p.date):fday(p.dateStart)+'–'+fday(p.date)):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         pub:p.published||null,n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'?'included':'excluded'},

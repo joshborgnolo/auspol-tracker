@@ -86,6 +86,15 @@ const sampleReader = fs.readFileSync(path.join(ROOT, ".build/enrich-final-sample
 );
 const wrappedSample = vm.runInNewContext(`const compact = (s) => String(s).replace(/\\s+/g, " ").trim(); ${sampleReader}; effectiveOf("Effective sample size after weighting\\n 1505\\n applied")`);
 assert.equal(wrappedSample.n, 1505, "the effective-n reader handles the wrapped methodology cell");
+const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const rawMapper = dawnPolls.slice(dawnPolls.indexOf("function mapHistory("), dawnPolls.indexOf("const archiveRows="));
+const sameDayFields = vm.runInNewContext(`const fday = (iso) => Number(iso.slice(8, 10)) + " Mar"; const MONF = []; const cycleSourceYear = (id) => id;
+${rawMapper}
+mapHistory({1980: {polls: [
+  {firm: "Morgan", date: "1983-03-03", dateStart: "1983-03-03"},
+  {firm: "Morgan", date: "1983-03-04", dateStart: "1983-03-03"}
+]}}, "1980").map(p => p.f)`);
+assert.deepEqual(JSON.parse(JSON.stringify(sameDayFields)), ["3 Mar", "3 Mar–4 Mar"], "single-day fieldwork does not repeat its date while spans stay as ranges");
 assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
 assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
 assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
@@ -101,7 +110,6 @@ assert.equal(latestMorgan.undecided, 6.5, "the latest Roy Morgan row carries the
 const rdAsset = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
 assert(rdAsset.includes('case "und":'), "the current table has an undecided sort key");
 assert(jsx.includes('th("Und", "und"'), "the current Und heading is clickable");
-const dawnPolls = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 assert(dawnPolls.includes('<span class="pl">For&nbsp;</span><select id="cycle"'), "Dawn keeps the cycle selector in the existing pill family");
 assert(dawnPolls.includes("current.textContent=String(DATA.nextElectionYear||2028)"), "Dawn's compact cycle label is 2028");
 assert(dawnPolls.includes("data-sort=\"${key}\""), "Dawn table headers sort on click");
