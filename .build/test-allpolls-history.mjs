@@ -370,8 +370,13 @@ try {
   await page.setViewport({ width: 390, height: 850 });
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028", "Dawn’s compact current label is 2028");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
+  const controlOrder = () => page.$$eval(".ctl .pick select", (selects) => selects.slice(0, 3).map((s) => s.id));
+  assert.deepEqual(await controlOrder(), ["house", "cycle", "sort"], "compact ordering is pollster, election cycle, publication basis");
+  assert.equal(await page.$eval("#cycle", (s) => s.value), "current", "the compact reorder preserves the cycle");
+  assert.equal(await page.$eval("#sort", (s) => s.value), "fieldwork", "the compact reorder preserves the already-selected publication basis");
   await page.setViewport({ width: 1280, height: 850 });
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028");
+  assert.deepEqual(await controlOrder(), ["house", "sort", "cycle"], "wide order is unchanged");
   const pointerMode = async (mode) => {
     await page.evaluateOnNewDocument((kind) => {
       const original = window.matchMedia;

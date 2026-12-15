@@ -914,7 +914,13 @@ if(want&&FACETS[want]){F=want;$$('button',tabs).forEach(x=>x.setAttribute('aria-
 fillCycles();
 const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle"});
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
-cycleMedia.addEventListener('change',()=>{cycleWording();cycleFilter.refresh()});
+function orderCycleControls(){
+  const cyclePick=$('#cycle-pick'),datePick=sortSelect.closest('.pick');
+  if(cycleMedia.matches)cyclePick.parentNode.insertBefore(cyclePick,datePick);
+  else cyclePick.parentNode.insertBefore(datePick,cyclePick);
+}
+orderCycleControls();
+cycleMedia.addEventListener('change',()=>{cycleWording();cycleFilter.refresh();orderCycleControls()});
 filterSelect({select:sel,label:"Pollster"});
 filterSelect({select:sortSelect,label:"Sort by"});
 filterSelect({select:offcutSel,label:"Offcut breakdown"});
