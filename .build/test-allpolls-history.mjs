@@ -98,6 +98,32 @@ assert.deepEqual(JSON.parse(JSON.stringify(sameDayFields)), ["3 Mar", "3 Mar–4
 assert(cycleSource["2022"].approval.length > 100, "historical leader ratings are included");
 assert(cycleSource["2022"].direction.length > 10, "historical direction waves are included");
 assert(cycleSource["2022"].confidence.length > 20, "historical confidence readings are included");
+const confidenceRows = cycleSource["2022"].confidence;
+assert(confidenceRows.every((p) => p.firm !== "ACCI" && p.lab !== 100), "there are no fabricated ACCI or neutral-100 series labels");
+const rmBusiness = confidenceRows.find((p) => p.panel === "business" && p.ym === "2025-05");
+assert.equal(rmBusiness.firm, "Roy Morgan");
+assert.equal(rmBusiness.lab, "Business confidence");
+assert.equal(rmBusiness.n, 1218);
+assert(rmBusiness.url.includes("roy-morgan-business-confidence-may-2025"));
+assert.equal(rmBusiness.published, "2025-06-11");
+const westpacMay = confidenceRows.find((p) => p.panel === "westpacConsumer" && p.ym === "2025-05");
+assert.equal(westpacMay.lab, "Consumer sentiment");
+assert.equal(westpacMay.n, 1200);
+assert.equal(westpacMay.dateStart, "2025-05-05");
+assert(westpacMay.sources.some((s) => s.url.includes("rba.gov.au")));
+const nabMay = confidenceRows.find((p) => p.panel === "nabBusiness" && p.ym === "2025-05");
+assert.equal(nabMay.n, 500);
+assert.equal(nabMay.sampleApprox, true);
+assert(nabMay.url.includes("nab.com.au"), "the matching NAB article stays linked");
+assert(nabMay.dateStart === "2025-05-26" && nabMay.dateEnd === "2025-05-30", "NAB keeps its reported survey dates");
+assert(confidenceRows.every((p) => p.sampleEff == null), "historical confidence has no inferred effective samples");
+const monthlyAnz = confidenceRows.find((p) => p.panel === "consumer");
+assert.equal(monthlyAnz.n ?? null, null, "monthly ANZ averages never inherit a weekly article's sample");
+const confidenceSourceKeys = vm.runInNewContext(`const fday = (iso) => "3 Mar", MONF = [], cycleSourceYear = (id) => id;
+${rawMapper}
+mapHistory({2019: {confidence: [{firm: "Roy Morgan", panel: "business", ym: "2022-05", v: 100.2, lab: "Business confidence", measure: "business"}]},
+            2022: {confidence: [{firm: "Roy Morgan", panel: "business", ym: "2022-05", v: 100.2, lab: "Business confidence", measure: "business"}]}}, "all").length`);
+assert.equal(confidenceSourceKeys, 1, "a shared month in two terms does not read like two distinct confidence releases");
 assert(cycleSource["2022"].demographics?.sets.age, "historical demographic waves are included");
 assert(cycleSource["2007"].direction.length > 5, "direction continues into earlier terms");
 assert(Object.values(cycleSource).flatMap((s) => Object.values(s.demographics?.sets || {}).flatMap((g) => Object.values(g).flatMap((r) => r.dots || []))).some((d) => d[1] == null), "the adapter must tolerate historically missing midpoints");
@@ -206,6 +232,8 @@ try {
   await page.waitForSelector("#list th[aria-sort=descending]");
   const sortedPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(sortedPrimaries.length > 10 && sortedPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "Dawn’s first primary column sorts descending");
+  const sortedDates = await page.$$eval("tr.poll td.date", (cells) => cells.map((c) => c.textContent.trim()).filter(Boolean));
+  assert(sortedDates.length > 10 && sortedDates.every((d) => /(?:19|20)\d\d/.test(d)), "a figure-based sort drops month headings but not the year inside row dates");
   for (const key of ["date", "sample", "m0", "m1", "m2", "m3", "m4", "m5"]) {
     await page.$$eval("#list button[data-sort]", (bs, wanted) => { const b = bs.find((x) => x.dataset.sort === wanted); if (b) b.click(); return; }, key);
   }
@@ -264,6 +292,31 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
   assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
+  await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
+  await page.waitForFunction(() => document.body.dataset.f === "confidence");
+  await page.select("#cycle", "current");
+  await page.waitForFunction(() => document.body.dataset.f === "confidence" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.select("#cycle", "2019");
+  await page.waitForFunction(() => document.body.dataset.f === "confidence" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.select("#cycle", "all");
+  try {
+    await page.waitForFunction(() => document.querySelector("#list").textContent.includes("December 2026") && !document.querySelector("#list").textContent.includes("Loading historical"), { timeout: 4000 });
+  } catch (e) {
+    console.log("Confidence load state", await page.evaluate(() => ({
+      selected: document.querySelector("#cycle").value,
+      sort: document.querySelector("#sort").value,
+      facet: document.body.dataset.f,
+      count: document.querySelector("#count").textContent,
+      body: document.querySelector("#list").textContent.slice(0, 300),
+    })));
+    throw e;
+  }
+  const latestConfidence = await page.evaluate(() => document.querySelector("tr.poll").closest("table").textContent);
+  assert(latestConfidence.includes("December 2026"), "the confidence all-view starts with the latest December 2026 reading: " + latestConfidence.slice(0, 240));
+  assert(latestConfidence.includes("ANZ–Roy Morgan"), "the latest live confidence release remains first");
+  assert(!(await page.$eval("#count", (e) => e.textContent)).includes("–") && /releases$/.test(await page.$eval("#count", (e) => e.textContent.trim())), "the confidence ledger has a populated release count");
+  assert(!(await page.$eval("#list", (e) => e.textContent)).includes("eff. undisclosed"), "confidence sample cells never use the effective-sample abbreviation");
+  assert(!(await page.$eval("#list", (e) => e.textContent)).includes("ACCI"), "roy Morgan business confidence is not relabelled ACCI");
   await page.$eval("#tabs button[data-f=twopp]", (b) => b.click());
   await page.waitForFunction(() => document.querySelector("#list .headings").textContent.includes("Lean") && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => /lean[+−0-9]/.test(r.textContent) && /house[+−0-9]/.test(r.textContent))), true, "historical 2PP rows carry computed lean and house lean, not just dashes");

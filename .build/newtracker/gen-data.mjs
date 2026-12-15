@@ -11722,6 +11722,35 @@ const CYC_DEM_HISTORY = JUR ? {} : (() => {
   try { return JSON.parse(fs.readFileSync(path.join(OUT_DIR, "group-history.json"), "utf8")).terms || {}; }
   catch { return {}; }
 })();
+const CONF_SERIES_META = JUR ? {} : Object.fromEntries(CONF_LANES.map(([id, pollster, product, neutral]) => [
+  id, { pollster, product, neutral,
+    source: CONF_HISTORY_FILE?.[id === "nabBusiness" ? "nabConfidence" : id]?.source || null },
+]));
+/* A monthly confidence point has a source release only when the live release
+   both belongs to the same stated survey month and has that exact reading.
+   The ANZ consumer monthly series is an average of its weekly releases, so
+   no weekly article can supply its n or its fieldwork dates. Other months get
+   the series table only; unknown n and exact fieldwork dates stay blank. */
+function confidenceEvidence(id, ym, v) {
+  const meta = CONF_SERIES_META[id];
+  const out = { firm: meta?.pollster, lab: meta?.product,
+    ...(meta?.neutral != null ? { neutral: meta.neutral } : {}),
+    ...(meta?.source ? { sources: [{ url: meta.source, label: meta.product }] } : {}) };
+  if (id === "consumer" || !CONF_FILE?.[id]) return out;
+  const matches = CONF_FILE[id].rows.filter((r) => {
+    const period = r.fwm || (id === "nabBusiness" ? r.ym : r.date);
+    return period && (period.slice(0, 7) === ym) && r.v === v;
+  });
+  if (matches.length !== 1) return out;
+  const r = matches[0];
+  return { ...out,
+    ...(r.url ? { url: r.url } : {}), published: r.date,
+    ...(r.fwStart ? { dateStart: r.fwStart } : {}),
+    ...(r.fwEnd ? { dateEnd: r.fwEnd } : {}),
+    n: r.n ?? null, ...(id === "nabBusiness" && r.n != null ? { sampleApprox: true } : {}),
+    sourceNote: "Published sample and fieldwork details, where stated by this month’s source release.",
+  };
+}
 const cycFacetData = (c) => {
   const range = cycFacetRange(c), ymIn = (ym) => (range.from || "").slice(0, 7) <= ym && ym <= (range.to || "9999-12").slice(0, 7);
   return {
@@ -11731,13 +11760,11 @@ const cycFacetData = (c) => {
       n: p.sample ?? null, question: p.question || null, note: p.source || null,
       url: p.url || null, sampleUrl: p.sampleUrl || null,
     })),
-    confidence: Object.entries(confDeep).flatMap(([id, points]) => {
-      const firm = id === "nabBusiness" ? "NAB" : id === "westpacConsumer" ? "Westpac" : id === "business" ? "ACCI" : "Roy Morgan";
-      return points.map((p, i) => ({
-        ym: p.ym, firm, measure: id.toLowerCase().includes("business") ? "business" : "consumer",
-        panel: id, family: p.family || null, v: p.v ?? null, chg: i ? r1(p.v - points[i - 1].v) : null, lab: 100,
-      })).filter((p) => ymIn(p.ym));
-    }),
+    confidence: Object.entries(confDeep).flatMap(([id, points]) => points.map((p, i) => ({
+      ym: p.ym, ...confidenceEvidence(id, p.ym, p.v),
+      measure: id.toLowerCase().includes("business") ? "business" : "consumer",
+      panel: id, family: p.family || null, v: p.v ?? null, chg: i ? r1(p.v - points[i - 1].v) : null,
+    })).filter((p) => ymIn(p.ym))),
     demographics: CYC_DEM_HISTORY[c.year] || Object.values(CYC_DEM_HISTORY).find((t) => t.year === c.year) || null,
   };
 };

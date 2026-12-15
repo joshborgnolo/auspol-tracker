@@ -90,14 +90,17 @@
    so these semantics live in this header for any future wiring. */
 /* CONFIDENCE_HISTORY_LIB=1: import the parsers (tests) without running. */
 import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { TRACKER_UA, FETCH_TIMEOUT_MS, FETCH_TRIES, writeAtomic } from "./extract-common.mjs";
 
 const argv = process.argv.slice(2);
 const argOf = (k) => (argv.includes(k) ? argv[argv.indexOf(k) + 1] : null);
 const CHECK = argv.includes("--check");
 const FIXTURE_DIR = argOf("--fixture-dir");
-const OUT = "data/confidence-history.json";
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = FIXTURE_DIR ? join(process.cwd(), "data", "confidence-history.json") : join(REPO, "data", "confidence-history.json");
+const CONFIDENCE_FILE = join(REPO, "data", "confidence.json");
 
 const RM_CC_URL = "https://www.roymorgan.com/morgan-poll/consumer-confidence-anz-roy-morgan-australian-cc-monthly-ratings";
 const RM_BC_URL = "https://www.roymorgan.com/morgan-poll/consumer-confidence-roy-morgan-business-confidence";
@@ -304,6 +307,25 @@ async function fetchMcNabHistory() {
   return rows;
 }
 
+/* The mirror table can lag the per-release series. Only add survey months
+   beyond its recorded end, preserving its historical rows. Equal overlap
+   values stand; a different later value for the same new month trips the
+   guard rather than letting a second publication replace a reading. */
+function completeBusinessMirror(map, rows) {
+  const end = [...map.keys()].sort().at(-1);
+  for (const r of rows || []) {
+    if (!/^\d{4}-\d\d$/.test(r.fwm || "") || !r.url || !Number.isFinite(r.v)) continue;
+    if (end && r.fwm <= end) continue;
+    const old = map.get(r.fwm);
+    if (old !== undefined) {
+      if (old !== r.v) throw new Error(`business mirrored-vs-release disagreement ${r.fwm}: ${old} vs ${r.v}`);
+      continue;
+    }
+    map.set(r.fwm, r.v);
+  }
+  return map;
+}
+
 /* Structure + plausibility guards. Throws → exit 2. */
 function guardLane(name, map, { first, min, max, floor, contiguousFrom }) {
   const yms = [...map.keys()].sort();
@@ -351,7 +373,7 @@ function nextDataContent(html, label) {
   return content;
 }
 
-export { parseYearGrid, parseH3, parseFredCci, parseTradaysNab, parseMcNabRows, guardLane, nextDataContent, RM_CC_URL, RM_BC_URL, H3_CSV_URL, FRED_CCI_URL, WP_H3_FROM, NAB_TRADAYS_URL, NAB_MC_API, NAB_TR_FROM, NAB_TR_TILL, NAB_OVERRIDES };
+export { completeBusinessMirror, parseYearGrid, parseH3, parseFredCci, parseTradaysNab, parseMcNabRows, guardLane, nextDataContent, RM_CC_URL, RM_BC_URL, H3_CSV_URL, FRED_CCI_URL, WP_H3_FROM, NAB_TRADAYS_URL, NAB_MC_API, NAB_TR_FROM, NAB_TR_TILL, NAB_OVERRIDES };
 
 if (!process.env.CONFIDENCE_HISTORY_LIB) {
   const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
@@ -388,6 +410,10 @@ if (!process.env.CONFIDENCE_HISTORY_LIB) {
     const consumerMap = parseYearGrid(nextDataContent(await grab("cc.html", "RM consumer page", RM_CC_URL), "RM consumer page"));
     const businessMap = parseYearGrid(nextDataContent(await grab("bc.html", "RM business page", RM_BC_URL), "RM business page"));
     const { westpac: westpacH3, nabCondDev } = parseH3(await grab("h3.csv", "RBA H3 csv", H3_CSV_URL));
+
+    if (!FIXTURE_DIR && existsSync(CONFIDENCE_FILE)) {
+      completeBusinessMirror(businessMap, JSON.parse(readFileSync(CONFIDENCE_FILE, "utf8")).business?.rows);
+    }
 
     /* The two republications of the ONE printed CSI merge here — but only
        after proving they ARE the same series: on every month both carry

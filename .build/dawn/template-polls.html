@@ -356,7 +356,7 @@ function fillCycles(){
 }
 function cycleSourceYear(id){return id;}
 function mapHistory(source,cycle){
-  const rows=[],sourceYear=cycleSourceYear(cycle);
+  const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle);
   for(const [year,src] of Object.entries(source||{})){
     if(cycle!=='all'&&String(year)!==String(sourceYear))continue;
     const cycleYear=Number(year);
@@ -391,9 +391,20 @@ function mapHistory(source,cycle){
       n:p.n??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
       historyNote:[p.question,p.note].filter(Boolean).join('. ')+(p.url?' Source: '+p.url:''),cycle:cycleYear,
       ...(p.url?{links:[{k:'release',t:'Direction source',href:p.url}]}:{})}));
-    (src.confidence||[]).forEach((p,i)=>rows.push({k:year+'|confidence|'+p.firm+'|'+p.panel+'|'+p.ym+'|'+i,
-      h:p.firm,d:p.ym+'-01',month:p.ym,n:null,conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business'},
-      historyNote:'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear}));
+    (src.confidence||[]).forEach((p,i)=>{
+      const sig=(p.panel||p.conf?.k||p.firm)+'|'+(p.ym||p.month)+'|'+(p.v ?? p.conf?.v);
+      if(confidenceSeen.has(sig))return;
+      confidenceSeen.add(sig);
+      const links=[];
+      if(p.url)links.push({k:'release',t:'Source release',href:p.url});
+      if(p.sourceUrl&&p.sourceUrl!==p.url)links.push({k:'series',t:'Series history',href:p.sourceUrl});
+      rows.push({k:year+'|confidence|'+p.firm+'|'+p.panel+'|'+p.ym+'|'+i,
+        h:p.firm,d:p.ym+'-01',month:p.ym,n:p.sample??null,
+        ...(p.sampleApprox?{sampleApprox:true}:{}),...(p.published?{pub:p.published}:{}),start:p.dateStart||null,
+        ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
+        conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business',vs:p.neutral},
+        historyNote:p.sourceNote||'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear});
+    });
     for(const [dim,sets] of Object.entries(src.demographics?.sets||{}))for(const [group,series] of Object.entries(sets))
       (series.dots||[]).forEach((dot,i)=>{
         const gaps=dot.slice(5,10),shares=dot.slice(10,15),values=Object.fromEntries(['alp','lnp','grn','onp','oth'].map((k,j)=>[k,{g:gaps[j],share:shares[j]}]));
@@ -563,7 +574,15 @@ const FACETS={
   demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:()=>[...ORDER.map(k=>ABBR[k]),'Groups'],
     fig:p=>{const pr=pairOf(p,SPLIT);return [...ORDER.map(k=>{const g=pr.gap[k];return `<span class="f" style="--c:var(--${CV[k]})"><i>${ABBR[k]}</i><b>${g==null?'–':sg(Math.round(g*10)/10)}</b>${g==null?'':pm(gapMoe(p,pr,k))}</span>`}),`<span class="f wide"><span class="lab" style="text-align:left">${esc(pr.lab)}, in points</span></span>`]},
     hay:p=>{const pr=pairOf(p,SPLIT);return pr?pr.lab:''}},
-  confidence:{label:'Confidence',rows:()=>CYCLE==='current'?CONF:archiveRows().filter(p=>p.conf),cols:()=>['Figure','Change','Series'],noun:'release',
+  confidence:{label:'Confidence',rows:()=>{
+    // Live confidence releases are a separate lane from the vote polls.
+    const rows=CYCLE==='current'?CONF:CYCLE==='all'?CONF.concat(HISTORY.filter(p=>p.conf)):HISTORY.filter(p=>p.conf),seen=new Set();
+    return rows.filter(p=>{
+      const key=(p.panel||p.conf?.k||p.firm)+'|'+(p.ym||p.month)+'|'+(p.v ?? p.conf?.v);
+      if(seen.has(key))return false;
+      seen.add(key);return true;
+    });
+  },cols:()=>['Figure','Change','Series'],noun:'release',
     fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${esc(p.conf.lab)}${p.conf.vs?' · neutral at '+p.conf.vs:''}</span></span>`],
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
@@ -572,7 +591,7 @@ const HIST_FDEK={leaders:'Preferred prime minister and net approval or favourabi
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
-  return p.n?(p.ns?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
+  return p.n?(p.ns||p.sampleApprox?'~':'')+Number(p.n).toLocaleString('en-AU')+(basis?' '+sampleBase(basis):''):'–';
 }
 const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
@@ -633,8 +652,8 @@ intervalSwitch.addEventListener('change',()=>{intervalPreference=intervalSwitch.
 compact.addEventListener('change',()=>{setIntervals();if(F==='twopp'){fillHouses();render()}});setIntervals();
 
 const sortSelect=$('#sort');
-function fieldDate(p){return p.conf?p.fieldEnd||'':p.tbc?'':p.d}
-function sortDate(p){return sortSelect.value==='publication'?p.pub||'':fieldDate(p)}
+function fieldDate(p){return p.conf?(p.fieldEnd||p.month||''):p.tbc?'':p.d}
+function sortDate(p){return sortSelect.value==='publication'&&p.pub?p.pub:fieldDate(p)}
 function monthLabel(ym){
   if(!ym)return sortSelect.value==='publication'?'Publication date unknown':'Fieldwork date unknown';
   return MONF[Number(ym.slice(5,7))-1]+' '+ym.slice(0,4);
@@ -646,8 +665,13 @@ function dateCells(p){
   const yearNeeded=iso=>iso&&iso.slice(0,4)!==ym.slice(0,4);
   const release=stamp?(yearNeeded(stamp)?fdate(stamp):fday(stamp)):'unknown';
   const fieldwork=field?(p.f||fday(field))+(yearNeeded(field)&&!(p.f||'').includes(field.slice(0,4))?' '+field.slice(0,4):''):'Unknown';
-  return published?{main:stamp?release:'Unknown',sub:field?'Fieldwork '+fieldwork:'Fieldwork unknown',mobile:stamp?'Published '+release:'Publication date unknown'}
-    :{main:fieldwork,sub:stamp?'Published '+release:'Publication date unknown',mobile:field?fieldwork:'Fieldwork unknown'};
+  const withYear=(text,iso)=>{
+    if(!columnSort||!/^\d{4}$/.test(String(iso||'').slice(0,4)))return text;
+    const year=String(iso).slice(0,4);
+    return text.includes(year)?text:text+' '+year;
+  };
+  return published?{main:stamp?withYear(release,stamp):'Unknown',sub:field?withYear('Fieldwork '+fieldwork,field):'Fieldwork unknown',mobile:stamp?withYear('Published '+release,stamp):'Publication date unknown'}
+    :{main:withYear(fieldwork,field),sub:stamp?withYear('Published '+release,stamp):'Publication date unknown',mobile:field?withYear(fieldwork,field):'Fieldwork unknown'};
 }
 let columnSort=null;
 function measureSortValue(p,index){
@@ -845,7 +869,6 @@ async function chooseCycle(id){
   CYCLE=id;HISTORY=HISTORY_CACHE.get(id)||[];historyError=false;columnSort=null;CONTEST='lnp';consideration=false;
   ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
-  if(CYCLE!=='current'&&!['primary','twopp'].includes(F))F='primary';
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');rival.textContent='Coalition';
   sel.value='';q.value='';cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
   if(CYCLE==='current'||HISTORY.length)return;

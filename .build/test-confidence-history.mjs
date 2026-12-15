@@ -23,7 +23,27 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPT = path.join(ROOT, ".build", "confidence-history.mjs");
 
 process.env.CONFIDENCE_HISTORY_LIB = "1";
-const { parseYearGrid, parseH3, parseFredCci, parseTradaysNab, parseMcNabRows, guardLane } = await import("./confidence-history.mjs");
+const { completeBusinessMirror, parseYearGrid, parseH3, parseFredCci, parseTradaysNab, parseMcNabRows, guardLane } = await import("./confidence-history.mjs");
+
+{
+  const mirror = completeBusinessMirror(new Map([["2026-05", 76.1], ["2026-06", 77.5]]), [
+    { fwm: "2026-07", v: 76, url: "https://roymorgan.example/july-2026" },
+    { fwm: "2026-08", v: 79.1, url: "https://roymorgan.example/august-2026" },
+    { fwm: "2026-06", v: 77.5, url: "https://roymorgan.example/june-2026" },
+  ]);
+  assert.equal(mirror.get("2026-07"), 76, "a release fills the mirror's next missing month");
+  assert.equal(mirror.get("2026-08"), 79.1, "subsequent releases continue the month sequence");
+  assert.equal(mirror.get("2026-06"), 77.5, "identical overlap readings are preserved");
+  assert.throws(() => completeBusinessMirror(new Map([["2026-05", 76.1]]), [
+    { fwm: "2026-06", v: 77.5, url: "https://roymorgan.example/june-2026" },
+    { fwm: "2026-07", v: 76, url: "https://roymorgan.example/july-2026" },
+    { fwm: "2026-07", v: 80, url: "https://roymorgan.example/july-2026-other" },
+  ]), /disagreement/);
+  const withoutSource = new Map(mirror);
+  completeBusinessMirror(withoutSource, [{ fwm: "2026-09", v: null }, { fwm: "2026-10", v: 2 }]);
+  assert.equal(withoutSource.has("2026-09"), false, "a null or missing release cannot supply a figure");
+  assert.equal(withoutSource.has("2026-10"), false, "a release without a URL cannot become an attested wave");
+}
 
 /* ---------------------------------------------------------------- 1. parsers */
 // footnote-marked cells parse; the yearly-average column is ignored; a
