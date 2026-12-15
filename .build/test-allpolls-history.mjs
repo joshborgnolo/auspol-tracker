@@ -242,8 +242,7 @@ try {
   await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
   const targetKey = await page.$$eval("tr.poll", (rows) => rows.map((r) => r.dataset.poll).find((k) => k.includes("1997-11-09")));
   assert(targetKey, "the 9 Nov 1997 Newspoll row is present");
-  const sourceHref = await page.$$eval("tr.poll", (rows) => rows.find((r) => r.dataset.poll.includes("1997-11-09")).querySelector(".poll-source").href);
-  assert(sourceHref.includes("e.infogram.com/federal_newspoll_archive"), "the historical archive source is available in the table row");
+  assert.equal(await page.$$eval(".poll-source", (links) => links.length), 0, "historical source links do not appear as in-row first-column icons");
   const oldDetail = await page.evaluate((key) => {
     const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll === key);
     if (!row) throw new Error("missing historical row: " + key);
@@ -255,6 +254,7 @@ try {
   }, targetKey);
   assert(oldDetail.includes("Interview mode, sampling and weighting: not stated"), "1997 does not inherit modern Newspoll methodology; detail was: " + oldDetail.slice(0, 600));
   assert(oldDetail.includes("Federal Newspoll Archive — Primary vote"), "the proper archive source is named in the detail");
+  assert.equal(await page.$$eval(".det a", (links) => links.some((a) => a.href.includes("e.infogram.com/federal_newspoll_archive"))), true, "the proper archive source stays linkable inside the details");
   assert(!oldDetail.includes("Rim weighting on age by gender by location") && !oldDetail.includes("methodology ↗︎"), "no modern weighting or method link is fabricated for old Newspoll waves");
   await page.select("#sort", "fieldwork");
   await page.select("#cycle", "2019");
