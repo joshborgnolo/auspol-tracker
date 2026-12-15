@@ -342,7 +342,7 @@ let CYCLE='current',HISTORY=[],historyError=false,historyToken=0;
 const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle'),cycleMedia=matchMedia('(max-width:40em)');
 function cycleOptions(){
   const past=CYCLE_TERMS.map((c,i)=>({c,next:CYCLE_TERMS[i+1]})).filter(x=>!x.c.current)
-    .map(({next})=>({id:String(next.year),label:String(next.year)})).reverse();
+    .map(({c,next})=>({id:String(c.year),label:String(next.year)})).reverse();
   return [{id:'current',label:'current'},...past,{id:'all',label:'all'}];
 }
 function cycleWording(){
@@ -354,10 +354,7 @@ function fillCycles(){
   cycleSelect.innerHTML=cycleOptions().map(o=>`<option value="${o.id}">${o.label}</option>`).join('');
   cycleSelect.value=CYCLE;cycleWording();
 }
-function cycleSourceYear(id){
-  const i=CYCLE_TERMS.findIndex((c,j)=>CYCLE_TERMS[j+1]&&String(CYCLE_TERMS[j+1].year)===String(id));
-  return i<0?id:CYCLE_TERMS[i].year;
-}
+function cycleSourceYear(id){return id;}
 function mapHistory(source,cycle){
   const rows=[],sourceYear=cycleSourceYear(cycle);
   for(const [year,src] of Object.entries(source||{})){
@@ -367,6 +364,7 @@ function mapHistory(source,cycle){
       if(p.firm==='Election')continue;
       const url=p.releaseUrl||p.url,links=[];
       if(url)links.push({k:'release',t:'Source release',href:url});
+      for(const s of p.sources||[])if(s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
@@ -377,6 +375,7 @@ function mapHistory(source,cycle){
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'?'included':'excluded'},
         i:p.imp_alp??null,t:p.tpp_alp??null,y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
+        ...(p.sources?.length?{sources:p.sources}:{}),
         ...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
@@ -694,7 +693,8 @@ function rowMarkup(p,colCount,family){
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
     const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
   const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
+  const source=p.sources?.[0],sourceLink=source?` <a class="poll-source eff-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" title="${esc(source.label)}" aria-label="Archive: ${esc(source.label)}"><span aria-hidden="true">↗︎</span></a>`:'';
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button>${sourceLink}<span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -750,7 +750,8 @@ function render(){
 /*{{POLLHEADING}}*/
 /* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
 function methodLine(p){
-  const m=p.methodUrl?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')];
+  const specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting;
+  const m=specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:p.cycle==null?(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')]:null;
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
   return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';

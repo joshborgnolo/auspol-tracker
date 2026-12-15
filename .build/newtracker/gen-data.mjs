@@ -11632,6 +11632,47 @@ const cycSampleEvidence = (p, c) => {
     ...(e.methodUrl ? { methodUrl: e.methodUrl } : {}),
   };
 };
+
+/* A historical row's release/archive source is not a method statement. Attach
+   only evidence already on file, and only for the matching wave and house. */
+const CYC_REPORT_LINKS = (() => {
+  const out = new Map();
+  const add = (cycle, firm, date, url, label) => {
+    if (!/^https:\/\//.test(url || "") || !firm || !date) return;
+    const key = `${cycle}|${firm}|${date}`;
+    if (!out.has(key)) out.set(key, []);
+    if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report" });
+  };
+  if (!JUR) {
+    for (const w of (JSON.parse(fs.readFileSync(path.join(ROOT, "data", "historical-poll-waves.json"), "utf8")).waves || [])) {
+      const s = w.sourceId || "";
+      add(s.split(":")[1], w.poll?.firm, w.poll?.date, w.poll?.url, "Historical report");
+    }
+    const src = path.join(ROOT, ".build", "historical-poll-src", "research");
+    try {
+      for (const file of fs.readdirSync(src)) {
+        if (!file.endsWith(".json")) continue;
+        for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || [])
+          add(p.cycle, p.firm, p.date, p.source?.url, p.source?.title);
+      }
+    } catch {}
+    // This is the same public Newspoll table mirrored by the historical
+    // primary-vote CSV. A row is eligible only if its exact wave is in that CSV.
+    try {
+      const dates = new Set(fs.readFileSync(path.join(ROOT, "data", "newspoll-primary-vote.csv"), "utf8").split(/\r?\n/).map((r) => r.split(",")[0]).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d)));
+      for (const c of CYC_META) for (const p of D.cyclePolls[c.src] || []) {
+        if (p.firm === "Newspoll" || p.firm === "Newspoll-YouGov") {
+          if (dates.has(p.date)) add(c.src, p.firm, p.date, "https://e.infogram.com/federal_newspoll_archive?src=embed", "Federal Newspoll Archive — Primary vote");
+        }
+      }
+    } catch {}
+  }
+  return out;
+})();
+const cycReportLinks = (p, c) => {
+  const links = CYC_REPORT_LINKS.get(`${c.src}|${p.firm}|${p.date}`);
+  return links ? { sources: links } : {};
+};
 const withCycleYard = (polls) => {
   for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
     const rows = polls.filter((p) => p.firm !== "Election" && p[valueKey] != null)
@@ -11714,7 +11755,7 @@ for (const c of CYC_META) {
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
-      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
+      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c), ...cycReportLinks(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),

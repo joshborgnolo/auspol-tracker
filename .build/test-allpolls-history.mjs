@@ -190,7 +190,8 @@ try {
   await page.waitForSelector("#cycle-pick .fd-text");
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2028", "Dawn’s wide current label is For 2028");
   assert.equal(await page.$eval("#cycle-pick .pl", (e) => e.textContent.trim()), "For");
-  assert.deepEqual(await page.$$eval("#cycle option", (os) => os.slice(0, 4).map((o) => o.value)), ["current", "2025", "2022", "2019"]);
+  assert.deepEqual(await page.$$eval("#cycle option", (os) => os.slice(0, 4).map((o) => o.value)), ["current", "2022", "2019", "2016"]);
+  assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
@@ -200,7 +201,7 @@ try {
   for (const key of ["date", "sample", "m0", "m1", "m2", "m3", "m4", "m5"]) {
     await page.$$eval("#list button[data-sort]", (bs, wanted) => { const b = bs.find((x) => x.dataset.sort === wanted); if (b) b.click(); return; }, key);
   }
-  await page.select("#cycle", "2025");
+  await page.select("#cycle", "2022");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025" && !document.querySelector("#list").textContent.includes("Loading historical"));
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2025", "an older cycle is labelled by the election that ended it");
   const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
@@ -229,8 +230,27 @@ try {
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
   const pastPrimaries = await page.$$eval(".poll > td.value:nth-child(4) .number", (els) => els.map((e) => Number(e.textContent)).filter((n) => Number.isFinite(n)));
   assert(pastPrimaries.length > 10 && pastPrimaries.every((v, i, a) => i === 0 || a[i - 1] >= v), "historical Coalition figures sort on their heading too");
-  await page.select("#cycle", "2022");
-  await page.waitForFunction(() => [...document.querySelectorAll(".month-title")].some((h) => h.textContent.includes("May 2022")) && !document.querySelector("#list").textContent.includes("Loading historical"));
+  await page.select("#cycle", "1996");
+  await page.waitForFunction(() => !document.querySelector("#list").textContent.includes("Loading historical"));
+  const targetKey = await page.$$eval("tr.poll", (rows) => rows.map((r) => r.dataset.poll).find((k) => k.includes("1997-11-09")));
+  assert(targetKey, "the 9 Nov 1997 Newspoll row is present");
+  const sourceHref = await page.$$eval("tr.poll", (rows) => rows.find((r) => r.dataset.poll.includes("1997-11-09")).querySelector(".poll-source").href);
+  assert(sourceHref.includes("e.infogram.com/federal_newspoll_archive"), "the historical archive source is available in the table row");
+  const oldDetail = await page.evaluate((key) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll === key);
+    if (!row) throw new Error("missing historical row: " + key);
+    row.querySelector(".expand").click();
+    const extra = row.nextElementSibling;
+    if (row.querySelector(".expand").getAttribute("aria-expanded") !== "true") throw new Error("historical row did not open");
+    if (!extra?.classList.contains("extra") || extra.hidden) throw new Error("historical detail row is not visible");
+    return extra.querySelector(".det").textContent;
+  }, targetKey);
+  assert(oldDetail.includes("Interview mode, sampling and weighting: not stated"), "1997 does not inherit modern Newspoll methodology; detail was: " + oldDetail.slice(0, 600));
+  assert(oldDetail.includes("Federal Newspoll Archive — Primary vote"), "the proper archive source is named in the detail");
+  assert(!oldDetail.includes("Rim weighting on age by gender by location") && !oldDetail.includes("methodology ↗︎"), "no modern weighting or method link is fabricated for old Newspoll waves");
+  await page.select("#sort", "fieldwork");
+  await page.select("#cycle", "2019");
+  await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("Newspoll-YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
   await page.select("#cycle", "all");
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
