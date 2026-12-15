@@ -11584,6 +11584,61 @@ const cycHistoryMeta = (p) => {
     ...(p.published == null && h.published ? { published: h.published } : {}),
   } : {};
 };
+const CYC_FINAL_META = (() => {
+  const years = {};
+  if (JUR) return years;
+  for (const [slot, file] of [["links", "final-poll-links.json"], ["sizes", "final-poll-sizes.json"], ["methods", "final-poll-methods.json"], ["bases", "final-poll-bases.json"]]) {
+    try {
+      for (const p of JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8")).polls || []) {
+        const byFirm = (years[p.year] ||= {})[p.firm] ||= {};
+        byFirm[slot] = p;
+      }
+    } catch {}
+  }
+  return years;
+})();
+const cycFinalMeta = (p, c) => {
+  const term = CYC_FINAL_META[c.src] || {}, facts = term[p.firm] || term[CYC_HOUSE_ALIASES[p.firm] || p.firm];
+  if (!facts) return {};
+  const l = facts.links || {}, m = facts.methods || {}, n = facts.sizes || {}, b = facts.bases || {};
+  if (l.fieldEnd && l.fieldEnd !== p.date) return {};
+  return {
+    ...(!p.dateStart && l.fieldStart ? { dateStart: l.fieldStart } : {}),
+    ...(p.sample == null && n.n != null ? { sample: n.n } : {}),
+    ...(p.sampleEff == null && m.sampleEff != null ? { sampleEff: m.sampleEff } : {}),
+    ...(p.sampleBase == null && b.code ? { sampleBase: b.code } : {}),
+    ...(l.published && !p.published ? { published: l.published } : {}),
+    ...(l.url ? { releaseUrl: l.url } : {}),
+    ...(m.methodUrl ? { methodUrl: m.methodUrl } : {}),
+    ...(m.mode ? { methodMode: m.mode } : {}),
+    ...(m.sampling ? { methodSampling: m.sampling } : {}),
+    ...(m.weighting ? { methodWeighting: m.weighting } : {}),
+    ...(m.sampleEffQuote ? { sampleEffNote: m.sampleEffQuote } : {}),
+  };
+};
+const withCycleYard = (polls) => {
+  for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
+    const rows = polls.filter((p) => p.firm !== "Election" && p[valueKey] != null)
+      .map((p) => ({ mid: Date.parse(p.date), x: p[valueKey], n: p.sample || p.sampleEff || 1200, firm: p.firm }));
+    const he = houseEffectsFor(rows);
+    for (const p of polls) {
+      if (p.firm === "Election" || p[valueKey] == null) continue;
+      let sw = 0, swx = 0, neighbours = 0;
+      const mid = Date.parse(p.date);
+      for (const q of rows) {
+        if (q.firm === p.firm || Math.abs(ddays(q.mid, mid)) > HE_WINDOW) continue;
+        sw += q.n; swx += q.n * q.x; neighbours++;
+      }
+      const yv = neighbours >= 3 ? r1(swx / sw) : null;
+      const hv = heV(he, p.firm, mid);
+      const yd = (p.yd ||= {})[ydKey] = (p.yd[ydKey] || {});
+      if (yv != null) yd.v = yv;
+      if (hv) yd.he = hv;
+      if (!Object.keys(yd).length) delete p.yd[ydKey];
+    }
+  }
+  return polls;
+};
 const CYC_LANES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
 const cycRowBase = (p, c) => {
   if (p.firm === "Election" || p.alp == null || p.lnp == null) return {};
@@ -11607,7 +11662,7 @@ for (const c of CYC_META) {
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
-      ...cycHistoryMeta(p),
+      ...cycHistoryMeta(p), ...cycFinalMeta(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
@@ -11629,7 +11684,7 @@ for (const c of CYC_META) {
   });
   cycleSource[c.year] = {
     ...(troveByTerm && troveByTerm[c.year] ? { trove: troveByTerm[c.year] } : {}),
-    polls,
+    polls: withCycleYard(polls),
     ...(Object.keys(notes).length ? { notes } : {}),
     approval: (cycleAppr[c.appr] || []).map((r) => ({
       date: r.date, firm: r.firm, m: mo(r.date),

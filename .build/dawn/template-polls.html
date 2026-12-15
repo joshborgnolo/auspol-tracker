@@ -341,38 +341,49 @@ const POLLS=DATA.polls,CONF=DATA.conf,CYCLE_TERMS=DATA.cycleTerms||[];
 let CYCLE='current',HISTORY=[],historyError=false,historyToken=0;
 const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle'),cycleMedia=matchMedia('(max-width:40em)');
 function cycleOptions(){
-  const current=CYCLE_TERMS.find(c=>c.current),past=CYCLE_TERMS.filter(c=>!c.current).map((c,i)=>({id:String(c.year),label:String(c.year)})).reverse();
-  return [{id:'current',label:'current'},...past,{id:'all',label:'all past terms'}];
+  const past=CYCLE_TERMS.map((c,i)=>({c,next:CYCLE_TERMS[i+1]})).filter(x=>!x.c.current)
+    .map(({next})=>({id:String(next.year),label:String(next.year)})).reverse();
+  return [{id:'current',label:'current'},...past,{id:'all',label:'all'}];
 }
 function cycleWording(){
   const current=cycleSelect.querySelector('option[value="current"]'),all=cycleSelect.querySelector('option[value="all"]');
-  if(current)current.textContent=cycleMedia.matches?'current':String(DATA.nextElectionYear||2028);
-  if(all)all.textContent=cycleMedia.matches?'all history':'all past terms';
+  if(current)current.textContent=String(DATA.nextElectionYear||2028);
+  if(all)all.textContent='all';
 }
 function fillCycles(){
   cycleSelect.innerHTML=cycleOptions().map(o=>`<option value="${o.id}">${o.label}</option>`).join('');
   cycleSelect.value=CYCLE;cycleWording();
 }
+function cycleSourceYear(id){
+  const i=CYCLE_TERMS.findIndex((c,j)=>CYCLE_TERMS[j+1]&&String(CYCLE_TERMS[j+1].year)===String(id));
+  return i<0?id:CYCLE_TERMS[i].year;
+}
 function mapHistory(source,cycle){
-  const rows=[];
+  const rows=[],sourceYear=cycleSourceYear(cycle);
   for(const [year,src] of Object.entries(source||{})){
-    if(cycle!=='all'&&String(year)!==String(cycle))continue;
+    if(cycle!=='all'&&String(year)!==String(sourceYear))continue;
     for(const p of src.polls||[]){
       if(p.firm==='Election')continue;
-      const url=p.releaseUrl||p.url;
+      const url=p.releaseUrl||p.url,links=[];
+      if(url)links.push({k:'release',t:'Source release',href:url});
+      if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
+      const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
+      const lean={lnp:yard('lnp'),imp:yard('imp')};
       rows.push({k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
         f:p.dateStart?fday(p.dateStart)+'–'+fday(p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         pub:p.published||null,n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'?'included':'excluded'},
         i:p.imp_alp??null,t:p.tpp_alp??null,y:null,
-        ...(url?{links:[{k:'release',t:'Source release',href:url}]}:{}),
-        start:p.dateStart||null,historyNote:p.sourceNote||((src.notes||{})[p.firm]||null),cycle:Number(year)});
+        ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
+        ...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
+        methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
+        start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:Number(year)});
     }
   }
   return rows;
 }
-const archiveRows=()=>CYCLE==='current'?POLLS:HISTORY;
+const archiveRows=()=>CYCLE==='current'?POLLS:CYCLE==='all'?POLLS.concat(HISTORY):HISTORY;
 
 /* ---------- each figure's ± at 95%: the site's rules (rd-allpolls.jsx) ----------
    a primary share: a Beta credible interval on a Jeffreys prior, var = κ·s(1−s)/n + step²/12, n the effective
@@ -659,6 +670,7 @@ function render(){
   document.body.dataset.f=F;
   const lane=LANES();
   $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
+  $('#vote-mode').hidden=F!=='primary'||archiveRows().every(p=>!p.cons&&!p.consLoose);
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek');fd.hidden=!FDEK[F];fd.textContent=FDEK[F]||'';
   const showingConsideration=consideration&&F==='primary';
@@ -700,7 +712,7 @@ function render(){
 /*{{POLLHEADING}}*/
 /* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
 function methodLine(p){
-  const m=(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')];
+  const m=p.methodUrl?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')];
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
   return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
@@ -840,7 +852,7 @@ filterSelect({select:splitSel,label:"Demographic split"});
 fillHouses();render();arrive();addEventListener('hashchange',arrive);
 const CURRENT_NOTE='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “undisclosed” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
 function setCycleNote(){
-  $('#note').textContent=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries; older records leave those fields blank rather than inventing them. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. Current-term leans and house leans are not shown for those older rows.';
+  $('#note').textContent=CYCLE==='current'?CURRENT_NOTE:'Historical rows keep the fieldwork, samples and source links their record carries. Historical implied two-party figures read each poll’s primary votes through the preference flows counted at the election that opened its term, not today’s flows. A poll’s lean is measured against the other houses polling around it within its term; a house’s lean is measured within that term too, never borrowed from today’s series. No consideration option is shown where the record has no consideration figures.';
 }
 setCycleNote();
 /* the menu */

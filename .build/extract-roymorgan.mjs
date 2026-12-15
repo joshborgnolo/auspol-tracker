@@ -122,6 +122,9 @@
 //   - --check computes everything, prints RM_STATUS, never writes
 //   - writes are atomic (.tmp + rename)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
 import { fetchText, TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, MONTHS, clean, writeAtomic, pool } from "./extract-common.mjs";
 import { RM_DOUBLE_DAYS, RM_REISSUE_PT, caseJson } from "./adjudicate-cases.mjs";
 
@@ -427,6 +430,25 @@ function parseRelease(post) {
   };
 }
 
+// The release prose can omit the share even when the printed tables carry it.
+// Read only the wave's own PDF in that case; no guessed value or cross-wave fallback.
+function undecidedFromPdfText(text) {
+  const m = String(text || "").match(/(?:this week|this fortnight)\s+([\d.]+)%\s*(?:\([^)]*\)\s*)?of those surveyed\s+can.?t say who they would vote for/i);
+  return m ? parseFloat(m[1]) : null;
+}
+async function undecidedFromReleasePdf(post, slug) {
+  const url = post.findings?.pdfDownload?.mediaItemUrl;
+  if (!url) return null;
+  const buf = Buffer.from(await (await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })).arrayBuffer());
+  const pdf = join(tmpdir(), `roy-morgan-${slug}.pdf`);
+  writeFileSync(pdf, buf);
+  for (const bin of ["pdftotext", "/opt/homebrew/bin/pdftotext", "/usr/local/bin/pdftotext", "/usr/bin/pdftotext"]) {
+    try { return undecidedFromPdfText(execFileSync(bin, ["-layout", pdf, "-"], { encoding: "utf8", maxBuffer: 16 << 20 })); }
+    catch (e) { if (e.code !== "ENOENT") throw e; }
+  }
+  return null;
+}
+
 // ------------------------------------------------------------------ guards
 function guardRelease(r, slug, releaseDate) {
   const errs = [];
@@ -479,7 +501,7 @@ function guardRelease(r, slug, releaseDate) {
 // RM_LIB=1: import the parser/guard/feed helpers (the layout healer's
 // evidence fetch and acceptance step) without running the extraction.
 // Same pattern as extract-news24.mjs's N24_LIB.
-export { guardRelease, parseRelease, fetchFeedPage, nextData, dmyToIso, FEED_DEFAULT };
+export { guardRelease, parseRelease, fetchFeedPage, nextData, dmyToIso, FEED_DEFAULT, undecidedFromPdfText };
 if (!process.env.RM_LIB) {
 const status = { changed: false, check: CHECK, added: [], skipped_existing: [], warnings: [], feed: FEED_URL,
   notes: [], ambiguous: [], held: [], reissue_healed: [], escalated: [] };
@@ -607,6 +629,10 @@ try {
     const post = pages[ci].post;
     if (!post?.content) { guardFails.push(`${c.slug}: no findingData.postBy.content`); continue; }
     const r = parseRelease(post);
+    if (r.undecided == null) {
+      try { r.undecided = await undecidedFromReleasePdf(post, c.slug); }
+      catch (e) { status.warnings.push(`${c.slug}: undecided PDF fallback failed (${e.message})`); }
+    }
     if (r.flowsPairMissing) status.warnings.push(`${c.slug}: "allocated based on how Australians voted" anchor present but no flows pair parsed`);
     if (r.flowsMonthly) status.warnings.push(`${c.slug}: flows pair is for the month, not this wave — tpp_flows left absent`);
     if (r.onpPairMissing) status.warnings.push(`${c.slug}: "between the ALP and One Nation" anchor present but no ALP-v-ON pair parsed`);
@@ -657,6 +683,10 @@ try {
     if (!rec.existed) continue;
     const row = D.polls.find((p) => p.pollster === "Roy Morgan" && p.date === rec.r.date);
     if (!row || rec.r.date == null) continue;
+    if (row.undecided == null && rec.r.undecided != null) {
+      row.undecided = rec.r.undecided;
+      (status.undecided_healed ||= []).push({ date: rec.r.date, slug: rec.c.slug });
+    }
     const moved = ["alp", "lnp", "grn", "onp", "ind", "tpp_alp"]
       .filter((f) => rec.r[f] != null && row[f] != null && Math.abs(rec.r[f] - row[f]) > RM_REISSUE_PT);
     if (!moved.length) continue;
