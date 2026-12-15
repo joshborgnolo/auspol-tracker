@@ -189,7 +189,7 @@ ${tickerJs}
 /* what each page says of itself to a search engine or a shared link */
 export const PAGE_DESC = {
   "": "Australian federal opinion polls in one place: the primary vote, the two-party preferred vote and where preferences flow, week by week.",
-  polls: "Every published Australian federal opinion poll since the May 2025 election, newest first, with each release's figures and links.",
+  polls: "Australian federal opinion polls by election cycle, from this term back to 1940, with each release's figures and links.",
   next: "When each Australian pollster's next federal poll is expected, from its release pattern.",
   "leadership-ratings": "Job approval, preferred prime minister and favourability for Australia's federal leaders.",
   mood: "Whether Australians think the country is heading the right way, with trust in government, life satisfaction and social cohesion.",
@@ -339,7 +339,11 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const pollsPath = path.join(assets, "dawn-polls.json");
   let pollsFile = null;
   if (fs.existsSync(pollsPath)) {
+    const cycleSourceFile = side("cycle-source.json", "cycle-source");
     const PD = JSON.parse(fs.readFileSync(pollsPath, "utf8")), PL = PD.polls, L = D.weeks.length - 1;
+    PD.cycleSource = "/" + cycleSourceFile;
+    PD.cycleTerms = (mainData.cycles || []).map((c) => ({ year: c.year, current: !!c.current }));
+    PD.nextElectionYear = ((mainData.cycles || []).find((c) => c.current) || { year: 2025 }).year + 3;
     PD.issL = ISSUE_NAMES;   // each issue by the name the site gives it
     /* the releases that asked the public opinion page's questions too: each row's way there */
     const asked = path.join(assets, "oneoffs-source.json");

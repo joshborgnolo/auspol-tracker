@@ -467,7 +467,7 @@ stage_dataset() {
   # never cost the dataset above its staging.
   local p
   for p in $SITE_PAGE_DIRS 'hist.*.json' 'ghist.*.json' 'groups.*.json' 'issueshist.*.json' \
-           'po.*.json' 'po-app.*.js' 'ticker.*.js' old/ '.build/newtracker/assets/dawn-*.json'; do
+           'cycle-source.*.json' 'po.*.json' 'po-app.*.js' 'ticker.*.js' old/ '.build/newtracker/assets/dawn-*.json'; do
     git add -A -- "$p" >> "$LOG" 2>&1 || true
   done
 }
