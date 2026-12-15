@@ -28,6 +28,23 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .pickend").length === 2);
+  await browser.defaultBrowserContext().overridePermissions(`http://127.0.0.1:${port}`, ["clipboard-read", "clipboard-write"]);
+  const expected = await page.$eval("#pv .pr", (row) => {
+    const range = document.createRange();
+    range.selectNodeContents(row);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return { value: row.querySelector(".pval .sr").textContent, change: row.querySelector(".pd .sr").textContent };
+  });
+  assert.ok(await page.$eval("#pv .pval .rv", (el) => getComputedStyle(el).userSelect === "none"), "the visible primary reel cannot be selected");
+  assert.ok(await page.$eval("#pv .pd .rv", (el) => getComputedStyle(el).userSelect === "none"), "the visible change reel cannot be selected");
+  assert.ok(await page.evaluate(() => document.execCommand("copy")), "the selected row exposes a browser copy");
+  const selected = await page.evaluate(() => getSelection().toString()), copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(selected.includes(expected.value) && selected.includes(expected.change), "a selected row carries its readable value and change: " + JSON.stringify({ selected, expected }));
+  assert.ok(copied.includes(expected.value) && copied.includes(expected.change), "a copied row carries its readable value and change: " + JSON.stringify({ copied, expected }));
+  assert.equal(copied.split(expected.value).length - 1, 1, "the readable primary value arrives once, without its reel frames");
+  assert.doesNotMatch(copied, /[0-9]\r?\n[0-9]\r?\n[0-9]\r?\n[0-9]/, "none of the odometer's consecutive frames leak into a copy");
   await page.$eval("#tpp-fig", (el) => el.scrollIntoView({ behavior: "instant", block: "center" }));
   const point = async (x, y) => { await page.mouse.move(x, y, { steps: 2 }); await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))); };
   const plot = await page.$eval("#tpp-svg", (el) => { const r = el.getBoundingClientRect(); return { x: r.x + r.width * 0.45, y: r.y + r.height * 0.5 }; });
@@ -88,8 +105,13 @@ try {
   assert.ok(titles.every((t) => t.top === "5px" && t.bottom === "0px"), "the titles shift down by the old 3px border and have no rule beneath them");
   const rules = await page.$eval("table.lanes .headings", (row) => [...row.children].slice(3).map((el) => [getComputedStyle(el).borderBottomColor, getComputedStyle(el).borderBottomWidth]));
   assert.deepEqual(rules, Array(3).fill(["rgb(42, 92, 180)", "3px"]).concat(Array(3).fill(["rgb(220, 106, 22)", "3px"])), "Coalition-blue and One-Nation-orange rules now replace the column-header border");
+  for (const route of ["leadership-ratings", "mood", "vote-switching"]) {
+    await page.goto(`http://127.0.0.1:${port}/${route}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(".rv.rl");
+    assert.ok(await page.$$eval(".rv.rl", (els) => els.every((el) => getComputedStyle(el).userSelect === "none")), `${route}: shared odometers are unselectable too`);
+  }
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: 2PP hover restores opacity; contests switch; both comparison modes hide the inactive tag; One Nation Bonham is yellow; table contest rules sit beneath the column headers");
+  console.log("PASS: odometer copies carry readable figures only; 2PP hover and contest switching retain their behaviour");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
