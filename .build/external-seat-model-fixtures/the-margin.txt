@@ -1,0 +1,342 @@
+Skip to content
+The Margin
+POLITICS & SPORT
+HOME
+ELECTIONS
+SPORT
+UPDATED DEC 16
+SIGN IN
+☾ DARK
+SHARE
+𝕏
+Bluesky
+Copy link
+Australia · ALP projected to win a majority with 89 of 150 seats. · model card
+DATA NOTES
+Two-party-preferred uniform swing
+13 crossbench seats held
+No redistribution or teal-specific modelling
+THE FORECAST MODEL
+Recency-weighted (10-day half-life) across 39 polls from 9 polling houses, newest 2026-06-22. The ± figure is a 95% between-poll band; ▲▼ is the shift between the two most recent polling windows (newest poll is 177 days old · no recent polling).
+ALP
+53.5%
+±1.2
+▲ +0.6
+LNP
+46.5%
+±1.2
+▼ -0.6
+In this average · DemosAU, EMRS, Fox & Hedgehog, Freshwater, Newspoll, RedBridge, Resolve, Roy Morgan, YouGov. Polls are unweighted by sample size (vendor sizes aren't published in our feed). Estimates, not forecasts.
+AUSTRALIA · HOUSE OF REPRESENTATIVES
+If an election were held now
+A live seat projection for all 150 seats · a uniform two-party-preferred swing applied to the 2025 pendulum, driven by the current 2PP poll average. The 13 crossbench seats (teal independents, Greens and others) are held: a 2PP poll doesn't measure those contests.
+Labor majority
+89 seats · a majority, 13 over the 76 line
+100% chance of a majority · 9-in-10 range 83–94 seats (simulating polling error)
+76 for a majority
+Greens
+1
+Labor
+89
+(-5)
+Independent
+10
+Other
+2
+Coalition
+48
+(+5)
+National 2PP: Labor 53.5% / Coalition 46.5%. That is a swing of 1.7 points to the Coalition since the 2025 election (Labor 55.2%).
+SWING-O-METER · WHAT IF THE NATIONAL 2PP MOVED?
+Reset to poll average
+Labor 53.5% 2PP  ·  ALP 89 / COA 48 / 13 cross
+Labor majority (+13 over 76)  ·  1.7 pt swing to Coalition
+Coalition landslide
+50–50
+Labor landslide
+76
+Uniform swing off the 2025 pendulum; the 13 crossbench seats are held. Drag to explore; the headline projection above stays on the live poll average.
+SEAT-BY-SEAT PROJECTION · ALL 150 DIVISIONS
+Winner
+Change
+Map
+Cartogram
+Table
+
+150 seats projected · Labor 89, Coalition 48, Independent 10, Other 2, Greens 1.
+
+Coalition +5
+Labor -5
+CITY LENS
+Full map
+Sydney
+Melbourne
+Brisbane / SEQ
+CLOSEST SEATS · THE BATTLEGROUND
+Bradfield (NSW)
+Independent +0.01
+Forde (Qld)
+Labor +0.1
+Bendigo (Vic)
+Coalition +0.3
+Solomon (NT)
+Coalition +0.4
+Petrie (Qld)
+Coalition +0.5
+Menzies (Vic)
+Coalition +0.6
+Kooyong (Vic)
+Independent +0.67
+Banks (NSW)
+Labor +0.7
+Deakin (Vic)
+Labor +1.1
+Bullwinkel (WA)
+Coalition +1.2
+Moore (WA)
+Labor +1.2
+Hughes (NSW)
+Labor +1.4
+Aston (Vic)
+Labor +1.7
+Longman (Qld)
+Coalition +1.8
+Fowler (NSW)
+Independent +2.68
+McEwen (Vic)
+Labor +3.1
+Every seat coloured by its projected winner if the election were held now; paler seats are knife-edge (margin under 5 pts). Hover or tap any seat; use the Cartogram tab to see every seat at equal size, or the Table tab to search.
+PARTY
+All
+Greens
+Labor
+Independent
+Other
+Coalition
+STATE
+All
+NSW
+VIC
+QLD
+WA
+SA
+TAS
+ACT
+NT
+Seat	State	Projected winner	Margin	2025
+Bradfield	NSW	Independent crossbench	0.01	hold
+Forde	QLD	Labor ALP 50.1% 2PP	0.1	hold
+Bendigo	VIC	Coalition ALP 49.7% 2PP	0.3	COALITION GAIN
+Solomon	NT	Coalition ALP 49.6% 2PP	0.4	COALITION GAIN
+Petrie	QLD	Coalition ALP 49.5% 2PP	0.5	COALITION GAIN
+Menzies	VIC	Coalition ALP 49.4% 2PP	0.6	COALITION GAIN
+Kooyong	VIC	Independent crossbench	0.67	hold
+Banks	NSW	Labor ALP 50.7% 2PP	0.7	hold
+Deakin	VIC	Labor ALP 51.1% 2PP	1.1	hold
+Bullwinkel	WA	Coalition ALP 48.8% 2PP	1.2	COALITION GAIN
+Moore	WA	Labor ALP 51.2% 2PP	1.2	hold
+Hughes	NSW	Labor ALP 51.4% 2PP	1.4	hold
+Aston	VIC	Labor ALP 51.7% 2PP	1.7	hold
+Longman	QLD	Coalition ALP 48.2% 2PP	1.8	hold
+Fowler	NSW	Independent crossbench	2.68	hold
+McEwen	VIC	Labor ALP 53.1% 2PP	3.1	hold
+Ryan	QLD	Greens crossbench	3.27	hold
+Curtin	WA	Independent crossbench	3.27	hold
+Bonner	QLD	Labor ALP 53.3% 2PP	3.3	hold
+Berowra	NSW	Coalition ALP 46.7% 2PP	3.3	hold
+Gilmore	NSW	Labor ALP 53.4% 2PP	3.4	hold
+La Trobe	VIC	Coalition ALP 46.2% 2PP	3.8	hold
+Forrest	WA	Coalition ALP 46.1% 2PP	3.9	hold
+Chisholm	VIC	Labor ALP 54% 2PP	4	hold
+Blair	QLD	Labor ALP 54% 2PP	4	hold
+Bowman	QLD	Coalition ALP 45.9% 2PP	4.1	hold
+Dickson	QLD	Labor ALP 54.3% 2PP	4.3	hold
+Leichhardt	QLD	Labor ALP 54.4% 2PP	4.4	hold
+Whitlam	NSW	Labor ALP 54.5% 2PP	4.5	hold
+Lindsay	NSW	Coalition ALP 45.5% 2PP	4.5	hold
+Casey	VIC	Coalition ALP 45.4% 2PP	4.6	hold
+Pearce	WA	Labor ALP 54.7% 2PP	4.7	hold
+Sturt	SA	Labor ALP 54.9% 2PP	4.9	hold
+Fairfax	QLD	Coalition ALP 45.1% 2PP	4.9	hold
+Werriwa	NSW	Labor ALP 55.1% 2PP	5.1	hold
+Paterson	NSW	Labor ALP 55.2% 2PP	5.2	hold
+Tangney	WA	Labor ALP 55.3% 2PP	5.3	hold
+Dunkley	VIC	Labor ALP 55.4% 2PP	5.4	hold
+Braddon	TAS	Labor ALP 55.5% 2PP	5.5	hold
+Eden-Monaro	NSW	Labor ALP 55.5% 2PP	5.5	hold
+Show more (110 more)
+2PP tracker
+public records 8-poll 2PP average · 2026-06-22
+Labor 2PP
+53.5%
+Coalition 2PP
+46.5%
+50%
+ALP 54
+L/NP 46
+11/20
+06/22
+Date	Pollster	ALP	L/NP
+2026-06-22	RedBridge/Accent	54	46
+2026-06-15	Roy Morgan	54	46
+2026-06-09	YouGov	52	48
+2026-06-08	Roy Morgan	54.5	45.5
+2026-06-01	Roy Morgan	56	44
+2026-05-26	YouGov	51.5	48.5
+2026-05-25	Roy Morgan	55.5	44.5
+2026-05-25	RedBridge/Accent	51	49
+2026-05-25	Fox & Hedgehog	49	51
+2026-05-18	Roy Morgan	53	47
+2026-05-13	Roy Morgan	55	45
+2026-05-12	YouGov	52	48
+2026-05-11	Roy Morgan	54	46
+2026-05-04	Roy Morgan	48	52
+2026-05-03	Roy Morgan	52.5	47.5
+2026-04-20	Roy Morgan	49	50.5
+2026-04-14	YouGov	54	46
+2026-04-13	Roy Morgan	50.5	49.5
+2026-04-06	Roy Morgan	50	50
+2026-04-05	Roy Morgan	57.5	42.5
+2026-03-09	YouGov	55	45
+2026-02-23	RedBridge/Accent	57	43
+2026-02-23	RedBridge/Accent	43	57
+2026-02-17	Fox & Hedgehog	51	49
+2026-02-16	EMRS	60	40
+2026-02-13	Roy Morgan	47.5	52.5
+2026-02-01	Roy Morgan	54	46
+2026-01-22	RedBridge/Accent	52	48
+2026-01-16	Freshwater	48	52
+2026-01-13	DemosAU	54.5	45.5
+2026-01-12	Roy Morgan	58.5	41.5
+2026-01-05	Roy Morgan	54.5	45.5
+2026-01-05	Fox & Hedgehog	52	48
+2025-12-17	Resolve	54	46
+2025-12-14	Roy Morgan	57	43
+2025-12-08	Roy Morgan	54.5	45.5
+2025-12-05	RedBridge/Accent	56	44
+2025-12-02	Resolve	55	45
+2025-11-20	Newspoll	58	42
+Opinion polling for the next Australian federal election
+2PP average: Labor 53.5% · public records 8-poll 2PP average · 2026-06-22.
+Uniform national two-party-preferred swing applied to each seat's 2025 margin. A nowcast, not a seat-poll model: it does not capture local candidates, redistributions, or shifts in the teal/independent contests, which are held at 2025.
+Baseline: post-election pendulum, 2025 federal election. Updated 2026-12-16.
+THE STATES · PARLIAMENTS AT A GLANCE
+New South Wales
+baseline
+NSW Legislative Assembly · 93 seats · majority 47
+ALP · ALP 45 · LNP 36 · IND 9
+Victoria
+live estimate
+Victorian Legislative Assembly · 88 seats · majority 45
+ALP · ALP 43 · LNP 39 · GRN 4
+Queensland
+live estimate
+Queensland Legislative Assembly · 93 seats · majority 47
+LNP · LNP 54 · ALP 34 · IND 4
+Western Australia
+baseline
+WA Legislative Assembly · 59 seats · majority 30
+ALP · ALP 46 · LNP 7 · NAT 6
+South Australia
+baseline
+SA House of Assembly · 47 seats · majority 24
+ALP · ALP 34 · LNP 5 · ONP 4
+Tasmania
+baseline
+Tasmanian House of Assembly · 35 seats · majority 18
+LNP · LNP 14 · ALP 10 · IND 6
+Every state lower house, seats as last elected with live polling layered in where confidently sourced. Full standings on the provinces & states page.
+← PREVIOUS
+Canada
+NEXT →
+Netherlands
+THE MARGIN NEWSLETTER
+
+The week in polls, seat models and playoff odds. Free.
+
+SUBSCRIBE
+ON AUSTRALIA, FROM THE NEWSLETTER
+America Doesn't Exist in the World
+@ZANEBALIAN ON X
+
+Politics, cities and the odd forecast.
+
+Follow @zanebalian
+DISCUSSION
+Join the conversation
+Be the first to comment
+Posting as a guest
+POST
+SIGN IN FOR A BADGE
+The Margin
+Every race, by the numbers. Free, daily, no paywall.
+All countries
+Elections calendar
+NEWSLETTER
+SUBSCRIBE
+Free weekly · on Substack
+AMERICAS
+United States
+Canada
+Brazil
+Mexico
+Argentina
+Colombia
+All 33 →
+EUROPE
+United Kingdom
+Germany
+France
+Italy
+Netherlands
+Spain
+All 48 →
+ASIA & PACIFIC
+Australia
+India
+Indonesia
+Japan
+Philippines
+Turkey
+All 31 →
+AFRICA & MIDDLE EAST
+South Africa
+Ghana
+Botswana
+Namibia
+Mauritius
+Cape Verde
+All 54 →
+SPORT
+Sport hub
+World Cup 2026
+MLB
+NFL
+Formula 1
+NBA
+NHL
+Premier League
+Champions League
+La Liga
+Winter Olympics
+DATA & DEVELOPERS
+Data & API
+Embed a chart
+Methodology
+Model audit
+Daily digest & RSS
+Sources
+SITE
+About
+FAQ & glossary
+Provinces & states
+US midterms by state
+European Parliament
+Corrections
+Contact
+Terms
+Privacy
+← zanebalian.com
+The Margin publishes nowcasts, meaning what current polling implies if an election were held today, not predictions of a future result. Figures are estimates from public data and sources are cited on each page. Edited by
+Zane Balian
+. Updated daily.

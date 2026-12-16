@@ -1,0 +1,221 @@
+AU
+CivicBallot Australia
+Federal
+Lookup
+Elections
+Local
+Money Trail
+Parties
+Lobbyists
+Insights
+Search
+AU
+
+INTERACTIVE ELECTORAL SIMULATOR · FEDERAL & STATE LOWER HOUSES
+
+Australian Election Swing Calculator
+
+Test uniform Two-Party Preferred (2PP) swings across Australia’s Federal House of Representatives and State Lower Houses using certified electoral margins and live opinion polling averages.
+
+Polling & Insights →
+Compare Seats →
+Federal House (150)
+New South Wales (93)
+Victoria (82)
+Queensland (93)
+Western Australia (59)
+South Australia (47)
+Australian House of Representatives (2025 Baseline)
+
+150 seats · 76 required for majority · Uniform 2PP swing model (crossbench seats held constant)
+
+Hung Parliament (ALP 71 · Coalition 66 · Crossbench 13)
+UNIFORM 2PP SWING
++6.1% to Coalition
+← +15% to ALP
+0%
++15% to Coalition →
+Quick scenarios:
+Reset (0%)
++3% ALP
++3% Coalition
++6% Coalition
+Apply Polling Avg (+6.1% Coalition)
+Labor (ALP)
+71
+-23 seats
+Coalition
+66
++23 seats
+Crossbench
+13
+Held constant
+Black vertical marker = majority threshold (76 seats)
+Projected Seat Flips (23)
+
+Seats changing hands under a +6.1% to Coalition uniform swing
+
+BeanACT
+Labor
+→
+Coalition (+5.8%)
+BullwinkelWA
+Labor
+→
+Coalition (+5.6%)
+FremantleWA
+Labor
+→
+Coalition (+5.4%)
+MenziesVIC
+Labor
+→
+Coalition (+5.0%)
+PetrieQLD
+Labor
+→
+Coalition (+4.9%)
+SolomonNT
+Labor
+→
+Coalition (+4.8%)
+BendigoVIC
+Labor
+→
+Coalition (+4.7%)
+WillsVIC
+Labor
+→
+Coalition (+4.7%)
+FordeQLD
+Labor
+→
+Coalition (+4.3%)
+BanksNSW
+Labor
+→
+Coalition (+3.7%)
+DeakinVIC
+Labor
+→
+Coalition (+3.3%)
+MooreWA
+Labor
+→
+Coalition (+3.2%)
+MelbourneVIC
+Labor
+→
+Coalition (+3.1%)
+HughesNSW
+Labor
+→
+Coalition (+3.0%)
+AstonVIC
+Labor
+→
+Coalition (+2.7%)
+McEwenVIC
+Labor
+→
+Coalition (+1.3%)
+BonnerQLD
+Labor
+→
+Coalition (+1.1%)
+CalwellVIC
+Labor
+→
+Coalition (+1.0%)
+GilmoreNSW
+Labor
+→
+Coalition (+1.0%)
+ChisholmVIC
+Labor
+→
+Coalition (+0.4%)
+BlairQLD
+Labor
+→
+Coalition (+0.4%)
+DicksonQLD
+Labor
+→
+Coalition (+0.1%)
+LeichhardtQLD
+Labor
+→
+Coalition (+0.0%)
+Next Closest Marginals on the Knife-Edge
+
+Tightest projected major-party margins after applying +6.1% to Coalition
+
+WhitlamNSW
+Labor
++0.15%
+PearceWA
+Labor
++0.34%
+SturtSA
+Labor
++0.52%
+WerriwaNSW
+Labor
++0.67%
+PatersonNSW
+Labor
++0.79%
+TangneyWA
+Labor
++0.89%
+DunkleyVIC
+Labor
++0.98%
+BraddonTAS
+Labor
++1.10%
+Eden-MonaroNSW
+Labor
++1.11%
+HawkeVIC
+Labor
++1.53%
+MacquarieNSW
+Labor
++1.61%
+FranklinTAS
+Labor
++1.68%
+FEDERAL PARLIAMENT
+Federal Hub & Pendulum
+2025 Federal Election
+Constitutional Referendums
+Local Government Elections
+Who Represents Me?
+STATES & TERRITORIES
+New South Wales
+Victoria
+Queensland
+Western Australia
+ 
+South Australia
+Tasmania
+Australian Capital Territory
+Northern Territory
+REFERENCE & TRUST
+Methodology & Sources
+National Coverage
+Commercial Data & API
+About · Contact
+Privacy (APPs) · Terms
+CIVICBALLOT NETWORK:
+Australia
+New Zealand
+United Kingdom
+United States
+Canada
+
+CivicBallot Australia (civicballot.org) — Independent, nonpartisan Australian electoral reference. Data sourced from official Australian Electoral Commissions.
+
+© 2026 CivicBallot Australia

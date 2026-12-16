@@ -1,0 +1,538 @@
+← All countries
+150 SEATS · HOUSE OF REPRESENTATIVES · AUSTRALIA · NEXT ELECTION DUE BY 2028
+The Canberra Projector
+A seat projector built on how Australia actually counts votes. Each of the 150 divisions starts from its real 2025 first-preference result, your national vote shares move every division’s vote, and a full preferential count then decides each seat — so Labor v One Nation, Coalition v independent and Labor v Greens contests all happen where the votes say they should.
+Labor largest party
+66 of 150 seats — 10 short of a majority (76); a minority government would rely on the crossbench
+66
+ALP
+49
+L/NP
+17
+ONP
+9
+IND
+01
+Seat projection
+76 seats are needed for a majority. In each division the model takes the 2025 first-preference shares of Labor, the Coalition, the Greens, One Nation, the leading independent, other independents and minor parties; shifts them to match the national vote you set (stronger local support moves more, and leading independents are stickier than other parties); then runs the instant-runoff count, eliminating the lowest candidate and passing their preferences on using 2025-style flow rates until two remain.
+Labor
+66
+Coalition
+49
+Greens
+7
+One Nation
+17
+Independent / crossbench
+9
+Other
+2
+Labor
+25.4%
+Coalition
+23.7%
+Greens
+13.9%
+One Nation
+25.2%
+Independent / crossbench
+6.2%
+Other
+5.6%
+Total: 100.0%
+Use weighted polling average
+Reset to 2025 result
+02
+Seats by party
+PARTY	SEATS	VS 2025 RESULT	SHARE
+Labor	66	-28	44.0%
+Coalition	49	+6	32.7%
+One Nation	17	+17	11.3%
+Independent / crossbench	9	-1	6.0%
+Greens	7	+6	4.7%
+Other	2	±0	1.3%
+Total	150		100%
+03
+Preference counts
+The bar is a notional Labor-versus-Coalition count across all 150 divisions under this tool’s flows (the official 2025 figure was 55.2% Labor). The chips below it show how many divisions end in each final-two contest — the contests that decide seats, which are no longer always Labor v Coalition.
+49.8%
+50.2%
+Labor 49.8% v Coalition 50.2% (notional, all divisions)
+57
+ Labor v One Nation
+42
+ Labor v Coalition
+25
+ Coalition v One Nation
+9
+ Coalition v Independent
+4
+ One Nation v Independent
+4
+ Greens v One Nation
+3
+ Labor v Independent
+3
+ Labor v Greens
+3
+ Coalition v Greens
+04
+Electoral divisions
+The real 150 divisions from the AEC’s March 2025 boundaries, coloured by projected winner. Tap a division for its projected first preferences, its final count and how it compares with 2025. The capital-city seats are small, so zoom in with the buttons, scroll or pinch.
+Tap a division for its projected first preferences and final count. Zoom with the buttons, scroll or pinch; the capital-city seats are small.
++
+−
+↺
+ALP 66 divisions
+L/NP 49 divisions
+ONP 17 divisions
+IND 9 divisions
+GRN 7 divisions
+OTH 2 divisions
+05
+Poll tracker
+Preloaded with 117 national polls from May 2025 to 20 October 2026 (Roy Morgan, YouGov, Newspoll, Resolve, Essential, RedBridge, DemosAU, Freshwater and others). The aggregate is weighted: newer polls count more, bigger samples count more, and a pollster that publishes several polls close together cannot dominate. Parties a poll does not report are left out of their own average; any remainder is split between Independents and Others. Add new polls as they are released — they are saved to this browser and feed the “use weighted polling average” button above.
+POLLSTER
+LAST DAY OF FIELDWORK
+SAMPLE SIZE (OPTIONAL)
+PRIMARY VOTE % — BLANK IF NOT REPORTED
+ALP
+L/NP
+GRN
+ONP
+IND
+OTH
+Add poll
+New polls you add are saved to this browser.
+0
+10
+20
+30
+40
+Jun 25
+Oct 25
+Feb 26
+Jun 26
+Oct 26
+weighted aggregate · dots = individual polls
+WEIGHTED AGGREGATE · 133 POLLS · LATEST 2026-12-01
+ALP
+25.4
+ONP
+25.2
+L/NP
+23.7
+GRN
+13.9
+IND
+6.2
+OTH
+5.6
+YouGovPRELOADED
+2026-12-01 · n=1500 · wt 12.7%
+ALP 24 · L/NP 23 · GRN 14 · ONP 27
+Roy MOrganPRELOADED
+2026-11-29 · n=2636 · wt 15.2%
+ALP 23.5 · L/NP 26.5 · GRN 15.5 · ONP 21.5
+EssentialPRELOADED
+2026-11-23 · n=1087 · wt 7.3%
+ALP 26 · L/NP 25 · GRN 13 · ONP 26
+DemosAUPRELOADED
+2026-11-22 · n=1464 · wt 8.0%
+ALP 27 · L/NP 25 · GRN 12 · ONP 23
+NewspollPRELOADED
+2026-11-19 · n=1229 · wt 6.3%
+ALP 27 · L/NP 22 · GRN 14 · ONP 27
+YougovPRELOADED
+2026-11-17 · n=1500 · wt 6.3%
+ALP 24 · L/NP 22 · GRN 15 · ONP 26
+Roy MOrganPRELOADED
+2026-11-15 · n=1595 · wt 5.9%
+ALP 24.5 · L/NP 25.5 · GRN 14.5 · ONP 23.5
+Roy MorganPRELOADED
+2026-11-08 · n=2574 · wt 5.3%
+ALP 25.5 · L/NP 21 · GRN 15 · ONP 24.5
+resolvePRELOADED
+2026-11-07 · n=2250 · wt 4.7%
+ALP 28 · L/NP 22 · GRN 13 · ONP 25
+redbridgePRELOADED
+2026-11-06 · n=1005 · wt 3.0%
+ALP 26 · L/NP 25 · GRN 13 · ONP 28
+spectrePRELOADED
+2026-11-03 · n=2093 · wt 3.7%
+ALP 25 · L/NP 24 · GRN 13 · ONP 28
+YouGovPRELOADED
+2026-11-03 · n=1500 · wt 3.2%
+ALP 25 · L/NP 23 · GRN 13 · ONP 27
+NewspollPRELOADED
+2026-10-29 · n=1200 · wt 2.2%
+ALP 27 · L/NP 21 · GRN 13 · ONP 28
+essentialPRELOADED
+2026-10-26 · n=1087 · wt 1.8%
+ALP 28 · L/NP 23 · GRN 12 · ONP 28
+roy morganPRELOADED
+2026-10-25 · n=2711 · wt 2.7%
+ALP 26 · L/NP 23.5 · GRN 15.5 · ONP 22.5
+demosauPRELOADED
+2026-10-20 · n=1500 · wt 1.6%
+ALP 26 · L/NP 24 · GRN 13 · ONP 26
+YouGovPRELOADED
+2026-10-20 · n=1542 · wt 1.6%
+ALP 24 · L/NP 23 · GRN 14 · ONP 27
+Roy MorganPRELOADED
+2026-10-11 · n=2655 · wt 1.0%
+ALP 26 · L/NP 21.5 · GRN 15 · ONP 24 · OTH 13.5
+ResolvePRELOADED
+2026-10-10 · n=2250 · wt 1.2%
+ALP 29 · L/NP 23 · GRN 12 · ONP 25 · IND 6 · OTH 5
+NewspollPRELOADED
+2026-10-08 · n=1241 · wt 0.8%
+ALP 29 · L/NP 20 · GRN 14 · ONP 28 · OTH 9
+YouGovPRELOADED
+2026-10-06 · n=1505 · wt 0.8%
+ALP 25 · L/NP 21 · GRN 15 · ONP 28 · IND 5 · OTH 6
+RedBridgePRELOADED
+2026-10-02 · n=1000 · wt 0.5%
+ALP 28 · L/NP 21 · GRN 11 · ONP 29 · OTH 11
+Roy MorganPRELOADED
+2026-09-27 · n=2569 · wt 0.2%
+ALP 26 · L/NP 22.5 · GRN 15 · ONP 25.5 · OTH 11
+EssentialPRELOADED
+2026-09-27 · n=1008 · wt 0.4%
+ALP 29 · L/NP 22 · GRN 12 · ONP 25 · OTH 6
+YouGovPRELOADED
+2026-09-21 · n=1500 · wt 0.4%
+ALP 26 · L/NP 21 · GRN 14 · ONP 27 · IND 7 · OTH 5
+Roy MorganPRELOADED
+2026-09-20 · n=1561 · wt 0.2%
+ALP 25 · L/NP 21.5 · GRN 15.5 · ONP 25.5 · OTH 12.5
+NewspollPRELOADED
+2026-09-17 · n=1244 · wt 0.3%
+ALP 27 · L/NP 19 · GRN 13 · ONP 30 · OTH 11
+DemosAUPRELOADED
+2026-09-14 · n=1583 · wt 0.3%
+ALP 28 · L/NP 20 · GRN 13 · ONP 26 · OTH 13
+Roy MorganPRELOADED
+2026-09-13 · n=1583 · wt 0.3%
+ALP 25 · L/NP 21.5 · GRN 16 · ONP 25 · OTH 12.5
+ResolvePRELOADED
+2026-09-12 · n=2256 · wt 0.3%
+ALP 28 · L/NP 24 · GRN 11 · ONP 27 · IND 6 · OTH 3
+YouGovPRELOADED
+2026-09-08 · n=1500 · wt 0.2%
+ALP 26 · L/NP 18 · GRN 12 · ONP 30 · IND 9 · OTH 5
+Roy MorganPRELOADED
+2026-09-06 · n=1541 · wt 0.2%
+ALP 27 · L/NP 21.5 · GRN 14.5 · ONP 26.5 · OTH 10.5
+EssentialPRELOADED
+2026-08-31 · n=1050 · wt 0.1%
+ALP 26 · L/NP 26 · GRN 13 · ONP 23 · OTH 6
+Roy MorganPRELOADED
+2026-08-30 · n=1585 · wt 0.1%
+ALP 29.5 · L/NP 20.5 · GRN 13.5 · ONP 23.5 · OTH 13
+NewspollPRELOADED
+2026-08-28 · n=1243 · wt 0.1%
+ALP 29 · L/NP 19 · GRN 13 · ONP 30 · OTH 9
+RedBridgePRELOADED
+2026-08-28 · n=1006 · wt 0.1%
+ALP 29 · L/NP 22 · GRN 12 · ONP 28 · OTH 9
+YouGovPRELOADED
+2026-08-24 · n=1510 · wt 0.1%
+ALP 29 · L/NP 21 · GRN 12 · ONP 26 · IND 7 · OTH 5
+Roy MorganPRELOADED
+2026-08-23 · n=1508 · wt 0.1%
+ALP 27 · L/NP 21 · GRN 14 · ONP 27 · OTH 11
+DemosAUPRELOADED
+2026-08-20 · n=1562 · wt 0.1%
+ALP 26 · L/NP 25 · GRN 12 · ONP 24 · OTH 13
+Roy MorganPRELOADED
+2026-08-16 · n=1576 · wt 0.1%
+ALP 28.5 · L/NP 23.5 · GRN 12.5 · ONP 25 · OTH 10.5
+ResolvePRELOADED
+2026-08-15 · n=2256 · wt 0.1%
+ALP 28 · L/NP 23 · GRN 12 · ONP 26 · IND 7 · OTH 4
+YouGovPRELOADED
+2026-08-10 · n=1500 · wt 0.0%
+ALP 28 · L/NP 22 · GRN 12 · ONP 24 · IND 7 · OTH 7
+Roy MorganPRELOADED
+2026-08-09 · n=1647 · wt 0.0%
+ALP 25.5 · L/NP 22 · GRN 15.5 · ONP 26 · OTH 11
+NewspollPRELOADED
+2026-08-07 · n=1242 · wt 0.0%
+ALP 29 · L/NP 18 · GRN 14 · ONP 29 · OTH 10
+Roy MorganPRELOADED
+2026-08-02 · wt 0.0%
+ALP 28 · L/NP 24 · GRN 15 · ONP 24
+RedbridgePRELOADED
+2026-07-30 · wt 0.0%
+ALP 29 · L/NP 22 · GRN 10 · ONP 31
+YouGovPRELOADED
+2026-07-28 · wt 0.0%
+ALP 28 · L/NP 22 · GRN 13 · ONP 25
+EssentialPRELOADED
+2026-07-27 · wt 0.0%
+ALP 31 · L/NP 22 · GRN 12 · ONP 25
+Roy MorganPRELOADED
+2026-07-26 · wt 0.0%
+ALP 28 · L/NP 21 · GRN 14 · ONP 26
+Spectre StrategyPRELOADED
+2026-07-23 · wt 0.0%
+ALP 28 · L/NP 23 · GRN 12 · ONP 26
+Roy MorganPRELOADED
+2026-07-19 · wt 0.0%
+ALP 28 · L/NP 24 · GRN 14 · ONP 23
+NewspollPRELOADED
+2026-07-16 · wt 0.0%
+ALP 30 · L/NP 19 · GRN 12 · ONP 30
+YouGovPRELOADED
+2026-07-14 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 12 · ONP 26
+Roy MorganPRELOADED
+2026-07-12 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 13 · ONP 28
+Roy MorganPRELOADED
+2026-07-11 · wt 0.0%
+ALP 28 · L/NP 23 · GRN 12 · ONP 26
+DemosAUPRELOADED
+2026-07-08 · wt 0.0%
+ALP 26 · L/NP 21 · GRN 14 · ONP 29
+Roy MorganPRELOADED
+2026-07-05 · wt 0.0%
+ALP 28 · L/NP 22 · GRN 14 · ONP 23
+YouGovPRELOADED
+2026-06-30 · wt 0.0%
+ALP 29 · L/NP 17 · GRN 13 · ONP 30
+EssentialPRELOADED
+2026-06-29 · wt 0.0%
+ALP 30 · L/NP 23 · GRN 10 · ONP 26
+Roy MorganPRELOADED
+2026-06-28 · wt 0.0%
+ALP 28 · L/NP 22 · GRN 13 · ONP 26
+RedbridgePRELOADED
+2026-06-26 · wt 0.0%
+ALP 30 · L/NP 18 · GRN 14 · ONP 29
+NewspollPRELOADED
+2026-06-25 · wt 0.0%
+ALP 33 · L/NP 17 · GRN 13 · ONP 29
+Roy MorganPRELOADED
+2026-06-21 · wt 0.0%
+ALP 27 · L/NP 18 · GRN 14 · ONP 32
+DemosAUPRELOADED
+2026-06-18 · wt 0.0%
+ALP 27 · L/NP 18 · GRN 13 · ONP 30
+YouGovPRELOADED
+2026-06-16 · wt 0.0%
+ALP 26 · L/NP 21 · GRN 13 · ONP 28
+Roy MorganPRELOADED
+2026-06-15 · wt 0.0%
+ALP 28 · L/NP 17 · GRN 14 · ONP 30
+ResolvePRELOADED
+2026-06-13 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 12 · ONP 29
+Roy MorganPRELOADED
+2026-06-07 · wt 0.0%
+ALP 26 · L/NP 18 · GRN 16 · ONP 30
+NewspollPRELOADED
+2026-06-04 · wt 0.0%
+ALP 30 · L/NP 18 · GRN 11 · ONP 31
+YouGovPRELOADED
+2026-06-02 · wt 0.0%
+ALP 26 · L/NP 20 · GRN 13 · ONP 29
+Roy MorganPRELOADED
+2026-05-31 · wt 0.0%
+ALP 27 · L/NP 20 · GRN 14 · ONP 27
+RedbridgePRELOADED
+2026-05-28 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 12 · ONP 31
+Fox & HedgehogPRELOADED
+2026-05-26 · wt 0.0%
+ALP 29 · L/NP 25 · GRN 10 · ONP 27
+ACSPRELOADED
+2026-05-26 · wt 0.0%
+ALP 29 · L/NP 18 · GRN 10 · ONP 24
+EssentialPRELOADED
+2026-05-25 · wt 0.0%
+ALP 29 · L/NP 23 · GRN 11 · ONP 28
+Roy MorganPRELOADED
+2026-05-24 · wt 0.0%
+ALP 28 · L/NP 23 · GRN 14 · ONP 26
+DemosAUPRELOADED
+2026-05-20 · wt 0.0%
+ALP 26 · L/NP 23 · GRN 13 · ONP 28
+YouGovPRELOADED
+2026-05-19 · wt 0.0%
+ALP 28 · L/NP 23 · GRN 13 · ONP 25
+NewspollPRELOADED
+2026-05-17 · wt 0.0%
+ALP 31 · L/NP 20 · GRN 12 · ONP 27
+Roy MorganPRELOADED
+2026-05-17 · wt 0.0%
+ALP 30 · L/NP 24 · GRN 12 · ONP 25
+ResolvePRELOADED
+2026-05-16 · wt 0.0%
+ALP 29 · L/NP 23 · GRN 12 · ONP 24
+YouGovPRELOADED
+2026-05-16 · wt 0.0%
+ALP 30 · L/NP 19 · GRN 13 · ONP 26 · IND 5 · OTH 7
+FreshwaterPRELOADED
+2026-05-15 · wt 0.0%
+ALP 29 · L/NP 25 · GRN 11 · ONP 26
+Roy MorganPRELOADED
+2026-05-14 · wt 0.0%
+ALP 28.5 · L/NP 16.5 · GRN 11.5 · ONP 32
+RedbridgePRELOADED
+2026-05-14 · wt 0.0%
+ALP 31 · L/NP 21 · GRN 11 · ONP 28
+Wolf and SmithPRELOADED
+2026-05-13 · wt 0.0%
+ALP 30 · L/NP 24 · GRN 11 · ONP 22
+Roy MorganPRELOADED
+2026-05-13 · wt 0.0%
+ALP 28.5 · L/NP 16.5 · GRN 11.5 · ONP 32 · OTH 11.5
+Roy MorganPRELOADED
+2026-05-10 · wt 0.0%
+ALP 30.5 · L/NP 25 · GRN 11.5 · ONP 22
+YouGovPRELOADED
+2026-05-05 · wt 0.0%
+ALP 30 · L/NP 21 · GRN 14 · ONP 24
+Roy MorganPRELOADED
+2026-05-04 · wt 0.0%
+ALP 30.5 · L/NP 16.5 · GRN 11.5 · ONP 32 · OTH 11.5
+Roy MorganPRELOADED
+2026-05-03 · wt 0.0%
+ALP 29.5 · L/NP 24 · GRN 13 · ONP 21.5
+Roy MorganPRELOADED
+2026-05-01 · wt 0.0%
+ALP 30 · L/NP 23 · GRN 13 · ONP 21.5 · OTH 11.5
+RedbridgePRELOADED
+2026-04-30 · wt 0.0%
+ALP 31 · L/NP 22 · GRN 13 · ONP 27
+FreshwaterPRELOADED
+2026-04-30 · wt 0.0%
+ALP 32 · L/NP 23 · GRN 12 · ONP 25
+FreshwaterPRELOADED
+2026-04-30 · wt 0.0%
+ALP 32 · L/NP 23 · GRN 12 · ONP 25 · OTH 8
+FreshwaterPRELOADED
+2026-04-28 · wt 0.0%
+ALP 29 · L/NP 25 · GRN 11 · ONP 26 · OTH 9
+EssentialPRELOADED
+2026-04-27 · wt 0.0%
+ALP 30 · L/NP 24 · GRN 11 · ONP 25 · IND 7 · OTH 6
+RedbridgePRELOADED
+2026-04-27 · wt 0.0%
+ALP 31 · L/NP 22 · GRN 13 · ONP 27 · OTH 7
+EssentialPRELOADED
+2026-04-27 · wt 0.0%
+ALP 30 · L/NP 24 · GRN 11 · ONP 26 · OTH 9
+Roy MorganPRELOADED
+2026-04-27 · wt 0.0%
+ALP 30 · L/NP 22.5 · GRN 14 · ONP 22.5 · OTH 11
+Roy MorganPRELOADED
+2026-04-26 · wt 0.0%
+ALP 30 · L/NP 22.5 · GRN 14 · ONP 22.5 · IND 7 · OTH 7
+YouGovPRELOADED
+2026-04-21 · wt 0.0%
+ALP 27 · L/NP 21 · GRN 13 · ONP 27 · IND 7 · OTH 5
+ResolvePRELOADED
+2026-04-16 · wt 0.0%
+ALP 29 · L/NP 22 · GRN 12 · ONP 24 · IND 8 · OTH 5
+YouGovPRELOADED
+2026-04-14 · wt 0.0%
+ALP 30 · L/NP 21 · GRN 14 · ONP 24 · IND 5 · OTH 6
+YouGovPRELOADED
+2026-04-14 · wt 0.0%
+ALP 27 · L/NP 20 · GRN 14 · ONP 27 · IND 5 · OTH 7
+NewspollPRELOADED
+2026-04-13 · wt 0.0%
+ALP 31 · L/NP 20 · GRN 12 · ONP 27 · OTH 10
+Roy MorganPRELOADED
+2026-04-13 · wt 0.0%
+ALP 29.5 · L/NP 24 · GRN 11.5 · ONP 24.5 · OTH 10.5
+NewspollPRELOADED
+2026-04-13 · wt 0.0%
+ALP 31 · L/NP 31 · GRN 13 · ONP 24 · OTH 11
+ResolvePRELOADED
+2026-04-13 · wt 0.0%
+ALP 32 · L/NP 23 · GRN 12 · ONP 22 · IND 6 · OTH 5
+YouGovPRELOADED
+2026-04-07 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 12 · ONP 29 · IND 7 · OTH 5
+YouGovPRELOADED
+2026-03-31 · wt 0.0%
+ALP 30 · L/NP 20 · GRN 13 · ONP 25 · IND 6 · OTH 7
+NewspollPRELOADED
+2026-03-26 · wt 0.0%
+ALP 26 · L/NP 17.5 · GRN 15.5 · ONP 29.5 · OTH 11.5
+YouGovPRELOADED
+2026-03-19 · wt 0.0%
+ALP 30 · L/NP 18 · GRN 11 · ONP 31 · OTH 10
+YouGovPRELOADED
+2026-03-19 · wt 0.0%
+ALP 26 · L/NP 20 · GRN 13 · ONP 29 · IND 6 · OTH 6
+Roy MorganPRELOADED
+2026-03-01 · wt 0.0%
+ALP 27.5 · L/NP 23 · GRN 13.5 · ONP 25.5 · OTH 10.5
+RedbridgePRELOADED
+2026-02-24 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 12 · ONP 31 · OTH 9
+EssentialPRELOADED
+2026-02-22 · wt 0.0%
+ALP 29 · L/NP 25 · GRN 10 · ONP 27 · OTH 9
+Fox & HedgehogPRELOADED
+2026-02-19 · wt 0.0%
+ALP 27 · L/NP 20 · GRN 13.5 · ONP 27 · OTH 11.5
+ResolvePRELOADED
+2026-02-14 · wt 0.0%
+ALP 29 · L/NP 23 · GRN 12 · ONP 24 · IND 7 · OTH 5
+DemosAUPRELOADED
+2026-01-21 · wt 0.0%
+ALP 29 · L/NP 18 · GRN 11 · ONP 24 · IND 6 · OTH 6
+YouGovPRELOADED
+2026-01-16 · wt 0.0%
+ALP 28 · L/NP 20 · GRN 13 · ONP 25 · IND 5 · OTH 6
+ResolvePRELOADED
+2025-12-17 · wt 0.0%
+ALP 32 · L/NP 28 · GRN 12 · ONP 16 · IND 8 · OTH 4
+RedbridgePRELOADED
+2025-12-05 · wt 0.0%
+ALP 35 · L/NP 26 · GRN 13 · ONP 17 · OTH 9
+EssentialPRELOADED
+2025-12-03 · wt 0.0%
+ALP 34 · L/NP 26 · GRN 10 · ONP 17 · OTH 8
+ResolvePRELOADED
+2025-12-02 · wt 0.0%
+ALP 35 · L/NP 26 · GRN 11 · ONP 14 · IND 8 · OTH 6
+EssentialPRELOADED
+2025-11-19 · wt 0.0%
+ALP 36 · L/NP 27 · GRN 11 · ONP 15 · OTH 7
+NewspollPRELOADED
+2025-11-17 · wt 0.0%
+ALP 36 · L/NP 24 · GRN 13 · ONP 15 · OTH 12
+Roy MorganPRELOADED
+2025-11-14 · wt 0.0%
+ALP 32 · L/NP 27 · GRN 14 · ONP 16 · OTH 14
+Roy MorganPRELOADED
+2025-11-14 · wt 0.0%
+ALP 33 · L/NP 25 · GRN 13 · ONP 18 · OTH 12
+YouGovPRELOADED
+2025-11-12 · wt 0.0%
+ALP 34 · L/NP 26 · GRN 12 · ONP 18 · IND 5 · OTH 5
+ResolvePRELOADED
+2025-11-08 · wt 0.0%
+ALP 33 · L/NP 27 · GRN 14 · ONP 16 · OTH 8
+RedbridgePRELOADED
+2025-11-07 · wt 0.0%
+ALP 35 · L/NP 26 · GRN 10 · ONP 18 · OTH 11
+2025 electionPRELOADED
+2025-05-03 · wt 0.0%
+ALP 34.6 · L/NP 31.8 · GRN 12.2 · ONP 6.4 · IND 7.4 · OTH 7.6
+133 polls logged (133 preloaded, 0 added by you) · "wt" = share of the weighted aggregate
+
+Data. The reset button restores the actual 2025 federal election: Labor 34.6% first preference / 94 seats, Coalition 31.8% / 43, Greens 12.2% / 1, One Nation 6.4% / 0, Independents and others 14.9% / 13 seats (10 independents, Centre Alliance, Katter’s Australian Party), on a Labor two-party-preferred vote of 55.2%. Division-level first-preference and final-count results are the AEC’s 2025 results (via a public compilation of AEC data), on the 2025 boundaries.
+
+Polls. The preloaded rows are the polls that were already in the previous version of this tool, with pollster names tidied (for example “Yougov” and “roy morgan” now match “YouGov” and “Roy Morgan”) so the same-pollster weighting works. Many polls do not report Independents and Others separately, so a poll's unreported remainder is split between them in the 2025 proportion. The 2025 election result is kept in the list as a data point. The 28 polls from 3 August to 20 October 2026 were added from the Wikipedia opinion-polling table, Roy Morgan's own releases, The Conversation and The Poll Bludger. Where a pollster published Independents and Others separately they are entered separately; otherwise “Others” is split in the 2025 proportion. Roy Morgan's two-week polls (14–27 September, 28 September – 11 October) overlap its 14–20 September weekly poll, so they are treated as a cluster and weighted down. Quarterly MRP polls (for example DemosAU's 4 August – 19 September MRP: Labor 27, One Nation 26, Coalition 22, Greens 13) and state-level polls (such as the 2–8 October RedBridge Victorian poll) are left out. Polls published after 21 October are not included yet
+
+Methodology. Each division’s 2025 first preferences are scaled so that, weighted by votes, they match the national shares you set, then renormalised; a party’s vote moves more where it was already strong, and the leading independent in each division holds up better than other candidates. The count then eliminates the lowest candidate repeatedly and passes their votes on by party using flow rates calibrated to 2025 (Greens about 89% to Labor against the Coalition, One Nation about 75% to the Coalition against Labor, independents about 67% to Labor, minor parties about 41%). Because the model is rerun from each division’s real result, it can produce seats that a Labor-v-Coalition swing cannot: One Nation winning from second place on Coalition preferences, Greens winning on Labor preferences, or independents holding on. Each division is also nudged so that the 2025 result is reproduced exactly at the 2025 vote. It does not model candidates, campaigns, redistributions or turnout, and uniform-style swings are less reliable the further your inputs move from 2025. Treat it as a “what if” tool, not a forecast.
+
+Built as an interactive projection tool · not affiliated with the AEC or any political party

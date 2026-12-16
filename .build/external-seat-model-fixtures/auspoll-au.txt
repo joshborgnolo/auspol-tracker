@@ -1,0 +1,767 @@
+Home Page
+State Elections
+How the Model Works
+Contact
+
+Forecast last updated: 27 November 2026, 11:16pm
+
+Australian Federal Election Forecast
+Generated 28 November 2026 · 142 national polls · next election assumed 13 May 2028 · 20,000 simulations per scenario
+Multi-party — if held today
+Multi-party — 2028 forecast
+Classic ALP-v-Coalition 2PP
+The parliament
+76 - majority
+ALP 84
+GRN 1
+IND 12
+ONP 23
+LNP 30
+How to read this
+84
+ALP mean seats (75–92)
+30
+LNP mean seats (21–39)
+1
+GRN mean seats (0–3)
+23
+ONP mean seats (15–32)
+11
+IND mean seats (10–12)
+94%
+ALP majority
+0%
+One Nation majority
+6%
+Hung parliament
+More detail
+Seat count distributions (76 = majority)
+0
+20
+40
+60
+80
+100
+120
+0
+200
+400
+600
+800
+1000
+1200
+1400
+1600
+ALP
+LNP
+ONP
+seats
+simulations
+How to read this
+National primary votes: polls and model trends
+May 2025
+Jul 2025
+Sep 2025
+Nov 2025
+Jan 2026
+Mar 2026
+May 2026
+Jul 2026
+Sep 2026
+Nov 2026
+5
+10
+15
+20
+25
+30
+35
+40
+ALP
+LNP
+GRN
+ONP
+IND
+OTH
+primary vote %
+How to read this
+National two-party-preferred (ALP v Coalition)
+Apr 2025
+Jul 2025
+Oct 2025
+Jan 2026
+Apr 2026
+Jul 2026
+Oct 2026
+46
+48
+50
+52
+54
+56
+58
+Model trend
+DemosAU
+Essential
+Fox & Hedgehog
+Freshwater
+Newspoll
+RedBridge
+Resolve
+Roy Morgan
+Spectre Strategy
+Wolf & Smith
+YouGov
+2025 result
+ALP 2PP %
+How to read this
+Pollster house effects (pp lean to ALP on 2PP)
++2.2
++2.1
++1.4
++1.4
++1.2
++0.9
+-0.2
+-0.4
+-1.1
+-1.5
+-2.0
+−3
+−2
+−1
+0
+1
+2
+3
+Newspoll (7)
+Roy Morgan (53)
+DemosAU (3)
+Wolf & Smith (1)
+YouGov (24)
+Resolve (11)
+Freshwater (4)
+RedBridge (16)
+Spectre Strategy (5)
+Fox & Hedgehog (4)
+Essential (14)
+house effect (pp toward ALP)
+How to read this
+Battleground board
+Closest races first
+Best for Labor
+Best for One Nation
+Best for the Coalition
+Best for the crossbench
+Lindsay
+NSW
+LNP 37%
+La Trobe
+VIC
+ONP 39%
+Longman
+QLD
+ONP 45%
+Bullwinkel
+WA
+LNP 49%
+Solomon
+NT
+ALP 50%
+Bendigo
+VIC
+LNP 50%
+Hawke
+VIC
+ALP 50%
+Bowman
+QLD
+LNP 51%
+Lyne
+NSW
+LNP 53%
+Monash
+VIC
+LNP 53%
+Menzies
+VIC
+ALP 55%
+Forde
+QLD
+ALP 55%
+Canning
+WA
+LNP 57%
+Hume
+NSW
+LNP 57%
+Wide Bay
+QLD
+ONP 58%
+Gippsland
+VIC
+LNP 58%
+Dickson
+QLD
+ALP 59%
+Mitchell
+NSW
+LNP 59%
+Petrie
+QLD
+ALP 61%
+Dawson
+QLD
+LNP 61%
+Fairfax
+QLD
+LNP 62%
+Riverina
+NSW
+LNP 62%
+Deakin
+VIC
+ALP 63%
+Blair
+QLD
+ALP 63%
+Fadden
+QLD
+LNP 65%
+Nicholls
+VIC
+LNP 65%
+Hunter
+NSW
+ONP 66%
+O'Donoghue
+SA
+ONP 66%
+McEwen
+VIC
+ALP 67%
+Parkes
+NSW
+ONP 67%
+Flynn
+QLD
+ONP 67%
+Forrest
+WA
+LNP 68%
+Aston
+VIC
+ALP 69%
+Paterson
+NSW
+ALP 70%
+Berowra
+NSW
+LNP 71%
+Hinkler
+QLD
+ONP 71%
+Dunkley
+VIC
+ALP 72%
+Banks
+NSW
+ALP 72%
+Gilmore
+NSW
+ALP 73%
+Barker
+SA
+LNP 74%
+Page
+NSW
+LNP 74%
+Dobell
+NSW
+ALP 76%
+Leichhardt
+QLD
+ALP 76%
+Mallee
+VIC
+LNP 76%
+Fisher
+QLD
+LNP 76%
+Maranoa
+QLD
+LNP 77%
+Corio
+VIC
+ALP 78%
+Holt
+VIC
+ALP 78%
+Macquarie
+NSW
+ALP 78%
+Moore
+WA
+ALP 78%
+Hughes
+NSW
+ALP 79%
+McMahon
+NSW
+ALP 79%
+Brand
+WA
+ALP 80%
+McPherson
+QLD
+LNP 80%
+Melbourne
+VIC
+ALP 80%
+Cook
+NSW
+LNP 81%
+Shortland
+NSW
+ALP 81%
+Pearce
+WA
+ALP 81%
+Casey
+VIC
+LNP 81%
+Ryan
+QLD
+GRN 82%
+Whitlam
+NSW
+ALP 82%
+Groom
+QLD
+LNP 82%
+Capricornia
+QLD
+ONP 83%
+Cowper
+NSW
+LNP 83%
+Moncrieff
+QLD
+LNP 84%
+Bruce
+VIC
+ALP 85%
+Ballarat
+VIC
+ALP 85%
+Eden-Monaro
+NSW
+ALP 85%
+Gorton
+VIC
+ALP 86%
+O'Connor
+WA
+LNP 86%
+Bean
+ACT
+ALP 86%
+Durack
+WA
+LNP 86%
+Robertson
+NSW
+ALP 87%
+Chisholm
+VIC
+ALP 87%
+Wright
+QLD
+ONP 88%
+Calare
+NSW
+IND 88%
+Indi
+VIC
+IND 88%
+Griffith
+QLD
+ALP 89%
+Bonner
+QLD
+ALP 89%
+Braddon
+TAS
+ALP 89%
+Lingiari
+NT
+ALP 89%
+Brisbane
+QLD
+ALP 90%
+Corangamite
+VIC
+ALP 91%
+Spence
+SA
+ALP 91%
+Flinders
+VIC
+LNP 91%
+Lalor
+VIC
+ALP 91%
+Burt
+WA
+ALP 91%
+Scullin
+VIC
+ALP 91%
+Kooyong
+VIC
+IND 92%
+Macarthur
+NSW
+ALP 92%
+Macnamara
+VIC
+ALP 92%
+Fenner
+ACT
+ALP 93%
+Maribyrnong
+VIC
+ALP 94%
+Curtin
+WA
+IND 94%
+Richmond
+NSW
+ALP 94%
+Tangney
+WA
+ALP 95%
+Kennedy
+QLD
+IND 96%
+Calwell
+VIC
+ALP 96%
+Wills
+VIC
+ALP 96%
+Cunningham
+NSW
+ALP 96%
+Werriwa
+NSW
+ALP 96%
+Gellibrand
+VIC
+ALP 96%
+Herbert
+QLD
+LNP 97%
+Bass
+TAS
+ALP 97%
+Makin
+SA
+ALP 97%
+Canberra
+ACT
+ALP 97%
+Fowler
+NSW
+IND 97%
+Rankin
+QLD
+ALP 97%
+Mackellar
+NSW
+IND 97%
+Chifley
+NSW
+ALP 97%
+Hasluck
+WA
+ALP 97%
+Kingsford Smith
+NSW
+ALP 98%
+Mayo
+SA
+IND 98%
+Bradfield
+NSW
+IND 98%
+Fremantle
+WA
+ALP 98%
+Wannon
+VIC
+LNP 98%
+Lyons
+TAS
+ALP 98%
+Sturt
+SA
+ALP 98%
+Barton
+NSW
+ALP 98%
+Isaacs
+VIC
+ALP 98%
+Bennelong
+NSW
+ALP 98%
+Greenway
+NSW
+ALP 98%
+Hotham
+VIC
+ALP 98%
+Wentworth
+NSW
+IND 98%
+Jagajaga
+VIC
+ALP 99%
+New England
+NSW
+ONP 99%
+Kingston
+SA
+ALP 99%
+Swan
+WA
+ALP 99%
+Blaxland
+NSW
+ALP 99%
+Cowan
+WA
+ALP 99%
+Hindmarsh
+SA
+ALP 99%
+Oxley
+QLD
+ALP 99%
+Franklin
+TAS
+ALP 99%
+Perth
+WA
+ALP 99%
+Cooper
+VIC
+ALP 100%
+Farrer
+NSW
+ONP 100%
+Lilley
+QLD
+ALP 100%
+Newcastle
+NSW
+ALP 100%
+Parramatta
+NSW
+ALP 100%
+Clark
+TAS
+IND 100%
+Warringah
+NSW
+IND 100%
+Watson
+NSW
+ALP 100%
+Boothby
+SA
+ALP 100%
+Fraser
+VIC
+ALP 100%
+Reid
+NSW
+ALP 100%
+Adelaide
+SA
+ALP 100%
+Goldstein
+VIC
+LNP 100%
+Grayndler
+NSW
+ALP 100%
+Moreton
+QLD
+ALP 100%
+Sydney
+NSW
+ALP 100%
+How to read this
+Seat-by-seat win probabilities and most likely final two
+Seat	St	Held by	P(ALP)	P(LNP)	P(GRN)	P(ONP)	P(IND)	P(OTH)	Final two	freq	2CP
+Farrer	NSW	ONP	0%	0.5%	0%	99.5%	0%	0%	LNP v ONP	98%	35-65
+New England	NSW	ONP	0%	1.1%	0%	98.9%	0%	0%	LNP v ONP	99%	35-65
+Wright	QLD	LNP	2.3%	10.2%	0%	87.5%	0%	0%	ALP v ONP	82%	40-60
+Capricornia	QLD	LNP	4.1%	12.6%	0%	83.2%	0%	0%	ALP v ONP	81%	41-59
+Hinkler	QLD	LNP	7.2%	21.7%	0%	71.1%	0%	0%	ALP v ONP	74%	44-56
+Flynn	QLD	LNP	0.8%	31.9%	0%	67.3%	0%	0%	ALP v ONP	51%	41-59
+Parkes	NSW	NAT	0.4%	32.5%	0%	67.1%	0%	0%	LNP v ONP	72%	48-52
+O'Donoghue	SA	LIB	3.6%	30.2%	0%	66.1%	0%	0%	ALP v ONP	63%	43-57
+Hunter	NSW	ALP	34.5%	0%	0%	65.5%	0%	0%	ALP v ONP	100%	47-53
+Wide Bay	QLD	LNP	3%	39.4%	0%	57.6%	0%	0%	ALP v ONP	54%	43-57
+Hawke	VIC	ALP	50.4%	2.9%	0%	46.7%	0%	0%	ALP v ONP	91%	49-51
+Monash	VIC	LIB	0.8%	53.4%	0%	45.9%	0%	0%	LNP v ONP	42%	53-47
+Lyne	NSW	NAT	2.4%	52.9%	0%	44.7%	0%	0%	LNP v ONP	42%	53-47
+Longman	QLD	LNP	34.8%	20.5%	0%	44.6%	0%	0%	ALP v ONP	70%	48-52
+Gippsland	VIC	NAT	0%	57.9%	0%	42.1%	0%	0%	LNP v ONP	95%	51-49
+Forde	QLD	ALP	54.8%	5.1%	0%	40.2%	0%	0%	ALP v ONP	84%	50-50
+Canning	WA	LIB	3.4%	56.6%	0%	40.1%	0%	0%	ALP v LNP	39%	43-57
+Hume	NSW	LIB	3.6%	56.9%	0%	39.5%	0%	0%	ALP v LNP	42%	43-57
+La Trobe	VIC	LIB	23.2%	38.2%	0%	38.5%	0%	0%	ALP v ONP	54%	48-52
+Dawson	QLD	LNP	0.9%	61.2%	0%	37.9%	0%	0%	LNP v ONP	41%	54-46
+Riverina	NSW	NAT	0.2%	62.4%	0%	37.5%	0%	0%	LNP v ONP	80%	52-48
+Lindsay	NSW	LIB	26.8%	36.7%	0%	36.4%	0%	0%	ALP v ONP	54%	48-52
+Blair	QLD	ALP	63.2%	1.5%	0%	35.3%	0%	0%	ALP v ONP	91%	51-49
+Nicholls	VIC	NAT	0.1%	64.8%	0%	35.1%	0%	0%	LNP v ONP	73%	53-47
+Fadden	QLD	LNP	5.1%	64.6%	0%	30.3%	0%	0%	ALP v LNP	54%	44-56
+Fairfax	QLD	LNP	8%	62%	0%	29.9%	0%	0%	ALP v LNP	57%	44-56
+Forrest	WA	LIB	2.3%	68.1%	0%	29.6%	0%	0%	ALP v LNP	48%	42-58
+Paterson	NSW	ALP	69.6%	1.2%	0%	29.2%	0%	0%	ALP v ONP	89%	52-48
+Bullwinkel	WA	ALP	23.5%	48.5%	0%	28%	0%	0%	ALP v LNP	56%	47-53
+Barker	SA	LIB	0.8%	73.7%	0%	25.4%	0%	0%	ALP v LNP	42%	41-59
+Dobell	NSW	ALP	75.8%	0.2%	0%	24%	0%	0%	ALP v ONP	94%	53-47
+Mallee	VIC	NAT	0%	76.2%	0%	23.8%	0%	0%	LNP v ONP	88%	54-46
+Maranoa	QLD	LNP	0%	76.8%	0%	23.2%	0%	0%	LNP v ONP	97%	55-45
+McEwen	VIC	ALP	66.9%	10.5%	0%	22.6%	0%	0%	ALP v ONP	67%	52-48
+Bowman	QLD	LNP	27.1%	50.6%	0%	22.3%	0%	0%	ALP v LNP	63%	47-53
+Corio	VIC	ALP	77.7%	0%	0%	22.2%	0%	0%	ALP v ONP	96%	54-46
+Holt	VIC	ALP	77.8%	0.1%	0%	22.1%	0%	0%	ALP v ONP	95%	54-46
+Leichhardt	QLD	ALP	75.9%	2.4%	0%	21.7%	0%	0%	ALP v ONP	80%	53-47
+Macquarie	NSW	ALP	77.8%	0.5%	0%	21.7%	0%	0%	ALP v ONP	88%	54-46
+Dunkley	VIC	ALP	71.5%	7.2%	0%	21.3%	0%	0%	ALP v ONP	69%	52-48
+McMahon	NSW	ALP	79.3%	0.1%	0%	20.7%	0%	0%	ALP v ONP	94%	54-46
+Brand	WA	ALP	79.7%	0%	0%	20.3%	0%	0%	ALP v ONP	99%	55-45
+Shortland	NSW	ALP	80.6%	0%	0%	19.4%	0%	0%	ALP v ONP	95%	55-45
+Fisher	QLD	LNP	4.5%	76.3%	0%	19.2%	0%	0%	ALP v LNP	68%	44-56
+Page	NSW	NAT	7%	74.3%	0%	18.7%	0%	0%	ALP v LNP	61%	45-55
+Groom	QLD	LNP	0%	82%	0%	18%	0%	0%	LNP v ONP	81%	55-45
+Whitlam	NSW	ALP	81.6%	0.4%	0%	18%	0%	0%	ALP v ONP	86%	54-46
+Pearce	WA	ALP	80.9%	2%	0%	17.1%	0%	0%	ALP v ONP	79%	54-46
+Cowper	NSW	NAT	0%	83.4%	0%	16.6%	0%	0%	LNP v ONP	81%	54-46
+Bendigo	VIC	ALP	33.5%	50.4%	0%	16.1%	0%	0%	ALP v LNP	70%	48-52
+Bruce	VIC	ALP	84.7%	0%	0%	15.3%	0%	0%	ALP v ONP	96%	56-44
+Petrie	QLD	ALP	60.8%	24%	0%	15.2%	0%	0%	ALP v LNP	57%	51-49
+Casey	VIC	LIB	3.9%	81%	0%	15.1%	0%	0%	ALP v LNP	74%	43-57
+Ballarat	VIC	ALP	84.8%	0.3%	0%	14.9%	0%	0%	ALP v ONP	84%	55-45
+O'Connor	WA	LIB	0.1%	85.7%	0%	14.2%	0%	0%	LNP v ONP	64%	56-44
+Bean	ACT	ALP	86.2%	0%	0%	13.8%	0%	0%	ALP v ONP	91%	56-44
+Eden-Monaro	NSW	ALP	85.1%	1.1%	0%	13.8%	0%	0%	ALP v ONP	77%	54-46
+Gilmore	NSW	ALP	72.8%	13.7%	0%	13.5%	0%	0%	ALP v ONP	51%	52-48
+Durack	WA	LIB	0.2%	86.4%	0%	13.3%	0%	0%	LNP v ONP	53%	56-44
+Moncrieff	QLD	LNP	2.8%	84.1%	0%	13.1%	0%	0%	ALP v LNP	75%	43-57
+Robertson	NSW	ALP	86.6%	0.6%	0%	12.8%	0%	0%	ALP v ONP	80%	55-45
+Gorton	VIC	ALP	85.7%	1.6%	0%	12.6%	0%	0%	ALP v ONP	75%	55-45
+McPherson	QLD	LNP	8.1%	79.9%	0%	12%	0%	0%	ALP v LNP	81%	45-55
+Calare	NSW	IND	0%	0.5%	0%	11.8%	87.7%	0%	ONP v IND	86%	42-58
+Hughes	NSW	ALP	78.6%	10.2%	0%	11.3%	0%	0%	ALP v ONP	51%	53-47
+Indi	VIC	IND	0%	1.4%	0%	10.5%	88.2%	0%	ONP v IND	77%	42-58
+Berowra	NSW	LIB	19%	70.6%	0%	10.4%	0%	0%	ALP v LNP	83%	47-53
+Cook	NSW	LIB	9.8%	80.5%	0%	9.8%	0%	0%	ALP v LNP	84%	45-55
+Spence	SA	ALP	90.7%	0%	0%	9.3%	0%	0%	ALP v ONP	99%	59-41
+Lalor	VIC	ALP	91%	0.1%	0%	8.9%	0%	0%	ALP v ONP	86%	57-43
+Flinders	VIC	LIB	0.2%	91%	0%	8.8%	0%	0%	ALP v LNP	61%	40-60
+Burt	WA	ALP	91.3%	0%	0%	8.7%	0%	0%	ALP v ONP	97%	58-42
+Scullin	VIC	ALP	91.4%	0%	0%	8.6%	0%	0%	ALP v ONP	85%	57-43
+Braddon	TAS	ALP	89.2%	2.4%	0%	8.5%	0%	0%	ALP v ONP	63%	55-45
+Macarthur	NSW	ALP	91.6%	0%	0%	8.4%	0%	0%	ALP v ONP	96%	58-42
+Mitchell	NSW	LIB	32.6%	59.2%	0%	8.1%	0%	0%	ALP v LNP	84%	48-52
+Solomon	NT	ALP	49.6%	43.2%	0%	7.2%	0%	0%	ALP v LNP	81%	50-50
+Lingiari	NT	ALP	89.3%	3.6%	0%	7.1%	0%	0%	ALP v ONP	56%	55-45
+Fenner	ACT	ALP	93.2%	0%	0%	6.8%	0%	0%	ALP v ONP	97%	59-41
+Dickson	QLD	ALP	58.9%	34.5%	0%	6.6%	0%	0%	ALP v LNP	78%	51-49
+Maribyrnong	VIC	ALP	93.8%	0.3%	0%	5.9%	0%	0%	ALP v ONP	75%	58-42
+Banks	NSW	ALP	72.4%	21.9%	0%	5.7%	0%	0%	ALP v LNP	74%	52-48
+Kennedy	QLD	KAP	0%	0.1%	0%	4.3%	95.7%	0%	ONP v IND	87%	37-63
+Aston	VIC	ALP	69.2%	26.7%	0%	4.2%	0%	0%	ALP v LNP	81%	52-48
+Calwell	VIC	ALP	95.9%	0%	0%	4%	0%	0%	ALP v ONP	68%	57-43
+Cunningham	NSW	ALP	96.1%	0%	0%	3.9%	0%	0%	ALP v ONP	95%	61-39
+Gellibrand	VIC	ALP	96.4%	0%	0%	3.6%	0%	0%	ALP v ONP	80%	60-40
+Moore	WA	ALP	78%	18.6%	0%	3.4%	0%	0%	ALP v LNP	78%	53-47
+Makin	SA	ALP	96.7%	0%	0%	3.3%	0%	0%	ALP v ONP	96%	61-39
+Canberra	ACT	ALP	96.8%	0%	0%	3.2%	0%	0%	ALP v ONP	98%	62-38
+Herbert	QLD	LNP	0.3%	96.5%	0%	3.2%	0%	0%	ALP v LNP	81%	40-60
+Rankin	QLD	ALP	96.9%	0%	0%	3.1%	0%	0%	ALP v ONP	93%	61-39
+Chifley	NSW	ALP	97.1%	0%	0%	2.9%	0%	0%	ALP v ONP	89%	61-39
+Werriwa	NSW	ALP	96.2%	0.9%	0%	2.9%	0%	0%	ALP v ONP	54%	57-43
+Hasluck	WA	ALP	97.2%	0%	0%	2.8%	0%	0%	ALP v ONP	86%	60-40
+Bass	TAS	ALP	96.6%	0.7%	0%	2.7%	0%	0%	ALP v ONP	52%	58-42
+Deakin	VIC	ALP	63%	34.5%	0%	2.5%	0%	0%	ALP v LNP	90%	51-49
+Kingsford Smith	NSW	ALP	97.5%	0%	0%	2.5%	0%	0%	ALP v ONP	83%	61-39
+Fremantle	WA	ALP	97.7%	0%	0%	2.3%	0%	0%	ALP v ONP	81%	61-39
+Wannon	VIC	LIB	0%	97.7%	0%	2.3%	0%	0%	LNP v ONP	81%	62-38
+Lyons	TAS	ALP	97.8%	0.1%	0%	2.1%	0%	0%	ALP v ONP	73%	60-40
+Bonner	QLD	ALP	88.9%	9.1%	0%	2%	0%	0%	ALP v LNP	80%	55-45
+Barton	NSW	ALP	98.1%	0%	0%	1.9%	0%	0%	ALP v ONP	87%	62-38
+Isaacs	VIC	ALP	98.1%	0%	0%	1.9%	0%	0%	ALP v ONP	62%	60-40
+Richmond	NSW	ALP	94.4%	0.8%	2.8%	1.9%	0%	0%	ALP v ONP	73%	61-39
+Corangamite	VIC	ALP	90.7%	7.6%	0%	1.7%	0%	0%	ALP v LNP	78%	55-45
+Greenway	NSW	ALP	98.2%	0%	0%	1.7%	0%	0%	ALP v ONP	69%	60-40
+Hotham	VIC	ALP	98.3%	0%	0%	1.7%	0%	0%	ALP v ONP	70%	61-39
+Menzies	VIC	ALP	54.6%	44%	0%	1.4%	0%	0%	ALP v LNP	95%	50-50
+Jagajaga	VIC	ALP	98.5%	0.3%	0%	1.2%	0%	0%	ALP v LNP	57%	59-41
+Kingston	SA	ALP	99%	0%	0%	1%	0%	0%	ALP v ONP	98%	65-35
+Sturt	SA	ALP	97.9%	1.1%	0%	1%	0%	0%	ALP v LNP	69%	58-42
+Blaxland	NSW	ALP	99.1%	0%	0%	0.9%	0%	0%	ALP v ONP	82%	62-38
+Cowan	WA	ALP	99.1%	0.1%	0%	0.9%	0%	0%	ALP v ONP	61%	61-39
+Hindmarsh	SA	ALP	99.1%	0%	0%	0.9%	0%	0%	ALP v ONP	87%	64-36
+Swan	WA	ALP	99%	0.1%	0%	0.9%	0%	0%	ALP v LNP	52%	61-39
+Mayo	SA	CA	1.7%	0%	0%	0.8%	97.5%	0%	ONP v IND	63%	34-66
+Oxley	QLD	ALP	99.2%	0%	0%	0.8%	0%	0%	ALP v ONP	83%	64-36
+Tangney	WA	ALP	94.7%	4.5%	0%	0.8%	0%	0%	ALP v LNP	82%	56-44
+Mackellar	NSW	IND	0%	2.3%	0%	0.7%	97%	0%	LNP v IND	80%	38-62
+Franklin	TAS	ALP	99.4%	0%	0%	0.6%	0%	0%	ALP v ONP	76%	64-36
+Perth	WA	ALP	99.4%	0%	0%	0.6%	0%	0%	ALP v ONP	63%	63-37
+Bennelong	NSW	ALP	98.2%	1.3%	0%	0.5%	0%	0%	ALP v LNP	80%	58-42
+Chisholm	VIC	ALP	87.1%	12.4%	0%	0.5%	0%	0%	ALP v LNP	93%	54-46
+Lilley	QLD	ALP	99.5%	0%	0%	0.5%	0%	0%	ALP v LNP	54%	62-38
+Newcastle	NSW	ALP	99.5%	0%	0%	0.5%	0%	0%	ALP v ONP	88%	65-35
+Cooper	VIC	ALP	99.5%	0%	0.1%	0.4%	0%	0%	ALP v ONP	78%	65-35
+Parramatta	NSW	ALP	99.5%	0.1%	0%	0.4%	0%	0%	ALP v LNP	64%	60-40
+Watson	NSW	ALP	99.6%	0%	0%	0.4%	0%	0%	ALP v ONP	56%	63-37
+Fraser	VIC	ALP	99.7%	0%	0.1%	0.3%	0%	0%	ALP v ONP	75%	65-35
+Wentworth	NSW	CSA	0%	1.4%	0%	0.3%	98.3%	0%	LNP v IND	84%	36-64
+Boothby	SA	ALP	99.7%	0%	0%	0.2%	0%	0%	ALP v LNP	64%	63-37
+Bradfield	NSW	IND	0.2%	2%	0%	0.2%	97.7%	0%	LNP v IND	89%	37-63
+Macnamara	VIC	ALP	91.9%	4.1%	3.8%	0.2%	0%	0%	ALP v LNP	70%	60-40
+Reid	NSW	ALP	99.7%	0.1%	0%	0.2%	0%	0%	ALP v LNP	73%	61-39
+Adelaide	SA	ALP	99.9%	0%	0%	0.1%	0%	0%	ALP v ONP	76%	66-34
+Brisbane	QLD	ALP	90.1%	6.7%	3.1%	0.1%	0%	0%	ALP v LNP	82%	59-41
+Curtin	WA	IND	0%	6%	0%	0.1%	93.9%	0%	LNP v IND	96%	40-60
+Fowler	NSW	IND	3.1%	0%	0%	0.1%	96.8%	0%	ALP v IND	79%	38-62
+Goldstein	VIC	LIB	0%	99.9%	0%	0.1%	0%	0%	ALP v LNP	88%	36-64
+Kooyong	VIC	IND	0%	8.3%	0%	0.1%	91.5%	0%	LNP v IND	98%	41-59
+Ryan	QLD	GRN	16.5%	1.8%	81.6%	0.1%	0%	0%	LNP v GRN	68%	38-62
+Warringah	NSW	CSA	0%	0.3%	0%	0.1%	99.6%	0%	LNP v IND	82%	33-67
+Wills	VIC	ALP	96%	0%	3.9%	0.1%	0%	0%	ALP v GRN	84%	61-39
+Clark	TAS	IND	0.3%	0%	0%	0%	99.6%	0%	ALP v IND	72%	32-68
+Grayndler	NSW	ALP	100%	0%	0%	0%	0%	0%	ALP v GRN	58%	70-30
+Griffith	QLD	ALP	88.5%	1.5%	10%	0%	0%	0%	ALP v GRN	44%	63-37
+Melbourne	VIC	ALP	80%	0%	20%	0%	0%	0%	ALP v GRN	82%	57-43
+Moreton	QLD	ALP	100%	0%	0%	0%	0%	0%	ALP v LNP	64%	64-36
+Sydney	NSW	ALP	100%	0%	0%	0%	0%	0%	ALP v ONP	69%	70-30
+More detail
+Published MRP seat projections (for comparison)
+Source	Fieldwork	ALP	L/NP	ONP	GRN	IND+CA+KAP
+RedBridge/Accent MRP	29 Apr – 14 May 2026	76	12	53	0	9
+DemosAU MRP	13 Jan – 3 Mar 2026	83	9	52	1	5
+This model (held today)	—	84	30	23	1	11
+More detail
+About this forecast - how the data is collected and processed
+Sources: Wikipedia poll aggregation, AEC 2025 tally room (TPP, first preferences, state breakdowns). Multi-party model: Bayesian trends for each party's primary vote, projected seat primaries (donor-based swing + state poll tilts), full preference distribution per seat with a configurable flow matrix. Crossbench incumbents (teals/CSA, KAP, CA, ONP defectors) keep a personal vote with elevated volatility. Classic model: 2PP swing + Monte Carlo. A hobby model - probabilities are conditional on assumptions.

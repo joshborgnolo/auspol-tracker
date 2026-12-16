@@ -1,0 +1,93 @@
+{
+  "date": "2026-09-19",
+  "dateStart": "2026-08-04",
+  "published": "2026-10-12T08:57",
+  "pollster": "DemosAU (MRP)",
+  "client": "—",
+  "sample": 9740,
+  "alp": 27,
+  "lnp": 22,
+  "grn": 13,
+  "onp": 26,
+  "ind": 12,
+  "oth": null,
+  "tpp_alp": null,
+  "tpp_lnp": null,
+  "seats": {
+    "total": 150,
+    "basis": "2025 election",
+    "p": {
+      "alp": {
+        "est": 84,
+        "lo": 73,
+        "hi": 85,
+        "chg": -10
+      },
+      "lnp": {
+        "est": 34,
+        "lo": 25,
+        "hi": 44,
+        "chg": -9,
+        "note": "Nationals 4–11"
+      },
+      "onp": {
+        "est": 24,
+        "lo": 22,
+        "hi": 35,
+        "chg": 24
+      },
+      "grn": {
+        "est": 0,
+        "lo": 0,
+        "hi": 3,
+        "chg": -1
+      },
+      "oth": {
+        "est": 8,
+        "lo": 5,
+        "hi": 10,
+        "chg": -4
+      }
+    }
+  },
+  "url": "https://www.capitalbrief.com/newsletter/hanson-slips-in-latest-capital-brief-poll-9d5b141e-3f50-4e8b-80e2-c248274752bc/",
+  "releaseUrl": "https://demosau.com/news/new-mega-poll-shows-one-nation-losing-ground/",
+  "methodUrl": "https://demosau.com/wp-content/uploads/2026/10/DemosAU-Report-Aug-Sept-2026-MRP-Model-1.pdf",
+  "pref_flows": {
+    "onp_alp_lnp": 18,
+    "alp_onp": {
+      "inner": {
+        "lnp": 48,
+        "grn": 90,
+        "oth": 77
+      },
+      "outer": {
+        "lnp": 37,
+        "grn": 87,
+        "oth": 57
+      },
+      "regional": {
+        "lnp": 30,
+        "grn": 86,
+        "oth": 53
+      }
+    },
+    "lnp_onp": {
+      "inner": {
+        "alp": 82,
+        "grn": 88,
+        "oth": 78
+      },
+      "outer": {
+        "alp": 76,
+        "grn": 85,
+        "oth": 58
+      },
+      "regional": {
+        "alp": 72,
+        "grn": 87,
+        "oth": 61
+      }
+    }
+  }
+}

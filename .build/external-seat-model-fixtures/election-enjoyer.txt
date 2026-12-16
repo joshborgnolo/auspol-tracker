@@ -1,0 +1,299 @@
+Election Simulator
+PROJECTED SEATS · 76 FOR A MAJORITY
+1ST
+Anthony Albanese
+58
+SEATS −36
+25.1%
+PRIMARY −9.5
+2ND
+Pauline Hanson
+52
+SEATS +52
+25.8%
+PRIMARY +19.4
+3RD
+Angus Taylor
+27
+SEATS −16
+24.6%
+PRIMARY −7.2
+4TH
+Larissa Waters
+5
+SEATS +4
+13.6%
+PRIMARY +1.4
+5TH
+Robbie Katter
+KAP
+1
+SEATS ±0
+—
+PRIMARY
+NO NATIONAL POLLS
+Sydney
+Melbourne
+Brisbane
+Perth
+Adelaide
+Hobart
+Darwin
+Canberra
+Cairns
+Townsville
+Mackay
+Rockhampton
+Mount Isa
+Alice Springs
+Katherine
+Broome
+Port Hedland
+Geraldton
+Kalgoorlie
+Albany
+Broken Hill
+Longreach
+Ceduna
+Federal
+2 live
+Data Centre
+ALL COUNTRIES
+DARK
+ 520 DAYS 13:21:21 UNTIL THE LAST DATE FOR A HOUSE AND HALF-SENATE ELECTION · SAT MAY 20, 2028
+Australia
+Federal election
+Seat projection
+PROJECTION ON
+58OF 150
+Labor, largest party
+Hung · 18 short
+25.1% primary
+2025 Replay
+Explore the seats
+Build a scenario
+National Election Night
+MENU
+Support the project
+Election Enjoyer on Ko-fi
+GET AROUND
+All countries
+Take the tutorial
+CREDITS
+Leaders’ photographs
+Party logos
+Photographs and data
+Election Simulator
+Back
+Australian Federal Election
+SCENARIO
+Federal
+Data Centre
+ALL COUNTRIES
+?
+☾
+MENU
+×
+SCENARIOS
+Current Polling
+recency-weighted average
+One Nation Surge
+ONP 33 · ALP 24
+Coalition Recovery
+L/NP 30 · ALP 28
+2025 Repeat
+the real 2025 primaries
+Share Image
+Save this election
+Saved elections
+Back to Menu
+Reset All
+Dark Mode
+✦
+Background aura: off
+⚡
+Lite mode: off
+Background photo: GregTheBusker · CC BY 2.0 · credits
+Open Tutorial
+Party Leaders & History
+Methodology
+Quick Reference
+Support the project
+VoteHub · Australia Election Simulator v0.1
+PROJECTED
+2025 BASELINE
++ 1 MINOR PARTY
+AA
+Labor
+—
+0
+0.0%
+0 VOTES
+AT
+Coalition
+—
+0
+0.0%
+0 VOTES
+PH
+One Nation
+—
+0
+0.0%
+0 VOTES
+LW
+Greens
+—
+0
+0.0%
+0 VOTES
+OTH
+Others
+—
+0
+0.0%
+0 VOTES
+IND
+Independent
+—
+0
+0.0%
+0 VOTES
+RK
+Katter's Australian
+—
+0
+0.0%
+0 VOTES
+ALL SEATS
+BATTLEGROUND
+TOSSUPS
+KEY
+ALP
+L/NP
+ONP
+IND
+GRN
+KAP
+Flip
+−
++
+AUS
+FULL
+COMPACT
+NATIONAL CONTROLS
+SIM BASELINE
+Recency-weighted average
+ALP
+'25: 34.56
+L/NP
+'25: 31.82
+ONP
+'25: 6.40
+GRN
+'25: 12.20
+Oth
+'25: 15.01
+PREFERENCE FLOWS
+Poll-calibrated
+2025 flows
+One Nation's share of preferences is tuned so Labor v One Nation lands where the pollsters put it (53.5–46.5).
+Auto-balance by ideology
+Off · each other party loses the same %
+RESET TO POLLS
+SKIP TO PROJECTION
+PLAY
+READY
+0/150 declared
+½×
+·
+1
+2
+4
+·
+8×
+1×
+8min
+FORECAST
+ELECTIONSIMULATOR™
+·
+© 2026 @ELXMAPPING
+·
+V1.0
+Sydney
+Melbourne
+Brisbane
+Perth
+Adelaide
+Hobart
+Canberra
+Darwin
+Gold Coast
+Newcastle
+Wollongong
+Geelong
+Townsville
+Cairns
+Toowoomba
+Launceston
+Ballarat
+Bendigo
+Albury
+Mackay
+Rockhampton
+Alice Springs
+Kalgoorlie
+Broome
+Coral Sea
+Tasman Sea
+Indian Ocean
+Great Australian Bight
+Gulf of Carpentaria
+Timor Sea
+Bass Strait
+ FORECAST
+☰ SEATS
+■ POLLS
+DECISION DESK
+AWAITING RESULTS
+⏱
+No declarations yet
+Hit PLAY to start election night. Polls close at 6pm local time: the eastern states and the ACT count first, South Australia and the Northern Territory half an hour later, and Western Australia two hours after the east.
+PROJECTION
+PROJECTED LARGEST PARTY
+AWAITING
+—
+HIT PLAY, DRAG A POLLING SLIDER, OR APPLY A POLL TO PROJECT A WINNER.
+CHANCE OF MAJORITY
+VERY LIKELY
+LIKELY
+LEAN
+TOSSUP
+LEAN
+LIKELY
+VERY LIKELY
+Toss-up
+AWAITING RESULTS
+Awaiting results — every seat starts undeclared.
+PER-STATE TALLY
+New South Wales
+leader: ALP 0 / 46
+Victoria
+leader: ALP 0 / 38
+Queensland
+leader: ALP 0 / 30
+Western Australia
+leader: ALP 0 / 16
+South Australia
+leader: ALP 0 / 10
+Tasmania
+leader: ALP 0 / 5
+Australian Capital Territory
+leader: ALP 0 / 3
+Northern Territory
+leader: ALP 0 / 2
+SWING REQUIRED
+How many extra points of first-preference vote each party needs from the current projection to hit its next milestone.
+VOTEHUB.COM
+ELECTIONSIMULATOR™ · © 2026 @ELXMAPPING
+Press ? for keyboard shortcuts · 1/2/3 to switch tabs

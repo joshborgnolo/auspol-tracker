@@ -1,0 +1,97 @@
+Skip to content
+Polls Down Under
+POLL AGGREGATOR
+Home
+Maps
+Polling
+Districts
+Articles
+LIVE PROJECTION
+Election Map
+
+Real electorate boundaries or a hex-cartogram, seat by seat.
+
+Work in progress. The 2028 federal projection is still being built, so expect these numbers to change after the Victorian state election on 28 November 2026.
+
+29
+ALP
+65
+11 to win
+range 49–81
+67 seats favored on the map now
+NEW
+ONP
+38
+38 to win
+range 25–54
+43 seats favored on the map now
+12
+LNP
+31
+45 to win
+range 19–48
+30 seats favored on the map now
+4
+GRN
+5
+71 to win
+range 2–9
+4 seats favored on the map now
+NEW
+CSA
+1
+75 to win
+range 0–2
+0 seats favored on the map now
+6
+IND
+4
+ 
+range 0–12
+4 seats favored on the map now
+
+Totals are the simulation's median outcome. Each hex is colored by that seat's own most likely winner, so counting hexes won't add up to the totals above — see the range under each card.
+
+2028 Projection
+2025 GE
+2022 GE
+Hex
+Geographic
+Scroll or pinch to zoom · drag to pan
+Reset view
+
+Split seats are close races (favorite under 50%) — the bottom color is the runner-up party.
+
+BUILD YOUR OWN
+Coalition Builder
+
+Select two or more parties to see if they could govern together.
+
+0/ 150
+Select parties below
+Labor
+65
+Coalition
+31
+Greens
+5
+One Nation
+38
+Community Strong Australia
+1
+Centre Alliance
+1
+Katter's Australian Party
+1
+Independents
+4
+
+Simplified tool: a shared seat count isn't the same as a governing agreement, and independents (IND) don't vote as a single bloc.
+
+EXPLORE
+Maps
+Polling
+Districts
+Articles
+© 2026 Polls Down Under
+Independent seat-by-seat projections, built from our own poll-of-polls.

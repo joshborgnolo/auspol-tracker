@@ -57,6 +57,7 @@ on:
       - coverage-check
       - prediction-refresh
       - seat-model-refresh
+      - external-models-update
       - card-watch
       - np-score
     types: [completed]
@@ -129,6 +130,7 @@ jobs:
             coverage-check)     HP=.build/coverage-doctor-repair-prompt.md ;;
             prediction-refresh) HP=.build/prediction-repair-prompt.md ;;
             seat-model-refresh) HP=.build/seat-model-repair-prompt.md ;;
+            external-models-update) HP=.build/external-models-repair-prompt.md ;;
             card-watch)         HP=.build/card-repair-prompt.md ;;
             *)                  HP="" ;;
           esac

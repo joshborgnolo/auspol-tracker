@@ -1,0 +1,57 @@
+Election Forecasts
+Australia 2028
+AU states
+UK 2029
+Canada 2029
+US 2028
+Australia 2028 Federal Election Forecast
+
+Changes shown are relative to the 2025 election result.
+
+PARTY	SEATS	CHANGE	VOTES	CHANGE
+Labor	70	-24	24.2%	-10.3%
+Coalition	49	+6	25.6%	-6.2%
+One Nation	9	+9	25.5%	+19%
+Green	7	+6	14.4%	+2.2%
+Other	15	+3	10.3%	-4.7%
+Two-Party Preferred
+ALP/LNP/ONP 3PP
+40.5
+29.4
+30.1
+ALP vs LNP
+50.6
+49.4
+ALP vs ONP
+53.4
+46.6
+Primary Vote Trend
+Two-Party Preferred Trend
+Electorate Map
+Find Your Electorate
+Seats Changing Hands (31)
+🔵 Coalition gains (12 seats)
+
+From Labor (11): Aston, Banks, Bendigo, Bullwinkel, Deakin, Gilmore, Hughes, Menzies, Moore, Petrie, Solomon
+
+From Independent (1): Bradfield
+
+🟠 One Nation gains (9 seats)
+
+5 in QLD, 4 in NSW
+
+From Labor (5): Blair, Forde, Hunter, Paterson, Whitlam
+
+From Coalition (4): Capricornia, Longman, Parkes, Wright
+
+🟢 Green gains (6 seats)
+
+From Labor (6): Brisbane, Griffith, Macnamara, Melbourne, Richmond, Wills
+
+🟣 Independent gains (4 seats)
+
+From Labor (2): Bean, Fremantle
+
+From Coalition (2): Goldstein, Monash
+
+Updated daily at 7pm AEST/AEDT

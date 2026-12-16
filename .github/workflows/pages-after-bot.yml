@@ -33,6 +33,7 @@ on:
       - sampleeff-update
       - schedule-tune
       - seat-model-refresh
+      - external-models-update
       - secnewgate-update
       - spectre-update
       - vic-watch

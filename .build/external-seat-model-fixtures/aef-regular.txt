@@ -1,0 +1,495 @@
+Skip to main content
+Forecasts
+Guide
+Glossary
+Methods
+Commentary
+About
+Elections
+Victoria
+New South Wales
+Federal
+Past Elections
+Modes
+Outlook
+Nowcast
+Archives
+Forecast: 2028fed
+2028 Federal Election - General Forecast
+Last updated at 2026-12-16 08:01:53 because of: Redbridge/Accent MRP
+This is an outlook report for the 2028 Federal Election. It shows a range of possibilities for how the election might play out when it is held. As there is a long time from this outlook to the election, the display is designed to emphasise the uncertainty of the outcome and the range of possible outcomes. For an estimate of how the election would appear if held now, see the nowcast.
+
+This report is based on publicly available election, polling, and candidate information, and is this site's best guess as to the probability of eventual election results based on this information. For more information on how these forecasts are constructed, check the forecast guide, the methods page or the source code on Github.
+
+ icons below can be clicked for explanations of what each part of the report means.
+ icons mark parts of the report that are included for completeness but should be interpreted with caution - click the icons to read the warning.
+
+Vote Totals 
+Two-party-preferred votes 
+ALP
+44.8%
+-
+50.6%
+-
+57.5%
+L–NC
+42.5%
+-
+49.4%
+-
+55.2%
+First preference votes 
+ Combine Liberal–National Coalition vote totals
+L–NC
+17.2%
+-
+27.0%
+-
+35.3%
+ALP
+19.7%
+-
+26.6%
+-
+34.4%
+ON
+7.8%
+-
+18.7%
+-
+33.0%
+OTH
+8.3%
+-
+13.9%
+-
+23.8%
+GRN
+8.8%
+-
+12.3%
+-
+16.8%
+Estimated past voting trend 
+Party: ALP two-party preferred
+Polls: Calculated two-party
+2025-06-03
+2025-09-01
+2025-11-30
+2026-02-28
+2026-05-29
+2026-08-27
+2026-12-12
+44
+46
+48
+50
+52
+54
+56
+58
+60
+62
+Seat Totals 
+Seats required for a majority: 76
+ Combine Liberal–National Coalition seat totals
+ALP
+31
+-
+65
+-
+92
+L–NC
+14
+-
+46
+-
+76
+ON
+1
+-
+15
+-
+70
+IND
+3
+-
+9
+-
+24
+GRN
+0
+-
+4
+-
+12
+KAP
+0
+-
+1
+-
+1
+CA
+0
+-
+1
+-
+1
+???
+0
+-
+0
+-
+4
+UAP
+0
+-
+0
+-
+0
+Formation of Government 
+ALP is less likely than not to have a clear path to government (38.1%) 
+Show detail ▼
+L–NC is moderately unlikely to have a clear path to government (22.5%) 
+Show detail ▼
+ON is very unlikely to have a majority (4.0%)
+Any other party is extremely unlikely to have a clear path to government (0.4%) 
+Show detail ▼
+It is less likely than not that there will be no clear winner in the parliament (35.0%) 
+Show detail ▼
+27.9%
+10.2%
+23.3%
+5.9%
+4%
+4.8%
+17.2%
+5.4%
+ALP majority
+ALP minority
+ALP most seats
+Exact ties
+Any other party leads
+ON most seats
+ON majority
+L–NC most seats
+L–NC minority
+L–NC majority
+Forecast History 
+Display: Formation of government
+2025-10-01
+2026-01-01
+2026-04-01
+2026-07-01
+2026-10-01
+0%
+20%
+40%
+60%
+80%
+100%
+Seats  
+Sort by: Competitiveness
+Filter: All seats
+Forde - ALP 1.8%
+▼more  |  »full detail
+Bullwinkel - ALP 0.5%
+▼more  |  »full detail
+Ryan - GRN 3.3%
+▼more  |  »full detail
+Richmond - ALP 10.0%
+▼more  |  »full detail
+Macnamara - ALP 11.8%
+▼more  |  »full detail
+Gilmore - ALP 5.1%
+▼more  |  »full detail
+Paterson - ALP 6.9%
+▼more  |  »full detail
+Hawke - ALP 7.6%
+▼more  |  »full detail
+McEwen - ALP 4.8%
+▼more  |  »full detail
+Bendigo - ALP 1.4%
+▼more  |  »full detail
+Moore - ALP 2.9%
+▼more  |  »full detail
+Leichhardt - ALP 6.1%
+▼more  |  »full detail
+Braddon - ALP 7.2%
+▼more  |  »full detail
+Brisbane - ALP 9.0%
+▼more  |  »full detail
+Banks - ALP 2.4%
+▼more  |  »full detail
+Longman - LNP 0.1%
+▼more  |  »full detail
+Solomon - ALP 1.3%
+▼more  |  »full detail
+Wide Bay - LNP 7.6%
+▼more  |  »full detail
+Hughes - ALP 3.1%
+▼more  |  »full detail
+Griffith - ALP 15.9%
+▼more  |  »full detail
+Chisholm - ALP 5.7%
+▼more  |  »full detail
+Deakin - ALP 2.8%
+▼more  |  »full detail
+Bradfield - IND 0.0%
+▼more  |  »full detail
+Pearce - ALP 6.4%
+▼more  |  »full detail
+Hinkler - LNP 6.3%
+▼more  |  »full detail
+Dobell - ALP 9.4%
+▼more  |  »full detail
+Petrie - ALP 1.2%
+▼more  |  »full detail
+Whitlam - ALP 6.3%
+▼more  |  »full detail
+Monash - LIB 4.1%
+▼more  |  »full detail
+Wills - ALP 30.9%
+▼more  |  »full detail
+Macquarie - ALP 7.7%
+▼more  |  »full detail
+Cowper - NAT 2.5%
+▼more  |  »full detail
+Parkes - NAT 13.0%
+▼more  |  »full detail
+Capricornia - LNP 5.8%
+▼more  |  »full detail
+Lingiari - ALP 8.1%
+▼more  |  »full detail
+Forrest - LIB 2.2%
+▼more  |  »full detail
+O'Connor - LIB 13.3%
+▼more  |  »full detail
+Lyne - NAT 9.8%
+▼more  |  »full detail
+Blair - ALP 5.7%
+▼more  |  »full detail
+Bonner - ALP 5.0%
+▼more  |  »full detail
+Curtin - IND 3.3%
+▼more  |  »full detail
+Dickson - ALP 6.0%
+▼more  |  »full detail
+Dawson - LNP 11.8%
+▼more  |  »full detail
+Dunkley - ALP 7.1%
+▼more  |  »full detail
+Mayo - CA 14.9%
+▼more  |  »full detail
+Eden-Monaro - ALP 7.2%
+▼more  |  »full detail
+Durack - LIB 10.1%
+▼more  |  »full detail
+Flynn - LNP 10.2%
+▼more  |  »full detail
+Werriwa - ALP 6.8%
+▼more  |  »full detail
+Bean - ALP 19.4%
+▼more  |  »full detail
+Maranoa - LNP 24.0%
+▼more  |  »full detail
+Shortland - ALP 11.5%
+▼more  |  »full detail
+Fremantle - ALP 18.7%
+▼more  |  »full detail
+Hume - LIB 8.1%
+▼more  |  »full detail
+Wright - LNP 8.0%
+▼more  |  »full detail
+Bass - ALP 8.3%
+▼more  |  »full detail
+Corangamite - ALP 8.1%
+▼more  |  »full detail
+O'Donoghue - LIB 4.6%
+▼more  |  »full detail
+Spence - ALP 15.2%
+▼more  |  »full detail
+Kooyong - IND 0.7%
+▼more  |  »full detail
+Aston - ALP 3.4%
+▼more  |  »full detail
+Menzies - ALP 1.1%
+▼more  |  »full detail
+Robertson - ALP 9.4%
+▼more  |  »full detail
+Sturt - ALP 6.6%
+▼more  |  »full detail
+Tangney - ALP 7.0%
+▼more  |  »full detail
+Gorton - ALP 10.3%
+▼more  |  »full detail
+Riverina - NAT 12.6%
+▼more  |  »full detail
+Groom - LNP 13.4%
+▼more  |  »full detail
+Lindsay - LIB 2.8%
+▼more  |  »full detail
+Calare - IND 6.8%
+▼more  |  »full detail
+Fairfax - LNP 3.2%
+▼more  |  »full detail
+Fowler - IND 2.7%
+▼more  |  »full detail
+Lyons - ALP 12.7%
+▼more  |  »full detail
+Fisher - LNP 6.0%
+▼more  |  »full detail
+Hunter - ALP 9.5%
+▼more  |  »full detail
+Calwell - ALP 14.7%
+▼more  |  »full detail
+Canning - LIB 6.6%
+▼more  |  »full detail
+La Trobe - LIB 2.1%
+▼more  |  »full detail
+McMahon - ALP 9.0%
+▼more  |  »full detail
+Holt - ALP 14.0%
+▼more  |  »full detail
+Maribyrnong - ALP 12.6%
+▼more  |  »full detail
+Gippsland - NAT 19.4%
+▼more  |  »full detail
+Melbourne - ALP 24.0%
+▼more  |  »full detail
+Wentworth - IND 8.3%
+▼more  |  »full detail
+Brand - ALP 16.9%
+▼more  |  »full detail
+Bennelong - ALP 9.3%
+▼more  |  »full detail
+Nicholls - NAT 14.4%
+▼more  |  »full detail
+Corio - ALP 13.2%
+▼more  |  »full detail
+Mackellar - IND 5.7%
+▼more  |  »full detail
+Barker - LIB 12.7%
+▼more  |  »full detail
+Cooper - ALP 28.5%
+▼more  |  »full detail
+Bowman - LNP 2.4%
+▼more  |  »full detail
+Indi - IND 8.6%
+▼more  |  »full detail
+Fadden - LNP 6.9%
+▼more  |  »full detail
+Ballarat - ALP 10.7%
+▼more  |  »full detail
+Perth - ALP 16.5%
+▼more  |  »full detail
+Mallee - NAT 19.0%
+▼more  |  »full detail
+Scullin - ALP 14.3%
+▼more  |  »full detail
+Lalor - ALP 13.2%
+▼more  |  »full detail
+Macarthur - ALP 15.6%
+▼more  |  »full detail
+Wannon - LIB 10.9%
+▼more  |  »full detail
+Farrer - ON 0.0%
+▼more  |  »full detail
+Casey - LIB 2.9%
+▼more  |  »full detail
+Bruce - ALP 14.6%
+▼more  |  »full detail
+Cunningham - ALP 17.5%
+▼more  |  »full detail
+Kennedy - KAP 15.8%
+▼more  |  »full detail
+Boothby - ALP 11.1%
+▼more  |  »full detail
+Burt - ALP 15.7%
+▼more  |  »full detail
+Franklin - ALP 18.7%
+▼more  |  »full detail
+Page - NAT 9.3%
+▼more  |  »full detail
+Clark - IND 20.4%
+▼more  |  »full detail
+Warringah - IND 11.2%
+▼more  |  »full detail
+Goldstein - LIB 4.0%
+▼more  |  »full detail
+McPherson - LNP 4.4%
+▼more  |  »full detail
+Moncrieff - LNP 8.8%
+▼more  |  »full detail
+Berowra - LIB 1.6%
+▼more  |  »full detail
+Fraser - ALP 22.0%
+▼more  |  »full detail
+New England - ON 0.0%
+▼more  |  »full detail
+Reid - ALP 12.0%
+▼more  |  »full detail
+Newcastle - ALP 20.8%
+▼more  |  »full detail
+Flinders - LIB 4.8%
+▼more  |  »full detail
+Moreton - ALP 16.1%
+▼more  |  »full detail
+Jagajaga - ALP 12.9%
+▼more  |  »full detail
+Herbert - LNP 13.4%
+▼more  |  »full detail
+Blaxland - ALP 21.9%
+▼more  |  »full detail
+Swan - ALP 14.0%
+▼more  |  »full detail
+Gellibrand - ALP 15.1%
+▼more  |  »full detail
+Parramatta - ALP 12.6%
+▼more  |  »full detail
+Mitchell - LIB 3.8%
+▼more  |  »full detail
+Cook - LIB 7.2%
+▼more  |  »full detail
+Hasluck - ALP 16.0%
+▼more  |  »full detail
+Greenway - ALP 13.8%
+▼more  |  »full detail
+Grayndler - ALP 30.2%
+▼more  |  »full detail
+Cowan - ALP 13.6%
+▼more  |  »full detail
+Chifley - ALP 19.8%
+▼more  |  »full detail
+Makin - ALP 15.3%
+▼more  |  »full detail
+Isaacs - ALP 14.3%
+▼more  |  »full detail
+Rankin - ALP 15.6%
+▼more  |  »full detail
+Lilley - ALP 14.5%
+▼more  |  »full detail
+Watson - ALP 22.9%
+▼more  |  »full detail
+Adelaide - ALP 19.1%
+▼more  |  »full detail
+Hotham - ALP 16.9%
+▼more  |  »full detail
+Barton - ALP 16.0%
+▼more  |  »full detail
+Hindmarsh - ALP 16.4%
+▼more  |  »full detail
+Kingsford Smith - ALP 17.2%
+▼more  |  »full detail
+Oxley - ALP 19.2%
+▼more  |  »full detail
+Kingston - ALP 20.7%
+▼more  |  »full detail
+Canberra - ALP 26.4%
+▼more  |  »full detail
+Sydney - ALP 28.1%
+▼more  |  »full detail
+Fenner - ALP 22.1%
+▼more  |  »full detail
+Copyright ©2026 Australian Election Forecasts. Give attribution for ideas from the site. Not financial advice. Support the site.
+0%

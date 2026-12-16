@@ -1,0 +1,551 @@
+←
+Earth Elects
+28
+28
+Australia Next Federal Election: electoral projection model
+House and Senate projections from the current polls, with the pendulum, preference flows, a Swing Lab and a political compass.
+House
+Pendulum
+Senate
+Parliament
+Over time
+Vic 2026
+Compass
+|
+Swing lab
+Preference flows
+Methodology
+WEIGHTED POLL AVERAGE
+Average last changed 16 Dec, 10:00 am AEDT: YouGov (8–15 Dec)
+GRN 14.27
+ALP 24.57
+L/NP 25.30
+ONP 26.07
+OTH 9.79
+Polls used and weights
+Uniform
+Logit
+Proportional
+Poll average ON
+Reset to 2025 result
+Show House now
+Reset to non-manual edits
+Export to YAPMS
+House of Representatives
+A projection of the next Australian federal election across all 150 divisions, on notional 2026 boundaries. Zero swing reproduces every published 2025 result exactly. Move anything in the Swing Lab or the Preference flows chart and the model recounts every division from primaries. Full method, sources and limitations in the Methodology tab.
+7
++6
+Greens
+%
+▲
+▼
+Seats:
++6
+Primary:
++2.07%
+3
+-7
+Independent
+%
+▲
+▼
+Seats:
+-7
+Primary:
+-2.37%
+56
+-38
+Labor
+%
+▲
+▼
+Seats:
+-38
+Primary:
+-9.99%
+1
++1
+CSA
+%
+▲
+▼
+Seats:
++1
+Primary:
+-0.19%
+1
+0
+CA
+%
+▲
+▼
+Seats:
+0
+Primary:
+-0.09%
+56
++13
+Coalition
+%
+▲
+▼
+Seats:
++13
+Primary:
+-6.50%
+30
++12
+Liberal
+%
+▲
+▼
+-4.23%
+15
+-1
+LNP
+%
+▲
+▼
+-1.45%
+1
++1
+CLP
+%
+▲
+▼
+-0.05%
+10
++1
+Nationals
+%
+▲
+▼
+-0.78%
+1
+0
+KAP
+%
+▲
+▼
+Seats:
+0
+Primary:
+-0.12%
+25
++25
+ONP
+%
+▲
+▼
+Seats:
++25
+Primary:
++19.67%
+0
+0
+Other
+%
+▲
+▼
+Seats:
+0
+Primary:
+-2.47%
+76
+Majority
+of 150
+ 
+ 
+NATIONAL TPPS
+Coalition vs Labor
+54.18% Coalition
+Labor 45.82%
+Change since 2025: Coalition +9.41% · Labor -9.41%
+Vote-weighted 150-seat TPP; 2026 redistribution adjusted
+Labor vs ONP
+49.79% Labor
+ONP 50.21%
+Change since 2025: Labor -12.57% · ONP +12.57%
+Vote-weighted 150-seat hypothetical TPP; redistribution adjusted
+ONP vs Coalition
+38.16% ONP
+Coalition 61.84%
+Change since 2025: ONP +15.28% · Coalition -15.28%
+Vote-weighted 150-seat hypothetical TPP; redistribution adjusted
+Coalition builder
+Click parties in the bar
+0 seats selected
+76 short of a majority
+Current gov: Labor · 56
+Clear
+Cartogram
+Map
+Find seat:
+Click a party card, then seats on the map, to set them by hand.
++
+−
+100%
+Adela
+Aston
+Balla
+Bank
+Barke
+Barto
+Bass
+Bean
+Bendi
+Benne
+Berow
+Blair
+Blaxl
+Bonn
+Booth
+Bowma
+Bradd
+Bradf
+Brand
+Brisb
+Bruce
+Bullw
+Burt
+Calar
+Calwe
+Canbe
+Canni
+Capri
+Casey
+Chifl
+Chish
+Clark
+Cook
+Coope
+Coran
+Corio
+Cowan
+Cowpe
+Cunni
+Curti
+Dawso
+Deaki
+Dicks
+Dobel
+Dunkl
+Durac
+Ede-
+Fadde
+Fairf
+Far**
+Fenne
+Fishe
+Flind
+Flynn
+Ford
+Forre
+Fowle
+Frank
+Frase
+Frema
+Gelli
+Gilm
+Gipps
+Golds
+Gorto
+Grayn
+Green
+O’Don
+Griff
+Groom
+Haslu
+Haw
+Herbe
+Hindm
+Hinkl
+Holt
+Hotha
+Hugh
+Hume
+Hunt
+Indi
+Isaac
+Jagaj
+Kenne
+KSmth
+Kings
+Kooy
+La Tr
+Lalor
+Leich
+Lille
+Linds
+Lingi
+Long
+Lyne
+Lyons
+Macar
+Macke
+Macn
+Macq
+Makin
+Malle
+Maran
+Marib
+Mayo
+McEw
+McMah
+McPhe
+Melb
+Menzi
+Mitch
+Monas
+Moncr
+Moor
+Moret
+NewE*
+Newca
+Nicho
+O'Con
+Oxley
+Page
+Parke
+Parra
+Pater
+Pear
+Perth
+Petri
+Ranki
+Reid
+Rich
+River
+Rober
+Ryan
+Scull
+Short
+Solo
+Spenc
+Sturt
+Swan
+Sydne
+Tangn
+Wanno
+Warri
+Watso
+Went
+Werri
+Whitl
+Wide
+Wills
+Wrig
+NSW
+VIC
+WA
+NT
+ACT
+TAS
+SA
+QLD
+28
+28
+HOUSE SEATS BY STATE AND TERRITORY
+New South Wales
+46 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+18 -10
+25.45% -9.74
+Coalition
+17 +5
+25.48% -6.04
+ONP
+7 +7
+25.43% +19.40
+Greens
+1 +1
+13.07% +2.01
+Independent
+2 -4
+5.15% -2.79
+CSA
+1 +1
+1.17% -0.62
+Other
+0 0
+4.25% -2.22
+Victoria
+38 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+17 -10
+24.11% -9.84
+Coalition
+14 +5
+25.76% -6.44
+ONP
+4 +4
+24.49% +18.70
+Greens
+3 +3
+15.85% +2.26
+Independent
+0 -2
+5.17% -2.37
+Other
+0 0
+4.62% -2.32
+Queensland
+30 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+4 -8
+20.69% -10.29
+Coalition
+15 -1
+27.77% -7.14
+ONP
+7 +7
+29.23% +21.39
+Greens
+3 +2
+13.36% +1.60
+Independent
+0 0
+2.15% -1.65
+KAP
+1 0
+1.07% -0.57
+Other
+0 0
+5.73% -3.33
+Western Australia
+16 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+7 -4
+24.48% -11.11
+Coalition
+6 +2
+23.70% -7.85
+ONP
+3 +3
+29.73% +22.12
+Greens
+0 0
+13.57% +1.59
+Independent
+0 -1
+4.02% -2.15
+Other
+0 0
+4.51% -2.60
+South Australia
+10 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+6 -1
+27.46% -10.72
+Coalition
+3 +1
+21.62% -6.63
+ONP
+0 0
+26.38% +20.20
+Greens
+0 0
+15.73% +2.31
+Independent
+0 0
+1.89% -1.47
+CA
+1 0
+2.32% -1.24
+Other
+0 0
+4.61% -2.44
+Tasmania
+5 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+1 -3
+26.55% -10.23
+Coalition
+0 0
+18.71% -5.75
+ONP
+3 +3
+27.35% +21.30
+Greens
+0 0
+13.31% +2.27
+Independent
+1 0
+11.43% -6.25
+Other
+0 0
+2.65% -1.34
+Australian Capital Territory
+3 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+3 0
+44.84% -2.70
+Coalition
+0 0
+20.08% -1.05
+Greens
+0 0
+22.12% +7.06
+Independent
+0 0
+10.16% -2.67
+Other
+0 0
+2.81% -0.64
+Northern Territory
+2 seats
+PARTY
+SEATS / Δ
+PRIMARY / Δ
+Labor
+0 -2
+25.35% -12.59
+Coalition
+1 +1
+26.92% -6.92
+ONP
+1 +1
+30.47% +22.75
+Greens
+0 0
+11.37% +1.15
+Independent
+0 0
+4.37% -3.38
+Other
+0 0
+1.52% -1.01
+Every modelling decision behind this projection (data sources, boundaries, ghost Independents, the count, the real-count pin, preference flows, the Senate, the Swing Lab controls and the known limitations) is set out in the Methodology tab.
+
+MORE AUSTRALIAN ELECTIONS
+
+Federal
+Victoria
+New South Wales
+Queensland
+Western Australia
+South Australia
+Tasmania
+ACT
+Earth Elects · Compass quiz · Privacy · @earthelects · @aussieselect

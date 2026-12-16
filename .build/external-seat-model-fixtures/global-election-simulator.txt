@@ -1,0 +1,777 @@
+🍪
+Manage your privacy
+
+By using our website, you agree to Global Election Simulator and our partners' use of cookies, which collect your personal data to improve your experience. Cookie Settings
+
+×
+Global Election
+SIMULATOR
+globalelectionsimulator.com
+Australia
+2025 Baseline
+2028 Polling
+Custom Map
+↺ Reset
+Simulation
+Tools
+View
+Scoreboard
+Parliament
+Coalition
+Tabulation
+2025 Election
+Guide
+House of Representatives
+×
+Greens
+6
+Labor
+59
+Teal
+3
+Comm. Strong
+2
+Centre
+1
+Independent
+1
+KAP
+1
+Nationals
+3
+LNP (Qld)
+10
+Liberal
+20
+One Nation
+44
+TWO-PARTY-PREFERRED
+Coalition
+50.63%
+Labor
+49.37%
+PARTY
+SEATS
++/−
+SHARE
++/−
+Labor
+59
+▼
+−35
+24.7
+▼
+−9.9
+One Nation
+44
+▲
++44
+25.8
+▲
++19.3
+Liberal
+20
+▲
++2
+16.3
+▼
+−4.5
+LNP (Qld)
+10
+▼
+−6
+5.6
+▼
+−1.5
+Greens
+6
+▲
++5
+14.2
+▲
++2.0
+Teal
+3
+▼
+new
+1.2
+▼
+new
+Nationals
+3
+▼
+−6
+2.9
+▼
+−0.9
+Comm. Strong
+2
+▼
+new
+2.1
+▼
+new
+Centre
+1
+▼
+0
+0.2
+▼
+−0.1
+Independent
+1
+▼
+−9
+0.4
+▼
+−6.9
+KAP
+1
+▼
+0
+0.2
+▼
+−0.1
+Others
+0
+▼
+0
+6.2
+▼
+−0.9
+CLP (NT)
+0
+▼
+0
+0.2
+▼
+−0.1
+
+The AEC filed the teal independents under Independent in 2025, so Teal and Community Strong read as new here and the independent row carries their 2025 vote. That is a change of column, not a change of candidate.
+
+BY AEC CLASSIFICATION
+Inner metro
+43 seats
+GRN
+5
+ALP
+28
+TEAL
+1
+CSA
+2
+IND
+1
+LIB
+5
+ONP
+1
+Outer metro
+45 seats
+ALP
+21
+TEAL
+1
+LNP
+4
+LIB
+7
+ONP
+12
+Provincial
+24 seats
+ALP
+8
+LNP
+4
+LIB
+1
+ONP
+11
+Rural
+38 seats
+GRN
+1
+ALP
+2
+TEAL
+1
+CA
+1
+KAP
+1
+NAT
+3
+LNP
+2
+LIB
+7
+ONP
+20
+BY STATE AND TERRITORY
+NSW
+46 seats
+GRN
+1
+ALP
+18
+TEAL
+2
+CSA
+2
+NAT
+2
+LIB
+4
+ONP
+17
+VIC
+38 seats
+GRN
+3
+ALP
+15
+TEAL
+1
+NAT
+1
+LIB
+12
+ONP
+6
+QLD
+30 seats
+GRN
+2
+ALP
+6
+KAP
+1
+LNP
+10
+ONP
+11
+WA
+16 seats
+ALP
+8
+LIB
+2
+ONP
+6
+SA
+10 seats
+ALP
+6
+CA
+1
+LIB
+1
+ONP
+2
+TAS
+5 seats
+ALP
+3
+IND
+1
+LIB
+1
+ACT
+3 seats
+ALP
+3
+NT
+2 seats
+ONP
+2
+Albanese
+ALP
+59
+24.75%
+3,827,632
+Hanson
+ONP
+44
+25.75%
+3,983,060
+Taylor
+L/NP
+33
+25.00%
+3,866,495
+Shoebridge
+GRN
+6
+14.20%
+2,195,541
+—
+TEAL
+3
+1.24%
+191,377
+Steggall
+CSA
+2
+2.10%
+325,374
+Katter
+KAP
+1
+0.22%
+34,296
+Sharkie
+CA
+1
+0.19%
+29,076
+Independent
+IND
+1
+0.39%
+60,895
+Other
+OTH
+0
+6.16%
+952,203
+Melbourne
+Brisbane
+Perth
+Adelaide
+Canberra
+Newcastle
+Hobart
+Townsville
+Cairns
+Darwin
+OFFICIAL FIELD GUIDE
+Australia Federal Election Simulator
+How Australia elects the House of Representatives
+
+Australia makes voting compulsory and makes you rank every candidate, and those two rules together produce a democracy that behaves unlike any other in the English-speaking world. Turnout runs above 90 percent, a party can win a seat while finishing second on first preferences, and in 2025 the Greens took 12 percent of the vote and one seat while independents took 7 percent and ten.
+
+CHAMBER
+House of Representatives
+SEATS
+150
+SYSTEM
+Instant-runoff, preferential
+VOTING
+Compulsory
+MAJORITY
+76
+LAST ELECTION
+May 2025
+CONTENTS
+Start here if you have never used this before
+What you are looking at
+Your first election night, step by step
+How preferential voting actually works
+Every button in the toolbar, explained
+Working inside a single division
+The parties
+Reading a result like an analyst
+Things that confuse people, answered
+Some commentary, and scenarios worth trying
+Who paid for this one
+↑ Back to the map
+01
+Start here if you have never used this before
+
+Three minutes, no background knowledge needed.
+
+The map above is Australia divided into the 150 divisions that elect its House of Representatives, and the numbers are the real votes from May 2025. Each division elects one member.
+
+THE SHORT VERSION
+You do not put a single mark on an Australian ballot. You number every candidate in order of preference, and if nobody has a majority the last placed candidate is eliminated and their ballots move to whoever their voters ranked next. That repeats until somebody clears half. Nobody wins on 35 percent here.
+The shortest possible version of the rules
+150 divisions, each electing one member.
+Voters rank the candidates, and the count eliminates and redistributes until someone has over half.
+Voting is compulsory, with a fine for not attending. Turnout runs above 90 percent.
+Boundaries are drawn by the independent Australian Electoral Commission.
+Whoever can command 76 seats forms a government.
+IF YOU ONLY DO ONE THING
+Compare the Greens and the independents in the 2025 result. The Greens took 12.2 percent and one seat. Independents took 7.3 percent and ten. Under preferential voting, being somebody's first choice in one place beats being everybody's third choice everywhere.
+02
+What you are looking at
+2025 Baseline
+What really happened in May 2025, division by division, from the Australian Electoral Commission. Nothing here is estimated.
+2013
+The Coalition's win under Tony Abbott, 7 September 2013, on the 150 divisions of the day. Palmer United is on this map and on no other: Clive Palmer won his own seat of Fairfax with it and the party was gone within two elections. The boundaries are the Bureau of Statistics' 2011 electoral division layer, which is the delimitation that election was held under, so Fairfax, Lyne and Throsby are all there and Burt and Bean are not.
+2022 and 2019
+The same button is a menu, with the two elections before 2025 on it, taken from the AEC's own final figures, seats decided on the two-candidate-preferred exactly as they really were. Each is drawn on the divisions of its own day. Australia redistributes state by state rather than all at once, so no two of these three maps are the same country: Stirling is on the 2019 map and gone by 2022, Hawke arrives for 2022, and North Sydney survives both and is gone by 2025.
+2028 Polling
+A projection, and it is built from two published things that do not say the same thing, so it is worth being clear about which is which. The percentages are the polling, and nothing else. The owner's standing instruction, 15 November 2026, is to average the four most recent published polls rather than everything inside a thirty-day window, each house still counted once so a faster publishing schedule cannot carry the average on its own. Refreshed 6 December 2026, the four are RedBridge/Accent (fieldwork to 3 December), YouGov (to 1 December), Roy Morgan (to 29 November) and Essential (to 23 November), four different houses, nothing to deduplicate. That gives Labor 24.6, the Coalition 24.9, One Nation 25.6 and the Greens 14.1. Those are the figures on the map, to the decimal. Check them against Wikipedia's table and they will agree. What moved since the 11 November reading (One Nation 26.7, Labor 26.4, the Coalition 23.1, the Greens 13.2) is the Coalition, not One Nation. Roy Morgan's own 16 to 29 November fortnight put the Coalition at 26.5, its highest reading anywhere in the table, and RedBridge and Essential both now have it level with or ahead of Labor for the first time since August. One Nation has not fallen so much as been overtaken by a Coalition recovery: it sits at 25.6 against 26.6 in mid-August, a difference small enough that a single tracker's house effect explains most of it. The honest description now is a three-way primary vote race inside a point and a quarter of itself, not one party clear of the other two. The Greens changed leader inside the wider period, David Shoebridge replacing Larissa Waters on 30 September. The seats are aimed at the only published seat projection there is, DemosAU's MRP, fieldwork 4 August to 19 September 2026 on a sample of 9,740, whose median is Labor 68, One Nation 60, the Coalition 13, the Greens 3 and everybody else 6. What this sim actually reaches on the December polling is Labor 59, One Nation 44, the Coalition 33, the Greens 6 and eight others, of whom two are Community Strong Australia and the rest the community independents and the minor Queensland and South Australian parties. That is sixteen One Nation seats short and twenty Coalition seats over, and the gap is printed here rather than closed by nudging anybody's vote share. The gap is mostly the MRP's age, and it is worth saying so plainly. Its fieldwork ended on 19 September, now eleven weeks before this poll window closed, and nearly all of the Coalition's rise happened inside that gap. The obvious fix, turning up the dial that concentrates One Nation's vote until it gets its seats back, was tried in November and does not work: three-cornered contests where the Coalition's extra point changes who survives to the final two are a preference-order effect, not a concentration effect, and no concentration value reaches them. Tuning a map built on current polling until it reproduced a now eleven-week-old seat table would be making it agree rather than making it right. The thing that makes the map look strange is not an error. Labor, One Nation and the Coalition are within a point and a quarter of each other on the national vote and win wildly different numbers of seats, because a vote packed into regional Queensland and the outer suburbs converts into seats much better than a vote spread thinly across all 150 divisions. Under single-member preferential voting a party can finish behind on first preferences and still win the most seats, which is what Labor does here on 24.6 per cent. Where a party's share of the vote and its share of the chamber pull apart, that is concentration and preference flow doing their work, not a mistake in the arithmetic. One poll is deliberately left out of the thirty-day table this average is drawn from: an Agenda C Synesis survey of 1,232 people in late July, paid for by the Combat Antisemitism Movement. It had Labor on 32, the highest of the period. It is excluded because its sponsor is an advocacy body rather than a news outlet and it is a single one-off, not because of what it found, and it is named here rather than quietly dropped.
+Custom Map
+Blank and yours, filled in by hand or by a live count.
+THE SHORT VERSION
+Each map keeps its own contents independently, and Reset clears only the page you are on.
+03
+Your first election night, step by step
+1
+Switch to the Custom Map.
+2
+Open Simulation and set a primary vote for each party. The primary vote is the first preference share, which is what Australian polling reports.
+3
+Choose a length and press Run Simulation. Divisions declare through the night as preferences distribute.
+4
+Open Parliament to see the 150 seats and look for 76.
+5
+Open the Bubble Map to see where the two party preferred margins actually were.
+THE SANDBOX STUDIO: INVENT A PARTY
+There is a Sandbox switch in the Tools menu, and it starts off, so the simulator is the real Australian election until you ask it not to be. Turn it on and a second item appears, the Sandbox Studio, where you can put a party on the ballot that does not exist. You never type a vote share. You say what the party believes, on the seven arguments Australian politics actually has, and where in the country it is strong, and the votes come out of that division by division. Preferences come out of it too, and that is the part that matters here: a party is not just a column of first preferences, it is a position in everybody else's order, and the studio works both out from the platform you set rather than making you fill in a hundred and fifty-six cells. A teal party takes its votes, and gives its preferences back, to the people nearest it. Leave the real field alone and the model reproduces the real result. It plays on the Custom Map, where it gives your party a slider in every division, and on Election Night, and it cannot touch the baselines or the polling map at all.
+WHY AUSTRALIAN COUNTS TAKE A WEEK
+Preferences have to be distributed seat by seat, postal votes arrive for days afterwards, and close divisions require a full manual distribution. A government is usually clear on the night; the final seat count frequently is not settled for a fortnight.
+04
+How preferential voting actually works
+
+The rule that makes Australia different.
+
+HOW ONE DIVISION IS COUNTED
+1. Count everyone's first preferences
+starting point
+2. If somebody has over 50 percent, they win
+elected
+3. Otherwise eliminate the last placed candidate
+eliminate
+4. Their ballots move to the next preference
+transfer
+5. Repeat until somebody clears half
+elected
+The consequence is that no Australian member is elected on a minority of the vote, and a candidate can lead the first count and lose after preferences. That happens in several seats at every election.
+Two party preferred
+THE SHORT VERSION
+Australian results are reported in a way no other country uses: the two party preferred figure, which is what the vote comes to once every ballot has been pushed down to whichever of the two major parties it prefers. It is the closest thing any democracy has to a direct measurement of head to head support, and it is why Australian polling is unusually informative.
+Compulsory voting
+
+Attendance is compulsory and enforced with a modest fine, and turnout runs above 90 percent. That removes mobilisation as a campaign strategy almost entirely: there is no point spending money getting your voters to the polls when they are legally required to be there. Australian campaigns are about persuasion, and specifically about persuading people who are not paying much attention, because compulsory voting means the disengaged vote too.
+
+THE 2025 RESULT THE SIMULATOR STARTS FROM
+Labor, 34.6 percent
+94 seats
+Liberal, 20.7 percent
+18 seats
+LNP (Queensland), 7.1 percent
+16 seats
+Independents, 7.3 percent
+10 seats
+Nationals, 3.8 percent
+9 seats
+Greens, 12.2 percent
+1 seat
+Katter's Australian Party and Centre Alliance
+1 seat each
+76 is a majority. Labor took 34.6 percent of first preferences and 63 percent of the seats, because preferences from the Greens and others flowed to it. The Greens took three times the independents' vote and a tenth of their seats.
+05
+Every button in the toolbar, explained
+2025 Baseline / 2028 Polling / Custom Map
+The three maps, and the Baseline button opens onto 2022, 2019 and 2013 as well. Whichever is highlighted is what every panel describes.
+Simulation
+Primary votes and the live count. Set shares, pick a length, press Run.
+Parliament
+The 150 seats drawn as a chamber, sorted by ideology.
+Scoreboard
+Party cards with leader, seats, primary share and raw votes.
+Bubble Map
+Sizes a circle over each division by the raw two party preferred margin, showing which seats were actually close.
+06
+Working inside a single division
+
+Click any division on the Custom Map and a panel opens with a slider for each party. In Australia the primary vote you set is the input; the preference distribution is what turns it into a winner.
+
+Each slider shows the share and the raw vote number.
+Nothing reaches the map until you press Project Result.
+Once a division is declared the button becomes Update Projection.
+A party at zero stays in the list rather than vanishing.
+The teal independents
+
+The most interesting recent development in Australian politics is a set of independents, usually called teals, who have won wealthy urban seats that had been safely Liberal for decades. They are the clearest illustration of what preferential voting permits: a credible independent can win without a party, because voters can rank them first without any risk of wasting their vote. Under first past the post almost none of them would have been elected.
+
+07
+The parties
+Australian Labor Party
+The centre left party, currently in government under Anthony Albanese. Strongest in urban and outer suburban seats.
+The Coalition
+The Liberal Party and the National Party, which are separate parties that have been in permanent alliance for decades: the Liberals contest urban and suburban seats, the Nationals rural ones, and they do not stand against each other in most places. In Queensland they are merged as the Liberal National Party, which is why the scoreboard lists LIB, LNP and NAT separately.
+The Greens
+Left of Labor and environmentalist, taking around 12 percent nationally and winning very few seats, because their vote is spread rather than concentrated. Their preferences flow heavily to Labor, which means their real influence is far larger than their seat count.
+Independents
+Not a party, and collectively the fourth largest group in the chamber. Ten seats in 2025, several of them taken from the Liberals in previously safe urban electorates.
+The teal independents
+The sim shows these separately from the other independents, in teal, because they behave like a group even though they are not one. A teal is a community independent whose campaign was backed by Climate 200, the fundraising vehicle founded in 2019, and the name comes from journalists rather than from the candidates: blue Liberal seat, green policy. The Australian Electoral Commission has no such category, so every teal is recorded on the official returns as an independent, and splitting them out here was done candidate by candidate against the Climate 200 list. Warringah in 2025 shows why it has to be done that way. Zali Steggall polled 45,590 votes and another independent polled 1,171, and only the first of those two is a teal. Calare is the other way round and makes the same point: Andrew Gee won the seat as an independent with 25,172 votes and is not a teal at all, while the Climate 200 candidate in the same division polled 16,756, so Calare is an independent seat with a teal vote inside it. Seven teals held seats after 2025 and eight after 2022. There are none on the 2019 map, because Climate 200 did not exist yet, and none on the 2028 map either, because from 2026 the vehicle is Community Strong Australia. The teal tile has no face on it. Every other party here is named after the person who leads it, and this one cannot be, because the teals never had a leader and that is the whole point of them: separate campaigns, separate candidates, nobody's deputy. So the circle carries the label instead of a face.
+Community Strong Australia
+A real registered party, and a new one. Zali Steggall and Allegra Spender founded it on 25 June 2026, taking two teal independents into a party of their own, and it holds Warringah and Wentworth. Because it did not exist at any election this sim carries, it appears on the 2028 map and nowhere else. Where it stands on that map is the simulator's own projection and not a published fact, and it is the one thing here that nobody has measured. No pollster publishes a candidate list for a party four months old, so the sim reasons it out. Every one of the 23 divisions a Climate 200 candidate has ever contested shares exactly one measurable property: the Coalition took at least 30 per cent of the first preferences there in 2025, the lowest of the 23 being 30.3. That is the movement's whole strategy, which is to contest Liberal seats with a candidate a Liberal voter can live with. Applying that one bar to all 150 divisions gives 87, and those 87 are where the sim lets Community Strong Australia stand. Not two, because a party that only ever stands where it already sits cannot be played with, and not 150, because finding 150 candidates and 150 deposits is machinery a party this new does not have. Its vote is a projection too, and on 11 November 2026 it was rebuilt, because the old one was missing from a third of its own seats. Every teal candidate's vote used to be taken from the nowcast's independent column, and that column is EMPTY in eleven of the nineteen divisions a Climate 200 candidate contested in 2025, Goldstein among them, where Zoe Daniel polled 35,533 first preferences and lost by 175 votes. Zero multiplied by anything is zero, so the movement was simply off the ballot in those eleven and its vote went to the Liberal. It is now carried forward from each candidate's OWN 2025 first preferences as a share of their own division, which the Electoral Commission counted, and it comes to about 3.3 per cent of the national vote between the party and the five teal independents, which is roughly what those candidates really polled in 2025. YouGov is the only house that has ever published a national figure for the party, in a footnote to its Other column, and across the averaging window that figure is 1.5 per cent. The two numbers are both printed and neither is forced onto the other, because they are not the same object: a national voting-intention figure for a party standing in 87 of 150 divisions is not the sum of what its candidates poll where they stand. It does not stand everywhere the movement does, and that is the interesting part. Its own article lists two members of the House and only two, Steggall in Warringah and Spender in Wentworth, and records that David Pocock, who was in the founding conversation, decided not to join. The other five teal members stayed independent: Monique Ryan in Kooyong, Sophie Scamps in Mackellar, Kate Chaney in Curtin, Helen Haines in Indi and Nicolette Boele in Bradfield. A party of two does not run a candidate against a sitting ally, so on the 2028 map Community Strong stands down in those five and a teal independent stands there instead. That is why Teal is on the forward map at all, and why it is on none of the three baselines, where every one of these people was an independent on the ballot and the commission counted them as one. Where it stands, the independents do not disappear. An independent's line on an Australian ballot paper is a bucket holding everybody who stood without a party, and the teal was only ever one of them, so Warringah keeps a real independent vote underneath the Community Strong one. The other teal MPs did not join the party, so Kooyong, Curtin, Mackellar, Indi and Bradfield are contests between it and the Liberals rather than re-elections.
+Katter's Australian Party and Centre Alliance
+Small regional parties holding a seat each. Preferential voting makes a locally strong candidate viable in a way it would not be under first past the post. A WORD ABOUT WHERE THEIR PREFERENCES COME FROM, because this was wrong until 11 November 2026 and it cost Bob Katter his seat on the projection. The preference table has a row for every party and a column for every party, and the columns of the small parties were estimates somebody typed rather than measurements. The Commission's own 2025 distribution says that where Katter was still standing, 66.0 per cent of an excluded One Nation pile and 70.3 per cent of an excluded Labor pile went to him; the table said 10 per cent and 3 per cent. With those two cells a Katter-versus-Labor final pair went to Labor, in a seat he has held since 1993 and won in 2025 by 57.9 to 42.1. The measurement was in the Commission's file the whole time and the measuring script was refusing to write it, because its sample test asks for four divisions to agree and Katter only stands in four seats. A party that stands in four seats cannot clear a four-seat test, so for the parties that are landlocked to a handful of divisions their own seats are now the population rather than a sample of a bigger one, and the pile and the division count are printed on every run.
+08
+Reading a result like an analyst
+Read the two party preferred, not the primary
+
+Labor's 34.6 percent primary vote sounds weak and its two party preferred figure is much higher. Australian elections are decided after preferences, and the primary vote is only the opening position.
+
+Where do the Greens preferences go
+
+Roughly four fifths of Green preferences flow to Labor. That means a rising Green vote frequently helps Labor win seats the Greens themselves cannot win, which is the opposite of what a rising third party does under first past the post.
+
+Count the independents separately
+
+They are not a bloc and do not vote together, but in a chamber where 76 is a majority, ten crossbenchers change how a government has to operate even when it has a majority without them.
+
+A USEFUL EXPERIMENT
+Take the 2025 result and abolish preferences, awarding each seat to whoever leads on first preferences. The result changes substantially, and several seats that Labor won on Green preferences go the other way. That difference is the entire value of the preferential system.
+09
+Things that confuse people, answered
+A party with 12 percent has one seat and one with 7 percent has ten
+Concentration, and the nature of independents. Green support is spread across many seats and rarely first anywhere; independents run only where they can win.
+Somebody led the first count and lost
+Normal here. Preferences from eliminated candidates can overturn a first preference lead, and do so in several seats every election.
+Why are Liberal, LNP and National listed separately
+They are separate parties in a permanent coalition, merged only in Queensland. Add them together to see the Coalition total.
+Why is turnout so high
+Voting is compulsory and enforced with a fine. Australian turnout is among the highest in the democratic world for that reason.
+10
+Some commentary, and scenarios worth trying
+
+Opinionated, and clearly marked as such.
+
+Everything above is description. This part is commentary.
+
+Australia solves, cheaply and completely, the problem that dominates half the guides in this collection. The spoiler effect, vote splitting, tactical voting, the entire argument about whether backing a small party wastes your vote: preferential voting removes all of it in one move. You rank honestly and the count works out the rest. Ralph Nader in Florida would not have been a question. The French runoff would be unnecessary. Canada's NDP problem would look completely different.
+
+What it does not fix is proportionality, and Australia demonstrates that clearly: Labor took 34.6 percent of first preferences and 63 percent of the seats. Preferential voting makes single member constituencies fairer to voters without making them fairer to parties, because it is still one seat per district and the winner still takes it all. It is the best available answer to a question about ballots and no answer at all to a question about chambers, and conflating the two is the most common mistake made about it.
+
+Four scenarios that teach you something
+Preferences off. Award every seat on first preferences alone. Several change hands, all in the same direction.
+The Green squeeze. Move five points from Labor to the Greens. Labor loses very little, because most of it comes back as preferences.
+The teal wave. Give independents 15 percent concentrated in twenty urban seats. They win most of them, which no other system in this collection would allow.
+The proportionality gap. Compare Labor's first preference share with its seat share, then run the same numbers through the Netherlands simulator.
+11
+Who paid for this one
+
+Every Australian simulator on this site, this one included, exists because of NinjaEPO, a member of the project’s community, who put a genuinely large amount of his own money into the work. He asked for nothing in return and he did not ask to be named here either.
+
+The maps, the certified returns behind them and the hours of checking they took are all paid for by people like him rather than by anybody with a stake in the answers. That is worth saying out loud on the page it bought. Thank you.
+
+This site is free, and stays that way
+
+You have just read the whole Australia guide, which is more than most people do. It is built and maintained by its founder, and the running costs are real: map data, hosting, and the many hours that go into checking a country's results against official returns before it ever goes live.
+
+If it has been useful to you, there are several ways to help, and only one of them costs anything.
+
+A one off tip, whatever you think it is worth. This is what keeps the maps and the hosting paid for.
+
+New countries the day they go live, plus results and corrections as real elections happen.
+
+Maps, results and the odd bit of election night from the countries as they are built.
+
+Where these numbers come from
+
+Every result in this simulator is taken from published official returns, not estimated and not invented. Where a figure had to be modelled because no official breakdown exists at that level of detail, it is said so plainly below and on the methodology page.
+
+Australian Electoral Commission · certified 2025 results by division, including full preference distributions
+Published Australian polling · the starting point for the 2028 Polling map, which is a model and not a forecast
+AEC polling place details and House first preferences by polling place · the 8,354 booths behind the View menu’s Booths layer, each one where the building actually is. Declaration votes are counted centrally and have no place, which is why 0.8 per cent of the national vote is not on that map
+aeforecasts.com · the 2028 federal nowcast, division by division, which is the geography the 2028 Projection map is built on. The national primaries swung onto it are this project’s own thirty-day poll average, and the seat arithmetic and preference flows are the AEC’s official distributions.
+
+The map itself. The grey backdrop and the satellite imagery in this simulator are Esri's basemaps, drawn through Leaflet. New Zealand is the one exception and draws CARTO's basemap instead. The streets, coastlines and borders in all of them come from OpenStreetMap and its contributors, together with Esri, HERE and Garmin, and the place names are GeoNames under CC BY 4.0. None of that data is ours and all of it is used with thanks. The constituency boundaries painted on top are a different thing again, and where they came from is listed above.
+
+How every simulator is built
+All countries
+↑ Back to the Australia map
+Australia Federal Election Simulator
+
+Run an Australian federal election with full preferential voting. Set the primary vote in any seat, watch the preferences flow and decide the result, and see the House take shape through the night. Two party preferred is calculated properly, so close seats really do come down to where the minor party votes go.
+
+HOW THIS ELECTION WORKS
+
+This election is run under preferential voting. Voters rank the candidates instead of picking just one. If nobody has a majority, the last-placed candidate is dropped and their ballots move to whoever their voters ranked next, and that repeats until somebody clears half the vote.
+
+HOW TO USE THE SIMULATOR
+
+Open any region on the map and you get a panel of sliders, one per party or candidate, showing both the share of the vote and the raw number of votes behind it. Nothing on the map moves until you press the project button, so you can experiment freely before committing to a result. There is no percentage-reporting control anywhere on this site, because a hand-built map is a finished result and a fraction of the vote is something only a live count can honestly claim.
+
+The election-night mode is the other way in. Set each party’s national share, choose how long you want the night to last, and press run. Results then come in the way they really do, region by region, in batches spread across the night rather than all at once, with the party mix in each batch varying enough that a lead can change hands before the final result settles.
+
+WHERE THE NUMBERS COME FROM
+
+Every simulator starts from a real election. The baseline is the certified result of that country’s most recent comparable election, entered region by region from official election-commission returns or the official published tallies, and the seat totals it produces are checked against the real ones before the simulator ships. Where a projection for a future election is offered it is clearly labelled as a projection and built from published polling, never presented as a result.
+
+These are simulations. Nothing you generate here is a real or predicted election result, and the numbers you produce by moving the sliders are your own scenario rather than a forecast of what will happen.
+
+How Australia elects the House of Representatives
+
+Australia makes voting compulsory and makes you rank every candidate, and those two rules together produce a democracy that behaves unlike any other in the English-speaking world. Turnout runs above 90 percent, a party can win a seat while finishing second on first preferences, and in 2025 the Greens took 12 percent of the vote and one seat while independents took 7 percent and ten.
+
+Written by the founder, Global Election Simulator. Last reviewed October 2026. How these guides are written and checked.
+
+CHAMBER
+House of Representatives
+SEATS
+150
+SYSTEM
+Instant-runoff, preferential
+VOTING
+Compulsory
+MAJORITY
+76
+LAST ELECTION
+May 2025
+Start here if you have never used this before
+
+Three minutes, no background knowledge needed.
+
+The map above is Australia divided into the 150 divisions that elect its House of Representatives, and the numbers are the real votes from May 2025. Each division elects one member.
+
+The short version
+You do not put a single mark on an Australian ballot. You number every candidate in order of preference, and if nobody has a majority the last placed candidate is eliminated and their ballots move to whoever their voters ranked next. That repeats until somebody clears half. Nobody wins on 35 percent here.
+The shortest possible version of the rules
+150 divisions, each electing one member.
+Voters rank the candidates, and the count eliminates and redistributes until someone has over half.
+Voting is compulsory, with a fine for not attending. Turnout runs above 90 percent.
+Boundaries are drawn by the independent Australian Electoral Commission.
+Whoever can command 76 seats forms a government.
+If you only do one thing
+Compare the Greens and the independents in the 2025 result. The Greens took 12.2 percent and one seat. Independents took 7.3 percent and ten. Under preferential voting, being somebody's first choice in one place beats being everybody's third choice everywhere.
+What you are looking at
+2025 Baseline
+What really happened in May 2025, division by division, from the Australian Electoral Commission. Nothing here is estimated.
+2013
+The Coalition's win under Tony Abbott, 7 September 2013, on the 150 divisions of the day. Palmer United is on this map and on no other: Clive Palmer won his own seat of Fairfax with it and the party was gone within two elections. The boundaries are the Bureau of Statistics' 2011 electoral division layer, which is the delimitation that election was held under, so Fairfax, Lyne and Throsby are all there and Burt and Bean are not.
+2022 and 2019
+The same button is a menu, with the two elections before 2025 on it, taken from the AEC's own final figures, seats decided on the two-candidate-preferred exactly as they really were. Each is drawn on the divisions of its own day. Australia redistributes state by state rather than all at once, so no two of these three maps are the same country: Stirling is on the 2019 map and gone by 2022, Hawke arrives for 2022, and North Sydney survives both and is gone by 2025.
+2028 Polling
+A projection, and it is built from two published things that do not say the same thing, so it is worth being clear about which is which. The percentages are the polling, and nothing else. The owner's standing instruction, 15 November 2026, is to average the four most recent published polls rather than everything inside a thirty-day window, each house still counted once so a faster publishing schedule cannot carry the average on its own. Refreshed 6 December 2026, the four are RedBridge/Accent (fieldwork to 3 December), YouGov (to 1 December), Roy Morgan (to 29 November) and Essential (to 23 November), four different houses, nothing to deduplicate. That gives Labor 24.6, the Coalition 24.9, One Nation 25.6 and the Greens 14.1. Those are the figures on the map, to the decimal. Check them against Wikipedia's table and they will agree. What moved since the 11 November reading (One Nation 26.7, Labor 26.4, the Coalition 23.1, the Greens 13.2) is the Coalition, not One Nation. Roy Morgan's own 16 to 29 November fortnight put the Coalition at 26.5, its highest reading anywhere in the table, and RedBridge and Essential both now have it level with or ahead of Labor for the first time since August. One Nation has not fallen so much as been overtaken by a Coalition recovery: it sits at 25.6 against 26.6 in mid-August, a difference small enough that a single tracker's house effect explains most of it. The honest description now is a three-way primary vote race inside a point and a quarter of itself, not one party clear of the other two. The Greens changed leader inside the wider period, David Shoebridge replacing Larissa Waters on 30 September. The seats are aimed at the only published seat projection there is, DemosAU's MRP, fieldwork 4 August to 19 September 2026 on a sample of 9,740, whose median is Labor 68, One Nation 60, the Coalition 13, the Greens 3 and everybody else 6. What this sim actually reaches on the December polling is Labor 59, One Nation 44, the Coalition 33, the Greens 6 and eight others, of whom two are Community Strong Australia and the rest the community independents and the minor Queensland and South Australian parties. That is sixteen One Nation seats short and twenty Coalition seats over, and the gap is printed here rather than closed by nudging anybody's vote share. The gap is mostly the MRP's age, and it is worth saying so plainly. Its fieldwork ended on 19 September, now eleven weeks before this poll window closed, and nearly all of the Coalition's rise happened inside that gap. The obvious fix, turning up the dial that concentrates One Nation's vote until it gets its seats back, was tried in November and does not work: three-cornered contests where the Coalition's extra point changes who survives to the final two are a preference-order effect, not a concentration effect, and no concentration value reaches them. Tuning a map built on current polling until it reproduced a now eleven-week-old seat table would be making it agree rather than making it right. The thing that makes the map look strange is not an error. Labor, One Nation and the Coalition are within a point and a quarter of each other on the national vote and win wildly different numbers of seats, because a vote packed into regional Queensland and the outer suburbs converts into seats much better than a vote spread thinly across all 150 divisions. Under single-member preferential voting a party can finish behind on first preferences and still win the most seats, which is what Labor does here on 24.6 per cent. Where a party's share of the vote and its share of the chamber pull apart, that is concentration and preference flow doing their work, not a mistake in the arithmetic. One poll is deliberately left out of the thirty-day table this average is drawn from: an Agenda C Synesis survey of 1,232 people in late July, paid for by the Combat Antisemitism Movement. It had Labor on 32, the highest of the period. It is excluded because its sponsor is an advocacy body rather than a news outlet and it is a single one-off, not because of what it found, and it is named here rather than quietly dropped.
+Custom Map
+Blank and yours, filled in by hand or by a live count.
+The short version
+Each map keeps its own contents independently, and Reset clears only the page you are on.
+Your first election night, step by step
+1Switch to the Custom Map.
+2Open Simulation and set a primary vote for each party. The primary vote is the first preference share, which is what Australian polling reports.
+3Choose a length and press Run Simulation. Divisions declare through the night as preferences distribute.
+4Open Parliament to see the 150 seats and look for 76.
+5Open the Bubble Map to see where the two party preferred margins actually were.
+The Sandbox Studio: invent a party
+There is a Sandbox switch in the Tools menu, and it starts off, so the simulator is the real Australian election until you ask it not to be. Turn it on and a second item appears, the Sandbox Studio, where you can put a party on the ballot that does not exist. You never type a vote share. You say what the party believes, on the seven arguments Australian politics actually has, and where in the country it is strong, and the votes come out of that division by division. Preferences come out of it too, and that is the part that matters here: a party is not just a column of first preferences, it is a position in everybody else's order, and the studio works both out from the platform you set rather than making you fill in a hundred and fifty-six cells. A teal party takes its votes, and gives its preferences back, to the people nearest it. Leave the real field alone and the model reproduces the real result. It plays on the Custom Map, where it gives your party a slider in every division, and on Election Night, and it cannot touch the baselines or the polling map at all.
+Why Australian counts take a week
+Preferences have to be distributed seat by seat, postal votes arrive for days afterwards, and close divisions require a full manual distribution. A government is usually clear on the night; the final seat count frequently is not settled for a fortnight.
+How preferential voting actually works
+
+The rule that makes Australia different.
+
+How one division is counted
+1. Count everyone's first preferencesstarting point
+2. If somebody has over 50 percent, they winelected
+3. Otherwise eliminate the last placed candidateeliminate
+4. Their ballots move to the next preferencetransfer
+5. Repeat until somebody clears halfelected
+The consequence is that no Australian member is elected on a minority of the vote, and a candidate can lead the first count and lose after preferences. That happens in several seats at every election.
+Two party preferred
+The short version
+Australian results are reported in a way no other country uses: the two party preferred figure, which is what the vote comes to once every ballot has been pushed down to whichever of the two major parties it prefers. It is the closest thing any democracy has to a direct measurement of head to head support, and it is why Australian polling is unusually informative.
+Compulsory voting
+
+Attendance is compulsory and enforced with a modest fine, and turnout runs above 90 percent. That removes mobilisation as a campaign strategy almost entirely: there is no point spending money getting your voters to the polls when they are legally required to be there. Australian campaigns are about persuasion, and specifically about persuading people who are not paying much attention, because compulsory voting means the disengaged vote too.
+
+The 2025 result the simulator starts from
+Labor, 34.6 percent94 seats
+Liberal, 20.7 percent18 seats
+LNP (Queensland), 7.1 percent16 seats
+Independents, 7.3 percent10 seats
+Nationals, 3.8 percent9 seats
+Greens, 12.2 percent1 seat
+Katter's Australian Party and Centre Alliance1 seat each
+76 is a majority. Labor took 34.6 percent of first preferences and 63 percent of the seats, because preferences from the Greens and others flowed to it. The Greens took three times the independents' vote and a tenth of their seats.
+Every button in the toolbar, explained
+2025 Baseline / 2028 Polling / Custom Map
+The three maps, and the Baseline button opens onto 2022, 2019 and 2013 as well. Whichever is highlighted is what every panel describes.
+Simulation
+Primary votes and the live count. Set shares, pick a length, press Run.
+Parliament
+The 150 seats drawn as a chamber, sorted by ideology.
+Scoreboard
+Party cards with leader, seats, primary share and raw votes.
+Bubble Map
+Sizes a circle over each division by the raw two party preferred margin, showing which seats were actually close.
+Working inside a single division
+
+Click any division on the Custom Map and a panel opens with a slider for each party. In Australia the primary vote you set is the input; the preference distribution is what turns it into a winner.
+
+Each slider shows the share and the raw vote number.
+Nothing reaches the map until you press Project Result.
+Once a division is declared the button becomes Update Projection.
+A party at zero stays in the list rather than vanishing.
+The teal independents
+
+The most interesting recent development in Australian politics is a set of independents, usually called teals, who have won wealthy urban seats that had been safely Liberal for decades. They are the clearest illustration of what preferential voting permits: a credible independent can win without a party, because voters can rank them first without any risk of wasting their vote. Under first past the post almost none of them would have been elected.
+
+The parties
+Australian Labor Party
+The centre left party, currently in government under Anthony Albanese. Strongest in urban and outer suburban seats.
+The Coalition
+The Liberal Party and the National Party, which are separate parties that have been in permanent alliance for decades: the Liberals contest urban and suburban seats, the Nationals rural ones, and they do not stand against each other in most places. In Queensland they are merged as the Liberal National Party, which is why the scoreboard lists LIB, LNP and NAT separately.
+The Greens
+Left of Labor and environmentalist, taking around 12 percent nationally and winning very few seats, because their vote is spread rather than concentrated. Their preferences flow heavily to Labor, which means their real influence is far larger than their seat count.
+Independents
+Not a party, and collectively the fourth largest group in the chamber. Ten seats in 2025, several of them taken from the Liberals in previously safe urban electorates.
+The teal independents
+The sim shows these separately from the other independents, in teal, because they behave like a group even though they are not one. A teal is a community independent whose campaign was backed by Climate 200, the fundraising vehicle founded in 2019, and the name comes from journalists rather than from the candidates: blue Liberal seat, green policy. The Australian Electoral Commission has no such category, so every teal is recorded on the official returns as an independent, and splitting them out here was done candidate by candidate against the Climate 200 list. Warringah in 2025 shows why it has to be done that way. Zali Steggall polled 45,590 votes and another independent polled 1,171, and only the first of those two is a teal. Calare is the other way round and makes the same point: Andrew Gee won the seat as an independent with 25,172 votes and is not a teal at all, while the Climate 200 candidate in the same division polled 16,756, so Calare is an independent seat with a teal vote inside it. Seven teals held seats after 2025 and eight after 2022. There are none on the 2019 map, because Climate 200 did not exist yet, and none on the 2028 map either, because from 2026 the vehicle is Community Strong Australia. The teal tile has no face on it. Every other party here is named after the person who leads it, and this one cannot be, because the teals never had a leader and that is the whole point of them: separate campaigns, separate candidates, nobody's deputy. So the circle carries the label instead of a face.
+Community Strong Australia
+A real registered party, and a new one. Zali Steggall and Allegra Spender founded it on 25 June 2026, taking two teal independents into a party of their own, and it holds Warringah and Wentworth. Because it did not exist at any election this sim carries, it appears on the 2028 map and nowhere else. Where it stands on that map is the simulator's own projection and not a published fact, and it is the one thing here that nobody has measured. No pollster publishes a candidate list for a party four months old, so the sim reasons it out. Every one of the 23 divisions a Climate 200 candidate has ever contested shares exactly one measurable property: the Coalition took at least 30 per cent of the first preferences there in 2025, the lowest of the 23 being 30.3. That is the movement's whole strategy, which is to contest Liberal seats with a candidate a Liberal voter can live with. Applying that one bar to all 150 divisions gives 87, and those 87 are where the sim lets Community Strong Australia stand. Not two, because a party that only ever stands where it already sits cannot be played with, and not 150, because finding 150 candidates and 150 deposits is machinery a party this new does not have. Its vote is a projection too, and on 11 November 2026 it was rebuilt, because the old one was missing from a third of its own seats. Every teal candidate's vote used to be taken from the nowcast's independent column, and that column is EMPTY in eleven of the nineteen divisions a Climate 200 candidate contested in 2025, Goldstein among them, where Zoe Daniel polled 35,533 first preferences and lost by 175 votes. Zero multiplied by anything is zero, so the movement was simply off the ballot in those eleven and its vote went to the Liberal. It is now carried forward from each candidate's OWN 2025 first preferences as a share of their own division, which the Electoral Commission counted, and it comes to about 3.3 per cent of the national vote between the party and the five teal independents, which is roughly what those candidates really polled in 2025. YouGov is the only house that has ever published a national figure for the party, in a footnote to its Other column, and across the averaging window that figure is 1.5 per cent. The two numbers are both printed and neither is forced onto the other, because they are not the same object: a national voting-intention figure for a party standing in 87 of 150 divisions is not the sum of what its candidates poll where they stand. It does not stand everywhere the movement does, and that is the interesting part. Its own article lists two members of the House and only two, Steggall in Warringah and Spender in Wentworth, and records that David Pocock, who was in the founding conversation, decided not to join. The other five teal members stayed independent: Monique Ryan in Kooyong, Sophie Scamps in Mackellar, Kate Chaney in Curtin, Helen Haines in Indi and Nicolette Boele in Bradfield. A party of two does not run a candidate against a sitting ally, so on the 2028 map Community Strong stands down in those five and a teal independent stands there instead. That is why Teal is on the forward map at all, and why it is on none of the three baselines, where every one of these people was an independent on the ballot and the commission counted them as one. Where it stands, the independents do not disappear. An independent's line on an Australian ballot paper is a bucket holding everybody who stood without a party, and the teal was only ever one of them, so Warringah keeps a real independent vote underneath the Community Strong one. The other teal MPs did not join the party, so Kooyong, Curtin, Mackellar, Indi and Bradfield are contests between it and the Liberals rather than re-elections.
+Katter's Australian Party and Centre Alliance
+Small regional parties holding a seat each. Preferential voting makes a locally strong candidate viable in a way it would not be under first past the post. A WORD ABOUT WHERE THEIR PREFERENCES COME FROM, because this was wrong until 11 November 2026 and it cost Bob Katter his seat on the projection. The preference table has a row for every party and a column for every party, and the columns of the small parties were estimates somebody typed rather than measurements. The Commission's own 2025 distribution says that where Katter was still standing, 66.0 per cent of an excluded One Nation pile and 70.3 per cent of an excluded Labor pile went to him; the table said 10 per cent and 3 per cent. With those two cells a Katter-versus-Labor final pair went to Labor, in a seat he has held since 1993 and won in 2025 by 57.9 to 42.1. The measurement was in the Commission's file the whole time and the measuring script was refusing to write it, because its sample test asks for four divisions to agree and Katter only stands in four seats. A party that stands in four seats cannot clear a four-seat test, so for the parties that are landlocked to a handful of divisions their own seats are now the population rather than a sample of a bigger one, and the pile and the division count are printed on every run.
+Reading a result like an analyst
+Read the two party preferred, not the primary
+
+Labor's 34.6 percent primary vote sounds weak and its two party preferred figure is much higher. Australian elections are decided after preferences, and the primary vote is only the opening position.
+
+Where do the Greens preferences go
+
+Roughly four fifths of Green preferences flow to Labor. That means a rising Green vote frequently helps Labor win seats the Greens themselves cannot win, which is the opposite of what a rising third party does under first past the post.
+
+Count the independents separately
+
+They are not a bloc and do not vote together, but in a chamber where 76 is a majority, ten crossbenchers change how a government has to operate even when it has a majority without them.
+
+A useful experiment
+Take the 2025 result and abolish preferences, awarding each seat to whoever leads on first preferences. The result changes substantially, and several seats that Labor won on Green preferences go the other way. That difference is the entire value of the preferential system.
+Things that confuse people, answered
+A party with 12 percent has one seat and one with 7 percent has ten
+Concentration, and the nature of independents. Green support is spread across many seats and rarely first anywhere; independents run only where they can win.
+Somebody led the first count and lost
+Normal here. Preferences from eliminated candidates can overturn a first preference lead, and do so in several seats every election.
+Why are Liberal, LNP and National listed separately
+They are separate parties in a permanent coalition, merged only in Queensland. Add them together to see the Coalition total.
+Why is turnout so high
+Voting is compulsory and enforced with a fine. Australian turnout is among the highest in the democratic world for that reason.
+Some commentary, and scenarios worth trying
+
+Opinionated, and clearly marked as such.
+
+Everything above is description. This part is commentary.
+
+Australia solves, cheaply and completely, the problem that dominates half the guides in this collection. The spoiler effect, vote splitting, tactical voting, the entire argument about whether backing a small party wastes your vote: preferential voting removes all of it in one move. You rank honestly and the count works out the rest. Ralph Nader in Florida would not have been a question. The French runoff would be unnecessary. Canada's NDP problem would look completely different.
+
+What it does not fix is proportionality, and Australia demonstrates that clearly: Labor took 34.6 percent of first preferences and 63 percent of the seats. Preferential voting makes single member constituencies fairer to voters without making them fairer to parties, because it is still one seat per district and the winner still takes it all. It is the best available answer to a question about ballots and no answer at all to a question about chambers, and conflating the two is the most common mistake made about it.
+
+Four scenarios that teach you something
+Preferences off. Award every seat on first preferences alone. Several change hands, all in the same direction.
+The Green squeeze. Move five points from Labor to the Greens. Labor loses very little, because most of it comes back as preferences.
+The teal wave. Give independents 15 percent concentrated in twenty urban seats. They win most of them, which no other system in this collection would allow.
+The proportionality gap. Compare Labor's first preference share with its seat share, then run the same numbers through the Netherlands simulator.
+Who paid for this one
+
+Every Australian simulator on this site, this one included, exists because of NinjaEPO, a member of the project’s community, who put a genuinely large amount of his own money into the work. He asked for nothing in return and he did not ask to be named here either.
+
+The maps, the certified returns behind them and the hours of checking they took are all paid for by people like him rather than by anybody with a stake in the answers. That is worth saying out loud on the page it bought. Thank you.
+
+Where these numbers come from
+Australian Electoral Commission, certified 2025 results by division, including full preference distributions
+Published Australian polling, the starting point for the 2028 Polling map, which is a model and not a forecast
+AEC polling place details and House first preferences by polling place, the 8,354 booths behind the View menu’s Booths layer, each one where the building actually is. Declaration votes are counted centrally and have no place, which is why 0.8 per cent of the national vote is not on that map
+aeforecasts.com, the 2028 federal nowcast, division by division, which is the geography the 2028 Projection map is built on. The national primaries swung onto it are this project’s own thirty-day poll average, and the seat arithmetic and preference flows are the AEC’s official distributions.
+
+Field guide last updated October 2026.
+
+Browse every simulatorField guide libraryStatisticsWorld leadersWelcome tourOur Record: our polling accuracyMethodologyEditorial policyMission statementAboutFor educatorsFor journalistsFor creatorsFor developersHelp centrePrivacy policyTerms of useContact

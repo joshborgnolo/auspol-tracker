@@ -1,0 +1,110 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { SOURCES, SOURCE_BY_ID, readSource } from "./external-seat-model-readers.mjs";
+import { loadDoc, mergeStore, nextDoc, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
+
+const FIXTURES = ".build/external-seat-model-fixtures";
+assert.equal(new Set(SOURCES.map((source) => source.id)).size, SOURCES.length, "source ids are unique");
+assert.equal(SOURCES.length, 23, "the complete agreed roster is configured");
+for (const source of SOURCES) {
+  assert.ok(source.id && source.name && source.url && source.model && source.mode, `${source.id || "unknown"} metadata complete`);
+  assert.ok(typeof source.read === "function", `${source.id} has a reader`);
+}
+
+const runner = (out) => {
+  const stdout = execFileSync(process.execPath, [".build/external-seat-models.mjs", "--fixtures", FIXTURES, "--apply", "--out", out, "--now", "2026-12-16T02:00:00Z"], { encoding: "utf8", maxBuffer: 3e6 });
+  const match = stdout.trim().match(/MODEL_STATUS (.+)$/);
+  assert.ok(match, "machine-readable MODEL_STATUS");
+  return JSON.parse(match[1]);
+};
+
+const dir = mkdtempSync(join(tmpdir(), "external-seat-model-tests-"));
+const output = join(dir, "store.json");
+const status = runner(output);
+assert.deepEqual(status.failures.sort(), ["poliwave", "six-news"], "only the two observed source failures");
+assert.equal(status.captured, 21);
+const doc = loadDoc(output);
+assert.equal(doc.schemaVersion, 1);
+assert.equal(doc.updatedAt, "2026-12-16T02:00:00.000Z");
+assert.equal(doc.snapshots.length, 21);
+assert.equal(doc.sources.length, 23);
+for (const snapshot of doc.snapshots) {
+  assert.equal(snapshot.week, "2026-12-14");
+  assert.ok(snapshot.statistics.length > 0, `${snapshot.source} has at least one statistic`);
+  for (const measure of snapshot.statistics) {
+    assert.ok(measure.parties.length > 0, `${snapshot.source}/${measure.type} has parties`);
+    for (const party of measure.parties) assert.ok(party.canonical && Number.isFinite(party.seats) && party.seats >= 0);
+    if (!measure.partial) assert.ok(Math.abs(measure.sum - measure.expectedTotal) <= 2, `${snapshot.source}: complete total must reconcile`);
+  }
+  if (snapshot.health !== undefined) throw new Error("health belongs on source, not on a snapshot");
+}
+assert.equal(doc.health.poliwave.failures, 1);
+assert.match(doc.health.poliwave.error, /verification|unavailable/);
+assert.equal(doc.health["six-news"].failures, 1);
+assert.equal(doc.health["swing-is-on"].failures, 0);
+assert.equal(doc.health["aef-regular"].error, null);
+assert.ok(doc.snapshots.find((row) => row.source === "aef-regular").statistics[0].partial, "AEF interval semantics remain explicit");
+assert.ok(doc.snapshots.find((row) => row.source === "polls-down-under").statistics.some((s) => s.type === "median"));
+assert.ok(doc.snapshots.find((row) => row.source === "demosau-mrp").proof.committedMRP);
+
+const repeated = loadDoc(output);
+assert.equal(runner(output).captured, 21);
+assert.equal(loadDoc(output).snapshots.length, repeated.snapshots.length, "rerunning the same week adds no duplicate rows");
+const seatsAfterFailure = doc.snapshots.length;
+const failed = mergeStore(doc, {
+  source: SOURCE_BY_ID.get("poliwave"),
+  results: [{ error: "blocked again" }],
+  collectedAt: "2026-12-16T03:00:00.000Z",
+  now: new Date("2026-12-16T03:00:00Z"),
+});
+assert.equal(failed.snapshots.length, seatsAfterFailure, "failed source cannot displace earlier figures");
+assert.equal(failed.health.poliwave.failures, 2);
+assert.equal(failed.health.poliwave.lastSuccess, doc.health.poliwave.lastSuccess);
+
+const later = mergeStore(doc, {
+  source: SOURCE_BY_ID.get("swing-is-on"),
+  results: [readSource(SOURCE_BY_ID.get("swing-is-on"), readFileSync(join(FIXTURES, "swing-is-on.txt"), "utf8"), {})],
+  collectedAt: "2026-12-21T02:00:00.000Z",
+  now: new Date("2026-12-21T02:00:00Z"),
+});
+assert.equal(weekOf(new Date("2026-12-21T02:00:00.000Z")), "2026-12-21");
+assert.equal(later.snapshots.length, seatsAfterFailure + 1, "a new collection week adds a new snapshot");
+
+assert.throws(() => stat("example", [{ label: "Made-up party", seats: 1 }]), /unmapped party/);
+assert.throws(() => stat("sum", [{ label: "Labor", seats: 104 }, { label: "Coalition", seats: 50 }]), /expected 150/);
+assert.equal(stat("rounded", [{ label: "Labor", seats: 60 }, { label: "One Nation", seats: 40 }, { label: "Others", seats: 49 }]).partial, false);
+assert.throws(() => stat("ordered", [{ label: "Labor", seats: 50, range: [7, 3] }, { label: "Coalition", seats: 100 }]), /inverted range/);
+assert.equal(textOf("<div><span>Labor</span><span>67</span></div><script>const zero = 0;</script>").includes("Zero"), false);
+assert.match(textOf("<table><tr><th>Party</th></tr><tr><td>Labor</td></tr></table>"), /Party.*Labor/);
+
+const aus = readSource(SOURCE_BY_ID.get("australian-polls"), readFileSync(join(FIXTURES, "australian-polls.txt"), "utf8"), {});
+const coalition = aus.statistics[0].parties.find((party) => party.canonical === "LNP");
+assert.equal(coalition.seats, 49);
+assert.deepEqual(coalition.components.map((c) => [c.label, Number(c.seats)]), [["Liberal / LNP", 41], ["Nationals", 8]]);
+assert.equal(coalition.components.reduce((sum, c) => sum + Number(c.seats), 0), coalition.seats);
+
+assert.throws(() => readSource(SOURCE_BY_ID.get("poliwave"), readFileSync(join(FIXTURES, "poliwave.txt"), "utf8"), {}), /verification|unavailable/);
+
+const partyY = [0.149, 0.200, 0.251, 0.303, 0.355, 0.405, 0.456];
+const labels = ["LABOR", "LIBERAL/NATIONAL", "GREENS", "CENTRE ALLIANCE", "KATTER'S AUSTRALIAN", "ONE NATION", "INDEPENDENTS/OTHERS"];
+const values = [61, 44, 4, 1, 1, 31, 8];
+const limits = [[51, 77], [26, 56], [4, 6], [1, 1], [1, 1], [18, 48], [4, 10]];
+const ocrRows = labels.flatMap((label, i) => [
+  { x: 0.075, y: partyY[i], text: label },
+  { x: 0.553, y: partyY[i], text: String(values[i]) },
+  { x: 0.824, y: partyY[i], text: limits[i].join("-") },
+]);
+const six = SOURCE_BY_ID.get("six-news");
+const sixResult = readSource(six, "", { ocrRows, originalUrl: "https://x.com/AusPoll6/status/2132717298284921245", publishedAt: "2026-12-15T06:00:02.000Z", periodLabel: "mid-December 2026", image: "https://pbs.twimg.com/media/test.jpg?name=orig", imageSha256: "a".repeat(64), ocrProof: ocrRows });
+assert.equal(sixResult.statistics[0].sum, 150);
+assert.equal(sixResult.statistics[0].parties.find((p) => p.canonical === "ONP").seats, 31);
+assert.equal(sixResult.statistics[0].parties.find((p) => p.canonical === "XOTH").seats, 8);
+assert.equal(sixResult.proof.imageSha256.length, 64);
+assert.throws(() => readSource(six, "", { ocrRows: ocrRows.filter((r) => !(r.x > 0.5 && r.x < 0.6 && r.y === 0.251)) }), /GREENS/);
+
+const missingOutput = nextDoc({ sources: [] }, {});
+assert.doesNotThrow(() => mergeStore(missingOutput, { source: six, results: [{ error: "OCR dropped cell" }], collectedAt: "2026-12-16T02:00:00.000Z", now: new Date("2026-12-16T02:00:00Z") }));
+console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; failure, schema and OCR guards)`);

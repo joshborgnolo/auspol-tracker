@@ -1,0 +1,340 @@
+Track the live VIC 2026 results →
+The Swing Is n
+Victoria 2026
+NSW 2027
+Federal 2027/28
+Queensland 2028
+WA 2029
+SA 2030
+2027/28 federal election
+
+Track the latest polls and simulated seat projections for the next federal election.
+
+Political context
+Boundary note
+Override with your own data
+One Nation
+26.1%
+▲ 19.7 pts
+up on the last election
+Coalition
+25.6%
+▼ 6.2 pts
+down on the last election
+Labor
+24.8%
+▼ 9.8 pts
+down on the last election
+Greens
+14.2%
+▲ 2.0 pts
+up on the last election
+Other
+9.3%
+▼ 5.7 pts
+down on the last election
+Polling average on 17 Dec 2026
+Based on 193 polls from 11 pollsters · See all polls →
+Ctrl + scroll to zoom the chart, or drag the bar above.
+CUSTOMISE THIS SIMULATION
+Simulation resultsi
+House of Representatives seat totals
+PARTY
+LIKELY SEAT RANGE
+AVERAGE
+SEAT LEADER
+Labor
+58.7
+48–70
+68
+Coalition
+49.0
+40–58
+55
+One Nation
+28.0
+17–37
+14
+Other
+9.3
+5–13
+7
+Greens
+5.0
+3–6
+6
+76 for majority
+90% confidence
+50% confidence
+Average
+Probable government formation
+Coalition
+more seats
+Labor
+more seats
+One Nation
+more seats
+Coalition
+43.1%
+Labor
+25.1%
+No clear government
+22.6%
+One Nation
+9.2%
+Formation assumptions
+House of Representatives seat map
+Map
+Regions
+Demo
+2025 result
+Simulated result
+Sort by
+Leading classification
+Labor
+Coalition
+Greens
+One Nation
+Other
+Zoom preset
+National
+Sydney (NSW)
+Newcastle / Central Coast (NSW)
+Wollongong / South Coast (NSW)
+Melbourne (VIC)
+Geelong (VIC)
+Mornington Peninsula (VIC)
+Brisbane (QLD)
+Gold Coast (QLD)
+Sunshine Coast (QLD)
+Townsville (QLD)
+Perth (WA)
+Adelaide (SA)
+Hobart (TAS)
+Canberra (ACT)
+Darwin (NT)
+Individual seat breakdown
+Select a seat…
+Bean
+Canberra
+Fenner
+Banks
+Barton
+Bennelong
+Berowra
+Blaxland
+Bradfield
+Calare
+Chifley
+Cook
+Cowper
+Cunningham
+Dobell
+Eden-Monaro
+Farrer
+Fowler
+Gilmore
+Grayndler
+Greenway
+Hughes
+Hume
+Hunter
+Kingsford Smith
+Lindsay
+Lyne
+Macarthur
+Mackellar
+Macquarie
+McMahon
+Mitchell
+New England
+Newcastle
+Page
+Parkes
+Parramatta
+Paterson
+Reid
+Richmond
+Riverina
+Robertson
+Shortland
+Sydney
+Warringah
+Watson
+Wentworth
+Werriwa
+Whitlam
+Lingiari
+Solomon
+Blair
+Bonner
+Bowman
+Brisbane
+Capricornia
+Dawson
+Dickson
+Fadden
+Fairfax
+Fisher
+Flynn
+Forde
+Griffith
+Groom
+Herbert
+Hinkler
+Kennedy
+Leichhardt
+Lilley
+Longman
+Maranoa
+McPherson
+Moncrieff
+Moreton
+Oxley
+Petrie
+Rankin
+Ryan
+Wide Bay
+Wright
+Adelaide
+Barker
+Boothby
+Grey
+Hindmarsh
+Kingston
+Makin
+Mayo
+Spence
+Sturt
+Bass
+Braddon
+Clark
+Franklin
+Lyons
+Aston
+Ballarat
+Bendigo
+Bruce
+Calwell
+Casey
+Chisholm
+Cooper
+Corangamite
+Corio
+Deakin
+Dunkley
+Flinders
+Fraser
+Gellibrand
+Gippsland
+Goldstein
+Gorton
+Hawke
+Holt
+Hotham
+Indi
+Isaacs
+Jagajaga
+Kooyong
+La Trobe
+Lalor
+Macnamara
+Mallee
+Maribyrnong
+McEwen
+Melbourne
+Menzies
+Monash
+Nicholls
+Scullin
+Wannon
+Wills
+Brand
+Bullwinkel
+Burt
+Canning
+Cowan
+Curtin
+Durack
+Forrest
+Fremantle
+Hasluck
+Moore
+O'Connor
+Pearce
+Perth
+Swan
+Tangney
+Classification breakdown
+Select a classification…
+Labor
+Coalition
+One Nation
+Other
+Greens
+Share your results
+Seat leader
+Allocate seats by the win probability leader in each individual seat.
+Average seats
+Use the average number of simulated seats for each classification, rounded to the nearest integer.
+Download image
+Copy image
+Hemicircle
+
+More tools for this election
+
+Create your prediction
+
+Build your own hypothetical result for the next Australian federal election.
+
+Open predictor
+→
+Model custom swings
+
+Set your own custom swings for the next Australian federal election.
+
+Open modeller
+→
+Simulate preferences
+
+Generate your own custom single seat race at the next Australian federal election.
+
+Open simulator
+→
+Past voting patterns
+
+See how specific demographics likely voted at the last Australian federal election.
+
+Open profiler
+→
+Frequently asked questions
+What is this tool?
+How do I use this tool?
+Why are there no upper house results?
+Can I set my own uniform swings between party classifications?
+
+Methodology →
+
+Can you help support our work?
+
+The Swing Is On is an independent organisation, without any institutional financial backing. That’s why your contribution is so important to us. Every dollar helps fund the tools required to build new features, upkeep the site, and progress our independent, educational mission.
+
+Please consider a once-off or monthly donation today.
+
+$10
+$25
+$50
+The Swing Is On
+© 2026 The Swing Is On. All Rights Reserved.
+This site has been developed and is maintained on the lands of the Wurundjeri people of the Kulin nation. We pay our respects to elders past and present, and acknowledge that sovereignty over their land was never ceded.
+About
+Contact
+Privacy
+Donate
+Seat totals
+Government formation
+Seat map
+Seat breakdown
+Classification breakdown
+Sections
+Feedback

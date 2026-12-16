@@ -1,0 +1,1672 @@
+Skip to main content
+ParlSearch
+An independent index
+ALPHA
+
+Help
+
+Sign in
+​
+​
+Home
+People
+Parliament
+Chamber Documents
+Chamber Records
+Committees
+Publications
+Reference
+Statistics
+Explore
+Electorates Map
+Parliament Overview
+Last week in Parliament
+On this day
+History timeline
+Portfolio history
+Word trends
+A bill's journey
+When is the next election?
+Election what-if
+Opinion polls
+How the crossbench votes
+Crossing the floor
+Statistics
+/
+Elections & Voting
+/
+
+Election what-if
+
+2 of 7
+Election what-if
+
+Apply a swing to a past federal election and see which seats change hands and who could form government, using the AEC’s two-party-preferred results and recorded preference flows. A model, not a forecast.
+
+Election
+2025 (150 seats)
+Election
+Simple: 2PP swing
+Advanced: primaries + preferences
+Preset scenario
+Actual result (no swing)
+Preset scenario
+Start from
+Polling average (ours), as at 2026-12-15
+Start from
+Fills the sliders with the swing from the 2025 result to the chosen poll; you can still adjust them. All polls and the average method
+Polling average (ours) as at 2026-12-15, 8 pollsters: Labor 2PP 46.8% (election 55.2%). No state breakdown is available for this poll in our source, so the national swing is applied evenly in every state. Independents' share of the Others change follows their share at the election.
+One Nation polls 25.6% against 6.4% at the 2025 election. The model reuses 2025 preference flows (26% to Labor), which may not hold for a vote that size; consider overriding the flow in advanced mode.
+Reset swings
+Copy link to this scenario
+Preset scenarios set the sliders; you can adjust them afterwards.
+Two-party-preferred swing
+
+Labor won 55.22% of the two-party-preferred vote in 2025. Move every seat’s 2PP by the same amount.
+
+2PP swing to Labor (negative: to the Coalition)
+-8.4 pts
+-8.4
+Scenario national 2PP: Labor 46.8%
+
+Adjust by state
+
+Result
+
+45 seats change hands.
+
+76 for a majority
+
+56 Labor
+
+2 Greens
+
+8 Independents
+
+2 Others
+
+0 One Nation
+
+82 Coalition
+
+Coalition majority
+
+Coalition majority: 82 of 150 seats.
+
+Actual 2025 result: Labor 94, Coalition 43, Greens 1, Independents 10, Others 2.
+
+Swing needed: Labor has a majority at any uniform 2PP swing above -5.1 (to Labor); the Coalition has one at any swing below -7.2 (7.2 points to the Coalition). This scenario: -8.4. State adjustments stay as set.
+
+Mackerras pendulum
+
+Seats where the final two were Labor and the Coalition, ordered by Labor’s two-party-preferred margin at the election. Seats left of the dashed line fall to the Coalition, right of it to Labor; bars are coloured by the scenario winner.
+
+Seats decided by 2PP, safest Coalition → safest Labor
+L/NP30
+L/NP15
+0
+ALP15
+ALP30
+Swing -8.4 to Labor
+
+35 seats were not decided between Labor and the Coalition (independents, Greens, minor parties, or Liberal v National); they are kept unless the same swing pushes their two-candidate-preferred count across 50%.
+
+Seats that change hands
+Seat
+	State
+	Before
+	Margin before
+	After
+	Margin after
+
+
+Aston	VIC
+Labor
+	3.43
+Liberal
+	4.97	Preferences
+Banks	NSW
+Labor
+	2.39
+Liberal
+	6.01	Preferences
+Bass	TAS
+Labor
+	8.01
+Liberal
+	0.39	Preferences
+Bean	ACT
+Labor
+	0.34
+Independent
+	8.06	Preferences
+Bendigo	VIC
+Labor
+	1.40
+Nationals
+	7.00	Preferences
+Blair	QLD
+Labor
+	5.71
+LNP
+	2.69	Preferences
+Bonner	QLD
+Labor
+	5.00
+LNP
+	3.40	Preferences
+Braddon	TAS
+Labor
+	7.20
+Liberal
+	1.20	Preferences
+Bradfield	NSW
+Independent
+	0.01
+Liberal
+	8.39	Preferences
+Bullwinkel	WA
+Labor
+	0.51
+Liberal
+	7.89	Preferences
+Calare	NSW
+Independent
+	6.78
+Nationals
+	1.62	Preferences
+Calwell	VIC
+Labor
+	5.08
+Independent
+	3.32	Preferences
+Chisholm	VIC
+Labor
+	5.70
+Liberal
+	2.70	Preferences
+Corangamite	VIC
+Labor
+	8.05
+Liberal
+	0.35	Preferences
+Curtin	WA
+Independent
+	3.27
+Liberal
+	5.13	Preferences
+Deakin	VIC
+Labor
+	2.82
+Liberal
+	5.58	Preferences
+Dickson	QLD
+Labor
+	5.99
+LNP
+	2.41	Preferences
+Dunkley	VIC
+Labor
+	7.08
+Liberal
+	1.32	Preferences
+Eden-Monaro	NSW
+Labor
+	7.21
+Liberal
+	1.19	Preferences
+Forde	QLD
+Labor
+	1.77
+LNP
+	6.63	Preferences
+Franklin	TAS
+Labor
+	7.78
+Independent
+	0.62	Preferences
+Fremantle	WA
+Labor
+	0.69
+Independent
+	7.71	Preferences
+Gilmore	NSW
+Labor
+	5.13
+Liberal
+	3.27	Preferences
+Hawke	VIC
+Labor
+	7.63
+Liberal
+	0.77	Preferences
+Hughes	NSW
+Labor
+	3.06
+Liberal
+	5.34	Preferences
+Kooyong	VIC
+Independent
+	0.67
+Liberal
+	7.73	Preferences
+Leichhardt	QLD
+Labor
+	6.06
+LNP
+	2.34	Preferences
+Lingiari	NT
+Labor
+	8.13
+NT CLP
+	0.27	Preferences
+Mackellar	NSW
+Independent
+	5.66
+Liberal
+	2.74	Preferences
+Macquarie	NSW
+Labor
+	7.71
+Liberal
+	0.69	Preferences
+McEwen	VIC
+Labor
+	4.76
+Liberal
+	3.64	Preferences
+Melbourne	VIC
+Labor
+	3.02
+Greens
+	5.38	Preferences
+Menzies	VIC
+Labor
+	1.08
+Liberal
+	7.32	Preferences
+Moore	WA
+Labor
+	2.89
+Liberal
+	5.51	Preferences
+Paterson	NSW
+Labor
+	6.89
+Liberal
+	1.51	Preferences
+Pearce	WA
+Labor
+	6.44
+Liberal
+	1.96	Preferences
+Petrie	QLD
+Labor
+	1.17
+LNP
+	7.23	Preferences
+Ryan	QLD
+Greens
+	3.27
+LNP
+	5.13	Preferences
+Solomon	NT
+Labor
+	1.31
+NT CLP
+	7.09	Preferences
+Sturt	SA
+Labor
+	6.62
+Liberal
+	1.78	Preferences
+Tangney	WA
+Labor
+	6.99
+Liberal
+	1.41	Preferences
+Wentworth	NSW
+Independent
+	8.34
+Liberal
+	0.06	Preferences
+Werriwa	NSW
+Labor
+	6.77
+Liberal
+	1.63	Preferences
+Whitlam	NSW
+Labor
+	6.25
+Liberal
+	2.15	Preferences
+Wills	VIC
+Labor
+	1.43
+Greens
+	6.97	Preferences
+Map
+
+Electorates in force at the 2025 election, coloured by the scenario winner. Seats that change hands are outlined.
+
+Show map
+Where preferences went
+
+Share of each party’s preferences that reached Labor or the Coalition at the 2025 election (AEC two-party-preferred flows). In advanced mode you can override a party’s split; the model then applies it whenever both a Labor and a Coalition candidate are still in the count.
+
+Scope
+National
+Scope
+Party	Preferences distributed	To Labor	To Coalition
+
+The Greens
+	1,889,977	88.2%	11.8%
+
+Independent
+	1,126,051	67.2%	32.9%
+
+Pauline Hanson's One Nation
+	991,814	25.5%	74.5%
+
+Trumpet of Patriots
+	296,076	36.2%	63.8%
+
+Family First Party Australia
+	273,681	35.0%	65.0%
+
+Legalise Cannabis Australia
+	186,335	61.0%	39.0%
+
+Libertarian Party
+	83,474	27.5%	72.5%
+
+Gerard Rennick People First
+	71,892	22.1%	77.9%
+
+Katter's Australian Party (KAP)
+	51,775	37.5%	62.5%
+
+The Nationals
+	51,243	19.0%	81.0%
+
+Centre Alliance
+	37,453	60.7%	39.3%
+
+Animal Justice Party
+	35,312	66.0%	34.0%
+
+Australian Christians
+	31,365	24.7%	75.3%
+
+Shooters, Fishers and Farmers Party
+	26,968	42.3%	57.7%
+
+Victorian Socialists
+	23,652	87.8%	12.2%
+
+Australian Citizens Party
+	20,770	55.8%	44.2%
+
+Socialist Alliance
+	18,653	82.3%	17.7%
+
+FUSION | Planet Rescue | Whistleblower Protection | Innovation
+	14,374	74.2%	25.8%
+
+Non Affiliated
+	13,433	49.8%	50.2%
+
+Liberal
+	11,176	12.5%	87.5%
+
+Indigenous - Aboriginal Party of Australia
+	6,306	67.0%	33.0%
+
+Health Environment Accountability Rights Transparency (HEART)
+	5,138	31.2%	68.8%
+
+The Great Australian Party
+	1,509	40.3%	59.7%
+
+Australian Democrats
+	688	67.9%	32.1%
+
+Per-seat flows between every party (not just to Labor or the Coalition) come from each seat’s full distribution of preferences: use ‘Preferences’ beside a seat.
+
+Method and caveats
+This is a model, not a forecast. It shows what a given swing would have done to the 2025 result on the 2025 boundaries.
+Simple mode moves every seat’s Labor-versus-Coalition two-party-preferred vote by the same amount (plus any state adjustment). Seats where the final two were not Labor and the Coalition move only if a Labor or Coalition candidate was in the final two, by the same swing.
+Advanced mode changes each party group’s primary vote in every seat where it stands (shared between its candidates), takes the net change from the other candidates, then re-runs the full preferential count: the lowest candidate is excluded and their votes are split the way that candidate’s votes actually split in that seat’s recorded distribution of preferences. If the new exclusion order leaves a candidate standing who was already out at that point, the split uses the party-to-party flows from that seat, else the state, else the nation.
+With no swing, both modes reproduce the actual winner in all 150 seats (self-check: simple 150, advanced 150).
+Uniform swings never happen evenly: local candidates, sophomore effects and campaigns move seats differently.
+Independents’ personal votes do not transfer: an independent who retires takes their vote with them, which the model cannot know.
+Preference flows are those recorded at the 2025 election. They change when a party’s vote changes a lot or its how-to-vote cards change.
+Federal House elections use full preferential voting, so no preferences exhaust; informal votes are excluded from every figure.
+Results are on the boundaries in force at this election. Notional results on later boundaries are not published by the AEC in machine-readable form, so they are not modelled. Redistributions mean these seats may not exist in the same form at the next election.
+Seat totals group the Liberal, LNP, National and Country Liberal parties as the Coalition.
+
+Source: Australian Electoral Commission tally room downloads (two-party-preferred by division, preference flows by state and party, first preferences and two-candidate-preferred by candidate, distribution of preferences), 2025: results.aec.gov.au, CC BY 4.0. Full result: 2025 federal election.
+
+Seat-by-seat results
+Download CSV
+Seat
+	State
+	Held by (actual)
+	Margin (actual)
+	Winner (scenario)
+	Margin (scenario)
+	Changes hands
+
+
+Adelaide
+preferences
+	SA
+Labor
+	19.07
+Labor
+	10.67	No
+
+Aston
+preferences
+	VIC
+Labor
+	3.43
+Liberal
+	4.97	Yes
+
+Ballarat
+preferences
+	VIC
+Labor
+	10.66
+Labor
+	2.26	No
+
+Banks
+preferences
+	NSW
+Labor
+	2.39
+Liberal
+	6.01	Yes
+
+Barker
+preferences
+	SA
+Liberal
+	12.98
+Liberal
+	21.38	No
+
+Barton
+preferences
+	NSW
+Labor
+	16.00
+Labor
+	7.60	No
+
+Bass
+preferences
+	TAS
+Labor
+	8.01
+Liberal
+	0.39	Yes
+
+Bean
+preferences
+	ACT
+Labor
+	0.34
+Independent
+	8.06	Yes
+
+Bendigo
+preferences
+	VIC
+Labor
+	1.40
+Nationals
+	7.00	Yes
+
+Bennelong
+preferences
+	NSW
+Labor
+	9.26
+Labor
+	0.86	No
+
+Berowra
+preferences
+	NSW
+Liberal
+	1.63
+Liberal
+	10.03	No
+
+Blair
+preferences
+	QLD
+Labor
+	5.71
+LNP
+	2.69	Yes
+
+Blaxland
+preferences
+	NSW
+Labor
+	21.90
+Labor
+	13.50	No
+
+Bonner
+preferences
+	QLD
+Labor
+	5.00
+LNP
+	3.40	Yes
+
+Boothby
+preferences
+	SA
+Labor
+	11.10
+Labor
+	2.70	No
+
+Bowman
+preferences
+	QLD
+LNP
+	2.43
+LNP
+	10.83	No
+
+Braddon
+preferences
+	TAS
+Labor
+	7.20
+Liberal
+	1.20	Yes
+
+Bradfield
+preferences
+	NSW
+Independent
+	0.01
+Liberal
+	8.39	Yes
+
+Brand
+preferences
+	WA
+Labor
+	16.92
+Labor
+	8.52	No
+
+Brisbane
+preferences
+	QLD
+Labor
+	8.96
+Labor
+	0.56	No
+
+Bruce
+preferences
+	VIC
+Labor
+	14.62
+Labor
+	6.22	No
+
+Bullwinkel
+preferences
+	WA
+Labor
+	0.51
+Liberal
+	7.89	Yes
+
+Burt
+preferences
+	WA
+Labor
+	15.71
+Labor
+	7.31	No
+
+Calare
+preferences
+	NSW
+Independent
+	6.78
+Nationals
+	1.62	Yes
+
+Calwell
+preferences
+	VIC
+Labor
+	5.08
+Independent
+	3.32	Yes
+
+Canberra
+preferences
+	ACT
+Labor
+	19.52
+Labor
+	11.12	No
+
+Canning
+preferences
+	WA
+Liberal
+	6.55
+Liberal
+	14.95	No
+
+Capricornia
+preferences
+	QLD
+LNP
+	5.83
+LNP
+	14.23	No
+
+Casey
+preferences
+	VIC
+Liberal
+	2.89
+Liberal
+	11.29	No
+
+Chifley
+preferences
+	NSW
+Labor
+	19.83
+Labor
+	11.43	No
+
+Chisholm
+preferences
+	VIC
+Labor
+	5.70
+Liberal
+	2.70	Yes
+
+Clark
+preferences
+	TAS
+Independent
+	20.38
+Independent
+	28.78	No
+
+Cook
+preferences
+	NSW
+Liberal
+	7.19
+Liberal
+	15.59	No
+
+Cooper
+preferences
+	VIC
+Labor
+	9.72
+Labor
+	1.32	No
+
+Corangamite
+preferences
+	VIC
+Labor
+	8.05
+Liberal
+	0.35	Yes
+
+Corio
+preferences
+	VIC
+Labor
+	13.23
+Labor
+	4.83	No
+
+Cowan
+preferences
+	WA
+Labor
+	13.63
+Labor
+	5.23	No
+
+Cowper
+preferences
+	NSW
+Nationals
+	2.54
+Nationals
+	10.94	No
+
+Cunningham
+preferences
+	NSW
+Labor
+	17.52
+Labor
+	9.12	No
+
+Curtin
+preferences
+	WA
+Independent
+	3.27
+Liberal
+	5.13	Yes
+
+Dawson
+preferences
+	QLD
+LNP
+	11.83
+LNP
+	20.23	No
+
+Deakin
+preferences
+	VIC
+Labor
+	2.82
+Liberal
+	5.58	Yes
+
+Dickson
+preferences
+	QLD
+Labor
+	5.99
+LNP
+	2.41	Yes
+
+Dobell
+preferences
+	NSW
+Labor
+	9.43
+Labor
+	1.03	No
+
+Dunkley
+preferences
+	VIC
+Labor
+	7.08
+Liberal
+	1.32	Yes
+
+Durack
+preferences
+	WA
+Liberal
+	10.15
+Liberal
+	18.55	No
+
+Eden-Monaro
+preferences
+	NSW
+Labor
+	7.21
+Liberal
+	1.19	Yes
+
+Fadden
+preferences
+	QLD
+LNP
+	6.88
+LNP
+	15.28	No
+
+Fairfax
+preferences
+	QLD
+LNP
+	3.23
+LNP
+	11.63	No
+
+Farrer
+preferences
+	NSW
+Liberal
+	6.19
+Liberal
+	14.59	No
+
+Fenner
+preferences
+	ACT
+Labor
+	22.08
+Labor
+	13.68	No
+
+Fisher
+preferences
+	QLD
+LNP
+	6.03
+LNP
+	14.43	No
+
+Flinders
+preferences
+	VIC
+Liberal
+	2.29
+Liberal
+	10.69	No
+
+Flynn
+preferences
+	QLD
+LNP
+	10.24
+LNP
+	18.64	No
+
+Forde
+preferences
+	QLD
+Labor
+	1.77
+LNP
+	6.63	Yes
+
+Forrest
+preferences
+	WA
+Liberal
+	2.24
+Liberal
+	10.64	No
+
+Fowler
+preferences
+	NSW
+Independent
+	2.68
+Independent
+	11.08	No
+
+Franklin
+preferences
+	TAS
+Labor
+	7.78
+Independent
+	0.62	Yes
+
+Fraser
+preferences
+	VIC
+Labor
+	9.23
+Labor
+	0.83	No
+
+Fremantle
+preferences
+	WA
+Labor
+	0.69
+Independent
+	7.71	Yes
+
+Gellibrand
+preferences
+	VIC
+Labor
+	15.10
+Labor
+	6.70	No
+
+Gilmore
+preferences
+	NSW
+Labor
+	5.13
+Liberal
+	3.27	Yes
+
+Gippsland
+preferences
+	VIC
+Nationals
+	19.36
+Nationals
+	27.76	No
+
+Goldstein
+preferences
+	VIC
+Liberal
+	0.08
+Liberal
+	8.48	No
+
+Gorton
+preferences
+	VIC
+Labor
+	10.28
+Labor
+	1.88	No
+
+Grayndler
+preferences
+	NSW
+Labor
+	16.86
+Labor
+	8.46	No
+
+Greenway
+preferences
+	NSW
+Labor
+	13.76
+Labor
+	5.36	No
+
+Grey
+preferences
+	SA
+Liberal
+	4.64
+Liberal
+	13.04	No
+
+Griffith
+preferences
+	QLD
+Labor
+	10.57
+Labor
+	2.17	No
+
+Groom
+preferences
+	QLD
+LNP
+	5.67
+LNP
+	14.07	No
+
+Hasluck
+preferences
+	WA
+Labor
+	15.97
+Labor
+	7.57	No
+
+Hawke
+preferences
+	VIC
+Labor
+	7.63
+Liberal
+	0.77	Yes
+
+Herbert
+preferences
+	QLD
+LNP
+	13.41
+LNP
+	21.81	No
+
+Hindmarsh
+preferences
+	SA
+Labor
+	16.35
+Labor
+	7.95	No
+
+Hinkler
+preferences
+	QLD
+LNP
+	6.26
+LNP
+	14.66	No
+
+Holt
+preferences
+	VIC
+Labor
+	14.03
+Labor
+	5.63	No
+
+Hotham
+preferences
+	VIC
+Labor
+	16.86
+Labor
+	8.46	No
+
+Hughes
+preferences
+	NSW
+Labor
+	3.06
+Liberal
+	5.34	Yes
+
+Hume
+preferences
+	NSW
+Liberal
+	8.06
+Liberal
+	16.46	No
+
+Hunter
+preferences
+	NSW
+Labor
+	9.04
+Labor
+	0.64	No
+
+Indi
+preferences
+	VIC
+Independent
+	8.64
+Independent
+	0.24	No
+
+Isaacs
+preferences
+	VIC
+Labor
+	14.34
+Labor
+	5.94	No
+
+Jagajaga
+preferences
+	VIC
+Labor
+	12.88
+Labor
+	4.48	No
+
+Kennedy
+preferences
+	QLD
+Katter's Australian Party
+	15.75
+Katter's Australian Party
+	7.35	No
+
+Kingsford Smith
+preferences
+	NSW
+Labor
+	17.19
+Labor
+	8.79	No
+
+Kingston
+preferences
+	SA
+Labor
+	20.74
+Labor
+	12.34	No
+
+Kooyong
+preferences
+	VIC
+Independent
+	0.67
+Liberal
+	7.73	Yes
+
+La Trobe
+preferences
+	VIC
+Liberal
+	2.06
+Liberal
+	10.46	No
+
+Lalor
+preferences
+	VIC
+Labor
+	13.21
+Labor
+	4.81	No
+
+Leichhardt
+preferences
+	QLD
+Labor
+	6.06
+LNP
+	2.34	Yes
+
+Lilley
+preferences
+	QLD
+Labor
+	14.52
+Labor
+	6.12	No
+
+Lindsay
+preferences
+	NSW
+Liberal
+	2.78
+Liberal
+	11.18	No
+
+Lingiari
+preferences
+	NT
+Labor
+	8.13
+NT CLP
+	0.27	Yes
+
+Longman
+preferences
+	QLD
+LNP
+	0.11
+LNP
+	8.51	No
+
+Lyne
+preferences
+	NSW
+Nationals
+	9.78
+Nationals
+	18.18	No
+
+Lyons
+preferences
+	TAS
+Labor
+	11.58
+Labor
+	3.18	No
+
+Macarthur
+preferences
+	NSW
+Labor
+	15.61
+Labor
+	7.21	No
+
+Mackellar
+preferences
+	NSW
+Independent
+	5.66
+Liberal
+	2.74	Yes
+
+Macnamara
+preferences
+	VIC
+Labor
+	11.80
+Labor
+	3.40	No
+
+Macquarie
+preferences
+	NSW
+Labor
+	7.71
+Liberal
+	0.69	Yes
+
+Makin
+preferences
+	SA
+Labor
+	14.66
+Labor
+	6.26	No
+
+Mallee
+preferences
+	VIC
+Nationals
+	19.04
+Nationals
+	27.44	No
+
+Maranoa
+preferences
+	QLD
+LNP
+	20.10
+LNP
+	28.50	No
+
+Maribyrnong
+preferences
+	VIC
+Labor
+	12.65
+Labor
+	4.25	No
+
+Mayo
+preferences
+	SA
+Centre Alliance
+	14.89
+Centre Alliance
+	23.29	No
+
+McEwen
+preferences
+	VIC
+Labor
+	4.76
+Liberal
+	3.64	Yes
+
+McMahon
+preferences
+	NSW
+Labor
+	9.02
+Labor
+	0.62	No
+
+McPherson
+preferences
+	QLD
+LNP
+	4.44
+LNP
+	12.84	No
+
+Melbourne
+preferences
+	VIC
+Labor
+	3.02
+Greens
+	5.38	Yes
+
+Menzies
+preferences
+	VIC
+Labor
+	1.08
+Liberal
+	7.32	Yes
+
+Mitchell
+preferences
+	NSW
+Liberal
+	3.81
+Liberal
+	12.21	No
+
+Monash
+preferences
+	VIC
+Liberal
+	4.09
+Liberal
+	12.49	No
+
+Moncrieff
+preferences
+	QLD
+LNP
+	8.80
+LNP
+	17.20	No
+
+Moore
+preferences
+	WA
+Labor
+	2.89
+Liberal
+	5.51	Yes
+
+Moreton
+preferences
+	QLD
+Labor
+	16.09
+Labor
+	7.69	No
+
+New England
+preferences
+	NSW
+Nationals
+	17.06
+Nationals
+	25.46	No
+
+Newcastle
+preferences
+	NSW
+Labor
+	15.80
+Labor
+	7.40	No
+
+Nicholls
+preferences
+	VIC
+Nationals
+	14.38
+Nationals
+	22.78	No
+
+O'Connor
+preferences
+	WA
+Liberal
+	13.28
+Liberal
+	21.68	No
+
+Oxley
+preferences
+	QLD
+Labor
+	19.19
+Labor
+	10.79	No
+
+Page
+preferences
+	NSW
+Nationals
+	9.29
+Nationals
+	17.69	No
+
+Parkes
+preferences
+	NSW
+Nationals
+	12.97
+Nationals
+	21.37	No
+
+Parramatta
+preferences
+	NSW
+Labor
+	12.55
+Labor
+	4.15	No
+
+Paterson
+preferences
+	NSW
+Labor
+	6.89
+Liberal
+	1.51	Yes
+
+Pearce
+preferences
+	WA
+Labor
+	6.44
+Liberal
+	1.96	Yes
+
+Perth
+preferences
+	WA
+Labor
+	16.51
+Labor
+	8.11	No
+
+Petrie
+preferences
+	QLD
+Labor
+	1.17
+LNP
+	7.23	Yes
+
+Rankin
+preferences
+	QLD
+Labor
+	15.55
+Labor
+	7.15	No
+
+Reid
+preferences
+	NSW
+Labor
+	12.01
+Labor
+	3.61	No
+
+Richmond
+preferences
+	NSW
+Labor
+	10.00
+Labor
+	1.60	No
+
+Riverina
+preferences
+	NSW
+Nationals
+	12.62
+Nationals
+	21.02	No
+
+Robertson
+preferences
+	NSW
+Labor
+	9.37
+Labor
+	0.97	No
+
+Ryan
+preferences
+	QLD
+Greens
+	3.27
+LNP
+	5.13	Yes
+
+Scullin
+preferences
+	VIC
+Labor
+	14.29
+Labor
+	5.89	No
+
+Shortland
+preferences
+	NSW
+Labor
+	11.51
+Labor
+	3.11	No
+
+Solomon
+preferences
+	NT
+Labor
+	1.31
+NT CLP
+	7.09	Yes
+
+Spence
+preferences
+	SA
+Labor
+	15.34
+Labor
+	6.94	No
+
+Sturt
+preferences
+	SA
+Labor
+	6.62
+Liberal
+	1.78	Yes
+
+Swan
+preferences
+	WA
+Labor
+	13.99
+Labor
+	5.59	No
+
+Sydney
+preferences
+	NSW
+Labor
+	20.95
+Labor
+	12.55	No
+
+Tangney
+preferences
+	WA
+Labor
+	6.99
+Liberal
+	1.41	Yes
+
+Wannon
+preferences
+	VIC
+Liberal
+	3.27
+Liberal
+	11.67	No
+
+Warringah
+preferences
+	NSW
+Independent
+	11.20
+Independent
+	2.80	No
+
+Watson
+preferences
+	NSW
+Labor
+	16.52
+Labor
+	8.12	No
+
+Wentworth
+preferences
+	NSW
+Independent
+	8.34
+Liberal
+	0.06	Yes
+
+Werriwa
+preferences
+	NSW
+Labor
+	6.77
+Liberal
+	1.63	Yes
+
+Whitlam
+preferences
+	NSW
+Labor
+	6.25
+Liberal
+	2.15	Yes
+
+Wide Bay
+preferences
+	QLD
+LNP
+	7.63
+LNP
+	16.03	No
+
+Wills
+preferences
+	VIC
+Labor
+	1.43
+Greens
+	6.97	Yes
+
+Wright
+preferences
+	QLD
+LNP
+	7.98
+LNP
+	16.38	No
+
+Margins are the winner’s two-candidate-preferred share minus 50, in percentage points. ‘Preferences’ opens the seat’s recorded distribution of preferences.
+
+Previous
+Elections
+Next
+Opinion polls
+
+ParlSearch — An independent index
+
+Data: Parliament of Australia · Developers · API · Roadmap · Acknowledgements
+
+L/NP 30
