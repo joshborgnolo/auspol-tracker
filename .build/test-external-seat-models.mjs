@@ -4,9 +4,11 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn } from "./external-seat-model-readers.mjs";
-import { loadDoc, mergeStore, nextDoc, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { loadDoc, mergeStore, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
+assert.equal(sydneyDay(new Date("2026-12-15T12:59:59Z")), "2026-12-15");
+assert.equal(sydneyDay(new Date("2026-12-15T13:00:00Z")), "2026-12-16", "UTC 13:00 is midnight Sydney in daylight saving");
 assert.equal(new Set(SOURCES.map((source) => source.id)).size, SOURCES.length, "source ids are unique");
 assert.equal(SOURCES.length, 23, "the complete agreed roster is configured");
 assert.equal(sourceSupportedOn(SOURCE_BY_ID.get("six-news"), "darwin"), true);
@@ -134,4 +136,29 @@ assert.equal(preservedManual.health["six-news"].lastHandEntry.post, "https://x.c
 assert.equal(preservedManual.health["six-news"].lastSuccess, null);
 assert.equal(preservedManual.health["six-news"].failures, 4);
 assert.equal(preservedManual.snapshots.length, 0);
-console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; failure, schema, manual-entry preservation and OCR guards)`);
+
+const firstDaily = mergeStore(nextDoc({ sources: [] }, {}), {
+  source: SOURCE_BY_ID.get("swing-is-on"),
+  results: [readSource(SOURCE_BY_ID.get("swing-is-on"), readFileSync(join(FIXTURES, "swing-is-on.txt"), "utf8"), {})],
+  collectedAt: "2026-12-15T13:00:00.000Z",
+  now: new Date("2026-12-15T13:00:00.000Z"),
+});
+assert.equal(firstDaily.snapshots.length, 1);
+assert.equal(firstDaily.snapshots[0].day, "2026-12-16");
+const sameDay = mergeStore(firstDaily, {
+  source: SOURCE_BY_ID.get("swing-is-on"),
+  results: [readSource(SOURCE_BY_ID.get("swing-is-on"), readFileSync(join(FIXTURES, "swing-is-on.txt"), "utf8"), {})],
+  collectedAt: "2026-12-15T13:10:00.000Z",
+  now: new Date("2026-12-15T13:10:00.000Z"),
+});
+assert.equal(sameDay.snapshots.length, 1, "a rerun on the same Sydney day replaces only that day's observation");
+const nextDay = mergeStore(sameDay, {
+  source: SOURCE_BY_ID.get("swing-is-on"),
+  results: [readSource(SOURCE_BY_ID.get("swing-is-on"), readFileSync(join(FIXTURES, "swing-is-on.txt"), "utf8"), {})],
+  collectedAt: "2026-12-16T13:00:00.000Z",
+  now: new Date("2026-12-16T13:00:00.000Z"),
+});
+assert.equal(nextDay.snapshots.length, 2);
+assert.deepEqual(nextDay.snapshots.map((s) => s.day), ["2026-12-16", "2026-12-17"]);
+assert.ok(nextDay.snapshots.every((s) => s.week === "2026-12-14"));
+console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; daily history, schema, manual-entry preservation and OCR guards)`);

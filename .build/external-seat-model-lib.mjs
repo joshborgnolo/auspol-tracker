@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { TZ } from "./dispatch-clock/clock.mjs";
 
 export const SEATS = 150;
 
@@ -85,8 +86,17 @@ export function linesAfter(text, ask) {
   return text.slice(at + ask.length).split("\n").map((s) => s.trim()).filter(Boolean);
 }
 
+const sydneyDateFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+export function sydneyDay(date) {
+  const parts = Object.fromEntries(sydneyDateFmt.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
 export function weekOf(date) {
-  const local = new Date(date.getTime() + 10 * 3600 * 1000);
+  const local = new Date(`${sydneyDay(date)}T00:00:00.000Z`);
   const day = local.getUTCDay() || 7;
   local.setUTCDate(local.getUTCDate() - day + 1);
   return local.toISOString().slice(0, 10);
@@ -95,7 +105,7 @@ export function weekOf(date) {
 export function nextDoc(doc, health) {
   return {
     schemaVersion: 1,
-    description: "Weekly as-published Australian federal seat-model snapshots; means, medians, favourites, central counts and MRP waves on separate records.",
+    description: "Daily as-published Australian federal seat-model observations keyed by Sydney date; means, medians, favourites, central counts and MRP waves on separate records, with sourced manual history preserved.",
     sources: doc.sources || [],
     snapshots: doc.snapshots || [],
     health,
@@ -138,6 +148,7 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
   const successes = results.filter((row) => !row.error);
   const incoming = successes.map((result) => ({
     week: weekOf(now),
+    day: sydneyDay(now),
     collectedAt,
     source: source.id,
     model: source.model,
@@ -149,9 +160,10 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
     statistics: result.statistics,
     proof: result.proof || null,
   }));
-  const snapshots = doc.snapshots.filter((old) => !incoming.some((row) => row.source === old.source && row.model === old.model && row.week === old.week));
+  const observationKey = (row) => row.day || row.week;
+  const snapshots = doc.snapshots.filter((old) => !incoming.some((row) => row.source === old.source && row.model === old.model && observationKey(row) === observationKey(old)));
   const out = nextDoc({ sources }, health);
-  out.snapshots = [...snapshots, ...incoming].sort((a, b) => a.week.localeCompare(b.week) || a.source.localeCompare(b.source) || a.model.localeCompare(b.model));
+  out.snapshots = [...snapshots, ...incoming].sort((a, b) => observationKey(a).localeCompare(observationKey(b)) || a.source.localeCompare(b.source) || a.model.localeCompare(b.model));
   out.updatedAt = collectedAt;
   return out;
 }

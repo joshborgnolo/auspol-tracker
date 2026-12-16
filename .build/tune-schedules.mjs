@@ -483,6 +483,7 @@ export const TABLE_ABOUT = "Dispatch table for the external clock (.build/dispat
    stay, and a second run in a day is a no-op for both: the if-due gate, and
    a ledger that appends only what moved. */
 export const FIXED_SLOTS = [
+  { workflow: "external-models-update.yml", day: "daily", time: "00:00", label: "daily external seat models (twin of its cron line)" },
   { workflow: "np-score.yml", day: "daily", time: "07:15", label: "daily score (twin of its cron line)" },
   { workflow: "prediction-refresh.yml", day: "daily", time: "13:00", label: "daily model read (twin of its cron line)" },
   { workflow: "seat-model-refresh.yml", day: "daily", time: "06:30", label: "daily election model run (twin of its cron line)" },
