@@ -107,6 +107,7 @@ if (process.env.SKIP_BROWSER_TESTS) {
       const headings = await page.$eval("tr.poll", (row) => [...row.closest("table").querySelectorAll(".headings > th")].filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0).map((el) => el.innerText));
       assert.equal(headings.length, 5, `${width}px: the five party headers share one row, without a redundant Groups row`);
       assert.ok(!headings.some((text) => text.includes("Groups")), `${width}px: the duplicate phone Groups heading is not shown`);
+      assert.ok(["ALP", "GRN", "L/NP"].every((label) => headings.some((text) => text.includes(label))), `${width}px: party headers visibly read ALP, GRN and L/NP, not blank cells`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
       await page.close();
     }
