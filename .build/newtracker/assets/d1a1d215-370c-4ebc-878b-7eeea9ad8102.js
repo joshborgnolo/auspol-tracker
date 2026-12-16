@@ -8774,10 +8774,11 @@ function infoTerms(D) {
         and how noisy each pollster really is are all estimated from the polls.</span>
         <span className="info-p">Pollsters are compared on the ratio of right direction to wrong
         track, which is the same whether or not “unsure” was offered. SEC Newgate and Ipsos force
-        a choice; the Lowy Institute (2017–18) and McKinnon ask about satisfaction instead. Each
+        a choice; the Lowy Institute (2017–18), McKinnon and ANUpoll ask about satisfaction instead. Each
         is read through its own lean. The level is set by the pollsters asking this question, each
         counting once, and the unsure share by those that print one; Roy Morgan’s face-to-face
-        (to 2020) and multi-mode (2020–22) years have leans of their own. Before Ipsos began in
+        (to 2020) and multi-mode (2020–22) years have leans of their own, and ANUpoll’s
+        pre-October-2024 and later panels have separate leans too. Before Ipsos began in
         September 2016 only Roy Morgan polled, so the level then is uncertain by several points.
         The change on a month ago compares today with the model’s estimate of a month ago using
         every poll since, and counts as significant only when its 95% interval excludes zero. No

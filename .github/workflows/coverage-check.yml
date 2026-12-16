@@ -218,6 +218,21 @@ jobs:
           fi
           echo "$OUT" > anu-trust-detail.txt
           exit 0
+      - name: Read national direction from ANUpoll Figure 4
+        id: anu-direction
+        run: |
+          set +e
+          OUT="$(node .build/extract-anupoll-direction.mjs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          if echo "$OUT" | grep -q '"changed":true'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "$OUT" > anu-direction-detail.txt
+          exit 0
       - name: Read the OECD trust averages
         id: oecd-trust
         run: |
@@ -238,6 +253,7 @@ jobs:
           (steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0') ||
           (steps.anu-life.outputs.changed == 'true' && steps.anu-life.outputs.code == '0') ||
           (steps.anu-trust.outputs.changed == 'true' && steps.anu-trust.outputs.code == '0') ||
+          (steps.anu-direction.outputs.changed == 'true' && steps.anu-direction.outputs.code == '0') ||
           (steps.oecd-trust.outputs.changed == 'true' && steps.oecd-trust.outputs.code == '0')
         run: |
           set -e
@@ -252,16 +268,17 @@ jobs:
           node .build/test-anupoll-life-satisfaction.mjs
           node .build/test-trust-gov.mjs
           node .build/test-anupoll-trust.mjs
+          node .build/test-anupoll-direction.mjs
           node .build/test-oecd-trust.mjs
-          FILES=(data/life-satisfaction.json data/trust-government.json .build/anupoll-trust-src "${SITE_FILES[@]}")
+          FILES=(data/life-satisfaction.json data/trust-government.json data/anupoll-direction.json .build/anupoll-trust-src .build/anupoll-direction-src "${SITE_FILES[@]}")
           refresh_site
-          push_main "Update life satisfaction and trust from official surveys" "${FILES[@]}"
+          push_main "Update life satisfaction, trust and national direction from official surveys" "${FILES[@]}"
       - name: Report a life-satisfaction reader guard
-        if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0' || steps.anu-trust.outputs.code != '0' || steps.oecd-trust.outputs.code != '0'
+        if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0' || steps.anu-trust.outputs.code != '0' || steps.anu-direction.outputs.code != '0' || steps.oecd-trust.outputs.code != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt anu-trust-detail.txt oecd-trust-detail.txt 2>/dev/null)"
+          DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt anu-trust-detail.txt anu-direction-detail.txt oecd-trust-detail.txt 2>/dev/null)"
           bash .build/alert-issue.sh \
             "Life satisfaction: an official release could not be read" \
             "An ABS or ANUpoll reader found no valid new row. Nothing was changed. Check the publication and report shapes against the reader guards; the remaining surveys are hand-filed." || echo "::warning::could not file the life-satisfaction reader alert"

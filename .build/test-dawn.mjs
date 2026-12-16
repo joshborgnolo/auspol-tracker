@@ -1478,7 +1478,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(indexed(built), "mood: indexed under its own address");
   ok(built.includes("direct:true};") && built.includes("q:'?facet=direction'"), "mood: a pressed dot opens its poll on the Direction view");
   const rows = new Set(JSON.parse(fs.readFileSync(path.join(A, "dawn-polls.json"), "utf8")).polls.map((p) => p.k));
-  ok(M0.polls.every((p) => (p.k ? rows.has(p.k) : p.h === "Ipsos" || p.h === "McKinnon")), "mood: only Ipsos and McKinnon, which the polls table doesn't carry, have no row");
+  ok(M0.polls.every((p) => (p.k ? rows.has(p.k) : p.h === "Ipsos" || p.h === "McKinnon" || p.h === "ANUpoll")), "mood: only Ipsos, McKinnon and ANUpoll, which the polls table doesn't carry, have no row");
   ok(/class="md-bar"[^>]*><i class="y"><\/i><i class="u"><\/i><i class="n"><\/i><\/div>/.test(built) && /\.md-bar\{[^}]*border-radius:999px;overflow:hidden/.test(built), "the hero is one rounded bar: right, unsure, wrong");
   ok(/--yes:#0b8f8c;--no:#8e1f41;--neu:#a7a2ae/.test(built), "turquoise, burgundy and grey");
   for (const f of ["template.html", "template-polls.html", "template-next.html", "template-leaders.html"]) ok(/href="(\.\.\/)?mood\/">mood</.test(fs.readFileSync(path.join(HERE, "dawn", f), "utf8")), `${f}'s menu lists the mood page`);

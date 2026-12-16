@@ -16,8 +16,8 @@
                  the level is "the average pollster asking the standard
                  question, each counting once" (user decision 2026-11-22)
             g    the other houses' leans: a satisfaction question (Lowy,
-                 McKinnon) or an earlier method of a house (Roy Morgan's
-                 face-to-face and multi-mode eras), each prior N(0, WIDE²)
+                 McKinnon, ANUpoll) or an earlier method of a house (Roy
+                 Morgan and ANUpoll's retired panels), each prior N(0, WIDE²)
      drift  m_t = m_{t−1} + N(0, ω²) a day, + N(0, J²) on a federal election
             or a change of prime minister; every lean drifts N(0, δ²) a day
      prior  zero-setting leans N(0, σ²); m_0 N(first reading, 1)
@@ -47,7 +47,7 @@ const logistic = (z) => 1 / (1 + Math.exp(-z));
 export const FORMAT = {
   "Roy Morgan": "u", "Essential": "u", "Spectre Strategy": "u", "RedBridge/Accent": "u", "Freshwater": "u",
   "SEC Newgate": "f", "Ipsos": "f",
-  "Lowy Institute": "q", "McKinnon": "q",
+  "Lowy Institute": "q", "McKinnon": "q", "ANUpoll": "q",
 };
 /* Roy Morgan's method eras, as direction-history.json's `method` field
    records them: face-to-face to March 2020, multi-mode April 2020 – May 2022,
@@ -57,6 +57,7 @@ export const FORMAT = {
    Morgan whose lean drifts. */
 export const MORGAN_ERAS = [["2020-03-31", "Roy Morgan (face-to-face, to 2020)"], ["2022-07-31", "Roy Morgan (multi-mode, 2020–22)"]];
 export const leanHouse = (r) => {
+  if (r.house === "ANUpoll") return r.panel === "lia" ? "ANUpoll (Life in Australia, 2020–24)" : "ANUpoll";
   if (r.house !== "Roy Morgan") return r.house;
   for (const [to, name] of MORGAN_ERAS) if (r.end <= to) return name;
   return "Roy Morgan";

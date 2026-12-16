@@ -2344,10 +2344,10 @@ const dirSample = (d) => {
    prototype, backtest and review are in .build/analysis/direction-bayes/).
    Readings: the live direction[] rows, the houses' back history
    (data/direction-history.json, corrected below), Ipsos's What Worries the
-   World Australia figures and the Lowy Institute's and McKinnon's
-   satisfaction questions – different questions and formats enter through
-   each pollster's lean, measured on the ratio of right to wrong, which a
-   forced choice or an unsure option leaves comparable. /vic/ asks no
+   World Australia figures and the Lowy Institute's, McKinnon's and
+   ANUpoll's satisfaction questions – different questions and formats enter
+   through each pollster's lean, measured on the ratio of right to wrong,
+   which a forced choice or an unsure option leaves comparable. /vic/ asks no
    direction question: there DIRM is null and the older recipe below runs on
    its empty series exactly as before. */
 const DIR_DAY = (iso) => Math.floor(Date.parse(iso.slice(0, 10) + "T00:00:00Z") / 86400000);
@@ -2379,6 +2379,7 @@ const DIRM = (() => {
   const tStart = Date.now();
   const rd = (f) => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data", f), "utf8")); } catch { return null; } };
   const HIST = (rd("direction-history.json") || {}).waves || [], IPS = (rd("ipsos-direction.json") || {}).waves || [], LOWY = (rd("lowy-direction.json") || {}).waves || [];
+  const ANUP = (rd("anupoll-direction.json") || {}).waves || [];
   const fmtOf = (house, unsure) => DIR_FORMAT[house] || (unsure != null && unsure >= 2 ? "u" : "f");
   const readings = [];
   const add = (r) => {
@@ -2419,6 +2420,14 @@ const DIRM = (() => {
       label: w.fieldwork || null });
   for (const w of LOWY) add({ house: "Lowy Institute", src: "lowy", start: w.start, end: w.end, R: w.satisfied, W: w.dissatisfied,
     n: Math.min(w.sample || 1200, SAMPLE_CAP), sample: w.sample || null, url: w.url || null, label: w.field || null, modeChange: !!w.modeChange });
+  for (const w of ANUP) {
+    const start = w.start || w.month + "-01";
+    let end = w.end;
+    if (!end) { end = DIR_ISO(DIR_DAY(w.month + "-01") + 31).slice(0, 7) + "-01"; end = DIR_ISO(DIR_DAY(end) - 1); }
+    add({ house: "ANUpoll", src: "anupoll", panel: w.panel, start, end, R: w.satisfied, W: w.dissatisfied,
+      n: Math.min(w.sample || 1200, SAMPLE_CAP), sample: w.sample || null, url: w.url || null,
+      label: w.field || `${MNF[+w.month.slice(5, 7) - 1]} ${w.month.slice(0, 4)}`, modeChange: w.month === "2024-10" });
+  }
   readings.sort((a, b) => a.mid - b.mid || a.house.localeCompare(b.house));
   const t1 = DIR_DAY(LATEST_ISO), tFirst = readings[0].mid;
   /* the days the panel prints: mid-month back to the first reading (the

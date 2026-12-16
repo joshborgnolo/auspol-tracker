@@ -216,10 +216,10 @@ assert.equal(pre.polls.find((p) => p.pollster === "Roy Morgan" && p.dateLabel ==
   "the recovered historical sample reaches its chart dot's tooltip");
 assert.equal(pre.from, "2022-03", "the pre-term series opens when SEC Newgate joins Roy Morgan");
 /* since 2026-11-22 the series is the Bayesian model's (gen-data §5m): every
-   pollster that asked between March 2022 and the term is an input, Ipsos and
-   Spectre included, in first-asked order */
+   pollster that asked between March 2022 and the term is an input, Ipsos,
+   ANUpoll and Spectre included, in first-asked order */
 assert.ok(pre.model, "the pre-term series is the model's");
-assert.deepEqual(pre.houses, ["Roy Morgan", "SEC Newgate", "Ipsos", "Essential", "Freshwater", "RedBridge/Accent", "Spectre Strategy"],
+assert.deepEqual(pre.houses, ["Roy Morgan", "SEC Newgate", "Ipsos", "ANUpoll", "Essential", "Freshwater", "RedBridge/Accent", "Spectre Strategy"],
   "every house asking March 2022 – April 2025 enters the model, in first-asked order");
 const monthPoint = (ym) => {
   const p = pre.series.find((q) => q.ym === ym);

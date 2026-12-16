@@ -1,0 +1,311 @@
+{
+  "_about": "ANUpoll national satisfaction with the country's direction. Satisfied very satisfied is read from the reports' native trend charts. Dissatisfied/very dissatisfied is its complement within the forced four-answer item; item non-response is excluded and no unsure share is inferred. Chart values are digitised to one decimal and reconciled on every run; no interpolation or chart-derived sample sizes. Latest fieldwork and n come from the report. Method/panel eras are retained for the direction model.",
+  "question": "Firstly, a general question about your views on living in Australia. All things considered, are you satisfied or dissatisfied with the way the country is heading?",
+  "answers": [
+    "Very satisfied",
+    "Satisfied",
+    "Dissatisfied",
+    "Very dissatisfied"
+  ],
+  "sources": [
+    "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+  ],
+  "waves": [
+    {
+      "month": "2020-01",
+      "panel": "lia",
+      "chartLabel": "Jan 2020",
+      "satisfied": 59.5,
+      "dissatisfied": 40.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2020-04",
+      "panel": "lia",
+      "chartLabel": "Apr 2020",
+      "satisfied": 76.2,
+      "dissatisfied": 23.8,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2020-05",
+      "panel": "lia",
+      "chartLabel": "May 2020",
+      "satisfied": 80.5,
+      "dissatisfied": 19.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2020-08",
+      "panel": "lia",
+      "chartLabel": "Aug 2020",
+      "satisfied": 74.6,
+      "dissatisfied": 25.4,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2020-11",
+      "panel": "lia",
+      "chartLabel": "Nov 2020",
+      "satisfied": 80.5,
+      "dissatisfied": 19.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2021-01",
+      "panel": "lia",
+      "chartLabel": "Jan 2021",
+      "satisfied": 79,
+      "dissatisfied": 21,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2021-04",
+      "panel": "lia",
+      "chartLabel": "Apr 2021",
+      "satisfied": 75.7,
+      "dissatisfied": 24.3,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2021-08",
+      "panel": "lia",
+      "chartLabel": "Aug 2021",
+      "satisfied": 64.2,
+      "dissatisfied": 35.8,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2021-10",
+      "panel": "lia",
+      "chartLabel": "Oct 2021",
+      "satisfied": 69.8,
+      "dissatisfied": 30.2,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2022-01",
+      "panel": "lia",
+      "chartLabel": "Jan 2022",
+      "satisfied": 63.7,
+      "dissatisfied": 36.3,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2022-04",
+      "panel": "lia",
+      "chartLabel": "Apr 2022",
+      "satisfied": 62.5,
+      "dissatisfied": 37.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2022-05",
+      "panel": "lia",
+      "chartLabel": "May 2022",
+      "satisfied": 73.3,
+      "dissatisfied": 26.7,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2022-08",
+      "panel": "lia",
+      "chartLabel": "Aug 2022",
+      "satisfied": 73.1,
+      "dissatisfied": 26.9,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2022-10",
+      "panel": "lia",
+      "chartLabel": "Oct 2022",
+      "satisfied": 70.7,
+      "dissatisfied": 29.3,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2023-01",
+      "panel": "lia",
+      "chartLabel": "Jan 2023",
+      "satisfied": 73.9,
+      "dissatisfied": 26.1,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2023-04",
+      "panel": "lia",
+      "chartLabel": "Apr 2023",
+      "satisfied": 68.7,
+      "dissatisfied": 31.3,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2023-08",
+      "panel": "lia",
+      "chartLabel": "Aug 2023",
+      "satisfied": 63.9,
+      "dissatisfied": 36.1,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2023-10",
+      "panel": "lia",
+      "chartLabel": "Oct 2023",
+      "satisfied": 61.7,
+      "dissatisfied": 38.3,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2024-01",
+      "panel": "lia",
+      "chartLabel": "Jan 2024",
+      "satisfied": 62.4,
+      "dissatisfied": 37.6,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2024-10",
+      "panel": "emss",
+      "chartLabel": "Oct 2024 (EMSS)",
+      "satisfied": 60.1,
+      "dissatisfied": 39.9,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-01",
+      "panel": "emss",
+      "chartLabel": "Jan 2025 (EMSS)",
+      "satisfied": 56.5,
+      "dissatisfied": 43.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-03",
+      "panel": "emss",
+      "chartLabel": "Mar 2025 (EMSS)",
+      "satisfied": 57.8,
+      "dissatisfied": 42.2,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-05",
+      "panel": "emss",
+      "chartLabel": "May 2025 (EMSS)",
+      "satisfied": 63,
+      "dissatisfied": 37,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-09",
+      "panel": "oru",
+      "chartLabel": "Sep 2025 (ORU)",
+      "satisfied": 58,
+      "dissatisfied": 42,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-10",
+      "panel": "oru",
+      "chartLabel": "Oct 2025 (ORU)",
+      "satisfied": 62.5,
+      "dissatisfied": 37.5,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2025-12",
+      "panel": "oru",
+      "chartLabel": "Dec 2025 (ORU)",
+      "satisfied": 54.6,
+      "dissatisfied": 45.4,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2026-03",
+      "panel": "oru",
+      "chartLabel": "Mar 2026 (ORU)",
+      "satisfied": 46,
+      "dissatisfied": 54,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2026-06",
+      "panel": "oru",
+      "chartLabel": "Jun 2026 (ORU)",
+      "satisfied": 46.6,
+      "dissatisfied": 53.4,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+    },
+    {
+      "month": "2026-11",
+      "panel": "oru",
+      "chartLabel": "Oct 2026 (ORU)",
+      "satisfied": 44,
+      "dissatisfied": 56,
+      "dissatisfiedDerived": true,
+      "digitised": true,
+      "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and",
+      "start": "2026-10-26",
+      "end": "2026-11-25",
+      "field": "26 October – 25 November 2026",
+      "sample": 3574,
+      "printed": true,
+      "quote": "Figure 4 shows a small, but statistically significant decrease from 46.6 per cent in June 2026 to 44.0 per cent in October/November 2026"
+    }
+  ]
+}

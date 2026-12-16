@@ -141,4 +141,4 @@ assert.ok(!findAll(main.tree, (n) => n.tag === "$chart").some((n) =>
   (n.props.series || []).some((s) => s.id === "world-average")),
 "the Global Average appears once, on the main chart, without the redundant separate comparison");
 
-console.log("test-lowy-direction: OK (Lowy 47/48, 49/46 on main; Ipsos Australia's 90 waves on main; exact fields, approximate-AU samples; all visible question notes; Global Average on the main chart only)");
+console.log("test-lowy-direction: OK (Lowy 47/48, 49/46 on main; Ipsos Australia's 92 waves on main; exact fields, approximate-AU samples; all visible question notes; Global Average on the main chart only)");

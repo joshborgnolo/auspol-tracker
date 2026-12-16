@@ -62,7 +62,7 @@ console.log("2. Country tables, COVID labels and conflicting reprints: OK");
   assert.equal(issue(w, "australia", "environment").share, 7);
   assert.equal(issue(w, "australia", "credit").share, 1);
 }
-for (const [ym, share] of [["2026-06", 46], ["2026-07", 45], ["2026-08", 49], ["2026-09", 44], ["2026-10", 45], ["2026-11", 49]]) {
+for (const [ym, share] of [["2026-06", 46], ["2026-07", 45], ["2026-08", 49], ["2026-09", 44], ["2026-10", 45], ["2026-11", 49], ["2026-12", 56]]) {
   assert.equal(at(ym).australia.length, 1);
   assert.equal(issue(at(ym), "australia", "inflation").share, share);
 }

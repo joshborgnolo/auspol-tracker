@@ -3234,6 +3234,13 @@ const DIRECTION_HOUSE_NOTES = {
     role: "lean", unsure: false,
     url: "https://apo.org.au/sites/default/files/resource-files/2025-11/apo-nid332763_1.pdf",
   },
+  ANUpoll: {
+    question: "All things considered, are you satisfied or dissatisfied with the way the country is heading?",
+    answers: "Very satisfied, satisfied, dissatisfied and very dissatisfied; no neutral or unsure option. ANU charts the combined positive share; the two negative categories are its complement among people answering the item.",
+    method: "ANU’s randomly recruited Life in Australia panel through January 2024; ORU’s opt-in online panel from October 2024, including the 2024–25 EMSS-branded waves. The two panel eras have separate leans and noise in the model.",
+    role: "lean", unsure: false,
+    url: "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and",
+  },
 };
 /* what the model does with a pollster's answers, in words */
 /* the change line's significance clause, both ways: inside the margin it
@@ -3293,7 +3300,7 @@ function RdDirectionView({ rangeId }) {
   const PRE = D.directionPre && D.directionPre.series && D.directionPre.series.length ? D.directionPre : null;
   const poolStart = PRE ? PRE.series[0].x : D.direction[0].x;
   /* Federally (gen-data §5m, PRE.model) every pollster's readings are inputs
-     to the one modelled line – Ipsos, Lowy and McKinnon included – so there
+     to the one modelled line – Ipsos, Lowy, McKinnon and ANUpoll included – so there
      are no separate house lanes or dashed overlays: the window reaches back
      to the model's first month and each reading shows as a dot. Without the
      model (a page whose history carries only houses' own runs) the lanes
@@ -3505,7 +3512,7 @@ function RdDirectionView({ rangeId }) {
   const wordingNote = !MODEL && !grpId && histLanes.some((l) => ownWording(l) && l.pts.some(inW))
     ? "Dashed house-specific overlays show their own published readings and do not enter the pooled estimate. Ipsos Australia is separate from its Global Average." : null;
   const foot = MODEL
-    ? "The dots sit where each pollster printed them: Ipsos and SEC Newgate force a choice and Lowy and McKinnon ask about satisfaction, so theirs sit apart from the line, which is set for the average pollster asking this question."
+    ? "The dots sit where each pollster printed them: Ipsos and SEC Newgate force a choice and Lowy, McKinnon and ANUpoll ask about satisfaction, so theirs sit apart from the line, which is set for the average pollster asking this question."
     : [last ? "The headline figures pool the latest polls, so they can differ a little from " + monthNow + "’s monthly average." : null, wordingNote]
       .filter(Boolean).join(" ");
   const asked = rdList(D.directionHouses || []);
@@ -3780,11 +3787,11 @@ function RdDirectionView({ rangeId }) {
         <HowTo paras={[
           <>Each dot is one published reading, where its pollster printed it. The lines are a model’s estimate of what the average pollster asking this question would find, day by day, read off month by month; the shading is its 95% interval. There is a 95% chance the figure lies inside it, given the polls and the model’s assumptions.</>,
           <>The model treats the country’s mood as something that moves a little each day, faster or slower as the polls themselves show, and each pollster as seeing it through a lean of its own plus sampling error. It works out the mood and every lean together from all the polls at once, so a pollster that asks often doesn’t outvote the rest, an older poll counts for less the more opinion has moved since, and months with few polls simply carry wider shading.</>,
-          <>Pollsters are compared on the ratio of right direction to wrong track, which doesn’t depend on whether “unsure” was offered: Ipsos and SEC Newgate force a choice, so their right and wrong both run higher, and Lowy and McKinnon ask about satisfaction instead. Each is read through its own lean, measured against the others, which can drift slowly. The level is set by the pollsters asking this question, each counting once; the unsure share by those that print one. The notes below say how each asks.</>,
+          <>Pollsters are compared on the ratio of right direction to wrong track, which doesn’t depend on whether “unsure” was offered: Ipsos and SEC Newgate force a choice, so their right and wrong both run higher, and Lowy, McKinnon and ANUpoll ask about satisfaction instead. Each is read through its own lean, measured against the others, which can drift slowly. The level is set by the pollsters asking this question, each counting once; the unsure share by those that print one. The notes below say how each asks.</>,
           <>The change on a month ago compares today with the model’s estimate of a month ago using every poll since, and is called significant only when its 95% interval excludes zero. No pollster’s lean can be measured against the truth, only against the others, so an error every pollster shares stays invisible.</>,
           ...(histOn ? [
             <>The bar over the chart sets the window, as on the confidence charts. It opens on this term; ‹ and › step a term at a time, Term, 10 yrs, 25 yrs and All widen it, and the strip underneath is the whole line in miniature, as its net (right direction less wrong track), with the governments in power beneath it — drag the window, drag its edges to resize, or tap a spot to jump. Longer windows mark each federal election with a faint rule. Dots show only in a term-length window.</>,
-            <>Roy Morgan has asked since 2007, Ipsos since September 2016, and the others since 2022 or later, so before September 2016 the line rests on Roy Morgan alone. Its readings can be placed against the others only from later years, and Roy Morgan changed how it polls in 2020 and again in 2022, so the shading there includes how far its lean could have been: the level is uncertain by several points, the month-to-month movement less so.</>,
+            <>Roy Morgan has asked since 2007, Ipsos since September 2016, ANUpoll since January 2020, and the other houses since 2022 or later, so before September 2016 the line rests on Roy Morgan alone. Its readings can be placed against the others only from later years, and Roy Morgan changed how it polls in 2020 and again in 2022, so the shading there includes how far its lean could have been: the level is uncertain by several points, the month-to-month movement less so.</>,
             <>The dashed lines are Ipsos’ Global Average on the same terms: each wave’s ratio of right to wrong moved by Ipsos’s lean in Australia that month, then split with Australia’s unsure share. That keeps exactly the gap Ipsos itself measures between Australia and the world, and assumes, as any such comparison must, that its Australian and world samples lean alike.</>,
           ] : []),
         ]} />
