@@ -8,8 +8,10 @@
    the committed CSV and its committed issues.json rows.
    Run: node .build/test-issues.mjs */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import {
   rbSalienceSummary, rbOwnershipSummary, rbGroupTables, resolveOwnership, ygIssuesOf,
   ipReports, ipStatement, daOwnership, salienceProblem, ownershipProblem, rbIssue,
@@ -352,6 +354,62 @@ assert.equal(daOwnership(daRep("DemosAU_National_Poll_November_2026_Methodology_
       `${w.date}: dates, sample and link are the row's`);
     assert.deepEqual(row.options, ["alp", "lnp", "onp", "equal"].filter((q) => q in w.issues.economy),
       `${w.date}: options are the offered set`);
+  }
+}
+
+// ---- RedBridge, December 2026: partial AFR salience, then canonical supersession ----
+// Run the real generator against a scratch root. The second run's synthetic
+// December report deliberately differs from the article figures: the wave's
+// date, not equality of its issue set or figures, decides which source files.
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "auspol-issues-"));
+  try {
+    fs.mkdirSync(path.join(tmp, ".build", "redbridge-src"), { recursive: true });
+    fs.mkdirSync(path.join(tmp, "data"));
+    for (const f of ["issues.mjs", "issues-parse.mjs", "crosstab-sources.mjs", "crosstab-parse.mjs", "infogram.mjs", "demosau-fetch.mjs"])
+      fs.copyFileSync(path.join(".build", f), path.join(tmp, ".build", f));
+    const poll = { date: "2026-12-03", dateStart: "2026-11-23", pollster: "RedBridge/Accent", client: "AFR", sample: 3007,
+      url: "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l" };
+    fs.writeFileSync(path.join(tmp, "data", "polls.json"), JSON.stringify({ polls: [poll], direction: [] }));
+    fs.writeFileSync(path.join(tmp, "data", "sec-issues.json"), JSON.stringify({ bestParty: {} }));
+    const generate = () => {
+      const run = spawnSync(process.execPath, [path.join(tmp, ".build", "issues.mjs")], { encoding: "utf8" });
+      assert.equal(run.status, 0, run.stderr || run.stdout);
+      return JSON.parse(fs.readFileSync(path.join(tmp, "data", "issues.json"), "utf8"));
+    };
+    const article = generate();
+    const a = article.salience.find((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date);
+    assert.ok(a, "the AFR-only wave files");
+    assert.deepEqual(a.issues, {
+      col: { top3: 76 }, housing: { top3: 32 }, economy: { top3: 22 }, tax: { top3: 10 }, security: { top3: 9 },
+    });
+    assert.deepEqual([a.dateStart, a.sample, a.source, a.read, a.question],
+      [poll.dateStart, poll.sample, poll.url, "published article", "rank top 3 of 14"]);
+    for (const v of Object.values(a.issues)) assert.deepEqual(Object.keys(v), ["top3"], "no rank is inferred");
+    const handOwn = article.ownership.filter((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date);
+    assert.equal(handOwn.length, 1, "the separately verified ownership chart remains one row");
+    assert.equal(Object.keys(handOwn[0].issues).length, 9, "the salience excerpt does not alter the ownership chart");
+    assert.equal(article.salienceGroups.filter((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date).length, 0,
+      "an all-voters article excerpt files no demographic splits");
+
+    const november = report("2026-11-06").replaceAll("November 2026", "December 2026").replaceAll("October 2026", "November 2026");
+    fs.writeFileSync(path.join(tmp, ".build", "redbridge-src", "december.json"), JSON.stringify({ date: poll.date }));
+    fs.writeFileSync(path.join(tmp, ".build", "redbridge-src", "december.txt"), november);
+    const canonical = generate();
+    const rows = canonical.salience.filter((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date);
+    assert.equal(rows.length, 1, "the canonical report replaces rather than duplicates the article wave");
+    const c = rows[0];
+    assert.notEqual(c.read, "published article");
+    assert.equal(Object.keys(c.issues).length, 14, "the report's full issue set lands");
+    assert.equal(c.issues.col.top3, 77, "wave identity supersedes even a conflicting article figure");
+    assert.equal(c.issues.col.r1, 48, "the report supplies the separate ranks");
+    const canonicalOwn = canonical.ownership.filter((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date);
+    assert.equal(canonicalOwn.length, 1, "the report also replaces rather than duplicates the hand-filed ownership row");
+    assert.notEqual(canonicalOwn[0].read, "published chart");
+    assert.ok(canonical.salienceGroups.some((w) => w.pollster === "RedBridge/Accent" && w.date === poll.date),
+      "the report's demographic tables land after supersession");
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
 

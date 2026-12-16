@@ -198,6 +198,28 @@ for (const [date, m] of [...seen.entries()].sort()) {
     else salienceGroups.push(base(p, { issues: g }));
   }
 }
+/* AFR's 6 December 2026 coverage also printed the top-three shares for the
+   five issues on which it said the Coalition led. It named only those five
+   salience figures, so the separate ranks, other issues and demographic
+   splits wait for Accent's report. This partial row and the ownership chart
+   below both yield to the canonical report by wave identity. */
+{
+  const p = rowOf(RB, "2026-12-03");
+  if (p && !seen.has(p.date)) {
+    const issues = {
+      col: { top3: 76 },
+      housing: { top3: 32 },
+      economy: { top3: 22 },
+      tax: { top3: 10 },
+      security: { top3: 9 },
+    };
+    const bad = Object.entries(issues).map(([k, v]) => salienceProblem(v) && `${ISSUES[k]}: ${salienceProblem(v)}`).filter(Boolean);
+    if (bad.length) pending.push(`${RB}|${p.date}: AFR article – ${bad.join("; ")}`);
+    else salience.push(base(p, { read: "published article", question: "rank top 3 of 14",
+      note: "AFR printed top-three shares only for these five Coalition-led issues; the other issues, separate ranks and demographic splits await Accent's report",
+      issues }));
+  }
+}
 // A canonical Accent report is pending unless the AFR's ownership chart has
 // already been verified and hand-filed below for that wave.
 const HAND_OWNERSHIP_DATES = new Set(["2026-12-03"]);
@@ -234,7 +256,7 @@ for (const p of rbRows)
    Other response (mapped to oth), not the three-way tail above. */
 {
   const p = rowOf(RB, "2026-12-03");
-  if (p) ownership.push(base(p, { read: "published chart", question: "best able to handle key issues",
+  if (p && !seen.has(p.date)) ownership.push(base(p, { read: "published chart", question: "best able to handle key issues",
     options: ["alp", "lnp", "onp", "grn", "oth"],
     issues: {
       col:         { alp: 19, lnp: 26, onp: 19, grn: 9,  oth: 27 },

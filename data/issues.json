@@ -1714,6 +1714,34 @@
      "top3": 3
     }
    }
+  },
+  {
+   "pollster": "RedBridge/Accent",
+   "date": "2026-12-03",
+   "dateStart": "2026-11-23",
+   "sample": 3007,
+   "sampleEff": null,
+   "source": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l",
+   "read": "published article",
+   "question": "rank top 3 of 14",
+   "note": "AFR printed top-three shares only for these five Coalition-led issues; the other issues, separate ranks and demographic splits await Accent's report",
+   "issues": {
+    "col": {
+     "top3": 76
+    },
+    "housing": {
+     "top3": 32
+    },
+    "economy": {
+     "top3": 22
+    },
+    "tax": {
+     "top3": 10
+    },
+    "security": {
+     "top3": 9
+    }
+   }
   }
  ],
  "salienceGroups": [
