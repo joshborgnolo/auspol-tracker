@@ -18,7 +18,8 @@ const ctx = vm.createContext({
   CV: { alp: "alp", lnp: "lnp", grn: "grn", onp: "on", oth: "oth" },
   F: "demographics", SPLIT: "age", pairOf: (p) => ({ lab: p.lab, gap: p.gap }),
   esc: (s) => String(s), sg: (v) => (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v),
-  pm: () => "", gapMoe: () => null,
+  pm: () => "", gapMoe: (p, pr, k) => k === "alp" ? 5 : null,
+  f1: (v) => Number(v).toFixed(1),
 });
 vm.runInContext("FACETS = { demographics: " + template.slice(start + "  demographics:".length, template.lastIndexOf(",", end)) + " };", ctx);
 const gap = { alp: -5, lnp: 12, grn: 2, onp: 7, oth: -1 };
@@ -30,6 +31,7 @@ assert.ok(cells.every((c) => !c.includes("<td class=\"value other-cell\"><td")),
 assert.equal(cells.at(-1), '<td class="basis"><span class="basis-short">18–34 v 50+</span><span class="basis-long">18–34 v 50+, in points</span></td>',
   "the comparison label uses Primary's basis cell");
 for (const c of cells.slice(0, 5)) assert.ok(c.includes('<b class="number">'), "every figure uses Primary's bold numeric treatment");
+assert.ok(cells[0].includes("<em>−10.0–0.0</em>"), "the demographic interval is a full low–high endpoint range, shown to one decimal and with a proper minus sign");
 vm.runInContext(template.match(/function resultCells\(p\)\{[\s\S]*?\n\}/)[0], ctx);
 assert.ok(!ctx.resultCells({ gap }).includes('<td class="value other-cell"><td'), "the shared cell wrapper never nests cells");
 const dataFile = fs.readdirSync(path.join(ROOT, ".build/newtracker/assets")).find((f) => /^9f09dca2-.*\.js$/.test(f));
@@ -84,14 +86,23 @@ if (process.env.SKIP_BROWSER_TESTS) {
       await page.$eval("#tabs button[data-f='demographics']", (e) => e.click());
       await page.waitForFunction(() => [...document.querySelectorAll("tr.poll td.basis")].some((e) => /in points/.test(e.textContent)));
       const values = await page.$$eval("tr.poll td.value", (cells) => cells.slice(0, 5).map((cell) => {
-        const b = cell.querySelector("b.number").getBoundingClientRect(), em = cell.querySelector("em").getBoundingClientRect();
-        return { top: b.top, emTop: em.top, whiteSpace: getComputedStyle(cell).whiteSpace, emDisplay: getComputedStyle(cell.querySelector("em")).display };
+        const figure = cell.querySelector(".dem-figure"), b = cell.querySelector("b.number"), em = cell.querySelector("em");
+        const range = document.createRange(); range.selectNodeContents(figure);
+        return { top: b.getBoundingClientRect().top, emTop: em.getBoundingClientRect().top,
+          width: cell.getBoundingClientRect().width, figureWidth: figure.getBoundingClientRect().width,
+          wrap: getComputedStyle(figure).flexWrap, direction: getComputedStyle(figure).flexDirection,
+          interval: em.textContent, font: getComputedStyle(em).fontSize };
       }));
       for (const v of values) {
-        assert.equal(v.whiteSpace, "nowrap", `${width}px: numeric cell does not wrap`);
-        assert.equal(v.emDisplay, "inline", `${width}px: the interval is inline`);
-        assert.ok(Math.abs(v.top - v.emTop) < 8, `${width}px: the gap and interval share one inline run (tops ${v.top}, ${v.emTop})`);
+        assert.equal(v.wrap, "nowrap", `${width}px: the compact figure does not wrap`);
+        assert.equal(v.direction, "row", `${width}px: gap and range share a horizontal flex line`);
+        assert.ok(Math.abs(v.top - v.emTop) < 8, `${width}px: the gap and endpoint CI share one visual baseline`);
+        assert.ok(v.figureWidth <= v.width + 0.5, `${width}px: the full interval fits its cell (${v.figureWidth} > ${v.width})`);
+        assert.ok(/−?\d/.test(v.interval) && v.interval.includes("–"), `${width}px: the interval is a full low–high range, not a ± margin: ${v.interval}`);
+        assert.ok(!v.interval.includes("±"), `${width}px: no half-width interval remains`);
       }
+      const tops = values.map((v) => v.top);
+      assert.ok(Math.max(...tops) - Math.min(...tops) < 4, `${width}px: all five party figures share one row, not two or more wrapped rows`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
       await page.close();
     }
