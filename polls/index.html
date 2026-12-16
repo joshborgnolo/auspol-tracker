@@ -266,6 +266,8 @@ body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text
 .poll>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
+body[data-f=demographics] .poll .value{white-space:nowrap}
+body[data-f=demographics] .poll .value em{display:inline;margin:0 0 0 4px}
 }
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
 @media(max-width:19em){body[data-f=primary] .headings{display:none}body[data-f=primary] .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}

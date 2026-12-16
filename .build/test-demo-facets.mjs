@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
 import { demographicCharts } from "./dawn/demographics.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -41,4 +43,42 @@ assert.equal(gender.baseline, "men");
 assert.ok(gender.reference && gender.frames.length > 1, "Gender gets the same interactive line-and-replay view as the others");
 assert.equal(gender.of, charts.length, "the rank includes every facet, including Gender");
 assert.ok(fs.readFileSync(path.join(ROOT, "demographics/index.html"), "utf8").includes('id="finding-gender"'), "the built page contains Gender's finding");
-console.log("PASS: Demographics rows share Primary's full-cell format and Gender joins the standalone facet grid interactively");
+if (process.env.SKIP_BROWSER_TESTS) {
+  console.log("Demographic structure passed; phone geometry skipped by request");
+} else {
+  const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+  const server = http.createServer((req, res) => {
+    let file = new URL(req.url, "http://localhost").pathname;
+    if (file.endsWith("/")) file += "index.html";
+    const full = path.join(ROOT, file);
+    if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+    res.setHeader("Content-Type", types[path.extname(full)] || "application/octet-stream");
+    fs.createReadStream(full).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+  try {
+    for (const width of [360, 390, 402]) {
+      const page = await browser.newPage();
+      await page.setViewport({ width, height: 860 });
+      await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
+      await page.$eval("#tabs button[data-f='demographics']", (e) => e.click());
+      await page.waitForFunction(() => [...document.querySelectorAll("tr.poll td.basis")].some((e) => /in points/.test(e.textContent)));
+      const values = await page.$$eval("tr.poll td.value", (cells) => cells.slice(0, 5).map((cell) => {
+        const b = cell.querySelector("b.number").getBoundingClientRect(), em = cell.querySelector("em").getBoundingClientRect();
+        return { top: b.top, emTop: em.top, whiteSpace: getComputedStyle(cell).whiteSpace, emDisplay: getComputedStyle(cell.querySelector("em")).display };
+      }));
+      for (const v of values) {
+        assert.equal(v.whiteSpace, "nowrap", `${width}px: numeric cell does not wrap`);
+        assert.equal(v.emDisplay, "inline", `${width}px: the interval is inline`);
+        assert.ok(Math.abs(v.top - v.emTop) < 8, `${width}px: the gap and interval share one inline run (tops ${v.top}, ${v.emTop})`);
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+console.log("PASS: Demographics rows share Primary's full-cell format and Gender joins the standalone facet grid interactively, with single-line small-screen figures");
