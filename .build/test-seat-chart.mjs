@@ -1,0 +1,79 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const data = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
+const mrp = data.polls.find((p) => p.h === "RedBridge/Accent (MRP)" && p.d === "2026-12-03");
+assert.ok(mrp, "the median RedBridge MRP is available as a fixture");
+const rangeOnly = data.polls.find((p) => p.seats?.rangeOnly);
+assert.ok(rangeOnly, "a range-only seat report exists as a fallback fixture");
+const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const block = template.split("function seatSummary(p){")[1].split("function rowMarkup(p,colCount,family)")[0];
+const ctx = vm.createContext({ ORDER: ["lnp", "onp", "alp", "grn", "oth"], ABBR: { lnp: "L/NP", onp: "ON", alp: "ALP", grn: "GRN", oth: "OTH" }, CV: { lnp: "lnp", onp: "on", alp: "alp", grn: "grn", oth: "oth" }, esc: (s) => String(s) });
+vm.runInContext("function seatSummary(p){" + block + ";globalThis.seatChart=seatChart;", ctx);
+const fallback = ctx.seatChart(rangeOnly);
+assert.ok(fallback.includes("seat-proj") && !fallback.includes("seat-bar"), "range-only reports retain their interval display without inventing medians");
+for (const [name, seat] of Object.entries(mrp.seats.p)) {
+  assert.ok(ctx.seatChart(mrp).includes(`${name === "alp" ? "ALP" : name === "lnp" ? "L/NP" : name === "onp" ? "ON" : name === "grn" ? "GRN" : "OTH"}: ${seat.est} seats`), `${name} contributes its published median to the composition`);
+}
+
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let file = new URL(req.url, "http://localhost").pathname;
+  if (file.endsWith("/")) file += "index.html";
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", types[path.extname(full)] || "application/octet-stream");
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+try {
+  for (const width of [1280, 390, 360]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
+    await page.evaluate((house) => { const select = document.getElementById("house"); select.value = house; select.dispatchEvent(new Event("change", { bubbles: true })); }, mrp.h);
+    await page.evaluate((key) => {
+      const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll === key);
+      if (!row) throw new Error("MRP row not found: " + key);
+      row.querySelector("button.expand").click();
+    }, mrp.k);
+    await page.waitForSelector(".seat-chart .seat-bar");
+    const chart = await page.$eval(".seat-chart", (el) => {
+      const bar = el.querySelector(".seat-bar");
+      const r = (x) => { const b = x.getBoundingClientRect(); return { x: b.x, width: b.width, y: b.y }; };
+      return {
+        classWidth: r(el).width,
+        barWidth: r(bar).width,
+        previous: el.previousElementSibling?.textContent,
+        count: bar.querySelectorAll(".seat-seg").length,
+        shares: [...bar.querySelectorAll(".seat-seg")].map((e) => ({ width: parseFloat(e.style.getPropertyValue("--w")), title: e.title })),
+        labels: [...el.querySelectorAll(".seat-count")].map((e) => ({ party: e.querySelector(".seat-party").textContent, value: e.querySelector("strong").textContent, range: e.querySelector("small")?.textContent || "" })),
+      };
+    });
+    assert.equal(chart.previous?.startsWith("Against RedBridge/Accent (MRP)’s last poll"), true, `${width}px: the chart follows the last-poll comparison, not the row's first column`);
+    assert.ok(Math.abs(chart.barWidth - chart.classWidth) < 0.5, `${width}px: the bar spans the entire enlarged detail width`);
+    assert.equal(chart.count, 5, `${width}px: all five parties have a share and count`);
+    assert.ok(Math.abs(chart.shares.reduce((a, s) => a + s.width, 0) - 100) < 0.001, `${width}px: all 150 seats are allocated within the CSS percentage rounding tolerance`);
+    const names = { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", oth: "OTH" };
+    for (const [party, seat] of Object.entries(mrp.seats.p)) {
+      const label = names[party], item = chart.labels.find((l) => l.party === label);
+      assert.ok(item, `${width}px: ${label} is identified beneath the bar`);
+      assert.equal(item.value, String(seat.est), `${width}px: ${label}'s count is printed beneath the bar`);
+      if (seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s interval is preserved`);
+      assert.ok(chart.shares.some((s) => s.title === `${label}: ${seat.est} seats (${seat.lo}–${seat.hi})`), `${width}px: the coloured segment matches ${label}`);
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: no horizontal overflow`);
+    await page.close();
+  }
+  console.log("PASS: full-width median seat composition, counts and ranges beneath, range-only fallback, and no phone overflow");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

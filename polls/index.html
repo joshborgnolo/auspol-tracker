@@ -147,6 +147,18 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .det a{color:var(--ink);text-underline-offset:2px}
 .lk{display:flex;flex-wrap:wrap;gap:6px 16px}
 .lk a.pend{color:var(--mute);text-decoration-style:dotted}
+.det .seat-chart{width:100%;margin-top:2px}
+.det .seat-chart h3{margin:0 0 8px}
+.det .seat-bar{display:flex;width:100%;height:20px;border-radius:3px;overflow:hidden;gap:2px;background:var(--rule)}
+.det .seat-seg{display:block;width:var(--w);background:var(--c);min-width:0}
+.det .seat-rest{background:var(--rule2)}
+.det .seat-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px}
+.det .seat-count{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.det .seat-count strong{font-size:16px;font-weight:600;color:var(--c);white-space:nowrap}
+.det .seat-count small{font-size:11px;color:var(--mute);font-weight:400;white-space:nowrap}
+.det .seat-party{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mute);white-space:nowrap}
+.det .seat-party i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--c)}
+@media(max-width:40em){.det .seat-bar{height:16px;gap:1px}.det .seat-counts{gap:4px}.det .seat-count small{font-size:10px}}
 .vs{display:grid;grid-template-columns:5.6em minmax(0,1fr) 7.6em;align-items:center;column-gap:10px;row-gap:6px;max-width:560px}
 .vs .nm{font-weight:500;color:var(--ink2);white-space:nowrap}
 .vs .tr{position:relative;height:14px}
@@ -1135,6 +1147,22 @@ function seatSummary(p){
     return v==null?null:ABBR[k]+' '+v+(s.est!=null&&s.lo!=null&&s.hi!=null?' ('+s.lo+'–'+s.hi+')':'');
   }).filter(Boolean).join(', ');
 }
+function seatChart(p){
+  const sp=p.seats&&p.seats.p, parts=sp?ORDER.filter(k=>sp[k]):[];
+  if(!parts.length)return '';
+  const allocated=parts.reduce((n,k)=>n+(sp[k].est||0),0),total=p.seats.total||allocated;
+  if(total<=0||allocated>total||parts.some(k=>sp[k].est==null))return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
+  const seg=(k,w,rest)=>`<span class="seat-seg${rest?' seat-rest':''}" style="--w:${(w*100/total).toFixed(4)}%;--c:var(--${CV[k]||'oth'})"${rest?' aria-hidden="true"':` title="${esc(ABBR[k])}: ${sp[k].est} seats${sp[k].lo!=null?' ('+sp[k].lo+'–'+sp[k].hi+')':''}"`}></span>`;
+  const rest=total-allocated;
+  return `<section class="seat-chart" aria-label="Modelled median seats by party">
+    <h3>Modelled median seats</h3>
+    <div class="seat-bar" role="img" aria-label="${esc(parts.map(k=>ABBR[k]+' '+sp[k].est).join(', '))}">${parts.map(k=>seg(k,sp[k].est)).join('')+(rest?seg('oth',rest,true):'')}</div>
+    <div class="seat-counts">${parts.map(k=>{
+      const s=sp[k],range=s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
+      return `<div class="seat-count" style="--c:var(--${CV[k]||'oth'})"><span class="seat-party"><i aria-hidden="true"></i>${esc(ABBR[k])}</span><strong>${s.est}</strong>${range?`<small>${esc(range)}</small>`:''}</div>`;
+    }).join('')}</div>
+  </section>`;
+}
 function rowMarkup(p,colCount,family){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
   const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
@@ -1278,7 +1306,7 @@ function detail(p){
       s+='<div class="key"><span><i></i>This poll</span><span><s></s>Tracker that week</span></div><div class="vs">'+ORDER.map(k=>{const j=PK.indexOf(k),v=p.p[k],m=p.mw[j];if(v==null)return '';return `<span class="nm">${NAME[k]}</span><span class="tr" style="--c:var(--${CV[k]})"><s style="left:${pc(m)}"></s><i style="left:${pc(v)}"></i></span><span class="vl"><b>${num(v)}</b> <span>v ${f1(m)}</span></span>`}).join('')+'</div>'}
     else s+='<p>'+ORDER.map(k=>p.p[k]!=null?NAME[k]+' '+num(p.p[k]):'').filter(Boolean).join(', ')+'.</p>';
     s+=changeSummary(p);
-    if(p.seats)s+='<p class="seat-proj"><strong>Seats: '+esc(seatSummary(p))+'</strong></p>';
+    if(p.seats)s+=seatChart(p);
     s+='<p>'+esc(undecidedPhrase(p))+'.</p>';
     const intervals=ORDER.filter(k=>p.p[k]!=null).map(k=>{
       const ci=intervalText(p,p.p[k]);
