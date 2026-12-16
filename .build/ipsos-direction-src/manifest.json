@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T04:44:21.992Z",
+  "generatedAt": "2026-12-16T19:54:10.977Z",
   "discoveryPages": [
     "https://www.ipsos.com/en/what-worries-world",
     "https://www.ipsos.com/en/topic/what-worries-world"
@@ -27,6 +27,22 @@
       "bytes": 1741043,
       "sha256": "3bcd179f8c597af50d1d4038fc57150cc1cd0fc6be213bb49312a7eee013f80b",
       "fetchedAt": "2026-11-21T22:41:57.867Z"
+    },
+    {
+      "id": "What-Worries-the-World-December-26-2e8f227a",
+      "url": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+      "retrievedUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+      "recovery": "original",
+      "discoveryArticles": [
+        "https://resources.ipsos.com/What-Worries-The-World-2026-Download.html"
+      ],
+      "articles": [
+        "https://resources.ipsos.com/What-Worries-The-World-2026-Download.html"
+      ],
+      "text": "What-Worries-the-World-December-26-2e8f227a.txt",
+      "bytes": 1409623,
+      "sha256": "dbe594aa6c3bbf1337601b2b2cee5b44ed1a1039218dae6eaf43e1fe0879703e",
+      "fetchedAt": "2026-12-16T19:54:10.975Z"
     },
     {
       "id": "What-Worries-the-World-February-2026-7feadde7",

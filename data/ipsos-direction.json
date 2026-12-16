@@ -22495,6 +22495,267 @@
           "sampleApprox": true
         }
       ]
+    },
+    {
+      "month": "2026-12",
+      "start": "2026-11-20",
+      "end": "2026-12-04",
+      "fieldwork": "November 20th 2026 - December 4th 2026",
+      "source": "Ipsos What Worries the World",
+      "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+      "australia": {
+        "right": 33,
+        "wrong": 67,
+        "sample": 1000,
+        "sampleApprox": true
+      },
+      "globalAverage": {
+        "right": 38,
+        "wrong": 62,
+        "sample": 22530
+      },
+      "countries": [
+        {
+          "code": "SG",
+          "name": "Singapore",
+          "right": 77,
+          "wrong": 23,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "MY",
+          "name": "Malaysia",
+          "right": 71,
+          "wrong": 29,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "IN",
+          "name": "India",
+          "right": 66,
+          "wrong": 34,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "HU",
+          "name": "Hungary",
+          "right": 65,
+          "wrong": 35,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "ID",
+          "name": "Indonesia",
+          "right": 48,
+          "wrong": 52,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "CA",
+          "name": "Canada",
+          "right": 46,
+          "wrong": 54,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "BR",
+          "name": "Brazil",
+          "right": 46,
+          "wrong": 54,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "TH",
+          "name": "Thailand",
+          "right": 42,
+          "wrong": 58,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "KR",
+          "name": "South Korea",
+          "right": 42,
+          "wrong": 58,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "AR",
+          "name": "Argentina",
+          "right": 42,
+          "wrong": 58,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "CO",
+          "name": "Colombia",
+          "right": 41,
+          "wrong": 59,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "PL",
+          "name": "Poland",
+          "right": 40,
+          "wrong": 60,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "MX",
+          "name": "Mexico",
+          "right": 40,
+          "wrong": 60,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "SE",
+          "name": "Sweden",
+          "right": 39,
+          "wrong": 61,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "PE",
+          "name": "Peru",
+          "right": 38,
+          "wrong": 62,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "IL",
+          "name": "Israel",
+          "right": 36,
+          "wrong": 64,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "IE",
+          "name": "Ireland",
+          "right": 35,
+          "wrong": 65,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "ES",
+          "name": "Spain",
+          "right": 34,
+          "wrong": 66,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "ZA",
+          "name": "South Africa",
+          "right": 33,
+          "wrong": 67,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "AU",
+          "name": "Australia",
+          "right": 33,
+          "wrong": 67,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "GB",
+          "name": "Great Britain",
+          "right": 31,
+          "wrong": 69,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "JP",
+          "name": "Japan",
+          "right": 31,
+          "wrong": 69,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "TR",
+          "name": "Türkiye",
+          "right": 27,
+          "wrong": 73,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "CL",
+          "name": "Chile",
+          "right": 27,
+          "wrong": 73,
+          "sample": 500,
+          "sampleApprox": true
+        },
+        {
+          "code": "US",
+          "name": "US",
+          "right": 24,
+          "wrong": 76,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "IT",
+          "name": "Italy",
+          "right": 24,
+          "wrong": 76,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "NL",
+          "name": "Netherlands",
+          "right": 23,
+          "wrong": 77,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "BE",
+          "name": "Belgium",
+          "right": 17,
+          "wrong": 83,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "DE",
+          "name": "Germany",
+          "right": 16,
+          "wrong": 84,
+          "sample": 1000,
+          "sampleApprox": true
+        },
+        {
+          "code": "FR",
+          "name": "France",
+          "right": 7,
+          "wrong": 93,
+          "sample": 1000,
+          "sampleApprox": true
+        }
+      ]
     }
   ]
 }

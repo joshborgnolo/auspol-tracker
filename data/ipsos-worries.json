@@ -35827,16 +35827,248 @@
           ]
         }
       ]
+    },
+    {
+      "month": "2026-12",
+      "start": "2026-11-20",
+      "end": "2026-12-04",
+      "fieldwork": "November 20th 2026 - December 4th 2026",
+      "source": "Ipsos What Worries the World",
+      "sources": [
+        {
+          "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+          "originalUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+          "capture": "What-Worries-the-World-December-26-2e8f227a.txt",
+          "sha256": "dbe594aa6c3bbf1337601b2b2cee5b44ed1a1039218dae6eaf43e1fe0879703e"
+        }
+      ],
+      "sample": {
+        "globalAverage": 22530,
+        "australia": 1000,
+        "australiaApprox": true
+      },
+      "australia": [
+        {
+          "issue": "inflation",
+          "label": "Inflation",
+          "share": 56,
+          "read": "top concern by country",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        }
+      ],
+      "globalAverage": [
+        {
+          "issue": "unemployment",
+          "label": "Unemployment and jobs",
+          "share": 30,
+          "changeMonth": 1,
+          "changeYear": 2,
+          "read": "global top-five table + global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "corruption",
+          "label": "Financial/political corruption",
+          "share": 26,
+          "changeMonth": 0,
+          "changeYear": -1,
+          "read": "global top-five table + global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "inequality",
+          "label": "Poverty & social inequality",
+          "share": 28,
+          "changeMonth": 0,
+          "changeYear": 0,
+          "read": "global top-five table + global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "crime",
+          "label": "Crime & violence",
+          "share": 30,
+          "changeMonth": 0,
+          "changeYear": -2,
+          "read": "global top-five table",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "healthcare",
+          "label": "Healthcare",
+          "share": 23,
+          "changeMonth": 0,
+          "changeYear": 0,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "terrorism",
+          "label": "Terrorism",
+          "share": 8,
+          "changeMonth": 1,
+          "changeYear": -1,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "education",
+          "label": "Education",
+          "share": 13,
+          "changeMonth": 0,
+          "changeYear": -1,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "taxes",
+          "label": "Taxes",
+          "share": 18,
+          "changeMonth": 0,
+          "changeYear": 0,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "immigration",
+          "label": "Immigration control",
+          "share": 16,
+          "changeMonth": -1,
+          "changeYear": -2,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "moralDecline",
+          "label": "Moral decline",
+          "share": 10,
+          "changeMonth": -1,
+          "changeYear": -1,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "inflation",
+          "label": "Inflation",
+          "share": 33,
+          "changeMonth": 1,
+          "changeYear": 3,
+          "read": "global top-five table",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "extremism",
+          "label": "Rise of extremism",
+          "share": 10,
+          "changeMonth": -1,
+          "changeYear": 0,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "climate",
+          "label": "Climate change",
+          "share": 16,
+          "changeMonth": -1,
+          "changeYear": 3,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        },
+        {
+          "issue": "militaryConflict",
+          "label": "Military conflict between nations",
+          "share": 11,
+          "changeMonth": 0,
+          "changeYear": 0,
+          "read": "global worry list",
+          "sources": [
+            {
+              "sourceUrl": "https://resources.ipsos.com/rs/297-CXJ-795/images/What-Worries-the-World-December-26.pdf?version=0",
+              "capture": "What-Worries-the-World-December-26-2e8f227a.txt"
+            }
+          ]
+        }
+      ]
     }
   ],
   "coverage": {
-    "reports": 104,
-    "waves": 97,
-    "wavesWithAustralia": 96,
-    "australiaObservations": 942,
-    "globalObservations": 1586,
+    "reports": 105,
+    "waves": 98,
+    "wavesWithAustralia": 97,
+    "australiaObservations": 943,
+    "globalObservations": 1600,
     "first": "2016-09",
-    "last": "2026-11"
+    "last": "2026-12"
   },
   "unread": []
 }
