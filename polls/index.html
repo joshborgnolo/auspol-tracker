@@ -385,7 +385,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp">Coalition</button></div>
       <div class="seg fopt" role="radiogroup" aria-label="Two-party basis" data-for="twopp"><button type="button" role="radio" aria-checked="true" data-b="imp">Implied</button><button type="button" role="radio" aria-checked="false" data-b="pub">Published</button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
-      <div class="pick fopt" id="offcut-pick" hidden><span class="pl">Split by other&nbsp;</span><select id="offcut"></select></div>
+      <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
@@ -1015,7 +1015,7 @@ function drawTabs(){
 drawTabs();
 const smallSplit=matchMedia('(max-width:40em)');
 function refillSplitOptions(){
-  splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${s.id==='country'?'split by other':(smallSplit.matches?'split by ':'')+s.label.toLowerCase()}</option>`).join('');
+  splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${(smallSplit.matches?'split by ':'')+(s.id==='country'?'other':s.label.toLowerCase())}</option>`).join('');
   splitSel.value=SPLIT;
 }
 refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);

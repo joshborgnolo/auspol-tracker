@@ -37,13 +37,10 @@ try {
     else assert.notEqual(prefix, "none", "large screens place Split by outside the box");
     assert.equal(await page.evaluate(pickText, "split"), small ? "split by age" : "age");
     await pickValue(page, "split");
-    assert.equal(await page.evaluate(pickText, "split"), "split by other", "Offcuts becomes split by other at every width");
+    assert.equal(await page.evaluate(pickText, "split"), small ? "split by other" : "other", "only small screens carry split by other inside the box");
     assert.equal(await page.$eval("#offcut-pick", (e) => e.hidden), false, "the second-level filter is offered for other splits");
     assert.equal(await page.evaluate(pickText, "offcut"), "all offcuts", "the placeholder is sentence case");
-    const prefixOther = await page.$eval("#offcut-pick .pl", (el) => ({ text: el.textContent, display: getComputedStyle(el).display }));
-    assert.equal(prefixOther.text, "Split by other ");
-    if (small) assert.equal(prefixOther.display, "none", "the nested filter needs no outer prefix on a phone");
-    else assert.notEqual(prefixOther.display, "none", "the nested filter names the action on a large screen");
+    assert.ok(await page.$eval("#offcut-pick", (el) => !el.querySelector(".pl")), "no Split by other label sits outside the nested-filter box");
     await page.evaluate(() => { const s = document.getElementById("split"); s.value = "age"; s.dispatchEvent(new Event("change", { bubbles: true })); });
     await page.setViewport({ width: small ? 1280 : 360, height: 900 });
     const expected = small ? "age" : "split by age";
