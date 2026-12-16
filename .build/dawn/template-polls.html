@@ -234,9 +234,9 @@ body[data-f=leaders] .poll{grid-template-columns:minmax(0,1.35fr) repeat(3,minma
 .other-cell:has(.wide){grid-column:1/-1}
 .other-cell:has(.f:empty){display:none}
 body[data-f=primary] .poll,body[data-f=primary] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
-body[data-f=primary] .headings{border-bottom:1px solid var(--rule2)}
+body[data-f=primary] .headings,body[data-f=demographics] .headings{border-bottom:1px solid var(--rule2)}
 body[data-f=primary] .headings th{display:none}
-body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
+body[data-f=primary] .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
 .measure-head abbr{display:inline;text-decoration:none}body[data-f=primary] .headings .measure-head>span,body[data-f=primary] .headings .measure-head>button>span{display:none}
 .poll>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}

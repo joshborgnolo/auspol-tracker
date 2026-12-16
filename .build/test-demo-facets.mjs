@@ -108,6 +108,13 @@ if (process.env.SKIP_BROWSER_TESTS) {
       assert.equal(headings.length, 5, `${width}px: the five party headers share one row, without a redundant Groups row`);
       assert.ok(!headings.some((text) => text.includes("Groups")), `${width}px: the duplicate phone Groups heading is not shown`);
       assert.ok(["ALP", "GRN", "L/NP"].every((label) => headings.some((text) => text.includes(label))), `${width}px: party headers visibly read ALP, GRN and L/NP, not blank cells`);
+      const headerStyle = await page.$eval("tr.poll", (row) => {
+        const header = row.closest("table").querySelector(".headings");
+        return { rowBorder: getComputedStyle(header).borderBottomWidth,
+          cellBorders: [...header.querySelectorAll(".measure-head")].filter((el) => el.getBoundingClientRect().width > 0).map((el) => getComputedStyle(el).borderBottomWidth) };
+      });
+      assert.equal(headerStyle.rowBorder, "1px", `${width}px: one border runs across the entire header row`);
+      assert.ok(headerStyle.cellBorders.every((border) => border === "0px"), `${width}px: the header has no per-column underlines`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
       await page.close();
     }
