@@ -1,5 +1,5 @@
 {
-  "_about": "Trust and confidence in the federal government for Mood's Trust view (gen-data §5t). Current ANUpoll waves are read from official publications and Figure 9 by the ANUpoll trust reader; other series are hand-filed. Every survey words its own question; since 2026-11-22 trust-model.mjs pools them with separate leans on ANUpoll terms. Each series names its question, measure and source. A reading's `date` is fieldwork month (YYYY-MM), with `field` preserving printed fieldwork dates.",
+  "_about": "Trust and confidence in the federal government for Mood's Trust view (gen-data §5t). Current ANUpoll waves and the two OECD series are read from official publications, Figure 9 and CSO's named national-government dataset; other series are hand-filed. Every survey words its own question; since 2026-11-22 trust-model.mjs pools them with separate leans on ANUpoll terms. Each series names its question, measure and source. A reading's `date` is fieldwork month (YYYY-MM), with `field` preserving printed fieldwork dates.",
   "series": [
     {
       "id": "anupoll",

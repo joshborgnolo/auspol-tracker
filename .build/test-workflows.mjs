@@ -87,6 +87,9 @@ assert.ok(lifeJob.includes("extract-abs-life-satisfaction.mjs"), "the coverage w
 assert.ok(lifeJob.includes("extract-anupoll-life-satisfaction.mjs"), "the coverage workflow also discovers ANUpoll releases");
 assert.ok(lifeJob.includes("extract-anupoll-trust.mjs"), "the workflow carries confidence from the figure as well as the life-satisfaction mean");
 assert.ok(lifeJob.includes("steps.anu-trust.outputs.changed == 'true' && steps.anu-trust.outputs.code == '0'"), "only a validated figure and its CI can publish");
+assert.ok(lifeJob.includes("extract-oecd-trust.mjs"), "OECD global averages have their own annual reader");
+assert.ok(lifeJob.includes("steps.oecd-trust.outputs.changed == 'true' && steps.oecd-trust.outputs.code == '0'"), "OECD global rows publish only from a validated later cohort");
+assert.ok(lifeJob.includes("steps.oecd-trust.outputs.code != '0'") && lifeJob.includes("oecd-trust-detail.txt"), "a failed OECD source raises a report, not a silent empty line");
 assert.ok(lifeJob.includes("data/trust-government.json") && lifeJob.includes(".build/anupoll-trust-src"), "the trust datum and its figure proof are committed together");
 assert.ok(lifeJob.includes("runs-on: macos-15") && lifeJob.includes("command -v pdftotext") && lifeJob.includes("Read confidence in government from ANUpoll Figure 9"), "the confidence job has its renderer and a scoped output status");
 assert.ok(lifeJob.includes("steps.anu-life.outputs.changed == 'true'") && lifeJob.includes("steps.anu-life.outputs.code == '0'"), "a new verified ANUpoll reading can publish independently of ABS");
