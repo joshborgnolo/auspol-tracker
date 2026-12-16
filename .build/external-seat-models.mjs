@@ -198,6 +198,13 @@ async function collect(source) {
 }
 
 const doc = loadDoc(OUT);
+const registered = new Set(doc.sources.map((source) => source.id));
+for (const source of SOURCES) {
+  if (!registered.has(source.id)) {
+    doc.sources.push({ id: source.id, name: source.name, site: source.url, model: source.model });
+    registered.add(source.id);
+  }
+}
 let changed = false;
 const failures = [];
 const summaries = [];
