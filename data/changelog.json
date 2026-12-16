@@ -236,6 +236,7 @@
       "2026-11-29|Roy Morgan",
       "2026-12-01|YouGov",
       "2026-12-03|RedBridge/Accent",
+      "2026-12-03|RedBridge/Accent (MRP)",
       "2026-12-05|Resolve",
       "2026-12-10|Newspoll",
       "2026-12-13|Roy Morgan",
@@ -248,6 +249,7 @@
       "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
+      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|location|Provincial": -1,
@@ -296,6 +298,14 @@
         "r0": 1.31,
         "r1": 1.13
       },
+      "onp|education|University": {
+        "party": "onp",
+        "group": "University",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 0.54,
+        "r1": 0.64
+      },
       "onp|generation|Gen Z": {
         "party": "onp",
         "group": "Gen Z",
@@ -342,43 +352,43 @@
         "setLabel": "By generation",
         "model": true,
         "r0": 0.72,
-        "r1": 1.19
+        "r1": 1.18
       }
     },
     "prim": {
       "alp": 24.6,
       "grn": 13.5,
       "lnp": 26.6,
-      "onp": 26.2,
+      "onp": 26.1,
       "oth": 9.2
     },
     "leaders": {
-      "alb_fav": -25.9,
+      "alb_fav": -25.8,
       "alb_net": -25.8,
       "hanson_fav": -0.9,
       "hanson_net": 2.9,
-      "taylor_fav": 6,
-      "taylor_net": 0.2
+      "taylor_fav": 6.1,
+      "taylor_net": 0.3
     },
     "lean": {
       "key": "alp_lnp|imp",
       "v": {
         "DemosAU": 0.2,
         "Essential": -0.2,
-        "Fox & Hedgehog": -0.9,
-        "Freshwater": -0.5,
+        "Fox & Hedgehog": -0.8,
+        "Freshwater": -0.4,
         "Newspoll": 1.5,
         "RedBridge/Accent": -0.3,
-        "Resolve": 0.3,
+        "Resolve": 0.2,
         "Roy Morgan": 0.6,
         "Spectre Strategy": -1.2,
         "YouGov": 0.6
       }
     },
     "dir": {
-      "right": 22.3,
-      "wrong": 62.9,
-      "net": -40.5
+      "right": 22.4,
+      "wrong": 62.8,
+      "net": -40.4
     },
     "issLead": {
       "climate": "",
@@ -1570,6 +1580,19 @@
       "label": "16 Dec 2026",
       "kind": "finding",
       "text": "Provincial voters (by location) now show a significant move away from One Nation relative to all voters since polling day (1.25× → 1.05× the national share)."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "poll",
+      "text": "RedBridge/Accent (MRP) (fieldwork 16 Nov–3 Dec, n=4,461) added — the two-party preferred estimate held at 48.3 (Labor v the Coalition, implied flows). Primary votes: One Nation 26.2 → 26.1. Leader ratings: Albanese’s net favourability −25.9 → −25.8, Taylor’s net approval +0.2 → +0.3, Taylor’s net favourability +6.0 → +6.1. National direction: right track 22.3 → 22.4, wrong track 62.9 → 62.8 (net −40.5 → −40.4).",
+      "url": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-federal-vote-intention-mrp"
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) now show a significant move toward One Nation relative to all voters since polling day (0.54× → 0.64× the national share)."
     }
   ]
 }
