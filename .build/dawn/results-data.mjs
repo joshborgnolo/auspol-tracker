@@ -267,6 +267,20 @@ export function fieldworkOf({ fieldStart, fieldEnd } = {}) {
 export const BASES = [["D", "undecided excluded"], ["D+L", "undecided excluded after leaner"], ["A", "undecided included"], ["F", "No undecided (choice forced)"], ["R", "undecided redistributed by the pollster"]];
 /* the name a house went by in the paper that year: Roy Morgan's polls ran as the Gallup Poll up to 1972, as the Morgan–Gallup Poll from 1974 (first in print 1973) until the name fades after 1993 (Trove's papers; the Herald's 1987 tables), then under the house name */
 const houseLabel = (firm, year) => (firm !== "Roy Morgan" ? null : year <= 1972 ? "Gallup" : year <= 1993 ? "Morgan–Gallup" : null);
+
+function completePrimary(out) {
+  const { rows, result } = out, errParties = errorParties(rows, result);
+  for (const r of rows) {
+    r.err = errorsOf(r.v, result, errParties, r.n);
+    /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
+    r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
+  }
+  Object.assign(out, { parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
+    head: primaryHead(out.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(out.year, rows), errDek: errorDek(rows) });
+  out.headHtml = headHtml(out.head, "pv-caveat-p"); out.errHeadHtml = headHtml(out.errHead, "pv-caveat-e");
+  return out;
+}
+
 export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods = {}) {
   const sizeOf = (year, firm) => (sizes.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
   const baseOf = (year, firm) => (bases.polls || []).find((s) => s.year === year && key(s.firm) === key(firm)) || null;
@@ -292,27 +306,65 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       row.tmoe = { pub: moeOf(h.alp2pp, n), imp: moeOf(h.alp2ppImp, n) };
       return row;
     }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
-    const errParties = errorParties(rows, result);
-    for (const r of rows) {
-      r.err = errorsOf(r.v, result, errParties, r.n);
-      /* a party is past its margin when the miss, to the tenth shown, is bigger than the margin shown */
-      r.err.out = r.n ? errParties.filter((k) => r1(Math.abs(r.miss[k])) > r1(r.moe[k])).length : null;
-    }
-    const out = { year: c.year, primaryOnly: c.primaryOnly === true, result, agg: aggregate(D, c.year, result), tpp: c.result, parties: PRIM.filter((k) => result[k] != null || rows.some((r) => r.v[k] != null)),
-      rows, head: primaryHead(c.year, rows), dek: primaryDek(rows), errParties, errHead: errorHead(c.year, rows), errDek: errorDek(rows) };
-    out.headHtml = headHtml(out.head, "pv-caveat-p"); out.errHeadHtml = headHtml(out.errHead, "pv-caveat-e");
-    return out;
+    return completePrimary({ id: String(c.year), year: c.year, primaryOnly: c.primaryOnly === true, result, agg: aggregate(D, c.year, result), tpp: c.result, rows });
   });
 }
 
-export function resultsData(D, source, sizes, bases, links = {}, methods = {}) {
+const pollEnd = (p) => p.fieldEnd || p.fwEnd;
+const pollStart = (p) => p.fieldStart || p.fwStart;
+/* YouGov's Victorian release has a statewide topline as well as seat-level MRP: use the former. */
+const pollFirm = (p) => p.firmRaw === "YouGov (MRP)" ? "YouGov" : p.firmRaw || p.firm;
+
+/* one final reading per house, by the page's ordinary 14-day rule. Seat-level MRP is not a final poll. */
+export function statePolls(election, polls) {
+  const day = 86400000, end = Date.parse(election.date + "T00:00:00Z"), last = new Map();
+  for (const p of polls) {
+    const firm = pollFirm(p), date = pollEnd(p);
+    if (!firm || !date || /\bMRP\b/i.test(firm)) continue;
+    const age = (end - Date.parse(date + "T00:00:00Z")) / day;
+    if (age < 0 || age > 14) continue;
+    if (!last.has(firm) || date > pollEnd(last.get(firm))) last.set(firm, p);
+  }
+  return [...last.values()];
+}
+
+export function statePrimaries(states = {}, vicSource = {}) {
+  return Object.fromEntries(Object.entries(states).filter(([id]) => !id.startsWith("_")).map(([id, e]) => {
+    const votes = e.resultVotes, total = PRIM.reduce((t, k) => t + (votes[k] || 0), 0);
+    if (total !== votes.formal) throw new Error(`dawn results: ${id} result parties total ${total}, not ${votes.formal}`);
+    /* four decimals avoids double-rounding a two-decimal intermediate in the one-decimal table */
+    const result = primaryResult(Object.fromEntries(PRIM.map((k) => [k, Math.round(votes[k] * 1e6 / votes.formal) / 1e4])));
+    const polls = id === "vic2026" ? (vicSource.polls || []) : (e.polls || []), selected = statePolls(e, polls);
+    if (!selected.length) throw new Error(`dawn results: no final state polls for ${id}`);
+    const rows = selected.map((p) => {
+      const firm = pollFirm(p), n = p.sample ?? null, methodUrl = cleanLink(p.methodUrl);
+      const primary = { ...p.primary, oth: (p.primary.oth || 0) + (p.primary.ind || 0) };
+      const methodEvidence = p.methodEvidence || (id === "vic2026" && firm === "YouGov"
+        ? "The published statewide voting-intention figures from YouGov’s 6–23 November release, not its seat-level MRP projections or a derived seat average." : null);
+      const row = { firm, label: p.label || null, date: pollEnd(p), n,
+        mode: p.mode || null, modeTier: p.mode ? "stated" : null, sampling: null, samplingTier: null, weighting: null, weightingTier: null,
+        methodUrl, methodEvidence, methodLinks: methodUrl ? [{ url: methodUrl, label: "Methodology" }] : [],
+        url: cleanLink(p.releaseUrl) || cleanLink(p.sourceUrl) || cleanLink(p.url) || methodUrl,
+        field: fieldworkOf({ fieldStart: pollStart(p), fieldEnd: pollEnd(p) }),
+        ...primaryRow(primary, result), tpp: { pub: [null, null], imp: [null, null] }, tmoe: { pub: null, imp: null } };
+      if (row.field && row.field.endsWith(" " + e.year)) row.field = row.field.slice(0, -5);
+      row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
+      return row;
+    }).sort((a, b) => a.avg - b.avg || a.firm.localeCompare(b.firm));
+    return [id, completePrimary({ id, state: true, label: e.label, name: e.name, date: e.date, year: e.year,
+      result, agg: null, tpp: null, resultUrl: cleanLink(e.resultUrl), resultLabel: e.resultLabel, resultNote: e.resultNote, rows })];
+  }));
+}
+
+export function resultsData(D, source, sizes, bases, links = {}, methods = {}, states = {}, vicSource = {}) {
   const A = D.accuracy;
   const R = { pub: reading(A, "pub"), imp: reading(A, "imp") };
   const heads = Object.fromEntries(Object.entries(R).map(([b, r]) => [b, {
     elections: { head: recordHead(r), dek: recordDek(r) },
     pollsters: Object.fromEntries(["current", "repeat"].map((s) => [s, { head: pollsterHead(r[s]), dek: pollsterDek(s, r) }])),
   }]));
-  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads, primaries: primaries(D, source, sizes, bases, links, methods) };
+  return { v: 1, asOf: D.latest.updatedISO, latestPoll: { h: D.latest.newest.pollster }, windowDays: A.windowDays, readings: R, heads,
+    primaries: primaries(D, source, sizes, bases, links, methods), statePrimaries: statePrimaries(states, vicSource) };
 }
 
 /* the opening panel, as published */

@@ -589,7 +589,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
     write(disagreeFile, h);
   }
   /* the polls vs results page (results-data.mjs): the main site's How the final polls have done */
-  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8"))) : null;
+  const PV = mainData.accuracy ? resultsData(mainData, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/polls.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-sizes.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-bases.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-links.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/final-poll-methods.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/state-final-elections.json"), "utf8")), JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/vic-polls.json"), "utf8"))) : null;
   const resultsFile = !PV ? null : sunPage({ data: () => PV, dir: "polls-vs-results", template: "template-results.html",
     fill: { lede: (P) => resultsMarkup(P).lede, chapeau: (P) => resultsMarkup(P).chapeau, tally: (P) => resultsMarkup(P).tally,
       recordHead: (P) => P.heads.pub.elections.head, recordDek: (P) => P.heads.pub.elections.dek,

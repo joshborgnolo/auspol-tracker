@@ -1601,7 +1601,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const BASES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-bases.json"), "utf8"));
   const LINKS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-links.json"), "utf8"));
   const METHODS = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "final-poll-methods.json"), "utf8"));
-  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES, LINKS, METHODS), R = P.readings.pub, S = D.accuracy;
+  const STATES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "state-final-elections.json"), "utf8"));
+  const VIC = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "vic-polls.json"), "utf8"));
+  const D = ctx.window.AUSPOL, P = M.resultsData(D, SRC, SIZES, BASES, LINKS, METHODS, STATES, VIC), R = P.readings.pub, S = D.accuracy;
   eq(R.meanAbs, S.meanAbs, "results: the average miss is the main site's");
   eq(P.readings.imp.meanAbs, S.meanAbsImp, "results: and on last-election flows");
   const measured = S.cycles.filter((c) => c.houses.some((h) => h.alp2pp != null));
@@ -1700,6 +1702,41 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const e = x.err;
     ok(e.mae <= e.rmse + 1e-3 && e.rmse <= e.max + 1e-3 && e.max <= e.mis + 1e-3 && Math.abs(e.mis - (e.mae * c.errParties.length) / 2) < 1e-3 && e.kl >= -1e-9, `errors ${c.year} ${x.firm}: the measures keep their order`);
   }
+  /* state tabs: the same final-poll rule and error measures, but primary votes only */
+  eq(Object.keys(P.statePrimaries).join(), "vic2026,sa2026", "states: the two requested elections, in tab order");
+  const vic26 = P.statePrimaries.vic2026, sa26 = P.statePrimaries.sa2026;
+  for (const c of [vic26, sa26]) {
+    ok(c.state && c.id.endsWith("2026") && c.year === 2026 && c.tpp === null && c.agg === null, `${c.id}: primary-only state comparison`);
+    ok(c.rows.length === new Set(c.rows.map((r) => r.firm)).size, `${c.id}: one final poll per house`);
+    ok(c.rows.every((r) => (Date.parse(c.date) - Date.parse(r.date)) / 86400000 >= 0 && (Date.parse(c.date) - Date.parse(r.date)) / 86400000 <= 14), `${c.id}: every poll is within the standard 14-day window`);
+    ok(c.rows.every((r) => [...r.tpp.pub, ...r.tpp.imp].every((v) => v === null) && /^https:\/\//.test(r.url)), `${c.id}: no invented 2PP, and every poll is sourced`);
+  }
+  eq(vic26.rows.length, 9, "Vic 2026: the nine final statewide readings");
+  eq(vic26.result.alp, 17.9319, "Vic 2026: Labor's VEC-count share");
+  eq(vic26.result.lnp, 35.2813, "Vic 2026: Liberal plus National, not just the Liberals");
+  eq(vic26.result.oth, 11.2869, "Vic 2026: every independent and other minor party in Other");
+  const vyg = vic26.rows.find((r) => r.firm === "YouGov");
+  ok(vyg, "Vic 2026: YouGov's published statewide topline is included");
+  ok(!vic26.rows.some((r) => /MRP/i.test(r.firm)), "Vic 2026: no MRP model is a labelled poll row");
+  eq([vyg.v.alp, vyg.v.lnp, vyg.v.grn, vyg.v.onp, vyg.v.oth].join(), "20,31,16,21,13", "Vic YouGov: published statewide figures, not Jackman's seat-weighted MRP estimates");
+  eq(vyg.n, 3890, "Vic YouGov: the first release's sample, not the later seat-model release");
+  ok(vyg.methodEvidence.includes("not its seat-level MRP"), "Vic YouGov: its Details panel distinguishes topline from seat projections");
+  eq(sa26.rows.length, 5, "SA 2026: Resolve is not missed by a four-house press summary");
+  eq(sa26.rows.map((r) => r.firm).sort().join(), "DemosAU/Ace Strategies,Fox & Hedgehog,Newspoll,Resolve,YouGov", "SA 2026: all five final houses");
+  near(sa26.result.lnp, 212551 * 100 / 1115864, 0.0001, "SA 2026: enough precision to avoid double-rounding Liberal 19.048%");
+  near(sa26.result.lnp, 19.0481, 0.00001, "SA 2026: the page's one-decimal result is 19.0, not 19.1");
+  const officialSa = JSON.parse(fs.readFileSync(path.join(ROOT, "map", "data", "data-sa26.json"), "utf8")).agg.AUS;
+  eq(STATES.sa2026.resultVotes.formal, officialSa.formal, "SA 2026: formal count matches the electoral map's ECSA source");
+  for (const k of M.PRIM) eq(STATES.sa2026.resultVotes[k], k === "oth" ? officialSa.prim.ind + officialSa.prim.oth : officialSa.prim[k], `SA 2026 ${k}: vote total matches the electoral map's ECSA source`);
+  ok(sa26.rows.find((r) => r.firm === "Resolve").mode === "Interactive AI voice" && sa26.rows.find((r) => r.firm === "Resolve").methodEvidence.includes("experimental"), "SA Resolve: its experimental method stays explicit");
+  eq([vic26, sa26].every((c) => M.PRIM.reduce((t, k) => t + c.result[k], 0) > 99.95 && M.PRIM.reduce((t, k) => t + c.result[k], 0) < 100.05), true, "states: result shares total 100 aside from stored rounding");
+  const picks = M.statePolls({ date: "2026-11-28" }, [
+    { firmRaw: "Old", fwEnd: "2026-11-13" }, { firmRaw: "Repeat", fwEnd: "2026-11-22" },
+    { firmRaw: "Repeat", fwEnd: "2026-11-25" }, { firmRaw: "Other (MRP)", fwEnd: "2026-11-27" },
+    { firmRaw: "YouGov (MRP)", fwEnd: "2026-11-23" }, { firmRaw: "Future", fwEnd: "2026-11-29" },
+  ]);
+  eq(picks.map((p) => p.firmRaw).join(), "Repeat,YouGov (MRP)", "state final picks: last per house inside the window, with YouGov's statewide wave but no other MRP");
+  eq(picks[0].fwEnd, "2026-11-25", "state final picks: source order cannot supersede the later wave");
   const methodOf = (year, firm) => PR.find((c) => c.year === year)?.rows.find((r) => r.firm === firm);
   eq(new Set(METHODS.polls.map((s) => `${s.year}|${s.firm.toLowerCase().replace(/[^a-z]/g, "")}`)).size, METHODS.polls.length, "methods: each year and pollster has one record, never first duplicate wins");
   for (const m of METHODS.polls) {
@@ -1817,7 +1854,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(run("undFact", { und: null, base: "F", basePhrase: "No undecided (choice forced)" })[1].startsWith("0%") && run("undFact", { und: null })[1].startsWith("not published"), "undecided: its handling sits in the Details panel");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);
   ok(spectralPanel.includes("<b>Interview mode:</b> Online") && spectralPanel.includes("<b>Sampling:</b> Online panel") && spectralPanel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
-  ok(run("detailsButton", { firm: "DemosAU" }, 2025).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, 2025).includes("<span class=\"pd-b\">More details</span>"), "methods: each pollster gets a Details button");
+  ok(run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes("<span class=\"pd-b\">More details</span>"), "methods: each pollster gets a Details button");
+  ok(run("detailsButton", { firm: "DemosAU" }, { id: "vic2026", year: 2026 }).includes('data-k="vic2026|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, { id: "sa2026", year: 2026 }).includes('data-k="sa2026|DemosAU"'), "methods: same-year state details cannot collide");
   const tpl = fs.readFileSync(path.join(ROOT, ".build", "dawn", "template-results.html"), "utf8");
   ok(tpl.includes("Fieldwork ${r.field}") && tpl.includes('class="poll-fw"') && tpl.includes("@media(min-width:1100px){.pv-tbl tbody th small.poll-fw{display:block}.pv-tbl .pd-s{display:none}.pv-tbl .pd-b{display:inline}}") && !tpl.includes("mcol"), "methods: fieldwork keeps the first column on big screens, labelled; there is no method column");
   ok(tpl.includes("pop.hidden=false") && tpl.includes("Escape") && tpl.includes(".pm-pop{position:fixed;inset:0"), "methods: the Details panel opens on the screen and a tap or Escape closes it");
@@ -2018,6 +2056,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(nameFor({ firm: "<unsafe>", url: "javascript:alert(1)" }), "&lt;unsafe&gt;", "links: a non-HTTP URL cannot inject a link or markup");
   eq(nameFor({ firm: "Whitespace", url: "   " }), "Whitespace", "links: a blank URL is no link");
   eq(built.split("${pollsterName(r)}").length - 1, 2, "links: both per-poll tables use the shared helper");
+  eq(built.split('class="seg pv-jur"').length - 1, 2, "states: both primary tables carry the jurisdiction tabs");
+  ok(built.includes('data-j="fed"') && built.includes('data-j="vic2026"') && built.includes('data-j="sa2026"') && built.includes("radios('pv-jur','j',setJur)"), "states: Federal, Vic and SA tabs share one selector");
+  ok(built.includes("showTpp=!c.state") && built.includes("STATE_PRIMARIES=DATA.statePrimaries"), "states: the renderer hides two-party cells and uses its state payload");
   ok(built.includes(".pv-tbl .poll-name{font:inherit;color:inherit;text-decoration:none}") && !built.includes('<a class="pn"'), "links: the generic .pn size cannot override the pre-link 13.5px phone/15px desktop type");
   ok(/td\.in\{background:rgba\(46,157,91/.test(built) && /td\.out\{background:rgba\(214,69,58/.test(built) && /Green: the gap to the result is inside it/.test(built), "results: misses inside the margin are green, beyond it red");
   /* the base letters: what each poll's shares are of, only where a source says so */

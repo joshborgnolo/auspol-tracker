@@ -1,0 +1,88 @@
+{
+  "_about": "State-election inputs for /polls-vs-results/. Victoria's final polls are selected from data/vic-polls.json; this file does not duplicate them. South Australia's final rows are hand-curated from the linked releases and checked against the polling table. Result votes are totals, not percentages; results-data.mjs divides them by formal. Independents are in oth, matching how the page compares Other across all polls. resultNote stamps counts whose electoral commission is still rechecking.",
+  "vic2026": {
+    "label": "Vic 2026",
+    "year": 2026,
+    "date": "2026-11-28",
+    "name": "Victorian state election",
+    "resultVotes": {
+      "formal": 4060110,
+      "alp": 728053,
+      "lnp": 1432459,
+      "grn": 610399,
+      "onp": 830940,
+      "oth": 458259
+    },
+    "resultUrl": "https://www.vec.vic.gov.au/results/2026-results/district-election-page",
+    "resultLabel": "Victorian Electoral Commission lower-house totals",
+    "resultNote": "VEC count updated 5:00 pm, 16 Dec 2026; its recheck is still in progress, so figures may move."
+  },
+  "sa2026": {
+    "label": "SA 2026",
+    "year": 2026,
+    "date": "2026-03-21",
+    "name": "South Australian state election",
+    "resultVotes": {
+      "formal": 1115864,
+      "alp": 418255,
+      "lnp": 212551,
+      "grn": 115723,
+      "onp": 255264,
+      "oth": 114071
+    },
+    "resultUrl": "https://apim-ecsa-production.azure-api.net/results-display/HAChange/2026-03-21/0",
+    "resultLabel": "Electoral Commission SA official count",
+    "resultNote": "ECSA’s completed count across all 47 districts, as assembled for the electoral map.",
+    "polls": [
+      {
+        "firm": "Newspoll",
+        "sample": 1048,
+        "fieldStart": "2026-03-12",
+        "fieldEnd": "2026-03-18",
+        "primary": { "alp": 40, "lnp": 16, "grn": 12, "onp": 22, "oth": 10 },
+        "mode": "Online",
+        "sourceUrl": "https://www.abc.net.au/news/2026-03-20/one-nation-remains-ahead-of-liberals-in-sa-election-newspoll/106476832",
+        "methodEvidence": "An online poll of 1,048 South Australians, conducted 12–18 March 2026."
+      },
+      {
+        "firm": "DemosAU/Ace Strategies",
+        "sample": 1242,
+        "fieldStart": "2026-03-12",
+        "fieldEnd": "2026-03-18",
+        "primary": { "alp": 37, "lnp": 17, "grn": 11, "onp": 23, "oth": 12 },
+        "sourceUrl": "https://demosau.com/news/labor-vote-falls-during-campaign-but-malinauskas-still-on-track-for-big-victory/",
+        "methodUrl": "https://acestrategies.au/assets/repository/documents/news-and-insights/reads/20260318-DemosAU-SA-State-Poll-March-2026.pdf",
+        "methodEvidence": "Total sample 1,242; effective sample 836; fieldwork 12–18 March 2026."
+      },
+      {
+        "firm": "YouGov",
+        "sample": 1265,
+        "fieldStart": "2026-03-09",
+        "fieldEnd": "2026-03-17",
+        "primary": { "alp": 38, "lnp": 19, "grn": 12, "onp": 22, "oth": 9 },
+        "mode": "Online",
+        "sourceUrl": "https://yougov.com/articles/54353-labor-set-for-record-win-in-south-australia-as-one-nation-surges-to-second-yougov-poll",
+        "methodEvidence": "YouGov’s final South Australian poll: 1,265 respondents, 9–17 March 2026; the release’s 5% independents plus 4% other parties are combined in Other."
+      },
+      {
+        "firm": "Resolve",
+        "sample": 1112,
+        "fieldStart": "2026-03-16",
+        "fieldEnd": "2026-03-16",
+        "primary": { "alp": 32, "lnp": 18, "grn": 10, "onp": 28, "oth": 11 },
+        "mode": "Interactive AI voice",
+        "sourceUrl": "https://www.pollbludger.net/2026/03/20/south-australian-polls-newspoll-and-demosau/",
+        "methodEvidence": "Resolve Strategic called this 1,112-respondent interactive-AI-voice poll experimental. Its published figures sum to 99% through rounding."
+      },
+      {
+        "firm": "Fox & Hedgehog",
+        "sample": 1008,
+        "fieldStart": "2026-03-06",
+        "fieldEnd": "2026-03-16",
+        "primary": { "alp": 38, "lnp": 18, "grn": 11, "onp": 21, "oth": 12 },
+        "sourceUrl": "https://www.foxhedgehog.com.au/news-den/march-2026-south-australian-election-poll",
+        "methodEvidence": "Fox & Hedgehog’s final pre-election release: 1,008 respondents, 6–16 March 2026."
+      }
+    ]
+  }
+}
