@@ -1,0 +1,31 @@
+{
+  "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/",
+  "textHash": "a082445e20ad4be0",
+  "readAt": "2026-12-16T21:26:32.691Z",
+  "reading": {
+    "scope": "demosau",
+    "fields": {
+      "alp": {
+        "para": 7,
+        "quote": "Labor's primary vote averaged 25% over the past three months — down two percentage points from the previous quarter",
+        "value": 25,
+        "from": 27
+      },
+      "lnp": {
+        "para": 7,
+        "quote": "the Coalition on 24% (up two percentage points)",
+        "value": 24,
+        "from": 22
+      },
+      "grn": null,
+      "onp": {
+        "para": 7,
+        "quote": "One Nation leading on 26% (steady on the previous quarter)",
+        "value": 26,
+        "from": 26
+      },
+      "oth": null
+    },
+    "notes": "The article states no Greens or others national primary votes."
+  }
+}
