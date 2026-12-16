@@ -668,12 +668,12 @@ const FACETS={
     fig:p=>{
       const sp=p.seats.p,rangeOnly=p.seats.rangeOnly||Object.values(sp).some(s=>s.est==null);
       const cells=ORDER.map(k=>{
-        const s=sp[k]||{},v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?s.lo+'–'+s.hi:null;
+        const s=sp[k]||{},v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null;
         if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
-        const [whole,fraction]=String(v).split('.'),range=s.est!=null&&s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
+        const [whole,fraction]=String(v).split('.'),range=s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
         return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}</td>`;
       });
-      cells.push(`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled seat ranges':'Modelled median seats'}</span></td>`);
+      cells.push(`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled midpoint of seats':'Modelled median seats'}</span></td>`);
       return cells;
     },
     hay:p=>Object.entries(p.seats.p).map(([k,s])=>ABBR[k]+' '+(s.est!=null?s.est:s.lo+'–'+s.hi)).join(' ')},
@@ -834,21 +834,21 @@ function seatSummary(p){
 function seatChart(p){
   const sp=p.seats&&p.seats.p, parts=sp?ORDER.filter(k=>sp[k]):[];
   if(!parts.length)return '';
-  const shown=s=>s.est!=null?s.est:s.lo!=null&&s.hi!=null?s.lo+'–'+s.hi:null;
+  const shown=s=>s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null;
   const points=parts.map(k=>{const s=sp[k];return s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null});
   if(points.some(v=>v==null))return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
   const allocated=points.reduce((n,v)=>n+v,0),midpoints=parts.some(k=>sp[k].est==null),total=midpoints?allocated:p.seats.total||allocated;
   if(total<=0||allocated>total)return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
-  const seg=(k,w,rest)=>`<span class="seat-seg${rest?' seat-rest':''}" style="--w:${(w*100/total).toFixed(4)}%;--c:var(--${CV[k]||'oth'})"${rest?' aria-hidden="true"':` title="${esc(ABBR[k])}: ${shown(sp[k])} seats${sp[k].est!=null&&sp[k].lo!=null?' ('+sp[k].lo+'–'+sp[k].hi+')':''}"`}></span>`;
+  const seg=(k,w,rest)=>`<span class="seat-seg${rest?' seat-rest':''}" style="--w:${(w*100/total).toFixed(4)}%;--c:var(--${CV[k]||'oth'})"${rest?' aria-hidden="true"':` title="${esc(ABBR[k])}: ${shown(sp[k])} seats${sp[k].lo!=null&&sp[k].hi!=null?' ('+sp[k].lo+'–'+sp[k].hi+')':''}"`}></span>`;
   const rest=total-allocated;
-  return `<section class="seat-chart" aria-label="${midpoints?'Modelled seat ranges using interval midpoints':'Modelled median seats by party'}">
-    <h3>${midpoints?'Modelled seat ranges':'Modelled median seats'}</h3>
+  return `<section class="seat-chart" aria-label="${midpoints?'Modelled midpoint of seats, with published ranges':'Modelled median seats by party'}">
+    <h3>${midpoints?'Modelled midpoint of seats':'Modelled median seats'}</h3>
     <div class="seat-bar" role="img" aria-label="${esc(parts.map(k=>ABBR[k]+' '+shown(sp[k])).join(', '))}">${parts.map((k,i)=>seg(k,points[i])).join('')+(rest?seg('oth',rest,true):'')}</div>
     <div class="seat-counts">${parts.map(k=>{
-      const s=sp[k],range=s.est!=null&&s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
+      const s=sp[k],range=s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
       return `<div class="seat-count" style="--c:var(--${CV[k]||'oth'})"><span class="seat-party"><i aria-hidden="true"></i>${esc(ABBR[k])}</span><strong>${shown(s)}</strong>${range?`<small>${esc(range)}</small>`:''}</div>`;
     }).join('')}</div>
-    ${midpoints?'<p class="seat-method">Bar shares use the midpoint of each published range; counts below are ranges.</p>':''}
+    ${midpoints?'<p class="seat-method">Bar shares use interval midpoints; the published range is shown below each midpoint.</p>':''}
   </section>`;
 }
 function rowMarkup(p,colCount,family){

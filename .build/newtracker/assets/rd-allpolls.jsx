@@ -2177,11 +2177,11 @@ function RdMRPSeatChart({ seats, heading }) {
   const midpoints = parts.some((k) => sp[k.id].est == null), allocated = points.reduce((n, v) => n + v, 0);
   const total = midpoints ? allocated : seats.total || allocated;
   if (!total) return null;
-  const shown = (s) => s.est != null ? s.est : s.lo != null && s.hi != null ? s.lo + "–" + s.hi : "—";
+  const shown = (s) => s.est != null ? s.est : s.lo != null && s.hi != null ? (s.lo + s.hi) / 2 : null;
   return <figure className="rd-mrp-chart">
     {heading && <figcaption className="rd-mrp-title">{heading}</figcaption>}
     <div className="rd-mrp-bar" role="img" aria-label={parts.map((k) => k.lab + " " + shown(sp[k.id])).join(", ")}>
-      {parts.map((k, i) => <i key={k.id} className="rd-mrp-seg" style={{ width: (points[i] / total * 100) + "%", backgroundColor: inkOf("var(--" + k.id + ")") }} title={(RD_AP_PRIM_META[k.id] ? RD_AP_PRIM_META[k.id].lab : k.id) + ": " + shown(sp[k.id]) + " seats" + (sp[k.id].est != null && sp[k.id].lo != null ? " (" + sp[k.id].lo + "–" + sp[k.id].hi + ")" : "")} />)}
+      {parts.map((k, i) => <i key={k.id} className="rd-mrp-seg" style={{ width: (points[i] / total * 100) + "%", backgroundColor: inkOf("var(--" + k.id + ")") }} title={(RD_AP_PRIM_META[k.id] ? RD_AP_PRIM_META[k.id].lab : k.id) + ": " + shown(sp[k.id]) + " seats" + (sp[k.id].lo != null && sp[k.id].hi != null ? " (" + sp[k.id].lo + "–" + sp[k.id].hi + ")" : "")} />)}
     </div>
     <figcaption className="rd-mrp-counts" style={{ gridTemplateColumns: "repeat(" + parts.length + ",minmax(0,1fr))" }}>
       {parts.map((k) => {
@@ -2189,7 +2189,7 @@ function RdMRPSeatChart({ seats, heading }) {
         return <div key={k.id} className="rd-mrp-count" style={{ color: colour }}>
           <span className="rd-mrp-party"><i aria-hidden="true" style={{ backgroundColor: colour }} />{k.lab}</span>
           <strong>{shown(s)}</strong>
-          {s.est != null && s.lo != null && s.hi != null && <small>{s.lo}–{s.hi}</small>}
+          {s.lo != null && s.hi != null && <small>{s.lo}–{s.hi}</small>}
         </div>;
       })}
     </figcaption>

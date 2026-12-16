@@ -30,7 +30,8 @@ for (const seat of Object.values(historical.seats.p)) assert.ok(out.some((n) => 
 for (const rangeOnly of dawn.polls.filter((p) => p.h === "DemosAU" && p.d === "2026-10-26" && p.seats?.rangeOnly)) {
   const ranges = ctx.RdMRPSeatChart({ seats: rangeOnly.seats });
   assert.ok(ranges, "range-only MRPs render composition bars rather than falling back to text");
-  assert.ok(text(ranges).includes("midpoint") && text(ranges).includes("64–77"), "published bounds and the midpoint note survive the shared renderer");
+  const rangeText = text(ranges).replace(/\s+/g, "");
+  assert.ok(rangeText.includes("midpoint") && rangeText.includes("64–77"), "published bounds and the midpoint note survive the shared renderer");
 }
 const latestSource = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-polls.jsx"), "utf8");
 const latestCode = "const seatLine = (e) => {" + latestSource.split("const seatLine = (e) => {")[1].split("/* the Next column:")[0] + "\nglobalThis.seatLine=seatLine;";

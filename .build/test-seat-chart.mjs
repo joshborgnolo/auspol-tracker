@@ -19,8 +19,10 @@ const block = template.split("function seatSummary(p){")[1].split("function rowM
 const ctx = vm.createContext({ ORDER: ["lnp", "onp", "alp", "grn", "oth"], ABBR: { lnp: "L/NP", onp: "ON", alp: "ALP", grn: "GRN", oth: "OTH" }, CV: { lnp: "lnp", onp: "on", alp: "alp", grn: "grn", oth: "oth" }, esc: (s) => String(s) });
 vm.runInContext("function seatSummary(p){" + block + ";globalThis.seatChart=seatChart;", ctx);
 const ranges = ctx.seatChart(rangeOnly);
+assert.ok(ranges.includes("Modelled midpoint of seats"), "the range-only projection carries the requested midpoint title");
 assert.ok(ranges.includes("seat-bar") && ranges.includes("midpoint"), "range-only reports get a midpoint composition chart");
-assert.ok(ranges.includes("64–77") && ranges.includes("37–56") && !ranges.includes(">undefined<"), "the published bounds are preserved without inventing medians");
+assert.ok(ranges.includes(">70.5<") && ranges.includes("<small>64–77</small>"), "ALP's 64–77 range renders as a 70.5-seat midpoint with its bounds underneath");
+assert.ok(ranges.includes("37–56") && !ranges.includes(">undefined<"), "the other published bounds are preserved without inventing medians");
 for (const [name, seat] of Object.entries(mrp.seats.p)) {
   assert.ok(ctx.seatChart(mrp).includes(`${name === "alp" ? "ALP" : name === "lnp" ? "L/NP" : name === "onp" ? "ON" : name === "grn" ? "GRN" : "OTH"}: ${seat.est} seats`), `${name} contributes its published median to the composition`);
 }
@@ -70,11 +72,10 @@ try {
     for (const [party, seat] of Object.entries(mrp.seats.p)) {
       const label = names[party], item = chart.labels.find((l) => l.party === label);
       assert.ok(item, `${width}px: ${label} is identified beneath the bar`);
-      const value = seat.est != null ? seat.est : `${seat.lo}–${seat.hi}`;
-      assert.equal(item.value, String(value), `${width}px: ${label}'s published median or range is printed beneath the bar`);
-      if (seat.est != null && seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s interval is preserved`);
-      else assert.equal(item.range, "", `${width}px: ${label}'s range is not needlessly duplicated`);
-      const title = `${label}: ${value} seats${seat.est != null && seat.lo != null ? ` (${seat.lo}–${seat.hi})` : ""}`;
+      const value = seat.est != null ? seat.est : (seat.lo + seat.hi) / 2;
+      assert.equal(item.value, String(value), `${width}px: ${label}'s median or interval midpoint is printed beneath the bar`);
+      if (seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s published bounds are indicated below its figure`);
+      const title = `${label}: ${value} seats${seat.lo != null ? ` (${seat.lo}–${seat.hi})` : ""}`;
       assert.ok(chart.shares.some((s) => s.title === title), `${width}px: the coloured segment matches ${label}`);
       const denom = Object.values(mrp.seats.p).reduce((n, s) => n + (s.est != null ? s.est : (s.lo + s.hi) / 2), 0);
       const point = seat.est != null ? seat.est : (seat.lo + seat.hi) / 2;
@@ -107,6 +108,17 @@ try {
   assert.equal(firstSeatRow.parts, 5, "seat facet uses five primary-style party cells");
   assert.ok(firstSeatRow.basis, "the basis cell follows Primary's structure");
   for (const cell of firstSeatRow.values) assert.equal(cell.size, "16px", "seat figures use Primary's 16px photo weight");
+  await facetPage.evaluate((house) => {
+    const select = document.getElementById("house");
+    select.value = house;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }, rangeOnly.h);
+  const seatCells = await facetPage.evaluate((key) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((el) => el.dataset.poll === key);
+    return [...row.querySelectorAll("td.value")].map((cell) => ({ point: cell.querySelector(".number")?.textContent, range: cell.querySelector("em")?.textContent || "" }));
+  }, rangeOnly.k);
+  assert.deepEqual(seatCells.map((cell) => cell.point), ["46.5", "25", "70.5", "2", "6"], "DemosAU range-only facet shows midpoints as the figures");
+  assert.deepEqual(seatCells.map((cell) => cell.range), ["37–56", "18–32", "64–77", "0–4", "4–8"], "the published interval is indicated beneath each midpoint exactly as under a median");
   await facetPage.evaluate((key) => {
     const row = [...document.querySelectorAll("tr.poll")].find((el) => el.dataset.poll === key);
     if (!row) throw new Error("DemosAU report not in Seats facet");
