@@ -241,12 +241,8 @@ body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text
 .poll>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
-body[data-f=demographics] .poll,body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:4px}
-body[data-f=demographics] .poll .value{white-space:nowrap;text-align:center}
-body[data-f=demographics] .poll .dem-figure{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap}
-body[data-f=demographics] .poll .dem-figure .number{font-size:13px}
-body[data-f=demographics] .poll .dem-figure .fraction{width:auto;font-size:10px}
-body[data-f=demographics].intervals-on .poll .value em{display:inline;white-space:nowrap;margin:0;font-size:8px}
+body[data-f=demographics] .poll,body[data-f=demographics] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
+body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
 }
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
 @media(max-width:19em){body[data-f=primary] .headings{display:none}body[data-f=primary] .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}
@@ -649,7 +645,7 @@ const FACETS={
       if(g==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
       const [whole,fraction]=sg(Math.round(g*10)/10).split('.'),m=gapMoe(p,pr,k),ciFmt=v=>f1(v).replace(/^-/,'−');
       const ci=m==null?'':`<em>${ciFmt(g-m)}–${ciFmt(g+m)}</em>`;
-      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><span class="dem-figure"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci}</span></td>`;
+      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci}</td>`;
     });
     cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);
     return cells},

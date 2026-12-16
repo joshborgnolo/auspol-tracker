@@ -86,23 +86,27 @@ if (process.env.SKIP_BROWSER_TESTS) {
       await page.$eval("#tabs button[data-f='demographics']", (e) => e.click());
       await page.waitForFunction(() => [...document.querySelectorAll("tr.poll td.basis")].some((e) => /in points/.test(e.textContent)));
       const values = await page.$$eval("tr.poll td.value", (cells) => cells.slice(0, 5).map((cell) => {
-        const figure = cell.querySelector(".dem-figure"), b = cell.querySelector("b.number"), em = cell.querySelector("em");
-        const range = document.createRange(); range.selectNodeContents(figure);
+        const b = cell.querySelector("b.number"), em = cell.querySelector("em");
         return { top: b.getBoundingClientRect().top, emTop: em.getBoundingClientRect().top,
-          width: cell.getBoundingClientRect().width, figureWidth: figure.getBoundingClientRect().width,
-          wrap: getComputedStyle(figure).flexWrap, direction: getComputedStyle(figure).flexDirection,
-          interval: em.textContent, font: getComputedStyle(em).fontSize };
+          font: getComputedStyle(b).fontSize, intervalFont: getComputedStyle(em).fontSize,
+          intervalDisplay: getComputedStyle(em).display,
+          width: cell.getBoundingClientRect().width, intervalWidth: em.getBoundingClientRect().width,
+          interval: em.textContent };
       }));
       for (const v of values) {
-        assert.equal(v.wrap, "nowrap", `${width}px: the compact figure does not wrap`);
-        assert.equal(v.direction, "row", `${width}px: gap and range share a horizontal flex line`);
-        assert.ok(Math.abs(v.top - v.emTop) < 8, `${width}px: the gap and endpoint CI share one visual baseline`);
-        assert.ok(v.figureWidth <= v.width + 0.5, `${width}px: the full interval fits its cell (${v.figureWidth} > ${v.width})`);
+        assert.equal(v.font, "16px", `${width}px: the gap uses Primary's full 16px font`);
+        assert.equal(v.intervalFont, "11.5px", `${width}px: the CI uses Primary's full 11.5px font`);
+        assert.equal(v.intervalDisplay, "block", `${width}px: the range sits beneath the gap as in Primary`);
+        assert.ok(v.emTop > v.top + 10, `${width}px: Primary's number/interval vertical layout is reproduced`);
+        assert.ok(v.intervalWidth <= v.width + 0.5, `${width}px: the endpoint range fits its cell (${v.intervalWidth} > ${v.width})`);
         assert.ok(/−?\d/.test(v.interval) && v.interval.includes("–"), `${width}px: the interval is a full low–high range, not a ± margin: ${v.interval}`);
         assert.ok(!v.interval.includes("±"), `${width}px: no half-width interval remains`);
       }
       const tops = values.map((v) => v.top);
       assert.ok(Math.max(...tops) - Math.min(...tops) < 4, `${width}px: all five party figures share one row, not two or more wrapped rows`);
+      const headings = await page.$eval("tr.poll", (row) => [...row.closest("table").querySelectorAll(".headings > th")].filter((el) => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0).map((el) => el.innerText));
+      assert.equal(headings.length, 5, `${width}px: the five party headers share one row, without a redundant Groups row`);
+      assert.ok(!headings.some((text) => text.includes("Groups")), `${width}px: the duplicate phone Groups heading is not shown`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
       await page.close();
     }
