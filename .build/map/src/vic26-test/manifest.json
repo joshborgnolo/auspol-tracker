@@ -1,0 +1,19 @@
+{
+  "electionDate": "2026-11-28",
+  "houses": {
+    "L": { "contests": 2, "positionsPerContest": 1 },
+    "U": { "contests": 1, "positionsPerContest": 5 }
+  },
+  "sources": {
+    "lower": "lower.xml",
+    "upper": "upper.xml",
+    "locations": "locations.xml"
+  },
+  "release": {
+    "distributionsLower": true,
+    "distributionsUpper": true,
+    "boundariesReviewed": true,
+    "finalReviewCompleted": true
+  },
+  "mirrors": []
+}

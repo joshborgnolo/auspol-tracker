@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MediaFeed xmlns:eml="urn:oasis:names:tc:evs:schema:eml" Verbose="true" Created="2026-12-17T12:01:00" Phase="CountComplete">
+  <Election>
+    <eml:ElectionIdentifier Id="U"><eml:ElectionName>Upper House sample fixture</eml:ElectionName></eml:ElectionIdentifier>
+    <Senate><Contests>
+      <Contest>
+        <eml:ContestIdentifier Id="18780"><eml:ContestName>Eastern Victoria Region</eml:ContestName></eml:ContestIdentifier>
+        <Declared>true</Declared><eml:NumberOfPositions>5</eml:NumberOfPositions>
+        <FirstPreferences PollingPlacesReturned="1" PollingPlacesExpected="1">
+          <Group><GroupIdentifier Id="G1"><GroupName>Example Party A</GroupName></GroupIdentifier><TicketVotes><Votes>236</Votes></TicketVotes><GroupVotes><Votes>501</Votes><VotesByType><Votes Type="Ordinary">238</Votes><Votes Type="EVCEarly">144</Votes><Votes Type="MobileVotingEarly">44</Votes><Votes Type="Postal">57</Votes><Votes Type="Early">2</Votes><Votes Type="MarkedAsVoted">4</Votes><Votes Type="Provisional">8</Votes><Votes Type="Absent">4</Votes></VotesByType></GroupVotes></Group>
+          <Group><GroupIdentifier Id="G2"><GroupName>Example Party B</GroupName></GroupIdentifier><TicketVotes><Votes>257</Votes></TicketVotes><GroupVotes><Votes>495</Votes><VotesByType><Votes Type="Ordinary">259</Votes><Votes Type="EVCEarly">116</Votes><Votes Type="MobileVotingEarly">55</Votes><Votes Type="Postal">54</Votes><Votes Type="Early">1</Votes><Votes Type="MarkedAsVoted">3</Votes><Votes Type="Provisional">2</Votes><Votes Type="Absent">5</Votes></VotesByType></GroupVotes></Group>
+          <UngroupedCandidate><eml:CandidateIdentifier Id="U1"><eml:CandidateName>CANDIDATE, Independent</eml:CandidateName></eml:CandidateIdentifier><Elected>false</Elected><BallotPosition>3</BallotPosition><Votes>80</Votes><VotesByType><Votes Type="Ordinary">38</Votes><Votes Type="EVCEarly">17</Votes><Votes Type="MobileVotingEarly">3</Votes><Votes Type="Postal">13</Votes><Votes Type="Early">1</Votes><Votes Type="MarkedAsVoted">4</Votes><Votes Type="Provisional">2</Votes><Votes Type="Absent">2</Votes></VotesByType></UngroupedCandidate>
+          <Formal><Votes>1076</Votes></Formal><Informal><Votes>53</Votes></Informal><Total><Votes>1129</Votes></Total>
+        </FirstPreferences>
+        <PollingPlaces><PollingPlace><PollingPlaceIdentifier Id="18836" Name="Alberton" Classification="VotingCentre"/><FirstPreferences><Group><GroupIdentifier Id="G1"/><GroupVotes><Votes>6</Votes></GroupVotes></Group><Group><GroupIdentifier Id="G2"/><GroupVotes><Votes>6</Votes></GroupVotes></Group><UngroupedCandidate><eml:CandidateIdentifier Id="U1"/><Votes>1</Votes></UngroupedCandidate><Formal><Votes>13</Votes></Formal><Informal><Votes>2</Votes></Informal><Total><Votes>15</Votes></Total></FirstPreferences></PollingPlace></PollingPlaces>
+      </Contest>
+    </Contests></Senate>
+  </Election>
+</MediaFeed>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PollingLocationList xmlns:eml="urn:oasis:names:tc:evs:schema:eml">
+  <Election><eml:ElectionIdentifier Id="L"/><Contests>
+    <PollingLocation><PollingLocationIdentifier Id="18839" Name="Bass" Classification="VotingCentre"/><Address><AddressLongitude>144.9573</AddressLongitude><AddressLatitude>-37.84792</AddressLatitude></Address></PollingLocation>
+    <PollingLocation><PollingLocationIdentifier Id="18850" Name="Clyde" Classification="VotingCentre"/><Address><AddressLongitude/><AddressLatitude/></Address></PollingLocation>
+    <PollingLocation><PollingLocationIdentifier Id="18836" Name="Alberton" Classification="VotingCentre"/><Address><AddressLongitude>145.2194</AddressLongitude><AddressLatitude>-38.1592</AddressLatitude></Address></PollingLocation>
+  </Contests></Election>
+</PollingLocationList>

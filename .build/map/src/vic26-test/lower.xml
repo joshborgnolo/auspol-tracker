@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MediaFeed xmlns:eml="urn:oasis:names:tc:evs:schema:eml" Verbose="true" Created="2026-12-17T12:00:00" Phase="CountComplete">
+  <Election>
+    <eml:ElectionIdentifier Id="L"><eml:ElectionName>Lower House sample fixture</eml:ElectionName></eml:ElectionIdentifier>
+    <House><Contests>
+      <Contest>
+        <eml:ContestIdentifier Id="18828"><eml:ContestName>Bass District</eml:ContestName></eml:ContestIdentifier>
+        <Declared>true</Declared><NumberOfPositions>1</NumberOfPositions>
+        <FirstPreferences PollingPlacesReturned="1" PollingPlacesExpected="1">
+          <Candidate><eml:CandidateIdentifier Id="A"><eml:CandidateName>CANDIDATE, One</eml:CandidateName></eml:CandidateIdentifier><Elected>true</Elected><BallotPosition>1</BallotPosition><Votes>193</Votes><VotesByType><Votes Type="Ordinary">26</Votes><Votes Type="EVCEarly">18</Votes><Votes Type="MobileVotingEarly">8</Votes><Votes Type="Postal">42</Votes><Votes Type="Early">89</Votes><Votes Type="MarkedAsVoted">0</Votes><Votes Type="Provisional">1</Votes><Votes Type="Absent">9</Votes></VotesByType></Candidate>
+          <Candidate><eml:CandidateIdentifier Id="B"><eml:CandidateName>CANDIDATE, Two</eml:CandidateName></eml:CandidateIdentifier><Elected>false</Elected><BallotPosition>2</BallotPosition><Votes>62</Votes><VotesByType><Votes Type="Ordinary">28</Votes><Votes Type="EVCEarly">6</Votes><Votes Type="MobileVotingEarly">4</Votes><Votes Type="Postal">15</Votes><Votes Type="Early">4</Votes><Votes Type="MarkedAsVoted">1</Votes><Votes Type="Provisional">2</Votes><Votes Type="Absent">2</Votes></VotesByType></Candidate>
+          <Formal><Votes>255</Votes></Formal><Informal><Votes>12</Votes></Informal><Total><Votes>267</Votes></Total>
+        </FirstPreferences>
+        <TwoCandidatePreferred PollingPlacesReturned="1" PollingPlacesExpected="1">
+          <Candidate><eml:CandidateIdentifier Id="A"/><Votes>175</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="B"/><Votes>80</Votes></Candidate>
+        </TwoCandidatePreferred>
+        <PollingPlaces><PollingPlace><PollingPlaceIdentifier Id="18839" Name="Bass" Classification="VotingCentre"/><FirstPreferences><Candidate><eml:CandidateIdentifier Id="A"/><Votes>9</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="B"/><Votes>6</Votes></Candidate><Formal><Votes>15</Votes></Formal><Informal><Votes>3</Votes></Informal><Total><Votes>18</Votes></Total></FirstPreferences></PollingPlace></PollingPlaces>
+      </Contest>
+      <Contest>
+        <eml:ContestIdentifier Id="18788"><eml:ContestName>Evelyn District</eml:ContestName></eml:ContestIdentifier>
+        <Declared>true</Declared><NumberOfPositions>1</NumberOfPositions>
+        <FirstPreferences PollingPlacesReturned="1" PollingPlacesExpected="1">
+          <Candidate><eml:CandidateIdentifier Id="C"><eml:CandidateName>CANDIDATE, Three</eml:CandidateName></eml:CandidateIdentifier><Elected>true</Elected><BallotPosition>1</BallotPosition><Votes>125</Votes></Candidate>
+          <Candidate><eml:CandidateIdentifier Id="D"><eml:CandidateName>CANDIDATE, Four</eml:CandidateName></eml:CandidateIdentifier><Elected>false</Elected><BallotPosition>2</BallotPosition><Votes>55</Votes></Candidate>
+          <Candidate><eml:CandidateIdentifier Id="E"><eml:CandidateName>CANDIDATE, Five</eml:CandidateName></eml:CandidateIdentifier><Elected>false</Elected><BallotPosition>3</BallotPosition><Votes>52</Votes></Candidate>
+          <Candidate><eml:CandidateIdentifier Id="F"><eml:CandidateName>CANDIDATE, Six</eml:CandidateName></eml:CandidateIdentifier><Elected>false</Elected><BallotPosition>4</BallotPosition><Votes>54</Votes></Candidate>
+          <Formal><Votes>286</Votes></Formal><Informal><Votes>28</Votes></Informal><Total><Votes>314</Votes></Total>
+        </FirstPreferences>
+        <TwoCandidatePreferred><Candidate><eml:CandidateIdentifier Id="D"/><Votes>118</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="F"/><Votes>166</Votes></Candidate></TwoCandidatePreferred>
+        <PollingPlaces><PollingPlace><PollingPlaceIdentifier Id="18850" Name="Clyde" Classification="VotingCentre"/><FirstPreferences><Candidate><eml:CandidateIdentifier Id="C"/><Votes>6</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="D"/><Votes>6</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="E"/><Votes>4</Votes></Candidate><Candidate><eml:CandidateIdentifier Id="F"/><Votes>1</Votes></Candidate><Formal><Votes>17</Votes></Formal><Informal><Votes>2</Votes></Informal><Total><Votes>19</Votes></Total></FirstPreferences></PollingPlace></PollingPlaces>
+      </Contest>
+    </Contests></House>
+  </Election>
+</MediaFeed>

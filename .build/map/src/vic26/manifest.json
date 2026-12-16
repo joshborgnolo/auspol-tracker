@@ -1,0 +1,38 @@
+{
+  "electionDate": "2026-11-28",
+  "houseRules": "Verbose EML only. Lower house: 88 districts, one each. Upper house: eight regions, five each. All candidates' FirstPreferences/GroupVotes must reconcile with formal totals and vote-type totals where printed.",
+  "houses": {
+    "L": { "contests": 88, "positionsPerContest": 1 },
+    "U": { "contests": 8, "positionsPerContest": 5 }
+  },
+  "sources": {
+    "lower": "live/verbose-lower.xml",
+    "upper": "live/verbose-upper.xml",
+    "locations": "live/polling-locations.xml"
+  },
+  "release": {
+    "distributionsLower": false,
+    "distributionsUpper": false,
+    "boundariesReviewed": false,
+    "finalReviewCompleted": false
+  },
+  "mirrors": [
+    {
+      "id": "guide-se2026",
+      "reference": true,
+      "url": "https://www.vec.vic.gov.au/-/media/caa76d02dbe94dc481d8584db66af4c3.pdf",
+      "path": "reference/VEC-results-data-feed-user-guide-september-2026.pdf"
+    },
+    {
+      "id": "samples-se2026",
+      "reference": true,
+      "url": "https://www.vec.vic.gov.au/-/media/04d4aa2108084aa98478adc06fa0a078.zip",
+      "path": "reference/samples-se2026.zip"
+    }
+  ],
+  "notes": [
+    "Declared is not a finality signal: the VEC permits later vote changes.",
+    "The results feed omits preference distributions, so distribution receipts and an explicit final review are separate gates.",
+    "Approved live-feed credentials belong outside this repository. Public reference mirrors have SHA-256 receipts under receipts/."
+  ]
+}
