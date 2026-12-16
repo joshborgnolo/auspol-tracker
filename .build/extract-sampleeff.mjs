@@ -927,9 +927,11 @@ for (const p of tailOff ? [] : D.polls) {
      transient samplePending marker clears – whether this run writes a new
      sample or the row already carries the filed figure. */
   if (p.sample === want) {
-    if (p.samplePending) {
+    if (p.samplePending || p.sampleNotStated) {
+      const markers = [p.samplePending && "samplePending", p.sampleNotStated && "sampleNotStated"].filter(Boolean).join(" + ");
       delete p.samplePending;
-      samples.push(`${p.date} ${p.pollster}: cleared samplePending (${cands[0].src})`);
+      delete p.sampleNotStated;
+      samples.push(`${p.date} ${p.pollster}: cleared ${markers} (${cands[0].src})`);
     }
     continue;
   }
@@ -955,6 +957,7 @@ for (const p of tailOff ? [] : D.polls) {
   samples.push(`${p.date} ${p.pollster}: sample ${p.sample}→${want} (${cands[0].src})`);
   p.sample = want;
   delete p.samplePending;
+  delete p.sampleNotStated;
 }
 
 const out = { changed: stamped.length > 0 || pooled.length > 0 || methods.length > 0 || samples.length > 0 || leanerFilled.length > 0, stamped: stamped.length, pooled: pooled.length, methods: methods.length, samples: samples.length, leaner: leanerFilled.length, failed, skipped: unstamped.length - stamped.length - failed, candidates: records.length, errors: errors.concat(ambiguous.map((a) => "ambiguity: " + a)) };

@@ -160,7 +160,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .ledger+.ledger{margin-top:18px}
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
 .rival-pick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}
-.poll-col{width:16%}.date-col{width:15%}.sample-col{width:10%}
+.poll-col{width:17%}.date-col{width:15%}.sample-col{width:10%}
 .lanes .poll-col{width:15%}.lanes .date-col{width:12%}.lanes .sample-col{width:9%}.lanes .lf{width:14%}.lanes .ls{width:7.5%}
 .groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:5px 6px 6px 14px}
 .groups th>i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
@@ -682,7 +682,7 @@ function resultCells(p){
   }
   return FACETS[F].fig(p).map(cell=>'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence',seats:'Seat projection'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -753,12 +753,20 @@ function sortHeader(key,label,inner){
   const on=columnSort&&columnSort.key===key,aria=on?(columnSort.dir<0?'descending':'ascending'):'none';
   return `<th scope="col" aria-sort="${aria}"><button type="button" data-sort="${key}" aria-label="Sort by ${esc(label)}">${inner}<span class="sort-arr" aria-hidden="true">${on?(columnSort.dir<0?'▾':'▴'):''}</span></button></th>`;
 }
+function seatSummary(p){
+  if(!p.seats||!p.seats.p)return '';
+  return ORDER.filter(k=>p.seats.p[k]).map(k=>{
+    const s=p.seats.p[k],v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?s.lo+'–'+s.hi:null;
+    return v==null?null:ABBR[k]+' '+v+(s.est!=null&&s.lo!=null&&s.hi!=null?' ('+s.lo+'–'+s.hi+')':'');
+  }).filter(Boolean).join(', ');
+}
 function rowMarkup(p,colCount,family){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
-  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
+  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'',
+    seatNote=seatSummary(p);
     const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
   const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}${seatNote?`<small class="seat-note">Seats: ${esc(seatNote)}</small>`:""}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -863,6 +871,7 @@ function detail(p){
     const s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+ORDER.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)}</td>${ORDER.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join('<tr><td colspan="6" style="height:6px"></td></tr>')+'</tbody></table></div>').join('')+'</div>';
     sec.push(['demographics',s]);
   }
+  if(p.seats)sec.push(['seats','<h3>Seat projection</h3><p>Modelled: '+esc(seatSummary(p))+'.</p>']);
   sec.sort((x,y)=>(x[0]===F?-1:y[0]===F?1:0));
   if(p.cons){
     const names={...NAME,ind:'Independent',none:'None'};

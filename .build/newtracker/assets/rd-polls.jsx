@@ -35,7 +35,7 @@ function rdPollRow(p) {
   return { pollster: p.pollster, client: p.client, field: p.dateLabel || p.field, released: p.released,
            published: p.published, publishedLabel: lab, pubSort: pub, sample: p.sample, sampleEff: p.sampleEff,
            alpImp: p.alpImp, alpOnImp: p.alpOnImp, alp2pp: p.alp, lnp2pp: p.lnp, p: p.p || {},
-           tppAlt: p.tppAlt, tppAlt2: p.tppAlt2, ppmSets: p.ppmSets, appr: p.appr || {}, chg: p.chg, url: p.url, methodUrl: p.methodUrl, links: p.links,
+           seats: p.seats, tppAlt: p.tppAlt, tppAlt2: p.tppAlt2, ppmSets: p.ppmSets, appr: p.appr || {}, chg: p.chg, url: p.url, methodUrl: p.methodUrl, links: p.links,
            ...(p.noAgg ? { noAgg: true, noAggWhy: p.noAggWhy } : {}),
            // fieldwork not yet published: shown as TBC (see rdFieldTxt)
            ...(p.fieldPending ? { fieldPending: true, fieldUrl: p.fieldUrl } : {}) };
@@ -267,6 +267,24 @@ function RdPolls({ tppBasis, setTppBasis, tppMatchup, setTppMatchup }) {
     if (c < 45) return cadenceLabel(c);
     const m = Math.round((c / 30.44) * 2) / 2;
     return "every " + Math.floor(m) + (m % 1 ? "½" : "") + " months";
+  };
+  const seatLine = (e) => {
+    const S = e.poll.seats, sp = S && S.p;
+    const parties = sp ? plParties.filter(([id]) => sp[id]) : [];
+    if (!parties.length) return null;
+    return (
+      <div className="rd-pl-seats">
+        <span className="rd-pl-seat-lab">Seats</span>
+        {parties.map(([id, lab]) => {
+          const s = sp[id], v = s.est != null ? s.est : s.lo != null && s.hi != null ? s.lo + "–" + s.hi : null;
+          const range = s.lo != null && s.hi != null ? s.lo + "–" + s.hi : null;
+          return <span key={id} title={(s.est != null ? "Median " + s.est : "") + (range ? (s.est != null ? "; " : "Range ") + range : "")}>
+            <em style={{ color: id === "oth" ? "var(--ink-2)" : inkOf("var(--" + id + ")") }}>{lab}</em> <b>{v ?? "—"}</b>
+          </span>;
+        })}
+        <span className="rd-pl-seat-note">modelled{S.rangeOnly && S.method ? " – " + S.method : ""}</span>
+      </div>
+    );
   };
   /* the Next column: a date and, under it, how far off and the hour or the
      week-late alternative */
@@ -838,6 +856,7 @@ function RdPolls({ tppBasis, setTppBasis, tppMatchup, setTppMatchup }) {
                   <span className={nx.missed ? "missed" : ""}>{e.next ? <>Next <b>{nx.date}</b>{nx.sub ? ", " + nx.sub : ""}</> : "Too few releases to project the next"}</span>
                 </span>
               </div>
+              {seatLine(e)}
               {isOpen && detail(e)}
             </div>
           );

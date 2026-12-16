@@ -541,6 +541,17 @@ export const THEME_OF = {
   "australia-operating": "trust-democracy",
   "australia-life-sentiment": "trust-democracy",
   "institutional-trust": "trust-democracy",
+  // essential, 2026-12-15
+  "expectations-2027": "trust-democracy",
+  "reflections-2026": "cut",
+  "good-bad-year-2026": "cut",
+  "government-pace-issues": "trust-democracy",
+  "working-life-improvement": "cost-of-living",
+  "workplace-statements": "tech-society",
+  "concerns-2027": "trust-democracy",
+  "house-prices-next-year": "housing-budget",
+  "house-price-fall-impacts": "housing-budget",
+  "self-improving-ai-support": "tech-society",
 
   /* cut */
   // demosau

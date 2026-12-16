@@ -312,14 +312,28 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   assert.ok(ess.releaseUrl && ess.published, "the running-series wave keeps its provenance");
   assert.ok(!A.directionOnlyPolls.some((p) => p.pollster === "Essential" && p.released === ess.released), "a real VI wave suppresses auxiliary duplication");
   const latest = A.pollsterTable.find((p) => p.pollster === "Essential");
-  assert.equal(latest.released, "2026-11-24");
-  assert.equal((latest.leadershipLatest || latest).released, "2026-11-24", "Latest follows the measure instead of replacing VI");
+  assert.equal(latest.released, "2026-12-15");
+  assert.equal((latest.leadershipLatest || latest).released, "2026-12-15", "Latest follows the measure instead of replacing VI");
   /* the model ends at the newest reading or poll on file, so later releases move it past this wave */
   assert.ok(A.leaderModel.t1 >= ess.released, "the leadership model reaches newer measure-only waves");
   // Each wave's source cohorts form all seven dimensions and 19 groups.
   const dem = JSON.parse(read("data/demographics.json")).waves.find((w) => w.pollster === "DemosAU" && w.date === "2026-11-22");
   assert.deepEqual(Object.keys(dem.dims).sort(), ["age", "education", "gender", "housing", "income", "language", "location"].sort());
   assert.equal(Object.values(dem.dims).flatMap((g) => Object.keys(g)).length, 19);
+}
+
+// ---- Provisional samples are marked, never false precision ---------------
+{
+  const y = A.pollsterTable.find((p) => p.pollster === "YouGov" && p.released === "2026-12-15");
+  assert.equal(y.sample, 1500, "latest YouGov carries the rounded modal sample");
+  assert.ok(y.sampleNotStated && !y.samplePending, "it is explicitly provisional, not pending");
+  assert.equal(y.sampleEff, undefined, "no effective sample has been published yet");
+  assert.equal(A.sampleTxt(y), "~1,500\u00a0D (sample undisclosed)");
+  const dawn = JSON.parse(read(".build/newtracker/assets/dawn-polls.json")).polls.find((p) => p.h === "YouGov" && p.d === "2026-12-15");
+  assert.equal(dawn.n, 1500);
+  assert.equal(dawn.eb, "TBC", "the ledger keeps the forthcoming effective sample marked TBC");
+  const essential = A.pollsterTable.find((p) => p.pollster === "Essential");
+  assert.equal(essential.sample, 1010, "Essential keeps its Guardian-confirmed sample");
 }
 
 console.log(`PASS: invariants – ${A.cycles.length} cycles inside their caps, finite-figure sweep, feed vocabulary, changelog tags, np-project purity, past rows' bases, Newspoll overview links and separate 2PMP`);

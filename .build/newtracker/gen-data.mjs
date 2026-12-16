@@ -13245,6 +13245,7 @@ if (!JUR && PRIMM && TPM) {
       if (q.alpN != null) o.t = q.alpN;
       if (q.tppAlt && q.tppAlt.alp != null) o.to = q.tppAlt.alp;
       const yd = ydOf(q); if (yd) o.yd = yd;
+      if (q.seats) o.seats = q.seats;
       if (q.appr && (q.appr.alb || q.appr.taylor || q.appr.hanson)) o.ap = { alb: q.appr.alb || null, taylor: q.appr.taylor || null, hanson: q.appr.hanson || null, mb: q.appr.metricBy || null };
       if (q.ppm) o.ppm = q.ppm;
       if (q.ppmSets) o.ppms = q.ppmSets;

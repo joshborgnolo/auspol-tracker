@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const Babel = createRequire(import.meta.url)("./newtracker/vendor/babel-standalone.js");
+let source = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-polls.jsx"), "utf8");
+const seatBody = source.split("  const seatLine = (e) => {")[1].split("  /* the Next column:")[0];
+source += "\n;window.__rdPollRow = rdPollRow;";
+const ctx = vm.createContext({
+  console,
+  React: { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) },
+  inkOf: (x) => x,
+  plParties: [["alp", "ALP"], ["lnp", "L/NP"], ["grn", "GRN"], ["onp", "ON"], ["oth", "OTH"]],
+  window: { AUSPOL: { monthName: () => "Dec" } },
+});
+vm.runInContext(Babel.transform(source, { presets: ["react"] }).code, ctx);
+vm.runInContext(Babel.transform("window.__rdSeatLine = function(e) {" + seatBody, { presets: ["react"] }).code, ctx);
+const dataFile = fs.readdirSync(path.join(ROOT, ".build/newtracker/assets")).find((f) => /^9f09dca2-.*\.js$/.test(f));
+const w = {};
+new Function("window", fs.readFileSync(path.join(ROOT, ".build/newtracker/assets", dataFile), "utf8"))(w);
+const rows = w.AUSPOL.individualPolls.filter((p) => / \(MRP\)$/.test(p.pollster) && p.seats);
+assert.ok(rows.length > 2, "several houses' MRPs are covered");
+const text = (node) => {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(text).join(" ");
+  return text(node.props?.children);
+};
+for (const p of rows) {
+  const row = ctx.window.__rdPollRow(p);
+  assert.deepEqual(row.seats, p.seats, `${p.pollster}: rdPollRow forwards the projection`);
+  const out = text(ctx.window.__rdSeatLine({ poll: row }));
+  assert.ok(out.includes("Seats") && out.includes("modelled"), `${p.pollster}: the compact line renders`);
+  for (const [id, s] of Object.entries(p.seats.p)) {
+    const val = s.est != null ? s.est : s.lo + "–" + s.hi;
+    assert.ok(out.includes(String(val)), `${p.pollster}: ${id} seat figure is visible`);
+  }
+}
+assert.equal(ctx.window.__rdSeatLine({ poll: { pollster: "Essential", seats: undefined } }), null,
+  "ordinary polls get no seat line");
+const dawnTemplate = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+assert.ok(dawnTemplate.includes(".poll-col{width:17%}"), "the pollster column has the requested laptop width");
+const dawnCtx = vm.createContext({ ORDER: ["alp", "lnp", "grn", "onp", "oth"], ABBR: { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", oth: "OTH" } });
+vm.runInContext(dawnTemplate.match(/function seatSummary\(p\)\{[\s\S]*?\n\}/)[0], dawnCtx);
+const dawnPolls = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8")).polls;
+for (const p of dawnPolls.filter((p) => / \(MRP\)$/.test(p.h))) {
+  const out = dawnCtx.seatSummary(p);
+  if (!p.seats) { assert.equal(out, "", `${p.h}: no projection, so no seat attribution is invented`); continue; }
+  for (const [id, s] of Object.entries(p.seats.p)) {
+    assert.ok(out.includes(String(s.est)), `${p.h}: /polls/ prints ${id}'s seat total`);
+    if (s.lo != null && s.hi != null) assert.ok(out.includes(`(${s.lo}–${s.hi})`), `${p.h}: /polls/ keeps the range for ${id}`);
+  }
+}
+console.log(`PASS: Latest polls carries and renders all ${rows.length} MRP seat projections; /polls/ carries the same rows and wider pollster column`);
