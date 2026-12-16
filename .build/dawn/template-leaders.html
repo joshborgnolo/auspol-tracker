@@ -235,7 +235,7 @@ function ratingScene(M,narrow,W=600){
       if(!pts.length)continue;
       rawYs.push(...bd.flatMap(q=>[q.lo,q.hi]));
       if(!long)S.bands.push({color:col,pts:bd,smooth:true});
-      S.lines.push({color:col,pts:curOnly?pts:smoothNow(pts,sm),smooth:true,w:lineW(long),thin:long});
+      S.lines.push({color:col,pts:curOnly?pts:smoothNow(pts,sm,mode==='net'?-Infinity:0),smooth:true,w:lineW(long),thin:long});
       const q=mode==='net'?at(s,LAST):{m:pts[pts.length-1].y};if(q)if(s.to)nameLine(s.person,col,pts);else S.ends.push({color:col,y:q.m,name:s.person,abbr:s.person,v:q.m});
     }
     S.ends.sort((p,q)=>q.v-p.v);S.endX=mode==='net'||!S.lines.length?NOWX:Math.max(...S.lines.map(l=>l.pts[l.pts.length-1].x));
@@ -261,7 +261,7 @@ function ratingScene(M,narrow,W=600){
       const runs=[[]];all.forEach((p,i)=>{if(i&&p.x-all[i-1].x>.52)runs.push([]);runs[runs.length-1].push(p)});
       for(const r of runs){if(r.length<2)continue;
         rawYs.push(...r.flatMap(p=>[p.y-p.ci,p.y+p.ci]));
-        const fit=sm?smoothRun(r.map(p=>p.join?{...p,count:1}:p),sm):r;
+        const fit=sm?smoothRun(r.map(p=>p.join?{...p,count:1}:p),sm,mode==='net'?-Infinity:0):r;
         past.push({color:col,pts:fit,w:long?1.3:2.25,thin:long,smooth:!!sm});
         if(!long)S.bands.push({color:col,pts:fit.map(p=>({x:p.x,lo:p.y-p.ci,hi:p.y+p.ci})),smooth:!!sm})}
       if(!on)nameLine(h.person,col,all);

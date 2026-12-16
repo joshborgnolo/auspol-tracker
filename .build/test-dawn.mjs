@@ -1207,11 +1207,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(base.includes("@media(max-width:560px){.view-switch{display:flex;width:100%}") && base.includes(".view-switch button{flex:1 1 0"), "leadership measure switches share the phone width and wrap their labels");
   eq((leaderTemplate.match(/data-smooth hidden/g) || []).length, 3, "all three leadership charts have the smoothing switch");
   eq((leaderTemplate.match(/aria-checked="true" data-smooth/g) || []).length, 3, "all three leadership switches default on");
+  eq((leaderTemplate.match(/mode==='net'\?-Infinity:0/g) || []).length, 2, "net ratings pass their unbounded basis to both smoothing paths");
   ok(leaderTemplate.includes("/*{{SHARED:smoothing}}*/") && leaderTemplate.includes("let SMOOTH=true"), "leadership reuses the vote smoother and its default");
   {
     const S = vm.runInNewContext(`let SMOOTH=true;${sharedBlock(base, "smoothing")};(()=>{
       const p=[10,80,15,70,20].map((y,x)=>({x,y,ci:3})),q=smoothNow(p,.5),fit=smoothRun(p,.5),mirror=smoothRun(p.map(r=>({...r,y:100-r.y})),.5);
-      return {offSame:smoothRun(p,0)===p,offSpan:(SMOOTH=false,smoothSpan(10,1000)),onSpan:(SMOOTH=true,smoothSpan(10,1000)),first:q[0].y,last:q.at(-1).y,middle:q[2].y,sums:fit.map((r,i)=>r.y+mirror[i].y)};
+      const n=[-10,-35,-25,-30,-20].map((y,x)=>({x,y,ci:3})),neg=smoothRun(n,.5,-Infinity),negNow=smoothNow(n,.5,-Infinity),clamped=smoothRun(n,.5);
+      return {offSame:smoothRun(p,0)===p,offSpan:(SMOOTH=false,smoothSpan(10,1000)),onSpan:(SMOOTH=true,smoothSpan(10,1000)),first:q[0].y,last:q.at(-1).y,middle:q[2].y,sums:fit.map((r,i)=>r.y+mirror[i].y),neg:neg.map(r=>r.y),negNow:negNow.map(r=>r.y),clamped:clamped.map(r=>r.y)};
     })()`);
     eq(S.offSame, true, "zero smoothing leaves the points untouched");
     eq(S.offSpan, 0, "the switch turns the display smoother off");
@@ -1219,6 +1221,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(S.first, 10, "a current series' first point stays put"); eq(S.last, 20, "a current series' latest point stays put");
     ok(Math.abs(S.middle - 15) > 1e-6, "an interior point responds to the display smoother");
     ok(S.sums.every(v => Math.abs(v - 100) < 1e-8), "preferred-PM's complementary sides still sum to 100 after smoothing");
+    ok(S.neg.every(y => y < 0) && S.negNow.every(y => y < 0), "smoothing never clamps a net rating's subzero values to zero");
+    ok(S.clamped.every(y => y >= 0), "vote-share smoothing keeps its zero floor");
   }
   /* each group's share of enrolled voters, from the AEC's roll: only what the roll records, adding up as it must */
   {

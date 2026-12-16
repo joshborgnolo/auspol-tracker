@@ -1174,7 +1174,7 @@ const laneYs=Q=>[...Q.lines.flatMap(l=>l.pts.map(q=>q.y)),...Q.bands.flatMap(b=>
 /* a point that stays where it is: an election's count, or a group's modelled value on election day (each side of an
    election holds the same figure, so pinning it is what makes the two terms' lines meet) */
 const pin=p=>!!p.count||p.estAt!=null;
-function smoothRun(pts,sm){
+function smoothRun(pts,sm,floor=0){
   if(!sm||pts.length<3)return pts;
   const w0=pts.map(p=>p.ci>0?1/(p.ci*p.ci):null),wmax=Math.max(1e-9,...w0.filter(w=>w!=null));
   const W=w0.map((w,i)=>pin(pts[i])?4*wmax:w??wmax);
@@ -1185,7 +1185,7 @@ function smoothRun(pts,sm){
       const k=Math.exp(-.5*(d/sm)**2)*W[j];S0+=k;S1+=k*d;S2+=k*d*d;T0+=k*pts[j].y;T1+=k*d*pts[j].y;
       if(Math.abs(d)<=2*sm){lo=Math.min(lo,pts[j].y);hi=Math.max(hi,pts[j].y)}}
     const det=S0*S2-S1*S1,y=det>1e-6*S0*S2?(S2*T0-S1*T1)/det:T0/S0;
-    return {...p,y:Math.max(0,Math.min(hi,Math.max(lo,y)))};
+    return {...p,y:Math.max(floor,Math.min(hi,Math.max(lo,y)))};
   });
 }
 /* how wide the smoothing is: what about 2.5 pixels of the chart cover, so it takes out only wiggles too
@@ -1195,8 +1195,8 @@ const smoothSpan=(span,W)=>SMOOTH?Math.min(.5,Math.max(1.5/12,2.5*span/Math.max(
 /* this term's weekly line, smoothed the same way when a window reaches back into past terms (squeezed
    into the right edge it wiggles as much as they do); its first and last weeks stay put, so the line still
    ends on the figure printed beside it */
-const smoothNow=(pts,sm)=>{if(!sm||pts.length<3)return pts;const z=pts.length-1;
-  return smoothRun(pts.map((q,i)=>i===0||i===z?{...q,count:1}:q),sm).map((q,i)=>i===0||i===z?pts[i]:q)};
+const smoothNow=(pts,sm,floor=0)=>{if(!sm||pts.length<3)return pts;const z=pts.length-1;
+  return smoothRun(pts.map((q,i)=>i===0||i===z?{...q,count:1}:q),sm,floor).map((q,i)=>i===0||i===z?pts[i]:q)};
 /*@end smoothing*/
 function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false,sm=0){
   const lines=[],bands=[],rings=[],stops=new Map();
