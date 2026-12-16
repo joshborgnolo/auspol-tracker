@@ -384,8 +384,8 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <div class="pick" id="cycle-pick"><span class="pl">For&nbsp;</span><select id="cycle" aria-label="Election cycle"></select></div>
       <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp">Coalition</button></div>
       <div class="seg fopt" role="radiogroup" aria-label="Two-party basis" data-for="twopp"><button type="button" role="radio" aria-checked="true" data-b="imp">Implied</button><button type="button" role="radio" aria-checked="false" data-b="pub">Published</button></div>
-      <label class="pick fopt" data-for="demographics"><span class="sr">Split by</span><select id="split"></select></label>
-      <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
+      <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
+      <div class="pick fopt" id="offcut-pick" hidden><span class="pl">Split by other&nbsp;</span><select id="offcut"></select></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
     <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
@@ -1005,7 +1005,7 @@ function sampleMarkup(p){
 }
 const effTxt=p=>p.ns?'sample undisclosed':p.se != null?'eff. '+Number(p.se).toLocaleString('en-AU'):p.eb==='TBC'?'eff. TBC':p.eb==='missing'?'eff. missing':'eff. undisclosed';
 const tabs=$('#tabs'),sel=$('#house'),q=$('#q'),splitSel=$('#split'),offcutSel=$('#offcut');
-offcutSel.innerHTML='<option value="">All offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
+offcutSel.innerHTML='<option value="">all offcuts</option>'+OFFCUTS.map(({id,label})=>`<option value="${id}">${esc(label)}</option>`).join('');
 function drawTabs(){
   if(CYCLE!=='current'&&!HISTORY.length){tabs.innerHTML='<button type="button" role="tab" aria-selected="true" data-f="primary">Primary</button><button type="button" role="tab" aria-selected="false" data-f="twopp">2PP</button>';return}
   tabs.innerHTML=Object.entries(FACETS).filter(([,f])=>f.rows().length).map(([id,f])=>`<button type="button" role="tab" aria-selected="${id===F}" data-f="${id}">${f.label}</button>`).join('');
@@ -1013,7 +1013,12 @@ function drawTabs(){
   $$('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.f===F)));
 }
 drawTabs();
-splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${s.id==='country'?'Offcuts':'Split by '+s.label.toLowerCase()}</option>`).join('');
+const smallSplit=matchMedia('(max-width:40em)');
+function refillSplitOptions(){
+  splitSel.innerHTML=SPLITS.map(s=>`<option value="${s.id}">${s.id==='country'?'split by other':(smallSplit.matches?'split by ':'')+s.label.toLowerCase()}</option>`).join('');
+  splitSel.value=SPLIT;
+}
+refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
 function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
 function fillHouses(){const fa=FACETS[F],rows=fa.rows(),cur=sel.value;sel.innerHTML=`<option value="">all pollsters</option>`+houses(rows).map(([h])=>`<option value="${esc(h)}">${esc(houseName(h))}</option>`).join('');sel.value=houses(rows).some(([h])=>h===cur)?cur:''}
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
@@ -1343,7 +1348,7 @@ $('#rival').addEventListener('click',e=>{
 });
 let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,120)});
 offcutSel.addEventListener('change',()=>{fillHouses();render()});
-splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;fillHouses();render()});
+splitSel.addEventListener('change',()=>{SPLIT=splitSel.value;refillSplitOptions();fillHouses();render()});
 $$('.seg[data-for=twopp] button').forEach(b=>b.addEventListener('click',()=>{const g=b.parentElement;$$('button',g).forEach(x=>x.setAttribute('aria-checked',String(x===b)));BASIS=b.dataset.b;fillHouses();render()}));
 async function chooseCycle(id){
   const token=++historyToken;
@@ -1399,7 +1404,7 @@ orderCycleControls();
 cycleMedia.addEventListener('change',()=>{cycleWording();cycleFilter.refresh();orderCycleControls()});
 filterSelect({select:sel,label:"Pollster"});
 filterSelect({select:sortSelect,label:"Sort by"});
-filterSelect({select:offcutSel,label:"Offcut breakdown"});
+filterSelect({select:offcutSel,label:"Split by other"});
 filterSelect({select:splitSel,label:"Demographic split"});
 fillHouses();render();arrive();addEventListener('hashchange',arrive);
 const CURRENT_NOTE='Primary vote shares are as published. Their 95% credible intervals account for effective sample size, pollster noise and rounding. A change from the same pollster’s last poll is significant when its 95% credible interval excludes zero, treating the two samples as independent. Where fieldwork overlaps, the comparison is left unclassified. Other measures marked ± show approximate 95% sampling uncertainty. n is the sample: D counts decided voters only, D+L decided voters and those leaning, A every respondent, F a forced choice with no undecided option; “eff.” is the house’s published effective sample, or “undisclosed” when it has not filed one. The 2PP is each poll’s primary votes run through the 2025 election’s preference flows (against One Nation, the site’s own) unless set to the pollster’s published figure; lean is the poll less the model’s line at its fieldwork, estimated without it.';
