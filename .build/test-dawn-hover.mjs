@@ -19,6 +19,8 @@ if (!CHROME) throw new Error("No Chrome executable found; set CHROME for this ho
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), context);
   const views = historyViews(context.window.AUSPOL.flowHistory), byId = Object.fromEntries(views.map((v) => [v.id, v]));
   assert.deepEqual(views.filter((v) => v.type === "fedClass").map((v) => v.id), ["fedcl:inner", "fedcl:outer", "fedcl:provincial", "fedcl:rural"], "the selector holds the four AEC seat types, no SEIFA lanes");
+  assert.equal(byId.fedS.group, "Federal Senate", "the national upper-house optgroup names the Federal Senate");
+  assert.equal(byId["fedS:nsw"].group, "Federal Senate by state or territory", "the state upper-house optgroup names the Federal Senate");
   for (const k of ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"]) {
     assert.ok(byId["fed:" + k], "federal lower house covers " + k);
     assert.ok(byId["fedS:" + k], "Senate covers " + k);
@@ -219,6 +221,7 @@ try {
   await page.click('#record-controls .fd-trigger');
   await page.waitForSelector('#record-view-pop:not([hidden])');
   assert.equal(await page.$('#record-view-pop [data-value="fedcl:inner"]'), null, "the upper-house popover drops House-only seat classes");
+  assert.deepEqual(await page.$$eval('#record-view-pop .fd-group', (els) => els.map((el) => el.textContent)), ["Federal Senate", "Federal Senate by state or territory", "State upper houses"], "the open menu uses the Federal Senate optgroup names");
   await page.click('#record-view-pop [data-value="fedS:vic"]'); await expectRecord("fedS:vic");
   await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:vic");
   await page.select("#record-view", "fedcl:inner"); const cls = await expectRecord("fedcl:inner");

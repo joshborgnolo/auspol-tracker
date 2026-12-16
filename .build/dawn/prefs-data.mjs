@@ -147,8 +147,8 @@ export function historyViews(FH) {
   addRecordView(out, "fed", "rep", "fed", "Federal, national", "Federal lower house", FH.fed);
   for (const [k, S] of Object.entries(FH.fed.states || {})) addRecordView(out, "fed:" + k, "rep", "fedState", "Federal, " + (S.short || S.label), "Federal lower house by state or territory", S);
   for (const [k, S] of Object.entries(FH.fed.classes || {})) if (!S.seifa) addRecordView(out, "fedcl:" + k, "rep", "fedClass", "Federal, " + (S.short || S.label), "Federal lower house by seat type", S);
-  addRecordView(out, "fedS", "sen", "senate", "Senate, national", "Senate", FH.fed.sen);
-  for (const [k, S] of Object.entries((FH.fed.sen || {}).states || {})) addRecordView(out, "fedS:" + k, "sen", "senate", "Senate, " + (S.short || S.label), "Senate by state or territory", S);
+  addRecordView(out, "fedS", "sen", "senate", "Senate, national", "Federal Senate", FH.fed.sen);
+  for (const [k, S] of Object.entries((FH.fed.sen || {}).states || {})) addRecordView(out, "fedS:" + k, "sen", "senate", "Senate, " + (S.short || S.label), "Federal Senate by state or territory", S);
   for (const k of Object.keys(FH)) if (k !== "fed") {
     const S = FH[k];
     addRecordView(out, k, "rep", "state", (S.short || S.label) + " state elections", "State lower houses", S);
