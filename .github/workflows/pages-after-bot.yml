@@ -12,6 +12,7 @@ on:
       - agent-repair
       - card-watch
       - citation-check
+      - coverage-check
       - crosstabs-update
       - demosau-update
       - emrs-update

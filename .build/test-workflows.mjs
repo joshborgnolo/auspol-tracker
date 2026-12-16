@@ -79,6 +79,13 @@ for (const f of callers) {
       `${f} grants ${scope}: ${granted[scope] ?? "none"}, but poll-agent.yml's job asks for ${level} — every caller would fail to start`);
 }
 
+const lifeWorkflow = text["coverage-check.yml"];
+const lifeJob = lifeWorkflow.slice(lifeWorkflow.indexOf("  refresh-life:"), lifeWorkflow.indexOf("\n  blind:"));
+assert.ok(lifeJob.includes("extract-abs-life-satisfaction.mjs"), "the coverage workflow refreshes GSS data");
+assert.ok(lifeJob.includes("contents: write") && lifeJob.includes("issues: write"), "the write job carries only its own write permissions");
+assert.ok(lifeJob.includes("Report an ABS reading guard") && lifeJob.includes("set +e") && lifeJob.includes("steps.abs-life.outputs.code != '0'"), "a parse failure gets a report, never a publish");
+assert.ok(lifeJob.includes("steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0'"), "only a new, valid reading can publish");
+
 // ---- 4: the trigger lists ------------------------------------------------------------
 const names = new Set(files.map((f) => nameOf(text[f])));
 const listUnder = (t, key) => {

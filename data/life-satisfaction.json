@@ -1,5 +1,5 @@
 {
-  "_about": "Life satisfaction for the National mood section, hand-filed from primary reports. Every reading keeps its survey’s own printed figure; gen-data’s model (life-model.mjs) reads them without editing them. `date` is the month (a year only for HILDA’s annual waves, placed at the series’ midMonth). `quote` is the verbatim source text proving that reading (\" … \" joins two passages of one document); `source` identifies it. `checked` is when someone last looked for new releases at each source: .build/check-life-satisfaction.mjs reads it. DemosAU’s separate 0–100 snapshot is derived from demosau-one-offs.json by gen-data, not duplicated here.",
+  "_about": "Life satisfaction for the National mood section. ABS GSS is read by .build/extract-abs-life-satisfaction.mjs; the other series are hand-filed from primary reports. Every reading keeps its survey’s own printed figure; gen-data’s model (life-model.mjs) reads them without editing them. `date` is the month (a year only for HILDA annual waves, placed at the series’ midMonth). `quote` is the verbatim source text proving that reading (\" … \" joins two passages of one document); `source` identifies it. `checked` is when someone last looked for new releases at each source: .build/check-life-satisfaction.mjs reads it. DemosAU’s separate 0–100 snapshot is derived from demosau-one-offs.json by gen-data, not duplicated here.",
   "series": [
     {
       "id": "anupoll",
@@ -340,10 +340,10 @@
       "shortMethod": "General Social Survey",
       "scaleMax": 10,
       "role": "dot",
-      "source": "https://www.abs.gov.au/statistics/people/people-and-communities/general-social-survey-summary-results-australia/2025",
+      "source": "https://www.abs.gov.au/statistics/people/people-and-communities/general-social-survey-summary-results-australia/2026",
       "question": "Overall, on a scale from 0 to 10, how satisfied are you with life as a whole these days?",
       "answers": "0 means not at all satisfied and 10 completely satisfied.",
-      "method": "The ABS General Social Survey, people aged 15 and over: 2014, 2019, 2020 and 2025. The 2020 survey moved from face-to-face to online and telephone interviewing during COVID-19, which the ABS says may have affected comparisons. Sample sizes are fully responding households.",
+      "method": "The ABS General Social Survey, people aged 15 and over. Sample sizes are fully responding households. The 2020 survey moved from face-to-face to online and telephone interviewing during COVID-19, which the ABS says may have affected comparisons.",
       "readings": [
         {
           "date": "2014-05",
@@ -376,6 +376,14 @@
           "quote": "Of Australians aged 15 years and over in 2025: overall life satisfaction was 7.1 out of 10, similar to 2020 (7.2), but lower than 2019 (7.5) and 2014 (7.6)",
           "source": "https://www.abs.gov.au/statistics/people/people-and-communities/general-social-survey-summary-results-australia/2025",
           "n": 13302
+        },
+        {
+          "date": "2026-04",
+          "v": 7,
+          "field": "16 March – 31 May 2026",
+          "n": 10392,
+          "quote": "Of people aged 15 years and over in 2026: overall life satisfaction was 7.0 out of 10, similar to 2025 (7.1), but lower than 2020 (7.2), 2019 (7.5) and 2014 (7.6)",
+          "source": "https://www.abs.gov.au/statistics/people/people-and-communities/general-social-survey-summary-results-australia/2026"
         }
       ]
     },

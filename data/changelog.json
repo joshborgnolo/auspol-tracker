@@ -349,15 +349,15 @@
     "prim": {
       "alp": 24.5,
       "grn": 13.6,
-      "lnp": 26.6,
+      "lnp": 26.7,
       "onp": 26.1,
       "oth": 9.2
     },
     "leaders": {
       "alb_fav": -25.8,
       "alb_net": -25.7,
-      "hanson_fav": -0.9,
-      "hanson_net": 2.9,
+      "hanson_fav": -0.7,
+      "hanson_net": 3.1,
       "taylor_fav": 6.1,
       "taylor_net": 0.4
     },
@@ -366,9 +366,9 @@
       "v": {
         "DemosAU": 0.2,
         "Essential": -0.2,
-        "Fox & Hedgehog": -0.9,
+        "Fox & Hedgehog": -1,
         "Freshwater": -0.6,
-        "Newspoll": 1.6,
+        "Newspoll": 1.5,
         "RedBridge/Accent": -0.2,
         "RedBridge/Accent (MRP)": -0.6,
         "Resolve": 0.3,
@@ -387,7 +387,7 @@
       "col": "",
       "crime": "onp",
       "economy": "",
-      "health": "",
+      "health": "alp",
       "housing": "",
       "immigration": "onp",
       "security": ""
@@ -1591,6 +1591,12 @@
       "label": "16 Dec 2026",
       "kind": "finding",
       "text": "University voters (by education) no longer show a significant move toward One Nation relative to all voters since polling day."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16 Dec 2026",
+      "kind": "finding",
+      "text": "Labor now leads significantly as the best party on health."
     }
   ]
 }

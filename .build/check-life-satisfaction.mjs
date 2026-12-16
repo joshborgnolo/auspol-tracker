@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Life satisfaction freshness. data/life-satisfaction.json is hand-filed:
-// no extractor reads ANUpoll, AIHW or the ABS, so without this a new wave
-// would sit unfiled and the National mood view would quietly age.
+// Life satisfaction freshness. The ABS GSS is read by
+// extract-abs-life-satisfaction.mjs; the other series are hand-filed.
+// This catches an unsourced ANUpoll, AIHW, Scanlon or DemosAU wave aging
+// quietly, and is a backstop if the ABS reader cannot parse a new release.
 //
 // Each source is measured against its own publishing rhythm:
 //   ANUpoll   the newest wave on file is more than ANU_DAYS old (it reports
