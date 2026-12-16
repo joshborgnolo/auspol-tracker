@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { writeJsonAtomic } from "./atomic-write.mjs";
 import { loadDoc, mergeStore, textOf, weekOf } from "./external-seat-model-lib.mjs";
-import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn } from "./external-seat-model-readers.mjs";
+import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
 
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
@@ -216,7 +216,13 @@ for (const source of sources) {
       const input = source.mode === "demosau" ? context.poll : source.mode === "plain-json" ? context.payload : context;
       result = readSource(source, input, context);
     } else {
-      result = await collect(source);
+      try {
+        result = await collect(source);
+      } catch (error) {
+        if (source.mode !== "browser" || !isNavigationTimeout(error)) throw error;
+        console.error(`${source.id}: one retry after ${error.message}`);
+        result = await collect(source);
+      }
     }
   } catch (error) {
     result = { error: error.message };

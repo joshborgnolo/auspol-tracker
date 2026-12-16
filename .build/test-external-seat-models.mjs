@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn } from "./external-seat-model-readers.mjs";
+import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
 import { loadDoc, mergeStore, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
@@ -13,6 +13,8 @@ assert.equal(new Set(SOURCES.map((source) => source.id)).size, SOURCES.length, "
 assert.equal(SOURCES.length, 23, "the complete agreed roster is configured");
 assert.equal(sourceSupportedOn(SOURCE_BY_ID.get("six-news"), "darwin"), true);
 assert.equal(sourceSupportedOn(SOURCE_BY_ID.get("six-news"), "linux"), false, "6 News macOS OCR is manual-only in Linux CI");
+assert.equal(isNavigationTimeout(new Error("Navigation timeout of 45000 ms exceeded")), true);
+assert.equal(isNavigationTimeout(new Error("Poliwave: browser verification/page unavailable")), false, "bot blocks are not blind network retries");
 assert.ok(SOURCES.filter((source) => source.id !== "six-news").every((source) => sourceSupportedOn(source, "linux")));
 for (const source of SOURCES) {
   assert.ok(source.id && source.name && source.url && source.model && source.mode, `${source.id || "unknown"} metadata complete`);
