@@ -529,6 +529,12 @@ sibling `/vic/` (same build — see the THE SECOND JURISDICTION bullet below).
   and the 6 News graphic's Vision/Tesseract read drops cells. Both remain
   explicit failures, never residual seat arithmetic or an LLM-supplied number.
   Native source evidence is never silently reset when parsing fails.
+  The LaunchAgent `local.auspol.external-models` is the laptop backup, weekly
+  Tuesday 05:37 laptop time through the managed agent clone
+  (`.build/local.auspol.external-models.plist`, installed by
+  `.build/install-launchd.sh`, checked with `--check`).  It uses the same
+  wrapper and `push_main` path; its real log is `.build/logs/external-models.log`.
+  Uninstall with `launchctl bootout gui/$(id -u)/local.auspol.external-models && rm ~/Library/LaunchAgents/local.auspol.external-models.plist`.
 
 ## Skills
 
