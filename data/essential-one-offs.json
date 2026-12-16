@@ -36029,14 +36029,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/concerns-in-2027",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Are you worried about each of the following over the next 12 months?",
    "notes": null,
    "qid": "E1213",
    "tables": [
     {
      "title": "Not at all worried",
-     "source": "https://essentialreport.com.au/questions/concerns-in-2027",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Losing your job, or not being able to find work",
@@ -36062,7 +36062,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/concerns-in-2027",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Not at all worried",
@@ -36122,7 +36122,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/concerns-in-2027",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -36158,7 +36158,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/concerns-in-2027",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -36200,7 +36200,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/concerns-in-2027",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -36256,14 +36256,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Expectations for 2026",
    "notes": null,
    "qid": "E663",
    "tables": [
     {
      "title": null,
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Better",
@@ -36301,7 +36301,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -36332,7 +36332,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -36368,7 +36368,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -36417,14 +36417,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Expectations for 2027",
    "notes": null,
    "qid": "E663",
    "tables": [
     {
      "title": null,
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Better",
@@ -36462,7 +36462,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -36493,7 +36493,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -36529,7 +36529,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -36578,14 +36578,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/2467-2",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Good year/Bad year",
    "notes": null,
    "qid": "E7",
    "tables": [
     {
      "title": "The Australian economy",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "2013",
@@ -36683,7 +36683,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "The Australian economy",
@@ -37097,7 +37097,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -37148,7 +37148,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -37208,7 +37208,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -37285,14 +37285,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/2467-2",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Good year/Bad year",
    "notes": null,
    "qid": "E7",
    "tables": [
     {
      "title": "Very good",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Large companies and corporations",
@@ -37390,7 +37390,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Very good",
@@ -37804,7 +37804,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -37855,7 +37855,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -37915,7 +37915,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/2467-2",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -37992,14 +37992,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Do you want the federal government to move quicker, slower, or at about the same pace to address the following issues?",
    "notes": null,
    "qid": "E1003",
    "tables": [
     {
      "title": "Improving health services",
-     "source": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "May-25",
@@ -38033,7 +38033,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Improving health services",
@@ -38143,7 +38143,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -38179,7 +38179,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -38221,7 +38221,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -38277,14 +38277,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "According to the property data firm Cotality, home values in Australia have fallen by about 8.5% from their recent peak. Do you think the fall in house prices is good or bad for each of the following?",
    "notes": null,
    "qid": "E1216",
    "tables": [
     {
      "title": "Very good",
-     "source": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "You personally",
@@ -38310,7 +38310,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Very good",
@@ -38370,7 +38370,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -38406,7 +38406,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -38448,7 +38448,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -38504,14 +38504,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Over the next year, would you like house prices to keep falling, level off, or rise again?",
    "notes": null,
    "qid": "E1217",
    "tables": [
     {
      "title": null,
-     "source": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Keep falling",
@@ -38533,7 +38533,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -38564,7 +38564,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -38600,7 +38600,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -38649,14 +38649,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/reflections-on-2026",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Reflections on 2026 expectations",
    "notes": null,
    "qid": "E551",
    "tables": [
     {
      "title": "[year] ended up being better than I expected",
-     "source": "https://essentialreport.com.au/questions/reflections-on-2026",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Dec25'",
@@ -38678,7 +38678,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/reflections-on-2026",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "[year] ended up being better than I expected",
@@ -38734,7 +38734,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/reflections-on-2026",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -38765,7 +38765,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/reflections-on-2026",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -38801,7 +38801,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/reflections-on-2026",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -38850,14 +38850,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Some AI companies are working towards AI systems that can design and build more advanced versions of themselves, with little human involvement. Would you support or oppose the Australian Government doing each of the following?",
    "notes": null,
    "qid": "E1215",
    "tables": [
     {
      "title": "Total support (strongly + somewhat)",
-     "source": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Banning the development of self-improving AI in Australia unless it has been independently shown to be safe",
@@ -38875,7 +38875,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Strongly support",
@@ -38917,7 +38917,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -38943,7 +38943,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -38973,7 +38973,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -39015,14 +39015,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "Compared with a year ago, is each of these better, worse or about the same for you at work?",
    "notes": null,
    "qid": "E1214",
    "tables": [
     {
      "title": "A lot better",
-     "source": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Pay keeping up with your basic expenses, e.g., housing, fuel, groceries",
@@ -39052,7 +39052,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "A lot better",
@@ -39121,7 +39121,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -39162,7 +39162,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -39210,7 +39210,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
@@ -39273,14 +39273,14 @@
    "published": "2026-12-16T01:00",
    "sample": 1010,
    "sampleEff": null,
-   "url": "https://essentialreport.com.au/questions/agreement-with-statements",
+   "url": "https://essentialreport.com.au/reports/december-2026",
    "question": "E1214_1. To what extent do you agree or disagree with each of the following statements?",
    "notes": null,
    "qid": "31247127",
    "tables": [
     {
      "title": "Total agree (strongly + somewhat)",
-     "source": "https://essentialreport.com.au/questions/agreement-with-statements",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "rows": [
       [
        "Big businesses have used rising costs as an excuse to overcharge customers",
@@ -39294,7 +39294,7 @@
     },
     {
      "title": "All voters",
-     "source": "https://essentialreport.com.au/questions/agreement-with-statements",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Strongly agree",
@@ -39327,7 +39327,7 @@
     },
     {
      "title": "By gender",
-     "source": "https://essentialreport.com.au/questions/agreement-with-statements",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Male",
@@ -39348,7 +39348,7 @@
     },
     {
      "title": "By age",
-     "source": "https://essentialreport.com.au/questions/agreement-with-statements",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "18-34",
@@ -39372,7 +39372,7 @@
     },
     {
      "title": "By voting intention",
-     "source": "https://essentialreport.com.au/questions/agreement-with-statements",
+     "source": "https://essentialreport.com.au/reports/december-2026",
      "headers": [
       "",
       "Labor",
