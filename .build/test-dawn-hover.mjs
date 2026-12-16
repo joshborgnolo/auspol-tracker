@@ -5,11 +5,47 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import puppeteer from "puppeteer-core";
+import { historyViews, historyViewAfterHouse } from "./dawn/prefs-data.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
 if (!CHROME) throw new Error("No Chrome executable found; set CHROME for this hover regression");
+/* The preference history's catalogue: federal states and four classes, Senate and
+   NSW LC; no unsupported territory or upper-house series, no SEIFA spillover. */
+{
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), context);
+  const views = historyViews(context.window.AUSPOL.flowHistory), byId = Object.fromEntries(views.map((v) => [v.id, v]));
+  assert.deepEqual(views.filter((v) => v.type === "fedClass").map((v) => v.id), ["fedcl:inner", "fedcl:outer", "fedcl:provincial", "fedcl:rural"], "the selector holds the four AEC seat types, no SEIFA lanes");
+  for (const k of ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"]) {
+    assert.ok(byId["fed:" + k], "federal lower house covers " + k);
+    assert.ok(byId["fedS:" + k], "Senate covers " + k);
+  }
+  for (const k of ["nsw", "vic", "qld", "wa", "sa"]) assert.ok(byId[k], k + " has its supported lower-house series");
+  for (const k of ["tas", "act", "nt"]) assert.ok(!byId[k], k + " does not invent a state lower-house flow series");
+  assert.ok(byId.nswlc && !views.some((v) => v.house === "sen" && v.type === "lc" && v.id !== "nswlc"), "NSW is the sole state upper-house bank");
+  assert.equal(byId["fedS:act"].groups.length, 2, "a group with no ACT Senate ballots is a gap, not a zero line");
+  for (const v of views) {
+    assert.ok(v.head && v.dek && v.source, v.id + " carries its own headline, measure and methodology");
+    if (v.estimated) {
+      assert.match(v.head, /^Estimated preference flows/, v.id + " never calls a modelled series a count");
+      assert.match(v.source, /^Estimated from/, v.id + " names its estimate basis");
+    }
+    if (v.upper) {
+      assert.ok(v.groups.every((g) => g.pts.every((p) => p.nei != null)), v.id + " carries the named-neither share at every point");
+      assert.match(v.dek, /above-the-line/, v.id + " exposes its ballot basis in the dek");
+    }
+  }
+  let id = "fed:nsw";
+  id = historyViewAfterHouse(views, id, "sen"); assert.equal(id, "fedS:nsw", "NSW federal House maps to NSW Senate");
+  id = historyViewAfterHouse(views, id, "rep"); assert.equal(id, "fed:nsw", "and maps back without losing geography");
+  id = historyViewAfterHouse(views, "nsw", "sen"); assert.equal(id, "nswlc", "NSW Assembly maps to its Council");
+  id = historyViewAfterHouse(views, id, "rep"); assert.equal(id, "nsw", "and back again");
+  assert.equal(historyViewAfterHouse(views, "qld", "sen"), "fedS", "a state with no upper bank falls back to national Senate");
+  assert.equal(historyViewAfterHouse(views, "fedcl:inner", "sen"), "fedS", "a House-only class falls back to Senate");
+}
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = http.createServer((req, res) => {
   let file = new URL(req.url, "http://localhost").pathname;
@@ -119,8 +155,71 @@ try {
       return els.length && els.every((el) => getComputedStyle(el).userSelect === "text" && getComputedStyle(el).opacity === "1");
     });
   }
+  /* The preference history selector: every flip carries all of a view's words,
+     basis, key and accessible figures with it, including repeated flips. */
+  await page.goto(`http://127.0.0.1:${port}/preference-flows/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#record-view option");
+  async function expectRecord(id) {
+    try { await page.waitForFunction((wanted) => document.querySelector("#record-view").value === wanted, { timeout: 3000 }, id); }
+    catch (error) {
+      console.error("Preference switch diagnostic", id, await page.evaluate(() => ({ selected: document.querySelector("#record-view").value,
+        options: [...document.querySelectorAll("#record-view option")].map((o) => o.value), head: document.querySelector("#record-h").textContent,
+        houses: [...document.querySelectorAll("#record-house button")].map((b) => [b.dataset.house, b.getAttribute("aria-checked")]) })), errors);
+      throw error;
+    }
+    const got = await page.evaluate((wanted) => {
+      const model = JSON.parse(document.querySelector("#dawn-data").textContent);
+      const view = model.record.views.find((v) => v.id === wanted);
+      return { id: document.querySelector("#record-view").value,
+        house: document.querySelector('#record-house button[aria-checked="true"]').dataset.house, expected: view,
+        head: document.querySelector("#record-h").textContent, dek: document.querySelector("#record-dek").textContent,
+        src: document.querySelector("#record-src").textContent, key: document.querySelector("#record-key").textContent,
+        table: document.querySelector("#record-table").textContent, aria: document.querySelector("#record-svg").getAttribute("aria-label"),
+        reads: document.querySelectorAll("#record-reads > span").length, upperChecked: document.querySelector('#record-house [data-house="sen"]').getAttribute("aria-checked"),
+        selected: document.querySelector("#record-view").value, exhHidden: document.querySelector("#record-exh").hidden };
+    }, id);
+    assert.equal(got.id, id, id + " is the active view");
+    assert.equal(got.selected, id, id + " is selected in the menu");
+    assert.equal(got.house, got.expected.house, id + " selects its own chamber");
+    assert.equal(got.upperChecked, String(got.house === "sen"), id + " checks the right chamber control");
+    assert.equal(got.head, got.expected.head, id + " replaces the headline");
+    assert.equal(got.dek, got.expected.dek, id + " replaces the measure and scope");
+    assert.ok(got.src.includes(got.expected.source) && got.table.includes(got.expected.source) && got.aria.includes(got.expected.source), id + " carries the same methodology in prose, table and aria label");
+    assert.ok(got.table.includes(got.expected.dek + ". " + got.expected.source), id + " has a fully scoped table caption");
+    assert.equal(got.reads, got.expected.groups.length, id + " draws only groups with real figures");
+    assert.equal(got.exhHidden, !got.expected.opv.length, id + " exposes exhaustion adjustment only where it applies");
+    if (got.expected.estimated) assert.ok(!got.key.includes("Count"), id + " never keys a model-only view as a count");
+    return got;
+  }
+  await expectRecord("fed");
+  await page.select("#record-view", "fed:nsw"); await expectRecord("fed:nsw");
+  await page.click('#record-house [data-house="sen"]'); const sen = await expectRecord("fedS:nsw");
+  assert.ok(sen.table.includes("named neither major"), "Senate figures carry named-neither shares accessibly");
+  await page.$eval("#record-svg", (el) => el.focus()); await page.keyboard.press("End");
+  assert.match(await page.$eval("#record-fig .tip", (el) => el.textContent), /named neither major/, "the Senate year readout reports named-neither shares");
+  await page.select("#record-view", "nswlc"); await expectRecord("nswlc");
+  await page.click('#record-house [data-house="rep"]'); await expectRecord("nsw");
+  const adjusted = await page.$eval("#record-reads", (el) => el.textContent);
+  await page.click("#record-exh");
+  assert.equal(await page.$eval("#record-exh", (el) => el.getAttribute("aria-checked")), "false", "the exhaustion switch reports its off state");
+  assert.notEqual(await page.$eval("#record-reads", (el) => el.textContent), adjusted, "turning exhaustion adjustment off redraws the figures");
+  await page.click("#record-exh"); await expectRecord("nsw");
+  await page.click('#record-house [data-house="sen"]'); await expectRecord("nswlc");
+  await page.select("#record-view", "fedS:vic"); await expectRecord("fedS:vic");
+  await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:vic");
+  await page.select("#record-view", "fedcl:inner"); const cls = await expectRecord("fedcl:inner");
+  assert.match(cls.src, /AEC’s per-seat results.*own classification/, "a seat-type view names its classification basis");
+  assert.match(cls.key, /Estimated seat-type split/, "a class view exposes its estimated-cell legend");
+  await page.select("#record-view", "qld"); await expectRecord("qld");
+  await page.click('#record-house [data-house="sen"]'); await expectRecord("fedS");
+  await page.select("#record-view", "fedS:act"); const act = await expectRecord("fedS:act");
+  assert.equal(act.reads, 2, "ACT Senate does not invent an One Nation line");
+  await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:act");
+  await page.select("#record-view", "fed"); await expectRecord("fed");
+  await page.setViewport({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelector("#record-controls").getBoundingClientRect().right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth);
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories keep their scope across every switch");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

@@ -72,12 +72,27 @@ export function driftHead(co, on) {
    by rule, over the counts alone: the groups whose newest flow is the highest or the lowest on
    record (of three counts or more); none, the biggest change since the election before. */
 export const HIST_GROUPS = [["grn", "Greens", "the Greens’"], ["onp", "One Nation", "One Nation’s"], ["oth", "Other", "other voters’"]];
-export function flowRecord(fed) {
-  const est = new Set(fed.estYears || []);
-  const groups = HIST_GROUPS.map(([id, name, poss]) => ({ id, name, poss, color: PARTY[id].color,
-    pts: fed.years.map((y, i) => (fed[id][i] == null ? null : { y, v: fed[id][i], ...(est.has(y) ? { err: fed[id + "Err"][i] } : {}) })).filter(Boolean) }));
-  return { from: fed.years[0], last: fed.years[fed.years.length - 1], estYears: [...est],
-    classicTo: Math.max(0, ...(fed.hollowYears || [])), groups };
+export function flowRecord(S, meta = {}) {
+  const est = new Set(S.estYears || []);
+  const groups = HIST_GROUPS.map(([id, name, poss]) => {
+    const err = S[id + "Err"] || [], nei = S[id + "Nei"] || [], exh = S[id + "Exh"] || [];
+    const cellEst = S["est" + id[0].toUpperCase() + id.slice(1)] || [];
+    const ballots = (S.ballots || {})[id] || [], classic = S.classic || {};
+    return { id, name, poss, color: PARTY[id].color,
+      pts: S.years.map((y, i) => (S[id][i] == null ? null : { y, v: S[id][i],
+        ...(err[i] != null ? { err: err[i] } : {}),
+        ...(nei[i] != null ? { nei: nei[i] } : {}),
+        ...(exh[i] != null ? { exh: exh[i] } : {}),
+        ...(cellEst[i] ? { cellEst: true } : {}),
+        ...(ballots[i] ? { ballots: ballots[i] } : {}),
+        ...((classic[id] || [])[i] != null ? { classic: classic[id][i], classicExh: (classic[id + "Exh"] || [])[i] } : {}) })).filter(Boolean) };
+  }).filter((g) => g.pts.length);
+  return { ...meta, from: S.years[0], last: S.years[S.years.length - 1], years: [...S.years],
+    label: S.label, short: S.short || S.label, elections: S.elections || "federal elections",
+    estimated: !!S.estimated, counted: !!S.counted, upper: !!(S.senate || S.senState || S.lc),
+    opv: [...(S.opv || [])], oneOnly: [...(S.oneOnly || [])],
+    hollowYears: [...(S.hollowYears || [])], estYears: [...est],
+    classicTo: Math.max(0, ...(S.hollowYears || [])), groups };
 }
 export function histHead(h) {
   const ends = { highest: [], lowest: [] }, moves = [];
@@ -96,8 +111,66 @@ export function histHead(h) {
     return "In " + h.last + " " + flow(a.gs) + " the " + a.end + " counted" + (b ? ", and " + list(b.gs.map((g) => g.poss)) + " the " + b.end : "");
   }
   const m = moves.sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
-  if (!m || !m.d) return "Preference flows to Labor at past federal elections";
+  if (!m || !m.d) return (h.estimated ? "Estimated preference" : "Preference") + " flows to Labor at " + (h.elections || "past federal elections");
   return "In " + h.last + " the biggest change was in " + m.g.poss + " flow to Labor: " + (m.d > 0 ? "up " : "down ") + Math.abs(m.d).toFixed(1) + " points on " + m.from.y;
+}
+
+function recordSource(h) {
+  const opv = h.opv.length ? " In optional-preferential years the default counts each party’s whole vote, an exhausted paper reaching neither side; the switch shows the share among ballots that reached Labor or the Coalition instead." : "";
+  if (h.type === "fedState") return "Counted by the AEC: its two-party-preferred flow by state by party, 2004–2025. Earlier flows survive only as national counts. Gaps have no figure. The modelled state-election views use Labor-v-Coalition finals, so their figures are not on quite the same basis.";
+  if (h.type === "fedClass") return "Counted from the AEC’s per-seat results, each seat placed in the AEC’s own classification at that election. Before 2004 only Labor-v-Coalition finals count; from 2004 every seat counts. Hollow diamonds mark fitted splits where a state’s crossbench seats crossed classifications. Gaps have no figure.";
+  if (h.type === "senate") return "Derived from the AEC’s ballot-level Senate formal-preference files, 2016–2025: every formal above-the-line paper, with below-the-line papers excluded. Each share is of a group’s ballots naming a major that put Labor before the Coalition; a year’s readout also reports how many named neither. These are derived rankings, not official AEC flow tables, and the group-voting-ticket era left no comparable per-ballot record before 2016.";
+  if (h.type === "lc") return "Derived from the NSW Electoral Commission’s ballot-level files: every formal above-the-line vote at the 2011–2023 Legislative Council elections, with below-the-line papers excluded. Each share is of a group’s ballots naming a major that put Labor before the Coalition; a year’s readout also reports how many named neither. NSW is the only state upper house with a published ballot-level record of voters’ own preferences. Gaps have no figure.";
+  if (h.type === "state" && h.estimated) return "Estimated from " + h.srcAs + " (" + h.asOf + "), in seats where Labor and the Coalition finished first and second. Bars show how far the method missed, nine times in ten, on federal elections. One Nation’s line shows only where its ballot base clears that test’s floor. Gaps have no figure." + opv;
+  if (h.type === "state") return "Counted from " + h.srcAs + " (" + h.asOf + "), on an all-seat Labor-v-Coalition basis except where a point is marked otherwise. The 2007 count is the NSW Parliamentary Library’s tally-sheet record; there is no 2011 party-by-party flow count. Gaps have no figure." + opv;
+  const est = h.estYears.length ? " " + h.estYears[0] + "–" + String(h.estYears[h.estYears.length - 1]).slice(2) + " are this site’s estimates; each bar is how far the method missed, nine times in ten, on later counts." : "";
+  return "Electoral Commission counts from 1996: to " + h.classicTo + ", of the seats that finished Labor v Coalition; after that, of every seat, so " + h.last + " differs a little from the count above." + est + " Gaps have no figure. Contests with One Nation have no such record.";
+}
+function recordDek(h) {
+  if (h.upper) return "% of each group’s above-the-line ballots naming a major that put Labor before the Coalition: " + h.elections + ", " + h.from + "–" + h.last;
+  const elections = h.type === "fed" ? "federal House elections" : h.elections;
+  return "% of each group’s preferences to Labor over the Coalition at " + elections + ", " + h.from + "–" + h.last + (h.estimated ? ", estimated" : "");
+}
+function addRecordView(out, id, house, type, label, group, S, extra = {}) {
+  if (!S || !S.years || !S.years.length) return;
+  const h = flowRecord(S, { id, house, type, label, group, srcAs: S.srcAs, asOf: S.asOf,
+    federalTimeline: type === "fed" || type === "fedState" || type === "fedClass" || type === "senate", ...extra });
+  if (!h.groups.length) return;
+  out.push({ ...h, head: histHead(h), dek: recordDek(h), source: recordSource(h) });
+}
+
+/* The old explainer's flow banks in a deliberately smaller Dawn selector: Labor v
+   Coalition, four AEC classes, and only chambers with a real flow bank. */
+export function historyViews(FH) {
+  const out = [];
+  if (!FH || !FH.fed) return out;
+  addRecordView(out, "fed", "rep", "fed", "Federal, national", "Federal lower house", FH.fed);
+  for (const [k, S] of Object.entries(FH.fed.states || {})) addRecordView(out, "fed:" + k, "rep", "fedState", "Federal, " + (S.short || S.label), "Federal lower house by state or territory", S);
+  for (const [k, S] of Object.entries(FH.fed.classes || {})) if (!S.seifa) addRecordView(out, "fedcl:" + k, "rep", "fedClass", "Federal, " + (S.short || S.label), "Federal lower house by seat type", S);
+  addRecordView(out, "fedS", "sen", "senate", "Senate, national", "Senate", FH.fed.sen);
+  for (const [k, S] of Object.entries((FH.fed.sen || {}).states || {})) addRecordView(out, "fedS:" + k, "sen", "senate", "Senate, " + (S.short || S.label), "Senate by state or territory", S);
+  for (const k of Object.keys(FH)) if (k !== "fed") {
+    const S = FH[k];
+    addRecordView(out, k, "rep", "state", (S.short || S.label) + " state elections", "State lower houses", S);
+  }
+  if (FH.nsw) addRecordView(out, "nswlc", "sen", "lc", "NSW Legislative Council", "State upper houses", FH.nsw.sen);
+  return out;
+}
+
+/* On a chamber flip, preserve geography wherever the other bank carries it;
+   House-only scopes fall back to the national series rather than a blank chart. */
+export function historyViewAfterHouse(views, id, house) {
+  const cur = views.find((v) => v.id === id);
+  if (!cur || cur.house === house) return id;
+  const has = (key) => views.some((v) => v.id === key && v.house === house);
+  if (house === "sen") {
+    if (cur.id === "nsw" && has("nswlc")) return "nswlc";
+    if (cur.type === "fedState" && has("fedS:" + cur.id.slice(4))) return "fedS:" + cur.id.slice(4);
+    return "fedS";
+  }
+  if (cur.id === "nswlc") return "nsw";
+  if (cur.type === "senate" && cur.id.startsWith("fedS:") && has("fed:" + cur.id.slice(5))) return "fed:" + cur.id.slice(5);
+  return "fed";
 }
 
 export function prefsData(assets, source, base) {
@@ -143,13 +216,14 @@ export function prefsData(assets, source, base) {
   /* the newest forced-choice answers on the page */
   const newest = [...FF.vsCoal.map((w) => ({ ...w, who: "RedBridge/Accent" })), ...FF.vsOn.map((w) => ({ ...w, who: "RedBridge/Accent" })),
     ...(FF.demosOn || []).map((w) => ({ ...w, who: "DemosAU" }))].reduce((a, b) => (!a || b.date > a.date ? b : a), null);
-  const fed = D.flowHistory && D.flowHistory.fed;
-  if (!fed) return null;
-  const record = flowRecord(fed);
+  const views = historyViews(D.flowHistory);
+  for (const v of views) v.flips = { rep: historyViewAfterHouse(views, v.id, "rep"), sen: historyViewAfterHouse(views, v.id, "sen") };
+  const initial = views.find((v) => v.id === "fed");
+  if (!initial) return null;
   const lead = D.latest.rivalLead === "alp_on" ? "on" : "co";
   return {
     asOf: base.asOf, election: base.election, terms: base.terms, events: base.events,
     newest: newest ? "The newest are " + newest.who + "’s, polled " + newest.win + "." : "",
-    lead, contests, record: { ...record, head: histHead(record) }, drift, driftHead: driftHead(co && co.now, on && on.now),
+    lead, contests, record: { ...initial, views }, drift, driftHead: driftHead(co && co.now, on && on.now),
   };
 }

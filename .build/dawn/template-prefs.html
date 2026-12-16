@@ -44,6 +44,11 @@
 /* the elections: a short screen lengthens the panel rather than squashing the plot */
 #record.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
 #record .fig{min-height:250px}
+#record-controls{align-items:center}
+#record-view{width:auto;min-width:min(220px,calc(100vw - 36px));max-width:100%}
+#record-exh{margin-left:auto}
+#record-exh[hidden]{display:none}
+@media(max-width:720px){#record-exh{margin-left:0}#record-controls .pick{max-width:100%}}
 /* the counts: a row a voter group on one 0–100 scale; every mark is named, with its figure, under it */
 /* a row a group: tall where they need to be, so the panel grows rather than clipping them */
 #counts.sec{height:auto;min-height:calc(100vh + var(--ext));min-height:calc(100lvh + var(--ext))}
@@ -148,6 +153,14 @@
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes pfp">
     <header class="hd"><h2 id="record-h">{{recordHead}}</h2><p class="dek" id="record-dek"></p></header>
+    <div class="ctl" id="record-controls">
+      <div class="seg" id="record-house" role="radiogroup" aria-label="Chamber: lower or upper house">
+        <button type="button" role="radio" data-house="rep" aria-checked="true">Lower house</button>
+        <button type="button" role="radio" data-house="sen" aria-checked="false" tabindex="-1">Upper house</button>
+      </div>
+      <div class="pick"><select id="record-view" aria-label="Election and region"></select></div>
+      <button type="button" class="pbtn" id="record-exh" role="switch" aria-checked="true" hidden>Exhaustion-adjusted flows</button>
+    </div>
     <div class="pf-reads" id="record-reads"></div>
     <div class="fig" id="record-fig"><div class="tip" aria-live="polite"></div><svg id="record-svg" tabindex="0" aria-label="Line chart of each voter group’s preferences to Labor over the Coalition at past federal elections. Use the left and right arrow keys to read values."></svg></div>
     <div class="pf-marks" id="record-key"></div>
@@ -281,38 +294,90 @@ function paintCounts(){
     :'Only DemosAU asks voters to choose between the Coalition and One Nation, in its quarterly MRP.');
 }
 
-/* ---------- the counts at past elections: Labor v Coalition only, whatever contest is picked ---------- */
-const REC=DATA.record;
+/* ---------- the counts and estimates at past elections: Labor v Coalition ---------- */
+const RECORD_VIEWS=DATA.record.views;
+let REC=DATA.record,recExhAdjusted=true;
 const elX=y=>{const t=TERMS.find(q=>q.year===y);return t?t.a:y+.5};
+const recX=y=>REC.federalTimeline?elX(y):y+.5;
 const abbrOf=id=>id==='onp'?'ON':id==='grn'?'GRN':'OTH';
+const recVal=p=>recExhAdjusted&&p.exh!=null?p.v*(1-p.exh/100):p.v;
+const recErr=p=>p.err==null?null:p.err*(recExhAdjusted&&p.exh!=null?1-p.exh/100:1);
 /* a mark that is not a poll: a line of no length with round caps, so no pointer reads it as one */
 const spot=(x,y,color)=>({color,pts:[{x,y},{x:x+1e-4,y}],w:6.5});
+function recordNotes(g,p){
+  const out=[];
+  if(p.nei!=null)out.push(g.name+': '+f1(p.nei)+'% named neither major');
+  if(p.exh!=null)out.push(g.name+': '+Math.round(p.exh)+'% exhausted'+(recExhAdjusted?', '+f1(p.v)+'% of the rest':''));
+  if(p.cellEst)out.push(g.name+': seat-type split estimated');
+  if(p.ballots&&p.ballots[0]+p.ballots[1]<5000)out.push(g.name+': '+Math.round(p.ballots[0]+p.ballots[1]).toLocaleString('en-AU')+' ballots');
+  if(p.classic!=null){const v=recExhAdjusted&&p.classicExh!=null?p.classic*(1-p.classicExh/100):p.classic;out.push(g.name+': classic seats '+f1(v)+'%')}
+  return out;
+}
+function recordBasis(y){
+  if(REC.upper)return 'Above-the-line ballots';
+  if(REC.estYears.includes(y))return 'Estimated, with its 90% miss';
+  if(REC.hollowYears.includes(y))return 'Labor-v-Coalition seats only';
+  if(REC.estimated)return 'Estimated from Labor-v-Coalition seats';
+  return REC.counted?'All-seat count':REC.upper?'Above-the-line ballots':'The count';
+}
 function recordScene(){
-  const x0=elX(REC.from)-1,x1=elX(REC.last)+.8;
+  const x0=recX(REC.from)-1,x1=recX(REC.last)+.8;
   const S={x0,x1,ys:20,y0:0,y1:100,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],direct:true,fmt:f1};
-  const every=[...new Set(REC.groups.flatMap(g=>g.pts.map(p=>p.y)))].sort();
+  const every=REC.years;
   /* a group with no figure at an election leaves a gap, never a line across it */
   for(const g of REC.groups){
     let run=[];const flush=()=>{if(run.length>1)S.lines.push({color:g.color,pts:run,w:2.4});run=[]};
     for(const y of every){const p=g.pts.find(q=>q.y===y);if(!p){flush();continue}
-      const x=elX(y);run.push({x,y:p.v});
-      if(p.err!=null){S.lines.push({color:g.color,pts:[{x,y:p.v-p.err},{x,y:p.v+p.err}],w:1.4,op:.55});S.rings.push({x,y:p.v,color:g.color,r:3.6})}
-      else S.lines.push(spot(x,p.v,g.color))}
+      const x=recX(y),v=recVal(p),err=recErr(p);run.push({x,y:v});
+      if(err!=null)S.lines.push({color:g.color,pts:[{x,y:Math.max(0,v-err)},{x,y:Math.min(100,v+err)}],w:1.4,op:.55});
+      if(p.cellEst){const dx=(x1-x0)*.0016,dy=.65;S.lines.push({color:g.color,w:1.5,pts:[{x,y:v+dy},{x:x+dx,y:v},{x,y:v-dy},{x:x-dx,y:v},{x,y:v+dy}]})}
+      else if(err!=null||REC.hollowYears.includes(y))S.rings.push({x,y:v,color:g.color,r:3.6});
+      else S.lines.push(spot(x,v,g.color));
+    }
     flush();
   }
-  S.stops=every.map(y=>({x:elX(y),label:y+' election',sub:REC.estYears.includes(y)?'estimates':'the count',
-    items:REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);return p&&{color:g.color,tc:g.color,y:p.v,v:p.v,ring:p.err!=null,txt:abbrOf(g.id)+' '+f1(p.v)+(p.err!=null?' ±'+f1(p.err):'')}}).filter(Boolean).sort((a,b)=>b.v-a.v)}));
-  S.ends=REC.groups.map(g=>{const p=g.pts[g.pts.length-1];return {color:g.color,y:p.v,name:g.name,abbr:abbrOf(g.id),v:p.v}}).sort((a,b)=>b.y-a.y);S.endX=elX(REC.last);
-  S.govs=govBlocks(x0,x1);S.govShade=1;
+  S.stops=every.map(y=>{
+    const items=REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);if(!p)return null;const v=recVal(p),err=recErr(p);
+      return {color:g.color,tc:g.color,y:v,v,ring:p.err!=null||REC.hollowYears.includes(y),txt:abbrOf(g.id)+' '+f1(v)+(err!=null?' ±'+f1(err):'')}}).filter(Boolean).sort((a,b)=>b.v-a.v);
+    const notes=REC.groups.flatMap(g=>{const p=g.pts.find(q=>q.y===y);return p?recordNotes(g,p):[]});
+    return {x:recX(y),label:y+' · '+REC.short,sub:[recordBasis(y),...notes].join(' · '),items};
+  });
+  S.ends=REC.groups.map(g=>{const p=g.pts[g.pts.length-1],v=recVal(p);return {color:g.color,y:v,name:g.name,abbr:abbrOf(g.id),v}}).sort((a,b)=>b.y-a.y);S.endX=recX(REC.last);
+  if(REC.federalTimeline){S.govs=govBlocks(x0,x1);S.govShade=1}
   S.events=[];
   return S;
 }
-const record=chart({fig:$('#record-fig'),svg:$('#record-svg'),scene:recordScene,words:()=>({head:'Elections since '+REC.from,sub:''})});
-$('#record-dek').textContent=`% of each group’s preferences to Labor over the Coalition at federal House elections, ${REC.from}–${REC.last}`;
-$('#record-reads').innerHTML=REC.groups.map(g=>{const [was,is]=g.pts.slice(-2),d=Math.round((is.v-was.v)*10)/10;return `<span style="--c:${g.color}"><i></i>${esc(g.name)} <b>${f1(is.v)}%</b><small style="color:var(--mute);font-size:12px">${sgn(d)} on ${was.y}</small></span>`}).join('');
-$('#record-key').innerHTML=`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="3.6" style="fill:var(--ink2)"/></svg>Count</span><span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0 -7V-4M0 4V7" style="stroke:var(--ink2)" stroke-width="1.4"/><circle r="3.8" fill="none" style="stroke:var(--ink2)" stroke-width="1.5"/></svg>Estimate and its likely miss</span>`;
-$('#record-src').innerHTML=esc(`Electoral Commission counts from 1996: to ${REC.classicTo}, of the seats that finished Labor v Coalition; after that, of every seat, so ${REC.last} differs a little from the count above. ${REC.estYears[0]}–${String(REC.estYears[REC.estYears.length-1]).slice(2)} are this site’s estimates; each bar is how far the method missed, nine times in ten, on later counts. Gaps have no figure. Contests with One Nation have no such record.`)+' <a href="/flows-explained/">States, Senate and seat types on the main site ›</a>';
-$('#record-table').innerHTML=`<caption>Preferences to Labor over the Coalition at federal elections, %</caption><tr><th>Election</th>${REC.groups.map(g=>`<th>${esc(g.name)}</th>`).join('')}</tr>`+[...new Set(REC.groups.flatMap(g=>g.pts.map(p=>p.y)))].sort().map(y=>`<tr><td>${y}${REC.estYears.includes(y)?' (estimate)':''}</td>${REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);return `<td>${p?f1(p.v)+(p.err!=null?' ±'+f1(p.err):''):''}</td>`}).join('')}</tr>`).join('');
+const record=chart({fig:$('#record-fig'),svg:$('#record-svg'),scene:recordScene,words:()=>({head:REC.short+', since '+REC.from,sub:REC.upper?'above-the-line ballots':REC.estimated?'estimated':'counted'})});
+function paintRecordOptions(){
+  const views=RECORD_VIEWS.filter(v=>v.house===REC.house),groups=[...new Set(views.map(v=>v.group))];
+  $('#record-view').innerHTML=groups.map(g=>`<optgroup label="${esc(g)}">${views.filter(v=>v.group===g).map(v=>`<option value="${esc(v.id)}"${v.id===REC.id?' selected':''}>${esc(v.label)}</option>`).join('')}</optgroup>`).join('');
+  $('#record-view').value=REC.id;
+}
+function paintRecord(){
+  $('#record-h').textContent=REC.head;$('#record-dek').textContent=REC.dek;
+  $$('button',$('#record-house')).forEach(b=>{const on=b.dataset.house===REC.house;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
+  paintRecordOptions();
+  $('#record-exh').hidden=!REC.opv.length;$('#record-exh').setAttribute('aria-checked',String(recExhAdjusted));
+  const points=REC.groups.flatMap(g=>g.pts);
+  const key=[];
+  if(!REC.estimated||REC.upper)key.push(`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="3.1" style="fill:var(--ink2)"/></svg>${REC.upper?'Derived ballot count':'Count'}</span>`);
+  if(points.some(p=>p.err!=null))key.push(`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0 -7V-4M0 4V7" style="stroke:var(--ink2)" stroke-width="1.4"/><circle r="3.8" fill="none" style="stroke:var(--ink2)" stroke-width="1.5"/></svg>Estimate and its 90% miss</span>`);
+  if(points.some(p=>REC.hollowYears.includes(p.y)))key.push(`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="3.8" fill="var(--bg)" style="stroke:var(--ink2)" stroke-width="1.5"/></svg>Labor-v-Coalition seats only</span>`);
+  if(points.some(p=>p.cellEst))key.push(`<span><svg class="mk-i" viewBox="-7 -7 14 14" aria-hidden="true"><path d="M0 -5L5 0L0 5L-5 0Z" fill="var(--bg)" style="stroke:var(--ink2)" stroke-width="1.4"/></svg>Estimated seat-type split</span>`);
+  $('#record-key').innerHTML=key.join('');
+  $('#record-reads').innerHTML=REC.groups.map(g=>{const is=g.pts.at(-1),was=g.pts.at(-2),v=recVal(is),d=was?Math.round((v-recVal(was))*10)/10:null;
+    return `<span style="--c:${g.color}"><i></i>${esc(g.name)} <b>${f1(v)}%</b>${was?`<small style="color:var(--mute);font-size:12px">${sgn(d)} on ${was.y}</small>`:''}</span>`}).join('');
+  $('#record-src').innerHTML=esc(REC.source)+' <a href="/flows-explained/">Full preference flows explainer ›</a>';
+  $('#record-svg').setAttribute('aria-label','Line chart. '+REC.dek+'. '+REC.source+' Use the left and right arrow keys to read values.');
+  $('#record-table').innerHTML=`<caption>${esc(REC.dek+'. '+REC.source)}</caption><tr><th>Election</th>${REC.groups.map(g=>`<th>${esc(g.name)}</th>`).join('')}</tr>`+REC.years.map(y=>`<tr><td>${y} · ${esc(recordBasis(y))}</td>${REC.groups.map(g=>{const p=g.pts.find(q=>q.y===y);if(!p)return '<td></td>';
+    const notes=recordNotes(g,p),v=recVal(p),err=recErr(p);return `<td>${f1(v)}${err!=null?' ±'+f1(err):''}${notes.length?' ('+esc(notes.join('; '))+')':''}</td>`}).join('')}</tr>`).join('');
+  record.clear();record.draw();
+}
+$('#record-view').addEventListener('change',e=>{const next=RECORD_VIEWS.find(v=>v.id===e.target.value);if(!next)return;REC=next;paintRecord()});
+$('#record-house').addEventListener('click',e=>{const b=e.target.closest('button[data-house]');if(!b||b.dataset.house===REC.house)return;REC=RECORD_VIEWS.find(v=>v.id===REC.flips[b.dataset.house])||REC;paintRecord()});
+$('#record-house').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const buttons=$$('button',e.currentTarget),i=buttons.findIndex(b=>b.dataset.house===REC.house),j=e.key==='Home'?0:e.key==='End'?buttons.length-1:(i+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[j].focus();buttons[j].click()});
+$('#record-exh').addEventListener('click',()=>{recExhAdjusted=!recExhAdjusted;paintRecord()});
+paintRecord();
 
 /* ---------- pollsters' own two-party figures against fixed flows ---------- */
 const DR=DATA.drift;
