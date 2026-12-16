@@ -3,12 +3,15 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { SOURCES, SOURCE_BY_ID, readSource } from "./external-seat-model-readers.mjs";
+import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn } from "./external-seat-model-readers.mjs";
 import { loadDoc, mergeStore, nextDoc, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
 assert.equal(new Set(SOURCES.map((source) => source.id)).size, SOURCES.length, "source ids are unique");
 assert.equal(SOURCES.length, 23, "the complete agreed roster is configured");
+assert.equal(sourceSupportedOn(SOURCE_BY_ID.get("six-news"), "darwin"), true);
+assert.equal(sourceSupportedOn(SOURCE_BY_ID.get("six-news"), "linux"), false, "6 News macOS OCR is manual-only in Linux CI");
+assert.ok(SOURCES.filter((source) => source.id !== "six-news").every((source) => sourceSupportedOn(source, "linux")));
 for (const source of SOURCES) {
   assert.ok(source.id && source.name && source.url && source.model && source.mode, `${source.id || "unknown"} metadata complete`);
   assert.ok(typeof source.read === "function", `${source.id} has a reader`);
@@ -24,7 +27,9 @@ const runner = (out) => {
 const dir = mkdtempSync(join(tmpdir(), "external-seat-model-tests-"));
 const output = join(dir, "store.json");
 const status = runner(output);
-assert.deepEqual(status.failures.sort(), ["poliwave", "six-news"], "only the two observed source failures");
+const hasNativeSix = sourceSupportedOn(SOURCE_BY_ID.get("six-news"), process.platform);
+assert.deepEqual(status.failures.sort(), hasNativeSix ? ["poliwave", "six-news"] : ["poliwave"]);
+assert.deepEqual(status.manualOnly, hasNativeSix ? [] : ["six-news"], "an unavailable macOS reader is never a capture or a fabricated result");
 assert.equal(status.captured, 21);
 assert.equal(SOURCE_BY_ID.get("76-to-win").readyText, "Weighted average of polls to", "76toWin waits for its polling model, not an empty baseline");
 assert.equal(SOURCE_BY_ID.get("auspoll-au").readyText, "This model (held today)", "AusPoll.au waits for its comparison table after the connection check");
@@ -45,7 +50,8 @@ for (const snapshot of doc.snapshots) {
 }
 assert.equal(doc.health.poliwave.failures, 1);
 assert.match(doc.health.poliwave.error, /verification|unavailable/);
-assert.equal(doc.health["six-news"].failures, 1);
+if (hasNativeSix) assert.equal(doc.health["six-news"].failures, 1);
+else assert.equal(doc.health["six-news"], undefined, "Linux never starts or damages the manual-only source");
 assert.equal(doc.health["swing-is-on"].failures, 0);
 assert.equal(doc.health["aef-regular"].error, null);
 assert.ok(doc.snapshots.find((row) => row.source === "aef-regular").statistics[0].partial, "AEF interval semantics remain explicit");

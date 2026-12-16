@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { writeJsonAtomic } from "./atomic-write.mjs";
 import { loadDoc, mergeStore, textOf, weekOf } from "./external-seat-model-lib.mjs";
-import { SOURCES, SOURCE_BY_ID, readSource } from "./external-seat-model-readers.mjs";
+import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn } from "./external-seat-model-readers.mjs";
 
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
@@ -16,8 +16,10 @@ const FIXTURE = arg("--fixtures");
 const OUT = arg("--out") || process.env.OUT_JSON || "data/external-seat-models.json";
 const NOW = new Date(arg("--now") || Date.now());
 if (Number.isNaN(NOW.getTime())) throw new Error(`invalid --now: ${arg("--now")}`);
-const sources = SOURCES.filter((source) => !ONLY.size || ONLY.has(source.id));
+const selected = SOURCES.filter((source) => !ONLY.size || ONLY.has(source.id));
 for (const id of ONLY) if (!SOURCE_BY_ID.has(id)) throw new Error(`unknown source --only ${id}`);
+const sources = selected.filter((source) => sourceSupportedOn(source, process.platform));
+const manualOnly = selected.filter((source) => !sourceSupportedOn(source, process.platform)).map((source) => source.id);
 const CAPTURE = arg("--capture-fixtures");
 
 function capture(source, value) {
@@ -47,8 +49,13 @@ async function fetchRemote(url, { binary = false, retries = 3 } = {}) {
 
 function browserExecutable() {
   if (process.env.CHROME) return process.env.CHROME;
-  const mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-  return existsSync(mac) ? mac : "/usr/bin/google-chrome";
+  const candidates = [
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "/usr/bin/google-chrome",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+  ];
+  return candidates.find(existsSync) || "/usr/bin/google-chrome";
 }
 
 let browser;
@@ -218,6 +225,10 @@ for (const source of sources) {
   }
 }
 if (browser) await browser.close();
+if (manualOnly.length) console.log(`Manual-only on this platform: ${manualOnly.join(", ")}; existing sourced history is retained`);
 if (APPLY && changed) writeJsonAtomic(OUT, doc);
-console.log("MODEL_STATUS " + JSON.stringify({ changed, apply: APPLY, captured: summaries.length, failures: failures.map((f) => f.source), out: OUT, week: weekOf(NOW) }));
-if (failures.length && process.env.MODEL_REQUIRE_ALL === "1") process.exitCode = 2;
+console.log("MODEL_STATUS " + JSON.stringify({
+  changed, apply: APPLY, captured: summaries.length,
+  failures: failures.map((f) => f.source), manualOnly, out: OUT, week: weekOf(NOW),
+}));
+if ((failures.length || manualOnly.length) && process.env.MODEL_REQUIRE_ALL === "1") process.exitCode = 2;

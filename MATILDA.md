@@ -526,8 +526,12 @@ sibling `/vic/` (same build — see the THE SECOND JURISDICTION bullet below).
   automated failures via the merge's `...before`; an unmodified OCR error in
   `health.error` isn't erased or mistaken for a successful automated read.
   `.github/workflows/external-models-update.yml` runs weekly through
-  `.build/external-models-updater.sh` on macos-15, carrying dataset+health only;
-  no refresh_site because this research store is deliberately not a UI. A failed
+  `.build/external-models-updater.sh` on Ubuntu 24.04, carrying dataset+health
+  only; Chromium path selection includes the CI Linux binaries. `sourceSupportedOn`
+  leaves the macOS-only 6 News reader out of the cloud run (reported
+  `MODEL_STATUS.manualOnly`, not a failed capture or a fake reading), so its sourced
+  manual history survives instead of forcing a laptop dependency or OCR bypass.
+  No refresh_site because this research store is deliberately not a UI. A failed
   source keeps its prior snapshot and its health error — healthy sources still
   publish — but the wrapper fails visibly for agent-repair (prompt:
   `external-models-repair-prompt.md`). DemosAU is read from the committed

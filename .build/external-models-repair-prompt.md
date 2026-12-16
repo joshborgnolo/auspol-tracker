@@ -37,6 +37,15 @@ Known cases:
   chart. The current fixture must independently demonstrate the true published
   layout and totals; a false positive fixture is not a repair.
 
+The cloud workflow runs on Ubuntu/browser readers. It deliberately excludes
+6 News's macOS-only OCR via `sourceSupportedOn`, reporting it as
+`MODEL_STATUS.manualOnly`, not a failed capture. The existing user-transcribed
+history and `independentImageVerified` flags remain untouched. A manual-only
+entry must never be misrepresented as a fresh automatic reading, and an
+`MODEL_REQUIRE_ALL=1` strict run still fails for that unavailable source.
+Other genuine source failures still make `.build/external-models-updater.sh`
+exit non-zero after any healthy outputs are committed.
+
 ## Procedure
 
 1. Run `node .build/test-external-seat-models.mjs`, and reproduce a live source

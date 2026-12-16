@@ -26,7 +26,8 @@ jobs:
     with:
       house: external-models
       wrapper: .build/external-models-updater.sh
-      # Vision OCR for the 6 News graphic; the other readers also use Chrome
-      runner: macos-15
+      # Browser/model readers run in the same Linux environment as other CI.
+      # 6 News OCR remains macOS-only and is manual-only in this workflow.
+      runner: ubuntu-24.04
       simulate_failure: ${{ inputs.simulate_failure }}
     secrets: inherit

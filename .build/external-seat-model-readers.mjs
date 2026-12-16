@@ -359,6 +359,7 @@ export const SOURCES = [
 ];
 
 export const SOURCE_BY_ID = new Map(SOURCES.map((source) => [source.id, source]));
+export const sourceSupportedOn = (source, platform) => source.mode !== "six-news" || platform === "darwin";
 
 export function readSource(source, input, context = {}) {
   const text = source.mode === "plain" || source.mode === "browser" ? input : null;
