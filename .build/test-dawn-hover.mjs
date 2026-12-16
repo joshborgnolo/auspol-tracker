@@ -282,6 +282,15 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${port}/electoral-map/#y=2025`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__map && document.querySelectorAll("#dm-year option").length > 1 && document.querySelector("#dm-year-pop") && document.querySelector('[aria-controls="dm-year-pop"] .fd-text').textContent.includes("2025 election"));
+  async function expectMapSearch(width, height) {
+    await page.setViewport({ width, height });
+    const got = await page.evaluate(() => {
+      const label = document.querySelector(".dm-ctl .mp-search label"), input = document.querySelector("#q"), icon = label.querySelector("svg"), ls = getComputedStyle(label), cs = getComputedStyle(input), r = label.getBoundingClientRect();
+      return { height: r.height, inputHeight: input.getBoundingClientRect().height, fontSize: cs.fontSize, fontWeight: cs.fontWeight, radius: ls.borderRadius, icon: [icon.getBoundingClientRect().width, icon.getBoundingClientRect().height], inset: input.getBoundingClientRect().left - r.left, resultsTop: parseFloat(getComputedStyle(document.querySelector("#sugg")).top), fits: r.right <= innerWidth };
+    });
+    assert.deepEqual(got, { height: 36, inputHeight: 34, fontSize: "15px", fontWeight: "400", radius: "999px", icon: [14, 14], inset: 35, resultsTop: 42, fits: true }, `${width}×${height}: search matches the polls' pill, icon, inset and typography`);
+  }
+  await expectMapSearch(1280, 900);
   for (const id of ["dm-year", "dm-basis", "dm-view"]) {
     assert.equal(await page.$eval(`#${id}`, (el) => el.hidden), true, id + " keeps its native select hidden behind the shared control");
     assert.equal(await page.$eval(`[aria-controls="${id}-pop"]`, (el) => el.getAttribute("role")), "combobox", id + " uses the polls' combobox chrome");
@@ -302,7 +311,7 @@ try {
   }
   await page.click('[aria-controls="dm-year-pop"]');
   await page.waitForSelector('#dm-year-pop:not([hidden])');
-  assert.ok(await page.$$eval('#dm-year-pop .fd-group', (els) => els.length >= 3), "the Election popover preserves the jurisdiction optgroups");
+  assert.deepEqual(await page.$$eval('#dm-year-pop .fd-group', (els) => els.map((el) => el.textContent)), ["Federal elections", "Victorian state elections", "New South Wales state elections", "Queensland state elections", "Tasmanian state elections", "ACT general elections", "South Australian state elections", "Western Australian state elections", "Northern Territory general elections"], "the Election popover names every jurisdiction group in full, including Federal");
   await page.click('#dm-year-pop .fd-opt[data-value="2022"]');
   await expectMapSelect("dm-year", "2022", "2022 election");
   assert.equal(await page.$eval("#map-h", (el) => el.textContent), await page.evaluate(() => JSON.parse(document.querySelector("#dawn-data").textContent).heads[2022]), "the headline follows the selected 2022 election");
@@ -325,7 +334,7 @@ try {
   assert.equal(await page.evaluate(() => window.__map.S.year), 2025, "the popover's arrow keys leave the election alone");
   await page.keyboard.press("Escape");
   assert.equal(await page.$eval('[aria-controls="dm-basis-pop"]', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the map's shared popover");
-  await page.setViewport({ width: 390, height: 844 });
+  await expectMapSearch(390, 844);
   await page.click('[aria-controls="dm-year-pop"]');
   await page.waitForSelector('#dm-year-pop:not([hidden])');
   const mapPopBounds = await page.$eval('#dm-year-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
@@ -336,6 +345,7 @@ try {
   const viewPopBounds = await page.$eval('#dm-view-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
   assert.ok(viewPopBounds.left >= 0 && viewPopBounds.right <= viewPopBounds.viewport, "the right-hand View popover stays inside the phone viewport: " + JSON.stringify(viewPopBounds));
   await page.keyboard.press("Escape");
+  await expectMapSearch(390, 650);
 
   assert.deepEqual(errors, [], "no page errors");
   console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and the electoral map's selectors share Dawn's menu chrome across every switch");

@@ -71,10 +71,11 @@ html.mp-dawn .mp .mp-legend.dm-slot{display:block;order:0;min-height:0;margin:0;
 .dm-map #dm-opts .lg-sub .lg-t{width:auto;font-size:13.5px;color:var(--ink2)}
 /* the search, a Dawn pill with its matches dropping over the map; 16px, or iOS zooms the page to type */
 .dm-ctl .dm-vw .pick select{padding-right:34px}.mp .dm-ctl .mp-search{grid-column:1/-1;order:0;width:100%;margin:0;align-self:end;z-index:5}
-.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
+.mp .dm-ctl .mp-search label{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--mute)}
 .mp .dm-ctl .mp-search label:focus-within{border-color:var(--ink2)}
-.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:36px;font:500 16px/1 var(--sans);color:var(--ink)}
-.mp .dm-ctl .sugg{top:44px;max-height:min(420px,48vh);border-radius:16px;border-color:var(--rule)}
+.mp .dm-ctl .mp-search input{flex:1;min-width:0;height:34px;font:400 15px/1 var(--sans);color:var(--ink)}
+@media (pointer:coarse){.mp .dm-ctl .mp-search input{font-size:16px}}
+.mp .dm-ctl .sugg{top:42px;max-height:min(420px,48vh);border-radius:16px;border-color:var(--rule)}
 /* State, Seat type and the cities, as Dawn's chips: a labelled row each, scrolling sideways */
 .dm-filters{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .dm-filters #dm-filters{display:contents!important}
@@ -123,7 +124,7 @@ html.mp-fs #zfs,.dm-view #legend,.dm-view #frames-jump,.dm-view #time,.dm-view #
 .mp .dm-notes .lg-note,.mp .dm-notes .lg-undrawn{display:block;margin:0 0 6px;font-size:13px;line-height:1.45;color:var(--mute)}
 .dm-full{display:inline-block;margin-top:12px;color:var(--ink);font-weight:600;font-size:13.5px}
 @media(min-width:900px){.dm-ctl{grid-template-columns:repeat(2,minmax(0,16em)) 5.4em minmax(0,22em)}.mp .dm-ctl .mp-search{grid-column:4;justify-self:end;width:100%}#dm-draw .lg-draw{max-width:560px;margin:0 auto}.dm-map h2{min-height:1.06em}}
-@media(max-height:700px){.dm-ctl label>span:first-child{display:none}.dm-ctl{margin-top:8px;row-gap:6px}.mp .dm-ctl .mp-search label{height:34px}.mp .dm-ctl .mp-search input{height:32px}.dm-ctl .pick select{height:34px;background-position:calc(100% - 17px) 15px,calc(100% - 12px) 15px}.dm-ctl .pick .fd-trigger{min-height:34px}#dm-places{display:none}.dm-view .mp-stage,.dm-view.mp-view .mp-stage{min-height:150px}.dm-more{height:28px;margin-top:2px}.dm-filters{margin-top:6px;gap:4px}html.mp-dawn .mp .dm-filters .lg-jump button{height:28px}}
+@media(max-height:700px){.dm-ctl label>span:first-child{display:none}.dm-ctl{margin-top:8px;row-gap:6px}.mp .dm-ctl .mp-search label{height:36px}.mp .dm-ctl .mp-search input{height:34px}.dm-ctl .pick select{height:34px;background-position:calc(100% - 17px) 15px,calc(100% - 12px) 15px}.dm-ctl .pick .fd-trigger{min-height:34px}#dm-places{display:none}.dm-view .mp-stage,.dm-view.mp-view .mp-stage{min-height:150px}.dm-more{height:28px;margin-top:2px}.dm-filters{margin-top:6px;gap:4px}html.mp-dawn .mp .dm-filters .lg-jump button{height:28px}}
 
 /* big screens: one screen holds both. The map is a square as tall as the screen allows, on the right;
    on the left the heading, menus and chips, then the figures of the seat chosen (moved up from the
@@ -252,7 +253,7 @@ html.mp-dawn .mp .dm-filters .lg-jump .mp-ca{display:contents}
       <label class="dm-vw"><span>View</span><span class="pick"><select id="dm-view" aria-label="View: the map, or a list of the seats"><option value="map">Map</option><option value="list">List</option></select></span></label>
       <!-- the full map's own search: seats, members, towns and polling places -->
       <div class="mp-search">
-        <label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+        <label><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
           <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search a seat, member or place" aria-label="Search seats, members, suburbs and polling places" aria-controls="sugg" aria-expanded="false"></label>
         <div class="sugg" id="sugg" role="listbox" hidden></div>
       </div>
@@ -377,6 +378,7 @@ rpBtn.addEventListener('click',e=>{
 const mapSec=$('#map'),seatSec=$('#seat'),yearSel=$('#dm-year'),basisSel=$('#dm-basis'),viewSel=$('#dm-view');
 const go=el=>el.scrollIntoView({behavior:reduce?'auto':'smooth'});
 const BASIS={informal:'Informality'};
+const ELECTION_GROUPS={Federal:'Federal elections',Victoria:'Victorian state elections','New South Wales':'New South Wales state elections',Queensland:'Queensland state elections',Tasmania:'Tasmanian state elections','the ACT':'ACT general elections','South Australia':'South Australian state elections','Western Australia':'Western Australian state elections','Northern Territory':'Northern Territory general elections'};
 const yv=v=>/^\d+$/.test(v)?+v:v;
 const yearMenu=filterSelect({select:yearSel,label:'Election'}),basisMenu=filterSelect({select:basisSel,label:'Basis'}),viewMenu=filterSelect({select:viewSel,label:'View'});
 /* on a big screen the seat's figures sit in the column left of the map, not on the page below
@@ -393,7 +395,7 @@ let shown=null;
 document.addEventListener('dawn-map',e=>{
   const was=shown,d=shown=e.detail;
   if(big.matches&&was&&(was.level!==d.level||was.seat!==d.seat))sideUp();
-  const yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map((l,i)=>{const o=l.ys.map(([y,t])=>`<option value="${y}">${esc(t)}</option>`).join('');return i?`<optgroup label="${esc(l.name)}">${o}</optgroup>`:o}).join('')}
+  const yh=d.lanes.map(l=>l.ys.map(x=>x[0]).join()).join('|');if(yearSel.dataset.k!==yh){yearSel.dataset.k=yh;yearSel.innerHTML=d.lanes.map(l=>{const o=l.ys.map(([y,t])=>`<option value="${y}">${esc(t)}</option>`).join('');return `<optgroup label="${esc(ELECTION_GROUPS[l.name]||l.name)}">${o}</optgroup>`}).join('')}
   yearSel.value=String(d.year);
   const bh=d.lenses.map(l=>l.id).filter(i=>i!=='senpref').join();
   if(basisSel.dataset.k!==bh){basisSel.dataset.k=bh;basisSel.innerHTML=d.lenses.filter(l=>l.id!=='senpref').map(l=>`<option value="${l.id}">${BASIS[l.id]||l.label}</option>`).join('')}
