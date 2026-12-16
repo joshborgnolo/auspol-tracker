@@ -3373,7 +3373,8 @@ const directionStateNote = (() => {
   return d ? { date: d, ...RM_DIR_GROUPS.waves[d].stateExtremes } : null;
 })();
 /* §5t Trust in the federal government – the National mood section's Trust
-   view. Hand-filed in data/trust-government.json: every survey words the
+   view. Current ANUpoll waves come from the official report reader; other
+   surveys are hand-filed in data/trust-government.json. Each words its
    question its own way (confidence v trust, four-point v 0–10, "the
    national government" v "people in government"), so nothing here is
    pooled or lean-adjusted. ANUpoll (role "line") is the only one asked

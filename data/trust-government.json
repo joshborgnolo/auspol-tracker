@@ -1,5 +1,5 @@
 {
-  "_about": "Trust and confidence in the federal government, hand-filed for the National mood section's Trust view (gen-data §5t). Every survey words the question its own way; since 2026-11-22 a model (trust-model.mjs) pools them all, each through its own lean, printed on ANUpoll's terms. Each series names its question, its measure (which answers count) and its source; a reading's `date` is the fieldwork month (YYYY-MM), `field` the printed fieldwork dates where known.",
+  "_about": "Trust and confidence in the federal government for Mood's Trust view (gen-data §5t). Current ANUpoll waves are read from official publications and Figure 9 by the ANUpoll trust reader; other series are hand-filed. Every survey words its own question; since 2026-11-22 trust-model.mjs pools them with separate leans on ANUpoll terms. Each series names its question, measure and source. A reading's `date` is fieldwork month (YYYY-MM), with `field` preserving printed fieldwork dates.",
   "series": [
     {
       "id": "anupoll",
@@ -7,8 +7,12 @@
       "question": "How much confidence do you have in the Federal Government in Canberra?",
       "measure": "A great deal or quite a lot of confidence",
       "role": "line",
-      "source": "https://polis.cass.anu.edu.au/research/publications/steady-not-recovering-wellbeing-democratic-attitudes-and-interpersonal-trust",
+      "source": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and",
       "sources": [
+        {
+          "label": "A new low (October/November 2026 ANUpoll), Figure 9",
+          "url": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
+        },
         {
           "label": "Steady, but not recovering (June 2026 ANUpoll), Figure 7",
           "url": "https://polis.cass.anu.edu.au/research/publications/steady-not-recovering-wellbeing-democratic-attitudes-and-interpersonal-trust"
@@ -18,7 +22,7 @@
           "url": "https://polis.cass.anu.edu.au/research/publications"
         }
       ],
-      "digitised": "The reports print only their own wave's figure (March 2026 32.0, June 2026 30.9, plus 37.8 before and 43.1 after the May 2025 election); every other wave is read off Figure 7 of the June 2026 report from its 95% whiskers' midpoints, and cross-checked against Figure 5 of the March 2026 report (the two agree within 0.2 on every wave). Read-off values are good to about ±0.3.",
+      "digitised": "The reports print only their own wave's figure (March 2026 32.0, June 2026 30.9, plus 37.8 before and 43.1 after the May 2025 election); every other wave is read off Figure 7 of the June 2026 report from its 95% whiskers' midpoints, and cross-checked against Figure 5 of the March 2026 report (the two agree within 0.2 on every wave). Read-off values are good to about ±0.3. The October/November 2026 reading prints 26.3; its Figure 9 interval is read from the native chart bitmap, calibrated against the printed y-axis and verified to centre on 26.3 (within 0.65 points).",
       "panels": [
         {
           "id": "lia",
@@ -89,7 +93,7 @@
         {
           "date": "2022-01",
           "v": 34.5,
-          "ci": 2.0,
+          "ci": 2,
           "panel": "lia"
         },
         {
@@ -125,7 +129,7 @@
         {
           "date": "2023-08",
           "v": 43.6,
-          "ci": 2.0,
+          "ci": 2,
           "panel": "lia"
         },
         {
@@ -186,7 +190,7 @@
         },
         {
           "date": "2026-03",
-          "v": 32.0,
+          "v": 32,
           "ci": 1.8,
           "panel": "acp",
           "printed": true,
@@ -196,11 +200,20 @@
         {
           "date": "2026-06",
           "v": 30.9,
-          "ci": 2.0,
+          "ci": 2,
           "panel": "acp",
           "printed": true,
           "field": "18 June – 6 July 2026",
           "n": 3543
+        },
+        {
+          "date": "2026-11",
+          "v": 26.3,
+          "ci": 1.8,
+          "panel": "acp",
+          "printed": true,
+          "n": 3574,
+          "field": "26 October – 25 November 2026"
         }
       ]
     },

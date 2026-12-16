@@ -1,0 +1,13 @@
+{
+  "source": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and",
+  "ci": 1.8,
+  "calibration": {
+    "ci": 1.8,
+    "centreMean": 26.71,
+    "endX": 925,
+    "centreHeight": 311,
+    "slope": -0.17984292419057676,
+    "top": 301,
+    "bottom": 321
+  }
+}

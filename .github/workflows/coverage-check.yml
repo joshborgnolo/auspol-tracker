@@ -155,13 +155,14 @@ jobs:
             "Coverage: wave(s) on the page only via the Poll Bludger fallback" \
             "$BODY" || echo "::warning::could not file the ci-alert issue"
 
-  # The ABS GSS has an actual reader; the other life-satisfaction series
-  # remain hand-filed behind the read-only freshness check above.
+  # Official readers supply ABS GSS, ANUpoll life satisfaction and confidence;
+  # the other surveys still have their read-only freshness checks.
   refresh-life:
     needs: check
     if: always()
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # the existing Vision reader handles ANUpoll's raster CI
+    runs-on: macos-15
+    timeout-minutes: 15
     permissions:
       contents: write
       issues: write
@@ -170,6 +171,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
+      - name: Check report-rendering tools
+        run: command -v swift >/dev/null && (command -v pdftotext >/dev/null || brew install poppler)
       - name: Read the ABS General Social Survey
         id: abs-life
         run: |
@@ -200,10 +203,26 @@ jobs:
           fi
           echo "$OUT" > anu-life-detail.txt
           exit 0
+      - name: Read confidence in government from ANUpoll Figure 9
+        id: anu-trust
+        run: |
+          set +e
+          OUT="$(node .build/extract-anupoll-trust.mjs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          if echo "$OUT" | grep -q '"changed":true'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "$OUT" > anu-trust-detail.txt
+          exit 0
       - name: Validate and publish new life-satisfaction readings
         if: >-
           (steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0') ||
-          (steps.anu-life.outputs.changed == 'true' && steps.anu-life.outputs.code == '0')
+          (steps.anu-life.outputs.changed == 'true' && steps.anu-life.outputs.code == '0') ||
+          (steps.anu-trust.outputs.changed == 'true' && steps.anu-trust.outputs.code == '0')
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -215,15 +234,17 @@ jobs:
           node .build/test-life-satisfaction.mjs
           node .build/test-abs-life-satisfaction.mjs
           node .build/test-anupoll-life-satisfaction.mjs
-          FILES=(data/life-satisfaction.json "${SITE_FILES[@]}")
+          node .build/test-trust-gov.mjs
+          node .build/test-anupoll-trust.mjs
+          FILES=(data/life-satisfaction.json data/trust-government.json .build/anupoll-trust-src "${SITE_FILES[@]}")
           refresh_site
-          push_main "Update life satisfaction from official surveys" "${FILES[@]}"
+          push_main "Update life satisfaction and trust from official surveys" "${FILES[@]}"
       - name: Report a life-satisfaction reader guard
-        if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0'
+        if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0' || steps.anu-trust.outputs.code != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt 2>/dev/null)"
+          DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt anu-trust-detail.txt 2>/dev/null)"
           bash .build/alert-issue.sh \
             "Life satisfaction: an official release could not be read" \
             "An ABS or ANUpoll reader found no valid new row. Nothing was changed. Check the publication and report shapes against the reader guards; the remaining surveys are hand-filed." || echo "::warning::could not file the life-satisfaction reader alert"

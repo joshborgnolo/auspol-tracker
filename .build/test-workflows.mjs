@@ -32,6 +32,8 @@ const PINNED_RUNNERS = ["ubuntu-24.04", "macos-15"];
 for (const f of files) {
   for (const m of text[f].matchAll(/^\s*runs-on:\s*(.+?)\s*$/gm)) {
     if (f === "poll-agent.yml" && m[1] === "${{ inputs.runner }}") continue; // checked below
+    // The ANUpoll confidence job shares AFR's pinned macOS Vision tool.
+    if (f === "coverage-check.yml" && m[1] === "macos-15" && text[f].includes("extract-anupoll-trust.mjs")) continue;
     assert.equal(m[1], "ubuntu-24.04", `${f}: runs-on ${m[1]} — pin the image`);
   }
   for (const m of text[f].matchAll(/^\s*runner:\s*([^\s#]+)\s*$/gm))
@@ -83,6 +85,10 @@ const lifeWorkflow = text["coverage-check.yml"];
 const lifeJob = lifeWorkflow.slice(lifeWorkflow.indexOf("  refresh-life:"), lifeWorkflow.indexOf("\n  blind:"));
 assert.ok(lifeJob.includes("extract-abs-life-satisfaction.mjs"), "the coverage workflow refreshes GSS data");
 assert.ok(lifeJob.includes("extract-anupoll-life-satisfaction.mjs"), "the coverage workflow also discovers ANUpoll releases");
+assert.ok(lifeJob.includes("extract-anupoll-trust.mjs"), "the workflow carries confidence from the figure as well as the life-satisfaction mean");
+assert.ok(lifeJob.includes("steps.anu-trust.outputs.changed == 'true' && steps.anu-trust.outputs.code == '0'"), "only a validated figure and its CI can publish");
+assert.ok(lifeJob.includes("data/trust-government.json") && lifeJob.includes(".build/anupoll-trust-src"), "the trust datum and its figure proof are committed together");
+assert.ok(lifeJob.includes("runs-on: macos-15") && lifeJob.includes("command -v pdftotext") && lifeJob.includes("Read confidence in government from ANUpoll Figure 9"), "the confidence job has its renderer and a scoped output status");
 assert.ok(lifeJob.includes("steps.anu-life.outputs.changed == 'true'") && lifeJob.includes("steps.anu-life.outputs.code == '0'"), "a new verified ANUpoll reading can publish independently of ABS");
 assert.ok(lifeJob.includes("contents: write") && lifeJob.includes("issues: write"), "the write job carries only its own write permissions");
 assert.ok(lifeJob.includes("Report a life-satisfaction reader guard") && lifeJob.includes("set +e")
