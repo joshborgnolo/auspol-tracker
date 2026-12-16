@@ -2252,7 +2252,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   new vm.Script(built.slice(own, built.indexOf("</script>", own))); n++;
   /* the map is /map/'s own engine, in Dawn's dress, with the page's menus and rows around it */
   ok(/classList\.add\('mp-dawn'\)/.test(built) && /<script src="\/map\/map\.js\?v=[0-9a-f]{8}"><\/script>/.test(built) && /href="\/map\/map\.css\?v=[0-9a-f]{8}"/.test(built), "electoral map: runs the full map's own script and styles");
-  for (const id of ["dm-year", "dm-basis", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
+  for (const id of ["dm-year", "dm-basis", "dm-view", "dm-opts", "dm-filters", "dm-places", "dm-draw", "stage", "cv", "story", "legend", "dm-notes", "q", "sugg", "em-house", "em-senate", "em-senate-bar", "em-senate-list", "em-senate-maj"]) ok(built.includes(`id="${id}"`), `electoral map: #${id}`);
+  ok(built.includes(".fd-trigger{") && built.includes(".fd-pop{") && built.includes("const filterSelect=") && built.includes("yearMenu.refresh();basisMenu.refresh();viewMenu.refresh();"), "electoral map: Election, Basis and View use the polls' shared popovers and follow the engine");
   ok(built.includes(">" + emapSenateChapeau(E) + "</p>") && /^[A-Z].* held \d+ of 76 Senate seats( each)?:$/.test(emapSenateChapeau(E)), "electoral map: the Senate's line is a whole sentence, painted at build");
   ok(built.includes("' of '+total+' '+house+' seats'") || built.includes("' '+a[2]+' of '+total+' '+house+' seats'"), "electoral map: both chambers' lines name their house");
   ok(built.indexOf('id="replay"') < built.indexOf('class="em-chambers"'), "electoral map: the replay sits over both houses, so the bars start level");

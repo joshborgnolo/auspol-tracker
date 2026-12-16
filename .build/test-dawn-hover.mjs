@@ -276,8 +276,69 @@ try {
   assert.ok(popBounds.left >= 0 && popBounds.right <= popBounds.viewport, "the open filter popover stays inside the phone viewport: " + JSON.stringify(popBounds));
   await page.keyboard.press("Escape");
   assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the shared filter popover");
+
+  /* The electoral map's three pickers use the same shared trigger and listbox.
+     Their hidden selects still own the map's state, including programmatic updates. */
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`http://127.0.0.1:${port}/electoral-map/#y=2025`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => window.__map && document.querySelectorAll("#dm-year option").length > 1 && document.querySelector("#dm-year-pop") && document.querySelector('[aria-controls="dm-year-pop"] .fd-text').textContent.includes("2025 election"));
+  for (const id of ["dm-year", "dm-basis", "dm-view"]) {
+    assert.equal(await page.$eval(`#${id}`, (el) => el.hidden), true, id + " keeps its native select hidden behind the shared control");
+    assert.equal(await page.$eval(`[aria-controls="${id}-pop"]`, (el) => el.getAttribute("role")), "combobox", id + " uses the polls' combobox chrome");
+    assert.equal(await page.$eval(`#${id}-pop`, (el) => el.getAttribute("role")), "listbox", id + " uses the shared listbox");
+  }
+  async function expectMapSelect(id, value, label) {
+    await page.waitForFunction((id, value, label) => {
+      const select = document.querySelector("#" + id), trigger = document.querySelector(`[aria-controls="${id}-pop"]`), S = window.__map.S;
+      const engineValue = id === "dm-year" ? S.year : id === "dm-basis" ? S.lens : S.view;
+      return select.value === value && engineValue === (id === "dm-year" ? Number(value) : value) && trigger.querySelector(".fd-text").textContent === label && trigger.getAttribute("aria-expanded") === "false";
+    }, {}, id, value, label);
+  }
+  async function mapPick(id, value, label) {
+    await page.click(`[aria-controls="${id}-pop"]`);
+    await page.waitForSelector(`#${id}-pop:not([hidden])`);
+    await page.click(`#${id}-pop .fd-opt[data-value="${value}"]`);
+    await expectMapSelect(id, value, label);
+  }
+  await page.click('[aria-controls="dm-year-pop"]');
+  await page.waitForSelector('#dm-year-pop:not([hidden])');
+  assert.ok(await page.$$eval('#dm-year-pop .fd-group', (els) => els.length >= 3), "the Election popover preserves the jurisdiction optgroups");
+  await page.click('#dm-year-pop .fd-opt[data-value="2022"]');
+  await expectMapSelect("dm-year", "2022", "2022 election");
+  assert.equal(await page.$eval("#map-h", (el) => el.textContent), await page.evaluate(() => JSON.parse(document.querySelector("#dawn-data").textContent).heads[2022]), "the headline follows the selected 2022 election");
+  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 77 seats to the Coalition’s 58", "the 2022 result replaces the 2025 default wording");
+  await mapPick("dm-basis", "tpp", "Two-party");
+  await mapPick("dm-view", "list", "List");
+  await page.evaluate(() => window.__map.setView("map"));
+  await expectMapSelect("dm-view", "map", "Map");
+  await page.evaluate(() => window.__map.setLens("fp"));
+  await expectMapSelect("dm-basis", "fp", "Primary");
+  await page.evaluate(async () => { await window.__map.setYear(2025); });
+  await expectMapSelect("dm-year", "2025", "2025 election");
+  assert.equal(await page.$eval("#map-h", (el) => el.textContent), "Labor won a majority: 94 seats to the Coalition’s 43", "returning to 2025 restores its own headline");
+
+  await page.focus('[aria-controls="dm-basis-pop"]');
+  await page.keyboard.press("ArrowDown");
+  await page.waitForSelector('#dm-basis-pop:not([hidden])');
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await page.$eval("#dm-basis", (el) => el.value), "fp", "walking the popover's options does not also walk the map's lenses");
+  assert.equal(await page.evaluate(() => window.__map.S.year), 2025, "the popover's arrow keys leave the election alone");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.$eval('[aria-controls="dm-basis-pop"]', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the map's shared popover");
+  await page.setViewport({ width: 390, height: 844 });
+  await page.click('[aria-controls="dm-year-pop"]');
+  await page.waitForSelector('#dm-year-pop:not([hidden])');
+  const mapPopBounds = await page.$eval('#dm-year-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
+  assert.ok(mapPopBounds.left >= 0 && mapPopBounds.right <= mapPopBounds.viewport, "the Election popover stays inside the phone viewport: " + JSON.stringify(mapPopBounds));
+  await page.keyboard.press("Escape");
+  await page.click('[aria-controls="dm-view-pop"]');
+  await page.waitForSelector('#dm-view-pop:not([hidden])');
+  const viewPopBounds = await page.$eval('#dm-view-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
+  assert.ok(viewPopBounds.left >= 0 && viewPopBounds.right <= viewPopBounds.viewport, "the right-hand View popover stays inside the phone viewport: " + JSON.stringify(viewPopBounds));
+  await page.keyboard.press("Escape");
+
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories keep their scope and shared menu chrome across every switch");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and the electoral map's selectors share Dawn's menu chrome across every switch");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

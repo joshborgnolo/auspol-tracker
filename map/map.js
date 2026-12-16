@@ -14317,6 +14317,8 @@ let lensHover = false;
 $("#lenses").addEventListener("pointerenter", () => { lensHover = true; });
 $("#lenses").addEventListener("pointerleave", () => { lensHover = false; });
 document.addEventListener("keydown", (e) => {
+  // Dawn's shared filter owns its trigger and listbox keys, just as the panel's menus do below.
+  if (e.target.closest && e.target.closest(".fd-trigger,.fd-pop")) return;
   const baseWrap = e.target.closest && e.target.closest(".lg-bmenu");
   if (baseWrap) {
     // (the Base menu and every other panel menu — Draw, the filters, a census picker — walk alike)
