@@ -69,6 +69,20 @@ export function replayAsOf(srcText, prev) {
   return runProjection(D, { day: Date.parse(prev) + DAY, mins: 6 * 60 });
 }
 
+/* The day a reader could actually act on a release. News24's final morning
+   byline reflects the next day's edition; its provisional evening stamp is
+   already on the drop day. The projection's eveningBefore declaration and
+   the scorer must grade against the same day. */
+export function scoredPublicationDay(wave, release, availability) {
+  const published = wave.published || "";
+  const pub = published.slice(0, 10) || wave.pub || wave.date;
+  if (!published || availability !== "eveningBefore" || !release?.eveningBefore) return pub;
+  const mins = published.includes("T")
+    ? Number(published.slice(11, 13)) * 60 + Number(published.slice(14, 16))
+    : 0;
+  return mins >= 18 * 60 ? pub : new Date(Date.parse(pub) - DAY).toISOString().slice(0, 10);
+}
+
 export function cleanup() {
   if (TMP) rmSync(TMP, { recursive: true, force: true });
   TMP = null;

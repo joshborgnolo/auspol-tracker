@@ -13,12 +13,15 @@
    What counts as a prediction: each house's FIRST projected row (ahead ===
    0) - the slot the panel and ticker are actually showing. Later rows of a
    house's walk are the same bet extended, not new ones. A prediction's
-   identity is the tuple (pollster, release, winHalf, rolled); everything
-   else on the row (inDays, overdue, missed) ticks with the clock and must
-   NOT trigger a log line, so append-if-changed compares that tuple, never
-   the row. A new line means the bet itself moved: a wave landed and the
-   anchor re-projected, a skip confirmation rolled the slot, or the cadence
-   estimate was re-measured.
+   identity is the tuple (pollster, anchorField, release, winHalf, rolled) -
+   crucially, a new wave triggers a new live bet even when the following
+   window has exactly the old shape. The anchor uses fieldwork end because
+   News24's canonical byline can be restamped; an eveningBefore bet also
+   records the availability basis it will be graded on. Everything time-
+   relative (inDays, overdue, missed) ticks with the clock and must NOT
+   trigger a log line, so append-if-changed never compares the row. A new
+   line means a wave landed and re-projected the anchor, a skip rolled the
+   slot, or the cadence estimate was re-measured.
 
    How a tuple resolves, oldest to newest per house:
 
@@ -74,7 +77,7 @@
 
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { cleanup, replayAsOf } from "./np-replay.mjs";
+import { cleanup, replayAsOf, scoredPublicationDay } from "./np-replay.mjs";
 
 /* fileURLToPath, not URL.pathname: the working copy's path may carry spaces,
    and pathname leaves them percent-encoded */
@@ -125,6 +128,9 @@ function tuplesOf(rows, ts, syd) {
       pollster: r.pollster,
       kind: r.calMonth ? "calMonth" : r.summer ? "summer" : r.loose ? "loose" : "dated",
       anchor: r.last,
+      // fieldwork end is immutable when News24 rewrites its byline overnight
+      anchorField: r.recent?.[r.recent.length - 1]?.field || r.last,
+      ...(r.eveningBeforeMins != null ? { availability: "eveningBefore" } : {}),
       release: iso(r.release),
       open: iso(r.release - (r.winHalf || 0) * DAY),
       close: iso(r.release + (r.winHalf || 0) * DAY),
@@ -138,30 +144,44 @@ function tuplesOf(rows, ts, syd) {
 
 const liveTuples = () => tuplesOf(window.AP.nextPolls().rows, new Date().toISOString(), sydNow());
 
-/* a house's release keys, oldest first - the recorded published date, else
-   the fieldwork end: the same key the report resolves on and gen-data
-   anchors on */
-function releaseKeys(polls, house) {
-  return [...new Set((polls.polls || []).filter((p) => p.pollster === house)
-    .map((p) => (p.published || "").slice(0, 10) || p.date))].sort();
+function wavesOf(polls, house) {
+  return (polls.polls || []).filter((p) => p.pollster === house)
+    .map((p) => ({ date: p.date, published: p.published || null, pub: (p.published || "").slice(0, 10) || null }))
+    // polls.json follows fieldwork, not necessarily publication: an extra
+    // commissioned wave can precede the regular release it was filed after.
+    .sort((a, b) => (a.pub || a.date).localeCompare(b.pub || b.date));
+}
+
+const pubKey = (w) => w.pub || w.date;
+const anchorIndex = (waves, anchor) =>
+  waves.findLastIndex((w) => w.date === anchor || pubKey(w) === anchor);
+
+/* Old entries carried only the publication-basis anchor. Map it back to the
+   wave's fieldwork end so a byline restamp cannot resemble a new wave. */
+function stableAnchor(e, polls, house) {
+  if (e.anchorField) return e.anchorField;
+  const waves = wavesOf(polls, house);
+  return waves[anchorIndex(waves, e.anchor)]?.date || e.anchor;
 }
 
 /* the bets for every release strictly between two logged anchors, replayed
    as of the morning after each (06:00 Sydney ~ 20:00Z the day before is
    close enough for ordering; the stamp says which morning) */
 function reconstructGap(srcText, polls, house, fromAnchor, toAnchor) {
-  const K = releaseKeys(polls, house);
-  const a = K.indexOf(fromAnchor), b = K.indexOf(toAnchor);
+  const waves = wavesOf(polls, house);
+  const a = anchorIndex(waves, fromAnchor), b = anchorIndex(waves, toAnchor);
   if (a < 0 || b <= a + 1) return [];
   const out = [];
-  for (const key of K.slice(a + 1, b)) {
+  for (const wave of waves.slice(a + 1, b)) {
+    const key = pubKey(wave);
     const morning = new Date(Date.parse(key) + DAY);
     const stamp = iso(morning.getTime());
     let rows;
     try { ({ rows } = replayAsOf(srcText, key)); } catch (e) { continue; }
     const t = tuplesOf(rows, `${stamp}T06:00:00+10:00`, `${stamp} 06:00`)[house];
     // only a bet anchored on THIS release is the one that went unlogged
-    if (t && t.anchor === key) out.push({ ...t, ts: new Date(t.ts).toISOString(), reconstructed: true });
+    if (t && (t.anchorField === wave.date || t.anchor === key))
+      out.push({ ...t, ts: new Date(t.ts).toISOString(), reconstructed: true });
   }
   return out;
 }
@@ -188,9 +208,11 @@ function cmdLog() {
   const names = [];
   for (const [pollster, t] of Object.entries(live)) {
     const prev = last[pollster];
-    const changed = !prev || prev.release !== t.release || prev.winHalf !== t.winHalf || prev.rolled !== t.rolled;
+    const prevAnchor = prev && stableAnchor(prev, polls, pollster);
+    const changed = !prev || prevAnchor !== t.anchorField || prev.release !== t.release ||
+      prev.winHalf !== t.winHalf || prev.rolled !== t.rolled;
     if (!changed) continue;
-    if (prev) for (const g of reconstructGap(srcText, polls, pollster, prev.anchor, t.anchor)) {
+    if (prev) for (const g of reconstructGap(srcText, polls, pollster, prevAnchor, t.anchorField)) {
       appendFileSync(JSONL, JSON.stringify(g) + "\n");
       rebuilt++;
     }
@@ -212,17 +234,18 @@ function cmdBackfill() {
   const log = readLog();
   const srcText = readFileSync(POLLS, "utf8");
   const polls = JSON.parse(srcText);
-  const have = new Set(log.map((e) => `${e.pollster}|${e.anchor}`));
+  const anchorOf = (e) => stableAnchor(e, polls, e.pollster);
+  const have = new Set(log.map((e) => `${e.pollster}|${anchorOf(e)}`));
   const byHouse = {};
   for (const e of log) (byHouse[e.pollster] ||= []).push(e);
   let rebuilt = 0;
   for (const [house, list] of Object.entries(byHouse)) {
     list.sort((a, b) => (a.ts < b.ts ? -1 : 1));
     for (let i = 0; i + 1 < list.length; i++) {
-      for (const g of reconstructGap(srcText, polls, house, list[i].anchor, list[i + 1].anchor)) {
-        if (have.has(`${house}|${g.anchor}`)) continue;
+      for (const g of reconstructGap(srcText, polls, house, anchorOf(list[i]), anchorOf(list[i + 1]))) {
+        if (have.has(`${house}|${g.anchorField || g.anchor}`)) continue;
         appendFileSync(JSONL, JSON.stringify(g) + "\n");
-        have.add(`${house}|${g.anchor}`);
+        have.add(`${house}|${g.anchorField || g.anchor}`);
         rebuilt++;
       }
     }
@@ -236,13 +259,6 @@ function cmdBackfill() {
 function cmdReport() {
   const polls = JSON.parse(readFileSync(POLLS, "utf8"));
   const rules = polls.pollsterRules || {};
-  /* the house's wave list, oldest first (as polls.json keeps it); each wave
-     keys by recorded published date when present, fieldwork end otherwise -
-     the same key gen-data builds the cadence anchor from */
-  const wavesOf = (name) => (polls.polls || [])
-    .filter((p) => p.pollster === name)
-    .map((p) => ({ date: p.date, pub: (p.published || "").slice(0, 10) || null }));
-  const keyOf = (w) => w.pub || w.date;
   const cadenceNames = new Set((D.pollCadence || []).map((c) => c.pollster));
 
   const entries = readLog();
@@ -255,56 +271,70 @@ function cmdReport() {
     return `${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getUTCDay()]} ${d.getUTCDate()} ` +
       `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()]} ${String(d.getUTCFullYear()).slice(2)}`;
   };
+  const availabilityOf = (e, house) => {
+    if (e.availability) return e.availability;
+    // Legacy eve tuples predate the availability field. Dated ones sit a
+    // weekday before the canonical habit; YouGov summer rows all postdate
+    // the eveningBefore declaration.
+    const c = (D.pollCadence || []).find((row) => row.pollster === house);
+    if (!c?.eveningBeforeMins) return "published";
+    if (e.kind === "summer") return "eveningBefore";
+    return c.releaseDow != null && new Date(e.release).getUTCDay() !== c.releaseDow
+      ? "eveningBefore" : "published";
+  };
 
   const resolved = [];
   for (const [house, list] of Object.entries(byHouse)) {
-    const waves = wavesOf(house);
+    const waves = wavesOf(polls, house);
     const skips = rules[house]?.skippedSlots || [];
     const skipMonths = rules[house]?.skippedMonths || [];
     list.forEach((e, i) => {
       const next = list[i + 1];
       const r = { ...e, house };
-      if (!next) {
-        /* the live bet - unless the house left the cadence table since,
-           which ends it void no matter how fresh it is */
-        if (!cadenceNames.has(house)) {
-          resolved.push({ ...r, verdict: "void", note: "house left the cadence table (stopped?)" });
-        } else {
-          resolved.push({ ...r, verdict: "pending", note: `open; window closes ${fmt(r.close)}` });
-        }
-        return;
-      }
       /* a slot the agent confirmed absent never was a contestable miss */
       const slotYm = e.release.slice(0, 7);
       if (skips.includes(e.release) || skipMonths.includes(slotYm)) {
         resolved.push({ ...r, verdict: "skip", note: `confirmed absent at the publisher${e.kind === "calMonth" ? ` (${slotYm})` : ""}` });
         return;
       }
-      /* where the chain went after this tuple: the successor's anchor must
-         BE the recorded key of a wave later than this tuple's anchor - else
-         the chain moved without publisher evidence */
-      const anchorIdx = waves.findLastIndex((w) => keyOf(w) === e.anchor);
-      const anchorOk = anchorIdx >= 0 &&
-        waves.slice(anchorIdx + 1).some((w) => keyOf(w) === next.anchor);
-      if (!anchorOk) {
-        resolved.push({
-          ...r, verdict: "void",
-          note: anchorIdx < 0
-            ? `anchor ${e.anchor} matches no recorded wave - data corrected?`
-            : "superseded with no wave and no skip - estimate re-measured?",
-        });
+      /* Anchor on the immutable wave row, matching either its fieldwork end
+         or its publication-basis key so legacy entries survive restamps. */
+      const thisAnchor = stableAnchor(e, polls, house);
+      const anchorIdx = anchorIndex(waves, e.anchorField || e.anchor);
+      const wave = anchorIdx >= 0 ? waves[anchorIdx + 1] : null;
+      /* A re-measure on the SAME anchor supersedes the old estimate; it is
+         not another prediction resolved by the same arriving wave. */
+      if (next && stableAnchor(next, polls, house) === thisAnchor) {
+        resolved.push({ ...r, verdict: "void", note: "superseded with no wave and no skip - estimate re-measured?" });
         return;
       }
-      const wave = waves[anchorIdx + 1];
+      if (!wave) {
+        if (!next) {
+          resolved.push(cadenceNames.has(house)
+            ? { ...r, verdict: "pending", note: `open; window closes ${fmt(r.close)}` }
+            : { ...r, verdict: "void", note: "house left the cadence table (stopped?)" });
+        } else {
+          resolved.push({
+            ...r, verdict: "void",
+            note: anchorIdx < 0
+              ? `anchor ${e.anchor} matches no recorded wave - data corrected?`
+              : "superseded with no wave and no skip - estimate re-measured?",
+          });
+        }
+        return;
+      }
       if (!wave.pub) {
         resolved.push({ ...r, verdict: "void", note: `resolving wave (fieldwork end ${fmt(wave.date)}) has no recorded publication date` });
         return;
       }
-      const inWin = wave.pub >= e.open && wave.pub <= e.close;
-      const off = Math.round((Date.parse(wave.pub) - Date.parse(e.release)) / DAY);
+      // The arriving wave resolves this bet even when it is still the latest
+      // tuple: a same-shaped next forecast used to leave it pending forever.
+      const published = scoredPublicationDay(wave, rules[house]?.release || {}, availabilityOf(e, house));
+      const inWin = published >= e.open && published <= e.close;
+      const off = Math.round((Date.parse(published) - Date.parse(e.release)) / DAY);
       resolved.push({
-        ...r, verdict: inWin ? "hit" : "miss", wave, off,
-        note: inWin ? `published ${fmt(wave.pub)}` : `published ${fmt(wave.pub)} (${off > 0 ? `${off}d late` : `${-off}d early`})`,
+        ...r, verdict: inWin ? "hit" : "miss", wave: { ...wave, pub: published }, off,
+        note: inWin ? `published ${fmt(published)}` : `published ${fmt(published)} (${off > 0 ? `${off}d late` : `${-off}d early`})`,
       });
     });
   }
@@ -345,7 +375,7 @@ function cmdReport() {
   line.push("Each house's first projected slot is logged when its identity changes (release, window, rolled). " +
     "A **hit** published inside the window, a **miss** outside it; a publisher-confirmed absence (**skip**) and a " +
     "data-side supersede (**void**) count neither for nor against. Rolled slots (moved by a confirmed skip) tally separately. " +
-    "The newest entry per house is the live **pending** bet. " +
+    "The newest unresolved entry per house is the live **pending** bet. " +
     "A bet the daily run missed is **reconstructed** by replaying the data as it stood the morning after the release before it " +
     "(today's code, not the code live then) and marked so in the ledger. " +
     "Hit-rate is not comparable across houses on its own - an exact-day house and a ±9-day house face different tests - " +

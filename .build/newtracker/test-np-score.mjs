@@ -113,6 +113,83 @@ const second = spawnSync(process.execPath, [SCORE], { env: { ...process.env, NP_
 ok("logger: first run appends the live tuples", /appended [1-9]\d* tuple/.test(first.stdout), first.stdout + first.stderr);
 ok("logger: second run appends nothing (no tick-driven lines)", /no tuple changes/.test(second.stdout), second.stdout + second.stderr);
 
+/* A wave that re-anchors to the same next window is still a new forecast:
+   Essential's January window used to swallow its 16 Dec resolving wave. */
+const nowEntries = readFileSync(LIVE, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+const essentialNow = nowEntries.find((e) => e.pollster === "Essential");
+ok("fixture has a current Essential tuple", !!essentialNow);
+if (essentialNow) {
+  const SAME = join(dir, "same-window.jsonl");
+  const old = { ...essentialNow, ts: "2026-11-25T03:32:00.000Z", syd: "2026-11-25 14:32", anchor: "2026-11-25" };
+  delete old.anchorField;
+  writeFileSync(SAME, nowEntries.map((e) => JSON.stringify(e.pollster === "Essential" ? old : e)).join("\n") + "\n");
+  const logged = spawnSync(process.execPath, [SCORE], { env: { ...process.env, NP_SCORE_JSONL: SAME }, encoding: "utf8" });
+  const rows = readFileSync(SAME, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const essentials = rows.filter((e) => e.pollster === "Essential");
+  ok("same-window wave re-anchor appends exactly one tuple", rows.length === nowEntries.length + 1, logged.stdout + logged.stderr);
+  ok("the re-anchored tuple preserves the forecast shape",
+    essentials.length === 2 && [essentials[0].release, essentials[0].open, essentials[0].close].join() === [essentials[1].release, essentials[1].open, essentials[1].close].join());
+  ok("the new tuple carries the immutable fieldwork anchor", essentials[1]?.anchorField === essentialNow.anchorField);
+  const again = spawnSync(process.execPath, [SCORE], { env: { ...process.env, NP_SCORE_JSONL: SAME }, encoding: "utf8" });
+  ok("a restamp/reload with no new wave cannot duplicate the bet", /no tuple changes/.test(again.stdout), again.stdout + again.stderr);
+}
+
+/* News24's real date sequence: an old canonical Wednesday bet followed by
+   eveningBefore Tuesday bets. The last tuple has no successor, so its direct
+   resolution is asserted as well as each publication-basis conversion. */
+const EVE_POLLS = join(dir, "eve-polls.json"), EVE_LOG = join(dir, "eve-log.jsonl"), EVE_REPORT = join(dir, "eve-report.md");
+const eveEntries = [
+  rec({ ts: "2026-10-22T00:00:00.000Z", pollster: "YouGov", anchor: "2026-10-21", release: "2026-11-04", open: "2026-11-04", close: "2026-11-04" }),
+  rec({ ts: "2026-11-05T00:00:00.000Z", pollster: "YouGov", anchor: "2026-11-04", release: "2026-11-17", open: "2026-11-17", close: "2026-11-17" }),
+  rec({ ts: "2026-11-19T00:00:00.000Z", pollster: "YouGov", anchor: "2026-11-18", release: "2026-12-01", open: "2026-12-01", close: "2026-12-01" }),
+  rec({ ts: "2026-12-03T00:00:00.000Z", pollster: "YouGov", anchor: "2026-12-02", release: "2026-12-15", open: "2026-12-15", close: "2026-12-15" }),
+].join("\n") + "\n";
+const eveRun = (latestPublished) => {
+  writeFileSync(EVE_LOG, eveEntries);
+  writeFileSync(EVE_POLLS, JSON.stringify({
+    pollsterRules: { YouGov: { release: { eveningBefore: "21:00" } } },
+    polls: [
+      { pollster: "YouGov", date: "2026-10-20", published: "2026-10-21T05:00" },
+      { pollster: "YouGov", date: "2026-11-03", published: "2026-11-04T05:00" },
+      { pollster: "YouGov", date: "2026-11-17", published: "2026-11-18T05:00" },
+      { pollster: "YouGov", date: "2026-12-01", published: "2026-12-02T05:00" },
+      { pollster: "YouGov", date: "2026-12-15", published: latestPublished },
+    ],
+  }));
+  const result = spawnSync(process.execPath, [SCORE, "--report"], {
+    env: { ...process.env, NP_SCORE_JSONL: EVE_LOG, NP_SCORE_REPORT: EVE_REPORT, NP_SCORE_POLLS: EVE_POLLS },
+    encoding: "utf8",
+  });
+  ok("evening/restamp report run exits 0", result.status === 0, result.stderr || result.stdout);
+  return readFileSync(EVE_REPORT, "utf8");
+};
+let eveMd = eveRun("2026-12-16T05:00");
+ok("legacy Wednesday forecast still grades on canonical day", eveMd.includes("hit - published Wed 4 Nov 26"));
+ok("eveningBefore forecasts grade on public Tuesdays", ["Tue 17 Nov 26", "Tue 1 Dec 26", "Tue 15 Dec 26"].every((s) => eveMd.includes(`hit - published ${s}`)));
+ok("the newest tuple resolves directly without a successor", !eveMd.includes("pending - open"));
+eveMd = eveRun("2026-12-15T21:00");
+ok("provisional 9pm and final 5am stamps resolve identically",
+  ["Tue 17 Nov 26", "Tue 1 Dec 26", "Tue 15 Dec 26"].every((s) => eveMd.includes(`hit - published ${s}`)) && !eveMd.includes("pending - open"));
+
+/* RedBridge's commissioned 1 Apr wave sits after the 29 Mar regular wave in
+   fieldwork order but before 3 May in publication order. */
+writeFileSync(EVE_LOG, rec({ pollster: "RedBridge/Accent", anchor: "2026-04-01", release: "2026-04-05", open: "2026-04-05", close: "2026-04-05" }) + "\n");
+writeFileSync(EVE_POLLS, JSON.stringify({
+  pollsterRules: {},
+  polls: [
+    { pollster: "RedBridge/Accent", date: "2026-03-27", published: "2026-03-29T18:00" },
+    { pollster: "RedBridge/Accent", date: "2026-03-31", published: "2026-04-01T18:00" },
+    { pollster: "RedBridge/Accent", date: "2026-04-30", published: "2026-05-03T18:00" },
+  ],
+}));
+const ordered = spawnSync(process.execPath, [SCORE, "--report"], {
+  env: { ...process.env, NP_SCORE_JSONL: EVE_LOG, NP_SCORE_REPORT: EVE_REPORT, NP_SCORE_POLLS: EVE_POLLS }, encoding: "utf8",
+});
+ok("publication-order fixture runs", ordered.status === 0, ordered.stdout + ordered.stderr);
+const orderedMd = readFileSync(EVE_REPORT, "utf8");
+ok("resolution follows publication, not raw fieldwork order", orderedMd.includes("miss - published Sun 3 May 26 (28d late)"));
+ok("the earlier raw row is never the resolving release", !orderedMd.includes("miss - published Sun 29 Mar 26"));
+
 rmSync(dir, { recursive: true, force: true });
 console.log(fails ? `\n${fails} FAILED` : "\nnp-score test: all expectations held");
 process.exit(fails ? 1 : 0);

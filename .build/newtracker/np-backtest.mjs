@@ -8,7 +8,7 @@
    the dataset as it stood the morning after the PREVIOUS release, runs the
    real gen-data.mjs and the shipped np-project.js on it, and scores the
    house's first projected slot against the release that actually followed.
-   Same claim, same window, same hit rule as np-score (published inside
+   Same claim, same window, same hit rule as np-score (available inside
    [release - winHalf, release + winHalf]).
 
    The as-of rules and the isolation live in np-replay.mjs, shared with
@@ -26,7 +26,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { cleanup, replayAsOf, runProjection } from "./np-replay.mjs";
+import { cleanup, replayAsOf, runProjection, scoredPublicationDay } from "./np-replay.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
@@ -57,11 +57,14 @@ for (const house of houses) {
     catch (e) { results.push({ house, prev, actual, skip: "gen-data failed on the as-of data" }); continue; }
     const row = out.rows.find((r) => r.pollster === house && r.ahead === 0);
     if (!row) { results.push({ house, prev, actual, skip: "not on the projection yet" }); continue; }
+    const wave = base.polls.find((p) => p.pollster === house && (p.published || "").slice(0, 10) === actual);
+    const scored = scoredPublicationDay(wave, base.pollsterRules?.[house]?.release,
+      row.eveningBeforeMins != null ? "eveningBefore" : "published");
     const win = row.winHalf || 0;
-    const off = Math.round((Date.parse(actual) - row.release) / DAY);
+    const off = Math.round((Date.parse(scored) - row.release) / DAY);
     const c = out.cad.find((x) => x.pollster === house);
     results.push({
-      house, prev, actual, predicted: iso(row.release), win, off, hit: Math.abs(off) <= win,
+      house, prev, actual: scored, predicted: iso(row.release), win, off, hit: Math.abs(off) <= win,
       kind: row.calMonth ? "calMonth" : row.loose ? "loose" : "dated", basis: c?.basis ?? null,
     });
   }
@@ -103,5 +106,5 @@ const misses = scored.filter((r) => !r.hit);
 if (misses.length) {
   console.log("\nmisses:");
   for (const r of misses)
-    console.log(`  ${r.house.padEnd(18)} predicted ${r.predicted} ±${r.win}  published ${r.actual}  (${r.off > 0 ? "+" : ""}${r.off}d, ${r.kind}, ${r.basis})`);
+    console.log(`  ${r.house.padEnd(18)} predicted ${r.predicted} ±${r.win}  available ${r.actual}  (${r.off > 0 ? "+" : ""}${r.off}d, ${r.kind}, ${r.basis})`);
 }

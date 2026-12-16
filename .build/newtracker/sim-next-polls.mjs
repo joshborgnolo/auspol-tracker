@@ -826,5 +826,43 @@ function eq(name, got, want) {
   eq("a slot clear of the break stays dated", firm(project(cad, t0, nowMs), "Newspoll")?.summer, undefined);
 }
 
+// S14 – a summer midpoint does not erase a valid earlier release inside the
+// measured tolerance: Essential 25 Nov → 23 Dec ± one week includes Wed 16
+// Dec, the wave it actually filed. Exact-day and month-end houses keep S13.
+{
+  const cadE = JSON.parse(JSON.stringify(cad));
+  Object.assign(cadE.find((c) => c.pollster === "Essential"), {
+    last: "2026-11-25", cadence: 28, spread: 4, spreadEarly: 0, spreadLate: 7,
+    releaseDow: 3, loose: false, monthEnd: false,
+  });
+  const before = scen("Thu 10 Dec, tolerance reaches before the break", "2026-12-10", 600);
+  const es = firm(project(cadE, before.t0, before.nowMs), "Essential");
+  eq("Essential projects the real 16 Dec pre-break slot", npFmt(es?.release), "Wed 16 Dec");
+  eq("the pre-break row is dated, not a summer window", [es?.summer, es?.loose, es?.winHalf], [undefined, false, 0]);
+  eq("the pre-break row leaves two valid days before the wave", es?.inDays, 6);
+  const after = scen("Sat 19 Dec, pre-break grace expired", "2026-12-19", 600);
+  const rolled = firm(project(cadE, after.t0, after.nowMs), "Essential");
+  eq("post-grace it rolls to the summer resumption window", rolled?.summer, true);
+  eq("the vacated pre-break slot is recorded", (rolled?.missedSlots || []).map(npFmt), ["Wed 16 Dec"]);
+  const exact = JSON.parse(JSON.stringify(cadE));
+  exact.find((c) => c.pollster === "Essential").spread = 0;
+  eq("an exact-day summer midpoint still becomes the resumption window",
+    firm(project(exact, before.t0, before.nowMs), "Essential")?.summer, true);
+  const monthEnd = JSON.parse(JSON.stringify(cadE));
+  Object.assign(monthEnd.find((c) => c.pollster === "RedBridge/Accent"), { last: "2026-11-30" });
+  eq("month-end never invents an earlier non-month-end slot",
+    firm(project(monthEnd, before.t0, before.nowMs), "RedBridge/Accent")?.summer, true);
+  const weekly = JSON.parse(JSON.stringify(cadE));
+  Object.assign(weekly.find((c) => c.pollster === "Essential"), { last: "2026-12-02", cadence: 7 });
+  const walkClock = scen("Tue 1 Dec, before the weekly walk", "2026-12-01", 600);
+  const walk = project(weekly, walkClock.t0, walkClock.nowMs).filter((r) => r.pollster === "Essential");
+  eq("a later clamp cannot duplicate an already-projected pre-break slot", walk.map((r) => npFmt(r.release)), ["Wed 9 Dec", "Wed 16 Dec"]);
+  const overdueBefore = JSON.parse(JSON.stringify(weekly));
+  overdueBefore.find((c) => c.pollster === "Essential").last = "2026-12-09";
+  const overdue = firm(project(overdueBefore, after.t0, after.nowMs), "Essential");
+  eq("an ordinary overdue pre-break slot rolls forwards to summer", overdue?.summer, true);
+  eq("a roll cannot record the vacated slot twice", (overdue?.missedSlots || []).map(npFmt), ["Wed 16 Dec"]);
+}
+
 console.log(fails ? `\n${fails} FAILED` : "\nall next-polls expectations held");
 process.exit(fails ? 1 : 0);
