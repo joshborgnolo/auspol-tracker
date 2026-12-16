@@ -336,4 +336,16 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   assert.equal(essential.sample, 1010, "Essential keeps its Guardian-confirmed sample");
 }
 
+// ---- Only an explicitly included respondent-reusing MRP aggregates --------
+{
+  const rb = A.individualPolls.find((p) => p.pollster === "RedBridge/Accent (MRP)" && p.released === "2026-12-03");
+  assert.equal(rb.noAgg, undefined, "the December RedBridge MRP rejoins the aggregates");
+  assert.ok(rb.peff, "its aggregate effect is attached");
+  const latest = A.pollsterTable.find((p) => p.pollster === rb.pollster);
+  assert.ok(latest && !latest.noAgg && latest.seats, "Latest shows it included, still with its seat projection");
+  const dm = A.individualPolls.find((p) => p.pollster === "DemosAU (MRP)" && p.released === "2026-09-19");
+  assert.equal(dm.noAgg, true, "other respondent-reusing MRPs remain excluded");
+  assert.equal(dm.peff, undefined, "an excluded MRP carries no aggregate effect");
+}
+
 console.log(`PASS: invariants – ${A.cycles.length} cycles inside their caps, finite-figure sweep, feed vocabulary, changelog tags, np-project purity, past rows' bases, Newspoll overview links and separate 2PMP`);

@@ -115,6 +115,11 @@ Run `node .build/test-demographic-gaps.mjs` for the numeric and data checks.
 - Leadership rows must key to **fieldwork end**, matching their poll. An
   unexplained "leadership-only" row in the build output usually means a date has
   drifted off its poll, not that the firm skipped voting intention.
+- **Per-wave MRP overlap override.** `includeAgg: true` admits a particular
+  MRP to the aggregates even when its fieldwork contains its house's regular
+  waves. It is a deliberate editorial exception (the December 2026
+  RedBridge/Accent MRP, by user call 2026-12-16), not the default: every other
+  MRP keeps its usual overlap exclusion, and it cannot coexist with `noAgg`.
 - **Effective sample size** travels per poll as `sampleEff`, filled from the
   house's own Australian Polling Council methodology statement by
   `.build/extract-sampleeff.mjs` (Newspoll via Pyxis, YouGov's Sky/News24/Public

@@ -6928,6 +6928,7 @@
       "pollster": "RedBridge/Accent (MRP)",
       "client": "AFR",
       "sample": 4461,
+      "includeAgg": true,
       "alp": 25,
       "lnp": 26,
       "grn": 13,

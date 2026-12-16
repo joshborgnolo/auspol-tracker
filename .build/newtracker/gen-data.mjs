@@ -232,7 +232,10 @@ const reusesWaves = (p) => {
   const house = /\(MRP\)$/.test(p.pollster || "") && p.dateStart ? p.pollster.replace(/ \(MRP\)$/, "") : null;
   return !!house && POLLS.some((q) => q.pollster === house && (q.dateStart || q.date) >= p.dateStart && q.date <= p.date);
 };
-const noAggPoll = (p) => NO_AGG_HOUSES.has(p.pollster) || p.noAgg != null || reusesWaves(p);
+/* includeAgg is a deliberate per-wave override of the overlap default.
+   The December 2026 RedBridge MRP joins the aggregates (user call
+   2026-12-16); every other respondent-reusing MRP stays out. */
+const noAggPoll = (p) => p.includeAgg !== true && (NO_AGG_HOUSES.has(p.pollster) || p.noAgg != null || reusesWaves(p));
 /* why each no-aggregate house's figures sit outside the aggregates - the
    archive detail rail's note line (the SMS label keeps its established
    selection-bias wording; the pooled label reads as the timespan average) */

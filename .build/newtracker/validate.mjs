@@ -362,6 +362,11 @@ export function validate(D) {
     //     window the MRP row would leak into the aggregates it reuses.
     if (/\(MRP\)/.test(String(p.pollster)) && p.dateStart == null)
       fail("mrp-datestart", "(MRP) row without dateStart – gen-data reusesWaves anchors on the window");
+    if (p.includeAgg != null) {
+      if (p.includeAgg !== true) fail("includeAgg", "includeAgg is boolean true only when deliberately overriding overlap exclusion");
+      else if (!/\(MRP\)$/.test(String(p.pollster))) fail("includeAgg", "includeAgg is only meaningful on an MRP row");
+      if (p.noAgg != null) fail("includeAgg", "includeAgg and noAgg cannot both be set");
+    }
     // 4. duplicate date+pollster – usually an accidental paste. Keyed on the
     //    CANONICAL name: a pre/post-rebrand spelling pair ("Redbridge" beside
     //    "RedBridge/Accent") doesn't collide here unless this gate uses the
