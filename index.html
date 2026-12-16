@@ -1813,6 +1813,7 @@ const LONG=12;
 const primW=(k,long)=>long?(k==='oth'?1.4:1.6):k==='oth'?2:2.5;
 /* the y-axis fits both readings of the past terms, so the measured switch moves lines, never the scale */
 const laneYs=Q=>[...Q.lines.flatMap(l=>l.pts.map(q=>q.y)),...Q.bands.flatMap(b=>b.pts.flatMap(q=>[q.hi,q.lo]))].filter(v=>v!=null&&isFinite(v));
+/*@shared smoothing*/
 /* a past term's months smoothed for reading (the Smoothed switch): each month becomes a straight line fitted
    through its neighbours, weighted by a bell curve sm years wide and by each month's own precision (1/±²).
    Within one run of a term only, so never across an election or a quarter nobody polled; a count at a
@@ -1844,6 +1845,7 @@ const smoothSpan=(span,W)=>SMOOTH?Math.min(.5,Math.max(1.5/12,2.5*span/Math.max(
    ends on the figure printed beside it */
 const smoothNow=(pts,sm)=>{if(!sm||pts.length<3)return pts;const z=pts.length-1;
   return smoothRun(pts.map((q,i)=>i===0||i===z?{...q,count:1}:q),sm).map((q,i)=>i===0||i===z?pts[i]:q)};
+/*@end smoothing*/
 function pastLanes(lanes,a,b,colorOf,long,VH=HIST,measured=false,sm=0){
   const lines=[],bands=[],rings=[],stops=new Map();
   if(!VH)return {lines,bands,rings,stops};
