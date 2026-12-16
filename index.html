@@ -531,7 +531,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
     <h2>Primaries</h2>
-    <p class="now-d">Estimated first preferences at <span id="now-date">15 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published 18 hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
+    <p class="now-d">Estimated first preferences at <span id="now-date">15 Dec 2026</span>. <span id="now-latest">Latest poll is YouGov’s, published 19 hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
@@ -2332,7 +2332,7 @@ function drawCompare(){
   cmpSvg.setAttribute('viewBox',`0 0 ${P1(W)} ${P1(H)}`);cmpSvg.setAttribute('aria-label',`Columns: the primary vote of each generation when it was ${a0}–${b0} years old`);
   cmpSvg.innerHTML=s;
   $('.cmp-h',cmpEl).innerHTML=`<b>${esc(g0)}, ${a0}–${b0} years old</b> · against each generation at the same age`;
-  $('#votes-src').textContent='Each generation’s estimated first preferences in the year it was the ages shown, lined up by the middle of its birth years. Figures come from the vote-by-group model, which runs back to 1987; whiskers are 95% intervals. A generation is blank where the model has no reading for that year, and a dash marks a party it doesn’t separate then.';
+  setVoteSrc('Each generation’s estimated first preferences in the year it was the ages shown, lined up by the middle of its birth years. Figures come from the vote-by-group model, which runs back to 1987; whiskers are 95% intervals. A generation is blank where the model has no reading for that year, and a dash marks a party it doesn’t separate then.');
   cmpRead.textContent=CMP_HINT;
 }
 const cmpAt=e=>{const b=e.target.closest&&e.target.closest('.cmp-bar');if(!b||!CMP)return;
@@ -2378,14 +2378,59 @@ function grpPastDots(label){
 /* the Smoothed switch said in the note's own first words, so flipping it doesn't lengthen the note
    (and shrink the chart above it on a phone) */
 const smoothGroup=()=>SMOOTH?' Past terms smoothed across months.':'';
+
+/* The source caption has to remain readable at its actual width. Keep the
+   full wording unless that height exceeds three lines; a longer demographic
+   basis becomes a summary rather than a line of typography getting smaller. */
+function compactPopNote(label){
+  const unit=popUnit(label).replace(/^% of /,'');
+  if(/^(NSW|Vic|Qld|SA|WA|ACT\/NT\/Tas|Non-NSW\/Vic\/Qld)$/.test(label))return `The long-dashed line is this group’s share of ${unit} (AEC electoral roll).`;
+  if(/^(18–34|35–54|55\+|Gen Z|Millennials|Gen X|Boomers|Men|Women)$/.test(label))return `The long-dashed line is this group’s share of ${unit} (AEC roll, with earlier ABS estimates).`;
+  if(/^(Year 12 or less|TAFE or trade|University)$/.test(label))return `The long-dashed line is the census’s estimated share of adults in the selected education group.`;
+  if(/^(Inner metro|Outer metro|Provincial|Rural)$/.test(label))return `The long-dashed line is this group’s share of enrolled adults, by AEC division class.`;
+  if(/^(Own outright|Mortgage|Renting)$/.test(label))return `The long-dashed line is the estimated share of adults with this housing tenure, from ABS surveys.`;
+  if(/^(Full time|Part time)$/.test(label))return 'The long-dashed line shows this group’s adult share (census and ABS labour-force surveys).';
+  if(label==='Retired')return 'The long-dashed line is the ABS retirement surveys’ share of adults retired from the labour force.';
+  if(label==='Other language')return 'The long-dashed line is the census’s estimated share of citizens giving a language other than English.';
+  const g=GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label];
+  return g&&g.note?`The long-dashed line is this group’s share of ${unit}.`:'';
+}
+function fitVoteSrc(){
+  const el=$('#votes-src'), full=el.dataset.fullNote||el.textContent;
+  const lines=()=>{const s=getComputedStyle(el),n=parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.5;return Math.ceil(el.getBoundingClientRect().height/n-0.02)};
+  el.textContent=full;delete el.dataset.condensed;
+  if(lines()<=3)return;
+  el.title=full;
+  let text;
+  if(GRP){
+    text='Monthly group estimates with 95% bands; dots show polls. '+compactPopNote(GRP);
+  }else if(PVSEL.size){
+    text='Lines: the model re-run on the selected pollsters, with 95% bands. Dots: their polls. Rings: the 2025 count.';
+  }else{
+    text='Lines and bands: model estimates; dots: polls; rings: the 2025 count. Tap a dot for its poll or a number for its event.';
+  }
+  if(lines() > 3 && GRP && CMP){text='Generation estimates with 95% intervals; generations and parties without a reading are left blank.';}
+  el.textContent=text;
+  if(lines() > 3)el.textContent=GRP?'Model estimates for this group. '+compactPopNote(GRP):'Model estimates with 95% bands; dots are polls and rings are election results.';
+  if(lines() > 3)el.textContent=GRP?'Group-vote model estimates; poll dots are shown where published.':'Model estimates with 95% bands; dots show polls; elections are rings.';
+  el.dataset.condensed='true';
+}
+function setVoteSrc(text){
+  const el=$('#votes-src');
+  el.dataset.fullNote=text;el.title=text;el.textContent=text;fitVoteSrc();
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitVoteSrc).observe($('#votes-src'));
+else addEventListener('resize',fitVoteSrc);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitVoteSrc);
+
 const votesSrc=()=>{
   const cur=inCur(WIN);
-  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';$('#votes-src').textContent='Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.'+grpPastDots(GRP)+smoothGroup())+popSaid(GRP);return}
-  if(PVSEL.size){const hs=[...PVSEL],list=hs.length<2?hs[0]:hs.slice(0,-1).join(', ')+' and '+hs[hs.length-1];$('#votes-src').textContent='Lines are the model re-run on '+list+' alone, week by week, with 95% bands; dots are their polls. Rings are the 2025 count.';return}
+  if(GRP){const bands=winRange(WIN)[1]-winRange(WIN)[0]>LONG?'':', with 95% bands';setVoteSrc('Lines are the vote-by-group model’s monthly estimates for '+GRP+bands+(cur?'; dots are each poll’s reading of the group, set against every voter that week.'+((GROUPS&&GROUPS.counted[GRP])?' Rings are the 2025 count.':' The lines open on the model’s estimate for polling day.'):'.'+grpPastDots(GRP)+smoothGroup())+popSaid(GRP));return}
+  if(PVSEL.size){const hs=[...PVSEL],list=hs.length<2?hs[0]:hs.slice(0,-1).join(', ')+' and '+hs[hs.length-1];setVoteSrc('Lines are the model re-run on '+list+' alone, week by week, with 95% bands; dots are their polls. Rings are the 2025 count.');return}
   const wk=reachesNow()?' This term is weekly.':'',tap=dotsOn()?' Tap a dot for its poll.':'';
-  if(!cur&&MEASURED){$('#votes-src').textContent='Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', before the election adjustment; the rings are the election results.'+wk+tap;return}
-  $('#votes-src').textContent=cur?'Dots are polls; lines are the model’s weekly estimates, each pollster’s lean taken out, with 95% bands. Rings are the 2025 count. Tap a dot for its poll, a number for its event.'
-    :'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+'. Each month is moved by part of the polls’ miss at the term’s closing election, so the lines meet the results (rings).'+wk+tap;
+  if(!cur&&MEASURED){setVoteSrc('Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', before the election adjustment; the rings are the election results.'+wk+tap);return}
+  setVoteSrc(cur?'Dots are polls; lines are the model’s weekly estimates, each pollster’s lean taken out, with 95% bands. Rings are the 2025 count. Tap a dot for its poll, a number for its event.'
+    :'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+'. Each month is moved by part of the polls’ miss at the term’s closing election, so the lines meet the results (rings).'+wk+tap);
 };
 const extKey=$('#ext-key'),btnPub=$('#cmp-pub'),btnExt=$('#cmp-ext');
 function paintKeys(){

@@ -410,7 +410,7 @@ try {
   await page.$eval("#tabs button[data-f=issues]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "issues");
   assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Party most trusted on issues");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Party rated as best on key issues (with lead on runner-up)");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");
   assert(await page.$$eval("tr.poll td.sample", (cells) => cells.every((c) => !c.textContent.includes("eff. undisclosed"))), "current confidence omits empty effective-sample labels");
