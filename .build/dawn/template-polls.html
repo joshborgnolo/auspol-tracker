@@ -603,11 +603,12 @@ const tpKey=()=>tpKeyOf(CONTEST);
    layout keeps one contest at a time behind the Labor v pill */
 const LANES=()=>F==='twopp'&&CYCLE==='current'&&!compact.matches;
 /* one contest's three cells: the two-party figure, the poll's lean on the line at its fieldwork, and its house's lean */
+const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'var(--'+c+')';
 const tpCells=(p,c)=>{const v=p[tpKeyOf(c)],ab=c==='lnp'?'v L/NP':'v ON';
   if(v==null)return [`<span class="f"><i>${ab}</i><b style="--c:var(--mute)">–</b></span>`,'<span class="f"><i>lean</i><b style="--c:var(--mute)">–</b></span>','<span class="f"><i>house</i><b style="--c:var(--mute)">–</b></span>'];
   const y=p.yd&&p.yd[ydKeyOf(c)],lean=y?v-y[0]:null,he=y?y[1]:null,rc=c,pub=BASIS==='imp'?p[c==='lnp'?'t':'to']:null;
   return [`<span class="f"><i>${ab}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}</span>`
-    ,`<span class="f"><i>lean</i><b style="--c:${lean==null||Math.abs(lean)<.05?'var(--ink2)':lean>0?'var(--alp)':'var(--'+rc+')'}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:var(--ink2)">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
+    ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
 function ranges(p){
   if(!p.cons)return [];
