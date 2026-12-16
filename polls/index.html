@@ -947,7 +947,14 @@ const FACETS={
       return `<span class="f"><i>${ISSL[id]}</i>${L.level?'<b style="--c:var(--ink2)">Level</b>':`<b style="--c:var(--${c})">${ABBR[L.who]} +${num(Math.round(L.lead*10)/10)}</b>`}${pm(diffMoe(p,L.v,L.b))}<span class="bar" aria-hidden="true" style="min-width:60px">${bars}</span></span>`}),
     hay:p=>ISS.map(id=>{const L=issLead(issOwn(p,id));return L?ABBR[L.who]:''}).join(' ')},
   demographics:{label:'Demographics',rows:()=>archiveRows().filter(p=>pairOf(p,SPLIT)),cols:()=>[...ORDER.map(k=>ABBR[k]),'Groups'],
-    fig:p=>{const pr=pairOf(p,SPLIT);return [...ORDER.map(k=>{const g=pr.gap[k];return `<span class="f" style="--c:var(--${CV[k]})"><i>${ABBR[k]}</i><b>${g==null?'–':sg(Math.round(g*10)/10)}</b>${g==null?'':pm(gapMoe(p,pr,k))}</span>`}),`<span class="f wide"><span class="lab" style="text-align:left">${esc(pr.lab)}, in points</span></span>`]},
+    fig:p=>{const pr=pairOf(p,SPLIT);const cells=ORDER.map(k=>{
+      const g=pr.gap[k];
+      if(g==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
+      const [whole,fraction]=sg(Math.round(g*10)/10).split('.');
+      return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${pm(gapMoe(p,pr,k))}</td>`;
+    });
+    cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);
+    return cells},
     hay:p=>{const pr=pairOf(p,SPLIT);return pr?pr.lab:''}},
   confidence:{label:'Confidence',rows:()=>{
     // Live confidence releases are a separate lane from the vote polls.
@@ -1014,7 +1021,7 @@ function resultCells(p){
     else cells.push(`<td class="basis"><span class="basis-short">${esc(undecided(p))}</span><span class="basis-long">${esc(undecidedPhrase(p))}</span>${p.u?.label==='not allowed'?'':intervalMarkup(p,p.u?.v,true)}</td>`);
     return cells.join('');
   }
-  return FACETS[F].fig(p).map(cell=>'<td class="value other-cell">'+cell+'</td>').join('');
+  return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
 const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
