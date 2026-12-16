@@ -206,7 +206,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "aef-nowcast",
       "model": "nowcast",
       "publishedAt": null,
@@ -309,7 +309,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "aef-regular",
       "model": "regular",
       "publishedAt": null,
@@ -412,7 +412,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "auspoll-au",
       "model": "held-today",
       "publishedAt": null,
@@ -459,7 +459,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "australian-polls",
       "model": "held-today",
       "publishedAt": null,
@@ -544,7 +544,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "canberra-projector",
       "model": "weighted-poll-average",
       "publishedAt": null,
@@ -596,7 +596,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "civic-ballot",
       "model": "current-poll-average",
       "publishedAt": null,
@@ -633,7 +633,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "demosau-mrp",
       "model": "latest-mrp",
       "publishedAt": "2026-10-12T08:57",
@@ -703,7 +703,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "earth-elects",
       "model": "current",
       "publishedAt": null,
@@ -788,7 +788,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "election-enjoyer",
       "model": "current-polling",
       "publishedAt": null,
@@ -835,7 +835,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "election-forecast-net",
       "model": "current",
       "publishedAt": null,
@@ -882,7 +882,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "global-election-simulator",
       "model": "current",
       "publishedAt": null,
@@ -929,7 +929,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "on-the-margins",
       "model": "weekly",
       "publishedAt": null,
@@ -1057,7 +1057,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "parl-search",
       "model": "current-poll-average",
       "publishedAt": null,
@@ -1109,7 +1109,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "polling-forecast",
       "model": "nowcast",
       "publishedAt": null,
@@ -1129,7 +1129,7 @@
             {
               "label": "Labor",
               "canonical": "ALP",
-              "seats": 49
+              "seats": 50
             },
             {
               "label": "Coalition",
@@ -1139,7 +1139,7 @@
             {
               "label": "Independents",
               "canonical": "IND",
-              "seats": 11
+              "seats": 10
             },
             {
               "label": "Greens",
@@ -1161,7 +1161,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "polls-down-under",
       "model": "2028-work-in-progress",
       "publishedAt": null,
@@ -1285,7 +1285,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "redbridge-accent-mrp",
       "model": "latest-mrp",
       "publishedAt": "16 December 2026",
@@ -1330,7 +1330,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "stephen-oates",
       "model": "next-federal-election",
       "publishedAt": null,
@@ -1430,12 +1430,12 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "swing-is-on",
       "model": "current",
       "publishedAt": null,
       "inputThrough": null,
-      "periodLabel": "16 Dec 2026",
+      "periodLabel": "17 Dec 2026",
       "scenarios": null,
       "url": "https://theswingison.com/fed28",
       "statistics": [
@@ -1454,7 +1454,7 @@
             {
               "label": "Coalition",
               "canonical": "LNP",
-              "seats": 48.9,
+              "seats": 49,
               "range": [
                 40,
                 58
@@ -1488,7 +1488,7 @@
               ]
             }
           ],
-          "sum": 149.9,
+          "sum": 150,
           "expectedTotal": 150,
           "partial": false
         },
@@ -1530,7 +1530,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "the-margin",
       "model": "held-now",
       "publishedAt": null,
@@ -1577,7 +1577,7 @@
     },
     {
       "week": "2026-12-14",
-      "collectedAt": "2026-12-16T12:21:15.277Z",
+      "collectedAt": "2026-12-16T13:11:08.935Z",
       "source": "two-seventy-one",
       "model": "election-day-forecast",
       "publishedAt": null,
@@ -1615,143 +1615,143 @@
   ],
   "health": {
     "swing-is-on": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "aef-regular": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "aef-nowcast": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "earth-elects": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "poliwave": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
       "lastSuccess": null,
-      "failures": 1,
+      "failures": 2,
       "error": "Poliwave: browser verification/page unavailable; no figures stored"
     },
     "auspoll-au": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "global-election-simulator": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "polling-forecast": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "election-forecast-net": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "on-the-margins": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "australian-polls": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "polls-down-under": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "two-seventy-one": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "stephen-oates": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "the-margin": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "76-to-win": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
       "lastSuccess": "2026-12-16T12:21:15.277Z",
-      "failures": 0,
-      "error": null
+      "failures": 1,
+      "error": "76toWin: incomplete national seat cards"
     },
     "election-enjoyer": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "canberra-projector": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "civic-ballot": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "parl-search": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "six-news": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
       "lastSuccess": null,
-      "failures": 1,
+      "failures": 2,
       "error": "6 News OCR: missing central figure for GREENS"
     },
     "demosau-mrp": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     },
     "redbridge-accent-mrp": {
-      "lastAttempt": "2026-12-16T12:21:15.277Z",
-      "lastSuccess": "2026-12-16T12:21:15.277Z",
+      "lastAttempt": "2026-12-16T13:11:08.935Z",
+      "lastSuccess": "2026-12-16T13:11:08.935Z",
       "failures": 0,
       "error": null
     }
   },
-  "updatedAt": "2026-12-16T12:21:15.277Z"
+  "updatedAt": "2026-12-16T13:11:08.935Z"
 }
