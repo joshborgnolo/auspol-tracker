@@ -62,6 +62,25 @@ if (process.env.SKIP_BROWSER_TESTS) {
       const page = await browser.newPage();
       await page.setViewport({ width, height: 860 });
       await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
+      for (const facet of ["primary", "demographics"]) {
+        await page.$eval(`#tabs button[data-f='${facet}']`, (e) => e.click());
+        for (const checked of [true, false]) {
+          const state = await page.evaluate((on) => {
+            const toggle = document.getElementById("intervals");
+            toggle.checked = on;
+            toggle.dispatchEvent(new Event("change", { bubbles: true }));
+            const em = document.querySelector("tr.poll td.value em");
+            const ems = [...document.querySelectorAll("tr.poll td.value em")];
+            return { labelHidden: document.querySelector(".interval-toggle").hidden, classOn: document.body.classList.contains("intervals-on"), emDisplay: em ? getComputedStyle(em).display : null,
+              displays: ems.map((e) => getComputedStyle(e).display) };
+          }, checked);
+          assert.equal(state.labelHidden, false, `${width}px: ${facet} exposes the interval toggle`);
+          assert.equal(state.classOn, checked, `${width}px: ${facet} checkbox drives the shared interval state`);
+          assert.ok(state.displays.length, `${width}px: ${facet} has at least one interval datum`);
+          assert.ok(state.displays.every((d) => checked ? d !== "none" : d === "none"), `${width}px: ${facet} intervals ${checked ? "show" : "hide"} with the checkbox`);
+        }
+        await page.evaluate(() => { const toggle = document.getElementById("intervals"); toggle.checked = true; toggle.dispatchEvent(new Event("change", { bubbles: true })); });
+      }
       await page.$eval("#tabs button[data-f='demographics']", (e) => e.click());
       await page.waitForFunction(() => [...document.querySelectorAll("tr.poll td.basis")].some((e) => /in points/.test(e.textContent)));
       const values = await page.$$eval("tr.poll td.value", (cells) => cells.slice(0, 5).map((cell) => {

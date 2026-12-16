@@ -195,7 +195,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .fraction{display:inline-block;width:1.45ch;text-align:left}
 body[data-f=primary] .measure-head:not(:last-child){padding-right:calc(6px + 1.45ch)}
 .value em,.basis em{white-space:nowrap;display:block;font:400 11.5px/1.3 var(--sans);color:var(--mute);margin-top:3px}
-body[data-f=primary]:not(.intervals-on) .poll em{display:none}
+body[data-f=primary]:not(.intervals-on) .poll em,body[data-f=demographics]:not(.intervals-on) .poll em{display:none}
 .poll>.basis,body[data-f=primary] .headings th:last-child{text-align:left;padding-left:14px}
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
 .other-cell .f>i{display:none}
@@ -242,7 +242,7 @@ body[data-f=primary] .headings .measure-head:not(:last-child){display:block;text
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
 body[data-f=demographics] .poll .value{white-space:nowrap}
-body[data-f=demographics] .poll .value em{display:inline;margin:0 0 0 4px}
+body[data-f=demographics].intervals-on .poll .value em{display:inline;margin:0 0 0 4px}
 }
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
 @media(max-width:19em){body[data-f=primary] .headings{display:none}body[data-f=primary] .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}
@@ -315,7 +315,7 @@ body[data-f=demographics] .poll .value em{display:inline;margin:0 0 0 4px}
       <div class="pick fopt" id="offcut-pick" hidden><select id="offcut"></select></div>
       <span class="count" id="count" aria-live="polite"></span>
     </div>
-    <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary"><input id="intervals" type="checkbox">95% credible intervals</label></div>
+    <div class="measure-line"><h2 id="measure-plain" hidden></h2><h2 class="fopt" data-for="primary"><button type="button" class="vote-flip" id="vote-mode" title="Switch to voting consideration"><span class="vote-label" id="measure"></span> <span aria-hidden="true">⇄</span></button></h2><span id="method-key"></span><label class="interval-toggle fopt" data-for="primary demographics"><input id="intervals" type="checkbox">95% credible intervals</label></div>
     <div id="list"></div>
     <p class="note" id="note"></p>
   </div>
@@ -808,7 +808,7 @@ function render(){
   rows.sort(comparePollRows);
   document.body.dataset.f=F;
   const lane=LANES();
-  $$('.fopt').forEach(e=>e.hidden=e.dataset.for!==F||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
+  $$('.fopt').forEach(e=>e.hidden=!(e.dataset.for||'').split(/\s+/).includes(F)||(CYCLE!=='current'&&e.classList.contains('rival-pick'))||(lane&&e.classList.contains('rival-pick')));
   const hasConsideration=archiveRows().some(p=>p.cons||p.consLoose);
   $('#vote-mode').hidden=F!=='primary';
   $('#vote-mode').disabled=F!=='primary'||!hasConsideration;
@@ -817,7 +817,7 @@ function render(){
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
-  $('.interval-toggle').hidden=F!=='primary';
+  $('.interval-toggle').hidden=!['primary','demographics'].includes(F);
   const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F];
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
