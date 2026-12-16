@@ -241,6 +241,10 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .sw{display:inline-block;width:14px;height:2px;border-radius:1px;background:var(--c)}
 .sw.dash{background:linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px,var(--c) 8px)}
 /* the chart's options: who is counted, which pollsters, and how past terms are drawn */
+.now-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}
+.now-title-row h2{margin:0}
+.now-title-row .hero-voters{min-width:0;margin-left:auto}
+.now-title-row .hero-voters .pl{white-space:nowrap}
 .opts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:8px}
 .pick{position:relative;display:inline-flex;align-items:center}
 .pick select,.pbtn{font:500 13.5px/1 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;height:32px;padding:0 30px 0 12px;cursor:pointer;-webkit-appearance:none;appearance:none;max-width:100%}
@@ -456,7 +460,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
-    <h2>Primaries</h2>
+    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="grp-sel"></select></label></div>
     <p class="now-d">Estimated first preferences at <span id="now-date">{{asOf}}</span>. <span id="now-latest">{{latestPoll}}</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
@@ -477,7 +481,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     </header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts">
-        <label class="pick"><span class="pl">Among&nbsp;</span><select id="grp-sel"></select></label>
         <div class="pick"><span class="pl">Taking&nbsp;</span><button type="button" class="pbtn" id="pv-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pv-pop"><b id="pv-name">all pollsters</b></button><div class="pop" id="pv-pop" role="group" aria-label="Pollsters" hidden></div></div>
       </div></div>
     <div class="fig" id="votes-fig"><div class="tip" aria-live="polite"></div><svg id="votes-svg" tabindex="0" aria-label="Line chart of the estimated first-preference vote by party. Use the left and right arrow keys to read values week by week."></svg></div>
@@ -1852,7 +1855,6 @@ function afterGrp(){
   paintWinBars();paintMeasured();votesSrc();votes.clear();votes.draw();
 }
 grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
-filterSelect({select:grpSel,label:"Subpopulation",disabled:()=>PVSEL.size>0});
 /* which pollsters: the model re-run in the browser on the ticked houses' polls alone (the site's pollster
    menu, pv-agg.js pmAgg), at the build's settings, read week by week; the band is the smoother's, carried
    to the shares by the delta method. Every house ticked is every house: the published figures. */
