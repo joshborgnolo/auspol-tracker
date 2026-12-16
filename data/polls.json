@@ -6922,6 +6922,61 @@
       "url": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l"
     },
     {
+      "date": "2026-12-03",
+      "published": "2026-12-16T05:00",
+      "dateStart": "2026-11-16",
+      "pollster": "RedBridge/Accent (MRP)",
+      "client": "AFR",
+      "sample": 4461,
+      "alp": 25,
+      "lnp": 26,
+      "grn": 13,
+      "onp": 27,
+      "ind": 9,
+      "oth": null,
+      "tpp_alp": null,
+      "tpp_lnp": null,
+      "seats": {
+        "total": 150,
+        "basis": "2025 election",
+        "p": {
+          "alp": {
+            "est": 49,
+            "lo": 36,
+            "hi": 62,
+            "chg": -45
+          },
+          "onp": {
+            "est": 24,
+            "lo": 16,
+            "hi": 32,
+            "chg": 24
+          },
+          "lnp": {
+            "est": 67,
+            "lo": 53,
+            "hi": 82,
+            "chg": 24
+          },
+          "oth": {
+            "est": 7,
+            "lo": 5,
+            "hi": 10,
+            "chg": -5
+          },
+          "grn": {
+            "est": 3,
+            "lo": 1,
+            "hi": 5,
+            "chg": 2
+          }
+        }
+      },
+      "url": "https://www.afr.com/politics/federal/labor-could-lose-half-its-seats-poll-20261216-p61m0n",
+      "releaseUrl": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-federal-vote-intention-mrp",
+      "methodUrl": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_22dddd0076194654a4d06ad4b283e3c8.pdf"
+    },
+    {
       "date": "2026-12-05",
       "published": "2026-12-07T05:00",
       "dateStart": "2026-12-01",
@@ -7011,7 +7066,7 @@
       "dateStart": "2026-12-10",
       "pollster": "Essential",
       "client": "The Guardian",
-      "sample": null,
+      "sample": 1010,
       "alp": 27,
       "lnp": 26,
       "grn": 12,
