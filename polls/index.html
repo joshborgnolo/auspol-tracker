@@ -1016,7 +1016,7 @@ function resultCells(p){
   }
   return FACETS[F].fig(p).map(cell=>'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence',seats:'Seat projection'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -1096,11 +1096,10 @@ function seatSummary(p){
 }
 function rowMarkup(p,colCount,family){
   const id=esc((family?family.id+'-':'')+p.k),key=esc(p.k),house=esc(houseName(p.h)),dates=dateCells(p),sample=sampleMarkup(p);
-  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'',
-    seatNote=seatSummary(p);
-    const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
+  const flag=/Tasmanian voters only/i.test(p.na||'')?'Tasmania only':p.na?'Outside aggregate':'';
+  const client=p.c&&!/^self.published$/i.test(p.c)?'<small>'+esc(p.c)+'</small>':'';
   const eff=F==='confidence'&&p.se==null?'':`<small>${p.se==null&&!p.ns&&(p.eb==='TBC'||p.eb==='missing')?'eff. '+effWord(p):esc(effTxt(p))}</small>`;
-  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}${seatNote?`<small class="seat-note">Seats: ${esc(seatNote)}</small>`:""}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
+  return `<tr class="poll" id="p-${id}" data-poll="${key}"><th scope="row"><button class="expand" type="button" aria-label="${house}, ${esc(dates.mobile)}, details" aria-controls="d-${id}" aria-expanded="false"><span class="chev" aria-hidden="true"></span>${house}</button><span class="short-date">${esc(dates.mobile)}</span><span class="short-sample">${p.n?'n '+sample+(p.ns?' (sample undisclosed)':''):''}</span>${flag?'<span class="flag">'+flag+'</span>':''}${client}</th><td class="date">${esc(dates.main)}<small>${esc(dates.sub)}</small></td><td class="sample">${sample}${eff}</td>${resultCells(p)}</tr>
     <tr class="extra" id="d-${id}" hidden><td colspan="${colCount}"><div class="det"></div></td></tr>`;
 }
 function render(){
@@ -1233,6 +1232,7 @@ function detail(p){
       s+='<div class="key"><span><i></i>This poll</span><span><s></s>Tracker that week</span></div><div class="vs">'+ORDER.map(k=>{const j=PK.indexOf(k),v=p.p[k],m=p.mw[j];if(v==null)return '';return `<span class="nm">${NAME[k]}</span><span class="tr" style="--c:var(--${CV[k]})"><s style="left:${pc(m)}"></s><i style="left:${pc(v)}"></i></span><span class="vl"><b>${num(v)}</b> <span>v ${f1(m)}</span></span>`}).join('')+'</div>'}
     else s+='<p>'+ORDER.map(k=>p.p[k]!=null?NAME[k]+' '+num(p.p[k]):'').filter(Boolean).join(', ')+'.</p>';
     s+=changeSummary(p);
+    if(p.seats)s+='<p class="seat-proj"><strong>Seats: '+esc(seatSummary(p))+'</strong></p>';
     s+='<p>'+esc(undecidedPhrase(p))+'.</p>';
     const intervals=ORDER.filter(k=>p.p[k]!=null).map(k=>{
       const ci=intervalText(p,p.p[k]);
@@ -1262,7 +1262,6 @@ function detail(p){
     const s='<h3>The vote by group</h3><div class="demo-cols" data-cols="'+columns.length+'">'+columns.map(groups=>'<div class="scroll"><table class="tb"><thead><tr><th></th>'+ORDER.map(k=>`<th>${ABBR[k]}</th>`).join('')+'</tr></thead><tbody>'+groups.map(rows=>rows.map(([lab,v])=>`<tr><td>${esc(lab)}</td>${ORDER.map(k=>`<td>${num(v[PK.indexOf(k)])}</td>`).join('')}</tr>`).join('')).join('<tr><td colspan="6" style="height:6px"></td></tr>')+'</tbody></table></div>').join('')+'</div>';
     sec.push(['demographics',s]);
   }
-  if(p.seats)sec.push(['seats','<h3>Seat projection</h3><p>Modelled: '+esc(seatSummary(p))+'.</p>']);
   sec.sort((x,y)=>(x[0]===F?-1:y[0]===F?1:0));
   if(p.cons){
     const names={...NAME,ind:'Independent',none:'None'};
