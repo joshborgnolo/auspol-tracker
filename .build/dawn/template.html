@@ -243,8 +243,12 @@ svg .el{font-size:12px;fill:var(--ink2)}
 /* the chart's options: who is counted, which pollsters, and how past terms are drawn */
 .now-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}
 .now-title-row h2{margin:0}
-.now-title-row .hero-voters{min-width:0;margin-left:auto}
+.now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
+.hero-voters .fd-pop{background:transparent;border:0;box-shadow:none;color:#f3f0ff}
+.hero-voters .fd-opt,.hero-voters .fd-group{color:inherit}
+.hero-voters .fd-opt:hover,.hero-voters .fd-opt:focus-visible{background:rgb(243 240 255/.10)}
+.hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .now-title-row .hero-voters .fd-trigger:hover,.now-title-row .hero-voters .fd-trigger:focus-visible{background:none;text-decoration:none}
 .now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -464,7 +468,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
-    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="grp-sel"></select></label></div>
+    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select></label></div>
     <p class="now-d">Estimated first preferences at <span id="now-date">{{asOf}}</span>. <span id="now-latest">{{latestPoll}}</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
@@ -485,6 +489,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     </header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts">
+        <label class="pick"><span class="pl">Among&nbsp;</span><select id="grp-sel"></select></label>
         <div class="pick"><span class="pl">Taking&nbsp;</span><button type="button" class="pbtn" id="pv-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pv-pop"><b id="pv-name">all pollsters</b></button><div class="pop" id="pv-pop" role="group" aria-label="Pollsters" hidden></div></div>
       </div></div>
     <div class="fig" id="votes-fig"><div class="tip" aria-live="polite"></div><svg id="votes-svg" tabindex="0" aria-label="Line chart of the estimated first-preference vote by party. Use the left and right arrow keys to read values week by week."></svg></div>
@@ -673,7 +678,7 @@ const ABBR={alp:'ALP',lnp:'L/NP',grn:'GRN',onp:'ON',oth:'OTH'};
 const G=DATA.weeks,LAST=G.length-1,GX=G.map(isoX),NOWX=GX[LAST],ELX=GX[0];
 const NATIONAL_EST=Object.fromEntries(PK.map(k=>[k,DATA.prim[k].v.map((m,i)=>({m,lo:DATA.prim[k].lo[i],hi:DATA.prim[k].hi[i]}))]));
 const NATIONAL_ANCH=Object.fromEntries(PK.map(k=>[k,NATIONAL_EST[k][0].m]));
-let EST=structuredClone(NATIONAL_EST),ANCH={...NATIONAL_ANCH};
+let EST=structuredClone(NATIONAL_EST),ANCH={...NATIONAL_ANCH},heroGroup="";
 const YR=+DATA.asOf.slice(0,4);
 const POLLS=DATA.polls.map(p=>({...p,x:isoX(p.m),cur:true}));
 const EVENTS=DATA.events.map(e=>({...e,x:isoX(e.d)}));
@@ -1528,8 +1533,16 @@ const rowOf=Object.fromEntries($$('.pr',pv).map(r=>[r.dataset.k,r]));
 const RV={},DV={},DS={},SB={},RK={};
 PK.forEach(k=>{const r=rowOf[k];RV[k]=$('.pval .rv',r);DV[k]=$('.pd .rv',r);DS[k]=$('.pd .sr',r);SB[k]=$('.pb s',r);RK[k]=$('.rk',r);mkOdo(RV[k],false);mkOdo(DV[k],true);mkRoll(RK[k],[{a:[' ','=']},{a:[...'12345']}])});
 /* each week's ranking (gen-data §13, as the site ranks today): a party ties with the group above while
-   the chance that group's leader is ahead of it is under 97.5%; a tie is shown as =n */
-const ranks=i=>Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
+   the chance that group's leader is ahead of it is under 97.5%; a tie is shown as =n. A subgroup ranks
+   its own estimates; the national probability-based ranking is used without a subgroup selected. */
+function ranks(i){
+  if(!heroGroup)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
+  const selection=readingAt(heroGroup,GX[i]);
+  if(!selection)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
+  const order=PK.filter(k=>selection&&selection.val[k]!=null)
+    .sort((a,b)=>selection.val[b]-selection.val[a]);
+  return Object.fromEntries(order.map((k,j)=>[k,{r:j+1,eq:j>0&&selection.val[order[j-1]]===selection.val[k]}]));
+}
 let TEN,LOW,HIGH,THEN,HALF;
 function syncHeroEstimates(){
   TEN=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>Math.round(q.m*10))]));
@@ -1539,14 +1552,14 @@ function syncHeroEstimates(){
   HALF=Object.fromEntries(PK.map(k=>[k,EST[k].map(q=>(q.hi-q.lo)*5)]));
 }
 syncHeroEstimates();
-function applyGroupEstimates(){
+function applyGroupEstimates(label=heroGroup){
   EST=Object.fromEntries(PK.map(k=>[k,NATIONAL_EST[k].map(q=>({...q}))]));
   ANCH={...NATIONAL_ANCH};
-  const g=GRP&&GIDX[GRP];
+  const g=label&&GIDX[label];
   if(g){
-    const selected=readingAt(GRP,NOWX);
+    const selected=readingAt(label,NOWX);
     if(selected)PK.forEach(k=>{const v=selected.val[k],ci=selected.ci[k]||0;if(v!=null)EST[k][LAST]={m:v,lo:Math.max(0,v-ci),hi:v+ci}});
-    const gated=GROUPS.counted[GRP],oi=GROUPS.order;
+    const gated=GROUPS.counted[label],oi=GROUPS.order;
     if(gated)PK.forEach(k=>{ANCH[k]=gated[oi.indexOf(k)]??0});
   }
   syncHeroEstimates();
@@ -1862,9 +1875,11 @@ function dawnSubgroups(tabs) {
   return menu;
 }
 const dawnOptionLabel=s=>/^(?:NSW|Vic|Qld|SA|WA|ACT\/NT\/Tas|TAFE|English|Gen\b|Millennials|Boomers|Silent)\b/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
-const grpSel=$('#grp-sel'),pvBtn=$('#pv-btn'),pvPop=$('#pv-pop'),pvName=$('#pv-name');
-grpSel.innerHTML='<option value="">all voters</option>'+dawnSubgroups(DATA.groupMenu).map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(gl=>`<option value="${esc(gl)}">${esc(dawnOptionLabel(gl))}</option>`).join('')}</optgroup>`).join('');
-if(!DATA.groupMenu)grpSel.closest('.pick').hidden=true;
+const grpHeroSel=$('#hero-grp-sel'),grpSel=$('#grp-sel'),pvBtn=$('#pv-btn'),pvPop=$('#pv-pop'),pvName=$('#pv-name');
+[grpHeroSel,grpSel].forEach(el=>{
+  el.innerHTML='<option value="">all voters</option>'+dawnSubgroups(DATA.groupMenu).map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(gl=>`<option value="${esc(gl)}">${esc(dawnOptionLabel(gl))}</option>`).join('')}</optgroup>`).join('');
+  if(!DATA.groupMenu)el.closest('.pick').hidden=true;
+});
 const indexGroups=()=>{GIDX={};if(GROUPS)GROUPS.tabs.forEach(t=>t.sets.forEach(st=>st.groups.forEach(g=>{GIDX[g.label]={...g,setId:st.id,tab:t.label}})))};
 /* a window from before the group's data opens comes forward to it: a past term to this one, a stretch to its start */
 function fitWin(){
@@ -1876,11 +1891,16 @@ function fitWin(){
 function afterGrp(){
   pvBtn.disabled=!!GRP;if(GRP&&!GHIST)loadGHist().then(h=>{if(h&&GROUPS)afterGrp()});
   if(fitWin())return;
-  applyGroupEstimates();tweenTo(LAST,0);settle(LAST);
   paintWinBars();paintMeasured();votesSrc();votes.clear();votes.draw();
 }
 grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
+grpHeroSel.addEventListener('change',()=>{
+  heroGroup=grpHeroSel.value;
+  const paint=()=>{applyGroupEstimates();tweenTo(LAST,0);settle(LAST)};
+  if(heroGroup&&!GROUPS)loadGroups().then(()=>{indexGroups();paint()});paint();
+});
 filterSelect({select:grpSel,label:"Subpopulation"});
+filterSelect({select:grpHeroSel,label:"Subpopulation"});
 /* which pollsters: the model re-run in the browser on the ticked houses' polls alone (the site's pollster
    menu, pv-agg.js pmAgg), at the build's settings, read week by week; the band is the smoother's, carried
    to the shares by the delta method. Every house ticked is every house: the published figures. */

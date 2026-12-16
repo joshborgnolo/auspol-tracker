@@ -1,0 +1,96 @@
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const require = createRequire(import.meta.url);
+const puppeteer = require("puppeteer-core");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let file = new URL(req.url, "http://localhost").pathname;
+  if (file.endsWith("/")) file += "index.html";
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", types[path.extname(full)] || "application/octet-stream");
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+try {
+  for (const width of [1280, 390, 320]) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "networkidle0" });
+    await page.waitForSelector("#hero-grp-sel + .fd-trigger, .hero-voters .fd-trigger", { timeout: 15000 });
+    const choose = (selectId, group) => page.evaluate((id, value) => {
+      const trigger = document.getElementById(id).closest(".pick").querySelector(".fd-trigger");
+      if (trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+      const option = [...document.querySelectorAll(`#${id}-pop .fd-opt`)].find((el) => el.dataset.value === value);
+      if (!option) throw new Error(`${id}: missing option ${value}`);
+      option.click();
+    }, selectId, group);
+    const read = () => page.evaluate(() => ({
+      hero: [...document.querySelectorAll("#pv .pr")].map((el) => ({ party: el.dataset.k, figure: el.querySelector(".pval .rv")._t.textContent, rank: el.querySelector(".pn .sr").textContent })),
+      chart: document.getElementById("votes-svg").innerHTML,
+      note: document.getElementById("votes-src").textContent,
+      controls: ["hero-grp-sel", "grp-sel"].map((id) => ({ id, value: document.getElementById(id).value })),
+    }));
+
+    const initial = await read();
+    await choose("hero-grp-sel", "Retired");
+    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, initial.hero[0].figure);
+    const heroRetired = await read();
+    assert.notDeepEqual(heroRetired.hero, initial.hero, `${width}px: the hero selector changes the hero's model`);
+    assert.deepEqual(heroRetired.chart, initial.chart, `${width}px: that choice leaves the chart pane's series alone`);
+
+    await choose("grp-sel", "Women");
+    await page.waitForFunction((before) => document.getElementById("votes-svg").innerHTML !== before, {}, heroRetired.chart);
+    const chartWomen = await read();
+    assert.deepEqual(chartWomen.hero, heroRetired.hero, `${width}px: choosing a different chart subgroup cannot overwrite the hero`);
+    assert.notEqual(chartWomen.chart, heroRetired.chart, `${width}px: the chart has its own subgroup series`);
+
+    await choose("hero-grp-sel", "Gen Z");
+    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, chartWomen.hero[0].figure);
+    const genZ = await read();
+    const skyStyle = await page.evaluate(() => {
+      document.querySelector("#hero-grp-sel").closest(".pick").querySelector(".fd-trigger").click();
+      const popup = document.querySelector("#hero-grp-sel-pop");
+      const option = popup.querySelector(".fd-opt");
+      return { background: getComputedStyle(popup).backgroundColor,
+        navBackground: getComputedStyle(document.getElementById("nav")).backgroundColor,
+        colour: getComputedStyle(option).color, navColour: getComputedStyle(document.getElementById("nav")).color,
+        shadow: getComputedStyle(popup).boxShadow, border: getComputedStyle(popup).borderTopWidth };
+    });
+    assert.equal(skyStyle.background, "rgba(0, 0, 0, 0)", `${width}px: the open submenu is transparent, like the navbar`);
+    assert.equal(skyStyle.colour, skyStyle.navColour, `${width}px: the submenu shares the navbar's light text colour`);
+    assert.equal(skyStyle.navColour, "rgb(243, 240, 255)", `${width}px: the sky lettering is white, not the opaque panel's dark ink`);
+    assert.equal(skyStyle.shadow, "none", `${width}px: the submenu has no white-panel shadow`);
+    assert.equal(skyStyle.border, "0px", `${width}px: the submenu has no panel edge`);
+    await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });
+    const greens = genZ.hero.find((row) => row.party === "grn");
+    assert.ok(greens, `${width}px: Greens have a hero row for Gen Z`);
+    assert.ok(/ranked (?:equal )?1:/.test(greens.rank), `${width}px: Greens rank first for Gen Z, not fourth on the all-voters ranking (${greens.rank})`);
+    for (const row of genZ.hero) {
+      const next = [...genZ.hero].filter((candidate) => candidate.party !== row.party && Number(candidate.figure) > Number(row.figure));
+      assert.ok(next.every((candidate) => Number(candidate.rank.match(/\d+/)?.[0]) <= Number(row.rank.match(/\d+/)?.[0])), `${width}px: every party ranking matches the selected cohort's figures (${row.party})`);
+    }
+    const genZChartAfter = (await read()).hero;
+    assert.deepEqual(genZChartAfter, genZ.hero, `${width}px: Gen Z remains separate from the chart's Women selection`);
+    const ranksFont = await page.evaluate(() => ({ selected: getComputedStyle(document.querySelector(".now-title-row .hero-voters .fd-trigger")).fontSize,
+      prefix: getComputedStyle(document.querySelector(".now-title-row .hero-voters .pl")).fontSize }));
+    assert.equal(ranksFont.selected, ranksFont.prefix, `${width}px: subgroup choice matches the Among prefix's point size (${ranksFont.selected} vs ${ranksFont.prefix})`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal overflow with both controls`);
+    assert.deepEqual(errors, [], `${width}px: no script errors across independent selectors`);
+
+    await page.close();
+  }
+  console.log("PASS: independent hero and chart subgroup controls, subgroup-correct Greens rank for Gen Z, and matching small dropdown type");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

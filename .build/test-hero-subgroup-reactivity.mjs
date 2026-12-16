@@ -37,7 +37,7 @@ try {
     const choose = (value) => page.evaluate((value) => {
       const trigger = document.querySelector(".now-title-row .fd-trigger");
       if (trigger.getAttribute("aria-expanded") !== "true") trigger.click();
-      const option = [...document.querySelectorAll("#grp-sel-pop .fd-opt")].find((el) => el.dataset.value === value);
+      const option = [...document.querySelectorAll("#hero-grp-sel-pop .fd-opt")].find((el) => el.dataset.value === value);
       if (!option) throw new Error("No option " + value);
       option.click();
     }, value);
@@ -49,8 +49,8 @@ try {
     const retired = await read();
     assert.equal(retired.trigger, "retired");
     assert.notDeepEqual(retired.hero, before.hero, `${width}px: hero party estimates follow the subgroup, not the all-voters series`);
-    assert.notEqual(retired.lines, before.lines, `${width}px: the actual chart paths change with the subgroup`);
-    assert.ok(/group|retir/i.test(retired.note), `${width}px: the note identifies the subgroup model (compact caption: ${retired.note})`);
+    assert.equal(retired.lines, before.lines, `${width}px: the hero selector leaves the chart pane's separate series alone`);
+    assert.equal(retired.note, before.note, `${width}px: the hero choice does not change the chart pane's caption`);
     const style = await page.$eval(".now-title-row .fd-trigger", (el) => { const s = getComputedStyle(el); return { border: s.borderTopWidth, background: s.backgroundColor, text: s.textDecorationLine, color: s.color, hasArrow: !!el.querySelector(".fd-chev") }; });
     assert.equal(style.border, "0px", `${width}px: quiet control has no pill border`);
     assert.equal(style.background, "rgba(0, 0, 0, 0)", `${width}px: quiet control has no pill background`);
