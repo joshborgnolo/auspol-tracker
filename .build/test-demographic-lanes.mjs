@@ -42,6 +42,35 @@ try {
     assert.deepEqual(stateNames, ["Greens", "Labor", "Others", "Coalition", "One Nation"], `${width}px: state panels keep the order`);
     const educationNames = await page.$$eval("#education .dp-name", (els) => els.map((el) => el.textContent));
     assert.deepEqual(educationNames, ["Greens", "Labor", "Others", "Coalition", "One Nation"], `${width}px: education panels keep the order`);
+    const educationShares = await page.$eval("#education .dp svg", (svg) => {
+      const rows = [];
+      let party = null;
+      for (const el of svg.children) {
+        if (el.classList.contains("dp-name")) party = el.textContent;
+        if (el.classList.contains("dp-g")) rows.push({ party, share: Boolean(el.querySelector(".dp-sh")) });
+      }
+      return rows;
+    });
+    assert.equal(educationShares.length, 15, `${width}px: every education group label is present for every party`);
+    assert.ok(educationShares.every((row) => row.share === (row.party === "Greens")), `${width}px: Greens' first block carries each education share once, and the other blocks repeat bare labels`);
+    const stateShares = await page.$eval("#state-territory .st", (fig) => {
+      const count = JSON.parse(fig.dataset.st).groups.length;
+      return [...fig.querySelectorAll(".st-g")].map((el, i) => ({ first: Math.floor(i / count) === 0, share: Boolean(el.querySelector(".st-sh")) }));
+    });
+    assert.ok(stateShares.every((row) => row.share === (width >= 520 && row.first)), `${width}px: state shares appear only beside the first desktop label set`);
+    assert.equal(await page.$$eval("#state-territory .st-sh", (els) => els.length), width < 520 ? 0 : 6, `${width}px: phones carry no separate state-share labels either`);
+    await page.waitForSelector("#income .db .db-name");
+    const income = await page.$eval("#income", (sec) => {
+      const data = JSON.parse(sec.querySelector(".db").dataset.db);
+      return { groups: data.groups, frames: data.frames.length, names: [...sec.querySelectorAll(".db-name")].map((el) => el.textContent),
+        key: sec.querySelector(".db-key").textContent, source: sec.querySelector(".src").textContent,
+        comparisons: document.querySelectorAll("#finding-income .party-row").length };
+    });
+    assert.deepEqual(income.groups, ["Lower earners", "Higher earners"], `${width}px: income uses the two standard bands with short display names`);
+    assert.deepEqual(income.names.toSorted(), ["Coalition", "Greens", "Labor", "One Nation", "Others"], `${width}px: income draws all five parties`);
+    assert.ok(income.frames > 1 && income.comparisons === 5, `${width}px: income has its replay and comparison card`);
+    assert.match(income.key, /Lower earners \(50% of voters\).*Higher earners \(15% of voters\)/s, `${width}px: income names each band's electorate share once`);
+    assert.match(income.source, /household or personal income brackets.*bottom 50% and top 15%/s, `${width}px: income explains its standardised brackets`);
     const labelsFit = await page.$$eval("#generation .gl-end", (els) => els.every((el) => el.getBoundingClientRect().right <= innerWidth + 1));
     assert.ok(labelsFit, `${width}px: all five line-ending labels fit within the viewport`);
     const labelStyles = (selector) => page.$$eval(selector, (els) => els.map((el) => {

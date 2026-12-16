@@ -56,6 +56,12 @@ const FACETS_SHOWN = [
     groups: ["English only", "Other language"],
     where: ["among voters who speak only English at home", "among voters who speak another language at home"],
     prefers: [] },
+  { id: "income", set: "income", label: "Income", noun: "income", appeal: "appeal across income bands",
+    subject: "higher earners", baseline: "lower earners",
+    sub: { kind: "shift", who: "Higher earners", target: "Higher earners", form: "moreless" },
+    groups: ["Lower earners (bottom 50%)", "Higher earners (top 15%)"],
+    where: ["among lower earners", "among higher earners"],
+    prefers: [] },
 ];
 
 /* Two groups differ for a party when the gap between their figures is wider than its 95% margin,
@@ -191,6 +197,7 @@ const shareBasis = (shares, groups) => {
   if (!shares) return null;
   if (groups.every((g) => shares.series?.[g])) return `Percentages are each group’s share of voters (AEC roll, ${monthWords(shares.latest + "-01")}).`;
   const first = shares.fixed?.[groups.find((g) => shares.fixed?.[g])];
+  if (first?.basis === "by definition") return "Each house’s own household or personal income brackets are read at the same two bands of the electorate: bottom 50% and top 15%.";
   if (first?.basis === "survey") return "Percentages are each group’s share of adults by housing tenure (ABS Survey of Income and Housing, 2019–20; households converted to adults using the 2011 census).";
   return first?.unit === "% of citizens" ? "Percentages are each group’s share of voters, taken as its share of citizens aged 18 and over (2021 census)."
     : "Percentages are each group’s share of voters, taken as its share of adults with a stated education (2021 census).";
@@ -216,10 +223,10 @@ function replayFrames(groups, order, chart) {
 const scaleTop = (chart) => Math.ceil(Math.max(...chart.votes.flatMap((r, p) => r.map((x, i) => x + chart.halfWidths[p][i]))) / 10) * 10;
 
 /* the model's figures for each facet, strongest determinant of voting intention first */
-export function demographicCharts(demographics, shares = null) {
-  const sets = new Map(demographics.tabs.flatMap((tab) => tab.sets.map((st) => [st.id, st])));
+export function demographicCharts(demographics, shares = null, income = null) {
+  const sets = new Map([...demographics.tabs, ...(income ? [income] : [])].flatMap((tab) => tab.sets.map((st) => [st.id, st])));
   const facetGroups = [];
-  const charts = FACETS_SHOWN.map((facet) => {
+  const charts = FACETS_SHOWN.filter((facet) => facet.id !== "income" || income).map((facet) => {
     const groups = facet.groups.map((label) => {
       const g = sets.get(facet.set)?.groups.find((q) => q.label === label);
       if (!g || !partyKeys.every((k) => Number.isFinite(g.v?.[k]) && g.ci?.[k] > 0))
@@ -230,7 +237,7 @@ export function demographicCharts(demographics, shares = null) {
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
     facetGroups.push(groups);
-    const chart = { ...facet, share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    const chart = { ...facet, groups: groups.map((g, i) => g.bare || facet.groups[i]), share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
@@ -397,7 +404,7 @@ function lineFigure(chart, label) {
   return `<figure class="gl" data-line="${data}"><div class="tip" aria-live="polite"></div><svg tabindex="0" role="img" aria-label="Voting intention by ${label.toLowerCase()}, as lines. ${said}. Use the left and right arrow keys to move between ${label.toLowerCase()} groups."></svg></figure>`;
 }
 
-/* The language panel's dumbbell (drawn by the .db script in template-demographics.html): a row per
+/* The two-group panels' dumbbell (drawn by the .db script in template-demographics.html): a row per
    party, the two groups as dots on one scale, widest gap first. A row's dots are joined only when
    the groups clearly differ: the same test as the curves it replaces (apart). */
 export function dumbbellData(chart) {
@@ -456,7 +463,7 @@ function panel(chart, { month, top }) {
   const pc = (x) => (100 * x).toFixed(1) + "%";
   const basisNote = chart.shareBasis ? ` ${chart.shareBasis}` : "";
   const rankNote = basisNote + ` ${label} accounts for ${pc(chart.rankInfo.score)} of the variation in first preferences across the five lanes (95% range ${pc(chart.rankInfo.lo)} to ${pc(chart.rankInfo.hi)}), ${ordinal(chart.rank)} of ${chart.of} demographics.`;
-  const dumbbell = id === "language", dots = id === "education", states = id === "state-territory";
+  const dumbbell = id === "language" || id === "income", dots = id === "education", states = id === "state-territory";
   const lines = id === "generation" || chart.reference ? { polls: chart.polls, n: chart.samples.reduce((a, b) => a + b, 0).toLocaleString("en-AU") } : null;
   // Coordinates in the original ggplot panels, relative to each party heading.
   const axis = 237, track = 458, step = 61;
@@ -512,8 +519,8 @@ const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "Ju
 export const monthWords = (iso) => MONTH_NAMES[+iso.slice(5, 7) - 1] + " " + iso.slice(0, 4);
 const dayWords = (iso) => +iso.slice(8, 10) + " " + monthWords(iso);
 
-export function demographicsMarkup(demographics, asOf, shares = null) {
-  const charts = demographicCharts(demographics, shares);
+export function demographicsMarkup(demographics, asOf, shares = null, income = null) {
+  const charts = demographicCharts(demographics, shares, income);
   /* Both bars start at zero, on one scale for every comparison; the panels' axis runs to 65 unless
      a whisker needs more */
   const scaleMax = Math.ceil(Math.max(...charts.flatMap(chart => chart.votes.flat())) / 10) * 10;

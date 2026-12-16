@@ -195,7 +195,7 @@ export const PAGE_DESC = {
   mood: "Whether Australians think the country is heading the right way, with trust in government, life satisfaction and social cohesion.",
   "public-opinion": "What Australians tell the pollsters beyond their vote, charted across pollsters, with every figure and source.",
   issues: "The issues Australians rank first, and which party they back to handle them.",
-  demographics: "How the federal vote differs by age, gender, education, housing tenure, language and kind of seat.",
+  demographics: "How the federal vote differs by age, gender, education, income, housing tenure, language and kind of seat.",
   "past-cycles": "This federal term's polls set against past terms at the same point.",
   "poll-disagreement": "How far the Australian federal polls sit from one another, against what sampling error alone would leave.",
   "polls-vs-results": "How the final polls compared with Australian federal election results.",
@@ -424,7 +424,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),
             shiftDek: () => (firstShift ? firstShift.dek : "No pair of groups has changed by more than the models’ uncertainty allows for.") },
-    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8"))),
+    markup: { ...demographicsMarkup(mainData.demographics, D.asOf, JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data/group-pop-shares.json"), "utf8")), mainData.demoIncome),
       shiftOptions: () => shiftSets.map((set) => `<optgroup label="${esc(set.label)}">${set.pairs.map((p) => `<option value="${esc(p.id)}">${esc(p.a)} v ${esc(p.b)}</option>`).join("")}</optgroup>`).join(""),
       shiftData: (D0) => JSON.stringify({ asOf: D0.asOf, election: D0.election, terms: D0.terms, events: D0.events, sets: shiftSets }).replace(/</g, "\\u003c") } });
   /* the feedback page (template-feedback.html): a short sunrise over the report form; it prints no data */

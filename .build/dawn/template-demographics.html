@@ -462,7 +462,7 @@ for(const fig of $$('.gl')){
   new ResizeObserver(draw).observe(fig);draw();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 }
-/* ---------- the language panel: a row a party, two dots on one scale ---------- */
+/* ---------- the two-group panels: a row a party, two dots on one scale ---------- */
 for(const fig of $$('.db')){
   const D=JSON.parse(fig.dataset.db),svg=$('svg',fig),tip=$('.tip',fig);
   const VAR={alp:'--alp',lnp:'--lnp',onp:'--on',grn:'--grn',oth:'--oth'},N=D.rows.length;
@@ -542,7 +542,7 @@ for(const fig of $$('.dp')){
         const cy=y0+HR*(1.05+i)+RW/2,y1=cy-RW/2;geo.push({k,i,y:y1,h:RW});
         const on=sel&&sel.k===k&&sel.i===i;
         if(on)s+=`<rect class="dp-row" x="0" y="${y1}" width="${W}" height="${RW}" rx="5"/>`;
-        const sh=D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(phone?'':' of voters'):'';
+        const sh=b.key==='grn'&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'%'+(phone?'':' of voters'):'';
         s+=`<text class="dp-g" x="0" y="${cy+4}">${esc(D.groups[i])}${sh?`<tspan class="dp-sh"> (${sh})</tspan>`:''}</text>`;
         const lo=Math.max(0,v-b.ci[i]);
         s+=`<rect x="${x(lo).toFixed(1)}" y="${(cy-5).toFixed(1)}" width="${(x(v+b.ci[i])-x(lo)).toFixed(1)}" height="10" rx="5" fill="${c}" fill-opacity=".2"/>`;
@@ -599,9 +599,8 @@ for(const fig of $$('.st')){
       const y0=b*(HD+bandH+AX)+b*8,ty=y0+HD,by=ty+bandH;
       D.groups.forEach((g,i)=>{const y=ty+RW*i;
         if(i===sel)s+=`<rect class="st-row" x="0" y="${y+1}" width="${W}" height="${RW-2}" rx="5"/>`;
-        const sh=D.share&&D.share[i]!=null?Math.round(D.share[i])+'% of voters':'';
-        s+=phone&&sh?`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2}">${esc(g)}</text><text class="st-sh" x="0" y="${y+RW/2+10}">${sh}</text>`
-          :`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
+        const sh=!phone&&b===0&&D.share&&D.share[i]!=null?Math.round(D.share[i])+'% of voters':'';
+        s+=`<text class="st-g${i===sel?' st-sel':''}" x="0" y="${y+RW/2+4}">${esc(g)}${sh?`<tspan class="st-sh"> (${sh})</tspan>`:''}</text>`});
       for(let k=0;k<2;k++){const pi=b*2+k,P=D.panels[pi];if(!P)continue;const c=`var(${VAR[P.key]})`;
         s+=`<text class="st-name" x="${x(k,start)}" y="${y0+16}">${esc(P.name)}</text>`;
         for(let v=Math.ceil((start+1)/10)*10;v<=top;v+=10)s+=`<line class="st-grid" x1="${x(k,v)}" x2="${x(k,v)}" y1="${ty}" y2="${by}"/><text class="st-tick" x="${x(k,v)}" y="${by+13}" text-anchor="middle">${v}${v+10>top?'%':''}</text>`;
