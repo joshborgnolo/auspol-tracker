@@ -11,14 +11,14 @@ const built = buildWorriesData(manifest, SRC);
 const at = (ym) => built.waves.find((w) => w.month === ym);
 const issue = (w, scope, key) => w[scope].find((r) => r.issue === key);
 
-assert.equal(manifest.sources.length, 104);
+assert.equal(manifest.sources.length, 105);
 assert.equal(built.unread.length, 0);
-assert.equal(built.waves.length, 97);
+assert.equal(built.waves.length, 98);
 assert.equal(built.coverage.first, "2016-09");
-assert.equal(built.coverage.last, "2026-11");
-assert.equal(built.coverage.wavesWithAustralia, 96);
-assert.equal(built.coverage.australiaObservations, 942);
-assert.equal(built.coverage.globalObservations, 1586);
+assert.equal(built.coverage.last, "2026-12");
+assert.equal(built.coverage.wavesWithAustralia, 97);
+assert.equal(built.coverage.australiaObservations, 943);
+assert.equal(built.coverage.globalObservations, 1600);
 assert.equal(built.question, WORRIES_QUESTION);
 console.log("1. Every cached report reads; full-corpus coverage: OK");
 

@@ -1,5 +1,5 @@
 import { issuesMarkup, issueHeads } from "./issues.mjs";
-import { demographicsMarkup, shiftsData } from "./demographics.mjs";
+import { demographicsMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
 /* The site's front pages, written at the root (the owner's "auspol.html"
    mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
    the design before it moved to /old/), wired to the site's own data.
@@ -315,6 +315,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   if (!font) throw new Error("dawn: assets/fonts has no commissioner-latin face");
   const C = copyFor(D), T = flowTotals(D);
   const notes = { lnp: flowNote(D, "lnp", T.lnp), on: flowNote(D, "on", T.on) };
+  D.groupMenu = subpopulationMenu(mainData.demographics, popShares(), mainData.demoIncome);
   const json = JSON.stringify(D).replace(/</g, "\\u003c");
   let html = fs.readFileSync(path.join(HERE, "template.html"), "utf8");
   const fill = { HIST: histName, GROUPS: groupsName, GHIST: ghUrl, FONT: "/assets/fonts/" + font, asOf: esc(C.asOf), latestPoll: esc(latestPollLine(D)), votesHead: esc(C.votesHead), votesDek: esc(C.votesDek),

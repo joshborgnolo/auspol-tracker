@@ -266,6 +266,23 @@ export function demographicCharts(demographics, shares = null, income = null) {
   return charts.sort((a, b) => a.rank - b.rank);
 }
 
+export function subpopulationMenu(demographics, shares = null, income = null) {
+  const slots = [...demographics.tabs, ...(income ? [income] : [])].flatMap((tab) => tab.sets.map((set) => ({
+    set: set.id, label: tab.label, groups: set.groups.map((group) => group.label),
+  })));
+  const bySet = new Map(slots.map((slot) => [slot.set, slot]));
+  const ranked = demographicCharts(demographics, shares, income);
+  const scored = new Set(ranked.map((chart) => chart.set));
+  return [
+    ...ranked.map((chart) => {
+      const slot = bySet.get(chart.set);
+      return { set: chart.set, label: chart.label,
+        groups: slot?.groups || chart.groups };
+    }),
+    ...slots.filter((slot) => !scored.has(slot.set)),
+  ];
+}
+
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const pct = (v) => v.toFixed(1) + "%";
 /* "the Greens poll" and "Others poll"; each named party "polls" */

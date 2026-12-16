@@ -52,6 +52,20 @@ export const DEFF = 1.6;
 export const WIDE_SD = 0.5;
 export const PARTIES = ["alp", "lnp", "grn", "onp", "oth"];
 
+/* Party ranks from point shares and pair probabilities: a party joins the
+   group above while the chance that group's first is ahead is under 97.5%.
+   The entire group shares its signed rank, including the first-listed party. */
+export function primaryRank(vals, pa) {
+  const ord = vals.map((v, q) => q).sort((a, b) => vals[b] - vals[a]), runs = [];
+  for (const q of ord) {
+    const run = runs[runs.length - 1];
+    if (run && pa(run[0], q) < 0.975) run.push(q); else runs.push([q]);
+  }
+  const out = new Array(vals.length); let pos = 1;
+  for (const run of runs) { for (const q of run) out[q] = run.length > 1 ? -pos : pos; pos += run.length; }
+  return out;
+}
+
 /* ------------------------------------------------------------ small linalg */
 function helmert(K) {
   const B = Array.from({ length: K }, () => new Float64Array(Math.max(0, K - 1)));

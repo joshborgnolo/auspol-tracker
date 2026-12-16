@@ -755,7 +755,8 @@ function filterSelect(cfg) {
     if (cfg.fixedToViewport) {
       const anchor = trigger.getBoundingClientRect();
       pop.style.position = "fixed";
-      pop.style.top = (anchor.bottom + 4) + "px";
+      pop.style.minWidth = "220px";
+      pop.style.top = (anchor.bottom + 6) + "px";
       pop.style.left = anchor.left + "px";
     } else {
       pop.style.position = "absolute";

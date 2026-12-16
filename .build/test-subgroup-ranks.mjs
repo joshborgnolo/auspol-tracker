@@ -3,36 +3,64 @@ import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { primaryRank } from "./newtracker/primary-model.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PK = ["alp", "lnp", "grn", "onp", "oth"];
+const mean = (a) => a.reduce((sum, value) => sum + value, 0) / a.length;
+const pairedChance = (cols, a, b) => {
+  let ahead = 0;
+  for (let i = 0; i < cols[a].length; i++) if (cols[a][i] > cols[b][i]) ahead++;
+  return Math.round(100 * ahead / cols[a].length) / 100;
+};
+
+const cols = PK.map(() => new Float64Array(400));
+for (let i = 0; i < 400; i++) {
+  cols[0][i] = 26.3;
+  cols[1][i] = 16.2;
+  cols[2][i] = i < 389 ? 34.2 : 20;
+  cols[3][i] = 12.5;
+  cols[4][i] = 10.9;
+}
+const tied = primaryRank(cols.map(mean), (a, b) => pairedChance(cols, a, b));
+assert.equal(tied[PK.indexOf("grn")], -1, "a leader whose party runs ahead in fewer than 97.5% of the model draws is marked tied");
+assert.equal(tied[PK.indexOf("alp")], -1, "the other member of the tied pair has the same signed rank");
+assert.equal(tied[PK.indexOf("lnp")], 3, "the next party follows the tied group by group length, exactly as in the national ranking");
+assert.equal(tied[PK.indexOf("onp")], 4, "ties are compared against their group leader, not the immediately preceding party");
+
+for (let i = 0; i < 400; i++) cols[2][i] = 34.2;
+const clear = primaryRank(cols.map(mean), (a, b) => pairedChance(cols, a, b));
+assert.deepEqual(clear, [2, 3, 1, 4, 5], "clear paired-draw leads give ordinary unsigned ranks");
+
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template.html"), "utf8");
 const body = template.match(/function ranks\(i\)\{[\s\S]*?\n\}/);
-assert.ok(body, "the subgroup ranking function is available for verification");
-const PK = ["grn", "lnp", "alp", "onp", "oth"];
-const ctx = vm.createContext({ PK, GX: [0, 1, 2], heroGroup: "Retired", DATA: { rank: [] }, readingAt(group, x) {
-  assert.equal(group, "Retired");
-  return ctx.model[x];
-} });
-ctx.model = {
-  1: {
-    val: { grn: 30, lnp: 20, alp: 20, onp: 15, oth: 5 },
-    ci: { grn: 3, lnp: 7, alp: 5, onp: 6, oth: 4 },
-  },
-  2: {
-    val: { grn: 30, lnp: 10, alp: 5, onp: 2, oth: 1 },
-    ci: { grn: 0.5, lnp: 0.5, alp: 0.5, onp: 0.5, oth: 0.5 },
-  },
-};
+assert.ok(body, "the header's ranking function is available");
+const groups = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-groups.json"), "utf8"));
+const genZ = groups.tabs.flatMap((tab) => tab.sets.flatMap((set) => set.groups)).find((group) => group.label === "Gen Z");
+assert.ok(genZ, "the Gen Z group exists in the model data");
+assert.equal(genZ.ranksNow.length, PK.length, "the live subgroup has a rank for every displayed party");
+assert.equal(genZ.monthly.length, genZ.ranks.length, "each displayed subgroup month has a paired-draw rank behind it");
+
+const ctx = vm.createContext({
+  PK,
+  LAST: 0,
+  GX: [0],
+  ELX: 0,
+  GIDX: { "Gen Z": genZ, Retired: { ranksNow: [-1, 3, -1, -3, -3] } },
+  DATA: { rank: [[-1, 2, 3, -4, 5]] },
+  heroGroup: "Gen Z",
+});
 vm.runInContext(body[0], ctx);
-const ranked = ctx.ranks(1);
-assert.deepEqual(Object.values(ranked).map((p) => p.r), [1, 1, 1, 1, 1], "uncertain subsequent parties retain rank 1 rather than count as confirmed lead gains");
-assert.equal(ranked.grn.eq, false, "a first-place rank alone never carries an equals prefix");
-for (const k of ["lnp", "alp", "onp", "oth"]) assert.equal(ranked[k].eq, true, `${k}: an overlapping confidence interval preserves the tie`);
-const confident = ctx.ranks(2);
-assert.deepEqual(Object.values(confident).map((p) => p.r), [1, 2, 3, 4, 4], "clear interval-separated leaders advance, but adjacent parties with overlapping intervals remain tied");
-assert.ok(Object.values(confident).slice(0, 4).every((p) => !p.eq), "distinct interval-separated leads use plain numeric ranks");
-assert.ok(confident.oth.eq, "the last party's share isn't confidently lower than the one above it");
-ctx.model = { 1: { val: { grn: 25, lnp: 25, alp: 20, onp: 15, oth: 5 }, ci: { grn: 5, lnp: 5, alp: 5, onp: 5, oth: 4 } } };
-const equalShares = ctx.ranks(1);
-assert.ok(!equalShares.grn.eq && equalShares.lnp.eq && equalShares.grn.r === 1 && equalShares.lnp.r === 1, "the lower of two equal top shares gets =1, rather than advancing to rank 2 by list order");
-console.log("PASS: subgroup ranks use estimated leads against one another's 95% intervals, with = ties retained where lead confidence is below 97.5%");
+const actual = ctx.ranks(0);
+for (let j = 0; j < PK.length; j++) {
+  assert.equal(actual[PK[j]].r, Math.abs(genZ.ranksNow[j]), `${PK[j]}: the live rank is the group model's, not an interval approximation`);
+  assert.equal(actual[PK[j]].eq, genZ.ranksNow[j] < 0, `${PK[j]}: the live tie marker preserves the model's signed rank, including a tied first-listed party`);
+}
+ctx.heroGroup = "Retired";
+const tiedExample = ctx.ranks(0);
+assert.ok(tiedExample.grn.eq && tiedExample.alp.eq, "both members of the tied Greens–Labor example display =1, even with Greens first: " + JSON.stringify(tiedExample));
+assert.ok(!tiedExample.lnp.eq && tiedExample.onp.eq && tiedExample.oth.eq, "each tie group's members retain its signed rank");
+ctx.heroGroup = "";
+assert.ok(ctx.ranks(0).alp.eq, "the all-voters view uses its own existing signed rank, including a tied leader");
+console.log("PASS: shared paired-draw primary ranking, subgroup metadata and equal markers on leading and following parties");
+console.log("Gen Z model ranks, party order " + PK.join(", ") + ":", genZ.ranksNow);

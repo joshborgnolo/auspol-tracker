@@ -30,7 +30,7 @@ import { fitSwitch, colOf as swCol, pOf as swP, mean as swMean, quant as swQuant
 import { buildSeries as imBuildSeries, fitFamily as imFit, drawSeries as imDrawSeries, lineMoments as imMoments, salObs as imSalObs, ownObs as imOwnObs, expit as imExpit, quant as imQuant, WIDE_SAL as IM_WIDE_SAL, WIDE_OWN as IM_WIDE_OWN } from "./issue-model.mjs";
 import { buildReadings as buildIssueReadings, ELECTION_DAYS as IM_ELECTION_DAYS } from "./issue-readings.mjs";
 import { fitSpan, gapReading, countReading, nestCats, nestCoords, nestShares, drawMix, makeRng as gsRng } from "./group-span.mjs";
-import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES } from "./primary-model.mjs";
+import { fitPrimary, drawsAt, fitSet as fitGroupSet, anchorFrom, categoriesOf as pmCategories, stepOf as pmStep, softmaxAlr as pmSoftmax, alrOf as pmAlr, unpack as pmUnpack, fitUndecided, PRIM_MISS, mean as pmMean, quant as pmQuant, PARTIES as PM_PARTIES, primaryRank } from "./primary-model.mjs";
 import { stateOf, flowsOf, initChangelog, diffChangelog } from "../changelog.mjs";
 import { readStores as readOneOffStores, buildPublicOpinion, HOUSES as PUBOP_HOUSES } from "./public-opinion.mjs";
 
@@ -7391,6 +7391,14 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
   /* a column's mean and 95% half-width, sorted once */
   const mci = (c) => { const s = Float64Array.from(c).sort(), q = (p) => { const i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.min(lo + 1, s.length - 1)] - s[lo]) * (i - lo); }; return { v: pmMean(c), ci: (q(0.975) - q(0.025)) / 2 }; };
   const sumCols = (cols) => cols.map((c) => (c ? mci(c) : null));
+  /* ranks use the same paired shares as the group's estimates, not its
+     marginal intervals independently combined; a tied group's leader is
+     marked as tied too, exactly as the national primary ranking does. */
+  const rankShares = (cols) => primaryRank(cols.map(pmMean), (a, b) => {
+    let ahead = 0;
+    for (let i = 0; i < cols[a].length; i++) if (cols[a][i] > cols[b][i]) ahead++;
+    return r2(ahead / cols[a].length);
+  });
   const NG = 600;
   const cur = new Map(), hist = new Map(), settings = {}, predErr = [];
   for (const setId of [...new Set(raw.map((r) => r.set))]) {
@@ -7415,7 +7423,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
         if (!gd) return null;
         const cols = PM_PARTIES.map(() => new Float64Array(gd.length));
         for (let i = 0; i < gd.length; i++) { const base = natFn(i), sh = nestShares(base.map((v, k) => v + gd[i][k]), 4); for (let q = 0; q < P; q++) cols[q][i] = 100 * sh[q]; }
-        return Object.fromEntries(PM_PARTIES.map((k, q) => [k, mci(cols[q])]));
+        return { ...Object.fromEntries(PM_PARTIES.map((k, q) => [k, mci(cols[q])])), rank: rankShares(cols) };
       };
       const firstTerm = Math.max(g.first, emDay);
       const nN = natNest.get(t1).length;
@@ -7812,16 +7820,18 @@ function demoBuild(rows, rowsM, setsSpec, allbyYm, ALL, ALL_T, SPARSE, SHARES) {
         label: group,
         v: Object.fromEntries(DEMO_KEYS.map((k) => [k, r1(ALL_T * gm.now[k].v / 100)])),
         ci: Object.fromEntries(DEMO_KEYS.map((k) => [k, r1(gm.now[k].ci)])),
+        ranksNow: gm.now.rank,
         n: win.length, houses: housesIn(rows[key("alp")] || []),
         monthly: gm.monthly.map(({ ym, s }) => {
           const T = total(allbyYm.get(ym) || ALL);
           return [ym, ...DEMO_KEYS.map((k) => r1(T * s[k].v / 100)), ...DEMO_KEYS.map((k) => r1(s[k].ci))];
         }),
+        ranks: gm.monthly.map(({ ym, s }) => [ym, ...s.rank]),
         /* polling day itself (the model's estimate; on the count where the
            count cuts the group), where the line starts – the past term's
            line ends on the same figure – and, where the count cuts the
            group, the polls' shared offset from it each month (muOff) */
-        ...(gm.election ? { el: [...DEMO_KEYS.map((k) => r1(gm.election[k].v)), ...DEMO_KEYS.map((k) => r1(gm.election[k].ci))] } : {}),
+        ...(gm.election ? { el: [...DEMO_KEYS.map((k) => r1(gm.election[k].v)), ...DEMO_KEYS.map((k) => r1(gm.election[k].ci))], elRank: gm.election.rank } : {}),
         ...(gm.muOff ? { mo: gm.muOff } : {}),
         /* the rug's readings (each wave's gap on today's all-voters figure),
            where the count cuts the group moved by today's offset of the
@@ -13053,17 +13063,7 @@ if (!JUR && PRIMM && TPM) {
        two-sided 95% test, the chances read to two places as the site's
        pAhead is); a group of two or more is a tie, ranked from its first
        place. Stored per party in PM_PARTIES order, negative when tied. */
-    const rankOf = (vals, pa) => {
-      const ord = PM_PARTIES.map((k, q) => q).sort((a, b) => vals[b] - vals[a]);
-      const runs = [];
-      for (const q of ord) {
-        const r = runs[runs.length - 1];
-        if (r && pa(r[0], q) < 0.975) r.push(q); else runs.push([q]);
-      }
-      const out = new Array(P); let pos = 1;
-      for (const r of runs) { for (const q of r) out[q] = r.length > 1 ? -pos : pos; pos += r.length; }
-      return out;
-    };
+    const rankOf = (vals, pa) => primaryRank(vals, pa);
     const rank = [rankOf(PM_PARTIES.map((k) => ELECTION[k] ?? 0), (a, b) => ((ELECTION[PM_PARTIES[a]] ?? 0) > (ELECTION[PM_PARTIES[b]] ?? 0) ? 1 : 0))];
     for (const d of weeks) {
       const dr = drawsOf(d), n = dr.length / P, means = [];
@@ -13194,7 +13194,7 @@ if (!JUR && PRIMM && TPM) {
     const groupsOut = demographics && demographics.tabs ? {
       order: demographics.order,
       tabs: [...demographics.tabs, ...(demoIncome ? [demoIncome] : [])].map((t) => ({ id: t.id, label: t.label,
-        sets: t.sets.map((st) => ({ id: st.id, groups: st.groups.map((g) => ({ label: g.label, monthly: g.monthly || [], el: g.el || null })) })) })),
+        sets: t.sets.map((st) => ({ id: st.id, groups: st.groups.map((g) => ({ label: g.label, monthly: g.monthly || [], ranks: g.ranks || [], ranksNow: g.ranksNow || [], el: g.el || null, elRank: g.elRank || null })) })) })),
       counted: { ...((DEMO_STATE_ELECTION || {}).groups || {}), ...((DEMO_LOC_ELECTION || {}).groups || {}) },
       groups: DEMO_GROUPS,
       polls: individualPolls.filter((q) => q.grp && q.grp.v && q.grp.t && !q.grp.sp).map((q) => ({

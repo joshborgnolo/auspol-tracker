@@ -792,7 +792,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     ok(page.includes("get('msg')") && ['name="kind"', 'name="message"', 'name="email"', 'name="_gotcha"'].every((s) => page.includes(s)), "feedback: the form's fields, and ?msg= fills the box");
   }
   ok(/\.menu-shortcut-hint\{display:none/.test(html) && /@media\(min-width:960px\)\{\.menu-shortcut-hint\{display:block\}\}/.test(html), "the shortcut hint appears only on big screens");
-  ok(/if\(i0===0&&iS<=1\)\{const c=EST\[k\]\[0\]\.m;pts\.push\(\{x:ELX,y:c\}\)/.test(html) && /const open=\(c,a,band\)=>c==='lnp'&&cnt0!=null/.test(html), "this term's primary and Labor v Coalition lines open on the 2025 count");
+  ok(/if\(i0===0&&iS<=1\)\{const c=NATIONAL_EST\[k\]\[0\]\.m;pts\.push\(\{x:ELX,y:c\}\)/.test(html) && /const open=\(c,a,band\)=>c==='lnp'&&cnt0!=null/.test(html), "this term's primary and Labor v Coalition lines open on the independent national 2025 count, even with a hero subgroup selected");
   ok(/<clipPath id="\$\{cid\}"><rect x="\$\{ML\}" y="\$\{MT-8\}" width="\$\{PW\}"/.test(html), "lines and bands clip at the plot's edges");
   ok(!html.includes("cursor:crosshair"), "chart hover has no crosshair cursor");
   ok(html.includes('svg .vv{font-family:var(--sans);font-style:normal;fill:var(--mute)}'), "the chart's v separators use upright Commissioner");

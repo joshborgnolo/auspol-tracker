@@ -57,22 +57,28 @@ try {
     const overlayBefore = await page.evaluate(() => {
       const trigger = document.querySelector(".hero-voters .fd-trigger");
       if (trigger.getAttribute("aria-expanded") !== "true") trigger.click();
-      const popup = document.getElementById("hero-grp-sel-pop");
-      const top = popup.getBoundingClientRect().top;
+      const popup = document.getElementById("hero-grp-sel-pop"), rect = popup.getBoundingClientRect(), anchor = trigger.getBoundingClientRect();
       const target = innerHeight;
       document.scrollingElement.scrollTop = target;
-      return { top, target, position: getComputedStyle(popup).position, background: getComputedStyle(popup).backgroundColor };
+      return { top: rect.top, left: rect.left, right: rect.right, menuWidth: rect.width, triggerLeft: anchor.left, triggerRight: anchor.right,
+        target, position: getComputedStyle(popup).position, background: getComputedStyle(popup).backgroundColor };
     });
     await page.waitForFunction(() => scrollY === innerHeight, { timeout: 5000 });
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const overlayAfter = await page.evaluate(() => {
-      const popup = document.getElementById("hero-grp-sel-pop");
-      return { top: popup.getBoundingClientRect().top, position: getComputedStyle(popup).position,
+      const popup = document.getElementById("hero-grp-sel-pop"), rect = popup.getBoundingClientRect();
+      return { top: rect.top, left: rect.left, right: rect.right, position: getComputedStyle(popup).position,
         background: getComputedStyle(popup).backgroundColor, scroll: scrollY };
     });
+    assert.ok(overlayBefore.menuWidth < width, `${width}px: the submenu retains its intrinsic width rather than becoming viewport-wide (${overlayBefore.menuWidth})`);
+    assert.ok(overlayBefore.left >= 0 && overlayBefore.right <= width, `${width}px: the entire submenu is on-screen (${overlayBefore.left}–${overlayBefore.right})`);
+    assert.ok(Math.abs(overlayBefore.left - overlayBefore.triggerLeft) < 1 || Math.abs(overlayBefore.right - overlayBefore.triggerRight) < 1,
+      `${width}px: an edge of the submenu aligns with its selector (${JSON.stringify(overlayBefore)})`);
     assert.equal(overlayBefore.position, "fixed", `${width}px: the opened submenu has a fixed viewport position over the content`);
     assert.equal(overlayAfter.position, "fixed", `${width}px: that position remains fixed while the page scrolls`);
     assert.ok(Math.abs(overlayAfter.top - overlayBefore.top) < 1, `${width}px: text scrolls beneath the submenu instead of carrying it off-screen (${overlayBefore.top} → ${overlayAfter.top})`);
+    assert.ok(Math.abs(overlayAfter.left - overlayBefore.left) < 1 && Math.abs(overlayAfter.right - overlayBefore.right) < 1,
+      `${width}px: the submenu's horizontal position remains anchored as text scrolls underneath`);
     assert.equal(overlayAfter.scroll, overlayBefore.target, `${width}px: the background content really did scroll`);
     assert.equal(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the text behind it remains visible through a transparent popup`);
     await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });

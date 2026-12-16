@@ -1339,7 +1339,7 @@ function primScene(narrow,W=600){
     for(const k of PK){if(pts[k].length<2)continue;if(!long)S.bands.push({color:COLOR(k),pts:pts[k].map(q=>({x:q.x,lo:q.lo,hi:q.hi})),smooth:true});S.lines.push({color:COLOR(k),pts:pts[k],smooth:true,w:primW(k,long),thin:long})}
     if(cnt&&ELX>=x0-1e-6)PK.forEach(k=>{const v=cnt[oi(k)];if(v!=null)S.rings.push({x:ELX,y:v,color:COLOR(k),r:long?3:4.5})});
     if(span<=4.6){const gi=GROUPS.groups.indexOf(GRP);GROUPS.polls.forEach(q=>{const v=q.v[gi];if(!v)return;const x=isoX(q.m);if(x<x0||x>x1)return;const w=nearWeek(x),poll={who:q.h,when:pollWhen({m:q.m,f:q.f}),n:q.n?'n = '+Number(q.n).toLocaleString('en-AU')+' in all':'',k:q.k};
-      PK.forEach((k,j)=>{if(v[j]==null||q.t[j]==null)return;S.dots.push({x,y:EST[k][w].m+(v[j]-q.t[j]),color:COLOR(k),poll,txt:ABBR[k]+' '+f1(v[j])})})})}
+      PK.forEach((k,j)=>{if(v[j]==null||q.t[j]==null)return;S.dots.push({x,y:NATIONAL_EST[k][w].m+(v[j]-q.t[j]),color:COLOR(k),poll,txt:ABBR[k]+' '+f1(v[j])})})})}
     /* a stop a month, keyed rounded but kept exact: mid-month is exact to four places only in February,
        May, August and November, so rounded stops once matched no point in the other months */
     const xs=[...new Map(PK.flatMap(k=>pts[k].map(q=>[q.x.toFixed(4),q.x]))).values()].sort((p,q)=>p-q);
@@ -1348,21 +1348,21 @@ function primScene(narrow,W=600){
     S.ends=order.filter(k=>pts[k].length).map(k=>({color:COLOR(k),y:lastV(k),name:NAME[k],abbr:ABBR[k],v:lastV(k)}));
     S.endX=Math.max(...PK.map(k=>pts[k].length?pts[k][pts[k].length-1].x:-1e9));
   }else if(cur){
-    const src=k=>sub?sub[k]:null,val=(k,i)=>sub?sub[k][i]:EST[k][i];
+    const src=k=>sub?sub[k]:null,val=(k,i)=>sub?sub[k][i]:NATIONAL_EST[k][i];
     const i0=GX.findIndex(gx=>gx>=x0-1e-6),iS=sub?Math.max(1,sub.from):1;
     const last=k=>val(k,LAST).m,order=[...PK].sort((p,q)=>last(q)-last(p));
     for(const k of PK){
       const pts=[],bd=[];
       /* the line opens on the count, as the past terms' lines do (a subset only when its own line starts in week 1) */
-      if(i0===0&&iS<=1){const c=EST[k][0].m;pts.push({x:ELX,y:c});bd.push({x:ELX,lo:c,hi:c})}
+      if(i0===0&&iS<=1){const c=NATIONAL_EST[k][0].m;pts.push({x:ELX,y:c});bd.push({x:ELX,lo:c,hi:c})}
       for(let i=Math.max(iS,i0);i<=LAST;i++){const q=val(k,i);if(!q)continue;pts.push({x:GX[i],y:q.m});bd.push({x:GX[i],lo:q.lo,hi:q.hi})}
       if(!long)S.bands.push({color:COLOR(k),pts:bd,smooth:true});
       S.lines.push({color:COLOR(k),pts:curOnly?pts:smoothNow(pts,smoothSpan(span,W)),smooth:true,w:primW(k,long),thin:long});
-      if(ELX>=x0-1e-6)S.rings.push({x:ELX,y:ANCH[k],color:COLOR(k),r:long?3:4.5});
+      if(ELX>=x0-1e-6)S.rings.push({x:ELX,y:NATIONAL_ANCH[k],color:COLOR(k),r:long?3:4.5});
     }
     if(span<=4.6)POLLS.forEach(p=>{if(!p.p||p.x<x0||p.x>x1||(PVSEL.size&&!PVSEL.has(p.h)))return;const poll={who:p.h,when:pollWhen(p),n:pollN(p,'primary'),k:p.k};PK.forEach((k,j)=>{const v=p.p[j];if(v!=null)S.dots.push({x:p.x,y:v,color:COLOR(k),poll,txt:ABBR[k]+' '+v})})});
     for(let i=Math.max(0,i0);i<=LAST;i++){if(i===0&&ELX<x0-1e-6)continue;if(i>0&&i<iS)continue;const ev=EVENTS.find(e=>Math.abs(e.x-GX[i])<3.5/365);
-      S.stops.push({x:GX[i],label:i===0?'2025 election':fdate(G[i]),sub:i===0?'the count':ev?ev.s:'',items:order.map(k=>{const q=i===0?EST[k][0]:val(k,i);return {color:COLOR(k),y:q.m,v:q.m,ring:i===0}})})}
+      S.stops.push({x:GX[i],label:i===0?'2025 election':fdate(G[i]),sub:i===0?'the count':ev?ev.s:'',items:order.map(k=>{const q=i===0?NATIONAL_EST[k][0]:val(k,i);return {color:COLOR(k),y:q.m,v:q.m,ring:i===0}})})}
     S.ends=order.map(k=>({color:COLOR(k),y:last(k),name:NAME[k],abbr:ABBR[k],v:last(k)}));
     S.endX=NOWX;
   }
@@ -1535,22 +1535,25 @@ const rowOf=Object.fromEntries($$('.pr',pv).map(r=>[r.dataset.k,r]));
 const RV={},DV={},DS={},SB={},RK={};
 PK.forEach(k=>{const r=rowOf[k];RV[k]=$('.pval .rv',r);DV[k]=$('.pd .rv',r);DS[k]=$('.pd .sr',r);SB[k]=$('.pb s',r);RK[k]=$('.rk',r);mkOdo(RV[k],false);mkOdo(DV[k],true);mkRoll(RK[k],[{a:[' ','=']},{a:[...'12345']}])});
 /* each week's ranking (gen-data §13, as the site ranks today): a party ties with the group above while
-   the chance that group's leader is ahead of it is under 97.5%; a tie is shown as =n. A subgroup ranks
-   its own estimates; the national probability-based ranking is used without a subgroup selected. */
+   the chance that group's leader is ahead of it is under 97.5%; a tie is shown as =n. Subgroups use the
+   paired draws from their own model, with the same rule and the same tie marker for a tied leader. */
 function ranks(i){
-  if(!heroGroup)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
-  const selection=readingAt(heroGroup,GX[i]);
-  if(!selection)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
-  const order=PK.filter(k=>selection.val[k]!=null)
-    .sort((a,b)=>selection.val[b]-selection.val[a]);
-  let rank=1;
-  return Object.fromEntries(order.map((k,j)=>{
-    if(!j)return [k,{r:1,eq:false}];
-    const previous=order[j-1],ciPrev=selection.ci[previous],ciHere=selection.ci[k],difference=selection.val[previous]-selection.val[k];
-    const eq=!Number.isFinite(ciPrev)||!Number.isFinite(ciHere)||difference<1.96*Math.hypot(ciPrev,ciHere);
-    if(!eq)rank++;
-    return [k,{r:rank,eq}];
-  }));
+  const national=()=>Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
+  if(!heroGroup)return national();
+  const g=GIDX[heroGroup];let signed=null;
+  if(g){
+    if(i===LAST&&g.ranksNow)signed=g.ranksNow;
+    else if(g.elRank&&Math.abs(GX[i]-ELX)<1e-6)signed=g.elRank;
+    else{
+      let best=Infinity;
+      for(const row of(g.ranks||[])){
+        const d=Math.abs(ymX2(row[0])-GX[i]);
+        if(GX[i]>=ELX&&d<best){best=d;signed=row.slice(1)}
+      }
+    }
+  }
+  if(!signed||signed.length!==PK.length||!signed.every(Number.isFinite))return national();
+  return Object.fromEntries(PK.map((k,j)=>[k,{r:Math.abs(signed[j]),eq:signed[j]<0}]));
 }
 let TEN,LOW,HIGH,THEN,HALF;
 function syncHeroEstimates(){
@@ -1566,8 +1569,13 @@ function applyGroupEstimates(label=heroGroup){
   ANCH={...NATIONAL_ANCH};
   const g=label&&GIDX[label];
   if(g){
-    const selected=readingAt(label,NOWX);
-    if(selected)PK.forEach(k=>{const v=selected.val[k],ci=selected.ci[k]||0;if(v!=null)EST[k][LAST]={m:v,lo:Math.max(0,v-ci),hi:v+ci}});
+    for(let i=0;i<=LAST;i++) {
+      const selected=readingAt(label,GX[i]);
+      if(selected)PK.forEach(k=>{
+        const v=selected.val[k],ci=selected.ci[k]||0;
+        if(v!=null){EST[k][i]={m:v,lo:Math.max(0,v-ci),hi:v+ci};if(i===0)ANCH[k]=v}
+      });
+    }
     const gated=GROUPS.counted[label],oi=GROUPS.order;
     if(gated)PK.forEach(k=>{ANCH[k]=gated[oi.indexOf(k)]??0});
   }

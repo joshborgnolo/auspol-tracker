@@ -6,7 +6,9 @@ const DEFF = 1.6;
 const WIDE_SD = 0.5;
 const PARTIES = ["alp", "lnp", "grn", "onp", "oth"];
 
-/* ------------------------------------------------------------ small linalg */
+/* Party ranks from point shares and pair probabilities: a party joins the
+   group above while the chance that group's first is ahead is under 97.5%.
+   The entire group shares its signed rank, including the first-listed party. */
 function helmert(K) {
   const B = Array.from({ length: K }, () => new Float64Array(Math.max(0, K - 1)));
   for (let k = 1; k < K; k++) { const s = 1 / Math.sqrt(k * (k + 1)); for (let j = 0; j < k; j++) B[j][k - 1] = s; B[k][k - 1] = -k * s; }
