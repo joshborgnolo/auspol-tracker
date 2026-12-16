@@ -414,13 +414,18 @@ function mapHistory(source,cycle){
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
-    (src.approval||[]).forEach((p,i)=>rows.push({...metaFor(p.firm,p.date),
-      k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
-      h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
-      ap:{pm:typeof p.pmNet==='number'?{net:p.pmNet}:null,opp:typeof p.oppNet==='number'?{net:p.oppNet}:null},
-      apMetric:p.metric||'approval',
-      ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
-      historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear}));
+    (src.approval||[]).forEach((p,i)=>{
+      const meta=metaFor(p.firm,p.date);
+      rows.push({...meta,
+        k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
+        h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
+        pub:p.published??meta?.pub??null,
+        ...(p.sources?.length?{sources:p.sources}:{}),
+        ap:{pm:typeof p.pmNet==='number'?{net:p.pmNet}:null,opp:typeof p.oppNet==='number'?{net:p.oppNet}:null},
+        apMetric:p.metric||'approval',
+        ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
+        historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear});
+    });
     (src.direction||[]).forEach((p,i)=>{
       const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
         links=[{k:'release',t:'Direction source',href:p.url},{k:'method',t:'Methodology statement',href:p.methodUrl||meta?.methodUrl},...(meta?.links||[]),{k:'tables',t:'Fieldwork and sample evidence',href:p.sampleUrl}]
@@ -453,7 +458,7 @@ function mapHistory(source,cycle){
         const info=dot[15]||{},key=waveKey(dot[2],dot[0])+'|'+(dot[1]||'')+'|'+(info.id??info.source??''),
           source=/^https:\/\//.test(info.source||'')?info.source:null,
           values=Object.fromEntries((info.parties||['alp','lnp','onp','grn','oth']).map((k,j)=>[k,{g:dot[5+j],share:dot[10+j]}]));
-        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,id:info.id??null,source,groups:{}});
+        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,id:info.id??null,source,published:info.published??null,sources:info.sources||[],groups:{}});
         const w=demWaves.get(key);
         if(w.sample!=null&&dot[3]!=null&&w.sample!==dot[3])w.sample=null;
         w.groups[dim]||={};
@@ -472,7 +477,8 @@ function mapHistory(source,cycle){
       }
       rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,
         ...(links.length?{links}:{}),
-        f:fieldSpan(start,w.date),n:w.sample,
+        f:fieldSpan(start,w.date),n:w.sample,pub:w.published??meta?.pub??null,
+        ...(w.sources.length?{sources:w.sources}:{}),
         historyNote:'Stored common-group shares from this wave’s historical demographic record; some bands are harmonised rather than directly printed. No subgroup sample is supplied here.',
         dem,cycle:cycleYear});
     }

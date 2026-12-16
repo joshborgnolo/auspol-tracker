@@ -325,13 +325,18 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
 // ---- Provisional samples are marked, never false precision ---------------
 {
   const y = A.pollsterTable.find((p) => p.pollster === "YouGov" && p.released === "2026-12-15");
-  assert.equal(y.sample, 1500, "latest YouGov carries the rounded modal sample");
-  assert.ok(y.sampleNotStated && !y.samplePending, "it is explicitly provisional, not pending");
-  assert.equal(y.sampleEff, undefined, "no effective sample has been published yet");
-  assert.equal(A.sampleTxt(y), "~1,500\u00a0D (sample undisclosed)");
+  const raw = JSON.parse(read("data/polls.json")).polls.find((p) => p.pollster === "YouGov" && p.date === "2026-12-15");
+  assert.ok(raw.sample > 0 && raw.sampleEff > 0, "the exact YouGov wave documents both raw and effective samples");
+  assert.equal(y.sample, raw.sample, "latest YouGov carries its disclosed raw sample");
+  assert.equal(y.sampleEff, raw.sampleEff, "the disclosed effective sample reaches the live table");
+  assert.ok(!A.notStated(y) && !y.samplePending, "the disclosed sample is neither provisional nor pending");
+  const base = A.pollBaseOf(y.pollster, undefined, y);
+  assert.equal(A.sampleTxt(y), y.sample.toLocaleString() + (base ? `\u00a0${base}` : ""));
+  assert.equal(A.sampleTxt({ pollster: "YouGov", sample: 1500, sampleNotStated: true }), "~1,500\u00a0D (sample undisclosed)");
   const dawn = JSON.parse(read(".build/newtracker/assets/dawn-polls.json")).polls.find((p) => p.h === "YouGov" && p.d === "2026-12-15");
-  assert.equal(dawn.n, 1500);
-  assert.equal(dawn.eb, "TBC", "the ledger keeps the forthcoming effective sample marked TBC");
+  assert.equal(dawn.n, raw.sample);
+  assert.equal(dawn.se, raw.sampleEff, "the ledger carries the disclosed effective sample");
+  assert.notEqual(dawn.eb, "TBC", "a disclosed effective sample is no longer marked forthcoming");
   const essential = A.pollsterTable.find((p) => p.pollster === "Essential");
   assert.equal(essential.sample, 1010, "Essential keeps its Guardian-confirmed sample");
 }

@@ -1,0 +1,248 @@
+{
+  "rows": [
+    {
+      "firm": "Roy Morgan",
+      "start": "2019-06-22",
+      "end": "2019-06-30",
+      "published": "2019-07-03",
+      "url": "https://www.roymorgan.com/findings/government-confidence-jumps-after-l-np-win-election",
+      "metadata": "2019-07-03",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Essential",
+      "start": "2022-02-16",
+      "end": "2022-02-21",
+      "published": "2022-02-22",
+      "url": "https://essentialreport.com.au/questions/direction-of-australia",
+      "metadata": "2022-02-21T22:22:15+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-03-07",
+      "end": "2022-03-11",
+      "published": "2022-03-28",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-march-2022/",
+      "metadata": "2022-03-27T21:11:50+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-04-12",
+      "end": "2022-04-18",
+      "published": "2022-04-26",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-april-2022/",
+      "metadata": "2022-04-25T22:00:28+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Essential",
+      "start": "2022-04-14",
+      "end": "2022-04-19",
+      "published": "2022-04-19",
+      "url": "https://essentialreport.com.au/questions/direction-of-australia-2",
+      "metadata": "2022-04-19T11:29:09+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Essential",
+      "start": "2022-04-27",
+      "end": "2022-05-02",
+      "published": "2022-05-03",
+      "url": "https://essentialreport.com.au/questions/direction-of-australia-3",
+      "metadata": "2022-05-02T22:28:44+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-05-23",
+      "end": "2022-05-27",
+      "published": "2022-06-08",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-may-2022/",
+      "metadata": "2022-06-07T22:01:24+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-06-23",
+      "end": "2022-06-27",
+      "published": "2022-07-11",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-energy-edition/",
+      "metadata": "2022-07-10T22:00:59+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-08-10",
+      "end": "2022-08-15",
+      "published": "2022-08-30",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-bush-edition/",
+      "metadata": "2022-08-30T03:17:55+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-08-31",
+      "end": "2022-09-05",
+      "published": "2022-09-19",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-victoria-edition/",
+      "metadata": "2022-09-19T07:40:15+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-10-05",
+      "end": "2022-10-10",
+      "published": "2022-10-21",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-october-2022/",
+      "metadata": "2022-10-20T21:00:51+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2022-11-09",
+      "end": "2022-11-15",
+      "published": "2022-11-25",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-november-2022/",
+      "metadata": "2022-11-25T03:56:15+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2023-02-01",
+      "end": "2023-02-06",
+      "published": "2023-02-15",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-february-2023/",
+      "metadata": "2023-02-14T21:00:09+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2023-04-13",
+      "end": "2023-04-18",
+      "published": "2023-04-27",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-april-2023/",
+      "metadata": "2023-04-26T22:00:23+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2023-06-23",
+      "end": "2023-06-28",
+      "published": "2023-07-10",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-june-2023/",
+      "metadata": "2023-07-10T07:32:41+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2023-08-16",
+      "end": "2023-08-21",
+      "published": "2023-08-30",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-august-2023/",
+      "metadata": "2023-08-30T03:55:53+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2023-10-18",
+      "end": "2023-10-23",
+      "published": "2023-11-06",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-october-2023/",
+      "metadata": "2023-11-06T01:28:27+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Roy Morgan",
+      "start": "2023-12-10",
+      "end": "2023-12-10",
+      "published": "2023-12-11",
+      "url": "https://www.roymorgan.com/findings/roy-morgan-poll-on-federal-voting-intention-december-2023",
+      "metadata": "2023-12-11",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2024-02-01",
+      "end": "2024-02-05",
+      "published": "2024-02-14",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-february-2024/",
+      "metadata": "2024-02-14T05:07:08+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2024-04-23",
+      "end": "2024-04-26",
+      "published": "2024-05-08",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-april-2024-summary/",
+      "metadata": "2024-05-08T00:00:37+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2024-07-17",
+      "end": "2024-07-23",
+      "published": "2024-08-01",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-july-2024-summary/",
+      "metadata": "2024-07-31T23:18:28+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2024-09-10",
+      "end": "2024-09-14",
+      "published": "2024-09-26",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-september-2024-summary/",
+      "metadata": "2024-09-26T00:59:07+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2024-10-31",
+      "end": "2024-11-04",
+      "published": "2024-11-14",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-november-2024-summary/",
+      "metadata": "2024-11-13T22:26:56+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2025-01-30",
+      "end": "2025-02-03",
+      "published": "2025-02-13",
+      "url": "https://www.secnewgate.com.au/mood-of-the-nation-february-2025-summary/",
+      "metadata": "2025-02-12T21:15:38+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Roy Morgan",
+      "start": "2025-03-30",
+      "end": "2025-03-30",
+      "published": "2025-03-31",
+      "url": "https://www.roymorgan.com/findings/9856-federal-voting-intention-march-30-2025",
+      "metadata": "2025-03-31",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "SEC Newgate",
+      "start": "2025-04-10",
+      "end": "2025-04-14",
+      "published": "2025-04-29",
+      "url": "https://www.secnewgate.com.au/sec-newgate-mood-of-the-nation-april-2025/",
+      "metadata": "2025-04-28T22:30:57+00:00",
+      "basis": "dated article/report for this wave"
+    },
+    {
+      "firm": "Roy Morgan",
+      "start": "2025-04-27",
+      "end": "2025-04-27",
+      "published": "2025-04-28",
+      "url": "https://www.roymorgan.com/findings/9877-federal-voting-intention-april-28-2025",
+      "metadata": "2025-04-28",
+      "basis": "dated article/report for this wave"
+    }
+  ],
+  "schemaVersion": 1
+}

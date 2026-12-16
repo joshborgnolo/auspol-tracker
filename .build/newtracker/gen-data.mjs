@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { writeAtomic } from "../atomic-write.mjs";
+import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
 import { impliedAlp2pp as impliedAlp2ppFed, makeImpliedAlp2pp, FLOW as FLOW_FED, FLOW_3CNR, FLOW_TABLE as FLOW_TABLE_FED, FLOW_LEF, FLOW_ERAS, impliedLefAlp2pp, FP_ON, FP_ON_BAND, FLOW_HISTORY, FLOW_HISTORY_SENATE, FLOW_HISTORY_SENATE_ON, FLOW_HISTORY_SENATE_CON, FLOW_HISTORY_NSW_LC, FLOW_HISTORY_NSW_LC_ON, FLOW_HISTORY_NSW_LC_CON } from "./flows.mjs";
 import { bonhamReplica } from "./bonham-replica.mjs";
 import { kalmanRun, kalmanFit } from "./kalman.mjs";
@@ -11917,6 +11918,10 @@ for (const c of CYC_META) {
       ...(r.dateApprox ? { dateApprox: r.dateApprox } : {}),
     })),
   };
+}
+if (!JUR) {
+  const enriched = applyHistoricalPublicationDates(cycleSource);
+  Object.assign(cycleSource, enriched.source);
 }
 
 /* ---- 8v. the vote charts' history: past terms drawn through the counts ----

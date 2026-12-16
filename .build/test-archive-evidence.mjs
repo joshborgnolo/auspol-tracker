@@ -46,8 +46,10 @@ ${subgroupSizeSource}
 n;`, { input });
 assert.equal(JSON.stringify(subgroupSizes({ sample: null, sampleEff: null, samplePending: true })), JSON.stringify([null, null]), "pending samples cannot manufacture numerical subgroup sizes");
 assert.equal(JSON.stringify(subgroupSizes({ sample: null, sampleEff: null })), JSON.stringify([null, null]), "an undisclosed sample does not fall back to 1,200");
-assert.equal(latestYouGov.n, 1500, "the latest YouGov sample is explicitly disclosed upstream");
-assert.equal(JSON.stringify(subgroupSizes({ sample: latestYouGov.n })), JSON.stringify([600, 900]), "a disclosed whole-wave sample still permits estimated subgroup sizes");
+const rawYouGov = readJson("data/polls.json").polls.find((p) => p.pollster === "YouGov" && p.date === "2026-12-15");
+assert(rawYouGov.sample > 0, "the latest YouGov sample is explicitly disclosed upstream");
+assert.equal(latestYouGov.n, rawYouGov.sample, "the rendered sample matches the canonical wave record");
+assert.equal(JSON.stringify(subgroupSizes({ sample: latestYouGov.n })), JSON.stringify([Math.round(latestYouGov.n * 0.4), Math.round(latestYouGov.n * 0.6)]), "a disclosed whole-wave sample still permits estimated subgroup sizes");
 const knownSample = dawn.polls.find((p) => p.h === "Essential" && p.n > 0 && p.grp?.n?.some((n) => n > 0));
 assert(knownSample, "disclosed whole-wave samples still permit documented approximate subgroup sizes");
 

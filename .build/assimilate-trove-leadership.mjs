@@ -37,11 +37,11 @@ function csvRows(file) {
   });
 }
 
-export function plannedTroveApproval(input) {
+export function plannedTroveApproval(input, includePublications = false) {
   const { failures, cycleExcludedKeys } = buildLeadership({ write: false });
   assert.deepEqual(failures, [], "raw Trove leadership stores are not current");
   const excluded = new Set(cycleExcludedKeys);
-  const candidates = new Map();
+  const candidates = new Map(), publications = new Map();
   const skipped = { preCycle: 0, measureOrBase: 0, incomplete: 0, rawOnlyCollision: 0, unknownHouse: 0, ineligiblePpm: 0, identicalPpm: 0, cycleExcluded: 0 };
   for (const row of csvRows("data/trove-leader-approval.csv")) {
     if (excluded.has(cycleExclusionKey("approval", row))) { skipped.cycleExcluded++; continue; }
@@ -59,6 +59,10 @@ export function plannedTroveApproval(input) {
     assert(Number.isFinite(net), `${key}: invalid net rating`);
     assert.equal(wave[field], null, `${key}: duplicate ${field}`);
     wave[field] = net;
+    if (includePublications && row.article_id) {
+      const publicationKey = `${row.date}|${firm}`;
+      publications.set(publicationKey, [...(publications.get(publicationKey) || []), { role: row.role, articleId: row.article_id, url: row.url }]);
+    }
     candidates.set(key, wave);
   }
   for (const row of csvRows("data/trove-preferred-pm.csv")) {
@@ -83,9 +87,13 @@ export function plannedTroveApproval(input) {
     assert.equal(wave.oppPpm, null, `${key}: duplicate oppPpm`);
     wave.pmPpm = pm;
     wave.oppPpm = opp;
+    if (includePublications && row.article_id) {
+      const publicationKey = `${row.date}|${firm}`;
+      publications.set(publicationKey, [...(publications.get(publicationKey) || []), { role: "ppm", articleId: row.article_id, url: row.url }]);
+    }
     candidates.set(key, wave);
   }
-  return { candidates, skipped };
+  return { candidates, skipped, ...(includePublications ? { publications } : {}) };
 }
 
 export function assimilateTroveApproval(input, planned = plannedTroveApproval()) {
