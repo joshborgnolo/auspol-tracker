@@ -126,6 +126,21 @@ try {
   }, rangeOnly.k);
   const ledger = await facetPage.evaluate(() => [...document.querySelectorAll(".det details summary")].filter((el) => el.textContent === "Seats").length);
   assert.equal(ledger, 1, "the opened poll carries one dedicated Seats ledger section");
+  for (const width of [1280, 390]) {
+    await facetPage.setViewport({ width, height: 900 });
+    await facetPage.$eval("#intervals", (el) => { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); });
+    const ranges = await facetPage.$$eval("tr.poll td.value", (cells) => cells.map((cell) => {
+      const em = cell.querySelector("em");
+      if (!em || getComputedStyle(em).display === "none") return null;
+      const cellBox = cell.getBoundingClientRect(), ciBox = em.getBoundingClientRect();
+      return { difference: Math.abs((ciBox.left + ciBox.width / 2) - (cellBox.left + cellBox.width / 2)), align: getComputedStyle(em).textAlign };
+    }).filter(Boolean));
+    assert.ok(ranges.length, `${width}px: visible intervals exist for the centring check`);
+    for (const range of ranges) {
+      assert.equal(range.align, "center", `${width}px: the interval is centred beneath the figure`);
+      assert.ok(range.difference < 1, `${width}px: the interval shares the figure cell's centre (${range.difference.toFixed(2)}px away)`);
+    }
+  }
   await facetPage.close();
   console.log("PASS: Seats facet order, primary-style party cells, dedicated ledger section, and range/median-aware composition charts");
 } finally {
