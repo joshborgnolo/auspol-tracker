@@ -42,8 +42,8 @@ assert.ok(first.leaner >= 1, "cached Newspoll statements stamp their leaner-excl
 const stamped = JSON.parse(readFileSync(out, "utf8"));
 assert.equal(stamped.polls.find((p) => p.pollster === "Newspoll" && p.date === "2026-11-19").undecidedLeaner, 6, "the first APC statement supersedes the release chart's figure");
 const latest = stamped.polls.filter((p) => p.pollster === "Newspoll" && p.sampleEff != null).sort((a, b) => b.date.localeCompare(a.date))[0];
-assert.equal(latest.date, "2026-10-29");
-assert.equal(latest.undecidedLeaner, 5);
+assert.equal(latest.date, "2026-12-10");
+assert.equal(latest.undecidedLeaner, 4);
 const beforeSecondRun = readFileSync(out, "utf8");
 assert.equal(run().changed, false, "the second cached backfill is a no-op");
 assert.equal(readFileSync(out, "utf8"), beforeSecondRun, "and leaves the data file byte-identical");

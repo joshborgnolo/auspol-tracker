@@ -21767,6 +21767,88 @@
    }
   },
   {
+   "pollster": "RedBridge/Accent",
+   "date": "2026-12-03",
+   "dateStart": "2026-11-23",
+   "sample": 3007,
+   "sampleEff": null,
+   "source": "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l",
+   "read": "published chart",
+   "question": "best able to handle key issues",
+   "options": [
+    "alp",
+    "lnp",
+    "onp",
+    "grn",
+    "oth"
+   ],
+   "issues": {
+    "col": {
+     "alp": 19,
+     "lnp": 26,
+     "onp": 19,
+     "grn": 9,
+     "oth": 27
+    },
+    "health": {
+     "alp": 26,
+     "lnp": 21,
+     "onp": 14,
+     "grn": 11,
+     "oth": 28
+    },
+    "housing": {
+     "alp": 18,
+     "lnp": 21,
+     "onp": 19,
+     "grn": 10,
+     "oth": 32
+    },
+    "crime": {
+     "alp": 17,
+     "lnp": 23,
+     "onp": 24,
+     "grn": 6,
+     "oth": 30
+    },
+    "immigration": {
+     "alp": 17,
+     "lnp": 16,
+     "onp": 38,
+     "grn": 7,
+     "oth": 22
+    },
+    "economy": {
+     "alp": 19,
+     "lnp": 31,
+     "onp": 15,
+     "grn": 8,
+     "oth": 27
+    },
+    "climate": {
+     "alp": 15,
+     "lnp": 12,
+     "onp": 13,
+     "grn": 28,
+     "oth": 32
+    },
+    "tax": {
+     "alp": 19,
+     "lnp": 27,
+     "onp": 16,
+     "grn": 8,
+     "oth": 30
+    },
+    "security": {
+     "alp": 21,
+     "lnp": 26,
+     "onp": 19,
+     "grn": 5,
+     "oth": 29
+    }
+   }
+  },
+  {
    "pollster": "Resolve",
    "date": "2026-12-05",
    "dateStart": "2026-12-01",

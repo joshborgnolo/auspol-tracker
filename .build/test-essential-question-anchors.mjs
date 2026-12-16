@@ -8,7 +8,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { questionAnchorFromRows } from "./extract-essential-report.mjs";
+import { questionAnchorFromRows, questionPostsNeedingAnchor } from "./extract-essential-report.mjs";
 import { themeOf } from "./newtracker/adhoc-themes.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -46,9 +46,13 @@ function runBuilder(index, expectedExit, outPath = path.join(tmp, `store-${expec
 }
 
 try {
-  assert.equal(source.latestReportDate, "2026-11-24");
+  assert.equal(source.latestReportDate, "2026-12-15");
   assert.deepEqual(source.questionPosts.map((p) => p.id), [2467, 2468, 2469, 2470, 2471, 2472, 2473, 2474, 2475, 2476]);
   assert.equal(source.questionPosts.reduce((n, p) => n + p.datasets.length, 0), 43, "the real release has exactly 43 extracted dataset ids");
+  assert.deepEqual(questionPostsNeedingAnchor([
+    { id: 2, date: "2026-12-14T01:00" },
+    { id: 1, date: "2026-12-15T01:00" },
+  ], { date: "2026-12-15T05:00" }).map((p) => p.id), [1], "a same-day report never wipes question-only anchors");
 
   // Pure extractor coverage: WP metadata and chart-derived dataset/question
   // ids survive normalisation exactly, and no chart figures can enter it.

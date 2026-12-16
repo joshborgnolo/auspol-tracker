@@ -198,8 +198,11 @@ for (const [date, m] of [...seen.entries()].sort()) {
     else salienceGroups.push(base(p, { issues: g }));
   }
 }
-// a RedBridge wave read nowhere at all: pending until its report is cached
-for (const p of rbRows) if (!seen.has(p.date)) pending.push(`${RB}|${p.date}: no report cached for the wave and no later report reprints it`);
+// A canonical Accent report is pending unless the AFR's ownership chart has
+// already been verified and hand-filed below for that wave.
+const HAND_OWNERSHIP_DATES = new Set(["2026-12-03"]);
+for (const p of rbRows)
+  if (!seen.has(p.date) && !HAND_OWNERSHIP_DATES.has(p.date)) pending.push(`${RB}|${p.date}: no report cached for the wave and no later report reprints it`);
 
 /* RedBridge/Accent's November 2025 wave (fieldwork 7–13 Nov, AFR 16 Nov) –
    older than FIRST_RB and the canonical Accent report for it was never
@@ -223,6 +226,26 @@ for (const p of rbRows) if (!seen.has(p.date)) pending.push(`${RB}|${p.date}: no
       immigration: { alp: 20, lnp: 19, onp: 27, grn: 4,  equal: 8,  none: 10, unsure: 12 },
       climate:     { alp: 18, lnp: 11, onp: 9,  grn: 27, equal: 11, none: 12, unsure: 12 },
       security:    { alp: 27, lnp: 25, onp: 12, grn: 2,  equal: 12, none: 8,  unsure: 13 },
+    } }));
+}
+
+/* The AFR's 6 Dec 2026 chart publishes all nine ownership rows before the
+   corresponding canonical Accent report is cached. It offers a distinct
+   Other response (mapped to oth), not the three-way tail above. */
+{
+  const p = rowOf(RB, "2026-12-03");
+  if (p) ownership.push(base(p, { read: "published chart", question: "best able to handle key issues",
+    options: ["alp", "lnp", "onp", "grn", "oth"],
+    issues: {
+      col:         { alp: 19, lnp: 26, onp: 19, grn: 9,  oth: 27 },
+      health:      { alp: 26, lnp: 21, onp: 14, grn: 11, oth: 28 },
+      housing:     { alp: 18, lnp: 21, onp: 19, grn: 10, oth: 32 },
+      crime:       { alp: 17, lnp: 23, onp: 24, grn: 6,  oth: 30 },
+      immigration: { alp: 17, lnp: 16, onp: 38, grn: 7,  oth: 22 },
+      economy:     { alp: 19, lnp: 31, onp: 15, grn: 8,  oth: 27 },
+      climate:     { alp: 15, lnp: 12, onp: 13, grn: 28, oth: 32 },
+      tax:         { alp: 19, lnp: 27, onp: 16, grn: 8,  oth: 30 },
+      security:    { alp: 21, lnp: 26, onp: 19, grn: 5,  oth: 29 },
     } }));
 }
 

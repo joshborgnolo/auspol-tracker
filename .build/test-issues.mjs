@@ -87,6 +87,20 @@ for (let i = 1; i < byDate.length; i++) {
 }
 assert.ok(compared >= 50, `the cached reports reprint enough waves to compare (${compared})`);
 
+// ---- AFR-only ownership chart, 6 December 2026 ----------------------------------
+{
+  const issues = JSON.parse(fs.readFileSync("data/issues.json", "utf8"));
+  const row = issues.ownership.find((w) => w.pollster === "RedBridge/Accent" && w.date === "2026-12-03");
+  assert.ok(row, "the AFR's December ownership table is filed before Accent posts its report");
+  assert.deepEqual(Object.keys(row.issues).sort(), ["climate", "col", "crime", "economy", "health", "housing", "immigration", "security", "tax"].sort());
+  assert.deepEqual(row.options, ["alp", "lnp", "onp", "grn", "oth"], "AFR's five printed response categories, including Other");
+  assert.deepEqual(row.issues.col, { alp: 19, lnp: 26, onp: 19, grn: 9, oth: 27 });
+  assert.deepEqual(row.issues.security, { alp: 21, lnp: 26, onp: 19, grn: 5, oth: 29 });
+  for (const [k, sh] of Object.entries(row.issues)) assert.equal(ownershipProblem(sh), null, `December ${k} sums to 100`);
+  assert.deepEqual([row.dateStart, row.sample, row.read, row.source],
+    ["2026-11-23", 3007, "published chart", "https://www.afr.com/politics/federal/labor-hits-record-low-as-voters-warm-to-angus-taylor-20261206-p61k5l"]);
+}
+
 // ---- labels ---------------------------------------------------------------------
 assert.equal(rbIssue("The rate of immigration"), "immigration");
 assert.equal(rbIssue("immigration"), "immigration");

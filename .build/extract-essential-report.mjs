@@ -467,9 +467,13 @@ export function questionAnchorFromRows(post, rows) {
   };
 }
 
-function questionPostsNeedingAnchor(questions, latestReport) {
+export function questionPostsNeedingAnchor(questions, latestReport) {
   const reportDay = latestReport?.date?.slice(0, 10) || "";
-  return questions.filter((q) => q.date?.slice(0, 10) > reportDay)
+  // A question-only release and the full report can share a publication day.
+  // Keep the question's own anchors for its own datasets: the later wave's
+  // report is not evidence for them, and excluding same-day posts erases all
+  // ten December anchors when the December report catches up.
+  return questions.filter((q) => q.date?.slice(0, 10) >= reportDay)
     .sort((a, b) => a.id - b.id);
 }
 

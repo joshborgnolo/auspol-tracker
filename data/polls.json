@@ -7008,6 +7008,7 @@
       "pollster": "Newspoll",
       "client": "The Australian",
       "sample": 1232,
+      "sampleEff": 988,
       "alp": 25,
       "lnp": 26,
       "grn": 15,
@@ -7018,7 +7019,7 @@
       "tpp_lnp": null,
       "undecidedLeaner": 4,
       "url": "https://www.theaustralian.com.au/nation/politics/newspoll-anthony-albaneses-labor-hits-record-low-as-coalition-begins-major-comeback/news-story/69e925497ccdb0ac99f8d89446681fa6",
-      "methodUrl": "https://pyxispolling.com/api.php/images/document/29726687/NewspollMethodologyStatement7December2026byPyxis-_E28YdSnDfExtzjVn4gjRg.pdf"
+      "methodUrl": "https://pyxispolling.com/api.php/images/document/29816170/NewspollMethodologyStatement14December2026byPyxis-cO9j8XRaluGyEynnHdG3_w.pdf"
     },
     {
       "date": "2026-12-13",

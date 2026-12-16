@@ -380,7 +380,18 @@ async function legNewspoll(needs) {
    link target – same shape YouGov uses. Slug dates are publication dates;
    matched within ±7 days of a row's publication, mirroring legNewspoll. */
 async function legNewspollLinks(needDates) {
-  return (await pyxisStatements()).filter((s) => needDates.some((d) => Math.abs(ddays(d, s.when)) <= 7));
+  const out = [];
+  const candidates = (await pyxisStatements()).filter((s) => needDates.some((d) => Math.abs(ddays(d, s.when)) <= 7));
+  for (const s of candidates) {
+    let rec;
+    try { rec = await parsePdfAt(s.href, "newspoll-" + s.when); }
+    catch (e) { console.log("  warn: " + s.href + ": " + e.message); continue; }
+    // Slug dates alone can select a same-week state poll. Keep the parsed
+    // fieldwork end on the candidate so the row matcher can reject it.
+    if (rec?.end) out.push({ ...rec, href: s.href, when: s.when });
+    else console.log("  warn: no fieldwork end in " + s.href);
+  }
+  return out;
 }
 
 /* Accent/RedBridge methodUrl leg: the wave's project page on
@@ -813,7 +824,7 @@ for (const p of D.polls) {
         .map((r) => r.href))]
     : p.pollster === "Newspoll"
     ? [...new Set(npLinks
-        .filter((l) => Math.abs(ddays(l.when, (p.published || p.date).slice(0, 10))) <= 7)
+        .filter((l) => Math.abs(ddays(l.end, p.date)) <= 1 && Math.abs(ddays(l.when, (p.published || p.date).slice(0, 10))) <= 7)
         .map((l) => l.href))]
     : p.pollster.startsWith("RedBridge/Accent")
     ? [...new Set(accentLinks.filter((l) => l.date === p.date).map((l) => l.href))]

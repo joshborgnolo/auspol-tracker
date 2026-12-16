@@ -112,7 +112,7 @@ Statement randomisation
 
 
 
-Page 2 / 16
+Page 2 / 20
                                                                           Effective
   Publication   Fieldwork    Fieldwork   Target     Sample   Weighting                Margin
                                                                           Sample
@@ -169,7 +169,7 @@ Page 2 / 16
 
 
 
-Page 3 / 16
+Page 3 / 20
                                                                           Effective
   Publication   Fieldwork    Fieldwork   Target     Sample   Weighting                Margin
                                                                           Sample
@@ -219,7 +219,7 @@ Page 3 / 16
 
 
 
-Page 4 / 16
+Page 4 / 20
                                                                           Effective
   Publication   Fieldwork    Fieldwork   Target     Sample   Weighting                Margin
                                                                           Sample
@@ -273,7 +273,7 @@ Page 4 / 16
 
 
 
-Page 5 / 16
+Page 5 / 20
                                                                           Effective
   Publication   Fieldwork    Fieldwork   Target     Sample   Weighting                Margin
                                                                           Sample
@@ -329,7 +329,7 @@ Page 5 / 16
 
 
 
-Page 6 / 16
+Page 6 / 20
                                                                           Effective
   Publication   Fieldwork    Fieldwork   Target     Sample   Weighting                Margin
                                                                           Sample
@@ -385,14 +385,17 @@ Page 6 / 16
 
 
 
-Page 7 / 16
-   25-Nov-26       18-Nov-26      23-Nov-26       National   1,017   78%   793   ±3.5%
+Page 7 / 20
+   25-Nov-26        18-Nov-26     23-Nov-26      National   1,017   78%   793   ±3.5%
+
+   16-Dec-26        9-Dec-26      14-Dec-26      National   1,010   79%   799   ±3.5%
 
 
 
 
-Questionnaire Content (18 November 2026)
+Questionnaire Content (16 December 2026)
 
+SCREENERS (CONSISTENT FOR EACH WAVE)
 
 ASK ALL
 D1.   What is your gender?
@@ -402,6 +405,7 @@ D1.   What is your gender?
          1. Male
          2. Female
          3. Other
+
 
 
 D2.      What is your age?
@@ -424,15 +428,21 @@ D2.      What is your age?
          14. 75 and over
 
 
+
 D3.      In which one of the following areas do you live?
 
          SINGLE RESPONSE
 
-         1. Sydney
-         2. NSW other than Sydney
-         3. Melbourne
-         4. Victoria other than Melbourne
-         5. Brisbane
+         1.   Sydney
+         2.   NSW other than Sydney
+         3.   Melbourne
+         4.   Victoria other than Melbourne
+
+
+
+
+Page 8 / 20
+         5. Brisbane
          6. Queensland other than Brisbane
          7. Adelaide
          8. South Australia other than Adelaide
@@ -441,18 +451,16 @@ D3.      In which one of the following areas do you live?
          11. Hobart
          12. Tasmania other than Hobart
          13. Darwin
-
-
-
-Page 8 / 16
-         14. Northern Territory other than Darwin
+         14. Northern Territory other than Darwin
          15. Australian Capital Territory
          16. Other [TERMINATE]
+
 
 
 D4.      What is your postcode?
 
          4-DIGIT OPEN-BOX. VALIDATE POSTCODES BASED ON D3
+
 
 
 
@@ -470,6 +478,7 @@ D12.     And which of the following best describes the type of household you cur
          9. Other
 
 
+
 D14. What is the highest level of education you have attained?
       SINGLE RESPONSE
 
@@ -484,28 +493,29 @@ D14. What is the highest level of education you have attained?
          9.   I prefer not to answer
 
 
+
 Q41.     Are you enrolled to vote in the next Australian federal election?
 
-         SINGLE RESPONSE
+
+
+Page 9 / 20
+SINGLE RESPONSE
 
          1. Yes
          2. No, but will be come 2028
          3. No, and won’t be come 2028
 
 
+
 ASK IF Q41=1
 Q43. Did you vote in the May 2025 federal election, or were you unable to do so for some reason?
 
-         SINGLE RESPONSE
+SINGLE RESPONSE
 
          1. Yes, voted
          2. No, unable to
+         3. Not enrolled to vote
 
-
-
-
-Page 9 / 16
-         3. Not enrolled to vote
 
 
 ASK IF Q41=1 or 2
@@ -528,6 +538,7 @@ Q21. If a federal election was held tomorrow, to which party would you give your
 
 
 
+
 ASK IF Q21=1-9
 Q22. And how likely are you to change your vote between now and the next federal election?
 
@@ -539,7 +550,10 @@ Q22. And how likely are you to change your vote between now and the next federal
          4.    Very likely to change
 
 
-ASK IF Q21=10
+
+
+Page 10 / 20
+ASK IF Q21=10
 Q23. Well which party are you currently leaning towards?
 
          SINGLE RESPONSE. STATEMENTS 7 & 8 TO REMAIN AT BOTTOM OF LIST RANDOMISE
@@ -557,19 +571,19 @@ Q23. Well which party are you currently leaning towards?
          10. Don’t know
 
 
+
+
 ASK IF Q21=6-9 OR Q23=6-9
 Q24. Following your first preference vote, which of the following would you preference higher in the House
        of Representatives (Lower House)?
 
-
-
-
-Page 10 / 16
-         SINGLE RESPONSE. RANDOMISE 1 & 2
+         SINGLE RESPONSE. RANDOMISE 1 & 2
 
          1. Labor
          2. Liberal/National Coalition
          3. Unsure
+
+
 
 ASK IF Q21=2/3/4/5/6/9 OR Q23=2/3/4/5/6/9
 Q24B. Following your first preference vote, which of the following would you preference higher in the House
@@ -582,6 +596,7 @@ Q24B. Following your first preference vote, which of the following would you pre
                3. Unsure
 
 
+
 ASK IF Q41=1 or 2
 Q26. If a state election was held tomorrow, to which party would you give your first preference vote in the
        Legislative Assembly / House of Assembly (Lower House)?
@@ -590,7 +605,11 @@ Q26. If a state election was held tomorrow, to which party would you give your f
          STATEMENTS 1 & 2/3/4
 
          1. Labor [SHOW FOR ALL]
-         2. Liberal/National (Only show in NSW, VIC and QLD)
+
+
+
+Page 11 / 20
+         2. Liberal/National (Only show in NSW, VIC and QLD)
          3. Liberal (Only show in SA, WA, TAS and ACT)
          4. Country Liberal (Only show in NT)
          5. Greens [SHOW FOR ALL]
@@ -598,6 +617,7 @@ Q26. If a state election was held tomorrow, to which party would you give your f
          19. Independent [SHOW FOR ALL]
          20. Other party [SHOW FOR ALL]
          21. Don’t know [SHOW FOR ALL]
+
 
 
 ASK IF Q43=1
@@ -620,9 +640,7 @@ Q17. At the most recent Federal election (held on 3 May 2025), to which party di
 
 
 
-
-Page 11 / 16
-PAGE BREAK
+PAGE BREAK
 ASK ALL
 Q37. Do you approve or disapprove of the job Anthony Albanese is doing as Prime Minister?
 
@@ -639,11 +657,17 @@ Q56. Do you approve or disapprove of the job Angus Taylor is doing as Opposition
 
          SINGLE RESPONSE
 
-         1.    Strongly approve
-         2.    Approve
-         3.    Disapprove
-         4.    Strongly disapprove
-         5.    Don’t know
+         1. Strongly approve
+         2. Approve
+         3. Disapprove
+
+
+
+Page 12 / 20
+         4. Strongly disapprove
+         5. Don’t know
+
+
 
 PAGE BREAK
 Q57. Do you approve or disapprove of the job Pauline Hanson is doing as Leader of One Nation?
@@ -657,6 +681,8 @@ Q57. Do you approve or disapprove of the job Pauline Hanson is doing as Leader o
                5.   Don’t know
 
 
+
+
 PAGE BREAK
 E563. In general, would you say that Australia is heading in the right direction or on the wrong track?
 
@@ -667,6 +693,7 @@ E563. In general, would you say that Australia is heading in the right direction
          3. Unsure
 
 
+
 ASK IF CODE 1 SELECTED AT E563
 
 E563A. Why do you think that Australia is heading in the right direction?
@@ -674,154 +701,237 @@ E563A. Why do you think that Australia is heading in the right direction?
 OPEN ENDED
 
 
-
-
-Page 12 / 16
-ASK IF CODE 2 SELECTED AT E563
+ASK IF CODE 2 SELECTED AT E563
 
 E563B. Why do you think that Australia is heading in the wrong direction?
 
 OPEN ENDED
 
+Thinking about the last 12 months, has it been a good or bad year for each of the following?
 
-E46. Do you believe that there is fairly conclusive evidence that climate change is happening and caused by
-human activity or do you believe that the evidence is still not in and we may just be witnessing a normal
-fluctuation in the earth’s climate which happens from time to time?
-
-
-         SINGLE RESPONSE. RANDOMISE STATEMENTS 1 & 2. ANCHOR STATEMENT 3.
-
-         1. Climate change is happening and is caused by human activity
-         2. We are just witnessing a normal fluctuation in the earth’s climate
-         3. Don’t know
+         a.    Very good
+         b.    Good
+         c.    Neither good, nor bad
+         d.    Bad
+         e.    Very bad
+         f.    Don’t know
 
 
 
-E47. As far as you know, do you think Australia is doing enough, not enough or too much to address climate
-change?
+
+Page 13 / 20
+         SINGLE RESPONSE PER STATEMENT. RANDOMISE STATEMENTS
+
+         1.    The Australian economy
+         2.    Large companies and corporations
+         3.    Small businesses
+         4.    Your personal financial situation
+         5.    You and your family overall
+         6.    The planet
+         7.    Australia in general
+         8.    Workers
 
 
-         SINGLE RESPONSE
+E551.    Thinking back to how you felt at the beginning of 2026, which of the following is closest to your view:
 
-         1.    Not doing enough
-         2.    Doing enough
-         3.    Doing too much
+         SINGLE RESPONSE. RANOMDISE 1 & 2
+
+         1.    2026 ended up being better than I expected
+         2.    2026 ended up being worse than I expected
+         3.    2026 ended up as I expected
+         4.    Prefer not to say
+
+
+E663.    Overall, do you think that 2027 will be a better or worse year for Australia than 2026?
+
+         SINGLE RESPONSE. RANOMDISE 1 & 2
+
+         1.    Better
+         2.    Worse
+         3.    No difference
+         4.    Unsure
+
+E1003. Do you want the federal government to move quicker, slower, or at about the same pace to address
+the following issues?
+
+    1.   Move much quicker
+    2.   Move a little quicker
+    3.   Move at about the same pace
+    4.   Move a little slower
+    5.   Move much slower
+
+SINGLE RESPONSE PER STATEMENT. RANDOMISE STATEMENTS
+
+    a.   Building homes
+    b.   Developing renewables
+    c.   Improving health services
+    d.   Making childcare cheaper
+    e.   Regulating technology and AI
+
+E1215. Some AI companies are working towards AI systems that can design and build more advanced
+versions of themselves, with little human involvement. Would you support or oppose the Australian
+
+
+
+Page 14 / 20
+Government doing each of the following?
+
+
+SINGLE RESPONSE PER ROW. RANDOMISE ROWS
+
+
+    a. Banning the development of self-improving AI in Australia unless it has been independently shown to
+       be safe
+    b. Requiring independent testing of AI companies’ claims about the safety of their systems
+    c. Working with other countries, including through the G20, on international rules to keep advanced AI
+       under human control
+
+    1.   Strongly support
+    2.   Somewhat support
+    3.   Neither support nor oppose
+    4.   Somewhat oppose
+    5.   Strongly oppose
+    6.   Don't know
+
+
+
+
+E1216. According to the property data firm Cotality, home values in Australia have fallen by about 8.5% from
+their recent peak. Do you think the fall in house prices is good or bad for each of the following?
+    a.   You personally
+    b.   Young Australians
+    c.   People paying off a mortgage
+    d.   People who rent
+    e.   The Australian economy
+
+
+SINGLE RESPONSE PER ROW. RANDOMISE ROWS
+    1.   Very good
+    2.   Somewhat good
+    3.   Neither good nor bad
+    4.   Somewhat bad
+    5.   Very bad
+    6.   Don’t know
+
+
+E1217. Over the next year, would you like house prices to keep falling, level off, or rise again?
+SINGLE RESPONSE. REVERSE SCALE.
+         1.    Keep falling
+         2.    Level off
+         3.    Rise again
          4.    Don’t know
 
 
-E1187. Data centres are large facilities that store and process the computing power needed for things like
-cloud storage, streaming and Artificial Intelligence (AI). To what extent would you support or oppose a new
-data centre being built in your local area?
-
-
-         SINGLE RESPONSE
-
-         1.       Strongly support
-         2.       Somewhat support
-         3.       Neither support nor oppose
-         4.       Somewhat oppose
-         5.       Strongly oppose
-         6.       Unsure
-
-
-E1188. If a data centre were to be built in your local area, which of the following, if any, would you be most
-concerned about? Please rank up to your top 3.
-
-RANK. RANDOMISE
-
-        1.        Its impact on local water supply
-        2.        Its impact on energy demand and electricity prices
-        3.        Noise
+ASK ALL
 
 
 
-
-Page 13 / 16
-         4.        Its impact on the value of your property
-         5.        Impact on the local environment and wildlife
-         6.        Increased traffic or disruption during the construction
-         7.        General concerns about the growth of AI
-         8.        Other (please specify)
-         9.        I would not have any particular concerns
-
-
-E509. To what extent would you support or oppose using nuclear energy sources for the following?
-
-         a.    Strongly support
-         b.    Somewhat support
-         c.    Neither support nor oppose
-         d.    Somewhat oppose
-         e.    Strongly oppose
-         f.    Don’t know
-
-         SINGLE RESPONSE. RANDOMISE OPTIONS.
-
-         1. To power a submarine fleet for the Royal Australian Navy
-         2. To establish Australia’s nuclear weapon capabilities
-         3. To supply power to Australian households and businesses
+Page 15 / 20
+SINGLE RESPONSE PER ROW. RANDOMISE ROWS
+E1213. Are you worried about each of the following over the next 12 months?
+Rows:
+         a.    Losing your job, or not being able to find work
+         b.    Artificial intelligence (AI) replacing some or all of the work you do
+         c.    Being able to afford the basics, like groceries, electricity and petrol
+         d.    Crime and safety in your community
+         e.    Your personal health and wellbeing
+Response options:
+   1. Very worried
+   2. Somewhat worried
+   3. Not very worried
+   4. Not at all worried
+   5. Not applicable
+   99. Don't know
 
 
-E1210. Which of the following do you think is most likely to cause the end of human civilisation?
-
-          SINGLE RESPONSE. RANDOMISE OPTIONS
-
-    1. Nuclear war
-    2. Artificial intelligence (AI)
-    3. Climate change
-
-E1211. How much confidence do you have in the federal government to manage the risks of each of the
-following?
-
-    1.    A lot of confidence
-    2.    Some confidence
-    3.    A little confidence
-    4.    No confidence
-    5.    Unsure
-
-          SINGLE RESPONSE. RANDOMISE OPTIONS
-
-    1. Nuclear war
-    2. Artificial intelligence (AI)
-    3. Climate change
-
-
-E1212. For each of the following, would you like to see them receive more, less, or the same amount as the
-current level of government funding?
-
-SINGLE RESPONSE. RANDOMISE 1 AND 2
-
-    1. More funding
+E1214. Compared with a year ago, is each of these better, worse or about the same for you at work?
+RANDOMISE.
+       1. Pay keeping up with your basic expenses, e.g., housing, fuel, groceries
+       2. Job security
+       3. Workload and hours
+       4. Having a say in changes that affect your job, including new technology
+       5. Social connection at work
+       6. Finding fulfilment and satisfaction with your work
+SINGLE RESPONSE PER ROW
+       a. A lot better
+       b. Somewhat better
+       c. No change
+       d. Somewhat worse
+       e. A lot worse
+       f. Not applicable
+ASK ALL
+SINGLE RESPONSE PER ROW. RANDOMISE ROWS. REVERSE SCALE FOR 50%
+E1214. To what extent do you agree or disagree with each of the following statements?
+Rows:
+   a. Big businesses have used rising costs as an excuse to overcharge customers
+   b. The wealthiest Australians are doing better than ever while everyone else falls behind
+Response options:
+   1. Strongly agree
+   2. Somewhat agree
+   3. Neither agree nor disagree
+   4. Somewhat disagree
+   5. Strongly disagree
+   99. Don't know
 
 
 
-Page 14 / 16
-      2. Less funding
-      3. About the same funding
 
-RANDOMISE. GRID.
-   a. AUKUS submarines
-   b. Early learning
-   c. Aged care
-   d. Solar energy and battery storage subsidies
-   e. Private health insurance rebates
+Page 16 / 20
+A1. To what extent do you agree or disagree with each of the following statements?
 
+CARROUSEL WITH FOLLOWING AS ROWS. RANDOMISE
+
+      1. People like me don’t have a say in what the government does
+      2. If people work together, ordinary Australians can influence government decisions
+      3. Australia was a better place to live in previous decades
+      4. The way Australia is changing gives me more to look forward to than to worry about
+      5. The world is becoming a more dangerous place
+      6. You can’t be too careful in dealing with other people these days
+      7. In most situations, one person’s gain is another person’s loss
+      8. Australia can improve life for everyone at once, without some groups losing out
+      9. People like me work hard but keep falling behind.
+      10. No matter how hard I work, I can’t get ahead.
+      11. Working hard is no longer enough to get ahead in Australia.
+      12. My parents’ generation got more out of hard work than mine does.
+      13. I’ve delayed major life decisions (such as buying a home or having children) because of the cost of
+          living.
+      14. I feel like I can’t plan for the future.
+      15. The traditional markers of success, e.g., buying a home, are important to me.
+
+
+SINGLE RESPONSE
+
+      1.   Strongly disagree
+      2.   Somewhat disagree
+      3.   Neither agree nor disagree
+      4.   Somewhat agree
+      5.   Strongly agree
+
+
+
+DEMOGRAPHICS
 
 Thank you for your time so far, we only have a few more questions.
 
 ASK ALL
 D23.  In what year were you born?
 
-         FOUR DIGIT TEXT BOX. RANGE BETWEEN 1920-2008
+FOUR DIGIT TEXT BOX. RANGE BETWEEN 1920-2008
 
 
-D6.      What is the total of all wages/salaries, government benefits, pensions, allowances, and other income
-         that your household usually receives (GROSS – before tax and superannuation deductions)?
-         SINGLE RESPONSE
 
-         1. $3,500 or more per week ($182,000 or more per year)
-         2. $3,000-$3,499 per week ($156,000-$181,999 per year)
-         3. $2,500-$2,999 per week ($130,000-$155,999 per year)
-         4. $2,000-$2,499 per week ($104,000-$129,999 per year)
+D6.        What is the total of all wages/salaries, government benefits, pensions, allowances, and other income
+           that your household usually receives (GROSS – before tax and superannuation deductions)?
+           SINGLE RESPONSE
+
+           1. $3,500 or more per week ($182,000 or more per year)
+           2. $3,000-$3,499 per week ($156,000-$181,999 per year)
+           3. $2,500-$2,999 per week ($130,000-$155,999 per year)
+
+
+
+Page 17 / 20
+         4. $2,000-$2,499 per week ($104,000-$129,999 per year)
          5. $1,500-$1,999 per week ($78,000-$103,999 per year)
          6. $1,250-$1,499 per week ($65,000-$77,999 per year)
          7. $1,000-$1,249 per week ($52,000-$64,999 per year)
@@ -834,6 +944,7 @@ D6.      What is the total of all wages/salaries, government benefits, pensions,
          14. No income
          15. Negative income
          16. Prefer not to say
+
 
 
 D7.      What is your current employment status?
@@ -849,23 +960,40 @@ D7.      What is your current employment status?
          8. Beneficiary/Welfare
          9. Retired
          10. Look after the house full time
-
-
-
-Page 15 / 16
-         11. Other (please specify)
+         11. Other (please specify)
          12. Refuse to answer
+
+ASK IF CODES 1-3 SELECTED AT D7
+D99. Which of the following best describes your main job? If you have more than one job, think about the
+one where you work the most hours.
+    1. Manager (for example, business owner or manager, farm manager, chief executive)
+    2. Professional (for example, teacher, nurse, accountant, engineer, IT professional, lawyer)
+    3. Technician or trades worker (for example, electrician, plumber, mechanic, chef, lab technician)
+    4. Community or personal service worker (for example, aged care or disability worker, childcare worker,
+        police, hospitality)
+    5. Clerical or administrative worker (for example, receptionist, office administrator, bookkeeper)
+    6. Sales worker (for example, retail assistant, sales representative, real estate agent)
+    7. Machinery operator or driver (for example, truck or delivery driver, factory machine operator, forklift
+        driver)
+    8. Labourer (for example, cleaner, construction or farm labourer, factory hand, kitchen hand)
+    9. Other (please specify)
+    10. Prefer not to say
 
 
 
 
 D24.     Which of the following best describes how you feel about your current financial circumstances?
-         SINGLE RESPONSE
+
+
+
+Page 18 / 20
+         SINGLE RESPONSE
 
          1.    Comfortable. I don’t have to worry about paying bills, I have savings and enough to buy luxuries
          2.    Secure. I’m able to pay bills and usually have money spare for savings or buying luxuries
          3.    Struggling a bit. I have to watch the budget to make sure there’s enough money for all the bills
          4.    In serious difficulty. Being able to pay all the bills is a regular concern
+
 
 
 D22.     Which of the following best describes your current living situation?
@@ -877,6 +1005,7 @@ D22.     Which of the following best describes your current living situation?
          4.    Other
 
 
+
 D25.     Are you currently paying off a mortgage/home loan?
          SINGLE RESPONSE
 
@@ -884,11 +1013,14 @@ D25.     Are you currently paying off a mortgage/home loan?
          2. No
 
 
+
 D26.     Do you currently own an investment property?
          SINGLE RESPONSE
 
          1. Yes
          2. No
+
+
 
 
 D21.     Which of the following applies to you?
@@ -908,5 +1040,6 @@ D21.     Which of the following applies to you?
 
 
 
-Page 16 / 16
+Page 19 / 20
+Page 20 / 20
 

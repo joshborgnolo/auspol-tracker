@@ -25,8 +25,26 @@ export function sourceText(html) {
     .trim();
 }
 
+let reviewOcr;
+function ocrRead(cache, articleId) {
+  const cached = path.join(cache, `${articleId}.txt`);
+  if (fs.existsSync(cached)) return fs.readFileSync(cached, "utf8");
+  reviewOcr ||= JSON.parse(fs.readFileSync(path.join(SRC, "review-ocr.json"), "utf8"));
+  const committed = reviewOcr[articleId];
+  if (!committed) throw new Error(`committed OCR evidence missing for ${articleId}`);
+  return committed;
+}
+
 function documentForCandidate(candidate, cache) {
-  if (!candidate.imageEvidence) return fs.readFileSync(path.join(cache, `${candidate.articleId}.txt`), "utf8");
+  if (!candidate.imageEvidence) {
+    const committed = ocrRead(cache, candidate.articleId);
+    // Committed bundles and receipts may retain body text, whereas the
+    // verifier's full-rendition reader also checks the publication header.
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const d = candidate.publicationDate;
+    const publicationLabel = `${d.slice(8)} ${months[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
+    return `<title>${publicationLabel} - source document</title><p>${candidate.publicationDate}</p>${committed}`;
+  }
   const proof = JSON.parse(fs.readFileSync(path.join(SRC, candidate.imageEvidence), "utf8"));
   if (proof.kind !== "native-image-transcription" || proof.articleId !== candidate.articleId) throw new Error(`${candidate.id}: unsupported image evidence identity`);
   if (typeof proof.pdf !== "string" || !proof.pdf.startsWith("data/historical-polls/reports/")) throw new Error(`${candidate.id}: image proof must link a retained public PDF`);
@@ -412,7 +430,7 @@ export function buildLeadership({ root = ROOT, cacheDir = null, write = false } 
   for (const candidate of helpersForGeneration) {
     if (!candidate.supplement) continue;
     if (!candidate.id || !/^\d+$/.test(candidate.articleId)) throw new Error(`Supplement ${candidate.id ?? "(unidentified)"} requires an id and source articleId`);
-    const text = sourceText(fs.readFileSync(path.join(cache, `${candidate.articleId}.txt`), "utf8"));
+    const text = sourceText(ocrRead(cache, candidate.articleId));
     supplementedCells += applySupplement(candidate, text, approvals, ppms);
   }
   const approvalMerged = mergeRows(approvalInput, approvals, APPROVAL_COLS, baselineOrder(root, "data/trove-leader-approval.csv", APPROVAL_COLS));

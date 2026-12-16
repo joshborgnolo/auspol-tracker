@@ -109,7 +109,8 @@ for (const row of ppms) {
   ok(row.candidate_opposition !== row.candidate_pm, `${row.candidateId}: PPM candidates differ`);
 }
 
-// Review ledgers themselves must be anchored in the same cached OCR, not in memory.
+// Review ledgers must be provable from committed OCR, not an agent's scratch cache.
+const reviewOcr = JSON.parse(fs.readFileSync(path.join(SRC, "review-ocr.json"), "utf8"));
 const priorityUnresolved = JSON.parse(fs.readFileSync(path.join(SRC, "unresolved-priority.json"), "utf8"));
 const residueUnresolved = JSON.parse(fs.readFileSync(path.join(SRC, "unresolved-residue.json"), "utf8"));
 const remainingUnresolved = JSON.parse(fs.readFileSync(path.join(SRC, "unresolved-remaining-a.json"), "utf8"));
@@ -122,16 +123,15 @@ const duplicates = [...JSON.parse(fs.readFileSync(path.join(SRC, "duplicates.jso
 for (const [kind, entries] of [["unresolved", unresolved], ["duplicate", duplicates]]) {
   for (const entry of entries) {
     ok(entry.reason?.length > 30 && entry.rows?.length > 0, `${kind} ${entry.articleId}: reason and row required`);
-    const file = path.join(ROOT, ".matilda", "trove-harvest", "text", `${entry.articleId}.txt`);
-    ok(fs.existsSync(file), `${kind} ${entry.articleId}: cached OCR exists`);
-    const text = sourceText(fs.readFileSync(file, "utf8"));
+    ok(reviewOcr[entry.articleId], `${kind} ${entry.articleId}: committed OCR exists`);
+    const text = sourceText(reviewOcr[entry.articleId] || "");
     const quotes = entry.quotes ?? [entry.quote];
     ok(quotes.length > 0 && quotes.every(quote => typeof quote === "string" && quote.length > 0), `${kind} ${entry.articleId}: nonempty quotation set`);
-    for (const quote of quotes) ok(text.includes(sourceText(quote)), `${kind} ${entry.articleId}: quotation not verbatim in cached OCR: ${quote}`);
+    for (const quote of quotes) ok(text.includes(sourceText(quote)), `${kind} ${entry.articleId}: quotation not verbatim in committed OCR: ${quote}`);
     if (entry.conflictingArticleId) {
-      const other = path.join(ROOT, ".matilda", "trove-harvest", "text", `${entry.conflictingArticleId}.txt`);
-      ok(fs.existsSync(other), `${kind} ${entry.articleId}: conflicting source cached`);
-      if (entry.conflictingQuote) ok(sourceText(fs.readFileSync(other, "utf8")).includes(sourceText(entry.conflictingQuote)), `${kind} ${entry.articleId}: conflicting quote verbatim`);
+      const other = reviewOcr[entry.conflictingArticleId];
+      ok(other, `${kind} ${entry.articleId}: conflicting source committed`);
+      if (entry.conflictingQuote) ok(sourceText(other).includes(sourceText(entry.conflictingQuote)), `${kind} ${entry.articleId}: conflicting quote verbatim`);
     }
   }
 }
