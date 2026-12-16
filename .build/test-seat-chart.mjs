@@ -132,13 +132,16 @@ try {
     const ranges = await facetPage.$$eval("tr.poll td.value", (cells) => cells.map((cell) => {
       const em = cell.querySelector("em");
       if (!em || getComputedStyle(em).display === "none") return null;
-      const cellBox = cell.getBoundingClientRect(), ciBox = em.getBoundingClientRect();
-      return { difference: Math.abs((ciBox.left + ciBox.width / 2) - (cellBox.left + cellBox.width / 2)), align: getComputedStyle(em).textAlign };
+      const ciBox = em.getBoundingClientRect(), figureBox = cell.querySelector(".number").getBoundingClientRect();
+      const ciCentre = ciBox.left + ciBox.width / 2, figureCentre = figureBox.left + figureBox.width / 2;
+      return { difference: Math.abs(ciCentre - figureCentre), align: getComputedStyle(em).textAlign,
+        cellAlign: getComputedStyle(cell).textAlign, ciCentre, figureCentre };
     }).filter(Boolean));
     assert.ok(ranges.length, `${width}px: visible intervals exist for the centring check`);
     for (const range of ranges) {
       assert.equal(range.align, "center", `${width}px: the interval is centred beneath the figure`);
-      assert.ok(range.difference < 1, `${width}px: the interval shares the figure cell's centre (${range.difference.toFixed(2)}px away)`);
+      assert.equal(range.cellAlign, "center", `${width}px: the figure is not left flush-right in its column`);
+      assert.ok(range.difference < 1, `${width}px: interval centre ${range.ciCentre.toFixed(1)} matches figure centre ${range.figureCentre.toFixed(1)}`);
     }
   }
   await facetPage.close();
