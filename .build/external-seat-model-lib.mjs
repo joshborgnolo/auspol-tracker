@@ -128,6 +128,7 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
   const health = {
     ...doc.health,
     [source.id]: {
+      ...before,
       lastAttempt: collectedAt,
       lastSuccess: error ? before.lastSuccess || null : collectedAt,
       failures: error ? (before.failures || 0) + 1 : 0,

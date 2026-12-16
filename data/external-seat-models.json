@@ -143,6 +143,213 @@
   ],
   "snapshots": [
     {
+      "week": "2026-04-06",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-04-07T09:29:20.000Z",
+      "inputThrough": null,
+      "periodLabel": "End of March 2026",
+      "scenarios": null,
+      "url": "https://www.patreon.com/posts/6-news-federal-154989745",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 75, "range": [65, 94] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 32, "range": [20, 44] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [0, 5] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 27, "range": [11, 45] },
+            { "label": "INDEPENDENTS", "canonical": "IND", "seats": 10, "range": [5, 12] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://www.patreon.com/posts/6-news-federal-154989745",
+        "independentImageVerified": false
+      }
+    },
+    {
+      "week": "2026-05-04",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-05-05T07:09:25.000Z",
+      "inputThrough": null,
+      "periodLabel": "End of April 2026",
+      "scenarios": null,
+      "url": "https://www.patreon.com/posts/6-news-federal-157407472",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 76, "range": [69, 92] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 37, "range": [26, 50] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [0, 5] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 23, "range": [8, 35] },
+            { "label": "INDEPENDENTS", "canonical": "IND", "seats": 8, "range": [6, 10] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://www.patreon.com/posts/6-news-federal-157407472",
+        "independentImageVerified": false
+      }
+    },
+    {
+      "week": "2026-06-01",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-06-07T05:00:07.000Z",
+      "inputThrough": null,
+      "periodLabel": "End of May 2026",
+      "scenarios": null,
+      "url": "https://x.com/AusPoll6/status/2063486135574425964",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 73, "range": [61, 86] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 31, "range": [24, 49] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [0, 5] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 34, "range": [16, 46] },
+            { "label": "INDEPENDENTS", "canonical": "IND", "seats": 6, "range": [4, 8] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://x.com/AusPoll6/status/2063486135574425964",
+        "image": "https://pbs.twimg.com/media/HKL5IYAbgAAy7sE.jpg?name=orig",
+        "imageSha256": "450b1d6ae8ead8ae4dbfeda46fe68843825bd5b706e6b85ce2df9e67e27170b4",
+        "independentImageVerified": true
+      }
+    },
+    {
+      "week": "2026-08-17",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-08-18T09:05:09.000Z",
+      "inputThrough": null,
+      "periodLabel": "Mid-August 2026",
+      "scenarios": null,
+      "url": "https://x.com/AusPoll6/status/2089639730317234339",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 68, "range": [58, 83] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 28, "range": [20, 46] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [1, 6] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 39, "range": [18, 48] },
+            { "label": "INDEPENDENTS (INCL. COMMUNITY STRONG)", "canonical": "XOTH", "seats": 9, "range": [6, 11] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://x.com/AusPoll6/status/2089639730317234339",
+        "image": "https://pbs.twimg.com/media/HP_jxs8aMAA2y9X.jpg?name=orig",
+        "imageSha256": "305f0a40ca53e7009b217011321ba59902a1d3390a7291e228a9ed5034d43a0f",
+        "independentImageVerified": true,
+        "note": "User transcription said ALP 88; the published graphic reads ALP 68. The source value 68 was used."
+      }
+    },
+    {
+      "week": "2026-09-28",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-10-03T06:15:11.000Z",
+      "inputThrough": null,
+      "periodLabel": "Late September 2026",
+      "scenarios": null,
+      "url": "https://x.com/AusPoll6/status/2106266797754527788",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 69, "range": [56, 79] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 24, "range": [19, 35] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [2, 6] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 43, "range": [30, 51] },
+            { "label": "INDEPENDENTS (INCL. COMMUNITY STRONG)", "canonical": "XOTH", "seats": 8, "range": [8, 11] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://x.com/AusPoll6/status/2106266797754527788",
+        "image": "https://pbs.twimg.com/media/HTr1cmTagAAdnVw.jpg?name=orig",
+        "imageSha256": "c700a39a8cab2cd3f2ecd436b0485809e5b14e3ea67e175624fe8b21a5177842",
+        "independentImageVerified": true
+      }
+    },
+    {
+      "week": "2026-12-14",
+      "collectedAt": "2026-12-16T16:35:03.652Z",
+      "source": "six-news",
+      "model": "latest-federal-seat-estimate",
+      "publishedAt": "2026-12-15T06:00:02.000Z",
+      "inputThrough": null,
+      "periodLabel": "Mid-December 2026",
+      "scenarios": null,
+      "url": "https://x.com/AusPoll6/status/2132717298284921245",
+      "statistics": [
+        {
+          "type": "central",
+          "parties": [
+            { "label": "LABOR", "canonical": "ALP", "seats": 61, "range": [51, 77] },
+            { "label": "LIBERAL/NATIONAL", "canonical": "LNP", "seats": 44, "range": [26, 56] },
+            { "label": "GREENS", "canonical": "GRN", "seats": 4, "range": [4, 6] },
+            { "label": "CENTRE ALLIANCE", "canonical": "CA", "seats": 1, "range": [1, 1] },
+            { "label": "KATTER'S AUSTRALIAN", "canonical": "KAP", "seats": 1, "range": [1, 1] },
+            { "label": "ONE NATION", "canonical": "ONP", "seats": 31, "range": [18, 48] },
+            { "label": "INDEPENDENTS/OTHERS", "canonical": "XOTH", "seats": 8, "range": [4, 10] }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "user-transcribed",
+        "post": "https://x.com/AusPoll6/status/2132717298284921245",
+        "image": "https://pbs.twimg.com/media/HZfpXfzbgAANHWP.jpg?name=orig",
+        "imageSha256": "f8f1d19bb257d3f93e334eae37f166329909007c22f9474bf274831bf1f1f6d4",
+        "independentImageVerified": true
+      }
+    },
+    {
       "week": "2026-12-14",
       "collectedAt": "2026-12-16T16:14:41.857Z",
       "source": "76-to-win",
@@ -1738,7 +1945,13 @@
       "lastAttempt": "2026-12-16T16:14:41.857Z",
       "lastSuccess": null,
       "failures": 3,
-      "error": "6 News OCR: missing central figure for GREENS"
+      "error": "6 News OCR: missing central figure for GREENS",
+      "lastHandEntry": {
+        "at": "2026-12-16T16:35:03.652Z",
+        "method": "user-transcribed",
+        "post": "https://x.com/AusPoll6/status/2132717298284921245",
+        "modelPeriod": "mid-December 2026"
+      }
     },
     "demosau-mrp": {
       "lastAttempt": "2026-12-16T16:14:41.857Z",
@@ -1753,5 +1966,5 @@
       "error": null
     }
   },
-  "updatedAt": "2026-12-16T16:14:41.857Z"
+  "updatedAt": "2026-12-16T16:35:03.652Z"
 }

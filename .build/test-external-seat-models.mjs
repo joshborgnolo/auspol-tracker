@@ -109,4 +109,23 @@ assert.throws(() => readSource(six, "", { ocrRows: ocrRows.filter((r) => !(r.x >
 
 const missingOutput = nextDoc({ sources: [] }, {});
 assert.doesNotThrow(() => mergeStore(missingOutput, { source: six, results: [{ error: "OCR dropped cell" }], collectedAt: "2026-12-16T02:00:00.000Z", now: new Date("2026-12-16T02:00:00Z") }));
-console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; failure, schema and OCR guards)`);
+
+const withManual = nextDoc({ sources: [] }, {
+  "six-news": {
+    lastSuccess: null,
+    failures: 3,
+    error: "OCR still missed GREENS",
+    lastHandEntry: {
+      method: "user-transcribed",
+      post: "https://x.com/AusPoll6/status/2132717298284921245",
+      modelPeriod: "mid-December 2026",
+    },
+  },
+});
+const preservedManual = mergeStore(withManual, { source: six, results: [{ error: "OCR still missed GREENS" }], collectedAt: "2026-12-16T16:35:03.652Z", now: new Date("2026-12-16T16:35:03.652Z") });
+assert.equal(preservedManual.health["six-news"].lastHandEntry.method, "user-transcribed");
+assert.equal(preservedManual.health["six-news"].lastHandEntry.post, "https://x.com/AusPoll6/status/2132717298284921245");
+assert.equal(preservedManual.health["six-news"].lastSuccess, null);
+assert.equal(preservedManual.health["six-news"].failures, 4);
+assert.equal(preservedManual.snapshots.length, 0);
+console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; failure, schema, manual-entry preservation and OCR guards)`);
