@@ -158,6 +158,39 @@ try {
       return els.length && els.every((el) => getComputedStyle(el).userSelect === "text" && getComputedStyle(el).opacity === "1");
     });
   }
+  /* Leadership's three charts share one display smoother; its readouts stay on the model. */
+  await page.goto(`http://127.0.0.1:${port}/leadership-ratings/`, { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => ["ratings", "ppm", "fav"].every((id) => document.querySelectorAll(`#${id}-svg .series`).length));
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.ok(await page.$$eval("[data-smooth]", (els) => els.length === 3 && els.every((el) => el.hidden && el.getAttribute("aria-checked") === "true")), "current leadership windows hide three default-on switches");
+  const leadershipState = () => page.evaluate(() => Object.fromEntries(["ratings", "ppm", "fav"].map((id) => {
+    const svg = document.querySelector(`#${id}-svg`);
+    return [id, { paths: [...svg.querySelectorAll(".series")].map((el) => el.getAttribute("d")),
+      ticks: [...svg.querySelectorAll(".ax")].map((el) => el.textContent), ends: svg.querySelector(".ends")?.textContent || "",
+      source: document.querySelector(`#${id}-src`).textContent, table: document.querySelector(`#${id}-table`).textContent }];
+  })));
+  const weekly = await leadershipState();
+  for (const id of ["ratings", "ppm", "fav"]) await page.click(`#${id} [data-w="10"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => !el.hidden && el.getAttribute("aria-checked") === "true"));
+  const smoothed = await leadershipState();
+  for (const [id, state] of Object.entries(smoothed)) assert.match(state.source, /Smoothed across months for display/, id + " names display smoothing");
+  await page.click('#ratings [data-smooth]');
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.getAttribute("aria-checked") === "false"));
+  const monthly = await leadershipState();
+  for (const id of ["ratings", "ppm", "fav"]) {
+    assert.notDeepEqual(monthly[id].paths, smoothed[id].paths, id + " switches between smoothed and monthly paths");
+    assert.deepEqual(monthly[id].ticks, smoothed[id].ticks, id + " keeps its scale through the switch");
+    assert.deepEqual(monthly[id].ends, smoothed[id].ends, id + " keeps its end figures through the switch");
+    assert.deepEqual(monthly[id].table, smoothed[id].table, id + " keeps the model's accessible figures through the switch");
+    assert.doesNotMatch(monthly[id].source, /Smoothed across months for display/, id + " says when monthly estimates are unsmoothed");
+  }
+  await page.click('#ppm [data-smooth]');
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.getAttribute("aria-checked") === "true"));
+  assert.deepEqual(await leadershipState(), smoothed, "another chart's switch restores all three smoothed charts");
+  for (const id of ["ratings", "ppm", "fav"]) await page.click(`#${id} [data-w="term"]`);
+  await page.waitForFunction(() => [...document.querySelectorAll("[data-smooth]")].every((el) => el.hidden));
+  assert.deepEqual(await leadershipState(), weekly, "a current-only window returns to the untouched weekly model");
   /* The preference history selector: every flip carries all of a view's words,
      basis, key and accessible figures with it, including repeated flips. */
   await page.goto(`http://127.0.0.1:${port}/preference-flows/`, { waitUntil: "domcontentloaded" });

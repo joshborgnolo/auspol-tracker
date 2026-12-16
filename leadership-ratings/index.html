@@ -547,7 +547,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <p class="dek" id="ratings-dek">% approving each leader’s job performance less % disapproving, since the May 2025 election</p>
     </header>
     <div class="now-mode"><div class="seg view-switch" id="ratings-view" role="radiogroup" aria-label="Job-performance rating measure"><button type="button" role="radio" data-view="net" aria-checked="true">Net approval</button><button type="button" role="radio" data-view="approval" aria-checked="false" tabindex="-1">Approval only</button><button type="button" role="radio" data-view="disapproval" aria-checked="false" tabindex="-1">Disapproval only</button></div></div>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="ratings-fig"><div class="tip" aria-live="polite"></div><svg id="ratings-svg" tabindex="0" aria-label="Line chart of each leader’s estimated net approval. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="ratings-src"></p>
     <div class="sr"><table id="ratings-table"></table></div>
@@ -562,7 +563,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <p class="dek">% preferring each as prime minister, of those who chose one of the two, since the May 2025 election</p>
     </header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
-      <div class="opts"><div class="pick"><span class="pl">Against&nbsp;</span><button type="button" class="rival-toggle" id="ppm-rival" data-r="lnp">Taylor</button></div></div></div>
+      <div class="opts"><div class="pick"><span class="pl">Against&nbsp;</span><button type="button" class="rival-toggle" id="ppm-rival" data-r="lnp">Taylor</button></div><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="ppm-fig"><div class="tip" aria-live="polite"></div><svg id="ppm-svg" tabindex="0" aria-label="Line chart of preferred prime minister: the share choosing each of two leaders. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="ppm-src"></p>
     <div class="sr"><table id="ppm-table"></table></div>
@@ -577,7 +578,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <p class="dek" id="fav-dek">% having a favourable opinion of each leader less % unfavourable, since the May 2025 election</p>
     </header>
     <div class="now-mode"><div class="seg view-switch" id="fav-view" role="radiogroup" aria-label="Favourability measure"><button type="button" role="radio" data-view="net" aria-checked="true">Net favourability</button><button type="button" role="radio" data-view="favourability" aria-checked="false" tabindex="-1">Favourability only</button><button type="button" role="radio" data-view="unfavourability" aria-checked="false" tabindex="-1">Unfavourability only</button></div></div>
-    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div></div>
+    <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
+      <div class="opts"><button type="button" class="tgl" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button></div></div>
     <div class="fig" id="fav-fig"><div class="tip" aria-live="polite"></div><svg id="fav-svg" tabindex="0" aria-label="Line chart of each leader’s estimated net favourability. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="fav-src"></p>
     <div class="sr"><table id="fav-table"></table></div>
@@ -766,6 +768,7 @@ const FAV=DATA.fav;
 const APPROVAL={series:DATA.series,polls:DATA.polls,history:DATA.history,past:DATA.past};
 const VIEW={ratings:'net',fav:'net'};
 const modeOf=M=>M===APPROVAL?VIEW.ratings:VIEW.fav;
+let SMOOTH=true;
 
 /*@shared format*/
 /* ---------- formatting ---------- */
@@ -1243,6 +1246,37 @@ function chart(o){
   return {draw,clear};
 }
 
+/* a past term's months smoothed for reading (the Smoothed switch): each month becomes a straight line fitted
+   through its neighbours, weighted by a bell curve sm years wide and by each month's own precision (1/±²).
+   Within one run of a term only, so never across an election or a quarter nobody polled; a count at a
+   term's end stays where it is and the line bends to meet it. Held inside the neighbours' own range, so a
+   thin stretch can't send the fitted line past every month it was fitted to */
+/* a point that stays where it is: an election's count, or a group's modelled value on election day (each side of an
+   election holds the same figure, so pinning it is what makes the two terms' lines meet) */
+const pin=p=>!!p.count||p.estAt!=null;
+function smoothRun(pts,sm){
+  if(!sm||pts.length<3)return pts;
+  const w0=pts.map(p=>p.ci>0?1/(p.ci*p.ci):null),wmax=Math.max(1e-9,...w0.filter(w=>w!=null));
+  const W=w0.map((w,i)=>pin(pts[i])?4*wmax:w??wmax);
+  return pts.map(p=>{
+    if(pin(p))return p;
+    let S0=0,S1=0,S2=0,T0=0,T1=0,lo=Infinity,hi=-Infinity;
+    for(let j=0;j<pts.length;j++){const d=pts[j].x-p.x;if(Math.abs(d)>3*sm)continue;
+      const k=Math.exp(-.5*(d/sm)**2)*W[j];S0+=k;S1+=k*d;S2+=k*d*d;T0+=k*pts[j].y;T1+=k*d*pts[j].y;
+      if(Math.abs(d)<=2*sm){lo=Math.min(lo,pts[j].y);hi=Math.max(hi,pts[j].y)}}
+    const det=S0*S2-S1*S1,y=det>1e-6*S0*S2?(S2*T0-S1*T1)/det:T0/S0;
+    return {...p,y:Math.max(0,Math.min(hi,Math.max(lo,y)))};
+  });
+}
+/* how wide the smoothing is: what about 2.5 pixels of the chart cover, so it takes out only wiggles too
+   fine for the screen to show, from a month and a half (a term on a wide screen) to six months (every year
+   on record on a phone) */
+const smoothSpan=(span,W)=>SMOOTH?Math.min(.5,Math.max(1.5/12,2.5*span/Math.max(200,W-70))):0;
+/* this term's weekly line, smoothed the same way when a window reaches back into past terms (squeezed
+   into the right edge it wiggles as much as they do); its first and last weeks stay put, so the line still
+   ends on the figure printed beside it */
+const smoothNow=(pts,sm)=>{if(!sm||pts.length<3)return pts;const z=pts.length-1;
+  return smoothRun(pts.map((q,i)=>i===0||i===z?{...q,count:1}:q),sm).map((q,i)=>i===0||i===z?pts[i]:q)};
 
 function govBlocks(a,b){
   const out=[],{hi}=REACH();
@@ -1287,7 +1321,7 @@ const offersComponent=(M,mode)=>{
   return M.history.some(h=>(h.parts?.[mode]||[]).filter(p=>inside(p[0])&&p[0]<CUR.a).length>1)
     ||(b-a<=4.6&&(M.polls.some(p=>p[mode]!=null&&inside(isoX(p.m)))||M.past.some(p=>p[col]!=null&&inside(isoX(p[0])))));
 };
-function ratingScene(M,narrow){
+function ratingScene(M,narrow,W=600){
   const mode=modeOf(M), atView=(s,i)=>{
     if(mode==='net')return at(s,i);
     const q=s.parts?.[mode], j=i-(q?.i0??s.i0);
@@ -1296,7 +1330,7 @@ function ratingScene(M,narrow){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6;
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
   const S={x0,x1,ys:10,fmt:mode==='net'?sgn:f1,tick:mode==='net'?v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0':v=>f1(v),lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:0}],ends:[],names:[],direct:true};
-  const dots=span<=4.6;
+  const dots=span<=4.6,sm=curOnly?0:smoothSpan(span,W),rawYs=[];
   /* a line with no label at the right edge is named where it has room: at the middle of the stretch in view */
   const nameLine=(who,col,pts)=>{const v=pts.filter(p=>p.x>=x0-1e-6&&p.x<=x1+1e-6);if(v.length<2)return;
     S.names.push({s:who,color:col,pts:v,span:v[v.length-1].x-v[0].x})};
@@ -1307,8 +1341,9 @@ function ratingScene(M,narrow){
       const col=COLOR(s.party),pts=[],bd=[];
       for(let i=s.i0;i<s.i0+s.v.length;i++){if(!inWin(i))continue;const q=atView(s,i);if(!q)continue;pts.push({x:GX[i],y:q.m});bd.push({x:GX[i],lo:q.lo,hi:q.hi})}
       if(!pts.length)continue;
+      rawYs.push(...bd.flatMap(q=>[q.lo,q.hi]));
       if(!long)S.bands.push({color:col,pts:bd,smooth:true});
-      S.lines.push({color:col,pts,smooth:true,w:lineW(long),thin:long});
+      S.lines.push({color:col,pts:curOnly?pts:smoothNow(pts,sm),smooth:true,w:lineW(long),thin:long});
       const q=mode==='net'?at(s,LAST):{m:pts[pts.length-1].y};if(q)if(s.to)nameLine(s.person,col,pts);else S.ends.push({color:col,y:q.m,name:s.person,abbr:s.person,v:q.m});
     }
     S.ends.sort((p,q)=>q.v-p.v);S.endX=mode==='net'||!S.lines.length?NOWX:Math.max(...S.lines.map(l=>l.pts[l.pts.length-1].x));
@@ -1332,8 +1367,11 @@ function ratingScene(M,narrow){
       if(!all.length||all[all.length-1].x<a-.05||all[0].x>b+.05)continue;
       /* split where nobody asked for half a year */
       const runs=[[]];all.forEach((p,i)=>{if(i&&p.x-all[i-1].x>.52)runs.push([]);runs[runs.length-1].push(p)});
-      for(const r of runs){if(r.length<2)continue;past.push({color:col,pts:r,w:long?1.3:2.25,thin:long});
-        if(!long)S.bands.push({color:col,pts:r.map(p=>({x:p.x,lo:p.y-p.ci,hi:p.y+p.ci}))})}
+      for(const r of runs){if(r.length<2)continue;
+        rawYs.push(...r.flatMap(p=>[p.y-p.ci,p.y+p.ci]));
+        const fit=sm?smoothRun(r.map(p=>p.join?{...p,count:1}:p),sm):r;
+        past.push({color:col,pts:fit,w:long?1.3:2.25,thin:long,smooth:!!sm});
+        if(!long)S.bands.push({color:col,pts:fit.map(p=>({x:p.x,lo:p.y-p.ci,hi:p.y+p.ci})),smooth:!!sm})}
       if(!on)nameLine(h.person,col,all);
       for(const p of all){if(p.join||p.x<a-1e-6||p.x>b+1e-6||(cur&&p.x>=ELX))continue;const key=p.x.toFixed(2);
         if(!stops.has(key))stops.set(key,{x:p.x,label:xMonth(p.x,true),sub:'',items:[]});
@@ -1350,7 +1388,7 @@ function ratingScene(M,narrow){
   }
   if(span>8)S.govs=govBlocks(a,b);
   S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
-  const ys=[0,...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(q=>q.pts.flatMap(p=>[p.lo,p.hi])),...S.dots.map(d=>d.y)];
+  const ys=[0,...rawYs,...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(q=>q.pts.flatMap(p=>[p.lo,p.hi])),...S.dots.map(d=>d.y)];
   const lo=Math.min(...ys),hi=Math.max(...ys);
   S.ys=hi-lo>90?20:10;
   S.y0=Math.floor((lo+.3)/S.ys)*S.ys;S.y1=Math.ceil((hi-.3)/S.ys)*S.ys;
@@ -1504,11 +1542,11 @@ const PNAMES={opp:(PPM.series.find(p=>p.contest==='pm-opp'&&!p.to)||{}).opp,han:
 let AGAINST='opp';
 /* Labor v One Nation has been asked only this term: a window wholly before it is always the PM v the opposition leader */
 const againstNow=()=>PNAMES.han&&winRange(WIN)[1]>CUR.a+1e-3?AGAINST:'opp';
-function ppmScene(narrow){
+function ppmScene(narrow,W=600){
   const [a,b]=winRange(WIN),span=b-a,long=span>LONG,cur=b>CUR.a,curOnly=a>=CUR.a-1e-6,vs=againstNow();
   const x0=curOnly&&WIN.kind==='term'?ELX-.01:a,x1=b;
   const S={x0,x1,ys:10,lines:[],bands:[],dots:[],rings:[],stops:[],refs:[{y:50}],ends:[],names:[],direct:true};
-  const dots=span<=4.6,inWin=i=>GX[i]>=x0-1e-6&&GX[i]<=x1+1e-6;
+  const dots=span<=4.6,inWin=i=>GX[i]>=x0-1e-6&&GX[i]<=x1+1e-6,sm=curOnly?0:smoothSpan(span,W),rawYs=[];
   const nameLine=(who,col,pts)=>{const v=pts.filter(p=>p.x>=x0-1e-6&&p.x<=x1+1e-6);if(v.length>1)S.names.push({s:who,color:col,pts:v,span:v[v.length-1].x-v[0].x})};
   /* the two sides of a pairing, as [name, party, a share of the PM's turned into this side's] */
   const sides=p=>[[p.pm,p.pmParty,v=>v],[p.opp,p.oppParty,v=>100-v]];
@@ -1522,8 +1560,9 @@ function ppmScene(narrow){
           if(!stops.has(i)){const ev=EVENTS.find(e=>Math.abs(e.x-GX[i])<3.5/365);stops.set(i,{x:GX[i],label:fdate(G[i]),sub:ev?ev.s:'',items:[]})}
           stops.get(i).items.push({color:col,tc:col,y:v,v,txt:who+' '+f1(v)})}
         if(!pts.length)return;
+        rawYs.push(...bd.flatMap(q=>[q.lo,q.hi]));
         if(!long)S.bands.push({color:col,pts:bd,smooth:true});
-        S.lines.push({color:col,pts,smooth:true,w:lineW(long),thin:long});
+        S.lines.push({color:col,pts:curOnly?pts:smoothNow(pts,sm),smooth:true,w:lineW(long),thin:long});
         if(!p.to){const v=f(p.v[p.v.length-1]);S.ends.push({color:col,y:v,name:who,abbr:who,v})}else if(si)nameLine(who,col,pts);
       })});
     S.ends.sort((p,q)=>q.v-p.v);S.endX=NOWX;
@@ -1538,9 +1577,13 @@ function ppmScene(narrow){
     for(const h of PPM.history){
       if(!h.m.length||h.m[h.m.length-1][0]<a-.05||h.m[0][0]>b+.05)continue;
       sides(h).forEach(([who,party,f])=>{
-        const col=COLOR(party),all=h.m.map(m=>({x:m[0],y:f(m[1]),lo:Math.min(f(m[2]),f(m[3])),hi:Math.max(f(m[2]),f(m[3]))}));
+        const col=COLOR(party),all=h.m.map(m=>({x:m[0],y:f(m[1]),lo:Math.min(f(m[2]),f(m[3])),hi:Math.max(f(m[2]),f(m[3]))})).map(p=>({...p,ci:(p.hi-p.lo)/2}));
         const runs=[[]];all.forEach((p,i)=>{if(i&&p.x-all[i-1].x>.52)runs.push([]);runs[runs.length-1].push(p)});
-        for(const r of runs){if(r.length<2)continue;past.push({color:col,pts:r,w:long?1.2:2.25,thin:long});if(!long)S.bands.push({color:col,pts:r})}
+        for(const r of runs){if(r.length<2)continue;
+          rawYs.push(...r.flatMap(p=>[p.lo,p.hi]));
+          const fit=sm?smoothRun(r,sm):r;
+          past.push({color:col,pts:fit,w:long?1.2:2.25,thin:long,smooth:!!sm});
+          if(!long)S.bands.push({color:col,pts:fit,smooth:!!sm})}
         nameLine(who,col,all);
         for(const p of all){if(p.x<a-1e-6||p.x>b+1e-6||(cur&&p.x>=ELX))continue;const key=p.x.toFixed(2);
           if(!stops.has(key))stops.set(key,{x:p.x,label:xMonth(p.x,true),sub:'',items:[]});
@@ -1557,15 +1600,27 @@ function ppmScene(narrow){
   }
   if(span>8)S.govs=govBlocks(a,b);
   S.events=!curOnly&&S.govs?[]:winEvents(curOnly?x0:a,curOnly?x1:b,curOnly);
-  const ys=[50,...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(q=>q.pts.flatMap(p=>[p.lo,p.hi])),...S.dots.map(d=>d.y)];
+  const ys=[50,...rawYs,...S.lines.flatMap(l=>l.pts.map(p=>p.y)),...S.bands.flatMap(q=>q.pts.flatMap(p=>[p.lo,p.hi])),...S.dots.map(d=>d.y)];
   S.y0=Math.floor((Math.min(...ys)+.3)/10)*10;S.y1=Math.ceil((Math.max(...ys)-.3)/10)*10;
   return S;
 }
+/* one setting across the leadership charts, as on the vote page; current-only windows stay weekly */
+const sBtns=$$('[data-smooth]');
+function paintSmooth(){
+  const was=WIN,lo=HIST.terms[0].a;
+  sBtns.forEach(b=>{
+    const c=WINDOWS.find(q=>q.bar.parentElement===b.closest('.ctl'));if(c)c.use();
+    b.hidden=inCur(WIN);b.setAttribute('aria-checked',String(SMOOTH));
+    b.title=SMOOTH?'Show past terms month by month':'Smooth past terms across months (a sudden move then shows as a slope)'
+  });
+  WIN=was;HIST.terms[0].a=lo;
+}
+const smoothSaid=curOnly=>!curOnly&&SMOOTH?' Smoothed across months for display.':'';
 function ppmSrc(c){
-  useWindow(c);
+  useWindow(c);paintSmooth();
   const [a,b]=winRange(WIN),curOnly=a>=CUR.a-1e-6,cur=b>CUR.a+1e-3,dots=b-a<=4.6,bands=b-a<=LONG?', with 95% bands':'';
   const lines=curOnly?'Lines are the model’s weekly estimates':'Past terms are the model’s monthly estimates'+(cur?' (this term is weekly)':'');
-  $('#ppm-src').textContent=lines+' of each leader’s share of those who chose one of the two'+bands+(cur?'':'; each pair is the prime minister and the opposition leader')+'.'
+  $('#ppm-src').textContent=lines+' of each leader’s share of those who chose one of the two'+bands+(cur?'':'; each pair is the prime minister and the opposition leader')+'.'+smoothSaid(curOnly)
     +(dots?' Dots are individual polls, put on the same basis.'+(cur?' Tap a dot for its poll'+(curOnly?', a number for its event.':'.'):''):'');
 }
 /* the contest pill: blue for the opposition leader, orange for One Nation's */
@@ -1610,7 +1665,7 @@ const paintWords=(id,mode)=>{$('#'+id+'-h').textContent=VIEW_HEADS[id][mode];$('
 const ASKED={ratings:'approval of, or satisfaction with, each leader’s job performance',fav:'whether voters see each leader favourably or unfavourably'};
 function noteFor(id,M,c){
   const mode=VIEW[id];
-  useWindow(c);
+  useWindow(c);paintSmooth();
   paintWords(id,mode);
   const parts=Object.keys(VIEW_NAMES[id]).slice(1),missing=parts.every(p=>!offersComponent(M,p));
   if(missing||mode!=='net'&&!offersComponent(M,mode)){
@@ -1634,13 +1689,13 @@ function noteFor(id,M,c){
   const gap=mode!=='net'&&!curOnly?sideYears(M,mode):'';
   /* a side's line counts only the polls printing that share: some print a net figure alone */
   const only=mode==='net'?'':' Only polls that print this share count here, so the two sides’ gap needn’t match the net figure.';
-  $('#'+id+'-src').textContent=lines+' of'+source+bands+'.'+only+gap
+  $('#'+id+'-src').textContent=lines+' of'+source+bands+'.'+only+gap+smoothSaid(curOnly)
     +(dots?' Dots are individual polls.'+(cur?' Tap a dot for its poll'+(curOnly?', a number for its event.':'.'):''):'');
 }
 const lineChart=(id,M,lo)=>{
   let c;
   c=windowedChart({section:$('#'+id),lo,src:()=>{if(c)noteFor(id,M,c)},
-    make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:n=>ratingScene(M,n),use})});
+    make:use=>chart({fig:$('#'+id+'-fig'),svg:$('#'+id+'-svg'),scene:(n,w)=>ratingScene(M,n,w),use})});
   return c;
 };
 const ownNote=(w,note)=>{w.src=()=>note(w);w.src();return w.chart};
@@ -1652,6 +1707,9 @@ ppmNotes();
 $('#ppm-rival').addEventListener('click',()=>{AGAINST=againstNow()==='opp'?'han':'opp';ppmNotes();wPpm.chart.clear();wPpm.chart.draw()});
 const wFav=lineChart('fav',FAV,FAV.firstX);
 const charts=[ownNote(wRatings,w=>noteFor('ratings',APPROVAL,w)),wPpm.chart,ownNote(wFav,w=>noteFor('fav',FAV,w))];
+sBtns.forEach(b=>b.addEventListener('click',()=>{SMOOTH=!SMOOTH;
+  for(const c of WINDOWS){c.use();c.src();c.chart.clear();c.chart.draw()}
+}));
 
 /* the selected measure drives the chart, heading, source note and accessible table together */
 function paintView(id,w){
