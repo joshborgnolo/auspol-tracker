@@ -130,7 +130,8 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .det .seat-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:9px}
 .det .seat-count{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .det .seat-count strong{font-size:16px;font-weight:600;color:var(--c);white-space:nowrap}
-.det .seat-count small{font-size:11px;color:var(--mute);font-weight:400;white-space:nowrap}
+.det .seat-count small{font-size:11.5px;color:var(--mute);font-weight:400;white-space:nowrap}
+.det .seat-method{font-size:11.5px;color:var(--mute);margin:5px 0 0}
 .det .seat-party{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--mute);white-space:nowrap}
 .det .seat-party i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--c)}
 @media(max-width:40em){.det .seat-bar{height:16px;gap:1px}.det .seat-counts{gap:4px}.det .seat-count small{font-size:10px}}
@@ -205,10 +206,10 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .sample,.value{text-align:right}.sample,.date,.basis{font-size:13px;color:var(--ink2)}
 .poll .number{white-space:nowrap;color:color-mix(in srgb,var(--c) 77%,var(--ink));font-size:16px;font-weight:600}
 .fraction{display:inline-block;width:1.45ch;text-align:left}
-body[data-f=primary] .measure-head:not(:last-child){padding-right:calc(6px + 1.45ch)}
+body:is([data-f=primary],[data-f=seats]) .measure-head:not(:last-child){padding-right:calc(6px + 1.45ch)}
 .value em,.basis em{white-space:nowrap;display:block;font:400 11.5px/1.3 var(--sans);color:var(--mute);margin-top:3px}
-body[data-f=primary]:not(.intervals-on) .poll em,body[data-f=demographics]:not(.intervals-on) .poll em{display:none}
-.poll>.basis,body[data-f=primary] .headings th:last-child{text-align:left;padding-left:14px}
+body:is([data-f=primary],[data-f=seats]):not(.intervals-on) .poll em,body[data-f=demographics]:not(.intervals-on) .poll em{display:none}
+.poll>.basis,body:is([data-f=primary],[data-f=seats]) .headings th:last-child{text-align:left;padding-left:14px}
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
 .other-cell .f>i{display:none}
 .ledger .bar{min-width:0}
@@ -245,11 +246,11 @@ body[data-f=direction] .poll{grid-template-columns:repeat(4,minmax(0,1fr));colum
 body[data-f=leaders] .poll{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));column-gap:6px}
 .other-cell:has(.wide){grid-column:1/-1}
 .other-cell:has(.f:empty){display:none}
-body[data-f=primary] .poll,body[data-f=primary] .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
-body[data-f=primary] .headings,body[data-f=demographics] .headings{border-bottom:1px solid var(--rule2)}
-body[data-f=primary] .headings th{display:none}
-body[data-f=primary] .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
-.measure-head abbr{display:inline;text-decoration:none}body[data-f=primary] .headings .measure-head>span,body[data-f=primary] .headings .measure-head>button>span{display:none}
+body:is([data-f=primary],[data-f=seats]) .poll,body:is([data-f=primary],[data-f=seats]) .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
+body:is([data-f=primary],[data-f=seats]) .headings,body[data-f=demographics] .headings{border-bottom:1px solid var(--rule2)}
+body:is([data-f=primary],[data-f=seats]) .headings th{display:none}
+body:is([data-f=primary],[data-f=seats]) .headings .measure-head:not(:last-child),body[data-f=demographics] .headings .measure-head:not(:last-child){display:block;text-align:right;padding:3px 1.45ch 5px 0;border:0}
+.measure-head abbr{display:inline;text-decoration:none}body:is([data-f=primary],[data-f=seats]) .headings .measure-head>span,body:is([data-f=primary],[data-f=seats]) .headings .measure-head>button>span{display:none}
 .poll>.basis{grid-column:1/-1;text-align:left;padding:0;color:var(--mute);font-size:12px}
 .basis-short{display:none}.basis-long{display:inline}.basis em{display:inline;margin-left:5px}
 .det .vs{grid-template-columns:minmax(4.7em,auto) minmax(10px,1fr) auto}
@@ -257,7 +258,7 @@ body[data-f=demographics] .poll,body[data-f=demographics] .headings{display:grid
 body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographics] .headings th:last-child{display:none}
 }
 @media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}
-@media(max-width:19em){body[data-f=primary] .headings{display:none}body[data-f=primary] .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}
+@media(max-width:19em){body:is([data-f=primary],[data-f=seats]) .headings{display:none}body:is([data-f=primary],[data-f=seats]) .poll{grid-template-columns:repeat(auto-fit,minmax(3.8em,1fr))}.poll .value[data-party]::before{content:attr(data-party);display:block;font-size:11px;color:var(--mute)}}
 .rival-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid currentColor;border-radius:999px;background:var(--bg);color:var(--lnp);font:500 13px/1.3 var(--sans);white-space:nowrap;cursor:pointer}
 .rival-toggle::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
 .rival-toggle[data-r=on]{color:var(--on)}
@@ -663,6 +664,19 @@ const FACETS={
     cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);
     return cells},
     hay:p=>{const pr=pairOf(p,SPLIT);return pr?pr.lab:''}},
+  seats:{label:'Seats',rows:()=>archiveRows().filter(p=>p.seats&&p.seats.p),cols:()=>[...ORDER.map(k=>ABBR[k]),'Basis'],
+    fig:p=>{
+      const sp=p.seats.p,rangeOnly=p.seats.rangeOnly||Object.values(sp).some(s=>s.est==null);
+      const cells=ORDER.map(k=>{
+        const s=sp[k]||{},v=s.est!=null?s.est:s.lo!=null&&s.hi!=null?s.lo+'–'+s.hi:null;
+        if(v==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
+        const [whole,fraction]=String(v).split('.'),range=s.est!=null&&s.lo!=null&&s.hi!=null?`<em>${s.lo}–${s.hi}</em>`:'';
+        return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${range}</td>`;
+      });
+      cells.push(`<td class="basis"><span class="basis-short">MRP</span><span class="basis-long">${rangeOnly?'Modelled seat ranges':'Modelled median seats'}</span></td>`);
+      return cells;
+    },
+    hay:p=>Object.entries(p.seats.p).map(([k,s])=>ABBR[k]+' '+(s.est!=null?s.est:s.lo+'–'+s.hi)).join(' ')},
   confidence:{label:'Confidence',rows:()=>{
     // Live confidence releases are a separate lane from the vote polls.
     const rows=CYCLE==='current'?CONF:CYCLE==='all'?CONF.concat(HISTORY.filter(p=>p.conf)):HISTORY.filter(p=>p.conf),seen=new Set();
@@ -735,7 +749,7 @@ function resultCells(p){
   }
   return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -783,6 +797,10 @@ function measureSortValue(p,index){
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
   if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;
   if(F==='demographics')return pairOf(p,SPLIT)?.gap[ORDER[index]];
+  if(F==='seats'){
+    const s=p.seats.p[ORDER[index]];
+    return s?.est!=null?s.est:s?.lo!=null&&s?.hi!=null?(s.lo+s.hi)/2:null;
+  }
   if(F==='confidence')return index===0?p.conf.v:index===1?p.conf.chg:p.conf.lab;
 }
 function sortValue(p,key){
@@ -816,17 +834,21 @@ function seatSummary(p){
 function seatChart(p){
   const sp=p.seats&&p.seats.p, parts=sp?ORDER.filter(k=>sp[k]):[];
   if(!parts.length)return '';
-  const allocated=parts.reduce((n,k)=>n+(sp[k].est||0),0),total=p.seats.total||allocated;
-  if(total<=0||allocated>total||parts.some(k=>sp[k].est==null))return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
-  const seg=(k,w,rest)=>`<span class="seat-seg${rest?' seat-rest':''}" style="--w:${(w*100/total).toFixed(4)}%;--c:var(--${CV[k]||'oth'})"${rest?' aria-hidden="true"':` title="${esc(ABBR[k])}: ${sp[k].est} seats${sp[k].lo!=null?' ('+sp[k].lo+'–'+sp[k].hi+')':''}"`}></span>`;
+  const shown=s=>s.est!=null?s.est:s.lo!=null&&s.hi!=null?s.lo+'–'+s.hi:null;
+  const points=parts.map(k=>{const s=sp[k];return s.est!=null?s.est:s.lo!=null&&s.hi!=null?(s.lo+s.hi)/2:null});
+  if(points.some(v=>v==null))return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
+  const allocated=points.reduce((n,v)=>n+v,0),midpoints=parts.some(k=>sp[k].est==null),total=midpoints?allocated:p.seats.total||allocated;
+  if(total<=0||allocated>total)return `<p class="seat-proj"><strong>Seats: ${esc(seatSummary(p))}</strong></p>`;
+  const seg=(k,w,rest)=>`<span class="seat-seg${rest?' seat-rest':''}" style="--w:${(w*100/total).toFixed(4)}%;--c:var(--${CV[k]||'oth'})"${rest?' aria-hidden="true"':` title="${esc(ABBR[k])}: ${shown(sp[k])} seats${sp[k].est!=null&&sp[k].lo!=null?' ('+sp[k].lo+'–'+sp[k].hi+')':''}"`}></span>`;
   const rest=total-allocated;
-  return `<section class="seat-chart" aria-label="Modelled median seats by party">
-    <h3>Modelled median seats</h3>
-    <div class="seat-bar" role="img" aria-label="${esc(parts.map(k=>ABBR[k]+' '+sp[k].est).join(', '))}">${parts.map(k=>seg(k,sp[k].est)).join('')+(rest?seg('oth',rest,true):'')}</div>
+  return `<section class="seat-chart" aria-label="${midpoints?'Modelled seat ranges using interval midpoints':'Modelled median seats by party'}">
+    <h3>${midpoints?'Modelled seat ranges':'Modelled median seats'}</h3>
+    <div class="seat-bar" role="img" aria-label="${esc(parts.map(k=>ABBR[k]+' '+shown(sp[k])).join(', '))}">${parts.map((k,i)=>seg(k,points[i])).join('')+(rest?seg('oth',rest,true):'')}</div>
     <div class="seat-counts">${parts.map(k=>{
-      const s=sp[k],range=s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
-      return `<div class="seat-count" style="--c:var(--${CV[k]||'oth'})"><span class="seat-party"><i aria-hidden="true"></i>${esc(ABBR[k])}</span><strong>${s.est}</strong>${range?`<small>${esc(range)}</small>`:''}</div>`;
+      const s=sp[k],range=s.est!=null&&s.lo!=null&&s.hi!=null?`${s.lo}–${s.hi}`:'';
+      return `<div class="seat-count" style="--c:var(--${CV[k]||'oth'})"><span class="seat-party"><i aria-hidden="true"></i>${esc(ABBR[k])}</span><strong>${shown(s)}</strong>${range?`<small>${esc(range)}</small>`:''}</div>`;
     }).join('')}</div>
+    ${midpoints?'<p class="seat-method">Bar shares use the midpoint of each published range; counts below are ranges.</p>':''}
   </section>`;
 }
 function rowMarkup(p,colCount,family){
@@ -852,12 +874,12 @@ function render(){
   $('#offcut-pick').hidden=F!=='demographics'||SPLIT!=='country';
   const fd=$('#fdek'),dek=F==='confidence'||F==='demographics'?null:CYCLE==='current'?FDEK[F]:HIST_FDEK[F];fd.hidden=!dek;fd.textContent=dek||'';
   const showingConsideration=consideration&&F==='primary';
-  $('.interval-toggle').hidden=!['primary','demographics'].includes(F);
+  $('.interval-toggle').hidden=!['primary','demographics','seats'].includes(F);
   const measure=showingConsideration?'Voting consideration (%)':F==='demographics'?'Demographic gaps':facetTitle[F];
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
@@ -914,7 +936,6 @@ function detail(p){
       s+='<div class="key"><span><i></i>This poll</span><span><s></s>Tracker that week</span></div><div class="vs">'+ORDER.map(k=>{const j=PK.indexOf(k),v=p.p[k],m=p.mw[j];if(v==null)return '';return `<span class="nm">${NAME[k]}</span><span class="tr" style="--c:var(--${CV[k]})"><s style="left:${pc(m)}"></s><i style="left:${pc(v)}"></i></span><span class="vl"><b>${num(v)}</b> <span>v ${f1(m)}</span></span>`}).join('')+'</div>'}
     else s+='<p>'+ORDER.map(k=>p.p[k]!=null?NAME[k]+' '+num(p.p[k]):'').filter(Boolean).join(', ')+'.</p>';
     s+=changeSummary(p);
-    if(p.seats)s+=seatChart(p);
     s+='<p>'+esc(undecidedPhrase(p))+'.</p>';
     const intervals=ORDER.filter(k=>p.p[k]!=null).map(k=>{
       const ci=intervalText(p,p.p[k]);
@@ -927,6 +948,7 @@ function detail(p){
     }
     sec.push(['primary',s]);
   }
+  if(p.seats)sec.push(['seats',seatChart(p)]);
   const tp=[];if(p.i!=null)tp.push('Labor '+num(p.i)+' against the Coalition');if(p.io!=null)tp.push(num(p.io)+' against One Nation');
   if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
@@ -950,7 +972,7 @@ function detail(p){
     const readings=ranges(p).map(([shares,label])=>'<p><b>'+esc(label)+'</b> · '+Object.entries(shares).map(([k,v])=>{const ci=considerationInterval(p,v,shares);return esc(names[k]||k)+' '+num(v)+'%'+(ci?' ('+ci+'%)':'')}).join(', ')+'.</p>').join('');
     sec.splice(F==='primary'&&consideration?0:sec.length,0,['consideration','<h3>Voting consideration</h3>'+readings+'<p>'+ (considerationInterval(p,Object.values(p.cons)[0],p.cons)?'Parentheses show approximate 95% credible intervals for each response, using the effective sample size and allowing for rounding.':'95% credible intervals are unavailable for this wave.')+'</p>']);
   }
-  const first=sec.shift();
+  const first=F==='seats'?null:sec.shift();
   /* what else the release asked, and the way to those questions (the site's "Public opinion" line) */
   const more=p.po?`<p class="po-line"><a href="../public-opinion/?pollster=${encodeURIComponent(p.po.h)}&amp;wave=${encodeURIComponent(p.po.w)}" data-k="${esc(p.k)}">What else this poll asked ›</a> <span>${p.po.n} question${p.po.n===1?'':'s'}: ${p.po.t.map(esc).join(', ')}</span></p>`:'';
   const historyNote=p.historyNote?`<p>${esc(typographicText(p.historyNote))}</p>`:'';

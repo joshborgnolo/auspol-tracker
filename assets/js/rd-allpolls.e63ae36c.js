@@ -2878,9 +2878,16 @@ function RdMRPSeatChart({
 }) {
   const sp = seats && seats.p,
     parts = sp ? rdLgPrims().filter(k => sp[k.id]) : [];
-  if (!parts.length || parts.some(k => sp[k.id].est == null)) return null;
-  const total = seats.total || parts.reduce((n, k) => n + sp[k.id].est, 0);
+  const points = parts.map(k => {
+    const s = sp[k.id];
+    return s.est != null ? s.est : s.lo != null && s.hi != null ? (s.lo + s.hi) / 2 : null;
+  });
+  if (!parts.length || points.some(v => v == null)) return null;
+  const midpoints = parts.some(k => sp[k.id].est == null),
+    allocated = points.reduce((n, v) => n + v, 0);
+  const total = midpoints ? allocated : seats.total || allocated;
   if (!total) return null;
+  const shown = s => s.est != null ? s.est : s.lo != null && s.hi != null ? s.lo + "–" + s.hi : "—";
   return React.createElement("figure", {
     className: "rd-mrp-chart"
   }, heading && React.createElement("figcaption", {
@@ -2888,15 +2895,15 @@ function RdMRPSeatChart({
   }, heading), React.createElement("div", {
     className: "rd-mrp-bar",
     role: "img",
-    "aria-label": parts.map(k => k.lab + " " + sp[k.id].est).join(", ")
-  }, parts.map(k => React.createElement("i", {
+    "aria-label": parts.map(k => k.lab + " " + shown(sp[k.id])).join(", ")
+  }, parts.map((k, i) => React.createElement("i", {
     key: k.id,
     className: "rd-mrp-seg",
     style: {
-      width: sp[k.id].est / total * 100 + "%",
+      width: points[i] / total * 100 + "%",
       backgroundColor: inkOf("var(--" + k.id + ")")
     },
-    title: (RD_AP_PRIM_META[k.id] ? RD_AP_PRIM_META[k.id].lab : k.id) + ": " + sp[k.id].est + " seats" + (sp[k.id].lo != null ? " (" + sp[k.id].lo + "–" + sp[k.id].hi + ")" : "")
+    title: (RD_AP_PRIM_META[k.id] ? RD_AP_PRIM_META[k.id].lab : k.id) + ": " + shown(sp[k.id]) + " seats" + (sp[k.id].est != null && sp[k.id].lo != null ? " (" + sp[k.id].lo + "–" + sp[k.id].hi + ")" : "")
   }))), React.createElement("figcaption", {
     className: "rd-mrp-counts",
     style: {
@@ -2918,8 +2925,10 @@ function RdMRPSeatChart({
       style: {
         backgroundColor: colour
       }
-    }), k.lab), React.createElement("strong", null, s.est), s.lo != null && s.hi != null && React.createElement("small", null, s.lo, "\u2013", s.hi));
-  })));
+    }), k.lab), React.createElement("strong", null, shown(s)), s.est != null && s.lo != null && s.hi != null && React.createElement("small", null, s.lo, "\u2013", s.hi));
+  })), midpoints && React.createElement("p", {
+    className: "rd-mrp-method"
+  }, "Widths use the midpoints of published seat ranges, not medians."));
 }
 function rdLgLines(p, {
   onM,

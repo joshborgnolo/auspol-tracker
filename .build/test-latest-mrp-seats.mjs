@@ -52,8 +52,9 @@ assert.equal(ctx.window.__rdSeatLine({ poll: { pollster: "Essential", seats: und
 const dawnTemplate = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 assert.ok(dawnTemplate.includes(".poll-col{width:17%}"), "the pollster column has the requested laptop width");
 assert.ok(dawnTemplate.includes("class=\"seat-proj\"") && dawnTemplate.includes("<strong>Seats:"), "the projection renders prominently");
-assert.ok(/s\+=changeSummary\(p\);\n\s+if\(p\.seats\)s\+=seatChart\(p\);/.test(dawnTemplate), "the composition chart follows the last-poll comparison");
-assert.ok(!dawnTemplate.includes("class=\"seat-note\"") && !dawnTemplate.includes("sec.push(['seats'"), "no in-column label or duplicate detail section remains");
+assert.ok(dawnTemplate.includes("if(p.seats)sec.push(['seats',seatChart(p)]);"), "the composition chart belongs in the dedicated Seats ledger section");
+assert.ok(!dawnTemplate.includes("if(p.seats)s+=seatChart(p);"), "no duplicate chart remains in Primary's inline detail");
+assert.ok(!dawnTemplate.includes("class=\"seat-note\""), "no in-row pollster-column label is added");
 const dawnCtx = vm.createContext({ ORDER: ["alp", "lnp", "grn", "onp", "oth"], ABBR: { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", oth: "OTH" } });
 vm.runInContext(dawnTemplate.match(/function seatSummary\(p\)\{[\s\S]*?\n\}/)[0], dawnCtx);
 const dawnPolls = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8")).polls;

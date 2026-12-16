@@ -27,7 +27,11 @@ const chart = ctx.RdMRPSeatChart({ seats: historical.seats, heading: "Seats" });
 assert.ok(chart && chart.props.className === "rd-mrp-chart", "November DemosAU gets a composition chart, not text");
 const out = nodes(chart);
 for (const seat of Object.values(historical.seats.p)) assert.ok(out.some((n) => n.type === "strong" && text(n) === String(seat.est)), `median ${seat.est} appears beneath the bar`);
-for (const rangeOnly of dawn.polls.filter((p) => p.seats?.rangeOnly)) assert.equal(ctx.RdMRPSeatChart({ seats: rangeOnly.seats }), null, "range-only reports retain their text display");
+for (const rangeOnly of dawn.polls.filter((p) => p.h === "DemosAU" && p.d === "2026-10-26" && p.seats?.rangeOnly)) {
+  const ranges = ctx.RdMRPSeatChart({ seats: rangeOnly.seats });
+  assert.ok(ranges, "range-only MRPs render composition bars rather than falling back to text");
+  assert.ok(text(ranges).includes("midpoint") && text(ranges).includes("64–77"), "published bounds and the midpoint note survive the shared renderer");
+}
 const latestSource = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-polls.jsx"), "utf8");
 const latestCode = "const seatLine = (e) => {" + latestSource.split("const seatLine = (e) => {")[1].split("/* the Next column:")[0] + "\nglobalThis.seatLine=seatLine;";
 ctx.plParties = [["lnp", "L/NP"], ["onp", "ON"], ["alp", "ALP"], ["grn", "GRN"], ["oth", "OTH"]];

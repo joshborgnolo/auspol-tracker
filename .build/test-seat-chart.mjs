@@ -12,14 +12,15 @@ const mrp = data.polls.find((p) => p.h === "RedBridge/Accent (MRP)" && p.d === "
 assert.ok(mrp, "the median RedBridge MRP is available as a fixture");
 const olderMRP = data.polls.find((p) => p.h === "DemosAU (MRP)" && p.d === "2025-11-11");
 assert.ok(olderMRP, "November DemosAU's MRP is available as a fixture");
-const rangeOnly = data.polls.find((p) => p.seats?.rangeOnly);
-assert.ok(rangeOnly, "a range-only seat report exists as a fallback fixture");
+const rangeOnly = data.polls.find((p) => p.h === "DemosAU" && p.d === "2026-10-26");
+assert.ok(rangeOnly?.seats?.rangeOnly, "the reported range-only DemosAU report is present");
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 const block = template.split("function seatSummary(p){")[1].split("function rowMarkup(p,colCount,family)")[0];
 const ctx = vm.createContext({ ORDER: ["lnp", "onp", "alp", "grn", "oth"], ABBR: { lnp: "L/NP", onp: "ON", alp: "ALP", grn: "GRN", oth: "OTH" }, CV: { lnp: "lnp", onp: "on", alp: "alp", grn: "grn", oth: "oth" }, esc: (s) => String(s) });
 vm.runInContext("function seatSummary(p){" + block + ";globalThis.seatChart=seatChart;", ctx);
-const fallback = ctx.seatChart(rangeOnly);
-assert.ok(fallback.includes("seat-proj") && !fallback.includes("seat-bar"), "range-only reports retain their interval display without inventing medians");
+const ranges = ctx.seatChart(rangeOnly);
+assert.ok(ranges.includes("seat-bar") && ranges.includes("midpoint"), "range-only reports get a midpoint composition chart");
+assert.ok(ranges.includes("64–77") && ranges.includes("37–56") && !ranges.includes(">undefined<"), "the published bounds are preserved without inventing medians");
 for (const [name, seat] of Object.entries(mrp.seats.p)) {
   assert.ok(ctx.seatChart(mrp).includes(`${name === "alp" ? "ALP" : name === "lnp" ? "L/NP" : name === "onp" ? "ON" : name === "grn" ? "GRN" : "OTH"}: ${seat.est} seats`), `${name} contributes its published median to the composition`);
 }
@@ -36,7 +37,7 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
 try {
-  for (const scenario of [mrp, olderMRP]) for (const width of [1280, 390, 360]) {
+  for (const scenario of [mrp, olderMRP, rangeOnly]) for (const width of [1280, 390, 360]) {
     const mrp = scenario;
     const page = await browser.newPage();
     await page.setViewport({ width, height: 900 });
@@ -48,19 +49,20 @@ try {
       row.querySelector("button.expand").click();
     }, mrp.k);
     await page.waitForSelector(".seat-chart .seat-bar");
+    await page.$eval(".seat-chart", (el) => el.closest("details")?.setAttribute("open", ""));
     const chart = await page.$eval(".seat-chart", (el) => {
       const bar = el.querySelector(".seat-bar");
       const r = (x) => { const b = x.getBoundingClientRect(); return { x: b.x, width: b.width, y: b.y }; };
       return {
         classWidth: r(el).width,
         barWidth: r(bar).width,
-        previous: el.previousElementSibling?.textContent,
+        section: el.closest("details")?.querySelector("summary")?.textContent,
         count: bar.querySelectorAll(".seat-seg").length,
         shares: [...bar.querySelectorAll(".seat-seg")].map((e) => ({ width: parseFloat(e.style.getPropertyValue("--w")), title: e.title })),
         labels: [...el.querySelectorAll(".seat-count")].map((e) => ({ party: e.querySelector(".seat-party").textContent, value: e.querySelector("strong").textContent, range: e.querySelector("small")?.textContent || "" })),
       };
     });
-    assert.ok(!mrp.chg?.d || chart.previous?.startsWith("Against "), `${width}px: where a change exists, the chart follows the last-poll comparison (${mrp.h}: ${chart.previous})`);
+    assert.equal(chart.section, "Seats", `${width}px: the chart is in the dedicated Seats ledger section`);
     assert.ok(Math.abs(chart.barWidth - chart.classWidth) < 0.5, `${width}px: the bar spans the entire enlarged detail width`);
     assert.equal(chart.count, 5, `${width}px: all five parties have a share and count`);
     assert.ok(Math.abs(chart.shares.reduce((a, s) => a + s.width, 0) - 100) < 0.001, `${width}px: all 150 seats are allocated within the CSS percentage rounding tolerance`);
@@ -68,10 +70,15 @@ try {
     for (const [party, seat] of Object.entries(mrp.seats.p)) {
       const label = names[party], item = chart.labels.find((l) => l.party === label);
       assert.ok(item, `${width}px: ${label} is identified beneath the bar`);
-      assert.equal(item.value, String(seat.est), `${width}px: ${label}'s count is printed beneath the bar`);
-      if (seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s interval is preserved`);
-      const title = `${label}: ${seat.est} seats${seat.lo != null ? ` (${seat.lo}–${seat.hi})` : ""}`;
+      const value = seat.est != null ? seat.est : `${seat.lo}–${seat.hi}`;
+      assert.equal(item.value, String(value), `${width}px: ${label}'s published median or range is printed beneath the bar`);
+      if (seat.est != null && seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s interval is preserved`);
+      else assert.equal(item.range, "", `${width}px: ${label}'s range is not needlessly duplicated`);
+      const title = `${label}: ${value} seats${seat.est != null && seat.lo != null ? ` (${seat.lo}–${seat.hi})` : ""}`;
       assert.ok(chart.shares.some((s) => s.title === title), `${width}px: the coloured segment matches ${label}`);
+      const denom = Object.values(mrp.seats.p).reduce((n, s) => n + (s.est != null ? s.est : (s.lo + s.hi) / 2), 0);
+      const point = seat.est != null ? seat.est : (seat.lo + seat.hi) / 2;
+      assert.ok(Math.abs(chart.shares.find((s) => s.title === title).width - point / denom * 100) < 0.001, `${width}px: ${label}'s share correctly uses its median or interval midpoint`);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: no horizontal overflow`);
     await page.close();
@@ -85,7 +92,30 @@ try {
   assert.deepEqual(got, expected, "the seats query returns every seat-bearing poll and no non-seat poll");
   assert.ok(got.length > 1 && !got.some((key) => key === data.polls.find((p) => p.h === "Essential").k), "the filter does not reduce to only one MRP or admit a non-seat poll");
   await searchPage.close();
-  console.log("PASS: seats search returns every seat-bearing poll; full-width median seat composition and range-only fallback");
+  const facetPage = await browser.newPage();
+  await facetPage.setViewport({ width: 1280, height: 900 });
+  await facetPage.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "networkidle0" });
+  const tabs = await facetPage.$$eval("#tabs button[data-f]", (els) => els.map((el) => el.dataset.f));
+  const expectedTabs = ["demographics", "seats", "confidence"];
+  assert.deepEqual(tabs.slice(tabs.indexOf("demographics"), tabs.indexOf("confidence") + 1), expectedTabs, "Seats is after Demographics and before Confidence");
+  await facetPage.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=seats`, { waitUntil: "domcontentloaded" });
+  const firstSeatRow = await facetPage.$eval("tr.poll", (row) => ({
+    values: [...row.querySelectorAll("td.value .number")].map((el) => ({ text: el.textContent, size: getComputedStyle(el).fontSize })),
+    parts: row.querySelectorAll("td.value").length,
+    basis: !!row.querySelector("td.basis"),
+  }));
+  assert.equal(firstSeatRow.parts, 5, "seat facet uses five primary-style party cells");
+  assert.ok(firstSeatRow.basis, "the basis cell follows Primary's structure");
+  for (const cell of firstSeatRow.values) assert.equal(cell.size, "16px", "seat figures use Primary's 16px photo weight");
+  await facetPage.evaluate((key) => {
+    const row = [...document.querySelectorAll("tr.poll")].find((el) => el.dataset.poll === key);
+    if (!row) throw new Error("DemosAU report not in Seats facet");
+    row.querySelector("button.expand").click();
+  }, rangeOnly.k);
+  const ledger = await facetPage.evaluate(() => [...document.querySelectorAll(".det details summary")].filter((el) => el.textContent === "Seats").length);
+  assert.equal(ledger, 1, "the opened poll carries one dedicated Seats ledger section");
+  await facetPage.close();
+  console.log("PASS: Seats facet order, primary-style party cells, dedicated ledger section, and range/median-aware composition charts");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
