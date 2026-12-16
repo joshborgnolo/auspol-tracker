@@ -54,6 +54,32 @@ try {
     assert.deepEqual(chartWomen.hero, heroRetired.hero, `${width}px: choosing a different chart subgroup cannot overwrite the hero`);
     assert.notEqual(chartWomen.chart, heroRetired.chart, `${width}px: the chart has its own subgroup series`);
 
+    const overlayBefore = await page.evaluate(() => {
+      const trigger = document.querySelector(".hero-voters .fd-trigger");
+      if (trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+      const popup = document.getElementById("hero-grp-sel-pop");
+      const top = popup.getBoundingClientRect().top;
+      const target = innerHeight;
+      document.scrollingElement.scrollTop = target;
+      return { top, target, position: getComputedStyle(popup).position, background: getComputedStyle(popup).backgroundColor };
+    });
+    await page.waitForFunction(() => scrollY === innerHeight, { timeout: 5000 });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const overlayAfter = await page.evaluate(() => {
+      const popup = document.getElementById("hero-grp-sel-pop");
+      return { top: popup.getBoundingClientRect().top, position: getComputedStyle(popup).position,
+        background: getComputedStyle(popup).backgroundColor, scroll: scrollY };
+    });
+    assert.equal(overlayBefore.position, "fixed", `${width}px: the opened submenu has a fixed viewport position over the content`);
+    assert.equal(overlayAfter.position, "fixed", `${width}px: that position remains fixed while the page scrolls`);
+    assert.ok(Math.abs(overlayAfter.top - overlayBefore.top) < 1, `${width}px: text scrolls beneath the submenu instead of carrying it off-screen (${overlayBefore.top} → ${overlayAfter.top})`);
+    assert.equal(overlayAfter.scroll, overlayBefore.target, `${width}px: the background content really did scroll`);
+    assert.equal(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the text behind it remains visible through a transparent popup`);
+    await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });
+    await page.evaluate(() => document.scrollingElement.scrollTop = 0);
+    await page.waitForFunction(() => scrollY === 0);
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
     await choose("hero-grp-sel", "Gen Z");
     await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, chartWomen.hero[0].figure);
     const genZ = await read();

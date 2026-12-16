@@ -485,9 +485,17 @@ function filterSelect(cfg) {
     });
   }
   function place() {
-    pop.style.left = "0px";
+    if (cfg.fixedToViewport) {
+      const anchor = trigger.getBoundingClientRect();
+      pop.style.position = "fixed";
+      pop.style.top = (anchor.bottom + 4) + "px";
+      pop.style.left = anchor.left + "px";
+    } else {
+      pop.style.position = "absolute";
+      pop.style.left = "0px";
+    }
     const r = pop.getBoundingClientRect(), overflow = Math.min(0, innerWidth - 18 - r.right);
-    pop.style.left = overflow + "px";
+    pop.style.left = (parseFloat(pop.style.left) + overflow) + "px";
   }
   function open() {
     if (trigger.disabled) return;

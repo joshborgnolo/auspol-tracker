@@ -29,17 +29,15 @@ try {
         const s = document.getElementById("grp-sel");
         s.value = value;
         s.dispatchEvent(new Event("change", { bubbles: true }));
-        const heading = document.querySelector(".now-title-row h2").getBoundingClientRect();
-        const selector = s.getBoundingClientRect();
-        const row = document.querySelector(".now-title-row").getBoundingClientRect();
+        const selector = s.closest(".pick").getBoundingClientRect();
+        const card = document.getElementById("votes").getBoundingClientRect();
         return {
           value: s.value, label: s.selectedOptions[0]?.textContent.trim(),
           count: s.options.length, title: document.querySelector(".now-title-row h2").textContent,
           note: document.getElementById("votes-src").textContent,
-          sameLine: heading.top + heading.height / 2 - (selector.top + selector.height / 2),
-          rowLeft: row.left, rowRight: row.right,
-          againstHeading: selector.left >= heading.right,
-          fits: selector.left >= row.left && selector.right <= row.right + 1,
+          inChartPane: document.getElementById("votes").contains(s),
+          selectorWidth: selector.width,
+          fits: selector.left >= card.left && selector.right <= card.right + 1,
           overflow: document.documentElement.scrollWidth - innerWidth,
         };
       }, group);
@@ -49,14 +47,14 @@ try {
       assert.equal(state.value, group, `${width}px: the model selected the expected subgroup`);
       if (group === "Retired") assert.ok(state.note.toLowerCase().includes("retired"), JSON.stringify(state));
       else if (group === "") assert.ok(!state.note.includes("Retired"), `${width}px: all-voters view restores the national model`);
-      assert.ok(state.againstHeading && state.fits, `${width}px: ${group || "all voters"} fits beside Primaries (${JSON.stringify(state)})`);
-      assert.ok(Math.abs(state.sameLine) < 6, `${width}px: heading and selector are vertically aligned (${state.sameLine})`);
+      assert.ok(state.inChartPane, `${width}px: this is the chart pane's own subgroup selector`);
+      assert.ok(state.selectorWidth > 0 && state.fits, `${width}px: ${group || "all voters"} is visible and fits within the chart pane (${JSON.stringify(state)})`);
       assert.ok(state.overflow <= 0, `${width}px: no horizontal document overflow (${state.overflow})`);
       assert.equal(state.label, (group || "all voters").toLowerCase(), `${width}px: selector label updates to ${group || "all voters"}`);
     }
     await page.close();
   }
-  console.log("PASS: Primaries header has a native all-voters/subgroup selector, fully populated choices, the same selected-value and caption model, and fits one row on desktop and phones");
+  console.log("PASS: the independent chart-pane selector retains all subgroup choices, updates its own model and fits its pane on desktop and phones");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

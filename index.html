@@ -1086,9 +1086,17 @@ function filterSelect(cfg) {
     });
   }
   function place() {
-    pop.style.left = "0px";
+    if (cfg.fixedToViewport) {
+      const anchor = trigger.getBoundingClientRect();
+      pop.style.position = "fixed";
+      pop.style.top = (anchor.bottom + 4) + "px";
+      pop.style.left = anchor.left + "px";
+    } else {
+      pop.style.position = "absolute";
+      pop.style.left = "0px";
+    }
     const r = pop.getBoundingClientRect(), overflow = Math.min(0, innerWidth - 18 - r.right);
-    pop.style.left = overflow + "px";
+    pop.style.left = (parseFloat(pop.style.left) + overflow) + "px";
   }
   function open() {
     if (trigger.disabled) return;
@@ -2179,9 +2187,16 @@ function ranks(i){
   if(!heroGroup)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
   const selection=readingAt(heroGroup,GX[i]);
   if(!selection)return Object.fromEntries(PK.map((k,j)=>{const r=DATA.rank[i][j];return [k,{r:Math.abs(r),eq:r<0}]}));
-  const order=PK.filter(k=>selection&&selection.val[k]!=null)
+  const order=PK.filter(k=>selection.val[k]!=null)
     .sort((a,b)=>selection.val[b]-selection.val[a]);
-  return Object.fromEntries(order.map((k,j)=>[k,{r:j+1,eq:j>0&&selection.val[order[j-1]]===selection.val[k]}]));
+  let rank=1;
+  return Object.fromEntries(order.map((k,j)=>{
+    if(!j)return [k,{r:1,eq:false}];
+    const previous=order[j-1],ciPrev=selection.ci[previous],ciHere=selection.ci[k],difference=selection.val[previous]-selection.val[k];
+    const eq=!Number.isFinite(ciPrev)||!Number.isFinite(ciHere)||difference<1.96*Math.hypot(ciPrev,ciHere);
+    if(!eq)rank++;
+    return [k,{r:rank,eq}];
+  }));
 }
 let TEN,LOW,HIGH,THEN,HALF;
 function syncHeroEstimates(){
@@ -2540,7 +2555,7 @@ grpHeroSel.addEventListener('change',()=>{
   if(heroGroup&&!GROUPS)loadGroups().then(()=>{indexGroups();paint()});paint();
 });
 filterSelect({select:grpSel,label:"Subpopulation"});
-filterSelect({select:grpHeroSel,label:"Subpopulation"});
+filterSelect({select:grpHeroSel,label:"Subpopulation",fixedToViewport:true});
 /* which pollsters: the model re-run in the browser on the ticked houses' polls alone (the site's pollster
    menu, pv-agg.js pmAgg), at the build's settings, read week by week; the band is the smoother's, carried
    to the shares by the delta method. Every house ticked is every house: the published figures. */
