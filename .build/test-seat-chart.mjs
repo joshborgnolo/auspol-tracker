@@ -10,6 +10,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const mrp = data.polls.find((p) => p.h === "RedBridge/Accent (MRP)" && p.d === "2026-12-03");
 assert.ok(mrp, "the median RedBridge MRP is available as a fixture");
+const olderMRP = data.polls.find((p) => p.h === "DemosAU (MRP)" && p.d === "2025-11-11");
+assert.ok(olderMRP, "November DemosAU's MRP is available as a fixture");
 const rangeOnly = data.polls.find((p) => p.seats?.rangeOnly);
 assert.ok(rangeOnly, "a range-only seat report exists as a fallback fixture");
 const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
@@ -34,7 +36,8 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
 try {
-  for (const width of [1280, 390, 360]) {
+  for (const scenario of [mrp, olderMRP]) for (const width of [1280, 390, 360]) {
+    const mrp = scenario;
     const page = await browser.newPage();
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
@@ -57,7 +60,7 @@ try {
         labels: [...el.querySelectorAll(".seat-count")].map((e) => ({ party: e.querySelector(".seat-party").textContent, value: e.querySelector("strong").textContent, range: e.querySelector("small")?.textContent || "" })),
       };
     });
-    assert.equal(chart.previous?.startsWith("Against RedBridge/Accent (MRP)’s last poll"), true, `${width}px: the chart follows the last-poll comparison, not the row's first column`);
+    assert.ok(!mrp.chg?.d || chart.previous?.startsWith("Against "), `${width}px: where a change exists, the chart follows the last-poll comparison (${mrp.h}: ${chart.previous})`);
     assert.ok(Math.abs(chart.barWidth - chart.classWidth) < 0.5, `${width}px: the bar spans the entire enlarged detail width`);
     assert.equal(chart.count, 5, `${width}px: all five parties have a share and count`);
     assert.ok(Math.abs(chart.shares.reduce((a, s) => a + s.width, 0) - 100) < 0.001, `${width}px: all 150 seats are allocated within the CSS percentage rounding tolerance`);
@@ -67,12 +70,22 @@ try {
       assert.ok(item, `${width}px: ${label} is identified beneath the bar`);
       assert.equal(item.value, String(seat.est), `${width}px: ${label}'s count is printed beneath the bar`);
       if (seat.lo != null) assert.equal(item.range, `${seat.lo}–${seat.hi}`, `${width}px: ${label}'s interval is preserved`);
-      assert.ok(chart.shares.some((s) => s.title === `${label}: ${seat.est} seats (${seat.lo}–${seat.hi})`), `${width}px: the coloured segment matches ${label}`);
+      const title = `${label}: ${seat.est} seats${seat.lo != null ? ` (${seat.lo}–${seat.hi})` : ""}`;
+      assert.ok(chart.shares.some((s) => s.title === title), `${width}px: the coloured segment matches ${label}`);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${width}px: no horizontal overflow`);
     await page.close();
   }
-  console.log("PASS: full-width median seat composition, counts and ranges beneath, range-only fallback, and no phone overflow");
+  const searchPage = await browser.newPage();
+  await searchPage.goto(`http://127.0.0.1:${server.address().port}/polls/`, { waitUntil: "networkidle0" });
+  await searchPage.$eval("#q", (input) => { input.value = "seats"; input.dispatchEvent(new Event("input", { bubbles: true })); });
+  await new Promise((resolve) => setTimeout(resolve, 300));
+  const got = await searchPage.$$eval("tr.poll", (rows) => rows.map((row) => row.dataset.poll).sort());
+  const expected = data.polls.filter((p) => p.seats && p.seats.p).map((p) => p.k).sort();
+  assert.deepEqual(got, expected, "the seats query returns every seat-bearing poll and no non-seat poll");
+  assert.ok(got.length > 1 && !got.some((key) => key === data.polls.find((p) => p.h === "Essential").k), "the filter does not reduce to only one MRP or admit a non-seat poll");
+  await searchPage.close();
+  console.log("PASS: seats search returns every seat-bearing poll; full-width median seat composition and range-only fallback");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

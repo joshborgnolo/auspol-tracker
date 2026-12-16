@@ -17,6 +17,11 @@ const ctx = vm.createContext({
   plParties: [["alp", "ALP"], ["lnp", "L/NP"], ["grn", "GRN"], ["onp", "ON"], ["oth", "OTH"]],
   window: { AUSPOL: { monthName: () => "Dec" } },
 });
+ctx.rdLgPrims = () => ctx.plParties.map(([id, lab]) => ({ id, lab }));
+ctx.RD_AP_PRIM_META = {};
+const component = sourceOfSeat => sourceOfSeat.split("function RdMRPSeatChart({ seats, heading })")[1].split("\nfunction rdLgLines(")[0];
+const componentSource = component(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-allpolls.jsx"), "utf8"));
+vm.runInContext(Babel.transform("function RdMRPSeatChart({ seats, heading })" + componentSource + "\nglobalThis.RdMRPSeatChart=RdMRPSeatChart;", { presets: ["react"] }).code, ctx);
 vm.runInContext(Babel.transform(source, { presets: ["react"] }).code, ctx);
 vm.runInContext(Babel.transform("window.__rdSeatLine = function(e) {" + seatBody, { presets: ["react"] }).code, ctx);
 const dataFile = fs.readdirSync(path.join(ROOT, ".build/newtracker/assets")).find((f) => /^9f09dca2-.*\.js$/.test(f));
@@ -33,8 +38,10 @@ const text = (node) => {
 for (const p of rows) {
   const row = ctx.window.__rdPollRow(p);
   assert.deepEqual(row.seats, p.seats, `${p.pollster}: rdPollRow forwards the projection`);
-  const out = text(ctx.window.__rdSeatLine({ poll: row }));
-  assert.ok(out.includes("Seats") && out.includes("modelled"), `${p.pollster}: the compact line renders`);
+  const display = ctx.window.__rdSeatLine({ poll: row });
+  assert.equal(display.props.children?.[0]?.props?.className, "rd-mrp-chart", `${p.pollster}: takes the shared composition-chart branch`);
+  const out = text(display);
+  assert.ok(out.includes("Seats"), `${p.pollster}: the Latest seats heading remains`);
   for (const [id, s] of Object.entries(p.seats.p)) {
     const val = s.est != null ? s.est : s.lo + "–" + s.hi;
     assert.ok(out.includes(String(val)), `${p.pollster}: ${id} seat figure is visible`);
@@ -45,7 +52,7 @@ assert.equal(ctx.window.__rdSeatLine({ poll: { pollster: "Essential", seats: und
 const dawnTemplate = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
 assert.ok(dawnTemplate.includes(".poll-col{width:17%}"), "the pollster column has the requested laptop width");
 assert.ok(dawnTemplate.includes("class=\"seat-proj\"") && dawnTemplate.includes("<strong>Seats:"), "the projection renders prominently");
-assert.ok(/s\+=changeSummary\(p\);\n\s+if\(p\.seats\)s\+='<p class="seat-proj"/.test(dawnTemplate), "the projection follows the last-poll comparison");
+assert.ok(/s\+=changeSummary\(p\);\n\s+if\(p\.seats\)s\+=seatChart\(p\);/.test(dawnTemplate), "the composition chart follows the last-poll comparison");
 assert.ok(!dawnTemplate.includes("class=\"seat-note\"") && !dawnTemplate.includes("sec.push(['seats'"), "no in-column label or duplicate detail section remains");
 const dawnCtx = vm.createContext({ ORDER: ["alp", "lnp", "grn", "onp", "oth"], ABBR: { alp: "ALP", lnp: "L/NP", grn: "GRN", onp: "ON", oth: "OTH" } });
 vm.runInContext(dawnTemplate.match(/function seatSummary\(p\)\{[\s\S]*?\n\}/)[0], dawnCtx);

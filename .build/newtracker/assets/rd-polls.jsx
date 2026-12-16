@@ -272,6 +272,8 @@ function RdPolls({ tppBasis, setTppBasis, tppMatchup, setTppMatchup }) {
     const S = e.poll.seats, sp = S && S.p;
     const parties = sp ? plParties.filter(([id]) => sp[id]) : [];
     if (!parties.length) return null;
+    const chart = RdMRPSeatChart({ seats: e.poll.seats, heading: "Seats" });
+    if (chart) return <div className="rd-pl-seats">{chart}</div>;
     return (
       <div className="rd-pl-seats">
         <span className="rd-pl-seat-lab">Seats</span>

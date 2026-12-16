@@ -2170,6 +2170,29 @@ function RdLgFlowsLine({ p }) {
   </div>;
 }
 
+function RdMRPSeatChart({ seats, heading }) {
+  const sp = seats && seats.p, parts = sp ? rdLgPrims().filter((k) => sp[k.id]) : [];
+  if (!parts.length || parts.some((k) => sp[k.id].est == null)) return null;
+  const total = seats.total || parts.reduce((n, k) => n + sp[k.id].est, 0);
+  if (!total) return null;
+  return <figure className="rd-mrp-chart">
+    {heading && <figcaption className="rd-mrp-title">{heading}</figcaption>}
+    <div className="rd-mrp-bar" role="img" aria-label={parts.map((k) => k.lab + " " + sp[k.id].est).join(", ")}>
+      {parts.map((k) => <i key={k.id} className="rd-mrp-seg" style={{ width: (sp[k.id].est / total * 100) + "%", backgroundColor: inkOf("var(--" + k.id + ")") }} title={(RD_AP_PRIM_META[k.id] ? RD_AP_PRIM_META[k.id].lab : k.id) + ": " + sp[k.id].est + " seats" + (sp[k.id].lo != null ? " (" + sp[k.id].lo + "–" + sp[k.id].hi + ")" : "")} />)}
+    </div>
+    <figcaption className="rd-mrp-counts" style={{ gridTemplateColumns: "repeat(" + parts.length + ",minmax(0,1fr))" }}>
+      {parts.map((k) => {
+        const s = sp[k.id], colour = inkOf("var(--" + k.id + ")");
+        return <div key={k.id} className="rd-mrp-count" style={{ color: colour }}>
+          <span className="rd-mrp-party"><i aria-hidden="true" style={{ backgroundColor: colour }} />{k.lab}</span>
+          <strong>{s.est}</strong>
+          {s.lo != null && s.hi != null && <small>{s.lo}–{s.hi}</small>}
+        </div>;
+      })}
+    </figcaption>
+  </figure>;
+}
+
 function rdLgLines(p, { onM, demSplit }) {
   const out = [];
   const q = p.p || {};
@@ -2273,7 +2296,8 @@ function rdLgLines(p, { onM, demSplit }) {
   }
   const seats = p.seats && p.seats.p ? rdLgPrims().filter((k) => p.seats.p[k.id]) : [];
   if (seats.length) {
-    out.push({ id: "seats", lab: "Seats", body: <>{seats.map((k) => { const s = p.seats.p[k.id]; return <U key={k.id}>{pty(k.id, s.est != null ? s.est : s.lo + "–" + s.hi)}</U>; })}<U soft>modelled{p.seats.rangeOnly && p.seats.method ? " – " + p.seats.method : ""}</U></> });
+    const chart = RdMRPSeatChart({ seats: p.seats });
+    out.push({ id: "seats", lab: "Seats", body: chart || <>{seats.map((k) => { const s = p.seats.p[k.id]; return <U key={k.id}>{pty(k.id, s.est != null ? s.est : s.lo + "–" + s.hi)}</U>; })}<U soft>modelled{p.seats.rangeOnly && p.seats.method ? " – " + p.seats.method : ""}</U></> });
   }
   if (p.sw) {
     const w = p.sw;

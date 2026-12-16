@@ -156,7 +156,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 @media (min-width:900px){.demo-cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .scroll{overflow-x:auto}
 .note{font-size:13.5px;color:var(--mute);margin:28px 0 0;line-height:1.5;max-width:72ch}
-.measure-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 15px;border-top:1px solid var(--rule2);padding:13px 0 9px;margin-top:17px}
+.measure-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 15px;border-top:1px solid var(--rule2);padding:13px 0 9px;margin-top:22px}
 .measure-line h2{font:500 16px/1.3 var(--sans);margin:0}
 .measure-line .vote-flip{min-height:0;font:inherit}
 #method-key,.interval-toggle{font-size:12px;color:var(--mute)}
@@ -227,7 +227,7 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 @media (max-width:64em){
 .ctl{display:flex;gap:6px 8px}.ctl .search{flex:1 1 9rem;min-width:7rem}.search input{font-size:16px}
 .ctl .pick{max-width:100%}.ctl .count{flex-basis:100%;margin:0}
-.measure-line{margin-top:10px;padding-top:10px;gap:5px 8px}
+.measure-line{margin-top:15px;padding-top:10px;gap:5px 8px}
 #method-key:not(:empty){order:3;flex-basis:100%}
 .ledger{display:block}.ledger>colgroup{display:none}
 .ledger>thead,.ledger>tbody,.ledger .extra,.extra>td,.month-title,.month-title th{display:block}
@@ -675,7 +675,7 @@ const FACETS={
     fig:p=>[`<span class="f"><i>figure</i><b>${num(p.conf.v)}</b></span>`,`<span class="f"><i>change</i><b style="--c:${p.conf.chg>0?'var(--pos)':p.conf.chg<0?'var(--neg)':'var(--ink2)'}">${p.conf.chg==null?'–':sg(p.conf.chg)}</b></span>`,`<span class="f wide"><span class="lab" style="text-align:left">${esc(p.conf.lab)}${p.conf.vs?' · neutral at '+p.conf.vs:''}</span></span>`],
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
-const FDEK={issues:'The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level.',demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
+const FDEK={issues:'Party rated as best on key issues (with lead on runner-up)',demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
 const HIST_FDEK={leaders:'Preferred prime minister and net approval or favourability, from the term’s own leader ratings. Compare figures only where the question and wording agree.',direction:'National direction readings and each source’s wording, which varies across the record.',demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
@@ -703,7 +703,7 @@ function fillHouses(){const fa=FACETS[F],rows=fa.rows(),cur=sel.value;sel.innerH
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
-  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),FACETS[F].hay(p)].join(' ').toLowerCase();
+  return [p.h,p.c||'',p.f||'',...dates,effTxt(p),p.seats&&p.seats.p?'seats seat projection mrp':'',FACETS[F].hay(p)].join(' ').toLowerCase();
 }
 function undecided(p){
   if(p.u?.label==='TBC')return 'TBC';
@@ -857,7 +857,7 @@ function render(){
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party most trusted on issues',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?'Estimated from preference flows':'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');

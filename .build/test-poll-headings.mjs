@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const types = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  let file = new URL(req.url, "http://localhost").pathname;
+  if (file.endsWith("/")) file += "index.html";
+  const full = path.join(ROOT, file);
+  if (!full.startsWith(ROOT + path.sep) || !fs.existsSync(full) || !fs.statSync(full).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", types[path.extname(full)] || "application/octet-stream");
+  fs.createReadStream(full).pipe(res);
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: "new" });
+try {
+  for (const width of [1280, 390]) {
+    const page = await browser.newPage();
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
+    assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
+    assert.equal(await page.$eval("#method-key", (e) => e.textContent.trim()), "Party rated as best on key issues (with lead on runner-up)");
+    assert.ok(!(await page.evaluate(() => document.body.innerText)).includes("The party voters rate best on each issue, and its lead on the runner-up; a lead inside the margin is level."), "the replaced caveat is absent");
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=demographics`, { waitUntil: "networkidle0" });
+    const gap = await page.$eval(".measure-line", (el) => ({ top: el.getBoundingClientRect().top, margin: getComputedStyle(el).marginTop,
+      bottomOfControls: document.querySelector(".ctl").getBoundingClientRect().bottom }));
+    assert.equal(gap.margin, width <= 640 ? "15px" : "22px", `${width}px: breathing room added above the measurement heading`);
+    assert.ok(gap.top >= gap.bottomOfControls, `${width}px: measurement heading follows filters without overlap`);
+    await page.close();
+  }
+  console.log("PASS: exact Issues subtitle without the old caveat, and increased header separation on desktop and phone");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
