@@ -19,6 +19,7 @@ if (!CHROME) throw new Error("No Chrome executable found; set CHROME for this ho
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), context);
   const views = historyViews(context.window.AUSPOL.flowHistory), byId = Object.fromEntries(views.map((v) => [v.id, v]));
   assert.deepEqual(views.filter((v) => v.type === "fedClass").map((v) => v.id), ["fedcl:inner", "fedcl:outer", "fedcl:provincial", "fedcl:rural"], "the selector holds the four AEC seat types, no SEIFA lanes");
+  assert.equal(byId.fedS.label, "Senate, national", "the national option keeps its scope instead of falling back to the Senate bank label");
   assert.equal(byId.fedS.group, "Federal Senate", "the national upper-house optgroup names the Federal Senate");
   assert.equal(byId["fedS:nsw"].group, "Federal Senate by state or territory", "the state upper-house optgroup names the Federal Senate");
   for (const k of ["nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt"]) {
@@ -228,7 +229,8 @@ try {
   assert.match(cls.src, /AEC’s per-seat results.*own classification/, "a seat-type view names its classification basis");
   assert.match(cls.key, /Estimated seat-type split/, "a class view exposes its estimated-cell legend");
   await page.select("#record-view", "qld"); await expectRecord("qld");
-  await page.click('#record-house [data-house="sen"]'); await expectRecord("fedS");
+  await page.click('#record-house [data-house="sen"]'); const national = await expectRecord("fedS");
+  assert.equal(national.trigger, "Senate, national", "the national option displays its scope in the shared trigger");
   await page.select("#record-view", "fedS:act"); const act = await expectRecord("fedS:act");
   assert.equal(act.reads, 2, "ACT Senate does not invent an One Nation line");
   await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:act");

@@ -88,7 +88,7 @@ export function flowRecord(S, meta = {}) {
         ...((classic[id] || [])[i] != null ? { classic: classic[id][i], classicExh: (classic[id + "Exh"] || [])[i] } : {}) })).filter(Boolean) };
   }).filter((g) => g.pts.length);
   return { ...meta, from: S.years[0], last: S.years[S.years.length - 1], years: [...S.years],
-    label: S.label, short: S.short || S.label, elections: S.elections || "federal elections",
+    label: meta.label ?? S.label, short: S.short || S.label, elections: S.elections || "federal elections",
     estimated: !!S.estimated, counted: !!S.counted, upper: !!(S.senate || S.senState || S.lc),
     opv: [...(S.opv || [])], oneOnly: [...(S.oneOnly || [])],
     hollowYears: [...(S.hollowYears || [])], estYears: [...est],
