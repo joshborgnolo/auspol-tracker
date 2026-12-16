@@ -347,6 +347,12 @@ export function statePrimaries(states = {}, vicSource = {}) {
         url: cleanLink(p.releaseUrl) || cleanLink(p.sourceUrl) || cleanLink(p.url) || methodUrl,
         field: fieldworkOf({ fieldStart: pollStart(p), fieldEnd: pollEnd(p) }),
         ...primaryRow(primary, result), tpp: { pub: [null, null], imp: [null, null] }, tmoe: { pub: null, imp: null } };
+      const und = e.undecided?.[firm];
+      if (und != null) {
+        if (!(und > 0 && und < 100)) throw new Error(`dawn results: ${id} has an invalid undecided share for ${firm}`);
+        /* explicitly published supplements only: a rounded primary total never supplies an undecided share */
+        Object.assign(row, { und, sourcedUnd: true, base: "D+L", basePhrase: BASES.find(([k]) => k === "D+L")[1] });
+      }
       if (row.field && row.field.endsWith(" " + e.year)) row.field = row.field.slice(0, -5);
       row.moe = Object.fromEntries(PRIM.map((k) => [k, moeOf(row.share[k], n)]));
       return row;

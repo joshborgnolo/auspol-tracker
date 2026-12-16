@@ -5,6 +5,11 @@
     "year": 2026,
     "date": "2026-11-28",
     "name": "Victorian state election",
+    "undecided": {
+      "_basis": "D+L: undecided voters asked a leaner, with remaining undecided then excluded from final totals; never inferred from rounded totals",
+      "Newspoll": 2,
+      "DemosAU/Premier National": 7
+    },
     "resultVotes": {
       "formal": 4060110,
       "alp": 728053,

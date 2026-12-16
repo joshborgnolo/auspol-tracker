@@ -266,7 +266,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
 /* subgroup categories are presentation-only; option values are untouched */
 {
   const src = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dawn/template.html"), "utf8");
-  const split = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpSel=")) + ";dawnSubgroups", {})([
+  const split = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpHeroSel=")) + ";dawnSubgroups", {})([
     { label: "Age", groups: ["18–34", "35–54", "55+", "Gen Z", "Millennials", "Gen X", "Boomers"] },
     { label: "Place", groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas", "Non-NSW/Vic/Qld", "Inner metro", "Outer metro", "Provincial", "Rural"] },
     { label: "Home", groups: ["Own outright", "Mortgage", "Renting", "English only", "Other language", "Full time", "Part time", "Retired"] },
@@ -282,7 +282,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(options("Language at home").join("|"), "English only|Other language", "languages get their own category");
   eq(options("Home").includes("English only"), false, "English only does not stay in Home");
   eq(options("Home").includes("Other language"), false, "Other language does not stay in Home");
-  const optionLabel = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpSel=")) + ";dawnOptionLabel", {});
+  const optionLabel = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpHeroSel=")) + ";dawnOptionLabel", {});
   const ordinary = ["All voters", "All pollsters", "Men", "Women", "Inner metro", "Outer metro", "Provincial", "Rural", "Non-NSW/Vic/Qld", "Renting", "Full time", "Part time", "Retired", "Year 12 or less", "University", "Other language"];
   eq(ordinary.map(optionLabel).join("|"), "all voters|all pollsters|men|women|inner metro|outer metro|provincial|rural|non-NSW/Vic/Qld|renting|full time|part time|retired|year 12 or less|university|other language", "ordinary menu labels start lowercase");
   const proper = ["Gen Z", "Millennials", "Gen X", "Boomers", "Silent", "NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas", "English only", "TAFE or trade"];
@@ -1715,6 +1715,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(vic26.result.alp, 17.9319, "Vic 2026: Labor's VEC-count share");
   eq(vic26.result.lnp, 35.2813, "Vic 2026: Liberal plus National, not just the Liberals");
   eq(vic26.result.oth, 11.2869, "Vic 2026: every independent and other minor party in Other");
+  const undVic = (firm) => vic26.rows.find((r) => r.firm === firm);
+  eq(undVic("Newspoll").und, 2, "Vic Newspoll: its published 2% residual undecided exclusion is explicit");
+  eq(undVic("Newspoll").base, "D+L", "Vic Newspoll: leaners first, remaining undecided excluded");
+  eq(undVic("DemosAU/Premier National").und, 7, "Vic DemosAU: the report's 7% undecided exclusion is not lost");
+  ok(undVic("YouGov").und === null && undVic("Resolve").und === null, "Vic: no residual percentage is invented for a release without one");
+  ok(sa26.rows.every((r) => r.und === null), "SA: unreported undecided stays unknown, never inferred from the rounded totals");
   const vyg = vic26.rows.find((r) => r.firm === "YouGov");
   ok(vyg, "Vic 2026: YouGov's published statewide topline is included");
   ok(!vic26.rows.some((r) => /MRP/i.test(r.firm)), "Vic 2026: no MRP model is a labelled poll row");

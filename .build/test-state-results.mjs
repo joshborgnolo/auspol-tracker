@@ -35,8 +35,13 @@ try {
   const result = () => page.$$eval("#primaries-table .res td b", (els) => els.map((el) => el.textContent));
   const values = (firm, table = "primaries") => page.$$eval(`#${table}-table tbody tr`, (rows, wanted) => {
     const row = rows.find((r) => r.querySelector(".poll-name")?.textContent.startsWith(wanted));
-    return row ? [...row.querySelectorAll("td b")].map((el) => el.textContent) : null;
+    return row ? [...row.querySelectorAll("td:not(.un) b")].map((el) => el.textContent) : null;
   }, firm);
+  const trackTrim = () => page.$$eval(".pv-jur", (groups) => groups.every((group) => {
+    const buttons = [...group.querySelectorAll("button")], expected = buttons.reduce((t, b) => t + b.getBoundingClientRect().width, 0) + 6;
+    return group.children.length === 3 && Math.abs(group.getBoundingClientRect().width - expected) < 1;
+  }));
+  assert.ok(await trackTrim(), "each grey jurisdiction track hugs its three buttons rather than filling the row");
   assert.ok((await years()).length > 20, "Federal keeps its full election history by default");
   assert.deepEqual(await checked("fed"), ["true", "true"], "both default to Federal");
   assert.match(await head(), /2PP/, "the federal primary table keeps 2PP");
@@ -46,6 +51,11 @@ try {
   assert.deepEqual(await years(), ["2026"], "the Vic selector has its one election");
   assert.deepEqual(await selectedYears(), ["2026", "2026"], "both selectors move together");
   assert.doesNotMatch(await head(), /2PP/, "Vic has no incomparable 2PP column");
+  assert.match(await head(), /Undecided/, "Vic's explicit undecided shares reveal the column");
+  const undecided = (id) => page.$eval(`#primaries-table [data-k="${id}"]`, (button) => button.closest("tr").querySelector("td.un b").textContent);
+  assert.equal(await undecided("vic2026|Newspoll"), "2");
+  assert.equal(await undecided("vic2026|DemosAU/Premier National"), "7");
+  assert.equal(await undecided("vic2026|YouGov"), "–", "YouGov's unreported undecided stays unknown, not a made-up zero");
   assert.deepEqual(await result(), ["17.9", "35.3", "15.0", "20.5", "11.3"], "VEC statewide result shares");
   assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 10, "the count plus nine final polls");
   assert.equal(await page.$$eval("#errors-table tbody tr", (els) => els.length), 9, "all nine reach the error table too");
@@ -60,6 +70,7 @@ try {
   await page.click('#errors [data-j="sa2026"]');
   assert.deepEqual(await checked("sa2026"), ["true", "true"], "one SA tab checks both tab strips");
   assert.deepEqual(await years(), ["2026"], "the SA selector has its one election");
+  assert.doesNotMatch(await head(), /Undecided/, "SA stays without an Undecided column while no release reports one");
   assert.deepEqual(await result(), ["37.5", "19.0", "10.4", "22.9", "10.2"], "ECSA result shares, with no double-rounded 19.1 Liberal");
   assert.equal(await page.$$eval("#primaries-table tbody tr", (els) => els.length), 6, "the count plus all five final polls, Resolve included");
   assert.equal(await page.$$eval("#errors-table tbody tr", (els) => els.length), 5, "all five reach the error table");
@@ -79,6 +90,7 @@ try {
   assert.deepEqual(await selectedYears(), ["2022", "2022"], "federal year changes remain synchronised");
   await page.click('#primaries [data-j="vic2026"]');
   await page.setViewport({ width: 320, height: 740 });
+  assert.ok(await trackTrim(), "the compact tab track also hugs its buttons on a 320px phone");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the three tabs and state table do not overflow a 320px phone");
   assert.deepEqual(errors, [], "no page errors across the jurisdiction switches");
   console.log("PASS: Federal, Vic 2026 and SA 2026 tabs drive both primary-miss tables with the correct final polls and results");

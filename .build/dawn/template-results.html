@@ -27,7 +27,7 @@
 
 /* the panels */
 .pv-ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
-.pv-ctl .pv-jur{flex-basis:100%;margin-bottom:2px}
+.pv-ctl .pv-jur-row{flex-basis:100%;margin-bottom:2px}
 #primaries .src a,#errors .src a{color:inherit;text-underline-offset:2px}
 .pv-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--mute)}
 .pv-key span{display:inline-flex;align-items:center;gap:6px}
@@ -216,7 +216,7 @@
   <div class="wrap votes">
     <header class="hd"><h2 id="primaries-h">{{primaryHead}}</h2><p class="dek" id="primaries-dek">{{primaryDek}}</p><div class="pv-caveat" id="pv-caveat-p" role="note" hidden>{{caveat}}</div></header>
     <div class="pv-ctl">
-      <div class="seg pv-jur" role="radiogroup" aria-label="Election jurisdiction"><button type="button" role="radio" aria-checked="true" data-j="fed">Federal</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="vic2026">Vic 2026</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="sa2026">SA 2026</button></div>
+      <div class="pv-jur-row"><div class="seg pv-jur" role="radiogroup" aria-label="Election jurisdiction"><button type="button" role="radio" aria-checked="true" data-j="fed">Federal</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="vic2026">Vic 2026</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="sa2026">SA 2026</button></div></div>
       <div class="pick"><select id="pv-year" aria-label="Election">{{yearOptions}}</select></div><div class="seg pv-view" role="radiogroup" aria-label="Beneath each figure"><button type="button" role="radio" aria-checked="true" data-v="miss">Miss</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-v="moe">± margin</button></div>
     </div>
     <div class="pv-tbl"><table id="primaries-table"></table></div>
@@ -229,7 +229,7 @@
   <div class="wrap votes">
     <header class="hd"><h2 id="errors-h">{{errorHead}}</h2><p class="dek" id="errors-dek">{{errorDek}}</p><div class="pv-caveat" id="pv-caveat-e" role="note" hidden>{{caveat}}</div></header>
     <div class="pv-ctl">
-      <div class="seg pv-jur" role="radiogroup" aria-label="Election jurisdiction"><button type="button" role="radio" aria-checked="true" data-j="fed">Federal</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="vic2026">Vic 2026</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="sa2026">SA 2026</button></div>
+      <div class="pv-jur-row"><div class="seg pv-jur" role="radiogroup" aria-label="Election jurisdiction"><button type="button" role="radio" aria-checked="true" data-j="fed">Federal</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="vic2026">Vic 2026</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-j="sa2026">SA 2026</button></div></div>
       <div class="pick"><select id="pv-err-year" aria-label="Election">{{yearOptions}}</select></div>
     </div>
     <div class="pv-tbl pv-err"><table id="errors-table"></table></div>
