@@ -276,7 +276,6 @@ try {
   assert.ok(popBounds.left >= 0 && popBounds.right <= popBounds.viewport, "the open filter popover stays inside the phone viewport: " + JSON.stringify(popBounds));
   await page.keyboard.press("Escape");
   assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the shared filter popover");
-
   /* The electoral map's three pickers use the same shared trigger and listbox.
      Their hidden selects still own the map's state, including programmatic updates. */
   await page.setViewport({ width: 1280, height: 900 });
@@ -347,8 +346,22 @@ try {
   await page.keyboard.press("Escape");
   await expectMapSearch(390, 650);
 
+  await page.goto(`http://127.0.0.1:${port}/demographics/`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('.facets [aria-controls="finding-working"]');
+  await page.click('.facets [aria-controls="finding-working"]');
+  assert.equal(await page.$eval('.facets [aria-controls="finding-working"]', (el) => el.getAttribute("aria-pressed")), "true", "Work status is a selectable demographic facet");
+  assert.equal(await page.$eval("#finding-working", (el) => el.hidden), false, "its comparison is the one on show");
+  assert.equal(await page.$$eval("#working table tbody th[scope='row']", (rows) => rows.map((r) => r.textContent).join("|")), "Full time|Part time|Retired", "the work-status table carries all three groups");
+  const workLine = await page.$$eval("#working figure.gl", (els) => els.map((el) => JSON.parse(el.dataset.line)));
+  assert.equal(workLine.length, 1, "work status gets its own chart, not another facet's");
+  assert.ok(workLine[0].frames.length > 1, "the work-status replay has real monthly model rows");
+  assert.match(await page.$eval("#working", (el) => el.innerText), /ABS census and Labour Force surveys for work; retirement surveys for retirees/, "its population-share footnote names the ABS work and retirement sources");
+  await page.click('.facets [aria-controls="finding-gender"]');
+  assert.equal(await page.$eval("#finding-gender", (el) => el.hidden), false, "the next facet switch still works");
+  assert.equal(await page.$eval("#finding-working", (el) => el.hidden), true, "work status closes again without stale state");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "the added facet and three work groups fit the phone");
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and the electoral map's selectors share Dawn's menu chrome across every switch");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories and map selectors share Dawn's menu chrome across every switch; work status opens in demographics");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));

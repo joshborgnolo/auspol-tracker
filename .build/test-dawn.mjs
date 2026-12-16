@@ -74,9 +74,13 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(1.05 / (luminance + 0.05) >= 4.5, key + " has sufficient contrast with white");
   }
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
-  eq(findings.length, 8, "one comparison per facet, including gender");
+  eq(findings.length, 9, "one comparison per facet, including work status and gender");
   eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
-    "generation,age,housing,seat-type,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+    "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+  const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
+  eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
+  eq(work.share.join(","), work.groups.map((g) => pop.fixed[g].share).join(","), "work-status percentages come from the ABS share store, not the AEC roll");
+  ok(work.reference && work.frames?.length > 1 && work.shareBasis.includes("Labour Force surveys") && work.shareBasis.includes("retirement surveys"), "work status has replay and names its ABS work and retirement sources");
   const gender = charts.find((c) => c.id === "gender");
   eq(gender.groups.join(","), "Women,Men", "the gender facet compares women with men");
   const housing = charts.find((c) => c.id === "housing");
@@ -134,7 +138,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     eq(series.map((p) => p.ci[0]).join(","), d.frames.at(-1).ci.map((v) => v[0]).join(","), `demographics: ${type} replay intervals follow those parties`);
   }
   eq([...panels.matchAll(/<th scope="col">(Greens|Labor|Others|Coalition|One Nation)<\/th>/g)].map((m) => m[1]).join(","),
-    Array(8).fill(["Greens", "Labor", "Others", "Coalition", "One Nation"]).flat().join(","), "the demographic tables use the lane order too, including Others");
+    Array(9).fill(["Greens", "Labor", "Others", "Coalition", "One Nation"]).flat().join(","), "the demographic tables use the lane order too, including Others");
   /* every head, by rule: each claim falls away when the figures stop carrying it */
   const flat = (n, v = 25) => [0, 1, 2, 3].map(() => Array(n).fill(v));
   const real = new Map(demographicCharts(demo).map((c) => [c.id, c]));
@@ -192,7 +196,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   ok(rankFacets([bigF, bigF, bigF]).lead.length === 3, "demographics: three identical facets all lead");
   const charts = [...real.values()], lead2 = charts.filter((c) => c.lead);
   ok(lead2.length >= 1 && lead2.every((c) => /strongest determinants? of voting intention$/.test(c.lead)), "demographics: the leading panels say so, and only those");
-  ok(charts.every((c) => c.rankInfo && c.rank >= 1 && c.of === 8), "demographics: every panel carries its rank, including gender");
+  ok(charts.every((c) => c.rankInfo && c.rank >= 1 && c.of === 9), "demographics: every panel carries its rank, including work status and gender");
   const popShares = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8"));
   const housed = demographicCharts(demo, popShares).find((c) => c.id === "housing");
   eq(housed.share.join(","), housed.groups.map((g) => popShares.fixed[g].share).join(","), "demographics: every tenure group carries its adult population share");

@@ -38,6 +38,12 @@ const FACETS_SHOWN = [
     where: ["among outright homeowners", "among mortgage holders", "among renters"],
     sub: { kind: "shift", who: "Renters", target: "Renting", form: "moreless" },
     reference: true, tapNoun: "a tenure group", unit: "tenure group", prefers: [] },
+  { id: "working", set: "working", label: "Work status", noun: "work-status group", appeal: "appeal across work statuses",
+    subject: "retirees", baseline: "full-time workers",
+    groups: ["Full time", "Part time", "Retired"],
+    where: ["among full-time workers", "among part-time workers", "among retirees"],
+    sub: { kind: "steady" },
+    reference: true, tapNoun: "a work-status group", unit: "work-status group", prefers: [] },
   { id: "state-territory", set: "state", label: "State/territory", noun: "state", appeal: "appeal across the states",
     subject: "Queenslanders", baseline: "voters in the combined ACT, NT and Tasmania group",
     groups: ["NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas"], comparison: [5, 2],
@@ -184,8 +190,8 @@ export function rankFacets(facets, draws = 4000) {
 
 /* A group's share of voters aged 18 and over, from data/group-pop-shares.json: the AEC roll's latest
    count for age, generation, state and seat type; the census's for education and language (adults, and
-   citizens); the ABS survey's for housing, converted to adults. English only is the rest of the citizens
-   the language line counts. null without the file. */
+   citizens); the ABS survey's for housing, converted to adults; and labour-force surveys for work status.
+   English only is the rest of the citizens the language line counts. null without the file. */
 export function popShare(shares, label) {
   if (!shares) return null;
   const roll = shares.series?.[label];
@@ -193,8 +199,9 @@ export function popShare(shares, label) {
   if (label === "English only" && shares.fixed?.["Other language"]) return 100 - Math.round(shares.fixed["Other language"].share);
   return shares.fixed?.[label]?.share ?? null;
 }
-const shareBasis = (shares, groups) => {
+const shareBasis = (shares, groups, setId) => {
   if (!shares) return null;
+  if (setId === "working") return "Percentages are each group’s share of adults (ABS census and Labour Force surveys for work; retirement surveys for retirees).";
   if (groups.every((g) => shares.series?.[g])) return `Percentages are each group’s share of voters (AEC roll, ${monthWords(shares.latest + "-01")}).`;
   const first = shares.fixed?.[groups.find((g) => shares.fixed?.[g])];
   if (first?.basis === "by definition") return "Each house’s own household or personal income brackets are read at the same two bands of the electorate: bottom 50% and top 15%.";
@@ -237,7 +244,7 @@ export function demographicCharts(demographics, shares = null, income = null) {
     const recent = groups.flatMap((g) => g.pd || []);
     const houses = [...new Set(recent.length ? recent.map((q) => q.f) : sets.get(facet.set).houses)];
     facetGroups.push(groups);
-    const chart = { ...facet, groups: groups.map((g, i) => g.bare || facet.groups[i]), share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
+    const chart = { ...facet, groups: groups.map((g, i) => g.bare || facet.groups[i]), share: facet.groups.map((g) => popShare(shares, g)), shareBasis: shareBasis(shares, facet.groups, facet.set), houses, latest: recent.map((q) => q.r).sort().at(-1) || null,
       samples: groups.map((g) => (g.pd || []).reduce((t, q) => t + (q.n || 0), 0)),
       polls: new Set(recent.map((q) => q.f + "|" + q.r)).size,
       votes: partyKeys.map((k) => groups.map((g) => g.v[k])),
