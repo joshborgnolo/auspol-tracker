@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Life satisfaction freshness. The ABS GSS is read by
-// extract-abs-life-satisfaction.mjs; the other series are hand-filed.
-// This catches an unsourced ANUpoll, AIHW, Scanlon or DemosAU wave aging
-// quietly, and is a backstop if the ABS reader cannot parse a new release.
+// Life satisfaction freshness. ABS GSS and ANUpoll have deterministic
+// readers; HILDA, Scanlon and the other hand-filed series still need these
+// guards. The guards are also backstops when either reader cannot parse a
+// newly published official statement.
 //
 // Each source is measured against its own publishing rhythm:
 //   ANUpoll   the newest wave on file is more than ANU_DAYS old (it reports

@@ -1,5 +1,5 @@
 {
-  "_about": "Life satisfaction for the National mood section. ABS GSS is read by .build/extract-abs-life-satisfaction.mjs; the other series are hand-filed from primary reports. Every reading keeps its survey’s own printed figure; gen-data’s model (life-model.mjs) reads them without editing them. `date` is the month (a year only for HILDA annual waves, placed at the series’ midMonth). `quote` is the verbatim source text proving that reading (\" … \" joins two passages of one document); `source` identifies it. `checked` is when someone last looked for new releases at each source: .build/check-life-satisfaction.mjs reads it. DemosAU’s separate 0–100 snapshot is derived from demosau-one-offs.json by gen-data, not duplicated here.",
+  "_about": "Life satisfaction for the National mood section. ABS GSS and ANUpoll are read by .build/extract-abs-life-satisfaction.mjs and .build/extract-anupoll-life-satisfaction.mjs; the other series are hand-filed from primary reports. Every reading keeps its survey’s own printed figure; gen-data’s model (life-model.mjs) reads them without editing them. `date` is the month (a year only for HILDA annual waves, placed at the series’ midMonth). `quote` is the verbatim source text proving that reading (\" … \" joins two passages of one document); `source` identifies it. `checked` is when someone last looked for new releases at each source: .build/check-life-satisfaction.mjs reads it. DemosAU’s separate 0–100 snapshot is derived from demosau-one-offs.json by gen-data, not duplicated here.",
   "series": [
     {
       "id": "anupoll",
@@ -7,7 +7,7 @@
       "shortMethod": "Latest reported wave",
       "scaleMax": 10,
       "role": "line",
-      "source": "https://polis.cass.anu.edu.au/research/publications/steady-not-recovering-wellbeing-democratic-attitudes-and-interpersonal-trust",
+      "source": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and",
       "question": "Overall, how satisfied are you with life as a whole these days?",
       "answers": "0 means not at all satisfied and 10 means completely satisfied.",
       "method": "ANUpoll’s national adult mean. The probability-recruited Life in Australia panel carried it until early 2024; from October 2024 it runs on the Online Research Unit’s opt-in panel. Only waves whose mean is printed to two decimals in an ANU text are filed: never values read off ANU’s trend chart, so some waves are missing.",
@@ -172,6 +172,15 @@
           "panel": "oru",
           "quote": "Figure 1 shows that life satisfaction has remained steady between March and June 2026, continuing at a low value of 6.22. This is identical to the March 2026 estimate to two decimal places; there has clearly been no increase in life satisfaction over the period.",
           "source": "https://polis.cass.anu.edu.au/files/docs/2026/7/Steady-but-not-recovering---June-ANUpoll---For-web.pdf"
+        },
+        {
+          "date": "2026-11",
+          "v": 6.06,
+          "n": 3574,
+          "panel": "oru",
+          "field": "26 October – 25 November 2026",
+          "quote": "average life satisfaction falling from 6.22 out of 10 in June to 6.06 out of 10 in October/November 2026, the lowest value in the ANUpoll series going back to October 2019.",
+          "source": "https://polis.cass.anu.edu.au/research/publications/new-low-wellbeing-democratic-attitudes-and-views-population-gender-and"
         }
       ]
     },

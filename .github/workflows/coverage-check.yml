@@ -185,8 +185,25 @@ jobs:
           fi
           echo "$OUT" > abs-life-detail.txt
           exit 0
-      - name: Validate and publish the new ABS reading
-        if: steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0'
+      - name: Read the latest ANUpoll
+        id: anu-life
+        run: |
+          set +e
+          OUT="$(node .build/extract-anupoll-life-satisfaction.mjs 2>&1)"
+          CODE=$?
+          echo "$OUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          if echo "$OUT" | grep -q '"changed":true'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "$OUT" > anu-life-detail.txt
+          exit 0
+      - name: Validate and publish new life-satisfaction readings
+        if: >-
+          (steps.abs-life.outputs.changed == 'true' && steps.abs-life.outputs.code == '0') ||
+          (steps.anu-life.outputs.changed == 'true' && steps.anu-life.outputs.code == '0')
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -197,18 +214,19 @@ jobs:
           source .build/git-push-main.sh
           node .build/test-life-satisfaction.mjs
           node .build/test-abs-life-satisfaction.mjs
+          node .build/test-anupoll-life-satisfaction.mjs
           FILES=(data/life-satisfaction.json "${SITE_FILES[@]}")
           refresh_site
-          push_main "Update ABS General Social Survey life satisfaction" "${FILES[@]}"
-      - name: Report an ABS reading guard
-        if: steps.abs-life.outputs.code != '0'
+          push_main "Update life satisfaction from official surveys" "${FILES[@]}"
+      - name: Report a life-satisfaction reader guard
+        if: steps.abs-life.outputs.code != '0' || steps.anu-life.outputs.code != '0'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DETAIL="$(cat abs-life-detail.txt)"
+          DETAIL="$(cat abs-life-detail.txt anu-life-detail.txt 2>/dev/null)"
           bash .build/alert-issue.sh \
-            "Life satisfaction: the ABS GSS release could not be read" \
-            "The ABS General Social Survey reader found no valid new row. Nothing was changed. Check the parser or ABS page wording; the other surveys continue to be hand-filed." || echo "::warning::could not file the ABS reader alert"
+            "Life satisfaction: an official release could not be read" \
+            "An ABS or ANUpoll reader found no valid new row. Nothing was changed. Check the publication and report shapes against the reader guards; the remaining surveys are hand-filed." || echo "::warning::could not file the life-satisfaction reader alert"
 
   # A blind watchdog. Class 1 is not an alarm, but an unbroken run of it is
   # a parser or a witness that stopped working (Sep 2026: Wikipedia's table
