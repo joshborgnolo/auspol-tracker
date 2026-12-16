@@ -7049,8 +7049,8 @@
       "dateStart": "2026-12-08",
       "pollster": "YouGov",
       "client": "News24",
-      "sample": 1500,
-      "sampleNotStated": true,
+      "sample": 1504,
+      "sampleEff": 938,
       "alp": 23,
       "lnp": 24,
       "grn": 16,
@@ -7060,7 +7060,8 @@
       "tpp_alp": 49,
       "tpp_lnp": 51,
       "published": "2026-12-16T05:00",
-      "url": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e"
+      "url": "https://www.news24.com.au/politics/australian-politics/labor-plunges-to-worst-ever-polling-position-in-latest-news24-pulse-as-one-nation-leads-in-the-primary-vote-for-the-first-time/news-story/8ef0f93d2f6cd4712b8ab69177adf07e",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Poll_27_APC_Methodology_Statement_15_12_26.pdf"
     },
     {
       "date": "2026-12-15",
