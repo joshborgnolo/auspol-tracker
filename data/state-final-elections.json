@@ -52,6 +52,7 @@
       {
         "firm": "DemosAU/Ace Strategies",
         "sample": 1242,
+        "sampleEff": 836,
         "fieldStart": "2026-03-12",
         "fieldEnd": "2026-03-18",
         "primary": { "alp": 37, "lnp": 17, "grn": 11, "onp": 23, "oth": 12 },

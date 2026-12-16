@@ -293,7 +293,9 @@ export function primaries(D, source, sizes = {}, bases = {}, links = {}, methods
       const p = (source.cyclePolls[c.year] || []).filter((q) => (canon[q.firm] || q.firm) === h.firm && q.date === h.date && (q.tpp_alp != null || q.primaryOnly === true)).pop();
       if (!p) throw new Error(`dawn results: no primary votes for ${h.firm}, ${h.date}`);
       const size = sizeOf(c.year, h.firm), base = baseOf(c.year, h.firm), link = linkOf(c.year, h.firm), method = methodOf(c.year, h.firm), n = link?.n ?? size?.n ?? null;
-      const row = { firm: h.firm, label: houseLabel(h.firm, c.year), date: h.date, n, base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
+      const row = { firm: h.firm, label: houseLabel(h.firm, c.year), date: h.date, n,
+        sampleEff: method?.sampleEff ?? p.sampleEff ?? link?.sampleEff ?? null, sampleEffQuote: method?.sampleEffQuote || null,
+        base: base?.code || null, basePhrase: base?.phrase || BASES.find(([k]) => k === base?.code)?.[1] || null,
         mode: method?.mode || null, modeTier: method?.modeTier || null, sampling: method?.sampling || null, samplingTier: method?.samplingTier || null, weighting: method?.weighting || null, weightingTier: method?.weightingTier || null,
         methodUrl: cleanLink(method?.methodUrl), methodEvidence: method?.evidence || null,
         /* every document the Details panel cites: the method's own sources (url + short label), else the method URL and its alternate */
@@ -342,6 +344,7 @@ export function statePrimaries(states = {}, vicSource = {}) {
       const methodEvidence = p.methodEvidence || (id === "vic2026" && firm === "YouGov"
         ? "The published statewide voting-intention figures from YouGov’s 6–23 November release, not its seat-level MRP projections or a derived seat average." : null);
       const row = { firm, label: p.label || null, date: pollEnd(p), n,
+        sampleEff: p.sampleEff ?? null, sampleEffQuote: p.sampleEffQuote || null,
         mode: p.mode || null, modeTier: p.mode ? "stated" : null, sampling: null, samplingTier: null, weighting: null, weightingTier: null,
         methodUrl, methodEvidence, methodLinks: methodUrl ? [{ url: methodUrl, label: "Methodology" }] : [],
         url: cleanLink(p.releaseUrl) || cleanLink(p.sourceUrl) || cleanLink(p.url) || methodUrl,

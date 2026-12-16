@@ -65,6 +65,10 @@ try {
   await page.click("#primaries-table [data-k='vic2026|YouGov']");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /not its seat-level MRP projections or a derived seat average/, "Details explains which YouGov figures these are");
   await page.keyboard.press("Escape");
+  await page.click("#primaries-table [data-k='vic2026|Newspoll']");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Sample: n = 1,506/, "Vic Newspoll keeps its raw respondent sample");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 1,130/, "and adds the methodology statement's effective sample");
+  await page.keyboard.press("Escape");
   assert.match(await page.$eval("#primaries-src", (el) => el.textContent), /5:00 pm, 16 Dec 2026/, "the provisional VEC count is dated openly");
 
   await page.click('#errors [data-j="sa2026"]');
@@ -80,12 +84,19 @@ try {
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Interactive AI voice/, "its experimental mode stays visible");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /called this 1,112-respondent.* experimental/, "and so does its own qualification");
   await page.keyboard.press("Escape");
+  await page.click("#errors-table [data-k='sa2026|DemosAU/Ace Strategies']");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Sample: n = 1,242/, "SA DemosAU keeps its raw respondent sample");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 836/, "and shows its published effective sample");
+  await page.keyboard.press("Escape");
 
   await page.focus('#primaries [data-j="sa2026"]');
   await page.keyboard.press("ArrowRight");
   assert.deepEqual(await checked("fed"), ["true", "true"], "arrow-key tab walking works with all three jurisdictions");
   assert.ok((await years()).length > 20, "Federal restores the full year menu");
   assert.deepEqual(await selectedYears(), ["2025", "2025"], "and both selectors return to the newest federal election");
+  await page.click("#primaries-table [data-k='2025|DemosAU']");
+  assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 2,871/, "federal details also show the house's published effective sample");
+  await page.keyboard.press("Escape");
   await page.select("#pv-year", "2022");
   assert.deepEqual(await selectedYears(), ["2022", "2022"], "federal year changes remain synchronised");
   await page.click('#primaries [data-j="vic2026"]');

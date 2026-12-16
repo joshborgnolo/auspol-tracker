@@ -1721,6 +1721,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(undVic("DemosAU/Premier National").und, 7, "Vic DemosAU: the report's 7% undecided exclusion is not lost");
   ok(undVic("YouGov").und === null && undVic("Resolve").und === null, "Vic: no residual percentage is invented for a release without one");
   ok(sa26.rows.every((r) => r.und === null), "SA: unreported undecided stays unknown, never inferred from the rounded totals");
+  eq(undVic("Newspoll").sampleEff, 1130, "Vic Newspoll: the linked statement's effective n reaches its row");
+  eq(undVic("DemosAU/Premier National").sampleEff, 1321, "Vic DemosAU: its effective sample is not its raw sample");
+  eq(undVic("Agenda C Synesis/Antenna").sampleEff, 1381, "Vic Agenda C: the published effective sample is retained");
+  eq(undVic("YouGov").sampleEff, null, "Vic YouGov: no effective sample is inferred from its raw count");
+  eq(sa26.rows.find((r) => r.firm === "DemosAU/Ace Strategies").sampleEff, 836, "SA DemosAU: the methodology statement's 836 effective sample reaches the row");
   const vyg = vic26.rows.find((r) => r.firm === "YouGov");
   ok(vyg, "Vic 2026: YouGov's published statewide topline is included");
   ok(!vic26.rows.some((r) => /MRP/i.test(r.firm)), "Vic 2026: no MRP model is a labelled poll row");
@@ -1755,6 +1760,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
       eq(r.sampling ?? null, m.sampling ?? null, `methods ${m.year} ${m.firm}: selection design reaches the row`);
       ok((!!r.modeTier) === !!r.mode, `methods ${m.year} ${m.firm}: the mode evidence tier matches discovery`);
       ok((!!r.samplingTier) === !!r.sampling, `methods ${m.year} ${m.firm}: the selection tier matches discovery`);
+      eq(r.sampleEff ?? null, m.sampleEff ?? null, `methods ${m.year} ${m.firm}: published effective sample reaches the row only where supplied`);
+      eq(r.sampleEffQuote ?? null, m.sampleEffQuote ?? null, `methods ${m.year} ${m.firm}: its evidence stays with it`);
     }
   }
   eq(PR.flatMap((c) => c.rows).length, METHODS.polls.length, "methods: every final poll has a method record");
@@ -1858,6 +1865,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(old54.nText, "nearly 2,000", "sample: the source's approximate interview-count wording remains in the evidence record");
   ok(run("undCell", { und: null, base: "F" }).includes("<b>0</b>") && run("undCell", { und: null, base: "D" }).includes("–") && run("undCell", { und: 5, base: "D+L" }).includes("<b>5</b>") && !run("undCell", { und: 5 }).includes("<small>"), "undecided column: a forced choice reads 0%, an unknown share stays a dash, the column holds only the share");
   ok(run("undFact", { und: null, base: "F", basePhrase: "No undecided (choice forced)" })[1].startsWith("0%") && run("undFact", { und: null })[1].startsWith("not published"), "undecided: its handling sits in the Details panel");
+  const demoPanel = run("methodPanel", methodOf(2025, "DemosAU"), 2025);
+  ok(demoPanel.includes("<b>Effective sample:</b> n = 2,871") && demoPanel.includes("Effective sample size after weighting 2,871"), "federal details show its reported effective sample with the statement's evidence");
+  ok(!run("methodPanel", methodOf(2025, "Resolve"), 2025).includes("<b>Effective sample:</b>"), "federal details invent no effective sample for a house that filed none");
   const spectralPanel = run("methodPanel", methodOf(2025, "Spectre"), 2025);
   ok(spectralPanel.includes("<b>Interview mode:</b> Online") && spectralPanel.includes("<b>Sampling:</b> Online panel") && spectralPanel.includes("Dynata"), "methods: an unsupported mode/vendor class is never filled by inference");
   ok(run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes('data-k="2025|DemosAU"') && run("detailsButton", { firm: "DemosAU" }, { id: "2025", year: 2025 }).includes("<span class=\"pd-b\">More details</span>"), "methods: each pollster gets a Details button");
