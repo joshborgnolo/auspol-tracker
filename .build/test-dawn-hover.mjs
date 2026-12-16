@@ -158,7 +158,10 @@ try {
   /* The preference history selector: every flip carries all of a view's words,
      basis, key and accessible figures with it, including repeated flips. */
   await page.goto(`http://127.0.0.1:${port}/preference-flows/`, { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#record-view option");
+  await page.waitForSelector('#record-controls [aria-controls="record-view-pop"]');
+  assert.ok(await page.$eval('#record-view', (el) => el.hidden), "the native record select leaves the shared filter trigger in charge");
+  assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("role")), "combobox", "the record uses the primary chart's combobox chrome");
+  assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("aria-label")), "Election and region", "the custom trigger has an accessible name");
   async function expectRecord(id) {
     try { await page.waitForFunction((wanted) => document.querySelector("#record-view").value === wanted, { timeout: 3000 }, id); }
     catch (error) {
@@ -176,10 +179,12 @@ try {
         src: document.querySelector("#record-src").textContent, key: document.querySelector("#record-key").textContent,
         table: document.querySelector("#record-table").textContent, aria: document.querySelector("#record-svg").getAttribute("aria-label"),
         reads: document.querySelectorAll("#record-reads > span").length, upperChecked: document.querySelector('#record-house [data-house="sen"]').getAttribute("aria-checked"),
-        selected: document.querySelector("#record-view").value, exhHidden: document.querySelector("#record-exh").hidden };
+        selected: document.querySelector("#record-view").value, trigger: document.querySelector("#record-controls .fd-text").textContent,
+        exhHidden: document.querySelector("#record-exh").hidden };
     }, id);
     assert.equal(got.id, id, id + " is the active view");
     assert.equal(got.selected, id, id + " is selected in the menu");
+    assert.equal(got.trigger, got.expected.label, id + " refreshes the shared trigger's label");
     assert.equal(got.house, got.expected.house, id + " selects its own chamber");
     assert.equal(got.upperChecked, String(got.house === "sen"), id + " checks the right chamber control");
     assert.equal(got.head, got.expected.head, id + " replaces the headline");
@@ -192,7 +197,13 @@ try {
     return got;
   }
   await expectRecord("fed");
-  await page.select("#record-view", "fed:nsw"); await expectRecord("fed:nsw");
+  await page.click('#record-controls .fd-trigger');
+  await page.waitForSelector('#record-view-pop:not([hidden])');
+  assert.ok(await page.$eval('#record-view-pop', (el) => el.classList.contains("fd-pop") && el.querySelectorAll(".fd-group").length >= 3), "the trigger opens the shared grouped popover");
+  await page.click('#record-view-pop [data-value="fed:nsw"]');
+  await page.waitForFunction(() => document.querySelector('#record-controls .fd-trigger').getAttribute("aria-expanded") === "false");
+  assert.equal(await page.$eval('#record-view-pop [data-value="fed:nsw"]', (el) => el.getAttribute("aria-selected")), "true", "the custom option records the picked view");
+  await expectRecord("fed:nsw");
   await page.click('#record-house [data-house="sen"]'); const sen = await expectRecord("fedS:nsw");
   assert.ok(sen.table.includes("named neither major"), "Senate figures carry named-neither shares accessibly");
   await page.$eval("#record-svg", (el) => el.focus()); await page.keyboard.press("End");
@@ -205,7 +216,10 @@ try {
   assert.notEqual(await page.$eval("#record-reads", (el) => el.textContent), adjusted, "turning exhaustion adjustment off redraws the figures");
   await page.click("#record-exh"); await expectRecord("nsw");
   await page.click('#record-house [data-house="sen"]'); await expectRecord("nswlc");
-  await page.select("#record-view", "fedS:vic"); await expectRecord("fedS:vic");
+  await page.click('#record-controls .fd-trigger');
+  await page.waitForSelector('#record-view-pop:not([hidden])');
+  assert.equal(await page.$('#record-view-pop [data-value="fedcl:inner"]'), null, "the upper-house popover drops House-only seat classes");
+  await page.click('#record-view-pop [data-value="fedS:vic"]'); await expectRecord("fedS:vic");
   await page.click('#record-house [data-house="rep"]'); await expectRecord("fed:vic");
   await page.select("#record-view", "fedcl:inner"); const cls = await expectRecord("fedcl:inner");
   assert.match(cls.src, /AEC’s per-seat results.*own classification/, "a seat-type view names its classification basis");
@@ -218,8 +232,14 @@ try {
   await page.select("#record-view", "fed"); await expectRecord("fed");
   await page.setViewport({ width: 390, height: 844 });
   await page.waitForFunction(() => document.querySelector("#record-controls").getBoundingClientRect().right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth);
+  await page.click('#record-controls .fd-trigger');
+  await page.waitForSelector('#record-view-pop:not([hidden])');
+  const popBounds = await page.$eval('#record-view-pop', (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, viewport: innerWidth }; });
+  assert.ok(popBounds.left >= 0 && popBounds.right <= popBounds.viewport, "the open filter popover stays inside the phone viewport: " + JSON.stringify(popBounds));
+  await page.keyboard.press("Escape");
+  assert.equal(await page.$eval('#record-controls .fd-trigger', (el) => el.getAttribute("aria-expanded")), "false", "Escape closes the shared filter popover");
   assert.deepEqual(errors, [], "no page errors");
-  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories keep their scope across every switch");
+  console.log("PASS: settled odometer values highlight and copy once; reels resume on replay; preference histories keep their scope and shared menu chrome across every switch");
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
