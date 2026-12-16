@@ -223,7 +223,7 @@ export const SOURCES = [
   },
   {
     id: "76-to-win", name: "76 to Win", model: "poll-average",
-    url: "https://76towin.com.au/", mode: "browser",
+    url: "https://76towin.com.au/", mode: "browser", readyText: "Weighted average of polls to",
     read(text) {
       const m = text.match(/LABOR\s+([\d.]+)\s+76\s+TO WIN\s+COALITION\s+([\d.]+)/);
       const detail = text.match(/Labor\s+([\d.]+)\s+Liberal\s+([\d.]+)\s+Nationals\s+([\d.]+)\s+One Nation\s+([\d.]+)\s+Greens\s+([\d.]+)\s+Independent\s+([\d.]+)\s+Other\s+([\d.]+)/);

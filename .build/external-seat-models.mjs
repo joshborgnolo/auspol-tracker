@@ -78,6 +78,13 @@ async function browserText(source) {
       const text = document.body?.innerText || "";
       return !text.includes("Loading report") && !text.includes("Loading…");
     }, { timeout: 45_000, polling: 500 }).catch(() => {});
+    if (source.readyText) {
+      const expected = Array.isArray(source.readyText) ? source.readyText : [source.readyText];
+      await page.waitForFunction((parts) => parts.every((part) => document.body.innerText.includes(part)),
+        { timeout: 35_000, polling: 500 }, expected).catch(() => {
+          throw new Error(`${source.name}: expected model block "${expected.join(" and ")}" never rendered`);
+        });
+    }
     await applyPreset(page, source);
     return await page.evaluate(() => document.body.innerText.replace(/\r/g, ""));
   } finally { await page.close(); }
