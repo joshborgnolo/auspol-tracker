@@ -57,6 +57,7 @@
 // colours, card category tags.
 //
 // Usage: node .build/extract-essential-report.mjs [--check] [--force]
+//        node .build/extract-essential-report.mjs --question-index-only [--check]
 //
 // Automation contract (same as extract-resolve-rpm.mjs):
 //   - idempotent: re-running with unchanged upstream data writes nothing and
@@ -70,7 +71,11 @@
 // Side output: .build/essential-src/report-index.json maps each report's
 // publish date to its wave page link. The CSV has no room for URLs, so
 // .build/assimilate-essential-vi.mjs resolves a new tracker row's
-// `releaseUrl` against that index instead.
+// `releaseUrl` against that index instead. A second sidecar,
+// .build/essential-src/question-index.json, records standalone question posts
+// newer than the latest report, with the dataset/question_id keys observed in
+// their own extracted Flourish rows. --question-index-only refreshes just that
+// sidecar from those pages; it never writes the vote CSV or site fingerprint.
 //
 // PREFLIGHT (2026-09-22): the full crawl (~1,050 WordPress pages + every
 // Flourish chart, ~10 minutes, and 10 minutes holding the serialised
@@ -99,14 +104,18 @@
 // never moved. Status: crawl "full" | "incremental" | "skipped".
 import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { shouldCrawlReport } from "./essential-series.mjs";
 
 const argv = process.argv.slice(2);
 const CHECK = argv.includes("--check");
 const FORCE = argv.includes("--force");
+const QUESTION_INDEX_ONLY = argv.includes("--question-index-only");
 const OUT = "data/essential-report.csv";
 const FINGERPRINT = ".build/essential-src/site-fingerprint.json";
+const QUESTION_INDEX = process.env.ESSENTIAL_QUESTION_INDEX_OUT || ".build/essential-src/question-index.json";
 const RECENT_REPORT_DAYS = 3; // always crawl this long after a new report post
 const FULL_EVERY_DAYS = 7;    // a full crawl at least this often (see INCREMENTAL CRAWL)
 const FETCH_TIMEOUT_MS = 30_000;
@@ -431,6 +440,86 @@ function writeReportIndex(reports) {
   } else console.log(`no change: ${INDEX} unchanged (${reports.length} reports)`);
 }
 
+/* Question-only releases need the same provenance as report releases, but a
+   WordPress title is NOT a dataset id (December 2026's "Concerns in 2027"
+   holds the E1213 battery). Build each anchor from the chart rows actually
+   extracted from that post: its WP identity/date/link/title plus every exact
+   CSV dataset and question_id observed. No figure values enter the index. */
+export function questionAnchorFromRows(post, rows) {
+  if (!Number.isInteger(post?.id) || !/^\d{4}-\d{2}-\d{2}(?:$|T)/.test(post?.date || "") || !post?.link)
+    throw new Error(`question post has incomplete anchor metadata: ${JSON.stringify({ id: post?.id, date: post?.date, link: post?.link })}`);
+  const datasets = new Map();
+  for (const r of rows) {
+    if (!r.dataset || !r.question_id) throw new Error(`question post ${post.id} produced a row without dataset/question_id`);
+    let qids = datasets.get(r.dataset);
+    if (!qids) datasets.set(r.dataset, (qids = new Set()));
+    qids.add(String(r.question_id));
+  }
+  if (!datasets.size) throw new Error(`question post ${post.id} produced no extracted rows`);
+  return {
+    id: post.id,
+    date: post.date.slice(0, 10),
+    modified: post.modified || null,
+    link: post.link,
+    title: stripTags(post.title?.rendered ?? post.title ?? ""),
+    datasets: [...datasets].map(([dataset, qids]) => ({ dataset, questionIds: [...qids].sort() }))
+      .sort((a, b) => a.dataset.localeCompare(b.dataset)),
+  };
+}
+
+function questionPostsNeedingAnchor(questions, latestReport) {
+  const reportDay = latestReport?.date?.slice(0, 10) || "";
+  return questions.filter((q) => q.date?.slice(0, 10) > reportDay)
+    .sort((a, b) => a.id - b.id);
+}
+
+function questionIndexJson(records, latestReport) {
+  return JSON.stringify({
+    latestReportDate: latestReport?.date?.slice(0, 10) || null,
+    questionPosts: records,
+  }, null, 2) + "\n";
+}
+
+function writeQuestionIndex(records, latestReport) {
+  const json = questionIndexJson(records, latestReport);
+  const changed = !existsSync(QUESTION_INDEX) || readFileSync(QUESTION_INDEX, "utf8") !== json;
+  if (CHECK) {
+    console.log(`--check: ${QUESTION_INDEX} ${changed ? "would be updated" : "is already up to date"} (${records.length} question posts)`);
+  } else if (changed) {
+    mkdirSync(".build/essential-src", { recursive: true });
+    writeFileSync(QUESTION_INDEX + ".tmp", json);
+    renameSync(QUESTION_INDEX + ".tmp", QUESTION_INDEX);
+    console.log(`updated ${QUESTION_INDEX}: ${records.length} question posts`);
+  } else console.log(`no change: ${QUESTION_INDEX} unchanged (${records.length} question posts)`);
+  return { changed, datasets: records.reduce((n, r) => n + r.datasets.length, 0) };
+}
+
+function preservedQuestionAnchors(posts, rowsByPost) {
+  let previous = [];
+  try { previous = JSON.parse(readFileSync(QUESTION_INDEX, "utf8")).questionPosts || []; } catch { /* first index */ }
+  const oldById = new Map(previous.map((p) => [p.id, p]));
+  return posts.map((q) => {
+    if (rowsByPost.has(q.id)) return questionAnchorFromRows(q, rowsByPost.get(q.id));
+    const old = oldById.get(q.id);
+    // An unchanged post keeps its extracted evidence through an incremental
+    // crawl. A moved post with no fresh rows is omitted: never stale-proof it.
+    if (old && old.modified === q.modified && old.link === q.link) return old;
+    console.warn(`question anchor unavailable for q${q.id}; it will fail closed in the one-offs builder`);
+    return null;
+  }).filter(Boolean);
+}
+
+async function extractedRowsForQuestion(post) {
+  const { text } = await getText(post.link);
+  const cards = parseQuestionPage(text, post);
+  const rows = [];
+  await pool(cards, FLOURISH_CONCURRENCY, async (card) => {
+    const { text: spec } = await getText(`https://public.flourish.studio/visualisation/${card.id}/visualisation.json`);
+    rows.push(...rowsFromChart(JSON.parse(spec), card));
+  });
+  return rows;
+}
+
 // Newest report post by publish date — the skip-confirm agent
 // (.build/essential-confirm-skip.mjs) reads this as positive evidence that
 // the index was fetched and holds no release newer than a skipped slot.
@@ -439,11 +528,29 @@ function latestReportOf(reports) {
   return latest ? { date: latest.date, title: stripTags(latest.title?.rendered ?? latest.title ?? "") } : null;
 }
 
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
 try {
   const [reports, questions] = await Promise.all([listPosts("reports"), listPosts("questions")]);
   console.log(`site: ${reports.length} reports, ${questions.length} question pages`);
   writeReportIndex(reports);
   const latestReport = latestReportOf(reports);
+  const anchorPosts = questionPostsNeedingAnchor(questions, latestReport);
+
+  // Focused, ordinary extraction for a question-only release: read only the
+  // posts after the newest report and their own Flourish specs, then stop.
+  // A run without --check may write the sidecar, but never the vote CSV or
+  // site fingerprint; there is no synthetic report/poll wave behind it.
+  if (QUESTION_INDEX_ONLY) {
+    console.log(`question index: ${anchorPosts.length} post(s) after newest report ${latestReport?.date || "none"}`);
+    const rowsByPost = new Map();
+    await pool(anchorPosts, CONCURRENCY, async (q) => {
+      rowsByPost.set(q.id, await extractedRowsForQuestion(q));
+    }, PAGE_MIN_GAP_MS);
+    const records = anchorPosts.map((q) => questionAnchorFromRows(q, rowsByPost.get(q.id)));
+    const indexResult = writeQuestionIndex(records, latestReport);
+    console.log(`ESSENTIAL_STATUS ${JSON.stringify({ changed: indexResult.changed && !CHECK, check: CHECK, crawl: "question-index", question_posts: records.length, anchor_datasets: indexResult.datasets, latest_report_date: latestReport?.date || null })}`);
+    process.exit(0);
+  }
 
   // ---- preflight: is there any reason to crawl? -------------------------
   const fingerprint = createHash("sha256").update(JSON.stringify({
@@ -546,7 +653,20 @@ try {
   if (failedFlourishes.length) console.warn(`failed flourishes (${failedFlourishes.length}): ${failedFlourishes.slice(0, 10).join(" ; ")}${failedFlourishes.length > 10 ? " ..." : ""}`);
 
   const rowsOut = [];
-  for (const { card, viz } of flourishes) rowsOut.push(...rowsFromChart(viz, card));
+  const questionRowsByPost = new Map();
+  const anchorPostByLink = new Map(anchorPosts.map((q) => [q.link, q]));
+  for (const { card, viz } of flourishes) {
+    const rows = rowsFromChart(viz, card);
+    rowsOut.push(...rows);
+    const q = anchorPostByLink.get(card.reportLink);
+    if (q) {
+      let qr = questionRowsByPost.get(q.id);
+      if (!qr) questionRowsByPost.set(q.id, (qr = []));
+      qr.push(...rows);
+    }
+  }
+  const questionAnchors = preservedQuestionAnchors(anchorPosts, questionRowsByPost);
+  const anchorDatasets = writeQuestionIndex(questionAnchors, latestReport).datasets;
 
   // Merge: existing CSV rows (previous extractions) stay on top, new beneath.
   const header = ROW_KEYS.join(",");
@@ -626,6 +746,8 @@ try {
     rows_fresh: rowsOut.length,
     rows_total: merged.length,
     datasets: new Set(rowsOut.map(r => r.dataset)).size,
+    question_anchors: questionAnchors.length,
+    anchor_datasets: anchorDatasets,
     non_numeric_skipped: counters.nonNumericCells,
     verbatim_dates: counters.verbatimDates.size,
     new_dates: previous === null ? dates : dates.filter(d => !existingBody.some(l => l.includes(`,${d},`))),
@@ -635,4 +757,5 @@ try {
 } catch (err) {
   console.error(`ESSENTIAL_ERROR ${err.message}`);
   process.exit(1);
+}
 }

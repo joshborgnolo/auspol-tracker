@@ -42,28 +42,28 @@ try {
   };
   const latestText = () => page.$eval("#latest-polls", (el) => el.textContent.replace(/\s+/g, " "));
   await clickFacet(/^Leadership$/);
-  await page.waitForFunction(() => /^Leaders(?:hip)?$/.test(document.querySelector("#latest-polls [aria-pressed='true']")?.textContent || ""));
-  await page.waitForFunction(() => document.querySelector("#latest-polls").textContent.includes("19–24 Nov"));
+  assert.match(await page.$eval("#latest-polls [aria-pressed='true']", (el) => el.textContent), /^Leaders(?:hip)?$/, "Leadership is selected");
   const ld = await latestText();
-  assert.match(ld, /Essential.*19–24 Nov/s, "Latest Leadership shows the new standalone report");
-  assert.ok(ld.includes("−28") && ld.includes("−7"), ld);
+  assert.match(ld, /10–15 Dec/, "the standalone wave has its fieldwork range");
+  assert.match(ld, /Essential.*10–15 Dec/s, "Latest Leadership shows the new standalone report");
+  assert.ok(ld.includes("Net: Alb −27") && ld.includes("Tay −4"), ld);
   const primary = await page.evaluate(() => {
     const r = window.AUSPOL.pollsterTable.find((p) => p.pollster === "Essential");
     return { released: r.released, alp: r.p.alp, latestReleased: r.leadershipLatest?.released ?? null };
   });
-  assert.deepEqual(primary, { released: "2026-11-24", alp: 26, latestReleased: null }, "a real VI wave needs no auxiliary fallback");
+  assert.deepEqual(primary, { released: "2026-12-15", alp: 27, latestReleased: null }, "a real VI wave needs no auxiliary fallback");
 
   const open = async (pollster, date, facet) => {
     await page.evaluate(({ pollster, date, facet }) => window.AP.openPoll(`${pollster}|${date}`, facet, "non-VI regression"), { pollster, date, facet });
     await page.waitForFunction((needle) => document.querySelector(".rd-ap-open")?.textContent.includes(needle), { timeout: 30000 }, pollster);
     return page.$eval(".rd-ap-open", (el) => el.textContent.replace(/\s+/g, " "));
   };
-  const approval = await open("Essential", "2026-11-24", "leadership");
+  const approval = await open("Essential", "2026-12-15", "leadership");
   assert.ok(approval.includes("Albanese") && approval.includes("Taylor"));
-  for (const value of [32, 60, 35, 42]) assert.ok(approval.includes(String(value)), `the approval ledger carries ${value}`);
+  for (const value of [33, 60, 37, 41]) assert.ok(approval.includes(String(value)), `the approval ledger carries ${value}`);
   assert.ok(!approval.includes("No voting intention") || !approval.includes("Primary vote"), "no phantom VI appears");
-  const direction = await open("Essential", "2026-11-24", "direction");
-  assert.ok(direction.includes("24") && direction.includes("60") && direction.includes("16"), "the same wave carries mood too");
+  const direction = await open("Essential", "2026-12-15", "direction");
+  assert.ok(direction.includes("22") && direction.includes("63") && direction.includes("15"), "the same wave carries mood too");
   const demos = await open("DemosAU", "2026-11-22", "demographics");
   assert.ok(/after leaner/.test(demos), "DemosAU uses the after-leaner undecided basis");
   assert.match(demos, /\b6(?:\.0)?%/, "DemosAU shows the weighted 6% undecided value");

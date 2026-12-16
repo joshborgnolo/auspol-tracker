@@ -363,14 +363,21 @@ function mapHistory(source,cycle){
   const rows=[],confidenceSeen=new Set(),sourceYear=cycleSourceYear(cycle),waveMeta=new Map(),
     houseAlias={Morgan:'Roy Morgan','Roy Morgan':'Roy Morgan',ACNielsen:'Nielsen',Nielsen:'Nielsen','Newspoll-YouGov':'Newspoll','Freshwater Strategy':'Freshwater','Resolve Strategic':'Resolve','RedBridge Group':'RedBridge','RedBridge/Accent':'RedBridge'},
     waveKey=(house,date)=>(houseAlias[house]||house)+'|'+date,
+    fieldSpan=(start,end)=>{
+      if(!start)return null;
+      if(start===end)return fday(end);
+      return start.slice(0,7)===end.slice(0,7)?Number(start.slice(8,10))+'–'+fday(end):fday(start)+'–'+fday(end);
+    },
     sourceMeta=p=>{
       const url=p.releaseUrl||p.url,links=[];
       if(url)links.push({k:'release',t:'Source release',href:url});
       for(const s of p.sources||[])if(s.url&&s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
       if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
-      return {c:p.client||'Self-published',pub:p.published||null,fieldStart:p.dateStart||null,
+      return {c:p.client||null,pub:p.published||null,fieldStart:p.dateStart||null,releaseUrl:url||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
         methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
+        methodTier:p.methodTier||null,methodModeTier:p.methodModeTier||p.modeTier||null,
+        methodSamplingTier:p.methodSamplingTier||p.samplingTier||null,methodWeightingTier:p.methodWeightingTier||p.weightingTier||null,
         ...(p.dateEnd||p.fwEnd?{fieldEnd:p.dateEnd||p.fwEnd}:{})};
     },
     registerWave=p=>{const key=waveKey(p.firm,p.date),meta=sourceMeta(p);if(!waveMeta.has(key))waveMeta.set(key,meta);else if(JSON.stringify(waveMeta.get(key))!==JSON.stringify(meta))waveMeta.set(key,null)},
@@ -381,37 +388,32 @@ function mapHistory(source,cycle){
     for(const p of src.polls||[]){
       if(p.firm==='Election')continue;
       registerWave(p);
-      const url=p.releaseUrl||p.url,links=[];
-      if(url)links.push({k:'release',t:'Source release',href:url});
-      for(const s of p.sources||[])if(s.url!==url)links.push({k:'archive',t:s.label,href:s.url});
-      if(p.methodUrl&&p.methodUrl!==url)links.push({k:'method',t:'Methodology statement',href:p.methodUrl});
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
-      rows.push({k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
-        f:p.dateStart?(p.dateStart===p.date?fday(p.date):p.dateStart.slice(0,7)===p.date.slice(0,7)?Number(p.dateStart.slice(8,10))+'–'+fday(p.date):fday(p.dateStart)+'–'+fday(p.date)):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
-        pub:p.published||null,n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,c:p.client||"Self-published",
+      rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
+        f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
+        n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'?'included':'excluded'},
         i:p.imp_alp??null,t:p.tpp_alp??null,y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
-        ...(p.sources?.length?{sources:p.sources}:{}),
-        ...(links.length?{links}:{}),methodUrl:p.methodUrl||null,
-        methodMode:p.methodMode||null,methodSampling:p.methodSampling||null,methodWeighting:p.methodWeighting||null,
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
     (src.approval||[]).forEach((p,i)=>rows.push({...metaFor(p.firm,p.date),
       k:year+'|leader|'+p.firm+'|'+p.date+'|'+i,
-      h:p.firm,d:p.date,f:p.periodLabel||null,n:p.n||null,
+      h:p.firm,d:p.date,f:p.periodLabel||(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),n:p.n||null,
       ap:{pm:typeof p.pmNet==='number'?{net:p.pmNet}:null,opp:typeof p.oppNet==='number'?{net:p.oppNet}:null},
       apMetric:p.metric||'approval',
       ppms:p.pmPpm!=null||p.oppPpm!=null?[{s:{PM:p.pmPpm,'Opposition':p.oppPpm}}]:[],
-      historyNote:'Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',cycle:cycleYear}));
+      historyNote:['Leader ratings: '+(p.metric||'approval')+' net. Each number is the term’s own reading.',p.sourceNote].filter(Boolean).join(' '),cycle:cycleYear}));
     (src.direction||[]).forEach((p,i)=>{
-      const links=[{k:'release',t:'Direction source',href:p.url},...(metaFor(p.firm,p.end)?.links||[]),{k:'tables',t:'Fieldwork and sample evidence',href:p.sampleUrl}]
-        .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
-      rows.push({...metaFor(p.firm,p.end),k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
-        h:p.firm,d:p.end,start:p.start||null,f:p.start?fday(p.start)+'–'+fday(p.end):null,pub:p.published||null,
-        n:p.n??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
+      const meta=metaFor(p.firm,p.end),start=p.start||meta?.fieldStart||null,
+        links=[{k:'release',t:'Direction source',href:p.url},{k:'method',t:'Methodology statement',href:p.methodUrl||meta?.methodUrl},...(meta?.links||[]),{k:'tables',t:'Fieldwork and sample evidence',href:p.sampleUrl}]
+          .filter((l,j,a)=>l.href&&a.findIndex(x=>x.href===l.href)===j);
+      rows.push({...meta,k:year+'|direction|'+p.firm+'|'+p.end+'|'+i,
+        h:p.firm,d:p.end,start,f:start?fieldSpan(start,p.end):null,pub:p.published||meta?.pub||null,
+        n:p.n??null,se:p.sampleEff??null,dir:{right:p.right,wrong:p.wrong,unsure:p.unsure},
+        methodUrl:p.methodUrl||null,methodMode:p.methodMode||meta?.methodMode||null,methodSampling:p.methodSampling||meta?.methodSampling||null,methodWeighting:p.methodWeighting||meta?.methodWeighting||null,
         historyNote:[p.question,p.note].filter(Boolean).join('. '),cycle:cycleYear,
         ...(links.length?{links}:{})});
     });
@@ -423,8 +425,9 @@ function mapHistory(source,cycle){
       if(p.url)links.push({k:'release',t:'Source release',href:p.url});
       if(p.sourceUrl&&p.sourceUrl!==p.url)links.push({k:'series',t:'Series history',href:p.sourceUrl});
       rows.push({k:year+'|confidence|'+p.firm+'|'+p.panel+'|'+p.ym+'|'+i,
-        h:p.firm,d:p.ym+'-01',month:p.ym,n:p.sample??null,
+        h:p.firm,d:p.ym+'-01',month:p.ym,n:p.n??null,se:p.sampleEff??null,
         ...(p.sampleApprox?{sampleApprox:true}:{}),...(p.published?{pub:p.published}:{}),start:p.dateStart||null,
+        fieldEnd:p.dateEnd||p.fwEnd||null,
         ...(p.sources?.length?{sources:p.sources}:{}),...(links.length?{links}:{}),
         conf:{v:p.v,chg:p.chg,lab:p.lab,business:p.measure==='business',vs:p.neutral},
         historyNote:p.sourceNote||'A monthly published confidence reading. Its exact fieldwork dates and sample are not recorded in this historical series.',cycle:cycleYear});
@@ -432,21 +435,29 @@ function mapHistory(source,cycle){
     const demWaves=new Map();
     for(const [dim,sets] of Object.entries(src.demographics?.sets||{}))for(const [group,series] of Object.entries(sets))
       (series.dots||[]).forEach((dot)=>{
-        const key=waveKey(dot[2],dot[0])+'|'+(dot[1]||'');
-        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,groups:{}});
-        const w=demWaves.get(key),values=Object.fromEntries(PK.map((k,j)=>[k,{g:dot[5+j],share:dot[10+j]}]));
+        const info=dot[15]||{},key=waveKey(dot[2],dot[0])+'|'+(dot[1]||'')+'|'+(info.id??info.source??''),
+          source=/^https:\/\//.test(info.source||'')?info.source:null,
+          values=Object.fromEntries((info.parties||['alp','lnp','onp','grn','oth']).map((k,j)=>[k,{g:dot[5+j],share:dot[10+j]}]));
+        if(!demWaves.has(key))demWaves.set(key,{house:dot[2],date:dot[0],start:dot[1],sample:dot[3]??null,id:info.id??null,source,groups:{}});
+        const w=demWaves.get(key);
         if(w.sample!=null&&dot[3]!=null&&w.sample!==dot[3])w.sample=null;
-        w.groups[dim]||={};if(!w.groups[dim][group])w.groups[dim][group]=values;
+        w.groups[dim]||={};
+        if(Object.hasOwn(w.groups[dim],group)&&JSON.stringify(w.groups[dim][group])!==JSON.stringify(values))w.conflict=true;
+        else w.groups[dim][group]=values;
       });
     for(const w of demWaves.values()){
-      const meta=metaFor(w.house,w.date),start=w.start||meta?.fieldStart||w.date,dem={};
+      if(w.conflict){console.warn('Historical demographic cohort conflict',JSON.stringify({house:w.house,date:w.date,source:w.source}));continue;}
+      const meta=metaFor(w.house,w.date),start=w.start||meta?.fieldStart||w.date,dem={},
+        links=[...(w.source?[{k:'archive',t:'Demographic source',href:w.source}]:[]),...(meta?.links||[])]
+          .filter((l,j,a)=>a.findIndex(x=>x.href===l.href)===j);
       for(const [dim,values] of Object.entries(w.groups)){
         const groups=Object.assign({},values);
         if(Object.keys(values).length===1){const [group,v]=Object.entries(values)[0];Object.assign(groups,{name:group,who:group+' subgroup of the stated sample',pairs:[{who:group,g:PK.map(k=>v[k].g)}]})}
         dem[dim]=groups;
       }
-      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house,h:w.house,d:w.date,
-        f:(start===w.date?fday(start):start.slice(0,7)===w.date.slice(0,7)?Number(start.slice(8,10))+'–'+fday(w.date):fday(start)+'–'+fday(w.date)),n:w.sample,
+      rows.push({...meta,k:year+'|dem|'+w.date+'|'+w.house+'|'+(w.id??''),h:w.house,d:w.date,
+        ...(links.length?{links}:{}),
+        f:fieldSpan(start,w.date),n:w.sample,
         historyNote:'Stored common-group shares from this wave’s historical demographic record; some bands are harmonised rather than directly printed. No subgroup sample is supplied here.',
         dem,cycle:cycleYear});
     }
@@ -549,10 +560,24 @@ const SPLITS=[
 const groupsOf=p=>{const g=p.grp||{},m={};for(const rows of Object.values(g.d||{}))for(const [lab,v] of rows)m[lab]=Object.fromEntries(PK.map((k,i)=>[k,v[i]]));
   (g.v||[]).forEach((v,i)=>{const lab=DATA.groups[i];if(v&&!m[lab]&&!(g.ar||[]).includes(lab))m[lab]=Object.fromEntries(PK.map((k,j)=>[k,v[j]]))});
   for(const groups of Object.values(p.dem||{}))for(const [lab,v] of Object.entries(groups))if(!m[lab]&&PK.some(k=>v?.[k]?.share!=null))m[lab]=Object.fromEntries(PK.map(k=>[k,v[k].share??null]));return m};
+function numericAgePair(m){
+  let youngest,oldest;
+  for(const label of Object.keys(m)){
+    const match=label.trim().match(/^(\d{1,3})(?:\s*(?:-|–|\bto\b)\s*(\d{1,3})|\+)$/);
+    if(!match||!Object.values(m[label]).some(Number.isFinite))continue;
+    const lo=Number(match[1]),hi=match[2]?Number(match[2]):Infinity;
+    if(hi<lo)continue;
+    if(!youngest||lo<youngest.lo||(lo===youngest.lo&&hi<youngest.hi))youngest={label,lo,hi};
+    if(!oldest||hi>oldest.hi||(hi===oldest.hi&&lo>oldest.lo))oldest={label,lo,hi};
+  }
+  return youngest&&oldest&&youngest.label!==oldest.label?[youngest.label,oldest.label]:null;
+}
 const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id===split),m=sp?groupsOf(p):null;
+  const comparison=(a,b,lab=a+' v '+b)=>({a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))});
+  if(split==='age'){const ages=numericAgePair(m);if(ages)return comparison(...ages);}
   if(sp){
     const family=split==='country'&&(famId||offcutSel.value),pairs=family?OFFCUTS.find(f=>f.id===family).pairs:sp.pairs;
-    for(const [a,b,lab] of pairs)if(m[a]&&m[b])return {a,b,lab,A:m[a],B:m[b],gap:Object.fromEntries(PK.map(k=>[k,m[a][k]!=null&&m[b][k]!=null?m[a][k]-m[b][k]:null]))};
+    for(const [a,b,lab] of pairs)if(m[a]&&m[b])return comparison(a,b,lab);
   }
   if(raw?.pairs)return {gap:Object.fromEntries(PK.map((k,i)=>[k,raw.pairs[0].g[i]])),lab:raw.name,m:null,n:null,offcutId:'',share:[]};
   return null};
@@ -832,12 +857,16 @@ function methodLine(p){
   const specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting;
   const m=specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:p.cycle==null?(DATA.methods||{})[p.h]||(DATA.methods||{})[p.h.replace(/ \((MRP|pooled)\)$/,'')]:null;
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
-  const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${m.tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
+  const tier=[m.tier,p.methodTier,p.methodModeTier,p.modeTier,p.methodSamplingTier,p.samplingTier,p.methodWeightingTier,p.weightingTier].includes('era')?'era':'stated';
+  const src=m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${tier==='era'?'last disclosed':'methodology'} ↗︎</a>`:'';
   return '<p>Interview mode: '+(m.mode?esc(m.mode):'not stated')+'. Sampling: '+(m.sampling?esc(m.sampling):'not stated')+'. Weighting: '+(m.weighting?esc(m.weighting):'not stated')+'.'+src+'</p>';
 }
 function detail(p){
   const b=[],sec=[];
   b.push('<p>'+pollHeading(p)+'</p>');
+  if(p.conf&&p.start&&p.fieldEnd)b.push('<p>Fieldwork: '+fdate(p.start)+'–'+fdate(p.fieldEnd)+'.</p>');
+  else if(p.conf&&p.start)b.push('<p>Fieldwork start: '+fdate(p.start)+'; end not stated.</p>');
+  else if(p.conf&&p.fieldEnd)b.push('<p>Fieldwork end: '+fdate(p.fieldEnd)+'; start not stated.</p>');
   b.push(methodLine(p));
   if(p.links&&p.links.length)b.push('<div class="lk">'+p.links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener"${l.pending?' class="pend"':''}${l.title?` title="${esc(l.title)}"`:''}>${esc(l.t)}${l.pending?'':' ↗︎'}</a>`).join('')+'</div>');
   if(p.na)b.push(`<p><b>Not counted.</b> ${esc(p.na)}</p>`);

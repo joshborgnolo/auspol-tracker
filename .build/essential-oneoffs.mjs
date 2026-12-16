@@ -10,9 +10,12 @@
                     committed extract of Essential's own Flourish
                     charts);
      wave anchors – .build/essential-src/report-index.json keys (the
-                    WP publish date of each Essential Report release);
+                    WP publish date of each Essential Report release), or
+                    an exact dataset/question/date match in question-index.json
+                    for a standalone question-post release;
      samples      – data/polls.json Essential rows (same wave, ±7d);
-     page urls    – releaseUrl from polls.json, else the report index.
+     page urls    – the exact question post, releaseUrl from polls.json, else
+                    the report index.
 
    The curation part lives in MANIFEST/EXCLUDE below: which CSV question
    datasets count as one-offs, their entry ids and notes. Scope is the
@@ -209,7 +212,8 @@ const MANIFEST = [
   /* looking backwards & ahead */
   { id: "reflections-2025", ds: "reflections_on_2025_expectations" },
   { id: "expectations-2026", ds: "expectations_for_2026" },
-  { id: "good-bad-year", ds: "good_year_bad_year" },
+  { id: "good-bad-year", ds: "good_year_bad_year",
+    also: ["good_year_bad_year_net_results_2026", "good_year_bad_year_overall", "good_year_bad_year_gender", "good_year_bad_year_age", "good_year_bad_year_voting_intention"] },
   { id: "economy-2026-expectations", ds: "economy_expectations_for_2026" },
   { id: "addressing-issues-attitude", ds: "attitude_to_australia_addressing_issues" },
   { id: "future-outlook", ds: "future_outlook" },
@@ -353,10 +357,12 @@ const EXCLUDE = {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSV_PATH = path.join(ROOT, "data", "essential-report.csv");
 const POLLS_PATH = path.join(ROOT, "data", "polls.json");
-const INDEX_PATH = path.join(ROOT, ".build", "essential-src", "report-index.json");
+const INDEX_PATH = process.env.ESSENTIAL_ONEOFFS_REPORT_INDEX || path.join(ROOT, ".build", "essential-src", "report-index.json");
+const QUESTION_INDEX_PATH = process.env.ESSENTIAL_ONEOFFS_QUESTION_INDEX || path.join(ROOT, ".build", "essential-src", "question-index.json");
 /* test overrides: ESSENTIAL_ONEOFFS_OUT for the store,
-   ESSENTIAL_ONEOFFS_LEDGER for the adjudicated ledger — both default to the
-   committed paths in every lane (the pinned test runs hermetically) */
+   ESSENTIAL_ONEOFFS_LEDGER for the adjudicated ledger,
+   ESSENTIAL_ONEOFFS_QUESTION_INDEX for exact question-post anchors — all
+   default to the committed paths in every lane (tests run hermetically) */
 const OUT_PATH = process.env.ESSENTIAL_ONEOFFS_OUT || path.join(ROOT, "data", "essential-one-offs.json");
 /* the auto lane's committed ledger: Matilda's accepted stanzas, keyed by
    dataset. ESSENTIAL_ONEOFFS_LEDGER overrides the path for tests. */
@@ -562,8 +568,91 @@ const eRows = (polls.polls || []).filter((p) => /Essential/i.test(p.pollster || 
 const reportIndex = JSON.parse(fs.readFileSync(INDEX_PATH, "utf8"));
 const WAVE_DATES = Object.keys(reportIndex).sort();
 
-function waveOfRead(date) {
+/* A standalone question release is proof for ITS OWN datasets only. Never
+   add its date to WAVE_DATES: that would turn the newest question post into
+   a floating wave anchor for every unmapped row in the corpus. The extractor
+   records (dataset, question_id, WP publish date) triples from its real
+   Flourish reads; all three must match before a CSV read may use the post. */
+const questionAnchors = [];
+if (fs.existsSync(QUESTION_INDEX_PATH)) {
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(QUESTION_INDEX_PATH, "utf8"));
+    if (!Array.isArray(doc.questionPosts)) throw new Error("questionPosts is not an array");
+  } catch (e) {
+    die(`question index unreadable (${e.message}); no question-post anchors used`);
+    doc = { questionPosts: [] };
+  }
+  for (const p of doc.questionPosts) {
+    if (!Number.isInteger(p?.id) || !/^\d{4}-\d{2}-\d{2}$/.test(p?.date || "") || !p?.link || !Array.isArray(p?.datasets)) {
+      die(`question index post is malformed (q${p?.id ?? "?"})`);
+      continue;
+    }
+    for (const d of p.datasets) {
+      if (!d?.dataset || !Array.isArray(d.questionIds) || !d.questionIds.length || d.questionIds.some((q) => typeof q !== "string" || !q)) {
+        die(`question index dataset is malformed (q${p.id})`);
+        continue;
+      }
+      questionAnchors.push({ postId: p.id, date: p.date, url: p.link, ds: d.dataset, qids: new Set(d.questionIds) });
+    }
+  }
+}
+/* The report-page canonical name and WordPress's source dataset name differ
+   for these two known cases; qid and publication date are still mandatory. */
+const QUESTION_DATASET_ALIASES = {
+  support_australian_government_with_aspects_of_building_advanced_versions_of_ai_tools:
+    "some_ai_companies_are_working_towards_ai_systems_that_can_design_and_build_more_advanced_versions_of_themselves_with_little_human_involvement_would_you_support_or_oppose_the_australian_government_doing_each_of_the_following",
+  good_year_bad_year: "good_year_bad_year_overall",
+  expected_speed_to_address_issues_from_the_federal_government:
+    "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues",
+  reflections_on_2026: "reflections_on_2026_expectations",
+  expectations_for_2026: "expectations_for_2027",
+  better_worse_or_about_the_same_at_work:
+    "compared_with_a_year_ago_is_each_of_these_better_worse_or_about_the_same_for_you_at_work",
+  agreement_with_statements: "e1214_1_to_what_extent_do_you_agree_or_disagree_with_each_of_the_following_statements",
+  concerns_in_2027: "are_you_worried_about_each_of_the_following_over_the_next_12_months",
+  opinion_about_house_prices_next_year: "over_the_next_year_would_you_like_house_prices_to_keep_falling_level_off_or_rise_again",
+  opinion_about_fall_in_house_prices:
+    "according_to_the_property_data_firm_cotality_home_values_in_australia_have_fallen_by_about_8_5_from_their_recent_peak_do_you_think_the_fall_in_house_prices_is_good_or_bad_for_each_of_the_following",
+};
+const notedQuestionAnchorErrors = new Set();
+function questionAnchorError(message) {
+  if (notedQuestionAnchorErrors.has(message)) return;
+  notedQuestionAnchorErrors.add(message);
+  die(message);
+}
+
+/* undefined = no claim by any question post (the ordinary report-index path
+   may still answer); null = a conflicting/mismatched claim, which forbids a
+   fallback; an object = the one exact extracted anchor. */
+function exactQuestionAnchor(date, ds, qid) {
+  const ids = [ds, QUESTION_DATASET_ALIASES[ds]].filter(Boolean).map((id) => id.replace(/_(?:overall|by_gender|by_age|by_voting_intention)$/, ""));
+  const candidates = questionAnchors.filter((a) => {
+    if (a.date !== date) return false;
+    const base = a.ds.replace(/_(?:overall|by_gender|by_age|by_voting_intention)$/, "");
+    return ids.includes(base);
+  });
+  if (!candidates.length) return undefined;
+  const matches = candidates.filter((a) => a.qids.has(String(qid)));
+  const posts = new Set(matches.map((a) => a.postId));
+  if (!matches.length) {
+    questionAnchorError(`question-id mismatch for ${ds} @ ${date}: CSV qid ${qid} is absent from q${candidates.map((a) => a.postId).join("/q")}`);
+    return null;
+  }
+  if (posts.size !== 1) {
+    questionAnchorError(`conflicting question anchors for ${ds} @ ${date} (${[...posts].map((p) => `q${p}`).join("/")})`);
+    return null;
+  }
+  /* Several demographic datasets can share the one exact source post. More
+     than one matching post remains a conflict, never an arbitrary wave. */
+  return matches[0];
+}
+
+function waveOfRead(date, ds, qid) {
   if (date < WINDOW_START && !WINDOW_EXTRA_DATES.has(date)) return null;
+  const anchor = exactQuestionAnchor(date, ds, qid);
+  if (anchor === null) return null;
+  if (anchor) return anchor.date;
   const i = WAVE_DATES.findIndex((w) => w >= date);
   if (i >= 0) {
     if (i > 0) {
@@ -576,6 +665,19 @@ function waveOfRead(date) {
   const last = WAVE_DATES[WAVE_DATES.length - 1];
   const dd = (new Date(date) - new Date(last)) / 86400000;
   return dd <= 2 ? last : null;
+}
+
+function questionUrlForWave(wave, rows) {
+  const hits = new Map();
+  for (const r of rows) {
+    const a = exactQuestionAnchor(r.date, r.ds, r.qid);
+    if (a && a.date === wave) hits.set(a.postId, a.url);
+  }
+  if (hits.size > 1) {
+    questionAnchorError(`conflicting question-post URLs at wave ${wave}: q${[...hits.keys()].join("/q")}`);
+    return null;
+  }
+  return hits.size ? [...hits.values()][0] : null;
 }
 
 const WAVE_ROW = new Map();
@@ -702,7 +804,7 @@ function pendingCases(now) {
     cases.push({ ds, qid: c.rows[0] && c.rows[0].qid || null,
       question: String((c.rows[0] && c.rows[0].q) || "").slice(0, 300),
       titles: [...new Set(c.rows.map((r) => norm(r.vis)).filter(Boolean))].slice(0, 5),
-      waves: [...new Set(rows.map((r) => waveOfRead(r.date)).filter(Boolean))].sort().slice(-4) });
+      waves: [...new Set(rows.map((r) => waveOfRead(r.date, r.ds, r.qid)).filter(Boolean))].sort().slice(-4) });
   }
   return cases;
 }
@@ -749,7 +851,7 @@ function applyDecisionsFile(manifestDsNow) {
 function pendingCasesFreshWave(ds) {
   const c = corpus.get(ds);
   if (!c) return null;
-  const ws = [...new Set(c.rows.map((r) => waveOfRead(r.date)).filter(Boolean))].sort();
+  const ws = [...new Set(c.rows.map((r) => waveOfRead(r.date, r.ds, r.qid)).filter(Boolean))].sort();
   return ws[ws.length - 1] || null;
 }
 
@@ -892,7 +994,7 @@ function buildEntry(st, wave, avRowsList, foldMap, qMeta, seriesList) {
     published: row && row.published ? row.published : wave,
     sample: row ? row.sample ?? null : null,
     sampleEff: row ? row.sampleEff ?? null : null,
-    url: (row && (row.releaseUrl || row.url)) || reportIndex[wave] || null,
+    url: qMeta.url || (row && (row.releaseUrl || row.url)) || reportIndex[wave] || null,
     question: qMeta.question,
     notes: st.note || null,
     qid: qMeta.qid || null,
@@ -942,13 +1044,13 @@ for (const st of MANIFEST_ALL) {
   const trendRead = (r) => /trend/i.test(norm(r.vis)) || _trendSuffix.test(r.ds);
   const foldish = (r) => FOLDISH_VIS.has(norm(r.vis)) || FOLDISH_DIM.has(norm(r.dim));
   const own = rows.filter((r) => !trendRead(r));
-  const askedIn = [...new Set(own.map((r) => waveOfRead(r.date)).filter(Boolean))].sort();
+  const askedIn = [...new Set(own.map((r) => waveOfRead(r.date, r.ds, r.qid)).filter(Boolean))].sort();
   /* each wave's own all-voters cells, answers, items and figures */
   const wordsOf = (x) => new Set(norm(x).split(/[^a-z0-9]+/).filter(Boolean));
   const ownAv = new Map();
   for (const r of own) {
     if (foldish(r)) continue;
-    const w = waveOfRead(r.date); if (!w) continue;
+    const w = waveOfRead(r.date, r.ds, r.qid); if (!w) continue;
     let o = ownAv.get(w); if (!o) ownAv.set(w, (o = { cells: new Set(), ans: new Set(), keys: new Set(), reads: [] }));
     o.cells.add(norm(r.ans) + "~~" + norm(r.key)); o.ans.add(norm(r.ans)); if (norm(r.key)) o.keys.add(norm(r.key));
     o.reads.push({ words: wordsOf(r.ans), val: Number(r.val) });
@@ -985,7 +1087,7 @@ for (const st of MANIFEST_ALL) {
       const w = askedIn.find((x) => x >= r.date && (new Date(x) - new Date(r.date)) / 86400000 <= 62);
       if (w) return ownAv.has(w) && restates(r, w) ? SKIP : w;
     }
-    return waveOfRead(r.date);
+    return waveOfRead(r.date, r.ds, r.qid);
   };
   /* split av vs fold; map reads to waves. AV cells sit under a per-cell
      key: the trend month-grid read and the wave's own chart read of the
@@ -1112,7 +1214,7 @@ for (const st of MANIFEST_ALL) {
     const avd = avByWave.get(w);
     const avRowsList = avd ? overallTableRows([...avd.values()]) : [];
     const row = WAVE_ROW.get(w);
-    qMeta.url = rows.find((r) => r.url)?.url || (row && (row.releaseUrl || row.url)) || reportIndex[w] || null;
+    qMeta.url = questionUrlForWave(w, rows) || rows.find((r) => r.url)?.url || (row && (row.releaseUrl || row.url)) || reportIndex[w] || null;
     entries.push(buildEntry(st, w, avRowsList, foldByWave.get(w), qMeta, seriesByWave.get(w) || null));
   }
 }
@@ -1144,11 +1246,11 @@ const store = {
     "rather than one (an exception for that question alone, not a widening of the scope), as extracted",
     "into data/essential-report.csv (latest wave on file: " + latestWave + "; later waves join on a re-run",
     "of .build/essential-oneoffs.mjs after the extractor merges them). Figures are the CSV's rows verbatim;",
-    "question texts are Essential's own chart titles (E-codes stripped); samples and release links come",
-    "from the matching polls.json row (waves 2025-04-14, 2025-05-12, 2025-07-29 and 2025-08-26 have no",
-    "polls.json row – their sample sizes are null and the report-index release link stands). Generated by",
-    ".build/essential-oneoffs.mjs from data/essential-report.csv, .build/essential-src/report-index.json",
-    "and data/polls.json – never hand-edit.",
+    "question texts are Essential's own chart titles (E-codes stripped); samples and fieldwork dates come",
+    "only from a matching polls.json row. A release without one has null sample/fieldwork metadata and",
+    "uses its exact report or question-post release link; no synthetic poll wave or sample is inferred.",
+    "Generated by .build/essential-oneoffs.mjs from data/essential-report.csv, the report and question",
+    "source indexes in .build/essential-src/, and data/polls.json – never hand-edit.",
   ].join(" "),
   generated: latestWave,
   _readme: [

@@ -115,11 +115,16 @@ elif echo "$EXTRACT_OUT" | grep -q '^updated .*report-index\.json'; then
     # outside the curated horizon): nothing to rebuild, but commit the
     # refreshed index so the tree is clean for the next slot's pre-flight
     # and other machines get the provenance.
+    IDX_FILES=(.build/essential-src/report-index.json .build/essential-src/site-fingerprint.json)
+    if [ -f .build/essential-src/question-index.json ]; then
+      git add .build/essential-src/question-index.json || exit 1
+      IDX_FILES+=(.build/essential-src/question-index.json)
+    fi
     git add .build/essential-src/report-index.json .build/essential-src/site-fingerprint.json 2>/dev/null \
       || git add .build/essential-src/report-index.json
     IDX_MSG="Refresh Essential report index $(date '+%Y-%m-%d')"
     if git commit -m "$IDX_MSG" >> "$LOG" 2>&1; then
-      if push_main "$IDX_MSG" .build/essential-src/report-index.json .build/essential-src/site-fingerprint.json; then
+      if push_main "$IDX_MSG" "${IDX_FILES[@]}"; then
         log "OK committed + pushed: $IDX_MSG"
       else
         log "FAIL git push (commit kept locally)"
@@ -212,12 +217,13 @@ ONEOFF_MOVED=false
 OO_CASES=.build/essential-src/oneoffs-cases.json
 OO_VERDICT=.build/essential-src/oneoffs-verdict.json
 OO_LEDGER=.build/essential-oneoffs-adjudicated.json
+OO_QIDX=.build/essential-src/question-index.json
 rm -f "$OO_CASES" "$OO_VERDICT"
 ONEOFF_OUT="$(node .build/essential-oneoffs.mjs --cases "$OO_CASES" 2>&1)"
 ONEOFF_CODE=$?
 echo "$ONEOFF_OUT" >> "$LOG"
 if [ $ONEOFF_CODE -eq 0 ]; then
-  if [ -n "$(git status --porcelain -- data/essential-one-offs.json "$OO_LEDGER")" ]; then
+  if [ -n "$(git status --porcelain -- data/essential-one-offs.json "$OO_LEDGER" "$OO_QIDX")" ]; then
     ONEOFF_MOVED=true
     log "one-offs store moved"
   else
@@ -243,7 +249,7 @@ elif [ $ONEOFF_CODE -eq 2 ]; then
       if [ $RE_CODE -eq 0 ]; then
         log "one-offs: adjudication accepted; rebuilt clean"
         ONEOFF_SETTLED=true
-        [ -n "$(git status --porcelain -- data/essential-one-offs.json "$OO_LEDGER")" ] && ONEOFF_MOVED=true
+        [ -n "$(git status --porcelain -- data/essential-one-offs.json "$OO_LEDGER" "$OO_QIDX")" ] && ONEOFF_MOVED=true
       else
         log "one-offs: builder still red after the verdict (exit $RE_CODE); the alert below lists what stayed out"
       fi
@@ -299,6 +305,7 @@ if [ "$DATA_CHANGED" = false ] && [ "$ONEOFF_MOVED" = true ]; then
   fi
   ONEOFF_FILES=(data/essential-one-offs.json .build/newtracker/assets/oneoffs-source.json "${SITE_FILES[@]}")
   [ -f "$OO_LEDGER" ] && ONEOFF_FILES+=("$OO_LEDGER")
+  [ -f "$OO_QIDX" ] && ONEOFF_FILES+=("$OO_QIDX")
   git add "${ONEOFF_FILES[@]}" || { log "FAIL git add"; exit 1; }
   ONEOFF_MSG="Update Essential public-opinion one-offs $(date '+%Y-%m-%d')"
   if ! git commit -m "$ONEOFF_MSG" >> "$LOG" 2>&1; then

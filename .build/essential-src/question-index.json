@@ -1,0 +1,354 @@
+{
+  "latestReportDate": "2026-11-24",
+  "questionPosts": [
+    {
+      "id": 2467,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:18:32",
+      "link": "https://essentialreport.com.au/questions/2467-2",
+      "title": "",
+      "datasets": [
+        {
+          "dataset": "good_year_bad_year_age",
+          "questionIds": [
+            "E7"
+          ]
+        },
+        {
+          "dataset": "good_year_bad_year_gender",
+          "questionIds": [
+            "E7"
+          ]
+        },
+        {
+          "dataset": "good_year_bad_year_net_results_2026",
+          "questionIds": [
+            "E7"
+          ]
+        },
+        {
+          "dataset": "good_year_bad_year_overall",
+          "questionIds": [
+            "E7"
+          ]
+        },
+        {
+          "dataset": "good_year_bad_year_voting_intention",
+          "questionIds": [
+            "E7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2468,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:19:57",
+      "link": "https://essentialreport.com.au/questions/reflections-on-2026",
+      "title": "Reflections on 2026",
+      "datasets": [
+        {
+          "dataset": "reflections_on_2026_expectations",
+          "questionIds": [
+            "E551"
+          ]
+        },
+        {
+          "dataset": "reflections_on_2026_expectations_age",
+          "questionIds": [
+            "E551"
+          ]
+        },
+        {
+          "dataset": "reflections_on_2026_expectations_by_gender",
+          "questionIds": [
+            "E551"
+          ]
+        },
+        {
+          "dataset": "reflections_on_2026_expectations_by_voting_intention",
+          "questionIds": [
+            "E551"
+          ]
+        },
+        {
+          "dataset": "reflections_on_2026_expectations_trend",
+          "questionIds": [
+            "E551"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2469,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:35:23",
+      "link": "https://essentialreport.com.au/questions/expectations-for-2026-2",
+      "title": "Expectations for 2026",
+      "datasets": [
+        {
+          "dataset": "expectations_for_2027",
+          "questionIds": [
+            "E663"
+          ]
+        },
+        {
+          "dataset": "expectations_for_2027_by_age",
+          "questionIds": [
+            "E663"
+          ]
+        },
+        {
+          "dataset": "expectations_for_2027_by_gender",
+          "questionIds": [
+            "E663"
+          ]
+        },
+        {
+          "dataset": "expectations_for_2027_by_voting_intention",
+          "questionIds": [
+            "E663"
+          ]
+        },
+        {
+          "dataset": "expectations_for_2027_trend",
+          "questionIds": [
+            "E663"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2470,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:23:10",
+      "link": "https://essentialreport.com.au/questions/expected-speed-to-address-issues-from-the-federal-government",
+      "title": "Expected speed to address issues from the federal government",
+      "datasets": [
+        {
+          "dataset": "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues",
+          "questionIds": [
+            "E1003"
+          ]
+        },
+        {
+          "dataset": "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues_by_age",
+          "questionIds": [
+            "E1003"
+          ]
+        },
+        {
+          "dataset": "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues_by_gender",
+          "questionIds": [
+            "E1003"
+          ]
+        },
+        {
+          "dataset": "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues_by_voting_intention",
+          "questionIds": [
+            "E1003"
+          ]
+        },
+        {
+          "dataset": "do_you_want_the_federal_government_to_move_quicker_slower_or_at_about_the_same_pace_to_address_the_following_issues_trend",
+          "questionIds": [
+            "E1003"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2471,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:24:30",
+      "link": "https://essentialreport.com.au/questions/support-australian-government-with-aspects-of-building-advanced-versions-of-ai-tools",
+      "title": "Support Australian government with aspects of building advanced versions of AI tools",
+      "datasets": [
+        {
+          "dataset": "some_ai_companies_are_working_towards_ai_systems_that_can_design_and_build_more_advanced_versions_of_themselves_with_little_human_involvement_would_you_support_or_oppose_the_australian_government_doing_each_of_the_following",
+          "questionIds": [
+            "E1215"
+          ]
+        },
+        {
+          "dataset": "some_ai_companies_are_working_towards_ai_systems_that_can_design_and_build_more_advanced_versions_of_themselves_with_little_human_involvement_would_you_support_or_oppose_the_australian_government_doing_each_of_the_following_by_age",
+          "questionIds": [
+            "E1215"
+          ]
+        },
+        {
+          "dataset": "some_ai_companies_are_working_towards_ai_systems_that_can_design_and_build_more_advanced_versions_of_themselves_with_little_human_involvement_would_you_support_or_oppose_the_australian_government_doing_each_of_the_following_by_gender",
+          "questionIds": [
+            "E1215"
+          ]
+        },
+        {
+          "dataset": "some_ai_companies_are_working_towards_ai_systems_that_can_design_and_build_more_advanced_versions_of_themselves_with_little_human_involvement_would_you_support_or_oppose_the_australian_government_doing_each_of_the_following_by_voting_intention",
+          "questionIds": [
+            "E1215"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2472,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:25:46",
+      "link": "https://essentialreport.com.au/questions/opinion-about-fall-in-house-prices",
+      "title": "Opinion about fall in house prices",
+      "datasets": [
+        {
+          "dataset": "according_to_the_property_data_firm_cotality_home_values_in_australia_have_fallen_by_about_8_5_from_their_recent_peak_do_you_think_the_fall_in_house_prices_is_good_or_bad_for_each_of_the_following",
+          "questionIds": [
+            "E1216"
+          ]
+        },
+        {
+          "dataset": "according_to_the_property_data_firm_cotality_home_values_in_australia_have_fallen_by_about_8_5_from_their_recent_peak_do_you_think_the_fall_in_house_prices_is_good_or_bad_for_each_of_the_following_by_age",
+          "questionIds": [
+            "E1216"
+          ]
+        },
+        {
+          "dataset": "according_to_the_property_data_firm_cotality_home_values_in_australia_have_fallen_by_about_8_5_from_their_recent_peak_do_you_think_the_fall_in_house_prices_is_good_or_bad_for_each_of_the_following_by_gender",
+          "questionIds": [
+            "E1216"
+          ]
+        },
+        {
+          "dataset": "according_to_the_property_data_firm_cotality_home_values_in_australia_have_fallen_by_about_8_5_from_their_recent_peak_do_you_think_the_fall_in_house_prices_is_good_or_bad_for_each_of_the_following_by_voting_intention",
+          "questionIds": [
+            "E1216"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2473,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:27:06",
+      "link": "https://essentialreport.com.au/questions/opinion-about-house-prices-next-year",
+      "title": "Opinion about house prices next year",
+      "datasets": [
+        {
+          "dataset": "over_the_next_year_would_you_like_house_prices_to_keep_falling_level_off_or_rise_again",
+          "questionIds": [
+            "E1217"
+          ]
+        },
+        {
+          "dataset": "over_the_next_year_would_you_like_house_prices_to_keep_falling_level_off_or_rise_again_by_age",
+          "questionIds": [
+            "E1217"
+          ]
+        },
+        {
+          "dataset": "over_the_next_year_would_you_like_house_prices_to_keep_falling_level_off_or_rise_again_by_gender",
+          "questionIds": [
+            "E1217"
+          ]
+        },
+        {
+          "dataset": "over_the_next_year_would_you_like_house_prices_to_keep_falling_level_off_or_rise_again_by_voting_intention",
+          "questionIds": [
+            "E1217"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2474,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:29:34",
+      "link": "https://essentialreport.com.au/questions/concerns-in-2027",
+      "title": "Concerns in 2027",
+      "datasets": [
+        {
+          "dataset": "are_you_worried_about_each_of_the_following_over_the_next_12_months",
+          "questionIds": [
+            "E1213"
+          ]
+        },
+        {
+          "dataset": "are_you_worried_about_each_of_the_following_over_the_next_12_months_by_age",
+          "questionIds": [
+            "E1213"
+          ]
+        },
+        {
+          "dataset": "are_you_worried_about_each_of_the_following_over_the_next_12_months_by_gender",
+          "questionIds": [
+            "E1213"
+          ]
+        },
+        {
+          "dataset": "are_you_worried_about_each_of_the_following_over_the_next_12_months_by_voting_intention",
+          "questionIds": [
+            "E1213"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2475,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:32:13",
+      "link": "https://essentialreport.com.au/questions/better-worse-or-about-the-same-at-work",
+      "title": "Better, worse or about the same at work",
+      "datasets": [
+        {
+          "dataset": "compared_with_a_year_ago_is_each_of_these_better_worse_or_about_the_same_for_you_at_work",
+          "questionIds": [
+            "E1214"
+          ]
+        },
+        {
+          "dataset": "compared_with_a_year_ago_is_each_of_these_better_worse_or_about_the_same_for_you_at_work_by_age",
+          "questionIds": [
+            "E1214"
+          ]
+        },
+        {
+          "dataset": "compared_with_a_year_ago_is_each_of_these_better_worse_or_about_the_same_for_you_at_work_by_gender",
+          "questionIds": [
+            "E1214"
+          ]
+        },
+        {
+          "dataset": "compared_with_a_year_ago_is_each_of_these_better_worse_or_about_the_same_for_you_at_work_by_voting_intention",
+          "questionIds": [
+            "E1214"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2476,
+      "date": "2026-12-15",
+      "modified": "2026-12-15T01:34:30",
+      "link": "https://essentialreport.com.au/questions/agreement-with-statements",
+      "title": "Agreement with statements",
+      "datasets": [
+        {
+          "dataset": "e1214_1_to_what_extent_do_you_agree_or_disagree_with_each_of_the_following_statements",
+          "questionIds": [
+            "31247127",
+            "31247136"
+          ]
+        },
+        {
+          "dataset": "e1214_1_to_what_extent_do_you_agree_or_disagree_with_each_of_the_following_statements_by_gender",
+          "questionIds": [
+            "31247134"
+          ]
+        },
+        {
+          "dataset": "e1214_1_to_what_extent_do_you_agree_or_disagree_with_each_of_the_following_statements_by_voting_intention",
+          "questionIds": [
+            "31247137"
+          ]
+        }
+      ]
+    }
+  ]
+}

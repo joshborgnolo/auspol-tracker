@@ -5135,10 +5135,10 @@ for (const w of (Array.isArray(DEMOGRAPHICS?.waves) ? DEMOGRAPHICS.waves : [])) 
     const sh = h[st.id] && h[st.id][g];
     return sh ? ["alp", "lnp", "grn", "onp", "oth"].map((k) => (sh[k] == null ? null : r1(sh[k]))) : null;
   });
-  /* each group's subsample size, estimated exactly the wv rug's way (rowN
-     times the group's rough share of voters), so a group-view poll dot's
-     tooltip can say how many respondents its figure rests on */
-  const n = DEMO_GROUPS.map((g) => Math.round(rowN(p) * DEMO_SHARE[g]));
+  /* estimate a subgroup size only where this wave discloses an overall sample */
+  const n = !p?.samplePending && (p?.sample != null || p?.sampleEff != null)
+    ? DEMO_GROUPS.map((g) => Math.round(rowN(p) * DEMO_SHARE[g]))
+    : Array(DEMO_GROUPS.length).fill(null);
   while (v.length && v[v.length - 1] == null) { v.pop(); n.pop(); }
   const tot = demoTotalOf(w, p);
   /* the age groups read off the house's own bands rather than printed
@@ -7308,7 +7308,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
   };
   const normE = (o) => (o && DEMO_KEYS.every((k) => o[k] != null) ? demoNorm(o) : o && o.alp != null ? demoNorm(o) : null);
   /* the past terms' crosstabs (to the 2025 election) */
-  if (GHW) for (const w of GHW.waves) {
+  if (GHW) for (const [waveId, w] of GHW.waves.entries()) {
     if (!w.dims || !w.date || w.date >= ELECTION.date) continue;
     const tot = normE(w.total);
     if (!tot) continue;
@@ -7320,7 +7320,7 @@ const GROUP_SPAN = JUR || !PRIMM || !DEMOGRAPHICS || !Array.isArray(DEMOGRAPHICS
         const end = q.date || w.date;
         if (!end) continue;
         dotRaw.push({ set: setId, group, house: GROUP_HOUSE[w.pollster] || w.pollster, end, start: q.dateStart || w.dateStart || null,
-          sample: q.sample || w.sample || null, pooled: !!(w.parts && w.parts.length),
+          sample: q.sample || w.sample || null, pooled: !!(w.parts && w.parts.length), waveId, source: q.source || w.source || null, parties: DEMO_KEYS,
           off: DEMO_KEYS.map((k) => (g[k] != null && tot[k] != null ? r1(g[k] - tot[k]) : null)), pr: DEMO_KEYS.map((k) => (g[k] != null ? r1(g[k]) : null)) });
       }
     }
@@ -7537,10 +7537,12 @@ const GROUP_HIST = GROUP_SPAN && GROUP_SPAN.hist.size ? (() => {
       const [setId, group] = key.split("|");
       /* the term's crosstabs: [end, start, house, sample, pooled, then the
          five parties' offsets from the poll's all-voters share and printed
-         shares], dated inside the term */
+         shares], dated inside the term. An optional trailing identity/source
+         preserves the exact table without becoming another party field. */
       const dots = GROUP_SPAN.dotRaw.filter((r) => r.set === setId && r.group === group && r.end > from && r.end <= to)
         .sort((p, q) => (p.end < q.end ? -1 : p.end > q.end ? 1 : 0))
-        .map((r) => [r.end, r.start && r.start !== r.end ? r.start : null, r.house, r.sample, r.pooled ? 1 : 0, ...r.off, ...r.pr]);
+        .map((r) => [r.end, r.start && r.start !== r.end ? r.start : null, r.house, r.sample, r.pooled ? 1 : 0, ...r.off, ...r.pr,
+          ...(r.waveId != null ? [{ id: r.waveId, ...(r.source ? { source: r.source } : {}), parties: r.parties }] : [])]);
       (sets[setId] ||= {})[group] = { open: T.open, close: T.close, counted: T.counted, months: T.months, ...(T.inc ? { inc: T.inc } : {}), ...(dots.length ? { dots } : {}) };
     }
     return { year: t.year, src: t.src, from, to,
@@ -11604,7 +11606,8 @@ const cycFinalMeta = (p, c) => {
   const term = CYC_FINAL_META[c.src] || {}, facts = term[p.firm] || term[CYC_HOUSE_ALIASES[p.firm] || p.firm];
   if (!facts) return {};
   const l = facts.links || {}, m = facts.methods || {}, n = facts.sizes || {}, b = facts.bases || {};
-  if (l.fieldEnd && l.fieldEnd !== p.date) return {};
+  const ends = [l, m, n, b].map((r) => r.fieldEnd).filter(Boolean);
+  if (!ends.length || ends.some((end) => end !== p.date)) return {};
   return {
     ...(!p.dateStart && l.fieldStart ? { dateStart: l.fieldStart } : {}),
     ...(p.sample == null && n.n != null ? { sample: n.n } : {}),
@@ -11614,8 +11617,11 @@ const cycFinalMeta = (p, c) => {
     ...(l.url ? { releaseUrl: l.url } : {}),
     ...(m.methodUrl ? { methodUrl: m.methodUrl } : {}),
     ...(m.mode ? { methodMode: m.mode } : {}),
+    ...(m.modeTier ? { methodModeTier: m.modeTier } : {}),
     ...(m.sampling ? { methodSampling: m.sampling } : {}),
+    ...(m.samplingTier ? { methodSamplingTier: m.samplingTier } : {}),
     ...(m.weighting ? { methodWeighting: m.weighting } : {}),
+    ...(m.weightingTier ? { methodWeightingTier: m.weightingTier } : {}),
     ...(m.sampleEffQuote ? { sampleEffNote: m.sampleEffQuote } : {}),
   };
 };
@@ -11697,7 +11703,7 @@ const CYC_CLIENT_FACTS = (() => {
     if (!methodLinks.has(`${r.house}|${r.end}`)) methodLinks.set(`${r.house}|${r.end}`, r.value);
   }
   for (const r of facts.filter((r) => r.field === "client")) {
-    const k = `${r.house}|${r.end}`, url = methodLinks.get(k);
+    const k = `${CYC_HOUSE_ALIASES[r.house] || r.house}|${r.end}`, url = methodLinks.get(k);
     if (out.has(k) && out.get(k).client !== r.value) {
       // An unresolved same-wave disagreement supplies no client at all.
       out.set(k, null);
@@ -11705,11 +11711,40 @@ const CYC_CLIENT_FACTS = (() => {
       out.set(k, { client: r.value, ...(url ? { url } : {}) });
     }
   }
-  return { exact: out, periods: periods.filter((r) => r.field === "client") };
+  const fields = new Map(), ambiguous = new Map();
+  for (const r of facts) {
+    const key = `${CYC_HOUSE_ALIASES[r.house] || r.house}|${r.end}`, bucket = fields.get(key) || {};
+    if (Object.hasOwn(bucket, r.field) && JSON.stringify(bucket[r.field]) !== JSON.stringify(r.value)) {
+      if (!ambiguous.has(key)) ambiguous.set(key, new Set());
+      ambiguous.get(key).add(r.field);
+    } else bucket[r.field] = r.value;
+    fields.set(key, bucket);
+  }
+  return { exact: out, periods: periods.filter((r) => r.field === "client"), fields, ambiguous, allPeriods: periods };
 })();
+const cycWaveFacts = (p, c) => {
+  const key = `${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`,
+    values = CYC_CLIENT_FACTS.fields?.get?.(key) || {}, ambiguous = CYC_CLIENT_FACTS.ambiguous?.get?.(key) || new Set();
+  const field = (name) => {
+    if (!ambiguous.has(name) && Object.hasOwn(values, name)) return { value: values[name], tier: "stated" };
+    const rule = (CYC_CLIENT_FACTS.allPeriods || []).find((r) => r.field === name && r.houses?.includes(p.firm)
+      && p.date >= r.from && p.date <= r.to && (!r.outsideCampaigns || !c.eDate || ddays(Date.parse(c.eDate), Date.parse(p.date)) > 60));
+    return rule ? { value: rule.value, tier: "era" } : null;
+  };
+  const out = {};
+  for (const [name, target] of [["start", "dateStart"], ["published", "published"], ["sample", "sample"], ["base", "sampleBase"], ["method_url", "methodUrl"], ["mode", "methodMode"], ["sampling", "methodSampling"], ["weighting", "methodWeighting"]]) {
+    const r = field(name);
+    if (r?.value != null) {
+      out[target] = r.value;
+      if (name.startsWith("method_") && r.tier === "era") out.methodTier = r.tier;
+      if ((name === "mode" || name === "sampling" || name === "weighting") && r.tier === "era") out[name + "Tier"] = r.tier;
+    }
+  }
+  return out;
+};
 const cycleClient = (p, c) => {
   if (p.client) return { client: p.client === "—" ? "Self-published" : p.client };
-  const fact = CYC_CLIENT_FACTS.exact.get(`${p.firm}|${p.date}`);
+  const fact = CYC_CLIENT_FACTS.exact?.get?.(`${CYC_HOUSE_ALIASES[p.firm] || p.firm}|${p.date}`);
   if (fact) {
     return {
       client: fact.client === "—" ? "Self-published" : fact.client,
@@ -11717,7 +11752,7 @@ const cycleClient = (p, c) => {
     };
   }
   if (fact === undefined) {
-    const r = CYC_CLIENT_FACTS.periods.find((r) => r.houses?.includes(p.firm)
+    const r = (CYC_CLIENT_FACTS.periods || []).find((r) => r.houses?.includes(p.firm)
       && p.date >= r.from && p.date <= r.to
       && (!r.outsideCampaigns || !c.eDate || ddays(Date.parse(c.eDate), Date.parse(p.date)) > 60));
     if (r) {
@@ -11813,8 +11848,11 @@ const cycFacetData = (c) => {
     direction: CYC_DIRECTION_HISTORY.filter((p) => cycBetween(p.end, range)).map((p) => ({
       end: p.end, start: p.start || null, published: p.published || null, firm: p.pollster,
       right: p.right ?? null, wrong: p.wrong ?? null, unsure: p.unsure ?? null,
-      n: p.sample ?? null, question: p.question || null, note: p.source || null,
-      url: p.url || null, sampleUrl: p.sampleUrl || null,
+      n: p.sample ?? null, sampleEff: p.sampleEff ?? null, question: p.question || null, note: p.source || null,
+      url: p.url || null, sampleUrl: p.sampleUrl || null, methodUrl: p.methodUrl || null,
+      methodMode: typeof p.method === "string" ? p.method : p.method?.mode || null,
+      methodSampling: typeof p.sampling === "string" ? p.sampling : null,
+      methodWeighting: typeof p.weighting === "string" ? p.weighting : null,
     })),
     confidence: Object.entries(confDeep).flatMap(([id, points]) => points.map((p, i) => ({
       ym: p.ym, ...confidenceEvidence(id, p.ym, p.v),
@@ -11833,18 +11871,16 @@ for (const c of CYC_META) {
     const base = cycRowBase(p, c);
     const b = CYC_BASES[c.src + "|" + p.firm];
     if (b && p.tppEra == null && (base.und != null || base.sum != null)) notes[p.firm] = typeof b === "string" ? b : b.note;
-    const sourcePublisher = CYC_REPORT_LINKS.get(`${c.src}|${p.firm}|${p.date}`)?.find((s) => s.publisher)?.publisher;
     const clientFields = cycleClient(p, c);
     const sources = [...new Map([...(clientFields.sources || []), ...(cycReportLinks(p, c).sources || [])].map((s) => [s.url, s])).values()];
-    const houseClient = CLIENT_BY_HOUSE.get(CYC_HOUSE_ALIASES[p.firm] || p.firm);
     return {
       date: p.date, ...(p.dateApprox ? { dateApprox: p.dateApprox } : {}), firm: p.firm, m: mo(p.date),
-      client: houseClient && sourcePublisher?.startsWith(houseClient + " /") ? houseClient : p.client || clientFields.client || sourcePublisher || houseClient || "Self-published",
+      client: p.client || clientFields.client || null,
       ...(sources.length ? { sources } : {}),
       ...(p.dateStart ? { dateStart: p.dateStart } : {}),
       ...(p.sample != null ? { sample: p.sample } : {}), ...(p.sampleEff != null ? { sampleEff: p.sampleEff } : {}),
       ...(p.sampleBase ? { sampleBase: p.sampleBase } : {}), ...(p.published ? { published: p.published } : {}),
-      ...cycHistoryMeta(p), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
+      ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
@@ -11877,6 +11913,8 @@ for (const c of CYC_META) {
       // for a past cycle yet; it rides out to the download so that when the
       // history is thick enough to plot, the data is already here.
       pmPpm: r.pmPpm ?? null, oppPpm: r.oppPpm ?? null,
+      ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
+      ...(r.dateApprox ? { dateApprox: r.dateApprox } : {}),
     })),
   };
 }

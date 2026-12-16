@@ -49,8 +49,9 @@ export function pollHeading(p) {
     const efficiency = p.ns ? "(sample undisclosed)" : p.se != null ? "(eff. " + N(p.se) + ")" : p.eb === "TBC" || p.eb === "missing" ? "(eff. " + effWord(p) + ")" : "(eff. undisclosed)";
     sample = `a sample of <span class="nocaps">${p.ns ? "~" : ""}${N(p.n)}${p.b ? ` (${sampleBase(p.b)})` : ""} ${efficiency}</span>`;
   }
-  const self = p.conf || !(p.c && !/^self/i.test(p.c));
-  const by = (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h) : client(p.c));
+  const self = p.conf || (p.c && /^self/i.test(p.c));
+  const by = !p.c && !p.conf ? "publisher not stated"
+    : (!self && COMMISSIONED[p.c] ? "commissioned by " : "published by ") + (self ? houseName(p.h) : client(p.c));
   const when = out(p.pub);
   const field = p.tbc ? "dates TBC" : esc(p.f || (Number(p.d.slice(8, 10)) + " " + MONTH[Number(p.d.slice(5, 7)) - 1]));
   return `Conducted on ${field} from ${sample}, ${esc(by)}${when ? " on " + when : ""}.`;

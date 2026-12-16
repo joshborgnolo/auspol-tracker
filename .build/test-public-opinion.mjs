@@ -496,16 +496,18 @@ assert.deepEqual(tableRows({ rows: [["Yes", 70], ["No", 15], ["Yes", 72, 68], ["
     assert.ok(hay.includes("wolfsmith"), "search includes the store key as a resilient name alias");
   }
   const all = dated(out.topics);
-  const latestReading = (e) => e.q?.id === "self-improving-ai-support" && e.q.house === "essential";
+  const newestEssential = all.find((e) => e.q?.house === "essential");
+  assert.ok(newestEssential, "a dated Essential one-off is present to test promotion");
+  const latestReading = (e) => e.q?.id === newestEssential.q.id && e.q?.house === newestEssential.q.house;
   const newestFirst = (es) => es.every((e, i) => !i || es[i - 1].date >= e.date);
   const groups = [
-    split(dated([out.topics.find((t) => t.id === "tech-society")])),
+    split(dated([newestEssential.t])),
     pollsters(out.topics, out.houses).find((g) => g.id === "p-essential"),
     months(out.topics).find((g) => g.entries.some(latestReading)),
   ];
   for (const g of groups) {
-    assert.ok(g.entries.some(latestReading), "the December one-off is in the main display in every view");
-    assert.ok(!g.more.some(latestReading), "the December one-off is not also behind More");
+    assert.ok(g.entries.some(latestReading), "the newest Essential one-off is in the main display in every view");
+    assert.ok(!g.more.some(latestReading), "the newest Essential one-off is not also behind More");
     assert.ok(newestFirst(g.entries), "main results run newest first across display kinds");
   }
   for (const gs of [months(out.topics), pollsters(out.topics, out.houses)]) {

@@ -353,7 +353,8 @@ try {
     if (!extra?.classList.contains("extra") || extra.hidden) throw new Error("historical detail row is not visible");
     return extra.querySelector(".det").textContent;
   }, targetKey);
-  assert(oldDetail.includes("Interview mode, sampling and weighting: not stated"), "1997 does not inherit modern Newspoll methodology; detail was: " + oldDetail.slice(0, 600));
+  assert(oldDetail.includes("Interview mode: Telephone") && oldDetail.includes("Random telephone numbers and respondent selection"), "1997 keeps its documented period methods; detail was: " + oldDetail.slice(0, 600));
+  assert(oldDetail.includes("published by The Australian"), "1997 retains its documented publication client");
   assert(oldDetail.includes("Federal Newspoll Archive — Primary vote"), "the proper archive source is named in the detail");
   assert.equal(await page.$$eval(".det a", (links) => links.some((a) => a.href.includes("e.infogram.com/federal_newspoll_archive"))), true, "the proper archive source stays linkable inside the details");
   assert(!oldDetail.includes("Rim weighting on age by gender by location") && !oldDetail.includes("methodology ↗︎"), "no modern weighting or method link is fabricated for old Newspoll waves");
@@ -419,7 +420,8 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "demographics" && !document.querySelector("#list").textContent.includes("Loading historical"));
   await page.select("#split", "age");
   await page.select("#house", "YouGov");
-  const agePairs = await page.$$eval("#list .f.wide .lab", (els) => els.map((e) => e.textContent));
+  await page.waitForSelector("#list .basis-long");
+  const agePairs = await page.$$eval("#list .basis-long", (els) => els.map((e) => e.textContent));
   assert(agePairs.includes("18–34 v 50+, in points"), "the latest YouGov comparison uses numeric age bands; other cohort-only waves can keep generation fallbacks: " + JSON.stringify(agePairs));
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.select("#house", "");
@@ -427,11 +429,13 @@ try {
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028", "Dawn’s compact current label is 2028");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
   const controlOrder = () => page.$$eval(".ctl .pick select", (selects) => selects.slice(0, 3).map((s) => s.id));
+  await page.waitForFunction(() => [...document.querySelectorAll(".ctl .pick select")].slice(0, 3).map((s) => s.id).join(",") === "house,cycle,sort");
   assert.deepEqual(await controlOrder(), ["house", "cycle", "sort"], "compact ordering is pollster, election cycle, publication basis");
   assert.equal(await page.$eval("#cycle", (s) => s.value), "current", "the compact reorder preserves the cycle");
   assert.equal(await page.$eval("#sort", (s) => s.value), "fieldwork", "the compact reorder preserves the already-selected publication basis");
   await page.setViewport({ width: 1280, height: 850 });
   await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028");
+  await page.waitForFunction(() => [...document.querySelectorAll(".ctl .pick select")].slice(0, 3).map((s) => s.id).join(",") === "house,sort,cycle");
   assert.deepEqual(await controlOrder(), ["house", "sort", "cycle"], "wide order is unchanged");
   const pointerMode = async (mode) => {
     await page.evaluateOnNewDocument((kind) => {
