@@ -73,7 +73,7 @@ export const SOURCES = [
   },
   {
     id: "auspoll-au", name: "AusPoll.au", model: "held-today",
-    url: "https://auspoll.au/", mode: "browser",
+    url: "https://auspoll.au/", mode: "browser", readyText: "This model (held today)",
     read(text) {
       const match = text.match(/This model \(held today\)\s+—\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
       if (!match) throw new Error("AusPoll.au: own held-today MRP comparison row not found");

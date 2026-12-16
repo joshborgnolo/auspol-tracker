@@ -27,6 +27,7 @@ const status = runner(output);
 assert.deepEqual(status.failures.sort(), ["poliwave", "six-news"], "only the two observed source failures");
 assert.equal(status.captured, 21);
 assert.equal(SOURCE_BY_ID.get("76-to-win").readyText, "Weighted average of polls to", "76toWin waits for its polling model, not an empty baseline");
+assert.equal(SOURCE_BY_ID.get("auspoll-au").readyText, "This model (held today)", "AusPoll.au waits for its comparison table after the connection check");
 const doc = loadDoc(output);
 assert.equal(doc.schemaVersion, 1);
 assert.equal(doc.updatedAt, "2026-12-16T02:00:00.000Z");

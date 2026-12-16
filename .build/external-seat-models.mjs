@@ -81,8 +81,10 @@ async function browserText(source) {
     if (source.readyText) {
       const expected = Array.isArray(source.readyText) ? source.readyText : [source.readyText];
       await page.waitForFunction((parts) => parts.every((part) => document.body.innerText.includes(part)),
-        { timeout: 35_000, polling: 500 }, expected).catch(() => {
-          throw new Error(`${source.name}: expected model block "${expected.join(" and ")}" never rendered`);
+        { timeout: 35_000, polling: 500 }, expected).catch(async () => {
+          // A long render can consume the wait timeout before its predicate is evaluated.
+          const rendered = await page.evaluate((parts) => parts.every((part) => document.body.innerText.includes(part)), expected).catch(() => false);
+          if (!rendered) throw new Error(`${source.name}: expected model block "${expected.join(" and ")}" never rendered`);
         });
     }
     await applyPreset(page, source);
