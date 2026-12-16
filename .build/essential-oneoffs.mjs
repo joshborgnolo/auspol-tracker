@@ -416,6 +416,7 @@ function parseCSV(text) {
 const norm = (s) => String(s || "").toLowerCase().replace(/[",''"']/g, "").replace(/\s+/g, " ").trim();
 
 const cleanQuestion = (q) => q
+  .replace(/^E\d+_\d+\.\s*/i, "")
   .replace(/^E\d+\s*[-:]\s*/i, "")
   .replace(/^Q[ivxlc]+\.\s*/i, "")
   .replace(/^(?:E?xx+)\.?\s*/i, "")

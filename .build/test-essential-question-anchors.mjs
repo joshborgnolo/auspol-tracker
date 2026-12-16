@@ -92,6 +92,8 @@ try {
     assert.equal(entry.sampleEff, null);
     assert.equal(themeOf(id), theme);
   }
+  const agreement = matched.store.entries.find((e) => e.id === "workplace-statements" && e.waveDate === "2026-12-15");
+  assert.equal(agreement.question, "To what extent do you agree or disagree with each of the following statements?", "E1214_1. is stripped from the question label");
   const withReport = runBuilder(source, 0);
   const withReportAi = withReport.store.entries.find((e) => e.id === "self-improving-ai-support" && e.waveDate === "2026-12-15");
   assert.equal(withReportAi.url, source.questionPosts.find((p) => p.id === 2471).link, "an exact question post outranks the broader wave report");
