@@ -47,7 +47,7 @@ try {
     await choose("Retired");
     await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 900)));
     const retired = await read();
-    assert.equal(retired.trigger, "retired");
+    assert.equal(retired.trigger, "retirees");
     assert.notDeepEqual(retired.hero, before.hero, `${width}px: hero party estimates follow the subgroup, not the all-voters series`);
     assert.equal(retired.lines, before.lines, `${width}px: the hero selector leaves the chart pane's separate series alone`);
     assert.equal(retired.note, before.note, `${width}px: the hero choice does not change the chart pane's caption`);

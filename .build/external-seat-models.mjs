@@ -5,8 +5,9 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { writeJsonAtomic } from "./atomic-write.mjs";
-import { loadDoc, mergeStore, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { loadDoc, mergeStore, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
+import { read76ToWin, WIN76_BASE, WIN76_POLLS, WIN76_DEPENDENCIES } from "./76to-win-engine.mjs";
 
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
@@ -83,6 +84,14 @@ async function applyPreset(page, source) {
 async function browserText(source) {
   const page = await (await getBrowser()).newPage();
   try {
+    if (source.transport === "fetched-dom") {
+      const html = await fetchRemote(source.url);
+      await page.setRequestInterception(true);
+      page.on("request", (request) => {
+        if (request.url() === source.url) request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: html });
+        else request.continue();
+      });
+    }
     await page.goto(source.url, { waitUntil: "domcontentloaded", timeout: 45_000 });
     await page.waitForNetworkIdle({ idleTime: 1200, timeout: 15_000 }).catch(() => {});
     await page.waitForFunction(() => {
@@ -160,7 +169,8 @@ function fixtureContext(source) {
   const path = `${FIXTURE}/${source.id}.txt`;
   if (!existsSync(path)) throw new Error(`fixture missing: ${path}`);
   const text = readFileSync(path, "utf8");
-  if (source.mode === "plain-json" || source.mode === "licensed-api") {
+  if (source.mode === "plain-json" || source.mode === "licensed-api" || source.mode === "publisher-engine") {
+    if (source.mode === "publisher-engine") return JSON.parse(text);
     const parsed = JSON.parse(text);
     return source.mode === "licensed-api" ? parsed : { payload: parsed.payload || parsed };
   }
@@ -202,6 +212,27 @@ async function collect(source) {
     context.payload = JSON.parse(text);
     capture(source, context.payload);
     return readSource(source, context.payload, context);
+  } else if (source.mode === "publisher-engine") {
+    const [baseData, pollData] = await Promise.all([
+      fetchRemote(WIN76_BASE).then(JSON.parse),
+      fetchRemote(WIN76_POLLS).then(JSON.parse),
+    ]);
+    const scripts = await Promise.all(WIN76_DEPENDENCIES.map(async ([name, url]) => [name, await fetchRemote(url)]));
+    const page = await (await getBrowser()).newPage();
+    try {
+      context.tally = await read76ToWin(page, { scripts, base: baseData.next, polls: pollData });
+      context.inputThrough = pollData.polls.map((poll) => poll.end).filter(Boolean).sort().at(-1) || null;
+      context.publishedAt = pollData.updated || null;
+      context.sourceVersions = {
+        engine: WIN76_DEPENDENCIES.at(-1)[1],
+        base: WIN76_BASE,
+        polls: WIN76_POLLS,
+      };
+      capture(source, context);
+      return readSource(source, context, context);
+    } finally {
+      await page.close();
+    }
   } else if (source.mode === "demosau") {
     const data = JSON.parse(readFileSync(process.env.POLLS_JSON || "data/polls.json", "utf8"));
     const rows = (Array.isArray(data) ? data : data.polls).filter((poll) => poll.pollster === "DemosAU (MRP)" && poll.seats?.p);

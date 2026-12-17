@@ -99,6 +99,7 @@ try {
     assert.deepEqual(errors, [], `browser errors at ${width}: ${errors.join(" | ")}`); checks++;
   }
   console.log(`PASS: Economy MYEFO views – ${checks} checks at desktop and phone widths`);
+  await import("./test-economy-missing-canvas.mjs");
 } finally {
   if (browser) await browser.close();
   server.close();

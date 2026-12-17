@@ -222,17 +222,38 @@ export const SOURCES = [
   },
   {
     id: "76-to-win", name: "76 to Win", model: "poll-average",
-    url: "https://76towin.com.au/", mode: "browser", readyText: "Weighted average of polls to",
-    read(text) {
-      const m = text.match(/LABOR\s+([\d.]+)\s+76\s+TO WIN\s+COALITION\s+([\d.]+)/);
-      const detail = text.match(/Labor\s+([\d.]+)\s+Liberal\s+([\d.]+)\s+Nationals\s+([\d.]+)\s+One Nation\s+([\d.]+)\s+Greens\s+([\d.]+)\s+Independent\s+([\d.]+)\s+Other\s+([\d.]+)/);
-      if (!m || !detail) throw new Error("76toWin: incomplete national seat cards");
-      const coalition = { label: "Coalition", seats: Number(m[2]), components: [
-        { label: "Liberal", seats: Number(detail[2]) }, { label: "Nationals", seats: Number(detail[3]) },
-      ] };
-      const projection = stat("projection", [row("Labor", m[1]), row("Coalition", m[2]), row("One Nation", detail[4]), row("Greens", detail[5]), row("Independent", detail[6]), row("Other", detail[7])]);
-      projection.parties.find((r) => r.canonical === "LNP").components = coalition.components;
-      return result(projection, { inputThrough: text.match(/Polling average\s+Weighted average of polls to ([^,]+),/)?.[1] || null });
+    url: "https://76towin.com.au/", mode: "publisher-engine", readyText: "Weighted average of polls to",
+    read(payload) {
+      const tally = payload.tally;
+      const rows = [
+        row("Labor", tally.ALP),
+        row("Coalition", tally.LIB + tally.NAT),
+        row("One Nation", tally.ON),
+        row("Greens", tally.GRN),
+        row("Independents", tally.IND),
+        row("Other", tally.OTH),
+      ];
+      if (tally.KAP > 0) rows.push(row("Katter’s Australian Party", tally.KAP));
+      if (tally.CA > 0) rows.push(row("Centre Alliance", tally.CA));
+      const knownGroups = new Set(["ALP", "LIB", "NAT", "ON", "GRN", "IND", "OTH", "KAP", "CA"]);
+      for (const code of Object.keys(tally)) {
+        if (!knownGroups.has(code)) throw new Error(`76toWin: unmapped party group "${code}"`);
+      }
+      const projection = stat("projection", rows);
+      projection.parties.find((p) => p.canonical === "LNP").components = [
+        { label: "Liberal", seats: tally.LIB },
+        { label: "Nationals", seats: tally.NAT },
+      ];
+      return result(projection, {
+        inputThrough: payload.inputThrough,
+        publishedAt: payload.publishedAt,
+        proof: {
+          method: "publisher-engine",
+          scenario: "next / polls",
+          base: "Next election boundaries",
+          ...payload.sourceVersions,
+        },
+      });
     },
   },
   {
@@ -264,7 +285,7 @@ export const SOURCES = [
   },
   {
     id: "civic-ballot", name: "CivicBallot", model: "current-poll-average",
-    url: "https://civicballot.org/swing", mode: "browser", preset: "civic",
+    url: "https://civicballot.org/swing", mode: "browser", transport: "fetched-dom", preset: "civic",
     read(text) {
       const rows = ["Labor (ALP)", "Coalition", "Crossbench"].map((label) => {
         const match = text.match(new RegExp(`${label.replace(/[()]/g, "\\$&")}\\s+([\\d.]+)\\s+(?:seats|No change|[+−-]\\d+|held constant)`, "i"));

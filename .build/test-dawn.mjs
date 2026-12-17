@@ -3016,7 +3016,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(fg.lanes.find((l) => l.id === "tsyNominalGdp").line.slice(1).map((r) => r[1]).join(), "5,2.75,4.75,5.25", "economy: nominal-GDP forecast keeps its published financial-year values");
     const ge = fc(EC.employmentGrowth.lanes, "tsyEmployment");
     eq(ge.line.slice(1).map((r) => r[1]).join(), "1.25,1.25,1.75,2", "economy: employment growth carries its four June-quarter forecasts");
-    eq(EC.employmentGrowth.head, "Employment grew 1.3% in the year to September quarter 2026");
+    eq(EC.employmentGrowth.head, "Employment grew 1.2% in the year to September quarter 2026");
   }
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
   const earnActual = EC.livingActual.earn;
