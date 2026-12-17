@@ -11817,7 +11817,9 @@ const cycRowBase = (p, c) => {
   const sum = CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
   const b = CYC_BASES[c.src + "|" + p.firm];
   if (Math.abs(sum - 100) <= 2) return {};            // rounding, as §8c reads it
-  return b && b.undecided && sum < 100 ? { und: r1(100 - sum) } : { sum: r1(sum) };
+  /* Essential's 2PP+ era (mid-2020 on): its undecided stays in the base, so the
+     poll detail reads it as included, the way the current term's Essential rows do */
+  return b && b.undecided && sum < 100 ? { und: r1(100 - sum), ...(p.firm === "Essential" ? { undIn: true } : {}) } : { sum: r1(sum) };
 };
 
 /* The historical facets keep each source's own reading, including its labels,

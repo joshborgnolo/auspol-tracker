@@ -938,6 +938,15 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
   eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries only sum to ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
   ok(ph.includes("(from published 2PP+ of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
+  {
+    // past terms: Essential's 2PP+ era (mid-2020 on) keeps its undecided in the base,
+    // and the history rows rebase its printed pair and name it, as the current term does
+    const cs = JSON.parse(fs.readFileSync(path.join(A, "cycle-source.json"), "utf8"));
+    const ess = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => q.firm === "Essential" && q.und != null));
+    ok(ess.length > 100 && ess.every((q) => q.undIn === true && q.date >= "2020-06-01"), "past Essential rows with an undecided share are marked as including it, and all date from its 2PP+ era");
+    ok(ess.filter((q) => q.tpp_alp + q.tpp_lnp < 99.5).length > 100, "past Essential 2PP+ pairs keep their printed figures in the history source");
+    ok(ph.includes("t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");
+  }
   eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");
   eq(phraseFor({}), "Undecided share unreported", "phones: an unreported share");
   eq(phraseFor({ u: { v: null, label: "excluded" } }), "Undecided excluded, share unreported", "phones: excluded, size unreported");

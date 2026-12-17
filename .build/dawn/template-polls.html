@@ -407,12 +407,14 @@ function mapHistory(source,cycle){
       registerWave(p);
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
+      // Essential's 2PP+ (undecided kept in the pair): shown rebased, the printed pair named beside it, as the current term's rows are
+      const plus=p.firm==='Essential'&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
         f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
-        u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'?'included':'excluded'},
-        i:p.imp_alp??null,t:p.tpp_alp??null,y:null,
+        u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'||p.undIn?'included':'excluded'},
+        i:p.imp_alp??null,t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10:(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp]}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
