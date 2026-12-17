@@ -264,6 +264,8 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(age(9 * 86400000), "Latest poll is Essential’s, published nine days ago.");
   eq(age(10 * 86400000), "Latest poll is Essential’s, published 10 days ago.");
   for (const pub of [undefined, null, "", "2026-11-25"]) eq(latestPollLine({ latestPoll: { h: "Essential", pub } }, at), "Latest poll is Essential’s.", "no age when the clock time is unknown");
+  eq(latestPollLine({ latestPoll: { h: "DemosAU (MRP)" } }, at), "Latest poll is DemosAU’s (MRP).");
+  eq(latestPollLine({ latestPoll: { h: "Newspoll (pooled)" } }, at), "Latest poll is Newspoll’s (pooled).");
   eq(latestPollLine({}, at), "", "no latest-poll clause when no poll is on record");
 }
 

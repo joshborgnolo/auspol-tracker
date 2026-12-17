@@ -662,7 +662,8 @@ function pollPublishedMs(iso) {
 function latestPollLine(D, nowMs = Date.now()) {
   const p = D.latestPoll;
   if (!p || !p.h) return "";
-  let s = `Latest poll is ${p.h}’s`;
+  const h = /^(.*?)( \([^()]+\))?$/.exec(p.h);
+  let s = `Latest poll is ${h[1]}’s${h[2] || ""}`;
   const published = pollPublishedMs(p.pub);
   if (published == null) return s + ".";
   const age = Math.max(0, nowMs - published);
