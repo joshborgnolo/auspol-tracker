@@ -864,9 +864,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(["Gen Z", "55+", "Own outright", "Inner metro", "Full time", "Year 12 or less", "Vic", "English only", "Lower earners (bottom 50%)", "Higher earners (top 15%)", "Men"].map(words.grpName).join("|"),
       "Gen Zers|over-55s|outright homeowners|inner-metro voters|full-time workers|voters educated to Year 12 or below|Victorians|voters who speak only English at home|lower-income earners (bottom 50%)|higher-income earners (top 15%)|men",
       "subpopulation menus use the owner's names, read after Among");
-    ok(Object.values(words.GRP_WORDS).every(([name, short]) => !short || short.length < name.length), "every short form is shorter than its name");
+    ok(Object.values(words.GRP_WORDS).every(([name, short]) => !short || short.split("|").every((f, i, all) => f.length < name.length && (!i || f.length < all[i - 1].length))), "every short form is shorter than its name, and each fallback shorter again");
+    eq(words.GRP_WORDS["English only"][1] + " / " + words.GRP_WORDS["Other language"][1], "English-only speakers|English only / other-language speakers|other language", "the language groups' short names are people, falling back to the old labels");
     eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Geography / urbanity|Employment", "the menus' categories are the owner's");
   }
+  ok(html.includes(".hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(17rem,100vw - 32px);gap:4px}") && html.includes("text-wrap:balance;white-space:normal}"), "long subpopulation names wrap in an evenly balanced second line, not a wider menu");
+  ok(html.includes('for (const form of short.split("|"))'), "a closed menu tries each short form in turn");
+  ok(html.includes(".now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}") && html.includes(".fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}"), "a closed menu's clipped title is tall enough for descenders");
   ok(html.includes('<optgroup label="Overall"><option value="">all voters</option></optgroup>'), "all voters sits under Overall");
   ok(html.includes('summaryShort:()=>') && html.includes('short = (cfg.summaryShort ? cfg.summaryShort(shown) : o.short) || "";'), "a closed menu that overflows its line shows the short form");
   ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV===\'lnp\'?\'the \':\'\'}${FNAME[RIV]}</span>'), "the Sankey margin colours 'the Coalition' as one party label");

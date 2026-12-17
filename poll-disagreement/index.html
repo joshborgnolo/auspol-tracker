@@ -274,6 +274,10 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
 .hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
 .hero-voters .fd-opt{color:inherit}
+/* the subpopulation and pollster lists stay about as wide as a typical name; the few long ones take two
+   even lines, set close, with more room between names so a two-line name still reads as one */
+.hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(17rem,100vw - 32px);gap:4px}
+.hero-voters .fd-opt,.votes .fd-opt{padding:6px 12px;line-height:1.22;text-wrap:balance;white-space:normal}
 .hero-voters .fd-group{color:rgb(238 238 255/.62)}
 /* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
    so over the hero the list is the sky (the figures behind it hidden), and past it the menu's night */
@@ -286,7 +290,8 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .now-title-row .hero-voters .fd-trigger:hover,.now-title-row .hero-voters .fd-trigger:focus-visible{background:none;text-decoration:none}
-.now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* the row is set solid (line-height 1), which a clipping box would cut through g, y and p: its own line is tall enough for them */
+.now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
 .now-title-row .hero-voters .fd-chev{width:12px;height:10px;flex:none}
 .opts{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:8px}
 .pick{position:relative;display:inline-flex;align-items:center}

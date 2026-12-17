@@ -74,12 +74,16 @@ export function filterSelect(cfg) {
       pop.appendChild(b);
     });
   }
-  /* a closed menu whose line can't hold its choice's name shows the short form, where the option has one */
+  /* a closed menu whose line can't hold its choice's name shows the first short form that fits, where the
+     option has them ("a|b": a, else b), else the last */
   function fit() {
     text.textContent = full;
     if (!short || short === full) return;
-    const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
-    if (text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5)) text.textContent = short;
+    const over = () => {
+      const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
+      return text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5);
+    };
+    for (const form of short.split("|")) { if (!over()) return; text.textContent = form; }
   }
   function place() {
     if (cfg.fixedToViewport) {
