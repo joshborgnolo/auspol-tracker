@@ -11810,6 +11810,7 @@ const withCycleYard = (polls) => {
   return polls;
 };
 const CYC_LANES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
+const UND_IN_FIRMS = new Set(["Essential", "Ipsos", "Dynata"]);
 const cycRowBase = (p, c) => {
   if (p.firm === "Election" || p.alp == null || p.lnp == null) return {};
   if (p.und != null) return { und: p.und };
@@ -11817,9 +11818,9 @@ const cycRowBase = (p, c) => {
   const sum = CYC_LANES.reduce((s, k) => s + (p[k] ?? 0), 0);
   const b = CYC_BASES[c.src + "|" + p.firm];
   if (Math.abs(sum - 100) <= 2) return {};            // rounding, as §8c reads it
-  /* Essential's 2PP+ era (mid-2020 on): its undecided stays in the base, so the
-     poll detail reads it as included, the way the current term's Essential rows do */
-  return b && b.undecided && sum < 100 ? { und: r1(100 - sum), ...(p.firm === "Essential" ? { undIn: true } : {}) } : { sum: r1(sum) };
+  /* Essential's 2PP+ era (mid-2020 on), Ipsos and Dynata: the undecided stay in the
+     base, so the poll detail reads them as included, the way the current term's rows do */
+  return b && b.undecided && sum < 100 ? { und: r1(100 - sum), ...(UND_IN_FIRMS.has(p.firm) ? { undIn: true } : {}) } : { sum: r1(sum) };
 };
 
 /* The historical facets keep each source's own reading, including its labels,

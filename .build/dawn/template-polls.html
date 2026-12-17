@@ -407,14 +407,14 @@ function mapHistory(source,cycle){
       registerWave(p);
       const yard=(key)=>{const y=p.yd&&p.yd[key];return y?[y.v??null,y.he??null]:null};
       const lean={lnp:yard('lnp'),imp:yard('imp')};
-      // Essential's 2PP+ (undecided kept in the pair): shown rebased, the printed pair named beside it, as the current term's rows are
-      const plus=p.firm==='Essential'&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
+      // A 2PP printed with the undecided kept in the pair (Essential's 2PP+, one Ipsos poll): shown rebased, the printed pair named beside it, as the current term's rows are
+      const plus=p.undIn&&p.und!=null&&p.tpp_alp!=null&&p.tpp_lnp!=null&&p.tpp_alp+p.tpp_lnp<99.5;
       rows.push({...sourceMeta(p),k:year+'|'+p.firm+'|'+p.date+'|'+rows.length,h:p.firm,d:p.date,
         f:p.dateStart?fieldSpan(p.dateStart,p.date):(p.dateApprox==='month'?MONF[Number(p.date.slice(5,7))-1]:null),
         n:p.sample??null,se:p.sampleEff??null,b:p.sampleBase||null,
         p:{alp:p.alp,lnp:p.lnp,grn:p.grn,onp:p.onp,oth:p.oth,...(p.dem==null?{}:{dem:p.dem}),...(p.dlp==null?{}:{dlp:p.dlp})},
         u:p.und==null?null:{v:p.und,label:p.undBasis==='raw'||p.undIn?'included':'excluded'},
-        i:p.imp_alp??null,t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10:(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp]}:{}),y:null,
+        i:p.imp_alp??null,t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10:(p.tpp_alp??null),...(plus?{tr:[p.tpp_alp,p.tpp_lnp],...(p.firm==='Essential'?{}:{trn:'2PP (undecided kept in)'})}:{}),y:null,
         ...((lean.lnp||lean.imp)?{yd:{lnp:lean.lnp,imp:lean.imp}}:{}),
         start:p.dateStart||null,historyNote:[p.sampleEffNote,p.sourceNote||((src.notes||{})[p.firm]||null)].filter(Boolean).join(' '),cycle:cycleYear});
     }
@@ -960,7 +960,7 @@ function detail(p){
   }
   if(p.seats)sec.push(['seats',seatChart(p)]);
   const tp=[];if(p.i!=null)tp.push('Labor '+num(p.i)+' against the Coalition');if(p.io!=null)tp.push(num(p.io)+' against One Nation');
-  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published 2PP+ of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
+  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
     sec.push(['twopp',s])}
   const pp=ppmOf(p),nets=LEAD.map(([k,nm])=>{const a=p.ap&&p.ap[k];return a&&a.app!=null?`${nm} ${num(a.app)} approve, ${num(a.dis)} disapprove (net ${sg(a.app-a.dis)})`:null}).filter(Boolean);
