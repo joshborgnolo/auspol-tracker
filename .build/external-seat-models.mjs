@@ -31,14 +31,18 @@ function capture(source, value) {
 
 const UA = "Mozilla/5.0 (auspol-tracker external-seat-model snapshots; github.com/joshborgnolo/auspol-tracker)";
 
-async function fetchRemote(url, { binary = false, retries = 3 } = {}) {
+async function fetchRemote(url, { binary = false, retries = 3, headers = {}, redirect = "follow" } = {}) {
   let last;
   for (let i = 0; i < retries; i++) {
     try {
       const response = await fetch(url, {
-        headers: { "user-agent": UA, accept: binary ? "image/*,*/*;q=0.8" : "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8" },
+        headers: {
+          "user-agent": UA,
+          accept: binary ? "image/*,*/*;q=0.8" : "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+          ...headers,
+        },
         signal: AbortSignal.timeout(35_000),
-        redirect: "follow",
+        redirect,
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return binary ? Buffer.from(await response.arrayBuffer()) : response.text();
@@ -156,9 +160,9 @@ function fixtureContext(source) {
   const path = `${FIXTURE}/${source.id}.txt`;
   if (!existsSync(path)) throw new Error(`fixture missing: ${path}`);
   const text = readFileSync(path, "utf8");
-  if (source.mode === "plain-json") {
+  if (source.mode === "plain-json" || source.mode === "licensed-api") {
     const parsed = JSON.parse(text);
-    return { payload: parsed.payload || parsed };
+    return source.mode === "licensed-api" ? parsed : { payload: parsed.payload || parsed };
   }
   if (source.mode === "six-news") {
     const value = JSON.parse(text);
@@ -184,6 +188,20 @@ async function collect(source) {
     context.publishedAt = published?.[1] || parsed.generated || null;
     capture(source, context);
     return readSource(source, parsed, context);
+  } else if (source.mode === "licensed-api") {
+    const credential = process.env[source.apiTokenEnv];
+    if (!credential?.trim()) throw new Error(`${source.name}: ${source.apiTokenEnv} is not configured; authorised API access is required, never a browser-check workaround`);
+    const text = await fetchRemote(source.apiUrl, {
+      headers: {
+        Authorization: `Bearer ${credential}`,
+        "user-agent": "auspoltracker.com collector (contact: https://github.com/joshborgnolo/auspol-tracker)",
+      },
+      redirect: "error",
+    });
+    if (text.includes(credential)) throw new Error("Poliwave: configured credential appeared in a response; refusing to store it");
+    context.payload = JSON.parse(text);
+    capture(source, context.payload);
+    return readSource(source, context.payload, context);
   } else if (source.mode === "demosau") {
     const data = JSON.parse(readFileSync(process.env.POLLS_JSON || "data/polls.json", "utf8"));
     const rows = (Array.isArray(data) ? data : data.polls).filter((poll) => poll.pollster === "DemosAU (MRP)" && poll.seats?.p);

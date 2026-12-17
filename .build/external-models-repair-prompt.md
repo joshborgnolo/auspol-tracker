@@ -33,8 +33,18 @@ mirror, or completing a party from `150 - other_parties`. An incomplete publishe
 roster may be marked `partial`; an unparseable required figure is still a failure.
 
 Known cases:
-- Poliwave may present a Cloudflare verification page. Keep it unavailable if
-  the normal browser path cannot read it; no bot-wall bypass or fabricated data.
+- Poliwave now uses ONLY its authorised projection endpoint,
+  `/api/v1/projections/au/gen`, with the repository's `POLIWAVE_API_KEY` passed
+  as a Bearer header. Its owner has approved headline totals, simulation means
+  and version/date/attribution metadata, not per-seat/scenario replication or
+  model training. `poliwave-api.mjs` validates each documented numeric field,
+  the total, ranges, version and attribution/page. Preserve attribution and the
+  endpoint page. Never embed, print or log a credential, and never use it as a
+  URL parameter or reproduce it in a fixture. Verify API failures using
+  `node .build/external-seat-models.mjs --only poliwave` in CI, which injects that
+  secret through poll-agent.yml. Missing/invalid credentials or schema changes
+  fail closed; do NOT revert to the public page's Cloudflare check, scripted
+  tokens or an unrelated results endpoint, and do not invent missing fields.
 - 6 News seat totals are graphic pixels. Vision/Tesseract output must locate
   each party and its own figure/range. Missing or contradictory cells are a
   guard trip, not a licence to infer the missing number or paste a remembered

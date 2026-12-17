@@ -158,6 +158,7 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
     scenarios: result.scenarios || null,
     url: result.url || source.url,
     statistics: result.statistics,
+    ...(result.summary ? { summary: result.summary } : {}),
     proof: result.proof || null,
   }));
   const observationKey = (row) => row.day || row.week;

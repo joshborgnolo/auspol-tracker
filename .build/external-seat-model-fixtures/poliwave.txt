@@ -1,5 +1,71 @@
-Poliwave
-
-Checking your browser before the page opens. This usually takes a second or two.
-
-Ray ID a6ade9a8980e1de8
+{
+  "projection": {
+    "version": {
+      "builtAt": "2026-12-15T13:00:00.000Z",
+      "version": "2026.12.16",
+      "modelBuild": "2028fed-v1.4",
+      "baselineElection": "2025 federal election",
+      "source": "Published polling and electorate results"
+    },
+    "totalSeats": 150,
+    "majority": 76,
+    "leading": "ALP",
+    "hasMajority": false,
+    "shortOfMajority": 9,
+    "simulations": 40000,
+    "anyMajorityPct": 62.25,
+    "outcomes": [
+      { "outcome": "ALP minority", "pct": 62.25 },
+      { "outcome": "Other crossbench arrangement", "pct": 37.75 }
+    ],
+    "parties": [
+      {
+        "name": "Labor",
+        "seats": 67,
+        "change": -33,
+        "votePct": 26,
+        "seatsMean": 66.5,
+        "seatsLow": 51,
+        "seatsHigh": 77
+      },
+      {
+        "name": "Coalition",
+        "seats": 44,
+        "change": 11,
+        "votePct": 23,
+        "seatsMean": 43.5,
+        "seatsLow": 30,
+        "seatsHigh": 54
+      },
+      {
+        "name": "One Nation",
+        "seats": 31,
+        "change": 31,
+        "votePct": 27,
+        "seatsMean": 31,
+        "seatsLow": 18,
+        "seatsHigh": 40
+      },
+      {
+        "name": "Greens",
+        "seats": 5,
+        "change": 1,
+        "votePct": 14,
+        "seatsMean": 4.5,
+        "seatsLow": 1,
+        "seatsHigh": 8
+      },
+      {
+        "name": "Others",
+        "seats": 3,
+        "change": 0,
+        "votePct": 10,
+        "seatsMean": 4.5,
+        "seatsLow": null,
+        "seatsHigh": null
+      }
+    ],
+    "page": "https://www.poliwave.com/au/gen/projection",
+    "attribution": "Projection and simulations by Poliwave"
+  }
+}

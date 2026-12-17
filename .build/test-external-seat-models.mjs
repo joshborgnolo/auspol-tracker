@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
 import { loadDoc, mergeStore, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { readPoliwaveProjection } from "./poliwave-api.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
 assert.equal(sydneyDay(new Date("2026-12-15T12:59:59Z")), "2026-12-15");
@@ -32,15 +33,15 @@ const dir = mkdtempSync(join(tmpdir(), "external-seat-model-tests-"));
 const output = join(dir, "store.json");
 const status = runner(output);
 const hasNativeSix = sourceSupportedOn(SOURCE_BY_ID.get("six-news"), process.platform);
-assert.deepEqual(status.failures.sort(), hasNativeSix ? ["poliwave", "six-news"] : ["poliwave"]);
+assert.deepEqual(status.failures.sort(), hasNativeSix ? ["six-news"] : [], "authorised Poliwave must not be treated as an expected failure");
 assert.deepEqual(status.manualOnly, hasNativeSix ? [] : ["six-news"], "an unavailable macOS reader is never a capture or a fabricated result");
-assert.equal(status.captured, 21);
+assert.equal(status.captured, 22);
 assert.equal(SOURCE_BY_ID.get("76-to-win").readyText, "Weighted average of polls to", "76toWin waits for its polling model, not an empty baseline");
 assert.equal(SOURCE_BY_ID.get("auspoll-au").readyText, "This model (held today)", "AusPoll.au waits for its comparison table after the connection check");
 const doc = loadDoc(output);
 assert.equal(doc.schemaVersion, 1);
 assert.equal(doc.updatedAt, "2026-12-16T02:00:00.000Z");
-assert.equal(doc.snapshots.length, 21);
+assert.equal(doc.snapshots.length, 22);
 assert.equal(doc.sources.length, 23);
 for (const snapshot of doc.snapshots) {
   assert.equal(snapshot.week, "2026-12-14");
@@ -52,8 +53,8 @@ for (const snapshot of doc.snapshots) {
   }
   if (snapshot.health !== undefined) throw new Error("health belongs on source, not on a snapshot");
 }
-assert.equal(doc.health.poliwave.failures, 1);
-assert.match(doc.health.poliwave.error, /verification|unavailable/);
+assert.equal(doc.health.poliwave.failures, 0);
+assert.equal(doc.health.poliwave.error, null);
 if (hasNativeSix) assert.equal(doc.health["six-news"].failures, 1);
 else assert.equal(doc.health["six-news"], undefined, "Linux never starts or damages the manual-only source");
 assert.equal(doc.health["swing-is-on"].failures, 0);
@@ -63,7 +64,7 @@ assert.ok(doc.snapshots.find((row) => row.source === "polls-down-under").statist
 assert.ok(doc.snapshots.find((row) => row.source === "demosau-mrp").proof.committedMRP);
 
 const repeated = loadDoc(output);
-assert.equal(runner(output).captured, 21);
+assert.equal(runner(output).captured, 22);
 assert.equal(loadDoc(output).snapshots.length, repeated.snapshots.length, "rerunning the same week adds no duplicate rows");
 const seatsAfterFailure = doc.snapshots.length;
 const failed = mergeStore(doc, {
@@ -73,7 +74,7 @@ const failed = mergeStore(doc, {
   now: new Date("2026-12-16T03:00:00Z"),
 });
 assert.equal(failed.snapshots.length, seatsAfterFailure, "failed source cannot displace earlier figures");
-assert.equal(failed.health.poliwave.failures, 2);
+assert.equal(failed.health.poliwave.failures, (doc.health.poliwave.failures || 0) + 1);
 assert.equal(failed.health.poliwave.lastSuccess, doc.health.poliwave.lastSuccess);
 
 const later = mergeStore(doc, {
@@ -98,7 +99,44 @@ assert.equal(coalition.seats, 49);
 assert.deepEqual(coalition.components.map((c) => [c.label, Number(c.seats)]), [["Liberal / LNP", 41], ["Nationals", 8]]);
 assert.equal(coalition.components.reduce((sum, c) => sum + Number(c.seats), 0), coalition.seats);
 
-assert.throws(() => readSource(SOURCE_BY_ID.get("poliwave"), readFileSync(join(FIXTURES, "poliwave.txt"), "utf8"), {}), /verification|unavailable/);
+const apiFixture = JSON.parse(readFileSync(join(FIXTURES, "poliwave.txt"), "utf8"));
+const poliwaveProjection = readPoliwaveProjection(apiFixture);
+const poliwaveHeadline = poliwaveProjection.statistics[0];
+const poliwaveMean = poliwaveProjection.statistics[1];
+assert.equal(poliwaveProjection.publishedAt, "2026-12-15T13:00:00.000Z");
+assert.equal(poliwaveProjection.proof.attribution, "Projection and simulations by Poliwave");
+assert.equal(poliwaveProjection.proof.modelBuild, "2028fed-v1.4");
+assert.equal(poliwaveProjection.proof.method, "licensed-api");
+assert.deepEqual(poliwaveHeadline.parties.find((p) => p.canonical === "ALP"), { label: "Labor", canonical: "ALP", seats: 67, range: [51, 77], votePct: 26, change: -33 });
+assert.deepEqual(poliwaveHeadline.parties.find((p) => p.canonical === "ONP").range, [18, 40]);
+assert.equal(poliwaveHeadline.parties.find((p) => p.canonical === "OTH").range, undefined);
+assert.equal(poliwaveHeadline.sum, 150);
+assert.equal(poliwaveMean.type, "simulationMean");
+assert.equal(poliwaveMean.parties.find((p) => p.canonical === "ALP").seats, 66.5);
+assert.equal(poliwaveMean.sum, 150);
+assert.equal(poliwaveProjection.summary.simulations, 40000);
+assert.equal(poliwaveProjection.summary.hasMajority, false);
+assert.equal(poliwaveProjection.summary.shortOfMajority, 9);
+assert.equal(poliwaveProjection.summary.anyMajorityPct, 62.25);
+
+const incompleteRange = structuredClone(apiFixture);
+incompleteRange.projection.parties[0].seatsLow = null;
+assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);
+const invertedRange = structuredClone(apiFixture);
+invertedRange.projection.parties[0].seatsLow = 80;
+assert.throws(() => readPoliwaveProjection(invertedRange), /inverted range/);
+const invalidSeat = structuredClone(apiFixture);
+invalidSeat.projection.parties[0].seats = "not a number";
+assert.throws(() => readPoliwaveProjection(invalidSeat), /invalid Labor.seats/);
+const invalidDate = structuredClone(apiFixture);
+invalidDate.projection.version.builtAt = "not a date";
+assert.throws(() => readPoliwaveProjection(invalidDate), /builtAt/);
+const missingAttribution = structuredClone(apiFixture);
+delete missingAttribution.projection.attribution;
+assert.throws(() => readPoliwaveProjection(missingAttribution), /attribution required/);
+const incorrectTotal = structuredClone(apiFixture);
+incorrectTotal.projection.parties[0].seats += 10;
+assert.throws(() => readPoliwaveProjection(incorrectTotal), /expected 150/);
 
 const partyY = [0.149, 0.200, 0.251, 0.303, 0.355, 0.405, 0.456];
 const labels = ["LABOR", "LIBERAL/NATIONAL", "GREENS", "CENTRE ALLIANCE", "KATTER'S AUSTRALIAN", "ONE NATION", "INDEPENDENTS/OTHERS"];

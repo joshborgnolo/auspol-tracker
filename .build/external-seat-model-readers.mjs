@@ -1,4 +1,5 @@
 import { clean, groups, linesAfter, stat } from "./external-seat-model-lib.mjs";
+import { readPoliwaveProjection } from "./poliwave-api.mjs";
 
 const row = (label, seats, range) => ({ label, seats, ...(range ? { range } : {}) });
 const range = (s) => s.match(/[\d.]+/g).map(Number);
@@ -62,13 +63,11 @@ export const SOURCES = [
   },
   {
     id: "poliwave", name: "Poliwave", model: "current",
-    url: "https://www.poliwave.com/au/gen/projection", mode: "browser",
-    read(text) {
-      if (/Just a moment|Checking your browser|Enable JavaScript and cookies to continue/i.test(text)) throw new Error("Poliwave: browser verification/page unavailable; no figures stored");
-      const section = groups(text, "Seat projection", "Government formation");
-      const rows = textRows(section, "Party", "", /([A-Za-z][^\n]+)\n([\d.]+)(?:\n|$)/g);
-      if (rows.length < 4) throw new Error("Poliwave: projection schema is incomplete");
-      return one("projection", rows, { partial: true });
+    url: "https://www.poliwave.com/au/gen/projection", mode: "licensed-api",
+    apiUrl: "https://www.poliwave.com/api/v1/projections/au/gen",
+    apiTokenEnv: "POLIWAVE_API_KEY",
+    read(payload) {
+      return readPoliwaveProjection(payload);
     },
   },
   {

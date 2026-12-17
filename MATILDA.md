@@ -541,10 +541,17 @@ sibling `/vic/` (same build — see the THE SECOND JURISDICTION bullet below).
   publish — but the wrapper fails visibly for agent-repair (prompt:
   `external-models-repair-prompt.md`). DemosAU is read from the committed
   canonical MRP row (built by demosau-seats.mjs), not a second seat estimate.
-  At shipping, 21 models capture successfully; Poliwave is behind Cloudflare
-  and the 6 News graphic's Vision/Tesseract read drops cells. Both remain
-  explicit failures, never residual seat arithmetic or an LLM-supplied number.
-  Native source evidence is never silently reset when parsing fails.
+  Poliwave reads its licenced `/api/v1/projections/au/gen` endpoint via
+  `poliwave-api.mjs`, with `POLIWAVE_API_KEY` injected by poll-agent only as a
+  Bearer header — never a URL, logged value or committed credential. Preserve
+  its returned party totals, simulation mean/range, version and attribution/page;
+  `version.builtAt` is the model's date, not the collection date. Do NOT substitute
+  historical-result endpoints or try CAPTCHA/token workarounds if the key is
+  unavailable. There is no per-seat result or underlying scenario export in the
+  store. The remaining 6 News native OCR issue is recorded separately, and all
+  six user-sourced snapshots are preserved; never residual seat arithmetic or
+  LLM-supplied numbers. Native source evidence is never silently reset when
+  parsing fails.
   The LaunchAgent `local.auspol.external-models` is the laptop backup, weekly
   Tuesday 05:37 laptop time through the managed agent clone
   (`.build/local.auspol.external-models.plist`, installed by
