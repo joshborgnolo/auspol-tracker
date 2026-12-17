@@ -68,7 +68,8 @@ try {
     const overlayAfter = await page.evaluate(() => {
       const popup = document.getElementById("hero-grp-sel-pop"), rect = popup.getBoundingClientRect();
       return { top: rect.top, left: rect.left, right: rect.right, position: getComputedStyle(popup).position,
-        background: getComputedStyle(popup).backgroundColor, scroll: scrollY };
+        background: getComputedStyle(popup).backgroundColor,
+        backdropBackground: getComputedStyle(document.querySelector(".twin")).backgroundColor, scroll: scrollY };
     });
     assert.ok(overlayBefore.menuWidth < width, `${width}px: the submenu retains its intrinsic width rather than becoming viewport-wide (${overlayBefore.menuWidth})`);
     assert.ok(overlayBefore.left >= 0 && overlayBefore.right <= width, `${width}px: the entire submenu is on-screen (${overlayBefore.left}–${overlayBefore.right})`);
@@ -80,7 +81,8 @@ try {
     assert.ok(Math.abs(overlayAfter.left - overlayBefore.left) < 1 && Math.abs(overlayAfter.right - overlayBefore.right) < 1,
       `${width}px: the submenu's horizontal position remains anchored as text scrolls underneath`);
     assert.equal(overlayAfter.scroll, overlayBefore.target, `${width}px: the background content really did scroll`);
-    assert.equal(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the text behind it remains visible through a transparent popup`);
+    assert.equal(overlayAfter.background, overlayAfter.backdropBackground, `${width}px: the scrolling content is blocked out by the navbar backdrop's opaque page background`);
+    assert.notEqual(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the submenu itself is opaque, not a transparent window onto the content`);
     await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });
     await page.evaluate(() => document.scrollingElement.scrollTop = 0);
     await page.waitForFunction(() => scrollY === 0);
@@ -89,20 +91,26 @@ try {
     await choose("hero-grp-sel", "Gen Z");
     await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, chartWomen.hero[0].figure);
     const genZ = await read();
-    const skyStyle = await page.evaluate(() => {
-      document.querySelector("#hero-grp-sel").closest(".pick").querySelector(".fd-trigger").click();
+    const menuStyle = await page.evaluate(() => {
+      const trigger = document.querySelector("#hero-grp-sel").closest(".pick").querySelector(".fd-trigger");
+      trigger.click();
       const popup = document.querySelector("#hero-grp-sel-pop");
-      const option = popup.querySelector(".fd-opt");
+      const option = popup.querySelector('.fd-opt[aria-selected="true"]');
       return { background: getComputedStyle(popup).backgroundColor,
-        navBackground: getComputedStyle(document.getElementById("nav")).backgroundColor,
-        colour: getComputedStyle(option).color, navColour: getComputedStyle(document.getElementById("nav")).color,
+        backdropBackground: getComputedStyle(document.querySelector(".twin")).backgroundColor,
+        colour: getComputedStyle(option).color, popupColour: getComputedStyle(popup).color,
+        pageInk: getComputedStyle(document.body).color,
+        triggerBackground: getComputedStyle(trigger).backgroundColor, pageWidth: document.documentElement.scrollWidth,
         shadow: getComputedStyle(popup).boxShadow, border: getComputedStyle(popup).borderTopWidth };
     });
-    assert.equal(skyStyle.background, "rgba(0, 0, 0, 0)", `${width}px: the open submenu is transparent, like the navbar`);
-    assert.equal(skyStyle.colour, skyStyle.navColour, `${width}px: the submenu shares the navbar's light text colour`);
-    assert.equal(skyStyle.navColour, "rgb(243, 240, 255)", `${width}px: the sky lettering is white, not the opaque panel's dark ink`);
-    assert.equal(skyStyle.shadow, "none", `${width}px: the submenu has no white-panel shadow`);
-    assert.equal(skyStyle.border, "0px", `${width}px: the submenu has no panel edge`);
+    assert.equal(menuStyle.background, menuStyle.backdropBackground, `${width}px: the open submenu has the navbar backdrop's opaque page background`);
+    assert.notEqual(menuStyle.background, "rgba(0, 0, 0, 0)", `${width}px: the popup blocks out the sky and content underneath`);
+    assert.equal(menuStyle.popupColour, menuStyle.pageInk, `${width}px: the opaque submenu uses the page's readable ink`);
+    assert.equal(menuStyle.colour, menuStyle.popupColour, `${width}px: the selected option inherits that readable ink`);
+    assert.equal(menuStyle.triggerBackground, "rgba(0, 0, 0, 0)", `${width}px: the low-key selector itself stays clear against the sky`);
+    assert.ok(menuStyle.pageWidth <= width, `${width}px: the open submenu creates no horizontal document overflow (${menuStyle.pageWidth})`);
+    assert.equal(menuStyle.shadow, "none", `${width}px: the submenu has no white-panel shadow`);
+    assert.equal(menuStyle.border, "0px", `${width}px: the submenu has no panel edge`);
     await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });
     const greens = genZ.hero.find((row) => row.party === "grn");
     assert.ok(greens, `${width}px: Greens have a hero row for Gen Z`);
