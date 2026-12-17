@@ -872,6 +872,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!html.includes('content:" pollsters"'), "a multiple-pollster selection ends at the pollsters' names");
   const primaryHtml = html.slice(html.indexOf('<section class="sec" id="votes"'), html.indexOf('<section class="sec" id="flows"'));
   ok(primaryHtml.indexOf("data-measured") > primaryHtml.indexOf('id="votes-fig"'), "the primary inference toggle sits beneath its chart");
+  ok(html.includes('.now-title-row{display:flex;align-items:baseline;flex-wrap:nowrap;gap:12px}'), "the Primaries heading and hero subpopulation label share a text baseline");
   ok(html.includes('label:"all pollsters"'), "the first pollster menu option uses lowercase all pollsters");
   ok(html.includes('<option value="">all voters</option>') && !html.includes('<option value="">All voters</option>'), "the all-voters option is sentence case");
   ok(html.includes('<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:\'\'}>${esc(grpName(g))}</option>'), "menu labels are formatted separately from canonical option values");
