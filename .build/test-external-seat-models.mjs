@@ -160,6 +160,15 @@ assert.equal(tealRow.canonical, "IND");
 assert.equal(tealRow.seats, 1);
 assert.deepEqual(tealRow.range, [1, 1]);
 
+const clpFixture = structuredClone(apiFixture);
+clpFixture.projection.parties.at(-1).seats -= 1;
+clpFixture.projection.parties.at(-1).seatsMean -= 0.5;
+clpFixture.projection.parties.push({ code: "CLP", seats: 1, change: 0, votePct: 1, seatsMean: 0.5, seatsLow: 0, seatsHigh: 1 });
+const clpProjection = readPoliwaveProjection(clpFixture);
+const clpRow = clpProjection.statistics[0].parties.find((p) => p.canonical === "L/NP");
+assert.equal(clpRow.label, "CLP");
+assert.equal(clpRow.seats, 1);
+
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
 assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);
