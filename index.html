@@ -162,12 +162,6 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
 .rl-t{position:absolute;inset:0;opacity:0;white-space:pre;text-align:inherit;-webkit-user-select:text;user-select:text}
 .rl.rest .rl-t{opacity:1}
-/* Commissioner's subset has no tabular figures, so the settled text keeps the reel's slots: each character
-   centred in a box as wide as the slot's placeholder, or the figure would shift as it settles */
-.rl-t .c{position:relative;display:inline-block;font-weight:inherit}
-.rl-t .c::before{content:attr(data-ph);visibility:hidden}
-.rl-t .c i{position:absolute;left:0;right:0;top:0;font-style:normal;text-align:center}
-.rl-t .c.l i{text-align:left}
 .rl.rest .dg,.rl.rest .fx{opacity:0}
 .rl .fx{display:inline-block}
 .rl .dg{position:relative;display:inline-block;clip-path:inset(-.06em 0);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
@@ -277,16 +271,8 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .now-title-row h2{margin:0}
 .now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
-.hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
-.hero-voters .fd-opt{color:inherit}
-.hero-voters .fd-group{color:rgb(238 238 255/.62)}
-/* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
-   so over the hero the list is the sky (the figures behind it hidden), and past it the menu's night */
-.hv-twin{position:fixed;z-index:29;top:0;left:0;width:0;height:0;overflow:hidden;border-radius:16px;pointer-events:none;background:#0b1433;opacity:0}
-.hv-twin.on{opacity:1}
-.hv-off{position:absolute;top:0;left:0}
-/* a hairline over the copy (not a border, which would shift the copy off the hero's sky by its width) */
-.hv-twin::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
+.hero-voters .fd-pop{background:var(--bg);border:0;box-shadow:none;color:var(--ink)}
+.hero-voters .fd-opt,.hero-voters .fd-group{color:inherit}
 .hero-voters .fd-opt:hover,.hero-voters .fd-opt:focus-visible{background:rgb(243 240 255/.10)}
 .hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -556,8 +542,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
-    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select><div class="hv-twin" id="hv-twin" aria-hidden="true"><div class="hv-off"><div class="tsky"><div class="stars"><canvas id="hv-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="hv-grain"></div></div></div></div></label></div>
-    <p class="now-d">Estimated first preferences at <span id="now-date">15 Dec 2026</span>. <span id="now-latest">Latest poll is DemosAU (MRP)’s, published 12 hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
+    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select></label></div>
+    <p class="now-d">Estimated first preferences at <span id="now-date">15 Dec 2026</span>. <span id="now-latest">Latest poll is DemosAU (MRP)’s, published 13 hours ago.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
@@ -1270,7 +1256,6 @@ function drawSky(){
   }
   // the bar's copy of the sky
   const tc=$('#twin-cv');tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d').drawImage(skyCv,0,0);
-  const hc=$('#hv-cv');hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0);
 }
 new ResizeObserver(drawSky).observe(hero);
 const SC={
@@ -1318,9 +1303,9 @@ function paintCycle(f){
 {const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  let g=99;const r=()=>(g=g*16807%2147483647)/2147483647;
  for(let i=0;i<d.length;i+=4){let u=0;while(!u)u=r();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r());const v=n>0?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?26:34))}
- x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;$('#hv-grain').style.backgroundImage=u;}
+ x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;}
 /* browsers without scroll timelines slide the bar's sky from the scroll event */
-if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{const t=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`;$$('.tsky').forEach(e=>e.style.transform=t)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const ts=$('#tsky'),f=()=>{ts.style.transform=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
@@ -2150,7 +2135,6 @@ function tppScene(narrow,W=600){
 /*@shared odometer*/
 const DIG=[...'0123456789'],MINUS='−';
 const strip=a=>a.map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
-const slotText=(el,s,spec)=>{el._t.innerHTML=[...s].map((c,i)=>{const sp=spec&&spec[i];if(sp?sp.fx!==undefined:c==='.')return c;return `<b class="c${sp&&sp.l?' l':''}" data-ph="${sp&&sp.ph||'0'}"><i>${c}</i></b>`}).join('')};
 function restText(el,ms=90){
   clearTimeout(el._restT);el.classList.remove('rest');
   el._restT=setTimeout(()=>el.classList.add('rest'),ms);
@@ -2164,7 +2148,7 @@ function mkRoll(el,spec){
   el._st.forEach((st,i)=>{if(st&&spec[i].cyc)st.addEventListener('transitionend',()=>{const n=spec[i].a.length,p=el._pos[i],q=((p%n)+n)%n+n;if(q!==p){st.style.transition='none';st.style.transform=`translateY(${-q}em)`;st.offsetHeight;st.style.transition='';el._pos[i]=q}})});
 }
 function rollTo(el,chars,instant){
-  slotText(el,chars.join(''),el._spec);let moving=false;
+  el._t.textContent=chars.join('');let moving=false;
   el._spec.forEach((s,i)=>{
     const st=el._st[i];if(!st)return;let k=Math.max(0,s.a.indexOf(chars[i]));
     if(s.cyc){const n=s.a.length,cur=el._pos[i];if(cur===null||instant)k+=n;else{const b=cur-(((cur%n)+n)%n);let best=b+k;for(const c of [b+k-n,b+k+n])if(Math.abs(c-cur)<Math.abs(best-cur))best=c;k=best}}
@@ -2193,7 +2177,7 @@ function odoSet(el,w,pm=false){
     if(el._k!==lead){s[0].style.transform=`translateY(${-lead}em)`;el._k=lead}}
   s[o].style.transform=`translateY(${-tp}em)`;s[o+1].style.transform=`translateY(${-(u%10+c1)}em)`;s[o+2].style.transform=`translateY(${-p0}em)`;
   const sign=o?(pm?'±':a<.5?'':w<0?MINUS:'+'):'';
-  slotText(el,sign+(a/10).toFixed(1));restText(el);
+  el._t.textContent=sign+(a/10).toFixed(1);restText(el);
 }
 /*@end odometer*/
 const pv=$('#pv'),HMAX=Math.ceil(Math.max(...PK.flatMap(k=>EST[k].map(q=>q.m)))/10)*10,pc=v=>(v/HMAX*100).toFixed(2)+'%';
@@ -2249,9 +2233,9 @@ function applyGroupEstimates(label=heroGroup){
   syncHeroEstimates();
 }
 let ciMode=false;
-const curW={},curLo={},curHi={},curHalf={},curTh={};
+const curW={},curLo={},curHi={},curHalf={};
 function renderW(snap=false){
-  PK.forEach(k=>{const w=curW[k],th=curTh[k],lo=curLo[k],hi=curHi[k],half=snap?Math.round(curHalf[k]):curHalf[k],r=rowOf[k];
+  PK.forEach(k=>{const w=curW[k],th=THEN[k],lo=curLo[k],hi=curHi[k],half=snap?Math.round(curHalf[k]):curHalf[k],r=rowOf[k];
     const left=ciMode?lo:Math.min(w,th),width=ciMode?hi-lo:Math.abs(w-th);
     odoSet(RV[k],w);odoSet(DV[k],ciMode?half:w-th,ciMode);
     DS[k].textContent=ciMode?`±${f1(half/10)} percentage points, 95% credible interval`:sgn((w-th)/10)+' since 2025';
@@ -2273,25 +2257,23 @@ function paintWhiskMode(){
 modeBtn.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true)});
 const nowDate=$('#now-date');
 function setDate(j){nowDate.textContent=j===0?'the 2025 election':fdate(G[j])}
-/* rows in the order of the figures they show: mid-glide, two rows swap as their figures cross */
-const orderOf=(j,W)=>[...PK].sort((a,b)=>(W?W[b]-W[a]:TEN[b][j]-TEN[a][j])||EST[b][j].m-EST[a][j].m);
-function placeRows(order){const dom=[...pv.children],rh=dom[0].offsetHeight;PK.forEach(k=>{rowOf[k].style.transform=`translateY(${(order.indexOf(k)-dom.indexOf(rowOf[k]))*rh}px)`})}
-function setWeek(j,instant,W){
-  const R=ranks(j),order=orderOf(j,W);
+function setWeek(j,instant){
+  const R=ranks(j),order=[...PK].sort((a,b)=>TEN[b][j]-TEN[a][j]||EST[b][j].m-EST[a][j].m),dom=[...pv.children],rh=dom[0].offsetHeight;
   PK.forEach(k=>{const r=rowOf[k],v=TEN[k][j]/10;
     rollTo(RK[k],[R[k].eq?'=':' ',String(R[k].r)],instant);
     $('.pn .sr',r).textContent=`ranked ${R[k].eq?'equal ':''}${R[k].r}: `;$('.pval .sr',r).textContent=f1(v)+'%';
+    r.style.transform=`translateY(${(order.indexOf(k)-dom.indexOf(r))*rh}px)`;
   });
-  placeRows(order);setDate(j);return order;
+  setDate(j);return order;
 }
 function settle(j){pv.classList.add('still');const order=setWeek(j,true);order.forEach(k=>{pv.appendChild(rowOf[k]);rowOf[k].style.transform=''});pv.offsetHeight;pv.classList.remove('still')}
-PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
+PK.forEach(k=>{curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
 const rpBtn=$('#replay'),STEP=reduce?120:200;let rpRaf=0;
 function tweenTo(j,ms,then){
-  const fromW={...curW},fromLo={...curLo},fromHi={...curHi},fromHalf={...curHalf},fromTh={...curTh},e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
-  setWeek(j,false,ms?curW:null);let ord=orderOf(j,curW).join();
-  if(!ms){PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][j];curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]});renderW(true);then&&then();return}
-  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curTh[k]=fromTh[k]+(THEN[k]-fromTh[k])*e;curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();const o=orderOf(j,t<1?curW:null);if(o.join()!==ord){ord=o.join();placeRows(o)}if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
+  const fromW={...curW},fromLo={...curLo},fromHi={...curHi},fromHalf={...curHalf},e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
+  setWeek(j);
+  if(!ms){PK.forEach(k=>{curW[k]=TEN[k][j];curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]});renderW(true);then&&then();return}
+  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
   rpRaf=requestAnimationFrame(f);
 }
 /* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
@@ -2582,21 +2564,11 @@ function afterGrp(){
 grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
 grpHeroSel.addEventListener('change',()=>{
   heroGroup=grpHeroSel.value;
-  const paint=()=>{cancelAnimationFrame(rpRaf);pv.classList.add('live');applyGroupEstimates();tweenTo(LAST,reduce?0:650,finish)};
+  const paint=()=>{applyGroupEstimates();tweenTo(LAST,0);settle(LAST)};
   if(heroGroup&&!GROUPS)loadGroups().then(()=>{indexGroups();paint()});paint();
 });
 filterSelect({select:grpSel,label:"Subpopulation"});
 filterSelect({select:grpHeroSel,label:"Subpopulation",fixedToViewport:true});
-/* the hero list's sky: kept on the list's box, offset by it so the copy lines up with the hero's sky, and fed
-   the sky's colours and sun as they turn */
-{const pop=$('#hero-grp-sel-pop'),bd=$('#hv-twin'),off=$('.hv-off',bd);
- const vars=()=>{if(!bd.classList.contains('on'))return;for(const k of sky.style)if(k.startsWith('--'))bd.style.setProperty(k,sky.style.getPropertyValue(k))};
- const put=()=>{const on=!pop.hidden;bd.classList.toggle('on',on);if(!on)return;
-   const r=pop.getBoundingClientRect();Object.assign(bd.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
-   Object.assign(off.style,{top:-r.top+'px',left:-r.left+'px',width:document.documentElement.clientWidth+'px'});vars()};
- new MutationObserver(put).observe(pop,{attributes:true,attributeFilter:['hidden','style']});
- new ResizeObserver(put).observe(pop);addEventListener('resize',put);
- new MutationObserver(vars).observe(sky,{attributes:true,attributeFilter:['style']});}
 /* which pollsters: the model re-run in the browser on the ticked houses' polls alone (the site's pollster
    menu, pv-agg.js pmAgg), at the build's settings, read week by week; the band is the smoother's, carried
    to the shares by the delta method. Every house ticked is every house: the published figures. */
@@ -2815,7 +2787,7 @@ addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
-  $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
+  const t=$('#tsky');if(t){t.style.animationName='none';void t.offsetHeight;t.style.animationName=''}onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
@@ -2832,8 +2804,7 @@ const PKEY='dawn-panel:'+location.pathname;
  if(!location.hash)scrollTo(0,k>0&&panels[k]?panels[k].offsetTop:0);}
 addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt()))}catch(e){}});
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
-paintNow();
-{const show=()=>root.classList.remove('wait');if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
+paintNow();root.classList.remove('wait');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 /*@end nav*/
 }
