@@ -2978,7 +2978,7 @@ function RdAllPollsHistory(P) {
       // A Wayback Machine snapshot counts as whatever page it archived.
       const inner = u.hostname === "web.archive.org" && u.pathname.match(/^\/web\/[^/]+\/(https?:\/\/.+)$/);
       if (inner) return ownRelease(inner[1]);
-      return /(^|\.)(roymorgan\.com|yougov\.com|freshwaterstrategy\.com|redbridgegroup\.com\.au|demosau\.com|accent-research\.com|australiainstitute\.org\.au|polis\.cass\.anu\.edu\.au|ipsos\.com|essentialreport\.com\.au|spectrestrategy\.com|foxhedgehog\.com\.au|emrs\.com\.au|wolfandsmith\.com)$/.test(u.hostname)
+      return /(^|\.)(roymorgan\.com|roymorgan\.com\.au|essentialvision\.com\.au|yougov\.com|freshwaterstrategy\.com|redbridgegroup\.com\.au|demosau\.com|accent-research\.com|australiainstitute\.org\.au|polis\.cass\.anu\.edu\.au|ipsos\.com|essentialreport\.com\.au|spectrestrategy\.com|foxhedgehog\.com\.au|emrs\.com\.au|wolfandsmith\.com)$/.test(u.hostname)
         || (/(^|\.)pollbludger\.net$/.test(u.hostname) && /\.pdf$/i.test(u.pathname));
     } catch { return false; }
   };
