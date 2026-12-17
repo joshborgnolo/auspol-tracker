@@ -966,7 +966,7 @@ function drawSky(){
   }
   // the bar's copy of the sky
   const tc=$('#twin-cv');tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d').drawImage(skyCv,0,0);
-  const hc=$('#hv-cv');hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0);
+  const hc=$('#hv-cv');if(hc){hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0)}
 }
 new ResizeObserver(drawSky).observe(hero);
 const SC={
@@ -1014,7 +1014,7 @@ function paintCycle(f){
 {const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  let g=99;const r=()=>(g=g*16807%2147483647)/2147483647;
  for(let i=0;i<d.length;i+=4){let u=0;while(!u)u=r();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r());const v=n>0?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?26:34))}
- x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;$('#hv-grain').style.backgroundImage=u;}
+ x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;const hg=$('#hv-grain');if(hg)hg.style.backgroundImage=u;}
 /* browsers without scroll timelines slide the bar's sky from the scroll event */
 if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{const t=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`;$$('.tsky').forEach(e=>e.style.transform=t)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 addEventListener('resize',paintNow);

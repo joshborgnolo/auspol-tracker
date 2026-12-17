@@ -1393,6 +1393,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/\.now-mode \.flip\{[^}]*color:inherit\}/.test(base) && base.includes(".now .now-mode .flip{color:#f6f4ff}"), "flip controls use the panel's ink while keeping the hero's white");
   ok(base.includes("white-space:nowrap;min-width:max-content"), "desktop menu labels keep their own column width instead of wrapping");
   for (const k of ["css", "logo", "sky", "dates", "window", "chart", "events", "odometer", "nav"]) ok(sharedBlock(base, k).length > 100, `template.html marks the shared block ${k}`);
+  /* only the votes page has the hero's subpopulation-menu sky */
+  {
+    const sharedSky = sharedBlock(base, "sky");
+    const copyLine = sharedSky.split("\n").find((line) => line.includes("const hc="));
+    const grainBlock = sharedSky.match(/\{const N=256,[\s\S]*?\n x\.putImageData[^\n]+\}/)?.[0];
+    ok(copyLine && grainBlock, "the shared sky's optional hero-menu copies are isolated for testing");
+    const target = { style: {}, getContext: () => ({ drawImage() {} }) };
+    const skyCv = { ...target, width: 800, height: 600 };
+    vm.runInNewContext(copyLine, { W: 1000, H: 800, skyCv, $: (q) => q === "#twin-cv" ? target : null });
+    ok(true, "a page without the hero-menu canvas still draws the shared sky");
+    const grains = { "#grain": { style: {} }, "#twin-grain": { style: {} } };
+    const canvas = { getContext: () => ({ createImageData: () => ({ data: new Uint8ClampedArray(4) }), putImageData() {} }), toDataURL: () => "grain" };
+    vm.runInNewContext(grainBlock.replace("const N=256", "const N=1"), { document: { createElement: () => canvas }, $: (q) => grains[q] || null });
+    eq(grains["#grain"].style.backgroundImage, "url(grain)", "a page without the hero-menu grain still paints its shared grain");
+  }
   assert.throws(() => sharedBlock(base, "missing")); n++;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-lead-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
