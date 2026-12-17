@@ -870,7 +870,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(words.GRP_WORDS["English only"][1] + " / " + words.GRP_WORDS["Other language"][1], "English-only speakers|English only / other-language speakers|other language", "the language groups' short names are people, falling back to the old labels");
     eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Geography / urbanity|Employment", "the menus' categories are the owner's");
   }
-  ok(html.includes(".hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(17rem,100vw - 32px);gap:4px}") && html.includes("text-wrap:balance;white-space:normal}"), "long subpopulation names wrap in an evenly balanced second line, not a wider menu");
+  ok(html.includes(".hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(13.75rem,100vw - 32px);gap:4px}") && html.includes("text-wrap:balance;white-space:normal}"), "long subpopulation names wrap in an evenly balanced second line, not a wider menu");
   ok(html.includes('for (const form of short.split("|"))'), "a closed menu tries each short form in turn");
   ok(html.includes(".now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}") && html.includes(".fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}"), "a closed menu's clipped title is tall enough for descenders");
   ok(html.includes('<optgroup label="Overall"><option value="">all voters</option></optgroup>'), "all voters sits under Overall");

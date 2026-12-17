@@ -284,8 +284,10 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
 .hero-voters .fd-opt{color:inherit}
 /* the subpopulation and pollster lists stay about as wide as a typical name; the few long ones take two
-   even lines, set close, with more room between names so a two-line name still reads as one */
-.hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(17rem,100vw - 32px);gap:4px}
+   even lines, set close, with more room between names so a two-line name still reads as one. The cap is the
+   lists' 220px floor: every name up to "non-NSW/Vic/Qld voters" holds one line, and the six longest
+   (TAFE, Year 12, the two income bands, the two languages) wrap */
+.hero-voters .fd-pop,.votes .fd-pop{width:max-content;max-width:min(13.75rem,100vw - 32px);gap:4px}
 .hero-voters .fd-opt,.votes .fd-opt{padding:6px 12px;line-height:1.22;text-wrap:balance;white-space:normal}
 .hero-voters .fd-group{color:rgb(238 238 255/.62)}
 /* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
