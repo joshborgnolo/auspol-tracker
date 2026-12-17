@@ -1,5 +1,6 @@
 import { issuesMarkup, issueHeads } from "./issues.mjs";
 import { demographicsMarkup, shiftsData, subpopulationMenu } from "./demographics.mjs";
+import { GRP_HEADS, grpName } from "./group-labels.mjs";
 /* The site's front pages, written at the root (the owner's "auspol.html"
    mock-up, Nov 2026: trialled as /dawn/, the main site since 1 Dec 2026, when
    the design before it moved to /old/), wired to the site's own data.
@@ -21,7 +22,7 @@ import { fileURLToPath } from "node:url";
 import { immigrationModel } from "./immigration-model.mjs";
 import { trumpModel } from "./trump-model.mjs";
 import { cohesionData, cohesionMonths } from "./cohesion-model.mjs";
-import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, groupWords, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
+import { copyFor, switchGainStory, switchFlowDek, switchOnHead, switchOnDek, switchGainDek, switchOnNote, switchGoHead, switchGoDek, switchGoNote, switchKeptHead, switchKeptDek, switchKeptNote, switchTotalsNote, switchLatest, flowNote, leadersHead, leadersDek, favHead, favDek, ppmHead, ppmDek, moodHead, moodDek, trustHead, trustDek, lifeHead, lifeDek, cycleChapeau, cycleStatsHtml, cycleHead, cycleDek, cycleLit, SHARE_KEYS, splitChapeau, splitHead, splitDek, spreadHead, spreadDek, cohesionHead, cohesionDek, cohesionIndexHead, cohesionIndexDek, shiftHead, shiftDek, emapChapeau, emapHead, emapSenateChapeau, opinionLede, closestHead, closestSeats, fdate, MONF } from "./copy.mjs";
 import { latestPollLine } from "./poll-meta.mjs";
 import { pollHorizon } from "./poll-horizon.mjs";
 import { economyData, economyMarkup } from "./economy-data.mjs";
@@ -325,6 +326,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
   html = html.replace("/*{{HZCOPY}}*/", () => fs.readFileSync(path.join(HERE, "horizon-copy.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
+  html = html.replace("/*{{GROUPLABELS}}*/", () => fs.readFileSync(path.join(HERE, "group-labels.mjs"), "utf8").replaceAll("export const", "const"));
   html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));
   html = html.replace("/*{{FILTERSCSS}}*/", () => filterStyle);
   html = html.replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
@@ -419,8 +421,10 @@ menuThemeSwitch(document.getElementById("menu"));})();
     return file;
   };
   /* the shifts chart's figures, with its heads and deks written here by rule */
-  const shiftSets = shiftsData(mainData).map((set) => ({ ...set, pairs: set.pairs.map((p) => ({ ...p,
-    head: shiftHead(p), dek: shiftDek(p, D.election.date), who: [groupWords(p.a), groupWords(p.b)] })) }));
+  const shiftSets = shiftsData(mainData).map((set) => ({ ...set, label: GRP_HEADS[set.label] || set.label, pairs: set.pairs.map((p) => {
+    const named = { ...p, a: grpName(p.a), b: grpName(p.b) };
+    return { ...named, head: shiftHead(named), dek: shiftDek(named, D.election.date), who: [named.a, named.b] };
+  }) }));
   const firstShift = shiftSets[0] && shiftSets[0].pairs[0];
   const demographics = sunPage({ asset: "dawn-data.json", dir: "demographics", template: "template-demographics.html",
     fill: { shiftHead: () => (firstShift ? firstShift.head : "No demographic gap has shifted since the election"),

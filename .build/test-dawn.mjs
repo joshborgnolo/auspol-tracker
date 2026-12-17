@@ -36,6 +36,7 @@ import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastO
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
+import { dawnOptionLabel, grpName } from "./dawn/group-labels.mjs";
 import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
 import { emapData, groupOf, GROUPS, YEARS } from "./dawn/emap-data.mjs";
 import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "./dawn/po-data.mjs";
@@ -75,10 +76,14 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   }
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
   eq(findings.length, 9, "one comparison per facet, including work status and gender");
-  eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
+  const buttons = demographicsMarkup.buttons();
+  eq([...buttons.matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
     "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+  eq([...buttons.matchAll(/aria-controls="finding-[^"]+">([^<]+)/g)].map((m) => m[1]).join(","),
+    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State,Language,Gender", "demographic facet labels match the primaries menu's category names");
   const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
   eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
+  eq(work.labels.join(","), "full-time workers,part-time workers,retirees", "work-status display labels match the primaries menu without changing the model keys");
   eq(work.share.join(","), work.groups.map((g) => pop.fixed[g].share).join(","), "work-status percentages come from the ABS share store, not the AEC roll");
   ok(work.reference && work.frames?.length > 1 && work.shareBasis.includes("Labour Force surveys") && work.shareBasis.includes("retirement surveys"), "work status has replay and names its ABS work and retirement sources");
   const gender = charts.find((c) => c.id === "gender");
@@ -86,11 +91,16 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const housing = charts.find((c) => c.id === "housing");
   eq(housing.groups.join(","), "Own outright,Mortgage,Renting", "housing tenure compares all three tenure groups");
   ok(housing.reference && housing.frames?.length > 1, "housing tenure has the interactive line chart and election replay");
+  const income = demographicCharts(demo, pop, ctx.window.AUSPOL.demoIncome).find((c) => c.id === "income");
+  eq(income.labels.join(","), "lower-income earners (bottom 50%),higher-income earners (top 15%)", "income labels come from the full primaries IDs rather than their shorter bare aliases");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
+  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row">Queenslanders</th>'), "demographics' tables use the primaries menu's names");
+  ok(!panels.includes('<th scope="row">55+</th>') && !panels.includes('<th scope="row">Qld</th>'), "the short data IDs are not shown as demographics labels");
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
   eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");
   const lineFig = JSON.parse(panels.match(/class="gl" data-line="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+  eq(lineFig.groups.join(","), "Gen Zers,Millennials,Gen Xers,Boomers", "the interactive chart carries the shared generation labels");
   eq(lineFig.parties.map((p) => p.key).join(","), "grn,alp,oth,lnp,onp", "the demographic line lanes run left to right from Greens to One Nation, with Others in the middle");
   eq(lineFig.parties.length * lineFig.groups.length, 20, "every lane includes Others and every generation");
   ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point, including Others, has its 95% interval");
@@ -162,7 +172,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     "demographics: 'highest in Queensland' needs a clear gap from every state");
   eq(made("language", [[25, 25], [27, 17], [25, 25], [13, 13]]).headline, "One Nation polls higher among voters who speak only English at home");
   const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12, oth: 12 } })) })) })) }, "2027-02-03");
-  ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
+  ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Zers in backing any party."), "demographics: with no gap that passes, no party is named");
   eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
   /* each subtitle, by rule: a party is named only where it clearly differs in one direction from every group compared */
   const { subtitle } = await import("./dawn/demographics.mjs");
@@ -288,7 +298,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(options("Language at home").join("|"), "English only|Other language", "languages get their own category");
   eq(options("Home").includes("English only"), false, "English only does not stay in Home");
   eq(options("Home").includes("Other language"), false, "Other language does not stay in Home");
-  const optionLabel = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpHeroSel=")) + ";dawnOptionLabel", {});
+  const optionLabel = dawnOptionLabel;
   const ordinary = ["All voters", "All pollsters", "Men", "Women", "Inner metro", "Outer metro", "Provincial", "Rural", "Non-NSW/Vic/Qld", "Renting", "Full time", "Part time", "Retired", "Year 12 or less", "University", "Other language"];
   eq(ordinary.map(optionLabel).join("|"), "all voters|all pollsters|men|women|inner metro|outer metro|provincial|rural|non-NSW/Vic/Qld|renting|full time|part time|retired|year 12 or less|university|other language", "ordinary menu labels start lowercase");
   const proper = ["Gen Z", "Millennials", "Gen X", "Boomers", "Silent", "NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas", "English only", "TAFE or trade"];
@@ -709,7 +719,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
     const page = fs.readFileSync(path.join(ROOT, "demographics", "index.html"), "utf8");
     ok(!page.includes('id="demographic-shifts" class="sec shifts"') && !/<th scope="col">Change<\/th>/.test(page), "shifts: a chart, not the old table");
-    ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(sets[0].pairs[0]) + "</h2>"), "shifts: opens on the strongest change, its head written by rule");
+    const first = sets[0].pairs[0], named = { ...first, a: grpName(first.a), b: grpName(first.b) };
+    ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(named) + "</h2>"), "shifts: opens on the strongest change, its head uses the shared group names");
+    ok(page.includes(grpName(first.a) + " v " + grpName(first.b)), "the shift selector uses the shared group names too");
     const pair = (r0, r1, party = "onp") => ({ a: "Gen Z", b: "Boomers", lines: [{ party, r0, r1 }] });
     eq(shiftHead(pair(0.21, 0.39)), "The One Nation gap between Gen Z and Boomers has narrowed", "shifts: towards 1× narrows");
     eq(shiftHead(pair(1.43, 1.72, "lnp")), "The Coalition gap between Gen Z and Boomers has widened", "shifts: away from 1× widens");
