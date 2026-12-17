@@ -13300,6 +13300,9 @@ if (!JUR && PRIMM && TPM) {
       if (q.alpImp != null) o.i = q.alpImp;
       if (q.alpOnImp != null) o.io = q.alpOnImp;
       if (q.alpN != null) o.t = q.alpN;
+      // a 2PP printed with undecided kept in (Essential's "2PP+"): the raw pair, so the
+      // ledger can say the published 2PP is that pair rebased, undecided split proportionally
+      if (q.alp != null && q.lnp != null && q.alp + q.lnp < 99.5) o.tr = [q.alp, q.lnp];
       if (q.tppAlt && q.tppAlt.alp != null) o.to = q.tppAlt.alp;
       const yd = ydOf(q); if (yd) o.yd = yd;
       if (q.seats) o.seats = q.seats;

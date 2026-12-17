@@ -741,7 +741,7 @@ function undecidedPhrase(p){
   if(!p.u)return 'Undecided share unreported';
   const how=p.u.label+(p.u.label==='excluded'&&p.b==='D+L'?' after leaner':'');
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
-  return num(p.u.v)+'% undecided '+how;
+  return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries only sum to ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
 }
 function resultCells(p){
   if(F==='primary'){
@@ -958,7 +958,7 @@ function detail(p){
   }
   if(p.seats)sec.push(['seats',seatChart(p)]);
   const tp=[];if(p.i!=null)tp.push('Labor '+num(p.i)+' against the Coalition');if(p.io!=null)tp.push(num(p.io)+' against One Nation');
-  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
+  if(tp.length||p.t!=null||p.to!=null){let s='<h3>Two-party preferred</h3><p>'+(tp.length?'Implied by the 2025 flows: '+tp.join(', ')+'.':'')+(p.t!=null?' Published: '+num(p.t)+'–'+num(Math.round((100-p.t)*10)/10)+' against the Coalition'+(p.b2?' ('+sampleBase(p.b2)+')':'')+(p.tr?' (from published 2PP+ of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)':'')+'.':'')+(p.to!=null?' Published against One Nation: '+num(p.to)+'.':'')+'</p>';
     const y=p.yd&&(p.yd.imp||p.yd.lnp);if(y&&p.i!=null&&p.yd.imp)s+=`<p>Against the line at its fieldwork, estimated without it (${f1(p.yd.imp[0])}): ${sg(Math.round((p.i-p.yd.imp[0])*10)/10)}; the house’s lean then ${p.yd.imp[1]!=null?sg(Math.round(p.yd.imp[1]*10)/10):'–'}.</p>`;
     sec.push(['twopp',s])}
   const pp=ppmOf(p),nets=LEAD.map(([k,nm])=>{const a=p.ap&&p.ap[k];return a&&a.app!=null?`${nm} ${num(a.app)} approve, ${num(a.dis)} disapprove (net ${sg(a.app-a.dis)})`:null}).filter(Boolean);

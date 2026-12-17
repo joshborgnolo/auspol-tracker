@@ -936,7 +936,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
   eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
-  eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included", "phones: an included share reads as one phrase");
+  eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries only sum to ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
+  ok(ph.includes("(from published 2PP+ of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
   eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");
   eq(phraseFor({}), "Undecided share unreported", "phones: an unreported share");
   eq(phraseFor({ u: { v: null, label: "excluded" } }), "Undecided excluded, share unreported", "phones: excluded, size unreported");
