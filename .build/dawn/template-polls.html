@@ -758,7 +758,7 @@ function undecidedPhrase(p){
   if(!p.u)return 'Undecided share unreported';
   const how=p.u.label+(p.u.label==='excluded'&&p.b==='D+L'?' after leaner':'');
   if(p.u.v==null)return 'Undecided '+how+', share unreported';
-  return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries only sum to ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
+  return num(p.u.v)+'% undecided '+how+(p.u.label==='included'&&p.u.v>0?' (primaries sum to only ~'+num(Math.round((100-p.u.v)*10)/10)+'%)':'');
 }
 function resultCells(p){
   if(F==='primary'){

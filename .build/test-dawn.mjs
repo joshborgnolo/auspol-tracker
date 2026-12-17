@@ -871,7 +871,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const C = copyFor(D0);
   eq((html.match(/S\.govShade=1/g) || []).length, 2, "the primary and 2PP scenes both retain government shading under long-window events");
   for (const k of ["votesHead", "tppHead", "flowsHead"]) ok(html.includes(C[k].replace(/&/g, "&amp;")), k + " in the page");
-  ok(html.includes("% of the vote received by the major parties after minor-party votes are distributed, under preference-flow assumptions"), "the two-party explanatory dek names its preference-flow assumptions");
+  ok(html.includes("% of the vote received by Labor versus the Coalition after preferences are distributed under preference-flow assumptions"), "the two-party explanatory dek names its rival and preference-flow assumptions");
   ok(html.includes(".flow-match h3{margin:0 0 10px;font:500 19.5px var(--sans);color:var(--mute)}") && html.includes(".flow-phone-title{margin:0 0 10px;font:500 19.5px var(--sans)}"), "the Sankey margin heading is 1.5× its former 13px size on both layouts");
   ok(html.includes(".votes .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}") && html.includes(".votes .ctl .opts{margin-top:0;flex-shrink:0}"), "the time window and chart filters share a wrapping row");
   ok(/<div class="pick"><span class="pl">Taking&nbsp;<\/span><button[^>]+id="pv-btn"[^>]*><b id="pv-name">all pollsters<\/b><\/button>/.test(html), "Taking is a separate prefix, not text inside the pollster button");
@@ -943,7 +943,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ b: "D+L", u: { v: 5, label: "excluded" } }), "5% undecided excluded after leaner", "phones: a leaner question is named");
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
   eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
-  eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries only sum to ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
+  eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries sum to only ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
   ok(ph.includes("(from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
   {
     // past terms: Essential's 2PP+ era (mid-2020 on) keeps its undecided in the base,

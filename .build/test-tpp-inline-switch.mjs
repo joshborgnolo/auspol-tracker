@@ -71,7 +71,7 @@ try {
       pseudo: getComputedStyle(button, "::before").content, color: style.color, partyColor,
       oldControls: document.querySelectorAll("#flow-ctl, #rival-toggle").length,
       tppPick: picked?.dataset.pick, tppPressed: picked?.getAttribute("aria-pressed"), tppMode: text(document.querySelector("#tpp-fig .tip")), tppSource: text(document.querySelector("#tpp-src")),
-      extKey: text(document.querySelector("#ext-key")), note: text(document.querySelector("#flow-note")),
+      extKey: text(document.querySelector("#ext-key")), note: text(document.querySelector("#flow-note")), flowDek: text(document.querySelector("#flow-dek")),
       visibleSwitches: [...document.querySelectorAll(".rival-toggle")].filter((el) => el.getClientRects().length).length,
     };
   });
@@ -88,6 +88,7 @@ try {
     assert.equal(s.buttonText, `${rivalName} ⇄`, "the visible name is followed by the site's switch glyph");
     assert.ok(s.glyphHidden, "the decorative switch glyph stays out of the accessible name");
     assert.ok(s.headerText.includes(`against ${expected === "lnp" ? "the " : ""}${rivalName} ⇄`), "the rendered sentence keeps 'the' only before Coalition");
+    assert.equal(s.flowDek, `% of the vote received by Labor versus ${expected === "lnp" ? "the " : ""}${rivalName} after preferences are distributed under preference-flow assumptions`, "the flow dek names the selected opponent with 'the' only before Coalition");
     assert.equal(s.margin, marginOf(s.lab), "the lead is the model's Labor total minus 50");
     assert.ok(s.headerText.startsWith(`Labor is ${s.margin} against `), "the summary uses the same model lead");
     assert.deepEqual(s.totals, [Number(one(s.lab)), Number(one(100 - s.lab))], "the accessible Sankey totals keep the unrounded model calculation");

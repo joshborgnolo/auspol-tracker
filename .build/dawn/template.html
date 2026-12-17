@@ -533,7 +533,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="wrap flow">
     <header class="hd">
       <h2 id="flows-h">{{flowsHead}}</h2>
-      <p class="dek">% of the vote received by the major parties after minor-party votes are distributed, under preference-flow assumptions</p>
+      <p class="dek" id="flow-dek">% of the vote received by Labor versus the Coalition after preferences are distributed under preference-flow assumptions</p>
     </header>
     <div class="flow-pair" id="flow-pair" hidden>
       <figure class="flow-match"><h3>Labor v Coalition</h3><div class="fig" id="flow-lnp"><svg id="flow-svg-lnp" role="img" aria-label="Preferences, Labor v Coalition"></svg></div></figure>
@@ -2157,6 +2157,7 @@ document.addEventListener('click',e=>{
 const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate. Tap or hover over a flow to see its size.'};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
+  $('#flow-dek').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under preference-flow assumptions';
   $('#flow-fig').hidden=wide;$('#flow-pair').hidden=!wide;
   if(wide){sankey('lnp',$('#flow-lnp'),$('#flow-svg-lnp'));sankey('on',$('#flow-on'),$('#flow-svg-on'))}
   else sankey();
