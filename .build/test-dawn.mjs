@@ -952,11 +952,14 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const ess = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => q.firm === "Essential" && q.und != null));
     ok(ess.length > 100 && ess.every((q) => q.undIn === true && q.date >= "2020-06-01"), "past Essential rows with an undecided share are marked as including it, and all date from its 2PP+ era");
     ok(ess.filter((q) => q.tpp_alp + q.tpp_lnp < 99.5).length > 100, "past Essential 2PP+ pairs keep their printed figures in the history source");
-    ok(ph.includes("t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
+    ok(ph.includes("t:plus?(p.tppRb?p.tppRb[0]:Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10)") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
     // the undecided in (2 Apr 2022, 51-42) is rebased like a 2PP+ but not called one
     const ipd = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => (q.firm === "Ipsos" || q.firm === "Dynata") && q.und != null));
     ok(ipd.length >= 5 && ipd.every((q) => q.undIn === true), "past Ipsos and Dynata rows with an undecided share are marked as including it");
     ok(ipd.some((q) => q.firm === "Ipsos" && q.tpp_alp + q.tpp_lnp < 99.5), "the Ipsos 2PP printed with the undecided in keeps its printed pair");
+    // the AFR printed Ipsos's own rebased pair beside the undecided-in one in April and May 2022: shown as printed
+    const rb = ipd.filter((q) => q.tppRb);
+    ok(rb.length === 2 && rb.every((q) => q.tpp_alp + q.tpp_lnp < 99.5 && q.tppRb[0] + q.tppRb[1] === 100), "the two Ipsos polls printed both ways carry the house's own rebased pair");
     ok(ph.includes("const plus=p.undIn&&") && ph.includes("trn:'2PP (undecided kept in)'"), "history rows rebase any pair printed with the undecided in, naming a non-Essential one plainly");
   }
   eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");

@@ -11915,6 +11915,8 @@ for (const c of CYC_META) {
       ...(p.raw ? { raw: p.raw } : {}),
       ...(p.url ? { url: p.url } : {}), ...(p.releaseUrl ? { releaseUrl: p.releaseUrl } : {}),
       tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
+      // a pair the house printed with its undecided removed, beside one printed with them kept in
+      ...(p.tpp_rebased ? { tppRb: p.tpp_rebased } : {}),
       // the figure the term's line is built from (cycleTppImp): each wave's
       // primaries at the opening election's flows; the house's own published
       // pair rides beside it for the download

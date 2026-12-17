@@ -54045,7 +54045,7 @@
         "date": "2020-11-07",
         "firm": "Newspoll-YouGov",
         "lnp": 43,
-        "alp": 35,
+        "alp": 34,
         "grn": 11,
         "onp": 3,
         "oth": 8,
@@ -55185,6 +55185,10 @@
         "oth": 10,
         "tpp_lnp": 42,
         "tpp_alp": 51,
+        "tpp_rebased": [
+          55,
+          45
+        ],
         "url": "https://www.afr.com/politics/federal/liberals-to-start-from-behind-after-lukewarm-budget-response-poll-20220401-p5a9z4"
       },
       {
@@ -55417,8 +55421,12 @@
         "grn": 12,
         "onp": 4,
         "oth": 13,
-        "tpp_lnp": 43,
-        "tpp_alp": 57,
+        "tpp_lnp": 40,
+        "tpp_alp": 52,
+        "tpp_rebased": [
+          57,
+          43
+        ],
         "url": "https://www.afr.com/politics/federal/labor-steams-ahead-with-two-weeks-to-go-poll-20220508-p5ajgv"
       },
       {
@@ -55641,7 +55649,7 @@
         "firm": "Newspoll-YouGov",
         "lnp": 31,
         "alp": 37,
-        "grn": 13.5,
+        "grn": 13,
         "onp": 7,
         "oth": 12,
         "tpp_lnp": 43,
