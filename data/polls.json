@@ -6572,6 +6572,7 @@
       "pollster": "YouGov",
       "client": "News24",
       "sample": 1500,
+      "sampleEff": 1083,
       "alp": 25,
       "lnp": 23,
       "grn": 13,
@@ -6581,6 +6582,7 @@
       "tpp_alp": 50,
       "tpp_lnp": 50,
       "url": "https://www.news24.com.au/politics/australian-politics/albaneses-poll-nightmare-deepens-as-voters-turn-on-labor-and-angus-taylor-takes-over-as-preferred-pm/news-story/756ce5bbfcc617e4c05a17856655861b",
+      "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/News24_Pulse_03_11_26_APC_Methodology_Statement_1.pdf",
       "published": "2026-11-04T05:00"
     },
     {

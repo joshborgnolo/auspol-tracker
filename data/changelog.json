@@ -250,6 +250,7 @@
       "lnp|state|Qld": -1,
       "lnp|state|Vic": 1,
       "onp|education|TAFE or trade": -1,
+      "onp|education|University": 1,
       "onp|generation|Gen Z": 1,
       "onp|location|Inner metro": 1,
       "onp|location|Provincial": -1,
@@ -296,7 +297,15 @@
         "setLabel": "Education",
         "model": true,
         "r0": 1.31,
-        "r1": 1.13
+        "r1": 1.12
+      },
+      "onp|education|University": {
+        "party": "onp",
+        "group": "University",
+        "setLabel": "Education",
+        "model": true,
+        "r0": 0.54,
+        "r1": 0.64
       },
       "onp|generation|Gen Z": {
         "party": "onp",
@@ -369,13 +378,13 @@
         "Essential": -0.2,
         "Fox & Hedgehog": -1,
         "Freshwater": -0.6,
-        "Newspoll": 1.5,
+        "Newspoll": 1.6,
         "RedBridge/Accent": -0.2,
         "RedBridge/Accent (MRP)": -0.6,
-        "Resolve": 0.2,
+        "Resolve": 0.3,
         "Roy Morgan": 0.7,
         "Spectre Strategy": -1.2,
-        "YouGov": 0.7
+        "YouGov": 0.6
       }
     },
     "dir": {
@@ -1605,6 +1614,12 @@
       "kind": "poll",
       "text": "DemosAU (MRP) (fieldwork 13 Oct–2 Dec, n=7,874) added — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held. National direction: right track 22.4 → 22.3, wrong track 62.8 → 62.9 (net −40.4 → −40.6).",
       "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/"
+    },
+    {
+      "date": "2026-12-17",
+      "label": "17 Dec 2026",
+      "kind": "finding",
+      "text": "University voters (by education) now show a significant move toward One Nation relative to all voters since polling day (0.54× → 0.64× the national share)."
     }
   ]
 }
