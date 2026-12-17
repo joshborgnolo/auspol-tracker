@@ -827,7 +827,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const row = style(), mark = style(), sb = { alp: { className: "", style: mark } }, ds = { alp: {} }, dv = { alp: {} }, fn = html.match(/function renderW\(snap=false\)\{[\s\S]*?\n\}/)[0];
     let delta = 0, plusMinus = false;
     const odoSet = (el, w, pm) => { if (el === dv.alp) { delta = w; plusMinus = pm; } };
-    vm.runInNewContext(fn + ";renderW(" + snap + ")", { PK: ["alp"], curW: { alp: 264.8 }, curLo: { alp: 251.9 }, curHi: { alp: 277.5 }, curHalf: { alp: half }, ciMode, THEN: { alp: 340 }, RV: { alp: {} }, DV: dv, DS: ds, SB: sb, rowOf: { alp: { style: row } }, odoSet, sgn: (v) => v.toFixed(1), f1: (v) => v.toFixed(1), pc: (v) => v });
+    vm.runInNewContext(fn + ";renderW(" + snap + ")", { PK: ["alp"], curW: { alp: 264.8 }, curLo: { alp: 251.9 }, curHi: { alp: 277.5 }, curHalf: { alp: half }, ciMode, THEN: { alp: 340 }, curTh: { alp: 340 }, RV: { alp: {} }, DV: dv, DS: ds, SB: sb, rowOf: { alp: { style: row } }, odoSet, sgn: (v) => v.toFixed(1), f1: (v) => v.toFixed(1), pc: (v) => v });
     return { left: +row.values["--l"].toFixed(2), width: +row.values["--d"].toFixed(2), middle: parseFloat(mark.values["--m"]), klass: sb.alp.className, delta: +delta.toFixed(2), plusMinus, sr: ds.alp.textContent };
   };
   const electionWhisk = drawWhisk(false), intervalWhisk = drawWhisk(true), settledWhisk = drawWhisk(true, true, 6.5);

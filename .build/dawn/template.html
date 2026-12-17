@@ -136,6 +136,14 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
 .rl-t{position:absolute;inset:0;opacity:0;white-space:pre;text-align:inherit;-webkit-user-select:text;user-select:text}
 .rl.rest .rl-t{opacity:1}
+/* Commissioner's subset has no tabular figures, so a roll's settled text keeps the reel's slots: each character
+   centred in a box as wide as the slot's placeholder, or it would shift as it settles (the odometers fit
+   their slots to the glyphs instead, mkOdo) */
+.odo .rl-t{font-kerning:none}
+.rl-t .c{position:relative;display:inline-block;font-weight:inherit}
+.rl-t .c::before{content:attr(data-ph);visibility:hidden}
+.rl-t .c i{position:absolute;left:0;right:0;top:0;font-style:normal;text-align:center}
+.rl-t .c.l i{text-align:left}
 .rl.rest .dg,.rl.rest .fx{opacity:0}
 .rl .fx{display:inline-block}
 .rl .dg{position:relative;display:inline-block;clip-path:inset(-.06em 0);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
@@ -1493,6 +1501,7 @@ function tppScene(narrow,W=600){
 /*@shared odometer*/
 const DIG=[...'0123456789'],MINUS='−';
 const strip=a=>a.map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+const slotText=(el,s,spec)=>{el._t.innerHTML=[...s].map((c,i)=>{const sp=spec&&spec[i];if(sp?sp.fx!==undefined:c==='.')return c;return `<b class="c${sp&&sp.l?' l':''}" data-ph="${sp&&sp.ph||'0'}"><i>${c}</i></b>`}).join('')};
 function restText(el,ms=90){
   clearTimeout(el._restT);el.classList.remove('rest');
   el._restT=setTimeout(()=>el.classList.add('rest'),ms);
@@ -1506,7 +1515,7 @@ function mkRoll(el,spec){
   el._st.forEach((st,i)=>{if(st&&spec[i].cyc)st.addEventListener('transitionend',()=>{const n=spec[i].a.length,p=el._pos[i],q=((p%n)+n)%n+n;if(q!==p){st.style.transition='none';st.style.transform=`translateY(${-q}em)`;st.offsetHeight;st.style.transition='';el._pos[i]=q}})});
 }
 function rollTo(el,chars,instant){
-  el._t.textContent=chars.join('');let moving=false;
+  slotText(el,chars.join(''),el._spec);let moving=false;
   el._spec.forEach((s,i)=>{
     const st=el._st[i];if(!st)return;let k=Math.max(0,s.a.indexOf(chars[i]));
     if(s.cyc){const n=s.a.length,cur=el._pos[i];if(cur===null||instant)k+=n;else{const b=cur-(((cur%n)+n)%n);let best=b+k;for(const c of [b+k-n,b+k+n])if(Math.abs(c-cur)<Math.abs(best-cur))best=c;k=best}}
@@ -1524,8 +1533,24 @@ function mkOdo(el,signed){
   const dg=a=>`<span class="dg"><span class="ph">0</span><i>${strip(a)}</i></span>`;
   el.innerHTML=(signed?dg([' ','+',MINUS,'±']):'')+dg([' ',...DIG.slice(1),' '])+dg([...DIG,'0'])+'<span class="fx">.</span>'+dg([...DIG,'0'])+'<span class="rl-t" aria-hidden="true"></span>';
   el._t=el.querySelector('.rl-t');
-  el._s=[...el.querySelectorAll('i')];
-  if(signed){el._s[0].style.transition='transform .35s cubic-bezier(.45,0,.2,1)';el._z=el._s[1].firstChild}
+  el._s=[...el.querySelectorAll('i')];el._d=el._s.map(i=>i.parentNode);el._wv=[];
+  el._a=[...(signed?[[' ','+',MINUS,'±']]:[]),[' ',...DIG.slice(1),' '],[...DIG,'0'],[...DIG,'0']];
+  if(signed){el._s[0].style.transition='transform .35s cubic-bezier(.45,0,.2,1)';el._d[0].style.transition='width .35s cubic-bezier(.45,0,.2,1)';el._z=el._s[1].firstChild}
+}
+/* the figures are set proportionally: each slot is as wide as the glyph it shows (a blank, none), and
+   between two glyphs mid-roll, the blend of their widths, so the settled text lands where the reel stood */
+function odoW(el,c){
+  if(c===' ')return 0;
+  if(!el._wm){const t=document.createElement('span'),cs='0123456789+'+MINUS+'±';t.style.cssText='position:absolute;visibility:hidden;white-space:pre;font-kerning:none';
+    t.innerHTML=[...cs].map(c=>`<span style="display:inline-block">${c}</span>`).join('');el.appendChild(t);
+    const fs=parseFloat(getComputedStyle(el).fontSize)||1;el._wm={};[...t.children].forEach((e,i)=>{el._wm[cs[i]]=e.getBoundingClientRect().width/fs});t.remove()}
+  return el._wm[c]??el._wm['0'];
+}
+function odoFit(el,i,x){
+  /* a signed figure's tens strip shows its sign in the blank at the head (odoSet's el._z) */
+  const a=el._a[i],q=n=>odoW(el,el._sg&&i===1&&n<=0?el._g||' ':a[Math.max(0,Math.min(a.length-1,n))]);
+  const lo=Math.floor(x),f=x-lo,w=(q(lo)*(1-f)+q(lo+1)*f).toFixed(4)+'em';
+  if(el._wv[i]!==w){el._d[i].style.width=w;el._wv[i]=w}
 }
 const sm=x=>x*x*(3-2*x);
 function odoSet(el,w,pm=false){
@@ -1534,6 +1559,7 @@ function odoSet(el,w,pm=false){
     if(el._g!==g){el._z.textContent=g===' '?' ':g;el._g=g}
     if(el._k!==lead){s[0].style.transform=`translateY(${-lead}em)`;el._k=lead}}
   s[o].style.transform=`translateY(${-tp}em)`;s[o+1].style.transform=`translateY(${-(u%10+c1)}em)`;s[o+2].style.transform=`translateY(${-p0}em)`;
+  if(o)odoFit(el,0,el._k);odoFit(el,o,tp);odoFit(el,o+1,u%10+c1);odoFit(el,o+2,p0);
   const sign=o?(pm?'±':a<.5?'':w<0?MINUS:'+'):'';
   el._t.textContent=sign+(a/10).toFixed(1);restText(el);
 }
@@ -1591,9 +1617,9 @@ function applyGroupEstimates(label=heroGroup){
   syncHeroEstimates();
 }
 let ciMode=false;
-const curW={},curLo={},curHi={},curHalf={};
+const curW={},curLo={},curHi={},curHalf={},curTh={};
 function renderW(snap=false){
-  PK.forEach(k=>{const w=curW[k],th=THEN[k],lo=curLo[k],hi=curHi[k],half=snap?Math.round(curHalf[k]):curHalf[k],r=rowOf[k];
+  PK.forEach(k=>{const w=curW[k],th=curTh[k],lo=curLo[k],hi=curHi[k],half=snap?Math.round(curHalf[k]):curHalf[k],r=rowOf[k];
     const left=ciMode?lo:Math.min(w,th),width=ciMode?hi-lo:Math.abs(w-th);
     odoSet(RV[k],w);odoSet(DV[k],ciMode?half:w-th,ciMode);
     DS[k].textContent=ciMode?`±${f1(half/10)} percentage points, 95% credible interval`:sgn((w-th)/10)+' since 2025';
@@ -1615,23 +1641,26 @@ function paintWhiskMode(){
 modeBtn.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true)});
 const nowDate=$('#now-date');
 function setDate(j){nowDate.textContent=j===0?'the 2025 election':fdate(G[j])}
-function setWeek(j,instant){
-  const R=ranks(j),order=[...PK].sort((a,b)=>TEN[b][j]-TEN[a][j]||EST[b][j].m-EST[a][j].m),dom=[...pv.children],rh=dom[0].offsetHeight;
+/* rows in the order of the figures they show: mid-glide, two rows swap as their figures cross */
+const orderOf=(j,W)=>[...PK].sort((a,b)=>(W?W[b]-W[a]:TEN[b][j]-TEN[a][j])||EST[b][j].m-EST[a][j].m);
+function placeRows(order){const dom=[...pv.children],rh=dom[0].offsetHeight;PK.forEach(k=>{rowOf[k].style.transform=`translateY(${(order.indexOf(k)-dom.indexOf(rowOf[k]))*rh}px)`})}
+function setWeek(j,instant,W){
+  const R=ranks(j),order=orderOf(j,W);
   PK.forEach(k=>{const r=rowOf[k],v=TEN[k][j]/10;
     rollTo(RK[k],[R[k].eq?'=':' ',String(R[k].r)],instant);
     $('.pn .sr',r).textContent=`ranked ${R[k].eq?'equal ':''}${R[k].r}: `;$('.pval .sr',r).textContent=f1(v)+'%';
-    r.style.transform=`translateY(${(order.indexOf(k)-dom.indexOf(r))*rh}px)`;
   });
-  setDate(j);return order;
+  placeRows(order);setDate(j);return order;
 }
 function settle(j){pv.classList.add('still');const order=setWeek(j,true);order.forEach(k=>{pv.appendChild(rowOf[k]);rowOf[k].style.transform=''});pv.offsetHeight;pv.classList.remove('still')}
-PK.forEach(k=>{curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
+PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][LAST];curLo[k]=LOW[k][LAST];curHi[k]=HIGH[k][LAST];curHalf[k]=HALF[k][LAST]});paintWhiskMode();renderW(true);settle(LAST);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{PK.forEach(k=>{RV[k]._wm=DV[k]._wm=null});renderW(true)});
 const rpBtn=$('#replay'),STEP=reduce?120:200;let rpRaf=0;
 function tweenTo(j,ms,then){
-  const fromW={...curW},fromLo={...curLo},fromHi={...curHi},fromHalf={...curHalf},e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
-  setWeek(j);
-  if(!ms){PK.forEach(k=>{curW[k]=TEN[k][j];curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]});renderW(true);then&&then();return}
-  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
+  const fromW={...curW},fromLo={...curLo},fromHi={...curHi},fromHalf={...curHalf},fromTh={...curTh},e3=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let t0=null;
+  setWeek(j,false,ms?curW:null);let ord=orderOf(j,curW).join();
+  if(!ms){PK.forEach(k=>{curTh[k]=THEN[k];curW[k]=TEN[k][j];curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]});renderW(true);then&&then();return}
+  const f=ts=>{if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/ms),e=e3(t);PK.forEach(k=>{curTh[k]=fromTh[k]+(THEN[k]-fromTh[k])*e;curW[k]=fromW[k]+(TEN[k][j]-fromW[k])*e;curLo[k]=fromLo[k]+(LOW[k][j]-fromLo[k])*e;curHi[k]=fromHi[k]+(HIGH[k][j]-fromHi[k])*e;curHalf[k]=fromHalf[k]+(HALF[k][j]-fromHalf[k])*e});renderW();const o=orderOf(j,t<1?curW:null);if(o.join()!==ord){ord=o.join();placeRows(o)}if(t<1)rpRaf=requestAnimationFrame(f);else then&&then()};
   rpRaf=requestAnimationFrame(f);
 }
 /* the sky's lines: weeks run left to right across the whole sky, drawn at the pace the figures roll */
@@ -1936,7 +1965,7 @@ function afterGrp(){
 grpSel.addEventListener('change',()=>{GRP=grpSel.value;if(GRP&&!GROUPS)loadGroups().then(()=>{indexGroups();afterGrp()});afterGrp()});
 grpHeroSel.addEventListener('change',()=>{
   heroGroup=grpHeroSel.value;
-  const paint=()=>{applyGroupEstimates();tweenTo(LAST,0);settle(LAST)};
+  const paint=()=>{cancelAnimationFrame(rpRaf);pv.classList.add('live');applyGroupEstimates();tweenTo(LAST,reduce?0:650,finish)};
   if(heroGroup&&!GROUPS)loadGroups().then(()=>{indexGroups();paint()});paint();
 });
 filterSelect({select:grpSel,label:"Subpopulation"});
@@ -2188,7 +2217,8 @@ const PKEY='dawn-panel:'+location.pathname;
  if(!location.hash)scrollTo(0,k>0&&panels[k]?panels[k].offsetTop:0);}
 addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt()))}catch(e){}});
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
-paintNow();root.classList.remove('wait');
+paintNow();
+{const show=()=>root.classList.remove('wait');if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 /*@end nav*/
 }

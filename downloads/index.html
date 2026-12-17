@@ -155,6 +155,14 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
 .rl-t{position:absolute;inset:0;opacity:0;white-space:pre;text-align:inherit;-webkit-user-select:text;user-select:text}
 .rl.rest .rl-t{opacity:1}
+/* Commissioner's subset has no tabular figures, so a roll's settled text keeps the reel's slots: each character
+   centred in a box as wide as the slot's placeholder, or it would shift as it settles (the odometers fit
+   their slots to the glyphs instead, mkOdo) */
+.odo .rl-t{font-kerning:none}
+.rl-t .c{position:relative;display:inline-block;font-weight:inherit}
+.rl-t .c::before{content:attr(data-ph);visibility:hidden}
+.rl-t .c i{position:absolute;left:0;right:0;top:0;font-style:normal;text-align:center}
+.rl-t .c.l i{text-align:left}
 .rl.rest .dg,.rl.rest .fx{opacity:0}
 .rl .fx{display:inline-block}
 .rl .dg{position:relative;display:inline-block;clip-path:inset(-.06em 0);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
@@ -839,7 +847,8 @@ const PKEY='dawn-panel:'+location.pathname;
  if(!location.hash)scrollTo(0,k>0&&panels[k]?panels[k].offsetTop:0);}
 addEventListener('pagehide',()=>{try{sessionStorage.setItem(PKEY,String(panelAt()))}catch(e){}});
 /* the figures are in now, so the sun's clearance under them is final: place it, then show the page */
-paintNow();root.classList.remove('wait');
+paintNow();
+{const show=()=>root.classList.remove('wait');if(document.fonts&&document.fonts.load)Promise.race([document.fonts.load('600 40px Commissioner'),new Promise(r=>setTimeout(r,700))]).then(show,show);else show()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(paintNow);
 
 /* ---------- the downloads ---------- */
