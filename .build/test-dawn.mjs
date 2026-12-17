@@ -918,7 +918,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const ph = fs.readFileSync(r.polls, "utf8");
   ok(!/\{\{[A-Za-z]+\}\}/.test(ph), "every polls-page placeholder filled");
   ok(ph.includes("<h1>Federal opinion polls</h1>"), "the polls-page heading survives regeneration");
-  ok(ph.includes('<p class="dek"><span id="poll-action">Click</span> a poll for details.</p>'), "the polls-page dek survives regeneration");
+  ok(ph.includes('<p class="dek"><span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.</p>'), "the polls-page dek, with its inline term filter, survives regeneration");
   ok(ph.includes("@media(max-width:40em){.ctl .search{flex:1 0 100%;max-width:none}.ctl .pick .pl{display:none}}"), "phone search is full-width above the compact pollster and date filters");
   const effFor = vm.runInNewContext(ph.slice(ph.indexOf("const effTxt="), ph.indexOf("const tabs=")) + ";effTxt", {});
   eq(effFor({ se: null, eb: "TBC" }), "eff. TBC", "the row marks a pending effective sample TBC");

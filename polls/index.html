@@ -110,6 +110,16 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .vote-flip:hover .vote-label{text-decoration:underline;text-underline-offset:3px}
 .vote-flip:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 .fopt[hidden],#vote-mode[hidden]{display:none}
+.dek-pick{position:relative;display:inline-block;white-space:nowrap}
+.dek-pick .fd-trigger{position:relative;display:inline-flex;align-items:baseline;gap:3px;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.dek-pick .fd-trigger:hover{background:none}
+.dek-pick .fd-trigger:hover .fd-chev,.dek-pick .fd-trigger[aria-expanded="true"] .fd-chev{color:var(--ink)}
+.dek-pick .fd-trigger:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+/* a 44px tap target round the inline words */
+.dek-pick .fd-trigger::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.dek-pick .fd-text{overflow:visible;line-height:inherit}
+.dek-pick .fd-chev{width:14px;height:14px;align-self:center;color:var(--mute)}
+.dek-pick .fd-pop{min-width:9rem;font-weight:400}
 .fdek{font-size:14.5px;color:var(--ink2);margin:10px 0 0;max-width:70ch}
 .f{white-space:nowrap;font-size:14.5px}
 .f>i{font-style:normal;color:var(--mute);font-size:12.5px;margin-right:4px}
@@ -388,7 +398,7 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
     <header class="hd">
       <nav class="sub" aria-label="Polls"><a href="./" aria-current="page">All polls</a><a href="../next/">Next expected</a></nav>
       <h1>Federal opinion polls</h1>
-      <p class="dek"><span id="poll-action">Click</span> a poll for details.</p>
+      <p class="dek"><span id="cycle-for">For the</span> <span class="dek-pick" id="cycle-pick"><select id="cycle" aria-label="Election cycle"></select></span>. <span id="poll-action">Click</span> a poll for details.</p>
     </header>
     <div class="tabs" role="tablist" aria-label="Facet" id="tabs"></div>
     <p class="fdek" id="fdek" hidden></p>
@@ -396,7 +406,6 @@ body[data-f=demographics] .headings th:not(.measure-head),body[data-f=demographi
       <label class="search"><span class="sr">Search</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a pollster, a date or a figure" autocomplete="off" enterkeyhint="search"></label>
       <label class="pick"><span class="pl">Take&nbsp;</span><select id="house"></select></label>
       <div class="pick"><span class="pl">Sort by&nbsp;</span><select id="sort" aria-label="Sort by"><option value="publication">publication date</option><option value="fieldwork">fieldwork date</option></select></div>
-      <div class="pick" id="cycle-pick"><span class="pl">For&nbsp;</span><select id="cycle" aria-label="Election cycle"></select></div>
       <div class="rival-pick fopt" data-for="twopp" hidden>Labor v <button type="button" class="rival-toggle" id="rival" role="switch" aria-label="Labor versus One Nation" aria-checked="false" data-r="lnp">Coalition</button></div>
       <div class="seg fopt" role="radiogroup" aria-label="Two-party basis" data-for="twopp"><button type="button" role="radio" aria-checked="true" data-b="imp">Implied</button><button type="button" role="radio" aria-checked="false" data-b="pub">Published</button></div>
       <label class="pick fopt" data-for="demographics"><span class="pl">Split by&nbsp;</span><span class="sr">Split by</span><select id="split"></select></label>
@@ -564,7 +573,7 @@ const typographicText=s=>String(s==null?'':s)
 const pm=m=>m==null||!isFinite(m)||m<=0?'':`<em>±${m.toFixed(1)}</em>`;
 const POLLS=DATA.polls,CONF=DATA.conf,CYCLE_TERMS=DATA.cycleTerms||[];
 let CYCLE='current',HISTORY=[],historyError=false,historyToken=0;
-const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle'),cycleMedia=matchMedia('(max-width:40em)');
+const HISTORY_CACHE=new Map(),cycleSelect=$('#cycle');
 function cycleOptions(){
   const past=CYCLE_TERMS.map((c,i)=>({c,next:CYCLE_TERMS[i+1]})).filter(x=>!x.c.current)
     .map(({c,next})=>({id:String(c.year),label:String(next.year)})).reverse();
@@ -572,8 +581,14 @@ function cycleOptions(){
 }
 function cycleWording(){
   const current=cycleSelect.querySelector('option[value="current"]'),all=cycleSelect.querySelector('option[value="all"]');
-  if(current)current.textContent=String(DATA.nextElectionYear||2028);
-  if(all)all.textContent='all';
+  if(current)current.textContent='Next';
+  if(all)all.textContent='All';
+}
+/* the term filter reads as part of the dek's sentence: "For the next federal election", "For the 2025 federal election", "For all federal elections" */
+function cyclePhrase(){
+  const v=cycleSelect.value,o=cycleSelect.querySelector(`option[value="${v}"]`);
+  $('#cycle-for').textContent=v==='all'?'For':'For the';
+  return v==='current'?'next federal election':v==='all'?'all federal elections':(o?o.textContent:v)+' federal election';
 }
 function fillCycles(){
   cycleSelect.innerHTML=cycleOptions().map(o=>`<option value="${o.id}">${o.label}</option>`).join('');
@@ -1481,17 +1496,15 @@ function arrive(){
 const want=new URLSearchParams(location.search).get('facet');
 if(want&&FACETS[want]){F=want;$$('button',tabs).forEach(x=>x.setAttribute('aria-selected',String(x.dataset.f===F)))}
 fillCycles();
-const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle"});
+const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$('#cycle-pick'),summary:cyclePhrase});
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
-function orderCycleControls(){
-  const cyclePick=$('#cycle-pick'),datePick=sortSelect.closest('.pick');
-  if(cycleMedia.matches)cyclePick.parentNode.insertBefore(cyclePick,datePick);
-  else cyclePick.parentNode.insertBefore(datePick,cyclePick);
-}
-orderCycleControls();
-cycleMedia.addEventListener('change',()=>{cycleWording();cycleFilter.refresh();orderCycleControls()});
+
 filterSelect({select:sel,label:"Pollster"});
-filterSelect({select:sortSelect,label:"Sort by"});
+/* where the "Sort by" label is hidden (phones), the closed menu reads "Sorted by …"; the open menu keeps the bare choices */
+const sortCompact=matchMedia('(max-width:40em)');
+const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','Sorted by '+t);return sortCompact.matches?'Sorted by '+t:t};
+let sortFilter=null;sortFilter=filterSelect({select:sortSelect,label:"Sort by",summary:sortPhrase});sortFilter.refresh();
+sortCompact.addEventListener('change',()=>sortFilter.refresh());
 filterSelect({select:offcutSel,label:"Split by other"});
 filterSelect({select:splitSel,label:"Demographic split"});
 fillHouses();render();arrive();addEventListener('hashchange',arrive);

@@ -201,8 +201,8 @@ assert.equal(latestMorgan.undecided, 6.5, "the latest Roy Morgan row carries the
 const rdAsset = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/d1a1d215-370c-4ebc-878b-7eeea9ad8102.js"), "utf8");
 assert(rdAsset.includes('case "und":'), "the current table has an undecided sort key");
 assert(jsx.includes('th("Und", "und"'), "the current Und heading is clickable");
-assert(dawnPolls.includes('<span class="pl">For&nbsp;</span><select id="cycle"'), "Dawn keeps the cycle selector in the existing pill family");
-assert(dawnPolls.includes("current.textContent=String(DATA.nextElectionYear||2028)"), "Dawn's compact cycle label is 2028");
+assert(dawnPolls.includes("root:$('#cycle-pick'),summary:cyclePhrase"), "the term filter reads as a phrase in the dek, not a control-row pill");
+assert(dawnPolls.includes("current.textContent='Next'"), "the menu names the current term Next");
 assert(dawnPolls.includes("data-sort=\"${key}\""), "Dawn table headers sort on click");
 
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -287,8 +287,10 @@ try {
 
   await page.goto(`http://127.0.0.1:${port}/polls/`, { waitUntil: "networkidle0", timeout: 90000 });
   await page.waitForSelector("#cycle-pick .fd-text");
-  assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2028", "Dawn’s wide current label is For 2028");
-  assert.equal(await page.$eval("#cycle-pick .pl", (e) => e.textContent.trim()), "For");
+  assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "next federal election", "the current term reads as the next federal election");
+  assert.equal(await page.$eval("#cycle-for", (e) => e.textContent), "For the");
+  assert(await page.$eval(".dek", (e) => e.contains(document.querySelector("#cycle-pick"))), "the term filter sits in the dek's sentence");
+  assert.equal(await page.$eval("#cycle option[value=current]", (o) => o.textContent), "Next", "the menu names the current term Next");
   assert.deepEqual(await page.$$eval("#cycle option", (os) => os.slice(0, 4).map((o) => o.value)), ["current", "2022", "2019", "2016"]);
   assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
@@ -303,8 +305,9 @@ try {
     await page.$$eval("#list button[data-sort]", (bs, wanted) => { const b = bs.find((x) => x.dataset.sort === wanted); if (b) b.click(); return; }, key);
   }
   await page.select("#cycle", "2022");
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025" && !document.querySelector("#list").textContent.includes("Loading historical"));
-  assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2025", "an older cycle is labelled by the election that ended it");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2025 federal election" && !document.querySelector("#list").textContent.includes("Loading historical"));
+  assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "2025 federal election", "an older cycle is labelled by the election that ended it");
+  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim().replace(/ Click| Tap/, " X")), "For the 2025 federal election. X a poll for details.");
   const pastFacets = await page.$$eval("#tabs button", (bs) => bs.map((b) => b.dataset.f));
   for (const f of ["primary", "twopp", "leaders", "direction", "demographics", "confidence"]) assert(pastFacets.includes(f), `2022–25 has its ${f} facet`);
   assert(!pastFacets.includes("issues"), "current-vocabulary issues are not grafted onto older releases");
@@ -374,7 +377,7 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelector("#list").textContent.includes("May 2022"), { timeout: 5000 });
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.textContent.includes("Newspoll-YouGov") && r.textContent.includes("eff. 1,505"))), true, "the May 2022 Newspoll uses its own methodology's effective n");
   await page.select("#cycle", "all");
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "all federal elections" && document.querySelector("#cycle-for").textContent === "For" && document.querySelector("#list .headings")?.textContent.includes("Democrats") && document.querySelector("#list .headings")?.textContent.includes("DLP") && document.querySelector("#list").textContent.includes("December 2026"));
   assert.equal(await page.$eval("#list", (e) => e.textContent.includes("December 2026")), true, "all includes the current term as well as historical terms");
   assert.match(await page.$eval("#count", (e) => e.textContent), /^\d{1,3}(?:,\d{3})+ polls with primary votes$/, "the all-view count uses thousands separators");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
@@ -426,17 +429,19 @@ try {
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   await page.select("#house", "");
   await page.setViewport({ width: 390, height: 850 });
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028", "Dawn’s compact current label is 2028");
+  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "next federal election", "the compact current label is the same phrase");
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
-  const controlOrder = () => page.$$eval(".ctl .pick select", (selects) => selects.slice(0, 3).map((s) => s.id));
-  await page.waitForFunction(() => [...document.querySelectorAll(".ctl .pick select")].slice(0, 3).map((s) => s.id).join(",") === "house,cycle,sort");
-  assert.deepEqual(await controlOrder(), ["house", "cycle", "sort"], "compact ordering is pollster, election cycle, publication basis");
-  assert.equal(await page.$eval("#cycle", (s) => s.value), "current", "the compact reorder preserves the cycle");
-  assert.equal(await page.$eval("#sort", (s) => s.value), "fieldwork", "the compact reorder preserves the already-selected publication basis");
+  assert(await page.$eval("#cycle-pick .fd-trigger", (b) => { const r = b.getBoundingClientRect(), a = getComputedStyle(b, "::before"); return parseFloat(a.height) >= 44 && r.width > 0; }), "the inline term filter keeps a 44px tap target");
+  assert.deepEqual(await page.$$eval(".ctl .pick select", (selects) => selects.slice(0, 2).map((s) => s.id)), ["house", "sort"], "the controls row keeps pollster then publication basis");
+  assert.equal(await page.$eval("#sort", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Sorted by fieldwork date", "on phones the closed sort menu says Sorted by");
+  assert(await page.$eval("#sort", (s) => { const t = s.closest(".pick").querySelector(".fd-text"); return t.scrollWidth <= t.clientWidth + 1; }), "the phone sort label fits on one line");
+  await page.setViewport({ width: 360, height: 800 });
+  assert(await page.$eval("#sort", (s) => { const t = s.closest(".pick").querySelector(".fd-text"); return t.scrollWidth <= t.clientWidth + 1 && t.getBoundingClientRect().height < 30; }), "the phone sort label fits on one line at 360px");
+  await page.setViewport({ width: 390, height: 850 });
+  assert.equal(await page.$eval("#cycle", (s) => s.value), "current", "a resize keeps the cycle");
+  assert.equal(await page.$eval("#sort", (s) => s.value), "fieldwork", "a resize keeps the already-selected publication basis");
   await page.setViewport({ width: 1280, height: 850 });
-  await page.waitForFunction(() => document.querySelector("#cycle-pick .fd-text").textContent === "2028");
-  await page.waitForFunction(() => [...document.querySelectorAll(".ctl .pick select")].slice(0, 3).map((s) => s.id).join(",") === "house,sort,cycle");
-  assert.deepEqual(await controlOrder(), ["house", "sort", "cycle"], "wide order is unchanged");
+  await page.waitForFunction(() => document.querySelector("#sort").closest(".pick").querySelector(".fd-text").textContent === "fieldwork date", "wide screens keep the bare choice beside the visible Sort by label");
   const pointerMode = async (mode) => {
     await page.evaluateOnNewDocument((kind) => {
       const original = window.matchMedia;
@@ -447,11 +452,11 @@ try {
     await page.reload({ waitUntil: "networkidle0" });
   };
   await pointerMode("fine");
-  assert.equal(await page.$eval(".dek", (e) => e.textContent.trim()), "Click a poll for details.");
+  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim()), "For the next federal election. Click a poll for details.");
   await pointerMode("coarse");
-  assert.equal(await page.$eval(".dek", (e) => e.textContent.trim()), "Tap a poll for details.");
+  assert.equal(await page.$eval(".dek", (e) => e.textContent.replace(/\s+/g, " ").trim()), "For the next federal election. Tap a poll for details.");
   assert.deepEqual(errors, [], "no page errors during cycle switches, sorting and details");
-  console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, 2028 labels on both layouts, and sortable figures on both sites`);
+  console.log(`PASS: historical All-polls cycle selectors, ${emitted.length} source rows, inline term phrase on both layouts, and sortable figures on both sites`);
 } finally {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
