@@ -377,8 +377,8 @@ function cycleOptions(){
 }
 function cycleWording(){
   const current=cycleSelect.querySelector('option[value="current"]'),all=cycleSelect.querySelector('option[value="all"]');
-  if(current)current.textContent='Next';
-  if(all)all.textContent='All';
+  if(current)current.textContent='next';
+  if(all)all.textContent='all';
 }
 /* the term filter reads as part of the dek's sentence: "For the next federal election", "For the 2025 federal election", "For all federal elections" */
 function cyclePhrase(){
@@ -1081,9 +1081,9 @@ const cycleFilter=filterSelect({select:cycleSelect,label:"Election cycle",root:$
 cycleSelect.addEventListener('change',()=>chooseCycle(cycleSelect.value));
 
 filterSelect({select:sel,label:"Pollster"});
-/* where the "Sort by" label is hidden (phones), the closed menu reads "Sorted by …"; the open menu keeps the bare choices */
+/* where the "Sort by" label is hidden (phones), the closed menu reads "sorted by …"; the open menu keeps the bare choices */
 const sortCompact=matchMedia('(max-width:40em)');
-const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','Sorted by '+t);return sortCompact.matches?'Sorted by '+t:t};
+const sortPhrase=()=>{const o=sortSelect.selectedOptions[0],t=o?o.textContent:'';if(sortFilter)sortFilter.trigger.setAttribute('aria-label','sorted by '+t);return sortCompact.matches?'sorted by '+t:t};
 let sortFilter=null;sortFilter=filterSelect({select:sortSelect,label:"Sort by",summary:sortPhrase});sortFilter.refresh();
 sortCompact.addEventListener('change',()=>sortFilter.refresh());
 filterSelect({select:offcutSel,label:"Split by other"});

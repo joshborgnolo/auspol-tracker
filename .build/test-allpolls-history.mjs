@@ -202,7 +202,7 @@ const rdAsset = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/d1a1d2
 assert(rdAsset.includes('case "und":'), "the current table has an undecided sort key");
 assert(jsx.includes('th("Und", "und"'), "the current Und heading is clickable");
 assert(dawnPolls.includes("root:$('#cycle-pick'),summary:cyclePhrase"), "the term filter reads as a phrase in the dek, not a control-row pill");
-assert(dawnPolls.includes("current.textContent='Next'"), "the menu names the current term Next");
+assert(dawnPolls.includes("current.textContent='next'"), "the menu names the current term next");
 assert(dawnPolls.includes("data-sort=\"${key}\""), "Dawn table headers sort on click");
 
 const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
@@ -290,7 +290,7 @@ try {
   assert.equal(await page.$eval("#cycle-pick .fd-text", (e) => e.textContent), "next federal election", "the current term reads as the next federal election");
   assert.equal(await page.$eval("#cycle-for", (e) => e.textContent), "For the");
   assert(await page.$eval(".dek", (e) => e.contains(document.querySelector("#cycle-pick"))), "the term filter sits in the dek's sentence");
-  assert.equal(await page.$eval("#cycle option[value=current]", (o) => o.textContent), "Next", "the menu names the current term Next");
+  assert.equal(await page.$eval("#cycle option[value=current]", (o) => o.textContent), "next", "the menu names the current term next");
   assert.deepEqual(await page.$$eval("#cycle option", (os) => os.slice(0, 4).map((o) => o.value)), ["current", "2022", "2019", "2016"]);
   assert(await page.$$eval("#cycle option", (os) => os.some((o) => o.textContent === "2025")), "2025 is a visible election-cycle option");
   assert(await page.$$eval("#tabs button", (bs) => bs.length > 2), "Dawn’s current term keeps every facet");
@@ -433,7 +433,7 @@ try {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "Dawn’s compact cycle controls do not overflow");
   assert(await page.$eval("#cycle-pick .fd-trigger", (b) => { const r = b.getBoundingClientRect(), a = getComputedStyle(b, "::before"); return parseFloat(a.height) >= 44 && r.width > 0; }), "the inline term filter keeps a 44px tap target");
   assert.deepEqual(await page.$$eval(".ctl .pick select", (selects) => selects.slice(0, 2).map((s) => s.id)), ["house", "sort"], "the controls row keeps pollster then publication basis");
-  assert.equal(await page.$eval("#sort", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "Sorted by fieldwork date", "on phones the closed sort menu says Sorted by");
+  assert.equal(await page.$eval("#sort", (s) => s.closest(".pick").querySelector(".fd-text").textContent), "sorted by fieldwork date", "on phones the closed sort menu says sorted by");
   assert(await page.$eval("#sort", (s) => { const t = s.closest(".pick").querySelector(".fd-text"); return t.scrollWidth <= t.clientWidth + 1; }), "the phone sort label fits on one line");
   await page.setViewport({ width: 360, height: 800 });
   assert(await page.$eval("#sort", (s) => { const t = s.closest(".pick").querySelector(".fd-text"); return t.scrollWidth <= t.clientWidth + 1 && t.getBoundingClientRect().height < 30; }), "the phone sort label fits on one line at 360px");
