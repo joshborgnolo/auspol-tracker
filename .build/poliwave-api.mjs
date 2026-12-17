@@ -47,8 +47,10 @@ export function readPoliwaveProjection(payload) {
     if ((typeof value === "string" && value.trim()) || (typeof value === "number" && Number.isFinite(value))) continue;
     throw new Error(`Poliwave: version.${field} missing`);
   }
-  if (typeof projection.attribution !== "string" || !projection.attribution.trim()) throw new Error("Poliwave: attribution required");
-  if (typeof projection.page !== "string" || !projection.page.startsWith("https://www.poliwave.com/")) throw new Error("Poliwave: source page link required");
+  const attribution = projection.attribution || payload.attribution;
+  if (typeof attribution !== "string" || !attribution.trim()) throw new Error(`Poliwave: attribution required (${typeof attribution})`);
+  const page = projection.page || payload.page;
+  if (typeof page !== "string" || !page.startsWith("https://www.poliwave.com/")) throw new Error(`Poliwave: source page link required (${typeof page})`);
 
   const headerRows = rows.map((row) => {
     const { mean, votePct, change, ...publicRow } = row;
@@ -78,7 +80,7 @@ export function readPoliwaveProjection(payload) {
 
   return {
     publishedAt: version.builtAt,
-    url: projection.page,
+    url: page,
     statistics,
     summary: {
       totalSeats, majority, leading, hasMajority, shortOfMajority,
@@ -89,8 +91,8 @@ export function readPoliwaveProjection(payload) {
       method: "licensed-api",
       license: "Authorised Poliwave projection API, headline totals only",
       endpoint: "https://www.poliwave.com/api/v1/projections/au/gen",
-      page: projection.page,
-      attribution: projection.attribution,
+      page,
+      attribution,
       builtAt: version.builtAt,
       version: version.version,
       modelBuild: version.modelBuild,

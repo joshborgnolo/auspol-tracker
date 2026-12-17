@@ -119,6 +119,15 @@ assert.equal(poliwaveProjection.summary.hasMajority, false);
 assert.equal(poliwaveProjection.summary.shortOfMajority, 9);
 assert.equal(poliwaveProjection.summary.anyMajorityPct, 62.25);
 
+const rootLevelFixture = structuredClone(apiFixture);
+rootLevelFixture.page = rootLevelFixture.projection.page;
+rootLevelFixture.attribution = rootLevelFixture.projection.attribution;
+delete rootLevelFixture.projection.page;
+delete rootLevelFixture.projection.attribution;
+const rootLevelProjection = readPoliwaveProjection(rootLevelFixture);
+assert.equal(rootLevelProjection.url, rootLevelFixture.page);
+assert.equal(rootLevelProjection.proof.attribution, rootLevelFixture.attribution);
+
 const codeOnlyFixture = structuredClone(apiFixture);
 delete codeOnlyFixture.projection.parties[2].name;
 delete codeOnlyFixture.projection.parties[3].name;
