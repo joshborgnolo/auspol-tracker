@@ -150,12 +150,14 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .wsw:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:2px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
-.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;transition:color .2s}
+.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* a 44px tap target round the small icon */
 .rp::before{content:"";position:absolute;inset:-13px}
-.rp:hover,.rp:focus-visible,.rp[aria-pressed=true]{color:#fff}
-.rp svg{width:12px;height:12px;display:block}
-.rp .i2,.rp[aria-pressed=true] .i1{display:none}
-.rp[aria-pressed=true] .i2{display:block}
+@media (hover:hover){.rp:hover{color:#fff}}
+.rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
+.rp svg{width:12px;height:12px;display:none}
+/* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
+.rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
 .pv{position:relative}
 .rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
@@ -185,6 +187,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .pr{align-items:baseline;padding:clamp(5px,1.05vh,12px) 0 clamp(6px,1.2vh,13px)}
 .pn{grid-area:1/1;font-size:clamp(15px,4.3vw,19px);font-weight:500;white-space:nowrap}
 .rk{display:inline-block;min-width:1.75em;font-weight:500;color:rgb(238 238 255/.62);font-variant-numeric:tabular-nums}
+.tip b.pm{font-weight:600}
 .pval{grid-area:1/2;text-align:right;font-weight:600;font-size:var(--fs);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pval small{font-size:.46em;font-weight:500;opacity:.72;margin-left:1px;letter-spacing:0}
 .pd{grid-area:1/3;text-align:right;font-size:clamp(14px,3.9vw,17px);font-weight:500;color:rgb(238 238 255/.82);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1035,11 +1038,15 @@ function winZoom(w,id){
 function winWords(w,grp){
   const [a,b]=winRange(w,grp),{hi}=REACH(grp),nowEnd=b>=hi-1/24;
   if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
-    return t.current?{head:'This term',sub:t.pm+', since '+s(t.e)}:{head:'The '+t.year+' term',sub:t.pm.replace(/ → /g,', then ')+', '+monthSpan(s(t.e),xMonth(t.b))}}
+    const pms=t.pm.split(' → '),names=pms.join(', then '),nh=pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
+    return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
   return {head:xMonth(a)+' to '+xMonth(b),sub:''};
 }
+/* a term's prime ministers, in their own party's colour, so the caption says who governed */
+const PM_ALP=new Set(['Scullin','Curtin','Forde','Chifley','Whitlam','Hawke','Keating','Rudd','Gillard','Albanese']);
+const pmName=n=>`<b class="pm" style="color:var(--${PM_ALP.has(n)?'alp':'lnp'})">${esc(n)}</b>`;
 const winActive=w=>w.kind==='term'?'term':w.kind==='all'?'all':(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
 const winBars=$$('[data-win]');
 const chev=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1338,7 +1345,7 @@ function chart(o){
     if(cls!=='idle'&&tip.scrollWidth>L.W+.5){tip.classList.add('tipfold');tip.style.maxWidth=L.W+'px'}
     const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
   }
-  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
+  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+(ww.subHtml||esc(ww.sub)):''}${md?' · '+esc(md):''}`,null,'idle')}
   function show(kind,i,quiet){
     mode=kind;cur=i;const {S,x,y,MT,PH,W,ML,MR,sg,eg}=L;let s='';
     if(kind==='stop'){

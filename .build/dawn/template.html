@@ -130,12 +130,14 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .wsw:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:2px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
-.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;transition:color .2s}
+.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* a 44px tap target round the small icon */
 .rp::before{content:"";position:absolute;inset:-13px}
-.rp:hover,.rp:focus-visible,.rp[aria-pressed=true]{color:#fff}
-.rp svg{width:12px;height:12px;display:block}
-.rp .i2,.rp[aria-pressed=true] .i1{display:none}
-.rp[aria-pressed=true] .i2{display:block}
+@media (hover:hover){.rp:hover{color:#fff}}
+.rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
+.rp svg{width:12px;height:12px;display:none}
+/* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
+.rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
 .pv{position:relative}
 .rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
@@ -165,6 +167,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .pr{align-items:baseline;padding:clamp(5px,1.05vh,12px) 0 clamp(6px,1.2vh,13px)}
 .pn{grid-area:1/1;font-size:clamp(15px,4.3vw,19px);font-weight:500;white-space:nowrap}
 .rk{display:inline-block;min-width:1.75em;font-weight:500;color:rgb(238 238 255/.62);font-variant-numeric:tabular-nums}
+.tip b.pm{font-weight:600}
 .pval{grid-area:1/2;text-align:right;font-weight:600;font-size:var(--fs);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pval small{font-size:.46em;font-weight:500;opacity:.72;margin-left:1px;letter-spacing:0}
 .pd{grid-area:1/3;text-align:right;font-size:clamp(14px,3.9vw,17px);font-weight:500;color:rgb(238 238 255/.82);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -498,7 +501,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <p class="now-d">Estimated first preferences at <span id="now-date">{{asOf}}</span>. <span id="now-latest">{{latestPoll}}</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="pv-h"><button type="button" class="wsw" id="whisk-sw" aria-label="Whiskers show change this term. Show 95% credible intervals instead" title="Switch to 95% credible intervals"><span id="wsw-t">Change this term</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10m-3-3 3 3-3 3M15 13H5m3-3-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
-    <div class="pv-f"><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
+    <div class="pv-f"><button type="button" class="rp" id="replay" data-st="idle" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect x="9.2" y="3.5" width="2.8" height="9" rx="1" fill="currentColor"/></svg><svg class="i3" viewBox="0 0 16 16"><path d="M5 3.4v9.2a.6.6 0 0 0 .9.5l7.3-4.6a.6.6 0 0 0 0-1L5.9 2.9a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button></div>
   </div>
   <aside class="hz" id="hz" aria-label="What polls this far out say" hidden>
     <p><b id="hz-lead"></b> <span id="hz-body"></span></p>
@@ -793,11 +796,15 @@ function winZoom(w,id){
 function winWords(w,grp){
   const [a,b]=winRange(w,grp),{hi}=REACH(grp),nowEnd=b>=hi-1/24;
   if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
-    return t.current?{head:'This term',sub:t.pm+', since '+s(t.e)}:{head:'The '+t.year+' term',sub:t.pm.replace(/ → /g,', then ')+', '+monthSpan(s(t.e),xMonth(t.b))}}
+    const pms=t.pm.split(' → '),names=pms.join(', then '),nh=pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
+    return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
   return {head:xMonth(a)+' to '+xMonth(b),sub:''};
 }
+/* a term's prime ministers, in their own party's colour, so the caption says who governed */
+const PM_ALP=new Set(['Scullin','Curtin','Forde','Chifley','Whitlam','Hawke','Keating','Rudd','Gillard','Albanese']);
+const pmName=n=>`<b class="pm" style="color:var(--${PM_ALP.has(n)?'alp':'lnp'})">${esc(n)}</b>`;
 const winActive=w=>w.kind==='term'?'term':w.kind==='all'?'all':(SPANS.find(s=>s.years&&Math.abs(s.years-w.years)<1e-6)||{}).id;
 const winBars=$$('[data-win]');
 const chev=d=>`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1081,7 +1088,7 @@ function chart(o){
     if(cls!=='idle'&&tip.scrollWidth>L.W+.5){tip.classList.add('tipfold');tip.style.maxWidth=L.W+'px'}
     const w=Math.min(tip.offsetWidth,L.W);tip.style.left=P1(cx==null?L.ML:Math.max(0,Math.min(L.W-w,cx-w/2)))+'px';
   }
-  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+esc(ww.sub):''}${md?' · '+esc(md):''}`,null,'idle')}
+  function idle(){if(!L)return;if(o.use)o.use();const ww=o.words?o.words():winWords(WIN),md=o.mode?o.mode():'';setTip(`${esc(ww.head)}${ww.sub?' · '+(ww.subHtml||esc(ww.sub)):''}${md?' · '+esc(md):''}`,null,'idle')}
   function show(kind,i,quiet){
     mode=kind;cur=i;const {S,x,y,MT,PH,W,ML,MR,sg,eg}=L;let s='';
     if(kind==='stop'){
@@ -1693,25 +1700,29 @@ function bgDraw(fi){
 function bgStart(){clearTimeout(bgT);bgSize();PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'});BGL.classList.add('on')}
 /* the finished lines hold a moment, then fade into the sky */
 function bgEnd(){clearTimeout(bgT);bgT=setTimeout(()=>{BGL.classList.remove('on');bgT=setTimeout(()=>PK.forEach(k=>{bgP[k].removeAttribute('d');bgB[k].removeAttribute('d');bgC[k].style.display='none'}),1400)},1800)}
-function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;bgEnd();rpBtn.setAttribute('aria-pressed','false');rpBtn.setAttribute('aria-label','Replay week by week since the 2025 election');paintNow()}
-function stopReplay(){cancelAnimationFrame(rpRaf);tweenTo(LAST,reduce?0:700,finish)}
+/* the replay plays, pauses on a tap where it stands (mid-week included) and resumes from there; the icon
+   swaps on the tap itself. rpPos is how far through the weeks it has played (0 to 1). */
+let rpPaused=false,rpIntro=false,rpPos=0,rpF0=0;
+function rpState(st){rpBtn.dataset.st=st;rpBtn.setAttribute('aria-pressed',st==='play'?'true':'false');rpBtn.setAttribute('aria-label',st==='play'?'Pause the replay':st==='pause'?'Resume the replay':'Replay week by week since the 2025 election')}
+function finish(){pv.classList.remove('live');settle(LAST);renderW(true);rpOn=false;rpPaused=false;rpIntro=false;rpPos=0;bgEnd();rpState('idle');paintNow()}
+function rpRun(){
+  const T=LAST*STEP;let t0=null,last=-1;
+  const step=ts=>{
+    if(t0===null)t0=ts-rpPos*T;const t=Math.min(1,(ts-t0)/T),fi=t*LAST,i0=Math.min(LAST,Math.floor(fi)),u=reduce?0:fi-i0;rpPos=t;
+    PK.forEach(k=>{for(const [dest,src] of [[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]){const A=src[k],q=n=>A[Math.max(0,Math.min(LAST,n))],p0=q(i0-1),p1=q(i0),p2=q(i0+1),p3=q(i0+2);dest[k]=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)))}});renderW();
+    const j=Math.min(LAST,Math.round(fi));if(j!==last){setWeek(j);last=j}
+    bgDraw(fi);
+    if(!reduce)paintCycle(rpF0+4*t);
+    if(t<1)rpRaf=requestAnimationFrame(step);else finish();
+  };
+  rpRaf=requestAnimationFrame(step);
+}
+const rpIntroRun=()=>{rpIntro=true;tweenTo(0,reduce?0:700,()=>{rpIntro=false;rpRun()})};
 rpBtn.addEventListener('click',e=>{
-  e.stopPropagation();if(rpOn){stopReplay();return}
-  rpOn=true;rpBtn.setAttribute('aria-pressed','true');rpBtn.setAttribute('aria-label','Stop the replay');
-  pv.classList.add('live');bgStart();
-  const f0=dayFrac();
-  tweenTo(0,reduce?0:700,()=>{
-    const T=LAST*STEP;let t0=null,last=0;
-    const step=ts=>{
-      if(t0===null)t0=ts;const t=Math.min(1,(ts-t0)/T),fi=t*LAST,i0=Math.min(LAST,Math.floor(fi)),u=reduce?0:fi-i0;
-      PK.forEach(k=>{for(const [dest,src] of [[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]){const A=src[k],q=n=>A[Math.max(0,Math.min(LAST,n))],p0=q(i0-1),p1=q(i0),p2=q(i0+1),p3=q(i0+2);dest[k]=p1+.5*u*(p2-p0+u*(2*p0-5*p1+4*p2-p3+u*(3*(p1-p2)+p3-p0)))}});renderW();
-      const j=Math.min(LAST,Math.round(fi));if(j!==last){setWeek(j);last=j}
-      bgDraw(fi);
-      if(!reduce)paintCycle(f0+4*t);
-      if(t<1)rpRaf=requestAnimationFrame(step);else finish();
-    };
-    rpRaf=requestAnimationFrame(step);
-  });
+  e.stopPropagation();
+  if(!rpOn){rpOn=true;rpPos=0;rpState('play');pv.classList.add('live');bgStart();rpF0=dayFrac();rpIntroRun();return}
+  if(!rpPaused){cancelAnimationFrame(rpRaf);rpPaused=true;rpState('pause');return}
+  rpPaused=false;rpState('play');if(rpIntro)rpIntroRun();else rpRun();
 });
 
 /* ---------- section 2: the primary vote, week by week ---------- */

@@ -149,12 +149,14 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .wsw:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:2px}
 .wsw svg{width:12px;height:10px;flex:none}
 .pv-f{display:flex;justify-content:flex-end;margin-top:6px}
-.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;transition:color .2s}
+.rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* a 44px tap target round the small icon */
 .rp::before{content:"";position:absolute;inset:-13px}
-.rp:hover,.rp:focus-visible,.rp[aria-pressed=true]{color:#fff}
-.rp svg{width:12px;height:12px;display:block}
-.rp .i2,.rp[aria-pressed=true] .i1{display:none}
-.rp[aria-pressed=true] .i2{display:block}
+@media (hover:hover){.rp:hover{color:#fff}}
+.rp:focus-visible,.rp[data-st=play],.rp[data-st=pause]{color:#fff}
+.rp svg{width:12px;height:12px;display:none}
+/* replay when idle, pause while it plays, play while it is paused: swapped on the tap itself */
+.rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}
 .pv{position:relative}
 .rl{position:relative;display:inline-flex;line-height:1;font-weight:inherit;white-space:pre;-webkit-user-select:none;user-select:none}
 /* the moving reel is decorative; once it settles, ordinary text replaces it for a continuous selection */
@@ -184,6 +186,7 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .pr{align-items:baseline;padding:clamp(5px,1.05vh,12px) 0 clamp(6px,1.2vh,13px)}
 .pn{grid-area:1/1;font-size:clamp(15px,4.3vw,19px);font-weight:500;white-space:nowrap}
 .rk{display:inline-block;min-width:1.75em;font-weight:500;color:rgb(238 238 255/.62);font-variant-numeric:tabular-nums}
+.tip b.pm{font-weight:600}
 .pval{grid-area:1/2;text-align:right;font-weight:600;font-size:var(--fs);line-height:1;letter-spacing:-.012em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pval small{font-size:.46em;font-weight:500;opacity:.72;margin-left:1px;letter-spacing:0}
 .pd{grid-area:1/3;text-align:right;font-size:clamp(14px,3.9vw,17px);font-weight:500;color:rgb(238 238 255/.82);font-variant-numeric:tabular-nums;white-space:nowrap}

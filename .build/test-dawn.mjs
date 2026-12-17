@@ -341,10 +341,16 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const bounds = src.slice(src.indexOf("const REACH="), src.indexOf("let WIN="));
   const range = src.slice(src.indexOf("const winRange="), src.indexOf("const inCur="));
   const words = src.slice(src.indexOf("function winWords("), src.indexOf("const winActive="));
-  const label = vm.runInNewContext(helpers + terms + "const HIST=null,NOWX=isoX(DATA.asOf);" + bounds + range + words + ";(w)=>winWords(w)", { DATA: { terms: D0.terms, asOf: D0.asOf } });
+  const escSrc = src.slice(src.indexOf("const esc="), src.indexOf("\n", src.indexOf("const esc=")));
+  const label = vm.runInNewContext(helpers + terms + escSrc + "const HIST=null,NOWX=isoX(DATA.asOf);" + bounds + range + words + ";(w)=>winWords(w)", { DATA: { terms: D0.terms, asOf: D0.asOf } });
   eq(label({ kind: "term", year: 2019 }).sub, "Morrison, May 2019–2022", "the end month is omitted when it repeats the opening month");
   eq(label({ kind: "term", year: 2016 }).sub, "Turnbull, then Morrison, Jul 2016–May 2019", "different months are kept in full");
   eq(label({ kind: "term", year: 2025 }).sub, "Albanese, since May 2025", "the current term keeps its open-ended wording");
+  // the caption's prime ministers are bold and in their own party's colour (Josh, 17 Dec 2026)
+  eq(label({ kind: "term", year: 2016 }).subHtml, '<b class="pm" style="color:var(--lnp)">Turnbull</b>, then <b class="pm" style="color:var(--lnp)">Morrison</b>, Jul 2016–May 2019', "a Coalition term's prime ministers take the Coalition colour");
+  eq(label({ kind: "term", year: 2010 }).subHtml.split(", then ").length, 2, "a two-PM term names both");
+  ok(label({ kind: "term", year: 2010 }).subHtml.startsWith('<b class="pm" style="color:var(--alp)">Gillard</b>, then <b class="pm" style="color:var(--alp)">Rudd</b>'), "a Labor term's prime ministers take the Labor colour");
+  ok(label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--alp)">Curtin</b>') && label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--lnp)">Menzies</b>'), "a term that changed hands colours each prime minister by their own party");
 }
 
 /* which gaps are real: Dawn's ternary calculation against the ledger's own */
@@ -837,6 +843,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes(".pb s.ci::before,.pb s.ci::after{transform:scaleY(.6667)}"), "interval end caps stay shorter (8px) than the central marker (12px)");
   ok(/\.pb s::before,\.pb s::after,\.pb s>b\{[^}]*transform:scaleY\(0\);transition:transform \.35s var\(--e\),left \.35s var\(--e\)\}/.test(html) && html.includes("--e:cubic-bezier(.22,1,.36,1)"), "switching readings morphs the whisker's parts rather than swapping them");
   ok(html.includes(".pv.live .pb s::before,.pv.live .pb s::after,.pv.live .pb s>b{transition:none}") && html.includes("@media (prefers-reduced-motion:reduce){.pb s,.pb s::before,.pb s::after,.pb s>b{transition:none}}"), "the replay and reduced motion skip the morph");
+  ok(html.includes("if(!rpPaused){cancelAnimationFrame(rpRaf);rpPaused=true;rpState('pause');return}") && html.includes("if(t0===null)t0=ts-rpPos*T") && html.includes(".rp[data-st=idle] .i1,.rp[data-st=play] .i2,.rp[data-st=pause] .i3{display:block}") && html.includes(".rp::before{content:\"\";position:absolute;inset:-13px}") && html.includes("touch-action:manipulation"), "the replay pauses where it stands on the tap, resumes from there, swaps its icon at once and keeps a 44px tap target");
   ok(html.includes("curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]") && html.includes("[[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]"), "the interval bounds and half-widths travel with the replay");
   const drawWhisk = (ciMode, snap = false, half = 12.8) => {
     const style = () => ({ values: {}, setProperty(k, v) { this.values[k] = v; } });
@@ -937,7 +944,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(phraseFor({ b: "D+L", u: { v: null, label: "excluded" } }), "Undecided excluded after leaner, share unreported", "phones: leaner, size unreported");
   eq(phraseFor({ b: "D", u: { v: 6.5, label: "excluded" } }), "6.5% undecided excluded", "phones: no leaner, no mention");
   eq(phraseFor({ u: { v: 5, label: "included" } }), "5% undecided included (primaries only sum to ~95%)", "phones: an included share reads as one phrase, with what the primaries sum to");
-  ok(ph.includes("(from published 2PP+ of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
+  ok(ph.includes("(from published '+(p.trn||'2PP+')+' of '+num(p.tr[0])+'–'+num(p.tr[1])+', assuming undecided voters split proportionally)"), "ledger: an Essential-style 2PP+ is named beside the rebased 2PP");
   {
     // past terms: Essential's 2PP+ era (mid-2020 on) keeps its undecided in the base,
     // and the history rows rebase its printed pair and name it, as the current term does
@@ -945,7 +952,12 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const ess = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => q.firm === "Essential" && q.und != null));
     ok(ess.length > 100 && ess.every((q) => q.undIn === true && q.date >= "2020-06-01"), "past Essential rows with an undecided share are marked as including it, and all date from its 2PP+ era");
     ok(ess.filter((q) => q.tpp_alp + q.tpp_lnp < 99.5).length > 100, "past Essential 2PP+ pairs keep their printed figures in the history source");
-    ok(ph.includes("t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");
+    ok(ph.includes("t:plus?Math.round(p.tpp_alp/(p.tpp_alp+p.tpp_lnp)*1000)/10") && ph.includes("tr:[p.tpp_alp,p.tpp_lnp]") && ph.includes("p.undIn?'included'"), "history rows rebase an Essential 2PP+ and carry the printed pair");    // Ipsos and Dynata keep their undecided in the base too; the one Ipsos 2PP printed with
+    // the undecided in (2 Apr 2022, 51-42) is rebased like a 2PP+ but not called one
+    const ipd = Object.values(cs).flatMap((c) => (c.polls || []).filter((q) => (q.firm === "Ipsos" || q.firm === "Dynata") && q.und != null));
+    ok(ipd.length >= 5 && ipd.every((q) => q.undIn === true), "past Ipsos and Dynata rows with an undecided share are marked as including it");
+    ok(ipd.some((q) => q.firm === "Ipsos" && q.tpp_alp + q.tpp_lnp < 99.5), "the Ipsos 2PP printed with the undecided in keeps its printed pair");
+    ok(ph.includes("const plus=p.undIn&&") && ph.includes("trn:'2PP (undecided kept in)'"), "history rows rebase any pair printed with the undecided in, naming a non-Essential one plainly");
   }
   eq(phraseFor({ h: "Resolve", b: "F", u: { v: 0, label: "not allowed" } }), "No undecided (choice forced)", "phones: a forced choice");
   eq(phraseFor({}), "Undecided share unreported", "phones: an unreported share");
