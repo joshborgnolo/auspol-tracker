@@ -136,6 +136,14 @@ assert.equal(codeOnlyProjection.statistics[0].parties[2].label, "ONP");
 assert.equal(codeOnlyProjection.statistics[0].parties[2].seats, 31);
 assert.equal(codeOnlyProjection.statistics[1].parties[3].seats, 4.5);
 
+const coalitionCodeFixture = structuredClone(apiFixture);
+coalitionCodeFixture.projection.parties[1].code = "LP";
+const coalitionProjection = readPoliwaveProjection(coalitionCodeFixture);
+assert.equal(coalitionProjection.statistics[0].parties[1].label, "LP");
+assert.equal(coalitionProjection.statistics[0].parties[1].canonical, "L/NP");
+assert.equal(coalitionProjection.statistics[0].parties[1].votePct, 23);
+assert.equal(coalitionProjection.statistics[0].parties[1].change, 11);
+
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
 assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);

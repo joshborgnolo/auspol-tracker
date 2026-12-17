@@ -12,6 +12,7 @@ const apiNumber = (value, field, { min = 0, max = Infinity, required = false } =
 };
 
 const seatNumber = (value, field, options = {}) => apiNumber(value, field, { ...options, max: 150 });
+const POLIWAVE_PARTY_ALIASES = { LP: "L/NP" };
 
 export function readPoliwaveProjection(payload) {
   const projection = payload?.projection;
@@ -57,12 +58,12 @@ export function readPoliwaveProjection(payload) {
     return publicRow;
   });
   const totalSeats = seatNumber(projection.totalSeats, "totalSeats", { required: true });
-  const statistics = [stat("projection", headerRows, { total: totalSeats })];
+  const statistics = [stat("projection", headerRows, { aliases: POLIWAVE_PARTY_ALIASES, total: totalSeats })];
   const meanRows = rows.filter((row) => row.mean != null).map((row) => ({ label: row.label, seats: row.mean }));
-  if (meanRows.length) statistics.push(stat("simulationMean", meanRows, { total: totalSeats, partial: meanRows.length < rows.length }));
+  if (meanRows.length) statistics.push(stat("simulationMean", meanRows, { aliases: POLIWAVE_PARTY_ALIASES, total: totalSeats, partial: meanRows.length < rows.length }));
   for (const measure of statistics) {
-    for (const byName of measure.parties) {
-      const source = rows.find((row) => row.label === byName.label);
+    for (const [index, byName] of measure.parties.entries()) {
+      const source = rows[index];
       if (source.votePct != null) byName.votePct = source.votePct;
       if (source.change != null) byName.change = source.change;
     }
