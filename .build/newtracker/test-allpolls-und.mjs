@@ -29,7 +29,7 @@ for (const { p, u } of cells) {
   assert.match(u.label, /^(included|excluded|not allowed)$/);
 }
 const mrps = cells.filter(({ p }) => p.pollster === "DemosAU (MRP)");
-assert.equal(mrps.length, 4, "all four DemosAU MRP rows display their verified undecided treatment");
+assert.equal(mrps.length, 5, "all five DemosAU MRP rows exclude an absent remaining undecided share, including the December partial-primary wave");
 for (const { p, u } of mrps) {
   assert.equal(u.label, "excluded", `${p.released}: MRP shares regular DemosAU's exclusion basis`);
   assert.equal(u.v, null, `${p.released}: an unpublished remaining share stays a dash`);

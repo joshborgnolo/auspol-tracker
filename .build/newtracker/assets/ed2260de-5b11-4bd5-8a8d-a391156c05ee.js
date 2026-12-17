@@ -310,6 +310,7 @@ window.AP = (function () {
         ? (DISC.DEFF * (DISC.ENGAGED - (y / 100) * (y / 100)) / n) * 1e4
         : fv != null ? (DISC.DEFF * fv / n) * 1e4
         : (DISC.DEFF * (m.share(p) / 100) * (1 - m.share(p) / 100) / n) * 1e4;
+      if (!Number.isFinite(sv) || sv < 0) return;
       /* the poll sits on the line at its fieldwork's middle, as the model reads it */
       const tf = p.dateStart && p.date ? (dayOf(p.dateStart) + dayOf(p.date)) / 2 : dayOf(p.date || p.released);
       pts.push({ t: dayOf(p.released), y, house: p.pollster, sv, k: m.stratum ? m.stratum(p) : "_",
