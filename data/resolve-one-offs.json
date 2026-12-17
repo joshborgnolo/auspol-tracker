@@ -2382,6 +2382,75 @@
           ]
         }
       ]
+    },
+    {
+      "id": "economy-outlook-6m",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Will Australia's economic outlook improve or get worse?",
+      "notes": "Figures printed in James Massola's 17 December 2026 column in The Age, not in the release-day coverage: the 7 December release article, its housing sister story's datawrapper charts and the rest of the release-week stories carried no outlook battery. No next-six-months reading was printed this wave. The column reports the national 'get better' share as up 4 points over the course of a year (about 19 per cent in December 2025) - printed context, not a new wave entry.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.theage.com.au/politics/federal/some-say-one-nation-s-support-base-has-peaked-i-m-not-one-of-them-20261217-p61n2x.html",
+          "headers": [
+            "",
+            "Next 12 months"
+          ],
+          "rows": [
+            [
+              "Will improve",
+              23
+            ],
+            [
+              "Will stay the same",
+              22
+            ],
+            [
+              "Will get worse",
+              55
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "personal-finances-outlook-12m",
+      "waveDate": "2026-12-05",
+      "dateStart": "2026-12-01",
+      "dateEnd": "2026-12-05",
+      "published": "2026-12-07T05:00",
+      "sample": 2250,
+      "sampleEff": null,
+      "url": "https://www.smh.com.au/politics/federal/labor-s-primary-vote-crashes-to-its-lowest-point-this-term-20261207-p61k5c.html",
+      "question": "Will your own personal outlook improve or get worse over the next year?",
+      "notes": "Same 17 December 2026 Massola column as the national outlook reading: 'People's outlook on whether the year ahead will improve for them personally', 27 per cent expecting an uptick, 36 per cent no change and 37 per cent expecting things to get worse. No earlier Resolve wave of this question is on file.",
+      "tables": [
+        {
+          "title": null,
+          "source": "https://www.theage.com.au/politics/federal/some-say-one-nation-s-support-base-has-peaked-i-m-not-one-of-them-20261217-p61n2x.html",
+          "headers": null,
+          "rows": [
+            [
+              "Will improve",
+              27
+            ],
+            [
+              "Will stay the same",
+              36
+            ],
+            [
+              "Will get worse",
+              37
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
