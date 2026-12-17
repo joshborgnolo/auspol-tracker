@@ -36,6 +36,7 @@ import { issueHistoryMonths, endToday, joinedMonths, polledAt, dottedRuns, pastO
 import { sharePosterior, credibleBounds, significantChange } from "./dawn/poll-intervals.mjs";
 import { pollHeading } from "./dawn/poll-heading.mjs";
 import { sigTriangle, sigMark } from "./dawn/sig-triangle.mjs";
+import { dawnOptionLabel, grpName } from "./dawn/group-labels.mjs";
 import { disagreeData, engine, engine as disagreeEngine } from "./dawn/disagree-data.mjs";
 import { emapData, groupOf, GROUPS, YEARS } from "./dawn/emap-data.mjs";
 import { heroSlides, newestPublished, rowQuestions, pubopCss, HERO_ROWS } from "./dawn/po-data.mjs";
@@ -75,10 +76,14 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   }
   const findings = demographicsMarkup.findings().split('<div id="finding-').slice(1);
   eq(findings.length, 9, "one comparison per facet, including work status and gender");
-  eq([...demographicsMarkup.buttons().matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
+  const buttons = demographicsMarkup.buttons();
+  eq([...buttons.matchAll(/aria-controls="finding-([^"]+)"/g)].map((m) => m[1]).join(","),
     "generation,age,housing,seat-type,working,education,state-territory,language,gender", "demographic facets and panels run from the strongest determinant of voting intention to the weakest, including Others");
+  eq([...buttons.matchAll(/aria-controls="finding-[^"]+">([^<]+)/g)].map((m) => m[1]).join(","),
+    "Generation,Age,Housing,Geography / urbanity,Employment,Education,State,Language,Gender", "demographic facet labels match the primaries menu's category names");
   const pop = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "group-pop-shares.json"), "utf8")), work = demographicCharts(demo, pop).find((c) => c.id === "working");
   eq(work.groups.join(","), "Full time,Part time,Retired", "work status carries all three common groups");
+  eq(work.labels.join(","), "full-time workers,part-time workers,retirees", "work-status display labels match the primaries menu without changing the model keys");
   eq(work.share.join(","), work.groups.map((g) => pop.fixed[g].share).join(","), "work-status percentages come from the ABS share store, not the AEC roll");
   ok(work.reference && work.frames?.length > 1 && work.shareBasis.includes("Labour Force surveys") && work.shareBasis.includes("retirement surveys"), "work status has replay and names its ABS work and retirement sources");
   const gender = charts.find((c) => c.id === "gender");
@@ -86,11 +91,16 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   const housing = charts.find((c) => c.id === "housing");
   eq(housing.groups.join(","), "Own outright,Mortgage,Renting", "housing tenure compares all three tenure groups");
   ok(housing.reference && housing.frames?.length > 1, "housing tenure has the interactive line chart and election replay");
+  const income = demographicCharts(demo, pop, ctx.window.AUSPOL.demoIncome).find((c) => c.id === "income");
+  eq(income.labels.join(","), "lower-income earners (bottom 50%),higher-income earners (top 15%)", "income labels come from the full primaries IDs rather than their shorter bare aliases");
   ok(/@media\(min-width:1000px\)\{[\s\S]*?\.party-label\{font-size:16px\}[\s\S]*?\.bar-line b\{font-size:15px\}/.test(css), "only large-screen hero plots upsize their labels and row heights");
   const panels = demographicsMarkup.panels();
+  ok(panels.includes('<th scope="row">over-55s</th>') && panels.includes('<th scope="row">Queenslanders</th>'), "demographics' tables use the primaries menu's names");
+  ok(!panels.includes('<th scope="row">55+</th>') && !panels.includes('<th scope="row">Qld</th>'), "the short data IDs are not shown as demographics labels");
   const widths = [...panels.matchAll(/class="gg-whisker" d="M([\d.]+) [\d.]+H([\d.]+)/g)];
   eq(widths.length, 0, "one whisker per estimate left (no bar panels remain)");
   const lineFig = JSON.parse(panels.match(/class="gl" data-line="([^"]+)"/)[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+  eq(lineFig.groups.join(","), "Gen Zers,Millennials,Gen Xers,Boomers", "the interactive chart carries the shared generation labels");
   eq(lineFig.parties.map((p) => p.key).join(","), "grn,alp,oth,lnp,onp", "the demographic line lanes run left to right from Greens to One Nation, with Others in the middle");
   eq(lineFig.parties.length * lineFig.groups.length, 20, "every lane includes Others and every generation");
   ok(lineFig.parties.every((p) => p.v.length === 4 && p.ci.length === 4 && p.ci.every((c) => c > 0)), "each line point, including Others, has its 95% interval");
@@ -162,7 +172,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     "demographics: 'highest in Queensland' needs a clear gap from every state");
   eq(made("language", [[25, 25], [27, 17], [25, 25], [13, 13]]).headline, "One Nation polls higher among voters who speak only English at home");
   const none = demographicsMarkup({ ...demo, tabs: demo.tabs.map((t) => ({ ...t, sets: t.sets.map((st) => ({ ...st, groups: st.groups.map((g) => ({ ...g, v: { alp: 25, lnp: 25, onp: 25, grn: 12, oth: 12 } })) })) })) }, "2027-02-03");
-  ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Z voters in backing any party."), "demographics: with no gap that passes, no party is named");
+  ok(!none.findings().includes("<li>") && none.findings().includes("The polls show no clear difference between Boomers and Gen Zers in backing any party."), "demographics: with no gap that passes, no party is named");
   eq(none.demoMonth(), "February 2027", "demographics: the month follows the data");
   /* each subtitle, by rule: a party is named only where it clearly differs in one direction from every group compared */
   const { subtitle } = await import("./dawn/demographics.mjs");
@@ -264,6 +274,8 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(age(9 * 86400000), "Latest poll is Essential’s, published nine days ago.");
   eq(age(10 * 86400000), "Latest poll is Essential’s, published 10 days ago.");
   for (const pub of [undefined, null, "", "2026-11-25"]) eq(latestPollLine({ latestPoll: { h: "Essential", pub } }, at), "Latest poll is Essential’s.", "no age when the clock time is unknown");
+  eq(latestPollLine({ latestPoll: { h: "DemosAU (MRP)" } }, at), "Latest poll is DemosAU’s (MRP).");
+  eq(latestPollLine({ latestPoll: { h: "Newspoll (pooled)" } }, at), "Latest poll is Newspoll’s (pooled).");
   eq(latestPollLine({}, at), "", "no latest-poll clause when no poll is on record");
 }
 
@@ -286,7 +298,7 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(options("Language at home").join("|"), "English only|Other language", "languages get their own category");
   eq(options("Home").includes("English only"), false, "English only does not stay in Home");
   eq(options("Home").includes("Other language"), false, "Other language does not stay in Home");
-  const optionLabel = vm.runInNewContext(src.slice(src.indexOf("function dawnSubgroups("), src.indexOf("const grpHeroSel=")) + ";dawnOptionLabel", {});
+  const optionLabel = dawnOptionLabel;
   const ordinary = ["All voters", "All pollsters", "Men", "Women", "Inner metro", "Outer metro", "Provincial", "Rural", "Non-NSW/Vic/Qld", "Renting", "Full time", "Part time", "Retired", "Year 12 or less", "University", "Other language"];
   eq(ordinary.map(optionLabel).join("|"), "all voters|all pollsters|men|women|inner metro|outer metro|provincial|rural|non-NSW/Vic/Qld|renting|full time|part time|retired|year 12 or less|university|other language", "ordinary menu labels start lowercase");
   const proper = ["Gen Z", "Millennials", "Gen X", "Boomers", "Silent", "NSW", "Vic", "Qld", "SA", "WA", "ACT/NT/Tas", "English only", "TAFE or trade"];
@@ -707,7 +719,9 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     }
     const page = fs.readFileSync(path.join(ROOT, "demographics", "index.html"), "utf8");
     ok(!page.includes('id="demographic-shifts" class="sec shifts"') && !/<th scope="col">Change<\/th>/.test(page), "shifts: a chart, not the old table");
-    ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(sets[0].pairs[0]) + "</h2>"), "shifts: opens on the strongest change, its head written by rule");
+    const first = sets[0].pairs[0], named = { ...first, a: grpName(first.a), b: grpName(first.b) };
+    ok(page.includes('id="shifts-svg"') && page.includes(">" + shiftHead(named) + "</h2>"), "shifts: opens on the strongest change, its head uses the shared group names");
+    ok(page.includes(grpName(first.a) + " v " + grpName(first.b)), "the shift selector uses the shared group names too");
     const pair = (r0, r1, party = "onp") => ({ a: "Gen Z", b: "Boomers", lines: [{ party, r0, r1 }] });
     eq(shiftHead(pair(0.21, 0.39)), "The One Nation gap between Gen Z and Boomers has narrowed", "shifts: towards 1× narrows");
     eq(shiftHead(pair(1.43, 1.72, "lnp")), "The Coalition gap between Gen Z and Boomers has widened", "shifts: away from 1× widens");
@@ -796,13 +810,13 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/<clipPath id="\$\{cid\}"><rect x="\$\{ML\}" y="\$\{MT-8\}" width="\$\{PW\}"/.test(html), "lines and bands clip at the plot's edges");
   ok(!html.includes("cursor:crosshair"), "chart hover has no crosshair cursor");
   ok(html.includes('svg .vv{font-family:var(--sans);font-style:normal;fill:var(--mute)}'), "the chart's v separators use upright Commissioner");
-  ok(!html.includes("data-duel") && !html.includes("tpp-rival-toggle") && (html.match(/class="rival-toggle"/g) || []).length === 1, "the 2PP heading carries no contest pill: the flows panel keeps the only one");
+  ok(!html.includes("data-duel") && !html.includes("tpp-rival-toggle") && !html.includes('id="rival-toggle"') && (html.match(/class="rival-toggle"/g) || []).length === 1, "the 2PP heading carries no contest pill: the phone Sankey margin keeps the only opponent switch");
   ok(html.includes("pickend") && html.includes('class="endpill"') && /mk=\(c,y\)=>\(\{[^}]*key:c,pressed:c===mc,pill:true/.test(html.replace(/\s+/g, " ")) && html.includes("pick:k=>{if((k==='lnp'||k==='on')&&k!==RIV)setRiv(k)}"), "the 2PP chart's two end tags are the contest switch, and picking one runs the shared setRiv");
   ok(html.includes("name:'Bowe'") && html.includes(">Bowe ${last(EXT.bt)}") && !html.includes("name:'BludgerTrack'"), "the BludgerTrack comparison is labelled Bowe in the chart and its key, keeping its feed link");
   ok(html.includes("S.ends=[mk(mc,mv),...(tag&&(CMP_PUB||CMP_EXT)?[]:[mk(oc,ov)])]") && html.includes("((CMP_PUB||CMP_EXT)?'':', tap the other tag to switch')"), "published and outside comparisons offer only the selected contest's end tag, and don't mention the hidden one");
   ok(html.includes("--kbsh:#b27a12") && (html.match(/--kbsh:#e6b44a/g) || []).length === 2 && html.includes("color:'var(--kbsh)',pts:EXT.kbsh") && html.includes('style="--c:var(--kbsh)"'), "Bonham's One Nation shadow and its key use the gold token in both themes, not the Coalition's purple");
-  ok(/\.hd-sw\{display:flex;align-items:center;height:1\.06em;margin:0;font:400 clamp\(25px,min\(7\.3vw,4\.6vh\),46px\)\/1\.06 var\(--serif\)\}/.test(html) && html.includes("h2{font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif);"), "the flows panel's pill box is one heading line tall in the heading's font, so it centres on that line");
-  ok(/\.rival-toggle\{[^}]*padding:5px 9px;[^}]*font:500 13px/.test(html) && /@media\(max-width:899px\)\{[^@]*\.rival-toggle\{gap:4px;padding:4px 7px;font-size:12px\}/.test(html), "full-size pill on wide screens, the smaller one only on phones");
+  ok(!html.includes(".hd-sw") && !html.includes('id="flow-ctl"'), "the old title-box pill and its now-empty header-control box are gone");
+  ok(/#flow-margin-head \.rival-toggle\{display:inline;[^}]*padding:0;border:0;border-radius:0;background:none;[^}]*font:inherit/.test(html) && !html.includes(".rival-toggle::before"), "the phone opponent control inherits the summary font as inline text, without the old pill or party dot");
   const polls = fs.readFileSync(path.join(path.dirname(r.file), "polls/index.html"), "utf8");
   ok(/<label class="pick"><span class="pl">Take&nbsp;<\/span><select id="house">/.test(polls) && /\.pick\{position:relative/.test(polls), "the polls page's pollster menu uses Take");
   ok(polls.includes('<option value="">all pollsters</option>') && !/Every pollster|\(\$\{n\}\)/.test(polls), "the polls page's pollster menu carries no counts");
@@ -858,6 +872,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(!html.includes('content:" pollsters"'), "a multiple-pollster selection ends at the pollsters' names");
   const primaryHtml = html.slice(html.indexOf('<section class="sec" id="votes"'), html.indexOf('<section class="sec" id="flows"'));
   ok(primaryHtml.indexOf("data-measured") > primaryHtml.indexOf('id="votes-fig"'), "the primary inference toggle sits beneath its chart");
+  ok(html.includes('.now-title-row{display:flex;align-items:baseline;flex-wrap:nowrap;gap:12px}'), "the Primaries heading and hero subpopulation label share a text baseline");
   ok(html.includes('label:"all pollsters"'), "the first pollster menu option uses lowercase all pollsters");
   ok(html.includes('<option value="">all voters</option>') && !html.includes('<option value="">All voters</option>'), "the all-voters option is sentence case");
   ok(html.includes('<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:\'\'}>${esc(grpName(g))}</option>'), "menu labels are formatted separately from canonical option values");
@@ -875,7 +890,11 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(html.includes(".now-title-row .hero-voters .fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}") && html.includes(".fd-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}"), "a closed menu's clipped title is tall enough for descenders");
   ok(html.includes('<optgroup label="Overall"><option value="">all voters</option></optgroup>'), "all voters sits under Overall");
   ok(html.includes('summaryShort:()=>') && html.includes('short = (cfg.summaryShort ? cfg.summaryShort(shown) : o.short) || "";'), "a closed menu that overflows its line shows the short form");
-  ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV===\'lnp\'?\'the \':\'\'}${FNAME[RIV]}</span>'), "the Sankey margin colours 'the Coalition' as one party label");
+  ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against ${RIV===\'lnp\'?\'the \':\'\'}<button type="button" class="rival-toggle"') && html.includes('data-rival-name>${FNAME[RIV]}</span> <span aria-hidden="true">⇄</span></button>'), "the Sankey margin preserves 'the Coalition' and puts the rival name and switch glyph on its inline button");
+  ok(html.includes('role="switch" aria-checked="${RIV===\'on\'}" aria-label="Switch to ${RIV===\'lnp\'?\'One Nation\':\'Coalition\'}" data-r="${RIV}"'), "the inline opponent button carries the current checked state and the other rival in its accessible label");
+  ok(html.includes("document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});") && !html.includes("$$('.rival-toggle').forEach(toggle=>toggle.addEventListener('click'"), "one delegated click handler reaches the dynamically redrawn phone switch through the shared setRiv transition");
+  ok(html.includes("const name=toggle.querySelector('[data-rival-name]');if(name)name.textContent=FNAME[r]"), "later opponent updates replace only the stable name span, preserving the switch glyph");
+  ok(html.includes("const header=fig.id==='flow-fig'?$('#flow-margin-head'):null"), "the two desktop Sankeys keep their static figure headings, with no duplicate opponent controls");
   ok(html.includes("color:var(--${lead>0?'alp':RIV})") && html.includes("header.style.color='var(--mute)'"), "the signed lead follows the winner, with the other connecting words neutral");
   ok(indexed(html), "the front page: indexed under its own address");
   ok(/const STARS=\[/.test(html), "the sky's stars");
@@ -1391,6 +1410,21 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(/\.now-mode \.flip\{[^}]*color:inherit\}/.test(base) && base.includes(".now .now-mode .flip{color:#f6f4ff}"), "flip controls use the panel's ink while keeping the hero's white");
   ok(base.includes("white-space:nowrap;min-width:max-content"), "desktop menu labels keep their own column width instead of wrapping");
   for (const k of ["css", "logo", "sky", "dates", "window", "chart", "events", "odometer", "nav"]) ok(sharedBlock(base, k).length > 100, `template.html marks the shared block ${k}`);
+  /* only the votes page has the hero's subpopulation-menu sky */
+  {
+    const sharedSky = sharedBlock(base, "sky");
+    const copyLine = sharedSky.split("\n").find((line) => line.includes("const hc="));
+    const grainBlock = sharedSky.match(/\{const N=256,[\s\S]*?\n x\.putImageData[^\n]+\}/)?.[0];
+    ok(copyLine && grainBlock, "the shared sky's optional hero-menu copies are isolated for testing");
+    const target = { style: {}, getContext: () => ({ drawImage() {} }) };
+    const skyCv = { ...target, width: 800, height: 600 };
+    vm.runInNewContext(copyLine, { W: 1000, H: 800, skyCv, $: (q) => q === "#twin-cv" ? target : null });
+    ok(true, "a page without the hero-menu canvas still draws the shared sky");
+    const grains = { "#grain": { style: {} }, "#twin-grain": { style: {} } };
+    const canvas = { getContext: () => ({ createImageData: () => ({ data: new Uint8ClampedArray(4) }), putImageData() {} }), toDataURL: () => "grain" };
+    vm.runInNewContext(grainBlock.replace("const N=256", "const N=1"), { document: { createElement: () => canvas }, $: (q) => grains[q] || null });
+    eq(grains["#grain"].style.backgroundImage, "url(grain)", "a page without the hero-menu grain still paints its shared grain");
+  }
   assert.throws(() => sharedBlock(base, "missing")); n++;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dawn-lead-"));
   fs.mkdirSync(path.join(tmp, "assets", "fonts"), { recursive: true });
@@ -2982,7 +3016,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     eq(fg.lanes.find((l) => l.id === "tsyNominalGdp").line.slice(1).map((r) => r[1]).join(), "5,2.75,4.75,5.25", "economy: nominal-GDP forecast keeps its published financial-year values");
     const ge = fc(EC.employmentGrowth.lanes, "tsyEmployment");
     eq(ge.line.slice(1).map((r) => r[1]).join(), "1.25,1.25,1.75,2", "economy: employment growth carries its four June-quarter forecasts");
-    eq(EC.employmentGrowth.head, "Employment grew 1.3% in the year to September quarter 2026");
+    eq(EC.employmentGrowth.head, "Employment grew 1.2% in the year to September quarter 2026");
   }
   ok(EC.living.every((m) => m.lanes.every((l) => l.everyPrint === undefined || l.everyPrint === true)) && EC.living.every((m) => m.lanes.every((l) => !Array.isArray(l.dots))), "economy: macro lanes carry no survey dots");
   const earnActual = EC.livingActual.earn;

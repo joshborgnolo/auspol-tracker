@@ -269,4 +269,5 @@ const nextDay = mergeStore(sameDay, {
 assert.equal(nextDay.snapshots.length, 2);
 assert.deepEqual(nextDay.snapshots.map((s) => s.day), ["2026-12-16", "2026-12-17"]);
 assert.ok(nextDay.snapshots.every((s) => s.week === "2026-12-14"));
+await import("./test-external-seat-model-76.mjs");
 console.log(`test-external-seat-models: ok (${SOURCES.length} sources; ${status.captured} live fixture captures; daily history, schema, manual-entry preservation and OCR guards)`);

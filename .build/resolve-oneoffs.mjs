@@ -50,6 +50,19 @@ export function validateOneoffs() {
 const problems = [];
 const bad = (msg) => problems.push(msg);
 
+/* Later same-release ANALYSIS columns that printed figures no release-week
+   story carried, whitelisted per (source url, wave) like NO_TOPICALS above.
+   Extend only after reading the column; the general 3-day sister rule below
+   is unchanged, so this loosens provenance for nobody else.
+   17 Dec 2026: Massola's The Age column is the ONLY printing of the Dec 2026
+   wave's national + personal outlook battery (the 7 Dec release article, its
+   housing sister story's datawrapper charts and the rest of the release-week
+   coverage were all checked and carry none of it). */
+const LATE_ANALYSIS = new Map([
+  ["https://www.theage.com.au/politics/federal/some-say-one-nation-s-support-base-has-peaked-i-m-not-one-of-them-20261217-p61n2x.html",
+    { wave: "2026-12-05", days: 14 }],
+]);
+
 const store = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "resolve-one-offs.json"), "utf8"));
 const polls = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "polls.json"), "utf8")).polls
   .filter((p) => p.pollster === "Resolve");
@@ -99,10 +112,13 @@ for (const e of entries) {
     if (tkeys.join("|") !== TABLE_KEYS.join("|")) bad(`${tag} table ${ti}: key set/order drift (${tkeys.join("|")})`);
     if (t.title !== null && typeof t.title !== "string") bad(`${tag} table ${ti}: title must be a string or null`);
     // a sister story of the same release may carry the wave's charts (7 Dec
-    // 2026: the housing story, slugged the release day, holds them all)
+    // 2026: the housing story, slugged the release day, holds them all); a
+    // LATE_ANALYSIS column may cite them up to its own whitelisted window
     const sister = (u) => {
+      const late = LATE_ANALYSIS.get(u);
+      const days = late && late.wave === e.waveDate ? late.days : 3;
       const m = /^https:\/\/www\.(?:smh|theage)\.com\.au\/.+-(\d{4})(\d{2})(\d{2})-p[0-9a-z]+\.html$/.exec(u || "");
-      return !!m && e.published && Math.abs(Date.parse(`${m[1]}-${m[2]}-${m[3]}`) - Date.parse(e.published.slice(0, 10))) <= 3 * 86400000;
+      return !!m && e.published && Math.abs(Date.parse(`${m[1]}-${m[2]}-${m[3]}`) - Date.parse(e.published.slice(0, 10))) <= days * 86400000;
     };
     if (t.source !== e.url && !sister(t.source)) bad(`${tag} table ${ti}: source must repeat the entry url or be a sister story of the release`);
     if (t.headers !== null && (!Array.isArray(t.headers) || t.headers[0] !== "")) {

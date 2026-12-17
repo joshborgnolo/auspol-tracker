@@ -190,9 +190,6 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .sec{position:relative;height:calc(100vh + var(--ext));height:calc(100lvh + var(--ext));background:var(--bg);display:flex;overflow:clip;padding:calc(var(--navh) + env(safe-area-inset-top) + 4px) max(18px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom) + var(--tbs) + var(--ext)) var(--g)}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;min-height:0}
 h2{font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
-/* the contest switch's box: the heading's font and one of its lines tall, so the pill sits centred on the heading's first line */
-.hd-sw{display:flex;align-items:center;height:1.06em;margin:0;font:400 clamp(25px,min(7.3vw,4.6vh),46px)/1.06 var(--serif)}
-.hd-sw[hidden]{display:none}
 .dek{margin:7px 0 0;font-size:clamp(14.5px,min(3.9vw,2.15vh),17px);line-height:1.42;color:var(--ink2);max-width:none;text-wrap:pretty}
 @media(min-width:900px){.now{max-width:600px}.dek{max-width:60ch}}
 .ctl{margin-top:12px}
@@ -260,7 +257,7 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .sw{display:inline-block;width:14px;height:2px;border-radius:1px;background:var(--c)}
 .sw.dash{background:linear-gradient(90deg,var(--c) 0 5px,transparent 5px 8px,var(--c) 8px)}
 /* the chart's options: who is counted, which pollsters, and how past terms are drawn */
-.now-title-row{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}
+.now-title-row{display:flex;align-items:baseline;flex-wrap:nowrap;gap:12px}
 .now-title-row h2{margin:0}
 .now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
@@ -334,20 +331,16 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .tgl[hidden]{display:none}
 .tgl b{font-weight:500}.tgl em{font-style:normal}
 .tgl-ph:not([hidden]){display:none}
-.rival-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid currentColor;border-radius:999px;background:var(--bg);color:var(--lnp);font:500 13px/1.3 var(--sans);white-space:nowrap;cursor:pointer}
-.rival-toggle::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
-.rival-toggle[data-r=on]{color:var(--on)}
-.rival-toggle[data-r=lnp]{background:color-mix(in srgb,var(--lnp) 10%,var(--bg))}
-.rival-toggle[data-r=on]{background:color-mix(in srgb,var(--on) 12%,var(--bg))}
+/* the phone's opponent name is part of its margin sentence; ⇄ names what pressing it swaps */
+#flow-margin-head .rival-toggle{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--lnp);font:inherit;letter-spacing:inherit;line-height:inherit;text-align:inherit;white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none}
+#flow-margin-head .rival-toggle[data-r=on]{color:var(--on)}
+#flow-margin-head .rival-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#flow-margin-head .rival-toggle:disabled{cursor:default}
 .tpp .hd>h2{min-width:0}
-.rival-toggle:disabled{cursor:default}
 @media(max-width:899px){
   #flows .hd{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
   .tpp .hd{gap:8px}
   #flows .hd .dek{order:3;flex-basis:100%}
-  #flow-ctl{margin:0 0 0 auto;flex:none}
-  .rival-toggle{gap:4px;padding:4px 7px;font-size:12px}
-  .rival-toggle::before{width:7px;height:7px}
 }
 svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
 
@@ -537,9 +530,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="wrap flow">
     <header class="hd">
       <h2 id="flows-h">{{flowsHead}}</h2>
-      <div class="ctl hd-sw" id="flow-ctl">
-        <button type="button" id="rival-toggle" class="rival-toggle" role="switch" aria-checked="false" aria-label="Switch to One Nation" data-r="lnp">Coalition</button>
-      </div>
       <p class="dek">% of the vote received by the major parties after minor-party votes are distributed, under preference-flow assumptions</p>
     </header>
     <div class="flow-pair" id="flow-pair" hidden>
@@ -636,9 +626,9 @@ function drawSky(){
     if(m<3.2){const gr=g.createRadialGradient(x,y,0,x,y,r*4);gr.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${(.42*a*Math.min(1,(3.2-m)/3)).toFixed(3)})`);gr.addColorStop(1,`rgba(${c[0]},${c[1]},${c[2]},0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r*4,0,6.2832);g.fill()}
     g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill();g.globalAlpha=1;
   }
-  // the bar's copy of the sky
-  const tc=$('#twin-cv');tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d').drawImage(skyCv,0,0);
-  const hc=$('#hv-cv');hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0);
+  // the bar and hero are optional copies; their absence cannot veto the page's script
+  const tc=$('#twin-cv');if(tc){tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d')?.drawImage(skyCv,0,0)}
+  const hc=$('#hv-cv');if(hc){hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d')?.drawImage(skyCv,0,0)}
 }
 new ResizeObserver(drawSky).observe(hero);
 const SC={
@@ -686,7 +676,7 @@ function paintCycle(f){
 {const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  let g=99;const r=()=>(g=g*16807%2147483647)/2147483647;
  for(let i=0;i<d.length;i+=4){let u=0;while(!u)u=r();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r());const v=n>0?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?26:34))}
- x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;$('#hv-grain').style.backgroundImage=u;}
+ x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;for(const id of ['grain','twin-grain','hv-grain']){const el=$('#'+id);if(el)el.style.backgroundImage=u}}
 /* browsers without scroll timelines slide the bar's sky from the scroll event */
 if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{const t=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`;$$('.tsky').forEach(e=>e.style.transform=t)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 addEventListener('resize',paintNow);
@@ -1943,20 +1933,7 @@ function dawnSubgroups(tabs) {
   }
   return menu;
 }
-const dawnOptionLabel=s=>/^(?:NSW|Vic|Qld|SA|WA|ACT\/NT\/Tas|TAFE|English|Gen\b|Millennials|Boomers|Silent)\b/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
-/* the menus' words (the owner's list, Dec 2026): each group as it reads after "Among", then the short form a closed
-   menu shows when its line can't hold that on a phone; the options' values stay the data's own labels */
-const GRP_WORDS={"Gen Z":["Gen Zers"],"Gen X":["Gen Xers"],"18–34":["18–34s"],"35–54":["35–54s"],"55+":["over-55s"],
-  "Own outright":["outright homeowners","outright owners"],"Mortgage":["mortgage holders"],"Renting":["renters"],
-  "Inner metro":["inner-metro voters","inner metro"],"Outer metro":["outer-metro voters","outer metro"],"Provincial":["provincial voters","provincial"],"Rural":["rural voters"],
-  "Full time":["full-time workers","full-timers"],"Part time":["part-time workers","part-timers"],"Retired":["retirees"],
-  "Year 12 or less":["voters educated to Year 12 or below","Year 12 or below"],"TAFE or trade":["TAFE- or trade-qualified voters","TAFE or trade"],"University":["university graduates","uni graduates"],
-  "NSW":["NSW voters"],"Vic":["Victorians"],"Qld":["Queenslanders"],"SA":["South Australians","SA voters"],"WA":["Western Australians","WA voters"],
-  "ACT/NT/Tas":["ACT/NT/Tas voters","ACT/NT/Tas"],"Non-NSW/Vic/Qld":["non-NSW/Vic/Qld voters","non-NSW/Vic/Qld"],
-  "English only":["voters who speak only English at home","English-only speakers|English only"],"Other language":["voters who speak another language at home","other-language speakers|other language"],
-  "Lower earners (bottom 50%)":["lower-income earners (bottom 50%)","lower earners"],"Higher earners (top 15%)":["higher-income earners (top 15%)","higher earners"]};
-const GRP_HEADS={"Age group":"Age","Housing tenure":"Housing","Home":"Housing","Seat type":"Geography / urbanity","Work status":"Employment","State/territory":"State","State or territory":"State","Language at home":"Language"};
-const grpName=g=>(GRP_WORDS[g]||[dawnOptionLabel(g)])[0];
+/*{{GROUPLABELS}}*/
 const grpOption=g=>{const sh=(GRP_WORDS[g]||[])[1];return `<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:''}>${esc(grpName(g))}</option>`};
 const grpHeroSel=$('#hero-grp-sel'),grpSel=$('#grp-sel'),pvBtn=$('#pv-btn'),pvPop=$('#pv-pop'),pvName=$('#pv-name');
 [grpHeroSel,grpSel].forEach(el=>{
@@ -2129,12 +2106,12 @@ function sankey(rival=RIV,fig=$('#flow-fig'),svg=$('#flow-svg')){
   o+=`<text x="${P(dx0-fB*.04)}" y="${P(yBig)}" class="big2" style="font-size:${fB}px;fill:var(--alp)">${f1(lab)}<tspan class="pc">%</tspan></text><text x="${P(dr1)}" y="${P(yBig)}" text-anchor="end" class="big2" style="font-size:${fB}px;fill:var(--${RIV})">${f1(100-lab)}<tspan class="pc">%</tspan></text>`;
   o+=`<text x="${P((dl1+dr0)/2)}" y="${P(yBig-fB*.08)}" text-anchor="middle" class="vv" style="font-size:${Math.round(fB*.4)}px">v</text>`;
   svg.innerHTML=o;
-  const header=fig.closest('figure')?.querySelector('h3')||$('#flow-margin-head');
+  const header=fig.id==='flow-fig'?$('#flow-margin-head'):null;
   if(header){
     const lead=lab-50;
     header.hidden=false;
     const margin=Math.abs(lead)<.05?'even':`<span data-margin style="color:var(--${lead>0?'alp':RIV})">${(lead>0?'+':'')+f1(lead)}</span>`;
-    header.innerHTML=`<span data-party="alp" style="color:var(--alp)">Labor</span> is ${margin} against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV==='lnp'?'the ':''}${FNAME[RIV]}</span>`;
+    header.innerHTML=`<span data-party="alp" style="color:var(--alp)">Labor</span> is ${margin} against ${RIV==='lnp'?'the ':''}<button type="button" class="rival-toggle" role="switch" aria-checked="${RIV==='on'}" aria-label="Switch to ${RIV==='lnp'?'One Nation':'Coalition'}" data-r="${RIV}"><span data-party="${RIV}" data-rival-name>${FNAME[RIV]}</span> <span aria-hidden="true">⇄</span></button>`;
     header.style.color='var(--mute)';
   }
   svg.setAttribute('aria-label',`Sankey diagram: after preferences, Labor ${f1(lab)}%, ${FNAME[RIV]} ${f1(100-lab)}%.`);
@@ -2167,7 +2144,7 @@ document.addEventListener('click',e=>{
 const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate. Tap or hover over a flow to see its size.'};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
-  $('#flow-ctl').hidden=wide;$('#flow-fig').hidden=wide;$('#flow-pair').hidden=!wide;
+  $('#flow-fig').hidden=wide;$('#flow-pair').hidden=!wide;
   if(wide){sankey('lnp',$('#flow-lnp'),$('#flow-svg-lnp'));sankey('on',$('#flow-on'),$('#flow-svg-on'))}
   else sankey();
   flowNote();flowSrc();
@@ -2175,11 +2152,12 @@ function drawFlows(){
 new ResizeObserver(drawFlows).observe($('#flows'));
 /* the contest: one choice for both lead pages */
 function setRiv(r){
-  $$('.rival-toggle').forEach(toggle=>{toggle.dataset.r=r;toggle.textContent=FNAME[r];
+  $$('.rival-toggle').forEach(toggle=>{toggle.dataset.r=r;const name=toggle.querySelector('[data-rival-name]');if(name)name.textContent=FNAME[r];
     toggle.setAttribute('aria-checked',String(r==='on'));toggle.setAttribute('aria-label',r==='lnp'?'Switch to One Nation':'Switch to Coalition')});
   RIV=r;drawFlows();paintKeys();tppSrc();tpp.clear();tpp.draw()
 }
-$$('.rival-toggle').forEach(toggle=>toggle.addEventListener('click',()=>setRiv(RIV==='lnp'?'on':'lnp')));
+/* the phone header is redrawn with its Sankey: delegate once, never bind another button per draw */
+document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});
 flowNote();flowSrc();paintKeys();tppSrc();
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{charts.forEach(c=>c.draw());drawFlows()});

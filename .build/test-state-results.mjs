@@ -38,7 +38,10 @@ try {
     return row ? [...row.querySelectorAll("td:not(.un) b")].map((el) => el.textContent) : null;
   }, firm);
   const trackTrim = () => page.$$eval(".pv-jur", (groups) => groups.every((group) => {
-    const buttons = [...group.querySelectorAll("button")], expected = buttons.reduce((t, b) => t + b.getBoundingClientRect().width, 0) + 6;
+    const buttons = [...group.querySelectorAll("button")], styles = getComputedStyle(group);
+    const expected = buttons.reduce((total, button) => total + button.getBoundingClientRect().width, 0)
+      + ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth", "columnGap"].reduce((total, property) => total + parseFloat(styles[property]), 0)
+      + (buttons.length - 2) * parseFloat(styles.columnGap);
     return group.children.length === 3 && Math.abs(group.getBoundingClientRect().width - expected) < 1;
   }));
   assert.ok(await trackTrim(), "each grey jurisdiction track hugs its three buttons rather than filling the row");

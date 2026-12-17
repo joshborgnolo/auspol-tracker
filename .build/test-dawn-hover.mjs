@@ -351,7 +351,7 @@ try {
   await page.click('.facets [aria-controls="finding-working"]');
   assert.equal(await page.$eval('.facets [aria-controls="finding-working"]', (el) => el.getAttribute("aria-pressed")), "true", "Work status is a selectable demographic facet");
   assert.equal(await page.$eval("#finding-working", (el) => el.hidden), false, "its comparison is the one on show");
-  assert.equal(await page.$$eval("#working table tbody th[scope='row']", (rows) => rows.map((r) => r.textContent).join("|")), "Full time|Part time|Retired", "the work-status table carries all three groups");
+  assert.equal(await page.$$eval("#working table tbody th[scope='row']", (rows) => rows.map((r) => r.textContent).join("|")), "full-time workers|part-time workers|retirees", "the work-status table carries all three groups");
   const workLine = await page.$$eval("#working figure.gl", (els) => els.map((el) => JSON.parse(el.dataset.line)));
   assert.equal(workLine.length, 1, "work status gets its own chart, not another facet's");
   assert.ok(workLine[0].frames.length > 1, "the work-status replay has real monthly model rows");

@@ -66,10 +66,10 @@ try {
         key: sec.querySelector(".db-key").textContent, source: sec.querySelector(".src").textContent,
         comparisons: document.querySelectorAll("#finding-income .party-row").length };
     });
-    assert.deepEqual(income.groups, ["Lower earners", "Higher earners"], `${width}px: income uses the two standard bands with short display names`);
+    assert.deepEqual(income.groups, ["lower-income earners (bottom 50%)", "higher-income earners (top 15%)"], `${width}px: income uses the two standard bands with their full shared labels`);
     assert.deepEqual(income.names.toSorted(), ["Coalition", "Greens", "Labor", "One Nation", "Others"], `${width}px: income draws all five parties`);
     assert.ok(income.frames > 1 && income.comparisons === 5, `${width}px: income has its replay and comparison card`);
-    assert.match(income.key, /Lower earners \(50% of voters\).*Higher earners \(15% of voters\)/s, `${width}px: income names each band's electorate share once`);
+    assert.match(income.key, /lower-income earners \(bottom 50%\) \(50% of voters\).*higher-income earners \(top 15%\) \(15% of voters\)/s, `${width}px: income names each band's electorate share once`);
     assert.match(income.source, /household or personal income brackets.*bottom 50% and top 15%/s, `${width}px: income explains its standardised brackets`);
     const labelsFit = await page.$$eval("#generation .gl-end", (els) => els.every((el) => el.getBoundingClientRect().right <= innerWidth + 1));
     assert.ok(labelsFit, `${width}px: all five line-ending labels fit within the viewport`);
