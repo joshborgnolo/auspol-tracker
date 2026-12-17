@@ -54837,7 +54837,7 @@
         "url": "https://www.theaustralian.com.au/nation/newspoll-labor-still-ahead-but-the-gap-is-narrowing/news-story/07b6099fb36eddb9f119cc0c2889081d"
       },
       {
-        "date": "2022-03-03",
+        "date": "2022-03-02",
         "firm": "Roy Morgan",
         "lnp": 34,
         "alp": 37.5,
@@ -55339,7 +55339,7 @@
         "url": "https://www.theaustralian.com.au/nation/newspoll-record-electoral-satisfaction-rating-for-anthony-albanese/news-story/6ad1f681586961423e3eb75a05b99949"
       },
       {
-        "date": "2022-08-11",
+        "date": "2022-08-14",
         "firm": "Roy Morgan",
         "lnp": 39,
         "alp": 36.5,
@@ -55380,18 +55380,6 @@
         "url": "https://www.theage.com.au/politics/federal/post-election-surge-in-support-for-anthony-albanese-s-new-labor-government-20220822-p5bbol.html"
       },
       {
-        "date": "2022-09-01",
-        "firm": "Roy Morgan",
-        "lnp": 36.5,
-        "alp": 36,
-        "grn": 12,
-        "onp": 4.1,
-        "oth": 11.4,
-        "tpp_lnp": 46.5,
-        "tpp_alp": 53.5,
-        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
-      },
-      {
         "date": "2022-09-03",
         "firm": "Newspoll-YouGov",
         "lnp": 31,
@@ -55402,6 +55390,18 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.theaustralian.com.au/nation/newspoll-coalition-support-plunges-to-record-low/news-story/67684c3ced5e98afdbf9e58df9f98a43"
+      },
+      {
+        "date": "2022-09-04",
+        "firm": "Roy Morgan",
+        "lnp": 36.5,
+        "alp": 36,
+        "grn": 12,
+        "onp": 4.1,
+        "oth": 11.4,
+        "tpp_lnp": 46.5,
+        "tpp_alp": 53.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
         "date": "2022-09-18",
@@ -55422,7 +55422,7 @@
         "url": "https://www.theage.com.au/politics/federal/labor-s-primary-vote-has-slipped-but-it-continues-to-hold-a-significant-lead-over-the-coalition-new-polling-reveals-20220919-p5bjai.html"
       },
       {
-        "date": "2022-09-22",
+        "date": "2022-09-25",
         "firm": "Roy Morgan",
         "lnp": 36.5,
         "alp": 36.5,
@@ -55434,7 +55434,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2022-09-29",
+        "date": "2022-10-02",
         "firm": "Roy Morgan",
         "lnp": 37,
         "alp": 38,
@@ -55464,7 +55464,7 @@
         "url": "https://www.smh.com.au/politics/federal/labor-leads-coalition-on-climate-change-economy-new-rpm-data-shows-20221010-p5booh.html"
       },
       {
-        "date": "2022-10-13",
+        "date": "2022-10-16",
         "firm": "Roy Morgan",
         "lnp": 36.5,
         "alp": 37.5,
@@ -55476,7 +55476,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2022-10-27",
+        "date": "2022-10-30",
         "firm": "Roy Morgan",
         "lnp": 37,
         "alp": 38,
@@ -55517,7 +55517,7 @@
         "url": "https://www.pollbludger.net/2022/10/30/newspoll-55-45-to-labor-8/"
       },
       {
-        "date": "2022-11-03",
+        "date": "2022-11-06",
         "firm": "Roy Morgan",
         "lnp": 39,
         "alp": 37,
@@ -55529,7 +55529,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2022-11-10",
+        "date": "2022-11-13",
         "firm": "Roy Morgan",
         "lnp": 37.5,
         "alp": 37,
@@ -55541,7 +55541,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2022-11-17",
+        "date": "2022-11-20",
         "firm": "Roy Morgan",
         "lnp": 37.5,
         "alp": 36.5,
@@ -55618,7 +55618,7 @@
         "url": "https://www.pollbludger.net/2022/12/14/essential-research-2pp-labor-51-coalition-44-undecided-5-open-thread/"
       },
       {
-        "date": "2022-12-15",
+        "date": "2022-12-16",
         "firm": "Roy Morgan",
         "lnp": 32.5,
         "alp": 38,
@@ -55642,7 +55642,7 @@
         "url": "https://freshwaterstrategy.com/2022/12/19/afr-freshwater-strategy-federal-polling/"
       },
       {
-        "date": "2023-01-09",
+        "date": "2023-01-15",
         "firm": "Roy Morgan",
         "lnp": 31.5,
         "alp": 39.5,
@@ -55827,7 +55827,7 @@
         "url": "https://www.pollbludger.net/2023/03/22/federal-polls-resolve-essential-and-more-open-thread/"
       },
       {
-        "date": "2023-03-16",
+        "date": "2023-03-19",
         "firm": "Roy Morgan",
         "lnp": 32,
         "alp": 37.5,
@@ -55851,7 +55851,7 @@
         "url": "https://www.pollbludger.net/2023/03/22/federal-polls-resolve-essential-and-more-open-thread/"
       },
       {
-        "date": "2023-03-23",
+        "date": "2023-03-26",
         "firm": "Roy Morgan",
         "lnp": 32,
         "alp": 35.5,
@@ -55860,18 +55860,6 @@
         "oth": 13.5,
         "tpp_lnp": 43,
         "tpp_alp": 57,
-        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
-      },
-      {
-        "date": "2023-03-30",
-        "firm": "Roy Morgan",
-        "lnp": 34.5,
-        "alp": 34.5,
-        "grn": 13,
-        "onp": 4.9,
-        "oth": 13.1,
-        "tpp_lnp": 45.5,
-        "tpp_alp": 54.5,
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
@@ -55888,6 +55876,18 @@
       },
       {
         "date": "2023-04-02",
+        "firm": "Roy Morgan",
+        "lnp": 34.5,
+        "alp": 34.5,
+        "grn": 13,
+        "onp": 4.9,
+        "oth": 13.1,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2023-04-02",
         "firm": "Essential",
         "lnp": 30,
         "alp": 33,
@@ -55899,7 +55899,7 @@
         "url": "https://www.pollbludger.net/2023/04/05/polls-essential-research-and-roy-morgan-open-thread/"
       },
       {
-        "date": "2023-04-06",
+        "date": "2023-04-09",
         "firm": "Roy Morgan",
         "lnp": 33.5,
         "alp": 36.5,
@@ -55911,7 +55911,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2023-04-13",
+        "date": "2023-04-16",
         "firm": "Roy Morgan",
         "lnp": 33,
         "alp": 37,
@@ -55953,18 +55953,6 @@
         "url": "https://www.pollbludger.net/2023/04/18/indigenous-voice-polls-resolve-strategic-and-essential-research-open-thread/"
       },
       {
-        "date": "2023-04-20",
-        "firm": "Roy Morgan",
-        "lnp": 33.5,
-        "alp": 35.5,
-        "grn": 13.5,
-        "onp": 4.7,
-        "oth": 12.9,
-        "tpp_lnp": 43.5,
-        "tpp_alp": 56.5,
-        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
-      },
-      {
         "date": "2023-04-22",
         "firm": "Newspoll",
         "lnp": 33,
@@ -55977,7 +55965,19 @@
         "url": "https://www.theaustralian.com.au/nation/politics/voters-turn-away-from-anthony-albanese-and-peter-dutton-newspoll/news-story/59cb8dfb039f42d8a5301d6a53ac73a0"
       },
       {
-        "date": "2023-04-27",
+        "date": "2023-04-23",
+        "firm": "Roy Morgan",
+        "lnp": 33.5,
+        "alp": 35.5,
+        "grn": 13.5,
+        "onp": 4.7,
+        "oth": 12.9,
+        "tpp_lnp": 43.5,
+        "tpp_alp": 56.5,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2023-04-30",
         "firm": "Roy Morgan",
         "lnp": 35.5,
         "alp": 36,
@@ -56067,7 +56067,7 @@
         "url": "https://www.afr.com/politics/federal/public-support-shifting-away-from-the-voice-poll-20230519-p5d9nv"
       },
       {
-        "date": "2023-05-18",
+        "date": "2023-05-21",
         "firm": "Roy Morgan",
         "lnp": 33.5,
         "alp": 35,
@@ -56079,7 +56079,7 @@
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
-        "date": "2023-05-25",
+        "date": "2023-05-28",
         "firm": "Roy Morgan",
         "lnp": 33.5,
         "alp": 36,
@@ -56157,18 +56157,6 @@
         "url": "https://www.pollbludger.net/2023/06/22/miscellany-lowy-research-foreign-policy-poll-and-much-else-open-thread/"
       },
       {
-        "date": "2023-06-22",
-        "firm": "Roy Morgan",
-        "lnp": 32,
-        "alp": 37.5,
-        "grn": 13,
-        "onp": null,
-        "oth": 17.5,
-        "tpp_lnp": 43,
-        "tpp_alp": 57,
-        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
-      },
-      {
         "date": "2023-06-24",
         "firm": "Newspoll",
         "lnp": 35,
@@ -56179,6 +56167,18 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "url": "https://www.theaustralian.com.au/nation/albanese-at-record-low-approval-ratings-as-no-vote-overtakes-yes-for-first-time-on-voice-newspoll/news-story/a95af8d5f10704ace4610e0e7e0717e6"
+      },
+      {
+        "date": "2023-06-25",
+        "firm": "Roy Morgan",
+        "lnp": 32,
+        "alp": 37.5,
+        "grn": 13,
+        "onp": null,
+        "oth": 17.5,
+        "tpp_lnp": 43,
+        "tpp_alp": 57,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
         "date": "2023-06-25",
@@ -56193,7 +56193,7 @@
         "url": "https://www.pollbludger.net/2023/06/28/essential-research-2pp-labor-52-coalition-42-open-thread/"
       },
       {
-        "date": "2023-07-06",
+        "date": "2023-07-09",
         "firm": "Roy Morgan",
         "lnp": 35,
         "alp": 34.5,
@@ -56247,7 +56247,7 @@
         "url": "https://www.pollbludger.net/2023/07/18/resolve-strategic-labor-39-coalition-30-greens-11-open-thread/"
       },
       {
-        "date": "2023-07-20",
+        "date": "2023-07-23",
         "firm": "Roy Morgan",
         "lnp": 37.5,
         "alp": 33.5,
@@ -56271,7 +56271,7 @@
         "url": "https://www.pollbludger.net/2023/07/25/polls-essential-research-wa-voice-results-ukraine-support-open-thread/"
       },
       {
-        "date": "2023-07-27",
+        "date": "2023-07-30",
         "firm": "Roy Morgan",
         "lnp": 34.5,
         "alp": 34.5,
@@ -56349,7 +56349,7 @@
         "url": "https://www.pollbludger.net/2023/08/23/essential-research-2pp-labor-51-coalition-43-open-thread/"
       },
       {
-        "date": "2023-08-24",
+        "date": "2023-08-27",
         "firm": "Roy Morgan",
         "lnp": 35,
         "alp": 35,
@@ -56463,7 +56463,7 @@
         "url": "https://www.theaustralian.com.au/nation/politics/no-vote-gains-more-ground-amid-a-loss-of-support-for-peter-dutton/news-story/e2e7eebb8ab6c36a45490e558174e727"
       },
       {
-        "date": "2023-09-22",
+        "date": "2023-09-24",
         "firm": "Roy Morgan",
         "lnp": 35,
         "alp": 32.5,
@@ -56487,18 +56487,6 @@
         "url": "https://www.afr.com/politics/federal/support-for-labor-albanese-voice-slides-20230924-p5e73r"
       },
       {
-        "date": "2023-09-28",
-        "firm": "Roy Morgan",
-        "lnp": 37.5,
-        "alp": 32.5,
-        "grn": 13,
-        "onp": null,
-        "oth": 17,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2023/10/08/weekend-miscellany-yougov-and-morgan-nsw-senate-vacancy-latest-open-thread/"
-      },
-      {
         "date": "2023-09-29",
         "firm": "YouGov",
         "lnp": 35,
@@ -56509,6 +56497,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://yougov.com/articles/47503-no-53-yes-38-in-voice-referendum-poll"
+      },
+      {
+        "date": "2023-10-01",
+        "firm": "Roy Morgan",
+        "lnp": 37.5,
+        "alp": 32.5,
+        "grn": 13,
+        "onp": null,
+        "oth": 17,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2023/10/08/weekend-miscellany-yougov-and-morgan-nsw-senate-vacancy-latest-open-thread/"
       },
       {
         "date": "2023-10-01",
@@ -56637,18 +56637,6 @@
         "url": "https://redbridgegroup.com.au/wp-content/uploads/2023/11/Vote-intention-Nov-2023.pdf"
       },
       {
-        "date": "2023-11-02",
-        "firm": "Roy Morgan",
-        "lnp": 35,
-        "alp": 31.5,
-        "grn": 13.5,
-        "onp": null,
-        "oth": 20,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2023/11/10/friday-miscellany-liberal-preselections-sec-newgate-poll-and-more/"
-      },
-      {
         "date": "2023-11-03",
         "firm": "Newspoll",
         "lnp": 37,
@@ -56659,6 +56647,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.pollbludger.net/2023/11/05/newspoll-52-48-to-labor-open-thread/"
+      },
+      {
+        "date": "2023-11-05",
+        "firm": "Roy Morgan",
+        "lnp": 35,
+        "alp": 31.5,
+        "grn": 13.5,
+        "onp": null,
+        "oth": 20,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2023/11/10/friday-miscellany-liberal-preselections-sec-newgate-poll-and-more/"
       },
       {
         "date": "2023-11-05",
