@@ -20,7 +20,10 @@ export function readPoliwaveProjection(payload) {
 
   const rows = projection.parties.map((party, index) => {
     const label = party.name || party.shortName || party.label || party.party;
-    if (typeof label !== "string" || !label.trim()) throw new Error(`Poliwave: party ${index + 1} has no name`);
+    if (typeof label !== "string" || !label.trim()) {
+      const fields = party && typeof party === "object" ? Object.keys(party).join(", ") : `type=${typeof party}`;
+      throw new Error(`Poliwave: party ${index + 1} has no name; available fields: ${fields}`);
+    }
     const low = seatNumber(party.seatsLow, `${label}.seatsLow`);
     const high = seatNumber(party.seatsHigh, `${label}.seatsHigh`);
     if ((low == null) !== (high == null)) throw new Error(`Poliwave: incomplete range for ${label}`);
