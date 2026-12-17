@@ -26,16 +26,16 @@
       "url": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
       "releases": [
         {
-          "date": "2026-12-17",
-          "title": "Labour Force, Australia, November 2026"
-        },
-        {
           "date": "2027-01-21",
           "title": "Labour Force, Australia, December 2026"
         },
         {
           "date": "2027-02-18",
           "title": "Labour Force, Australia, January 2027"
+        },
+        {
+          "date": "2027-03-25",
+          "title": "Labour Force, Australia, February 2027"
         }
       ]
     },
@@ -79,16 +79,16 @@
       "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release",
       "releases": [
         {
-          "date": "2026-12-17",
-          "title": "National, state and territory population, June 2026"
-        },
-        {
           "date": "2027-03-18",
           "title": "National, state and territory population, September 2026"
         },
         {
           "date": "2027-06-29",
           "title": "National, state and territory population, December 2026"
+        },
+        {
+          "date": "2027-09-16",
+          "title": "National, state and territory population, March 2027"
         }
       ]
     },

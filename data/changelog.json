@@ -235,6 +235,7 @@
       "2026-11-24|Essential",
       "2026-11-29|Roy Morgan",
       "2026-12-01|YouGov",
+      "2026-12-02|DemosAU (MRP)",
       "2026-12-03|RedBridge/Accent",
       "2026-12-03|RedBridge/Accent (MRP)",
       "2026-12-05|Resolve",
@@ -371,16 +372,16 @@
         "Newspoll": 1.5,
         "RedBridge/Accent": -0.2,
         "RedBridge/Accent (MRP)": -0.6,
-        "Resolve": 0.3,
+        "Resolve": 0.2,
         "Roy Morgan": 0.7,
         "Spectre Strategy": -1.2,
-        "YouGov": 0.6
+        "YouGov": 0.7
       }
     },
     "dir": {
-      "right": 22.4,
-      "wrong": 62.8,
-      "net": -40.4
+      "right": 22.3,
+      "wrong": 62.9,
+      "net": -40.6
     },
     "issLead": {
       "climate": "",
@@ -1597,6 +1598,13 @@
       "label": "16 Dec 2026",
       "kind": "finding",
       "text": "Labor now leads significantly as the best party on health."
+    },
+    {
+      "date": "2026-12-17",
+      "label": "17 Dec 2026",
+      "kind": "poll",
+      "text": "DemosAU (MRP) (fieldwork 13 Oct–2 Dec, n=7,874) added — the two-party preferred estimate held at 48.2 (Labor v the Coalition, implied flows). Primary votes held. National direction: right track 22.4 → 22.3, wrong track 62.8 → 62.9 (net −40.4 → −40.6).",
+      "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/"
     }
   ]
 }
