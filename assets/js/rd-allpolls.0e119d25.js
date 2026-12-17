@@ -4157,6 +4157,16 @@ function RdAllPollsHistory(P) {
     const [y, m, d] = iso.split("-").map(Number);
     return d + " " + D.monthName(m) + " " + y;
   };
+  const ownRelease = url => {
+    try {
+      const u = new URL(url);
+      const inner = u.hostname === "web.archive.org" && u.pathname.match(/^\/web\/[^/]+\/(https?:\/\/.+)$/);
+      if (inner) return ownRelease(inner[1]);
+      return /(^|\.)(roymorgan\.com|roymorgan\.com\.au|essentialvision\.com\.au|yougov\.com|freshwaterstrategy\.com|redbridgegroup\.com\.au|demosau\.com|accent-research\.com|australiainstitute\.org\.au|polis\.cass\.anu\.edu\.au|ipsos\.com|essentialreport\.com\.au|spectrestrategy\.com|foxhedgehog\.com\.au|emrs\.com\.au|wolfandsmith\.com|d25d2506sfb94s\.cloudfront\.net)$/.test(u.hostname) || /(^|\.)pollbludger\.net$/.test(u.hostname) && /\.pdf$/i.test(u.pathname);
+    } catch {
+      return false;
+    }
+  };
   const fieldLabel = p => {
     if (p.dateApprox === "month") return D.monthNameFull(Number(p.date.slice(5, 7))) + " " + p.date.slice(0, 4);
     if (!p.dateStart || p.dateStart === p.date) return fmtDay(p.date);
@@ -4232,7 +4242,7 @@ function RdAllPollsHistory(P) {
       href: source,
       target: "_blank",
       rel: "noopener noreferrer"
-    }, "Source release \u2197")))));
+    }, ownRelease(source) ? "Source release" : "Source", " \u2197")))));
   };
   const table = () => React.createElement(React.Fragment, null, facet === "twopp" && React.createElement("div", {
     className: "rd-ap-hist-basis"
