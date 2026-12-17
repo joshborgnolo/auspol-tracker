@@ -12,7 +12,7 @@ const apiNumber = (value, field, { min = 0, max = Infinity, required = false } =
 };
 
 const seatNumber = (value, field, options = {}) => apiNumber(value, field, { ...options, max: 150 });
-const POLIWAVE_PARTY_ALIASES = { LP: "LIB", NP: "NAT", "I-TEAL": "IND", CLP: "L/NP" };
+const POLIWAVE_PARTY_ALIASES = { LP: "LIB", NP: "NAT", "I-TEAL": "IND", "I-CON": "IND", CLP: "L/NP" };
 
 export function readPoliwaveProjection(payload) {
   const projection = payload?.projection;
