@@ -146,14 +146,13 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .now .now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);opacity:1}
 .now{--fs:clamp(24px,min(7.6vw,4.2vh),40px)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fs)*2.8) 3.7em;column-gap:14px}
-.pv-h{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:clamp(6px,1.296vh,20px);font-size:13px;color:rgb(238 238 255/.72)}
-.pv-h span{white-space:nowrap}
-/* what the whiskers show: two halves of one pill, the reading on now filled; either half switches to it */
-.seg{display:inline-flex;border:1px solid rgb(238 238 255/.34);border-radius:999px;padding:2px;gap:2px}
-.seg button{all:unset;box-sizing:border-box;min-height:26px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;font:500 12.5px/1 var(--sans);color:rgb(238 238 255/.72);white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
-.seg button:hover{color:#fff}
-.seg button[aria-pressed=true]{background:rgb(246 244 255/.2);color:#fff;cursor:default}
-.seg button:focus-visible{outline:2px solid #f6f4ff;outline-offset:1px}
+/* the whiskers' reading is the change column's header: set like the "Among" filter beside the heading, flush right over the column */
+.pv-h{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(6px,1.296vh,20px)}
+.wsw{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:500 13.5px/1.35 var(--sans);white-space:nowrap;cursor:pointer}
+.wsw:hover{color:#fff}
+.wsw:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:2px}
+.wsw svg{width:12px;height:10px;flex:none}
+.pv-f{display:flex;justify-content:flex-end;margin-top:6px}
 .rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;transition:color .2s}
 .rp::before{content:"";position:absolute;inset:-13px}
 .rp:hover,.rp:focus-visible,.rp[aria-pressed=true]{color:#fff}

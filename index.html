@@ -149,14 +149,13 @@ body{margin:0;touch-action:manipulation;min-height:100%;background:var(--bg);col
 .now .now-mode .flip span[aria-hidden]{color:rgb(238 238 255/.6);opacity:1}
 .now{--fs:clamp(24px,min(7.6vw,4.2vh),40px)}
 .pr{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--fs)*2.8) 3.7em;column-gap:14px}
-.pv-h{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:clamp(6px,1.296vh,20px);font-size:13px;color:rgb(238 238 255/.72)}
-.pv-h span{white-space:nowrap}
-/* what the whiskers show: two halves of one pill, the reading on now filled; either half switches to it */
-.seg{display:inline-flex;border:1px solid rgb(238 238 255/.34);border-radius:999px;padding:2px;gap:2px}
-.seg button{all:unset;box-sizing:border-box;min-height:26px;padding:0 10px;display:inline-flex;align-items:center;border-radius:999px;font:500 12.5px/1 var(--sans);color:rgb(238 238 255/.72);white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
-.seg button:hover{color:#fff}
-.seg button[aria-pressed=true]{background:rgb(246 244 255/.2);color:#fff;cursor:default}
-.seg button:focus-visible{outline:2px solid #f6f4ff;outline-offset:1px}
+/* the whiskers' reading is the change column's header: set like the "Among" filter beside the heading, flush right over the column */
+.pv-h{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(6px,1.296vh,20px)}
+.wsw{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:500 13.5px/1.35 var(--sans);white-space:nowrap;cursor:pointer}
+.wsw:hover{color:#fff}
+.wsw:focus-visible{outline:2px solid #f6f4ff;outline-offset:2px;border-radius:2px}
+.wsw svg{width:12px;height:10px;flex:none}
+.pv-f{display:flex;justify-content:flex-end;margin-top:6px}
 .rp{position:relative;width:18px;height:18px;flex:none;border:0;background:none;color:rgb(238 238 255/.6);display:grid;place-items:center;cursor:pointer;padding:0;margin-right:-3px;transition:color .2s}
 .rp::before{content:"";position:absolute;inset:-13px}
 .rp:hover,.rp:focus-visible,.rp[aria-pressed=true]{color:#fff}
@@ -571,8 +570,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="now" id="now">
     <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select><div class="hv-twin" id="hv-twin" aria-hidden="true"><div class="hv-off"><div class="tsky"><div class="stars"><canvas id="hv-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="hv-grain"></div></div></div></div></label></div>
     <p class="now-d">Estimated first preferences at <span id="now-date">15 Dec 2026</span>. <span id="now-latest">Latest poll is DemosAU’s (MRP), published yesterday.</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
-    <div class="pv-h"><div class="seg" role="group" aria-label="Whiskers show"><button type="button" id="seg-ci" aria-pressed="false" title="Whiskers show 95% credible intervals">Intervals</button><button type="button" id="seg-chg" aria-pressed="true" title="Whiskers show change since the May 2025 election">Since 2025</button></div><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
+    <div class="pv-h"><button type="button" class="wsw" id="whisk-sw" aria-label="Whiskers show change this term. Show 95% credible intervals instead" title="Switch to 95% credible intervals"><span id="wsw-t">Change this term</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7h10m-3-3 3 3-3 3M15 13H5m3-3-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="pv still" id="pv" role="table" aria-label="Estimated primary vote, %, and change since the 2025 election"></div>
+    <div class="pv-f"><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
   </div>
   <aside class="hz" id="hz" aria-label="What polls this far out say" hidden>
     <p><b id="hz-lead"></b> <span id="hz-body"></span></p>
@@ -2306,13 +2306,15 @@ function renderW(snap=false){
     SB[k].style.setProperty('--m',(ciMode?(hi>lo?100*(w-lo)/(hi-lo):50):th<w?100:0).toFixed(2)+'%');
   });
 }
-const segCi=$('#seg-ci'),segChg=$('#seg-chg'),whiskNote=$('#whisk-note');
+const wsw=$('#whisk-sw'),wswT=$('#wsw-t'),whiskNote=$('#whisk-note');
 function paintWhiskMode(){
-  segCi.setAttribute('aria-pressed',String(ciMode));segChg.setAttribute('aria-pressed',String(!ciMode));
+  wswT.textContent=ciMode?'Credible interval':'Change this term';
+  wsw.setAttribute('aria-label',ciMode?'Whiskers show 95% credible intervals. Show change this term instead':'Whiskers show change this term. Show 95% credible intervals instead');
+  wsw.title=ciMode?'Switch to change this term':'Switch to 95% credible intervals';
   whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark the 2025 election';
   pv.setAttribute('aria-label',ciMode?'Estimated primary vote, %, and 95% credible interval half-width':'Estimated primary vote, %, and change since the 2025 election');
 }
-[segCi,segChg].forEach(b=>b.addEventListener('click',ev=>{ev.stopPropagation();const ci=b===segCi;if(ci===ciMode)return;ciMode=ci;paintWhiskMode();renderW(true)}));
+wsw.addEventListener('click',ev=>{ev.stopPropagation();ciMode=!ciMode;paintWhiskMode();renderW(true)});
 const nowDate=$('#now-date');
 function setDate(j){nowDate.textContent=j===0?'the 2025 election':fdate(G[j])}
 /* rows in the order of the figures they show: mid-glide, two rows swap as their figures cross */
