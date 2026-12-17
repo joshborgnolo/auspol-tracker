@@ -295,7 +295,7 @@ async function main() {
      Every deployed page is read, not only index.html: the satellites name
      the shared shell as "/assets/…", and all of the site's assets live in
      the root assets/ directory, so each reference resolves from the root. */
-  const assets = new Set();
+  const assets = new Set(), baseOrigin = new URL(BASE).origin;
   // an optional ?query rides along (the og card's reference is cache-busted
   // "?v=date", and the reference as deployed is what must resolve)
   const REF = "assets\\/[\\w./-]+(?:\\?[^\\s\"'<>()\\]]*)?";
@@ -306,7 +306,12 @@ async function main() {
       new RegExp(`url\\(\\s*["']?([^'"\\)\\s]*?${REF})["']?\\s*\\)`, "g"), // css url()
     ]) {
       let m;
-      while ((m = re.exec(html))) assets.add(m[1].slice(m[1].lastIndexOf("assets/")));
+      while ((m = re.exec(html))) {
+        const ref = m[1];
+        let sameOrigin;
+        try { sameOrigin = new URL(ref, BASE).origin === baseOrigin; } catch { continue; }
+        if (sameOrigin) assets.add(ref.slice(ref.lastIndexOf("assets/")));
+      }
     }
   }
   const assetList = [...assets].sort();

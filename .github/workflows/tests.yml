@@ -56,6 +56,9 @@ jobs:
       - name: Install the one dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Install the Vic22 fixtures' Python dependency
+        run: python3 -m pip install --break-system-packages xlrd==2.0.2
+
       - name: Validate, build, run every suite
         # test-map-marital drives headless Chrome; without CHROME it falls back
         # to the Mac app path, and from 2026-11-11 that failed every run there,

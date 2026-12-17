@@ -47,7 +47,7 @@ const ok = (name, cond, extra = "") => {
 
 /* --- the canonical deployed site ------------------------------------- */
 const INDEX = `<!doctype html><html><head><link rel="preload" href="assets/somefont-a1b2c3.woff2">` +
-  `<meta property="og:image" content="https://auspoltracker.com/assets/auspol-card.png"></head>` +
+  `<meta property="og:image" content="/assets/auspol-card.png"></head>` +
   `<body><div id="root"></div><script>fetch("assets/cycle-source.fbdfeeb3.json")</script></body></html>`;
 const SITE = {
   "index.html": INDEX,
@@ -137,6 +137,24 @@ const close = (server, ...dirs) => server.close(() => dirs.forEach((d) => rmSync
     JSON.stringify(r.status));
   ok("happy: the sitemap's satellite page was compared", /archives\/house\/index\.html ok/.test(r.stdout), r.stdout);
   ok("happy: byte counts agree", r.status?.liveBytes === INDEX.length && r.status?.localBytes === INDEX.length);
+  close(server, root);
+}
+
+/* --- third-party asset-looking citations are not our deployed files --- */
+{
+  const html = INDEX.replace("</body>", '<a href="https://acestrategies.au/assets/repository/documents/poll.pdf">Methodology</a></body>');
+  const router = wholeSite();
+  let url;
+  const { server, url: bound } = await serve((path, req) => path === "index.html"
+    ? [200, html.replace('content="/assets/auspol-card.png"', `content="${url}assets/auspol-card.png"`)]
+    : router(path, req));
+  url = bound;
+  const rooted = html.replace('content="/assets/auspol-card.png"', `content="${url}assets/auspol-card.png"`);
+  const root = rootWith({ "index.html": rooted });
+  const r = await run(url, root);
+  ok("off-site asset URL: same-host absolute URLs still checked, off-site ones skipped", r.code === 0 &&
+    r.status?.assets?.checked === 4 && r.status?.assets?.failed?.length === 0,
+    JSON.stringify(r.status) + r.stdout + r.stderr);
   close(server, root);
 }
 

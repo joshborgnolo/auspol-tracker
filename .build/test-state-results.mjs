@@ -87,6 +87,7 @@ try {
   await page.click("#errors-table [data-k='sa2026|DemosAU/Ace Strategies']");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Sample: n = 1,242/, "SA DemosAU keeps its raw respondent sample");
   assert.match(await page.$eval(".pm-card", (el) => el.textContent), /Effective sample: n = 836/, "and shows its published effective sample");
+  assert.ok(await page.$('.pm-card a[href="https://acestrategies.au/polling/south-australia/march-2026/"]'), "its methodology reaches the publisher's current March briefing");
   await page.keyboard.press("Escape");
 
   await page.focus('#primaries [data-j="sa2026"]');
