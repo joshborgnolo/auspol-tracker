@@ -1645,7 +1645,7 @@ function renderW(snap=false){
 }
 const wsw=$('#whisk-sw'),wswT=$('#wsw-t'),whiskNote=$('#whisk-note');
 function paintWhiskMode(){
-  wswT.textContent=ciMode?'Credible interval':'Change this term';
+  wswT.textContent=ciMode?'95% credible interval':'Change this term';
   wsw.setAttribute('aria-label',ciMode?'Whiskers show 95% credible intervals. Show change this term instead':'Whiskers show change this term. Show 95% credible intervals instead');
   wsw.title=ciMode?'Switch to change this term':'Switch to 95% credible intervals';
   whiskNote.textContent=ciMode?'Whiskers mark 95% credible intervals':'Whiskers mark the 2025 election';
