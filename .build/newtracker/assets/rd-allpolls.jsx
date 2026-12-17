@@ -2970,6 +2970,18 @@ function RdAllPollsHistory(P) {
     const [y, m, d] = iso.split("-").map(Number);
     return d + " " + D.monthName(m) + " " + y;
   };
+  // "Source release" only where the link is the pollster's own release (its site, or its PDF
+  // hosted elsewhere); a write-up, news report, archived clipping or result page is just "Source".
+  const ownRelease = (url) => {
+    try {
+      const u = new URL(url);
+      // A Wayback Machine snapshot counts as whatever page it archived.
+      const inner = u.hostname === "web.archive.org" && u.pathname.match(/^\/web\/[^/]+\/(https?:\/\/.+)$/);
+      if (inner) return ownRelease(inner[1]);
+      return /(^|\.)(roymorgan\.com|yougov\.com|freshwaterstrategy\.com|redbridgegroup\.com\.au|demosau\.com|accent-research\.com|australiainstitute\.org\.au|polis\.cass\.anu\.edu\.au|ipsos\.com|essentialreport\.com\.au|spectrestrategy\.com|foxhedgehog\.com\.au|emrs\.com\.au)$/.test(u.hostname)
+        || (/(^|\.)pollbludger\.net$/.test(u.hostname) && /\.pdf$/i.test(u.pathname));
+    } catch { return false; }
+  };
   const fieldLabel = (p) => {
     if (p.dateApprox === "month") return D.monthNameFull(Number(p.date.slice(5, 7))) + " " + p.date.slice(0, 4);
     if (!p.dateStart || p.dateStart === p.date) return fmtDay(p.date);
@@ -3008,7 +3020,7 @@ function RdAllPollsHistory(P) {
           {facet === "primary" && p.tpp_alp != null && <span>Published 2PP: ALP {fmtNum(p.tpp_alp)}, Coalition {fmtNum(p.tpp_lnp)}</span>}
           {facet === "primary" && p.imp_alp != null && <span>Implied ALP 2PP at the opening election’s flows: {fmtNum(p.imp_alp)}</span>}
           {(p.sourceNote || p.termNote) && <span>{p.sourceNote || p.termNote}</span>}
-          {source && <a href={source} target="_blank" rel="noopener noreferrer">Source release ↗</a>}
+          {source && <a href={source} target="_blank" rel="noopener noreferrer">{ownRelease(source) ? "Source release" : "Source"} ↗</a>}
         </div>
       </td></tr>}
     </React.Fragment>;
