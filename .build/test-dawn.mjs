@@ -819,8 +819,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(primaryYMax([60.01]), 70, "a reading actually above 60 still reaches the next rung");
   ok(/class="flip" id="pv-whisker-mode"/.test(html) && !/id="pv-whisker-mode"[^>]*role="switch"/.test(html) && html.includes("Change since May 2025</span> <span aria-hidden=\"true\">⇄") && html.includes("'95% credible intervals'"), "the primary whisker flip names the reading shown and swaps with ⇄");
   ok(html.includes("rangeLabel.textContent=ciMode?'intervals':'since 2025'"), "interval mode replaces the replay's since-2025 label");
-  ok(html.includes(".pb s.ci::before{content:") && html.includes(".pb s.ci>b{position:absolute") && html.includes("<s><b></b></s>"), "intervals carry caps at both ends and a central mean marker");
-  ok(html.includes(".pb s.ci::after{left:auto;right:-.75px;top:-3.25px;height:8px") && html.includes(".pb s.ci>b{position:absolute;top:-5.25px;") && html.includes("width:1.5px;height:12px"), "interval end caps stay shorter than the central marker");
+  ok(html.includes(".pb s::before,.pb s::after,.pb s>b{content:\"\";position:absolute;top:-5.25px;width:1.5px;height:12px;") && html.includes(".pb s.up::before,.pb s.dn::after,.pb s.ci>b{transform:scaleY(1)}") && html.includes("<s><b></b></s>"), "intervals carry caps at both ends and a central mean marker, all parts of one persistent shape");
+  ok(html.includes(".pb s.ci::before,.pb s.ci::after{transform:scaleY(.6667)}"), "interval end caps stay shorter (8px) than the central marker (12px)");
+  ok(/\.pb s::before,\.pb s::after,\.pb s>b\{[^}]*transform:scaleY\(0\);transition:transform \.35s var\(--e\),left \.35s var\(--e\)\}/.test(html) && html.includes("--e:cubic-bezier(.22,1,.36,1)"), "switching readings morphs the whisker's parts rather than swapping them");
+  ok(html.includes(".pv.live .pb s::before,.pv.live .pb s::after,.pv.live .pb s>b{transition:none}") && html.includes("@media (prefers-reduced-motion:reduce){.pb s,.pb s::before,.pb s::after,.pb s>b{transition:none}}"), "the replay and reduced motion skip the morph");
   ok(html.includes("curLo[k]=LOW[k][j];curHi[k]=HIGH[k][j];curHalf[k]=HALF[k][j]") && html.includes("[[curW,TEN],[curLo,LOW],[curHi,HIGH],[curHalf,HALF]]"), "the interval bounds and half-widths travel with the replay");
   const drawWhisk = (ciMode, snap = false, half = 12.8) => {
     const style = () => ({ values: {}, setProperty(k, v) { this.values[k] = v; } });
