@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/191E39AB6F608658",
+  "title": "Labor overtakes Liberals in latest poll",
+  "published": "May 28, 2016",
+  "source": "West Australian (Perth, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "West Australian (Perth, Australia)"
+    },
+    "readability": {
+      "lexile": 1450,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Copyright 2016 The West Australian. All rights reserved.",
+    "section": "News",
+    "author": "Andrew Probyn",
+    "wordCount": 177,
+    "edition": "First\nFirst",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F191E39AB6F608658&hitDocref=news%2F191E39AB6F608658&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:23.255Z",
+  "captureSha256": "b44c7d9ae4a83b1721e895e2c02c6057fefef946f51617ca094b6e7f65759cb9",
+  "bodyHtml": "Labor has inched ahead of the coalition five weeks from polling day, with Bill Shorten continuing to narrow Malcolm Turnbull's lead as preferred prime minister.<br/> <br/>The latest ReachTEL <mark>poll</mark>, conducted exclusively for Seven West Media, has Labor ahead 52 per cent to the coalition's 48 per cent on two-party preferred status.<br/><br/>It is the first time the ALP has registered a lead in the ReachTEL <mark>poll</mark> this year after being 50-50 since April.<br/><br/>Worryingly for the Liberals, their primary vote fell a full two points in a week to 37.6 per cent after undecided voters were distributed.<br/><br/>Labor's primary support is statistically unchanged at 36.5 per cent and the Nationals recorded 3 per cent.<br/><br/>As preferred PM, Mr Turnbull leads 54.9 per cent to Mr Shorten's 45.1 per cent. This has narrowed by two points in a week.<br/><br/>The ReachTEL <mark>poll</mark>, which surveyed 2700 people by telephone across Australia on Thursday night, found 9.9 per cent primary support for the Greens, 2.7 per cent for the Nick Xenophon Team and 8.2 per cent for other candidates.<br/><br/>FEDERAL ELECTION  P12, 13",
+  "html": "data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.html",
+  "htmlSha256": "1e7ab8917b5fd8e9c280d8656d541dfd1d93777f8b114051ad53abda03b03d42",
+  "pdf": "data/historical-polls/newsbank/west-australian/ReachTEL_WestAustralian_2016-05-28_page-3.pdf",
+  "pdfSha256": "861ad26791d210daf7527d73728ee0367909ada7840f256229b54728c98ba4e9"
+}

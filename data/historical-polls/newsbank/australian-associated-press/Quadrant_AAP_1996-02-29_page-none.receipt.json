@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FB7B165AB9DA0",
+  "title": "FED: LABOR EDGES AHEAD SAYS COURIER_MAIL POLL",
+  "published": "February 29, 1996",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "copyright": "© Australian Associated Press 1996",
+    "section": "Domestic",
+    "wordCount": 61,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB7B165AB9DA0&hitDocref=news%2F182FB7B165AB9DA0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:10.449Z",
+  "captureSha256": "a8fce5fa3ec38a5028a42c6c4d8fe7eeb91979f8d39563ddf5abc8044da05f87",
+  "bodyHtml": "BRISBANE, March 1 AAP - Labor has edged slightly ahead of thecoalition in the federal election race, according to poll results published today in the Courier-Mail newspaper.<br/> <br/>The <mark>Quadrant</mark> Research Services poll of 1,599 voters throughout Australia showed that on a two-party preferred basis the ALP wouldrecord 50.5 per cent of the vote compared with the coalition's 49.5 per cent.<br/><br/>more st/jg/ac",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-02-29_page-none.html",
+  "htmlSha256": "95c72751d87f2977c193e065f7818e924e781697d9385ae7e5ec74baaa884fdd",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-02-29_page-none.pdf",
+  "pdfSha256": "84d41496e1bc34309b166d1a338ed7d2e7c91ace9695a5b59a04458cfa93e075"
+}

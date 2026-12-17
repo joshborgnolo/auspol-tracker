@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF37668A71EA8",
+  "title": "HAWKE AND HOWARD LOSE SUPPORT, BUT PRIME MINISTER STILL AHEAD - SYDNEY MORNING HERALD SAULWICK POLL",
+  "published": "March 14, 1988",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "copyright": "Copyright © 1988 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "wordCount": 413,
+    "caption": "Table: <mark>Saulwick</mark> poll. What do you think of the leaders? What Labor voters think of Mr Hawke, and what Liberal voters think of Mr Howard.",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF37668A71EA8&hitDocref=news%2F11BCF37668A71EA8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:43:43.511Z",
+  "captureSha256": "eba753a9963f9bde2bebfe982a0779ddb27737c7be22e4cfa6b72bf02ff7553e",
+  "bodyHtml": "The Prime Minister has lost a good deal of popularity among the electorate as a whole during the past month, but his support from Labor voters remains unchanged.<br/> <br/>The loss of support is seen to reflect public perceptions of divisions within the ALP over plans to deregulate government enterprises.  Mr Hawke has been strongly criticised within his own party on that issue.<br/><br/>The <mark>Saulwick</mark> Herald Poll was taken before the appointment, announced last week, of the former Federal minister Mr Young as a consultant to Qantas.<br/><br/>The poll found that the popularity rating of the Opposition Leader, Mr Howard, had slipped slightly in the electorate as a whole.<br/><br/>But, unlike Mr Hawke, Mr Howard lost even more approval among the supporters of his own party.<br/><br/>While both leaders lost ground, Mr Hawke remained considerably more popular among registered voters in the country as a whole.<br/><br/>Mr Howard's net approval rating (the sum of the \"good\" and \"very good\"scores minus the \"poor\" and \"very poor\") remained negative while Mr Hawke's remained positive.<br/><br/>In fact, Mr Hawke's net approval among all voters was higher than Mr Howard's net approval among Liberal voters.<br/><br/>Mr Howard achieved net unpopularity among almost every statistically significant voting group.<br/><br/>The exceptions were his own party supporters, who gave him a net positive rating of 13, and retired people and pensioners, who gave him a positive rating of two.<br/><br/>Mr Hawke received a net positive rating from all groups except the people of Queensland (where he scored -4) and Coalition voters (-28).<br/><br/>Retired people and pensioners were evenly split, giving him neither approval nor disapproval.<br/><br/>Mr Hawke was more popular with the young than the old.  He was also more popular in Melbourne than in Sydney.  He was equally popular with women and men.<br/><br/>Mr Howard's strength lay in support from the elderly.<br/><br/>He was more popular in Sydney than in Melbourne and, like Mr Hawke, he achieved similar results from male and female voters.<br/><br/>About the <mark>Saulwick</mark> Herald Poll<br/><br/>Date: March 7, 8, 9<br/><br/>Date: March 7, 8, 9<br/><br/>Sample: 1,000 voters<br/><br/>Coverage: National<br/><br/>Method: Telephone<br/><br/>Question: Thinking about Mr Hawke/Mr Howard and his performance as Prime Minister/ Leader of the Opposition, would you say his performance was very good, good, fair, poor, very poor.<br/><br/><mark>Saulwick</mark> Herald Poll is conducted by Irving <mark>Saulwick</mark> and Associates, who also hold the copyright.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-14_page-4.html",
+  "htmlSha256": "43924e3b68f6a2e0ee30b1f6a84af622deac17d4e622f0e3411868afd0b6a7d1",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-14_page-4.pdf",
+  "pdfSha256": "339e55f739414f6c5fb0893f295a2b6b129e83ba2f85e4b98a6e7eebd84e67d7"
+}

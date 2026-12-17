@@ -192,7 +192,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 1989-12-17,morgan,pm,Hawke,46,44,Trove,0,0
 1990-02-04,newspoll,pm,,43,49,emma-chisit PM,0,0
 1990-02-10,newspoll,pm,,43,49,AEForecasts,0,0
-1990-02-11,morgan,opp,Peacock,23,64,Trove,0,0
+1990-02-11,morgan,opp,Peacock,23,64,Trove,1,1
 1990-02-18,newspoll,opp,Peacock,24,62,Mumble,0,0
 1990-02-24,morgan,opp,Peacock,28,59,Trove,0,0
 1990-02-24,morgan,pm,Hawke,44,46,Trove,0,0
@@ -2140,6 +2140,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2015-06-13,newspoll,opp,Shorten,28,54,Wikipedia,0,0
 2015-06-13,newspoll,pm,Abbott,34,56,Wikipedia,1,1
 2015-06-25,reachtel,pm,,27.5,52.5,AEForecasts,0,0
+2015-07-03,ipsos,opp,Shorten,35,55,NewsBank news/15664D1F0FB8A0B0,0,0
 2015-07-03,ipsos,pm,,36,59,AEForecasts,0,0
 2015-07-06,newspoll,opp,Shorten,28,56,Wikipedia,0,0
 2015-07-06,newspoll,pm,Abbott,33,60,Wikipedia,1,1
@@ -2328,9 +2329,9 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2017-07-09,newspoll,opp,Shorten,33,53,Press and blogs,0,0
 2017-07-10,essential,pm,,37,49,AEForecasts,0,0
 2017-07-11,essential,opp,Shorten,36,44,Press and blogs,0,0
-2017-07-22,newspoll,pm,,34,54,AEForecasts,0,0
 2017-07-22,yougov,pm,,45,47,AEForecasts,0,0
-2017-07-23,newspoll,opp,Shorten,33,53,Press and blogs,0,0
+2017-07-23,newspoll,opp,Shorten,33,53,Press and blogs,1,1
+2017-07-23,newspoll,pm,Turnbull,34,54,NewsBank news/165D4F5108411150,1,1
 2017-08-05,newspoll,pm,,38,50,AEForecasts,0,0
 2017-08-06,newspoll,opp,Shorten,36,51,Press and blogs,0,0
 2017-08-08,essential,opp,Shorten,35,42,Press and blogs,0,0
@@ -2341,14 +2342,15 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2017-09-02,newspoll,pm,,34,54,AEForecasts,0,0
 2017-09-02,yougov,pm,,44,48,AEForecasts,0,0
 2017-09-03,newspoll,opp,Shorten,34,54,Press and blogs,0,0
-2017-09-08,ipsos,pm,,42,47,AEForecasts,0,0
+2017-09-08,ipsos,opp,Shorten,36,52,NewsBank news/166D7DDFA6276138,0,0
+2017-09-08,ipsos,pm,Turnbull,42,47,NewsBank news/166D7DDFA6276138,1,1
 2017-09-09,essential,pm,,41,46,AEForecasts,0,0
 2017-09-11,essential,opp,Shorten,36,47,Press and blogs,0,0
 2017-09-23,newspoll,pm,,35,52,AEForecasts,0,0
 2017-10-07,essential,pm,,42,43,AEForecasts,0,0
 2017-10-09,essential,opp,Shorten,37,44,Press and blogs,0,0
-2017-10-14,newspoll,pm,,32,56,AEForecasts,0,0
-2017-10-15,newspoll,opp,Shorten,33,55,Press and blogs,0,0
+2017-10-15,newspoll,opp,Shorten,33,55,Press and blogs,1,1
+2017-10-15,newspoll,pm,Turnbull,32,56,NewsBank news/1678FA69BABE3158,1,1
 2017-10-28,newspoll,pm,,31,59,AEForecasts,0,0
 2017-10-29,newspoll,opp,Shorten,32,56,Press and blogs,0,0
 2017-11-10,newspoll,pm,,29,58,AEForecasts,0,0
@@ -2356,7 +2358,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2017-11-11,yougov,pm,,44,47,AEForecasts,0,0
 2017-11-12,newspoll,opp,Shorten,34,53,Press and blogs,0,0
 2017-11-14,essential,opp,Shorten,35,48,Press and blogs,0,0
-2017-12-02,ipsos,pm,,42,49,AEForecasts,0,0
+2017-12-02,ipsos,opp,Shorten,38,52,NewsBank news/1689057F2047BF88,0,0
+2017-12-02,ipsos,pm,Turnbull,42,49,NewsBank news/1689057F2047BF88,1,1
 2017-12-02,newspoll,opp,Shorten,33,54,Press and blogs,0,0
 2017-12-02,newspoll,pm,,32,57,AEForecasts,0,0
 2017-12-09,essential,pm,,41,44,AEForecasts,0,0
@@ -2386,7 +2389,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2018-04-21,newspoll,pm,,36,53,AEForecasts,0,0
 2018-05-06,essential,opp,Shorten,37,41,Wikipedia,0,0
 2018-05-06,essential,pm,Turnbull,40,42,Wikipedia,1,1
-2018-05-11,ipsos,pm,,51,39,AEForecasts,0,0
+2018-05-12,ipsos,opp,Shorten,39,51,NewsBank news/16BE13FD27096880,0,0
+2018-05-12,ipsos,pm,Turnbull,51,39,NewsBank news/16BE13FD27096880,1,1
 2018-05-13,newspoll,opp,Shorten,33,55,Adjudicated,2,2
 2018-05-13,newspoll,pm,Turnbull,39,50,Adjudicated,3,2
 2018-05-26,newspoll,pm,,39,49,AEForecasts,0,0
@@ -2402,15 +2406,15 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2018-07-04,essential,opp,Shorten,31,47,Press and blogs,0,0
 2018-07-15,newspoll,opp,Shorten,32,56,Adjudicated,2,2
 2018-07-15,newspoll,pm,Turnbull,41,49,Adjudicated,3,2
-2018-07-21,ipsos,opp,Shorten,38,54,Wikipedia,0,0
-2018-07-21,ipsos,pm,Turnbull,55,38,Wikipedia,1,1
+2018-07-21,ipsos,opp,Shorten,38,54,Wikipedia,1,1
+2018-07-21,ipsos,pm,Turnbull,55,38,Wikipedia,2,2
 2018-07-29,newspoll,opp,Shorten,32,57,Wikipedia,0,0
 2018-07-29,newspoll,pm,Turnbull,42,48,Wikipedia,1,1
 2018-08-11,essential,pm,,42,42,AEForecasts,0,0
 2018-08-12,newspoll,opp,Shorten,32,56,Wikipedia,0,0
 2018-08-12,newspoll,pm,Turnbull,36,55,Wikipedia,1,1
 2018-08-14,essential,opp,Shorten,34,44,Press and blogs,0,0
-2018-08-17,ipsos,pm,,46,48,AEForecasts,0,0
+2018-08-18,ipsos,pm,Turnbull,46,48,NewsBank news/16DE57B2E40F2F98,1,1
 2018-09-09,newspoll,opp,Shorten,37,51,Wikipedia,0,0
 2018-09-09,newspoll,pm,Morrison,41,39,Wikipedia,1,1
 2018-09-10,essential,opp,Shorten,35,43,Wikipedia,0,0
@@ -2661,7 +2665,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2021-05-07,essential,pm,,58,32,AEForecasts,0,0
 2021-05-09,morningconsult,pm,,52,40,AEForecasts,0,0
 2021-05-15,newspoll,opp,Albanese,39,46,Wikipedia,0,0
-2021-05-15,newspoll,pm,Morrison,58,38,Wikipedia,1,1
+2021-05-15,newspoll,pm,Morrison,58,38,Wikipedia,2,2
 2021-05-16,morningconsult,pm,,55,38,AEForecasts,0,0
 2021-05-16,resolve,opp,Albanese,32,44,Resolve,0,0
 2021-05-16,resolve,pm,Morrison,53,38,Resolve,1,1
@@ -2835,8 +2839,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2022-07-11,essential,pm,Albanese,56,24,Wikipedia,2,2
 2022-07-17,morningconsult,pm,,58,27,AEForecasts,0,0
 2022-07-24,morningconsult,pm,,58,27,AEForecasts,0,0
-2022-07-30,newspoll,opp,Dutton,37,41,Wikipedia,0,0
-2022-07-30,newspoll,pm,Albanese,61,26,Wikipedia,1,1
+2022-07-30,newspoll,opp,Dutton,37,41,Wikipedia,1,1
+2022-07-30,newspoll,pm,Albanese,61,26,Wikipedia,2,2
 2022-07-31,morningconsult,pm,,58,27,AEForecasts,0,0
 2022-08-07,essential,pm,Albanese,55,28,Wikipedia,2,2
 2022-08-07,morningconsult,pm,,57,29,AEForecasts,0,0
@@ -2919,8 +2923,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2023-04-16,resolve,opp,Dutton,26,54,Wikipedia,1,1
 2023-04-16,resolve,pm,Albanese,56,29,Wikipedia,2,2
 2023-04-22,morningconsult,pm,,55,33,AEForecasts,0,0
-2023-04-22,newspoll,opp,Dutton,33,52,Wikipedia,0,0
-2023-04-22,newspoll,pm,Albanese,53,37,Wikipedia,1,1
+2023-04-22,newspoll,opp,Dutton,33,52,Wikipedia,1,1
+2023-04-22,newspoll,pm,Albanese,53,37,Wikipedia,2,2
 2023-04-29,morningconsult,pm,,54,34,AEForecasts,0,0
 2023-05-01,essential,opp,Dutton,36,45,Essential,0,0
 2023-05-06,morningconsult,pm,,55,32,AEForecasts,0,0
@@ -3086,8 +3090,8 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2024-06-15,resolve,pm,Albanese,36,50,Wikipedia,2,2
 2024-06-16,freshwater,opp,Dutton,35,40,Wikipedia,0,0
 2024-06-16,freshwater,pm,Albanese,34,46,Wikipedia,1,1
-2024-06-28,newspoll,opp,Dutton,38,54,Wikipedia,0,0
-2024-06-28,newspoll,pm,Albanese,42,53,Wikipedia,1,1
+2024-06-28,newspoll,opp,Dutton,38,54,Wikipedia,1,1
+2024-06-28,newspoll,pm,Albanese,42,53,Wikipedia,2,2
 2024-06-30,essential,opp,Dutton,41,42,Wikipedia,1,1
 2024-06-30,essential,pm,Albanese,40,49,Wikipedia,2,2
 2024-07-11,morningconsult,pm,,42,45,AEForecasts,0,0
@@ -3232,7 +3236,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2025-04-16,freshwater,opp,Dutton,37,47,Wikipedia,0,0
 2025-04-16,freshwater,pm,Albanese,37,48,Wikipedia,0,0
 2025-04-17,newspoll,opp,Dutton,35,57,Wikipedia,0,0
-2025-04-17,newspoll,pm,Albanese,43,52,Wikipedia,1,1
+2025-04-17,newspoll,pm,Albanese,43,52,Wikipedia,2,2
 2025-04-19,ipsos,pm,,38,39,AEForecasts,0,0
 2025-04-22,yougov,opp,Dutton,36,54,Wikipedia,0,0
 2025-04-22,yougov,pm,Albanese,42,49,Wikipedia,1,1
@@ -3246,7 +3250,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2025-05-01,freshwater,opp,Dutton,35,51,Wikipedia,0,0
 2025-05-01,freshwater,pm,Albanese,41,44,Wikipedia,1,1
 2025-05-01,newspoll,opp,Dutton,32,60,Wikipedia,0,0
-2025-05-01,newspoll,pm,Albanese,42,52,Wikipedia,1,1
+2025-05-01,newspoll,pm,Albanese,42,52,Wikipedia,2,2
 2025-05-01,yougov,opp,Dutton,33,57,Wikipedia,0,0
 2025-05-01,yougov,pm,Albanese,43,49,Wikipedia,1,1
 2025-05-02,ipsos,opp,Dutton,27,51,Wikipedia,0,0
@@ -3280,7 +3284,7 @@ date,house,role,leader,approve,disapprove,source,others,agree
 2025-11-22,essential,pm,,47,43,AEForecasts,0,0
 2025-11-26,essential,pm,Albanese,47,43,Essential,0,0
 2025-12-06,essential,pm,,43,45,AEForecasts,0,0
-2025-12-07,resolve,pm,Albanese,48,42,Resolve,1,0
+2025-12-07,resolve,pm,Albanese,48,42,Resolve,2,1
 2025-12-09,redbridge,pm,,39,38,AEForecasts,0,0
 2025-12-10,essential,pm,Albanese,43,45,Essential,0,0
 2025-12-11,morningconsult,pm,,47,43,AEForecasts,0,0

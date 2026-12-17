@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1828DAFD5DCBBB38",
+  "title": "FED:Turnbull gives Liberals poll bounce",
+  "published": "September 16, 2015",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1380,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2015",
+    "section": "Domestic",
+    "wordCount": 179,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1828DAFD5DCBBB38&hitDocref=news%2F1828DAFD5DCBBB38&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:04.364Z",
+  "captureSha256": "f52564112d8bbf66e8c66e54ffbe0fd268f64d45a4142f434aeb95bfae6db21b",
+  "bodyHtml": "CANBERRA, Sept 16 AAP - Malcolm Turnbull's rise to prime minister has already given the Liberals a <mark>poll</mark> bounce of nearly three percentage points.<br/> <br/>The first <mark>poll</mark> since Mr Turnbull's party room defeat of Tony Abbott on Monday night shows the government and opposition now 50-50 on a two-party preferred basis.<br/><br/>A fortnight earlier, Labor was comfortably ahead 53-47 per cent.<br/><br/>The ReachTEL <mark>poll</mark> of 3278 people across Australia, conducted on Wednesday night for the Seven Network, shows primary support for the Liberal Party at 39.3 per cent, up 2.8 points in just over a fortnight.<br/><br/>Labor's support dropped 1.6 point.<br/><br/>Mr Turnbull comfortably leads Opposition Leader Bill Shorten as preferred prime minister - 61.9 per cent to 38.1 per cent.<br/><br/>At the last <mark>poll</mark> on August 28, Mr Shorten comfortably led Mr Abbott 57.9 to 42.1 per cent.<br/><br/>The verdict on Mr Abbott's performance hasn't changed much.<br/><br/>The latest <mark>poll</mark> shows just 14.4 per cent rate his performance as very good, the same as on August 28, while 36.5 per cent rate his performance as very poor, a one point improvement.<br/><br/>AAP mb/evt",
+  "html": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.html",
+  "htmlSha256": "5aed307abf3257b2606acedc532e61513d2855ca5b110a1f42c4f49444ca4c49",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2015-09-16_page-none.pdf",
+  "pdfSha256": "3187d7aae7383b934a62b7c83552cfe216d9b8c64da42c9a05d116a09fa274ff"
+}

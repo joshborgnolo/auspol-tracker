@@ -91,7 +91,7 @@ assert.equal(gallupChronology.dateStart, "1971-08-07");
 const auditDoc = JSON.parse(fs.readFileSync(".build/historical-poll-src/native-cell-quote-audit.json", "utf8"));
 const hashOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 assert.equal(actualManifest.schema, 1);
-assert.equal(actualManifest.waves.length, 71);
+assert.equal(actualManifest.waves.length, 74, "upstream's 71 verified waves plus the three NewsBank restorations");
 assert(currentPolls.cyclePolls["1990"].some(row => row.sourceId === "historical:1990:1989-10-08:Morgan"), "recovered 1989 wave is actually present in the live cycle");
 assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-03-07:ANOP").length, 1);
 assert.equal(currentPolls.cyclePolls["1972"].filter(p => p.sourceId === "historical:1972:1971-08-08:ANOP").length, 0);
@@ -101,6 +101,18 @@ const recoveredWaveIds = new Set([
   "historical:1990:1989-10-22:Morgan",
   "historical:1993:1992-01-05:Morgan",
 ]);
+for (const [id, dateStart, published, sample] of [
+  ["historical:1990:1988-03-09:Saulwick", "1988-03-07", "1988-03-12", 1000],
+  ["historical:1990:1990-02-07:Saulwick", "1990-02-05", "1990-02-09", 1000],
+  ["historical:2001:2001-09-23:Newspoll", "2001-09-21", "2001-09-25", null],
+]) {
+  const wave = actualManifest.waves.find(w => w.poll.sourceId === id);
+  assert(wave, `${id}: reviewed legacy restoration is retained`);
+  assert.equal(wave.poll.dateStart, dateStart, `${id}: printed fieldwork start`);
+  assert.equal(wave.poll.published, published, `${id}: earliest contemporaneous publication`);
+  assert.equal(wave.poll.sample ?? null, sample, `${id}: sample stays null where the report prints none`);
+  assert.match(wave.poll.url, /newsbank|Newspoll_Federal_Archive/, `${id}: linked retained evidence`);
+}
 for (const wave of actualManifest.waves) {
   const p = wave.poll, key = Number(p.sourceId.split(":")[1]);
   assert(CYCLES.includes(key), `${p.sourceId}: outside the requested fourteen cycles`);
@@ -237,7 +249,7 @@ for (const [year, rows] of Object.entries(beforeRecovery.cyclePolls))
 assert(beforeRecovery.cyclePolls["1993"].every(p => p.sourceId !== "historical:1993:1992-01-05:Morgan"), "image-backed wave is absent from the replay baseline");
 const replay = insertHistoricalManifest(beforeRecovery, actualManifest);
 assert.deepEqual(replay.changed, [...recoveredWaveIds].sort(), "only the four source-verified recovered waves join the otherwise historical baseline");
-assert.equal(replay.identical.length, 67, "all previous historical rows are byte-identical before applying the four new rows");
+assert.equal(replay.identical.length, actualManifest.waves.length - recoveredWaveIds.size, "all remaining historical rows are byte-identical before applying the four source-verified recoveries");
 assert.deepEqual(insertHistoricalManifest(currentPolls, actualManifest).changed, [], "live insertion is idempotent after the recovered waves land in memory");
 assert.equal(insertHistoricalManifest(currentPolls, actualManifest).identical.length, actualManifest.waves.length);
 assert(actualManifest.excluded.some(e => e.date === "2004-09-07" && /publication/.test(e.reason)), "publication-only Galaxy 7 September must remain excluded");

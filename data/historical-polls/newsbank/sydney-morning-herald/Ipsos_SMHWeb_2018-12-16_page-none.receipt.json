@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/17059E54631CAD90",
+  "title": "Morrison government suffers another setback as Ipsos poll points to landslide loss - Prime Minister Scott Morrison has also lost some of his personal advantage in the latest survey.",
+  "published": "December 16, 2018",
+  "source": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The: Web Edition Articles (Australia)"
+    },
+    "readability": {
+      "lexile": 1610,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2018 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News",
+    "author": "David Crowe",
+    "wordCount": 575,
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17059E54631CAD90",
+  "retrievedAt": "2026-12-17T07:24:14.674Z",
+  "captureSha256": "3f597c68baba458e31ae1a8178e94fb8d817b1c6673993f095a7c9bc256c5779",
+  "bodyHtml": "The Morrison government has suffered another setback after weeks of campaigning to gain ground against Labor, trailing by 46 to 54 per cent in a two-party result that would trigger a landslide loss at an election.<br/> <br/>Voters have swung against the Coalition in a trend that would cost it at least 18 seats if repeated at the next election, in another sign of the backlash from the electorate since the Liberal Party leadership spill in August.<br/><br/>The Ipsos poll, conducted exclusively for the Sydney Morning Herald and The Age, shows a significant gain in Labor's primary vote from 34 to 37 per cent over the past month while the Coalition primary vote fell from 37 to 36 per cent.<br/><br/>Prime Minister Scott Morrison has also lost some of his personal advantage, with 46 per cent of voters rating him as preferred leader compared to 37 per cent for Opposition Leader Bill Shorten.<br/><br/>The 9 per cent margin between the two men is tightest result on the main leadership measure over the past two years.     Mr Morrison ramped up his attacks on Mr Shorten on Sunday by warning a Labor government would increase taxes and soften the nation's border controls with the draft law to force medical transfers from Nauru and Manus Island.<br/><br/>\"Everything you get with Bill Shorten comes with higher taxes and higher taxes on some of the most vulnerable - retirees. Around a $5 billion a year slug on retirees' savings,\" Mr Morrison said.<br/><br/>Mr Shorten told party members at the Labor national conference in Adelaide that voters were looking to them to restore stability.<br/><br/>He added later that the entire party had to \"earn the trust of the Australian people\" before the next election.     The Ipsos survey suggests a swing against the Coalition of about 4.4 per cent since the election. ABC election analyst Antony Green has produced an election pendulum that lists 18 seats held by the Coalition on margins of less than this amount.<br/><br/>If the national swing was reflected evenly at the next election, the Coalition would lose Dickson, held by Mr Dutton, and Pearce, held by Attorney-General Christian Porter, as well as Capricornia, Forde, Gilmore, Flynn, Robertson, Banks, Petrie, Hasluck, Page, Boothby, Chisholm, La Trobe, Dawson, Bonner, Swan and Leichhardt.<br/><br/>Due to redistributions, Labor is considered the likely winner in two new seats, Fraser in Victoria and Bean in the ACT, but has lost the seat of Port Adelaide.<br/><br/>The latest Ipsos survey compares to a narrower result one month ago, when the government trailed by 48 to 52 per cent in two-party terms.<br/><br/>The Morrison government is yet to achieve a result as close as the Ipsos survey on 22 July, when the Coalition trailed Labor by 49 to 51 per cent.<br/><br/>The Coalition slumped to 45-55 in the week of the leadership spill, amid widespread reporting that Home Affairs Minister Peter Dutton would challenge Malcolm Turnbull, and has posted results of 47-53, 45-55, 48-52 and now 46-54 in the subsequent months.<br/><br/>The survey of 1,200 respondents was conducted by telephone from Wednesday to Saturday and has a margin of error of 2.9 per cent.<br/><br/>Mr Morrison's lead over Mr Shorten as preferred prime minister has narrowed to 9 percentage points compared to 12 points one month ago and 13 points the previous month.<br/><br/>Mr Turnbull's lead over Mr Shorten was 12 percentage points in March last year but widened over time to reach 21 points in April, 20 points in May, 22 points and 27 points in July.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.html",
+  "htmlSha256": "d0a8cd65f4787f03856d55f52ad28f790ef0065c4fb5a6d1e904beff13bd6415",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf",
+  "pdfSha256": "cd5074436d9ca98176fe77201067fb2761bbd47586001f9b72bc95dd7870c38e"
+}

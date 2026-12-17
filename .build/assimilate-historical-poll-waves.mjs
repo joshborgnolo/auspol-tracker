@@ -1,21 +1,83 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
+import { isDeepStrictEqual } from "node:util";
 import { createHash } from "node:crypto";
 import { replayHistoricalEvidence, publicSources } from "./replay-historical-poll-evidence.mjs";
 import { cycleBoundaries } from "./historical-wave.mjs";
 import { writeAtomic } from "./atomic-write.mjs";
+import { NEWSBANK_REVIEWED_UPGRADES, NEWSBANK_CORROBORATIVE_UPGRADES } from "./newsbank-1986-1994-upgrades.mjs";
+import { newsBankExclusions } from "./newsbank-1995-1999-holdings.mjs";
 
 export const MANIFEST_PATH = "data/historical-poll-waves.json";
 export const CYCLES = [1972, 1974, 1975, 1977, 1980, 1983, 1984, 1987, 1990, 1993, 1996, 1998, 2001, 2004];
+const SOURCE_UPGRADES = new Map([["historical:1987:1987-03-22:Spectrum", {
+  before: {
+    date: "1987-03-22", firm: "Spectrum", dateStart: "1987-03-21", alp: 43, lnp: 49, grn: null, onp: null, dem: null, dlp: null, oth: null,
+    sample: 2000, primaryOnly: true, url: "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
+    sourceId: "historical:1987:1987-03-22:Spectrum", sum: 92,
+    sourceNote: "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Only 92% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+  },
+  after: {
+    date: "1987-03-22", firm: "Spectrum", dateStart: "1987-03-21", published: "1987-03-28", alp: 43, lnp: 49, grn: null, onp: null, dem: 3, dlp: null, oth: 5,
+    sample: 2000, tppEra: "1984", tpp_alp: 47.1, tpp_lnp: 52.9,
+    url: "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+    sourceId: "historical:1987:1987-03-22:Spectrum",
+    sourceNote: "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+  },
+}], ["historical:2001:2001-09-23:Newspoll", {
+  remove: ["primaryOnly"],
+  before: {
+    date: "2001-09-23", firm: "Newspoll", lnp: 50, alp: 35, grn: 3, onp: 3, oth: 9, tpp_lnp: null, tpp_alp: null,
+    sourceNote: "Primary shares as stored from the archive series; no printed page for this wave has been found in the Age or Sydney Morning Herald (24–27 Sep 2001, searched on newspapers.com; The Australian is not indexed there), so the two-party split is not filed.",
+  },
+  after: {
+    date: "2001-09-23", firm: "Newspoll", dateStart: "2001-09-21", published: "2001-09-25",
+    alp: 35, lnp: 50, grn: 3, onp: 3, dem: 5, dlp: null, oth: 4,
+    raw: { alp: 35, lnp: 50, grn: 3, onp: 3, dem: 5, oth: 4 },
+    url: "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
+    sourceId: "historical:2001:2001-09-23:Newspoll",
+    sourceNote: "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json.",
+  },
+}]]);
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const rowKey = (p) => `${p.date}|${p.firm}`;
 export const RE_IDENTIFIED_WAVES = new Map([
   ["historical:1972:1971-08-08:ANOP", "historical:1972:1971-03-07:ANOP"],
 ]);
 
+function addsOnlyVerifiedPublicationMetadata(prior, proposed) {
+  for (const key of new Set([...Object.keys(prior), ...Object.keys(proposed)])) {
+    if (!["published", "dateStart"].includes(key) && !isDeepStrictEqual(prior[key], proposed[key])) return false;
+  }
+  return ["published", "dateStart"].every((key) => prior[key] == null || isDeepStrictEqual(prior[key], proposed[key]));
+}
+
+function sameLegacyRowShape(a, b) {
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if ((a[key] == null) !== (b[key] == null)) return false;
+    if (a[key] != null && !isDeepStrictEqual(a[key], b[key])) return false;
+  }
+  return true;
+}
+
+function reviewedChangeRows(prior, reviewed, sourceId) {
+  const after = { ...prior, ...Object.fromEntries(Object.entries(reviewed.allow || {}).filter(([field]) => !["remove", "rekeyFrom", "requireAbsentTarget", "sourceNoteAppend", "receiptOnly"].includes(field))) };
+  for (const field of reviewed.allow?.remove || []) delete after[field];
+  if (reviewed.sourceNote) after.sourceNote = reviewed.sourceNote;
+  after.sourceId = sourceId;
+  return { before: prior, after, changedKeys: Object.keys(after).filter((key) => !isDeepStrictEqual(prior[key], after[key]) || (reviewed.allow?.remove || []).includes(key)) };
+}
+
 function withoutOurRows(D) {
-  return { ...D, cyclePolls: Object.fromEntries(Object.entries(D.cyclePolls).map(([year, rows]) => [year, CYCLES.includes(Number(year)) ? rows.filter(r => !r.sourceId?.startsWith("historical:")) : rows])) };
+  // A reviewed source upgrade is admitted only where the complete prior row
+  // matches its recorded before-state. Every other pre-existing row remains
+  // a hard conflict in assembleHistoricalWaves; this does not relax them.
+  const pending = [...SOURCE_UPGRADES.values(),
+    ...[...NEWSBANK_REVIEWED_UPGRADES.values(), ...NEWSBANK_CORROBORATIVE_UPGRADES.values()].map(review => ({ before: review.expectedBefore }))];
+  return { ...D, cyclePolls: Object.fromEntries(Object.entries(D.cyclePolls).map(([year, rows]) => [year, CYCLES.includes(Number(year))
+    ? rows.filter(r => !r.sourceId?.startsWith("historical:")
+      && !pending.some(({ before }) => isDeepStrictEqual(r, before))) : rows])) };
 }
 
 export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}) {
@@ -27,6 +89,13 @@ export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}
     assert(!keys.has(key), `${key}: duplicate accepted row`);
     keys.add(key);
     assert(CYCLES.includes(Number(wave.poll.sourceId.split(":")[1])), `${key}: out-of-scope cycle`);
+  }
+  const excluded = [...result.exclusions];
+  const excludedIds = new Set(excluded.map(item => item.sourceId));
+  for (const held of newsBankExclusions()) {
+    assert(!excludedIds.has(held.sourceId), `${held.sourceId}: duplicate held reading`);
+    excludedIds.add(held.sourceId);
+    excluded.push(held);
   }
   return {
     schema: 1,
@@ -43,7 +112,7 @@ export function generateHistoricalManifest(D, { writeNativeProofs = false } = {}
 export function insertHistoricalManifest(D, manifest) {
   assert.equal(manifest.schema, 1);
   const bounds = cycleBoundaries(D);
-  const changed = [], retained = [], addedByCycle = {}, identical = [], basisCorrections = [], reidentified = [];
+  const changed = [], retained = [], addedByCycle = {}, identical = [], basisCorrections = [], sourceCorrections = [], rekeys = [], reidentified = [];
   for (const year of CYCLES) {
     const rows = D.cyclePolls[year];
     assert(Array.isArray(rows), `${year}: missing cycle`);
@@ -61,6 +130,33 @@ export function insertHistoricalManifest(D, manifest) {
       if (duplicate.length) {
         assert.equal(duplicate.length, 1, `${year} ${rowKey(p)}: existing house/date duplicates need adjudication`);
         const prior = duplicate[0];
+        if (SOURCE_UPGRADES.has(sourceId)) {
+          if (isDeepStrictEqual(prior, p)) {
+            identical.push(sourceId);
+            continue;
+          }
+          const upgrade = SOURCE_UPGRADES.get(sourceId);
+          const reviewedPrior = { ...prior };
+          for (const field of upgrade.remove || []) delete reviewedPrior[field];
+          assert.ok(isDeepStrictEqual(reviewedPrior, upgrade.before) || isDeepStrictEqual(reviewedPrior, upgrade.after) || addsOnlyVerifiedPublicationMetadata(prior, p), `${sourceId}: the reviewed source upgrade's prior row differs`);
+          assert.deepStrictEqual(p, upgrade.after, `${sourceId}: the reviewed source upgrade's evidence-derived row differs`);
+          corrections.set(rowKey(prior), p);
+          sourceCorrections.push(sourceId);
+          continue;
+        }
+        if (NEWSBANK_REVIEWED_UPGRADES.has(sourceId)) {
+          if (sameLegacyRowShape(prior, p)) {
+            identical.push(sourceId);
+            continue;
+          }
+          const reviewed = NEWSBANK_REVIEWED_UPGRADES.get(sourceId);
+          const { before, after } = reviewedChangeRows(prior, reviewed, sourceId);
+          assert.ok(sameLegacyRowShape(before, reviewed.expectedBefore), `${sourceId}: the declared NewsBank pre-admission row changed independently; reconcile it before applying this upgrade`);
+          assert.ok(sameLegacyRowShape(p, after), `${sourceId}: evidence-derived row includes a field outside its reviewed declaration`);
+          corrections.set(rowKey(prior), p);
+          sourceCorrections.push(sourceId);
+          continue;
+        }
         if (prior.sourceId !== sourceId) {
           assert.equal(RE_IDENTIFIED_WAVES.get(prior.sourceId), sourceId, `${year} ${rowKey(p)}: preserve the different existing legacy row`);
           const withoutIdentity = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => !["date", "dateStart", "sourceId", "sourceNote"].includes(key)));
@@ -71,6 +167,22 @@ export function insertHistoricalManifest(D, manifest) {
           continue;
         }
         assert(duplicate[0].sourceId === sourceId, `${year} ${rowKey(p)}: preserve the different existing legacy row`);
+        if (NEWSBANK_CORROBORATIVE_UPGRADES.has(sourceId)) {
+          if (isDeepStrictEqual(prior, p)) identical.push(sourceId);
+          else {
+            corrections.set(rowKey(prior), p);
+            sourceCorrections.push(sourceId);
+          }
+          continue;
+        }
+        if (addsOnlyVerifiedPublicationMetadata(prior, p)) {
+          if (isDeepStrictEqual(prior, p)) identical.push(sourceId);
+          else {
+            corrections.set(rowKey(prior), p);
+            sourceCorrections.push(sourceId);
+          }
+          continue;
+        }
         const basisOnly = (prior.undBasis === "raw" || prior.undBasis == null) && ["decided", "partial"].includes(p.undBasis) && p.und === prior.und;
         const incompleteSumOnly = prior.undBasis == null && p.undBasis == null && p.primaryOnly && p.oth == null && prior.sum == null && Number.isFinite(p.sum) && p.sum < 98;
         if (basisOnly || incompleteSumOnly) {
@@ -81,6 +193,26 @@ export function insertHistoricalManifest(D, manifest) {
         } else {
           assert.deepStrictEqual(prior, p, `${year} ${rowKey(p)}: a different already-restored wave requires explicit review`);
           identical.push(sourceId);
+        }
+        continue;
+      }
+      const reviewedRekey = NEWSBANK_REVIEWED_UPGRADES.get(sourceId);
+      const oldKey = reviewedRekey?.allow.rekeyFrom;
+      if (!duplicate.length && oldKey) {
+        const previousDate = reviewedRekey.expectedBefore?.date;
+        assert(previousDate, `${sourceId}: a rekey needs an exact dated before-state`);
+        const legacy = rows.filter((row) => row.firm === reviewedRekey.expectedBefore.firm && row.date === previousDate);
+        assert.equal(legacy.length, 1, `${sourceId}: the reviewed legacy row must exist exactly once`);
+        assert.ok(sameLegacyRowShape(legacy[0], reviewedRekey.expectedBefore), `${sourceId}: the legacy row differs from its reviewed rekey target`);
+        corrections.set(rowKey(legacy[0]), null);
+        rekeys.push({ from: oldKey, to: sourceId });
+      }
+      if (NEWSBANK_CORROBORATIVE_UPGRADES.has(sourceId)) {
+        const review = NEWSBANK_CORROBORATIVE_UPGRADES.get(sourceId);
+        if (isDeepStrictEqual(prior, p)) identical.push(sourceId);
+        else {
+          corrections.set(rowKey(prior), p);
+          sourceCorrections.push(sourceId);
         }
         continue;
       }
@@ -96,7 +228,7 @@ export function insertHistoricalManifest(D, manifest) {
       insertion.push(p);
     }
     assert.deepStrictEqual(D.cyclePolls[year], rows, `${year}: row set changed during duplicate adjudication`);
-    D.cyclePolls[year] = [...rows.map(r => corrections.get(rowKey(r)) ?? r), ...insertion].sort((a, b) => a.date.localeCompare(b.date) || (a.firm === "Election") - (b.firm === "Election"));
+    D.cyclePolls[year] = [...rows.map(r => corrections.get(rowKey(r)) === null ? null : (corrections.get(rowKey(r)) || r)).filter(Boolean), ...insertion].sort((a, b) => a.date.localeCompare(b.date) || (a.firm === "Election") - (b.firm === "Election"));
     if (insertion.length) {
       changed.push(...insertion.map(p => p.sourceId));
       addedByCycle[year] = insertion.length;
@@ -104,10 +236,10 @@ export function insertHistoricalManifest(D, manifest) {
     retained.push(...wanted.keys().filter(k => !insertion.some(p => rowKey(p) === k)).map(k => `${year}:${k}`));
   }
   const selections = manifest.waves.map(w => w.poll.sourceId).sort();
-  const accepted = [...changed, ...identical, ...basisCorrections].sort();
+  const accepted = [...changed, ...identical, ...basisCorrections, ...sourceCorrections].sort();
   assert.deepStrictEqual(accepted, selections, "approval/insertion manifest mismatch");
   for (const year of CYCLES) assert(D.cyclePolls[year].filter(p => p.firm === "Election").length >= 1, `${year}: closing sentinel lost`);
-  return { changed, identical, basisCorrections, addedByCycle, reidentified };
+  return { changed, identical, basisCorrections, sourceCorrections, rekeys, reidentified, addedByCycle };
 }
 
 export function readManifest(file = MANIFEST_PATH) {
@@ -124,7 +256,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).
   const before = new Map([MANIFEST_PATH, "data/polls.json"].map(file => [file, fs.existsSync(file) ? fs.readFileSync(file) : null]));
   const manifest = generateHistoricalManifest(D, { writeNativeProofs: apply });
   const report = insertHistoricalManifest(D, manifest);
-  console.log(JSON.stringify({ apply, writeManifestOnly, baseline: ref || "working tree", newRows: report.changed.length, identical: report.identical.length, basisCorrections: report.basisCorrections?.length || 0, reidentified: report.reidentified, enrichments: manifest.enrichments.length, byCycle: report.addedByCycle, excluded: manifest.excluded.length, retainedSourceProofs: manifest.sources.length }, null, 2));
+  console.log(JSON.stringify({ apply, writeManifestOnly, baseline: ref || "working tree", newRows: report.changed.length, identical: report.identical.length, basisCorrections: report.basisCorrections?.length || 0, sourceCorrections: report.sourceCorrections, reidentified: report.reidentified, rekeys: report.rekeys, enrichments: manifest.enrichments.length, byCycle: report.addedByCycle, excluded: manifest.excluded.length, retainedSourceProofs: manifest.sources.length }, null, 2));
   if (apply || writeManifestOnly) writeAtomic(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
   if (apply) writeAtomic("data/polls.json", JSON.stringify(D, null, 2) + "\n");
   for (const [file, expected] of before) {

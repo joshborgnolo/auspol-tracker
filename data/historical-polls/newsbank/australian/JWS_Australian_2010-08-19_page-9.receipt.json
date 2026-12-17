@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/131AFBE9E3D98938",
+  "title": "Eyebrows raised by march of the robopoll --- ELECTION 2010",
+  "published": "August 19, 2010",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1120,
+      "grade": [
+        "9",
+        "10",
+        "11-12"
+      ]
+    },
+    "copyright": "Copyright, 2010, Nationwide News Pty Limited",
+    "section": "Local",
+    "author": "PETER BRENT",
+    "wordCount": 418,
+    "edition": "1 - All-round Country",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F131AFBE9E3D98938&hitDocref=news%2F131AFBE9E3D98938&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:19.817Z",
+  "captureSha256": "fbccb6560b95fdc339ad8dfa3f13a55fb2bc48471d447be4bc9b66ca1d84e557",
+  "bodyHtml": "MUMBLE<br/> <br/>YESTERDAY The Sydney Morning Herald published the biggest political opinion poll the country has seen.<br/><br/>Most polls sample about 1000 respondents (although a few recent ones, such as Newspoll's marginal seats survey, have gone into the several thousands).<br/><br/>But this survey, by <mark>JWS</mark> Research, interviewed an astonishing 28,000 people.<br/><br/>It found Labor narrowly ahead, winning 79 seats in the 150-seat House of Representatives, with three independents and 68 for the Coalition.<br/><br/>How could anyone afford to conduct such a huge survey? The answer is that it was done by interactive voice response (IVR), and is otherwise known as a ``robopoll''.<br/><br/>This sort of ``for such and such, press 1'' recorded voice interaction now routinely greets anyone who phones any large organisation, but in this case the ``robot'' does the phoning to random householders.<br/><br/>Are these surveys any good? The response rate for IVRs may be as low as 10 per cent -- about half that for phone polls. There is also a quality control question. There is no way of knowing that the respondent is not a child or someone randomly pressing keys.<br/><br/><mark>JWS</mark> managing director John Scales says the huge number of respondents, along with rigorous weighting by age and gender, washes the inherent IVR problems away.<br/><br/><mark>JWS</mark> surveyed only the seats it believed might possibly be in play, numbering 54.<br/><br/>The individual seat samples of 400 were too small to make a call on most individual results (the margin of error is about 5 per cent) but the pollsters did it anyway.<br/><br/>Possibly questionable assumptions were made about the ALP holding Melbourne and Macquarie in NSW; it probably won't. And a couple of the questions raised the eyebrows.<br/><br/>The pollster asked the ``preferred prime minister'' question first. Many pollsters believe voting intentions, the most important measure, should always be at the top. But Scales counters that this question gets people in the political mood. And question No 2 was: ``Have you voted yet in this federal election?''<br/><br/>It did produce what seems an improbably high number of postal and prepoll votes.<br/><br/>The survey also showed Green support at almost 15 per cent and Labor a little under 37 per cent, a couple of points higher and lower respectively than other pollsters are showing. But after preferences the two parties are around where other surveys have them.<br/><br/>Assuming a 10 per cent response rate, about 300,000 households were phoned -- about 4 per cent of all households in the country. Imagine if all market research companies used this technology. You might think twice before answering the phone.",
+  "html": "data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.html",
+  "htmlSha256": "258e3fc840a173fa335ca5d33eb99d8e149cb7841c8c80e2089fc4053f5c8a0f",
+  "pdf": "data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.pdf",
+  "pdfSha256": "25477c4901a0eb4f531aa7fa3b7253b1054c607b07bbec786fc4ed425a830b00"
+}

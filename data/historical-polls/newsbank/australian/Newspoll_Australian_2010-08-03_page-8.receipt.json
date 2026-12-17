@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1315B65E688DA720",
+  "title": "Greens the wildcard for Abbott --- ELECTION 2010",
+  "published": "August 3, 2010",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1130,
+      "grade": [
+        "9",
+        "10",
+        "11-12"
+      ]
+    },
+    "copyright": "Copyright, 2010, Nationwide News Pty Limited",
+    "section": "Local",
+    "author": "George Megalogenis",
+    "wordCount": 409,
+    "edition": "1 - All-round Country",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1315B65E688DA720&hitDocref=news%2F1315B65E688DA720&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:26.003Z",
+  "captureSha256": "c0ddb5a88abb5794dcfe7505c5d934c584ce50e098ecaf4eb8792396bc3ee189",
+  "bodyHtml": "CONSERVATIVE governments usually take power in landslides. Tony Abbott is on the cusp of something different.<br/> <br/>The Coalition has just recorded its best primary voting intentions in four years, according to the <mark>Newspoll</mark> results.<br/><br/>The last time the main parties where lined up this way -- with the Coalition on 44 per cent primary and Labor on 37 per cent -- was on the weekend of August 11-12, 2006.<br/><br/>John Howard had just told Peter Costello to wait another term for his turn, and Labor was planning the overthrow of then leader Kim Beazley.<br/><br/>One problem with our back-to-the-future <mark>Newspoll</mark>: the Greens are almost twice the force now that they were four years ago -- with 12 per cent primary support last weekend, compared with 7 per cent in 2006.<br/><br/>Those extra five points measure the extent to which the nation has moved to the centre-left since Howard's heyday, notwithstanding the recent conservative resurgence.<br/><br/>The Opposition Leader betrays this shift by assaulting Labor from the Left on climate change and paid parental leave. He is seeking power without conviction.<br/><br/>It would be a big call to change governments without knowing more about what sort of prime minister Abbott would be.<br/><br/>``Labor can't have it both ways,'' the Opposition Leader said in his uncomfortable interview with Laurie Oakes on Sunday.<br/><br/>``On the one hand, they can't say I'm an old-fashioned ogre, and on the other hand say, I change my mind too much.''<br/><br/>Actually, it is Abbott who can't have it both ways, because his approach demonstrates the same fear of the electorate that made Kevin Rudd freeze. This campaign shrieks of systems failure.<br/><br/>The ousting of a first-term government is a real possibility, but will the scrutiny that shredded Julia Gillard's honeymoon now switch to Abbott and his team? Perhaps, but don't bet on it.<br/><br/>The Coalition is seeking its most defensive mandate on record by rebuffing its business constituency at every turn.<br/><br/>It opposes the agreements Labor struck on the mining tax and on broadband.<br/><br/>But it supports Labor's workplace laws and wants to cut down on immigration.<br/><br/>The Coalition's election costings documents have holes in them that would not have survived the policy-focused debates of the late 1980s and early 90s.<br/><br/>This isn't the media's fault, by the way, but Labor's. Only strong governments can make the opposition the issue.<br/><br/>Gillard and Abbott are evenly matched because neither can tell the voters what they want to do for the nation.",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-03_page-8.html",
+  "htmlSha256": "4d365d7d6286f265d96398864b1a5353eb2b1ce0fdb9f9ea5b2bbdd07ae815a3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2010-08-03_page-8.pdf",
+  "pdfSha256": "a11533bba8db8762827ead0f24dff5bf9cc2b3f54329c20a0292dc2a559a2c6f"
+}

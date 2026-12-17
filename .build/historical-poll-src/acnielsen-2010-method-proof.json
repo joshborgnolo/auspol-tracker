@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "type": "acnielsen-2010-final-method-join",
+  "applied": true,
+  "records": [
+    "data/final-poll-methods.json",
+    "data/final-poll-sizes.json",
+    "data/final-poll-links.json",
+    "data/final-poll-bases.json"
+  ],
+  "mode": "Telephone",
+  "sample": 2040,
+  "fieldStart": "2010-08-17",
+  "fieldEnd": "2010-08-19",
+  "responseBase": {
+    "code": "R",
+    "tier": "stated",
+    "selectionDesign": null,
+    "weighting": null,
+    "uncommittedShare": null,
+    "publicationDate": null
+  },
+  "held": "No sampling design, weighting, uncommitted percentage, allocation rule or publication date is inferred. The separately printed preference-flow columns are not selected/resampled into a new poll.",
+  "source": {
+    "pdf": "data/acnielsen/ACNielsenPoll2010.pdf",
+    "pdfSha256": "f06e0df29c8e7a26f3846ba220aa05d5f5339218b8fa65781b00d3a69bc89c14",
+    "quotes": {
+      "mode": "The Nielsen poll is conducted on the telephone nationwide.",
+      "base": "Uncommitted voters were redistributed. Figures may not add to 100% due to rounding.",
+      "fieldwork": "17-19 Aug 2010",
+      "sample": "Sample Size ... 2,040 AEC (the exact 17–19 August column in the annual table)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1A692E8DAEF0C8E0",
+  "title": "Newspoll: Taylor stems the bleed as PM's popularity takes a hit",
+  "published": "March 1, 2026",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "readability": {
+      "lexile": 1690,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© 2026 News Pty Limited. No redistribution is permitted.",
+    "section": "Politics",
+    "author": "GEOFF CHAMBERS; Political Editor",
+    "wordCount": 832,
+    "caption": "Angus Taylor and Anthony Albanese are facing a resurgent One Nation.",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A692E8DAEF0C8E0&hitDocref=news%2F1A692E8DAEF0C8E0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T05:38:23.907Z",
+  "captureSha256": "4ff36b9fdce299e9fe6c7ece5e989822d4be6a3adb70a587edd69ccc082166e9",
+  "bodyHtml": "Anthony Albanese has copped a hit to his personal popularity amid deteriorating economic and security conditions, as Angus Taylor stems the Coalition's electoral bleeding and One Nation's rise plateaus.<br/> <br/>An exclusive <mark>Newspoll</mark> conducted for The Australian showed Mr Taylor in a stronger position than Sussan Ley, who he replaced as opposition leader last month.<br/><br/>Ahead of MPs returning to Canberra on Monday, the poll reveals support for the Prime Minister and Labor has fallen over the past three weeks amid rising concerns about inflation, interest rates, government spending and national security threats.<br/><br/>Labor's primary vote dropped to 32 per cent, down from 37 per cent in early October, while Mr Albanese recorded his worst personal performance result since last year's election.<br/><br/>The <mark>Newspoll</mark> survey of 1237 voters, which was conducted between Monday and Thursday last week, showed the Coalition's primary vote increasing to 20 per cent, up from the historic low of 18 per cent last month.<br/><br/>Federal <mark>Newspoll</mark> Standard<br/><br/>After surging in successive polls, core support for One Nation remained static at a high-water mark primary vote of 27 per cent. The plateauing of One Nation's votes comes after leader Pauline Hanson was heavily criticised for questioning if there were \"any good Muslims\" in Australia, and scrutiny ramped up on the populist party's tax, migration and energy policies.<br/><br/>Ahead of the Farrer by-election, triggered by Ms Ley's resignation, senior Liberal frontbencher Andrew Hastie on Sunday did not rule out a preference deal with One Nation.<br/><br/>Mr Hastie told Sky News he was \"fine\" with preferencing One Nation on how-to-vote cards.<br/><br/>\"I just want better centre right outcomes for the Australian people. And if I have to work with the Nats, if I have to work with One Nation … then I'm happy to work with them,\" Mr Hastie told Sky News.<br/><br/>As One Nation seeks to lift its membership base and establish branches across the country, both Coalition and Labor strategists still believe the high level of core support for Senator Hanson's party will not hold up ahead of the 2028 federal election.<br/><br/>The Greens' primary vote fell from 12 to 11 per cent, while support for independents and other minor parties stayed at 10 per cent.<br/><br/>Mr Albanese's net approval rating has plunged to minus 15, with 40 per cent of voters satisfied with his performance compared with 55 per cent who are dissatisfied. Mr Taylor, who on Monday will square off against Mr Albanese for the first time in question time, secured a minus-three net approval rating, with 35 per cent of voters satisfied with his performance, 38 per cent dissatisfied and 27 per cent uncommitted. That compares with Ms Ley's disastrous net approval rating of minus 39 last month.<br/><br/>After enjoying consistently wide margins over Ms Ley on the question of who Australians believe would make a better prime minister, Mr Albanese's lead has been dramatically narrowed by Mr Taylor.<br/><br/>The <mark>Newspoll</mark> shows 45 per cent of voters believe Mr Albanese would make the better prime minister, ahead of 37 per cent who selected Mr Taylor. That compares to Mr Albanese's dominance of Ms Ley late last year, when 54 per cent picked the Labor leader compared with 27 per cent who selected the former Liberal leader.<br/><br/>Mr Taylor's net approval rating compares with previous opposition leaders on debut including Ms Ley (minus seven), Peter Dutton (minus four), Mr Albanese (plus three), Bill Shorten (plus eight), Tony Abbott (plus five), Malcolm Turnbull (plus 25), Brendan Nelson (plus 17) and Kevin Rudd (plus 31).<br/><br/>On the better prime minister measure, Mr Dutton came close but was never able to edge ahead of Mr Albanese despite the fallout of Labor's doomed Indigenous voice referendum and surging support for the Coalition in late 2024. The closest Mr Dutton got to Mr Albanese was a 3 per cent margin in January last year.<br/><br/>Mr Taylor's elevation as Opposition Leader on February 13 was sparked by deep concerns in Coalition ranks that the Liberals and Nationals under Ms Ley could not take the fight up to the Labor government and One Nation. The new Liberal leader has spent the past fortnight traversing the nation in a campaign-style push to sell the Coalition's new leadership team and frontbench line-up.<br/><br/>Mr Albanese and Jim Chalmers have come under pressure over government spending and how Labor's measures are supporting Australians through the prolonged cost-of-living crisis amid fears the Reserve Bank will again hike the cash rate ahead of the May 12 budget.<br/><br/>With four out of the next five weeks scheduled for parliamentary sitting days before a five-week gap before the budget, the government will seek to amplify its cost-of-living measures and respond to the unfolding war in the Middle East, which threatens to disrupt supply chains and drive up oil prices.<br/><br/>As One Nation seeks to lift its membership base and establish branches across the country, both Coalition and Labor strategists still believe the high level of core support for Senator Hanson's party will not hold up ahead of the 2028 federal election.",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.html",
+  "htmlSha256": "1f831bbdb61614b803c7798ea9c93c4f61c3b5081ebac2da7b79bd8eacaf51f8",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.pdf",
+  "pdfSha256": "bde95de0d4b1b95b68c5654bb3bff6d30a4e8f702b31d5b58f8645b0300179c3"
+}

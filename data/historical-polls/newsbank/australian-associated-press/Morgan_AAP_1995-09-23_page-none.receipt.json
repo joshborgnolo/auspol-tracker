@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FD36834666DC0",
+  "title": "FED: POLL COULD FUEL PRE-XMAS POLL TALK",
+  "published": "September 23, 1995",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1620,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1995",
+    "section": "Domestic",
+    "wordCount": 372,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FD36834666DC0&hitDocref=news%2F182FD36834666DC0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:14.686Z",
+  "captureSha256": "c0409f64b31b994a1d9c3a161fb6e1100b8c0a160c6dbaa30ab348969b1ce47c",
+  "bodyHtml": "CANBERRA, Sept 24 AAP - Latest opinion poll findings could rekindle speculation that Prime Minister Paul Keating may betempted to call an election before Christmas.<br/> <br/>The <mark>Morgan</mark> poll published in this week's The Bulletin magazine showed that the Labor government narrowed the gap on theLiberal/National coalition to just four points on a two-party preferred basis.<br/><br/>The poll of 2,816 electors, conducted nationwide on the weekends of September 9-10 and September 16-17, showed support for the ALP rose 2.5 per cent to 48 per cent, while the coalition dropped 2.5 per cent to 52 per cent.<br/><br/>The coalition would still have won an election based on that survey but the gap puts Labor within striking distance.<br/><br/>A spokesman for Mr Keating said opinion poll results had beenerratic, but the trend was encouraging.<br/><br/>\"We're in touch, but we're still behind,\" the spokesman said.<br/><br/>An election must be called by May next year and most indications have been that Mr Keating favours going to the polls in February or March.<br/><br/>Mr Keating is also keen to play a leading role in the upcoming APEC leaders' forum in Japan during late November.<br/><br/>But he could still call an election for November 4 in advance of the APEC meeting and the preceding Commonwealth Heads of Government meeting in Auckland from November 10-13, or go to the polls in thefirst half of December.<br/><br/>The <mark>Morgan</mark> poll was conducted during the period when the WestAustralian government extended the Marks royal commission, theCommonwealth Bank bowed to government pressure and scrapped somebank fees and when France exploded a nuclear device at MururoaAtoll.<br/><br/>The last weekend of the polling period coincided with Mr Keating's trip to Papua New Guinea and Indonesia amid rumours ofbackbench discontent over his leadership.<br/><br/>On the question of preferred prime minister, Mr Keating'sapproval rating was unchanged at 35 per cent, while OppositionLeader John Howard's rating fell two per cent to 48 per cent.<br/><br/>Support for the parties also showed a drop for the opposition, which fell from 47 per cent to 44 per cent, while Labor gained 1.5points to 39.5 per cent.<br/><br/>The Australian Democrats dropped 0.5 per cent to 5.5 per cent, the Greens were unchanged at five per cent and independentcandidates was up two points to six per cent.<br/><br/>AAP sc/mkg",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-23_page-none.html",
+  "htmlSha256": "52c070d94d75a457d9ead51dda446fe17b07178be0b52b80cd93963a972a55ef",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf",
+  "pdfSha256": "d7a690a56c8f2b5dd22095e14d497052dd2e6a1aab5aa3695407889a22b8c1f2"
+}

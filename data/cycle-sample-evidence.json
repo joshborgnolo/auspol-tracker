@@ -1,12 +1,28 @@
 {
-  "2019|YouGov|2017-12-10": {
-    "cycle": "2019",
-    "firm": "YouGov",
-    "date": "2017-12-10",
-    "dateStart": "2017-12-07",
-    "published": "2017-12-12",
-    "methodUrl": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/7f35zond0m/50AcresResults_171211_Wave17_w.pdf",
-    "sample": 1032,
-    "sampleQuote": "YouGov / Fifty Acres Survey Results Sample Size: 1032 Australian Adults Fieldwork: 7th - 10th December 2017"
-  }
+ "2001|Newspoll|2001-09-23": {
+  "cycle": "2001",
+  "firm": "Newspoll",
+  "date": "2001-09-23",
+  "dateStart": "2001-09-21",
+  "published": "2001-09-25",
+  "fieldworkQuote": "On the weekend of September 21-23,some 50 per cent of voters put one of the Coalition parties first while only 35 per cent favoured the ALP.",
+  "sourceArticle": "Tampa, terror boost Howard - National Barometer, The Australian, 26 September 2001, p12; news/0FC515F3D5E9C817",
+  "sourceReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+  "firstPublicationReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.receipt.json",
+  "unresolved": [
+   "The retained texts print no sample size; sample and sampleEff remain absent.",
+   "The retained texts print no published two-party-preferred pair; tpp_alp and tpp_lnp remain null.",
+   "No exact fieldwork or sample is claimed for the National Barometer's separately dated issue-attitude measures."
+  ]
+ },
+ "2019|YouGov|2017-12-10": {
+  "cycle": "2019",
+  "firm": "YouGov",
+  "date": "2017-12-10",
+  "dateStart": "2017-12-07",
+  "published": "2017-12-12",
+  "methodUrl": "https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/7f35zond0m/50AcresResults_171211_Wave17_w.pdf",
+  "sample": 1032,
+  "sampleQuote": "YouGov / Fifty Acres Survey Results Sample Size: 1032 Australian Adults Fieldwork: 7th - 10th December 2017"
+ }
 }

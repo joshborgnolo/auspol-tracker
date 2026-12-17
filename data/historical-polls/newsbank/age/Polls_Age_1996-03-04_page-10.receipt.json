@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC09E063CE3E98",
+  "title": "Polls pick winner, miss the landslide",
+  "published": "March 4, 1996",
+  "source": "Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Age, The (Melbourne, Australia)"
+    },
+    "readability": {
+      "lexile": 1330,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1996 The Age Company Limited. www.theage.com.au. Not available for re-distribution.",
+    "section": "News",
+    "author": "Brian Costar",
+    "wordCount": 197,
+    "edition": "LATE",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC09E063CE3E98&hitDocref=news%2F11BC09E063CE3E98&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:26.598Z",
+  "captureSha256": "f0bd416cc05df51afcdb87e226d55f354eb7ef9959194bad29f8921f1ea959f6",
+  "bodyHtml": "At no point during the five-week campaign did the four main opinion polls indicate a Labor victory.  When the final results became available on Saturday morning,  Labor's average predicted vote was 49.6 per cent and the coalition's 50.9 per cent.<br/> <br/>This represented a 2.3 per cent two-party-preferred swing away from the ALP on its 1993 result.  Newspoll came closest to the final result by predicting a coalition vote of 52.5 per cent.<br/><br/>In the Senate, both the AGB McNair and Morgan polls correctly identified a strong voter movement back to the Democrats and correctly predicted the relatively poor performance by the Greens.  The coalition surprised everybody, including its supporters, by achieving a 5.4 per cent swing and a majority in the mid to high 40s.  This result rivalled the Liberal landslides of 1966 and 1975 and was not anticipated by either the polls or the vast majority of commentators.<br/><br/>Electoral landslides are as rare in Australian federal politics as ultra-close results and, because of that rarity, are notoriously difficult to predict.<br/><br/>While their credibility was dented somewhat by Saturday's result, the opinion polls correctly picked the winning party.<br/><br/>Dr Brian Costar is associate professor in the department of politics, Monash University.",
+  "html": "data/historical-polls/newsbank/age/Polls_Age_1996-03-04_page-10.html",
+  "htmlSha256": "e5e7c46387149acdc9c9b28c1df18d2ea2daa66585fc112d8786d3cf4ba38cb6",
+  "pdf": "data/historical-polls/newsbank/age/Polls_Age_1996-03-04_page-10.pdf",
+  "pdfSha256": "e10af75f4fe4e4a737522c031a4baab04622bf8092c1bc2b76e513db7bd16ecf"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B0C1A202831CB8",
+  "title": "Not your mother's Newspoll: robo-poll not quite what it seems - Analysis",
+  "published": "February 23, 2016",
+  "source": "Australian Financial Review, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Financial Review, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1620,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2016 Nine Entertainment Company. www.afr.com. Not available for re-distribution.",
+    "section": "News",
+    "author": "Edmund Tadros",
+    "wordCount": 615,
+    "edition": "print",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B0C1A202831CB8&hitDocref=news%2F18B0C1A202831CB8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:18.778Z",
+  "captureSha256": "f66d7cae546f19425ebe0e5210e8918d9a9884d6a2c1c1de3c5767d260f2b79d",
+  "bodyHtml": "A mere six months after seizing the top job, a Newspoll found the Coalition and Labor were now on equal electoral footing, with both sides on 50 per cent apiece on a two-party preferred basis.<br/> <br/>Cue a mix of glee (for supporters of both former PM Tony Abbott and Labor) and despair across social media, traditional media and in Canberra.<br/><br/>But what many don't realise is that the \"new Newspoll\" published in Monday's The Australian is run by Galaxy Research using a combination of robo-polling, where a computer calls a phone and reads out a script, and online surveys, and has only existed since last July.<br/><br/>In short, it's not your mother's Newspoll.<br/><br/>The \"old Newspoll\" had been around for three decades and used a traditional telephone survey methodology.<br/><br/>So all the excitement was about a single <mark>poll</mark>, from a single pollster and with a result that was much more positive for Labor than recently published rival polls.<br/><br/>One of these rivals, Roy Morgan, published a very different take on Monday afternoon, showing the Coalition ahead 52.5 per cent to Labor on 47.5 per cent. This is a result in line with the Fairfax/Ipsos <mark>poll</mark> published last week. (Roy Morgan uses a mix of face-to-face and SMS interviews for its polling.)<br/><br/>John Stirton, the former Fairfax pollster and now a research consultant, said the Newspoll was now \"basically a Galaxy <mark>poll</mark> with a new methodology\".<br/><br/>\"The old Newspoll had a very heavy weight in the market, but there is no particular reason to ascribe that weight to the [new] Newspoll,\" he said.<br/><br/>\"It is a completely different <mark>poll</mark> with the old Newspoll name. All this <mark>poll</mark> really confirms is the government has come off its highs since November.<br/><br/>\"Taking them [all the polls] together, the government is probably still in front, but we don't know by how much,\" he said.<br/><br/>\"We've only had one <mark>poll</mark> that has this deadlocked result.\"<br/><br/>In the 2013 election, there was little difference between Galaxy (which now runs the new Newspoll), ReachTel (another robo-poller), Nielsen (the old Fairfax pollster) and the \"Old Newspoll\".<br/><br/>Ipsos director Jessica Elgood said her firm's methodology was superior because they called both mobile and landlines, and their response rate - the number of calls required to get a successful interview - was much higher than automated robo-polling<br/><br/>Ms Elgood said the firm had a 5 per cent response rate, meaning one in every 20 calls ended in a successful interview.<br/><br/>Galaxy managing director David Briggs said the \"new Newspoll\" uses a similar methodology to the successful and long-running Galaxy <mark>poll</mark>.<br/><br/>He said his response rate was also \"5 per cent of all numbers dialled or around 10 per cent of all answered numbers\".<br/><br/>\"The obvious conclusion that I would draw from these comparisons is that the much more expensive method of interviewer administered surveys cannot claim any greater accuracy than any other method used,\" he said.<br/><br/>Murray Goot, an emeritus professor of politics at Macquarie University who has written on opinion polls, also warned against placing too much emphasis any one <mark>poll</mark> result regardless of methodology.<br/><br/>\"The fact that politicians focus on the Newspoll is a comment on where and how it's published, and not its inherent superiority,\" Professor Goot said.<br/><br/>He said, statistically, the result meant that two-party preferred \"support for the Coalition is somewhere between 47 per cent and 53 per cent, and support for Labor is also somewhere between 47 per cent and 53 per cent.\"<br/><br/>\"It's a good idea to (a) look at the trends, (b) look at lots of other polls, and (c) remember the two-party preferred polls are all based on preferences at the previous election.<br/><br/>\"My message is: Don't get too excited. The good news for the government is the PM is still a long way ahead on the preferred PM measure and a number other key measures.\"",
+  "html": "data/historical-polls/newsbank/australian-financial-review/Newspoll_AFR_2016-02-23_page-4.html",
+  "htmlSha256": "df1193ee49f8c2c6064a70091e689ecb9f820e3285356a01f966202afc70db88",
+  "pdf": "data/historical-polls/newsbank/australian-financial-review/Newspoll_AFR_2016-02-23_page-4.pdf",
+  "pdfSha256": "c8c81a623d2d4ea70edc063b2e69d1ed9d9d47b6fc9f4aa6ee27f4caa0b21378"
+}

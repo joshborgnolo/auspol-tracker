@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCECC013DE4208",
+  "title": "OPINION POLLS POINTLESS WHEN IT'S ALL A MATTER OF PREFERENCES - POLLWATCH",
+  "published": "February 28, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1160,
+      "grade": [
+        "10",
+        "11-12"
+      ]
+    },
+    "copyright": "Copyright © 1990 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "MURRAY GOOT *",
+    "wordCount": 646,
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECC013DE4208&hitDocref=news%2F11BCECC013DE4208&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:01.346Z",
+  "captureSha256": "2b51548ab264b2fa216abd8c861a9f3e2feca16bb91310a01fab88c4b2dc1594",
+  "bodyHtml": "Last week the press brought us the news we had all been waiting for: the election \"will be decided\", \"would have been decided\", or \"appears set to be decided\" by minor-party preferences.<br/> <br/>The Sunday Age (February 18) actually used its front-page lead to bring Melburnians this dazzling insight.  And, of course, they had a right-up-to-the-minute poll by Irving <mark>Saulwick</mark> & Associates to prove it.<br/><br/>The same message from the mount was carried by The Sun-Herald (February 18), courtesy of a Market Measures poll; by The Australian (February 20) thanks to Newspoll; and by the Bulletin magazine, through the Morgan Gallup Poll.<br/><br/>Can anyone recall when a government was last elected without the benefit of minor-party preferences?  To find such a beast you have to wander back through six elections, including the 1977 election (won by 86 seats to 38), to 1975 when the Coalition swamped Labor by 91 seats to 36.<br/><br/>And before that?  Not 1966 (when the Coalition trounced Labor by 82 seats to 41, but would have been one seat short of an absolute majority had it been dependent solely on its own supporters), but 1955.<br/><br/>If there were times, like the 1950s, when the importance of minor parties(read the DLP) was sometimes exaggerated, surely no-one these days believes that either the Coalition or Labor has any chance of winning an election entirely on its own.<br/><br/>The only poll to spare us the revelation about preferences was the AGB:McNair poll published by the Daily Mirror (February 20).  But it did so at a price.  The Mirror's headline, \"Labor by a whisker\", assumed that if the Government's share of the first-preference vote was two percentage points greater than that of the Opposition, that was all that mattered.<br/><br/>Not so.  In 1969, Whitlam Labor outpolled the Gorton-McEwen Coalition by 3.6 per cent, yet lost.  In 1961, Calwell Labor finished 5.8 per cent ahead of the Menzies-McEwen Government, but lost.  And in 1954, Evatt Labor won 3.9 per cent more of the first-preference vote than the Menzies-Fadden Government, but lost.<br/><br/>So what do the polls tell us about these all-important minor-party preferences?  Those conducted not just by AGB:McNair but by Market Measures(re-run in The Sun-Herald on February 25), the equally incredible Media Polls(Herald February 26) and the Morgan Gallup Poll, tell us nothing at all.<br/><br/>In some cases, this failure to elicit second preferences may have reflected a certain wariness about the sample numbers.<br/><br/>In AGB:McNair's poll there were only about 140 minor-party supporters; in each of the two Market Measures surveys there were no more than about 50; and in any of the three seats surveyed by Media Polls there would not have been more than 75.<br/><br/>Morgan's failure, however, is more difficult to fathom.  Among its sample, 340 said they intended to vote for a minor party.<br/><br/>Why was Morgan prepared to trumpet its first-preference figures for Tasmania based on only 276 interviews, but not prepared to push for and publish the preferences of those who intended to support the minor parties?<br/><br/>It is impossible, given this information, to disentangle minor-party second preferences from the first preferences for the major parties.<br/><br/>The only poll prepared to push people about their preferences and to give us the figures was the <mark>Saulwick</mark> poll.  According to <mark>Saulwick</mark>, the Government and Opposition were level pegging on first preferences, and the Government's share of the two-party preferred was 50.2.  Denis Muller, in a later issue of The Age(February 23) noted that Democrat preferences had divided 47 per cent Labor, 36 per cent Coalition and 18 per cent other.<br/><br/>In the wake of Thomastown, where Democrat preferences heavily favoured the Liberals, this might have made a big story.  The Age, however, thought otherwise.<br/><br/>But these, as they say, are early days.  No doubt by the end of the campaign, the polls will be telling us that while the election will probably be decided on preferences, anything could still happen.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-28_page-6.html",
+  "htmlSha256": "f7745085e7eb64cde4e2e07c8dfb1fcdf42824ed2885f44d9f3fa846b925db79",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-28_page-6.pdf",
+  "pdfSha256": "4c3bb7ef963981a26cc4dcaa88c40ba40db2cced7b32ac2fd60bcd0ea3058d1b"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA966C6B57010",
+  "title": "Howard soars: He's now Mr - 57%",
+  "published": "March 16, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1550,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1995 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "MICHAEL MILLETT in Canberra",
+    "wordCount": 695,
+    "caption": "CARTOON: By Ron Tandberg<br/><br/>Table: The Herald <mark>McNair</mark> Poll",
+    "edition": "Late",
+    "memo": "ABOUT THE POLL joined to story",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA966C6B57010&hitDocref=news%2F11BCA966C6B57010&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:42.695Z",
+  "captureSha256": "63cf7ce1bfe9c836d609b6cc7639aa80434c439160b79b28cb7138b0963ea209",
+  "bodyHtml": "The Prime Minister's frenetic attack on the Opposition Leader, Mr Howard, over the past fortnight has done little to dent public confidence in the Coalition or its new boss, according to the latest Herald <mark>AGB</mark> <mark>McNair</mark> survey.<br/> <br/>The poll has the Coalition defying the Keating onslaught to record its biggest margin over Labor in more than three years.<br/><br/>It also has Mr Howard continuing to build on his public following, with an approval rating of 57 per cent - the highest rating of any conservative leader since Mr Malcolm Fraser in 1975.<br/><br/>The only good news for Mr Keating was that he was able to make a slight dent in Mr Howard's status as preferred Prime Minister.  The findings, based on a telephone poll of 2,000 voters nationally, have Mr Howard's preferred rating dropping one percentage point to 49 per cent, while Mr Keating's rating rose by the same amount to 37 per cent.<br/><br/>But the impact was marginal given the ferocity with which Mr Keating has attacked Mr Howard in the two weeks since the  previous poll, based primarily on his claim that Mr Howard had reached a secret deal with the chief of the Nine Network, Mr Kerry Packer, on changes to cross-media ownership laws.<br/><br/>Mr Keating maintained his attack while on an 11-day overseas trip, using impromptu briefings and press conferences to fire regular salvos at Mr Howard.  This prompted the Opposition Leader to accuse the Prime Minister of being paranoid about him.<br/><br/>The period also saw Mr Keating attempt to link Mr Howard with an alleged \"dirty tricks\" campaign by the Federal Liberal secretariat involving the use of polling material in the Canberra by-election.<br/><br/>The weekend poll preceded another Keating attack, this time based on Mr Howard's involvement in the mishandling of Aboriginal sacred letters by the Opposition's environment spokesman, Mr Ian McLachlan.  Despite Mr McLachlan's resignation on Friday, support for the Coalition remained steady at 50 per cent (Liberal 45, National 5) while support for Labor dropped one percentage  point to 35 per cent.  After a notional throw of preferences, the two-party preferred vote is 44 per cent Labor and 56 per cent Coalition.<br/><br/>The last time the Coalition enjoyed such a lead was in January 1992, when Dr John Hewson had an iron-grip on the Opposition leadership.<br/><br/>The figures, showing a similar trend to that identified by the rival Newspoll, published in The Australian, suggest that Mr Keating has failed in his attempts to expose flaws in Mr Howard's \"Honest John\" image or that the public is taking some time to absorb the impact of his frontal attack.  They also suggest that Mr Keating's tactics could rebound by robbing the Prime Minister of the \"statesman's\" image leaders normally acquire on extensive overseas trips and which usually help push up their poll ratings.<br/><br/>A clear majority of voters, 57 per cent, approve of Mr Howard's performance, while only 35 per cent approve of Mr Keating's.  The same imbalance is reflected in the disapproval figures, with 56 per cent registering  disapproval of Mr Keating and 28 per cent disapproving of Mr Howard.<br/><br/>ABOUT THE POLL<br/><br/>Date: March 10-12<br/><br/>Pollsters: <mark>AGB</mark> <mark>McNair</mark><br/><br/>Sample size: 2,084<br/><br/>Sample spread: Nationwide<br/><br/>Method: Telephone<br/><br/>Margin of error: Approximately 2 per cent<br/><br/>Questions: \"If a Federal election for the House of Representatives were held today, which party would receive your first preference vote - ALP, Liberal, National, Democrats, Greens, Independent, Other?  If undecided: \"Which party do you have a leaning towards at present?\"  If minor party support: \"At a Federal election you will be required to vote for all candidates in your electorate in order of preference.  Given this, will you give a higher preference to the Labor Party candidate or the Liberal/National Party candidate?  How strongly do you approve or disapprove of the performance of Mr Keating as Prime Minister.  Do you strongly approve, approve, disapprove or strongly disapprove of his performance?  How strongly do you approve or disapprove of the performance of  Mr Howard as Opposition Leader.  Do you strongly approve, approve, disapprove or strongly disapprove of his performance?  Who is your preferred Prime Minister - Mr Keating or Mr  Howard?\"",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.html",
+  "htmlSha256": "46c60cab675e8fc2a7f52cc58e23bfa3801d932c47caa98e329af4e8d6a2e48a",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf",
+  "pdfSha256": "16888609b897132d83019cddfc96e709cc817dac9d57e807ffaf7f320bde7aab"
+}

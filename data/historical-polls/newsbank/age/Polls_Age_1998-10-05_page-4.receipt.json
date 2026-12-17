@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC01EFB8F55068",
+  "title": "Now for a rare win: the tipsters get it right - ELECTION '98 - THE POLLS",
+  "published": "October 5, 1998",
+  "source": "Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Age, The (Melbourne, Australia)"
+    },
+    "copyright": "Copyright © 1998 The Age Company Limited. www.theage.com.au. Not available for re-distribution.",
+    "section": "Supplement",
+    "author": "GERVASE GREENE",
+    "wordCount": 374,
+    "caption": "Table: Tipping the outcome",
+    "column": "Age ",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC01EFB8F55068&hitDocref=news%2F11BC01EFB8F55068&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:36.862Z",
+  "captureSha256": "5440dea6dd831e39927c5a19bf5e1e71cb167c9b3bc21c5159eca42a3618a4b4",
+  "bodyHtml": "One of the biggest surprises to emerge from the federal election result was the fact that it did not come as much of a surprise to the professionals.<br/> <br/>Australia's much-maligned pollsters, traditionally pilloried after every campaign, emerged reasonably unscathed from what all agreed was their most difficult assignment.<br/><br/>Most predicted the closeness of the result, going to within a point or so of a 50/50 split after preferences were distributed, getting acceptably close to the actual vote of 48.6/51.4per cent (to Labor), with 77per cent of votes counted).<br/><br/>Mr John Stirton from A.C.Nielsen, which conducts the AgePoll, rated the pollsters' performance as \"pretty good.  The late swing to Labor that surfaced in one <mark>poll</mark> (Newspoll) did not happen, but that was just one of those spikes you can get\", he said.<br/><br/>One Nation's performance did not faze him.<br/><br/>\"We had them at 8per cent through the whole campaign and that's what the result was.  The notion that they were underestimated is just wrong,\" he said.<br/><br/>Newspoll sent a shudder through political Australia when it detected a large, last-minute swing to Labor, one probably sufficient to deliver government.<br/><br/>However, its steady performance through the campaign - except for the final shift, its efforts were vindicated - was satisfactory.<br/><br/>Newspoll's Mr Sol Lebovic said he had detected the late swing already reversing on Thursday and that the polls could only deliver a progress score and not predict the final result.<br/><br/>The Australasian Research Strategies' Mr Mark Textor, who is also the Liberal Party's pollster, defied his peers in predicting a coalition win with an increased majority for most of the campaign.<br/><br/>But his final <mark>poll</mark> came up with a result almost matching the official result.<br/><br/>Mr Gary Morgan, a long-time opponent of telephone polling, ran tandem research comparing it with his preferred personal interview technique.<br/><br/>While satisfied with the final result, which on election day put it at 50/50, he might not be so pleased that the phone <mark>poll</mark> proved far more accurate than interviews, in which the Labor vote was significantly overstated.<br/><br/>He said preliminary research yesterday showed that many Liberal votes were decided only on the day and that this, and Labor's \"disastrous\" capital gains tax strategy, cost Mr Beazley government in the last week of the campaign.",
+  "html": "data/historical-polls/newsbank/age/Polls_Age_1998-10-05_page-4.html",
+  "htmlSha256": "cd7bee611f38af4f6a71d7fcba5f3a01bbd34f340267d737613ce875e781b77f",
+  "pdf": "data/historical-polls/newsbank/age/Polls_Age_1998-10-05_page-4.pdf",
+  "pdfSha256": "affe506dc78a62ee15aef1729c2d5d18abdc204f5c815f3b8614880b12c80502"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/13180685EF222598",
+  "title": "Pollsters not far off the mark in gauging voters --- ELECTION 2010",
+  "published": "August 10, 2010",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 960,
+      "grade": [
+        "6",
+        "7"
+      ]
+    },
+    "copyright": "Copyright, 2010, Nationwide News Pty Limited",
+    "section": "Local",
+    "author": "Peter Brent",
+    "wordCount": 486,
+    "edition": "1 - All-round Country",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13180685EF222598&hitDocref=news%2F13180685EF222598&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:23.890Z",
+  "captureSha256": "09627442d1529edbb91bf8860a9457e304850989f152c0b542e2700fbad84d6e",
+  "bodyHtml": "THREE opinion polls, three different results.<br/> <br/>ACNielsen, published on Saturday in Fairfax broadsheets, had the Coalition ahead 51 to 49 per cent after preferences. Yesterday's Newspoll in The Australian said 52 to 48 per cent in the government's favour and <mark>Galaxy</mark> in News Limited tabloids reckoned 51 to 49 per cent the same way.<br/><br/>Who's right? They all are.<br/><br/>They're actually not that different, especially in primary support. Nielsen, taken from Tuesday to Thursday last week, had the Coalition on 44, Labor on 36 and the Greens on 13.<br/><br/>Yesterday's surveys, taken from Friday night to Sunday afternoon, had the respective parties on 42, 38 and 13.<br/><br/>A several-point shift in a few days can happen, and anyway no one claims polls are that precise. There is the margin of error.<br/><br/>All three are hovering around 50-50 two-party-preferred from Coalition primary support in the low 40s and Labor in the high 30s. There is unanimity on the Green vote. Because it's around 50-50, the divergences look greater than they are. All these pollsters employ similar methods.<br/><br/>They call random phone numbers and weight responses. They probably all have response rates well below 50 per cent, more like half that. All ask voting-intention questions first, followed by things like better/preferred prime minister and approval/satisfaction, perhaps followed by issues questions.<br/><br/>The vote question is something like: ``In the federal election for the House of Representatives to be held on Saturday, the 21st of August, which one of the following will you vote for out of?'' followed by a readout of Liberal, National, Labor, Greens, or minor party or independent. If the answer is minor parties, then there's the a further prompt for ``Family First, Democrats . . . ''<br/><br/><mark>Galaxy</mark>'s phrase is still ``if an election were held today'' but will probably move in line with the others next week. There's also something like: ``If undecided, to which party are you leaning?''<br/><br/>Nielsen includes the Democrats, Family First and independent in its list. The other pollsters dropped the Democrats years ago. And then there are preferences, which are calculated in one of two ways. <mark>Galaxy</mark> and Newspoll estimate, using preference flows from the previous election. They look at how Greens, Family First, Democrats and everyone else flowed and calculate from primary votes. ACNielsen's is different: it asks for preferences.<br/><br/>Actually, since the start of this campaign, Newspoll has also been extracting preferences from respondents -- but not publishing them -- using a quite long question that ultimately asks voters to rank one side of politics ahead of the other.<br/><br/>According to Newspoll chief executive Martin O'Shannessy, the results so far are almost identical to their notional estimates. Greater discrepancy exists in the wording of secondary questions: approval versus satisfaction (for leader); better or preferred prime minister. This phrasing will elicit slightly different results, which means comparisons over time should be between numbers from the same pollster.<br/><br/>Follow Mumble's exclusive online polling blog at: www.theaustralian.com.au",
+  "html": "data/historical-polls/newsbank/australian/Pollsters_Australian_2010-08-10_page-7.html",
+  "htmlSha256": "7310f865bc67113c6a14d1c32a783c5812c0827fc5b56e717611787864762afc",
+  "pdf": "data/historical-polls/newsbank/australian/Pollsters_Australian_2010-08-10_page-7.pdf",
+  "pdfSha256": "c0120e3bf99e524735de5a74e033a1d12d0f9cbb4f391dea863858e748ee521a"
+}

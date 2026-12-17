@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1533EC872E737AC0",
+  "title": "Panic spreads among Coalition MPs with poll forecasting election disaster",
+  "published": "February 1, 2015",
+  "source": "Sunday Territorian (Darwin, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sunday Territorian (Darwin, Australia)"
+    },
+    "readability": {
+      "lexile": 1630,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2015, Nationwide News Pty Limited",
+    "section": "News",
+    "wordCount": 224,
+    "edition": "NTNews",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1533EC872E737AC0&hitDocref=news%2F1533EC872E737AC0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:34:48.195Z",
+  "captureSha256": "2ea2e70b35022684db320b2ef99f5df7944eaa58fec39bbde1bf51ae1ad7126f",
+  "bodyHtml": "PRIME Minister Tony Abbott would lead the Coalition to a historic defeat if an election were held today, delivering a primary vote of just 36 per cent and terminating the careers of more than 40 Coalition MPs.<br/> <br/>In a <mark>poll</mark> that will send shock waves through the Coalition party room, support for the Abbott Government has plunged to 57-43 on a two-party preferred basis, according to a new Galaxy <mark>poll</mark>.<br/><br/>The Sunday Territorian can reveal Mr Abbott has secured a personal assurance from deputy Liberal leader Julie Bishop recently that she will not challenge for the top job.<br/><br/>It comes as former Howard government minister Mal Brough yesterday refused to deny he had been asked by Queensland MPs to challenge for the leadership as a circuit breaker.<br/><br/>Liberal MPs say Ms Bishop and Malcolm Turnbull have assured Mr Abbott they are willing him to succeed as nervous backbenchers warn he has until the end of the year to prove he can take the party to the next election.<br/><br/>Support for Mr Abbott has plunged to 27 per cent when voters are asked to nominate their preferred prime minister. Support for Opposition Leader Bill Shorten has increased to 44 per cent.<br/><br/>Asked if he would be prime minister at the next election, Mr Abbott warned that voters were sick of the chaos of the Rudd-Gillard years. Tony's royal stuff-up, P14",
+  "html": "data/historical-polls/newsbank/sunday-territorian/Galaxy_SundayTerritorian_2015-02-01_page-5.html",
+  "htmlSha256": "c6890a166860c4725426098cc456a23b23e6d36c6cc751390595506320f3648b",
+  "pdf": "data/historical-polls/newsbank/sunday-territorian/Galaxy_SundayTerritorian_2015-02-01_page-5.pdf",
+  "pdfSha256": "c9df60fcf8195fa2b77f09e19ea803e5e8711cfff6b29192e448ab4929e0ad3b"
+}

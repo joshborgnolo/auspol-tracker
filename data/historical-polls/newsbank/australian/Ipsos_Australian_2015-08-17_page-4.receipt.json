@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1574361BCD06EE30",
+  "title": "Ipsos poll confirms Coalition losing support",
+  "published": "August 17, 2015",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "copyright": "Copyright, 2015, Nationwide News Pty Limited",
+    "section": "TheNation",
+    "author": "PHILLIP HUDSON",
+    "wordCount": 363,
+    "edition": "Australian",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1574361BCD06EE30&hitDocref=news%2F1574361BCD06EE30&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:58:59.897Z",
+  "captureSha256": "a9b2ae6c28bb8aff26b63d5585faf5dea0227744b6b92657b2ec68719ed0d0bb",
+  "bodyHtml": "A second major opinion <mark>poll</mark> has confirmed the drop in support for the Abbott government revealed by last week's Newspoll, adding to concern among jittery Coalition MPs as Tony Abbott this week marks 700 days as Prime Minister.<br/> <br/>The Ipsos/Fairfax <mark>poll</mark> published last night shows Labor has a two-party-preferred lead of 54 per cent to the Coalition's 46 per cent, based on preference flows from the 2013 <mark>poll</mark>, identical to the latest Newspoll.<br/><br/>When respondents were asked how they planned to distribute preferences at the next election, the Ipsos <mark>poll</mark> showed an even greater lead for Labor of 56 per cent to 44 per cent.<br/><br/>The <mark>poll</mark> of 1402 people also confirmed the lift in support for Labor leader Bill Shorten after his stocks hit recent lows and again shows Malcolm Turnbull is easily preferred as Liberal leader by all voters, although he is not the top choice among Coalition voters.<br/><br/>Last week, government MPs expressed concern at the government's stand­ing falling to a five-month low in the Newspoll.<br/><br/>Last night's <mark>poll</mark> shows the ­Coalition's primary vote down one point to 38 per cent, similar to a one-point fall in Newspoll to 39 per cent.<br/><br/>But Ipsos has Labor at a much lower 36 per cent, up one point, compared with Newspoll's 39 per cent. The Greens are 16 per cent in the Ipsos <mark>poll</mark> compared with 13 per cent in Newspoll.<br/><br/>The Ipsos <mark>poll</mark> confirms a pattern unchanged since a Newspoll in February showing Mr Turnbull as the preferred Liberal leader among all voters on 41 per cent, ahead of Julie Bishop (23 per cent), Mr Abbott (15 per cent) and Scott Morrison (about 5 per cent).<br/><br/>Among Coalition voters, Mr Abbott leads with 33 per cent from Mr Turnbull's 25 per cent, narrowly ahead of Ms Bishop (23 per cent) and Joe Hockey (6 per cent).<br/><br/>Ipsos has Mr Abbott with an approval rating of 35 per cent and disapproval of 59 per cent, slightly more generous than Newspoll's 33 per cent satisfaction and 61 per cent dissatisfaction.It has Mr Shorten's approval at 39 per cent, up four points, compared with Newspoll's 29 per cent, and his disapproval at 49 per cent against Newspoll's 57 per cent.",
+  "html": "data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.html",
+  "htmlSha256": "724714c751dc5bc570f8722cc3eb9025b2f1d01ab76d14039757f5a4a2cb26c7",
+  "pdf": "data/historical-polls/newsbank/australian/Ipsos_Australian_2015-08-17_page-4.pdf",
+  "pdfSha256": "01cc6980d384a45fee38334c78a699b34181f20e3e2063c9ce9e3c0e9e10da54"
+}

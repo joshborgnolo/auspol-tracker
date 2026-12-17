@@ -168,7 +168,7 @@
     },
     "cyclePolls": {
       "type": "object",
-      "description": "Past-cycle voting intention, keyed by the year of the election that ENDED the term. Frozen history; not hand-edited.",
+      "description": "Past-cycle voting intention, keyed by the year of the election that ENDED the term. Frozen history; not hand-edited. A selected-seat aggregate uses cycleScope 'selected-seat-N' plus a positive integer seatCount N: both are scoped metadata, retained outside national estimators rather than treated as vote fields.",
       "additionalProperties": { "type": "array", "items": { "type": "object" } }
     },
     "cycleApproval": {

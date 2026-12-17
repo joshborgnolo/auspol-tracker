@@ -1,0 +1,276 @@
+{
+  "applied": true,
+  "waves": [
+    {
+      "wave": "newspoll-2021-07-17",
+      "sourceId": "np-jul18",
+      "docref": "news/183D37C541F868E8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "sample": null,
+            "dateStart": null
+          },
+          "values": {
+            "sample": 1506,
+            "dateStart": "2021-07-14"
+          },
+          "sourceId": "np-jul18",
+          "quote": "The Newspoll was conducted from July 14-17 and polled 1506 voters across metropolitan and regional areas."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "client": null
+          },
+          "values": {
+            "client": "The Australian"
+          },
+          "sourceId": "np-jul18",
+          "quote": "A Newspoll conducted exclusively for The Australian shows popular support for the Coalition and Labor now deadlocked at 39 per cent respectively as the Prime Minister's net approval rating slid to its lowest level since the 2019-20 summer bushfire crisis."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf",
+            "sourceNote": "Newspoll: Coalition, PM marked down as vaccine frustration builds, The Australian web edition, Simon Benson, 18 July 2021; NewsBank news/183D37C541F868E8. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf"
+          }
+        },
+        {
+          "targetPointer": "leaderTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf",
+            "sourceNote": "Newspoll: Coalition, PM marked down as vaccine frustration builds, The Australian web edition, Simon Benson, 18 July 2021; NewsBank news/183D37C541F868E8. Morrison 51/45 satisfaction, Albanese 38/46, preferred PM 51/33. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "newspoll-2021-09-18",
+      "sourceId": "np-sep19",
+      "docref": "news/1851FBC036466CA8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "client": null
+          },
+          "values": {
+            "client": "The Australian"
+          },
+          "sourceId": "np-sep19",
+          "quote": "An exclusive Newspoll conducted for The Australian shows Scott Morrison also losing ground, with his own personal support dropping to its lowest net levels since the 2020 bushfires."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf",
+            "sourceNote": "Newspoll: Scott Morrison and Albanese lose support to minor parties, The Australian web edition, Simon Benson, 19 September 2021; NewsBank news/1851FBC036466CA8. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf"
+          }
+        },
+        {
+          "targetPointer": "leaderTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf",
+            "sourceNote": "Newspoll: Scott Morrison and Albanese lose support to minor parties, The Australian web edition, Simon Benson, 19 September 2021; NewsBank news/1851FBC036466CA8. Morrison 46/50 approval, Albanese 37/48, preferred PM 47/35. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "newspoll-2021-11-13",
+      "sourceId": "np-nov14",
+      "docref": "news/18646AE04E392CA0",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "sample": null,
+            "dateStart": null
+          },
+          "values": {
+            "sample": 1524,
+            "dateStart": "2021-11-10"
+          },
+          "sourceId": "np-nov14",
+          "quote": "The latest poll was conducted between November 10 and November 13 and surveyed 1524 voters."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "client": null
+          },
+          "values": {
+            "client": "The Australian"
+          },
+          "sourceId": "np-nov14",
+          "quote": "An exclusive Newspoll commissioned by The Australian shows the Coalition recovering from its worst slump since the last election, with a two-point lift in the primary vote to 37 per cent. However, it still trails Labor, which remains on an unchanged primary vote of 38 per cent."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf",
+            "sourceNote": "Newspoll: Coalition claws back primary support from right-wing parties, The Australian web edition, Simon Benson, 14 November 2021; NewsBank news/18646AE04E392CA0. Fieldwork 10–13 November, n=1,524. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf"
+          }
+        },
+        {
+          "targetPointer": "leaderTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf",
+            "sourceNote": "Newspoll: Coalition claws back primary support from right-wing parties, The Australian web edition, Simon Benson, 14 November 2021; NewsBank news/18646AE04E392CA0. Morrison 44/52 satisfaction, Albanese 37/48, preferred PM 46/38. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "resolve-2021-07-18",
+      "sourceId": "resolve-jul26",
+      "docref": "news/183F8B62A7236CA8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "sample": null
+          },
+          "values": {
+            "sample": 1607
+          },
+          "sourceId": "resolve-jul26",
+          "quote": "This is based on a sample of 1,607, conducted from July 13 to July 17."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "client": null
+          },
+          "values": {
+            "client": "Nine newspapers"
+          },
+          "sourceId": "resolve-jul26",
+          "quote": "In the latest Resolve poll for Nine newspapers, the Coalition had 38% of the primary vote (down two since June), Labor 35% (down one), the Greens 12% (up two) and One Nation 4% (up one)."
+        },
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+            "sourceNote": "Barnaby Joyce scores dismal ratings in Resolve poll, while Berejiklian government easily in front despite NSW lockdown, The Conversation, Adrian Beaumont, 26 July 2021; NewsBank news/183F8B62A7236CA8. Resolve n=1,607. Secondary corroboration, not the poll release. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf"
+          }
+        },
+        {
+          "targetPointer": "leaderTarget",
+          "from": {
+            "pmPpm": null,
+            "oppPpm": null
+          },
+          "values": {
+            "pmPpm": 45,
+            "oppPpm": 24
+          },
+          "sourceId": "resolve-jul26",
+          "quote": "Labor leader Anthony Albanese's net rating fell three points to -16. Morrison continued to lead Albanese by 45-24 as preferred prime minister (46-23 in June)."
+        },
+        {
+          "targetPointer": "leaderTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+            "sourceNote": "Barnaby Joyce scores dismal ratings in Resolve poll, while Berejiklian government easily in front despite NSW lockdown, The Conversation, Adrian Beaumont, 26 July 2021; NewsBank news/183F8B62A7236CA8. Morrison 45/46 good/poor and preferred PM 45/24; Albanese net −16. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "resolve-method-2021-09-19",
+      "sourceId": "resolve-sep22",
+      "docref": "news/18527C25F474E0F8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Resolve_SMH_2021-09-22_page-4.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Resolve_SMH_2021-09-22_page-4.pdf",
+            "sourceNote": "Poll perusers remember this, The Sydney Morning Herald, David Crowe, 22 September 2021, page 4; NewsBank news/18527C25F474E0F8. Resolve methodology: no undecided category and respondents choose; not interview-mode evidence. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Resolve_SMH_2021-09-22_page-4.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "morgan-2021-07-18",
+      "sourceId": "resolve-jul26",
+      "docref": "news/183F8B62A7236CA8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+            "sourceNote": "Barnaby Joyce scores dismal ratings in Resolve poll, while Berejiklian government easily in front despite NSW lockdown, The Conversation, Adrian Beaumont, 26 July 2021; NewsBank news/183F8B62A7236CA8. Morgan 10–11 and 17–18 July corroboration; sample only described as over 2,700. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "wave": "essential-2021-07-19",
+      "sourceId": "resolve-jul26",
+      "docref": "news/183F8B62A7236CA8",
+      "selfHostedPdf": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+      "changes": [
+        {
+          "targetPointer": "viTarget",
+          "from": {
+            "url": null,
+            "sourceNote": null
+          },
+          "values": {
+            "url": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+            "sourceNote": "Barnaby Joyce scores dismal ratings in Resolve poll, while Berejiklian government easily in front despite NSW lockdown, The Conversation, Adrian Beaumont, 26 July 2021; NewsBank news/183F8B62A7236CA8. Essential 47–45 respondent 2PP with 8% undecided, secondary corroboration. Retained full text: https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf"
+          }
+        }
+      ]
+    }
+  ]
+}

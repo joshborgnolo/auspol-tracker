@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/14319E97F8A4F230",
+  "title": "Labor ends year behind as run stalls - NEWSPOLL VOTERS UNMOVED OVER 2012 - - EXCLUSIVE",
+  "published": "December 11, 2012",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1560,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2012, Nationwide News Pty Limited",
+    "section": "Local",
+    "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+    "wordCount": 698,
+    "edition": "2 - All-round First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14319E97F8A4F230&hitDocref=news%2F14319E97F8A4F230&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:33.960Z",
+  "captureSha256": "dca651e7863f02e2eea6c912c23700e5efc975e7038d15ef427cfdb8a39d6975",
+  "bodyHtml": "VOTER support for Labor and Julia Gillard has fallen after the final week of parliament, ending the government's recent momentum and allowing Tony Abbott to edge closer as the nation's preferred prime minister.<br/> <br/>After recovering and holding voter support in recent weeks, Labor's primary vote has slipped back to its level at the start of the year, and the Prime Minister's lead over the Opposition Leader<br/><br/>is now the narrowest since September.<br/><br/>According to the last <mark>Newspoll</mark> survey for the year, conducted exclusively for The Australian at the weekend, Labor's primary vote fell four percentage points to a six-month low of 32 per cent. The Coalition's primary vote rose three points to 46 per cent -- its highest level since the end of August.<br/><br/>The intensely personal nature of the politics of the last week of parliament appeared to damage both leaders. The Coalition used the final sitting week to accuse Ms Gillard of breaching the law in relation to the advice she gave on the incorporation of an association she later described as a union ``slush fund'', while the government accused Mr Abbott of being negative, running out of puff and being ``gutless''.<br/><br/>Ms Gillard last week promoted her role in securing state support for the National Disability Insurance Scheme as Mr Abbott drove a truck down the Pacific Highway to highlight Coalition policy on road construction.<br/><br/>With Greens' primary support unchanged on 11 per cent and based on preference flows at the last election, the Coalition opened a clear election-winning lead of 54 per cent to Labor's 46 per cent.<br/><br/>At the August 2010 election, Labor lost its parliamentary majority with a two-party-preferred result of 50.1 per cent to the Coalition's 49.9 per cent. If an election were held that reflected a national swing away from Labor of 4 per cent, the Gillard government would lose at least 14 seats.<br/><br/>On the question of who would make the better prime minister, support for Ms Gillard fell three points at the weekend to 43 per cent, her first fall since the beginning of October and her lowest rating since the first week of that month.<br/><br/>Mr Abbott's support -- up one point to 34 per cent -- was not a statistically significant move but it was his highest since the end of October. The nine-point margin is the closest he has been to Ms Gillard as preferred prime minister since early September.<br/><br/>Voter satisfaction with Mr Abbott's job as Opposition Leader continues to be heavily negative: his satisfaction rating fell from 30 per cent to 28 per cent and his dissatisfaction rating fell from 61 per cent to 59 per cent.<br/><br/>Mr Abbott's net satisfaction rating -- the difference between satisfaction and dissatisfaction -- continues to be minus 31 per cent.<br/><br/>Satisfaction with Ms Gillard was statistically steady, with dissatisfaction unchanged on 52 per cent and satisfaction down one point to 36 per cent. Ms Gillard's net satisfaction rating is minus 16<br/><br/>Continued on Page 4<br/><br/>Continued from Page 1<br/><br/>per cent -- half that of the Liberal leader.<br/><br/>During the spring session of parliament, Labor has enjoyed a recovery in the polls from the near-record low primary support of 27 per cent in April during the lead-up to the implementation of the carbon tax on July 1 to a high for the year of 36 per cent in recent weeks.<br/><br/>During the same time, the Coalition's primary vote had fallen from a high in August of 46 per cent to 43 per cent in November.<br/><br/>Ms Gillard told her colleagues half-way through the parliamentary spring sessions that that ``the worst was over'' with the introduction of the carbon tax. Some Labor MPs were taking heart at signs the party was gaining political momentum and would be competitive in the polling going into the Christmas break.<br/><br/>The government strategy was to attack Mr Abbott for being ``relentlessly negative'' and aggressive while trying to focus on the plans for education reforms and the NDIS.<br/><br/>The Coalition's response was to keep pressure on the government over the continued illegal arrival of boats carrying asylum-seekers and to question Ms Gillard's integrity and character over the Australian Workers Union slush fund affair.<br/><br/>______________________________<br/><br/>>> MORE REPORTS P4<br/><br/>A PLUS P11<br/><br/>EDITORIAL P13",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-12-11_page-1.html",
+  "htmlSha256": "5a1bd3221a05427f5e8ce3101773fcf098df1576189a87110db1cb2dacc9a161",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2012-12-11_page-1.pdf",
+  "pdfSha256": "18f53c68d8a7236f2c0c6909a8b0df9bb8e542a2a4542daf97390b2c96095708"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/157EC0E29B33CE60",
+  "title": "Turnbull delivers instant Libs lift",
+  "published": "September 18, 2015",
+  "source": "Advertiser, The (Adelaide, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Advertiser, The (Adelaide, Australia)"
+    },
+    "readability": {
+      "lexile": 1530,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2015, Nationwide News Pty Limited",
+    "section": "News",
+    "author": "PETER JEAN POLITICAL REPORTER",
+    "wordCount": 705,
+    "edition": "Advertiser",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F157EC0E29B33CE60&hitDocref=news%2F157EC0E29B33CE60&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:05.922Z",
+  "captureSha256": "671a92e06b8fca152f9414756d33ce0fdaf4d9548cc403fa5b43ec39e40ca3f4",
+  "bodyHtml": "AUSTRALIANS have welcomed Malcolm Turnbull with a potentially election-winning lead in the first major opinion <mark>poll</mark> since he became prime minister.<br/> <br/>In a sign the he has begun an electoral honeymoon with voters, the Coalition leads Labor 51 per cent to 49 per cent on a two-party-preferred basis, according to the Galaxy <mark>Poll</mark> conducted for The Advertiser.<br/><br/>More than half of voters surveyed named Mr Turnbull as their preferred prime minister, with only one in five backing Labor leader Bill Shorten.<br/><br/>The result is a significant turnaround for the Coalition, which has consistently lagged behind Labor in published opinion polls since May last year, when it unveiled unpopular measures in the Abbott government's first budget.<br/><br/>If the <mark>poll</mark> results were replicated in South Australia at a federal election, the Liberal Party would have a good chance of holding on to all of its House of Representatives seats.<br/><br/>The Coalition won the 2013 election with 53.5 per cent of the Australia-wide, two-party vote. Galaxy Research chief executive David Briggs said Mr Turnbull had begun his prime ministership with a commanding lead over Mr Shorten.<br/><br/>“The <mark>poll</mark> confirms that the change in leadership has provided an immediate boost for the Coalition,” Mr Briggs said.<br/><br/>“The test now for the Government is to convince voters they are united behind the new leader to sustain the momentum until the next election.” Mr Briggs said the increase in support for the Coalition was consistent with the bump in the polls the former Labor government received when Kevin Rudd became prime minister for the second time.<br/><br/>The result is a big turnaround since May, when two-party-preferred support for the Coalition was 48 per cent after the federal Budget.<br/><br/>Forty-four per cent of those surveyed this week would give the Coalition their first preference vote at an election, up from 41 per cent in May.<br/><br/>Support for Labor fell from 39 per cent to 36 per cent.<br/><br/>The survey of 1224 voters was conducted on Tuesday and Wednesday, using a combination of telephone and online interviews.<br/><br/>Fifty-one per cent of voters believed Mr Turnbull would make a better prime minister. Only 20 per cent of voters nominated Mr Shorten and 29 per cent were undecided.<br/><br/>That represents a collapse in the Labor leader's preference rating, which had been in the high 30s and low 40s in published polls since last year.<br/><br/>On several occasions, Mr Shorten had recorded higher ratings than the then prime minister Tony Abbott.<br/><br/>The <mark>poll</mark> indicated there was community support for Social Services Minister Scott Morrison to take over as Treasurer from Joe Hockey.<br/><br/>Only 16 per cent of voters said they would trust Mr Hockey more than Mr Morrison to manage the economy. Forty-one per cent said they would trust Mr Morrison more, but 43 per cent were undecided.<br/><br/>Almost half (48 per cent) of voters believed that Mr Abbott should have removed Mr Hockey from the Treasury portfolio. Only 23 per cent of believed he should have kept Mr Hockey on as Treasurer, while 29 per cent were uncommitted.<br/><br/>The strong <mark>poll</mark> result for the Coalition comes ahead of tomorrow's by-election in the West Australian seat of Canning to replace Liberal MP Don Randall, who died in July.<br/><br/>Fears the Coalition would lose the seat to Labor helped spark the overthrow of Mr Abbott by the Liberal partyroom on Monday night.<br/><br/>The Government yesterday used Question Time to urge Canning voters to back Liberal candidate Andrew Hastie and ignore Labor and union warnings that the China Australia Free Trade Agreement would be bad for Australian jobs.<br/><br/>Mr Turnbull said the deal with China would create thousands of jobs for Australians.<br/><br/>“That agreement offers the prospect of thousands and thousands of jobs right across the board in every industry – services, agriculture, manufacturing, design, education, tourism – without exception,” he told Parliament.<br/><br/>Ministers were continuing to wait nervously to discover what positions – if any – they will hold in the new ministry, which is expected to be sworn in on Monday.<br/><br/>These surveys were conducted by Galaxy Research. The most recent survey was administered by a combination of online and telephone interviews on September 15-16. The results are based on the opinions of 1224 voters. The data has been weighted and projected to reflect theAustralian population.",
+  "html": "data/historical-polls/newsbank/advertiser/Galaxy_Advertiser_2015-09-18_page-8.html",
+  "htmlSha256": "56ceeb2c26bcc3054e69541164793312350960a077b255b02737b408239eca57",
+  "pdf": "data/historical-polls/newsbank/advertiser/Galaxy_Advertiser_2015-09-18_page-8.pdf",
+  "pdfSha256": "d2fcff80dcdf088883bb976ebdd51dc8940995aef717de883695f784487c560b"
+}

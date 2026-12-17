@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1911790DE970BFD8",
+  "title": "Voters turning away from leaders",
+  "published": "April 23, 2023",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "readability": {
+      "lexile": 1610,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2023, Nationwide News Pty Limited.",
+    "section": "Politics",
+    "author": "SIMON BENSON; Political Editor",
+    "wordCount": 599,
+    "caption": "Prime Minister Anthony Albanese’s Labor Party has the biggest two-party-preferred lead over the Coalition since last September, according <mark>Newspoll</mark>. Picture: Dan Peled<br/><br/>The only good news for Mr Dutton is an improvement in the contest over who voters regard as making the better prime minister. Picture: Dean Martin",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1911790DE970BFD8&hitDocref=news%2F1911790DE970BFD8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:25.651Z",
+  "captureSha256": "f47af76796ff3591d0b51ae98c6728ddb33b41d132674da430190f43337e21be",
+  "bodyHtml": "Voters have delivered both Anthony Albanese and Peter Dutton their lowest approval levels since the election as the two leaders lock horns over the voice referendum and as Australians face a deteriorating economic outlook.<br/> <br/>An exclusive <mark>Newspoll</mark> conducted for The Australian shows that popular support for Labor and the Coalition remains unchanged with no shift in the primary vote for either party over the past three weeks.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> TWO PARTY PREFERRED<br/><br/>However, a one-point gain for the Greens has widened the two-party preferred contest by two points, with Labor now leading the Coalition 56 per cent to 44 per cent.<br/><br/>This is the biggest two-party preferred lead Labor has held over the Coalition since last September.<br/><br/>The primary vote for Labor remains unchanged at 38 per cent with the Liberal-Nationals' combined primary vote still stuck at 33 per cent.<br/><br/>The Greens have lifted a point to 11 per cent. This is still almost two points down on the result recorded at the last election in May.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> PRIMARY VOTE<br/><br/>Pauline Hanson's One Nation fell a point to 7 per cent, having secured 5 per cent of the primary vote at the election.<br/><br/>Support for other minor parties and independents remains unchanged from the previous <mark>Newspoll</mark> published on April 2 at 11 per cent. This is 3.5 percentage points down on the election result.<br/><br/>The latest <mark>Newspoll</mark> is the first to test the electoral mood since Mr Dutton formalised the federal Liberal party's opposition to the voice referendum, which has dominated the political contest in Canberra over the past three weeks.<br/><br/>Both leaders have suffered a drop in satisfaction with their performance amid a protracted and personal battle over the referendum due later this year that will decide whether the nation enshrines an Indigenous voice to parliament and executive government.<br/><br/>Mr Albanese's approval rating dropped three points to 53 per cent. This is the lowest approval level for Mr Albanese since he became Prime Minister. Those dissatisfied with his performance as leader rose two points to 37 per cent, giving him a net positive approval rating of plus 16.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> BETTER PM<br/><br/>The assessment of Mr Dutton's performance was also negative, with the Opposition Leader suffering a two-point fall in his approval rating to 33 per cent. This was also the lowest approval rating for Mr Dutton since he became Liberal leader following the Morrison government's election defeat last May.<br/><br/>Those dissatisfied with his performance rose four points to 52 per cent, giving the Opposition Leader a net negative approval rating of minus 19.<br/><br/>The only good news for Mr Dutton was an improvement in the head-to-head contest over who voters regard as making the better prime minister.<br/><br/>The level of support for Mr Albanese in the job fell four points to 54 per cent, while those backing Mr Dutton rose two points to 28 per cent.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> NET SATISFACTION<br/><br/>The 26-point lead for Mr Albanese is the closest the two leaders have been since the election, mirroring the result of the <mark>Newspoll</mark> conducted in early March.<br/><br/>The greatest margin Mr Albanese has held over his rival on this measure was recorded in September when he led 61 per cent to 22 per cent over Mr Dutton.<br/><br/>The latest <mark>Newspoll</mark> of 1514 voters was held between Wednesday and Saturday and surveyed voters across all states and territories.",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.html",
+  "htmlSha256": "00ce814fb94a9fefdd22f500632995be6810a4507801dfec64a8870f877984f7",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf",
+  "pdfSha256": "a444f57ee591dd5ed25c5101264c52a514ce1c20cc8c89d7c99b0e5ee084ff40"
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "docrefs": {
+    "2022-07-30": {
+      "docref": "news/18B9CC96361F02D0",
+      "title": "Newspoll: Record electoral satisfaction rating for Anthony Albanese",
+      "publisher": "Australian, The: Web Edition Articles (Australia)",
+      "published": "2022-07-31",
+      "sample": 1508,
+      "mode": null,
+      "sourceNote": "Newspoll: Record electoral satisfaction rating for Anthony Albanese, Australian, The: Web Edition Articles (Australia), 2022-07-31, NewsBank news/18B9CC96361F02D0. Fieldwork 2022-07-27–2022-07-30; n=1508; exclusive to The Australian. ALP 37, Coalition 33, Greens 12, One Nation 6, Others 12; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf"
+    },
+    "2023-04-22": {
+      "docref": "news/1911790DE970BFD8",
+      "title": "Voters turning away from leaders",
+      "publisher": "Australian, The: Web Edition Articles (Australia)",
+      "published": "2023-04-23",
+      "sample": 1514,
+      "mode": null,
+      "sourceNote": "Voters turning away from leaders, Australian, The: Web Edition Articles (Australia), 2023-04-23, NewsBank news/1911790DE970BFD8. Fieldwork 2023-04-19–2023-04-22; n=1514; exclusive to The Australian. ALP 38, Coalition 33, Greens 11, One Nation 7, Others 11; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf"
+    },
+    "2024-06-28": {
+      "docref": "news/19A0828926C02E68",
+      "title": "Newspoll: Support fading for both leaders",
+      "publisher": "Australian, The: Web Edition Articles (Australia)",
+      "published": "2024-06-30",
+      "sample": 1260,
+      "mode": "online",
+      "sourceNote": "Newspoll: Support fading for both leaders, Australian, The: Web Edition Articles (Australia), 2024-06-30, NewsBank news/19A0828926C02E68. Fieldwork 2024-06-24–2024-06-28; n=1260; exclusive to The Australian. ALP 32, Coalition 36, Greens 13, One Nation 7, Others 12; Labor 51–49. Interviewed online. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf"
+    }
+  },
+  "newWaves": [
+    {
+      "date": "2022-07-30",
+      "dateStart": "2022-07-27",
+      "published": "2022-07-31",
+      "firm": "Newspoll-YouGov",
+      "sample": 1508,
+      "alp": 37,
+      "lnp": 33,
+      "grn": 12,
+      "onp": 6,
+      "oth": 12,
+      "tpp_alp": 56,
+      "tpp_lnp": 44,
+      "client": "The Australian",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf",
+      "sourceNote": "Newspoll: Record electoral satisfaction rating for Anthony Albanese, Australian, The: Web Edition Articles (Australia), 2022-07-31, NewsBank news/18B9CC96361F02D0. Fieldwork 2022-07-27–2022-07-30; n=1508; exclusive to The Australian. ALP 37, Coalition 33, Greens 12, One Nation 6, Others 12; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf"
+    },
+    {
+      "date": "2023-04-22",
+      "dateStart": "2023-04-19",
+      "published": "2023-04-23",
+      "firm": "Newspoll-YouGov",
+      "sample": 1514,
+      "alp": 38,
+      "lnp": 33,
+      "grn": 11,
+      "onp": 7,
+      "oth": 11,
+      "tpp_alp": 56,
+      "tpp_lnp": 44,
+      "client": "The Australian",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf",
+      "sourceNote": "Voters turning away from leaders, Australian, The: Web Edition Articles (Australia), 2023-04-23, NewsBank news/1911790DE970BFD8. Fieldwork 2023-04-19–2023-04-22; n=1514; exclusive to The Australian. ALP 38, Coalition 33, Greens 11, One Nation 7, Others 11; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf"
+    },
+    {
+      "date": "2024-06-28",
+      "dateStart": "2024-06-24",
+      "published": "2024-06-30",
+      "firm": "Newspoll-YouGov",
+      "sample": 1260,
+      "alp": 32,
+      "lnp": 36,
+      "grn": 13,
+      "onp": 7,
+      "oth": 12,
+      "tpp_alp": 51,
+      "tpp_lnp": 49,
+      "client": "The Australian",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "sourceNote": "Newspoll: Support fading for both leaders, Australian, The: Web Edition Articles (Australia), 2024-06-30, NewsBank news/19A0828926C02E68. Fieldwork 2024-06-24–2024-06-28; n=1260; exclusive to The Australian. ALP 32, Coalition 36, Greens 13, One Nation 7, Others 12; Labor 51–49. Interviewed online. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf"
+    }
+  ],
+  "approvalLinks": [
+    {
+      "date": "2022-07-30",
+      "firm": "Newspoll",
+      "pmNet": 35,
+      "oppNet": -4,
+      "pmPpm": 59,
+      "oppPpm": 25,
+      "sourceNote": "Newspoll: Record electoral satisfaction rating for Anthony Albanese, Australian, The: Web Edition Articles (Australia), 2022-07-31, NewsBank news/18B9CC96361F02D0. Fieldwork 2022-07-27–2022-07-30; n=1508; exclusive to The Australian. ALP 37, Coalition 33, Greens 12, One Nation 6, Others 12; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf"
+    },
+    {
+      "date": "2023-04-22",
+      "firm": "Newspoll",
+      "pmNet": 16,
+      "oppNet": -19,
+      "pmPpm": 54,
+      "oppPpm": 28,
+      "sourceNote": "Voters turning away from leaders, Australian, The: Web Edition Articles (Australia), 2023-04-23, NewsBank news/1911790DE970BFD8. Fieldwork 2023-04-19–2023-04-22; n=1514; exclusive to The Australian. ALP 38, Coalition 33, Greens 11, One Nation 7, Others 11; Labor 56–44. Interview mode is not printed in this article. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf"
+    },
+    {
+      "date": "2024-06-28",
+      "firm": "Newspoll",
+      "pmNet": -11,
+      "oppNet": -16,
+      "pmPpm": 46,
+      "oppPpm": 38,
+      "sourceNote": "Newspoll: Support fading for both leaders, Australian, The: Web Edition Articles (Australia), 2024-06-30, NewsBank news/19A0828926C02E68. Fieldwork 2024-06-24–2024-06-28; n=1260; exclusive to The Australian. ALP 32, Coalition 36, Greens 13, One Nation 7, Others 12; Labor 51–49. Interviewed online. Stored PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf"
+    }
+  ],
+  "questionEvidence": {
+    "schema": 1,
+    "kind": "bounded-historical-question-evidence",
+    "scope": "Only questions retained from directly captured full-text sources. Incomplete cohort shares are null, never residuals. This is not a model, aggregator or current-term one-offs store.",
+    "questions": [
+      {
+        "id": "nuclear-seven-site-nuclear-plants-2024-06-28",
+        "house": "Newspoll",
+        "question": "Dutton's plan to build nuclear reactors on seven current or former coal-fired power stations before 2050: approved or disapproved?",
+        "fieldwork": {
+          "start": "2024-06-24",
+          "end": "2024-06-28",
+          "published": "2024-06-30"
+        },
+        "sample": 1260,
+        "mode": "online",
+        "client": "The Australian",
+        "sourceReceipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+        "allVoters": {
+          "approve": 42,
+          "disapprove": 45,
+          "uncommitted": 13
+        },
+        "byGroup": {
+          "Men": {
+            "approve": 54
+          },
+          "Women": {
+            "approve": 32,
+            "disapprove": 51
+          },
+          "Coalition_voters": {
+            "approve": 69
+          },
+          "Labor_voters": {
+            "approve": 23
+          },
+          "Greens_voters": {
+            "approve": 19
+          }
+        },
+        "unprinted": "Subgroup dissatisfied and uncommitted rates are unknown unless specifically quoted. Age is only a qualitative comparison, not a numeric cohort table.",
+        "qualifications": "Older voters were more supportive than younger voters; no numerical age-band figures are printed in this article.",
+        "quotes": [
+          "A total of 42 per cent of voters said they approved when asked their opinion of Mr Dutton's plans to build nuclear reactors in Australia on seven sites of current and former coal-fired power stations before 2050, if elected.",
+          "This compared to 45 per cent who said they disapproved of the plan, with 13 per cent of voters having yet to form an opinion.",
+          "Women were the strongest opponents at just 32 per cent approving of the policy.",
+          "The level of support was highest among Coalition voters at 69 per cent compared to 23 per cent of Labor voters and 19 per cent of Greens voters."
+        ],
+        "directQuotesOverride": [
+          "There was a significant divide among men and women, with a majority of male voters backing the plan (54 per cent) but 51 per cent of female voters disapproving."
+        ]
+      }
+    ]
+  },
+  "uncleared": [
+    "Interview mode where article does not state it",
+    "Unprinted demographics/residuals and gross Albanese net component dissatisfaction where unprinted"
+  ]
+}

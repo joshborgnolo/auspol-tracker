@@ -7,6 +7,13 @@ import { readFileSync, readdirSync } from "node:fs";
 
 const D = JSON.parse(readFileSync("data/polls.json", "utf8"));
 const past = Object.values(D.cyclePolls).flat();
+const agbSoft = past.find((p) => p.firm === "AGB McNair" && p.date === "1995-11-18");
+assert.equal(agbSoft.soft, 31, "AGB McNair's question-specific weak-commitment figure is retained");
+assert.equal(agbSoft.und, undefined, "the different uncommitted question is not a primary-share residue");
+assert(agbSoft.sourceNote.includes("question-specific und/soft measures"), "its distinct wording stays recorded");
+const agbCommitment = JSON.parse(readFileSync("data/newsbank-question-evidence.json", "utf8")).questions.find((q) => q.id === "agb-mcnair-1995-11-18-party-commitment");
+assert.deepEqual(agbCommitment.allVoters, { uncommitted: 7, weaklyCommitted: 31 }, "both source figures survive in bounded question evidence");
+assert.equal(agbCommitment.sample, 2062);
 const resolve = past.filter((p) => p.firm === "Resolve Strategic");
 assert.equal(resolve.length, 47);
 assert.equal(resolve[0].date, "2021-04-16", "Resolve's first published wave");

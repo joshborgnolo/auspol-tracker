@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18B9CC96361F02D0",
+  "title": "Newspoll: Record electoral satisfaction rating for Anthony Albanese",
+  "published": "July 31, 2022",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "copyright": "Copyright, 2022, Nationwide News Pty Limited.",
+    "section": "Nation",
+    "author": "SIMON BENSON",
+    "wordCount": 642,
+    "caption": "Anthony Albanese has recorded the largest margin as a preferred prime minister since 2008 with a 59-25 lead over Liberal leader Peter Dutton. Picture: Getty Images<br/><br/>Peter Dutton. Picture: Getty Images",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18B9CC96361F02D0&hitDocref=news%2F18B9CC96361F02D0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:24.546Z",
+  "captureSha256": "635aafc4500fde150c05bd9e2513d4bc77aa668b49f9c6770387bda46aca608c",
+  "bodyHtml": "Anthony Albanese has recorded the highest satisfaction rating for an incoming prime minister, delivering the Labor leader a commanding electoral footing on the back of a surge in popular support for the new government since the election.<br/> <br/>An exclusive <mark>Newspoll</mark> conducted for The Australian, the first since the May 21 election, shows the Prime Minister's satisfaction ratings at 61 per cent.<br/><br/>This is the strongest satisfaction rating, in a first post-election poll, since this question was first measured in 1985 during the Hawke government.<br/><br/>While former Labor prime minister Kevin Rudd's net approval ratings were higher on coming into office, his satisfaction rating in the first post-election poll was lower at 59 per cent.<br/><br/>Scott Morrison recorded a satisfaction rating of 51 per cent following the 2019 election, while John Howard and Bob Hawke both recorded satisfaction levels in the high 50s.<br/><br/>Labor's primary vote has also lifted almost five points on its election result of 32.6 per cent to 37 per cent, indicating a strong stamp of approval from voters on the performance of the government in its first two months in office.<br/><br/>Labor's primary vote is, however, still down on the high of 41 per cent the party reached prior to the election campaign.<br/><br/>Mr Albanese has also recorded the largest margin as a preferred prime minister since 2008 with a 59-25 lead over new Liberal leader Peter Dutton.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> PRIMARY VOTE<br/><br/>The strong show of electoral goodwill for the Albanese government comes despite the energy and inflation crises that have dominated the political landscape over the past two months.<br/><br/>Support for the Coalition has dropped almost three points to 33 per cent following its election result of 35.7 per cent.<br/><br/>This is the lowest primary vote for the Liberals/Nationals since 2018 in the wake of the leadership change from Malcolm Turnbull to Mr Morrison.<br/><br/>However, it is two points higher than its previous low of 31 per cent when it was last in opposition in 2008.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> TWO PARTY PREFERRED<br/><br/>The results show a sharp lift in two-party-preferred support for Labor of 56-44 compared to the election result of 52.1 per cent for Labor and 47.9 per cent for the Coalition.<br/><br/>Despite the expected lift in support for Labor since the election, overall support for the two major parties remains at historical lows, with the combined support for the minor parties and independents at 30 per cent – or almost a third of the total vote.<br/><br/>This is only slightly down on the 31.5 per cent combined vote for other and minor parties at the election.<br/><br/>Support for the Greens remains strong on 12 per cent – compared with its election result of 12.2 per cent.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> BETTER PM<br/><br/>Pauline Hanson's One Nation has also improved on its election result of 5 per cent, lifting a point to 6 per cent.<br/><br/>Clive Palmer's United Australia Party, however, has seen a collapse in support, dropping from 4.1 per cent on polling day to just 2 per cent in the latest survey.<br/><br/>Other minor parties, dominated by the teal independents, have remained steady at 10 per cent.<br/><br/>Satisfaction with the Opposition Leader's performance was mixed, with him recording a satisfaction rating of 37 per cent and a dissatisfaction rating of 41 per cent.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> NET SATISFACTION<br/><br/>His net negative approval ratings of minus 4 per cent is better, however, than the net satisfaction ratings of both Mr Albanese and Mr Morrison were heading into the May 21 election this year.<br/><br/>Mr Albanese's net approval rating was plus 35 per cent – based on a satisfaction rating of 61 per cent and a dissatisfaction rating of 26 per cent.<br/><br/>The <mark>Newspoll</mark> was conducted between July 27 and July 30 and surveyed 1508 voters throughout Australia.",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.html",
+  "htmlSha256": "2064cec9f1010f47b2d118a99fecd8d24bfecee5796f679e4465d4e74d6c5868",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf",
+  "pdfSha256": "ee536cd9e1291e3f4ef804fd1a54a739813abc80fddf1dab9bee135cc3e6a4c7"
+}

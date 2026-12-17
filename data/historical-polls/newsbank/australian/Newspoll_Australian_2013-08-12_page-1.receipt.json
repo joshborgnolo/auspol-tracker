@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/148209FE998F1B28",
+  "title": "Abbott cements lead as Rudd slips - NEWSPOLL COALITION IN ELECTION-WINNING POSITION AS ALP PRIMARY VOTE SINKS TO 35PC - EXCLUSIVE",
+  "published": "August 12, 2013",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1580,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2013, Nationwide News Pty Limited",
+    "section": "Local",
+    "author": "DENNIS SHANAHAN, POLITICAL EDITOR",
+    "wordCount": 596,
+    "edition": "2 - All-round First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F148209FE998F1B28&hitDocref=news%2F148209FE998F1B28&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:35.770Z",
+  "captureSha256": "6fa4ebedac5f408ef90ef2ff2d1e7fe93eced8d85659d29655ec663515a4b2f5",
+  "bodyHtml": "KEVIN Rudd and Labor are going backwards in the election campaign as the Coalition's primary vote continues to climb and Tony Abbott's personal approval rises.<br/> <br/>While the Prime Minister remains the nation's preferred leader, the Opposition Leader has significantly narrowed the gap as preferred prime minister since the election campaign began from 14 points to nine points.<br/><br/>Labor's primary vote is at its lowest -- and dissatisfaction with the Prime Minister at its highest -- since Mr Rudd returned to the party leadership six weeks ago.<br/><br/>According to the latest <mark>Newspoll</mark>, conducted exclusively for The Australian on the weekend, the Coalition's primary vote support of 46 per cent, up two percentage points in the past week, is at a three-month high. Labor's 35 per cent, down two points since the beginning of the formal campaign last week, is back to where it was when Mr Rudd removed Julia Gillard as leader. The Greens' primary vote continues to oscillate between 9 per cent and 11 per cent.<br/><br/>Based on preference flows at the 2010 election, the two-party-preferred vote is steady on a winning lead for the Coalition of 52 per cent to Labor's 48 per cent.<br/><br/>The <mark>Newspoll</mark> survey also showed that 54 per cent of voters expect the Coalition to win the election while 26 per cent think Labor will win.<br/><br/>Mr Rudd again suggested yesterday that Labor was the ``underdog'' for the September 7 election, admitting that if an election were held last Saturday, ``Mr Abbott would be the prime minister''.<br/><br/>Mr Rudd and his ministers have directed a highly critical campaign against Mr Abbott for being ``negative'', while Labor has used Mr Rudd in a presidential-style campaign to exploit his popularity.<br/><br/>Labor's primary vote jumped from 29 per cent to 35 per cent the weekend after Labor dumped Ms Gillard for Mr Rudd. It climbed to a three-year high of 38 per cent two weeks later before steadying and dropping back to 35 per cent.<br/><br/>Voter ``commitment'' to these levels of support is strong, with 89 per cent of all voters saying they will either definitely vote this way on September 7 or with only a ``slight chance'' they will change their vote. Coalition voters are 72 per cent committed to the way they will vote, while 26 per cent of Labor voters are committed.<br/><br/>The biggest changes in voter sentiment in the first week of the election campaign concern Mr Abbott's personal support among voters and his narrowing of the gap as preferred prime minister.<br/><br/>Mr Rudd's satisfaction rate was 39 per cent, up from 38 per cent last week, and dissatisfaction was at 48 per cent, up one point from 47 per cent last week, his highest since the leadership change.<br/><br/>When Mr Rudd was replaced by Ms Gillard in June 2010, his satisfaction level was 36 per cent and dissatisfaction level 55 per cent.<br/><br/>Voter approval has risen markedly for Mr Abbott, his satisfaction rising four percentage points to 38 per cent, his highest since March this year after Ms Gillard nominated September 14 as the election date, as dissatisfaction fell six points to 52 per cent.<br/><br/>Mr Rudd's net satisfaction rating -- the difference between satisfaction and dissatisfaction -- was steady on minus 9 but Mr Abbott's net satisfaction rating improved from minus 20 a week ago to minus 14. On the question of who would make the better prime minister, Mr Rudd maintained a lead over Mr Abbott with his support of 46 per cent, down from 47 per cent last week, compared with Mr Abbott's 37 per cent, up four points since last week.<br/><br/>______________________________<br/><br/>>>  EDITORIAL P13",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-12_page-1.html",
+  "htmlSha256": "4e5a608dff99768311da18ffce7e036f0e9658524306fd07ec46b1e5b11d6a6b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2013-08-12_page-1.pdf",
+  "pdfSha256": "7743e33bb11af98b60342b4f67d8dc491f77fef28b422f4d303f75b5f6f23e88"
+}

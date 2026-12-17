@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCB4D830C92E78",
+  "title": "GOVT JUST AHEAD DESPITE FIGHTBACK SURGE",
+  "published": "December 28, 1992",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1570,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1992 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "PAUL CHAMBERLIN",
+    "wordCount": 368,
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCB4D830C92E78&hitDocref=news%2F11BCB4D830C92E78&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:13.656Z",
+  "captureSha256": "8813b9525b61e9166544b163bad25be6830befa3267eadf9441de5ab91338d14",
+  "bodyHtml": "CANBERRA: The Australian public's voting intentions have become clearer as the election nears, with one poll showing the Government would have won an election narrowly on preferences despite a Coalition surge after the revamp of Fightback.<br/> <br/>Support for the Australian Democrats, Independents and minor parties fell away dramatically, with only 2 per cent of the 1,000 electors polled by <mark>Morgan</mark> Gallup for Time magazine/Channel 7 on December 22-23 undecided.<br/><br/>As seen in other polls released last week, the Coalition has been boosted by a wave of support after changes to Fightback to remove food from the goods and services tax and generally make it more equitable.<br/><br/>In a fortnight, support jumped 4.5 percentage points to 45.5 per cent, narrowly ahead of the Government, which slipped 1 point to 44.5 per cent.<br/><br/>On a two-party preferred basis, 51 per cent of the vote would have gone to the ALP against 49 per cent for the Coalition.<br/><br/>Most disturbing for the Government was another <mark>Morgan</mark> Gallup poll which showed that one-third of full-time or part-time employed people - a record high - feared losing their jobs.<br/><br/>Three in four Australians believe the Government is not doing enough to stop unemployment rising, while just more than half said if they lost their jobs they believed they would not be able to find another quickly.<br/><br/>By comparison, in November 1989 more than two-thirds thought they could get another job without problems.<br/><br/>The ALP also slumped when electors were asked who they thought would win the election.  Most still thought it would, with 45 per cent to the Liberal-National parties' 41 per cent, but Labor dropped 8 points while the Coalition picked up 9 points on a similar poll taken 10 days previously.<br/><br/>The parties were equal at 47 per cent each when electors were asked which party they would like to win.<br/><br/>The revitalised performance of the Coalition was seen in the Herald Saulwick poll of December 21, which found it bounding 9 percentage points to 48 per cent, while the Government's support dropped by 3 points to 41 per cent.<br/><br/>The <mark>Morgan</mark> Gallup poll also highlighted a fall in support for other parties, with the Democrats taking a battering.  Their support fell to the lowest of the year, 2.5 per cent, down from 7 per cent mid-year.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.html",
+  "htmlSha256": "6f1e6780e2c7229489a9ccef22af8570ce5571956f2023651f8a0fb3864be3c0",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.pdf",
+  "pdfSha256": "a4e1021318126170d3506ead12cacb33517768797e26314709acf79716037f19"
+}

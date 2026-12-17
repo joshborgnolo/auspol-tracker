@@ -14,8 +14,11 @@ const VOTES = ["alp", "lnp", "grn", "onp", "oth", "dem", "dlp"];
 const NOT_VOTES = ["soft", "sample", "sampleEff", "sum", "tppEra", "und"];
 for (const [year, rows] of Object.entries(raw.cyclePolls))
   for (const r of rows)
-    for (const [k, v] of Object.entries(r))
-      if (typeof v === "number" && !/^tpp_/.test(k)) assert.ok(VOTES.includes(k) || NOT_VOTES.includes(k), `cyclePolls ${year} ${r.firm} ${r.date}: unknown number field "${k}" – a vote or not?`);
+    for (const [k, v] of Object.entries(r)) {
+      const scopedSeatCount = k === "seatCount" && r.cycleScope === `selected-seat-${v}`;
+      if (scopedSeatCount) assert.ok(Number.isInteger(v) && v > 0, `cyclePolls ${year} ${r.firm} ${r.date}: seatCount must be a positive integer`);
+      if (typeof v === "number" && !/^tpp_/.test(k)) assert.ok(VOTES.includes(k) || NOT_VOTES.includes(k) || scopedSeatCount, `cyclePolls ${year} ${r.firm} ${r.date}: unknown number field "${k}" – a vote or not?`);
+    }
 
 const window = {};
 vm.runInNewContext(fs.readFileSync(path.join(HERE, "assets", "9f09dca2-bd46-49a8-8ae1-51847608cf92.js"), "utf8"), { window, console });

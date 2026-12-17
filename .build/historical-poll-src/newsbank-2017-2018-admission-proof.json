@@ -1,0 +1,1556 @@
+{
+  "schemaVersion": 1,
+  "type": "bounded-2017-2018-newsbank-fulltext-admissions",
+  "generatedAt": "2026-12-17T07:54:43.921Z",
+  "applyRequested": true,
+  "revalidation": {
+    "library": "../../.matilda/newsbank-lib.mjs#article",
+    "originalSourcesVerified": 16,
+    "directQuotationsVerified": 76,
+    "receipts": {
+      "decQuarter": {
+        "docref": "news/161CB28BD2D7F598",
+        "capture": "article-044-newspoll-2017-01-09",
+        "captureSha256": "37b3d838ae61932af1fad73bf5e85f498f9deda1886ae353c0c062077eca64e7",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+        "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.html"
+      },
+      "npApr": {
+        "docref": "news/1638659D2E688610",
+        "capture": "article-045-newspoll-2017-04-03",
+        "captureSha256": "b941d8f551d56d3c2b0fdf46272a710fe8218728ca624d879384ff0be685d5d3",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-04-03_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-04-03_page-1.pdf",
+        "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-04-03_page-1.html"
+      },
+      "ipMay17": {
+        "docref": "news/16461E184D5F1498",
+        "capture": "article-046-ipsos-2017-05-15-retry",
+        "captureSha256": "60e8204b2c05894ff0e565408804a10704b9beab1aeb39ae0ebedbe9f85fe06d",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+        "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.html"
+      },
+      "npJul": {
+        "docref": "news/165D4F5108411150",
+        "capture": "article-047-newspoll-2017-07-24",
+        "captureSha256": "fd271bf5f9e4660d4ab9ae4e5e8fca313cf55f70c5502a202740475deaf73371",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf",
+        "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.html"
+      },
+      "ipSepAge": {
+        "docref": "news/166D7DDFA6276138",
+        "capture": "article-049-ipsos-2017-09-11",
+        "captureSha256": "db2cd880b2472b6456d896aa4cea3ce88ab97fad02458249cc627ac6b27e8e4f",
+        "receipt": "data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+        "html": "data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.html"
+      },
+      "ipSepSmh": {
+        "docref": "news/166D7DDEF8D20540",
+        "capture": "article-048-ipsos-2017-09-11",
+        "captureSha256": "fe94ad373dfd3164cc87c25156c4f9b6d69631c80b530b3b009d3dae185d97df",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.pdf",
+        "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.html"
+      },
+      "npOct": {
+        "docref": "news/1678FA69BABE3158",
+        "capture": "article-050-newspoll-2017-10-16",
+        "captureSha256": "cfb8def54da70f15663eb7f64fdb762933e04609fced606f60fe936033b034b8",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+        "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.html"
+      },
+      "ipDec": {
+        "docref": "news/1689057F2047BF88",
+        "capture": "article-051-ipsos-2017-12-04",
+        "captureSha256": "e70063a6c3c476092e10645f4354049ba91edc3fa1385c8774de954c1e75b010",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+        "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.html"
+      },
+      "rtJan": {
+        "docref": "news/182729460AEAE048",
+        "capture": "article-052-reachtel-2018-01-27",
+        "captureSha256": "4b07ec36fd0bde73be9d9b23601c88af4dfe4f39a6824df97279ee83a418a480",
+        "receipt": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf",
+        "html": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.html"
+      },
+      "ipMay18": {
+        "docref": "news/16BE13FD27096880",
+        "capture": "article-053-ipsos-2018-05-14",
+        "captureSha256": "b1b12d6dfeaf4410bdfe64de5d954290f0106b784b3140315bf66291b0798c98",
+        "receipt": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+        "html": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.html"
+      },
+      "npPool18": {
+        "docref": "news/170902D747F4F108",
+        "capture": "article-054-newspoll-2018-12-26",
+        "captureSha256": "8ada3ecbc55adffe10e3a4db5e828d09d29ad7d0d4f33104507bbecf6ff38ca7",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+        "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.html"
+      },
+      "npMar17Window": {
+        "docref": "news/190E58136911E2B0",
+        "capture": "f01-newspoll-2017-03-20-guardian",
+        "captureSha256": "c5d322fb62f439ec1257e5488f53048a641dd45d2a28f3712a1266f3105e1167",
+        "receipt": "data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+        "html": "data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.html"
+      },
+      "npMay17Window": {
+        "docref": "news/1827F8801B4A6B70",
+        "capture": "f03-newspoll-2017-05-14-aap",
+        "captureSha256": "8e2c59d73e03c902cc2417188167a774b252a1c348fc84036cf67e3193f3f974",
+        "receipt": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+        "html": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.html"
+      },
+      "ipJul18": {
+        "docref": "news/16D549454AC274A0",
+        "capture": "f06-ipsos-2018-07-23-age",
+        "captureSha256": "57bdb008ab4c037d978f0539b893bd75dc82b0bcb484a42ddb432b2484624dc5",
+        "receipt": "data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+        "html": "data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.html"
+      },
+      "ipAug18": {
+        "docref": "news/16DE57B2E40F2F98",
+        "capture": "f07-ipsos-2018-08-19-smh",
+        "captureSha256": "5575a2bc902e9becc2f4f8adcfed81a1718ff09e39c193d1f33906f8e4b8305b",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+        "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.html"
+      },
+      "ipDec18": {
+        "docref": "news/17059E54631CAD90",
+        "capture": "f12-ipsos-2018-12-16-smh",
+        "captureSha256": "3f597c68baba458e31ae1a8178e94fb8d817b1c6673993f095a7c9bc256c5779",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.receipt.json",
+        "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf",
+        "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.html"
+      }
+    }
+  },
+  "cycleApprovalRows": [
+    {
+      "cycle": "2016",
+      "firm": "Newspoll",
+      "date": "2016-12-04",
+      "pmNet": -23,
+      "oppNet": -17,
+      "pmPpm": 41,
+      "oppPpm": 32,
+      "sourceNote": "Latest December-quarter wave preferred PM Turnbull 41 / Shorten 32. Existing gross satisfaction nets are preserved; no preferred-PM uncommitted in cycle schema; CSV separately records the printed 27.; PM, Shorten least liked in 20 years, Australian, The (Australia), January 9, 2017, NewsBank news/161CB28BD2D7F598; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2017-05-12",
+      "pmNet": 1,
+      "oppNet": null,
+      "pmPpm": 47,
+      "oppPpm": 35,
+      "sourceNote": "Preferred PM Turnbull 47 / Shorten 35. PM net +1 and opposition net null preserved. The printed Wednesday–Saturday window versus stored 11 May end remains an adjudication hold, not a fieldwork edit.; Coalition gets budget lift but still trails Labor - Exclusive  - Fairfax Ipsos Poll, Sydney Morning Herald, The (Australia), May 15, 2017, NewsBank news/16461E184D5F1498; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Newspoll",
+      "date": "2017-07-23",
+      "pmNet": -20,
+      "oppNet": -20,
+      "pmPpm": 43,
+      "oppPpm": 32,
+      "sourceNote": "Preferred PM Turnbull 43 / Shorten 32. Gross 34/54 and 33/53 produce both -20 nets; no unprinted preferred-PM uncommitted in cycle row.; Major parties turn tide on Greens, One Nation, Australian, The (Australia), July 24, 2017, NewsBank news/165D4F5108411150; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2017-09-08",
+      "pmNet": -5,
+      "oppNet": -16,
+      "pmPpm": 48,
+      "oppPpm": 31,
+      "sourceNote": "Preferred PM Turnbull 48 / Shorten 31; gross Turnbull 42/47=-5 and Shorten 36/52=-16. Article n=1,403 conflicts with history n=1,400 and remains open; no national sample overwrite. Leadership key 8 September stays distinct from VI end 9 September.; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Newspoll",
+      "date": "2017-10-15",
+      "pmNet": -24,
+      "oppNet": -22,
+      "pmPpm": 41,
+      "oppPpm": 33,
+      "sourceNote": "Preferred PM Turnbull 41 / Shorten 33 / uncommitted 26 in supplementary CSV. Gross Turnbull 32/56=-24 and Shorten 33/55=-22. VI and samples are unchanged.; More voters turn off Turnbull, Australian, The (Australia), October 16, 2017, NewsBank news/1678FA69BABE3158; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2017-12-02",
+      "pmNet": -7,
+      "oppNet": -14,
+      "pmPpm": 48,
+      "oppPpm": 31,
+      "sourceNote": "Preferred PM Turnbull 48 / Shorten 31. Existing PM -7 unchanged; Shorten 38/52=-14 is an explicit gross arithmetic derivation. Fieldwork begins 29 November in this article but stored 30 November remains under adjudication.; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "ReachTEL",
+      "date": "2018-01-25",
+      "pmNet": null,
+      "oppNet": null,
+      "pmPpm": 54,
+      "oppPpm": 46,
+      "sourceNote": "Preferred PM Turnbull 54 / Shorten 46. This AAP body has no n, mode or fieldwork date; existing n=2400, phone-robo, 2018-01-25 window and publication remain unchanged.; Govt gets only modest lift from jobs story, Australian Associated Press (Australia), January 27, 2018, NewsBank news/182729460AEAE048; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2018-05-12",
+      "pmNet": 12,
+      "oppNet": -12,
+      "pmPpm": 52,
+      "oppPpm": 32,
+      "sourceNote": "Preferred PM Turnbull 52 / Shorten 32. Directly printed nets Turnbull +12 (51/39) and Shorten -12 (39/51). Article 9 May start differs from stored 10 May and remains open.; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2018-07-21",
+      "pmNet": 17,
+      "oppNet": -16,
+      "pmPpm": 57,
+      "oppPpm": 30,
+      "sourceNote": "Preferred PM Turnbull 57 / Shorten 30. Existing net approval +17/-16 preserved; the printed Turnbull 55/38 and Shorten 38/54 gross components are independently corroborated in the supplementary ratings CSV. No preferred-PM uncommitted share or cyclePolls date change is inferred.; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2018-08-18",
+      "pmNet": -2,
+      "oppNet": null,
+      "pmPpm": 48,
+      "oppPpm": 36,
+      "sourceNote": "Preferred PM Turnbull 48 / Shorten 36. Existing PM net -2 and opposition null preserved; no Shorten net is derived from PPM. Date-anchor reconciliation 17→18 August: the same full article directly prints 15–18 August fieldwork, Turnbull 46/48 and net -2, matching the legacy AEForecasts component reading. That lineage remains explicit in the date-anchor record and the generator's corroboration count; the single generated raw split cites the direct NewsBank document at 18 August, not both alternatives. This is one leadership row, not a new wave. History n=1201 and supplementary articleSample=1200 remain an explicit open hold.; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf"
+    },
+    {
+      "cycle": "2016",
+      "firm": "Ipsos",
+      "date": "2018-12-15",
+      "pmNet": 8,
+      "oppNet": -9,
+      "pmPpm": 46,
+      "oppPpm": 37,
+      "sourceNote": "Preferred PM Morrison 46 / Shorten 37. Existing net approval +8/-9 remains sourced as before; this article prints no gross approval and supplies neither the existing Morrison 47/39 nor Shorten 41/50 components. Existing n=1200, phone-live, 12–15 December fieldwork and publication 2018-12-16 stay unchanged. Wednesday–Saturday supplies no new numeric window and no uncommitted share is inferred.; Morrison government suffers another setback as Ipsos poll points to landslide loss - Prime Minister Scott Morrison has also lost some of his personal advantage in the latest survey., Sydney Morning Herald, The: Web Edition Articles (Australia), December 16, 2018, NewsBank news/17059E54631CAD90; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf"
+    }
+  ],
+  "preferredPmRecords": [
+    [
+      "2016-12-04",
+      "malcolm_turnbull",
+      "bill_shorten",
+      41,
+      32,
+      27,
+      "Newspoll",
+      "matching early-December 2016 ordinary wave key",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; PM, Shorten least liked in 20 years, Australian, The (Australia), January 9, 2017, NewsBank news/161CB28BD2D7F598; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+      "news/161CB28BD2D7F598",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf"
+    ],
+    [
+      "2017-05-12",
+      "malcolm_turnbull",
+      "bill_shorten",
+      47,
+      35,
+      null,
+      "Ipsos",
+      "printed Wednesday–Saturday relative window / existing 2017-05-12 cycle key; no alternative calendar end inferred",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Coalition gets budget lift but still trails Labor - Exclusive  - Fairfax Ipsos Poll, Sydney Morning Herald, The (Australia), May 15, 2017, NewsBank news/16461E184D5F1498; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+      "news/16461E184D5F1498",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf"
+    ],
+    [
+      "2017-07-23",
+      "malcolm_turnbull",
+      "bill_shorten",
+      43,
+      32,
+      null,
+      "Newspoll",
+      "printed 20–23 July fieldwork / existing cycle key",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Major parties turn tide on Greens, One Nation, Australian, The (Australia), July 24, 2017, NewsBank news/165D4F5108411150; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf",
+      "news/165D4F5108411150",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf"
+    ],
+    [
+      "2017-09-08",
+      "malcolm_turnbull",
+      "bill_shorten",
+      48,
+      31,
+      null,
+      "Ipsos",
+      "existing 2017-09-08 leadership key; printed 6–9 September window",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "news/166D7DDFA6276138",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    ],
+    [
+      "2017-09-08",
+      "malcolm_turnbull",
+      "bill_shorten",
+      51,
+      31,
+      null,
+      "Ipsos",
+      "subgroup: men; ordinary cycle key 2017-09-08, full VI window 6–9 September",
+      "Preferred-PM men cohort only; no unprinted pair or cohort sample is inferred. Retained preferred-PM evidence; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "news/166D7DDFA6276138",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    ],
+    [
+      "2017-09-08",
+      "malcolm_turnbull",
+      "bill_shorten",
+      46,
+      32,
+      null,
+      "Ipsos",
+      "subgroup: women; ordinary cycle key 2017-09-08, full VI window 6–9 September",
+      "Preferred-PM women cohort only; no unprinted pair or cohort sample is inferred. Retained preferred-PM evidence; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "news/166D7DDFA6276138",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    ],
+    [
+      "2017-10-15",
+      "malcolm_turnbull",
+      "bill_shorten",
+      41,
+      33,
+      26,
+      "Newspoll",
+      "printed 12–15 October fieldwork / existing cycle key",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; More voters turn off Turnbull, Australian, The (Australia), October 16, 2017, NewsBank news/1678FA69BABE3158; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+      "news/1678FA69BABE3158",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "malcolm_turnbull",
+      "bill_shorten",
+      48,
+      31,
+      null,
+      "Ipsos",
+      "printed 29 November–2 December; cycle end key 2017-12-02; stored start conflict held separately",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2018-01-25",
+      "malcolm_turnbull",
+      "bill_shorten",
+      54,
+      46,
+      null,
+      "ReachTEL",
+      "2018-01-25 ordinary VI key; this AAP has no sample, mode or fieldwork window",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Govt gets only modest lift from jobs story, Australian Associated Press (Australia), January 27, 2018, NewsBank news/182729460AEAE048; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf",
+      "news/182729460AEAE048",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf"
+    ],
+    [
+      "2018-05-12",
+      "malcolm_turnbull",
+      "bill_shorten",
+      52,
+      32,
+      null,
+      "Ipsos",
+      "printed 9–12 May fieldwork; existing cycle key 2018-05-12; start conflict held separately",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "news/16BE13FD27096880",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+    ],
+    [
+      "2018-07-21",
+      "malcolm_turnbull",
+      "bill_shorten",
+      57,
+      30,
+      null,
+      "Ipsos",
+      "printed 18–21 July fieldwork / existing cycle key 2018-07-21; separate 20 July cyclePolls key untouched",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+      "news/16D549454AC274A0",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+    ],
+    [
+      "2018-08-18",
+      "malcolm_turnbull",
+      "bill_shorten",
+      48,
+      36,
+      null,
+      "Ipsos",
+      "printed 15–18 August fieldwork; matching leadership and aux anchors reconciled 17→18 August",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "news/16DE57B2E40F2F98",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf"
+    ],
+    [
+      "2018-12-15",
+      "scott_morrison",
+      "bill_shorten",
+      46,
+      37,
+      null,
+      "Ipsos",
+      "existing 2018-12-15 wave key; Wednesday–Saturday wording alone supplies no new numeric fieldwork window",
+      "Preferred-PM all-voters pair; uncommitted is omitted unless directly printed. Retained preferred-PM evidence; Morrison government suffers another setback as Ipsos poll points to landslide loss - Prime Minister Scott Morrison has also lost some of his personal advantage in the latest survey., Sydney Morning Herald, The: Web Edition Articles (Australia), December 16, 2018, NewsBank news/17059E54631CAD90; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf",
+      "news/17059E54631CAD90",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-12-16_page-none.pdf"
+    ]
+  ],
+  "leaderRatingRecords": [
+    [
+      "2017-07-23",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      34,
+      54,
+      "",
+      "all voters",
+      1677,
+      "Newspoll",
+      "printed 20–23 July 2017; existing 22 July AEF component row remains untouched",
+      "Turnbull gross satisfaction 34/54; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Major parties turn tide on Greens, One Nation, Australian, The (Australia), July 24, 2017, NewsBank news/165D4F5108411150; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf",
+      "news/165D4F5108411150",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf"
+    ],
+    [
+      "2017-07-23",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      33,
+      53,
+      "",
+      "all voters",
+      1677,
+      "Newspoll",
+      "printed 20–23 July 2017",
+      "Shorten gross satisfaction 33/53; existing 33/53 split record matches; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Major parties turn tide on Greens, One Nation, Australian, The (Australia), July 24, 2017, NewsBank news/165D4F5108411150; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf",
+      "news/165D4F5108411150",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-07-24_page-4.pdf"
+    ],
+    [
+      "2017-09-08",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      42,
+      47,
+      "",
+      "all voters",
+      1403,
+      "Ipsos",
+      "existing 2017-09-08 leadership key; printed 6–9 September window; article n=1,403 held against history n=1,400",
+      "malcolm_turnbull: Article n=1403 supplementary sample only; no history-sample overwrite; Directly printed gross leadership values or named leader choices; unprinted components remain blank; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "news/166D7DDFA6276138",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    ],
+    [
+      "2017-09-08",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      36,
+      52,
+      "",
+      "all voters",
+      1403,
+      "Ipsos",
+      "existing 2017-09-08 leadership key; printed 6–9 September window; article n=1,403 held against history n=1,400",
+      "bill_shorten: Article n=1403 supplementary sample only; no history-sample overwrite; Directly printed gross leadership values or named leader choices; unprinted components remain blank; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "news/166D7DDFA6276138",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    ],
+    [
+      "2017-10-15",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      32,
+      56,
+      "",
+      "all voters",
+      1583,
+      "Newspoll",
+      "printed 12–15 October 2017 / existing 14 October AEF component row preserved",
+      "Turnbull gross satisfaction 32/56; Directly printed gross leadership values or named leader choices; unprinted components remain blank; More voters turn off Turnbull, Australian, The (Australia), October 16, 2017, NewsBank news/1678FA69BABE3158; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+      "news/1678FA69BABE3158",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf"
+    ],
+    [
+      "2017-10-15",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      33,
+      55,
+      "",
+      "all voters",
+      1583,
+      "Newspoll",
+      "printed 12–15 October 2017",
+      "Shorten gross satisfaction 33/55; Directly printed gross leadership values or named leader choices; unprinted components remain blank; More voters turn off Turnbull, Australian, The (Australia), October 16, 2017, NewsBank news/1678FA69BABE3158; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+      "news/1678FA69BABE3158",
+      "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      42,
+      49,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December / start conflict explicitly held",
+      "Turnbull gross approval 42/49; corroborates existing component record; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      38,
+      52,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December / start conflict explicitly held",
+      "Shorten gross approval 38/52; derived ordinary net -14 is arithmetic, not a quoted net; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2018-05-12",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      51,
+      39,
+      "",
+      "all voters",
+      1200,
+      "Ipsos",
+      "printed 9–12 May / start conflict explicitly held",
+      "Turnbull gross approval 51/39; directly printed net +12; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "news/16BE13FD27096880",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+    ],
+    [
+      "2018-05-12",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      39,
+      51,
+      "",
+      "all voters",
+      1200,
+      "Ipsos",
+      "printed 9–12 May / start conflict explicitly held",
+      "Shorten gross approval 39/51; directly printed net -12; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "news/16BE13FD27096880",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+    ],
+    [
+      "2018-07-21",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      55,
+      38,
+      "",
+      "all voters",
+      1200,
+      "Ipsos",
+      "printed 18–21 July 2018",
+      "Turnbull gross approval 55/38 corroborates the existing split record; preferred PM 57/30 is a separate measure; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+      "news/16D549454AC274A0",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+    ],
+    [
+      "2018-07-21",
+      "bill_shorten",
+      "opposition",
+      "approval",
+      38,
+      54,
+      "",
+      "all voters",
+      1200,
+      "Ipsos",
+      "printed 18–21 July 2018",
+      "Shorten gross approval 38/54 corroborates the existing split record; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+      "news/16D549454AC274A0",
+      "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+    ],
+    [
+      "2018-08-18",
+      "malcolm_turnbull",
+      "pm",
+      "approval",
+      46,
+      48,
+      "",
+      "all voters",
+      1200,
+      "Ipsos",
+      "printed 15–18 August 2018; same-wave leadership anchor reconciled 17→18 August",
+      "Turnbull gross approval 46/48 and net -2; history n=1201 separately held against article n=1200. No Shorten approval or net is printed in this article.; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "news/16DE57B2E40F2F98",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf"
+    ],
+    [
+      "2017-12-02",
+      "julie_bishop",
+      "party",
+      "party-leader-choice",
+      32,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Liberal leader julie_bishop 32; not preferred PM or a performance rating; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "malcolm_turnbull",
+      "party",
+      "party-leader-choice",
+      29,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Liberal leader malcolm_turnbull 29; not preferred PM or a performance rating; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "tony_abbott",
+      "party",
+      "party-leader-choice",
+      14,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Liberal leader tony_abbott 14; not preferred PM or a performance rating; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "peter_dutton",
+      "party",
+      "party-leader-choice",
+      5,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Liberal leader peter_dutton 5; not preferred PM or a performance rating; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "scott_morrison",
+      "party",
+      "party-leader-choice",
+      4,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Liberal leader scott_morrison 4; not preferred PM or a performance rating; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "malcolm_turnbull",
+      "party",
+      "party-leader-choice",
+      35,
+      null,
+      "",
+      "all voters",
+      null,
+      "Ipsos",
+      "Coalition-voter subgroup; cohort n unprinted; 29 November–2 December wave",
+      "Preferred Liberal leader among Coalition voters: malcolm_turnbull 35; no cohort n inferred; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "julie_bishop",
+      "party",
+      "party-leader-choice",
+      29,
+      null,
+      "",
+      "all voters",
+      null,
+      "Ipsos",
+      "Coalition-voter subgroup; cohort n unprinted; 29 November–2 December wave",
+      "Preferred Liberal leader among Coalition voters: julie_bishop 29; no cohort n inferred; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "tony_abbott",
+      "party",
+      "party-leader-choice",
+      18,
+      null,
+      "",
+      "all voters",
+      null,
+      "Ipsos",
+      "Coalition-voter subgroup; cohort n unprinted; 29 November–2 December wave",
+      "Preferred Liberal leader among Coalition voters: tony_abbott 18; no cohort n inferred; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "peter_dutton",
+      "party",
+      "party-leader-choice",
+      6,
+      null,
+      "",
+      "all voters",
+      null,
+      "Ipsos",
+      "Coalition-voter subgroup; cohort n unprinted; 29 November–2 December wave",
+      "Preferred Liberal leader among Coalition voters: peter_dutton 6; no cohort n inferred; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "scott_morrison",
+      "party",
+      "party-leader-choice",
+      4,
+      null,
+      "",
+      "all voters",
+      null,
+      "Ipsos",
+      "Coalition-voter subgroup; cohort n unprinted; 29 November–2 December wave",
+      "Preferred Liberal leader among Coalition voters: scott_morrison 4; no cohort n inferred; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "bill_shorten",
+      "party",
+      "party-leader-choice",
+      25,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Labor leader bill_shorten 25; not preferred PM or approval; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "tanya_plibersek",
+      "party",
+      "party-leader-choice",
+      23,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Labor leader tanya_plibersek 23; not preferred PM or approval; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ],
+    [
+      "2017-12-02",
+      "anthony_albanese",
+      "party",
+      "party-leader-choice",
+      20,
+      null,
+      "",
+      "all voters",
+      1401,
+      "Ipsos",
+      "printed 29 November–2 December; all voters",
+      "Preferred Labor leader anthony_albanese 20; not preferred PM or approval; Directly printed gross leadership values or named leader choices; unprinted components remain blank; Voters warns Liberals not to dump Turnbull - EXCLUSIVE, Sydney Morning Herald, The (Australia), December 4, 2017, NewsBank news/1689057F2047BF88; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "news/1689057F2047BF88",
+      "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf"
+    ]
+  ],
+  "rawApprovalRecords": [
+    [
+      "2017-07-23",
+      "newspoll",
+      "pm",
+      "Turnbull",
+      34,
+      54,
+      "NewsBank news/165D4F5108411150",
+      "",
+      ""
+    ],
+    [
+      "2017-09-08",
+      "ipsos",
+      "opp",
+      "Shorten",
+      36,
+      52,
+      "NewsBank news/166D7DDFA6276138",
+      "",
+      ""
+    ],
+    [
+      "2017-10-15",
+      "newspoll",
+      "pm",
+      "Turnbull",
+      32,
+      56,
+      "NewsBank news/1678FA69BABE3158",
+      "",
+      ""
+    ],
+    [
+      "2017-12-02",
+      "ipsos",
+      "opp",
+      "Shorten",
+      38,
+      52,
+      "NewsBank news/1689057F2047BF88",
+      "",
+      ""
+    ],
+    [
+      "2018-05-12",
+      "ipsos",
+      "opp",
+      "Shorten",
+      39,
+      51,
+      "NewsBank news/16BE13FD27096880",
+      "",
+      ""
+    ],
+    [
+      "2018-08-18",
+      "ipsos",
+      "pm",
+      "Turnbull",
+      46,
+      48,
+      "NewsBank news/16DE57B2E40F2F98",
+      "",
+      ""
+    ]
+  ],
+  "publicationRows": [
+    {
+      "house": "Newspoll",
+      "end": "2017-04-02",
+      "published": "2017-04-03",
+      "sourceReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-04-03_page-1.receipt.json",
+      "note": "Contemporaneous outlet display publication only; not a new fieldwork end; Coalition in poll slip after tax win, Australian, The (Australia), April 3, 2017, NewsBank news/1638659D2E688610; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-04-03_page-1.pdf"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2017-05-11",
+      "published": "2017-05-15",
+      "sourceReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.receipt.json",
+      "note": "Contemporaneous outlet display publication only; not a new fieldwork end; Coalition gets budget lift but still trails Labor - Exclusive  - Fairfax Ipsos Poll, Sydney Morning Herald, The (Australia), May 15, 2017, NewsBank news/16461E184D5F1498; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf"
+    },
+    {
+      "house": "Newspoll",
+      "end": "2017-10-15",
+      "published": "2017-10-16",
+      "sourceReceipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.receipt.json",
+      "note": "Contemporaneous outlet display publication only; not a new fieldwork end; More voters turn off Turnbull, Australian, The (Australia), October 16, 2017, NewsBank news/1678FA69BABE3158; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf"
+    }
+  ],
+  "respondentAllocatedRows": [
+    {
+      "house": "Ipsos",
+      "end": "2017-09-09",
+      "alp": 52,
+      "lnp": 48,
+      "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published 2016-election-flow 53/47 pair",
+      "articleSample": 1403,
+      "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "sourceNote": "Respondent-allocated 52/48 only. The history sample remains n=1,400 and the full-body n=1,403 is a separate adjudication hold.; ALP maintains strong lead - Fairfax-Ipsos poll- Shorten takes battering but party holds firm, Age, The (Melbourne, Australia), September 11, 2017, NewsBank news/166D7DDFA6276138; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2018-05-12",
+      "alp": 53,
+      "lnp": 47,
+      "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published last-election-flow 54/46 pair",
+      "articleSample": 1200,
+      "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "sourceNote": "Respondent-allocated 53/47 only; no cyclePolls or altTpp mutation, no fieldwork-start overwrite; Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE, Age, The (Melbourne, Australia), May 14, 2018, NewsBank news/16BE13FD27096880; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2018-07-21",
+      "alp": 50,
+      "lnp": 50,
+      "basis": "Respondents explicitly asked how they would allocate preferences; separate from the published last-election-flow 51/49 pair",
+      "articleSample": 1200,
+      "sourceReceipt": "data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf",
+      "sourceNote": "Respondent-allocated 50/50 only; printed fieldwork 18–21 July and n=1200 match history. The ordinary 20 July cyclePolls key and 51/49 election-flow 2PP stay untouched.; Coalition narrows gap but Labor keeps slim lead in Fairfax/Ipsos poll - Labor is ahead in the latest poll but it has given up ground, and Malcolm Turnbull has increased his lead as preferred PM., Age, The/The Sunday Age: Web Edition Articles (Melbourne, Australia), July 23, 2018, NewsBank news/16D549454AC274A0; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_AgeWeb_2018-07-23_page-none.pdf"
+    },
+    {
+      "house": "Ipsos",
+      "end": "2018-08-18",
+      "alp": 55,
+      "lnp": 45,
+      "basis": "Respondents explicitly asked how they would allocate their preferences; identical 55/45 values also printed separately on the last-election-flow basis, but not conflated",
+      "articleSample": 1200,
+      "sourceReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "sourceNote": "Respondent-allocated 55/45 only, matching the separately printed election-flow pair. History n=1201 versus articleSample=1200 is an open sample hold, never a new ordinary wave. No cyclePolls or altTpp mutation.; Fairfax-Ipsos poll: Voter support collapses as Peter Dutton leans towards challenging Malcolm Turnbull - Peter Dutton has spent the weekend taking soundings among deeply divided Liberal MPs., Sydney Morning Herald, The: Web Edition Articles (Australia), August 19, 2018, NewsBank news/16DE57B2E40F2F98; self-hosted text PDF https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf"
+    }
+  ],
+  "pooledEvidenceRecords": [
+    {
+      "id": "newspoll-2016-q4-pooled-preferred-pm-cohorts",
+      "newsBankDocRef": "news/161CB28BD2D7F598",
+      "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.receipt.json",
+      "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+      "pollster": "Newspoll (pooled)",
+      "paper": "The Australian",
+      "page": "4",
+      "title": "PM, Shorten least liked in 20 years",
+      "sample": 8508,
+      "method": null,
+      "subgroupSamples": null,
+      "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+      "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+      "published": "2017-01-09",
+      "pool": "December-quarter 2016 preferred-PM analysis of ordinary Newspolls; no additional ordinary poll wave",
+      "dateStart": null,
+      "dateEnd": "2016-12-04",
+      "preferredPm": {
+        "bySex": {
+          "Women": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 28,
+            "turnbullLeadPoints": 8,
+            "quoteIds": [
+              "poolSex",
+              "sexLead"
+            ]
+          },
+          "Men": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 23,
+            "turnbullLeadPoints": 13,
+            "quoteIds": [
+              "poolSex",
+              "sexLead"
+            ]
+          }
+        },
+        "byAge": {
+          "18–34": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 26,
+            "turnbullLeadPoints": null,
+            "quoteIds": [
+              "poolAge"
+            ]
+          },
+          "35–49": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 27,
+            "turnbullLeadPoints": null,
+            "quoteIds": [
+              "poolAge"
+            ]
+          },
+          "50+": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 24,
+            "turnbullLeadPoints": null,
+            "quoteIds": [
+              "poolAge"
+            ]
+          }
+        },
+        "byState": {
+          "South Australia": {
+            "Turnbull": 44,
+            "Shorten": 29,
+            "uncommitted": 27,
+            "turnbullLeadPoints": null,
+            "quoteIds": [
+              "poolSouthAustralia"
+            ]
+          },
+          "Victoria": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 23,
+            "turnbullLeadPoints": 9,
+            "quoteIds": [
+              "poolVictoria"
+            ]
+          },
+          "Other states": {
+            "Turnbull": null,
+            "Shorten": null,
+            "uncommitted": 26,
+            "turnbullLeadPoints": null,
+            "quoteIds": [
+              "poolOtherStates"
+            ]
+          }
+        }
+      },
+      "quotes": {
+        "poolSex": "analysis of the 8508 voters surveyed by Newspoll in the December quarter showing 28 per cent of women are undecided on who they rate as the Better PM compared with 23 per cent of men",
+        "sexLead": "Mr Turnbull's lead over Mr Shorten with women is eight points compared with the 13-point lead he enjoys among men.",
+        "poolAge": "with 26 per cent of those aged 18-34 and 27 per cent of those aged 35 to 49 unable to choose between the two men, compared with 24 per cent of voters aged over 50.",
+        "poolSouthAustralia": "In South Australia, 27 per cent of voters are undecided about their preference for PM, although this is where Mr Turnbull rates 44 per cent and Mr Shorten has his worst support of 29 per cent.",
+        "poolVictoria": "In Victoria, 23 per cent are undecided and this is Mr Shorten's best state, although he still trails Mr Turnbull by nine points.",
+        "poolOtherStates": "In other states, 26 per cent of voters are undecided on the question of Better PM."
+      },
+      "gaps": [
+        "No sex or age-band preferred-PM pair is inferred from a lead",
+        "Victoria's nine-point lead is retained without turning it into a pair",
+        "The 8,508 sample is pooled only; cohort n and method remain null",
+        "No ordinary cycleApproval row is created by this quarterly analysis"
+      ]
+    },
+    {
+      "id": "newspoll-2018-q4-pooled-selected-primary-and-two-party",
+      "newsBankDocRef": "news/170902D747F4F108",
+      "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+      "pollster": "Newspoll (pooled)",
+      "paper": "The Australian",
+      "page": "1",
+      "title": "Regions fail to embrace Morrison",
+      "sample": 6896,
+      "method": null,
+      "subgroupSamples": null,
+      "evidenceScope": "bounded-historical-evidence-only",
+      "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+      "published": "2018-12-26",
+      "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
+      "fieldwork": "25 October–9 December 2018",
+      "dateStart": "2018-10-25",
+      "dateEnd": "2018-12-09",
+      "sampleEff": null,
+      "question": "Selected directly printed Queensland/Victoria primary cells and national/Victoria ALP-v-Coalition two-party pairs only",
+      "dims": {
+        "state": [
+          "Queensland",
+          "Victoria"
+        ]
+      },
+      "parties": [
+        "alp",
+        "lnp",
+        "grn",
+        "onp",
+        "oth"
+      ],
+      "overall": {
+        "alp": null,
+        "lnp": null,
+        "grn": null,
+        "onp": null,
+        "oth": null
+      },
+      "expectedOverallSubtotal": 0,
+      "groups": {
+        "Queensland": [
+          39,
+          34,
+          null,
+          10,
+          null
+        ],
+        "Victoria": [
+          44,
+          null,
+          9,
+          null,
+          null
+        ]
+      },
+      "expectedGroupTotals": {
+        "Queensland": 83,
+        "Victoria": 53
+      },
+      "groupQuotes": {
+        "Queensland": [
+          "queenslandPrimary"
+        ],
+        "Victoria": [
+          "victoriaAlp",
+          "victoriaGreens"
+        ]
+      },
+      "twoParty": {
+        "overall": {
+          "alp": 55,
+          "lnp": 45
+        },
+        "Victoria": {
+          "alp": 56,
+          "lnp": 44
+        }
+      },
+      "twoPartyQuotes": {
+        "overall": "pool",
+        "Victoria": "victoriaTpp"
+      },
+      "quotes": {
+        "pool": "polls conducted between October 25 and December 9 involving a total of 6896 interviews with voters across Australia. The analysis reveals the government is on track to lose a swath of seats across the nation, with the Coalition trailing Labor on a two-party-preferred vote by 45-55 per cent.",
+        "queenslandPrimary": "In the key battleground state of Queensland, the Liberal ­National Party sits at 34 per cent primary vote, behind Labor's 39 per cent, with Pauline Hanson's One Nat­ion holding steady on 10 per cent.",
+        "victoriaTpp": "In Victoria, where voters swung violently against the Liberal Party at last month's state election, the Coalition trails Labor 44-56 on a two-party-preferred vote.",
+        "victoriaAlp": "Labor has hit a primary vote of 44 per cent in Victoria, a seven-point increase on the same quarterly analysis leading into Christmas last year.",
+        "victoriaGreens": "have sunk to a 9 per cent primary vote in Victoria"
+      },
+      "gaps": [
+        "Pooled sample 6,896 never replaces the ordinary 2018-12-09 n=1,731",
+        "Unprinted primary cells remain null and no 100-minus residual is admitted",
+        "No national primary, cohort n or interview mode is inferred",
+        "National preferred-PM nine-point lead is not turned into two shares",
+        "No ordinary VI or cycleApproval wave is created by the pool"
+      ]
+    },
+    {
+      "id": "newspoll-2018-q4-pooled-regional-and-queensland-leadership",
+      "newsBankDocRef": "news/170902D747F4F108",
+      "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+      "pollster": "Newspoll (pooled)",
+      "paper": "The Australian",
+      "page": "1",
+      "title": "Regions fail to embrace Morrison",
+      "sample": 6896,
+      "method": null,
+      "subgroupSamples": null,
+      "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+      "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+      "published": "2018-12-26",
+      "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
+      "fieldwork": "25 October–9 December 2018",
+      "dateStart": "2018-10-25",
+      "dateEnd": "2018-12-09",
+      "sampleEff": null,
+      "satisfaction": {
+        "byLocation": {
+          "Regional": {
+            "Morrison": {
+              "approve": 39,
+              "disapprove": 47,
+              "net": null
+            },
+            "quoteIds": [
+              "regionLeadership"
+            ]
+          }
+        },
+        "byState": {
+          "Queensland": {
+            "Morrison": {
+              "approve": null,
+              "disapprove": 45,
+              "net": null
+            },
+            "Shorten": {
+              "approve": null,
+              "disapprove": 56,
+              "net": null
+            },
+            "quoteIds": [
+              "regionLeadership"
+            ]
+          }
+        }
+      },
+      "quotes": {
+        "regionLeadership": "In regional Australia, Mr Morrison's dissatisfaction rate has hit 47 per cent, compared with 39 per cent who say they are satisfied with the way he is doing his job as Prime Minister. In Queensland, a state that never embraced Malcolm Turnbull as leader, Mr Morrison saw his dissatisfaction levels hit 45 per cent, an increase of five points on the August-October Newspoll analysis. Bill Shorten, who has never been popular in Queensland, picked up a slight increase in personal ratings but 56 per cent of Queenslanders are still not happy with his performance as Opposition Leader."
+      },
+      "read": "Only directly printed pooled regional Morrison 39/47 and Queensland Morrison 45 dissatisfied, Shorten 56 dissatisfied. No net is inferred and no unprinted approve cell is completed. This is not an ordinary cycleApproval wave."
+    }
+  ],
+  "adjudicationRecords": [
+    {
+      "id": "ipsos-2017-may-relative-fieldwork-window-open-adjudication",
+      "status": "open; no history fieldwork overwrite",
+      "newsBankDocRef": "news/16461E184D5F1498",
+      "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+      "pollster": "Ipsos",
+      "paper": "Sydney Morning Herald, The (Australia)",
+      "published": "May 15, 2017",
+      "waveEnd": "2017-05-11",
+      "preservedHistory": {
+        "start": "2017-05-10",
+        "end": "2017-05-11",
+        "n": 1401,
+        "method": "phone-live"
+      },
+      "article": {
+        "window": "Wednesday to Saturday",
+        "sample": 1401
+      },
+      "conflict": "The retained full article's Wednesday–Saturday wording does not match the existing 11 May Thursday end. No numeric alternate end is printed or inferred.",
+      "quotes": {
+        "window": "The nationwide poll of 1401 people was conducted from Wednesday to Saturday and has a margin of error of 2.6 per cent."
+      }
+    },
+    {
+      "id": "ipsos-2017-september-sample-open-adjudication",
+      "status": "open; history n=1,400 preserved; article n=1,403 only attaches to supplementary evidence",
+      "newsBankDocRef": "news/166D7DDFA6276138",
+      "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+      "pollster": "Ipsos",
+      "paper": "Age, The (Melbourne, Australia)",
+      "published": "September 11, 2017",
+      "waveEnd": "2017-09-09",
+      "preservedHistory": {
+        "start": "2017-09-06",
+        "end": "2017-09-09",
+        "n": 1400,
+        "method": "phone-live"
+      },
+      "article": {
+        "sample": 1403,
+        "window": "Wednesday to Saturday (6–9 September)"
+      },
+      "conflict": "Age and SMH full articles both print 1,403; history retains 1,400. Two syndicated versions do not independently supersede the existing sample.",
+      "quotes": {
+        "sample": "The nationwide poll of 1403 people was conducted from Wednesday to Saturday and has a margin of error of 2.6 per cent."
+      },
+      "corroboration": {
+        "docref": "news/166D7DDEF8D20540",
+        "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.receipt.json",
+        "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.pdf"
+      }
+    },
+    {
+      "id": "ipsos-2017-december-fieldwork-start-open-adjudication",
+      "status": "open; history start 2017-11-30 preserved",
+      "newsBankDocRef": "news/1689057F2047BF88",
+      "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+      "pollster": "Ipsos",
+      "paper": "Sydney Morning Herald, The (Australia)",
+      "published": "December 4, 2017",
+      "waveEnd": "2017-12-02",
+      "preservedHistory": {
+        "start": "2017-11-30",
+        "end": "2017-12-02",
+        "n": 1401,
+        "method": "phone-live"
+      },
+      "article": {
+        "start": "2017-11-29",
+        "end": "2017-12-02",
+        "sample": 1401
+      },
+      "conflict": "Article prints 29 November while the history start is 30 November. No overwrite or merged fieldwork window.",
+      "quotes": {
+        "fieldwork": "The nationwide poll of 1401 people was conducted from November 29 to December 2 and has a margin of error of 2.6 per cent."
+      }
+    },
+    {
+      "id": "ipsos-2018-may-fieldwork-start-open-adjudication",
+      "status": "open; history start 2018-05-10 preserved",
+      "newsBankDocRef": "news/16BE13FD27096880",
+      "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.receipt.json",
+      "pdf": "historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+      "pollster": "Ipsos",
+      "paper": "Age, The (Melbourne, Australia)",
+      "published": "May 14, 2018",
+      "waveEnd": "2018-05-12",
+      "preservedHistory": {
+        "start": "2018-05-10",
+        "end": "2018-05-12",
+        "n": 1200,
+        "method": "phone-live"
+      },
+      "article": {
+        "start": "2018-05-09",
+        "end": "2018-05-12",
+        "sample": 1200
+      },
+      "conflict": "Article prints 9 May while history start is 10 May. No overwrite or merged fieldwork window.",
+      "quotes": {
+        "fieldwork": "The Fairfax-Ipsos survey of 1200 respondents was conducted from May 9 to 12, in the days after last Tuesday's federal budget, and has a margin of error of 2.9 per cent."
+      }
+    },
+    {
+      "id": "newspoll-2017-march-weekday-window-open-adjudication",
+      "status": "open; weekday-only wording; no history fieldwork overwrite",
+      "newsBankDocRef": "news/190E58136911E2B0",
+      "newsBankReceipt": "historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.receipt.json",
+      "pdf": "historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+      "pollster": "Newspoll",
+      "paper": "Guardian Australia, The (Australia)",
+      "published": "March 19, 2017",
+      "waveEnd": "2017-03-19",
+      "preservedHistory": {
+        "start": "2017-03-16",
+        "end": "2017-03-19",
+        "n": 1819,
+        "method": "mixed:online+robo (IVR)"
+      },
+      "article": {
+        "window": "Thursday to Saturday",
+        "sample": 1819
+      },
+      "conflict": "The article's Thursday–Saturday wording does not match the stored 16–19 March window ending Sunday 19 March. No replacement ISO window is inferred from relative weekday wording; the existing 1,819 sample and preferred-PM 43/29 are not altered.",
+      "quotes": {
+        "fieldworkAndSample": "The Newspoll of 1,819 voters, taken between Thursday and Saturday and published in the Australian, also shows primary voting support for One Nation remains at 10%, despite the fallout from the West Australian election which saw that state's Coalition government lose to Labor.",
+        "preferredPm": "Malcolm Turnbull remains the preferred prime minister over Labor leader Bill Shorten, at 43% to 29% respectively."
+      }
+    },
+    {
+      "id": "newspoll-2017-may-weekday-window-open-adjudication",
+      "status": "open; weekday-only wording; no history fieldwork overwrite",
+      "newsBankDocRef": "news/1827F8801B4A6B70",
+      "newsBankReceipt": "historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.receipt.json",
+      "pdf": "historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+      "pollster": "Newspoll",
+      "paper": "Australian Associated Press (Australia)",
+      "published": "May 14, 2017",
+      "waveEnd": "2017-05-15",
+      "preservedHistory": {
+        "start": "2017-05-12",
+        "end": "2017-05-15",
+        "n": 1716,
+        "method": "mixed:online+robo (IVR)"
+      },
+      "article": {
+        "window": "Thursday to Sunday",
+        "sample": 1716
+      },
+      "conflict": "The AAP body's Thursday–Sunday wording does not match the stored 12–15 May Friday–Monday window. Its NewsBank 14 May display and body reference to a Monday publication are not used to select a replacement fieldwork end or publication convention. The existing sample 1,716 and preferred-PM 44/31 remain intact.",
+      "quotes": {
+        "fieldworkAndSample": "The Newspoll survey of 1716 voters was taken from Thursday to Sunday.",
+        "preferredPm": "While Labor's support edged higher by one point from the previous survey, Prime Minister Malcolm Turnbull has extended his lead over Opposition Leader Bill Shorten as preferred prime minister, with 44 per cent approval compared with 31 per cent."
+      }
+    },
+    {
+      "id": "ipsos-2018-august-sample-open-adjudication",
+      "status": "open; history n=1,201 preserved; article n=1,200 only attaches to supplementary evidence",
+      "newsBankDocRef": "news/16DE57B2E40F2F98",
+      "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+      "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "pollster": "Ipsos",
+      "paper": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+      "published": "August 19, 2018",
+      "waveEnd": "2018-08-18",
+      "preservedHistory": {
+        "start": "2018-08-15",
+        "end": "2018-08-18",
+        "n": 1201,
+        "method": "phone-live"
+      },
+      "article": {
+        "start": "2018-08-15",
+        "end": "2018-08-18",
+        "sample": 1200
+      },
+      "conflict": "Both the Ipsos director's methodology statement and the article's closing survey sentence print 1,200, while history retains 1,201. The exact shared fieldwork does not settle the sample; no replacement ordinary wave is admitted.",
+      "quotes": {
+        "methodologySample": "As with our previous polls in 2018, our sample of 1,200 means that the aggregate findings are statistically reliable to plus or minus 2.9 per cent, at the 95 per cent confidence level.",
+        "fieldworkAndSample": "The Fairfax-Ipsos survey of 1200 respondents was conducted from August 15 to 18 and has a margin of error of 2.9 per cent."
+      }
+    },
+    {
+      "id": "ipsos-2018-august-date-anchor-reconciliation",
+      "status": "resolved; existing leadership identity reconciled 2018-08-17 → 2018-08-18; no duplicate",
+      "newsBankDocRef": "news/16DE57B2E40F2F98",
+      "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+      "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+      "pollster": "Ipsos",
+      "paper": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+      "published": "August 19, 2018",
+      "waveEnd": "2018-08-18",
+      "preservedHistory": {
+        "start": "2018-08-15",
+        "end": "2018-08-18",
+        "n": 1201,
+        "method": "phone-live"
+      },
+      "before": {
+        "cycleApprovalDate": "2018-08-17",
+        "pmNet": -2,
+        "oppNet": null,
+        "leaderSplitDate": "2018-08-17",
+        "leaderSplitApprove": 46,
+        "leaderSplitDisapprove": 48,
+        "leaderSplitSource": "AEForecasts"
+      },
+      "article": {
+        "start": "2018-08-15",
+        "end": "2018-08-18",
+        "pmPpm": 48,
+        "oppPpm": 36,
+        "pmApprove": 46,
+        "pmDisapprove": 48,
+        "pmNet": -2
+      },
+      "after": {
+        "cycleApprovalDate": "2018-08-18",
+        "leaderSplitDate": "2018-08-18",
+        "pmNet": -2,
+        "oppNet": null,
+        "pmPpm": 48,
+        "oppPpm": 36
+      },
+      "provenance": "The full article directly binds the printed 15–18 August wave to the existing AEForecasts gross 46/48 and net -2. The one existing cycleApproval row and its companion leader-splits row are therefore rekeyed to the actual history/VI end without adding a second wave. The AEForecasts citation stays on that companion row; f07 separately backs its detailed-rating record and PPM admission. Shorten's net stays unknown.",
+      "quotes": {
+        "fieldworkAndSample": "The Fairfax-Ipsos survey of 1200 respondents was conducted from August 15 to 18 and has a margin of error of 2.9 per cent.",
+        "preferredPm": "In a personal blow to Mr Turnbull that matches the shift against his government, his support as preferred prime minister has fallen from 57 to 48 per cent over the last month, while Mr Shorten has improved his standing from 30 to 36 per cent.",
+        "grossApproval": "The proportion of voters who approved of Mr Turnbull's performance fell from 55 to 46 per cent over the last month while those who disapproved rose from 38 to 48 per cent.",
+        "netApproval": "Mr Turnbull's net approval rating - the difference between those who approve and disapprove of his performance - plunged from 17 percentage points last month to minus 2 points in this poll, his first negative result since last November."
+      }
+    }
+  ],
+  "holds": [
+    "Ipsos 2017-09 article n=1,403 != history n=1,400: history sample is unchanged; supplementary ratings explicitly report the article's n=1,403 and the hold records both Age and SMH sources",
+    "Ipsos 2017-05 printed Wednesday–Saturday window != stored end 2017-05-11: no alternative calendar end inferred",
+    "Ipsos 2017-12 article start 2017-11-29 != stored 2017-11-30: unchanged",
+    "Ipsos 2018-05 article start 2018-05-09 != stored 2018-05-10: unchanged",
+    "Two tightly bounded Newspoll pooled evidence periods never enter ordinary VI, cycleApproval or group-history-waves; cohort sample n, modes and unprinted components remain null",
+    "Newspoll 2017-03 Thursday–Saturday and 2017-05 Thursday–Sunday article wording remains an open discrepancy; no replacement ISO fieldwork end is inferred",
+    "Ipsos July 2018 respondent allocation is history-only on end 2018-07-21; the existing 20 July cyclePolls key is not rekeyed",
+    "Ipsos August 2018 cycleApproval and its leader-splits companion are reconciled 17→18 August on the same directly printed 15–18 August/46/48/net -2 evidence; no duplicate alternative is created and Shorten's net remains null",
+    "Ipsos August articleSample=1200 does not replace history n=1201; the mismatch remains an explicit open sample hold",
+    "Ipsos December 2018 supplies only preferred PM Morrison 46/Shorten 37; its article prints no gross approval and existing approval components and +8/-9 nets retain their previous sources",
+    "Respondent-allocated 2PP has a history-only respondentAllocatedTwoParty schema. No altTpp or canonical flow-basis 2PP mutation",
+    "Preferred-PM cohort uncommitted shares, party-leader choice cohort samples and all unprinted gross components remain unknown",
+    "ReachTEL January 2018 AAP contains no sample, method or fieldwork date; existing values are not represented as revalidated"
+  ],
+  "preserved": {
+    "acNielsenVsIpsos": "ACNielsen and Ipsos labels are neither merged nor renamed",
+    "newspollPeriodAliases": "Existing Newspoll eras and period aliases are left unchanged; quarter articles have no ordinary-wave alias",
+    "spectre": "Spectre Strategy 2025-04-28 oppNet=-13 remains unchanged",
+    "laterPooledStores": "Existing 2021 and 2023–2024 bounded evidence IDs remain present and untouched",
+    "faceToFaceModeDisplay": "Morgan 1994-08-07 mode in poll-wave-facts remains exactly Face-to-face",
+    "groupHistoryWaves": "No canonical group-history-waves.json write is made",
+    "altTpp": "altTpp is byte-equivalent as data before and after this admission",
+    "officialSources": "No official pollster PDF, methodology reference, or stronger source field is replaced; retained PDFs are NewsBank text renditions"
+  },
+  "payloadFiles": [
+    "data/polls.json",
+    "data/history-polls-2004-2025.json",
+    "data/newspapers-group-tables.json",
+    "data/newspapers-preferred-pm.csv",
+    "data/newspapers-leader-ratings.csv"
+  ],
+  "refusals": {
+    "network": 0,
+    "discoveryCaptures": 0,
+    "newVoteWaves": 0,
+    "newPooledOrdinaryWaves": 0,
+    "samplesOrFieldworkOverwritten": 0,
+    "inferredModes": 0,
+    "computedResidualCells": 0,
+    "builds": 0,
+    "commits": 0
+  },
+  "originalDataDigest": "12ca80719dd03a11358a6f807fd0c20bcf0a619dc9429dee28723c46c07db629"
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FB7962B2B7F98",
+  "title": "FED: MIXED SIGNALS ON POLL OUTCOME",
+  "published": "February 26, 1996",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1620,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1996",
+    "section": "Domestic",
+    "author": "Steve Connolly of AAP",
+    "wordCount": 439,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB7962B2B7F98&hitDocref=news%2F182FB7962B2B7F98&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:18.741Z",
+  "captureSha256": "8eeea3b75e61d1c7f192ef268bb7c88e632fc705edb1db21da3685cef0a3843c",
+  "bodyHtml": "By Steve Connolly of AAP<br/> <br/>CANBERRA, Feb 27 AAP - Prime Minister Paul Keating and Coalition Leader John Howard today appealed to the troops amid conflictingsignals about the outcome of Saturday's federal election.<br/><br/>Both leaders awoke to the latest Newspoll survey which found the coalition had stretched its lead over Labor to eight points,indicating a big win for Mr Howard.<br/><br/>But a <mark>Morgan</mark> poll released tonight showed the ALP had closed towithin two points - the same difference between the parties a weekahead of the 1993 election.<br/><br/>The survey of 1,530 voters nationwide to be published in thisweek's Bulletin magazine showed support for the ALP rose by 1.5 points to 49 per cent, while coalition support fell by the same amount to 51 per cent on a two-party preferred basis.<br/><br/>Mr Keating and Mr Howard both addressed functions today in Brisbane, where the ALP is struggling to hang on to a large numberof marginal seats.<br/><br/>A buoyant Mr Keating told cheering trade unionists that Laborcan still win on Saturday.<br/><br/>\"We can win this election, the Liberals started with an 11 point lead (in opinion polls) and we are catching them up,\" Mr Keatingsaid.<br/><br/>But Mr Howard was encouraged by the Newspoll which showed thecoalition had doubled its lead over the ALP to eight points despite his stumble over the family tax package last week.<br/><br/>\"There is a sense of anticipation,\" he told 1,100 supporters who paid $100 each for the honour.<br/><br/>\"There is, as someone put it to me a moment ago, there is acertain amount of electricity in the air as we come towards the closing stages of this critical campaign.\"<br/><br/>But Mr Howard again found himself forced to defend rebel Queensland National MP Bob Katter during his visit to the SunshineState.<br/><br/>Mr Katter said it was almost impossible for people in remote areas to put their children through the final years of school unless they were rich or Aboriginal.<br/><br/>The prime minister said Mr Katter was baiting the opposition leadership to test the coalition's limits.<br/><br/>Mr Howard, whose campaign was derailed by a racism row caused by Mr Katter earlier in the campaign, said the outspoken MP stated a fact about the difficulties families faced over children'seducation.<br/><br/>\"I've had a look at those remarks and I didn't think that Mr Katter on that occasion was making a racist remark,\" Mr Howardsaid.<br/><br/>\"I don't think it is racist to state a fact. Bob Katter was notattacking the fact that Aboriginal children enjoy more benefits under Abstudy ... what he was complaining about was the inadequacyof support for families generally.\"<br/><br/>Mr Howard tomorrow faces a grilling from journalists here at the National Press Club with Mr Keating having his turn on Thursday.<br/><br/>AAP sc/jg/de",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1996-02-26_page-none.html",
+  "htmlSha256": "fb6298241ae376c874beb04d05495c2e25840160e65d73025f05cc10752cbfb5",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1996-02-26_page-none.pdf",
+  "pdfSha256": "bc2c738ac702285eac9aba295090349664e34b32b12700d6aa956338259a8c5f"
+}

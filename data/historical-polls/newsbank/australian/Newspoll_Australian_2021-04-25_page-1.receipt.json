@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "newsbank-original-pdf",
+  "product": "Access Global NewsBank",
+  "docref": "news/18218856DAFE6298",
+  "title": "Newspoll: Coalition lifts as support for Morrison rebounds",
+  "published": "April 25, 2021",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "author": "SIMON BENSON",
+    "section": "Nation",
+    "wordCount": 562
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18218856DAFE6298",
+  "provenance": "Original NewsBank PDF supplied by the user and copied byte-for-byte into the repository. Not a reconstructed text rendition. Text was extracted with pdftotext for read-only validation.",
+  "sourceFormat": "original NewsBank PDF",
+  "captureSha256": "6cd5300711a40fdd61e77dc872d6fee55b5d9ec3b439dd2fa1aa2034f137127f",
+  "bodyTextFile": "data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.txt",
+  "bodyTextSha256": "0df81580dbfb3f318cdcdad512086682b311b3b2bb66a524ccdcf2ee75fdd015",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf",
+  "pdfSha256": "6cd5300711a40fdd61e77dc872d6fee55b5d9ec3b439dd2fa1aa2034f137127f",
+  "sourcePdfPages": 2,
+  "jobId": "np-2021-04-25-official",
+  "scope": "National Newspoll voting intention and leadership. No table cells absent from the PDF text are inferred."
+}

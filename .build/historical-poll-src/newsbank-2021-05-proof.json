@@ -1,0 +1,36 @@
+{
+  "job": "np-2021-05-17-conversation",
+  "docref": "news/18288809CDF8D3F8",
+  "pdf": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2021-05-17_page-none.pdf",
+  "sourceSha256": "101d935de0896a1b2eaa5e90c3f6d676bd2bb5b0b91e72c712f3b1aa3354e158",
+  "vote": {
+    "sample": 1506,
+    "fieldwork": [
+      "2021-05-13",
+      "2021-05-16"
+    ],
+    "alp": 36,
+    "lnp": 41,
+    "grn": 12,
+    "onp": 2,
+    "oth": 9,
+    "tpp_alp": 51,
+    "tpp_lnp": 49
+  },
+  "leader": {
+    "pmNet": 20,
+    "oppNet": -7,
+    "pmPpm": 55,
+    "oppPpm": 30
+  },
+  "mode": "Existing history-polls mode is online; this Conversation article does not independently state a mode and was not used to infer a new one",
+  "quotes": {
+    "sampleAndDates": "This week's Newspoll , conducted May 13-16 from a sample of 1,506",
+    "voteAndTwoParty": "gave Labor a 51-49 lead, unchanged from the last Newspoll published three weeks ago. Primary votes were 41% Coalition (steady), 36% Labor (down two), 12% Greens (up two) and 2% One Nation (down one).",
+    "pmApproval": "58% were satisfied with Scott Morrison's performance (down one), and 38% were dissatisfied (up one), for a net approval of +20.",
+    "opponentApproval": "Anthony Albanese's net approval was down four points to -7, his worst ever net approval.",
+    "ppm": "Morrison led Albanese as better PM by 55-30"
+  },
+  "publicationOfLaterAnalysis": "2021-05-17",
+  "historicalPollPublicationDayPreserved": "2021-05-16"
+}

@@ -31,7 +31,10 @@ export function sourceKind(candidate) {
   if (/infogram\.com\//.test(url)) return "infogram";
   if (/nla\.gov\.au\/nla\.obj-/.test(url)) return "bulletin";
   if (/trove\.nla\.gov\.au\/newspaper\/article\//.test(url)) return "trove";
-  if (/infoweb-newsbank-com\./.test(url)) throw new Error("NewsBank remains suspended; no proxy or session evidence is admitted");
+  if (/infoweb-newsbank-com\./.test(url)) {
+    if (candidate.source.receipt) return "newsbank";
+    throw new Error("NewsBank requires a self-hosted, independently verified text-article receipt");
+  }
   if (url.endsWith(".pdf")) return "pdf";
   return "web";
 }
@@ -52,7 +55,7 @@ export function sourceRecords() {
       id, kind: sourceKind(candidate), externalUrl: candidate.source.url,
       articleId: candidate.source.articleId, title: candidate.source.title,
       publisher: candidate.source.publisher, published: candidate.source.date || null,
-      usedBy: [],
+      receipt: candidate.source.receipt || null, usedBy: [],
     };
     const variant = `${candidate.date}|${candidate.firm}`;
     if (!entry.usedBy.includes(variant)) entry.usedBy.push(variant);
@@ -209,6 +212,30 @@ async function captureInfogram(s) {
   return { json: jsonPath, html: htmlPath, articleUrl: s.externalUrl, url: `https://auspoltracker.com/${jsonPath}`, projectId: doc.id };
 }
 
+async function captureNewsbank(s) {
+  if (!s.receipt?.startsWith("data/") || s.receipt.includes("..")) throw new Error(`${s.id}: NewsBank receipt must be a repository data file`);
+  const receipt = JSON.parse(fs.readFileSync(s.receipt, "utf8"));
+  if (receipt.kind !== "newsbank-text-rendition" || receipt.schema !== 1) throw new Error(`${s.id}: unsupported NewsBank receipt`);
+  if (receipt.docref !== s.articleId || receipt.title !== s.title) throw new Error(`${s.id}: NewsBank document identity differs from its receipt`);
+  if (!receipt.source?.includes(s.publisher)) throw new Error(`${s.id}: NewsBank publisher differs from its receipt`);
+  const printed = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${s.published}T00:00:00Z`));
+  if (receipt.published !== printed) throw new Error(`${s.id}: NewsBank publication day differs from its receipt`);
+  if (receipt.html !== s.receipt.replace(/\.receipt\.json$/, ".html") || receipt.pdf !== s.receipt.replace(/\.receipt\.json$/, ".pdf")) throw new Error(`${s.id}: receipt artefacts are not colocated`);
+  for (const [field, kind] of [["html", "htmlSha256"], ["pdf", "pdfSha256"]]) {
+    const bytes = fs.readFileSync(receipt[field]);
+    if (sha256(bytes) !== receipt[kind]) throw new Error(`${s.id}: ${field} hash differs from its receipt`);
+    if (field === "pdf" && bytes.subarray(0, 5).toString() !== "%PDF-") throw new Error(`${s.id}: retained NewsBank asset is not a PDF`);
+  }
+  if (receipt.captureSha256?.length !== 64) throw new Error(`${s.id}: missing original-capture digest`);
+  const text = normaliseEvidence(troveHtmlText(receipt.bodyHtml || "").replace(/­/g, "").replace(/\s+/g, ""));
+  if (text.length < 80) throw new Error(`${s.id}: retained article body is too short`);
+  if (/DocumentPageContent|\"className\"|docDTO/.test(receipt.bodyHtml || "")) throw new Error(`${s.id}: application markup leaked into the article body`);
+  const pdfText = execFileSync("pdftotext", ["-layout", receipt.pdf, "-"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  if (!normaliseEvidence(pdfText.replace(/­/g, "").replace(/\s+/g, "")).includes(text)) throw new Error(`${s.id}: PDF text does not reproduce the complete article body`);
+  return { html: receipt.html, pdf: receipt.pdf, receipt: s.receipt, pdfKind: receipt.kind,
+    articleUrl: s.externalUrl, url: `https://auspoltracker.com/${receipt.pdf}`, sourceCaptureScope: "NewsBank full-text article" };
+}
+
 async function capturePdf(s) {
   const { bytes, contentType } = await get(s.externalUrl);
   if (bytes.subarray(0, 5).toString() !== "%PDF-") throw new Error(`${s.externalUrl}: not a PDF`);
@@ -241,9 +268,9 @@ export async function captureSources({ only = null } = {}) {
     if (only && !only.has(record.id)) continue;
     try {
       console.error(`capture ${record.id} (${record.usedBy.length} candidate${record.usedBy.length === 1 ? "" : "s"})`);
-      const handlers = { trove: captureTrove, bulletin: captureBulletin, infogram: captureInfogram, pdf: capturePdf, web: captureWeb };
-      fs.mkdirSync(path.join(EVIDENCE_DIR, ["pdf", "trove"].includes(record.kind) ? "reports" : record.kind), { recursive: true });
-      const native = record.nativeEvidence ? {
+      const handlers = { trove: captureTrove, bulletin: captureBulletin, infogram: captureInfogram, pdf: capturePdf, newsbank: captureNewsbank, web: captureWeb };
+      fs.mkdirSync(path.join(EVIDENCE_DIR, ["pdf", "trove", "newsbank"].includes(record.kind) ? "reports" : record.kind), { recursive: true });
+      const native = record.kind !== "newsbank" && record.nativeEvidence ? {
         ...record.nativeEvidence,
         header: sourceHeader(fs.readFileSync(record.nativeEvidence.html, "utf8")),
         articleUrl: record.externalUrl,
@@ -254,6 +281,7 @@ export async function captureSources({ only = null } = {}) {
       if (captured[record.id].pdf) captured[record.id].pdfSha256 = sha256(fs.readFileSync(captured[record.id].pdf));
       if (captured[record.id].json) captured[record.id].jsonSha256 = sha256(fs.readFileSync(captured[record.id].json));
       if (captured[record.id].ocr) captured[record.id].ocrSha256 = sha256(fs.readFileSync(captured[record.id].ocr));
+      if (captured[record.id].receipt) captured[record.id].receiptSha256 = sha256(fs.readFileSync(captured[record.id].receipt));
     } catch (error) {
       failures.push({ id: record.id, url: record.externalUrl, error: error.message });
       console.error(`SOURCE_FAILED ${record.id}: ${error.message}`);

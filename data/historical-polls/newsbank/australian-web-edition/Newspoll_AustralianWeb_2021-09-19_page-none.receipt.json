@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1851FBC036466CA8",
+  "title": "Newspoll: Scott Morrison and Albanese lose support to minor parties",
+  "published": "September 19, 2021",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "copyright": "Copyright, 2021, Nationwide News Pty Limited.",
+    "section": "Politics",
+    "author": "SIMON BENSON",
+    "wordCount": 549,
+    "caption": "Scott Morrison’s lead on the question of the better prime minister has reduced to 47-35 per cent, compared with 50-34 per cent in the previous poll. Picture: Flavio Brancaleone<br/><br/>Anthony Albanese’s net negative approval ratings of -11 is his worst result since he replaced Bill Shorten as Labor leader in 2019. Picture: Christian Gilles",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1851FBC036466CA8&hitDocref=news%2F1851FBC036466CA8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:16.106Z",
+  "captureSha256": "175cee944a091d1199e10332a15fbf5d89d7bba0a09c9d265a35f1811c8a32f8",
+  "bodyHtml": "Popular support for federal Labor has fallen amid a decline in personal approval for Anthony Albanese, who has slipped to his lowest net satisfaction ratings since becoming Opposition Leader more than two years ago.<br/> <br/>An exclusive <mark>Newspoll</mark> conducted for The Australian shows Scott Morrison also losing ground, with his own personal support dropping to its lowest net levels since the 2020 bushfires.<br/><br/>The significant falls in satisfaction in the performances of both federal leaders came as voters increasingly looked to park their support with minor parties as lockdowns continue in the two most populous states, NSW and Victoria.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> PRIMARY VOTE<br/><br/>The latest poll surveyed voters prior to and following the announcement on Thursday of the nuclear submarine deal as part of a tripartite defence pact between the US, UK and Australia.<br/><br/>It shows Labor's primary vote falling two points to 38 per cent, which follows a three-year high of 40 per cent in the previous poll that was conducted in late August.<br/><br/>The Coalition primary vote rose a point to 37 per cent. This was a slight improvement on the previous poll, which showed support for the Liberal/Nationals at the lowest level since March 2019.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> TWO PARTY PREFERRED<br/><br/>This three-point turnaround in primary support for the major parties has marginally improved the two-party-preferred contest for the Coalition, which has gone from being behind 46-54 per cent in the previous poll to 47-53 per cent in the latest survey.<br/><br/>There has been no movement in support for the Greens party, which remains on 10 per cent, and Pauline Hanson's One Nation, which has 3 per cent.<br/><br/>Votes for minor parties continued to rise, lifting another point to 12 per cent.<br/><br/>This marks a four-percentage-point increase in support since the beginning of August and is consistent with levels of support at the last election.<br/><br/>In the head-to-head contest of who would make the better prime minister, Mr Morrison's lead has reduced to 47-35 per cent, compared with 50-34 per cent in the previous poll – the closest margin between the leaders since March 2020.<br/><br/>Mr Morrison, however, has had to contend with fresh controversy surrounding Christian Porter and revelations of a blind trust set up to pay his legal fees for a defamation case against the ABC.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> BETTER PM<br/><br/>Having recovered ground in the previous poll, Mr Morrison's approval ratings have again fallen, slipping three points to 46 per cent.<br/><br/>His disapproval ratings have risen three points to 50 per cent, resulting in a net negative satisfaction rating of minus four.<br/><br/>This is his worst result since March 2020 but still well above the worst ever result of minus-22 during the height of the bushfire season.<br/><br/>Mr Albanese also suffered a three-point fall to 37 per cent approval, while incurring a one point rise in dissatisfaction to 48 per cent.<br/><br/>His net negative approval ratings of -11 is his worst result since he replaced Bill Shorten as Labor leader in 2019 following the last federal election.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> NET SATISFACTION",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.html",
+  "htmlSha256": "5e960be964524d478d0784c7a081528786748dbbf44839c50623ea10a3b0ed6c",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf",
+  "pdfSha256": "45d86197730a4609bf09f57c402af0ab57e57319cd83fc7617b2a05118085544"
+}

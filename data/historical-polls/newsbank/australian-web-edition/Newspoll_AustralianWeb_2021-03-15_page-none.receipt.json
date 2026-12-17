@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/181406942CFAD0F8",
+  "title": "Newspoll: No gender bias in Coalition slump",
+  "published": "March 15, 2021",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "readability": {
+      "lexile": 1690,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2021, Nationwide News Pty Limited.",
+    "section": "Politics",
+    "author": "SIMON BENSON",
+    "wordCount": 437,
+    "caption": "Scott Morrison during Question Time in the House of Representatives in Canberra on Monday. Picture: Getty Images<br/><br/>,",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F181406942CFAD0F8&hitDocref=news%2F181406942CFAD0F8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:18.237Z",
+  "captureSha256": "78c5db6afb489d1c21319c868ddaf720c655d1f756611cce46145279b9ee2e6b",
+  "bodyHtml": "The Coalition has lost ground with both men and women voters since allegations of sexual assault in parliament were first raised in February, with no clear evidence at this stage that a loss of popular support for the government is gender biased.<br/> <br/>Exclusive <mark>Newspoll</mark> <mark>analysis</mark> commissioned by The Australian shows an aggregated slump in the Coalition's primary vote across the past two Newspolls has been shared among both groups.<br/><br/>A corresponding boost in support for Labor, which on Monday had to confront accusations of sexual and inappropriate behaviour within its ranks, had been shared by both genders but was slightly more pronounced among male voters.<br/><br/>The Coalition this week recorded its worst <mark>Newspoll</mark> result since the bushfire crisis in January 2020, with Labor leading 52-48 on a two-party-preferred basis.<br/><br/>While Scott Morrison's approval ratings remained largely unchanged, dropping two points to 62 per cent, the Coalition's primary vote fell three points to 39 per cent. This was its second-lowest level of support since the 2019 election.<br/><br/>The <mark>Newspoll</mark> <mark>analysis</mark> used aggregated data of the two polls conducted since former Liberal staffer Brittany Higgins's allegations that she had been raped by a colleague in then defence industry minister Linda Reynolds's office in 2019 and the more historical recent rape allegations levelled against Attorney-General Christian Porter, which he has denied.<br/><br/>This was done to provide a reliable data set and larger sub samples by gender, which was then compared to <mark>Newspoll</mark>'s December quarterly <mark>analysis</mark> data.<br/><br/>The <mark>analysis</mark> shows that popular support for the Coalition among male voters had fallen from 44 per cent to 42 per cent while support from women voters had fallen from 41 per cent to 39 per cent.<br/><br/>Support for Labor among men rose from 34 per cent to 37 per cent while its share of women voters rose from 36 per cent to 38 per cent when comparing aggregated data.<br/><br/>While the results show the Coalition has a gender imbalance among its support base in favour of male voters, it is proportionally unchanged since December last year. At the same time, the gap between women voters and male voters supporting Labor narrowed.<br/><br/>The <mark>analysis</mark> does not include the 7 per cent of uncommitted voters.<br/><br/>Nationals MP Barnaby Joyce said he believed the historical rape allegation levelled against Mr Porter was having an impact on the government's standing in the community. \"We can see from the polling that it does have a political effect,\" he said.<br/><br/>\"That's why it's beyond just a legal bar. It's a political bar that you have to jump as well.\"",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.html",
+  "htmlSha256": "f66af76043873ab6b91dbd8e43236810dedd81272aa8863518d71c82e10c72f1",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.pdf",
+  "pdfSha256": "26a1796b899a7b077e1574ef4edc4326bf7b6ac5c132a389e5f73d818d89c3e7"
+}

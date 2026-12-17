@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA5474969D9E0",
+  "title": "Big swings in marginal seats no surprise - * THE POLLS  Labor in defeat   Decision '96",
+  "published": "March 4, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1430,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1996 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "SUPPLEMENT",
+    "author": "MILTON COCKBURN",
+    "wordCount": 366,
+    "caption": "Table: THE POLLSTERS - HOW CLOSE DID THEY CALL IT?",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5474969D9E0&hitDocref=news%2F11BCA5474969D9E0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:22.332Z",
+  "captureSha256": "ca383722857201ff46f2eb19e2573ec17e92fcdf7ec46afb0959e2e2ce867294",
+  "bodyHtml": "Marginal seat polling in the Herald, conducted by <mark>AGB</mark> <mark>McNair</mark>, detected the big swings against Labor in NSW and Queensland.<br/> <br/>This polling also suggested Labor's hopes of a big proLabor swing in Victoria, to offset losses in NSW and Queensland, was unlikely to occur.<br/><br/>Herald-<mark>AGB</mark> <mark>McNair</mark> polls in the NSW seats of Parramatta, Macquarie, Page, Hughes and Lowe found, quite correctly, that Labor would lose these seats.<br/><br/>And the size of the swings detected in these seats foreshadowed Labor's difficulty in holding other NSW seats, such as Robertson and Dobell.<br/><br/>A Herald-<mark>AGB</mark> <mark>McNair</mark> poll in Grayndler found that the No Aircraft Noise Party would fail to defeat Labor in the seat, a result which was confirmed by the election.<br/><br/>In national polling, the major pollsters had a mixed record in predicting the outcome of the election.<br/><br/>Only two polls - the Herald-<mark>AGB</mark> <mark>McNair</mark> poll in this newspaper and Newspoll in The Australian - got the election result right and came close to indicating the extent of the  Coalition landslide in their final polls.<br/><br/>Newspoll came within half a percentage point of predicting the final outcome while Herald-<mark>AGB</mark> <mark>McNair</mark> came within one percentage point .<br/><br/>It is notable that both these polls had very large samples - 3,000 for Herald-<mark>AGB</mark> <mark>McNair</mark> and 4,000 for Newspoll - which were collected over several nights of the final week of the campaign.<br/><br/><mark>AGB</mark> <mark>McNair</mark>'s record was tarnished slightly by a poll with a lesser sample size it did for The Age newspaper on the Friday night before the election in which it got the result right - a victory to the Coalition - but failed to pick the magnitude of the victory.<br/><br/>The final poll by Morgan, released on Channel 9 on Friday night, which had both parties on 50 per cent in two-party preferred votes, sug...  the major pollsters had a mixed record in predicting the outcome of the election gested the outcome of the election would depend on a handful of votes in a handful of seats.<br/><br/>The worst result was the final poll by Quadrant Research  Services, published in The Courier-Mail on Friday.<br/><br/>This poll had the Labor Party in the lead on 50.5 per cent and the Coalition on 49.5 per cent.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.html",
+  "htmlSha256": "1138fda261f27a84f1fd4d526375ab884d25ff7f425f8ff52a24cb6b3d0137d2",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+  "pdfSha256": "7d8496c01ea6d7cd0d9123ddfced439423b83485aa9cdb8b267e95f2b3c95807"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/15894288EC601B80",
+  "title": "Turnbull shows his pulling power with female voters",
+  "published": "October 20, 2015",
+  "source": "Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Age, The (Melbourne, Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright (c) 2015 The Age Company Limited.  www.theage.com.au.  Not available for re-distribution.",
+    "section": "News",
+    "author": "Judith Ireland",
+    "wordCount": 454,
+    "caption": "PHOTO: The PM's proving popular.",
+    "column": "The Nation",
+    "edition": "First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15894288EC601B80&hitDocref=news%2F15894288EC601B80&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:09.111Z",
+  "captureSha256": "07db0367cf205f4c75799a39594e391093fb0e971f7b5df74e9a9ec88cdac208",
+  "bodyHtml": "Women are flocking back to the Coalition under Malcolm Turnbull's prime ministership after staying away under Tony Abbott.<br/> <br/>More women than men (68 per cent to 66 per cent) chose Mr Turnbull as their preferred prime minister over Bill Shorten in October's Fairfax-Ipsos <mark>poll</mark>. Equal numbers of women and men (68 per cent) surveyed also said they approved of Mr Turnbull's performance.<br/><br/>When it comes to voting intention, 45 per cent of women said they would give their primary vote to the Coalition compared with 46 per cent of men. This is much tighter than the August Fairfax-Ipsos result, where only 36 per cent of women said they would give their vote to the Coalition.<br/><br/>Mr Turnbull more than doubled the number of women in cabinet from two to five and appointed Australia's first female defence minister after ousting Mr Abbott in September.<br/><br/>Mr Turnbull also used his first major policy announcement to talk about the need to increase respect for women and release $100 million to address domestic violence.<br/><br/>Mr Abbott struggled to win over female voters during his leadership, amid a series of gaffes including female candidates having \"sex appeal,\" the dumping of his \"signature\" paid parental leave policy and lack of women in cabinet.<br/><br/>He suffered a pronounced gap when it came to support from men and women.<br/><br/>Pollster Jessica Elgood said Mr Abbott had experienced a \"consistent\" gender gap.<br/><br/>\"Whatever the issue was, he failed to pull in the female voters,\" she said.<br/><br/>Ms Elgood said the reasons for Mr Turnbull's improved performance with female voters was likely to be a mix of policy - such as his domestic violence stance - and personality. \"He's trying to present as more collaborate,\" she said, adding this was \"more appealing to female voters\". In August, 44 per cent of men surveyed by the Fairfax-Ipsos <mark>poll</mark> nominated Mr Abbott as preferred prime minister (over Mr Shorten), compared with just 34 per cent of women.<br/><br/>There was also a significant gap in terms of Mr Abbott's performance ratings, with 40 per cent of male voters approving of the job he was doing, compared with 31 per cent of female voters.<br/><br/>In two party-preferred terms, 48 per cent of men backed the Coalition in August, compared with 41 per cent of women.<br/><br/>Ms Elgood added that Mr Turnbull was also starting his prime ministership with a clean slate on gender issues. \"Abbott was well known for gaffes in that area.\"<br/><br/>On Monday, Labor MPs were dismissive of the Coalition's impressive <mark>poll</mark> showing, which has the government on 53 per cent to Labor's 47 per cent, on a two-party-preferred basis. Labor frontbencher Terri Butler said Mr Turnbull had not achieved anything since taking over the top job.",
+  "html": "data/historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.html",
+  "htmlSha256": "3103b9e2ca240f80ef1a99dfc19a6797ef10acdb12cb5d152185fdf11f3f1c55",
+  "pdf": "data/historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.pdf",
+  "pdfSha256": "f9d192959df9e43b4f5069552c1227f7199a438b81b0457992725782ca826799"
+}

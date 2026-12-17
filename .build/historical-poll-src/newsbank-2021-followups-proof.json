@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "type": "bounded-2021-pooled-newsbank-admission",
+  "applyRequested": true,
+  "retentionIndex": "/Users/joshuaborgnolo/auspol tracker/.matilda/newsbank-retention-later-index.json",
+  "literalQuotationsChecked": 96,
+  "boundedDemographicIds": [
+    "newspoll-2021-two-poll-sex-pool",
+    "newspoll-2021-q1-pooled-demographics",
+    "newspoll-2021-q4-pooled-demographics"
+  ],
+  "retention": {
+    "news/183D37C541F868E8": {
+      "title": "Newspoll: Coalition, PM marked down as vaccine frustration builds",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-18_page-none.receipt.json",
+      "captureSha256": "e39d43ba1a99ddcb0e37ff8b79d10671998b3456736468f5e4706024c53dbf72",
+      "pdfSha256": "3d8598ff1509a81b5deb0f62ec2ec2373cc8dc776c472ea86d36160c3c91c922"
+    },
+    "news/1851FBC036466CA8": {
+      "title": "Newspoll: Scott Morrison and Albanese lose support to minor parties",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-09-19_page-none.receipt.json",
+      "captureSha256": "175cee944a091d1199e10332a15fbf5d89d7bba0a09c9d265a35f1811c8a32f8",
+      "pdfSha256": "45d86197730a4609bf09f57c402af0ab57e57319cd83fc7617b2a05118085544"
+    },
+    "news/18646AE04E392CA0": {
+      "title": "Newspoll: Coalition claws back primary support from right-wing parties",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.receipt.json",
+      "captureSha256": "489efb9dfd32d9160f93d785d13e4efe30ae5319dfb53f3b744008d188082095",
+      "pdfSha256": "990e294653e714165d0963932091c3d5a9873c22da623946004e1b9d30d20e8c"
+    },
+    "news/181406942CFAD0F8": {
+      "title": "Newspoll: No gender bias in Coalition slump",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.receipt.json",
+      "captureSha256": "78c5db6afb489d1c21319c868ddaf720c655d1f756611cce46145279b9ee2e6b",
+      "pdfSha256": "26a1796b899a7b077e1574ef4edc4326bf7b6ac5c132a389e5f73d818d89c3e7"
+    },
+    "news/181AF21EB2C03BB8": {
+      "title": "Newspoll: Coalition in election peril after hit in resources states",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-04-05_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-04-05_page-none.receipt.json",
+      "captureSha256": "a39940eb042aee6c7edeb9a7293693136f693a36a9013b49c6a742c34850336e",
+      "pdfSha256": "48da53388fdb66be34d650e82b33ce072a30daf40977c3bafcc7fc42346d7353"
+    },
+    "news/183B39BC5A7894B0": {
+      "title": "Newspoll: Albanese has a clear view of victory",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-12_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-12_page-none.receipt.json",
+      "captureSha256": "83c62fd53d0399db12bec1d8d3c31b2da97b496a1922dae3944922ea6abf061a",
+      "pdfSha256": "0a8480b2e72771ad7a456845f7151bc126174ce38ed12e674d9747ced87ffd90"
+    },
+    "news/1872420D13D291D8": {
+      "title": "Newspoll shows support for minor parties back to pre-pandemic levels",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-12-26_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-12-26_page-none.receipt.json",
+      "captureSha256": "5913b71e4e5ba2186a0b90f9690c419545de3b6bd6adf11393b8c26c54b71459",
+      "pdfSha256": "e2e2a39567e7589b9cff8680105abb670ba94f7658ddaf03a2728e22b9e9eccd"
+    },
+    "news/183F8B62A7236CA8": {
+      "title": "Barnaby Joyce scores dismal ratings in Resolve poll, while Berejiklian government easily in front despite NSW lockdown",
+      "pdf": "data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/conversation/Resolve_Conversation_2021-07-26_page-none.receipt.json",
+      "captureSha256": "67c0b4a6292c593b55d09674aa6e4d446d23fa697511597b93df1ebb03911d29",
+      "pdfSha256": "993f8c2a55194cc081eaaf38e34f8e5d03da808c1e111840c48ff631faf89d70"
+    },
+    "news/18527C25F474E0F8": {
+      "title": "Poll perusers remember this",
+      "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Resolve_SMH_2021-09-22_page-4.pdf",
+      "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Resolve_SMH_2021-09-22_page-4.receipt.json",
+      "captureSha256": "6ec87ad80eaaaa972f949e2f750a774d986b2c930c1163941e197d0ef0f3fff5",
+      "pdfSha256": "18833f25529c069f4b75cc76e2f36cba3e03027655afa24e55315717f685a88b"
+    }
+  },
+  "ordinaryWaveAdmission": {
+    "performedByThisLane": false,
+    "owner": "parent",
+    "note": "No ordinary polls.json, poll-wave-facts.json, history-polls, newspapers leadership CSV or leader-splits write was made or attempted by this lane."
+  },
+  "held": [
+    "No new ordinary national voting-intention or cycleApproval wave was added; all wave identities already existed.",
+    "Resolve 13–17 July versus history 14–17 July stays unresolved. Its parent-owned dateStart and sample-fact start are deliberately blank here, never reconciled.",
+    "Newspoll web dates 18 July, 19 September and 14 November remain distinct from history publication dates 19 July, 20 September and 15 November.",
+    "September Newspoll and September Resolve samples/dateStarts, and Q4 pooled sample/mode, remain unprinted and null.",
+    "March two-poll and Q1 exact fieldwork endpoints remain null. Q2 prints only swings and receives no primary-cell admission.",
+    "Pooled preferred-PM and leader averages remain separate from ordinary cycleApproval. Resolve July's ordinary 45/24 preferred PM is parent-owned, not written here.",
+    "Primary Newspoll and Roy Morgan method_url/source releases remain untouched and at least as good as, or better than, a secondary press mirror.",
+    "Joyce likeability, topical/state COVID questions, one-off question identities, mode, subgroup respondent counts, residuals and missing 100-point completion were not admitted."
+  ]
+}

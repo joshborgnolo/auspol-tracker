@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCF63D736D1D88",
+  "title": "COALITION A WINNER, POLL SHOWS",
+  "published": "March 28, 1987",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1330,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1987 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "wordCount": 439,
+    "caption": "Illus: Sir Joh Bjelke-Petersen faces the media after his setback at the National Party Federal Council meeting in Canberra yesterday. Picture by DAVID BARTHO",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCF63D736D1D88",
+  "retrievedAt": "2026-12-16T19:31:32.678Z",
+  "captureSha256": "eb5c79ae3533bbfadd8ea7a5c42a723deed2ea3bab541c20993dd2bb7579e51d",
+  "bodyHtml": "The Coalition parties are holding a winning lead over the Government, and the Australian Democrats are sliding into political oblivion, according to a poll of 2,000 people conducted in all States last weekend.<br/> <br/>The poll, by <mark>Spectrum</mark> Research, shows the Coalition with 49 per cent of the vote, Labor with 43 per cent, the Democrats with only 3 per cent and other parties with 5 per cent.<br/><br/>The \"other\" grouping included 3 per cent support for Sir Joh Bjelke-Petersen.<br/><br/>Unlike other polls, the people questioned were not offered choices but could name whichever party they preferred.<br/><br/>Although divisions within the Coalition were making news at the time the polling was conducted, the dumping of Mr Peacock from the frontbench, the resignation of Senator Baume and the other ructions of the past week had not occurred.<br/><br/><mark>Spectrum</mark>'s findings are in striking contrast to the Gallup poll published during the week.<br/><br/>It showed the Coalition trailing Labor by 43 per cent to 49 per cent -precisely the opposite of <mark>Spectrum</mark>'s figures.<br/><br/>That poll showed 7 per cent support for the Democrats.<br/><br/>Another poll, published in The Bulletin last week, showed the Government and Coalition locked on 45.5 per cent each.  In this poll the Democrats received 6 per cent of the vote.<br/><br/>The most recent Herald Survey, which was conducted over the last two weekends in February, found 43 per cent for the Government and 47 per cent for the Coalition.<br/><br/>It showed the Democrats with 8 per cent.<br/><br/>The <mark>Spectrum</mark> survey found support for Labor was between 44 and 46 per cent across the mainland States except in NSW, where it was just 39 per cent.<br/><br/>In NSW support for the Liberals was 48 per cent and the National Party received 4 per cent.<br/><br/>The Democrats received 3 per cent.<br/><br/>In Victoria, Labor polled 45 per cent, the Liberals 42, the Nationals seven and the Democrats 2 per cent.<br/><br/>Men and women differed markedly in their support for the non-Labor parties.<br/><br/>Forty-three per cent of men and 42 per cent of women supported Labor, but for the Liberals the figures were 38 per cent men and 44 per cent women and for the Nationals, 9 per cent men and 9 per cent women.<br/><br/>Labor's strongest support came from blue-collar workers, voters under 34 years old, and Brisbane residents.<br/><br/>The Liberals' strongest supporters were Tasmanians, white-collar workers and people aged over 50.<br/><br/>This Herald Survey was conducted by <mark>Spectrum</mark> Research.  Copyright: Irving Saulwick and Associates.<br/><br/>VOTING INTENTIONS<br/><br/>Labor       43%<br/><br/>Liberal     41%<br/><br/>National     8%<br/><br/>Democrat     3%<br/><br/>Others       5%",
+  "html": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.html",
+  "htmlSha256": "80b25c4cfd42dce96d1b2de450846215599a66cf4500f225981ed58a71fadbe6",
+  "pdf": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+  "pdfSha256": "9ca0c418b8156d7b231e68ce57636c9fe4365868fe55a0253a69189648e08446"
+}

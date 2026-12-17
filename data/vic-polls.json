@@ -4811,6 +4811,42 @@
         "newspoll",
         "pollbludger"
       ]
+    },
+    {
+      "series": "approval",
+      "dateLabel": "21–24 Nov 2025",
+      "date": "2025-11-24",
+      "fwStart": "2025-11-21",
+      "firm": "freshwater",
+      "pair": "allan-vs-wilson",
+      "sample": 1220,
+      "pos": null,
+      "neg": null,
+      "dk": null,
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+      "provenance": [
+        "conversation"
+      ],
+      "leader": "allan",
+      "net": -32
+    },
+    {
+      "series": "approval",
+      "dateLabel": "21–24 Nov 2025",
+      "date": "2025-11-24",
+      "fwStart": "2025-11-21",
+      "firm": "freshwater",
+      "pair": "allan-vs-wilson",
+      "sample": 1220,
+      "pos": null,
+      "neg": null,
+      "dk": null,
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+      "provenance": [
+        "conversation"
+      ],
+      "leader": "wilson",
+      "net": 15
     }
   ]
 }

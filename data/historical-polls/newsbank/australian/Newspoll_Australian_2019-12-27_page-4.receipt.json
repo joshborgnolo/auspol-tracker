@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/178150918A5FE240",
+  "title": "Labor losing its blue-collar base",
+  "published": "December 27, 2019",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1550,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2019, Nationwide News Pty Limited",
+    "section": "TheNation",
+    "author": "GREG BROWN, EXCLUSIVE",
+    "wordCount": 514,
+    "edition": "Australian",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F178150918A5FE240&hitDocref=news%2F178150918A5FE240&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:47:04.969Z",
+  "captureSha256": "a49a7d9eb9fc28491362243e5053544426175d1c3d863e15163fd5da0e75549e",
+  "bodyHtml": "Labor frontbencher Joel Fitz­gibbon says the party is losing the support of the blue-collar workers it was “born to represent”, as the ALP's standing among men languishes at its lowest level since the final months of Julia Gillard's prime ministership.<br/> <br/>The Hunter MP said it was essential Labor reframed its policies and messaging to recapture its traditional industrial base after a <mark>Newspoll</mark> analysis showed just 32 per cent of men supported Labor compared with 45 per cent who backed the Coalition. Support for Labor among men has sunk by eight percentage points since the beginning of the year.<br/><br/>The opposition's resources spokesman, critical of former leader Bill Shorten's ambivalence on the coalmining industry, said the poll vindicated Anthony Albanese's “policy reset” in reaching mining communities and voicing Labor's support for coal exports.<br/><br/>“Labor is losing the demographic it was born to represent: aspirational blue-collar workers,” Mr Fitzgibbon said. “Policy development and messaging must now focus on winning it back.” Labor senator Kim Carr said the party needed to junk identity politics if it wanted to win back blue-collar workers.<br/><br/>“There remains a problem for Labor with blue-collar families,” Senator Carr said. “The assumption that tertiary-educated people are going to vote Labor will compensate for the loss of support in other demographics needs to be viewed with considerable caution.'' The <mark>Newspoll</mark> analysis, published in The Australian on Thursday, used an aggregate of three surveys since November.<br/><br/>It showed the support of the major parties was largely unchanged since the election, with a two-party-preferred split of 51 per cent to 49 per cent in favour of the Coalition, while the government has an overall lead in primary support of 41 per cent to 34 per cent.<br/><br/>The results showed a majority of voters in every household income bracket above $50,000 a year now support the Coalition.<br/><br/>From January to March, Labor's male primary vote was 40 per cent compared with 37 per cent for the Coalition, according to <mark>Newspoll</mark>, which changed its methodology from telephone calls to online surveys last month.<br/><br/>Scott Morrison was able to win over blue-collar workers during the election by weaponising Labor's 50 per cent electric car target and taking advantage of Mr Shorten's ambivalence on the Adani mine. Mr Shorten, who wore a campaign T-shirt describing himself as “Chloe Shorten's husband”, unveiled a gender equality agenda during the campaign that included extra childcare subsidies, a wage top-up for childcare workers, easier ­access to abortion and more money to combat domestic violence — yet women favoured the ­Coalition by 38 per cent to 35 per cent in the <mark>Newspoll</mark> analysis.<br/><br/>Labor's primary male vote is the lowest since the April-June <mark>Newspoll</mark> analysis, late in Ms Gillard's prime ministership, when it hit 28 per cent. In the first two years of Kevin Rudd's prime ministership, Labor's male primary vote was 44 per cent or higher.<br/><br/>Former Labor leader Mark Latham, who is now a NSW One Nation MP, blamed the party's drop in standing among men on the “sneering patronising views on gender equity”. “They speak a language and focus on issues foreign to many Australian men,” he said.<br/><br/>EDITORIAL P11",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2019-12-27_page-4.html",
+  "htmlSha256": "964ecbd0a86086da839f32d8510ce0e3ea9d6aa3756a4504b6ef632d8e3311e9",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2019-12-27_page-4.pdf",
+  "pdfSha256": "3cfdd53c49a5ee5132ec232cff5268c02905243483b88f22b9b8aa89c2450972"
+}

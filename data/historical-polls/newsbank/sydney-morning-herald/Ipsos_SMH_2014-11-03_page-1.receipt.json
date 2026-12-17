@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1515985EFB411910",
+  "title": "Fighting back - EXCLUSIVE   -  PREFERRED PRIME MINISTER  Fairfax Ipsos Poll Tony Abbott 41 Bill Shorten 41",
+  "published": "November 3, 2014",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "copyright": "Copyright (c) 2014 John Fairfax Publications Pty Limited.  www.smh.com.au.  Not available for re-distribution.",
+    "section": "News",
+    "wordCount": 594,
+    "caption": "PHOTO: Photo: Nic Walker",
+    "edition": "First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1515985EFB411910&hitDocref=news%2F1515985EFB411910&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:47:03.080Z",
+  "captureSha256": "635f43b1394e93d3e0ab4e20a09318a343811ac6b53f08aea6c0fba507dde172",
+  "bodyHtml": "The Putin-baiting Tony Abbott is regaining territory lost over his unpopular budget. But the first <mark>Ipsos</mark> <mark>poll</mark> for Fairfax Media shows his domestic reforms are deeply unpopular. James Massola and Heath Aston report.<br/> <br/>Prime Minister Tony Abbott's personal approval has surged with voters over the past three months, while the Coalition has also clawed back support but still narrowly trails Labor in the two-party preferred vote.<br/><br/>The Fairfax <mark>Ipsos</mark> nationwide <mark>poll</mark> shows Mr Abbott and Opposition Leader Bill Shorten are now tied as preferred prime minister, but, worryingly for the government, three key areas of policy reform are deeply unpopular with voters.<br/><br/>The <mark>poll</mark> also found a whopping 64 per cent of voters opposed deregulating university fees, with just 28 per cent in favour. Forty per cent of voters supported Mr Abbott's signature paid parental leave scheme and 54 per cent opposed it.<br/><br/>And 41 per cent of voters backed a rise in the GST in exchange for income tax cuts - an idea that came into sharp focus last week as Mr Abbott called for a debate about the federation and the tax system - while 52 per cent opposed the idea.<br/><br/>The <mark>poll</mark> of 1401 voters, conducted between Thursday and Saturday, found strong opposition to raising the GST, allowing universities to set their own fees and Mr Abbott's paid parental leave scheme.<br/><br/>The <mark>poll</mark> has the Coalition trailing Labor 49 per cent to 51 per cent, meaning the government would have narrowly lost an election if one were held at the weekend.<br/><br/>The biggest loser is the Palmer United Party. Its primary support almost halved to just 3 per cent as leader Clive Palmer struggled to keep a handle on volatile senator Jacqui Lambie and sided with the government on a number of issues.<br/><br/>Since the last Fairfax Nielsen <mark>poll</mark> was conducted in July, Mr Abbott has crafted an uncompromising reputation on national security, taking a lead role in the outrage over the downing of Malaysia Airways flight MH17, his now famous threat to \"shirt-front\" Russian President Vladimir Putin and deploying force to confront Islamic State.<br/><br/>During the period, he also has secured the repeal of the carbon and mining taxes and last week his Direct Action climate-change legislation was passed.<br/><br/>The Coalition's two-party preferred vote has risen from 46 per cent to 49 per cent and its primary vote has risen from 39 per cent to 42 per cent.<br/><br/>In the days after the unpopular May budget, the Coalition's two-party preferred vote in the Fairfax Nielsen <mark>poll</mark> fell as low as 44 per cent to Labor's 56 per cent. Primary support for the Coalition is now at a six-month high, while Labor is back where it was in June as it railed against a deeply unpopular budget.<br/><br/>Fairfax <mark>Ipsos</mark> pollster Jessica Elgood said Mr Abbott appeared to have benefited from, among other things, his government's strong national security focus.<br/><br/>\"In terms of the Coalition figures, the increase reflects Mr Abbott's greater international profile and his strong position in deploying troops and taking on Vladimir Putin,\" Ms Elgood said.<br/><br/>The surge in Mr Abbott's personal standing has been dramatic, with the Prime Minister's approval rating rising 4 percentage points to 42 per cent and his disapproval rating falling 7 percentage points to 49 per cent.<br/><br/>Mr Abbott and Mr Shorten are tied as preferred prime minister on 41 per cent each, with no change for Mr Abbott, and Mr Shorten recording a 5 per cent drop in support since July.<br/><br/>The telephone <mark>poll</mark> included 21 per cent of calls to mobiles phones and has a 2.6 per cent margin for error.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2014-11-03_page-1.html",
+  "htmlSha256": "b86dffc54473744562ef7a8c8512d6d81ed532c4c1f9994ddc515bb93d7f3a16",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2014-11-03_page-1.pdf",
+  "pdfSha256": "07ad687c7a799a9f4be8f2e6b899c72a2b39ad23e991b307ff724232875cac10"
+}

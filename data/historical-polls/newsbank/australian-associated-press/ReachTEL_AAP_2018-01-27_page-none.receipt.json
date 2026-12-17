@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182729460AEAE048",
+  "title": "Govt gets only modest lift from jobs story",
+  "published": "January 27, 2018",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1640,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2018",
+    "section": "Domestic",
+    "author": "Colin Brinsden",
+    "wordCount": 201,
+    "abstract": "The federal government has only had a modest lift in its standings in the first <mark>poll</mark> of the year despite an exceptionally strong labour market.",
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182729460AEAE048&hitDocref=news%2F182729460AEAE048&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T05:40:52.435Z",
+  "captureSha256": "4b07ec36fd0bde73be9d9b23601c88af4dfe4f39a6824df97279ee83a418a480",
+  "bodyHtml": "The Turnbull government has been spruiking the nation's strong employment growth over the past year to support its economic credentials but voters are yet to be convinced.<br/> <br/>The first Sky News/ReachTel <mark>poll</mark> of the year showed the government still lagging behind Labor after only a modest improvement.<br/><br/>The coalition's primary vote rose one point to 34 per cent while the opposition held steady at 36 per cent.<br/><br/>The two-party preferred vote narrowed slightly to 52 per cent for Labor versus 48 per cent for the government.<br/><br/>However, Malcolm Turnbull remains preferred prime minister, rising two points to 54 per cent compared will opposition leader Bill Shorten declining two points to 46 per cent.<br/><br/>The government's big push this year will be to get the remainder of its business tax cuts through the parliament, but the <mark>poll</mark> found only 32 per cent of voters back such action compared with 44 per cent who oppose them.<br/><br/>Almost a quarter of those surveyed are undecided on whether large business should see their tax rate cut to 25 per cent from 30 per cent.      ",
+  "html": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.html",
+  "htmlSha256": "3f21cfdb5c855ebb7128cdc47e6978290bdc71d8880c5f55598dbacf0db390cf",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2018-01-27_page-none.pdf",
+  "pdfSha256": "4b36a1bb0119e4e237396c41745d3a68f15007f64f5f0813c1a0aee4e43a28cd"
+}

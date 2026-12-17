@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1355FF55070B67E0",
+  "title": "Coalition surges to decisive lead - Labor's vote and PM's popularity sliding: poll",
+  "published": "February 14, 2011",
+  "source": "Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Age, The (Melbourne, Australia)"
+    },
+    "readability": {
+      "lexile": 1360,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright (c) 2011 The Age Company Limited.  www.theage.com.au.  Not available for re-distribution.",
+    "section": "News",
+    "author": "MICHELLE GRATTAN POLITICAL EDITOR",
+    "wordCount": 594,
+    "caption": "PICTURE: ALEX ELLINGHAUSEN",
+    "column": "Age ",
+    "edition": "First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1355FF55070B67E0&hitDocref=news%2F1355FF55070B67E0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:39.654Z",
+  "captureSha256": "8914c8f1542d9f037243c102c5cbbe38b6f85d65389dccd21a8a66fae9bc384e",
+  "bodyHtml": "THE Coalition has opened an emphatic 54-46 per cent two-party lead in an Age/<mark>Nielsen</mark> <mark>poll</mark> that shows Labor's primary vote and the Prime Minister's popularity sliding.<br/> <br/>This is the biggest lead the opposition has had over the Gillard government in <mark>Nielsen</mark> polls and — depending on preference allocation — probably its best result since early 2005. The Coalition's two-party vote is up 3 percentage points since November, with Labor's down 3 points.<br/><br/>On the positive side for the government, the Prime Minister's flood levy, introduced into Parliament last week, is backed by 52 per cent, while almost two-thirds approve of her response to the summer's natural disasters — despite criticism that she looked \"wooden\".<br/><br/>The results come as Julia Gillard last night won a deal with the states on her hospital plan — but only after she was forced to leave vague the detail of her proposed national pool into which federal and state governments will put funds.<br/><br/>The national <mark>poll</mark>, taken Thursday to Saturday, came at the end of a difficult week for Opposition Leader Tony Abbott, with leaks about a row with his deputy, Julie Bishop, and controversy over remarks he made in Afghanistan last year.<br/><br/>Yesterday opposition finance spokesman Andrew Robb was forced to reaffirm his support for shadow treasurer Joe Hockey and Ms Bishop, after a newspaper quoting him saying he had told Mr Hockey: \"I aspire to your job.\" Mr Robb said this had been a pre-election conversation, and accused the paper of stitching him up.<br/><br/>Labor's primary vote has fallen 3 points since November to 32 per cent; the Coalition is up 3 to 46 per cent, while the Greens are down a point to 12 per cent.<br/><br/>Ms Gillard's approval is down 2 points to 52 per cent; her disapproval has risen 4 points to 43 per cent. The rise in disapproval is statistically significant, but the movements in voting numbers are not. Ms Gillard is more popular with women than with men (55-48 per cent).<br/><br/>Mr Abbott's approval has fallen a point to 46 per cent; his disapproval is up a point to 49 per cent. He has narrowed the gap as preferred prime minister by 3 points. Ms Gillard leads him by 51 per cent (down 2) to 41 per cent (up 1).<br/><br/>Despite Mr Abbott's intense campaign against it, only a minority (44 per cent) oppose the flood levy, while 50 per cent back his response to the natural disasters.<br/><br/>Support and opposition on the levy followed party lines. Nearly three in four Labor voters back it, as do two-thirds of Green supporters. More than six in 10 Coalition voters oppose it, with 35 per cent in favour.<br/><br/>Independent Tony Windsor said yesterday he was \"probably leaning against\" the levy, which Ms Gillard needs to be supported by four of the six House of Representative crossbench members.<br/><br/>The <mark>poll</mark> shows the government making little progress with the carbon price. With a proposal for a July 2012 start to a price going to a cross-party committee this week, people remain split 46 per cent in favour and 44 per cent against, the same as last October.<br/><br/>The 54-46 per cent vote is based on preference flows at the election, giving the Coalition probably its best lead since 2005. If preferences are distributed by how people say they would allocate them, the result is 53-47 per cent, the best opposition lead since May.<br/><br/>Labor is doing better in Victoria, where it leads 51-49 per cent, and SA (where it trails 48-52 per cent), but is struggling in Queensland (39-61) and WA (44-56). It is also performing poorly in NSW (44-56).",
+  "html": "data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.html",
+  "htmlSha256": "bdbb2b79b9979eda13e964e8b49e866118ce72c267bf9e94f6ed2550bd7f75f2",
+  "pdf": "data/historical-polls/newsbank/age/Nielsen_Age_2011-02-14_page-1.pdf",
+  "pdfSha256": "480a07918dff0bc3f576b2b7fd8400ea1d8a1746610c37c5025ff0a02375002a"
+}

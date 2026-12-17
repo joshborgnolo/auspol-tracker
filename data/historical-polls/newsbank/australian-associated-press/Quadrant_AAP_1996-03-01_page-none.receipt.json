@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FB95868E986A8",
+  "title": "FED: LABOR REMAINS OUTSIDE CHANCE SAYS QUADRANT PO",
+  "published": "March 1, 1996",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1510,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1996",
+    "section": "Domestic",
+    "wordCount": 169,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB95868E986A8&hitDocref=news%2F182FB95868E986A8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:12.566Z",
+  "captureSha256": "28294457388437e463264a17e913453df3aa80136121c537401fa045b623830a",
+  "bodyHtml": "BRISBANE, March 2 AAP - Labor remained an outside chance to hold government in today's federal election, according to poll results published today in The Courier-Mail newspaper.<br/> <br/>The <mark>Quadrant</mark> Research Services poll of 2,500 voters throughout Australia showed that on a two-party preferred basis the coalitionwould record 51 per cent of the vote compared with the ALP's 49 per cent.<br/><br/>However, <mark>Quadrant</mark> poll results in the three marginal Queenslandseats of Dickson, Hinkler and Leichhardt showed the coalition had substantially improved its lead over Labor.<br/><br/>On a two party-preferred basis, Attorney-General Michael Lavarch was sitting on a vote of only 43 per cent in Dickson.<br/><br/>In Hinkler, sitting National Party member Paul Neville had strengthened his support from 58 to 58.5 per cent since the lastpoll two weeks ago.<br/><br/>In Leichhardt, the coalition rated 63.5 per cent on a twoparty-preferred vote, compared with 48.6 per cent at the 1993 election.<br/><br/>The poll showed the coalition had an average of 59.5 per cent of the combined vote in the three \"crucial\" Queensland seats.<br/><br/>AAP sat/lw",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-03-01_page-none.html",
+  "htmlSha256": "77033da082cadcafe33575191f375855914c539761843836a6e022828ba0f666",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-03-01_page-none.pdf",
+  "pdfSha256": "908394cd9be8e6a7e3a9bae2093e30778a643bcdf73b599f58c50f3fd061cfad"
+}

@@ -42,10 +42,12 @@ function combineQuotedMetadata(result, c) {
   const published = [];
   const sources = [];
   const samples = new Set();
+  const fieldworkStarts = [];
   for (const q of result.verifiedQuotes || []) {
     const candidate = curateCandidate(q.candidate, q.id);
     sources.push(q.id);
     if (candidate.published) published.push(candidate.published);
+    if (candidate.dateStart) fieldworkStarts.push(candidate.dateStart);
     if (candidate.sample != null) {
       assert(Number.isInteger(candidate.sample) && candidate.sample > 0, `${q.id}: malformed quoted sample`);
       samples.add(candidate.sample);
@@ -66,7 +68,14 @@ function combineQuotedMetadata(result, c) {
     }
   }
   assert(samples.size <= 1, `${result.entry?.date || ""}: conflicting samples in corroborating sources`);
-  return { sample: samples.size ? [...samples][0] : (result.proof ? null : c.sample), published: [...new Set(published)].sort(), sources };
+  const starts = [...new Set(fieldworkStarts)];
+  if (c.dateStart && !starts.includes(c.dateStart)) starts.push(c.dateStart);
+  assert(starts.length <= 1, `${result.entry?.date || ""}: conflicting fieldwork starts in corroborating sources`);
+  return {
+    sample: samples.size ? [...samples][0] : (result.proof ? null : c.sample),
+    dateStart: starts[0] || null,
+    published: [...new Set(published)].sort(), sources,
+  };
 }
 
 export function historicalWaveFromEvidence(entry, result, capture, bounds) {
@@ -86,13 +95,17 @@ export function historicalWaveFromEvidence(entry, result, capture, bounds) {
 
   const p = {
     date: c.date, firm,
-    ...(c.dateStart ? { dateStart: c.dateStart } : {}),
+    ...(cross.dateStart ? { dateStart: cross.dateStart } : {}),
     ...(c.dateApprox ? { dateApprox: "month" } : {}),
+    ...(cross.published.length ? { published: cross.published[0] } : {}),
     alp: c.alp ?? null, lnp: c.lnp ?? null, grn: c.grn ?? null,
     onp: c.onp ?? null, dem: c.dem ?? null, dlp: c.dlp ?? null, oth: c.oth ?? null,
     ...(sample != null ? { sample } : {}),
   };
+  // Reporting on different days is not a fieldwork/published-date conflict:
+  // retain the first original report, and all report identities in evidence.
   if (p.dateStart) assert(actualISODate(p.dateStart) && p.dateStart <= p.date, `${p.date}: inconsistent fieldwork start`);
+  if (p.published) assert(actualISODate(p.published) && p.published >= p.date, `${p.date}: original publication precedes fieldwork end`);
   for (const k of ["alp", "lnp", ...PARTY_KEYS.slice(2)]) assert(isVoteFigure(p[k]), `${entry.date}: ${k} out of range`);
   const fullPrimary = p.alp != null && p.lnp != null && p.oth != null;
   const canEra = Number(c.cycle) <= 1987 && fullPrimary;
@@ -113,7 +126,7 @@ export function historicalWaveFromEvidence(entry, result, capture, bounds) {
     p.tpp_alp = c.published2pp;
     p.tpp_lnp = c.pairedLnp ?? ROUND(100 - c.published2pp);
   }
-  if (p.tpp_alp == null && p.tppEra == null) p.primaryOnly = true;
+  if (p.tpp_alp == null && p.tppEra == null && c.primaryOnly !== false) p.primaryOnly = true;
 
   const raw = Object.fromEntries(RAW_KEYS.filter((k) => prepared.raw?.[k] != null).map((k) => [k, prepared.raw[k]]));
   if (Object.keys(raw).length) p.raw = raw;

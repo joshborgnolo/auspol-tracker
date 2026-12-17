@@ -6601,6 +6601,2531 @@
    "read": "'Libs inch ahead in the latest Gallup Poll' (Sun-Herald). Printed 'The voting state by state' table: Liberal-NCP, ALP, Australian Democrats, Others for all people and six States; DLP not split here (national DLP under 1). Smaller States carry wider error, as the paper says. Text adds that 18-24s gave the ALP 51 per cent (no full age table). Same page prints the Gallup first-preference series May 1978 to September 1980 beside the 1969-77 election results: all 18 Gallup rows stored for 1978-80 match it. Rows sum to 99-101 as printed."
   },
   {
+   "id": "spectrum-1987-03",
+   "pollster": "Spectrum Research",
+   "paper": "Sydney Morning Herald",
+   "published": "1987-03-28",
+   "page": 2,
+   "newsBankDocRef": "news/11BCF63D736D1D88",
+   "pdf": "historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+   "fieldwork": "21–22 March 1987",
+   "sample": 2000,
+   "method": "not stated in the article",
+   "question": "National party preference; respondents were not offered named choices",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "NSW",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 43,
+    "liberal": 41,
+    "national": 8,
+    "democrat": 3,
+    "other": 5
+   },
+   "groups": {
+    "Men": [
+     43,
+     38,
+     9,
+     null,
+     null
+    ],
+    "Women": [
+     42,
+     44,
+     9,
+     null,
+     null
+    ],
+    "NSW": [
+     39,
+     48,
+     4,
+     3,
+     null
+    ],
+    "Victoria": [
+     45,
+     42,
+     7,
+     2,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men": 90,
+    "Women": 95,
+    "NSW": 94,
+    "Victoria": 96
+   },
+   "read": "SMH 'COALITION A WINNER, POLL SHOWS', self-hosted NewsBank text PDF. National ALP/Liberal/National/Democrat/Other 43/41/8/3/5 and n=2,000 match the upgraded poll row. Sex rows print only ALP and Liberal/National; state rows add the Democrat share. No Other or undecided group residual is invented. National Other includes 3% Sir Joh Bjelke-Petersen. Sample mode is not stated in the article. Victoria is the only State with all mainland support described as 44–46 except NSW; no SA/WA/Tas figures are inferred."
+  },
+  {
+   "id": "newspoll-2019-pooled-analysis-27dec",
+   "pollster": "Newspoll",
+   "paper": "The Australian",
+   "published": "2019-12-27",
+   "page": 4,
+   "newsBankDocRef": "news/178150918A5FE240",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2019-12-27_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2019-12-27_page-4.pdf",
+   "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F178150918A5FE240&hitDocref=news%2F178150918A5FE240&val-base-0=poll&fld-base-0=alltext",
+   "analysisPublished": "2019-12-26 (retained follow-up identifies the primary analysis as published on Thursday)",
+   "fieldwork": "since November 2019; exact start/end dates not printed in the retained follow-up",
+   "dateStart": null,
+   "dateEnd": null,
+   "sample": "not printed in the retained follow-up",
+   "pool": "three surveys aggregated in Newspoll's 26 December 2019 demographic analysis; not another ordinary wave",
+   "method": "the follow-up says Newspoll changed methodology to online surveys in November 2019; no constituent-wave methods or sampling detail is inferred",
+   "question": "Selected first-preference cells from the pooled demographic analysis, not a reconstructed full table",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp"
+   ],
+   "overall": {
+    "alp": 34,
+    "lnp": 41
+   },
+   "expectedOverallSubtotal": 75,
+   "groups": {
+    "Men": [
+     32,
+     45
+    ],
+    "Women": [
+     35,
+     38
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men": 77,
+    "Women": 73
+   },
+   "groupQuotes": {
+    "Men": "menPrimary",
+    "Women": "womenPrimary"
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 49,
+     "lnp": 51
+    }
+   },
+   "priorComparisonOutOfPool": {
+    "period": "January–March 2019 (separate pre-election quarterly product)",
+    "Men": {
+     "alp": 40,
+     "lnp": 37,
+     "currentPoolLossOfAlpPoints": 8
+    },
+    "quoteId": "method"
+   },
+   "quotes": {
+    "pool": "The Newspoll analysis, published in The Australian on Thursday, used an aggregate of three surveys since November.",
+    "topline": "It showed the support of the major parties was largely unchanged since the election, with a two-party-preferred split of 51 per cent to 49 per cent in favour of the Coalition, while the government has an overall lead in primary support of 41 per cent to 34 per cent.",
+    "menPrimary": "The Hunter MP said it was essential Labor reframed its policies and messaging to recapture its traditional industrial base after a Newspoll analysis showed just 32 per cent of men supported Labor compared with 45 per cent who backed the Coalition. Support for Labor among men has sunk by eight percentage points since the beginning of the year.",
+    "womenPrimary": "Scott Morrison was able to win over blue-collar workers during the election by weaponising Labor's 50 per cent electric car target and taking advantage of Mr Shorten's ambivalence on the Adani mine. Mr Shorten, who wore a campaign T-shirt describing himself as “Chloe Shorten's husband”, unveiled a gender equality agenda during the campaign that included extra childcare subsidies, a wage top-up for childcare workers, easier ­access to abortion and more money to combat domestic violence — yet women favoured the ­Coalition by 38 per cent to 35 per cent in the Newspoll analysis.",
+    "incomeMajority": "The results showed a majority of voters in every household income bracket above $50,000 a year now support the Coalition.",
+    "method": "From January to March, Labor's male primary vote was 40 per cent compared with 37 per cent for the Coalition, according to Newspoll , which changed its methodology from telephone calls to online surveys last month."
+   },
+   "read": "Selected evidence only. The retained follow-up prints the pooled ALP/LNP total and female/male ALP/LNP cells but no exact pooled dates or n. Other parties, all other dimensions and every group-specific two-party pair remain ABSENT, not null-filled groups or residual estimates. Do not give Women the nationwide 2PP pair or invent a pair from the primaries. The Jan–Mar comparison belongs to the separate pre-election quarter, not this pool.",
+   "originalTablePending": "The original 26 December 2019 full analysis and its complete time/sample statement are not replaced or invented. Only this follow-up's verifiably printed cells are stored."
+  },
+  {
+   "id": "newspoll-2020-aug26-nov28-pool",
+   "pollster": "Newspoll",
+   "paper": "The Weekend Australian",
+   "published": "2020-12-26",
+   "page": 6,
+   "newsBankDocRef": "news/17F9A42D33CF4670",
+   "newsBankReceipt": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2020-12-26_page-6.receipt.json",
+   "pdf": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2020-12-26_page-6.pdf",
+   "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17F9A42D33CF4670&hitDocref=news%2F17F9A42D33CF4670&val-base-0=poll&fld-base-0=alltext",
+   "fieldwork": "26 Aug–28 Nov 2020",
+   "dateStart": "2020-08-26",
+   "dateEnd": "2020-11-28",
+   "sample": 8123,
+   "sampleEff": null,
+   "pool": "Newspoll's own 8,123-interview pooled reanalysis; not another ordinary poll wave and not the n=1,510 survey of 25–28 Nov 2020",
+   "method": "not stated in the retained article",
+   "question": "Selected first-preference cells and explicitly printed leads from a pooled demographic analysis; some two-party pairs, without fabricated table completion",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD"
+    ],
+    "religion": [
+     "Christian"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp"
+   ],
+   "overall": {
+    "alp": 35,
+    "lnp": 43
+   },
+   "expectedOverallSubtotal": 78,
+   "groups": {
+    "Men": [
+     34,
+     44
+    ],
+    "Women": [
+     36,
+     41
+    ],
+    "NSW": [
+     36,
+     44
+    ],
+    "VIC": [
+     39,
+     39
+    ],
+    "QLD": [
+     null,
+     null
+    ],
+    "Christian": [
+     31,
+     52
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men": 78,
+    "Women": 77,
+    "NSW": 80,
+    "VIC": 78,
+    "QLD": 0,
+    "Christian": 83
+   },
+   "groupQuotes": {
+    "Men": "menPrimary",
+    "Women": "womenPrimary",
+    "NSW": "nswPrimaryAndTwoParty",
+    "VIC": "victoriaPrimary",
+    "QLD": "qldLeadAndTwoParty",
+    "Christian": "christianPrimaryAndCohort"
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 49,
+     "lnp": 51
+    },
+    "NSW": {
+     "alp": 49,
+     "lnp": 51
+    },
+    "QLD": {
+     "alp": 43,
+     "lnp": 57
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "topline",
+    "NSW": "nswPrimaryAndTwoParty",
+    "QLD": "qldLeadAndTwoParty"
+   },
+   "printedLeads": {
+    "state": {
+     "QLD": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 16
+      },
+      "twoParty": {
+       "alp": 43,
+       "lnp": 57
+      }
+     },
+     "VIC": {
+      "twoPartyDirectionOnly": "Labor two-party lead helped by Greens preferences; no numeric pair printed"
+     },
+     "NSW_and_QLD_and_SA_and_WA": {
+      "directionOnly": "Labor trails the Coalition in these States; no numeric pair resolved from that direction"
+     }
+    },
+    "sex": {
+     "Women": {
+      "twoParty": {
+       "leader": "Labor",
+       "points": 2,
+       "note": "do not infer a 51/49 pair"
+      }
+     }
+    },
+    "age": {
+     "18-34": {
+      "directionOnly": "Coalition first-preference support has slipped in recent months"
+     },
+     "50-64": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 12
+      }
+     },
+     "65+": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 24
+      }
+     }
+    },
+    "education": {
+     "No tertiary": {
+      "directionOnly": "Labor trails Coalition; no numeric primary pair"
+     },
+     "TAFE or technical": {
+      "directionOnly": "Labor trails Coalition; no numeric primary pair"
+     },
+     "University": {
+      "directionOnly": "Labor trails Coalition in first preference; Labor performs slightly better on 2PP; no numeric pairs"
+     }
+    },
+    "income": {
+     "$50,000-$99,000": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 7
+      }
+     },
+     "$100,000-$149,000": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 11
+      }
+     },
+     "$150,000+": {
+      "firstPreference": {
+       "leader": "Coalition",
+       "points": 17
+      }
+     }
+    },
+    "religion": {
+     "Non-faith": {
+      "firstPreference": {
+       "leader": "Labor",
+       "points": 4
+      }
+     }
+    },
+    "language": {
+     "English at home": {
+      "directionOnly": "Coalition leads Labor; no pair printed"
+     },
+     "Language other than English at home": {
+      "directionOnly": "Coalition narrowly trails Labor; no pair printed"
+     }
+    }
+   },
+   "leadEvidenceIds": {
+    "state": "qldLeadAndTwoParty and victoriaPrimary and sample",
+    "sex": "womenPrimary",
+    "age": "youngerMorrison and ageLeads",
+    "education": "educationPrimaryDirection",
+    "income": "incomeLeads",
+    "religion": "christianPrimaryAndCohort",
+    "language": "languageDirection"
+   },
+   "subgroupSamples": {
+    "Christian": 3771
+   },
+   "quotes": {
+    "pool": "Conducted for The Weekend Australian, the analysis breaks down surveys conducted between August 26 and November 28 based on state, gender, education, ­income and religion.",
+    "sample": "The Newspoll analysis, which breaks down 8123 interviews, shows Labor trailing the Coalition in NSW, Queensland, South Australia and Western Australia.",
+    "topline": "While the Coalition leads Labor on a two-party-preferred split of 51 to 49 per cent, the government commands a primary vote of 43 per cent to Labor's 35 per cent and Scott Morrison has maintained personal popularity spikes recorded during the pandemic.",
+    "menPrimary": "Between August and November, Australian men backed the Coalition over Labor 44 to 34 per cent on primary vote.",
+    "womenPrimary": "The data shows Mr Albanese is failing to convince Australian women, with female voters supporting the Coalition 41 to 36 per cent on primary votes. But on a two-party-preferred basis when preferences of minor parties are tallied, Labor holds a two-point advantage.",
+    "nswPrimaryAndTwoParty": "The Coalition has also gained ground in Mr Albanese's home state of NSW, holding a 44 to 36 per cent primary vote lead and moving ahead 51 to 49 per cent after preference flows.",
+    "victoriaPrimary": "The major parties are locked at 39 per cent primary vote in Victoria, with Labor claiming a two-party-preferred lead helped by Greens preferences.",
+    "qldLeadAndTwoParty": "Queensland Premier Annastacia Palaszczuk's success in the ­October state election, assisted by the collapse in voter support for One Nation, has not been replicated at a federal level. Labor trails the Coalition in Queensland by 16 points on primary vote and 57 to 43 per cent after preferences.",
+    "youngerMorrison": "The Newspoll analysis shows the Coalition's primary vote among Australians aged 18-34 has slipped in recent months. But support among younger voters for Mr Morrison's performance remains high at 56 per cent.",
+    "ageLeads": "Ahead of the JobKeeper wage subsidy ending in March and amid ongoing economic and health crises, voters aged 35 and over strongly back the Coalition and Mr Morrison. Among voters aged 50-64 and over 65, the Coalition leads Labor by 12 and 24 points.",
+    "educationPrimaryDirection": "But looking at voter sentiment by education level, including Australians without any tertiary qualifications and those with TAFE or technical qualifications and university degrees, Labor trailed the Coalition across all categories.",
+    "educationTwoPartyDirection": "While Labor performed slightly better among university-­educated voters on a two-party-preferred basis, this was linked with lower levels of support for One Nation and a higher Greens primary vote.",
+    "incomeLeads": "Mr Morrison, who has improved the Coalition's standing among households with less than $50,000 income, compared with last year's December quarterly analysis, holds significant primary vote leads among Australians earning more than $50,000. Labor trails the Coalition by seven points in the $50,000-$99,000 category, 11 points among households with incomes of between $100,000 and $149,000 and 17 points in the $150,000-and-over bracket.",
+    "christianPrimaryAndCohort": "Of the 3771 voters who identified as Christian, the Coalition leads Labor 52 to 31 per cent on primary vote. Labor holds a four-point lead among non-faith voters.",
+    "languageDirection": "While the Coalition leads in all polling categories for English-speaking voters, the government narrowly trailed Labor in voter support among Australians who speak other languages at home."
+   },
+   "read": "Selected cells and margins only; do not interpret null ALP/LNP as 0% vote or complete any group from a partner-nation total. Only explicitly printed primaries are included in groups. QLD has a printed lead and 2PP pair but no primary pair, so its primary subtotal is 0 (no cells printed), NOT zero votes. Age, education, income, non-faith and language remain out of groups because only directions or margins are supplied. Additional group-level leader questions sit in pooledLeadershipTables, with no substitute sample or double-counting as a fresh wave.",
+   "originalTablePending": "Full two-party partners, complete distributions and other dimensions remain unprinted here; no original full table is manufactured to fill them. The retained receipt/pdf is a text rendition, not the original pollster table."
+  },
+  {
+   "id": "newspoll-2002-q1-capital-rest-pool",
+   "pollster": "Newspoll",
+   "paper": "The Weekend Australian",
+   "published": "2002-04-06",
+   "page": 28,
+   "newsBankDocRef": "news/0FC4BBFCB6D71F56",
+   "newsBankReceipt": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2002-04-06_page-28.receipt.json",
+   "pdf": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2002-04-06_page-28.pdf",
+   "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBFCB6D71F56&hitDocref=news%2F0FC4BBFCB6D71F56&val-base-0=poll&fld-base-0=alltext",
+   "title": "Weekend Australian Newspoll",
+   "author": "Ian Henderson",
+   "fieldwork": "Q1 2002 (the article's 'first three months of 2002'); exact individual-wave fieldwork starts/ends are not supplied",
+   "dateStart": null,
+   "dateEnd": null,
+   "sample": 5735,
+   "pool": "Newspoll's pooled reanalysis of 5,735 interviews, not a new ordinary national vote wave and distinct from the final Q1 component waves",
+   "method": "telephone interviews among randomly selected voters",
+   "question": "Question 1: Who do you think would make the better PM? Question 2: Who would you vote for? Five-mainland-capital-cities versus rest-of-mainland-Australia primaries and preferred prime minister.",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "dims": {
+    "region": [
+     "Five mainland capital cities",
+     "Rest of mainland Australia"
+    ]
+   },
+   "parties": [
+    "coalition",
+    "alp"
+   ],
+   "overall": {
+    "coalition": null,
+    "alp": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "Five mainland capital cities": [
+     42,
+     38
+    ],
+    "Rest of mainland Australia": [
+     47,
+     34
+    ]
+   },
+   "expectedGroupTotals": {
+    "Five mainland capital cities": 80,
+    "Rest of mainland Australia": 81
+   },
+   "preferredPM": {
+    "question": "Who do you think would make the better PM?",
+    "leaders": [
+     "Howard",
+     "Crean"
+    ],
+    "groups": {
+     "Five mainland capital cities": [
+      51,
+      23
+     ],
+     "Rest of mainland Australia": [
+      56,
+      21
+     ]
+    },
+    "residualUncommitted": null
+   },
+   "priorComparison": {
+    "basis": "last November (the government's 2001 election return), printed beside the Q1-2002 cells; not an independent Newspoll wave in this record",
+    "coalition": {
+     "Five mainland capital cities": 41.9,
+     "Rest of mainland Australia": 44.8
+    },
+    "alp": {
+     "Five mainland capital cities": 40.4,
+     "Rest of mainland Australia": "virtually unchanged; no exact November figure printed"
+    }
+   },
+   "subgroupSamples": null,
+   "quotes": {
+    "capitalCoalition": "Last November, 41.9 per cent of voters in the five capitals backed the Government's return. The comparable figure during the first three months of 2002 is almost unchanged at 42 per cent. Elsewhere, the overall figure was 44.8 per cent last November; that has jumped to 47 per cent.",
+    "capitalLabor": "Support for the ALP in the five capitals was 40.4 per cent and is now just 38 per cent. In the rest of mainland Australia, support for Labor has been virtually unchanged at 34 per cent.",
+    "capitalPreferredPM": "In the better prime minister stakes, Howard versus Simon Crean is a 56 per cent to 21 per cent contest in the hinterland, but a marginally closer 51 per cent to 23 per cent contest in the main cities.",
+    "sample": "* The latest survey is based on reanalysis of 5735 telephone interviews among randomly selected voters."
+   },
+   "read": "Q1 pooled group evidence only. Capitals: Coalition 42 / ALP 38, preferred PM Howard 51 / Crean 23. Rest of mainland: Coalition 47 / ALP 34, preferred PM Howard 56 / Crean 21. No national topline, minor-party group shares, 2PP, per-group n or uncommitted group share is inferred. The November comparison figures are retained as comparisons, not a duplicate vote wave."
+  },
+  {
+   "id": "saulwick-1988-03",
+   "pollster": "Saulwick",
+   "paper": "Sydney Morning Herald",
+   "published": "1988-03-12",
+   "page": 7,
+   "newsBankDocRef": "news/11BCF379362E9330",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+   "fieldwork": "7–9 March 1988",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "National federal House voting intention; no undecided or published 2PP is printed",
+   "dims": {
+    "state": [
+     "NSW",
+     "Victoria"
+    ],
+    "city": [
+     "Sydney",
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "liberal",
+    "national",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 38,
+    "liberal": 35,
+    "national": 8,
+    "democrat": 10,
+    "other": 8
+   },
+   "groups": {
+    "NSW": [
+     37,
+     36,
+     7,
+     null,
+     null
+    ],
+    "Victoria": [
+     41,
+     34,
+     null,
+     null,
+     null
+    ],
+    "Sydney": [
+     39,
+     42,
+     null,
+     null,
+     null
+    ],
+    "Melbourne": [
+     41,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "printedQualifiers": {
+    "Sydney": {
+     "National": "about 2 per cent; not an exact 2"
+    }
+   },
+   "expectedGroupTotals": {
+    "NSW": 80,
+    "Victoria": 75,
+    "Sydney": 81,
+    "Melbourne": 41
+   },
+   "evidenceScope": "bounded-historical-evidence-only",
+   "read": "Current-wave cells only. Comparison figures a month earlier are not new waves. No National/Democrat/Other splits are inferred where not printed. Sydney National is only about 2, so it stays null. The 25–54 and 40+ age findings are qualitative and have no fabricated numeric cells."
+  },
+  {
+   "id": "saulwick-1990-02",
+   "pollster": "Saulwick",
+   "paper": "Sydney Morning Herald",
+   "published": "1990-02-09",
+   "page": 4,
+   "newsBankDocRef": "news/11BCECE78C807C38",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+   "fieldwork": "5 and 7 February 1990",
+   "sample": 1000,
+   "method": "telephone",
+   "question": "Allocated national House voting intention; about 3% without a first preference distributed by intended support",
+   "dims": {
+    "sex": [
+     "Women"
+    ],
+    "city": [
+     "Melbourne"
+    ]
+   },
+   "parties": [
+    "alp",
+    "coalition",
+    "democrat",
+    "other"
+   ],
+   "overall": {
+    "alp": 40,
+    "coalition": 37,
+    "democrat": 13,
+    "other": null
+   },
+   "groups": {
+    "Women": [
+     38,
+     null,
+     12,
+     null
+    ],
+    "Melbourne": [
+     34,
+     40,
+     18,
+     7
+    ]
+   },
+   "expectedGroupTotals": {
+    "national": 90,
+    "Women": 50,
+    "Melbourne": 99
+   },
+   "evidenceScope": "bounded-historical-evidence-only",
+   "read": "Only current-wave values, no previous-month synthesis. National Other is unprinted and stays null: do not derive 23−13 as ten. No male split exists. Melbourne sums 99 as printed; do not normalise or invent a residual."
+  },
+  {
+   "id": "ipsos-2015-05-16-sex-two-party-and-leadership",
+   "pollster": "Ipsos",
+   "paper": "Australian Financial Review",
+   "published": "2015-05-18",
+   "newsBankDocRef": "news/18B128FAC6F28C98",
+   "newsBankReceipt": "historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Ipsos_AFR_2015-05-18_page-1.pdf",
+   "title": "Budget's sugar hit lifts Coalition back to 50:50",
+   "fieldwork": "14–16 May 2015",
+   "sample": 1403,
+   "method": "telephone",
+   "sampleMethodBasis": "both printed in the article; existing history is not overwritten",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "partial subgroup evidence only; do not pool as a complete demographic table",
+   "question": "Two-party share by sex and national preferred PM; no complete sex-by-party first-preference table",
+   "overall": {
+    "coalition2pp": 50,
+    "alp2pp": 50
+   },
+   "twoPartyBySex": {
+    "Coalition": {
+     "Men": 52,
+     "Women": 48
+    },
+    "Labor": {
+     "Men": 48,
+     "Women": 52
+    }
+   },
+   "overallPpm": {
+    "Tony Abbott": 44,
+    "Bill Shorten": 39,
+    "uncommitted": null
+   },
+   "overallApproval": {
+    "Tony Abbott": {
+     "approve": 42,
+     "disapprove": 50
+    },
+    "Bill Shorten": {
+     "approve": 41,
+     "disapprove": 45
+    },
+    "uncommitted": null
+   },
+   "quotes": [
+    "The poll shows the Coalition and Labor are now tied at 50 per cent apiece on a two-party-preferred basis",
+    "The Coalition led 52-48 among male voters on a two-party basis but trailed 48-52 among women",
+    "Mr Abbott leads by 44 per cent, an increase of 6 points in a month, to Mr Shorten's 39 points"
+   ],
+   "gaps": [
+    "No sex-specific primary party shares or uncommitted shares are printed, so none are inferred."
+   ],
+   "page": 1
+  },
+  {
+   "id": "ipsos-2015-10-17-leadership-and-primary-sex-splits",
+   "pollster": "Ipsos",
+   "paper": "The Age",
+   "published": "2015-10-20",
+   "newsBankDocRef": "news/15894288EC601B80",
+   "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2015-10-20_page-4.pdf",
+   "title": "Turnbull shows his pulling power with female voters",
+   "fieldwork": "the October Fairfax-Ipsos wave, printed without exact dates in this article",
+   "sample": null,
+   "method": null,
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "individual source-derived subgroup figures only; complete crosstab absent",
+   "question": "Preferred PM, performance approval and Coalition primary by sex for October; separately labelled August comparisons",
+   "october": {
+    "preferredPmBySex": {
+     "Malcolm Turnbull": {
+      "Men": 66,
+      "Women": 68
+     },
+     "Bill Shorten": {
+      "Men": null,
+      "Women": null
+     }
+    },
+    "turnbullApprovalBySex": {
+     "Men": 68,
+     "Women": 68
+    },
+    "coalitionPrimaryBySex": {
+     "Men": 46,
+     "Women": 45
+    }
+   },
+   "augustComparison": {
+    "preferredPmAbbottBySex": {
+     "Men": 44,
+     "Women": 34
+    },
+    "abbottApprovalBySex": {
+     "Men": 40,
+     "Women": 31
+    },
+    "coalitionPrimaryWomen": 36,
+    "coalitionTwoPartyBySex": {
+     "Men": 48,
+     "Women": 41
+    }
+   },
+   "gaps": [
+    "Shorten's sex-specific preferred-PM shares are not printed.",
+    "No full party primary/approval table by sex, n or interview mode is printed. No residual is inferred."
+   ],
+   "quotes": [
+    "More women than men (68 per cent to 66 per cent) chose Mr Turnbull as their preferred prime minister over Bill Shorten",
+    "45 per cent of women said they would give their primary vote to the Coalition compared with 46 per cent of men",
+    "In two party-preferred terms, 48 per cent of men backed the Coalition in August, compared with 41 per cent of women"
+   ],
+   "page": 4
+  },
+  {
+   "id": "newspoll-2015-q3-leadership-and-state-two-party",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2015-09-29",
+   "newsBankDocRef": "news/158273FBF8910888",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2015-09-29_page-2.pdf",
+   "title": "Newspoll: where Abbott lost his way",
+   "fieldwork": "July to mid-September 2015 (printed interval; exact start/end not inferred)",
+   "sample": 8357,
+   "method": null,
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "supplementary source only; official Newspoll pooled-primary PDF remains the primary evidence for primary demographics",
+   "question": "State two-party splits plus state/sex leader-satisfaction and preferred-PM directions from an end-of-Abott-era pooled analysis; not complete national subgroup vote tables",
+   "stateTwoParty": {
+    "Victoria": {
+     "alp": 57,
+     "coalition": 43
+    },
+    "South Australia": {
+     "alp": 54,
+     "coalition": 46
+    },
+    "Western Australia": {
+     "alp": 54,
+     "coalition": 46
+    },
+    "Queensland": {
+     "alp": 53,
+     "coalition": 47
+    },
+    "NSW": {
+     "alp": 51,
+     "coalition": 49
+    }
+   },
+   "abbottNetSatisfaction": {
+    "South Australia": -41,
+    "Western Australia": -39,
+    "NSW": -21,
+    "Men": -24,
+    "Women": -34,
+    "otherStates": null
+   },
+   "shortenNetSatisfaction": {
+    "South Australia": -22,
+    "Western Australia": -30,
+    "otherStatesAndSex": null
+   },
+   "printedRanges": {
+    "Abbott satisfaction": [
+     27,
+     36
+    ],
+    "Shorten satisfaction": [
+     28,
+     32
+    ],
+    "Shorten disapproval": "above 50 in every state"
+   },
+   "otherPrintedPoints": {
+    "Abbott disapproval, South Australia": 68
+   },
+   "preferredPmDirections": {
+    "Abbott": "NSW, Queensland, WA, men, 50+",
+    "Shorten": "Victoria, South Australia, women, under-50s"
+   },
+   "quotes": [
+    "Newspoll surveys of 8357 voters from July to mid-September",
+    "South Australia and Western Australia both had Labor ahead 54-46 per cent",
+    "Among men it was minus 24 points and with women it was minus 34 points"
+   ],
+   "gaps": [
+    "No numeric preferred-PM values are assigned to directional subgroups.",
+    "Ranges are not allocated to single cells and no interviews mode or complete subgroup party totals are inferred.",
+    "The source date field is a publication date, not the pooled period end key, which remains in group-history-waves."
+   ],
+   "page": 2
+  },
+  {
+   "id": "newspoll-2021-two-poll-sex-pool",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2021-03-15",
+   "page": "none (Web Edition; no numbered page)",
+   "newsBankDocRef": "news/181406942CFAD0F8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-03-15_page-none.pdf",
+   "title": "Newspoll: No gender bias in Coalition slump",
+   "fieldwork": "two polls aggregated for the March analysis; exact pooled start/end not printed in the retained article",
+   "dateStart": null,
+   "dateEnd": null,
+   "sample": null,
+   "uncommitted": 7,
+   "pool": "two polls pooled for the 15 March analysis, not an ordinary 13 March national wave; do not infer constituent membership or fieldwork from adjacent ordinary waves",
+   "question": "Selected printed ALP/Coalition primary cells by sex; no complete primary table or subgroup two-party data",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "method": null,
+   "sampleEff": null,
+   "dims": {
+    "sex": [
+     "Men",
+     "Women"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "Men": [
+     37,
+     42
+    ],
+    "Women": [
+     38,
+     39
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men": 79,
+    "Women": 77
+   },
+   "groupQuotes": {
+    "Men": [
+     "sexLabor",
+     "sexCoalition"
+    ],
+    "Women": [
+     "sexLabor",
+     "sexCoalition"
+    ]
+   },
+   "twoParty": {},
+   "quotes": {
+    "sexCoalition": "The analysis shows that popular support for the Coalition among male voters had fallen from 44 per cent to 42 per cent while support from women voters had fallen from 41 per cent to 39 per cent.",
+    "sexLabor": "Support for Labor among men rose from 34 per cent to 37 per cent while its share of women voters rose from 36 per cent to 38 per cent when comparing aggregated data.",
+    "undecided": "The analysis does not include the 7 per cent of uncommitted voters.",
+    "pool": "The Newspoll analysis used aggregated data of the two polls conducted since former Liberal staffer Brittany Higgins's allegations that she had been raped by a colleague in then defence industry minister Linda Reynolds's office in 2019 and the more historical recent rape allegations levelled against Attorney-General Christian Porter, which he has denied."
+   },
+   "gaps": [
+    "Exact pooled fieldwork, interview n, national primary total, Greens, One Nation, other-party cells and subgroup two-party pairs are not printed, so they remain null or absent.",
+    "The printed uncommitted share of 7 per cent is recorded, not used to complete a cohort to 100.",
+    "The ordinary 13 March total and leader values are never recopied into this separate pooled identity."
+   ]
+  },
+  {
+   "id": "newspoll-2021-q1-pooled-demographics",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2021-04-05",
+   "page": "none (Web Edition; no numbered page)",
+   "newsBankDocRef": "news/181AF21EB2C03BB8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-04-05_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-04-05_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-04-05_page-none.pdf",
+   "title": "Newspoll: Coalition in election peril after hit in resources states",
+   "fieldwork": "four Newspolls conducted over the first quarter of 2021; exact pooled start and end are not printed",
+   "dateStart": null,
+   "dateEnd": null,
+   "sample": 6035,
+   "pool": "four-poll first-quarter aggregate, distinct from the ordinary 27 March wave and its own sample and leadership values",
+   "question": "Printed primary shares by state, sex and income; no exact subgroup interview counts are inferred",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "method": null,
+   "sampleEff": null,
+   "dims": {
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD",
+     "SA",
+     "WA"
+    ],
+    "sex": [
+     "Men",
+     "Women"
+    ],
+    "income": [
+     "$50,000–$99,000",
+     "$100,000–$149,000"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "NSW": [
+     36,
+     42,
+     null,
+     null,
+     null
+    ],
+    "VIC": [
+     39,
+     40,
+     10,
+     null,
+     null
+    ],
+    "QLD": [
+     35,
+     42,
+     10,
+     8,
+     null
+    ],
+    "SA": [
+     41,
+     38,
+     null,
+     null,
+     null
+    ],
+    "WA": [
+     42,
+     40,
+     10,
+     4,
+     null
+    ],
+    "Men": [
+     null,
+     41,
+     null,
+     null,
+     null
+    ],
+    "Women": [
+     null,
+     41,
+     null,
+     null,
+     null
+    ],
+    "$50,000–$99,000": [
+     39,
+     40,
+     null,
+     null,
+     null
+    ],
+    "$100,000–$149,000": [
+     37,
+     40,
+     null,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "NSW": 78,
+    "VIC": 89,
+    "QLD": 95,
+    "SA": 79,
+    "WA": 96,
+    "Men": 41,
+    "Women": 41,
+    "$50,000–$99,000": 79,
+    "$100,000–$149,000": 77
+   },
+   "groupQuotes": {
+    "NSW": [
+     "nsw"
+    ],
+    "VIC": [
+     "vic",
+     "minors"
+    ],
+    "QLD": [
+     "qld",
+     "minors"
+    ],
+    "SA": [
+     "sa"
+    ],
+    "WA": [
+     "wa",
+     "waOneNation",
+     "minors"
+    ],
+    "Men": [
+     "sex"
+    ],
+    "Women": [
+     "sex"
+    ],
+    "$50,000–$99,000": [
+     "income"
+    ],
+    "$100,000–$149,000": [
+     "income"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 51,
+     "lnp": 49
+    },
+    "NSW": {
+     "alp": 50,
+     "lnp": 50
+    },
+    "VIC": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "QLD": {
+     "alp": 47,
+     "lnp": 53
+    },
+    "SA": {
+     "alp": 55,
+     "lnp": 45
+    },
+    "WA": {
+     "alp": 53,
+     "lnp": 47
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "overallTwoParty",
+    "NSW": "nsw",
+    "VIC": "vic",
+    "QLD": "qld",
+    "SA": "sa",
+    "WA": "wa"
+   },
+   "incomeGroups": {
+    "$50,000–$99,000": {
+     "alp": 39,
+     "lnp": 40,
+     "grn": null,
+     "onp": null,
+     "oth": null,
+     "quoteId": "income"
+    },
+    "$100,000–$149,000": {
+     "alp": 37,
+     "lnp": 40,
+     "grn": null,
+     "onp": null,
+     "oth": null,
+     "quoteId": "income"
+    }
+   },
+   "quotes": {
+    "sample": "The analysis was based on an aggregate of the past four Newspolls conducted over the first quarter of 2021 based on a sample size of 6035 interviews. Smaller sample sizes in South Australia and Western Australia resulted in a larger margin of error in those states of plus or minus 4.3 per cent.",
+    "overallTwoParty": "On a two-party-preferred basis, the Coalition now trails Labor 49-51 per cent averaged over the past four Newspolls compared with a lead of 51-49 in the December analysis , which covered polls from late August to the end of November.",
+    "wa": "The federal Labor vote surged from 32 per cent in the December analysis to 42 per cent in the latest quarterly analysis , while the Coalition dropped from 43 per cent to 40 per cent. This produced a 12-percentage-point turnaround in the two-party-preferred vote from 53-47 in the Coalition's favour in December to favour Labor 53-47 now.",
+    "waOneNation": "The shift in the two-party-preferred vote appears to have been aided by a collapse in support for One Nation from 7 per cent at the 2019 federal election to 4 per cent.",
+    "qld": "In Queensland, Labor's averaged primary vote rose from 29 per cent in the December analysis to 35 per cent in the latest survey while the Coalition dropped from 45 per cent to 42 per cent resulting in an eight point turnaround in the two-party-preferred vote with the LNP ahead 53-47, down from 57-43 in December.",
+    "minors": "The analysis also showed a fall in support across the minor parties. The Greens fell in every state other than NSW and SA, dropping four points to 10 per cent in Victoria and three points in WA to 10 per cent. The minor party also fell two points in Queensland to 10 per cent. Pauline Hanson's One Nation also fell a point in Queensland to 8 per cent, with its largest fall in WA where it was reduced from 7 per cent to 4 per cent.",
+    "vic": "The only improvement for the Coalition in the two-party-preferred vote was in Victoria where Labor's lead of 55-45 in the December analysis fell to 53-47. The Coalition improved a point on primary vote to 40 per cent against Labor's unchanged 39 per cent, while there was a large fall in support for the Greens from 14 per cent to 10 per cent.",
+    "sa": "The worst state for the federal Coalition is now South Australia, where Liberal Premier Steven Marshall is tipped to lose the state election due early next year. The Coalition's primary support fell six points to 38 per cent and federal Labor's vote rose five points to 41 per cent. The opposition now leads 55-45 on a two-party-preferred split. Liberal-held Boothby, on a margin of just 1.4 per cent, would almost certainly be lost if an election were held now.",
+    "nsw": "In NSW, the Coalition dropped two points to a primary vote of 42 per cent with Labor flat at 36 per cent, producing a deadlocked 50-50 two-party-preferred vote.",
+    "sex": "The male primary vote fell from 44 per cent in December to 41 per cent. Female voters remained stable at 41 per cent.",
+    "income": "Support among voters in households with incomes between $50,000 and $99,000 swung three points to Labor — to 39 per cent — and three points against the Coalition to 40 per cent. Similarly, those with household incomes of between $100,000 and $149,000 rose three points in favour of Labor to 37 per cent while the Coalition lost points to 40 per cent among this key demographic."
+   },
+   "pooledLeadershipNote": "Pooled Morrison 61/34 approval and preferred-PM 58/28, plus Albanese net −3 and WA approval 21, remain pooled evidence only; they do not replace ordinary 27 March leader values (approval 55/40, preferred PM 52/32).",
+   "gaps": [
+    "Exact pooled dates, national primary total, party shares outside printed groups, subgroup interview counts and interview mode are not printed.",
+    "No residual or 100-point completion is used. The incomplete cohort totals are the printed-cell subtotals, not vote totals.",
+    "Pooled leadership remains out of ordinary cycleApproval; no new ordinary leadership wave is created."
+   ]
+  },
+  {
+   "id": "newspoll-2021-q4-pooled-demographics",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2021-12-26",
+   "page": "none (Web Edition; no numbered page)",
+   "newsBankDocRef": "news/1872420D13D291D8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-12-26_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-12-26_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-12-26_page-none.pdf",
+   "title": "Newspoll shows support for minor parties back to pre-pandemic levels",
+   "fieldwork": "29 September–4 December 2021",
+   "dateStart": "2021-09-29",
+   "dateEnd": "2021-12-04",
+   "sample": null,
+   "pool": "29 September–4 December quarterly analysis published 26 December; not the ordinary 4 December wave, whose own sample and leader measures stay separate",
+   "question": "Printed national-other category plus state primary and two-party cells; not a complete demographic or leadership table",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "method": null,
+   "sampleEff": null,
+   "dims": {
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD",
+     "SA"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": 12
+   },
+   "expectedOverallSubtotal": 12,
+   "groups": {
+    "NSW": [
+     null,
+     37,
+     null,
+     null,
+     13
+    ],
+    "VIC": [
+     40,
+     35,
+     10,
+     null,
+     15
+    ],
+    "QLD": [
+     31,
+     40,
+     11,
+     9,
+     9
+    ],
+    "SA": [
+     null,
+     36,
+     13,
+     null,
+     14
+    ]
+   },
+   "expectedGroupTotals": {
+    "NSW": 50,
+    "VIC": 100,
+    "QLD": 100,
+    "SA": 63
+   },
+   "groupQuotes": {
+    "NSW": [
+     "nsw",
+     "others"
+    ],
+    "VIC": [
+     "vicOthers",
+     "vicCoalition"
+    ],
+    "QLD": [
+     "qldLabor",
+     "qldCoalition",
+     "qldMinors"
+    ],
+    "SA": [
+     "others",
+     "saCoalition",
+     "saGreens"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "NSW": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "VIC": {
+     "alp": 56,
+     "lnp": 44
+    },
+    "QLD": {
+     "alp": 46,
+     "lnp": 54
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "topline",
+    "NSW": "nsw",
+    "VIC": "vicCoalition",
+    "QLD": "qldTwoParty"
+   },
+   "quotes": {
+    "topline": "The analysis of Newspoll surveys conducted between September 29 and December 4 has Labor leading the Coalition on a two-party-preferred basis of 53-47. This is unchanged on the previous quarterly analysis .",
+    "nationalOthers": "An exclusive Newspoll demographic analysis reveals support for the minor parties categorised as \"others\" – not including the Greens and Pauline Hanson's One Nation – has jumped from 10 per cent in the September quarter to 12 per cent in the December quarter, on par with the 11.8 per cent of the vote they won in 2019.",
+    "qldLabor": "The total vote in Queensland for all parties other than the two majors has reached 29 per cent – almost level with Labor's primary vote, which has fallen two points to 31 per cent. It marks a rise of four points over the past three months.",
+    "qldCoalition": "The LNP has also lost ground to minor parties, with its primary vote falling two points to 40 per cent.",
+    "qldMinors": "But Queensland still remains the Coalition's strongest state. The Greens have lifted two points to 11 per cent in Queensland – now ahead of the party's vote in Victoria – with One Nation lifting a point to 9 per cent and \"others\", which includes UAP, also up a point to 9 per cent.",
+    "qldTwoParty": "For the Coalition, which needs to hold its ground in Queensland if it is to be re-elected, the shift in support to predominantly right-wing minor parties has seen the two-party-preferred lead of 55-45 in September, drop back to 54-46.",
+    "vicOthers": "In Victoria, a four-point rise in support for other minor parties and predominantly left-wing independents to 15 per cent has come at the expense of Labor, which has fallen two points to 40 per cent, and the Greens, who also lost two points and have sunk to 10 per cent in their traditionally strongest state.",
+    "vicCoalition": "The Coalition, however, remains on an unchanged low primary vote of 35 per cent, with Labor leading 56-44 on a two-party-preferred basis.",
+    "others": "Support for \"others\" rose four points in South Australia to 14 per cent, and two points in NSW to 13 per cent.",
+    "saCoalition": "South Australia also saw the largest primary vote fall for the Coalition, which dropped four points to 36 per cent during a period that included the announcement of the AUKUS nuclear submarine deal, which cast doubt on the future of defence industry jobs in the state.",
+    "saGreens": "The Greens also rose two points to 13 per cent, making it the minor left-wing party's strongest state.",
+    "nsw": "In NSW the Coalition also lost ground with a two-point fall in popular support to 37 per cent. Labor has extended its two-party preferred lead by two points to 53-47."
+   },
+   "pooledLeadershipNote": "The quarter's pooled preferred-PM pair Morrison 47 / Albanese 35 and net approval −6 / −10 stay out of ordinary cycleApproval. The ordinary 4 December wave retains 45 / 36 preferred PM and −8 / −6 net approval.",
+   "gaps": [
+    "Pooled sample and interview mode are unprinted and remain null. Age, education, working-status, WA and unquoted state primary cells are not inferred.",
+    "VIC ONP, SA ALP, SA ONP, SA two-party, national ALP/LNP/GRN/ONP and all other unprinted cells remain null, not residuals from 100.",
+    "Pooled leader measures and seat projections are not converted into ordinary wave records."
+   ]
+  },
+  {
+   "id": "newspoll-2023-q1-pooled-two-party-and-prose-variants",
+   "newsBankDocRef": "news/190E815A59A429C8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "sampleEff": null,
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Newspoll: Libs' broken heartland as ALP moves in",
+   "method": null,
+   "sample": 4756,
+   "subgroupSamples": null,
+   "published": "2023-04-14",
+   "fieldwork": "1 February–3 April 2023",
+   "dateStart": "2023-02-01",
+   "dateEnd": "2023-04-03",
+   "pool": "quarterly aggregate of ordinary Newspolls; no additional ordinary wave is created",
+   "question": "Selected directly printed primary and ALP-v-Coalition two-party cells; not a reconstructed table",
+   "dims": {
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD",
+     "SA",
+     "WA"
+    ],
+    "gender": [
+     "Men"
+    ],
+    "age": [
+     "18–34"
+    ],
+    "housing": [
+     "Own outright",
+     "Mortgage"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "NSW": [
+     38,
+     35,
+     null,
+     null,
+     null
+    ],
+    "VIC": [
+     41,
+     33,
+     null,
+     null,
+     null
+    ],
+    "QLD": [
+     33,
+     39,
+     null,
+     null,
+     null
+    ],
+    "SA": [
+     38,
+     35,
+     null,
+     null,
+     null
+    ],
+    "WA": [
+     40,
+     33,
+     null,
+     null,
+     null
+    ],
+    "Men": [
+     39,
+     36,
+     null,
+     null,
+     null
+    ],
+    "18–34": [
+     43,
+     21,
+     24,
+     null,
+     null
+    ],
+    "Own outright": [
+     31,
+     46,
+     null,
+     null,
+     null
+    ],
+    "Mortgage": [
+     41,
+     33,
+     null,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "NSW": 73,
+    "VIC": 74,
+    "QLD": 72,
+    "SA": 73,
+    "WA": 73,
+    "Men": 75,
+    "18–34": 88,
+    "Own outright": 77,
+    "Mortgage": 74
+   },
+   "groupQuotes": {
+    "NSW": [
+     "nsw"
+    ],
+    "VIC": [
+     "vic"
+    ],
+    "QLD": [
+     "qld"
+    ],
+    "SA": [
+     "sa"
+    ],
+    "WA": [
+     "otherStates"
+    ],
+    "Men": [
+     "menConflict"
+    ],
+    "18–34": [
+     "youngPrimary",
+     "youngGrn",
+     "youngAlp"
+    ],
+    "Own outright": [
+     "housing"
+    ],
+    "Mortgage": [
+     "mortgage"
+    ]
+   },
+   "twoParty": {
+    "18–34": {
+     "alp": 69,
+     "lnp": 31
+    },
+    "Mortgage": {
+     "alp": 56,
+     "lnp": 44
+    },
+    "VIC": {
+     "alp": 58,
+     "lnp": 42
+    }
+   },
+   "twoPartyQuotes": {
+    "18–34": "youngTpp",
+    "Mortgage": "mortgageTpp",
+    "VIC": "vicTpp"
+   },
+   "quotes": {
+    "housing": "While homeowners without a mortgage favoured the Coalition 46 per cent to 31 per cent, those still paying off their homes were now strongly backing Labor.",
+    "mortgage": "Among those voters identifying as having a mortgage, 41 per cent say they would vote Labor ahead of 33 per cent supporting the Coalition.",
+    "mortgageTpp": "This gives Labor a 56-44 per cent two-party-preferred vote lead over the Coalition among these voters.",
+    "youngTpp": "But it is among younger voters that the contrast is now at its most stark, with Labor leading 69-31 per cent on a two-party-preferred basis in a demographic that makes up more than a quarter of all voters.",
+    "youngPrimary": "The primary vote for the Liberal-Nationals among 18 to 34-year-olds has fallen three points over the past six months, with only 21 per cent now saying they supported the conservative Coalition parties.",
+    "youngGrn": "The primary vote for the Greens among this group is at 24 per cent by comparison, marking the first time in Newspoll analysis that the minor left-wing party is ahead of the Coalition.",
+    "youngAlp": "At the same time, Labor has increased its dominance among this group of voters since the election, with a primary vote of 43 per cent – more than double that of the Coalition.",
+    "vic": "The demographic and state-by-state breakdown, contained in a quarterly analysis of Newspoll surveys conducted since the beginning of the year, shows that Victoria remains the key problem state for the Coalition, with Labor now leading by an eight-point primary vote margin, 41 per cent to 33 per cent.",
+    "vicTpp": "On a two-party-preferred basis, this equates to a 58-42 lead for Labor in Victoria, assisted by preferences from the Greens and low voter support for right-wing minor parties.",
+    "otherStates": "After Victoria, the Coalition's second problem state is Western Australia where Labor has also made up ground since the last election, with a two-point widening of the primary vote gap to seven points: 40 per cent Labor, 33 per cent Coalition.",
+    "qld": "The Coalition has also gone backwards in Queensland, although it remains the opposition's strongest state and the only one in which the Coalition still holds a lead over Labor at 39 per cent to 33 per cent.",
+    "sa": "The only mainland state where Labor lost support was in South Australia where its primary vote dropped from 40 per cent to 38 per cent, with the Coalition remaining steady on 35 per cent.",
+    "nsw": "The electoral landscape remained unchanged in NSW where Labor holds a three-point primary vote margin of 38 per cent to 35 per cent.",
+    "menConflict": "The gender gap has become less apparent since the defeat of the Morrison government with Labor leading the Coalition by only two points when it comes to women voters. It is among men that Labor is more popular, with a 39 per cent to 36 per cent split.",
+    "pool": "The quarterly analysis was based on Newspoll surveys of 4756 voters across all states and territories between February 1 and April 3. Individual state samples ranged from 362 to 1414 voters."
+   },
+   "primaryDiscrepanciesHeld": {
+    "Mortgage": "article ALP 41/LNP 33; existing complete table 37/35",
+    "Own outright": "article ALP 31/LNP 46; existing complete table 33/44",
+    "Men": "article ALP 39/LNP 36; existing complete table 39/34"
+   },
+   "gaps": [
+    "No nationwide two-party pair is printed",
+    "No interview mode or per-group n is inferred",
+    "Only the 362–1414 state-n range is printed; it allocates no state sample",
+    "The three primary discrepancies remain open and are not imposed on group-history-waves"
+   ]
+  },
+  {
+   "id": "newspoll-2023-q4-pooled-two-party-and-demographics",
+   "newsBankDocRef": "news/1962F0DF0E8792F0",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "sampleEff": null,
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Key states, women drifting away from Labor, Albanese",
+   "method": null,
+   "sample": 3655,
+   "subgroupSamples": null,
+   "published": "2023-12-26",
+   "fieldwork": "31 October–15 December 2023",
+   "dateStart": "2023-10-31",
+   "dateEnd": "2023-12-15",
+   "pool": "quarterly aggregate dated by its fieldwork, four days after the ordinary 17 December Newspoll's publication date and never publication-keyed",
+   "question": "Selected printed primary cells, ALP-v-Coalition two-party pairs and explicit group readings; partial evidence only",
+   "dims": {
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD",
+     "SA",
+     "WA"
+    ],
+    "gender": [
+     "Men",
+     "Women"
+    ],
+    "age": [
+     "18–34",
+     "35–49",
+     "50–64",
+     "65+"
+    ],
+    "working": [
+     "Part time",
+     "Unemployed"
+    ],
+    "income": [
+     "$100k–$149k"
+    ],
+    "education": [
+     "University"
+    ],
+    "religion": [
+     "No religion"
+    ],
+    "housing": [
+     "Renting"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "NSW": [
+     32,
+     null,
+     null,
+     null,
+     null
+    ],
+    "VIC": [
+     34,
+     34,
+     15,
+     null,
+     null
+    ],
+    "QLD": [
+     27,
+     null,
+     null,
+     null,
+     null
+    ],
+    "SA": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "WA": [
+     37,
+     37,
+     null,
+     null,
+     null
+    ],
+    "Men": [
+     37,
+     36,
+     null,
+     null,
+     null
+    ],
+    "Women": [
+     30,
+     36,
+     16,
+     null,
+     null
+    ],
+    "18–34": [
+     null,
+     22,
+     25,
+     null,
+     null
+    ],
+    "35–49": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "50–64": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "65+": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "Part time": [
+     null,
+     null,
+     19,
+     null,
+     null
+    ],
+    "Unemployed": [
+     null,
+     null,
+     22,
+     null,
+     null
+    ],
+    "$100k–$149k": [
+     null,
+     null,
+     17,
+     null,
+     null
+    ],
+    "University": [
+     null,
+     null,
+     16,
+     null,
+     null
+    ],
+    "No religion": [
+     null,
+     null,
+     19,
+     null,
+     null
+    ],
+    "Renting": [
+     null,
+     null,
+     20,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "NSW": 32,
+    "VIC": 83,
+    "QLD": 27,
+    "SA": 0,
+    "WA": 74,
+    "Men": 73,
+    "Women": 82,
+    "18–34": 47,
+    "35–49": 0,
+    "50–64": 0,
+    "65+": 0,
+    "Part time": 19,
+    "Unemployed": 22,
+    "$100k–$149k": 17,
+    "University": 16,
+    "No religion": 19,
+    "Renting": 20
+   },
+   "groupQuotes": {
+    "NSW": [
+     "stateTpp"
+    ],
+    "VIC": [
+     "vic"
+    ],
+    "QLD": [
+     "stateTpp"
+    ],
+    "SA": [
+     "waSa"
+    ],
+    "WA": [
+     "waSa"
+    ],
+    "Men": [
+     "gender"
+    ],
+    "Women": [
+     "gender",
+     "genderGrn"
+    ],
+    "18–34": [
+     "young"
+    ],
+    "35–49": [
+     "ageTpp"
+    ],
+    "50–64": [
+     "ageTpp"
+    ],
+    "65+": [
+     "youngOldTpp"
+    ],
+    "Part time": [
+     "greensCuts"
+    ],
+    "Unemployed": [
+     "greensCuts"
+    ],
+    "$100k–$149k": [
+     "moreCuts"
+    ],
+    "University": [
+     "moreCuts"
+    ],
+    "No religion": [
+     "moreCuts"
+    ],
+    "Renting": [
+     "greensCuts"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 52,
+     "lnp": 48
+    },
+    "NSW": {
+     "alp": 51,
+     "lnp": 49
+    },
+    "QLD": {
+     "alp": 46,
+     "lnp": 54
+    },
+    "VIC": {
+     "alp": 55,
+     "lnp": 45
+    },
+    "WA": {
+     "alp": 54,
+     "lnp": 46
+    },
+    "SA": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "Men": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "Women": {
+     "alp": 52,
+     "lnp": 48
+    },
+    "18–34": {
+     "alp": 66,
+     "lnp": 34
+    },
+    "35–49": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "50–64": {
+     "alp": 48,
+     "lnp": 52
+    },
+    "65+": {
+     "alp": 41,
+     "lnp": 59
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "overallTpp",
+    "NSW": "stateTpp",
+    "QLD": "stateTpp",
+    "VIC": "vic",
+    "WA": "waSa",
+    "SA": "waSa",
+    "Men": "genderGrn",
+    "Women": "genderGrn",
+    "18–34": "youngOldTpp",
+    "35–49": "ageTpp",
+    "50–64": "ageTpp",
+    "65+": "youngOldTpp"
+   },
+   "quotes": {
+    "ageTpp": "Labor's two-party-preferred lead among Middle Australia – the 35 to 49-year-old group – has been eroded from a lead of 56-44 per cent to 53-47 per cent, based on a primary vote fall of four points. It has also lost ground in the 50 to 64-year-old group, with the Coalition now leading on a two party preferred split of 52-48 per cent, having previously drawn level with Labor in that contest.",
+    "gender": "The latest quarterly Newspoll analysis shows that the party political gender gap has been erased. On primary vote, more female voters now support the Coalition than Labor by a margin of 36 per cent to 30 per cent. Labor leads slightly with male voters on 37 per cent compared with 36 per cent for the Coalition.",
+    "genderGrn": "The Greens continued to attract female voters lifting another point to 16 per cent. This led to a sharp contraction in the two-party-preferred contest among women from 56-44 in favour of Labor in October to 52-48 now. This decline has only partially been offset by a rise in the two-party-preferred vote for male voters from 51-49 in October to 53-47 per cent now in Labor's favour.",
+    "overallTpp": "Overall, Labor ends the polling period retaining a two-party-preferred lead over the Coalition of 52-48 per cent, which is in line with its election-winning result of May 2022. However, this marks a fall from its lead of 54-46 per cent two months ago, just prior to the October 14 indigenous voice referendum.",
+    "stateTpp": "In NSW where Labor's primary vote has fallen six points to 32 per cent, reducing its two-party preferred lead to 51-49 which is now just below its election result. Similarly in Queensland, Labor's primary vote has fallen further to 27 per cent, a five-point drop since October, giving the Coalition a 54-46 per cent two-party-preferred lead and wiping out all of Labor's post-election gains in that state.",
+    "vic": "Both parties have gone backwards in Victoria with the Coalition and Labor even at 34 per cent, but with a two-point rise to 15 per cent for the Greens, Labor has slightly improved its two party preferred lead from 54-46 per cent to 55-45 per cent.",
+    "waSa": "Western Australia remains strong for Labor, which improved its two-party preferred lead of 53-47 per cent to 54-46 per cent on the back of a one-point fall in primary vote for both major parties which are level on 37 per cent. However, the Coalition has improved its stocks in South Australia after reducing Labor's 55-45 per cent lead to 53-47 per cent.",
+    "pool": "The analysis covers Newspolls conducted between October 31 and December 15 and is based on a sample size of 3655 voters across Australia.",
+    "young": "The Coalition has lost further support among younger voters, with a four-point fall in primary vote to 22 per cent, which leaves it trailing the Greens on a primary vote of 25 per cent among 18 to 34-year-olds.",
+    "youngOldTpp": "This gives Labor a 66-34 per cent lead on a two-party-preferred basis among this demographic, in comparison to the 59-41 per cent lead the Coalition holds over Labor among the over 65s.",
+    "nswApproval": "Mr Albanese's approval ratings have fallen into negative territory in every state, with the largest fall in satisfaction with his performance in NSW where his approval rating fell from 50 per cent to 39 per cent.",
+    "qldPpm": "For the first time, the Liberal leader has also emerged as the preferred prime minister over Mr Albanese in Queensland, by a slim margin of 41-40 per cent. Mr Albanese leads in all other states.",
+    "nationalPpm": "Nationally, however, Mr Albanese has seen his margin over Mr Dutton on this measure fall from 51-31 to 46-35.",
+    "greensCuts": "The Greens continue to attract strong levels of support among renters (20 per cent), part time workers (19 per cent) and unemployed (22 per cent).",
+    "moreCuts": "Among households of incomes between $100k-$149k, the minor left-wing party also attracted 17 per cent of the primary vote. It lifted its support also among the university educated to 16 per cent while also attracting 19 per cent of those voters claiming to have no religious beliefs."
+   },
+   "gaps": [
+    "Mode and exact subgroup sample sizes are not printed",
+    "Unemployed remains a separately named printed group, not silently remapped to working=Other",
+    "Prior-quarter comparisons are not extra waves",
+    "No pooled leader reading is converted into ordinary cycleApproval"
+   ]
+  },
+  {
+   "id": "newspoll-2024-q1-pooled-two-party-and-average-leadership",
+   "newsBankDocRef": "news/198284689E967990",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "sampleEff": null,
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Newspoll: Labor sinks in west, loses young voters",
+   "method": null,
+   "sample": 3691,
+   "subgroupSamples": null,
+   "published": "2024-03-31",
+   "fieldwork": "31 January–22 March 2024",
+   "dateStart": "2024-01-31",
+   "dateEnd": "2024-03-22",
+   "pool": "quarterly averaged Newspolls, separate from the ordinary 22 March wave",
+   "question": "Selected printed primary cells and two-party pairs; pooled-average leader nets only",
+   "dims": {
+    "gender": [
+     "Men"
+    ],
+    "age": [
+     "18–34"
+    ],
+    "state": [
+     "VIC"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "Men": [
+     31,
+     null,
+     null,
+     null,
+     null
+    ],
+    "18–34": [
+     33,
+     27,
+     24,
+     null,
+     null
+    ],
+    "VIC": [
+     null,
+     null,
+     16,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men": 31,
+    "18–34": 84,
+    "VIC": 16
+   },
+   "groupQuotes": {
+    "Men": [
+     "men"
+    ],
+    "18–34": [
+     "young"
+    ],
+    "VIC": [
+     "vic"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 52,
+     "lnp": 48
+    },
+    "Men": {
+     "alp": 50,
+     "lnp": 50
+    },
+    "Women": {
+     "alp": 53,
+     "lnp": 47
+    },
+    "VIC": {
+     "alp": 55,
+     "lnp": 45
+    },
+    "SA": {
+     "alp": 54,
+     "lnp": 46
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "national",
+    "Men": "men",
+    "Women": "women",
+    "VIC": "vic",
+    "SA": "sa"
+   },
+   "directionOnlyTwoParty": {
+    "WA": "Coalition lead; no exact pair",
+    "QLD": "Coalition lead; no exact pair",
+    "NSW": "Level; no exact pair"
+   },
+   "seatNarrative": "Conditional commentary about a possible four-seat total loss is not voting intention, a seat-poll question or an MRP model output",
+   "quotes": {
+    "national": "An exclusive Newspoll demographic and state by state breakdown shows that while the average national vote remains unchanged since the final quarter of last year, with Labor leading 52-48 in two-party-preferred terms, it is down 6 per cent on its election result in WA and sliding in NSW.",
+    "men": "For the first time, the Coalition and Labor are equally split among men at 50-50, marking a six-point fall to 31 per cent in the primary vote for Labor and a three-point two-party-preferred swing against the government since the end of last year.",
+    "women": "This is set against a one-point fall in support for the Coalition among female voters, with Labor ahead 53-47 two-party-preferred.",
+    "young": "Among the younger voting group – the 18 to 34 year-olds – the Coalition has gained five points to a primary vote of 27 per cent, with Labor falling five points to 33 per cent.",
+    "vic": "On a state-by-state comparison, the Coalition is leading Labor on primary vote in Victoria for the first time, with the government losing ground to the Greens, which have risen to 16 per cent. That churn of votes on the left has maintained Labor's 55-45 two-party-preferred lead.",
+    "sa": "Both parties declined in South Australia, with Labor falling three points and the Coalition two points, reducing Labor's two-party-preferred lead by a point to 54-46.",
+    "stateDirections": "The analysis shows the Coalition ahead of Labor, two-party-preferred, in WA and Queensland and drawing level in NSW.",
+    "seatNarrative": "However, the six-point fall in WA, if uniform, would result in the loss of two Labor seats, with a further two seats in NSW under 1 per cent. The loss of four seats would be enough to just tip Labor into minority government.",
+    "leaderPool": "Compared to the December analysis , which included the fallout from the defeat of the voice referendum, the average satisfaction rating for Mr Albanese has remained largely unchanged from a net negative average of minus nine in the last quarter of 2023 to an averaged minus eight in the first quarter 2024 survey period.",
+    "oppPool": "Similarly, Liberal leader Peter Dutton's net negative average to December 23 of minus 13 has stayed relatively unchanged, averaging minus 14 for the first quarter of this year.",
+    "pool": "The Newspoll analysis covers the period from January 31 to March 22 and includes 3691 voter surveys throughout Australia.",
+    "stateN": "Individual state sample bases range from 278 to 1152 voters."
+   },
+   "gaps": [
+    "Mode and every subgroup n are unprinted",
+    "SA/WA/NSW primary pairs are not recovered from margins",
+    "Pooled averaged leader nets do not become ordinary approval waves"
+   ]
+  },
+  {
+   "id": "newspoll-2024-q3-pooled-two-party",
+   "newsBankDocRef": "news/19BE88A224794F90",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "sampleEff": null,
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Newspoll: East coast low hits ALP as poll storm clouds build",
+   "method": "online",
+   "sample": 5035,
+   "subgroupSamples": null,
+   "published": "2024-09-29",
+   "fieldwork": "15 July–20 September 2024",
+   "dateStart": "2024-07-15",
+   "dateEnd": "2024-09-20",
+   "pool": "quarterly pooled Newspolls, interviewed online at the whole-pool level as explicitly printed",
+   "question": "Selected printed state primary cells and state/age two-party pairs; no full demographic table",
+   "dims": {
+    "state": [
+     "NSW",
+     "VIC",
+     "QLD",
+     "WA",
+     "SA"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "NSW": [
+     30,
+     38,
+     12,
+     7,
+     null
+    ],
+    "VIC": [
+     31,
+     38,
+     null,
+     null,
+     null
+    ],
+    "QLD": [
+     30,
+     43,
+     null,
+     null,
+     null
+    ],
+    "WA": [
+     36,
+     39,
+     null,
+     null,
+     null
+    ],
+    "SA": [
+     36,
+     35,
+     null,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "NSW": 87,
+    "VIC": 69,
+    "QLD": 73,
+    "WA": 75,
+    "SA": 71
+   },
+   "groupQuotes": {
+    "NSW": [
+     "nsw"
+    ],
+    "VIC": [
+     "vic"
+    ],
+    "QLD": [
+     "qld"
+    ],
+    "WA": [
+     "wa"
+    ],
+    "SA": [
+     "sa"
+    ]
+   },
+   "twoParty": {
+    "18–34": {
+     "alp": 62,
+     "lnp": 38
+    },
+    "50–64": {
+     "alp": 45,
+     "lnp": 55
+    },
+    "VIC": {
+     "alp": 52,
+     "lnp": 48
+    },
+    "QLD": {
+     "alp": 46,
+     "lnp": 54
+    },
+    "WA": {
+     "alp": 52,
+     "lnp": 48
+    },
+    "SA": {
+     "alp": 54,
+     "lnp": 46
+    }
+   },
+   "twoPartyQuotes": {
+    "18–34": "youngTpp",
+    "50–64": "olderTpp",
+    "VIC": "vicTpp",
+    "QLD": "qld",
+    "WA": "wa",
+    "SA": "saTpp"
+   },
+   "quotes": {
+    "olderTpp": "This has lifted the Coalition two-party-preferred lead in this age group from 51-49 per cent to 55-45 per cent since June.",
+    "youngTpp": "The only improvement for Labor on a demographic basis has been among younger voters – those aged between 18 and 34 – with a rise in support for minor parties and subsequent preference flows boosting Labor's two-party-preferred vote to 62-38 per cent.",
+    "nsw": "Labor's losses are not all transferring into gains for the Coalition. It has also fallen two points to 38 per cent in NSW, with a three-point lift in support for minor parties including the teal independents, a one-point gain for One Nation to 7 per cent and a similar gain for the Greens, which are now on 12 per cent.",
+    "vic": "The contest has also narrowed considerably in Victoria, with Labor's primary vote falling two points to 31 per cent amid a two-point gain to 38 per cent for the Coalition.",
+    "vicTpp": "This has reduced Labor's two-party-preferred lead of 54-46 – which has historically been more elevated due to a strong Greens vote – to 52-48.",
+    "qld": "In Queensland, both the Coalition and Labor have gained three points apiece on their primary vote – 43 per cent and 30 per cent – while One Nation, the Greens and other minor parties all fell, leaving the two-party-preferred vote unchanged at 54-46 in favour of the LNP.",
+    "wa": "In WA, Labor gained two points to 36 per cent and the Coalition lifted two points to 39 per cent, with the two-party-preferred vote of 52-48 in favour of Labor remaining unchanged from the last analysis period, although down on its election result.",
+    "sa": "Labor's only improvement was in South Australia – which hosts the most popular state Labor premier in the country – and where its primary vote is now one point ahead of the Coalition at 36 per cent to 35 per cent.",
+    "saTpp": "The two-party-preferred vote has improved for Labor marginally to 54-46 per cent, although this would not be enough to secure it another seat.",
+    "poolMode": "The demographic and state by state analysis is based on Newspoll surveys conducted between July 15 and September 20, with 5035 voters throughout Australia interviewed online.",
+    "stateN": "Individual state sample bases range from 374 to 1592 voters."
+   },
+   "gaps": [
+    "No national or NSW exact two-party pair is printed",
+    "The 374–1592 state-n range allocates no subgroup n",
+    "Seat-loss narratives do not become observed VI or seats fields"
+   ]
+  },
+  {
+   "id": "newspoll-2024-q4-pooled-two-party-and-demographics",
+   "newsBankDocRef": "news/19DB2AFA5D5074A0",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "sampleEff": null,
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Pain in the middle high for Albanese: Newspoll",
+   "method": "online",
+   "sample": 3775,
+   "subgroupSamples": null,
+   "published": "2024-12-25",
+   "fieldwork": "7 October–6 December 2024",
+   "dateStart": "2024-10-07",
+   "dateEnd": "2024-12-06",
+   "pool": "quarterly pooled Newspolls, printed 25 December and never keyed to publication instead of 6 December fieldwork",
+   "question": "Selected printed primary and exact ALP-v-Coalition two-party pairs only; ambiguous directions remain notes",
+   "dims": {
+    "age": [
+     "35–49"
+    ],
+    "state": [
+     "VIC",
+     "NSW",
+     "QLD"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "35–49": [
+     31,
+     37,
+     null,
+     null,
+     null
+    ],
+    "VIC": [
+     30,
+     39,
+     null,
+     null,
+     null
+    ],
+    "NSW": [
+     32,
+     40,
+     10,
+     null,
+     null
+    ],
+    "QLD": [
+     29,
+     41,
+     null,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "35–49": 68,
+    "VIC": 69,
+    "NSW": 82,
+    "QLD": 70
+   },
+   "groupQuotes": {
+    "35–49": [
+     "middleAge"
+    ],
+    "VIC": [
+     "vic"
+    ],
+    "NSW": [
+     "nswQld"
+    ],
+    "QLD": [
+     "qld"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 50,
+     "lnp": 50
+    },
+    "VIC": {
+     "alp": 50,
+     "lnp": 50
+    },
+    "NSW": {
+     "alp": 50,
+     "lnp": 50
+    },
+    "WA": {
+     "alp": 54,
+     "lnp": 46
+    },
+    "QLD": {
+     "alp": 47,
+     "lnp": 53
+    },
+    "18–34": {
+     "alp": 63,
+     "lnp": 37
+    },
+    "65+": {
+     "alp": 38,
+     "lnp": 62
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "overallTpp",
+    "VIC": "vic",
+    "NSW": "nswQld",
+    "WA": "wa",
+    "QLD": "qld",
+    "18–34": "youngOldTpp",
+    "65+": "youngOldTpp"
+   },
+   "directionOnly": {
+    "35–49": "Even contest; exact 50/50 pair not inferred",
+    "gender": "Both genders 'split 50-50 on the two major parties'; basis not explicitly two-party preferred and existing primaries are not tied"
+   },
+   "quotes": {
+    "genderTie": "Labor has also lost its edge with women voters. Both genders are now split 50-50 on the two major parties for the first time, exposing a myth that the Coalition continues to have a problem with women.",
+    "overallTpp": "While the national contest heading into the election year remains tied at 50-50 on a two-party-preferred basis, Labor is behind in crucial demographics.",
+    "middleAge": "The decline in primary vote support has reduced Labor's two-party-preferred lead in this demographic from 53 to 47 per cent six months ago to an even contest now with the Coalition.",
+    "youngOldTpp": "The Coalition either leads or is level with Labor in all the age demographics with the exception of younger voters. Among this group, Labor has lifted its lead over both the Coalition and the Greens with a 63 to 37 per cent two party preferred advantage. The Coalition leads Labor 62-38 among those over 65.",
+    "vic": "The Coalition for the first time has drawn level with Labor in Victoria, where the state Labor government is deeply unpopular, with two-party-preferred support now split 50-50.",
+    "nswQld": "The two-party-preferred contest in NSW is also split at 50-50. Both the major parties have seen a lift in their primary vote with the Coalition gaining two points to 40 per cent in the past three months while Labor has improved from 30 to 32 per cent.",
+    "wa": "Labor, however, has picked up ground in Western Australia, with its two-party-preferred lead lifting from 52-48 per cent in the previous survey period to 54-46.",
+    "qld": "Both the Coalition and Labor have lost primary vote support in Queensland in the wake of the LNP retaking power in the October state election. The Coalition's primary vote dropped two points to 41 per cent while Labor fell a point to 29 per cent. While Queensland remains the Coalition's strongest state, its two-party-preferred lead fell from 54-46 in the previous survey to 53-47.",
+    "vicApproval": "Approval of Anthony Albanese's leadership has followed a similar decline in trajectory among Victorian voters, having slipped from 46 per cent approval in April to June, to 44 per cent in the following quarter and 41 per cent now.",
+    "vicDisapproval": "His disapproval ratings have also increased from 48 per cent to 53 per cent over the same period, giving him a net negative approval rating of minus 12 in Victoria.",
+    "duttonVic": "Mr Albanese is also level with Peter Dutton's net approval ratings in Victoria of minus 12, which is consistent with the Opposition Leader's national average.",
+    "ppmMargins": "While Mr Albanese remains significantly more preferred as Prime Minister in Western Australia and South Australia with a 14-point margin over Mr Dutton, the Liberal leader is ahead of Mr Albanese in Queensland and trails by only four points in NSW.",
+    "poolMode": "The quarterly Newspoll analysis is based on the regular Newspoll survey series between October 7 and December 6 with 3775 voters throughout Australia interviewed online. Individual state sample bases range from 280 to 1193 voters."
+   },
+   "gaps": [
+    "No 35–49 or gender pair is fabricated from the qualitative balance",
+    "The 280–1193 state-n range assigns no state n",
+    "Preferred-PM margins are not converted to pairs without shares"
+   ]
+  },
+  {
+   "id": "newspoll-2018-q4-pooled-selected-primary-and-two-party",
+   "newsBankDocRef": "news/170902D747F4F108",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "1",
+   "title": "Regions fail to embrace Morrison",
+   "sample": 6896,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not use for current crosstab-population rollers, modelled group totals or aggregates",
+   "published": "2018-12-26",
+   "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
+   "fieldwork": "25 October–9 December 2018",
+   "dateStart": "2018-10-25",
+   "dateEnd": "2018-12-09",
+   "sampleEff": null,
+   "question": "Selected directly printed Queensland/Victoria primary cells and national/Victoria ALP-v-Coalition two-party pairs only",
+   "dims": {
+    "state": [
+     "Queensland",
+     "Victoria"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "Queensland": [
+     39,
+     34,
+     null,
+     10,
+     null
+    ],
+    "Victoria": [
+     44,
+     null,
+     9,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "Queensland": 83,
+    "Victoria": 53
+   },
+   "groupQuotes": {
+    "Queensland": [
+     "queenslandPrimary"
+    ],
+    "Victoria": [
+     "victoriaAlp",
+     "victoriaGreens"
+    ]
+   },
+   "twoParty": {
+    "overall": {
+     "alp": 55,
+     "lnp": 45
+    },
+    "Victoria": {
+     "alp": 56,
+     "lnp": 44
+    }
+   },
+   "twoPartyQuotes": {
+    "overall": "pool",
+    "Victoria": "victoriaTpp"
+   },
+   "quotes": {
+    "pool": "polls conducted between October 25 and December 9 involving a total of 6896 interviews with voters across Australia. The analysis reveals the government is on track to lose a swath of seats across the nation, with the Coalition trailing Labor on a two-party-preferred vote by 45-55 per cent.",
+    "queenslandPrimary": "In the key battleground state of Queensland, the Liberal ­National Party sits at 34 per cent primary vote, behind Labor's 39 per cent, with Pauline Hanson's One Nat­ion holding steady on 10 per cent.",
+    "victoriaTpp": "In Victoria, where voters swung violently against the Liberal Party at last month's state election, the Coalition trails Labor 44-56 on a two-party-preferred vote.",
+    "victoriaAlp": "Labor has hit a primary vote of 44 per cent in Victoria, a seven-point increase on the same quarterly analysis leading into Christmas last year.",
+    "victoriaGreens": "have sunk to a 9 per cent primary vote in Victoria"
+   },
+   "gaps": [
+    "Pooled sample 6,896 never replaces the ordinary 2018-12-09 n=1,731",
+    "Unprinted primary cells remain null and no 100-minus residual is admitted",
+    "No national primary, cohort n or interview mode is inferred",
+    "National preferred-PM nine-point lead is not turned into two shares",
+    "No ordinary VI or cycleApproval wave is created by the pool"
+   ]
+  },
+  {
+   "id": "freshwater-strategy-2025-01-pooled-age-gender",
+   "newsBankDocRef": "news/19E6FB6284A93108",
+   "newsBankReceipt": "historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: pooled age-by-gender cells must not enter current crosstab-population rollers, age-only or gender-only margins, modelled group totals, ordinary waves or aggregates",
+   "sampleEff": null,
+   "pollster": "Freshwater Strategy",
+   "paper": "Australian Financial Review",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Younger men gravitating towards Dutton - Male voters are more disposed towards Peter Dutton than are their female counterparts, especially among younger demographics.",
+   "method": null,
+   "sample": 3160,
+   "subgroupSamples": null,
+   "published": "2025-01-27",
+   "fieldwork": "Aggregate of the last three AFR/Freshwater Strategy polls since mid-November 2024; exact pooled start and end dates not printed in this article",
+   "dateStart": null,
+   "dateEnd": null,
+   "pool": "Three-poll aggregate; not the ordinary 2025-01-19 wave and not a new ordinary wave",
+   "question": "Partial printed age-by-gender primary vote, preferred-PM and Dutton net-approval cells",
+   "dims": {
+    "ageGender": [
+     "Men 18-34",
+     "Women 18-34",
+     "Men 34-55",
+     "Women 34-55"
+    ]
+   },
+   "parties": [
+    "alp",
+    "lnp",
+    "grn",
+    "onp",
+    "oth"
+   ],
+   "overall": {
+    "alp": null,
+    "lnp": null,
+    "grn": null,
+    "onp": null,
+    "oth": null
+   },
+   "expectedOverallSubtotal": 0,
+   "groups": {
+    "Men 18-34": [
+     36,
+     32,
+     20,
+     null,
+     null
+    ],
+    "Women 18-34": [
+     32,
+     25,
+     32,
+     null,
+     null
+    ],
+    "Men 34-55": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "Women 34-55": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "expectedGroupTotals": {
+    "Men 18-34": 88,
+    "Women 18-34": 89,
+    "Men 34-55": 0,
+    "Women 34-55": 0
+   },
+   "groupQuotes": {
+    "Men 18-34": [
+     "menVi"
+    ],
+    "Women 18-34": [
+     "womenVi"
+    ],
+    "Men 34-55": [],
+    "Women 34-55": []
+   },
+   "preferredPmByAgeGender": {
+    "Men 18-34": {
+     "Albanese": null,
+     "Dutton": 37,
+     "uncommitted": null,
+     "quoteId": "youngPpm"
+    },
+    "Women 18-34": {
+     "Albanese": null,
+     "Dutton": 27,
+     "uncommitted": null,
+     "quoteId": "youngPpm"
+    },
+    "Men 34-55": {
+     "Albanese": null,
+     "Dutton": 44,
+     "uncommitted": null,
+     "quoteId": "middlePpm"
+    },
+    "Women 34-55": {
+     "Albanese": null,
+     "Dutton": 34,
+     "uncommitted": null,
+     "quoteId": "middlePpm"
+    }
+   },
+   "duttonNetApprovalByAgeGender": {
+    "Men 18-34": {
+     "net": -6,
+     "quoteId": "net"
+    },
+    "Women 18-34": {
+     "net": -22,
+     "quoteId": "net"
+    }
+   },
+   "quotes": {
+    "pool": "It is detailed in a breakdown of the aggregate data from the last three The Australian Financial Review/ Freshwater Strategy opinion polls which have sampled a total of 3160 voters since mid-November.",
+    "youngPpm": "For example, 37 per cent of young male voters - aged between 18 and 34 -prefer Mr Dutton as prime minister, compared with 27 per cent of women in the same age group. Males and females in this demographic prefer Anthony Albanese over Mr Dutton, but there is no gender divide,",
+    "middlePpm": "The gender split extends into middle age with 44 per cent of men aged between 34 and 55 years preferring Mr Dutton, compared to 34 per cent of women.",
+    "net": "The data shows that Mr Dutton has a net approval rating of minus 6 among men aged 18 to 34, whereas it is minus 22 among women of the same age.",
+    "womenVi": "In terms of voting intention, Labor and the Greens are the most popular parties among younger women, with 32 per cent support apiece, and the Coalition just 25 per cent.",
+    "menVi": "Among men in the same age group, the Greens have just 20 per cent support whereas Labor has 36 per cent and the Coalition 32 per cent."
+   },
+   "read": "Only the four printed Dutton preferred-PM cells, two printed Dutton nets and two 18-34 primary triples are present. Albanese PPM shares, One Nation, Others, subgroup n, mode and exact pooled dates are not printed. The source labels are 18-34 and 34-55, never recoded to 35-54. Partial age-by-gender cells do not become age-only or gender-only margins or group-history-waves input."
+  },
+  {
    "id": "trove-apop-1946-07-35709749",
    "pollster": "APOP Gallup",
    "paper": "The Advertiser",
@@ -13296,6 +15821,141 @@
     }
    },
    "read": "Read at 300 dpi; a star (under 1 per cent) is entered as 0. Rounded printed cells (Fraser Total sums to 101, Male Whitlam 99). Liberal and Country voters are one column in print (LIB-CP, 883). Headline 'Whitlam keeps popularity lead': 12 points ahead of Fraser and 18 in front of Anthony on the popular share (44 v 32 v 26). Net popular minus unpopular: Whitlam +12, Fraser +6, filed as cycleApproval 1975-04-13. No voting-intention table was found for this April wave (searches of the Age 8-20 April and 22 April-4 May 1975 found none); the same fieldwork's other tables are issue polls: Australia's economic conditions (Age 28 Apr p5), Fraser's election and Liberal unity (Age 5 May p4, Polls_Age_1975-05-05_page-4.pdf, id 828595913), Medibank doctors (12 May p5) and an early federal election (26 May p5)."
+  },
+  {
+   "id": "newspoll-2001-09-21-23-howard-beazley",
+   "pollster": "Newspoll",
+   "paper": "The Australian",
+   "published": "2001-09-26",
+   "page": 12,
+   "newsBankDocRef": "news/0FC515F3D5E9C817",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
+   "fieldwork": "21–23 September 2001",
+   "sample": "not printed in either retained article",
+   "method": "not stated in either retained article",
+   "question": "Satisfied or dissatisfied with the way each named leader is doing his job; Who would make the better PM?",
+   "leaders": [
+    "Howard",
+    "Beazley"
+   ],
+   "cols": [
+    "satisfied",
+    "dissatisfied"
+   ],
+   "ratingsBasis": "printed-components-not-a-complete-share-base",
+   "expectedLeaderTotals": {
+    "Howard": 92,
+    "Beazley": 87
+   },
+   "bySex": {
+    "n": {
+     "Total": null
+    },
+    "Howard": {
+     "Total": [
+      61,
+      31
+     ]
+    },
+    "Beazley": {
+     "Total": [
+      37,
+      50
+     ]
+    }
+   },
+   "preferredPM": {
+    "leaders": [
+     "Howard",
+     "Beazley"
+    ],
+    "total": [
+     57,
+     25
+    ],
+    "uncommitted": null
+   },
+   "cycleApprovalReference": {
+    "bucket": "1998",
+    "date": "2001-09-23",
+    "firm": "Newspoll",
+    "pmNet": 30,
+    "oppNet": -13,
+    "pmPpm": 57,
+    "oppPpm": 25,
+    "reconciliation": "61−31=+30 and 37−50=−13. Existing published-net and preferred-PM values stay unchanged."
+   },
+   "sourceArticles": [
+    {
+     "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
+     "published": "2001-09-25",
+     "page": 1,
+     "newsBankDocRef": "news/0FC515F1C655D130",
+     "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.receipt.json",
+     "role": "first original publication"
+    },
+    {
+     "title": "Tampa, terror boost Howard - National Barometer",
+     "published": "2001-09-26",
+     "page": 12,
+     "newsBankDocRef": "news/0FC515F3D5E9C817",
+     "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+     "role": "exact fieldwork and full leader detail"
+    }
+   ],
+   "quotes": {
+    "primary": "On the weekend of September 21-23,some 50 per cent of voters put one of the Coalition parties first while only 35 per cent favoured the ALP.",
+    "leaders": "Further underlining Mr Howard's high standing,as many as 61 per cent of voters say they are satisfied with the way he is doing his job, while only 31 per cent say they are dissatisfied.By contrast,when asked whether they were satisfied or dissatisfied with the way Mr Beazley is doing his job as Opposition Leader,some 50 per cent gave him the thumbs down and just 37 per cent the thumbs up.",
+    "preferredPM": "The incumbent now enjoys his strongest lead over the challenger in the \"better prime minister\" stakes since January 1997 -32 points - with Mr Howard favoured on the score by as many as 57 per cent of voters last weekend and Mr Beazley favoured by as few as 25 per cent."
+   },
+   "note": "No sample or published 2PP is printed in these retained text articles. The article heading mistakenly calls Howard Opposition Leader; his actual role remains Prime Minister as the surrounding text shows. Do not infer unknown residuals for the satisfaction or preferred-PM questions.",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: no new vote wave, no changed approval net or PPM, and no renderer inference from metadata alone"
+  },
+  {
+   "id": "quadrant-1998-09-29-preferred-pm-age",
+   "pollster": "Quadrant",
+   "paper": "The Advertiser",
+   "published": "1998-10-01",
+   "page": 1,
+   "newsBankDocRef": "news/0FC2670813E267EE",
+   "pdf": "historical-polls/newsbank/advertiser/Quadrant_Advertiser_1998-10-01_page-1.pdf",
+   "sample": 1006,
+   "fieldwork": "Monday–Tuesday 28–29 Sep 1998",
+   "question": "Preferred prime minister, all voters and age band; this is leadership, not primary voting intention or satisfaction",
+   "leaders": [
+    "John Howard",
+    "Kim Beazley"
+   ],
+   "overall": {
+    "Howard": 46,
+    "Beazley": 51
+   },
+   "cols": [
+    "preferred"
+   ],
+   "ratingsBasis": "printed-components-not-a-complete-share-base",
+   "expectedLeaderTotals": {
+    "John Howard|18–24": 36,
+    "Kim Beazley|18–24": 61
+   },
+   "byAge": {
+    "John Howard": {
+     "18–24": [
+      36
+     ]
+    },
+    "Kim Beazley": {
+     "18–24": [
+      61
+     ]
+    }
+   },
+   "directionOnly": {
+    "over 55": "Howard led Beazley; no numerical split printed"
+   },
+   "unprintedRemainder": "Uncommitted share, remainder and response counts are not supplied; no arithmetic remainder filed"
   },
   {
    "id": "trove-apop-1942-curtin-vote-245198753",
@@ -22282,6 +24942,35 @@
    "newspapersId": 121378350,
    "pdf": "Polls_SMH_1977-09-01_page-4.pdf",
    "note": "'Poll: Labor victory' prose (Morgan Gallup in The Bulletin, 13 and 20 Aug 1977, 1,734): ALP 45, Liberal-NCP 41, DLP 3, Australia Party 1, Democrats 7; Fraser approval 39, Whitlam 41. No group table. Stored 24 Aug 1977 Morgan row corrected from 40/45/8 to 41/45/7."
+  },
+  {
+   "id": "morgan-1992-12-outcome-expectations",
+   "pollster": "Morgan Gallup",
+   "paper": "Sydney Morning Herald",
+   "published": "1992-12-28",
+   "page": 4,
+   "newsBankDocRef": "news/11BCB4D830C92E78",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1992-12-28_page-4.pdf",
+   "fieldwork": "22–23 December 1992",
+   "sample": 1000,
+   "client": "Time magazine/Channel 7",
+   "measure": "expected and preferred election winner",
+   "expectWin": {
+    "ALP": 45,
+    "Coalition": 41
+   },
+   "wantWin": {
+    "ALP": 47,
+    "Coalition": 47
+   },
+   "changeVersusTenDaysPreviously": {
+    "ALP": -8,
+    "Coalition": 9
+   },
+   "undecided": null,
+   "evidenceScope": "bounded-historical-evidence-only",
+   "read": "Outcome expectations, not voting intention or preferred-PM. Only printed shares; undecided/Other is not computed."
   }
  ],
  "switchTables": [
@@ -28173,6 +30862,1307 @@
    ],
    "columnContract": "Variable-base raw slot contract. These slots are deliberately NOT common parties/dims groups. Each row's columnLabels gives the exact question/party/period functions of the printed cells; cross-period/raw versus allocated results coexist without confounding them. No additional null is an inferred zero or missing-party value.",
    "columnPeriods": "Each row/column label chronology is retained as printed (current/raw/allocated/historical/State comparators); no shared re-dating or global period assumption is made."
+  }
+ ],
+ "pooledLeadershipTables": [
+  {
+   "id": "newspoll-2020-aug26-nov28-pool-leadership",
+   "pollster": "Newspoll",
+   "paper": "The Weekend Australian",
+   "published": "2020-12-26",
+   "page": 6,
+   "newsBankDocRef": "news/17F9A42D33CF4670",
+   "newsBankReceipt": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2020-12-26_page-6.receipt.json",
+   "pdf": "historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2020-12-26_page-6.pdf",
+   "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17F9A42D33CF4670&hitDocref=news%2F17F9A42D33CF4670&val-base-0=poll&fld-base-0=alltext",
+   "pool": "Newspoll pooled demographic reanalysis, not another ordinary wave",
+   "dateStart": "2020-08-26",
+   "dateEnd": "2020-11-28",
+   "sample": 8123,
+   "method": "not stated in the retained article",
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "ppm": {
+    "bySex": {
+     "Men": {
+      "Morrison": null,
+      "MorrisonPrintedQualifier": "Almost 60 per cent",
+      "Albanese": 31,
+      "uncommitted": null,
+      "quoteId": "menPpm"
+     },
+     "Women": {
+      "Morrison": 57,
+      "Albanese": 26,
+      "uncommitted": 17,
+      "quoteId": "womenApprovalPpm"
+     }
+    },
+    "byLanguage": {
+     "Language other than English at home": {
+      "Morrison": 52,
+      "Albanese": 31,
+      "uncommitted": null,
+      "quoteId": "languagePpm"
+     }
+    }
+   },
+   "satisfaction": {
+    "bySex": {
+     "Women": {
+      "Albanese": {
+       "satisfied": 40,
+       "dissatisfied": 37,
+       "uncommitted": 23
+      },
+      "quoteId": "womenApprovalPpm"
+     }
+    },
+    "byEducation": {
+     "No tertiary": {
+      "Morrison": {
+       "satisfied": 66,
+       "dissatisfied": null,
+       "uncommitted": null
+      },
+      "Albanese": {
+       "satisfied": 38,
+       "dissatisfied": 42,
+       "uncommitted": null
+      },
+      "quoteId": "noTertiaryApproval"
+     }
+    },
+    "byAge": {
+     "18-34": {
+      "Morrison": {
+       "satisfied": 56,
+       "dissatisfied": null,
+       "uncommitted": null
+      },
+      "quoteId": "youngerMorrison"
+     }
+    },
+    "byReligion": {
+     "Christian": {
+      "subgroupN": 3771,
+      "Morrison": {
+       "satisfied": 75,
+       "dissatisfied": null,
+       "uncommitted": null
+      },
+      "quoteId": "christianApproval"
+     }
+    }
+   },
+   "quotes": {
+    "poolAndSample": "The Newspoll analysis, which breaks down 8123 interviews, shows Labor trailing the Coalition in NSW, Queensland, South Australia and Western Australia.",
+    "menPpm": "Between August and November, Australian men backed the Coalition over Labor 44 to 34 per cent on primary vote. Almost 60 per cent of male voters supported Mr Morrison as the ­better prime minister ahead of Mr Albanese on 31 per cent.",
+    "womenApprovalPpm": "When judging Mr Albanese's performance, 23 per cent of female voters were uncommitted with 40 per cent saying they were satisfied and 37 per cent expressing dissatisfaction. Women also support Mr Morrison over Mr Albanese as preferred prime minister by 57 to 26 per cent, with 17 per cent uncommitted.",
+    "noTertiaryApproval": "Across all education categories, Australians rated Mr Morrison's performance better than Mr Albanese's including 66 per cent of voters without tertiary qualifications who were satisfied with the Prime Minister. In contrast, Mr Albanese attracted an approval rating of 38 per cent with 42 per cent dissatisfied.",
+    "youngerMorrison": "The Newspoll analysis shows the Coalition's primary vote among Australians aged 18-34 has slipped in recent months. But support among younger voters for Mr Morrison's performance remains high at 56 per cent.",
+    "christianApproval": "With the Morrison government preparing to put it religious discrimination legislation back on the agenda in the new year after shelving it during the pandemic, 75 per cent of Christians said they were satisfied with Mr Morrison's performance.",
+    "languagePpm": "Voters who speak other languages at home put Mr Morrison ahead of Mr Albanese as better prime minister at 52-31 per cent."
+   },
+   "read": "The 8,123-interview sample belongs to this demographic REANALYSIS, not the 1,510-person ordinary wave ending 28 Nov. Subgroup sat/dissat/PPM are explicitly keyed as such; no inferred net, group base or missing opposite component. 'Almost 60' is a printed qualifier, not a numeric 60. Unknown subgroup satisfaction/dissatisfaction remains null, while nonprinted dimensions and groups do not appear at all."
+  },
+  {
+   "id": "newspoll-2023-q4-pooled-preferred-pm-and-nsw-approval",
+   "newsBankDocRef": "news/1962F0DF0E8792F0",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Key states, women drifting away from Labor, Albanese",
+   "sample": 3655,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2023-12-26",
+   "pool": "31 October–15 December 2023 quarterly analysis",
+   "dateStart": "2023-10-31",
+   "dateEnd": "2023-12-15",
+   "ppm": {
+    "overall": {
+     "Albanese": 46,
+     "Dutton": 35,
+     "uncommitted": null,
+     "quoteId": "nationalPpm"
+    },
+    "byState": {
+     "Queensland": {
+      "Albanese": 40,
+      "Dutton": 41,
+      "uncommitted": null,
+      "quoteId": "qldPpm"
+     }
+    }
+   },
+   "satisfaction": {
+    "byState": {
+     "NSW": {
+      "Albanese": {
+       "approve": 39,
+       "disapprove": null,
+       "net": null
+      },
+      "quoteId": "nswApproval"
+     }
+    }
+   },
+   "quotes": {
+    "nationalPpm": "Nationally, however, Mr Albanese has seen his margin over Mr Dutton on this measure fall from 51-31 to 46-35.",
+    "qldPpm": "For the first time, the Liberal leader has also emerged as the preferred prime minister over Mr Albanese in Queensland, by a slim margin of 41-40 per cent. Mr Albanese leads in all other states.",
+    "nswApproval": "Mr Albanese's approval ratings have fallen into negative territory in every state, with the largest fall in satisfaction with his performance in NSW where his approval rating fell from 50 per cent to 39 per cent."
+   },
+   "read": "Pooled preferred-PM and state subgroup approval only. Overall Albanese 46 / Dutton 35 does not create an ordinary 15 December wave. NSW approval is 39 only; its dissatisfaction and net are unknown. No subgroup n or mode is inferred."
+  },
+  {
+   "id": "newspoll-2024-q1-pooled-average-net-satisfaction",
+   "newsBankDocRef": "news/198284689E967990",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Newspoll: Labor sinks in west, loses young voters",
+   "sample": 3691,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2024-03-31",
+   "pool": "31 January–22 March ordinary-wave net-satisfaction averages; not a single poll",
+   "dateStart": "2024-01-31",
+   "dateEnd": "2024-03-22",
+   "averageNetSatisfaction": {
+    "overall": {
+     "Albanese": -8,
+     "Dutton": -14,
+     "quoteIds": {
+      "Albanese": "leaderPool",
+      "Dutton": "oppPool"
+     }
+    }
+   },
+   "quotes": {
+    "leaderPool": "Compared to the December analysis , which included the fallout from the defeat of the voice referendum, the average satisfaction rating for Mr Albanese has remained largely unchanged from a net negative average of minus nine in the last quarter of 2023 to an averaged minus eight in the first quarter 2024 survey period.",
+    "oppPool": "Similarly, Liberal leader Peter Dutton's net negative average to December 23 of minus 13 has stayed relatively unchanged, averaging minus 14 for the first quarter of this year.",
+    "pool": "The Newspoll analysis covers the period from January 31 to March 22 and includes 3691 voter surveys throughout Australia.",
+    "stateN": "Individual state sample bases range from 278 to 1152 voters."
+   },
+   "read": "Only the printed first-quarter averaged nets Albanese -8 and Dutton -14. They remain bounded pooled-average evidence, never a cycleApproval date-keyed wave and never gross satisfaction pairs."
+  },
+  {
+   "id": "newspoll-2024-q4-pooled-victoria-leadership",
+   "newsBankDocRef": "news/19DB2AFA5D5074A0",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "none (Web Edition; no numbered page)",
+   "title": "Pain in the middle high for Albanese: Newspoll",
+   "sample": 3775,
+   "method": "online",
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2024-12-25",
+   "pool": "7 October–6 December 2024 quarterly analysis",
+   "dateStart": "2024-10-07",
+   "dateEnd": "2024-12-06",
+   "satisfaction": {
+    "byState": {
+     "Victoria": {
+      "Albanese": {
+       "approve": 41,
+       "disapprove": 53,
+       "net": -12
+      },
+      "Dutton": {
+       "approve": null,
+       "disapprove": null,
+       "net": -12
+      },
+      "quoteIds": {
+       "AlbaneseApprove": "vicApproval",
+       "AlbaneseDisapprove": "vicDisapproval",
+       "DuttonNet": "duttonVic"
+      }
+     }
+    }
+   },
+   "preferredPmMargins": {
+    "WesternAustralia": {
+     "leader": "Albanese",
+     "points": 14,
+     "quoteId": "ppmMargins"
+    },
+    "SouthAustralia": {
+     "leader": "Albanese",
+     "points": 14,
+     "quoteId": "ppmMargins"
+    },
+    "NSW": {
+     "leader": "Albanese",
+     "points": 4,
+     "quoteId": "ppmMargins"
+    },
+    "Queensland": {
+     "direction": "Dutton ahead; no exact margin printed in this sentence",
+     "quoteId": "ppmMargins"
+    }
+   },
+   "quotes": {
+    "vicApproval": "Approval of Anthony Albanese's leadership has followed a similar decline in trajectory among Victorian voters, having slipped from 46 per cent approval in April to June, to 44 per cent in the following quarter and 41 per cent now.",
+    "vicDisapproval": "His disapproval ratings have also increased from 48 per cent to 53 per cent over the same period, giving him a net negative approval rating of minus 12 in Victoria.",
+    "duttonVic": "Mr Albanese is also level with Peter Dutton's net approval ratings in Victoria of minus 12, which is consistent with the Opposition Leader's national average.",
+    "ppmMargins": "While Mr Albanese remains significantly more preferred as Prime Minister in Western Australia and South Australia with a 14-point margin over Mr Dutton, the Liberal leader is ahead of Mr Albanese in Queensland and trails by only four points in NSW.",
+    "poolMode": "The quarterly Newspoll analysis is based on the regular Newspoll survey series between October 7 and December 6 with 3775 voters throughout Australia interviewed online. Individual state sample bases range from 280 to 1193 voters."
+   },
+   "read": "Victorian Albanese 41 approve / 53 disapprove = -12; Dutton -12 has no printed components. These are pooled quarter leadership cuts, not ordinary cycleApproval. Preferred-PM margins/directions are not converted to pairs, and no group n is invented."
+  },
+  {
+   "id": "newspoll-2016-q4-pooled-preferred-pm-cohorts",
+   "newsBankDocRef": "news/161CB28BD2D7F598",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2017-01-09_page-4.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "4",
+   "title": "PM, Shorten least liked in 20 years",
+   "sample": 8508,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2017-01-09",
+   "pool": "December-quarter 2016 preferred-PM analysis of ordinary Newspolls; no additional ordinary poll wave",
+   "dateStart": null,
+   "dateEnd": "2016-12-04",
+   "preferredPm": {
+    "bySex": {
+     "Women": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 28,
+      "turnbullLeadPoints": 8,
+      "quoteIds": [
+       "poolSex",
+       "sexLead"
+      ]
+     },
+     "Men": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 23,
+      "turnbullLeadPoints": 13,
+      "quoteIds": [
+       "poolSex",
+       "sexLead"
+      ]
+     }
+    },
+    "byAge": {
+     "18–34": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 26,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     },
+     "35–49": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 27,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     },
+     "50+": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 24,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolAge"
+      ]
+     }
+    },
+    "byState": {
+     "South Australia": {
+      "Turnbull": 44,
+      "Shorten": 29,
+      "uncommitted": 27,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolSouthAustralia"
+      ]
+     },
+     "Victoria": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 23,
+      "turnbullLeadPoints": 9,
+      "quoteIds": [
+       "poolVictoria"
+      ]
+     },
+     "Other states": {
+      "Turnbull": null,
+      "Shorten": null,
+      "uncommitted": 26,
+      "turnbullLeadPoints": null,
+      "quoteIds": [
+       "poolOtherStates"
+      ]
+     }
+    }
+   },
+   "quotes": {
+    "poolSex": "analysis of the 8508 voters surveyed by Newspoll in the December quarter showing 28 per cent of women are undecided on who they rate as the Better PM compared with 23 per cent of men",
+    "sexLead": "Mr Turnbull's lead over Mr Shorten with women is eight points compared with the 13-point lead he enjoys among men.",
+    "poolAge": "with 26 per cent of those aged 18-34 and 27 per cent of those aged 35 to 49 unable to choose between the two men, compared with 24 per cent of voters aged over 50.",
+    "poolSouthAustralia": "In South Australia, 27 per cent of voters are undecided about their preference for PM, although this is where Mr Turnbull rates 44 per cent and Mr Shorten has his worst support of 29 per cent.",
+    "poolVictoria": "In Victoria, 23 per cent are undecided and this is Mr Shorten's best state, although he still trails Mr Turnbull by nine points.",
+    "poolOtherStates": "In other states, 26 per cent of voters are undecided on the question of Better PM."
+   },
+   "gaps": [
+    "No sex or age-band preferred-PM pair is inferred from a lead",
+    "Victoria's nine-point lead is retained without turning it into a pair",
+    "The 8,508 sample is pooled only; cohort n and method remain null",
+    "No ordinary cycleApproval row is created by this quarterly analysis"
+   ]
+  },
+  {
+   "id": "newspoll-2018-q4-pooled-regional-and-queensland-leadership",
+   "newsBankDocRef": "news/170902D747F4F108",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2018-12-26_page-1.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "page": "1",
+   "title": "Regions fail to embrace Morrison",
+   "sample": 6896,
+   "method": null,
+   "subgroupSamples": null,
+   "evidenceScope": "subgroup-leadership-evidence-only; not ordinary leadership-wave input or group-primary shares",
+   "populationUse": "prohibited: leadership aggregates, current crosstab population rollers and modelled group totals",
+   "published": "2018-12-26",
+   "pool": "quarterly analysis of ordinary Newspolls, 25 October–9 December; not an ordinary 9 December wave",
+   "fieldwork": "25 October–9 December 2018",
+   "dateStart": "2018-10-25",
+   "dateEnd": "2018-12-09",
+   "sampleEff": null,
+   "satisfaction": {
+    "byLocation": {
+     "Regional": {
+      "Morrison": {
+       "approve": 39,
+       "disapprove": 47,
+       "net": null
+      },
+      "quoteIds": [
+       "regionLeadership"
+      ]
+     }
+    },
+    "byState": {
+     "Queensland": {
+      "Morrison": {
+       "approve": null,
+       "disapprove": 45,
+       "net": null
+      },
+      "Shorten": {
+       "approve": null,
+       "disapprove": 56,
+       "net": null
+      },
+      "quoteIds": [
+       "regionLeadership"
+      ]
+     }
+    }
+   },
+   "quotes": {
+    "regionLeadership": "In regional Australia, Mr Morrison's dissatisfaction rate has hit 47 per cent, compared with 39 per cent who say they are satisfied with the way he is doing his job as Prime Minister. In Queensland, a state that never embraced Malcolm Turnbull as leader, Mr Morrison saw his dissatisfaction levels hit 45 per cent, an increase of five points on the August-October Newspoll analysis. Bill Shorten, who has never been popular in Queensland, picked up a slight increase in personal ratings but 56 per cent of Queenslanders are still not happy with his performance as Opposition Leader."
+   },
+   "read": "Only directly printed pooled regional Morrison 39/47 and Queensland Morrison 45 dissatisfied, Shorten 56 dissatisfied. No net is inferred and no unprinted approve cell is completed. This is not an ordinary cycleApproval wave."
+  }
+ ],
+ "pooledEvidenceAdjudicationNotes": [
+  {
+   "id": "newspoll-2020-11-08-wave-primary-date-open-adjudication",
+   "status": "open; no source or historical record change made",
+   "newsBankDocRef": "news/17EA2F35B299F6D8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2020-11-08_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2020-11-08_page-none.pdf",
+   "sourceUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17EA2F35B299F6D8&hitDocref=news%2F17EA2F35B299F6D8&val-base-0=poll&fld-base-0=alltext",
+   "published": "2020-11-08",
+   "source": "The Australian web edition",
+   "pollster": "Newspoll",
+   "sample": 1510,
+   "printedFieldworkWindow": "Wednesday and Saturday, relative to 8 Nov 2020: 4–7 Nov 2020",
+   "scoping": "receipt-only discrepancy note; not converted into any partial wave or additional poll record",
+   "dateQuestion": {
+    "existingCycleApproval": {
+     "bucket": "2019",
+     "date": "2020-11-06",
+     "firm": "Newspoll",
+     "pmNet": 32,
+     "oppNet": 4,
+     "pmPpm": 58,
+     "oppPpm": 29
+    },
+    "existingCyclePollAndHistory": {
+     "dateEnd": "2020-11-07",
+     "dateStart": "2020-11-04",
+     "sample": 1510
+    },
+    "newspaperDateEnd": "2020-11-07",
+    "action": "both alternatives retained; do not force a re-date or produce duplicate leadership rows. Await original fieldwork-card/printed-table adjudication outside this lane"
+   },
+   "firstPreferenceQuestion": {
+    "article": {
+     "alp": 34,
+     "lnp": 43,
+     "grn": 11,
+     "onp": 3,
+     "oth": 8,
+     "sumOfPrintedParts": 99
+    },
+    "existingStored": {
+     "alp": 35,
+     "lnp": 43,
+     "grn": 11,
+     "onp": 3,
+     "oth": 8,
+     "sumOfStoredParts": 100
+    },
+    "existingTpp": {
+     "alp": 49,
+     "lnp": 51
+    },
+    "articleTpp": {
+     "alp": 49,
+     "lnp": 51
+    },
+    "action": "keep 35 provisionally in the established records; preserve 34 as retained-article discrepancy. Do not force either value or pad another party to make the newspaper parts balance"
+   },
+   "leadershipTextOnly": {
+    "existingPreservedComponents": {
+     "pmNet": 32,
+     "oppNet": 4,
+     "pmPpm": 58,
+     "oppPpm": 29
+    },
+    "articleAdditionalComponents": {
+     "MorrisonSatisfied": 64,
+     "AlbaneseSatisfied": 43,
+     "AlbaneseDissatisfied": 39
+    },
+    "articleUnprintedComponents": {
+     "MorrisonDissatisfied": null,
+     "MorrisonUncommitted": null,
+     "MorrisonNetChange": null
+    },
+    "action": "additional ratings are source-only pending an approved historical gross-rating representation. Do not insert raw shares into the net fields or infer unprinted components"
+   },
+   "quotes": {
+    "fieldworkSampleAndDelay": "The poll was conducted between Wednesday and Saturday and surveyed 1510 voters across mainland capital cities and the regions. The poll was delayed by a week due to the Queensland election.",
+    "articleAlp": "Labor's primary vote lifted a point to 34 per cent, also slightly above its election result of 2019.",
+    "articleLnp": "The latest poll shows a one-point drop in popular support for the Coalition to 43 per cent since the previous survey was published on October 10. This remains 1.6 points ahead of its election-winning primary vote of 41.4 per cent in May last year.",
+    "articleOtherParties": "Popular support for One Nation, which collapsed in the Queensland election, remained firm at 3 per cent nationally, which was in line with its federal election result. The Greens remained unchanged at 11 per cent, as did other minor parties on 8 per cent.",
+    "articleTpp": "As a result, the two-party-preferred vote has come back from 52-48 per cent shown in the previous Newspoll to 51-49, still favouring the Coalition.",
+    "ppm": "Mr Morrison maintains his dominant lead as the preferred prime minister, lifting a point to 58 per cent against his rival who also gained one percentage point to 29 per cent.",
+    "morrisonSatisfied": "While the Prime Minister's personal approval ratings remained largely unchanged — down a point to 64 per cent — the greatest movement in the latest Newspoll was an improvement for Mr Albanese.",
+    "albaneseNetChange": "The Opposition Leader has recorded an eight-point turnaround in net satisfaction levels to plus 4 per cent.",
+    "albaneseGross": "Those satisfied with Mr Albanese rose four points to 43 per cent while those dissatisfied fell by the same margin to 39 per cent. This followed a similarly sized fall for the Labor leader in September when his numbers fell to a net negative approval rating of minus four."
+   },
+   "originalTableNeeded": "The November 2020 Newspoll primary-vote and net-satisfaction rendered figures/table or its official fieldwork statement. The captured article identifies captions but does not reproduce their numeric contents."
+  },
+  {
+   "id": "newspoll-2023-q1-primary-prose-open-adjudication",
+   "status": "open; no complete primary table overwrite",
+   "newsBankDocRef": "news/190E815A59A429C8",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2023-04-14",
+   "dateQuestion": "Quarterly pooled 1 February–3 April 2023, not an ordinary wave",
+   "variants": {
+    "Mortgage": {
+     "article": "ALP 41/LNP 33",
+     "existingCompleteTable": "ALP 37/LNP 35"
+    },
+    "Own outright": {
+     "article": "ALP 31/LNP 46",
+     "existingCompleteTable": "ALP 33/LNP 44"
+    },
+    "Men": {
+     "article": "ALP 39/LNP 36",
+     "existingCompleteTable": "ALP 39/LNP 34"
+    }
+   },
+   "quotes": {
+    "housing": "While homeowners without a mortgage favoured the Coalition 46 per cent to 31 per cent, those still paying off their homes were now strongly backing Labor.",
+    "mortgage": "Among those voters identifying as having a mortgage, 41 per cent say they would vote Labor ahead of 33 per cent supporting the Coalition.",
+    "menConflict": "The gender gap has become less apparent since the defeat of the Morrison government with Labor leading the Coalition by only two points when it comes to women voters. It is among men that Labor is more popular, with a 39 per cent to 36 per cent split."
+   },
+   "read": "Bounded article-specific primary cells remain in the evidence record and directly printed two-party pairs join the pooled history. No error attribution is guessed and no group sample, residual or 2PP is reconstructed from these primaries."
+  },
+  {
+   "id": "resolve-2025-12-07-ley-net-open-adjudication",
+   "status": "open; current cycleApproval opp=2 from 39−37 is not silently changed to 3",
+   "newsBankDocRef": "news/1A4DF6C0516E8E10",
+   "newsBankReceipt": "historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+   "pollster": "Resolve",
+   "paper": "The Conversation",
+   "published": "2025-12-08",
+   "directNet": 3,
+   "roundedComponents": {
+    "good": 39,
+    "poor": 37,
+    "difference": 2
+   },
+   "officialInteractiveRawRow": "opp_leader_performance,Q15,How would you rate Angus Taylor’s performance as opposition leader in recent weeks?,ad hoc general,Net (Good - Poor),region,National,2025-12-07,3,",
+   "quotes": {
+    "resolveLey": "Despite the drop in the Coalition's vote, Sussan Ley's net approval jumped ten points to +3. Albanese led as preferred PM by 41–26 (39–25 previously)."
+   },
+   "read": "Direct printed net +3 in both Conversation and Resolve's own interactive coexists with rounded 39 good/37 poor=+2. Preserve both in supplementary ratings and this adjudication; no ordinary approval.opp overwrite."
+  },
+  {
+   "id": "redbridge-2025-11-13-primary-vs-mirror-adjudication",
+   "status": "open for note only; official report retains precedence; no mirror-driven numeric change",
+   "newsBankDocRef": "news/1A476016E987E988",
+   "newsBankReceipt": "historical-polls/newsbank/conversation/RedBridge_Conversation_2025-11-18_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/conversation/RedBridge_Conversation_2025-11-18_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/RedBridge_Conversation_2025-11-18_page-none.pdf",
+   "pollster": "RedBridge/Accent",
+   "paper": "The Conversation",
+   "published": "2025-11-18",
+   "twoParty": {
+    "headline": 56,
+    "mirrorCall": "respondent preferences",
+    "officialReportMethod": "preference flows from the 2025 federal election"
+   },
+   "mirrorFavourabilityOrderHeldOut": true,
+   "officialValues": {
+    "Albanese": {
+     "favourable": 37,
+     "unfavourable": 39,
+     "net": -2
+    },
+    "Ley": {
+     "favourable": 13,
+     "unfavourable": 34,
+     "net": -21
+    },
+    "Hanson": {
+     "favourable": 32,
+     "unfavourable": 45,
+     "net": -13
+    },
+    "Waters": {
+     "favourable": 6,
+     "unfavourable": 13,
+     "net": -7
+    }
+   },
+   "officialReport": "https://6b72024e-077a-44e2-88f5-dc1a0ed81099.usrfiles.com/ugd/b86980_abdcc3923bde4644b76c7f976a0f0034.pdf",
+   "quotes": {
+    "respondentBasis": "A national Redbridge and Accent Research poll for The Financial Review, conducted November 7–13 from a sample of 1,011, gave Labor a 56–44 lead by respondent preferences, a two-point gain for Labor since the September Redbridge poll.",
+    "favourability": "Favourable ratings were given for Albanese (39–37 unfavourable), Ley (34–13 unfavourable), One Nation leader Pauline Hanson (45–32 unfavourable) and Greens leader Larissa Waters (13–6 unfavourable). It's likely these included neutral or never heard of ratings that were not disclosed."
+   },
+   "read": "The Conversation mirror's order and basis wording remain visible as conflicting text; they do not overwrite the primary report. Supplementary gross ratings use the primary official PDF and the current tpp_alp stays 56 without an invented tpp_flows."
+  },
+  {
+   "id": "roy-morgan-2025-05-02-flow-basis-schema-hold",
+   "status": "held by schema period; no tpp_flows assignment",
+   "newsBankDocRef": "news/1A05472FB2408850",
+   "newsBankReceipt": "historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+   "pollster": "Roy Morgan",
+   "paper": "The Conversation",
+   "published": "2025-05-02",
+   "respondentAllocated": "2022-05-02-poll-period respondent 53–47",
+   "alternativeFlowEstimate": "2022-election-flow 54–46",
+   "quotes": {
+    "morgan": "The final national Morgan poll, conducted Monday to Friday from a sample of 1,368, gave Labor a 53–47 lead, unchanged from the April 21–27 Morgan poll.",
+    "morganFlows": "Primary votes were 34.5% Coalition (steady), 33% Labor (down one), 13.5% Greens (up 0.5), 6.5% One Nation (down one), 2% Trumpet of Patriots (up 0.5), 3% teal independents (up one) and 7.5% for all Others (steady). By 2022 election flows, Labor led by an unchanged 54–46."
+   },
+   "read": "Current tpp_flows is defined as 2025-election preferences, so the historical 2022-flow text remains sourceNote evidence only. The respondent 53 pair and minor-party split note do not replace each other."
+  },
+  {
+   "id": "newspoll-2024-q4-gender-pair-basis-open-adjudication",
+   "status": "open; no numeric gender two-party pair inferred from ambiguous wording",
+   "newsBankDocRef": "news/19DB2AFA5D5074A0",
+   "newsBankReceipt": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+   "pollster": "Newspoll (pooled)",
+   "paper": "The Australian",
+   "published": "2024-12-25",
+   "article": "Both genders are now split 50-50 on the two major parties; unlike surrounding explicit two-party-preferred sentences, this wording does not establish a basis. Existing primaries are not tied.",
+   "quotes": {
+    "genderTie": "Labor has also lost its edge with women voters. Both genders are now split 50-50 on the two major parties for the first time, exposing a myth that the Coalition continues to have a problem with women."
+   },
+   "read": "No gender 2PP pair is admitted to group-history-waves. The original explicit table remains required."
+  },
+  {
+   "id": "vic-resolve-2025-combined-two-party-source-class-hold",
+   "status": "held; primary store stays tpp2=null and no exact state fieldwork window inferred",
+   "newsBankDocRef": "news/1A4DF6C0516E8E10",
+   "newsBankReceipt": "historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+   "pollster": "Resolve",
+   "paper": "The Conversation",
+   "published": "2025-12-08",
+   "mirrorReportedPair": "Coalition 51–Labor 49 respondent preferences",
+   "primaryPublicationCaution": "Resolve doesn't usually give a two-party estimate for its state polls",
+   "quotes": {
+    "vicResolve": "A Resolve poll for The Age, conducted with the federal November and December Resolve polls from a sample of over 1,000, gave the Coalition a 51–49 lead by respondent preferences. Resolve doesn't usually give a two-party estimate for its state polls.",
+    "vicResolvePrimaries": "Primary votes were 39% Coalition (up six since October), 28% Labor (down two), 12% Greens (steady), 9% independents (down one) and 11% others (down four). The Coalition's primary vote was 39% in November, before Jess Wilson replaced Brad Battin as Liberal leader, and 37% in December.",
+    "vicResolveLeaders": "Wilson's net likeability was +14, the highest for a Liberal leader since Resolve started polling in 2021. Labor Premier Jacinta Allan's net likeability improved four points since October to -17. Wilson led Allan as preferred premier by 41–24 (33–27 to Battin previously)."
+   },
+   "read": "State primaries and leader pairs match. Conversation's analyst-reported respondent pair is not made a pollster-published 2PP. 'Over 1,000' and collection with federal waves do not become an exact state sample or fieldwork window; primary sample=1000 remains."
+  },
+  {
+   "id": "ipsos-2017-may-relative-fieldwork-window-open-adjudication",
+   "status": "open; no history fieldwork overwrite",
+   "newsBankDocRef": "news/16461E184D5F1498",
+   "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-05-15_page-1.pdf",
+   "pollster": "Ipsos",
+   "paper": "Sydney Morning Herald, The (Australia)",
+   "published": "May 15, 2017",
+   "waveEnd": "2017-05-11",
+   "preservedHistory": {
+    "start": "2017-05-10",
+    "end": "2017-05-11",
+    "n": 1401,
+    "method": "phone-live"
+   },
+   "article": {
+    "window": "Wednesday to Saturday",
+    "sample": 1401
+   },
+   "conflict": "The retained full article's Wednesday–Saturday wording does not match the existing 11 May Thursday end. No numeric alternate end is printed or inferred.",
+   "quotes": {
+    "window": "The nationwide poll of 1401 people was conducted from Wednesday to Saturday and has a margin of error of 2.6 per cent."
+   }
+  },
+  {
+   "id": "ipsos-2017-september-sample-open-adjudication",
+   "status": "open; history n=1,400 preserved; article n=1,403 only attaches to supplementary evidence",
+   "newsBankDocRef": "news/166D7DDFA6276138",
+   "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2017-09-11_page-1.pdf",
+   "pollster": "Ipsos",
+   "paper": "Age, The (Melbourne, Australia)",
+   "published": "September 11, 2017",
+   "waveEnd": "2017-09-09",
+   "preservedHistory": {
+    "start": "2017-09-06",
+    "end": "2017-09-09",
+    "n": 1400,
+    "method": "phone-live"
+   },
+   "article": {
+    "sample": 1403,
+    "window": "Wednesday to Saturday (6–9 September)"
+   },
+   "conflict": "Age and SMH full articles both print 1,403; history retains 1,400. Two syndicated versions do not independently supersede the existing sample.",
+   "quotes": {
+    "sample": "The nationwide poll of 1403 people was conducted from Wednesday to Saturday and has a margin of error of 2.6 per cent."
+   },
+   "corroboration": {
+    "docref": "news/166D7DDEF8D20540",
+    "receipt": "data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.receipt.json",
+    "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-09-11_page-1.pdf"
+   }
+  },
+  {
+   "id": "ipsos-2017-december-fieldwork-start-open-adjudication",
+   "status": "open; history start 2017-11-30 preserved",
+   "newsBankDocRef": "news/1689057F2047BF88",
+   "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2017-12-04_page-1.pdf",
+   "pollster": "Ipsos",
+   "paper": "Sydney Morning Herald, The (Australia)",
+   "published": "December 4, 2017",
+   "waveEnd": "2017-12-02",
+   "preservedHistory": {
+    "start": "2017-11-30",
+    "end": "2017-12-02",
+    "n": 1401,
+    "method": "phone-live"
+   },
+   "article": {
+    "start": "2017-11-29",
+    "end": "2017-12-02",
+    "sample": 1401
+   },
+   "conflict": "Article prints 29 November while the history start is 30 November. No overwrite or merged fieldwork window.",
+   "quotes": {
+    "fieldwork": "The nationwide poll of 1401 people was conducted from November 29 to December 2 and has a margin of error of 2.6 per cent."
+   }
+  },
+  {
+   "id": "ipsos-2018-may-fieldwork-start-open-adjudication",
+   "status": "open; history start 2018-05-10 preserved",
+   "newsBankDocRef": "news/16BE13FD27096880",
+   "newsBankReceipt": "historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.receipt.json",
+   "pdf": "historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+   "pollster": "Ipsos",
+   "paper": "Age, The (Melbourne, Australia)",
+   "published": "May 14, 2018",
+   "waveEnd": "2018-05-12",
+   "preservedHistory": {
+    "start": "2018-05-10",
+    "end": "2018-05-12",
+    "n": 1200,
+    "method": "phone-live"
+   },
+   "article": {
+    "start": "2018-05-09",
+    "end": "2018-05-12",
+    "sample": 1200
+   },
+   "conflict": "Article prints 9 May while history start is 10 May. No overwrite or merged fieldwork window.",
+   "quotes": {
+    "fieldwork": "The Fairfax-Ipsos survey of 1200 respondents was conducted from May 9 to 12, in the days after last Tuesday's federal budget, and has a margin of error of 2.9 per cent."
+   }
+  },
+  {
+   "id": "newspoll-2017-march-weekday-window-open-adjudication",
+   "status": "open; weekday-only wording; no history fieldwork overwrite",
+   "newsBankDocRef": "news/190E58136911E2B0",
+   "newsBankReceipt": "historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+   "pollster": "Newspoll",
+   "paper": "Guardian Australia, The (Australia)",
+   "published": "March 19, 2017",
+   "waveEnd": "2017-03-19",
+   "preservedHistory": {
+    "start": "2017-03-16",
+    "end": "2017-03-19",
+    "n": 1819,
+    "method": "mixed:online+robo (IVR)"
+   },
+   "article": {
+    "window": "Thursday to Saturday",
+    "sample": 1819
+   },
+   "conflict": "The article's Thursday–Saturday wording does not match the stored 16–19 March window ending Sunday 19 March. No replacement ISO window is inferred from relative weekday wording; the existing 1,819 sample and preferred-PM 43/29 are not altered.",
+   "quotes": {
+    "fieldworkAndSample": "The Newspoll of 1,819 voters, taken between Thursday and Saturday and published in the Australian, also shows primary voting support for One Nation remains at 10%, despite the fallout from the West Australian election which saw that state's Coalition government lose to Labor.",
+    "preferredPm": "Malcolm Turnbull remains the preferred prime minister over Labor leader Bill Shorten, at 43% to 29% respectively."
+   }
+  },
+  {
+   "id": "newspoll-2017-may-weekday-window-open-adjudication",
+   "status": "open; weekday-only wording; no history fieldwork overwrite",
+   "newsBankDocRef": "news/1827F8801B4A6B70",
+   "newsBankReceipt": "historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+   "pollster": "Newspoll",
+   "paper": "Australian Associated Press (Australia)",
+   "published": "May 14, 2017",
+   "waveEnd": "2017-05-15",
+   "preservedHistory": {
+    "start": "2017-05-12",
+    "end": "2017-05-15",
+    "n": 1716,
+    "method": "mixed:online+robo (IVR)"
+   },
+   "article": {
+    "window": "Thursday to Sunday",
+    "sample": 1716
+   },
+   "conflict": "The AAP body's Thursday–Sunday wording does not match the stored 12–15 May Friday–Monday window. Its NewsBank 14 May display and body reference to a Monday publication are not used to select a replacement fieldwork end or publication convention. The existing sample 1,716 and preferred-PM 44/31 remain intact.",
+   "quotes": {
+    "fieldworkAndSample": "The Newspoll survey of 1716 voters was taken from Thursday to Sunday.",
+    "preferredPm": "While Labor's support edged higher by one point from the previous survey, Prime Minister Malcolm Turnbull has extended his lead over Opposition Leader Bill Shorten as preferred prime minister, with 44 per cent approval compared with 31 per cent."
+   }
+  },
+  {
+   "id": "ipsos-2018-august-sample-open-adjudication",
+   "status": "open; history n=1,201 preserved; article n=1,200 only attaches to supplementary evidence",
+   "newsBankDocRef": "news/16DE57B2E40F2F98",
+   "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+   "pollster": "Ipsos",
+   "paper": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+   "published": "August 19, 2018",
+   "waveEnd": "2018-08-18",
+   "preservedHistory": {
+    "start": "2018-08-15",
+    "end": "2018-08-18",
+    "n": 1201,
+    "method": "phone-live"
+   },
+   "article": {
+    "start": "2018-08-15",
+    "end": "2018-08-18",
+    "sample": 1200
+   },
+   "conflict": "Both the Ipsos director's methodology statement and the article's closing survey sentence print 1,200, while history retains 1,201. The exact shared fieldwork does not settle the sample; no replacement ordinary wave is admitted.",
+   "quotes": {
+    "methodologySample": "As with our previous polls in 2018, our sample of 1,200 means that the aggregate findings are statistically reliable to plus or minus 2.9 per cent, at the 95 per cent confidence level.",
+    "fieldworkAndSample": "The Fairfax-Ipsos survey of 1200 respondents was conducted from August 15 to 18 and has a margin of error of 2.9 per cent."
+   }
+  },
+  {
+   "id": "ipsos-2018-august-date-anchor-reconciliation",
+   "status": "resolved; existing leadership identity reconciled 2018-08-17 → 2018-08-18; no duplicate",
+   "newsBankDocRef": "news/16DE57B2E40F2F98",
+   "newsBankReceipt": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMHWeb_2018-08-19_page-none.pdf",
+   "pollster": "Ipsos",
+   "paper": "Sydney Morning Herald, The: Web Edition Articles (Australia)",
+   "published": "August 19, 2018",
+   "waveEnd": "2018-08-18",
+   "preservedHistory": {
+    "start": "2018-08-15",
+    "end": "2018-08-18",
+    "n": 1201,
+    "method": "phone-live"
+   },
+   "before": {
+    "cycleApprovalDate": "2018-08-17",
+    "pmNet": -2,
+    "oppNet": null,
+    "leaderSplitDate": "2018-08-17",
+    "leaderSplitApprove": 46,
+    "leaderSplitDisapprove": 48,
+    "leaderSplitSource": "AEForecasts"
+   },
+   "article": {
+    "start": "2018-08-15",
+    "end": "2018-08-18",
+    "pmPpm": 48,
+    "oppPpm": 36,
+    "pmApprove": 46,
+    "pmDisapprove": 48,
+    "pmNet": -2
+   },
+   "after": {
+    "cycleApprovalDate": "2018-08-18",
+    "leaderSplitDate": "2018-08-18",
+    "pmNet": -2,
+    "oppNet": null,
+    "pmPpm": 48,
+    "oppPpm": 36
+   },
+   "provenance": "The full article directly binds the printed 15–18 August wave to the existing AEForecasts gross 46/48 and net -2. The one existing cycleApproval row and its companion leader-splits row are therefore rekeyed to the actual history/VI end without adding a second wave. The AEForecasts citation stays on that companion row; f07 separately backs its detailed-rating record and PPM admission. Shorten's net stays unknown.",
+   "quotes": {
+    "fieldworkAndSample": "The Fairfax-Ipsos survey of 1200 respondents was conducted from August 15 to 18 and has a margin of error of 2.9 per cent.",
+    "preferredPm": "In a personal blow to Mr Turnbull that matches the shift against his government, his support as preferred prime minister has fallen from 57 to 48 per cent over the last month, while Mr Shorten has improved his standing from 30 to 36 per cent.",
+    "grossApproval": "The proportion of voters who approved of Mr Turnbull's performance fell from 55 to 46 per cent over the last month while those who disapproved rose from 38 to 48 per cent.",
+    "netApproval": "Mr Turnbull's net approval rating - the difference between those who approve and disapprove of his performance - plunged from 17 percentage points last month to minus 2 points in this poll, his first negative result since last November."
+   }
+  }
+ ],
+ "issueTables": [
+  {
+   "id": "newspoll-2001-09-national-barometer-demographics",
+   "pollster": "Newspoll",
+   "paper": "The Australian",
+   "published": "2001-09-26",
+   "page": 12,
+   "title": "Tampa, terror boost Howard - National Barometer",
+   "author": "Ian Henderson",
+   "newsBankDocRef": "news/0FC515F3D5E9C817",
+   "newsBankReceipt": "historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+   "pdf": "historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: separate issue-attitude splits are not voting-intention group shares or new poll waves",
+   "sample": "not stated in the retained article for these readings",
+   "method": "not stated in the retained article for these readings",
+   "measures": [
+    {
+     "id": "immigration-very-important-by-age",
+     "question": "Whether immigration would be very important in influencing voting choice at a federal election",
+     "fieldwork": "September 2001, described as the latest survey; no exact fieldwork dates are printed for this measure",
+     "unit": "percent very important",
+     "groups": {
+      "18–34": 51,
+      "35–49": 46,
+      "50-plus": 53
+     },
+     "juneComparison": {
+      "18–34": 27,
+      "35–49": 27,
+      "50-plus": 34
+     },
+     "verbatimQuote": "some 51 per cent of people in the 18-34 years old group said that issue would be very important, 46 per cent in the next age bracket took the same view, and as many as 53 per cent of 50s and older also said immigration would be very important.",
+     "comparativeQuote": "To put that into perspective: the comparable figures three months earlier were 27 per cent, 27 per cent and 34 per cent.",
+     "limits": "No fairly-important or not-important shares, exact subset n or national top line is inferred."
+    },
+    {
+     "id": "turn-back-boats-by-age",
+     "question": "Whether all or some boats carrying asylum-seekers should be turned back",
+     "fieldworkStart": "2001-08-31",
+     "fieldworkEnd": "2001-09-02",
+     "unit": "percent favouring turning back all or some boats",
+     "groups": {
+      "18–34": 90,
+      "35–49": 85,
+      "50-plus": 90
+     },
+     "verbatimQuote": "A separate Newspoll conducted a week earlier -over the weekend August 31-September 2, when the Norwegian container ship MS Tampa challenged Australia's authority over the 438 asylum-seekers it had rescued at sea -revealed massive and widespread antagonism towards asylum-seekers. Fully 90 per cent of voters in the oldest age group said they favoured turning back either all or some boats carrying asylum-seekers; the figure among 35-49 year olds was 85 per cent; and among 18-34s, it was 90 per cent.",
+     "limits": "This explicitly separate 31 August–2 September survey is not converted into a duplicate 21–23 September vote wave. The remainder and per-group n are not supplied."
+    },
+    {
+     "id": "best-party-immigration-by-age-and-sex",
+     "question": "Best party to handle immigration, Coalition versus Labor",
+     "fieldwork": "early September 2001 in the article's comparison; no more precise fieldwork is printed here",
+     "unit": "Coalition lead in percentage points, so negative is a Labor lead",
+     "groups": {
+      "18–34": {
+       "september": 6,
+       "june": -7
+      },
+      "35–49": {
+       "september": 24,
+       "june": 0
+      },
+      "50-plus": {
+       "september": 23,
+       "june": 8
+      }
+     },
+     "sexChanges": {
+      "HowardSupportRise": {
+       "men": 12,
+       "women": 11
+      },
+      "BeazleySupportFall": {
+       "men": 4,
+       "women": 7
+      }
+     },
+     "verbatimQuote": "The lead now enjoyed by the Liberals and Nationals is 24 points among the 35-49 year olds -it was even-stevens in June; the Coalition's lead among the 50s-plus has increased from eight points to 23 points; and among the youngest voters Labor's seven-point lead in June as the best party to handle immigration has become a Coalition lead of six points.",
+     "sexQuote": "Support for Howard on that score has risen by 12 points among males and by 11 points among females; support for Beazley has fallen by four points among men and by seven points among women.",
+     "limits": "Age cells are leads, not reconstructed party voting shares. Sex figures are reported changes, not levels; do not derive absolute men/women support without a printed baseline."
+    },
+    {
+     "id": "best-party-defence-coalition-lead",
+     "question": "Best party to handle defence, Coalition versus Labor",
+     "fieldwork": "early September 2001 in the article; no exact fieldwork dates are printed for this measure",
+     "unit": "Coalition lead in percentage points",
+     "september": 16,
+     "june": 11,
+     "verbatimQuote": "In June, the Coalition's lead over Labor as the best party to handle defence was 11 points. In early September, it was 16 points.",
+     "limits": "Only the coalition lead is printed; no full party shares or subgroup splits are reconstructed."
+    }
+   ],
+   "exclusions": "The article's separate NSW Carr/Chikarovski ratings and its election-margin lists are not included in this federal demographic evidence record."
+  }
+ ],
+ "leaderEvidenceTables": [
+  {
+   "id": "saulwick-1988-03-leaders",
+   "published": "1988-03-14",
+   "page": 4,
+   "fieldwork": "7–9 March 1988",
+   "pollster": "Saulwick Herald Poll",
+   "paper": "Sydney Morning Herald",
+   "newsBankDocRef": "news/11BCF37668A71EA8",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-14_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-14_page-4.pdf",
+   "sample": 1000,
+   "method": "telephone",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "question": "Very good + good minus poor + very poor; printed net by group",
+   "byGroupNet": {
+    "john_howard": {
+     "Liberal_voters": 13,
+     "Retired_people_and_pensioners": 2
+    },
+    "bob_hawke": {
+     "Queensland": -4,
+     "Coalition_voters": -28,
+     "Retired_people_and_pensioners": 0
+    }
+   },
+   "read": "Only subgroup nets, not additional overall ratings. The existing overall cycleApproval pmNet=14/oppNet=−15 and detailed ratings CSV remain. No undecided or overall positive/negative cells inferred."
+  },
+  {
+   "id": "saulwick-1990-02-performance-leaders",
+   "published": "1990-02-10",
+   "page": 4,
+   "fieldwork": "5 and 7 February 1990",
+   "pollster": "Saulwick Herald Poll",
+   "paper": "Sydney Morning Herald",
+   "newsBankDocRef": "news/11BCECE598C60E68",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-10_page-4.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-10_page-4.pdf",
+   "sample": 1000,
+   "method": "telephone",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "question": "Good + very good (positive) ratings; overall net subtracts poor + very poor",
+   "byGroup": {
+    "hawke": {
+     "positive": {
+      "Liberal_voters": 21,
+      "Labor_voters": 66,
+      "Melbourne": 33,
+      "Sydney": 44
+     }
+    },
+    "peacock": {
+     "positive": {
+      "Women": 15,
+      "Liberal_voters": 26,
+      "Melbourne": 19
+     },
+     "Sydney": "unchanged; exact level not printed"
+    }
+   },
+   "read": "Positive ratings only as printed; do not recover Peacock's Sydney percentage. Overall five-point performance shares remain in the leadership CSV. This is not preferred PM or leader choice."
+  },
+  {
+   "id": "saulwick-1990-02-leader-choice",
+   "published": "1990-02-12",
+   "page": 6,
+   "fieldwork": "5 and 7 February 1990",
+   "pollster": "Saulwick Herald Poll",
+   "paper": "Sydney Morning Herald",
+   "newsBankDocRef": "news/11BCECE2957F4FA8",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-12_page-6.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-12_page-6.pdf",
+   "sample": 1000,
+   "method": "telephone",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "question": "Party-leader choice and better Prime Minister as described by the article; not performance approval",
+   "coalitionLeaderChoice": {
+    "National": {
+     "Howard": 55,
+     "Peacock": 34
+    },
+    "Liberal_voters": {
+     "Howard": 46,
+     "Peacock": 49
+    },
+    "18–24": {
+     "Howard": 40,
+     "Peacock": "just less than half; exact share not printed"
+    },
+    "55+": {
+     "Howard": 71,
+     "Peacock": 19
+    }
+   },
+   "laborLeaderChoice": {
+    "National": {
+     "Hawke": 74,
+     "Keating": 15
+    },
+    "Labor_voters": {
+     "Hawke": 86,
+     "Keating": 10
+    },
+    "Blue_collar": {
+     "Hawke": 83,
+     "Keating": 9
+    }
+   },
+   "betterPM": {
+    "National": {
+     "Hawke": 61,
+     "Peacock": 30
+    },
+    "Men": {
+     "Hawke": 65,
+     "Peacock": 27
+    },
+    "Women": {
+     "Hawke": 57,
+     "Peacock": 33
+    },
+    "Sydney": {
+     "Hawke": 69,
+     "Peacock": 22
+    },
+    "Melbourne": {
+     "Hawke": 51,
+     "Peacock": 40
+    }
+   },
+   "read": "The About-the-poll footer repeats the performance question, while the story explicitly describes separate party-leader-choice and better-PM questions: these shares are not approval ratings. No undecided residuals and no exact less-than-half share inferred."
+  },
+  {
+   "id": "saulwick-1990-02-26-debate-verdict",
+   "published": "1990-02-27",
+   "page": 8,
+   "fieldwork": "1990-02-26",
+   "pollster": "Saulwick Herald Poll",
+   "paper": "Sydney Morning Herald",
+   "newsBankDocRef": "news/11BCECC20C735120",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.pdf",
+   "sample": 1000,
+   "method": "telephone",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "question": "Who won the televised Hawke/Peacock debate, asked of voters who watched; not VI or approval",
+   "overall": {
+    "Hawke": 41,
+    "Peacock": 19,
+    "About_equal": 34
+   },
+   "byGroup": {
+    "Men": {
+     "Hawke": 46,
+     "Peacock": 17
+    },
+    "Women": {
+     "Hawke": 36,
+     "Peacock": 22
+    },
+    "Coalition_voters": {
+     "Hawke": 7,
+     "Peacock": 40,
+     "About_equal": 45
+    },
+    "Labor_voters": {
+     "Hawke": 72
+    },
+    "Democrat_voters": {
+     "Hawke": 52
+    }
+   },
+   "read": "Debate verdict only. Unprinted equal or unsure cells are not computed."
+  },
+  {
+   "id": "morgan-1994-08-leader-attributes",
+   "pollster": "Time Morgan",
+   "paper": "Sydney Morning Herald",
+   "published": "1994-08-29",
+   "page": 5,
+   "newsBankDocRef": "news/11BCABD8D51D3E30",
+   "newsBankReceipt": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.receipt.json",
+   "pdf": "historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.pdf",
+   "fieldwork": "6–7 August 1994",
+   "sample": 994,
+   "method": "face-to-face",
+   "evidenceScope": "bounded-historical-evidence-only",
+   "attributes": {
+    "breakPromises": {
+     "Keating": 31,
+     "Downer": 3
+    },
+    "changeMind": {
+     "Keating": 19,
+     "Downer": 21
+    },
+    "friendlyAndLikable": {
+     "Keating": 4,
+     "Downer": 26
+    },
+    "positiveClearPolicies": {
+     "Keating": 16,
+     "Downer": 8
+    }
+   },
+   "positiveNegative": {
+    "Keating": {
+     "positive": 49,
+     "negative": 67
+    },
+    "Downer": {
+     "positive": 58,
+     "negative": 48
+    },
+    "Kernot": {
+     "positive": 50,
+     "negative": 12
+    }
+   },
+   "qualitative": {
+    "Keating": "strong but insincere and two-faced",
+    "Downer": "not as strong but much friendlier and more likeable"
+   },
+   "read": "Attribute categories are not ordinary net approval and are not mutually exclusive. No undecided/remainders or approval nets. Exact Time issue date is not printed, only to be published this week."
+  },
+  {
+   "id": "demosau-2025-04-30-preferred-pm-party-cohorts",
+   "newsBankDocRef": "news/1A05472FB2408850",
+   "newsBankReceipt": "historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
+   "pdf": "historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+   "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+   "published": "2025-05-02",
+   "pollster": "DemosAU",
+   "paper": "The Conversation",
+   "sample": 4100,
+   "fieldwork": "27–30 April 2025",
+   "method": null,
+   "evidenceScope": "bounded-historical-evidence-only",
+   "populationUse": "prohibited: do not substitute cohort shares for national PPM, preference flows or independent ordinary waves",
+   "question": "Albanese versus Dutton preferred PM, by current party of first preference",
+   "byGroup": {
+    "All voters": {
+     "Albanese": 46,
+     "Dutton": 34,
+     "uncommitted": null
+    },
+    "Greens voters": {
+     "Albanese": 71,
+     "Dutton": 10,
+     "uncommitted": null
+    },
+    "Independent voters": {
+     "Albanese": 57,
+     "Dutton": 20,
+     "uncommitted": null
+    },
+    "Other voters": {
+     "Albanese": 36,
+     "Dutton": 27,
+     "uncommitted": null
+    },
+    "One Nation voters": {
+     "Albanese": 21,
+     "Dutton": 43,
+     "uncommitted": null
+    },
+    "Trumpet of Patriots voters": {
+     "Albanese": 30,
+     "Dutton": 37,
+     "uncommitted": null
+    }
+   },
+   "quotes": {
+    "demosMain": "A national DemosAU poll, conducted April 27–30 from a large sample of 4,100, gave Labor a 52–48 lead, from primary votes of 33% Coalition, 31% Labor, 12% Greens, 9% One Nation, 2% Trumpet of Patriots, 7% independents and 6% others. State and other breakdowns are provided in the report.",
+    "demosSubgroups": "Albanese led Dutton by 46–34 as preferred PM. Party breakdowns of this question had Albanese leading by 71–10 with Greens voters, 57–20 with independent voters and 36–27 with other voters. Dutton only led by 43–21 with One Nation voters and 37–30 with Trumpet of Patriots voters. These breakdowns don't imply a Coalition surge on preference flows."
+   },
+   "read": "Directly quoted cohort pairs only. No cohort uncommitted, subgroup n, client or mode is inferred. This ordinary wave's subgroup evidence does not get another wave in polls/cycleApproval."
   }
  ]
 }

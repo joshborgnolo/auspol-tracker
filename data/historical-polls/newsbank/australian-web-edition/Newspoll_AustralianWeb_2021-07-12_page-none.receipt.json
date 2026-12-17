@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/183B39BC5A7894B0",
+  "title": "Newspoll: Albanese has a clear view of victory",
+  "published": "July 12, 2021",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "copyright": "Copyright, 2021, Nationwide News Pty Limited.",
+    "section": "Politics",
+    "author": "JOE KELLY, DAVID TANNER",
+    "wordCount": 515,
+    "caption": "The <mark>Newspoll</mark> <mark>analysis</mark> shows Anthony Albanese has achieved a two-party-preferred swing against the Coalition in all states except Victoria. Picture: Jono Searle<br/><br/>,<br/><br/>The heaviest swings against Scott Morrison’s government are in the resources states of Queensland and Western Australia. Picture: Christian Gilles",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F183B39BC5A7894B0&hitDocref=news%2F183B39BC5A7894B0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:20.369Z",
+  "captureSha256": "83c62fd53d0399db12bec1d8d3c31b2da97b496a1922dae3944922ea6abf061a",
+  "bodyHtml": "Anthony Albanese would take the nation's top job and deliver a majority government of 78 seats to Labor if the statewide swings against the Coalition in this week's <mark>Newspoll</mark> <mark>analysis</mark> were replicated at the next election.<br/> <br/>Based on a comparison with the 2019 election result, the <mark>Newspoll</mark> <mark>analysis</mark> shows a two-party-preferred swing against the Coalition in all states except Victoria.<br/><br/>The heaviest swings are in the resources states of Queensland and Western Australia.<br/><br/>The <mark>analysis</mark> suggests, if the swings were uniform across each jurisdiction, Labor would win nine seats off the Coalition including three held by cabinet ministers — Peter Dutton's seat of Dickson in Queensland and the WA electorates of Pearce and Hasluck, which are held by Christian Porter and Ken Wyatt respectively.<br/><br/>This would allow Labor to govern in its own right without relying on independents or crossbench MPs, puncturing suggestions from Greens leader Adam Bandt that there would be a hung parliament at the next federal election.<br/><br/>The <mark>analysis</mark> of <mark>Newspoll</mark> surveys conducted between April 21 and June 26 shows that on a two-party-preferred basis, there has been a 1.8 per cent swing to Labor in NSW since the 2019 poll, but this would not be large enough to see any seats change hands.<br/><br/>Victoria is holding steady on the two-party-preferred vote, with a tiny 0.1 per cent swing to the Coalition.<br/><br/>However, in Queensland and WA there are statistically significant swings against the Coalition of 5.4 per cent and 8.6 per cent respectively.<br/><br/>This would result in Labor picking up four seats in Queensland including Longman, held by Terry Young; Leichhardt, held by Warren Entsch; Brisbane, held by Trevor Evans; and Dickson, held by Mr Dutton, the Defence Minister.<br/><br/>In WA, the swing would allow Labor to pick up the seats of Swan, held by Steve Irons, and Hasluck, held by Mr Wyatt, the Indigenous Australians Minister. It would also see Labor claim the seat of Pearce held by Mr Porter, the Industry Minister and former attorney-general.<br/><br/>In South Australia, there is a 3.3 per cent swing to Labor since the last election, which would help Mr Albanese to win the seat of Boothby, currently held by Nicolle Flint, who is leaving the parliament at the next election.<br/><br/>Assuming the national swing of 2.5 per cent to Labor is replicated in Tasmania, the Coalition would also lose the seat of Bass, which is held by Bridget Archer, to the ALP.<br/><br/>Labor currently has 68 seats in the federal parliament, but will go to the next election with a notional tally of 69 because of the creation of the new electorate of Hawke in Victoria, at the expense of the Liberal seat of Stirling in WA.<br/><br/>If Mr Albanese is successful in clawing back the nine seats <mark>Newspoll</mark> suggests are within reach, he could secure a majority government of 78 seats in the 151-seat House of Representatives.",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-12_page-none.html",
+  "htmlSha256": "d7bc2111a157dff65d55652a2627433c20ad1ed54b9ab701fbc3a438df7c8501",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-07-12_page-none.pdf",
+  "pdfSha256": "0a8480b2e72771ad7a456845f7151bc126174ce38ed12e674d9747ced87ffd90"
+}

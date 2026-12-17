@@ -195,7 +195,8 @@ assert.ok(ordinary1946.sampling_method === "Quota sample" && ordinary1946.sampli
 assert.equal(ordinary1946.weighting, "", "a method no source states stays blank");
 assert.equal(ordinary1946.base, "", "non-final polling has no invented response base");
 
-assert.ok(!rows.some((r) => /^(phone-|mixed:|online$|face-to-face$)/.test(r.survey_mode)), "survey_mode holds words, never archive codes");
+const leakedModes = rows.filter((r) => /^(phone-|mixed:|online$|face-to-face$)/.test(r.survey_mode));
+assert.equal(leakedModes.length, 0, `survey_mode holds words, never archive codes: ${leakedModes.map((r) => `${r.series} ${r.house} ${r.end}: ${r.survey_mode}`).join("; ")}`);
 assert.ok(!rows.some((r) => /^(Morgan|Roy Morgan)$/.test(r.house) && r.series === "past cycle" && r.end < "1996" && r.weighting), "no source states Morgan's early weighting");
 const earlyEssential = rows.find((r) => r.house === "Essential" && r.end < "2009-01-01");
 assert.ok(earlyEssential && earlyEssential.client === "", "a client no source establishes stays blank");

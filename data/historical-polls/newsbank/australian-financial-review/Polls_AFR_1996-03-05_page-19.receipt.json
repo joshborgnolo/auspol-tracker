@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18BD482C78776608",
+  "title": "Pressure's on to pick the winner",
+  "published": "March 5, 1996",
+  "source": "Australian Financial Review, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Financial Review, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1490,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1996 Nine Entertainment Company. www.afr.com. Not available for re-distribution.",
+    "section": "News",
+    "author": "MURRAY GOOT Murray Goot is associate professor of politics at Macquarie University",
+    "wordCount": 572,
+    "edition": "print",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18BD482C78776608&hitDocref=news%2F18BD482C78776608&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:28.504Z",
+  "captureSha256": "c1429940f819b31242ea7b739f3e607f5144c5ef8c5045b946089267c8edfbf8",
+  "bodyHtml": "POLITICAL polling, like electoral politics, is about winning.  In the market research industry, the most important thing about election night is to have a poll that's a winner.<br/> <br/>In terms of picking the winner, none of the polls could be faulted.  <mark>Newspoll</mark>'s final figures, published in The Weekend Australian had the Coalition leading 53.5: 46.5 on the two-party preferred - almost exactly the Coalition's lead at close of counting (see table).  AGB:McNair, for The Age, and Quadrant in the Herald-Sun, put the Coalition ahead. 51:49.  Morgan, for the Nine Network, had the two sides split 50:50; but with the Coalition leading in many key marginals.  Morgan seemed confident that the Liberal and National parties were \"set to win\".<br/><br/>Political polling, however, isn't just a matter of foretelling which side will win.  It's also a matter of getting the percentages for each of the parties roughly right; producing figures for the campaign which make sense; and, for some of the pollsters at least, besting the competition.<br/><br/>All the polls, it seems, overestimated how well Labor would do.  While none of them had the party doing as well as it did in 1993 - a result which would have been incredible - none of them quite foresaw how far it would drop.  <mark>Newspoll</mark>'s estimate of Labor's first preference vote was too high by 1 per cent, AGB:McNair's by 2, Morgan's by 3 and Quadrant's by 4.<br/><br/>Conversely, all the polls, except Quadrant, appear to have underestimated the Coalition: <mark>Newspoll</mark> by one, AGB:McNair by two, Morgan by four.<br/><br/>How much movement during the campaign actually took place and how much simply reflected the vagaries of the polls?  On some of the evidence, the campaign swings may have been more apparent than real.  Morgan had the Coalition ahead by 7 points when the the election was called (roughly where it found itself at the end of counting on Saturday night), yet by the end of the campaign Morgan had cut this lead gradually to 1.  In the Quadrant poll, too, the Coalition started with a 7-point lead, saw it drop to 1, before it went back up to 4.  In neither case does a 6-point range in the swing look particularly credible.<br/><br/>Other polls suggest that there was some erosion of the Coalition's lead.  <mark>Newspoll</mark> had the Coalition ahead by 10 points at the end of the first week; AGB:McNair put the Coalition 14 points ahead when the election was called, but whether this lead ever got as low as 4, as both polls suggest, is to be doubted.  If it did, the polls certainly don't agree about when it did.<br/><br/>Clearly, the best poll was <mark>Newspoll</mark>.  Its estimate of the Coalition's lead in the primary vote was out by just 0.5 per cent; AGB:McNair and Quadrant were out by 4, Morgan by 7.  The averages of <mark>Newspoll</mark> and Quadrant were out by 4, Morgan by 7.  <mark>Newspoll</mark>'s average error (in estimating the vote for Labor, LNP, Democrats and others) was 1.25 per cent.  AGB:McNair was adrift by 18 percentage points; Quadrant and Morgan by 2.<br/><br/>Like the parties, the pollsters will be back; and like the parties, some will be looking to do better.<br/><br/>THE POLL OF POLLS<br/><br/>Poll             Date       LNP     ALP      AD     Oth     2PP**<br/><br/>AGB:McNair*      Fri        45      41       8      5       51:49<br/><br/>Morgan       Thu/Fri        43      42       75     75      50:50<br/><br/><mark>Newspoll</mark>     Thu/Fri        48      40.5     65     5       55:46.5<br/><br/>Quadrant         Thu        47      43       6      4       51:49<br/><br/>Election         Sat        47.2    39.2     67     69      59:461<br/><br/>* Figures add to 99 because of rounding<br/><br/>** Two party preferred",
+  "html": "data/historical-polls/newsbank/australian-financial-review/Polls_AFR_1996-03-05_page-19.html",
+  "htmlSha256": "1516c50ca1f1b9d7c353d48072bf2aaab3b01cda6ca0bbd9aaf2ecf705827d41",
+  "pdf": "data/historical-polls/newsbank/australian-financial-review/Polls_AFR_1996-03-05_page-19.pdf",
+  "pdfSha256": "c596d0e6baf88ae4a47164c74d45718b525a08cefb2cdc90eafcfaa2c0b4ca9c"
+}

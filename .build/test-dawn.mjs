@@ -1999,7 +1999,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   }
   /* the pollster names: an exact-poll release or citation where the record has one */
   const linked = PR.flatMap((c) => c.rows).filter((r) => r.url);
-  eq(linked.length, 99, "links: every final poll has a source, including closing 1943 and 1955");
+  eq(linked.length, 100, "links: every final poll has a source, including closing 1943 and 1955");
   eq(PR.reduce((n, c) => n + c.rows.filter((r) => !r.url).length, 0), 0, "links: no final poll remains unlinked");
   eq(PR.flatMap((c) => c.rows.filter((r) => !r.url).map((r) => `${c.year}|${r.firm}`)).join(","), "", "links: only rows without defensible exact-wave evidence stay unlinked");
   eq(PR.find((c) => c.year === 1993).rows.find((r) => r.firm === "AGB McNair").url, "https://auspoltracker.com/data/AGB-McNair_TheAge_1993-03-13_page-1.pdf", "links: AGB's exact-wave Age scan is archived locally, not a credential-gated viewer URL");
@@ -2019,6 +2019,10 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     if (s.undText) eq(r.undText, s.undText, `fieldwork ${s.year} ${s.firm}: explicit component wording reaches the row`);
     if (s.fieldStart && s.fieldEnd) ok(s.fieldStart <= s.fieldEnd && r.field, `fieldwork ${s.year} ${s.firm}: a coherent dated range`);
   }
+  eq(fieldOf(2010, "ACNielsen").n, 2040, "fieldwork: ACNielsen 2010 annual table n=2,040");
+  eq(fieldOf(2010, "ACNielsen").mode, "Telephone", "fieldwork: ACNielsen 2010 retains its printed nationwide telephone mode");
+  eq(fieldOf(2010, "ACNielsen").field, "17–19 Aug", "fieldwork: ACNielsen 2010 keeps its exact 17–19 August window");
+  eq(fieldOf(2010, "ACNielsen").base, "R", "fieldwork: ACNielsen 2010 retains its redistributed response base, not an invented share");
   eq(fieldOf(2004, "ACNielsen").n, 2029, "fieldwork: Nielsen 2004 sample size");
   eq(fieldOf(2001, "ACNielsen").n, 2024, "fieldwork: Nielsen 2001 sample size");
   eq(fieldOf(2001, "ACNielsen").und, 5, "fieldwork: Nielsen 2001's detailed table prints 5% redistributed");

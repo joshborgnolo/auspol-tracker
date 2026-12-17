@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288C79D5AE9538",
+  "title": "FED:Ipsos poll shows Labor in narrow lead",
+  "published": "June 17, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1530,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2016",
+    "section": "Domestic",
+    "wordCount": 215,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288C79D5AE9538&hitDocref=news%2F18288C79D5AE9538&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:24.894Z",
+  "captureSha256": "99b1bb490803c695237fce5fecba26bd5776c139a50427d12fa212eeb3fa5803",
+  "bodyHtml": "SYDNEY, June 18 AAP - Labor has held on to a narrow overall lead over the past fortnight but the prospect of a hung parliament has increased as voters flock to third parties, the latest Fairfax-Ipsos <mark>poll</mark> shows.<br/> <br/>The result of the July 2 election could mean that the Greens and Nick Xenophon and his new party could become kingmakers, the <mark>poll</mark> for Fairfax Media indicates.<br/><br/>The nationwide survey put the opposition ahead at 51-49 in two-party preferred terms.<br/><br/>A majority of voters, however, continue to predict a coalition victory, at 54 per cent, consistent with the view of betting markets and the majority of political pundits.<br/><br/>The June 14-16 <mark>poll</mark> also shows Malcolm Turnbull remains the popular choice as preferred prime minister at 48 per cent to 34 for Labor leader Bill Shorten, who however, has been on the rise.<br/><br/>Fully 28 per cent of voters plan to support candidates other than Labor or the coalition with their first preference vote.<br/><br/>The Greens' party vote stands at 14 per cent, up 5 percentage points from the 9 per cent share it received in 2013.<br/><br/>Another 14 per cent intend to support \"others\", raising the potential for a hung parliament.<br/><br/>Labor's primary vote has dropped to a low 33 per cent while the coalition primary vote has fallen faster to 39.<br/><br/>AAP ldj",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Ipsos_AAP_2016-06-17_page-none.html",
+  "htmlSha256": "bf86812e902882c073cf1581173da698d703a11faef5b711f4a207be45dff7e9",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Ipsos_AAP_2016-06-17_page-none.pdf",
+  "pdfSha256": "5a0a3a559cfba2e45fa66e9883e4356d688eef891b4cae7c4a6d26aae6f40f19"
+}

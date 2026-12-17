@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "type": "later-newsbank-metadata-and-bounded-evidence-admission",
+  "applyRequested": true,
+  "retentionIndex": "/Users/joshuaborgnolo/auspol tracker/.matilda/newsbank-retention-later-index.json",
+  "sourcePlan": "/Users/joshuaborgnolo/auspol tracker/.matilda/later-news-analysis/admission-plan.json",
+  "retainedSourcesVerified": 21,
+  "directArticleQuotationsVerified": 147,
+  "ordinaryMetadata": {
+    "cyclePolls": [
+      "2022-07-30",
+      "2023-04-22",
+      "2024-06-28",
+      "2025-04-17",
+      "2025-04-29",
+      "2025-04-30",
+      "2025-05-01",
+      "2025-05-02"
+    ],
+    "cycleApprovalSpectre": {
+      "date": "2025-04-28",
+      "oppNet": -13
+    },
+    "scopedRedBridgeMarginal": {
+      "end": "2025-04-15",
+      "start": "2025-04-09",
+      "sample": 1000
+    }
+  },
+  "pooledEvidenceIds": [
+    "newspoll-2023-q1-pooled-two-party-and-prose-variants",
+    "newspoll-2023-q4-pooled-two-party-and-demographics",
+    "newspoll-2024-q1-pooled-two-party-and-average-leadership",
+    "newspoll-2024-q3-pooled-two-party",
+    "newspoll-2024-q4-pooled-two-party-and-demographics"
+  ],
+  "pooledLeadershipIds": [
+    "newspoll-2023-q4-pooled-preferred-pm-and-nsw-approval",
+    "newspoll-2024-q1-pooled-average-net-satisfaction",
+    "newspoll-2024-q4-pooled-victoria-leadership"
+  ],
+  "boundedSubgroupIds": [
+    "demosau-2025-04-30-preferred-pm-party-cohorts"
+  ],
+  "preferredPpmEntriesAdded": 6,
+  "victorianNetFavourability": {
+    "date": "2025-11-24",
+    "allan": -32,
+    "wilson": 15
+  },
+  "held": [
+    "Resolve 2025-12-07 Ley direct net +3 versus rounded 39−37=+2; approval.opp remains +2",
+    "RedBridge November 2025 primary official report says 2025-election preference flows and overrides mirror respondent/order wording; no mirror-driven edit",
+    "Newspoll pooled 2023-q1 Mortgage, Own outright and Men prose conflicts with complete primary table remain open",
+    "Newspoll pooled 2024-q4 gender 'two major parties' basis ambiguity and 35–49 even-contest wording yield no cells",
+    "Roy Morgan 2025-05-02 historical 2022-flow 54–46 never enters current 2025-flow tpp_flows",
+    "Victorian Resolve 51–49 respondent mirror pair and over-1000/combined-wave phrasing do not replace primary tpp2/sample/window",
+    "November 2020 primary/date discrepancy already in bounded current stores remains preserved",
+    "All subgroup n/modes not explicitly printed remain unknown",
+    "Pooled average leader figures and party-cohort leader evidence do not create ordinary cycleApproval or VI waves"
+  ],
+  "refusals": {
+    "network": 0,
+    "builds": 0,
+    "commits": 0,
+    "newVoteRows": 0,
+    "unprintedGroupSamples": 0,
+    "unprintedClientsOrModes": 0,
+    "methodologyOrReleaseLinksOverwritten": 0
+  },
+  "retention": {
+    "np2022": {
+      "docref": "news/18B9CC96361F02D0",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2022-07-31_page-none.receipt.json",
+      "captureSha256": "635aafc4500fde150c05bd9e2513d4bc77aa668b49f9c6770387bda46aca608c",
+      "pdfSha256": "ee536cd9e1291e3f4ef804fd1a54a739813abc80fddf1dab9bee135cc3e6a4c7"
+    },
+    "np2023": {
+      "docref": "news/1911790DE970BFD8",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-23_page-none.receipt.json",
+      "captureSha256": "f47af76796ff3591d0b51ae98c6728ddb33b41d132674da430190f43337e21be",
+      "pdfSha256": "a444f57ee591dd5ed25c5101264c52a514ce1c20cc8c89d7c99b0e5ee084ff40"
+    },
+    "pool2023apr": {
+      "docref": "news/190E815A59A429C8",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-04-14_page-none.receipt.json",
+      "captureSha256": "8901ff0660783ff5e2b4490658b9d4f2d9ee930dc7372056dc54774294b26de4",
+      "pdfSha256": "73bd9cb5a30ccc336295bce24f797bc182f4c364559464ee25a6a09bc4db928a"
+    },
+    "pool2023dec": {
+      "docref": "news/1962F0DF0E8792F0",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2023-12-26_page-none.receipt.json",
+      "captureSha256": "e6cce3661565fc06d2b9a5e0e4c0ab3c827437029ab876e99d7a90e80ff850bc",
+      "pdfSha256": "679b64e7026fc0922b84487d771f9bbf40783b183b40f8c392e8451b342c70c6"
+    },
+    "np2024jun": {
+      "docref": "news/19A0828926C02E68",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
+      "captureSha256": "b172256467b9607d909d10283534e017093fbf86a36e1b83bc496164fba4820f",
+      "pdfSha256": "eba05929a3a5d4adc380e00eb93a84a1d44cd1f87892d70ad9efb2bd20983ecd"
+    },
+    "pool2024mar": {
+      "docref": "news/198284689E967990",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-03-31_page-none.receipt.json",
+      "captureSha256": "34f2a4dfa564a8ba97eb5f88ee4c58890de61a6648c2ed6e28d90c6a38dfddb8",
+      "pdfSha256": "45c94fc8b1acee724658e412074055e422f5d22f29e24d5a595883cd082ab476"
+    },
+    "pool2024sep": {
+      "docref": "news/19BE88A224794F90",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-09-29_page-none.receipt.json",
+      "captureSha256": "52753ea58b5a3cac53f2c53ba42f39f6d3de153932bb7da432ffd05833cb93b4",
+      "pdfSha256": "e865ea635028eacf431edddf16c2b3f6614c6c18b95c2bc9e3795d93d9a9a6dc"
+    },
+    "pool2024dec": {
+      "docref": "news/19DB2AFA5D5074A0",
+      "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-12-25_page-none.receipt.json",
+      "captureSha256": "5bfb256b100965592d39fa7bec87bbd74590e653a2a016a22de5dc4e3ee0096e",
+      "pdfSha256": "88ab2903fbc11b3a0ef746635294d5e32054e90ec3db3621355ed39c9978b6a6"
+    },
+    "conv2025apr": {
+      "docref": "news/1A01513792E1C938",
+      "pdf": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-04-20_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-04-20_page-none.receipt.json",
+      "captureSha256": "2858e800e58e2bdd5643614bd598090486d2ce4e62f8384edd71e66d526f1cf3",
+      "pdfSha256": "00ae0c396c01c7c57032a3012402d01603744d3feb1ba4b6e1ac701e816c866e"
+    },
+    "conv2025final": {
+      "docref": "news/1A05472FB2408850",
+      "pdf": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
+      "captureSha256": "b76a69253c15eaa5a7569e05e015a664539d6fc957493751bf0a438cde7bb4df",
+      "pdfSha256": "90ff4e2609e141f17d2335c9ed039f7fc343da0996ac25021f2cc17180a50378"
+    },
+    "conv2025dec": {
+      "docref": "news/1A4DF6C0516E8E10",
+      "pdf": "data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/conversation/Resolve_Conversation_2025-12-08_page-none.receipt.json",
+      "captureSha256": "41d6f342609df8532464ee4237d366194cb75da469b4a51435e4a54b94c3cdd7",
+      "pdfSha256": "690def99b8c8e30079a5a75517ab680d8e69758c9d3ed6d1ad3c1f92b7998a1f"
+    },
+    "conv2025nov": {
+      "docref": "news/1A476016E987E988",
+      "pdf": "data/historical-polls/newsbank/conversation/RedBridge_Conversation_2025-11-18_page-none.pdf",
+      "receipt": "data/historical-polls/newsbank/conversation/RedBridge_Conversation_2025-11-18_page-none.receipt.json",
+      "captureSha256": "e6443b8b026921e457fbbc4afa60813b0f03a511717016d89de9cf7f186d0db2",
+      "pdfSha256": "24508c62011604c8196555ae3c7f98f0655cae9c83c52d838736263ec8c04cb8"
+    }
+  }
+}

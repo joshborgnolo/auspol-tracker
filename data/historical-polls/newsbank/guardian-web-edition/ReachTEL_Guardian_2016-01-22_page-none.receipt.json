@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190DC4E932CD37F0",
+  "title": "Turnbull's popularity soars over summer as Shorten's suffers, poll shows - Seven News/ReachTel poll shows two-party preferred vote stable, but Turnbull's preferred PM rating rises by nearly 10 points to 80.8%",
+  "published": "January 22, 2016",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "copyright": "Copyright © 2016 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Daniel Hurst Political correspondent",
+    "wordCount": 460,
+    "caption": "Malcolm Turnbull and opposition leader Bill Shorten. <mark>Poll</mark> respondents were unimpressed with Shorten’s performance as opposition leader.",
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC4E932CD37F0&hitDocref=news%2F190DC4E932CD37F0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:15.631Z",
+  "captureSha256": "171b0b0dfca3ecff549f8868aae0736d47ec1ba053a440942aa430739f9a0827",
+  "bodyHtml": "Malcolm Turnbull's personal popularity has improved over the summer parliamentary recess, according to a new <mark>poll</mark>, suggesting the prime minister's electoral “honeymoon” is not over yet.<br/> <br/>A Seven News/ReachTel <mark>poll</mark> shows the Coalition retains a 55% to 45% lead over Labor on a two-party preferred basis, which is stable compared with the previous corresponding <mark>poll</mark> conducted in November.<br/><br/>Ministerial scandals, which led to Jamie Briggs resigning and Mal Brough standing aside just after Christmas, and the Liberal party's jostling over forthcoming preselections in New South Wales do not appear to have dented the Coalition's support.<br/><br/>Related:  Malcolm Turnbull's popularity dips in <mark>poll</mark>, as Bill Shorten slumps to fresh low<br/><br/>The proportion of people nominating Turnbull as preferred prime minister rose nearly 10 points to 80.8%, while those favouring Bill Shorten declined by the same number of points to 19.2%.<br/><br/>ReachTel differs from other major opinion polls in that it requires people to select one of the two options for preferred prime minister rather than allowing “don't know” or “undecided” responses. This partly explains why Turnbull's score is greater than in other major polls.<br/><br/>When asked to rate Turnbull's performance as prime minister, 53.6% said it was either good or very good, an improvement of 5.4 points since the last <mark>poll</mark> in November, while 14.8% said his performance was poor or very poor (down 2.3 points) and the remainder said satisfactory.<br/><br/>Respondents were unimpressed with Shorten's performance as opposition leader, with just 13.8% saying it was good or very good (down 6.8 points) and 57.4% believing it was poor or very poor (up 9.9 points).<br/><br/>ReachTel conducted the <mark>poll</mark> of 3,116 residents across Australia on Thursday night and said the margin of error was 1.8%.<br/><br/>Shorten has embarked on a three-week national tour of marginal seats to campaign against increasing the goods and services tax, cutting penalty rates and reducing pathology incentive funding.<br/><br/>Related:  Tony Abbott should quit parliament, voters in his electorate tell pollsters<br/><br/>“We will oppose a 15% GST on everything with every breath in our body,” he said in Alice Springs on Friday.<br/><br/>The government has accused Shorten of mounting a “scare campaign” and it is yet to settle details of the tax package it will take to voters at this year's election.<br/><br/>The treasurer, Scott Morrison, rubbished speculation about an early election. “The election is at the other end of this year,” he said on Friday.<br/><br/>The prime minister has returned to Australia after visiting troops in Iraq and Afghanistan and travelling to the US for a meeting with Barack Obama.<br/><br/>In the final ReachTel before Turnbull challenged for the Liberal leadership in September, Shorten led Tony Abbott as preferred prime minister, 57.9% to 42.1%.",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/ReachTEL_Guardian_2016-01-22_page-none.html",
+  "htmlSha256": "a47eb9e1e22d0989fdc909e9dddffbf1997a42f25eb82ac17d25a1e0b04f57e0",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/ReachTEL_Guardian_2016-01-22_page-none.pdf",
+  "pdfSha256": "bf4b81a85edbf1b12ad32e66b7b6b6ae647b61438ac45d74d5bfed3160c92588"
+}

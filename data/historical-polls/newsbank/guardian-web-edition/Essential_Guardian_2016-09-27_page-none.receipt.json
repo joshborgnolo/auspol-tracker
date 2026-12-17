@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190DC79A1786EF18",
+  "title": "Support for Indigenous constitutional recognition drops below 60% – poll - Poll finds 58% would vote yes in a referendum, down from 85% in 2015, while 61% disapprove of the Coalition's plan to remove media ownership controls",
+  "published": "September 27, 2016",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "copyright": "Copyright © 2016 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Paul Karp",
+    "wordCount": 409,
+    "caption": "Although Indigenous recognition in the Australian constitution enjoys majority support, the referendum council has not approved a particular proposal to be voted on at a referendum.",
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC79A1786EF18&hitDocref=news%2F190DC79A1786EF18&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T21:13:51.421Z",
+  "captureSha256": "da84e04fddce5885bf0a9eaa3bd0f23cc830d0e6574ee049283757f9d352337a",
+  "bodyHtml": "\n68:Tac3,Support for recognition of Indigenous Australians in the constitution has dropped below 60%, according to an Essential <mark>poll</mark> released on Tuesday.<br/> <br/>The <mark>poll</mark> of 1,006 respondents found 58% said they would vote yes in a referendum to recognise Aboriginal and Torres Strait Islander people in the Australian constitution.<br/><br/>The figure is a large decline on a <mark>poll</mark> commissioned by Recognise in 2015 which found 85% in favour of constitutional recognition but only a small decline on a JWS Research <mark>poll</mark> in July which found 60% in favour of recognition and 59% in favour of a treaty.<br/><br/>Related:  Indigenous recognition deserves serious debate. Andrew Bolt shouldn't be part of it | Paul Daley<br/><br/>The <mark>poll</mark> also found 61% of respondents disapprove of the government's proposal to allow a single company to own all three of a newspaper, TV network and radio station in a single market.<br/><br/>It found 18% approve of the abolition of the two-out-of-three rule, 22% don't know, and the majority of those that disapproved of the policy did so strongly.<br/><br/>The Essential <mark>poll</mark> found Labor leading the Coalition 52% to 48%, echoing a Newspoll released on Tuesday that had the same 52-48 result, albeit with a slightly higher Coalition primary vote of 39%.<br/><br/>It found continuing high support for voluntary euthanasia, at 68%, consistent with Essential polls as far back as 2010.<br/><br/>The campaign for constitutional recognition is entering a fragile period. Although recognition enjoys majority support, the referendum council has not approved a particular proposal to be voted on at a referendum.<br/><br/>Labor has said it would consider a treaty with Aboriginal Australians in addition to constitutional recognition, a proposal which led the government to accuse it of putting at risk “meaningful but modest” change in the form of constitutional recognition.<br/><br/>Related:  Coalition's primary vote falls below 40% for the first time under Turnbull<br/><br/>Asked to rate a series of issues on their importance, 75% of respondents to the <mark>poll</mark> said reaching a global agreement on climate change was important, compared with 62% for a banking and finance royal commission and 59% for a treaty with Indigenous Australians.<br/><br/>Issues which a majority did not consider important included a plebiscite on same-sex marriage (36%) and a referendum on a republic (34%).<br/><br/>The Labor financial services spokeswoman, Katy Gallagher, said the <mark>poll</mark> showed the government was “out of touch” on a bank royal commission because even 59% of Coalition voters were in favour, according to the <mark>pol",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-09-27_page-none.html",
+  "htmlSha256": "9ade583190fe2b33743dfb1be585e26417518831e12ea83b217acc7b18dbaf4f",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-09-27_page-none.pdf",
+  "pdfSha256": "474b0323c739434675c019206a20b3dfd0707c2dd7a0574024a8fdf13b003a15"
+}

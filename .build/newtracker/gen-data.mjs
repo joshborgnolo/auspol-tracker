@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { writeAtomic } from "../atomic-write.mjs";
 import { applyHistoricalPublicationDates } from "../historical-publication-dates.mjs";
+import { outOfNationalScope } from "../cycle-scope.mjs";
 import { impliedAlp2pp as impliedAlp2ppFed, makeImpliedAlp2pp, FLOW as FLOW_FED, FLOW_3CNR, FLOW_TABLE as FLOW_TABLE_FED, FLOW_LEF, FLOW_ERAS, impliedLefAlp2pp, FP_ON, FP_ON_BAND, FLOW_HISTORY, FLOW_HISTORY_SENATE, FLOW_HISTORY_SENATE_ON, FLOW_HISTORY_SENATE_CON, FLOW_HISTORY_NSW_LC, FLOW_HISTORY_NSW_LC_ON, FLOW_HISTORY_NSW_LC_CON } from "./flows.mjs";
 import { bonhamReplica } from "./bonham-replica.mjs";
 import { kalmanRun, kalmanFit } from "./kalman.mjs";
@@ -4049,7 +4050,7 @@ const pollBases = Object.fromEntries([...new Set(POLLS.map((p) => p.pollster))]
   .filter(([, b]) => b));
 const undecidedOf = (p) => {
   if (p.undecided != null) return { v: p.undecided, basis: "first" };
-  if (p.soft != null) return { v: p.soft, basis: "soft" };
+  if (p.soft != null && ["Resolve", "Resolve Strategic"].includes(p.pollster ?? p.firm)) return { v: p.soft, basis: "soft" };
   if (TPP_UNDECIDED.has(p.pollster) && p.tpp_alp != null && p.tpp_lnp != null) {
     const gap = r1(100 - (p.tpp_alp + p.tpp_lnp));
     // a pair that does sum to 100 is a normalised one, not a nil reading
@@ -4200,7 +4201,7 @@ const UNDECIDED_BASES = [
   { id: "softRB", kind: "soft", house: "RedBridge/Accent", label: "RedBridge", color: "var(--dec-redbridge)",
     note: "named a party or a lean but call their vote soft or very soft, not solid" },
 ];
-const decidedHistoryPolls = JUR ? [] : Object.entries(cyclePolls).flatMap(([term, rows]) => rows.map((p) => ({
+const decidedHistoryPolls = JUR ? [] : Object.entries(cyclePolls).flatMap(([term, rows]) => rows.filter((p) => !outOfNationalScope(p)).map((p) => ({
   ...p,
   pollster: p.firm === "Resolve Strategic" ? "Resolve" : p.firm === "RedBridge Group" ? "RedBridge/Accent" : p.firm,
   decidedTerm: +term,
@@ -10270,7 +10271,7 @@ const accuracyCycles = CYC_META.filter((c) => !c.current && c.src).map((c) => {
   const eMs = new Date(e.date).getTime();
   const winDays = ACC_WINDOW_DAYS;
   const inWindow = (cyclePolls[c.src] || []).filter((p) => {
-    if (p.firm === "Election" || /exit/i.test(p.firm)) return false;
+    if (p.firm === "Election" || /exit/i.test(p.firm) || outOfNationalScope(p)) return false;
     // Only an explicitly sourced primary-only wave can join without 2PP.
     if (p.tpp_alp == null && p.primaryOnly !== true) return false;
     // a mirror date that only names the month (dateApprox) can't be placed
@@ -10391,7 +10392,7 @@ const electionLean = (() => {
     const eMs = new Date(e.date).getTime();
     const byHouse = new Map();
     for (const p of [...(cyclePolls[c.src] || [])].sort((a, b) => a.date.localeCompare(b.date))) {
-      if (p.firm === "Election" || /exit/i.test(p.firm) || p.dateApprox || p.alp == null || p.lnp == null) continue;
+      if (p.firm === "Election" || /exit/i.test(p.firm) || p.dateApprox || outOfNationalScope(p) || p.alp == null || p.lnp == null) continue;
       const d = ddays(eMs, new Date(p.date).getTime());
       if (d < 0 || d > ACC_WINDOW_DAYS) continue;
       byHouse.set(accCanon(p.firm), p);
@@ -10579,7 +10580,8 @@ const CYCLE_DEFS = CYC_META.map((c) => {
     // an unbounded firm test would put favourability on an approval line.
     hanPts = debiasTerm(apprAgg.filter((a) => metricOf(a.firm, "han", a.date) !== "fav").map((a) => leaderPt(a, a.han)));
   } else {
-    const ps = cyclePolls[c.src], as = cycleAppr[c.appr];
+    const ps = (cyclePolls[c.src] || []).filter((p) => !outOfNationalScope(p));
+    const as = cycleAppr[c.appr];
     const pollPt = (p, v) => ({ m: monthsSince(p.date, c.eDate), v, iso: p.date, firm: p.firm, t: Date.parse(p.date) });
     primPts = debiasTerm(ps.map((p) => pollPt(p, p[c.gov])));
     tppPts = debiasTerm(ps.map((p) => pollPt(p, cycleTppImp(p, c))));
@@ -11674,17 +11676,21 @@ const CYC_REPORT_LINKS = (() => {
     if (!out.has(key)) out.set(key, []);
     if (!out.get(key).some((x) => x.url === url)) out.get(key).push({ url, label: label || "Source report", ...(publisher ? { publisher } : {}) });
   };
+  const cycleForSourceId = (sourceId) => CYC_META.find((c) => (D.cyclePolls[c.src] || []).some((p) => p.sourceId === sourceId))?.src;
   if (!JUR) {
     for (const w of (JSON.parse(fs.readFileSync(path.join(ROOT, "data", "historical-poll-waves.json"), "utf8")).waves || [])) {
-      const s = w.sourceId || "";
-      add(s.split(":")[1], w.poll?.firm, w.poll?.date, w.poll?.url, "Historical report");
+      const s = w.poll?.sourceId || w.sourceId || "";
+      add(cycleForSourceId(s), w.poll?.firm, w.poll?.date, w.poll?.url, "Historical report");
     }
     const src = path.join(ROOT, ".build", "historical-poll-src", "research");
     try {
       for (const file of fs.readdirSync(src)) {
         if (!file.endsWith(".json")) continue;
-        for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || [])
-          add(p.cycle, p.firm, p.date, p.source?.url, p.source?.title, p.source?.publisher);
+        for (const p of JSON.parse(fs.readFileSync(path.join(src, file), "utf8")).candidates || []) {
+          const retainer = p.source?.receipt && JSON.parse(fs.readFileSync(path.join(ROOT, p.source.receipt), "utf8"));
+          const sourceId = `historical:${p.cycle}:${p.date}:${p.firm === "Spectrum Research" ? "Spectrum" : p.firm}`;
+          add(cycleForSourceId(sourceId), p.firm, p.date, retainer ? `https://auspoltracker.com/${retainer.pdf}` : p.source?.url, p.source?.title, p.source?.publisher);
+        }
       }
     } catch {}
     // This is the same public Newspoll table mirrored by the historical
@@ -11724,8 +11730,9 @@ const CYC_CLIENT_FACTS = (() => {
   for (const r of facts) if (r.field === "method_url") {
     if (!methodLinks.has(`${r.house}|${r.end}`)) methodLinks.set(`${r.house}|${r.end}`, r.value);
   }
+  const waveKey = (r) => `${CYC_HOUSE_ALIASES[r.house] || r.house}|${r.end}`;
   for (const r of facts.filter((r) => r.field === "client")) {
-    const k = `${CYC_HOUSE_ALIASES[r.house] || r.house}|${r.end}`, url = methodLinks.get(k);
+    const k = waveKey(r), url = methodLinks.get(`${r.house}|${r.end}`) || methodLinks.get(k);
     if (out.has(k) && out.get(k).client !== r.value) {
       // An unresolved same-wave disagreement supplies no client at all.
       out.set(k, null);
@@ -11735,7 +11742,7 @@ const CYC_CLIENT_FACTS = (() => {
   }
   const fields = new Map(), ambiguous = new Map();
   for (const r of facts) {
-    const key = `${CYC_HOUSE_ALIASES[r.house] || r.house}|${r.end}`, bucket = fields.get(key) || {};
+    const key = waveKey(r), bucket = fields.get(key) || {};
     if (Object.hasOwn(bucket, r.field) && JSON.stringify(bucket[r.field]) !== JSON.stringify(r.value)) {
       if (!ambiguous.has(key)) ambiguous.set(key, new Set());
       ambiguous.get(key).add(r.field);
@@ -11788,11 +11795,11 @@ const cycleClient = (p, c) => {
 };
 const withCycleYard = (polls) => {
   for (const [valueKey, ydKey] of [["tpp_alp", "lnp"], ["imp_alp", "imp"]]) {
-    const rows = polls.filter((p) => p.firm !== "Election" && p[valueKey] != null)
+    const rows = polls.filter((p) => p.firm !== "Election" && !outOfNationalScope(p) && p[valueKey] != null)
       .map((p) => ({ mid: Date.parse(p.date), x: p[valueKey], n: p.sample || p.sampleEff || 1200, firm: p.firm }));
     const he = houseEffectsFor(rows);
     for (const p of polls) {
-      if (p.firm === "Election" || p[valueKey] == null) continue;
+      if (p.firm === "Election" || outOfNationalScope(p) || p[valueKey] == null) continue;
       let sw = 0, swx = 0, neighbours = 0;
       const mid = Date.parse(p.date);
       for (const q of rows) {
@@ -11908,6 +11915,8 @@ for (const c of CYC_META) {
       ...cycHistoryMeta(p), ...cycWaveFacts(p, c), ...cycFinalMeta(p, c), ...cycSampleEvidence(p, c),
       alp: p.alp ?? null, lnp: p.lnp ?? null, grn: p.grn ?? null,
       onp: p.onp ?? null, oth: p.oth ?? null,
+      ...(p.cycleScope ? { cycleScope: p.cycleScope, seatCount: p.seatCount ?? null } : {}),
+      ...(p.othSubthreshold ? { othSubthreshold: p.othSubthreshold } : {}),
       ...(p.dlp != null ? { dlp: p.dlp } : {}), ...(p.dem != null ? { dem: p.dem } : {}),
       ...(p.sum != null ? { sum: p.sum } : {}), ...base,
       ...(p.undBasis ? { undBasis: p.undBasis } : {}),
@@ -11917,11 +11926,13 @@ for (const c of CYC_META) {
       tpp_alp: p.tpp_alp ?? null, tpp_lnp: p.tpp_lnp ?? null,
       // a pair the house printed with its undecided removed, beside one printed with them kept in
       ...(p.tpp_rebased ? { tppRb: p.tpp_rebased } : {}),
+      ...(p.tpp_alp_flow != null ? { tpp_alp_flow: p.tpp_alp_flow, tpp_lnp_flow: p.tpp_lnp_flow, tpp_alt_basis: p.tpp_alt_basis } : {}),
       // the figure the term's line is built from (cycleTppImp): each wave's
       // primaries at the opening election's flows; the house's own published
-      // pair rides beside it for the download
+      // pair rides beside it for the download. A selected-seat aggregate has no
+      // national implied 2PP either (its source row is still retained below).
       ...(() => {
-        if (p.firm === "Election") return {};
+        if (p.firm === "Election" || outOfNationalScope(p)) return {};
         const alp = cycleTppImp(p, { ...c, gov: "alp" });
         return alp == null ? {} : { imp_alp: r1(alp) };        // Coalition side is 100 − this
       })(),
@@ -11936,6 +11947,8 @@ for (const c of CYC_META) {
       date: r.date, firm: r.firm, m: mo(r.date),
       pmNet: r.pmNet ?? null, oppNet: r.oppNet ?? null,
       metric: r.metric || metricOf(r.firm, "alb"),
+      ...(r.sourceNote ? { sourceNote: r.sourceNote } : {}),
+      ...(r.url ? { url: r.url } : {}),
       // preferred PM travels with the wave that asked it. Nothing charts it
       // for a past cycle yet; it rides out to the download so that when the
       // history is thick enough to plot, the data is already here.
@@ -12005,7 +12018,7 @@ const voteHistory = JUR ? null : (() => {
     const tO = Date.parse(eO.date), tC = Date.parse(eC.date);
     const xO = dx(eO.date), xC = dx(eC.date);
     const src = (cyclePolls[c.src] || [])
-      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm || "") && !ACC_EXCLUDED.has(p.firm))
+      .filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm || "") && !ACC_EXCLUDED.has(p.firm) && !outOfNationalScope(p))
       .filter((p) => { const t = Date.parse(p.date); return t > tO && t <= tC; });
     if (!src.length) continue;
     const lanes = SEP.filter((k) => k === "alp" || k === "lnp"

@@ -49,10 +49,17 @@
    - data/acnielsen-polls.csv, AC Nielsen's reports as transcribed.
    - data/trove-leader-approval.csv, the Morgan Gallup ratings mined from
      Trove (1971–72 is filed nowhere else here).
+   - retained NewsBank gross approvals only from data/newspapers-leader-ratings.csv,
+     measured as approval/approve-disapprove for the national/all-voters population,
+     with exact quotations in data/newsbank-leader-approval-quotes.json and a
+     matching retained docref/PDF/receipt. This lane sits after the press and
+     AC Nielsen sources, before AEForecasts; other measures never enter it.
    - aeforecasts-government-leader.csv: the prime minister's GLApp/GLDis from
      github.com/d-j-hirst/aus-polling-analyser, analysis/Data/poll-data-fed.csv
      (commit 56e4732d); 1985 on, dated at the fieldwork midpoint.
 */
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -196,6 +203,61 @@ const WIKI_CSV = path.join(SRC, "wikipedia-leaders.csv"), NP_CSV = path.join(SRC
 const quote = (v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
 const table = (head, rows) => [head.join(","), ...rows.map((r) => head.map((k) => quote(r[k] ?? "")).join(","))].join("\n") + "\n";
 
+const approvalQuoteText = (s) => String(s).replace(/<br\s*\/?\s*>/gi, "\n").replace(/<[^>]+>/g, " ")
+  .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, " ")
+  .replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+const NEWSBANK_LEADER = {
+  andrew_peacock: "Peacock", bill_shorten: "Shorten", malcolm_turnbull: "Turnbull",
+  malcolm_fraser: "Fraser", scott_morrison: "Morrison", anthony_albanese: "Albanese",
+  peter_dutton: "Dutton", sussan_ley: "Ley",
+};
+/* A retained-text approval lane, not a general import of every NewsBank metric.
+   Matching receipt/PDF hashes, direct quotations and explicit role/surname
+   mappings are per-record preconditions. Anything lacking either a quotation or
+   a declared incompatibility hold fails rather than silently entering the lane. */
+export function newsBankApprovalSources() {
+  const curated = JSON.parse(fs.readFileSync(path.join(DATA, "newsbank-leader-approval-quotes.json"), "utf8"));
+  const key = (r) => [r.date, r.leader, r.role, r.article_id].join("|");
+  const quotations = new Map(), exclusions = new Set();
+  for (const row of curated.records) { const k = key(row); assert(!quotations.has(k), `duplicate NewsBank quote key ${k}`); quotations.set(k, row); }
+  for (const row of curated.exclusions) exclusions.add(key(row));
+  const out = [], seenQuotes = new Set();
+  for (const r of csv(path.join(DATA, "newspapers-leader-ratings.csv"))) {
+    if (!/^news\/[A-Z0-9]+$/.test(r.article_id) || !["approval", "approve-disapprove"].includes(r.measure)) continue;
+    if (r.base !== "all voters" || !["pm", "opposition"].includes(r.role) || !NEWSBANK_LEADER[r.leader]) continue;
+    if (r.approve === "" || r.disapprove === "") continue;
+    const k = key(r), quoted = quotations.get(k);
+    if (!quoted) {
+      if (exclusions.has(k)) continue;
+      throw new Error(`${k}: retained gross-evidence candidate needs an exact quotation or an explicit incompatibility hold`);
+    }
+    seenQuotes.add(k);
+    const rel = r.url.replace(/^https:\/\/auspoltracker\.com\/data\//, "");
+    assert(rel.startsWith("historical-polls/newsbank/") && rel.endsWith(".pdf"), `${k}: retained NewsBank PDF required`);
+    const pdfFile = path.join(DATA, rel), receiptFile = pdfFile.replace(/\.pdf$/, ".receipt.json");
+    assert(fs.existsSync(pdfFile) && fs.existsSync(receiptFile), `${k}: retained PDF/receipt must exist`);
+    const receipt = JSON.parse(fs.readFileSync(receiptFile, "utf8"));
+    assert.equal(receipt.kind, "newsbank-text-rendition");
+    assert.equal(receipt.docref, r.article_id, `${k}: receipt docref`);
+    assert.equal(receipt.pdf, path.join("data", rel).replaceAll("\\", "/"));
+    assert(receipt.title && receipt.published && receipt.source, `${k}: full article identity required`);
+    assert(receipt.bodyHtml && receipt.captureSha256 && receipt.pdfSha256, `${k}: complete retained source receipt`);
+    const plain = approvalQuoteText(receipt.bodyHtml);
+    assert(plain.length >= 80 && plain.includes(approvalQuoteText(quoted.quote)), `${k}: direct quotation is absent from the retained article`);
+    assert(quoted.quote.includes(Number(r.approve).toString()) && quoted.quote.includes(Number(r.disapprove).toString()), `${k}: quotation does not include both cited shares`);
+    assert.deepEqual(createHash("sha256").update(fs.readFileSync(pdfFile)).digest("hex"), receipt.pdfSha256, `${k}: retained PDF identity hash`);
+    out.push({
+      rank: 3.5, source: `NewsBank ${r.article_id}`, house: houseKey(r.pollster),
+      date: r.date, role: r.role === "pm" ? "pm" : "opp", leader: NEWSBANK_LEADER[r.leader],
+      app: Number(r.approve), dis: Number(r.disapprove),
+      newsBankReceipt: `data/${path.relative(DATA, receiptFile).replaceAll("\\", "/")}`,
+      newsBankPdf: `data/${rel}`, evidenceQuote: quoted.quote,
+    });
+  }
+  for (const k of quotations.keys()) assert(seenQuotes.has(k), `${k}: quotation is not linked to the matching retained value row`);
+  return out;
+}
+
 function sources() {
   const out = [], add = (rank, source, r) => { if (r.date && Number.isFinite(r.app) && Number.isFinite(r.dis) && r.app >= 0 && r.dis >= 0 && r.app + r.dis <= 101) out.push({ rank, source, ...r }); };
   for (const r of csv(path.join(SRC, "adjudicated.csv"))) add(-1, "Adjudicated", { house: r.house, date: r.date, role: r.role, leader: r.leader, app: +r.approve, dis: +r.disapprove });
@@ -234,6 +296,7 @@ function sources() {
     if (r.base !== "all" || r.measure !== "job-rating" || !r.approve || !r.disapprove || r.date < "1971" || !/^(pm|opposition)$/.test(r.role) || !SURNAME[r.leader]) continue;
     add(3, "Trove", { house: houseKey(r.pollster), date: r.date, role: r.role === "pm" ? "pm" : "opp", leader: SURNAME[r.leader], app: +r.approve, dis: +r.disapprove });
   }
+  for (const r of newsBankApprovalSources()) add(r.rank, r.source, r);
   for (const r of csv(path.join(SRC, "aeforecasts-government-leader.csv"))) add(4, "AEForecasts", { house: houseKey(r.firm), date: r.mid_date, role: "pm", leader: "", app: +r.approve, dis: +r.disapprove });
   return out;
 }

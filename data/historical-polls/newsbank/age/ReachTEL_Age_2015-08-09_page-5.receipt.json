@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1571C4AC0044F840",
+  "title": "Abbott dives, Labor rises in polls",
+  "published": "August 9, 2015",
+  "source": "Sunday Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sunday Age, The (Melbourne, Australia)"
+    },
+    "readability": {
+      "lexile": 1610,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright (c) 2015 The Age Company Limited.  www.theage.com.au.  Not available for re-distribution.",
+    "section": "News",
+    "author": "Adam Gartrell, Federal Politics",
+    "wordCount": 548,
+    "caption": "CARTOON: MATT GOLDING.",
+    "edition": "First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1571C4AC0044F840&hitDocref=news%2F1571C4AC0044F840&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:58:58.344Z",
+  "captureSha256": "87f5f910adc4bfee3c06c1303e2d76c7481003e8a9492e12297bcf40fb880dc2",
+  "bodyHtml": "The Bronwyn Bishop expenses scandal has done huge damage to Tony Abbott, with support for his leadership waning even among Coalition voters and Bill Shorten surging ahead as preferred prime minister.<br/> <br/>A ReachTEL <mark>poll</mark> conducted exclusively for Fairfax Media ahead of parliament's return shows almost half of voters are less likely to support Mr Abbott following the expenses scandal that sparked public fury and led to his hand-picked Speaker's downfall.<br/><br/>More worrying still for the prime minister, almost a quarter - 22.2 per cent - of Coalition voters say they are less likely to support him, according to the national <mark>poll</mark> of 2543 people.<br/><br/>Six months to the day since he barely survived a leadership spill motion and declared \"good government starts today\", Mr Abbott is fast losing ground as preferred prime minister.<br/><br/>Mr Shorten is preferred by 58.5 per cent of voters to Mr Abbott's 41.5, despite the Labor leader's recent Royal Commission appearance and the fireworks at ALP National Conference.<br/><br/>Mr Shorten is more popular with men and women, and across all age groups except for 65 and over.<br/><br/>ReachTEL's last published <mark>poll</mark>, conducted less than a fortnight ago, had Mr Shorten on 55.1 per cent to Mr Abbott's 44.9 per cent.<br/><br/>The new <mark>poll</mark> conducted on Thursday - three weeks after the Bishop scandal first broke and five days after she announced her resignation - finds the two-party preferred vote unchanged with Labor still comfortably ahead 53 per cent to 47 per cent based on 2013 preference flows.<br/><br/>But it's not all good news for Mr Shorten: he still ranks third in terms of preferred Labor leader. His former leadership rival Anthony Albanese is favoured by 40.1 per cent of the electorate, deputy leader Tanya Plibersek is favoured by 34.9 per cent and Mr Shorten 25 per cent.<br/><br/>Likewise, Communications Minister Malcolm Turnbull and Foreign Affairs Minister Julie Bishop rank well above Mr Abbott as preferred Liberal leader. Mr Turnbull is a clear favourite with 45.4 per cent of voters, Ms Bishop is favoured by 24.4 per cent and Mr Abbott stands on 18.9 per cent.<br/><br/>Only Social Services Minister Scott Morrison ranked lower than Mr Abbott in this category, on 11.4 per cent.<br/><br/>However both Mr Shorten and Mr Abbott remain the favourite leader among the rusted on voters of their respective sides. The results could add momentum to fresh leadership rumbles that have emerged as a result of Mr Abbott's handling of the Bishop saga. A number of Mr Abbott's colleagues believe he should have moved much sooner to remove Mrs Bishop, saving the government weeks of pain.<br/><br/>Mrs Bishop came under fire for charging taxpayers to charter a $5000 chopper to travel the short distance from Melbourne to Geelong. The revelation unleashed a flood of stories about her profligate spending on the public purse and a renewed focus on all parliamentary entitlements.<br/><br/>ReachTEL also asked people whether they supported the Productivity Commission's draft recommendation that Sunday penalty rates should be cut to Saturday rates in hospitality and non-essential services.<br/><br/>More than half - 53.2 per cent - oppose the idea while 33.3 per cent support it and 13.4 per cent are undecided. But well over half of Coalition voters - 57.8 per cent - support the idea. Mr Abbott has distanced himself from the proposal.<br/><br/>The <mark>poll</mark>'s margin of error is 1.9 per cent.",
+  "html": "data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.html",
+  "htmlSha256": "ae27c224e335732422e825a0ec4fdf0baf4bd9ec5185cd37e29a032f1eff2c7b",
+  "pdf": "data/historical-polls/newsbank/age/ReachTEL_Age_2015-08-09_page-5.pdf",
+  "pdfSha256": "ff13935ced6cc6302c29d2f9f62c34817410858031d982da2f6c1879fb1f9037"
+}

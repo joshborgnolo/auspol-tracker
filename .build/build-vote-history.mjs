@@ -32,6 +32,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { outOfNationalScope } from "./cycle-scope.mjs";
 import { fitPrimary, drawsAt, anchorFrom, categoriesOf, stepOf, softmaxAlr, alrOf, mean, quant, PRIM_MISS } from "./newtracker/primary-model.mjs";
 import { FLOW_LEF, impliedLefAlp2pp } from "./newtracker/flows.mjs";
 
@@ -73,7 +74,7 @@ export function buildVoteHistory({ log = () => {}, weekly = null } = {}) {
   for (let i = 1; i < E.length; i++) {
     const O = E[i - 1], C = E[i];
     const tO = day(O.date), tC = day(C.date);
-    const polls = (CYC[C.year] || []).filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm || "") && p.firm !== "YouGov MRP" && p.alp != null && p.lnp != null)
+    const polls = (CYC[C.year] || []).filter((p) => p.firm !== "Election" && !/exit/i.test(p.firm || "") && p.firm !== "YouGov MRP" && !outOfNationalScope(p) && p.alp != null && p.lnp != null)
       .filter((p) => { const t = day(p.date); return t > tO && t <= tC; });
     if (!polls.length) continue;
     const lanes = SEP.filter((k) => k === "alp" || k === "lnp" || (C[k] > 0 && polls.filter((p) => p[k] != null).length >= 0.4 * polls.length));

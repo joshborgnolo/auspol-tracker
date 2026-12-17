@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190DC6DEDB99D390",
+  "title": "Essential poll shows Labor maintains a 52-48, two-party preferred lead - The poll shows 57% support for Labor's carbon emissions policy and 43% of voters in favour of negative gearing",
+  "published": "May 3, 2016",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1550,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2016 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Paul Karp",
+    "wordCount": 358,
+    "caption": "Labor’s four-point lead in the polls is the same as last week.",
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC6DEDB99D390&hitDocref=news%2F190DC6DEDB99D390&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T21:13:48.640Z",
+  "captureSha256": "36f96387c3acce0c937db4adf1ec63fe8e6dce03d7ed4dd6ab0d2a7de8b28fb4",
+  "bodyHtml": "Labor has maintained a 52-48, two-party preferred lead in the latest Essential <mark>poll</mark>, and also received majority support for its carbon policy.<br/> <br/>Related:  Labor proposes two emissions trading schemes costing $355.9m<br/><br/>Respondents were told: “The Labor party recently announced their policy to tackle climate change which includes a target of reducing Australia's carbon emissions by 45% by 2030 (compared to the Coalition government's target of 26-28%) and introducing an emissions trading scheme”.<br/><br/>When the policy was described in this way, 57% of respondents were in favour and just 21% opposed.<br/><br/>The 52-48, two-party-preferred figure is the same as the last Essential <mark>poll</mark> released on Wednesday.<br/><br/>But the <mark>poll</mark> suggests voters prefer the Coalition's policy on negative gearing, with 43% favouring negative gearing and 36% against.<br/><br/>Voters polled were narrowly opposed to Labor's policy to limit negative gearing in future to tax deductions for investments on newly-built homes, with 36% in favour and 38% opposed.<br/><br/>Essential noted that the results of both negative gearing questions were much the same as when the question was asked in March.<br/><br/>Related:  How negative gearing replaced the great Australian dream and distorted the economy | Greg Jericho<br/><br/>Asked what they thought the effect of limiting negative gearing would be, most said house prices would grow more slowly (31%), followed by those who thought they would fall (24%). The rest were unsure (31%) or thought prices would grow at the same rate (13%).<br/><br/>Malcolm Turnbull was more likely to be described as a capable leader than Bill Shorten (by a difference of 18%), judged more intelligent (by 17%) and better in a crisis (by 15%).<br/><br/>Shorten was more likely to be described as erratic (by 3%) and aggressive (by 5%).<br/><br/>But Shorten has made gains, with more voters describing him as a capable leader (up 7%), intelligent (up 4%) and understanding of Australians' problems (up 3%).<br/><br/>Turnbull's numbers have increased for narrow-minded (up 8%), intolerant (up 8%) and erratic (up 7%).<br/><br/>On 5 April, Labor pulled ahead of the Coalition for the first time since Tony Abbott was replaced as prime minister with a 51-49% result in Newspoll.",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-05-03_page-none.html",
+  "htmlSha256": "1b4a57e2af93480de9f1178ad7da32e416d51b44da19e440081dbd56b36511e0",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-05-03_page-none.pdf",
+  "pdfSha256": "7a5f12795b85f3b9c274a49d9aa6a9ffa77518f811c3021cb1b33245ce1f2e59"
+}

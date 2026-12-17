@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190DC6DD82988D00",
+  "title": "Australian election: Labor pulls further ahead of Coalition in new poll - ALP opens up a four-point lead over the government on a two-party preferred basis in the latest Essential poll",
+  "published": "April 27, 2016",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1650,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2016 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Paul Karp",
+    "wordCount": 472,
+    "caption": "Labor leader Bill Shorten at the University of Queensland Solar Research Facility at Gatton. Labor has pulled ahead of the Coalition on the two-party preferred measure in a new opinion <mark>poll</mark>.",
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190DC6DD82988D00&hitDocref=news%2F190DC6DD82988D00&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T21:13:47.223Z",
+  "captureSha256": "b48af209af9659e1fd02cfd3ecf68161c06fe9a25400866a068eaf21d29cfa92",
+  "bodyHtml": "Labor has established a four point lead over the Coalition in two-party preferred terms, leading 52% to 48% in the latest Essential <mark>poll</mark>.<br/> <br/>The lead is a 2% jump for Labor and 2% decline for the Coalition since a 50-50 tied result two weeks earlier in Essential. In that time Labor's primary vote leapt three percentage points to 39%, with the Coalition on 40%.<br/><br/>Related:  Pesky facts are spoiling Scott Morrison's economic story | Lenore Taylor<br/><br/>On 5 April, Labor pulled ahead of the Coalition for the first time since Tony Abbott was replaced as prime minister with a 51-49% result in Newspoll.<br/><br/>The Essential <mark>poll</mark> found 35% of voters were more likely to vote for the Coalition due to Malcolm Turnbull's ascension to the prime ministership. Some 23% said it made them less likely to vote for the Coalition, an increase from 14% when Turnbull got the top job in September.<br/><br/>Labor also won support for some of its proposed budget policies with voters favouring tightening capital gains tax exemptions (52% in favour to 19% opposed) and limiting negative gearing (48% to 24%).<br/><br/>Revenue raising measures that the Coalition adopted after Labor proposed them were also popular, with reducing superannuation tax concessions for high earners winning 60% support with 22% opposed and increasing cigarette taxes favoured by 67% to 21%.<br/><br/>Corporate tax cuts were unpopular, with only 22% in favour and 57% opposed, but voters would still like to see their own personal income taxes cut, 63% to 19%. Increases to health and education funding were very popular, with 80% or more in favour.<br/><br/>Respondents to the Essential <mark>poll</mark> still thought the Coalition would win an election, with 42% considering them favourites compared to 28% for Labor.<br/><br/>The <mark>poll</mark> found voters approved of Malcolm Turnbull's apparent decision to call a double-dissolution election on the re-establishment of the Australian Building and Construction Commission, with 40% in favour and 28% opposed.<br/><br/>Related:  Greens call for 'Buffett Rule' to prevent wealthy abusing tax deductions<br/><br/>The government's message about alleged union corruption appears to be having an impact, with 36% saying corruption was widespread in the building industry and 35% saying the same of unions generally.<br/><br/>But voters were even more critical of companies dodging tax, with 53% thinking there was widespread corruption involved, and of politicians, of whom 40% made the same judgement. Just 25% thought there was widespread corruption in the banking and finance sector.<br/><br/>Essential found little support for the ormer Labor prime minister Kevin Rudd's bid to become UN secretary general, with 21% in favour. One of his opponents, Helen Clark, was favoured by 45% and even the “don't know” option beat Rudd with 34%.",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-04-27_page-none.html",
+  "htmlSha256": "201ed5b46b11449985f342430f6e1b558f3ed189ac2bd526c383cb5162bd088b",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Essential_Guardian_2016-04-27_page-none.pdf",
+  "pdfSha256": "9a36db71a09537a7af4e1d8427a154fc3d0aa29b37f7b4f364589c96ea264873"
+}

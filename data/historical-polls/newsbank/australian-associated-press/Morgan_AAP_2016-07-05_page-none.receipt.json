@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18288E6175A4F0D0",
+  "title": "Turnbull still preferred PM says new poll",
+  "published": "July 5, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1550,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2016",
+    "section": "Domestic",
+    "wordCount": 283,
+    "abstract": "A new Morgan <mark>poll</mark> shows Malclolm Turnbull is just ahead of Bill Shorten as preferred PM but far ahead of Tony Abbott as prefered Liberal leader.",
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18288E6175A4F0D0&hitDocref=news%2F18288E6175A4F0D0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:26.602Z",
+  "captureSha256": "5512b16d32a86d59d4728a28b87aa51d60a572fa49a08b4da200c52bac68ee4a",
+  "bodyHtml": "CANBERRA, July 5 AAP - Malcolm Turnbull may not have done well at the election, but he's still ahead of Bill Shorten as preferred prime minister and way ahead of Tony Abbott as preferred Liberal leader.<br/> <br/>A new <mark>poll</mark> by Roy Morgan shows 51 per cent of electors prefer him as prime minister, against 47 per cent for Bill Shorten.<br/><br/>That's a six percentage point fall for Mr Turnbull in a month and a 23 point increase for Mr Shorten.<br/><br/>The snap SMS Morgan <mark>Poll</mark> was conducted on Tuesday, with 3587 electors asked who they preferred as PM, Liberal leader and opposition leader.<br/><br/>Some conservative commentators have called for Mr Abbott to return, but the Morgan <mark>poll</mark> shows he remains unpopular with just 25 per cent support, against 71 per cent for Mr Turnbull.<br/><br/>Sixty per cent of those who identified as coalition supporters preferred Mr Turnbull as Liberal leader while 38 per cent preferred Mr Abbott.<br/><br/>Labor frontbencher Anthony Albanese has rejected any plan to challenge Mr Shorten, but the <mark>poll</mark> gives him a slight lead as preferred opposition leader - 49 per cent to 48 per cent.<br/><br/>But when only Labor supporters are asked, Mr Shorten is the clear favourite, with 64 per cent support and 35 per cent for Mr Albanese.<br/><br/>Pollster Gary Morgan said Mr Shorten was widely considered to have run a successful election campaign.<br/><br/>But electors were almost evenly split between him and Mr Albanese.<br/><br/>\"The good news for Shorten is that ALP supporters clearly prefer Shorten to continue as ALP leader,\" he said in a statement.<br/><br/>AAP mb/evt",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.html",
+  "htmlSha256": "7def8c1f6407d2dd694286bf4dbda6ae8e4a435531498a4bc12e88ae1816d16e",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2016-07-05_page-none.pdf",
+  "pdfSha256": "11398a27802f93f3bf348abc7e2f7d8abb0a695351199d3b5009aaff61020730"
+}

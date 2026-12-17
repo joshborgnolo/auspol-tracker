@@ -488,7 +488,16 @@
       "fieldEnd": "1998-10-01",
       "n": 2025,
       "undecided": "The table's footer says uncommitted voters were redistributed.",
-      "evidence": "Final column, 30 Sep–1 Oct 1998: n=2,025, Labor 40, Coalition 42, 2PP 50–50."
+      "evidence": "Final column, 30 Sep–1 Oct 1998: n=2,025, Labor 40, Coalition 42, 2PP 50–50.",
+      "newsBankCorroboration": [
+        {
+          "docref": "news/11BC9C596280A058",
+          "title": "Howard under assault",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf",
+          "note": "SMH, 3 Oct 1998: Labor 40, Coalition 42, One Nation 7 and 50–50 two-party. This body does not add sample, mode or undecided detail; n=2,025, 30 Sep–1 Oct date and mode remain supported by the existing annual table and AgePoll box, with its existing uncommitted-redistribution note."
+        }
+      ],
+      "sourceNote": "SMH, 3 Oct 1998: Labor 40, Coalition 42, One Nation 7 and 50–50 two-party. This body does not add sample, mode or undecided detail; n=2,025, 30 Sep–1 Oct date and mode remain supported by the existing annual table and AgePoll box, with its existing uncommitted-redistribution note."
     },
     {
       "year": 1998,
@@ -500,7 +509,16 @@
       "fieldStart": "1998-09-30",
       "fieldEnd": "1998-10-01",
       "corroboration": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
-      "evidence": "Morgan's exact-wave table gives ARS on 30 Sep–1 Oct: Coalition 40, ALP 38, Democrats 9, One Nation 7, Greens 3, Independents/Other 3. Goot notes ARS reported its undecided vote rather than removing it; no exact sample or numeric undecided share is printed."
+      "evidence": "Morgan's exact-wave table gives ARS on 30 Sep–1 Oct: Coalition 40, ALP 38, Democrats 9, One Nation 7, Greens 3, Independents/Other 3. Goot notes ARS reported its undecided vote rather than removing it; no exact sample or numeric undecided share is printed.",
+      "newsBankCorroboration": [
+        {
+          "docref": "news/11BC01F6B0F13878",
+          "title": "Gauging our mood is a risky business - ELECTION 98",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/ARS_Age_1998-10-01_page-12.pdf",
+          "note": "Age, 1 Oct 1998, identifies ARS's Mark Textor as The Bulletin's new pollster and describes far closer late results. It supplies no new exact sample, interview mode, fieldwork or numeric undecided share; the existing reported final figures and method-tier are unchanged."
+        }
+      ],
+      "sourceNote": "Age, 1 Oct 1998, identifies ARS's Mark Textor as The Bulletin's new pollster and describes far closer late results. It supplies no new exact sample, interview mode, fieldwork or numeric undecided share; the existing reported final figures and method-tier are unchanged."
     },
     {
       "year": 1998,
@@ -515,7 +533,16 @@
       "corroboration": "https://web.archive.org/web/20020830102305id_/http://www.roymorgan.com/polls/1998/3134/index.html",
       "retrospective": "https://books.google.com/books?id=Q-6Mzqw2Gn4C&pg=PA38",
       "publisherArchive": "https://infogram.com/federal-newspoll-archive-1gv4m7ejjndop18",
-      "evidence": "The 3 October AFR article by Louise Dodson identifies the latest Newspoll and reports Labor 44 / Coalition 40; it says the poll was 'out on Friday'. This is contemporary corroboration, not the Weekend Australian page itself. Newspoll's structured archive supplies the remaining figures: Greens 2, One Nation 7, Democrats 5, Independents/Other 2 and ALP 53 / Coalition 47 on 2PP. Morgan's comparison confirms the fieldwork and primary figures. Goot's review table independently gives 30 September–1 October, that primary lead and n=2,618, and explains first-preference exclusion. No exact undecided share is printed."
+      "evidence": "The 3 October AFR article by Louise Dodson identifies the latest Newspoll and reports Labor 44 / Coalition 40; it says the poll was 'out on Friday'. This is contemporary corroboration, not the Weekend Australian page itself. Newspoll's structured archive supplies the remaining figures: Greens 2, One Nation 7, Democrats 5, Independents/Other 2 and ALP 53 / Coalition 47 on 2PP. Morgan's comparison confirms the fieldwork and primary figures. Goot's review table independently gives 30 September–1 October, that primary lead and n=2,618, and explains first-preference exclusion. No exact undecided share is printed.",
+      "newsBankCorroboration": [
+        {
+          "docref": "news/0FC9A890A9B726B3",
+          "title": "LATE SURGE TO BEAZLEY / FINAL NEWSPOLL PUTS LABOR WITHIN SIGHT OF VICTORY",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1.pdf",
+          "note": "The original 3 Oct Australian: Labor 44 / Coalition 40, reported two-party 53/47, preferred PM Beazley 41 / Howard 40, satisfaction Beazley 51 / Howard 44. TABLE AVAILABLE is not extracted in this body; exact n=2,618 and existing mode/sample-selection evidence remain from the other exact-wave sources, not this text."
+        }
+      ],
+      "sourceNote": "The original 3 Oct Australian: Labor 44 / Coalition 40, reported two-party 53/47, preferred PM Beazley 41 / Howard 40, satisfaction Beazley 51 / Howard 44. TABLE AVAILABLE is not extracted in this body; exact n=2,618 and existing mode/sample-selection evidence remain from the other exact-wave sources, not this text."
     },
     {
       "year": 1998,
@@ -545,7 +572,8 @@
       "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
       "title": "Roy Morgan second series - Hirst's poll database (aeforecasts mirror)",
       "publisher": "aeforecasts (Hirst's database; file hosted here)",
-      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The series name is neutral because the only mode hint is that upstream firm name, which no wave-level source confirms: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan."
+      "evidence": "Roy Morgan's second series in Hirst's poll database (the aeforecasts mirror, file hosted here), under the upstream firm name 'F2F Morgan': 27 September 1998 (upstream's fieldwork midpoint), ALP 42.5, L-NP 39, 2PP Labor 52. The series name is neutral because the only mode hint is that upstream firm name, which no wave-level source confirms: the database holds no fieldwork dates, sample size or mode note for the wave, and no Morgan release for it was read. Its primaries sum to 100.0 and it repeats no filed telephone wave's figures, unlike the 2001 and 2004 second-series rows, which were copies of telephone waves with an unverified Coalition column and are held out in data/morgan-f2f-quarantine.json. Roy Morgan's own sourced final for this election (Finding 3133) is the other, telephone series, held as plain Roy Morgan.",
+      "sourceNote": "Conflict preserved: Courier-Mail, 29 Sep 1998, ties Labor 46.5 / Coalition 37.5 to a nationwide face-to-face sample of 1,197 taken 19–20 September. Those exact primaries are also filed on a 3 October second-series row. Do not transfer n=1,197 or the 19–20 Sep dates to the 3 Oct row, the separate 27 Sep second-series wave, or the 30 Sep–1 Oct telephone wave. A separate 5 Oct Australian retrospective describes a late Labor 50.5 two-party share; no unrounded official sample or fieldwork reconciliation is printed."
     },
     {
       "year": 1996,
@@ -560,7 +588,22 @@
       "nText": "nearly 3,000",
       "nApprox": true,
       "corroboration": "https://auspoltracker.com/data/AGB-McNair_SMH_1996-03-02_page-18.pdf",
-      "evidence": "The Herald's 1 March 1996 poll table (page 28) gives the Herald-AGB McNair federal voting intention for 26–29 February, an amalgamation of polling conducted every night that week: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1, and two-party preferred Labor 47, Coalition 53. The 2 March page 18 report puts the sample at nearly 3,000 voters over Tuesday, Wednesday and Thursday nights; its 4 March page 49 Pollwatch says 3,000 for Herald-AGB McNair and 4,000 for Newspoll, both collected over several nights of the final week, and that this poll and Newspoll were the only two to get the result right. The table's primaries sum to 100 and show no undecided share; the 11% 'uncommitted' belongs to its preferred-prime-minister question. The Age's 2 March front page separately reports a last-night 1 March poll of 1,525, with Labor 49 / Coalition 51 on two-party preferred and ALP 41, Coalition 45, Democrats 8, Greens 2, Independents/Other 3 on first preferences. Its fieldwork and sample do not replace the 26–29 February aggregate or its nearly 3,000 sample, and its printed total of 99 does not infer a missing undecided point."
+      "evidence": "The Herald's 1 March 1996 poll table (page 28) gives the Herald-AGB McNair federal voting intention for 26–29 February, an amalgamation of polling conducted every night that week: Labor 39, Coalition 47, Democrats 8, Greens 3, Independent 2, Other 1, and two-party preferred Labor 47, Coalition 53. The 2 March page 18 report puts the sample at nearly 3,000 voters over Tuesday, Wednesday and Thursday nights; its 4 March page 49 Pollwatch says 3,000 for Herald-AGB McNair and 4,000 for Newspoll, both collected over several nights of the final week, and that this poll and Newspoll were the only two to get the result right. The table's primaries sum to 100 and show no undecided share; the 11% 'uncommitted' belongs to its preferred-prime-minister question. The Age's 2 March front page separately reports a last-night 1 March poll of 1,525, with Labor 49 / Coalition 51 on two-party preferred and ALP 41, Coalition 45, Democrats 8, Greens 2, Independents/Other 3 on first preferences. Its fieldwork and sample do not replace the 26–29 February aggregate or its nearly 3,000 sample, and its printed total of 99 does not infer a missing undecided point.",
+      "newsBankCorroboration": [
+        {
+          "docref": "news/11BCA5474969D9E0",
+          "title": "Big swings in marginal seats no surprise - * THE POLLS  Labor in defeat   Decision '96",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "note": "Contemporaneous Pollwatch, 4 Mar 1996: '3,000 for Herald-AGB McNair', collected over several nights in the final week. This corroborates the nearly-3,000 rounded total; it does not replace the separate Age Friday-night 1,525 reading or supply an exact-wave mode. Existing nText='nearly 3,000' and nApprox=true are retained."
+        },
+        {
+          "docref": "news/11BCA54D80358B08",
+          "title": "Letters affair helps push Coalition ahead by 6% - ELECTION '96",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf",
+          "note": "The 1 March Herald report calls the aggregate a polling-composite of every night that week and reports ALP 39 / Coalition 47, reported two-party 47/53. Retained NewsBank page 27 supplements, not replaces, the existing page 28 table source."
+        }
+      ],
+      "sourceNote": "Contemporaneous Pollwatch, 4 Mar 1996: '3,000 for Herald-AGB McNair', collected over several nights in the final week. This corroborates the nearly-3,000 rounded total; it does not replace the separate Age Friday-night 1,525 reading or supply an exact-wave mode. Existing nText='nearly 3,000' and nApprox=true are retained. The 1 March Herald report calls the aggregate a polling-composite of every night that week and reports ALP 39 / Coalition 47, reported two-party 47/53. Retained NewsBank page 27 supplements, not replaces, the existing page 28 table source."
     },
     {
       "year": 1996,
@@ -571,7 +614,16 @@
       "n": 4000,
       "corroboration": "https://web.archive.org.au/awa/19980809130000id_/http://www.smh.com.au/elect96/content/960305/poll-cockburn.html",
       "retrospective": "https://kevinbonham.blogspot.com/2021/03/the-howard-aggregation-1993-1996.html",
-      "evidence": "The archive gives the exact final primaries and ALP 46.5 / Coalition 53.5 on 2PP. Cockburn's contemporaneous 4 March SMH Pollwatch says Newspoll's final poll had a 4,000 sample collected over several nights of the final week. That several-night description does not supply an exact fieldwork window; undecided and its treatment remain unstated."
+      "evidence": "The archive gives the exact final primaries and ALP 46.5 / Coalition 53.5 on 2PP. Cockburn's contemporaneous 4 March SMH Pollwatch says Newspoll's final poll had a 4,000 sample collected over several nights of the final week. That several-night description does not supply an exact fieldwork window; undecided and its treatment remain unstated.",
+      "newsBankCorroboration": [
+        {
+          "docref": "news/11BCA5474969D9E0",
+          "title": "Big swings in marginal seats no surprise - * THE POLLS  Labor in defeat   Decision '96",
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "note": "Contemporaneous Pollwatch, 4 Mar 1996: 4,000 sample, collected over several nights of the final week. It supplies no exact fieldwork dates or exact-wave mode. Another 4 Mar Age review says Coalition 52.5; the AFR narrative/repo archive Coalition 53.5 / ALP 46.5 is retained without averaging or rewriting, and AFR's extracted 55 table cell is treated as a text-export defect, not a third poll."
+        }
+      ],
+      "sourceNote": "Contemporaneous Pollwatch, 4 Mar 1996: 4,000 sample, collected over several nights of the final week. It supplies no exact fieldwork dates or exact-wave mode. Another 4 Mar Age review says Coalition 52.5; the AFR narrative/repo archive Coalition 53.5 / ALP 46.5 is retained without averaging or rewriting, and AFR's extracted 55 table cell is treated as a text-export defect, not a third poll."
     },
     {
       "year": 1996,
@@ -1096,6 +1148,18 @@
       "fieldEnd": "1975-12-07",
       "n": 2000,
       "evidence": "The final pre-election Age Poll, interviewed the weekend of 6–7 December 1975 as the campaign entered its final stages: Liberal/NCP 52.8, ALP 40.2, DLP 2.0, Australia Party 1.9, others 3.1 (table base 2,000). The Age of 3 December (29–30 November: 52.3/44.0) is the preceding wave. No 2PP, interview mode, weighting or undecided treatment is printed."
+    },
+    {
+      "year": 2010,
+      "firm": "ACNielsen",
+      "url": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf",
+      "title": "2010 Estimates of Federal Voting Intention & Leadership Approval",
+      "publisher": "ACNielsen",
+      "fieldStart": "2010-08-17",
+      "fieldEnd": "2010-08-19",
+      "n": 2040,
+      "undecided": "The annual-table footer says uncommitted voters were redistributed. It does not give their share or a separate allocation rule.",
+      "evidence": "The annual sheet's exact 17–19 August column gives n=2,040. Its footer says the poll is conducted on the telephone nationwide and that uncommitted voters were redistributed. It does not disclose respondent selection, weighting or a separate allocation rule."
     }
   ]
 }

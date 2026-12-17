@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/15F5D1F28B4D43C8",
+  "title": "Newspoll: PM falters, Coalition in tie",
+  "published": "September 13, 2016",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "copyright": "Copyright, 2016, Nationwide News Pty Limited",
+    "section": "TheNation",
+    "author": "PHILLIP HUDSON CANBERRA BUREAU CHIEF, EXCLUSIVE",
+    "wordCount": 600,
+    "edition": "Australian2",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15F5D1F28B4D43C8&hitDocref=news%2F15F5D1F28B4D43C8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:28.145Z",
+  "captureSha256": "324688a99fae4165219c695a2454d00433b2fb6a2f6cd1d0e0843edeb242ba2a",
+  "bodyHtml": "<mark>Poll</mark>: PM falters, Coalition in tie<br/> <br/>Malcolm Turnbull reaches his ­one-year anniversary as Prime Minister with a worse approval rating than Bill Shorten and his government tied at 50-50 with the ­opposition.<br/><br/>Despite Labor's calamity last week with the forced resignation of prominent senator Sam Dastyari from its frontbench, there has been no gain for the Coalition according to the latest Newspoll, taken exclusively for The ­Australian. The <mark>poll</mark> of 1680 voters, surveyed from last Thursday to Sunday, shows no change in the past fortnight in the primary vote for the major parties, with the ­Coalition remaining on 41 per cent, Labor on 36 per cent, the Greens at 9 per cent and minor parties and independents at a combined 14 per cent. Based on preference flows from the July election, the two-party-preferred vote is unchanged at 50-50.<br/><br/>A year ago, Mr Turnbull cited the fact Tony Abbott had lost “30 consecutive Newspoll surveys” as a reason for launching his successful challenge. In the 20 Newspoll surveys taken since the leadership change, the Coalition has won nine, Labor has won four and seven have been tied.<br/><br/>Analysis by The Australian shows the Coalition's average 50.7 per cent result in two-party terms under Mr Turnbull's leadership is the second best performance for a prime minister since 2002. Yet while Mr Turnbull remains the preferred prime minister by 43 per cent to Mr Shorten's 31 per cent, after spending a week overseas attending summits with world leaders, satisfaction with his performance is at its lowest level since he took power. Only 34 per cent of voters say they are satisfied with Mr Turnbull's performance as Prime Minister, ­almost half the 60 per cent satisfaction peak he reached late last year.<br/><br/>The dissatisfaction with Mr ­Turnbull's performance grew one point to a new high of 53 per cent and has more than doubled over his 12 months as PM. Mr Turnbull's net satisfaction rating — the difference between those who are satisfied and those who are dissatisfied — has reached a low of minus 19 points, a massive tumble from his honeymoon peak of plus 38 points. He continues to trail Mr Shorten, who sits on a net satisfaction rating of minus 17 points.<br/><br/>In the wake of criticism about Mr Shorten's judgment in relation to Senator Dastyari, satisfaction with his performance dipped one point to 35 per cent and dissatisfaction rose two points to 52 per cent. Since starting the year with a two-party lead of 53 per cent, the Coalition's support has remained between 49 and 51 per cent since mid-February. A year ago when Mr Turnbull launched his challenge, the final Newspoll under Mr Abbott's leadership showed Labor with a thumping 54 per cent lead over the Coalition's 46 per cent.<br/><br/>Analysis by The Australian shows that for the 20 Newspolls during Mr Turnbull's first year as leader, the Coalition's average two-party-preferred result has been 50.7 per cent. This compares to the average of 47.6 per cent for the Coalition across the 39 preceding polls taken during Mr Abbott's almost two years as prime minister, where the Coalition was ahead for four polls and behind for 35.<br/><br/>Since Newspoll began calculating two-party-preferred results in 2002 for regular polling, Mr Turnbull's average is the highest for any prime minister except Kevin Rudd. Under John Howard, the Coalition's average two-party result was 50.3 per cent between 2002 and 2004 and 47.9 per cent between 2004 and 2007. In Julia Gillard's years as leader between 2010 and 2013, Labor's average was 46.5 per cent but under Mr Rudd Labor's average was 55.8 per cent at the height of his popularity between 2007 and 2010.COMMENT P4",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2016-09-13_page-4.html",
+  "htmlSha256": "e66437df287ba7e2a0fa38014a9fad94b6f464610039ca52ba4d93534934ad0b",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2016-09-13_page-4.pdf",
+  "pdfSha256": "9bf93045522ff8ca0751d8b86e64586602052461a49c95a1d6ec27a1be861006"
+}

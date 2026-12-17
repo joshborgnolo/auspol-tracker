@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/13C54473DB765D70",
+  "title": "AUST COALITION LEADS IN FIRST POLL FOR 2012",
+  "published": "January 16, 2012",
+  "source": "Asia Pulse",
+  "metadata": {
+    "source": {
+      "currentTitle": "Asia Pulse"
+    },
+    "copyright": "Copyright 2012 News Provided by Comtex.",
+    "wordCount": 169,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F13C54473DB765D70&hitDocref=news%2F13C54473DB765D70&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:58.539Z",
+  "captureSha256": "137d3d41af5ee2ca3e896c7f0ec3a2b6d43c301fd55a98da045b2bffa395f868",
+  "bodyHtml": "The first political opinion<br/> <br/><br/>poll of the year shows the Australian federal coalition<br/>continuing to hold an election-winning lead over Labor.<br/><br/><br/>With Prime Minister Julia Gillard back at work and<br/>Opposition Leader Tony Abbott still on leave, the <mark>Essential</mark><br/><mark>poll</mark> showed the coalition's position unchanged since<br/>mid-December on 54 per cent of the two-party preferred vote.<br/><br/><br/>The Liberals and Nationals are sitting on 48 per cent of the<br/>primary vote, with Labor on 35 per cent, the Greens nine per<br/>cent and independents eight per cent.<br/><br/><br/>Ms Gillard's personal approval rating lifted three points to<br/>37 per cent over the break, while her disapproval dipped two<br/>points to 52 per cent.<br/><br/><br/>Mr Abbott's approval also rose three points to 35 per cent,<br/>while his disapproval fell two points to 51 per cent.<br/><br/><br/>Ms Gillard led Mr Abbott as preferred prime minister by<br/>three points.<br/><br/><br/>The poll was published on Monday.<br/><br/><br/>AAP ry",
+  "html": "data/historical-polls/newsbank/asia-pulse/Essential_AsiaPulse_2012-01-16_page-none.html",
+  "htmlSha256": "bd61b89b75fc2f777ea25ad91053e68db7da2000f0e4bd51c42ee9afef16e455",
+  "pdf": "data/historical-polls/newsbank/asia-pulse/Essential_AsiaPulse_2012-01-16_page-none.pdf",
+  "pdfSha256": "1aadb905f0fd907bcc08748eada1b14c2eb77bca1073afa3d45721a8af6e02ad"
+}

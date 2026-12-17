@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const source = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8");
+// Optional isolated GEN_DATA_OUT for the coordinator's no-index-rebuild lane;
+// normal npm-test invocations continue to read the built asset by default.
+const source = fs.readFileSync(process.env.CYCLE_SOURCE_JSON || path.join(ROOT, ".build/newtracker/assets/cycle-source.json"), "utf8");
 const cycleSource = JSON.parse(source);
 const jsx = fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/rd-allpolls.jsx"), "utf8");
 const between = (name, next) => {
@@ -47,6 +49,41 @@ assert(emitted.some((p) => p.dlp != null) && emitted.some((p) => p.dem != null),
 assert(emitted.some((p) => p.dateApprox === "month"), "approximate dates survive");
 const metaRows = Object.values(cycleSource).flatMap((src) => Object.values(src.polls)).filter((p) => p.sample != null && p.sampleBase != null);
 assert(metaRows.length > 500, "sample bases accompany the auxiliary merges");
+
+// Reviewed 2005–2010 source admissions: both published 2PP constructions,
+// partial sex splits and a selected-seat row that is preserved outside the
+// nationwide pools. These fields travel in the source downloads, never as a
+// current 2025-flows measurement or a guessed respondent count.
+const acn2008to2010 = cycleSource["2007"].polls.filter((p) => p.firm === "ACNielsen" && p.date >= "2008-01-01" && p.date <= "2010-08-19");
+assert.equal(acn2008to2010.length, 27, "all 2008–10 pre-election Nielsen waves join the source export");
+const n2008May = acn2008to2010.find((p) => p.date === "2008-05-17");
+assert.equal(n2008May.sample, 1400);
+assert.equal(n2008May.sampleBase, "R");
+assert.equal(n2008May.dateStart, "2008-05-15");
+assert.equal(n2008May.tpp_alp, 57, "printed respondent-allocated 2PP");
+assert.equal(n2008May.tpp_alp_flow, 56, "preserved previous-election-flow alternate");
+assert.equal(n2008May.tpp_alt_basis, "preferences as they flowed at the 2007 election");
+assert.equal(n2008May.tpp_flows, undefined, "the 2007 alternate is not the current 2025-flows street");
+const subthresholdNielsen = acn2008to2010.find((p) => p.date === "2010-06-25");
+assert.equal(subthresholdNielsen.oth, 4);
+assert.deepEqual(subthresholdNielsen.othSubthreshold, { democrats: "<0.5" }, "sub-threshold Democrat share remains labelled without inventing a decimal");
+const mcP = cycleSource["2007"].approval.find((p) => p.firm === "McCrindle" && p.date === "2010-06-24");
+assert.equal(mcP.pmPpm, 64.8);
+assert.equal(mcP.oppPpm, 35.2);
+assert.equal(mcP.pmNet ?? null, null);
+assert.equal(mcP.oppNet ?? null, null);
+const selectedJws = cycleSource["2007"].polls.find((p) => p.firm === "JWS" && p.date === "2010-08-15");
+assert.equal(selectedJws.cycleScope, "selected-seat-54");
+assert.equal(selectedJws.seatCount, 54);
+assert.equal(selectedJws.sample, 28000);
+assert.equal(selectedJws.published, "2010-08-18");
+assert.equal(selectedJws.sampleBase, "D");
+assert.equal(selectedJws.tpp_alp ?? null, null);
+assert.equal(selectedJws.imp_alp ?? null, null, "no national implied 2PP is invented from the 54 selected seats");
+assert.match(selectedJws.sourceNote, /not an unqualified national poll/);
+const { outOfNationalScope } = await import("./cycle-scope.mjs");
+assert.equal(outOfNationalScope(selectedJws), true, "the model/estimator shared guard recognises a selected-seat aggregate");
+
 const historicalNewspoll = cycleSource["1996"].polls.find((p) => p.firm === "Newspoll" && p.date === "1997-11-09");
 assert.equal(historicalNewspoll.client, "The Australian", "a historical Newspoll carries its documented publisher");
 const historicalMorgan = cycleSource["2010"].polls.find((p) => p.firm === "Morgan" && p.date === "2011-07-14");

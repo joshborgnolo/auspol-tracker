@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FB3F6A5ABD450",
+  "title": "FED: THREE POLLS SHOW ALP TRAILING BADLY",
+  "published": "January 28, 1996",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1650,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1996",
+    "section": "Domestic",
+    "wordCount": 437,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB3F6A5ABD450&hitDocref=news%2F182FB3F6A5ABD450&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:06.467Z",
+  "captureSha256": "8563f2e43af4d9c56f9345a0e50bc5af9e9ccc06f05a7cac6d0dc4622ab7b872",
+  "bodyHtml": "MELBOURNE, Jan 29 AAP - Three new opinion polls show Labor trailing the Coalition by as much as 14 points as the federal election campaign enters its first full week.<br/> <br/>The ALP was six points behind the Coalition in a <mark>Quadrant</mark> poll published in the Herald Sun newspaper today.<br/><br/>The poll of 1527 voters throughout Australia on Thursday, Friday and Saturday showed the Coalition riding on 53 per cent support after the distribution of preferences, with Labor on 47 per cent.<br/><br/>The poll also put Liberal leader John Howard narrowly ahead on 48 per cent as preferred prime minister, with incumbent PaulKeating on 47 per cent.<br/><br/>On a primary vote analysis, 43 per cent of voters would vote for Labor, while 46 per cent favoured the coalition, the paper said.<br/><br/>The ALP's electoral fortunes also look bad in a Morgan Poll to be published in The Bulletin this week, showing the coalition parties have extended their lead to eight points.<br/><br/>\"In this week's Bulletin we're going to show that theLiberal/National party on a two-party preferred (basis) is on 54 per cent and the ALP's on 46 per cent,\"pollster Gary Morgan told the Nine Network's Sunday program.<br/><br/>However, Mr Morgan said Labor could still close the gap during the campaign.<br/><br/>On first preferences, the Coalition was polling 46.5 per cent or about two points more thanits first preference vote at the 1993 election.<br/><br/>In the direst news for the government, The Age newspaper reported today that the Coalition had opened a 14-point lead over Labor on a two-party preferred basis in the first AGB McNair Agepoll of the election campaign.<br/><br/>The poll of 1276 people was conducted on Friday night andthroughout Saturday.<br/><br/>The paper said the poll might exaggerate the Coalition leadbecause of sampling factors, but it showed the Coalition leadingthe ALP by 50 to 36 per cent on primary votes and by 57 to 43 per cent on a two-party basis, the paper said.<br/><br/>Mr Howard led Mr Keating 46 to 43 per cent as preferred PrimeMinister and the Coalition leader's approval rating had risen three points to 53 per cent, compared to Mr Keating's 40 per cent.<br/><br/>The poll showed Labor doing best in Victoria, where it was on 42 per cent primary vote compared to the Coalition's 46 per cent.<br/><br/>The widest gap was in Queensland, with the Coalition leading by57 to 30 per cent.<br/><br/>In Western Australia, Labor trailed 31 to 55 per cent and in New South Wales, Labor was 36 per cent to the coalition's 49 per cent,the paper said.<br/><br/>The Prime Minister announced on Saturday morning that thefederal election would be held on March 2.<br/><br/>AAP em/gr",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-01-28_page-none.html",
+  "htmlSha256": "76b252ab924a21b853bc963eeac0a7631267bf2347ae5fb5608e81c1381f09ff",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-01-28_page-none.pdf",
+  "pdfSha256": "8ff9a685daf24aa3dcd094ea49cb0b6399cfaf09e31cb8bd719b78c005a72477"
+}

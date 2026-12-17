@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCAC5A5FD2F900",
+  "title": "DOWNER'S STILL ON HONEYMOON, POLLS SHOW",
+  "published": "June 20, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1994 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "Mark Riley",
+    "wordCount": 143,
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCAC5A5FD2F900&hitDocref=news%2F11BCAC5A5FD2F900&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:10:52.944Z",
+  "captureSha256": "399b1ef1c7cb35190319846257b4ddfde06d48b8a81979a042b218d945cbb59d",
+  "bodyHtml": "The Leader of the Opposition, Mr Downer, continues to enjoy his political honeymoon, with the Coalition outstripping the Federal Government in the opinion polls.<br/> <br/>Mr Downer's personal popularity also continues to soar with the electorate after three weeks as Opposition leader.<br/><br/>An AGB McNair poll, conducted over the first two weeks of this month, shows support for the Coalition gaining three points to 46 per cent, while the ALP fell three points to 41 per cent.<br/><br/>The poll, to be published in this week's Bulletin, has the Coalition as preferred party in all States except Victoria, where it trails the Government by 1 point.<br/><br/>A Time <mark>Morgan</mark> poll, also to be published this week, shows Coalition support up in the first two weeks of June by two points to 47 per cent and the Government's down by 2 1/2 points to 41 per cent.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.html",
+  "htmlSha256": "67ccfcd7d93be2360d0e82faea388e881cef00d0c7619febc3798fb931c16db5",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1994-06-20_page-3.pdf",
+  "pdfSha256": "4c7acef688f3902bc98897e8f28d189506ef56e95f4b403edbc10789f662342d"
+}

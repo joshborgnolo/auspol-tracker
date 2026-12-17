@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190E58136911E2B0",
+  "title": "Coalition support rises by three points in Newspoll but Labor holds lead - Boost for government comes after week dominated by energy policy and Malcolm Turnbull's plans to expand Snowy Mountains hydro-electric scheme",
+  "published": "March 19, 2017",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1620,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2017 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Guardian staff",
+    "wordCount": 414,
+    "caption": "Photograph: Lukas Coch/AAP<br/><br/>Malcolm Turnbull poses for a picture during a tour of Tumut 3 power station at the Snowy Hydro Scheme in Talbingo on Thursday. The government has received a boost in support after the announcement.",
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E58136911E2B0",
+  "retrievedAt": "2026-12-17T07:24:11.533Z",
+  "captureSha256": "c5d322fb62f439ec1257e5488f53048a641dd45d2a28f3712a1266f3105e1167",
+  "bodyHtml": "Voter support for the federal government has risen by three percentage points in three weeks, according to the latest Newspoll.<br/> <br/>The poll, published in the Australian, comes head of parliament sitting on Monday for the final sitting weeks ahead of the budget due on 9 May.<br/><br/>It shows the Coalition is sitting on 48% of the two-party preferred vote against Labor's 52%. That's higher from the February poll, which showed the Coalition on 45% and Labor on 55%.<br/><br/>Related:  It's great news, but sadly, Turnbull's hiding the greens under the mash | Lenore Taylor<br/><br/>Meanwhile, the Coalition's primary vote has grown from 34% to 37%, while Labor's has dropped from 37% to 35%.<br/><br/>Malcolm Turnbull remains the preferred prime minister over Labor leader Bill Shorten, at 43% to 29% respectively.<br/><br/>The Newspoll of 1,819 voters, taken between Thursday and Saturday and published in the Australian, also shows primary voting support for One Nation remains at 10%, despite the fallout from the West Australian election which saw that state's Coalition government lose to Labor.<br/><br/>The Australian Greens, in contrast, were down one percentage point to 9%.<br/><br/>The result comes after a week in politics dominated by energy policy that saw Turnbull unveil plans for the expansion of the Snowy Mountains hydro-electric scheme and a bizarre clash between the federal energy minister, Josh Frydenberg, and the South Australian premier, Jay Weatherill, at a press conference in Adelaide.<br/><br/>Related:  Most voters support minimum tax rates for high earners, survey finds<br/><br/>The Newspoll findings contrast with those of the Essential poll published last week by Guardian Australia, in which support for both major parties continued to fall.<br/><br/>The Liberal party's primary vote dropped 2% and Labor dropped 1% in the Essential poll, with Labor continuing to lead the Coalition on a two-party-preferred basis by 53% to 47%.<br/><br/>The online Essential survey, conducted between 10 and 13 March, also found support for both Malcolm Turnbull and Bill Shorten sliding, while One Nation support climbed two percentage points to 11%, with a smaller rise (1%) for other minor parties and independents. The Greens stayed steady on 9% and Nick Xenophon and the National party were both steady at 3%.<br/><br/>Essential also found Turnbull leading Shorten as preferred prime minister by 38% to 26%.<br/><br/>• Australian Associated Press contributed to this report",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.html",
+  "htmlSha256": "fc4951f024ceed764135470912f87eba16f51c5a091089bd392a0b824208d15a",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Newspoll_Guardian_2017-03-19_page-none.pdf",
+  "pdfSha256": "50d3b4e09b3ad0b89ec018b86531675c7a1c5c5b676556d19e813548e30d07c2"
+}

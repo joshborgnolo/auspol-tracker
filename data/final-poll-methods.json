@@ -672,6 +672,10 @@
         {
           "url": "https://auspoltracker.com/data/ACNielsen_TheAge_1998-10-03_page-14.pdf",
           "label": "The Age, 3 Oct 1998"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf",
+          "label": "SMH, 3 Oct 1998 (VI corroboration; not a sample/mode source; NewsBank text PDF)"
         }
       ]
     },
@@ -689,6 +693,10 @@
         {
           "url": "https://auspoltracker.com/data/Polls_TheAge_1998-10-05_page-48.pdf",
           "label": "Age, 5 Oct 1998"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/ARS_Age_1998-10-01_page-12.pdf",
+          "label": "Age, 1 Oct 1998 (narrative only; no new n or method; NewsBank text PDF)"
         }
       ]
     },
@@ -707,6 +715,10 @@
         {
           "url": "https://auspoltracker.com/data/Newspoll_TheAustralian_1998-10-03_page-1.pdf",
           "label": "The Australian, 3 Oct 1998 (NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_1998-10-03_page-1.pdf",
+          "label": "The Australian, 3 Oct 1998 (VI and leadership; TABLE AVAILABLE not extracted; NewsBank text PDF)"
         }
       ]
     },
@@ -760,6 +772,10 @@
         {
           "url": "https://auspoltracker.com/data/bonham-additional-aeforecasts.csv",
           "label": "Hirst's database (aeforecasts mirror), file hosted here"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf",
+          "label": "Courier-Mail, 29 Sep 1998 (same primaries as 19–20 Sep face-to-face n=1,197; duplicate/date conflict unresolved; NewsBank text PDF)"
         }
       ]
     },
@@ -794,6 +810,14 @@
         {
           "url": "https://auspoltracker.com/data/AGBMcNair_TheAge_1996-03-02_page-1.pdf",
           "label": "The Age, 2 Mar 1996 (last-night wave; NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "label": "SMH Pollwatch, 4 Mar 1996 (rounded 3,000 multi-night total; NewsBank text PDF)"
+        },
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-03-01_page-27.pdf",
+          "label": "SMH, 1 Mar 1996 page 27 (aggregate polling description; NewsBank text PDF)"
         }
       ]
     },
@@ -807,7 +831,13 @@
       "methodUrl": "https://www.markpack.org.uk/files/2020/12/Report-of-the-Inquiry-into-the-Performance-of-the-Opinion-Polls-at-the-2019-Australian-Federal-Election.pdf",
       "evidence": "The inquiry's final-poll table identifies CATI, landline only. The pre-2014 telephone interviewer methodology gives random numbers and random within-household respondent selection as an era match, not an exact-wave table design.",
       "weighting": null,
-      "weightingTier": null
+      "weightingTier": null,
+      "sources": [
+        {
+          "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-03-04_page-2.pdf",
+          "label": "SMH Pollwatch, 4 Mar 1996 (4,000 multi-night total; NewsBank text PDF)"
+        }
+      ]
     },
     {
       "year": 1996,
@@ -1620,6 +1650,17 @@
           "label": "The Age, 3 Dec 1975, p1 (preceding wave)"
         }
       ]
+    },
+    {
+      "year": 2010,
+      "firm": "ACNielsen",
+      "mode": "Telephone",
+      "modeTier": "stated",
+      "methodUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf",
+      "evidence": "The annual sheet's exact 17–19 August column gives n=2,040. Its footer says the poll is conducted on the telephone nationwide and that uncommitted voters were redistributed. It does not disclose respondent selection, weighting or a separate allocation rule.",
+      "sampling": null,
+      "weighting": null,
+      "weightingTier": null
     }
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190E1D5B53015370",
+  "title": "Snap poll puts Malcolm Turnbull ahead of Bill Shorten among Labor voters - SMS poll conducted on Tuesday afternoon found 70% of the 1200 ALP voters surveyed prefer the new prime minister",
+  "published": "September 15, 2015",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2015 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Shalailah Medhora",
+    "wordCount": 248,
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E1D5B53015370&hitDocref=news%2F190E1D5B53015370&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:02.912Z",
+  "captureSha256": "d0f478f1b58699a281f6941d9bd1c30116c8a3254944792fe4ab0d76386def3d",
+  "bodyHtml": "More Labor voters prefer Malcolm Turnbull as prime minister to their own party leader Bill Shorten, a snap Roy Morgan <mark>poll</mark> has found.<br/> <br/>The newly appointed prime minister was given the expected polling bounce as all voters put him well ahead of Shorten.<br/><br/>The snap SMS <mark>poll</mark> conducted on Tuesday afternoon found that 70% of the 1200 surveyed thought Turnbull was the better prime minister, compared with just 24% who preferred Shorten. The remaining 6% were undecided, did not respond or preferred someone else.<br/><br/>But alarmingly for the opposition, one out of two survey respondents who listed themselves as Labor voters thought Turnbull was preferable to Shorten, a touch more than the 44% who preferred Shorten.<br/><br/>“Australian electors have given a massive mandate to new prime minister Malcolm Turnbull on his first day as prime minister,” the pollster, Gary Morgan, said.<br/><br/>Turnbull is rated as the better prime minister when compared with Shorten across all states and territories, and with both men and women.<br/><br/>More than three out of four survey respondents – 76% – in Western Australia preferred Turnbull, compared with 20% who opted for Shorten.<br/><br/>The survey result comes just days before Saturday's byelection in the Western Australian seat of Canning.<br/><br/>Tuesday's results are a dramatic move away from the last Roy Morgan <mark>poll</mark> taken in July, which had Shorten neck and neck with then prime minister, Tony Abbott.<br/><br/>The 22 July <mark>poll</mark> found Abbott one percentage point ahead of Shorten as preferred prime minister, 42% to 41%.",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.html",
+  "htmlSha256": "3de818a97c6cd543a6ccd66ce9119b9c17991ea266e4fe54d234416edd88b886",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Morgan_Guardian_2015-09-15_page-none.pdf",
+  "pdfSha256": "2efb0f774b3509b783315f424450ce03ee3dcdf5380575a7d113628cc592c3fc"
+}

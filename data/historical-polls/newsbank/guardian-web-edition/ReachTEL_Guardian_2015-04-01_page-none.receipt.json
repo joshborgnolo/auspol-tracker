@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/190E57B6DD788A58",
+  "title": "Tony Abbott's personal approval rating jumps in latest poll - Prime minister's rating rises 3.5 points, but he is still a distant third to Malcolm Turnbull as preferred leader of the Coalition, Seven News ReachTel survey shows",
+  "published": "April 1, 2015",
+  "source": "Guardian Australia, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian Australia, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1580,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2015 Guardian News and Media Limited. All rights reserved.",
+    "section": "Australia news",
+    "author": "Shalailah Medhora",
+    "wordCount": 210,
+    "edition": "AUS",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F190E57B6DD788A58&hitDocref=news%2F190E57B6DD788A58&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:34:49.387Z",
+  "captureSha256": "ee72bb754e6a79ccbebdf94e8df07eac6868b5cf52673e2aceb9df69383b631f",
+  "bodyHtml": "Tony Abbott has received a small pre-Easter confidence boost, with a new <mark>poll</mark> showing a slight increase in his rating as prime minister.<br/> <br/>The Seven News ReachTel <mark>poll</mark> of 2,400 people was conducted on Sunday, and showed that 24.6% of respondents rated Abbott's performance as very good or good, up 3.5 percentage points from February.<br/><br/>The prime minister's disapproval rating was also down 4.2 points, with 58.5% saying he was either doing a poor or very poor job of leading the country.<br/><br/>Bill Shorten's rating as the opposition leader was down less than a point to 24.2%, while his disapproval rating held steady from February.<br/><br/>The percentage of people who preferred Abbott as the leader of the Coalition jumped nearly six points to 24.2% since January, but he still trails the foreign minister, Julie Bishop, who sits at 28.7%.<br/><br/>Both were eclipsed by the communications minister Malcolm Turnbull, who leads the preferences with 42.6%.<br/><br/>The percentage of people who preferred both Bishop and Turnbull has dropped by two points in the past month.<br/><br/>There has been very little change in the Coalition's two-party preferred rating, which is up one point to 46%.<br/><br/>The Liberal party's primary vote is up nearly a point to 35.4%, while Labor is down by the same margin to 40.5%.",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/ReachTEL_Guardian_2015-04-01_page-none.html",
+  "htmlSha256": "392f1748a77f042d6fbdd3c9a7a2f445a2fe2e4172d801285180485119db4b19",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/ReachTEL_Guardian_2015-04-01_page-none.pdf",
+  "pdfSha256": "710bbc978727b6bff36553256d4ce0fbfa814c4937c7703cbb9984a14610213d"
+}

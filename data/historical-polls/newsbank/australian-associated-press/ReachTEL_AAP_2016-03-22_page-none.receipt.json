@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182885D51EA060B8",
+  "title": "FED:Turnbull's standing takes a hit in poll",
+  "published": "March 22, 2016",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1460,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2016",
+    "section": "Domestic",
+    "wordCount": 139,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182885D51EA060B8&hitDocref=news%2F182885D51EA060B8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:59:21.755Z",
+  "captureSha256": "2bb92e9f78fc8cc7febc057ca240fed99b2918b5c15f0b84275c03b0474bdacd",
+  "bodyHtml": "CANBERRA, March 22 AAP - Malcolm Turnbull's rating as preferred prime minister has taken a dive in a new <mark>poll</mark>.<br/> <br/>The Seven News-ReachTEL <mark>poll</mark> released on Tuesday found 60 per cent of voters rated Mr Turnbull as preferred prime minister, with 40 per cent backing Labor leader Bill Shorten.<br/><br/>Mr Turnbull's rating was down from 74.9 per cent in early February, while Mr Shorten's was up from 25.1 per cent.<br/><br/>The coalition held a 52-48 two-party preferred lead - the tightest gap in the ReachTEL <mark>poll</mark> series since Mr Turnbull seized the Liberal leadership in September 2015.<br/><br/>Asked about the prime minister's ultimatum to parliament to pass workplace laws or face a double-dissolution election, 39.3 per cent of voters were in support, with 32.5 per cent against and 28.2 per cent undecided.<br/><br/>ReachTEL surveyed 3274 people across Australia on March 21.<br/><br/>AAP pjo/jk",
+  "html": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.html",
+  "htmlSha256": "05ffb4a25bd2d63cbe39e263b3ffdbb078e41b18d26ae36237fa1cc361700b23",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2016-03-22_page-none.pdf",
+  "pdfSha256": "4df33b262e1b9e27b2642f4269b6b3592f6059e99277d6738ca92f7c3a6213b2"
+}

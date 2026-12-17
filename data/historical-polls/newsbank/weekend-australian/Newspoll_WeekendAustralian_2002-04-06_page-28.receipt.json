@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FC4BBFCB6D71F56",
+  "title": "Weekend Australian Newspoll",
+  "published": "April 6, 2002",
+  "source": "Weekend Australian (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Weekend Australian (Australia)"
+    },
+    "readability": {
+      "lexile": 980,
+      "grade": [
+        "6",
+        "7"
+      ]
+    },
+    "copyright": "Copyright, 2002, Nationwide News Pty Limited",
+    "section": "Features",
+    "author": "Ian Henderson",
+    "wordCount": 179,
+    "edition": "1",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC4BBFCB6D71F56&hitDocref=news%2F0FC4BBFCB6D71F56&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:08.041Z",
+  "captureSha256": "67b969c0bdb2c9b07dba7edb66787d0b02b4c8380feaaa0e042383f174a7edd7",
+  "bodyHtml": "Question 1: Who do you think would make the better PM?<br/> <br/>Question 2: Who would you vote for?<br/><br/>Outside the five mainland capital cities, John Howard and his federal Coalition rule the roost.<br/><br/>Last November, 41.9 per cent of voters in the five capitals backed the Government's return. The comparable figure during the first three months of 2002 is almost unchanged at 42 per cent. Elsewhere, the overall figure was 44.8 per cent last November; that has jumped to 47 per cent.<br/><br/>Support for the ALP in the five capitals was 40.4 per cent and is now just 38 per cent. In the rest of mainland Australia, support for Labor has been virtually unchanged at 34 per cent.<br/><br/>In the better prime minister stakes, Howard versus Simon Crean is a 56 per cent to 21 per cent contest in the hinterland, but a marginally closer 51 per cent to 23 per cent contest in the main cities.<br/><br/>* The latest survey is based on reanalysis of 5735 telephone interviews among randomly selected voters. More poll information is available at www.<mark>newspoll</mark>.com.au ",
+  "html": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2002-04-06_page-28.html",
+  "htmlSha256": "4fa0243bc6e019fd2702a8b3914b1e6891941fb744f69d5d3fa2392c1579c212",
+  "pdf": "data/historical-polls/newsbank/weekend-australian/Newspoll_WeekendAustralian_2002-04-06_page-28.pdf",
+  "pdfSha256": "278ab63916c421bdf1ecb6808097cc55316a533f8dbbb2295a577fc1d84e82d4"
+}

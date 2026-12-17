@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FB79C6C04C4B0",
+  "title": "FED: NEWSPOLL: COALITION EXTENDS LEAD",
+  "published": "February 26, 1996",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1520,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1996",
+    "section": "Domestic",
+    "wordCount": 173,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FB79C6C04C4B0&hitDocref=news%2F182FB79C6C04C4B0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:20.553Z",
+  "captureSha256": "03a12eb9e4274bf63b64b2818d9b7c2724116cbbabba343a829563ed134d558c",
+  "bodyHtml": "SYDNEY, Feb 27 AAP - The coalition has extended its lead overthe ALP in the final week of the federal election, a <mark>Newspoll</mark> published in today's Australian has found.<br/> <br/>The telephone survey of 1716 voters around Australia showedsupport for the government had fallen four points to 39 per centwhile the coalition had picked up 2.5 points, giving it 49.5 percent.<br/><br/>However, 43 per cent of respondents thought Paul Keating would make the better prime minister, giving him a six per cent advantage over John Howard on 37 per cent.<br/><br/>The poll, taken over the weekend, indicates John Howard'scampaigning difficulties last weekwere not too disastrous for the Coalition.<br/><br/>On a two-party preferred basis, support for the coalitionincreased 1.5 per cent to 54 per cent, an eight point lead over Labor, which lost 1.5 per cent, leaving it with 46 per cent.<br/><br/>Despite the figures, the survey showed more people expected aALP win than a coalition victory in the election; 44 per cent expected the ALP to win, compared to 32 per cent for the coalition.<br/><br/>AAP ns/arw/",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_1996-02-26_page-none.html",
+  "htmlSha256": "59949dc03e21bcfba885e2534d007ae7c1fb1eaab2ad18c3387647fe9ff0a5a8",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_1996-02-26_page-none.pdf",
+  "pdfSha256": "e2152a333ecd9be2052446fbc2651f992f4dfb2879558d9bce55c2444b0a2c37"
+}

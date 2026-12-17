@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "type": "bounded-newsbank-2025-2026-admission-preparation",
+  "status": "coordinator-requested application completed",
+  "coverageClaim": "Bounded candidate preparation only. No complete NewsBank, poll-series or 2025–2026 coverage conclusion is made.",
+  "application": {
+    "applyRequested": true,
+    "filesThatWouldChange": [
+      "data/polls.json",
+      "data/newspapers-group-tables.json"
+    ],
+    "canonicalFilesWritten": [
+      "data/polls.json",
+      "data/newspapers-group-tables.json"
+    ],
+    "proofFile": ".build/historical-poll-src/newsbank-2025-2026-admission-proof.json",
+    "builds": 0,
+    "commits": 0,
+    "canonicalCsvWrites": 0,
+    "canonicalGroupHistoryWrites": 0,
+    "generatedHtmlOrAssetWrites": 0
+  },
+  "supportedSchemaDecisions": {
+    "decemberPpmThreeWay": "ppm {alb:42,opp:30,han:28,oppName:'Taylor'}",
+    "decemberPpmOrdinaryTwoWay": "ppm.extra[{alb:39,opp:44}] (traditional head-to-head; printed 17 uncommitted remains proof only)",
+    "decemberLeaderPreferenceAllocation": "ppm.extra[{alb:47,opp:53,kind:'2pmp'}] (the existing forced-choice Newspoll schema); NEVER voting-intention 2PP or altTpp",
+    "decemberViTwoParty": "polls.tpp_alp=null and polls.tpp_lnp=null; no leader-derived substitute",
+    "decemberOthers": "ind=8 and oth=null, matching current Newspoll's combined independents/minor-parties convention",
+    "octoberTaylor": "approval.detail.opp={dis:47}; no satisfaction 37 inferred",
+    "freshwaterUnrounded": "bounded supplementary proof only because current canonical models consume the printed rounded 50/50 pair and no supported unrounded field exists"
+  },
+  "outcomes": [
+    {
+      "candidateId": "newspoll-2026-12-10-new-national-wave",
+      "operation": "new national VI wave",
+      "status": "already-supported",
+      "target": "polls/Newspoll/2026-12-10",
+      "detail": "A later official wave already carries every proposed value. Its release and methodology links, undecided leaner and metadata remain byte-for-byte untouched."
+    },
+    {
+      "candidateId": "newspoll-2026-12-10-new-national-wave",
+      "operation": "preferred-PM base",
+      "status": "already-supported",
+      "target": "ppm/Newspoll/2026-12-10",
+      "detail": "Three-way preferred PM uses ppm.alb/opp/han with oppName Taylor."
+    },
+    {
+      "candidateId": "newspoll-2026-12-10-new-national-wave",
+      "operation": "ordinary two-way preferred PM",
+      "status": "already-supported",
+      "target": "ppm/Newspoll/2026-12-10/extra",
+      "detail": "The traditional 39/44 head-to-head is an unkinded ppm.extra entry; its directly printed 17 uncommitted is not invented into a runtime field."
+    },
+    {
+      "candidateId": "newspoll-2026-12-10-new-national-wave",
+      "operation": "leader-only preference allocation",
+      "status": "change-required",
+      "target": "ppm/Newspoll/2026-12-10/extra",
+      "detail": "The supported Newspoll forced-choice schema is ppm.extra[{alb:47,opp:53,kind:'2pmp'}], matching the existing 2026-11-19 Newspoll convention. It never enters polls.tpp_alp/tpp_lnp or altTpp."
+    },
+    {
+      "candidateId": "newspoll-2026-12-10-new-national-wave",
+      "operation": "gross leader components",
+      "status": "already-supported",
+      "target": "approval/Newspoll/2026-12-10/detail",
+      "detail": "Albanese, Taylor and Hanson gross satisfaction components use approval.detail.alb/opp/han; Angus Taylor is oppName Taylor."
+    },
+    {
+      "candidateId": "newspoll-2026-02-26-gross-approval",
+      "operation": "gross leader components",
+      "status": "change-required",
+      "target": "approval/Newspoll/2026-02-26/detail",
+      "detail": "Both printed pairs reconcile exactly to stored Albanese -15 and Taylor -3; no new 2PP is generated."
+    },
+    {
+      "candidateId": "newspoll-2026-10-29-partial-gross-approval",
+      "operation": "gross leader components",
+      "status": "change-required",
+      "target": "approval/Newspoll/2026-10-29/detail",
+      "detail": "Albanese 36/59 is complete. Taylor receives dis=47 only: app stays absent and 37 is NOT inferred from net -10. Existing Hanson 47/48 remains untouched."
+    },
+    {
+      "candidateId": "freshwater-2026-01-18-preferred-pm",
+      "operation": "preferred-PM base",
+      "status": "change-required",
+      "target": "ppm/Freshwater/2026-01-18",
+      "detail": "Adds only ppm.alb=45/opp=32/oppName Ley; no house retag, new favourability components or fieldwork/sample changes."
+    },
+    {
+      "candidateId": "yougov-2026-01-27-gross-albanese-approval",
+      "operation": "gross leader components",
+      "status": "change-required",
+      "target": "approval/YouGov/2026-01-27/detail",
+      "detail": "Only Albanese's printed 39/55 pair is admitted; Ley remains net-only with no gross detail inferred."
+    },
+    {
+      "candidateId": "freshwater-2025-pooled-age-gender-analysis",
+      "operation": "three-poll age-by-gender evidence",
+      "status": "change-required",
+      "target": "newspapers-group-tables/freshwater-strategy-2025-01-pooled-age-gender",
+      "detail": "Files only the supported bounded evidence store; no ordinary wave, group-history-wave or flattened age/gender dimension."
+    },
+    {
+      "candidateId": "spectre-2025-04-28-dutton-net-favourability",
+      "operation": "opposition net favourability",
+      "status": "already-supported",
+      "target": "cycleApproval.2022/Spectre Strategy/2025-04-28",
+      "detail": "Already resolved by another lane; verification only. This module never writes Spectre, Waters, Hanson or Bandt auxiliary CSV rows."
+    },
+    {
+      "candidateId": "freshwater-2025-04-16-unrounded-respondent-2pp",
+      "operation": "unrounded respondent 2PP",
+      "status": "bounded-proof-only",
+      "target": "proof/supplementaryEvidence/unroundedFreshwater2025",
+      "detail": "The printed rounded 50/50 pair and all current primaries/model bases remain unchanged. The exact 50.3/49.7 respondent-preference pair is durable proof only, never an election-flow estimate or a replacement canonical 2PP. The article's separate leader-net discrepancy is also left untouched."
+    },
+    {
+      "candidateId": "newspoll-2026-02-08-no-2pp-calculation",
+      "operation": "source-validated existing null 2PP",
+      "status": "corroborated-no-change",
+      "target": "polls/Newspoll/2026-02-08/tpp",
+      "detail": "The official article expressly supports the existing null pair. No calculated 2PP, altTpp row or leadership-preference substitute is added."
+    }
+  ],
+  "supplementaryEvidence": {
+    "unroundedFreshwater2025": {
+      "id": "freshwater-2025-04-16-unrounded-respondent-2pp",
+      "disposition": "bounded-proof-only; no supported unrounded runtime 2PP field exists",
+      "pollster": "Freshwater Strategy",
+      "fieldworkEnd": "2025-04-16",
+      "basis": "respondent preferences",
+      "rounded": {
+        "alp": 50,
+        "lnp": 50,
+        "sum": 100
+      },
+      "unrounded": {
+        "alp": 50.3,
+        "lnp": 49.7,
+        "sum": 100
+      },
+      "existingModelInputsPreserved": {
+        "cyclePoll": {
+          "date": "2025-04-16",
+          "firm": "Freshwater Strategy",
+          "lnp": 39,
+          "alp": 32,
+          "grn": 12,
+          "onp": null,
+          "oth": 17,
+          "tpp_lnp": 50,
+          "tpp_alp": 50
+        },
+        "historyMetadata": {
+          "house": "Freshwater",
+          "method": "online",
+          "start": "2025-04-14",
+          "end": "2025-04-16",
+          "published": "2025-04-16",
+          "n": 1062,
+          "base": "D+L",
+          "alp": 32,
+          "lnp": 39,
+          "grn": 12,
+          "oth": 17
+        },
+        "cycleApproval": {
+          "date": "2025-04-16",
+          "firm": "Freshwater",
+          "pmNet": -11,
+          "oppNet": -10,
+          "pmPpm": 45,
+          "oppPpm": 41
+        }
+      },
+      "read": "The printed rounded 50/50 pair and all current primaries/model bases remain unchanged. The exact 50.3/49.7 respondent-preference pair is durable proof only, never an election-flow estimate or a replacement canonical 2PP. The article's separate leader-net discrepancy is also left untouched."
+    }
+  },
+  "boundedEvidenceRecords": {
+    "freshwaterPooledAgeGender": {
+      "id": "freshwater-strategy-2025-01-pooled-age-gender",
+      "newsBankDocRef": "news/19E6FB6284A93108",
+      "newsBankReceipt": "historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.receipt.json",
+      "pdf": "historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+      "evidenceScope": "bounded-historical-evidence-only",
+      "populationUse": "prohibited: pooled age-by-gender cells must not enter current crosstab-population rollers, age-only or gender-only margins, modelled group totals, ordinary waves or aggregates",
+      "sampleEff": null,
+      "pollster": "Freshwater Strategy",
+      "paper": "Australian Financial Review",
+      "page": "none (Web Edition; no numbered page)",
+      "title": "Younger men gravitating towards Dutton - Male voters are more disposed towards Peter Dutton than are their female counterparts, especially among younger demographics.",
+      "method": null,
+      "sample": 3160,
+      "subgroupSamples": null,
+      "published": "2025-01-27",
+      "fieldwork": "Aggregate of the last three AFR/Freshwater Strategy polls since mid-November 2024; exact pooled start and end dates not printed in this article",
+      "dateStart": null,
+      "dateEnd": null,
+      "pool": "Three-poll aggregate; not the ordinary 2025-01-19 wave and not a new ordinary wave",
+      "question": "Partial printed age-by-gender primary vote, preferred-PM and Dutton net-approval cells",
+      "dims": {
+        "ageGender": [
+          "Men 18-34",
+          "Women 18-34",
+          "Men 34-55",
+          "Women 34-55"
+        ]
+      },
+      "parties": [
+        "alp",
+        "lnp",
+        "grn",
+        "onp",
+        "oth"
+      ],
+      "overall": {
+        "alp": null,
+        "lnp": null,
+        "grn": null,
+        "onp": null,
+        "oth": null
+      },
+      "expectedOverallSubtotal": 0,
+      "groups": {
+        "Men 18-34": [
+          36,
+          32,
+          20,
+          null,
+          null
+        ],
+        "Women 18-34": [
+          32,
+          25,
+          32,
+          null,
+          null
+        ],
+        "Men 34-55": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "Women 34-55": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "expectedGroupTotals": {
+        "Men 18-34": 88,
+        "Women 18-34": 89,
+        "Men 34-55": 0,
+        "Women 34-55": 0
+      },
+      "groupQuotes": {
+        "Men 18-34": [
+          "menVi"
+        ],
+        "Women 18-34": [
+          "womenVi"
+        ],
+        "Men 34-55": [],
+        "Women 34-55": []
+      },
+      "preferredPmByAgeGender": {
+        "Men 18-34": {
+          "Albanese": null,
+          "Dutton": 37,
+          "uncommitted": null,
+          "quoteId": "youngPpm"
+        },
+        "Women 18-34": {
+          "Albanese": null,
+          "Dutton": 27,
+          "uncommitted": null,
+          "quoteId": "youngPpm"
+        },
+        "Men 34-55": {
+          "Albanese": null,
+          "Dutton": 44,
+          "uncommitted": null,
+          "quoteId": "middlePpm"
+        },
+        "Women 34-55": {
+          "Albanese": null,
+          "Dutton": 34,
+          "uncommitted": null,
+          "quoteId": "middlePpm"
+        }
+      },
+      "duttonNetApprovalByAgeGender": {
+        "Men 18-34": {
+          "net": -6,
+          "quoteId": "net"
+        },
+        "Women 18-34": {
+          "net": -22,
+          "quoteId": "net"
+        }
+      },
+      "quotes": {
+        "pool": "It is detailed in a breakdown of the aggregate data from the last three The Australian Financial Review/ Freshwater Strategy opinion polls which have sampled a total of 3160 voters since mid-November.",
+        "youngPpm": "For example, 37 per cent of young male voters - aged between 18 and 34 -prefer Mr Dutton as prime minister, compared with 27 per cent of women in the same age group. Males and females in this demographic prefer Anthony Albanese over Mr Dutton, but there is no gender divide,",
+        "middlePpm": "The gender split extends into middle age with 44 per cent of men aged between 34 and 55 years preferring Mr Dutton, compared to 34 per cent of women.",
+        "net": "The data shows that Mr Dutton has a net approval rating of minus 6 among men aged 18 to 34, whereas it is minus 22 among women of the same age.",
+        "womenVi": "In terms of voting intention, Labor and the Greens are the most popular parties among younger women, with 32 per cent support apiece, and the Coalition just 25 per cent.",
+        "menVi": "Among men in the same age group, the Greens have just 20 per cent support whereas Labor has 36 per cent and the Coalition 32 per cent."
+      },
+      "read": "Only the four printed Dutton preferred-PM cells, two printed Dutton nets and two 18-34 primary triples are present. Albanese PPM shares, One Nation, Others, subgroup n, mode and exact pooled dates are not printed. The source labels are 18-34 and 34-55, never recoded to 35-54. Partial age-by-gender cells do not become age-only or gender-only margins or group-history-waves input."
+    }
+  },
+  "imageOnlyHolds": [
+    {
+      "sourceId": "npDec",
+      "marker": "Federal Newspoll Standard",
+      "supportedFields": "Only article-text primaries, n and the named leadership readings are admitted. No cells from the inaccessible table image, including any voting-intention 2PP, are guessed.",
+      "docref": "news/1AC7E943EC3F7038"
+    },
+    {
+      "sourceId": "npNov",
+      "marker": "NPCabinet1Nov26",
+      "supportedFields": "Only the prose Albanese 36/59 pair and Taylor dis=47 are used. Cabinet-table cells not present as article text are held.",
+      "docref": "news/1AB9F402227C2000"
+    },
+    {
+      "sourceId": "npFebNull",
+      "marker": "NPNP8Feb26",
+      "supportedFields": "The explicit no-2PP sentence supports null; no image-only table value is reconstructed.",
+      "docref": "news/1A62499476268C80"
+    }
+  ],
+  "openConsiderations": [
+    "Freshwater's three-poll pooled analysis has no exact pooled fieldwork dates, subgroup n or complete Albanese PPM/primary table. Its custom cells remain isolated in the bounded evidence store, never group-history-waves or an ordinary wave.",
+    "The unrounded Freshwater respondent pair is preserved here without changing cyclePolls, cycleApproval, history-polls-2004-2025.json or any model sum/input.",
+    "Current official December Newspoll rows are treated as already supported where they match. A NewsBank calendar note is required only if this module has to create the fallback wave, never appended to the later official row.",
+    "The retained NewsBank PDFs are full-text renditions, not photographic pollster tables. Named but non-text table images yield no additional figures."
+  ],
+  "sourceVerification": {
+    "parser": "../../.matilda/newsbank-lib.mjs article()",
+    "retainedSourceCount": 8,
+    "literalQuotationCount": 24,
+    "metadataAndReceiptChecks": "docref/title/date/source/author/wordCount; full body equality; retained HTML and PDF SHA-256; PDF signature",
+    "sources": {
+      "npDec": {
+        "id": "npDec",
+        "docref": "news/1AC7E943EC3F7038",
+        "title": "Newspoll: Labor hits record low, drops behind Coalition, One Nation",
+        "published": "December 13, 2026",
+        "source": "Australian, The: Web Edition Articles (Australia)",
+        "author": "Geoff Chambers; Political Editor",
+        "pages": "",
+        "wordCount": 1214,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1AC7E943EC3F7038&hitDocref=news%2F1AC7E943EC3F7038&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-12-13_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-12-13_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-12-13_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-a/newspoll-2026-12-13-official.html",
+        "captureSha256": "0d3bde99cfddef5b8d67ff47686544d9ba3090eaa20912934223bca4008ee5e8",
+        "htmlSha256": "65409f58066fc9a395e2aad79ec2f7c9d5443a0bba32f59d1478bf1190c52fe5",
+        "pdfSha256": "f81b0b90ceeb3921992ee3283d97858cb724406d4a5ea8ea4c58ae680144fc12",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-12-13_page-none.pdf",
+        "quotes": {
+          "labor": "Anthony Albanese would lose a federal election if it were held today, as Labor's core support tanks to a record Newspoll low of 25 per cent and the ALP's primary vote falls behind that of the Coalition and One Nation.",
+          "coalition": "An exclusive Newspoll conducted for The Australian revealed a stunning reversal in fortunes for the Liberals and Nationals, with the Coalition's primary vote lifting by four points from 22 per cent to 26 per cent.",
+          "oneNation": "For the first time in Newspoll history, Labor's primary vote is ranked third behind the Coalition and One Nation. Since mid-September, One Nation's primary vote has fallen from 30 per cent to 26 per cent.",
+          "sampleAndOthers": "The survey of 1232 voters, conducted by Pyxis Polling & Insights between Monday and Thursday last week, also found Labor is leaking votes on its left flank, with core support for the Greens hitting 15 per cent, the left-wing party's highest mark in Newspoll since October 2011. The primary vote for \"Others\", made up of independents and minor parties, fell to 8 per cent, down from 15 per cent at the 2025 election.",
+          "albApproval": "Amid concerns in government ranks that Mr Albanese's unpopularity is becoming baked in, 64 per cent of voters said they are dissatisfied with the Prime Minister's performance, compared with 33 per cent who are satisfied and 3 per cent uncommitted.",
+          "oppApproval": "Mr Taylor's net approval rating improved to minus-four, with 43 per cent of Australians dissatisfied with his performance, 39 per cent satisfied and 18 per cent uncommitted.",
+          "hanApproval": "Senator Hanson's net approval rating was neutral, with 48 per cent of voters satisfied with her performance, 48 per cent dissatisfied and 4 per cent uncommitted.",
+          "ppmTwoWay": "The Labor leader, whose net approval rating remained at his record worst level of minus-31 after a week managing a breakout in cyber attacks targeting major Australian companies, trails Mr Taylor by 44 per cent to 39 per cent, with 17 per cent of voters uncommitted.",
+          "ppmThreeWay": "In a three-way battle, 42 per cent of voters (down from 46 per cent in August) preferred Mr Albanese as Prime Minister ahead of Mr Taylor (30 per cent) and Senator Hanson (28 per cent).",
+          "ppmAllocated": "However, after preferences were distributed between the top two leaders, Mr Taylor maintained a lead of 53 per cent to 47 per cent over Mr Albanese. In late October, Mr Albanese led Senator Hanson by a margin of 56 per cent to 44 per cent."
+        }
+      },
+      "npMar": {
+        "id": "npMar",
+        "docref": "news/1A692E8DAEF0C8E0",
+        "title": "Newspoll: Taylor stems the bleed as PM's popularity takes a hit",
+        "published": "March 1, 2026",
+        "source": "Australian, The: Web Edition Articles (Australia)",
+        "author": "GEOFF CHAMBERS; Political Editor",
+        "pages": "",
+        "wordCount": 832,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A692E8DAEF0C8E0&hitDocref=news%2F1A692E8DAEF0C8E0&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-b/newspoll-2026-03-01-official.html",
+        "captureSha256": "4ff36b9fdce299e9fe6c7ece5e989822d4be6a3adb70a587edd69ccc082166e9",
+        "htmlSha256": "1f831bbdb61614b803c7798ea9c93c4f61c3b5081ebac2da7b79bd8eacaf51f8",
+        "pdfSha256": "bde95de0d4b1b95b68c5654bb3bff6d30a4e8f702b31d5b58f8645b0300179c3",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-03-01_page-none.pdf",
+        "quotes": {
+          "gross": "Mr Albanese's net approval rating has plunged to minus 15, with 40 per cent of voters satisfied with his performance compared with 55 per cent who are dissatisfied. Mr Taylor, who on Monday will square off against Mr Albanese for the first time in question time, secured a minus-three net approval rating, with 35 per cent of voters satisfied with his performance, 38 per cent dissatisfied and 27 per cent uncommitted. That compares with Ms Ley's disastrous net approval rating of minus 39 last month."
+        }
+      },
+      "npNov": {
+        "id": "npNov",
+        "docref": "news/1AB9F402227C2000",
+        "title": "Newspoll: Labor slumps as Jim ranks worst among ministers",
+        "published": "November 1, 2026",
+        "source": "Australian, The: Web Edition Articles (Australia)",
+        "author": "GEOFF CHAMBERS; POLITICAL EDITOR",
+        "pages": "",
+        "wordCount": 928,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1AB9F402227C2000&hitDocref=news%2F1AB9F402227C2000&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-11-01_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-11-01_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-11-01_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-b/newspoll-2026-11-01-official.html",
+        "captureSha256": "48342280c539ce0ed3573d067f4de9af9521150338b8c4f4e7f78eb3235a52ca",
+        "htmlSha256": "766c5e07550094b7e6e802f24db8f77506dff4a7a506e81c1273f83465dcbdcd",
+        "pdfSha256": "bacf7acc80343c1b28a58da44aae95232770ac7d0c33996c912202ba9eb2208d",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-11-01_page-none.pdf",
+        "quotes": {
+          "albGross": "The Prime Minister's net approval rating was minus 23, with 36 per cent of voters satisfied with his performance and 59 per cent dissatisfied.",
+          "oppDis": "Mr Taylor, who has more than halved his July net approval rating of minus 21, boasts the lowest level of dissatisfaction with his performance (47 per cent) compared with Senator Hanson (48 per cent) and Mr Albanese (59 per cent)."
+        }
+      },
+      "npFebNull": {
+        "id": "npFebNull",
+        "docref": "news/1A62499476268C80",
+        "title": "Newspoll: Ley's historic low gives Taylor a challenge trigger",
+        "published": "February 8, 2026",
+        "source": "Australian, The: Web Edition Articles (Australia)",
+        "author": "Greg Brown; Chief Political Correspondent",
+        "pages": "",
+        "wordCount": 1154,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A62499476268C80&hitDocref=news%2F1A62499476268C80&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-02-08_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-02-08_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-02-08_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-b/newspoll-2026-02-08-official.html",
+        "captureSha256": "d944a48e9d75d24cd30b6ab004719cbe6656330e0fa8c0ade0c00178131b283c",
+        "htmlSha256": "1af12d5ced5ce4cc99af793fa273ace13f886f9dc20a6fc35d3822c1a492468e",
+        "pdfSha256": "bda52aee6597d5f90359e27b0c2ee4369bb91d639572c308b81765a132a00e8f",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2026-02-08_page-none.pdf",
+        "quotes": {
+          "no2pp": "As the Coalition's primary vote is at a record low and One Nation's support historically concentrated in a smaller number of seats, Newspoll has not generated a two-party-preferred calculation."
+        }
+      },
+      "fwYougovJan": {
+        "id": "fwYougovJan",
+        "docref": "news/1A5EC535F14D42F8",
+        "title": "One Nation surges into second place in two polls, but Labor remains well ahead after preferences",
+        "published": "January 28, 2026",
+        "source": "Conversation, The: Australia Edition (Australia)",
+        "author": "Adrian Beaumont, Election Analyst (Psephologist) at The Conversation; and Honorary Associate, School of Mathematics and Statistics, The University of Melbourne",
+        "pages": "",
+        "wordCount": 1257,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A5EC535F14D42F8&hitDocref=news%2F1A5EC535F14D42F8&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2026-01-28_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2026-01-28_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2026-01-28_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-a/freshwater-yougov-2026-01-28-conversation.html",
+        "captureSha256": "b2e0730271f8b8a16158c3bc5576ee924d63c73019ca5ade4dfb8e3d98efff6a",
+        "htmlSha256": "1791cb76c156edc98a30a1660c52646ad122adb8268ec5ffaf5f7e2c403c56a0",
+        "pdfSha256": "301e8ab977b20f2b75f2b13fa11526849df8e8cafd393046f37f91e73fd550b6",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2026-01-28_page-none.pdf",
+        "quotes": {
+          "freshwaterPpm": "Albanese led Ley as preferred PM by 45–32 (48–31 previously). Albanese's net favourability was down two points to -9, while Ley's was steady at -5. Hanson's net favourability was +6, One Nation's was +4, Barnaby Joyce's was -8, federal Labor's was net zero, the federal Liberals were +2, the federal Greens were -16 and Donald Trump was -34.",
+          "yougovAlb": "Anthony Albanese's net approval was -16 with 55% dissatisfied and 39% satisfied. Sussan Ley's net approval was -31. Albanese led Ley as better PM by 47–29. On immigration, 64% wanted it decreased, 28% stay about the same and just 8% increased."
+        }
+      },
+      "fwDemo": {
+        "id": "fwDemo",
+        "docref": "news/19E6FB6284A93108",
+        "title": "Younger men gravitating towards Dutton - Male voters are more disposed towards Peter Dutton than are their female counterparts, especially among younger demographics.",
+        "published": "January 27, 2025",
+        "source": "Australian Financial Review, The: Web Edition Articles (Australia)",
+        "author": "Phillip Coorey",
+        "pages": "",
+        "wordCount": 898,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F19E6FB6284A93108&hitDocref=news%2F19E6FB6284A93108&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-b/freshwater-demographics-2025-01-27-afr.html",
+        "captureSha256": "f014f76f652c27182659a3fa97e4c6ad1b0215a5021f4e6eff2c40f08a6149af",
+        "htmlSha256": "d91e212ff0eb72e6bea36a1b9ad6de4d924b491554ea0ffbe32ba658d1ba78ab",
+        "pdfSha256": "4eb3e77af55e194c75f875006e74e20c7979a8f683ec3d373218a3c9b1df79a5",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review-web-edition/FreshwaterStrategy_AFRWeb_2025-01-27_page-none.pdf",
+        "quotes": {
+          "pool": "It is detailed in a breakdown of the aggregate data from the last three The Australian Financial Review/ Freshwater Strategy opinion polls which have sampled a total of 3160 voters since mid-November.",
+          "youngPpm": "For example, 37 per cent of young male voters - aged between 18 and 34 -prefer Mr Dutton as prime minister, compared with 27 per cent of women in the same age group. Males and females in this demographic prefer Anthony Albanese over Mr Dutton, but there is no gender divide,",
+          "middlePpm": "The gender split extends into middle age with 44 per cent of men aged between 34 and 55 years preferring Mr Dutton, compared to 34 per cent of women.",
+          "net": "The data shows that Mr Dutton has a net approval rating of minus 6 among men aged 18 to 34, whereas it is minus 22 among women of the same age.",
+          "womenVi": "In terms of voting intention, Labor and the Greens are the most popular parties among younger women, with 32 per cent support apiece, and the Coalition just 25 per cent.",
+          "menVi": "Among men in the same age group, the Greens have just 20 per cent support whereas Labor has 36 per cent and the Coalition 32 per cent."
+        }
+      },
+      "spectreFinal": {
+        "id": "spectreFinal",
+        "docref": "news/1A05472FB2408850",
+        "title": "Final polls give Labor a clear lead before the election",
+        "published": "May 2, 2025",
+        "source": "Conversation, The: Australia Edition (Australia)",
+        "author": "Adrian Beaumont, Election Analyst (Psephologist) at The Conversation; and Honorary Associate, School of Mathematics and Statistics, The University of Melbourne",
+        "pages": "",
+        "wordCount": 1302,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A05472FB2408850&hitDocref=news%2F1A05472FB2408850&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.html",
+        "originalCapture": ".matilda/newsbank-dom-captures/np-final-2025-05-02-conversation.html",
+        "captureSha256": "b76a69253c15eaa5a7569e05e015a664539d6fc957493751bf0a438cde7bb4df",
+        "htmlSha256": "6d1abd309a01209d8fb2567aea3ff75d459bfc140621be8c950a6c3416988487",
+        "pdfSha256": "90ff4e2609e141f17d2335c9ed039f7fc343da0996ac25021f2cc17180a50378",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/Newspoll_Conversation_2025-05-02_page-none.pdf",
+        "quotes": {
+          "net": "I've received the full Spectre poll that I wrote about on Thursday. Labor's net favourability was net zero, the Liberals were at net -2, Albanese was net -6, Dutton was net -13, Pauline Hanson was net -8 and Greens leader Adam Bandt was net -12."
+        }
+      },
+      "fwApr": {
+        "id": "fwApr",
+        "docref": "news/1A0080224294ACD0",
+        "title": "Labor's poll surge continues in YouGov, but they're barely ahead in Freshwater",
+        "published": "April 18, 2025",
+        "source": "Conversation, The: Australia Edition (Australia)",
+        "author": "Adrian Beaumont, Election Analyst (Psephologist) at The Conversation; and Honorary Associate, School of Mathematics and Statistics, The University of Melbourne",
+        "pages": "",
+        "wordCount": 1118,
+        "newsBankUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1A0080224294ACD0&hitDocref=news%2F1A0080224294ACD0&val-base-0=poll&fld-base-0=alltext",
+        "pdf": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2025-04-18_page-none.pdf",
+        "receipt": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2025-04-18_page-none.receipt.json",
+        "html": "data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2025-04-18_page-none.html",
+        "originalCapture": ".matilda/late-modern-audit/articles-b/freshwater-yougov-2025-04-18-conversation.html",
+        "captureSha256": "dd29c51637cd2fee610c78a8b26131de7a7b9ba34c31853575957430c4c46f07",
+        "htmlSha256": "f6316ff5e42b07861a12aa75315008ed061b258f230473f130b0f51f586842fa",
+        "pdfSha256": "c8e2ef2ff421b3d921fe87458b4b6c29c1fad27371731546e370a70523422942",
+        "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/conversation/FreshwaterStrategy_Conversation_2025-04-18_page-none.pdf",
+        "quotes": {
+          "respondent2pp": "A national Freshwater poll for The Financial Review, conducted April 14–16 from a sample of 1,062, had a 50–50 tie by respondent preferences, a one-point gain for Labor since the Freshwater poll conducted after the March 25 budget. Before rounding, Labor led by 50.3–49.7."
+        }
+      }
+    }
+  }
+}

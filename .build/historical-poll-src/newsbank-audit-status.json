@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "bounded-newsbank-audit-checkpoint",
+  "date": "2026-12-17",
+  "status": "bounded-admissions-and-generated-output-verified; further-NewsBank-retrieval-required-for-completeness",
+  "coverageClaim": null,
+  "sourceRetention": {
+    "verifiedSources": 143,
+    "root": "data/historical-polls/newsbank",
+    "verification": "All co-located HTML/PDF/receipt records, hashes and identities valid. Text-rendition PDFs reproduce the full captured article text; a direct NewsBank PDF is kept separately as original-pdf evidence. They are text renditions, not invented photographic table scans.",
+    "policy": "Use an existing official pollster report or stronger source where present. Retain NewsBank evidence for genuinely new or useful empty fields, not to replace stronger methodology/release links."
+  },
+  "completedEvidencePasses": [
+    { "years": "pre-1986", "scope": "source-backfile coverage checked; the pre-1986 Australian-newspaper backfile is not generally available in this NewsBank product. Other retained archive evidence remains the authority rather than invented NewsBank rows." },
+    { "years": "1986-1994", "scope": "targeted reports and supported source upgrades, leadership and bounded demographic evidence admitted" },
+    { "years": "1995-2004", "scope": "targeted house/year metadata, preferred-PM, gross approval and bounded split evidence admitted" },
+    { "years": "2005-2010", "scope": "Nielsen wave attributes, preferred-PM and JWS selected-seat evidence; selected-seat rows are outside national estimators" },
+    { "years": "2011-2014", "scope": "verified leadership components and historical wave metadata" },
+    { "years": "2015-2018", "scope": "follow-up full-text leadership and preferred-PM review; 2017–2018 bounded supplement admitted full-text preferred-PM, gross components, publication facts and separate respondent-allocation records" },
+    { "years": "2019-2024", "scope": "ordinary Newspoll wave gaps/metadata, pooled evidence and exact bounded subgroup findings" },
+    { "years": "2025-2026", "scope": "bounded late-modern review; official December-2026 Newspoll row is present with official release/method links and the separate leader-preference allocation; gross leader details, Freshwater/YouGov preferred-PM and bounded pooled evidence added" }
+  ],
+  "durableProofWriters": [
+    ".build/admit-newsbank-1986-1994.mjs",
+    ".build/admit-newsbank-1995-1999.mjs",
+    ".build/admit-newsbank-2011-2014.mjs",
+    ".build/admit-newsbank-2015.mjs",
+    ".build/admit-newsbank-2015-2018-followups.mjs",
+    ".build/admit-newsbank-2017-2018.mjs",
+    ".build/admit-newsbank-2021-ordinary.mjs",
+    ".build/admit-newsbank-2021-followups.mjs",
+    ".build/admit-newsbank-2022-2024.mjs",
+    ".build/admit-newsbank-2025-2026.mjs",
+    ".build/admit-later-newsbank.mjs"
+  ],
+  "verification": {
+    "newsBankReceipts": 143,
+    "historicalManifestRows": 69,
+    "retainedHistoricalSourceGroups": 70,
+    "canonicalPollValidation": "polls 205; errors 0; documented exceptions 153; leadership-only rows 14",
+    "journalTables": "newspapers group tables 88; leader tables 20; filed pre-2006 group rows 63",
+    "dawnSuite": "PASS: 5,849 checks; deterministic leader-splits.csv rebuild; 100 final-poll methods including the exact ACNielsen 2010 joins",
+    "fullProjectSuite": "PASS: npm test exited 0; schema, idempotence, historical replay and built federal/Vic output verified",
+    "generated": "federal and Vic builds, archive selectors, source links and asset references checked",
+    "importantBasisGuards": [
+      "Newspoll firm-era identities are preserved; source enrichment cannot rename or merge houses.",
+      "Pooled evidence does not become ordinary VI, cycleApproval or national aggregate input.",
+      "Preferred-PM distributions and separate leader-only preference allocations are not voting-intention 2PP.",
+      "AGB McNair's 1995 uncommitted 7 is in bounded question evidence rather than a primary-share und field; weakly committed 31 is retained with its question-specific source note and is not relabelled as Resolve's soft basis.",
+      "JWS seatCount is accepted only as metadata matching its selected-seat scope, not as a vote field or a national probability sample.",
+      "Unprinted subgroups, residuals, effective samples, modes and dates remain unknown, not inferred. Sample and date conflicts stay explicit adjudication evidence."
+    ]
+  },
+  "retainedConflictInvestigations": [
+    "Ipsos 2017-09: retained article n=1,403 versus history n=1,400; history remains unchanged and the article's n is labelled supplementary.",
+    "Ipsos 2017-05: Wednesday–Saturday wording does not match the stored 11 May end; no alternative fieldwork end is inferred.",
+    "Ipsos 2017-12: article start 29 November versus stored 30 November; the stored start remains unchanged.",
+    "Ipsos 2018-05: article start 9 May versus stored 10 May; the stored start remains unchanged.",
+    "Newspoll November 2020: primary/date discrepancy remains explicit adjudication-only, not forced into an ordinary wave.",
+    "Resolve 2025 Ley direct net +3 versus the rounded 39−37 pair yielding +2; both direct and component-based readings remain distinguished.",
+    "Partial pooled questions, ambiguous gender bases and missing group sizes stay outside shared model inputs."
+  ],
+  "remainingRetrievalObligations": [
+    {
+      "ledger": ".matilda/2017-2018-lane/unexamined-hits.json",
+      "status": "result-page hits whose exact docref has not been opened as an article",
+      "enumeratedUnexaminedHitRecordsBeforeFollowup": 558,
+      "followupDocumentsReviewed": 12,
+      "remainingUnexaminedHitRecords": 546,
+      "furtherResultsBeyondViewedPages": 980,
+      "unopenedTargetedPageNumbers": 21,
+      "inheritedResidualQueryEntries": 90,
+      "caveat": "These are not confirmed missing polls or fields and do not establish presence or absence. Counts include syndicated duplicates."
+    },
+    {
+      "ledger": ".matilda/lane-2015-2018/report.json",
+      "status": "former discovery/pagination residue; never a completeness certificate"
+    },
+    {
+      "ledger": ".matilda/lane-2021-2026/report.json",
+      "status": "remaining house/year and pagination discovery; full-text findings were followed selectively, not exhaustive coverage"
+    },
+    {
+      "ledger": ".matilda/late-modern-audit/search-article-ledger.json",
+      "status": "bounded checks of 24 additional searches/full articles with results beyond the pages reviewed"
+    },
+    {
+      "ledger": ".matilda/followup-2017-2018/report.json",
+      "status": "active targeted follow-up; no inference until returned captures and quotations have been adjudicated"
+    }
+  ],
+  "independentSourceBoundaries": [
+    ".matilda/newsbank-nielsen-june-2018-disposition.json",
+    ".matilda/lane-coverage-boundaries/report.json"
+  ]
+}

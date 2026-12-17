@@ -1,0 +1,478 @@
+Australian Financial Review, RedBridge Group
+and Accent Research
+Federal Poll
+
+
+
+
+01 December, 2025
+Contents
+
+Methodology                                            2
+
+
+Federal vote intention since the May 3 election        3
+
+
+Detailed breakout, 7-26 November                      20
+
+
+Vote recall and current vote intention                25
+
+
+Vote softness                                         27
+
+
+
+
+©2025 RedBridge Group and Accent Research
+
+
+                                                  1
+Methodology
+
+
+
+The fieldwork for the most recent survey detailed in this report was conducted between Friday 7 November
+and Wednesday 26 November over online panel. This involved the collection of a sample of N = 4,775
+Australian voters aged 18 and older, recruited to fill quotas based on age, gender, location (state and AEC
+region), education and vote at the 2025 federal election.
+
+Rim weighting was used to apply interlocking weights for age, gender, education, religion and location.
+The efficiency of these weights for the most recent survey was 84 per cent, providing an effective sample
+size of 4,002.
+
+Based on this effective sample size, the margin of error (95 per cent confidence interval) for a 50 per cent
+result from the full sample is ± 1.5 per cent. This is larger for subsets of the data, such as age or location,
+and results based on these and similar breakdowns should be interpreted conservatively.
+
+Vote intention questions were located immediately after demographic items and other questions used for
+screening and quotas. Undecided respondents were asked a leaner question. Those who refused to or
+were unable to provide a vote intention in both the initial question and leaner made up eight per cent of
+the September sample, and seven per cent of the June sample, and were excluded from published vote
+intention figures.
+
+Detailed findings and question wording are contained in the following sections.
+
+
+
+
+                                                      2
+Federal vote intention since the May 3 election
+
+
+Question text
+
+
+If a federal election for the House of Representatives were held today, which of the following would you
+give your first preference vote to?
+
+  1. Labor Party
+  2. Liberal Party shown in electorates where Liberals ran a candidate in 2025
+  3. National Party shown in electorates where Nationals ran a candidate in 2025
+  4. Liberal-National Party shown in QLD
+  5. Country Liberal Party shown in the NT
+  6. The Greens
+  7. Pauline Hanson’s One Nation
+  8. Other parties and candidates relevant options shown in electorates where they ran in 2025
+  9. Will not vote
+ 10. Undecided
+
+
+
+
+If answered ’Undecided’ above
+
+If you had to pick, which of these are you leaning towards?
+
+  1. Labor Party
+  2. Liberal Party shown in electorates where Liberals ran a candidate in 2025
+  3. National Party shown in electorates where Nationals ran a candidate in 2025
+  4. Liberal-National Party shown in QLD
+  5. Country Liberal Party shown in the NT
+  6. The Greens
+  7. Pauline Hanson’s One Nation
+  8. Other parties and candidates relevant options shown in electorates where they ran in 2025
+  9. Will not vote
+ 10. Undecided
+
+
+
+
+                                                       3
+Figure 1: Shifts in the estimated first preference vote share since the May 3 Federal election. The range covered by
+each set of results represents the likely possible range of outcomes. The more opaque part of each bar indicates those
+outcomes estimated to be more likely, and those with lower opacity less likely (but still possible) results.
+
+
+
+
+                                                          4
+Figure 2: Shifts in estimated two-party preferred vote share since the May 3 Federal election. The range covered by
+each set of results represents the likely possible range of outcomes. The more opaque part of each bar indicates those
+outcomes estimated to be more likely, and those with lower opacity less likely (but still possible) results.
+
+
+
+
+                                                          5
+Figure 3: Federal vote intention for the House of Representatives, by state. Only the four largest states were included,
+due to limitations of the sample sizes involved. RedBridge/Accent Research surveys run between June and November
+2025, compared to the May 2025 federal election result.
+
+
+
+
+                                                           6
+Table 1: Federal vote intention for the House of Representatives, by state. Only the four largest states were included,
+due to limitations of the sample sizes involved.
+
+                              Labor         Coalition   One Nation        Greens   Other parties   Labor 2PP
+                                                                                            and
+                                                                                     candidates
+
+           NSW
+             Nov                35                23           18            10              14          56
+             Sept               34                29           12            10              15          54
+             June               38                30            9             9              14          56
+             May                35                32            6            11              16          55
+
+           VIC
+             Nov                35                30           14            11              10          54
+             Sept               34                32            9            12              13          54
+             June               36                31            8            12              13          55
+             May                34                32            6            14              14          56
+
+           QLD
+             Nov                32                30           22             9               7          48
+             Sept               31                32           16            12               9          49
+             June               32                35           12            12               9          49
+             May                31                35            8            12              14          49
+
+           WA
+             Nov                39                24           17            12               8          58
+             Sept               44                28           10             7              11          59
+             June               41                31            8            11               9          57
+             May                36                31            8            12              13          56
+
+
+
+
+                                                          7
+8
+
+
+
+
+    Figure 4: Estimated first preference vote share by gender, June, September and November, 2025. The range covered by each set of results represents the likely
+    possible range of outcomes. The more opaque part of each bar indicates those outcomes estimated to be more likely, and those with lower opacity less likely (but
+    still possible) results.
+9
+
+
+
+
+    Figure 5: Estimated first preference vote share by generational cohort, June, September and November, 2025. The Baby Boomer cohort here also includes those
+    voters from earlier generations. The range covered by each set of results represents the likely possible range of outcomes. The more opaque part of each bar
+    indicates those outcomes estimated to be more likely, and those with lower opacity less likely (but still possible) results.
+10
+
+
+
+
+     Figure 6: Estimated first preference vote share by birthplace, June, September and November, 2025. The range covered by each set of results represents the likely
+     possible range of outcomes. The more opaque part of each bar indicates those outcomes estimated to be more likely, and those with lower opacity less likely (but
+     still possible) results.
+11
+
+
+
+
+     Figure 7: Estimated first preference vote share by language spoken at home, June, September and November, 2025. The range covered by each set of results
+     represents the likely possible range of outcomes. The more opaque part of each bar indicates those outcomes estimated to be more likely, and those with lower
+     opacity less likely (but still possible) results.
+Figure 8: Estimated Labor two-party preferred vote share by age and generational cohort, June, September and
+November, 2025. The Baby Boomer cohort here also includes those voters from earlier generations. The range covered
+by each set of results represents the likely possible range of outcomes. The more opaque part of each bar indicates
+those outcomes estimated to be more likely, and those with lower opacity less likely (but still possible) results.
+
+
+
+
+                                                        12
+Figure 9: Estimated Labor two-party preferred vote share by birthplace and language spoken at home, June, Septem-
+ber and November, 2025. The Baby Boomer cohort here also includes those voters from earlier generations. The
+range covered by each set of results represents the likely possible range of outcomes. The more opaque part of each
+bar indicates those outcomes estimated to be more likely, and those with lower opacity less likely (but still possible)
+results.
+
+
+
+
+                                                          13
+Figure 10: Federal vote intention for the House of Representatives, by generation and gender. The Baby Boomer
+cohort here also includes those voters from earlier generations. The range covered by each set of results represents
+the likely possible range of outcomes. RedBridge/Accent Research surveys run between June and November 2025.
+
+
+
+
+                                                        14
+Table 2: Federal vote intention for the House of Representatives, by generation and gender. The Baby Boomer cohort
+here also includes those voters from earlier generations. The range covered by each set of results represents the likely
+possible range of outcomes. Data are from 7-26 November, 2025.
+
+    Generation and Gender            Labor          Coalition    One Nation      Greens   Other parties   Labor 2PP
+                                                                                                   and
+                                                                                            candidates
+
+    Baby Boomers
+                     Men               33                 34            22            2              9           45
+                   Women               34                 30            22            2             12           48
+
+    Gen-X
+                     Men               35                 24            26            6              9           52
+                   Women               31                 30            17            9             13           50
+
+    Millennials
+                     Men               38                 23            16           11             12           58
+                   Women               36                 22            15           16             11           59
+
+    Gen-Z
+                     Men               44                 20             9           18              9           67
+                   Women               31                 16             6           37             10           70
+
+
+
+
+                                                            15
+Figure 11: Federal vote intention for the House of Representatives, by generation and home ownership. The Baby
+Boomer cohort here also includes those voters from earlier generations. The range covered by each set of results rep-
+resents the likely possible range of outcomes. RedBridge/Accent Research surveys run between June and November
+2025.
+
+
+
+
+                                                         16
+Table 3: Federal vote intention for the House of Representatives, by generation and home ownership. The Baby
+Boomer cohort here also includes those voters from earlier generations. The range covered by each set of results
+represents the likely possible range of outcomes. Data are from 7-26 November, 2025.
+
+ Generation and Home ownership        Labor         Coalition   One Nation     Greens   Other parties   Labor 2PP
+                                                                                                 and
+                                                                                          candidates
+
+ Baby Boomers
+                Owned outright          32                34           22          2              10          45
+         Owned with a mortgage          35                33           18          3              11          47
+               Renting and other        40                17           26          2              15          56
+
+ Gen-X
+                Owned outright          32                35           19          6               8          46
+         Owned with a mortgage          35                26           20          7              12          52
+               Renting and other        31                20           27         10              12          53
+
+ Millennials
+                Owned outright          34                24           19         10              13          54
+         Owned with a mortgage          39                25           15         11              10          57
+               Renting and other        34                18           15         19              14          62
+
+ Gen-Z
+                Owned outright          35                26            6         23              10          61
+         Owned with a mortgage          39                26            5         24               6          64
+               Renting and other        38                13            9         29              11          72
+
+
+
+
+                                                       17
+Figure 12: Federal vote intention for the House of Representatives, by generation and financial stress. The Baby
+Boomer cohort here also includes those voters from earlier generations. The range covered by each set of results rep-
+resents the likely possible range of outcomes. RedBridge/Accent Research surveys run between June and November
+2025.
+
+
+
+
+                                                         18
+Table 4: Federal vote intention for the House of Representatives, by generation and financial stress. The Baby Boomer
+cohort here also includes those voters from earlier generations. The range covered by each set of results represents
+the likely possible range of outcomes. Data are from 7-26 November, 2025.
+
+  Generation and financial stress     Labor          Coalition   One Nation       Greens   Other parties   Labor 2PP
+                                                                                                    and
+                                                                                             candidates
+
+  Baby Boomers
+           A great deal of stress        29                21           31            2              17          47
+                    Some stress          31                33           23            3              10          45
+                Not much stress          37                31           20            2              10          49
+                  No stress at all       36                37           17            1               9          46
+
+  Gen-X
+           A great deal of stress        27                17           30           10              16          52
+                    Some stress          34                27           21            8              10          52
+                Not much stress          32                33           19            7               9          47
+                  No stress at all       47                34            8            3               8          56
+
+  Millennials
+           A great deal of stress        29                24           18           16              13          55
+                    Some stress          38                20           16           14              12          61
+                Not much stress          42                26            9           14               9          61
+                  No stress at all       38                29           17            5              11          51
+
+  Gen-Z
+           A great deal of stress        32                17           13           28              10          64
+                    Some stress          39                18            5           28              10          70
+                Not much stress          41                18            8           25               8          68
+                  No stress at all       49                 6           13           26               6          79
+
+
+
+
+                                                         19
+Detailed breakout, 7-26 November
+
+
+
+
+                              20
+Figure 13: Detailed federal vote intention breakouts for the House of Representatives from the late November survey,
+by vote softness, household income, home ownership and financial stress.
+
+
+
+
+                                                        21
+Table 5: Detailed federal vote intention breakouts for the House of Representatives from the late November survey,
+by vote softness, household income, home ownership and financial stress.
+
+                                     Labor         Coalition   One Nation      Greens   Other parties   LABOR 2PP
+                                                                                                 and
+                                                                                          candidates
+
+                       All voters      35                26           18          10              11           54
+
+  Federal vote softness
+                           Solid       37                28           19           9               7           54
+                            Soft       35                23           17          12              13           56
+                        Very soft      27                29           13          10              21           50
+
+  Household income
+     $3,000 or more per week           38                30           13          10               9           55
+    $2,000 to $2,999 per week          41                26           14          11               8           58
+    $1,000 to $1,999 per week          33                26           19          11              11           53
+    Less than $1,000 per week          34                23           21          10              12           55
+              Prefer not to say        29                26           21          10              14           50
+
+  Home ownership
+               Owned outright          32                34           20           4              10           47
+      Owned with a mortgage            37                27           16          10              10           55
+             Renting and other         36                16           17          18              13           63
+
+  Financial stress
+         A great deal of stress        30                20           22          14              14           55
+                     Some stress       35                25           17          12              11           55
+              Not much stress          37                29           16           9               9           54
+                No stress at all       39                33           15           4               9           51
+
+
+
+
+                                                        22
+Figure 14: Detailed federal vote intention breakouts for the House of Representatives from the late November survey,
+by demographic characteristics.
+
+
+
+
+                                                        23
+Table 6: Detailed federal vote intention breakouts for the House of Representatives from the late November survey,
+by demographic characteristics.
+
+                                      Labor         Coalition   One Nation      Greens   Other parties   LABOR 2PP
+                                                                                                  and
+                                                                                           candidates
+
+                         All voters     35                26           18          10              11           54
+
+ Generation
+                            Gen-Z       38                18            8          27               9           69
+                        Millennials     37                23           15          14              11           59
+                            Gen-X       33                27           21           8              11           51
+                    Baby Boomers        33                32           22           2              11           47
+
+ Gender
+                           Women        33                26           16          13              12           55
+                              Men       37                26           19           8              10           54
+
+ Location
+                Inner Metropolitan      37                28           11          14              10           58
+               Outer Metropolitan       39                21           19          11              10           58
+                         Provincial     37                26           19           9               9           54
+                              Rural     27                30           22           8              13           46
+
+ State
+                 New South Wales        35                23           18          10              14           56
+                           Victoria     35                30           14          11              10           54
+                      Queensland        32                30           22           9               7           48
+                 Western Australia      39                24           17          12               8           58
+   All other states and territories     36                23           17          11              13           57
+
+ Education
+                 Less than year 12      24                31           28           6              11           42
+              Year 12 or equivalent     36                24           17          14               9           57
+         TAFE, trade or vocational      35                24           22           8              11           53
+                 University degree      40                28            8          13              11           59
+
+ Religion
+                        Protestant      27                35           24           3              11           41
+                          Catholic      37                31           18           5               9           50
+                    Other religions     39                24           12          12              13           59
+                       No religion      38                19           15          18              10           63
+
+ Language spoken at home
+                       English only     34                27           18          10              11           54
+                  Other languages       44                19           12          13              12           65
+
+ Birthplace
+                          Australia     33                26           19          11              11           53
+                  Another country       44                25           13           9               9           60
+
+
+
+
+                                                        24
+Vote recall and current vote intention
+
+
+
+
+                                  25
+Figure 15: Current vote intention for the House of Representatives by recalled first preference vote at the May 3
+Federal election (represented by each row in the plot). It should be noted that vote recall often contains a great deal of
+error, with many voters having difficulty remembering or a great deal of uncertainty how they voted at the last election.
+This is particularly the case of those voters who are less engaged with politics.
+
+
+
+
+                                                           26
+Vote softness
+
+
+
+
+                27
+Figure 16: Vote softness by current first preference vote intention, since June 2025. A solid voter is defined here as
+one who could express a first preference in the initial vote intention question, and is certain they will vote that way. A
+soft voter is one who also expressed a first preference in the initial vote intention question but says they may change
+their vote. A very soft voter is one who was either undecided in the first vote intention question but who was then able
+to express a preference when prompted, or who otherwise says they will probably change their vote.
+
+
+
+                                                           28
+29
+

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA5876E3014D8",
+  "title": "First polls are glum reading for Labor - ELECTION '96",
+  "published": "February 3, 1996",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1490,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1996 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "NEWS AND FEATURES",
+    "author": "MILTON COCKBURN",
+    "wordCount": 390,
+    "caption": "Table: POLL WATCH FIRST WATCH",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA5876E3014D8&hitDocref=news%2F11BCA5876E3014D8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:08.376Z",
+  "captureSha256": "0a4ae59fa002e89fafc257662b797e3d948d09f55d0bb85686c86e472f7d34c1",
+  "bodyHtml": "Three public opinion polls were published during this first week of the campaign, and none provided good news for Labor.  The Government is trailing the Coalition in primary votes in these polls by an average of around 10 percentage points, and by an average of nearly 9 percentage points in two-party preferred votes.<br/> <br/>Two of the polls were conducted nationwide by telephone over the weekend that the election was called.  One, the Herald-<mark>AGB</mark> <mark>McNair</mark> Poll, showed a boost for the Coalition.  In primary votes the Coalition leads Labor by 14 points (50 per cent to 36 per cent), and by a similar amount in two-party preferred votes (57 per cent to 43 per cent).<br/><br/>Although the smaller-than-usual sample of 1,276 raised the sampling error from the usual 2 per cent to 3.5 per cent, and despite a possible bias because the sampling was conducted mainly on Saturday night, <mark>AGB</mark> <mark>McNair</mark> believes the poll detected a swing to the Coalition after the election was announced.<br/><br/>The other poll, conducted the same  weekend by Quadrant for The Daily Telegraph, found the Coalition leading Labor by seven points - 48 per cent to 41 per cent.  In two-party preferred terms the lead to the Coalition is six points - 53 per cent to 47 per cent.  This was a sample of 1,527 voters which would mean a sampling error of around 3 per cent.  Around half the survey was conducted on Friday night, before the election announcement, which may have affected the result.<br/><br/>The other major poll, published on Wednesday, was Morgan Gallup in The Bulletin.  This had the Coalition 8.5 points ahead in primary votes (46.5 per cent to 38 per cent), and eight points ahead in two-party preferred votes (54 per cent to 46 per cent).<br/><br/>This poll was conducted well before the election announcement, by face-to-face interviews with 2,155 voters over two weekends (January 13-14 and 20-21), and had a sampling error of 2 per cent.<br/><br/>The polls for preferred Prime Minister provide cheerier news for Labor.  Mr Keating leads Mr Howard in the Morgan Gallup  Poll (45 per cent to 42 per cent), and trails in <mark>AGB</mark> <mark>McNair</mark> (46 per cent to 43 per cent) and Quadrant (48 per cent to 47 per cent).<br/><br/>Little wonder that Labor has settled on leadership as one of the issues it intends to hammer in the campaign.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-02-03_page-13.html",
+  "htmlSha256": "6be8054afa1ea1ef97258434a3a4c81e2fe1b4f29fc5d993dff7f4d3582f3755",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1996-02-03_page-13.pdf",
+  "pdfSha256": "8298ca0ff2894234b9e7c7750dda074d2a6689f11a7f5b289129d597ab417394"
+}

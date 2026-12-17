@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/15160448C5E71008",
+  "title": "Labor stretches lead over Coalition to 13 in a row",
+  "published": "November 4, 2014",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1590,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2014, Nationwide News Pty Limited",
+    "section": "TheNation",
+    "author": "PHILLIP HUDSON",
+    "wordCount": 621,
+    "edition": "Australian2",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15160448C5E71008&hitDocref=news%2F15160448C5E71008&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:37.764Z",
+  "captureSha256": "958e1170f65f2307b93ddc24bc7c1d5f5323e0bcf2fbe504f5a5572504a78edb",
+  "bodyHtml": "EXCLUSIVE LABOR has chalked up its best run in <mark>Newspoll</mark> since April 2010 — before it dumped Kevin Rudd as leader.<br/> <br/>The latest <mark>Newspoll</mark>, taken ­exclusively for The Australian last weekend, reveals the ALP has posted its 13th consecutive lead over the Coalition in two-party-preferred terms.<br/><br/>In the past fortnight Labor's primary vote has risen two points to a 3½-month high of 36 per cent, while support for the Coalition is unchanged at 38 per cent.<br/><br/>The Greens dropped one point to 13 per cent and support for independents and minor parties also eased one point to 13 per cent.<br/><br/>Based on preference flows from last year's election, where 80 per cent of Greens votes and 60 per cent of other votes flowed to Labor, the ALP holds a crushing lead of 54 to 46 per cent — the reverse of the election result.<br/><br/>Labor was ahead 53 to 47 per cent a fortnight ago and, under Bill Shorten, has been in front of the Coalition for 18 of the 22 <mark>Newspoll</mark> surveys taken since the election.<br/><br/>The government suffered a ­severe loss of support after the poorly received May budget. While it has regained support on the back of its handling of nat­ional security and foreign affairs issues such as its response to the shooting down of flight MH17, it has not been in front since April.<br/><br/>It is Labor's best consecutive lead in two-party terms since Mr Rudd led for 83 successive surveys between November 2006, when he replaced Kim Beazley as leader, and April 2010 when he abandoned his emissions trading scheme. Julia Gillard's best run was three surveys shortly after she replaced Mr Rudd as leader in 2010. Tony Abbott led for 33 consecutive surveys from April 2011, after Ms Gillard announced plans for a carbon tax, until September 2012. He also led for 15 consecutive surveys between ­November 2012 and June last year.<br/><br/>In today's <mark>Newspoll</mark>, Mr ­Abbott is for the third time in a row rated as better prime minister over Mr Shorten, ahead by 39 to 38 per cent, unchanged in the past fortnight. The personal ratings of both leaders were largely unchanged. Mr Abbott's satisfaction eased one point to 37 per cent while his dissatisfaction also fell one point to 52 per cent, leaving his net satisfaction rating (the difference between his satisfaction and dissatisfaction) unchanged at minus 15 points.<br/><br/>Mr Shorten's satisfaction rose two points to 37 per cent to be at the same level as Mr Abbott. The Opposition Leader's dissatisfaction eased one point to 45 per cent. Mr Shorten's net satisfaction rating of minus eight points is an improvement from minus 11 points a fortnight ago.<br/><br/>Labor and Liberal MPs yesterday played down opinion polls. Liberal minister Mitch Fifield said the government was not paying attention to them.<br/><br/>“We're a government that isn't governing with an eye to the polls. We're setting about and putting in place the agenda that we took to the election,'' Senator Fifield told Sky News. “We said that we'd abolish the carbon tax. We said we'd abolish the mining tax. We said we'd put a Direct Action plan in place. We said we'd set about building the infrastructure of the 21st century and repairing the budget. Now we're doing that. It's ultimately up to the public to judge our performance in those areas, and we'll see their verdict at the next election.'' Labor frontbencher Andrew Leigh said he did not put much stock in poll numbers. “Polls will fluctuate all over the place, we know this from all the serious ­research work on opinion polling,” he said.Environment Minister Greg Hunt said the cabinet had decided to make tough decisions “and it takes a little bit of time for that to be fully accepted”.",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2014-11-04_page-2.html",
+  "htmlSha256": "223447826c3256a59986deefb2f48050d6b3ca9edf921b786ce985b971e7f135",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2014-11-04_page-2.pdf",
+  "pdfSha256": "9abd8b1db06a8bb047f547d5d527008c1d3c066b853bb761e6fb721c2c989776"
+}

@@ -5996,6 +5996,7 @@
       "cycle": "2001",
       "date": "2001-09-23",
       "dateStart": null,
+      "primaryOnly": false,
       "firm": "Newspoll",
       "alp": 35,
       "lnp": 50,
@@ -6021,6 +6022,7 @@
       "tpp_alp": null,
       "tpp_lnp": null,
       "published": null,
+      "chronologyReview": "The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP.",
       "source": {
         "articleId": "Infogram project 8666615 / Primary vote entity add18929-7191-42b6-b4a9-d8d812bb746f / 2000-2004 sheet / column 45",
         "title": "Federal Newspoll Archive — Primary vote",
@@ -6035,6 +6037,100 @@
         "data/newspoll-two-party-preferred.csv has no 2001-09-23 row; none was supplied from an implied flow calculation."
       ],
       "adjudication": "Absent from cyclePolls[2001] at Newspoll|2001-09-23. This is a distinct non-election national House voting-intention wave, not a recall of the prior election or a Senate reading. No ±day change was made to the official archive date. Existing rows were matched on firm+date, not inferred from proximity to another house's poll."
+    },
+    {
+      "cycle": "2001",
+      "date": "2001-09-23",
+      "dateStart": "2001-09-21",
+      "firm": "Newspoll",
+      "alp": 35,
+      "lnp": 50,
+      "dem": null,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": null,
+      "sample": null,
+      "allocated": false,
+      "raw": {
+        "alp": 35,
+        "lnp": 50,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "published2pp": null,
+      "tppEra": null,
+      "tpp_alp": null,
+      "tpp_lnp": null,
+      "published": "2001-09-25",
+      "source": {
+        "articleId": "news/0FC515F1C655D130",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.receipt.json",
+        "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
+        "publisher": "Australian",
+        "date": "2001-09-25",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F1C655D130&hitDocref=news%2F0FC515F1C655D130&val-base-0=poll&fld-base-0=alltext",
+        "quote": "According to the latest Newspoll survey, taken exclusively for The Australian last weekend, Coalition support rose to 50 per cent and Labor's fell to 35 per cent. … On the question of who would make the better prime minister, Mr Howard's support rose nine points to 57 per cent and Mr Beazley's fell five points to 25 per cent.",
+        "page": "001",
+        "author": "Dennis Shanahan, Political editor",
+        "provenance": "The full retained NewsBank text, not a search snippet, directly supplies Coalition 50 and ALP 35, Howard 57 and Beazley 25 on preferred PM, and Howard satisfaction 61. Its report is dated 25 September and says fieldwork was last weekend. It does not print a sample, an undecided share or a published 2PP. The self-hosted text rendition is not the inaccessible photographic NewsBank page table."
+      },
+      "corroboration": [
+        "The archive primary-source candidate provides the complete 50/35/3/3/5/4 primary vector. This newspaper source is supplementary, not an additional vote wave and not evidence that the unprinted minors can be reconstructed from the prose.",
+        "The companion 26 September National Barometer report explicitly dates that weekend 21–23 September and prints the complete leader approval figures."
+      ],
+      "adjudication": "Supplement the existing 2001-09-23 Newspoll wave; do not create a new wave, sample or 2PP. First original publication is 25 September 2001."
+    },
+    {
+      "cycle": "2001",
+      "date": "2001-09-23",
+      "dateStart": "2001-09-21",
+      "firm": "Newspoll",
+      "alp": 35,
+      "lnp": 50,
+      "dem": null,
+      "dlp": null,
+      "onp": null,
+      "grn": null,
+      "oth": null,
+      "sample": null,
+      "allocated": false,
+      "raw": {
+        "alp": 35,
+        "lnp": 50,
+        "dem": null,
+        "dlp": null,
+        "onp": null,
+        "grn": null,
+        "oth": null,
+        "und": null
+      },
+      "published2pp": null,
+      "tppEra": null,
+      "tpp_alp": null,
+      "tpp_lnp": null,
+      "published": "2001-09-26",
+      "source": {
+        "articleId": "news/0FC515F3D5E9C817",
+        "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.receipt.json",
+        "title": "Tampa, terror boost Howard - National Barometer",
+        "publisher": "Australian",
+        "date": "2001-09-26",
+        "url": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC515F3D5E9C817&hitDocref=news%2F0FC515F3D5E9C817&val-base-0=poll&fld-base-0=alltext",
+        "quote": "On the weekend of September 21-23,some 50 per cent of voters put one of the Coalition parties first while only 35 per cent favoured the ALP. The 15-point gap is the widest in the Coalition's favour since November 1996.Support for the minor parties remains at about 15 per cent. … Further underlining Mr Howard's high standing,as many as 61 per cent of voters say they are satisfied with the way he is doing his job, while only 31 per cent say they are dissatisfied.By contrast,when asked whether they were satisfied or dissatisfied with the way Mr Beazley is doing his job as Opposition Leader,some 50 per cent gave him the thumbs down and just 37 per cent the thumbs up.",
+        "page": "012",
+        "author": "Ian Henderson",
+        "provenance": "The full retained National Barometer text explicitly dates the national wave 21–23 September and confirms Coalition 50/ALP 35. It supplies Howard satisfied 61/dissatisfied 31, Beazley satisfied 37/dissatisfied 50, and Howard 57/Beazley 25 as preferred PM. Its approximately-15% minor-party prose is not substituted for the archive's exact primary components. It gives no sample or published 2PP; its state and marginal-seat sections are excluded."
+      },
+      "corroboration": [
+        "cycleApproval['1998'] already stores pmNet=30, oppNet=-13, pmPpm=57, oppPpm=25, exactly reconciling the article components without changing any published net or preferred-PM figure.",
+        "The 25 September report is the first original publication; this second article is a different-day supplement, not a second new vote wave."
+      ],
+      "adjudication": "Supplement the same wave's fieldwork, source and complete leadership evidence only. Do not attach a sample, infer 2PP or create a new wave."
     },
     {
       "cycle": "2004",

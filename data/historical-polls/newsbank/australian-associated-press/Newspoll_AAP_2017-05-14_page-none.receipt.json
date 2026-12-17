@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1827F8801B4A6B70",
+  "title": "Government support dips in latest Newspoll",
+  "published": "May 14, 2017",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "copyright": "© Australian Associated Press 2017",
+    "section": "Domestic",
+    "wordCount": 272,
+    "abstract": "A post-budget Newspoll has shown the Turnbull government has slipped further behind Labor in two-party terms.",
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1827F8801B4A6B70",
+  "retrievedAt": "2026-12-17T07:24:12.275Z",
+  "captureSha256": "8e2c59d73e03c902cc2417188167a774b252a1c348fc84036cf67e3193f3f974",
+  "bodyHtml": "The Turnbull government has lost ground on Labor to lag by 47 per cent to 53 per cent in two-party terms, the latest Newspoll shows.<br/> <br/>Voters have shifted to Labor and the Greens, with 45 per cent of those surveyed saying they will be worse off with the budget, according to the poll for The Australian newspaper published on Monday.<br/><br/>It shows that 54 per cent of voters back the new $8.2 billion increase in the Medicare Levy and 68 per cent endorse the government's $6.2 billion bank levy, with 71 per cent saying banks should not pass the cost on to others.<br/><br/>While Labor's support edged higher by one point from the previous survey, Prime Minister Malcolm Turnbull has extended his lead over Opposition Leader Bill Shorten as preferred prime minister, with 44 per cent approval compared with 31 per cent.<br/><br/>The Coalition's primary vote was unchanged from the last Newspoll at 36 per cent, Labor went up from 35 to 36 per cent, the Greens rose from 9 to 10 per cent and Pauline Hanson's One Nation slipped from 10 to 9 per cent.<br/><br/>The Newspoll survey of 1716 voters was taken from Thursday to Sunday.<br/><br/>A Fairfax-Ipsos poll also published on Monday morning similarly puts Labor support at 53 per cent to the Coalition's 47 per cent on a two-party preferred basis, but Labor's lead slipped eight points from last month's reading of 55 per cent.<br/><br/>Fairfax puts the decline in Labor support down to those surveyed overall satisfied with the Turnbull government's budget plans. ",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.html",
+  "htmlSha256": "adcb9dc7ff961ce51b18cdea0eed01ba70c23ba4151f163b9c9f114ee0ba83cd",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Newspoll_AAP_2017-05-14_page-none.pdf",
+  "pdfSha256": "9b2cf1e4968797e45d510c75567fba99605d293ef2b82c64439dd249f066cf07"
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA83740E2F590",
+  "title": "PM more popular, Labor still behind",
+  "published": "August 16, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1430,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1995 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "NEWS AND FEATURES",
+    "author": "TONY WRIGHT Political Correspondent",
+    "wordCount": 699,
+    "caption": "GRAPH: Herald-<mark>AGB</mark> <mark>McNair</mark> Poll - Two-Party Preferred, from election March 93 to Aug 11-13, 1995. TABLE: Preferred Prime Minister",
+    "edition": "Late",
+    "memo": "Paul Keating John Howard ABOUT THE POLL joined to story",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA83740E2F590&hitDocref=news%2F11BCA83740E2F590&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:49.282Z",
+  "captureSha256": "4d69c644ca6cb81725dbb8635692fbd6bd5185b0497e7ea15b6e40945b4964a3",
+  "bodyHtml": "The Prime Minister is becoming more popular, but his Government remains unable to bridge the eight-point gap that has separated it from the Coalition on a continuing trend for months, according to the latest Herald-<mark>McNair</mark> poll.<br/> <br/>The poll shows that the Opposition Leader, Mr Howard, is rapidly losing his sheen, and is now only three points ahead of Mr Keating as the preferred Prime Minister - the smallest gap between the leaders since Mr Howard became Opposition Leader in February.<br/><br/>The latest figures find that the Government's fortunes have taken a big leap forward and the Coalition's have tumbled in the past two weeks.<br/><br/>But the poll a fortnight ago - which showed the Coalition soaring away from the Government - appears to have been an aberration, and voting intention figures have now returned to the trend that has characterised the poll since April.<br/><br/>It shows that voters place the Coalition eight percentage points ahead of Labor, 47 per cent to 39 per cent, on their first preference.<br/><br/>This indicates support for the Coalition has fallen four per- centage points in the past two weeks, while support for the Government has increased by four points.<br/><br/>But it is little changed from the position of a month ago, when 38 per cent of respondents indicated their primary vote would go to Labor, and 47 per cent said they would vote for the Coalition.<br/><br/>On a two-party preferred basis, the gap has narrowed slightly to six percentage points - 53 per cent for the Coalition and 47 per cent for Labor.  This would still give the Coalition a strong victory if an election were held now.<br/><br/>It also means the chance of an election this year remains remote - Labor strategists believe the gap between the Government and the Coalition must narrow to four points before Labor has any chance of successfully fighting an election campaign.<br/><br/>The best news for Mr Keating is his new standing in the ratings for preferred Prime Minister.  Mr Howard has been 11 percentage points ahead of Mr Keating for the past month.  Now the gap is just 3 points - 45 per cent of voters would prefer to have Mr Howard as Prime Minister, and 42 per cent prefer Mr Keating.  Approval for Mr Keating's performance is also on the rise (up three points to 38 per cent), while Mr Howard's approval rating has dipped three points to 52 per cent.<br/><br/>Despite the Opposition's continuing difficulties in Western Australia, where the Liberal Party has been in turmoil over the influence of Senator Noel Crichton-Browne's hardline faction, the Coalition remains well ahead of Labor in that State - 45 per cent to 34 per cent.<br/><br/>Labor trails the Coalition by the largest margin in South Australia (35 per cent to 49 per cent), and also remains well behind in Queensland (38 per cent to 48 per cent).<br/><br/>Five per cent of respondents intend voting for the Green Party (unchanged), which now has slightly more support than the Australian Democrats, on 4 per cent (down one point).  The Democrats are on the same ranking as Independents (up one point).<br/><br/>ABOUT  THE POLL<br/><br/>Date: August 11-13 Pollster: <mark>AGB</mark> <mark>McNair</mark> Sample size: 2,056<br/><br/>Sample: National  Method: Phone Margin of error: Approx 2pc<br/><br/>Questions: \"If a Federal election for the House of Representatives were held today, which party would receive your first-preference vote - ALP, Liberal, National, Democrats, Greens, Independent, Other?\"  If undecided: \"Which party do you have a leaning towards at present?\"  If minor-party support: \"At a Federal election you will be required to vote for all candidates in your electorate in order of preference.  Given this, will you give a higher preference to the Labor Party candidate or the Liberal/National Party candidate?\"  \"How strongly do you approve or disapprove of the performance of Mr Keating as Prime Minister?  Do you strongly approve, approve, disapprove or strongly disapprove of his performance?\"  \"How strongly do you approve or disapprove of Mr Howard as Opposition Leader?  Do you strongly approve, approve, disapprove or strongly disapprove of his  performance?\"  \"Who is your preferred Prime Minister, Mr Keating or Mr Howard?\"",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.html",
+  "htmlSha256": "f7b9bf81354a2ecb213ac66cce195530f5819d3ea9caf63fc2db0faa50ac58f7",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf",
+  "pdfSha256": "70e2e408e4b790ae217753eef24baaa59c8e63072d2aa6bdfa43387554513bb8"
+}

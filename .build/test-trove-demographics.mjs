@@ -238,10 +238,10 @@ for (const record of [...actual.tables, ...actual.leaderTables, ...actual.switch
 }
 assert.deepEqual(actual, expectedStore(), "generated records reproduce the store exactly and idempotently");
 const head = JSON.parse(execFileSync("git", ["show", "HEAD:data/newspapers-group-tables.json"], { cwd: ROOT, encoding: "utf8" }));
-assert.deepEqual(actual.tables.filter((record) => !record.troveId), head.tables.filter((record) => !record.troveId), "every existing Newspapers.com voting table is byte-for-byte preserved");
-assert.deepEqual((actual.leaderTables || []).filter((record) => !record.troveId), (head.leaderTables || []).filter((record) => !record.troveId), "every existing ASRB leader table is preserved");
-assert.equal(actual.tables.filter((record) => !record.troveId).length, 69);
-assert.equal(actual.leaderTables.filter((record) => !record.troveId).length, 18);
+assert.deepEqual(actual.tables.filter((record) => !record.troveId && !record.newsBankDocRef), head.tables.filter((record) => !record.troveId && !record.newsBankDocRef), "every existing Newspapers.com voting table is byte-for-byte preserved");
+assert.deepEqual((actual.leaderTables || []).filter((record) => !record.troveId && !record.newsBankDocRef), (head.leaderTables || []).filter((record) => !record.troveId && !record.newsBankDocRef), "every existing ASRB leader table is preserved");
+assert.equal(actual.tables.filter((record) => !record.troveId && !record.newsBankDocRef).length, 69);
+assert.equal(actual.leaderTables.filter((record) => !record.troveId && !record.newsBankDocRef).length, 18);
 
 const unresolved = JSON.parse(fs.readFileSync(UNRESOLVED, "utf8"));
 assert.equal(new Set(unresolved.map((item) => item.troveId)).size, unresolved.length, "each candidate/source has one complete admission or unresolved record");

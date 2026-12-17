@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "type": "newsbank-native-pdf-admission",
+  "docref": "news/18218856DAFE6298",
+  "receipt": "data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.receipt.json",
+  "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf",
+  "captureSha256": "6cd5300711a40fdd61e77dc872d6fee55b5d9ec3b439dd2fa1aa2034f137127f",
+  "bodyTextSha256": "0df81580dbfb3f318cdcdad512086682b311b3b2bb66a524ccdcf2ee75fdd015",
+  "quotations": [
+    "The Coalition has recovered critical electoral territory ahead of the May budget, with popular support for the government returning to its 2019 election levels amid a boost in popularity for Scott Morrison.",
+    "The poll was conducted between April 21 and April 24 and surveyed 1514 voters.",
+    "the Coalition still trailing Labor on the two-party-preferred count 49-51",
+    "The Coalition's primary vote lifted a point since the last poll, rising to 41 per cent",
+    "Labor's primary vote remains unchanged at 38 per cent",
+    "Satisfaction with his performance rose four points to 59 per cent, against a drop in dissatisfaction of three points to 37 per cent.",
+    "Anthony Albanese has suffered a three-point drop in his satisfaction rankings to 40 per cent. With a two-point rise in dissatisfaction, the Labor leader has fallen to a net negative approval rating of minus three.",
+    "In the head-to-head contest, Mr Morrison also recovered ground as the better prime minister, lifting four points to 56 per cent while his rival fell two points to 30 per cent.",
+    "The Greens lost a point to 10 per cent",
+    "Pauline Hanson's One Nation recovered a point to 3 per cent",
+    "The total vote for other minor parties and independents fell a point to 8 per cent."
+  ],
+  "admissions": [
+    {
+      "row": "cyclePolls[2022]",
+      "identity": "newspoll:2021-04-24",
+      "attributes": {
+        "sample": 1514,
+        "dateStart": "2021-04-21",
+        "published": "2021-04-25",
+        "client": "The Australian",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+      },
+      "noNewVoteRecord": true
+    },
+    {
+      "row": "cycleApproval[2019]",
+      "identity": "Newspoll|2021-04-24",
+      "keeps": {
+        "pmNet": 22,
+        "oppNet": -3,
+        "pmPpm": 56,
+        "oppPpm": 30
+      },
+      "sourceUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2021-04-25_page-1.pdf"
+    }
+  ],
+  "omitted": [
+    "Demographic cells not printed in the article text",
+    "Interview mode not printed in the article",
+    "Any imagined Newspoll-YouGov alternative party labels"
+  ]
+}

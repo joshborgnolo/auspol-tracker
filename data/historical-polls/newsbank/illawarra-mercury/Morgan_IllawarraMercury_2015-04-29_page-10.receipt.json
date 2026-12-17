@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/15502281114F36A0",
+  "title": "Poll shows Abbott can win election",
+  "published": "April 29, 2015",
+  "source": "Illawarra Mercury (Wollongong, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Illawarra Mercury (Wollongong, Australia)"
+    },
+    "copyright": "Copyright (c) 2015 Illawarra Newspapers Holdings Pty Limited. www.illawarramercury.com.au. Not available for re-distribution.",
+    "section": "News",
+    "wordCount": 227,
+    "edition": "First",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F15502281114F36A0&hitDocref=news%2F15502281114F36A0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T20:34:50.562Z",
+  "captureSha256": "cfe608b626b79a17e3bb0722f10aaa625788ac082a38f45cf39d6b1ae9509b9d",
+  "bodyHtml": "MOST Australians disapprove of the job that the Abbott government is doing, but it has every chance of winning the next election.<br/> <br/>The Roy Morgan State of the Nation report shows that on a two-party preferred basis, Labor now leads 53 per cent to 47 per cent.<br/><br/>But the Coalition has been reclaiming ground since dipping below 40 per cent after announcing its first budget in May 2014.<br/><br/>\"Despite falling behind, the Abbott government has every chance to win the next federal election,\" Roy Morgan Research chief executive Michele Levine said.<br/><br/>\"A quick look at history tells us that many first-term federal governments in Australia faced significant problems during the first half of their terms, but then recovered and won the next election.\"<br/><br/>The report found the Coalition's primary vote has fallen 7 percentage points since the 2013 federal election, and it now has 38.5 per cent of first preference votes to Labor's 38 per cent.<br/><br/>According to the quarterly report, most Australians are worried about the future, with almost half (49 per cent) nominating economic issues as the biggest problem facing Australia, while more believe the country is headed in the wrong direction.<br/><br/>It found Australia's real level of unemployment is 10.8 per cent, or 1.37 million, while underemployment is at 7.7 per cent - far higher than the official unemployment estimate of 6.1 per cent. AAP",
+  "html": "data/historical-polls/newsbank/illawarra-mercury/Morgan_IllawarraMercury_2015-04-29_page-10.html",
+  "htmlSha256": "26a68c3ad8cc3040d254ad87fda828e703434d28b5b64e870804133c46d7f507",
+  "pdf": "data/historical-polls/newsbank/illawarra-mercury/Morgan_IllawarraMercury_2015-04-29_page-10.pdf",
+  "pdfSha256": "a32b6ebc607488bdf09f493a16e7f6b02ba2f8edea6c7ebe41ae0230c593d839"
+}

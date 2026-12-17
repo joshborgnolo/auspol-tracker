@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCECCF807468C8",
+  "title": "POLLS INDICATE LABOR WIN - ELECTION '90",
+  "published": "February 21, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1470,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1990 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "MILTON COCKBURN Political Correspondent",
+    "wordCount": 206,
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECCF807468C8&hitDocref=news%2F11BCECCF807468C8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:43:57.382Z",
+  "captureSha256": "aca6080789d9777f121679350181b87ed4eb93d378ae8852d97c9facb936a06c",
+  "bodyHtml": "The latest Morgan Gallup poll, taken the weekend before the Federal election was called, suggests Labor would have won if the election had been held then.<br/> <br/>The poll, published in today's Bulletin, showed 44 per cent of voters supported Labor, 41 per cent for the Coalition and 10 per cent for the Democrats.<br/><br/>Mr Peacock's approval rating as Opposition Leader plummeted by 6 per cent to 23 per cent in a fortnight.  His disapproval rating increased from 58 to 64 per cent.<br/><br/>Sixty-one per cent of voters nominated Mr Hawke as a better Prime Minister, a fall of 1 per cent, while 23 per cent nominated Mr Keating, a fall of 3 per cent.<br/><br/>The poll was a door-to-door nationwide survey of 2,293 voters conducted over the weekends of February 3 and February 10.<br/><br/>A <mark>McNair</mark> Anderson poll, conducted last Saturday night - the day after the election was called - and published in The Herald, Melbourne, yesterday, found Labor leading the Coalition by 44 per cent to 37 per cent, with the Democrats on 10 per cent.  This was after the notional distribution of the \"leanings\" of the 11 per cent of voters still undecided.<br/><br/>It found Mr Hawke was approved as Prime Minister by 44 per cent, with 16 per cent for Mr Peacock.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.html",
+  "htmlSha256": "187d8cfaca855bda138619b1c034934bd0e58992b56d63cbd55029eb07402d4f",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Polls_SMH_1990-02-21_page-4.pdf",
+  "pdfSha256": "c51f9702eb539b3b50197a1a75f0184b7169e6fd981d2bafd4df52f6524c1d1a"
+}

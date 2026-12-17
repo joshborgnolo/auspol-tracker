@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCA7E2100EEA88",
+  "title": "Lawrence facing political witch-hunt, say voters",
+  "published": "September 27, 1995",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1490,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1995 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "NEWS AND FEATURES",
+    "author": "GEOFF KITNEY Canberra Bureau Chief",
+    "wordCount": 559,
+    "caption": "Illus: Carmen Lawrence Three tables: HERALD-<mark>AGB</mark> <mark>MCNAIR</mark> POLL - CARMEN LAWRENCE: The Easton royal commission is genuine. The Easton royal commission is a witch-hunt. Has Dr Lawrence adequately defended herself.",
+    "edition": "Late",
+    "memo": "ABOUT THE POLL joined to story HERALD-  POLL - CARMEN LAWRENCE - joined to story as tables, appeared in graphical form",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCA7E2100EEA88&hitDocref=news%2F11BCA7E2100EEA88&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:55.711Z",
+  "captureSha256": "1df101777d7a76c7c9e45401d73aa3218caa7db67eb255a2560d63fcfca1f5d3",
+  "bodyHtml": "There has been a major slump in the public standing of the Marks Royal Commission into Dr Carmen Lawrence's role in the Easton petition, with a new Herald-<mark>McNair</mark> poll showing that an overwhelming majority of people saw it as a political witch-hunt.<br/> <br/>The poll also shows that only a handful of voters think the Easton affair would influence their vote at the next election; of those who said it was a factor, most would be less likely to vote for the Government.<br/><br/>The poll suggests that the campaign by the Prime Minister to undermine the credibility of the commission and minimise political damage for the Government and Dr Lawrence has been effective.  It also appears likely that confused comments by Mr Marks about his own commission has added to its problems.<br/><br/>The poll result will add to confidence in the Labor Party that the Government will come through the Lawrence crisis relatively unscathed and encourage Labor to believe that its fortunes have turned around.<br/><br/>In the poll - taken last weekend after the Lawrence affair had dominated Federal political debate for the past month - 54 per cent believed the Marks commission was a political witch-hunt and only 30 per cent believed it was a genuine effort to establish the truth.<br/><br/>This compares with a poll in mid-August, which showed a narrow majority thought the inquiry was a genuine investigation of the truth rather than a witch-hunt - 42 per cent to 41.<br/><br/>In the new poll, the view that it is a witch-hunt was stronger in Western Australia - 56 per cent to 31 per cent - a finding which helps explain the latest Herald <mark>McNair</mark> poll of voting intentions, which showed Labor's standing in WA had improved sharply.<br/><br/>Even Coalition voters have shifted in their views of the commission, with 35 per cent now saying it was a witch-hunt (up 11) and 47 per cent saying it was a genuine inquiry (down 13).<br/><br/>Asked about the impact the commission would have on their voting intentions at the next election, 81 per cent said it would have none.<br/><br/>Thirteen per  cent said it would make them more likely to vote against the Government, while 4 per cent said they would be more likely to vote for the Government as a result of the commission.<br/><br/>ABOUT THE POLL<br/><br/>Date: September 22-24.  Pollster: <mark>AGB</mark> <mark>McNair</mark>.  Sample size: 2,056.  Spread: Nationwide.  Method: Telephone.  Margin of error: Approximately 2 per cent.<br/><br/>Questions: \"As a result of what has become known by the media as the Easton affair, the Federal Health Minister, Dr Carmen Lawrence, is facing a royal commission established by the West Australian Liberal Government.  Are you aware of the royal commission?\"  If yes: \"Do you believe that the commission is a genuine effort to establish the truth or is it just a political witch-hunt?  Do you believe that Dr Lawrence has adequately or inadequately defended herself from suggestions that she may have acted improperly?  Do you believe that the so-called Easton affair has made you more likely to vote for the Federal Government, less likely to vote for the Federal Government or had no effect on how you will vote at the forthcoming Federal election?\"",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.html",
+  "htmlSha256": "2e25995e1bfa8db816749579f8ec60de8b9e81eed704a2824f829d6526165185",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-27_page-2.pdf",
+  "pdfSha256": "b21eae5724d2a890ed145ca5d7d72a5087254c25812b5d05009f1b5b445e3143"
+}

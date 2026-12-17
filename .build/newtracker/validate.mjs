@@ -38,13 +38,34 @@ export function validate(D) {
   const errors = [], exempted = [];
   const rules = D.pollsterRules || {};
   const CORE = ["alp", "lnp", "grn", "onp"];
-  const ALL = ["alp", "lnp", "grn", "onp", "ind", "oth"];
+  const ALL = ["alp", "lnp", "grn", "onp", "dem", "dlp", "ind", "oth"];
   // era rows (tppEra-tagged, pre-1987 Morgan import) itemise Democrats/DLP
   // on the row; they join the Σ (null → 0 elsewhere) and carry a tighter
   // plausible bound than the 0–70 majors lane
   const ERA_MINORS = ["dem", "dlp"];
   const RANGES = [["tpp_alp", 30, 70], ["tpp_lnp", 30, 70], ...ALL.map((k) => [k, 0, 70]), ...ERA_MINORS.map((k) => [k, 0, 30])];
   const n0 = (v) => (v == null ? 0 : v);
+
+  // Respondent-allocated 2PP is a separately named history-only lane, not
+  // altTpp's unrelated matchup schema or an election-flow calculation.
+  const RA = D.historyRespondentAllocatedTwoParty;
+  if (RA != null) {
+    if (!Array.isArray(RA.waves) || !/[Hh]istory-only/.test(RA._about || ""))
+      errors.push({ type: "respondent-allocation", detail: "history lane needs waves[] and a history-only _about" });
+    const identity = new Set();
+    for (const row of RA.waves || []) {
+      const where = `historyRespondentAllocatedTwoParty ${row.house}/${row.end}`;
+      const key = `${row.house}|${row.end}`;
+      if (identity.has(key)) errors.push({ type: "respondent-allocation", detail: `${where}: duplicate house/end wave` });
+      identity.add(key);
+      if (!validISO(row.end) || !Number.isFinite(row.alp) || !Number.isFinite(row.lnp) || Math.abs(row.alp + row.lnp - 100) > 0.15)
+        errors.push({ type: "respondent-allocation", detail: `${where}: a valid wave date and printed 2PP pair summing to 100 are required` });
+      if (!/respondent/i.test(row.basis || "") || typeof row.sourceNote !== "string" || !row.sourceNote || !row.url || !row.sourceReceipt)
+        errors.push({ type: "respondent-allocation", detail: `${where}: a source-bound explicit respondent-allocation basis is required` });
+      if (!Number.isInteger(row.articleSample) || row.articleSample <= 0 || Object.hasOwn(row, "sample"))
+        errors.push({ type: "respondent-allocation", detail: `${where}: the article sample cannot become a history n` });
+    }
+  }
 
   // Pollsters tracked in polls[] that legitimately carry no pollsterRules
   // entry (they have no extractor/routing logic — most are one-off or

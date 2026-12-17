@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/182FD34252313DE8",
+  "title": "FED: GOVT SLIPS FURTHER IN MORGAN POLL",
+  "published": "September 16, 1995",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1420,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 1995",
+    "section": "Domestic",
+    "wordCount": 97,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F182FD34252313DE8&hitDocref=news%2F182FD34252313DE8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:16.559Z",
+  "captureSha256": "2b6a21820f95eb6a5794be7b34dfaee177856cb847d929515810beee2431e334",
+  "bodyHtml": "CANBERRA, Sept 17 AAP - The federal coalition extended its leadover the ALP with support rising by six points in the latest <mark>Morgan</mark> poll published in this week's Bulletin magazine.<br/> <br/>Voter support for the coalition rose to 54 per cent, with thosesignalling their preference for the ALP slipping eight points to 36 per cent.<br/><br/>Asked about their expectations of which party would win the next federal election, due to be held by May next year, 48 per centtipped the coalition, a five-point increase.<br/><br/>Expectations of an ALP win fell seven points to 38 per cent.<br/><br/>AAP ogb/lw",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-16_page-none.html",
+  "htmlSha256": "f66a7f4da44e6f2acd5d88591f64d30a97d396b05101b945e742b206d6e5f956",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-16_page-none.pdf",
+  "pdfSha256": "032058d643f498a3b0a07646ac781b9a48fcbe352c22fb90e05af86f83a67841"
+}

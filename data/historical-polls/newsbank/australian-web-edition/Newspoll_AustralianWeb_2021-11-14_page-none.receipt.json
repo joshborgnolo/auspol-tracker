@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/18646AE04E392CA0",
+  "title": "Newspoll: Coalition claws back primary support from right-wing parties",
+  "published": "November 14, 2021",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "copyright": "Copyright, 2021, Nationwide News Pty Limited.",
+    "section": "Nation",
+    "author": "SIMON BENSON",
+    "wordCount": 651,
+    "caption": "Anthony Albanese in Sydney last week. Picture: NCA NewsWire / Flavio Brancaleone<br/><br/>Satisfaction in the Scott Morrison’s performance as Prime Minister dropped two points to 44 per cent. Picture: Daniel Pockett<br/><br/>Anthony Albanese’s satisfaction rating has remained unchanged since September, on 37 per cent, but dissatisfaction has risen two points to 48 per cent. Picture: Flavio Brancaleone",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F18646AE04E392CA0&hitDocref=news%2F18646AE04E392CA0&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T04:39:17.171Z",
+  "captureSha256": "489efb9dfd32d9160f93d785d13e4efe30ae5319dfb53f3b744008d188082095",
+  "bodyHtml": "The Coalition has clawed back support among conservative voters as the leadership contest between Scott Morrison and Anthony Albanese narrows to its tightest margin since March last year.<br/> <br/>An exclusive <mark>Newspoll</mark> commissioned by The Australian shows the Coalition recovering from its worst slump since the last election, with a two-point lift in the primary vote to 37 per cent. However, it still trails Labor, which remains on an unchanged primary vote of 38 per cent.<br/><br/>The last time the Coalition was ahead of Labor on this critical measure was in June.<br/><br/>The gains for the Liberal and Nationals parties have come at the expense of minor right-wing parties including Pauline Hanson's One Nation. PHON fell a point to 2 per cent while support for other minor parties also slipped a point from a post-election high of 13 per cent in the previous two polls.<br/><br/>Support for the Greens was unchanged at 11 per cent.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> PRIMARY VOTE<br/><br/>The shift in the conservative vote in the past three weeks has resulted in a slight two-party-preferred improvement for the Coalition, which now trails Labor 47-53 per cent – up from 46-54 per cent. The previous poll, which saw the Coalition primary vote fall to its lowest level in three years – 35 per cent – was conducted at the height of internal ructions prior to Mr Morrison flying out to Glasgow to address the COP26 climate change summit.<br/><br/>The improvement for the Coalition since then follows the release of the government's 2050 net-zero pledge and technology-driven climate change plan which – while criticised by Labor and the anti-coal lobby – was underpinned by guarantees that regional industries and jobs would be protected.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> TWO PARTY PREFERRED<br/><br/>The poll follows a turbulent few weeks for Mr Morrison, who has suffered a blow to his personal standing in the wake of the diplomatic furore over the cancelled submarine contract and the disputed accusations he had lied to French President Emmanuel Macron about it. Mr Morrison last week attempted to reset the agenda by hitting the unofficial pre-election campaign trail to sell the investment and jobs benefits of the government's post-Glasgow climate change technology plan.<br/><br/>The Prime Minister also laid down key election markers over the economic recovery and values, seeking to establish clear battle lines between the Coalition and Labor over the role of government in people's lives as the country moves closer to a full reopening of borders and lifting of social restrictions.<br/><br/>However, in the head-to-head contest between Mr Morrison and the Opposition Leader, the margin has contracted to its tightest gap since March 2020 when the political fallout from the bushfires crisis was still lingering. Mr Morrison's 14-point lead over his rival has been cut to just an eight-point lead, with Mr Albanese gaining four points to 38 per cent and Mr Morrison falling two points to 46 per cent.<br/><br/>Satisfaction in the Prime Minister's performance as leader dropped two points to 44 per cent, following a fall of the same margin in the previous poll. Those dissatisfied with Mr Morrison rose two points to 52 per cent. This is the lowest net approval rating for Mr Morrison since March 2020.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> BETTER PM<br/><br/>Mr Albanese's net approval also went backwards, with his satisfaction rating remaining unchanged since September on 37 per cent but dissatisfaction rising two points to 48 per cent.<br/><br/>This is Mr Albanese's equal lowest net approval rating – minus 11 – since becoming leader in May 2019.<br/><br/>The latest poll was conducted between November 10 and November 13 and surveyed 1524 voters.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> NET SATISFACTION",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.html",
+  "htmlSha256": "d86dc3adaaf3c50cd4299a8ab668ef0dc79d95e60acbd28e12448277f32110fd",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2021-11-14_page-none.pdf",
+  "pdfSha256": "990e294653e714165d0963932091c3d5a9873c22da623946004e1b9d30d20e8c"
+}

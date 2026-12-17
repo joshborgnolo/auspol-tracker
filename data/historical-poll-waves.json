@@ -31,6 +31,78 @@
       "sha256": "2b3ae7cc067f0709324b6ad54d6d04b857066ac46b822b02b7f3a1617547b776"
     },
     {
+      "id": "newsbank-Australian-2001-09-25-news-0FC515F1C655D130",
+      "title": "Victory in Howard's grasp - War footing secures 15-point poll lead",
+      "publisher": "Australian",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.pdf",
+      "local": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.html",
+      "sha256": "1eb2a510f1d0489118d2c50782e935118e858bcf9d8bb408dfdc6e65451654cf",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-25_page-1.pdf",
+        "sha256": "16128f421fd53ab806ecbaa66106d3b40da05b2ddceaf44c6c721dd1a3344b5f"
+      }
+    },
+    {
+      "id": "newsbank-Australian-2001-09-26-news-0FC515F3D5E9C817",
+      "title": "Tampa, terror boost Howard - National Barometer",
+      "publisher": "Australian",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
+      "local": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.html",
+      "sha256": "f8442fffb57d7ed1558365a8a9bafd251844d3ddea5844f882b0085286b2c902",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/australian/Newspoll_Australian_2001-09-26_page-12.pdf",
+        "sha256": "f520bb7d1c9e692d54f8b3bde6b1ac42e89f83536f65a0b2f48372642463e1dd"
+      }
+    },
+    {
+      "id": "newsbank-Sydney-Morning-Herald-1987-03-28-news-11BCF63D736D1D88",
+      "title": "COALITION A WINNER, POLL SHOWS",
+      "publisher": "Sydney Morning Herald",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+      "local": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.html",
+      "sha256": "80b25c4cfd42dce96d1b2de450846215599a66cf4500f225981ed58a71fadbe6",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
+        "sha256": "9ca0c418b8156d7b231e68ce57636c9fe4365868fe55a0253a69189648e08446"
+      }
+    },
+    {
+      "id": "newsbank-Sydney-Morning-Herald-1988-03-12-news-11BCF379362E9330",
+      "title": "COALITION WOULD HAVE WON FEDERAL ELECTION THIS MONTH, SAYS POLL - SYDNEY MORNING HERALD SAULWICK POLL",
+      "publisher": "Sydney Morning Herald",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.html",
+      "sha256": "7b59ebe4cddd2f17adc203927161bbdd677390dfb5779af8f08efc9d72ab18ed",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+        "sha256": "24dfee554e580eb9470f112cf536530e72b7306333977d99507b72db92e12bb5"
+      }
+    },
+    {
+      "id": "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38",
+      "title": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL",
+      "publisher": "Sydney Morning Herald",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.html",
+      "sha256": "883dd6a4d631a9802c93487d4aab769adca1b59a46c9efad7664f654a5efb2a8",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+        "sha256": "0fe452397ded8cdbaaf43b5fd592c4abcac5d66eb79e08dcf6a7e226812d160a"
+      }
+    },
+    {
+      "id": "newsbank-Sydney-Morning-Herald-1990-02-27-news-11BCECC20C735120",
+      "title": "PM WON DEBATE: - VIEWERS - THE SYDNEY MORNING HERALD SAULWICK - POLL",
+      "publisher": "Sydney Morning Herald",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.pdf",
+      "local": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.html",
+      "sha256": "9458ab7a8a5d61e05e6a2ca7debd7af966946252b1d6e3cb9488852aaf64152f",
+      "pdf": {
+        "file": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-27_page-8.pdf",
+        "sha256": "fa98fabb375710bde5414a4cba2f977c905ab486f9c6ffcda6d1fc79c732e025"
+      }
+    },
+    {
       "id": "newspoll-federal-archive",
       "title": "Federal Newspoll Archive — 1985-1994",
       "publisher": "Newspoll / The Australian",
@@ -881,18 +953,6 @@
       }
     },
     {
-      "id": "trove-The-Canberra-Times-1987-03-29-136297561",
-      "title": "Coalition support ignores reality",
-      "publisher": "The Canberra Times",
-      "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
-      "local": "data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.html",
-      "sha256": "97628384c71f4debf2d3847b6b48ee66a0d2f9c0224db8791472f5408723c5ad",
-      "pdf": {
-        "file": "data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
-        "sha256": "9404919afa6a861b47a9e7cb6057dd26d9cad479e6595581fff93339a593fb61"
-      }
-    },
-    {
       "id": "trove-The-Canberra-Times-1988-06-01-101985994",
       "title": "Near-tie in latest poll",
       "publisher": "The Canberra Times",
@@ -1339,6 +1399,7 @@
       "poll": {
         "date": "1971-03-07",
         "firm": "ANOP",
+        "published": "1971-08-31",
         "alp": 45,
         "lnp": 47,
         "grn": null,
@@ -1374,6 +1435,7 @@
         "date": "1973-03-31",
         "firm": "Morgan",
         "dateStart": "1973-03-24",
+        "published": "1973-04-20",
         "alp": 52,
         "lnp": 39,
         "grn": null,
@@ -1414,6 +1476,7 @@
         "date": "1973-06-15",
         "firm": "Morgan",
         "dateApprox": "month",
+        "published": "1973-07-21",
         "alp": 46,
         "lnp": 45,
         "grn": null,
@@ -1454,6 +1517,7 @@
         "date": "1973-07-15",
         "firm": "McNair Anderson",
         "dateApprox": "month",
+        "published": "1973-10-22",
         "alp": 49,
         "lnp": 45,
         "grn": null,
@@ -1489,6 +1553,7 @@
         "date": "1973-09-09",
         "firm": "Saulwick",
         "dateStart": "1973-09-08",
+        "published": "1973-09-22",
         "alp": 45.4,
         "lnp": 46.4,
         "grn": null,
@@ -1529,6 +1594,7 @@
         "date": "1973-10-15",
         "firm": "McNair Anderson",
         "dateApprox": "month",
+        "published": "1973-10-22",
         "alp": 42,
         "lnp": 49,
         "grn": null,
@@ -1569,6 +1635,7 @@
         "date": "1973-11-25",
         "firm": "Saulwick",
         "dateStart": "1973-11-24",
+        "published": "1973-12-08",
         "alp": 44.1,
         "lnp": 47.2,
         "grn": null,
@@ -1609,6 +1676,7 @@
         "date": "1974-01-15",
         "firm": "Morgan",
         "dateApprox": "month",
+        "published": "1974-02-16",
         "alp": 46,
         "lnp": 46,
         "grn": null,
@@ -1646,6 +1714,7 @@
         "date": "1974-02-24",
         "firm": "Saulwick",
         "dateStart": "1974-02-23",
+        "published": "1974-03-09",
         "alp": 43.5,
         "lnp": 49,
         "grn": null,
@@ -1677,6 +1746,7 @@
         "date": "1974-05-05",
         "firm": "ANOP",
         "dateStart": "1974-05-04",
+        "published": "1974-05-10",
         "alp": 48,
         "lnp": 45,
         "grn": null,
@@ -1709,6 +1779,7 @@
         "date": "1975-03-08",
         "firm": "Morgan",
         "dateStart": "1975-03-01",
+        "published": "1975-05-17",
         "alp": 43,
         "lnp": 49,
         "grn": null,
@@ -1745,6 +1816,7 @@
         "date": "1975-06-28",
         "firm": "Morgan",
         "dateStart": "1975-06-21",
+        "published": "1975-07-12",
         "alp": 39,
         "lnp": 52,
         "grn": null,
@@ -1781,6 +1853,7 @@
         "date": "1975-09-27",
         "firm": "Morgan",
         "dateStart": "1975-09-20",
+        "published": "1975-10-11",
         "alp": 35,
         "lnp": 57,
         "grn": null,
@@ -1820,6 +1893,7 @@
       "poll": {
         "date": "1975-11-01",
         "firm": "Morgan",
+        "published": "1975-11-15",
         "alp": 43,
         "lnp": 47,
         "grn": null,
@@ -1857,6 +1931,7 @@
         "date": "1976-03-06",
         "firm": "Morgan",
         "dateStart": "1976-02-28",
+        "published": "1976-03-20",
         "alp": 41,
         "lnp": 49,
         "grn": null,
@@ -1894,6 +1969,7 @@
         "date": "1976-04-17",
         "firm": "Morgan",
         "dateStart": "1976-04-10",
+        "published": "1976-05-01",
         "alp": 41,
         "lnp": 51,
         "grn": null,
@@ -1930,6 +2006,7 @@
         "date": "1976-06-12",
         "firm": "Morgan",
         "dateStart": "1976-06-05",
+        "published": "1976-07-03",
         "alp": 44,
         "lnp": 50,
         "grn": null,
@@ -1970,6 +2047,7 @@
         "date": "1976-09-18",
         "firm": "Morgan",
         "dateStart": "1976-09-11",
+        "published": "1976-10-09",
         "alp": 43,
         "lnp": 51,
         "grn": null,
@@ -2010,6 +2088,7 @@
         "date": "1977-02-19",
         "firm": "Morgan",
         "dateStart": "1977-02-12",
+        "published": "1977-03-05",
         "alp": 47,
         "lnp": 46,
         "grn": null,
@@ -2046,6 +2125,7 @@
         "date": "1977-04-16",
         "firm": "Morgan",
         "dateStart": "1977-04-09",
+        "published": "1977-05-28",
         "alp": 44,
         "lnp": 47,
         "grn": null,
@@ -2082,6 +2162,7 @@
         "date": "1977-07-09",
         "firm": "Morgan",
         "dateStart": "1977-07-02",
+        "published": "1977-07-30",
         "alp": 41,
         "lnp": 44,
         "grn": null,
@@ -2122,6 +2203,7 @@
       "poll": {
         "date": "1977-08-13",
         "firm": "Morgan",
+        "published": "1977-10-08",
         "alp": 44,
         "lnp": 43,
         "grn": null,
@@ -2159,6 +2241,7 @@
         "date": "1977-09-24",
         "firm": "Morgan",
         "dateStart": "1977-09-17",
+        "published": "1977-10-08",
         "alp": 43,
         "lnp": 43,
         "grn": null,
@@ -2200,6 +2283,7 @@
         "date": "1977-10-22",
         "firm": "Morgan",
         "dateStart": "1977-10-15",
+        "published": "1977-11-05",
         "alp": 44,
         "lnp": 44,
         "grn": null,
@@ -2241,6 +2325,7 @@
         "date": "1978-03-25",
         "firm": "Morgan",
         "dateStart": "1978-03-18",
+        "published": "1978-04-18",
         "alp": 39,
         "lnp": 49,
         "grn": null,
@@ -2281,6 +2366,7 @@
         "date": "1978-04-22",
         "firm": "Morgan",
         "dateStart": "1978-04-15",
+        "published": "1978-05-30",
         "alp": 41,
         "lnp": 49,
         "grn": null,
@@ -2317,6 +2403,7 @@
         "date": "1978-07-15",
         "firm": "Morgan",
         "dateStart": "1978-07-08",
+        "published": "1978-08-08",
         "alp": 42,
         "lnp": 45,
         "grn": null,
@@ -2354,6 +2441,7 @@
         "date": "1978-09-30",
         "firm": "Morgan",
         "dateStart": "1978-09-23",
+        "published": "1978-10-24",
         "alp": 47,
         "lnp": 42,
         "grn": null,
@@ -2395,6 +2483,7 @@
         "date": "1978-10-14",
         "firm": "Morgan",
         "dateStart": "1978-10-07",
+        "published": "1978-11-07",
         "alp": 49,
         "lnp": 42,
         "grn": null,
@@ -2435,6 +2524,7 @@
         "date": "1979-02-03",
         "firm": "Morgan",
         "dateStart": "1979-01-27",
+        "published": "1979-02-27",
         "alp": 47,
         "lnp": 45,
         "grn": null,
@@ -2472,6 +2562,7 @@
         "date": "1979-03-03",
         "firm": "Morgan",
         "dateStart": "1979-02-24",
+        "published": "1979-03-27",
         "alp": 47,
         "lnp": 44,
         "grn": null,
@@ -2512,6 +2603,7 @@
         "date": "1979-04-14",
         "firm": "Morgan",
         "dateStart": "1979-04-07",
+        "published": "1979-05-22",
         "alp": 48,
         "lnp": 43,
         "grn": null,
@@ -2548,6 +2640,7 @@
         "date": "1979-06-09",
         "firm": "Morgan",
         "dateStart": "1979-06-02",
+        "published": "1979-07-03",
         "alp": 51,
         "lnp": 40,
         "grn": null,
@@ -2587,6 +2680,7 @@
         "date": "1979-07-07",
         "firm": "Morgan",
         "dateStart": "1979-06-30",
+        "published": "1979-10-09",
         "alp": 50,
         "lnp": 43,
         "grn": null,
@@ -2622,6 +2716,7 @@
         "date": "1979-08-18",
         "firm": "Morgan",
         "dateStart": "1979-08-11",
+        "published": "1979-10-09",
         "alp": 50,
         "lnp": 40,
         "grn": null,
@@ -2658,6 +2753,7 @@
         "date": "1979-09-22",
         "firm": "Morgan",
         "dateStart": "1979-09-15",
+        "published": "1979-10-09",
         "alp": 49,
         "lnp": 43,
         "grn": null,
@@ -2697,6 +2793,7 @@
         "date": "1979-12-01",
         "firm": "Morgan",
         "dateStart": "1979-11-24",
+        "published": "1980-01-15",
         "alp": 48,
         "lnp": 43,
         "grn": null,
@@ -2733,6 +2830,7 @@
         "date": "1980-03-30",
         "firm": "Morgan",
         "dateStart": "1980-03-22",
+        "published": "1980-04-22",
         "alp": 45,
         "lnp": 47,
         "grn": null,
@@ -2772,6 +2870,7 @@
         "date": "1980-04-27",
         "firm": "Morgan",
         "dateStart": "1980-04-19",
+        "published": "1980-05-20",
         "alp": 44,
         "lnp": 45,
         "grn": null,
@@ -2808,6 +2907,7 @@
         "date": "1980-07-20",
         "firm": "Morgan",
         "dateStart": "1980-07-12",
+        "published": "1980-08-12",
         "alp": 46,
         "lnp": 46,
         "grn": null,
@@ -2848,6 +2948,7 @@
         "date": "1983-02-20",
         "firm": "Morgan",
         "dateStart": "1983-02-19",
+        "published": "1983-03-02",
         "alp": 52,
         "lnp": 42,
         "grn": null,
@@ -2880,6 +2981,7 @@
         "date": "1984-10-28",
         "firm": "Saulwick",
         "dateStart": "1984-10-20",
+        "published": "1984-11-02",
         "alp": 57,
         "lnp": 37,
         "grn": null,
@@ -2917,6 +3019,7 @@
         "date": "1984-11-04",
         "firm": "Morgan",
         "dateStart": "1984-11-03",
+        "published": "1984-11-14",
         "alp": 52,
         "lnp": 38,
         "grn": null,
@@ -2950,6 +3053,7 @@
         "date": "1984-11-18",
         "firm": "Spectrum",
         "dateStart": "1984-11-17",
+        "published": "1984-11-20",
         "alp": 50,
         "lnp": 43,
         "grn": null,
@@ -2982,6 +3086,7 @@
         "date": "1985-12-15",
         "firm": "Gallup",
         "dateStart": "1985-12-07",
+        "published": "1985-12-30",
         "alp": 50,
         "lnp": 40,
         "grn": null,
@@ -3015,28 +3120,31 @@
         "date": "1987-03-22",
         "firm": "Spectrum",
         "dateStart": "1987-03-21",
+        "published": "1987-03-28",
         "alp": 43,
         "lnp": 49,
         "grn": null,
         "onp": null,
-        "dem": null,
+        "dem": 3,
         "dlp": null,
-        "oth": null,
+        "oth": 5,
         "sample": 2000,
-        "primaryOnly": true,
-        "url": "https://auspoltracker.com/data/historical-polls/reports/trove-The-Canberra-Times-1987-03-29-136297561.pdf",
+        "tppEra": "1984",
+        "tpp_alp": 47.1,
+        "tpp_lnp": 52.9,
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/Spectrum_SMH_1987-03-28_page-2.pdf",
         "sourceId": "historical:1987:1987-03-22:Spectrum",
-        "sum": 92,
-        "sourceNote": "Coalition support ignores reality, The Canberra Times, 1987-03-29; the displayed national voting intention and the figures quoted by that report. Only 92% of the vote is assigned to printed party shares; the unprinted remainder is not assigned to Other or undecided. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+        "sourceNote": "COALITION A WINNER, POLL SHOWS, Sydney Morning Herald, 1987-03-28; the displayed national voting intention and the figures quoted by that report. The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
       },
       "evidence": {
-        "primary": "trove-The-Canberra-Times-1987-03-29-136297561",
+        "primary": "newsbank-Sydney-Morning-Herald-1987-03-28-news-11BCF63D736D1D88",
         "supplementary": [
-          "trove-The-Canberra-Times-1987-03-29-136297561"
+          "newsbank-Sydney-Morning-Herald-1987-03-28-news-11BCF63D736D1D88"
         ],
         "reportedPublication": [
           "1987-03-28"
-        ]
+        ],
+        "chronologyReview": "The respondents were not offered named party choices. The article does not state a sampling mode, an undecided share or a published 2PP. Any displayed 2PP is the standard opening-election-flows model, not a published figure."
       }
     },
     {
@@ -3065,9 +3173,40 @@
     },
     {
       "poll": {
+        "date": "1988-03-09",
+        "firm": "Saulwick",
+        "dateStart": "1988-03-07",
+        "published": "1988-03-12",
+        "alp": 38,
+        "lnp": 43,
+        "grn": null,
+        "onp": null,
+        "dem": 10,
+        "dlp": null,
+        "oth": 8,
+        "sample": 1000,
+        "primaryOnly": true,
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1988-03-12_page-7.pdf",
+        "sourceId": "historical:1990:1988-03-09:Saulwick",
+        "sourceNote": "COALITION WOULD HAVE WON FEDERAL ELECTION THIS MONTH, SAYS POLL - SYDNEY MORNING HERALD SAULWICK POLL, Sydney Morning Herald, 1988-03-12; the displayed national voting intention and the figures quoted by that report. The printed national table gives ALP 38, Liberal 35 and National 8 (combined Coalition 43), Democrat 10 and Other 8, total 100. Exact fieldwork 7–9 March, n=1,000 by telephone. National Other=8 replaces the old aggregate only because the full vector is now printed. No undecided or published 2PP appears in this article; the existing primaryOnly and null 2PP remain. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "newsbank-Sydney-Morning-Herald-1988-03-12-news-11BCF379362E9330",
+        "supplementary": [
+          "newsbank-Sydney-Morning-Herald-1988-03-12-news-11BCF379362E9330"
+        ],
+        "reportedPublication": [
+          "1988-03-12"
+        ],
+        "chronologyReview": "The printed national table gives ALP 38, Liberal 35 and National 8 (combined Coalition 43), Democrat 10 and Other 8, total 100. Exact fieldwork 7–9 March, n=1,000 by telephone. National Other=8 replaces the old aggregate only because the full vector is now printed. No undecided or published 2PP appears in this article; the existing primaryOnly and null 2PP remain."
+      }
+    },
+    {
+      "poll": {
         "date": "1988-05-21",
         "firm": "Morgan",
         "dateStart": "1988-05-14",
+        "published": "1988-06-01",
         "alp": 44,
         "lnp": 45,
         "grn": null,
@@ -3097,6 +3236,7 @@
         "date": "1989-01-28",
         "firm": "Morgan",
         "dateStart": "1989-01-21",
+        "published": "1989-02-08",
         "alp": 46,
         "lnp": 44,
         "grn": null,
@@ -3126,6 +3266,7 @@
         "date": "1989-02-26",
         "firm": "Morgan",
         "dateStart": "1989-02-18",
+        "published": "1989-03-08",
         "alp": 44,
         "lnp": 45,
         "grn": null,
@@ -3154,6 +3295,7 @@
         "date": "1989-06-18",
         "firm": "Morgan",
         "dateStart": "1989-06-10",
+        "published": "1989-06-28",
         "alp": 41,
         "lnp": 43,
         "grn": null,
@@ -3183,6 +3325,7 @@
         "date": "1989-09-24",
         "firm": "Morgan",
         "dateStart": "1989-09-16",
+        "published": "1989-10-07",
         "alp": 43.5,
         "lnp": 42.5,
         "grn": null,
@@ -3218,6 +3361,7 @@
         "date": "1989-10-08",
         "firm": "Morgan",
         "dateStart": "1989-09-30",
+        "published": "1989-10-21",
         "alp": 45.8,
         "lnp": 46.1,
         "grn": null,
@@ -3252,6 +3396,7 @@
       "poll": {
         "date": "1989-10-09",
         "firm": "Saulwick",
+        "published": "1989-10-14",
         "alp": 38,
         "lnp": 41,
         "grn": null,
@@ -3281,6 +3426,7 @@
         "date": "1989-10-22",
         "firm": "Morgan",
         "dateStart": "1989-10-14",
+        "published": "1989-11-04",
         "alp": 41,
         "lnp": 46,
         "grn": null,
@@ -3316,6 +3462,7 @@
         "date": "1989-12-03",
         "firm": "Morgan",
         "dateStart": "1989-11-25",
+        "published": "1989-12-16",
         "alp": 42,
         "lnp": 44.5,
         "grn": null,
@@ -3345,6 +3492,7 @@
         "date": "1990-01-28",
         "firm": "Morgan",
         "dateStart": "1990-01-20",
+        "published": "1990-02-07",
         "alp": 45,
         "lnp": 42,
         "grn": null,
@@ -3371,8 +3519,47 @@
     },
     {
       "poll": {
+        "date": "1990-02-07",
+        "firm": "Saulwick",
+        "dateStart": "1990-02-05",
+        "published": "1990-02-09",
+        "alp": 40,
+        "lnp": 37,
+        "grn": null,
+        "onp": null,
+        "dem": 13,
+        "dlp": null,
+        "oth": null,
+        "sample": 1000,
+        "primaryOnly": true,
+        "raw": {
+          "alp": 40,
+          "lnp": 37,
+          "dem": 13,
+          "und": 3
+        },
+        "und": 3,
+        "undBasis": "partial",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-09_page-4.pdf",
+        "sourceId": "historical:1990:1990-02-07:Saulwick",
+        "sourceNote": "GOVT AHEAD AGAIN AFTER NINE - MONTHS - SYDNEY MORNING HERALD SAULWICK - POLL, Sydney Morning Herald, 1990-02-09; the displayed national voting intention and the figures quoted by that report. The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP. Incomplete party cohorts remain null; no Other share or residual is inferred from the independently reported undecided share. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38",
+        "supplementary": [
+          "newsbank-Sydney-Morning-Herald-1990-02-09-news-11BCECE78C807C38"
+        ],
+        "reportedPublication": [
+          "1990-02-09"
+        ],
+        "chronologyReview": "The printed national primaries are ALP 40, Coalition 37, Democrat 13, with 3% who did not give a first preference distributed according to intended party support. The Other share is not printed and incomplete party cohorts remain null; it is not derived by subtraction. Fieldwork 5 and 7 February, n=1,000 by telephone, published 9 February in the Herald. The if-60%-of-preferences passage is hypothetical, not a published 2PP."
+      }
+    },
+    {
+      "poll": {
         "date": "1990-02-17",
         "firm": "AGB McNair",
+        "published": "1990-02-20",
         "alp": 38,
         "lnp": 32,
         "grn": null,
@@ -3409,6 +3596,7 @@
         "date": "1990-02-26",
         "firm": "Saulwick",
         "dateStart": "1990-02-26",
+        "published": "1990-02-27",
         "alp": 43,
         "lnp": 40,
         "grn": null,
@@ -3431,7 +3619,8 @@
       "evidence": {
         "primary": "trove-The-Canberra-Times-1990-02-28-131182400",
         "supplementary": [
-          "trove-The-Canberra-Times-1990-02-28-131182400"
+          "trove-The-Canberra-Times-1990-02-28-131182400",
+          "newsbank-Sydney-Morning-Herald-1990-02-27-news-11BCECC20C735120"
         ],
         "reportedPublication": [
           "1990-02-27"
@@ -3443,6 +3632,7 @@
         "date": "1990-05-30",
         "firm": "Saulwick",
         "dateStart": "1990-05-28",
+        "published": "1990-06-01",
         "alp": 35,
         "lnp": 45,
         "grn": null,
@@ -3476,6 +3666,7 @@
         "date": "1990-06-03",
         "firm": "Morgan",
         "dateStart": "1990-05-26",
+        "published": "1990-06-16",
         "alp": 41,
         "lnp": 45,
         "grn": null,
@@ -3510,6 +3701,7 @@
         "date": "1990-12-02",
         "firm": "Morgan",
         "dateStart": "1990-11-24",
+        "published": "1990-12-12",
         "alp": 32,
         "lnp": 49,
         "grn": null,
@@ -3543,6 +3735,7 @@
       "poll": {
         "date": "1991-12-22",
         "firm": "Quadrant",
+        "published": "1991-12-22",
         "alp": 41,
         "lnp": 49,
         "grn": null,
@@ -3575,6 +3768,7 @@
         "date": "1992-01-05",
         "firm": "Morgan",
         "dateStart": "1992-01-03",
+        "published": "1992-01-15",
         "alp": 35,
         "lnp": 49,
         "grn": null,
@@ -3602,6 +3796,7 @@
         "date": "1992-06-07",
         "firm": "Morgan",
         "dateStart": "1992-05-30",
+        "published": "1992-06-20",
         "alp": 36.5,
         "lnp": 44,
         "grn": null,
@@ -3636,6 +3831,7 @@
         "date": "1992-08-02",
         "firm": "Morgan",
         "dateStart": "1992-07-25",
+        "published": "1992-08-10",
         "alp": 36,
         "lnp": 45,
         "grn": null,
@@ -3671,6 +3867,7 @@
         "date": "1993-03-09",
         "firm": "Morgan",
         "dateStart": "1993-03-08",
+        "published": "1993-03-10",
         "alp": 45.5,
         "lnp": 45,
         "grn": null,
@@ -3710,6 +3907,7 @@
         "date": "1993-05-23",
         "firm": "Morgan",
         "dateStart": "1993-05-15",
+        "published": "1993-06-05",
         "alp": 45.5,
         "lnp": 43,
         "grn": null,
@@ -3743,6 +3941,7 @@
         "date": "1993-09-01",
         "firm": "Saulwick",
         "dateStart": "1993-08-31",
+        "published": "1993-09-04",
         "alp": 26,
         "lnp": 49,
         "grn": null,
@@ -3773,8 +3972,47 @@
     },
     {
       "poll": {
+        "date": "2001-09-23",
+        "firm": "Newspoll",
+        "dateStart": "2001-09-21",
+        "published": "2001-09-25",
+        "alp": 35,
+        "lnp": 50,
+        "grn": 3,
+        "onp": 3,
+        "dem": 5,
+        "dlp": null,
+        "oth": 4,
+        "raw": {
+          "alp": 35,
+          "lnp": 50,
+          "grn": 3,
+          "onp": 3,
+          "dem": 5,
+          "oth": 4
+        },
+        "url": "https://auspoltracker.com/data/historical-polls/tables/Newspoll_Federal_Archive.json",
+        "sourceId": "historical:2001:2001-09-23:Newspoll",
+        "sourceNote": "Newspoll/The Australian primary-vote archive, dated 2001-09-23; only its printed party cells and published 2PP (where present) are used. The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP. Self-hosted evidence and hashes are recorded in data/historical-poll-waves.json."
+      },
+      "evidence": {
+        "primary": "newspoll-federal-archive",
+        "supplementary": [
+          "newsbank-Australian-2001-09-25-news-0FC515F1C655D130",
+          "newsbank-Australian-2001-09-26-news-0FC515F3D5E9C817"
+        ],
+        "reportedPublication": [
+          "2001-09-25",
+          "2001-09-26"
+        ],
+        "chronologyReview": "The contemporaneous Australian reports of 25 and 26 September 2001 establish the 21–23 September fieldwork window and the primary and leadership figures. Neither article prints a sample size or a published 2PP."
+      }
+    },
+    {
+      "poll": {
         "date": "2004-08-08",
         "firm": "Galaxy",
+        "published": "2004-08-11",
         "alp": 36,
         "lnp": 47,
         "grn": null,
@@ -3808,6 +4046,7 @@
         "date": "2004-08-22",
         "firm": "Galaxy",
         "dateStart": "2004-08-20",
+        "published": "2004-08-24",
         "alp": 39,
         "lnp": 43,
         "grn": null,
@@ -4767,6 +5006,15 @@
       "reason": "an existing wave at 1992-07-01|Morgan is present; no historical overwrite is allowed (candidate 1992-07-01|Morgan)",
       "sources": [
         "trove-The-Canberra-Times-1992-07-18-126936385"
+      ]
+    },
+    {
+      "cycle": "1993",
+      "date": "1992-12-23",
+      "firm": "Morgan",
+      "reason": "an existing wave at 1992-12-23|Morgan is present; no historical overwrite is allowed (candidate 1992-12-23|Morgan)",
+      "sources": [
+        "newsbank-Sydney-Morning-Herald-1992-12-28-news-11BCB4D830C92E78"
       ]
     },
     {
@@ -6007,15 +6255,6 @@
       "date": "2001-09-09",
       "firm": "Newspoll",
       "reason": "an existing wave at 2001-09-09|Newspoll is present; no historical overwrite is allowed (candidate 2001-09-09|Newspoll)",
-      "sources": [
-        "newspoll-federal-archive"
-      ]
-    },
-    {
-      "cycle": "2001",
-      "date": "2001-09-23",
-      "firm": "Newspoll",
-      "reason": "an existing wave at 2001-09-23|Newspoll is present; no historical overwrite is allowed (candidate 2001-09-23|Newspoll)",
       "sources": [
         "newspoll-federal-archive"
       ]

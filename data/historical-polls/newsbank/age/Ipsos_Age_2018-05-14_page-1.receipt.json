@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/16BE13FD27096880",
+  "title": "Coalition on slide despite tax cuts - FAIRFAX-IPSOS POLL | EXCLUSIVE",
+  "published": "May 14, 2018",
+  "source": "Age, The (Melbourne, Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Age, The (Melbourne, Australia)"
+    },
+    "readability": {
+      "lexile": 1690,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright (c) 2018 The Age Company Limited.  www.theage.com.au.  Not available for re-distribution.",
+    "section": "News",
+    "author": "David Crowe | Chief political correspondent",
+    "wordCount": 838,
+    "edition": "print",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F16BE13FD27096880&hitDocref=news%2F16BE13FD27096880&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T05:40:53.745Z",
+  "captureSha256": "b1b12d6dfeaf4410bdfe64de5d954290f0106b784b3140315bf66291b0798c98",
+  "bodyHtml": "The Turnbull government has lost ground with voters after a bruising fight over sweeping income tax cuts, with the Coalition trailing Labor by 46 to 54 per cent in two-party terms in the wake of the federal budget.<br/> <br/>Labor has widened its lead over the Coalition on the strength of a significant lift in its primary vote from 34 to 37 per cent in the past five weeks, amid conflicting signals over voter satisfaction with the government's budget.<br/><br/>The exclusive Fairfax-Ipsos <mark>poll</mark> shows that 38 per cent of voters believe they will be better off from the federal budget and the $140 billion in tax cuts it offers over a decade, the best result on this measure for any budget since 2006.<br/><br/>But it also reveals a clear majority of voters want the cash to be used to pay off government debt, with 57 per cent backing this option compared with 37 per cent who say they prefer the income tax cuts.<br/><br/>The findings dash Coalition hopes for an early political victory from the budget after signs it was narrowing the gap against Labor in recent weeks, ahead of five byelections expected next month.<br/><br/>Prime Minister Malcolm Turnbull went in to the budget with the government trailing Labor by 48 to 52 per cent in two-party terms, only to see this widen to 46 to 54 per cent in the new survey despite the pressure on Opposition Leader Bill Shorten last week over the resignation of four Labor MPs.<br/><br/>Mr Turnbull has kept his lead over Mr Shorten as preferred prime minister, by 52 per cent to 32 per cent, but the Coalition has seen no change in its primary vote.<br/><br/>Mr Turnbull has also increased his standing with voters, with 51 per cent approving his performance compared with 47 per cent five weeks ago, in a shift that is matched by a fall from 43 to 39 per cent in the share of voters who disapprove of his performance.<br/><br/>This means Mr Turnbull's net approval rating - the difference between those who approve and disapprove of his performance - improved to 12 percentage points compared with 4 points in the previous Fairfax-Ipsos <mark>poll</mark>.<br/><br/>Mr Shorten saw a smaller improvement in his personal ratings, with his approval increasing from 38 to 39 per cent and his disapproval rating falling from 53 to 51 per cent.<br/><br/>As a result, the Opposition Leader's net approval rating improved to minus 12 compared with minus 15 in the previous <mark>poll</mark>.<br/><br/>At 36 per cent, the Coalition's primary vote is unchanged from the last Fairfax-Ipsos survey and is 6 percentage points below its result at the last election, when it held on to power by just one seat.<br/><br/>The result in two-party terms, with the Coalition on 46 per cent and Labor on 54 per cent, is a significant shift from the result five weeks ago when the Coalition lagged by 48 to 52 per cent.<br/><br/>The latest result is based on preference flows at the last election and would see the government lose up to 20 seats if replicated at the ballot box.<br/><br/>When respondents were asked how they would allocate their preferences, the result in two-party terms showed the Coalition trailing Labor by 47 per cent to 53 per cent compared with a 50:50 result five weeks ago.<br/><br/>The Fairfax-Ipsos survey of 1200 respondents was conducted from May 9 to 12, in the days after last Tuesday's federal budget, and has a margin of error of 2.9 per cent.<br/><br/>Support for the Greens fell slightly, from a primary vote of 12 per cent to 11 per cent over five weeks, but this was within the margin of error.<br/><br/>In a more significant fall in support, Pauline Hanson's One Nation saw its primary vote fall 3 percentage points to 5 per cent.<br/><br/>Ipsos public affairs director Jess Elgood said this suggested the fall in support for One Nation may have led to an increase in support for the Coalition but that this was offset by a shift in votes to Labor.<br/><br/>Treasurer Scott Morrison accused Mr Shorten of misleading Australians by suggesting Labor could pay for bigger tax cuts by halting cuts to company taxes.<br/><br/>\"He told a lie on MediScare at the last election - he told a lie on that. We didn't sell Medicare you have probably noticed, we were never going to,\" Mr Morrison told the ABC's Insiders program.<br/><br/>\"Now he is telling people that he is going to pay for their tax relief by taking it off big businesses. That's another lie.\"<br/><br/>Any Labor decision to scrap the second phase of the company tax cuts would only deliver savings for a Labor government beyond the next four years, too late to help fund Labor's $5.8 billion tax cuts on top of the Coalition's $13.4 billion in tax cuts by 2022.<br/><br/>Mr Shorten insisted he was offering \"bigger, better and fairer taxes\" that were funded by the tax policies he had outlined over years.<br/><br/>\"Labor has made hard or sensible economic changes, sensible, rational and overdue changes to make sure our tax system works in the interest of ordinary Australians,\" he said.",
+  "html": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.html",
+  "htmlSha256": "148b344da9a976026644b34e74ab839d0094f55f722b8f28564d2787a1efd90e",
+  "pdf": "data/historical-polls/newsbank/age/Ipsos_Age_2018-05-14_page-1.pdf",
+  "pdfSha256": "c54e653f278638bcad1c098efb40e6e1e8fffc3d32c35c447ceca5c1bfca8fa7"
+}

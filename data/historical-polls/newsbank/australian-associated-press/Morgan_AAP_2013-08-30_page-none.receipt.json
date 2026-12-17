@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1829CB057016FD48",
+  "title": "FED:Coalition set for victory: poll",
+  "published": "August 30, 2013",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2013",
+    "section": "Domestic",
+    "wordCount": 154,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1829CB057016FD48&hitDocref=news%2F1829CB057016FD48&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:50.411Z",
+  "captureSha256": "ca51cdfd9a7ec7683bcd24c5bdf89e2c5c8cabf399514189f05ed84047e7b01a",
+  "bodyHtml": "CANBERRA, Aug 30 AAP - The coalition is heading to federal election victory according to a new <mark>poll</mark> that shows support for Labor dwindling again.<br/> <br/>A week away from the federal election, the <mark>Roy Morgan</mark> <mark>Poll</mark> shows the coalition is increasing its lead and there has been rising support for the Greens and independents.<br/><br/>The <mark>poll</mark> was conducted after Wednesday night's third leaders' debate at the Rooty Hill RSL in Sydney's west.<br/><br/>It shows the ALP primary vote is 30.5 per cent (down 4 per cent since the last Morgan <mark>poll</mark>), behind the coalition which has a primary vote at 44 per cent (down one per cent).<br/><br/>On a two-party preferred basis, the coalition was up 1.5 per cent at 53 per cent and Labor was down 1.5 per cent at 47 per cent.<br/><br/>Australian Greens support was 12 per cent (up one per cent) and support for Independents/Others was 13.5 per cent (up 4 per cent).<br/><br/>AAP lk/ldj",
+  "html": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2013-08-30_page-none.html",
+  "htmlSha256": "747e0ba71efacc16da7014392c2672782be823270c201a9f9c30289231f103db",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_2013-08-30_page-none.pdf",
+  "pdfSha256": "e7ed20ad2e704992c08995d39823591ad2b6d6dff65826b2465b78862947462f"
+}

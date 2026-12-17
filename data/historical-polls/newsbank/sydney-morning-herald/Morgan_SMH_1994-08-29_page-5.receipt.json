@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCABD8D51D3E30",
+  "title": "MIXED POLL FOR PM, DOWNER",
+  "published": "August 29, 1994",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1400,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1994 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "author": "TONY WRIGHT",
+    "wordCount": 204,
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCABD8D51D3E30&hitDocref=news%2F11BCABD8D51D3E30&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:44:23.897Z",
+  "captureSha256": "8ebadb3af95f9a2ca4588bb702413ac992c5fee5710f0e40db5682cb6717352c",
+  "bodyHtml": "Mr Keating is a strong leader but is insincere and two-faced, while Mr Downer is nowhere near as strong, but is much more friendly and likable, according to a new poll.<br/> <br/>The Time <mark>Morgan</mark> poll, to be published this week, reveals paradoxical views of the two political leaders.<br/><br/>Mr Keating is considered extremely likely to break promises compared with Mr Downer (31 per cent to 3 per cent), but Mr Downer is considered more likely to change his mind than Mr Keating (21-19).<br/><br/>Mr Downer was seen as friendly and likable by 26 per cent of those questioned, compared with Mr Keating's 4 per cent rating.<br/><br/>Mr Keating was nominated as having \"positive and clear policies\" by 16 per cent of those polled, compared with 8 per cent who gave Mr Downer this assessment.<br/><br/>Overall, Mr Keating got a positive rating of 49 per cent, while Mr Downer scored 58 per cent.  Mr Keating's negative rating was 67 per cent against Mr Downer's 48 per cent.<br/><br/>Few respondents could find anything against the Leader of the Australian Democrats, Senator Kernot.  She scored 50 per cent positive and only 12 per cent negative.<br/><br/>The poll was conducted on the weekend of August 6-7, when 994 people were interviewed face-to-face.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.html",
+  "htmlSha256": "80f016d82c8f8bead65eeb5861e12db24c2ac025c14e0efd34dab0f17d817e7f",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Morgan_SMH_1994-08-29_page-5.pdf",
+  "pdfSha256": "d74d27da568b7b0f66757e915148558c3245d4260a12a6cccde62d37aea758b8"
+}

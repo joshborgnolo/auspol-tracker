@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/14DE329E9A2B8A08",
+  "title": "Three-quarters of voters say they will be worse off after budget - Support for government falls only slightly despite widespread negativity towards Tuesday's package, poll shows",
+  "published": "May 18, 2014",
+  "source": "Guardian, The: Web Edition Articles (London, England)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Guardian, The: Web Edition Articles (London, England)"
+    },
+    "readability": {
+      "lexile": 1390,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 2014 Guardian News and Media Limited. All rights reserved.",
+    "section": "World news",
+    "author": "Helen Davidson",
+    "wordCount": 619,
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F14DE329E9A2B8A08&hitDocref=news%2F14DE329E9A2B8A08&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:46:52.987Z",
+  "captureSha256": "7562ebea43d716d797cc8a71ffabc6e1952b00faed3b5debf651635e9cbb225b",
+  "bodyHtml": "Tuesday's budget was not well received by the public, with 75% of Australians saying they would be worse off because of it, and more people believing it would not help the economy, a <mark>poll</mark> on Sunday has shown.<br/> <br/>However, despite overwhelming negativity towards the budget, the two-party preferred result in the News Corp <mark>Galaxy</mark> <mark>poll</mark> has swung only slightly towards the opposition.<br/><br/>Labor leads by 53% to 47% on a two-party-preferred basis, the <mark>poll</mark> finds, representing a swing towards Labor of only 1%, but following a trend shown in <mark>Galaxy</mark> polls since the election last September. Both major parties polled 38% on the primary vote, compared to a 39% to 37% split in favour of the Coalition in the previous <mark>Galaxy</mark> <mark>poll</mark> in early May.<br/><br/>Only 11% of people thought they would be better off financially after the budget. The <mark>poll</mark> found that only 41% thought it would be good for the economy, compared with 48% who thought it would have a negative effect.<br/><br/>The <mark>Galaxy</mark> <mark>poll</mark> recorded that support for the Palmer United party continues to rise; its primary support has risen by 2% to 8%. Clive Palmer told Guardian Australia he did not know if this reflected a move towards his party, or voters' disenchantment with the government.<br/><br/>“It's probably a result of the fact that [prime minister] Tony Abbott has told a lot of lies to people and they resent it,” he said.<br/><br/>“If I went out to my shareholders and said these things, and they gave me money or voted for me on that basis, and then later on I behaved completely differently, I'd be charged with deceptive and misleading conduct and go to jail,” he said.<br/><br/>Citing Australia's AAA credit rating and low debt compared to other Organisation for Economic Co-operation and Development countries, Palmer said the Commission of Audit report and statements by the government had been “created to justify these measures” and were “not warranted”.<br/><br/>State and territory leaders are due to meet in Sydney on Sunday to discuss their response to the budget, which stripped $80bn from hospital and school funding over the next 10 years, after the government backed away from agreements made by Labor.<br/><br/>Asked about the cuts on Sunday, Abbott said “money isn't everything”. He dismissed suggestions that the government had broken its “unity ticket” promise on the Gonski education reforms.<br/><br/>“We said we would honour the then government's commitments over the then [four-year] forward estimates,” he said on the ABC's Insiders program. “We said that we weren't bound by their pie-in-the-sky promises for the out [beyond the forward estimates] years. We've just been absolutely upfront with the states.”<br/><br/>The shadow treasurer, Chris Bowen, said the states had a right to be furious. \"[There is] no justification for – without consultation, without warning – the commonwealth walking away from responsibilities to fund pensioner concessions, or schools and hospitals, and the states are rightly furious,\" Bowen said on Sky News.<br/><br/>The opposition leader, Bill Shorten, said Abbott was forcing the states into a position whereby a rise in the GST was all but inevitable. “Abbott knows you can't take $80bn from schools and hospitals without the states having to increase tax,” he told the Victorian ALP conference.<br/><br/>There has been strong speculation that the move will force states to ask the federal government to increase the goods and services tax, something it has said it would not do. “I don't propose changing the GST, because the GST is a state tax,” Abbott said.<br/><br/>The GST is a federal tax, but the revenue raised by it goes to the states.<br/><br/>“Why don't you show the honesty,” Shorten said. “You know you want to increase the GST. At least [former Coalition prime minister] John Howard would come in the front door and ask for it.”",
+  "html": "data/historical-polls/newsbank/guardian-web-edition/Galaxy_Guardian_2014-05-18_page-none.html",
+  "htmlSha256": "e8239205141412ec40663f0e598b774c1e9d4074c505a88936697c306da6d767",
+  "pdf": "data/historical-polls/newsbank/guardian-web-edition/Galaxy_Guardian_2014-05-18_page-none.pdf",
+  "pdfSha256": "b0ba30de95052fb6214e31a52ad3154418e7e21d2a11ed1b67b116de23449b11"
+}

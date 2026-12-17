@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BCECE598C60E68",
+  "title": "PRIME MINISTER GAINS HIS BIGGEST LEAD OVER - PEACOCK - SYDNEY MORNING HERALD SAULWICK - POLL",
+  "published": "February 10, 1990",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1990 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News and Features",
+    "wordCount": 453,
+    "caption": "Table: How the leaders rate",
+    "edition": "Late",
+    "memo": "More text on SII",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BCECE598C60E68&hitDocref=news%2F11BCECE598C60E68&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:43:49.136Z",
+  "captureSha256": "baf8fcb36321bbfe2911fb886d63ccfc0a87107aab78e070172f38a5b348def9",
+  "bodyHtml": "The Prime Minister has opened up his biggest lead in popularity over an Opposition Leader since December 1988.<br/> <br/>A national <mark>Saulwick</mark> Herald Poll taken this week shows the proportion of voters who rated Mr Hawke's performance as good or very good climbed from 31 per cent in December to 40, while his poor and very poor rating dropped from 29 to 18 per cent.<br/><br/>Over the same period, the Leader of the Opposition, Mr Peacock, recorded a fall in his \"poor\" and \"very poor\" ratings, from 47 to 40 per cent.  Most of this improvement was translated into a \"fair\" rating rather than a \"good\" or\"very good\" one.<br/><br/>The graph shows that when the performance of the two leaders is expressed as an approval rating (by subtracting their \"poor\" and \"very poor\" scores from their \"good\" and \"very good\" ones), Mr Hawke has moved from a positive two in December to a positive 22 this week.<br/><br/>Mr Peacock has improved from negative 35 to negative 26.  This represents a difference between the leaders of 48  points, which is the largest lead Mr Hawke has held over Mr Peacock and the largest gap between the leaders since December 1988, when Mr Howard led the Coalition.<br/><br/>While Mr Hawke's popularity has improved with both men and women, Mr Peacock's gains have been recorded only among women voters, with 15 per cent of them judging his performance good or very good compared with 10 per cent two months ago.<br/><br/>Although Mr Peacock has improved his good and very good approval rating among Liberal voters, from 19 per cent in December 1988 to 26 per cent, this is little better than the approval of Liberal voters for Mr Hawke, which is 21 per cent.<br/><br/>By contrast, 66 per cent of Labor voters think Mr Hawke is doing a good or very good job.<br/><br/>While Mr Hawke's good and very good ratings remained steady in Melbourne, on 33 per cent, his rating in Sydney jumped from 31 per cent in December to 44 per cent.  By contrast, Mr Peacock's good and very good ratings remained unchanged in Sydney while improving  in Melbourne from 13 per cent to 19 per cent.<br/><br/>ABOUT THE POLL:<br/><br/>Date: February 5 and 7<br/><br/>Sample: 1,000<br/><br/>Coverage: National<br/><br/>Method: Telephone<br/><br/>Question: Thinking about Mr Hawke/Mr Peacock and his performance as Prime Minister/Leader of the Opposition, would you say that his performance was very good, good, fair, poor or very poor?<br/><br/>Surveys of this kind are subject to normal sampling variances which, with a sample of 1,000, could be up to plus or minus 4 per cent.<br/><br/>The <mark>Saulwick</mark> Herald Poll is conducted by Irving <mark>Saulwick</mark> and Associates, which also holds the copyright.",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-10_page-4.html",
+  "htmlSha256": "fbad0e27c53a46dffd0aaee411cc3c74de9ae585599dca60b25417f9bb924b92",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/Saulwick_SMH_1990-02-10_page-4.pdf",
+  "pdfSha256": "0a89d5680176a61580c97047c111fbe26cc2c25e2aee14af33013e35c975ba64"
+}

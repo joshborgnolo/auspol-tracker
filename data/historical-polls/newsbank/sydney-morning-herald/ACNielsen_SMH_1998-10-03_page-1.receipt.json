@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/11BC9C596280A058",
+  "title": "Howard under assault",
+  "published": "October 3, 1998",
+  "source": "Sydney Morning Herald, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Sydney Morning Herald, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1340,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright © 1998 John Fairfax Publications Pty Limited. www.smh.com.au. Not available for re-distribution.",
+    "section": "News And Features",
+    "author": "MICHAEL MILLETT Chief Political Correspondent",
+    "wordCount": 716,
+    "caption": "ILLUS: Too young to vote, but not to pitch in . . . Jack Lorimer, 2, helps prepare Kelvin Village Hall, which has been used as a polling station since 1920, for today's election. Kelvin, population 40, is about 40 kilometres north of Gunnedah in the electorate of Gwydir.",
+    "edition": "Late",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F11BC9C596280A058&hitDocref=news%2F11BC9C596280A058&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:30.580Z",
+  "captureSha256": "bd0af9b7a157c42f3c28ceca9be8f1453b7db6d90fe3d10ccc7a34fabb84a6ce",
+  "bodyHtml": "The Prime Minister has pleaded for a decisive result in today's ballot, warning of the dangers of minority government, but a new Herald- <mark>ACNielsen</mark> poll shows the Coalition is struggling to defend its 40-seat majority.<br/> <br/>The election-eve poll has the Coalition maintaining its slender two-point primary vote lead over Labor, but splitting the two-party preferred vote 50-50.<br/><br/>In a worrying sign for the Government, opposition to the GST is up three points to 55 per cent - at its highest level since monitoring began - while support for the tax fell one point to 38 per cent.<br/><br/>Liberal strategists also expressed concern yesterday about a late slide in their Victorian vote, describing their position as extremely volatile because of the gas crisis and a strong anti-Howard sentiment.<br/><br/>Mr Howard surprised Victorians yesterday by announcing a $100 million gas rescue package for the State.<br/><br/>While the Victorian Government had consistently denied the need for financial help, Mr Howard rejected any suggestion of a political motive, saying the conjunction of the crisis and the election was \"pure coincidence\".<br/><br/>The Government bought full-page ads in Victorian newspapers to announce the package.  Labor accused it of blatantly ignoring the caretaker convention, which requires a Government to consult the Opposition over major decisions during an election campaign.<br/><br/>Labor is banking on a GST backlash delivering a last-minute swing, similar to that which saved the Keating government in 1993.<br/><br/>Newspoll, in The Australian today, suggests a dramatic late shift to Labor, with the Opposition four points ahead on primary votes and leading 53-47 on a two-party preferred basis.<br/><br/>But the predominant view on both sides is that Labor will struggle, even with a strong swing, to deliver the 27 seats it needs to take office.  NSW is the key, with the Liberals confident they can defend the string of marginals in and around Sydney, although they are worried about the Nationals' ability to keep seats on the far North Coast and in the far west.<br/><br/>Labor must win at least six NSW seats to have any hope of securing the 75 seats needed for majority government.<br/><br/>The current seats tally is: Coalition 91, Labor 49, Independent 7, One Nation 1.<br/><br/>Interviewed on the Nine Network's Today  program, Mr Howard described the idea of having to govern with Independents as \"very hairy\".<br/><br/>\"It doesn't work, doesn't provide good government,\" he said.  \"Queensland had very uncertain, unstable government for three years.  SA is suffering it now and NSW had it with the Fahey government.\"<br/><br/>He added: \"I mean, you've got to have some clarity and certainty and I want people to confront the choice of Labor or Coalition.\"  Both leaders have ruled out formal deals with One Nation in a hung Parliament.  But both have left open the possibility of dealing with other forces.<br/><br/><mark>ACNielsen</mark>'s latest reading shows Labor's primary vote is steady at 40 per cent, while the Coalition is steady at 42 per cent.  One Nation is down 1 point to 7 per cent.  (Poll table, Page 10.)  <mark>ACNielsen</mark> researcher Mr John Stirton said based on these figures the Government was likely to lose its House majority.<br/><br/>\"With the vote so close, minor party preferences will tell the story of this election,\" he said.  \"If the Coalition lose a couple of their safer seats because of One Nation preferences - and this is a possibility - they will lose the election.\"  PAGE 6: Election coverage begins;  PAGE 77: Market signals Howard victory.<br/><br/>Michael Millett<br/><br/>Canberra Bureau Chief<br/><br/>The Coalition will suffer a big collapse in its majority.   Whether the anti-Government swing is sufficient to deliver Labor power depends on two things: NSW and the flow of preferences from minor parties, including One Nation.   One suspects the Government will survive.  Just.<br/><br/>Laura Tingle<br/><br/>Political Correspondent<br/><br/>Labor can win.   John Howard's best hope is minority government.<br/><br/>Alan Ramsey<br/><br/>Labor majority by four.<br/><br/>Tom Burton<br/><br/>Oneline<br/><br/>Election Editor<br/><br/>Comfortable Coalition with (on my record this means a ALP victory)<br/><br/>Gerard Henderson<br/><br/>Herald Commentator<br/><br/>The Coalition's 27-seat majority looks insurmountable and it is a clear favourite ...  but the closeness of the opinion polls cannot be ignored.<br/><br/>Antony Green<br/><br/>Analyst<br/><br/>Coalition, with reduced majority",
+  "html": "data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.html",
+  "htmlSha256": "32f893f411af8bb92cd3024bde50220c077c8fdfc575e7994be028b561140f90",
+  "pdf": "data/historical-polls/newsbank/sydney-morning-herald/ACNielsen_SMH_1998-10-03_page-1.pdf",
+  "pdfSha256": "bdb36e4b76aa7eee64627fef321d2468dfecbe83c98603be5d284b2e1ecbaed3"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/17EA2F35B299F6D8",
+  "title": "Scott Morrison dominates resurgent Anthony Albanese in Newspoll",
+  "published": "November 8, 2020",
+  "source": "Australian, The: Web Edition Articles (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The: Web Edition Articles (Australia)"
+    },
+    "readability": {
+      "lexile": 1670,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2020, Nationwide News Pty Limited.",
+    "section": "Politics",
+    "author": "SIMON BENSON; National Affairs Editor",
+    "wordCount": 536,
+    "caption": "Scott Morrison at Kirribilli House in Sydney on Sunday. Picture: Flavio Brancaleone<br/><br/>Leader of the Opposition Anthony Albanese. Picture: Bianca De Marchi",
+    "sourceType": "Web-Only Source",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F17EA2F35B299F6D8&hitDocref=news%2F17EA2F35B299F6D8&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:47:08.531Z",
+  "captureSha256": "ed9c6dec9647cfb74121bc546b0c9d88cc28d38d3a2014d2715cd320cc5d1980",
+  "bodyHtml": "Anthony Albanese's approval ratings have rebounded in the wake of the US and Queensland elections but Scott Morrison continues to dominate with ongoing record support for his leadership nationally.<br/> <br/>An exclusive <mark>Newspoll</mark> conducted for The Australian shows the Coalition maintaining its election-winning lead despite a narrowing of the two-party-preferred vote to 51-49 per cent.<br/><br/>In a week dominated by the US election race, a renewal of trade tension with China and the re-election of the Palazsczuk government in Queensland, Australian voters have marked little change in sentiment to the Morrison government.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> PRIMARY VOTE<br/><br/>But at the same time, the Labor leader has enjoyed an eight-point turnaround in support to record his second-highest net approval ratings this year.<br/><br/>The latest poll shows a one-point drop in popular support for the Coalition to 43 per cent since the previous survey was published on October 10. This remains 1.6 points ahead of its election-winning primary vote of 41.4 per cent in May last year.<br/><br/>Labor's primary vote lifted a point to 34 per cent, also slightly above its election result of 2019.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> TWO PARTY PREFERRED<br/><br/>The shift in primary support appears to have come through a direct transfer of votes from the Coalition to the Labor ledger as opposed to past polls showing a redirection of votes through minor party preferences.<br/><br/>As a result, the two-party-preferred vote has come back from 52-48 per cent shown in the previous <mark>Newspoll</mark> to 51-49, still favouring the Coalition.<br/><br/>This is two points down on the peak lead held by the Coalition in July when it commanded a 44 per cent primary vote and a two-party-preferred lead of 53-47 per cent.<br/><br/>Popular support for One Nation, which collapsed in the Queensland election, remained firm at 3 per cent nationally, which was in line with its federal election result. The Greens remained unchanged at 11 per cent, as did other minor parties on 8 per cent.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> BETTER PM<br/><br/>Mr Morrison maintains his dominant lead as the preferred prime minister, lifting a point to 58 per cent against his rival who also gained one percentage point to 29 per cent.<br/><br/>While the Prime Minister's personal approval ratings remained largely unchanged — down a point to 64 per cent — the greatest movement in the latest <mark>Newspoll</mark> was an improvement for Mr Albanese.<br/><br/>The Opposition Leader has recorded an eight-point turnaround in net satisfaction levels to plus 4 per cent. It follows Mr Albanese's success at shutting down the internal climate change battle between senior factionally opposed frontbenchers Joel Fitzgibbon and Mark Butler, with the Labor leader backing a revised energy policy promoting gas in line with the government's plans.<br/><br/>FEDERAL <mark>NEWSPOLL</mark> NET SATISFACTION<br/><br/>Those satisfied with Mr Albanese rose four points to 43 per cent while those dissatisfied fell by the same margin to 39 per cent. This followed a similarly sized fall for the Labor leader in September when his numbers fell to a net negative approval rating of minus four.<br/><br/>The poll was conducted between Wednesday and Saturday and surveyed 1510 voters across mainland capital cities and the regions. The poll was delayed by a week due to the Queensland election.",
+  "html": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2020-11-08_page-none.html",
+  "htmlSha256": "3122e635dbe3f74ff25c0603752ad4fef5086a2a8098eb26e04bdfac72377378",
+  "pdf": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2020-11-08_page-none.pdf",
+  "pdfSha256": "9abbf5a122be1a7d10b5742e14699c4aa9fb9ad7eebedb34b580c78a7e012866"
+}

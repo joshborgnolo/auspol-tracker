@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "kind": "bounded-historical-question-evidence",
+  "scope": "Only questions retained from directly captured full-text sources. Incomplete cohort shares are null, never residuals. This is not a model, aggregator or current-term one-offs store.",
+  "questions": [
+    {
+      "id": "nuclear-seven-site-nuclear-plants-2024-06-28",
+      "house": "Newspoll",
+      "question": "Dutton's plan to build nuclear reactors on seven current or former coal-fired power stations before 2050: approved or disapproved?",
+      "fieldwork": {
+        "start": "2024-06-24",
+        "end": "2024-06-28",
+        "published": "2024-06-30"
+      },
+      "sample": 1260,
+      "mode": "online",
+      "client": "The Australian",
+      "sourceReceipt": "data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-web-edition/Newspoll_AustralianWeb_2024-06-30_page-none.pdf",
+      "allVoters": {
+        "approve": 42,
+        "disapprove": 45,
+        "uncommitted": 13
+      },
+      "byGroup": {
+        "Men": {
+          "approve": 54
+        },
+        "Women": {
+          "approve": 32,
+          "disapprove": 51
+        },
+        "Coalition_voters": {
+          "approve": 69
+        },
+        "Labor_voters": {
+          "approve": 23
+        },
+        "Greens_voters": {
+          "approve": 19
+        }
+      },
+      "unprinted": "Subgroup dissatisfied and uncommitted rates are unknown unless specifically quoted. Age is only a qualitative comparison, not a numeric cohort table.",
+      "qualifications": "Older voters were more supportive than younger voters; no numerical age-band figures are printed in this article.",
+      "quotes": [
+        "A total of 42 per cent of voters said they approved when asked their opinion of Mr Dutton's plans to build nuclear reactors in Australia on seven sites of current and former coal-fired power stations before 2050, if elected.",
+        "This compared to 45 per cent who said they disapproved of the plan, with 13 per cent of voters having yet to form an opinion.",
+        "Women were the strongest opponents at just 32 per cent approving of the policy.",
+        "The level of support was highest among Coalition voters at 69 per cent compared to 23 per cent of Labor voters and 19 per cent of Greens voters."
+      ],
+      "directQuotesOverride": [
+        "There was a significant divide among men and women, with a majority of male voters backing the plan (54 per cent) but 51 per cent of female voters disapproving."
+      ]
+    },
+    {
+      "id": "agb-mcnair-1995-11-18-party-commitment",
+      "house": "AGB McNair",
+      "question": "Commitment to a party, using the article's uncommitted and weakly committed wording",
+      "date": "1995-11-18",
+      "published": "1995-11-21",
+      "surveyDateLabel": "17–19 November 1995",
+      "dateBasis": "The existing canonical wave key is 1995-11-18; the source's 17–19 November label is retained without deriving or widening its fieldwork end.",
+      "sample": 2062,
+      "mode": "telephone",
+      "publisher": "Sydney Morning Herald, The (Australia)",
+      "sourceReceipt": "data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.receipt.json",
+      "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf",
+      "allVoters": {
+        "uncommitted": 7,
+        "weaklyCommitted": 31
+      },
+      "unprinted": "Other commitment shares, absences and totals remain unknown; no residual is computed to complete 100.",
+      "qualifications": "This separate question's uncommitted and weakly committed cells are not an undecided-residue term, Resolve's soft share or RedBridge's non-solid measure. The ordinary poll row retains soft=31 with its source note; the 7% reading belongs here, not the primary-row und field.",
+      "quotes": [
+        "About 7 per cent of those polled were uncommitted to any party",
+        "31 per cent said they were \"weakly committed\"",
+        "Sample: 2,062",
+        "Date: November 17-19",
+        "Method: Telephone"
+      ]
+    }
+  ]
+}

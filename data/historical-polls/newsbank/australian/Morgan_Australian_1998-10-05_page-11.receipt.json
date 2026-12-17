@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/0FC9A898C6EFE45C",
+  "title": "Pollsters close to the mark",
+  "published": "October 5, 1998",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1540,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 1998, Nationwide News Pty Limited",
+    "section": "LOCAL",
+    "author": "MIKE STEKETEE; MATP",
+    "wordCount": 335,
+    "edition": "1",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F0FC9A898C6EFE45C&hitDocref=news%2F0FC9A898C6EFE45C&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:45:42.480Z",
+  "captureSha256": "8115cdf8d7f9b8c7e320f80ab9a528aa6f1edd0b9f7eeb5cb67c3c2c15967c50",
+  "bodyHtml": "THE main opinion polls taken last week came to within about 1.5 percentage points of the actual result in Saturday's count.<br/> <br/>Newspoll for The Australian showed Labor's vote last Wednesday and Thursday at 53 per cent after the distribution of preferences, compared to the Australian Electoral Commission figure of 51.43 per cent, based on Saturday's count.<br/><br/>The Morgan <mark>poll</mark>, taken at the same time, came closest by estimating Labor's vote at 50.5 per cent and three other polls showed 50 per cent -ACNeilsen, Quadrant and BulletinTextor.<br/><br/>Newspoll's managing director Sol Lebovic pointed out when releasing his <mark>poll</mark> on Friday that earlier polling had shown a smaller swing to Labor in marginal seats, suggesting \"the result will be very close, with the Coalition still having a chance of falling over the line\". As well, the last Newspoll before the election had detected a slight shift away from Labor on Thursday night, he said.<br/><br/>It was the smaller swing to Labor in marginal seats that saved the Howard Government and enabled it to retain office despite lacking a majority of the two party preferred vote.<br/><br/>Yesterday, Mr Lebovic said his polling had shown little movement and no clear trend for the first four weeks of the campaign. \"In the final week all of a sudden we got a big swing to Labor but by Thursday night our figures were showing part of that dissipating.<br/><br/>\"I suspect the electorate got engaged in the last week and started off thinking it did not want the Coalition but enough of them softened to come back.\"<br/><br/>By contrast, the Morgan <mark>poll</mark> showed a large shift to the Coalition during the campaign. Three weeks before polling day, it had Labor with a lead of 55-45 per cent. Two weeks before the election, head of the Roy Morgan Research Centre Gary Morgan told The Australian that Labor had to be the favourite to win the election. Referring to the GST, he added: \"Here's a Government that's done a fundamentally good job for the country and they're going to blow the election.\"  ",
+  "html": "data/historical-polls/newsbank/australian/Morgan_Australian_1998-10-05_page-11.html",
+  "htmlSha256": "66db9b149f5e76050e2451ca7ec51904af94a25671cc0ca6d99da1e34850f65c",
+  "pdf": "data/historical-polls/newsbank/australian/Morgan_Australian_1998-10-05_page-11.pdf",
+  "pdfSha256": "ba478e33c90cbdbcb0ae340a64d1c4d9130b241afb96a3d2aef7096ebae9e33f"
+}

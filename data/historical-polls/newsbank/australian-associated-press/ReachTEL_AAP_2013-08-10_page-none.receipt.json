@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1829CA6DFB34D858",
+  "title": "FED:Abbott leads, women switch off Rudd: poll",
+  "published": "August 10, 2013",
+  "source": "Australian Associated Press (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian Associated Press (Australia)"
+    },
+    "readability": {
+      "lexile": 1400,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "© Australian Associated Press 2013",
+    "section": "Domestic",
+    "wordCount": 222,
+    "sourceType": "Newswire",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1829CA6DFB34D858&hitDocref=news%2F1829CA6DFB34D858&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-16T19:47:01.008Z",
+  "captureSha256": "ca15ee143ffcb9f528354573ab455ad45d1e466cb247813f171aad2c3afe5d37",
+  "bodyHtml": "SYDNEY, Aug 10 AAP - The coalition's election lead over Labor has stretched to six percentage points, according to a new <mark>poll</mark>, in an apparent confirmation of Prime Minister Kevin Rudd's underdog claims.<br/> <br/>The <mark>poll</mark> of 2,908 people conducted by <mark>ReachTEL</mark> for the Seven Network on Saturday afternoon gives the coalition a 53-47 per cent two-party lead over Labor.<br/><br/>It's the biggest gap since Mr Rudd reclaimed the top job in June.<br/><br/>The ALP's primary vote has fallen by more than half a point to 36.9 per cent, while the coalition has jumped 1.2 to 46.9 per cent, according to the <mark>poll</mark>.<br/><br/>Meanwhile, Opposition Leader Tony Abbott now enjoys a six percentage point lead as preferred prime minister with 53 per cent over Mr Rudd's 47 per cent.<br/><br/>Mr Abbott could have female voters to thank for the lift - women now favour Mr Abbott over Mr Rudd by 51 percentage points to 49.<br/><br/>On the campaign trail in Tasmania this weekend, Mr Rudd acknowledged the challenge faced by his party.<br/><br/>\"I don't gild the lily ... we remain the underdog,\" he told reporters.<br/><br/>Coalition campaign spokesman Christopher Pyne said the latest polls showed Mr Rudd's honeymoon with voters was over.<br/><br/>\"The Australian public are starting to remember all the reasons why they wanted him gone in the first place,\" he told Sky News.<br/><br/>AAP st/wf",
+  "html": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2013-08-10_page-none.html",
+  "htmlSha256": "99258e14dfd70ece7f09bb427565669f4a5f7245c28fd0d522f5b86f0dded181",
+  "pdf": "data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2013-08-10_page-none.pdf",
+  "pdfSha256": "737ccb75bfee33f9a91a5a87d03d650ba4106c7556beb79fa11451f7dd090bea"
+}

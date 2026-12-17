@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "newsbank-text-rendition",
+  "product": "Access Global NewsBank",
+  "docref": "news/1678FA69BABE3158",
+  "title": "More voters turn off Turnbull",
+  "published": "October 16, 2017",
+  "source": "Australian, The (Australia)",
+  "metadata": {
+    "source": {
+      "currentTitle": "Australian, The (Australia)"
+    },
+    "readability": {
+      "lexile": 1660,
+      "grade": [
+        ">12"
+      ]
+    },
+    "copyright": "Copyright, 2017, Nationwide News Pty Limited",
+    "section": "TheNation",
+    "author": "DAVID CROWE, POLITICAL CORRESPONDENT; EXCLUSIVE",
+    "wordCount": 612,
+    "edition": "Australian2",
+    "sourceType": "Newspaper",
+    "language": "en"
+  },
+  "documentUrl": "https://infoweb-newsbank-com.ezproxy.sl.nsw.gov.au/explore/document?p=AWGLNB&docref=news%2F1678FA69BABE3158&hitDocref=news%2F1678FA69BABE3158&val-base-0=poll&fld-base-0=alltext",
+  "retrievedAt": "2026-12-17T05:40:49.704Z",
+  "captureSha256": "cfb8def54da70f15663eb7f64fdb762933e04609fced606f60fe936033b034b8",
+  "bodyHtml": "The Turnbull government is struggling to win back support as it prepares for a new fight on household energy prices, with the Coalition trailing Labor by 46 to 54 per cent in another harsh ­verdict from voters.<br/> <br/>The latest Newspoll, conducted exclusively for The Australian, shows Labor has cemented its lead in two-party terms despite a slip in its core support over the past three weeks, with its primary vote falling from 38 to 37 per cent.<br/><br/>In a danger sign for the government, Malcolm Turnbull has lost ground to Bill Shorten as preferred prime minister to lead by 41 to 33 per cent on the key measure, narrowing the gap from the previous result of 42 to 31 per cent.<br/><br/>The Coalition held its core support at 36 per cent over a period when it announced reforms to private health insurance, plans for naval shipbuilding, an agreement with gas exporters to boost domestic supply, increases in medicine funding and an agreement with the states on new powers to fight terrorism.<br/><br/>The latest survey is the 21st consecutive Newspoll in which the Coalition has trailed Labor, a tally that is now used against Mr Turnbull by his critics because he cited the loss of “30 Newspolls in a row” as a reason for challenging Tony Abbott in September 2015.<br/><br/>Mr Turnbull's standing with voters was eroded in the latest survey, with 32 per cent saying they are satisfied with his performance, compared to 35 per cent three weeks ago.<br/><br/>The number of voters who are dissatisfied with Mr Turnbull's performance rose from 52 to 56 per cent.<br/><br/>As a result, the Prime Minister's net satisfaction rating — the difference between those who are satisfied and those who are dissatisfied with his performance — worsened to minus 24 percentage points.<br/><br/>Mr Shorten's net satisfaction rating has also deteriorated, from minus 20 points three weeks ago to minus 22 points in the latest­ ­survey.<br/><br/>The proportion of voters who are satisfied with the Opposition Leader was steady at 33 per cent but the number who are dissatisfied rose from 53 to 55 per cent.<br/><br/>Mr Turnbull has retained his lead over Mr Shorten as preferred prime minister at a time of disagreement within the Coalition party room on energy policy and continued criticism from Mr ­Abbott over the government's ­direction.<br/><br/>Voters scaled back their support for Mr Turnbull as better prime minister from 42 to 41 per cent, while they increased their support for Mr Shorten from 31 to 33 per cent. The proportion of voters who were “uncommitted” fell from 27 to 26 per cent.<br/><br/>As a result, Mr Turnbull saw his lead over Mr Shorten on this measure narrow to 8 percentage points from 11 points three weeks ago and 17 points in the previous survey.<br/><br/>One Nation increased its primary vote from 8 to 9 per cent while support for other parties — a group that includes the Nick Xenophon Team as well as the Australian Conservatives — fell from 9 to 8 per cent. Support for the Greens increased from 9 to 10 per cent.<br/><br/>The Newspoll survey of 1583 voters was conducted from Thursday to yesterday and has a margin of error of 2.5 per cent.<br/><br/>Human Services Minister Alan Tudge acknowledged that Mr ­Abbott's interventions were having an impact on the government.<br/><br/>“Any sense of disunity reflects poorly on a government,” Mr Tudge told interviewer Patricia Karvelas on Sky News before the Newspoll results were published online last night.<br/><br/>“Sometimes, when Tony ­Abbott speaks out, he gives a sense of disunity within the government.“Oftentimes it may just be him and his particular views, but nevertheless the media will portray it as being a more significant split within the party than perhaps what it represents at a particular time.”",
+  "html": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.html",
+  "htmlSha256": "c2a71ad9a6dbfb956846ce3ea3d53cbaa75c7a470ba9340f6594842058ee06f3",
+  "pdf": "data/historical-polls/newsbank/australian/Newspoll_Australian_2017-10-16_page-1.pdf",
+  "pdfSha256": "629584b98d8b788adcd53ccc0b3c59e17d36d77fcf424be08eafbc50e49cf279"
+}

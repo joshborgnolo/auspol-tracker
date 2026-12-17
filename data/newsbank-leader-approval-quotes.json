@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded-retained-newsbank-gross-approval-quotations",
+  "about": "Exact retained NewsBank quotations for compatible, national/all-voter gross approval records in data/newspapers-leader-ratings.csv. The CSV remains the value store and extract-leader-splits.mjs remains the sole leader-splits table writer. Quotations opt in only when the retained receipt and PDF verify. Compatible measures are approval and approve-disapprove; no party-leader choices, net-only, positive/negative-only, four-point, very-good/poor-only or subgroup readings. Records here bind quotations, not inferred figures, PM identities or alternate question meanings.",
+  "records": [
+    {
+      "date": "1990-02-11",
+      "leader": "andrew_peacock",
+      "role": "opposition",
+      "article_id": "news/11BCECCF807468C8",
+      "quote": "Mr Peacock's approval rating as Opposition Leader plummeted by 6 per cent to 23 per cent in a fortnight. His disapproval rating increased from 58 to 64 per cent."
+    },
+    {
+      "date": "2015-07-03",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/15664D1F0FB8A0B0",
+      "quote": "But it is Mr Shorten's approval ratings that have taken the larger hit and he now joins Mr Abbott deep in negative territory. His personal approval has dived six percentage points since June to 35 per cent, while his disapproval rating has risen eight percentage points to 55 per cent."
+    },
+    {
+      "date": "2017-07-23",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/165D4F5108411150",
+      "quote": "Mr Turnbull saw an improvement in his satisfaction rating, which rose from 32 to 34 per cent, and a fall in his dissatisfaction rating­ from 56 to 54 per cent."
+    },
+    {
+      "date": "2017-07-23",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/165D4F5108411150",
+      "quote": "Mr Shorten's satisfaction ratings were unchanged, with 33 per cent of voters satisfied and 53 per cent dissatisfied. This results in a net satisfaction rating of minus 20."
+    },
+    {
+      "date": "2017-09-08",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/166D7DDFA6276138",
+      "quote": "Offsetting these negative trends for Labor, Mr Turnbull's approval rating has fallen 3 percentage points since May to 42 per cent, and his disapproval has risen 3 percentage points to 47 per cent - placing the Prime Minister into net negative territory, according to voters' assessments."
+    },
+    {
+      "date": "2017-09-08",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/166D7DDFA6276138",
+      "quote": "But Labor strategists will be concerned at the big dip in voters' assessment of Mr Shorten's performance; approval of the Opposition Leader fell 6 percentage points since May, from 42 per cent to 36 per cent while his disapproval rating rose from 47 per cent to 52 per cent, a statistically significant net 11 point shift."
+    },
+    {
+      "date": "2017-10-15",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/1678FA69BABE3158",
+      "quote": "Mr Turnbull's standing with voters was eroded in the latest survey, with 32 per cent saying they are satisfied with his performance, compared to 35 per cent three weeks ago. The number of voters who are dissatisfied with Mr Turnbull's performance rose from 52 to 56 per cent."
+    },
+    {
+      "date": "2017-10-15",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/1678FA69BABE3158",
+      "quote": "The proportion of voters who are satisfied with the Opposition Leader was steady at 33 per cent but the number who are dissatisfied rose from 53 to 55 per cent."
+    },
+    {
+      "date": "2017-12-02",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/1689057F2047BF88",
+      "quote": "The poll found Mr Turnbull's approval rating remained unchanged at 42 per cent, while his disapproval rating has risen by 2 percentage points to 49 per cent since September."
+    },
+    {
+      "date": "2017-12-02",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/1689057F2047BF88",
+      "quote": "Mr Shorten's approval rating rose by 2 percentage points to 38 per cent, while his disapproval remained steady at 52 per cent."
+    },
+    {
+      "date": "2018-05-12",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/16BE13FD27096880",
+      "quote": "Mr Turnbull has also increased his standing with voters, with 51 per cent approving his performance compared with 47 per cent five weeks ago, in a shift that is matched by a fall from 43 to 39 per cent in the share of voters who disapprove of his performance."
+    },
+    {
+      "date": "2018-05-12",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/16BE13FD27096880",
+      "quote": "Mr Shorten saw a smaller improvement in his personal ratings, with his approval increasing from 38 to 39 per cent and his disapproval rating falling from 53 to 51 per cent."
+    },
+    {
+      "date": "2018-07-21",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/16D549454AC274A0",
+      "quote": "In another sign of Mr Turnbull's improved standing on personal measures, the proportion of voters who approved of his performance rose from 50 to 55 per cent over the past month while those who disapproved fell from 44 to 38 per cent."
+    },
+    {
+      "date": "2018-07-21",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/16D549454AC274A0",
+      "quote": "Mr Shorten's approval slipped from 40 to 38 per cent and his disapproval rating worsened marginally from 53 to 54 per cent."
+    },
+    {
+      "date": "2018-08-18",
+      "leader": "malcolm_turnbull",
+      "role": "pm",
+      "article_id": "news/16DE57B2E40F2F98",
+      "quote": "The proportion of voters who approved of Mr Turnbull's performance fell from 55 to 46 per cent over the last month while those who disapproved rose from 38 to 48 per cent."
+    },
+    {
+      "date": "2021-05-16",
+      "leader": "scott_morrison",
+      "role": "pm",
+      "article_id": "news/18288809CDF8D3F8",
+      "quote": "58% were satisfied with Scott Morrison's performance (down one), and 38% were dissatisfied (up one), for a net approval of +20."
+    },
+    {
+      "date": "2022-07-30",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/18B9CC96361F02D0",
+      "quote": "Mr Albanese's net approval rating was plus 35 per cent – based on a satisfaction rating of 61 per cent and a dissatisfaction rating of 26 per cent."
+    },
+    {
+      "date": "2022-07-30",
+      "leader": "peter_dutton",
+      "role": "opposition",
+      "article_id": "news/18B9CC96361F02D0",
+      "quote": "Satisfaction with the Opposition Leader's performance was mixed, with him recording a satisfaction rating of 37 per cent and a dissatisfaction rating of 41 per cent."
+    },
+    {
+      "date": "2023-04-22",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/1911790DE970BFD8",
+      "quote": "Mr Albanese's approval rating dropped three points to 53 per cent. This is the lowest approval level for Mr Albanese since he became Prime Minister. Those dissatisfied with his performance as leader rose two points to 37 per cent, giving him a net positive approval rating of plus 16."
+    },
+    {
+      "date": "2023-04-22",
+      "leader": "peter_dutton",
+      "role": "opposition",
+      "article_id": "news/1911790DE970BFD8",
+      "quote": "The assessment of Mr Dutton's performance was also negative, with the Opposition Leader suffering a two-point fall in his approval rating to 33 per cent. This was also the lowest approval rating for Mr Dutton since he became Liberal leader following the Morrison government's election defeat last May. Those dissatisfied with his performance rose four points to 52 per cent, giving the Opposition Leader a net negative approval rating of minus 19."
+    },
+    {
+      "date": "2024-06-28",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/19A0828926C02E68",
+      "quote": "Mr Albanese's approval fell a point to 42 per cent while dissatisfaction with his performance rose three points to 53 per cent."
+    },
+    {
+      "date": "2024-06-28",
+      "leader": "peter_dutton",
+      "role": "opposition",
+      "article_id": "news/19A0828926C02E68",
+      "quote": "Mr Dutton's approval rating fell a point to 38 per cent but those dissatisfied rose five points to 54 per cent."
+    },
+    {
+      "date": "2025-04-17",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/1A01513792E1C938",
+      "quote": "Anthony Albanese's net approval in Newspoll was down five points to -9, with 52% dissatified and 43% satisfied."
+    },
+    {
+      "date": "2025-05-01",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/1A05472FB2408850",
+      "quote": "Anthony Albanese's net approval in Newspoll was down one point to -10, with 52% dissatisfied and 42% satisfied."
+    },
+    {
+      "date": "2025-12-07",
+      "leader": "anthony_albanese",
+      "role": "pm",
+      "article_id": "news/1A4DF6C0516E8E10",
+      "quote": "Anthony Albanese's net approval improved six points to +6, with 48% giving him a good rating and 42% a poor rating."
+    }
+  ],
+  "exclusions": [
+    {
+      "date": "2025-12-07",
+      "leader": "sussan_ley",
+      "role": "opposition",
+      "article_id": "news/1A4DF6C0516E8E10",
+      "reason": "The article prints Sussan Ley's net approval +3 but not the rounded 39/37 gross components carried as a separate leadership-evidence record with that discrepancy. No quotation promoting those gross components is supplied; no net is recomputed here."
+    },
+    {
+      "article_id": "news/11BCA966C6B57010",
+      "reason": "The retained SMH/AGB McNair record is performance-rating-4pt, not a compatible ordinary approve/disapprove measure. Howard 57/28 remains in newspapers-leader-ratings.csv, not a direct appended leader-splits row."
+    },
+    {
+      "article_id": "news/11BCA592C5E3C830",
+      "reason": "The January 1996 Keating and Howard records are performance-rating-4pt, not compatible ordinary approval pairs. They stay only in the retained ratings evidence."
+    },
+    {
+      "date": "2016-01-21",
+      "leader": "bill_shorten",
+      "role": "opposition",
+      "article_id": "news/15A8CDFDA3CC3EE0",
+      "reason": "ReachTEL performance-rating-good-poor is not a compatible ordinary approval pair, and the source carries a middle-category response. No direct raw-table append is admitted."
+    }
+  ]
+}
