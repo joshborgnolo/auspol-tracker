@@ -136,13 +136,18 @@ assert.equal(codeOnlyProjection.statistics[0].parties[2].label, "ONP");
 assert.equal(codeOnlyProjection.statistics[0].parties[2].seats, 31);
 assert.equal(codeOnlyProjection.statistics[1].parties[3].seats, 4.5);
 
-const coalitionCodeFixture = structuredClone(apiFixture);
-coalitionCodeFixture.projection.parties[1].code = "LP";
-const coalitionProjection = readPoliwaveProjection(coalitionCodeFixture);
-assert.equal(coalitionProjection.statistics[0].parties[1].label, "LP");
-assert.equal(coalitionProjection.statistics[0].parties[1].canonical, "L/NP");
-assert.equal(coalitionProjection.statistics[0].parties[1].votePct, 23);
-assert.equal(coalitionProjection.statistics[0].parties[1].change, 11);
+const coalitionComponentsFixture = structuredClone(apiFixture);
+coalitionComponentsFixture.projection.parties.splice(1, 1,
+  { code: "LP", seats: 37, change: 9, votePct: 20, seatsMean: 37.5, seatsLow: 28, seatsHigh: 47 },
+  { code: "NP", seats: 7, change: 2, votePct: 3, seatsMean: 6, seatsLow: 2, seatsHigh: 7 },
+);
+const coalitionProjection = readPoliwaveProjection(coalitionComponentsFixture);
+assert.deepEqual(
+  coalitionProjection.statistics[0].parties.slice(1, 3).map((p) => [p.label, p.canonical, p.seats, p.change]),
+  [["LP", "LIB", 37, 9], ["NP", "NAT", 7, 2]],
+);
+assert.equal(coalitionProjection.statistics[0].parties[1].votePct, 20);
+assert.equal(coalitionProjection.statistics[1].parties[2].votePct, 3);
 
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
