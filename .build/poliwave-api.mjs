@@ -19,6 +19,11 @@ export function readPoliwaveProjection(payload) {
   if (!projection || typeof projection !== "object") throw new Error("Poliwave: projection object missing");
   if (!Array.isArray(projection.parties) || projection.parties.length === 0) throw new Error("Poliwave: parties array missing or empty");
 
+  const aliases = { ...POLIWAVE_PARTY_ALIASES };
+  for (const party of projection.parties) {
+    if (typeof party?.code === "string" && party.code.startsWith("I-")) aliases[party.code] = "IND";
+  }
+
   const rows = projection.parties.map((party, index) => {
     const label = party.code || party.name || party.shortName || party.label || party.party;
     if (typeof label !== "string" || !label.trim()) {
@@ -58,9 +63,9 @@ export function readPoliwaveProjection(payload) {
     return publicRow;
   });
   const totalSeats = seatNumber(projection.totalSeats, "totalSeats", { required: true });
-  const statistics = [stat("projection", headerRows, { aliases: POLIWAVE_PARTY_ALIASES, total: totalSeats })];
+  const statistics = [stat("projection", headerRows, { aliases, total: totalSeats })];
   const meanRows = rows.filter((row) => row.mean != null).map((row) => ({ label: row.label, seats: row.mean }));
-  if (meanRows.length) statistics.push(stat("simulationMean", meanRows, { aliases: POLIWAVE_PARTY_ALIASES, total: totalSeats, partial: meanRows.length < rows.length }));
+  if (meanRows.length) statistics.push(stat("simulationMean", meanRows, { aliases, total: totalSeats, partial: meanRows.length < rows.length }));
   for (const measure of statistics) {
     for (const [index, byName] of measure.parties.entries()) {
       const source = rows[index];

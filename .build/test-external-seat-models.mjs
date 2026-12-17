@@ -178,6 +178,15 @@ const conservativeIndependentRow = conservativeIndependentProjection.statistics[
 assert.equal(conservativeIndependentRow.canonical, "IND");
 assert.equal(conservativeIndependentRow.seats, 1);
 
+const progressiveIndependentFixture = structuredClone(apiFixture);
+progressiveIndependentFixture.projection.parties.at(-1).seats -= 1;
+progressiveIndependentFixture.projection.parties.at(-1).seatsMean -= 0.5;
+progressiveIndependentFixture.projection.parties.push({ code: "I-PROG", seats: 1, change: 0, votePct: 1, seatsMean: 0.5, seatsLow: 0, seatsHigh: 1 });
+const progressiveIndependentProjection = readPoliwaveProjection(progressiveIndependentFixture);
+const progressiveIndependentRow = progressiveIndependentProjection.statistics[0].parties.find((p) => p.label === "I-PROG");
+assert.equal(progressiveIndependentRow.canonical, "IND");
+assert.equal(progressiveIndependentRow.seats, 1);
+
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
 assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);
