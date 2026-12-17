@@ -32,8 +32,9 @@
 //   6 msn.com               – syndication mirror (news.com.au etc); the HTML
 //                             page is a JS shell, so articles are read via
 //                             MSN's content-view JSON render endpoint
-// Hand-keyed precedent for secondary-source rows exists in polls.json
-// (2025-08-14 client "The New Daily", 2025-09-11 url thenightly).
+// Secondary-source rows were hand-keyed once (2025-08-14 from The New
+// Daily, 2025-09-11 from thenightly); the 2026-12-17 link audit moved both
+// to The Australian's own report, the rank-0 source.
 //
 // Parse targets (coverage prose style, post-normalisation "per cent"->"%",
 // change phrases stripped): primaries ALP/Coalition/Greens/One Nation and an

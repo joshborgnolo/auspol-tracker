@@ -1883,7 +1883,7 @@
       "published": "2025-08-18T05:23",
       "dateStart": "2025-08-11",
       "pollster": "Newspoll",
-      "client": "The New Daily",
+      "client": "The Australian",
       "sample": 1283,
       "sampleEff": 1062,
       "alp": 36,
@@ -1895,7 +1895,7 @@
       "tpp_alp": 56,
       "tpp_lnp": 44,
       "undecidedLeaner": 5,
-      "url": "https://www.thenewdaily.com.au/news/politics/2025/08/18/albanese-newspoll",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-voters-more-afraid-of-donald-trump-tariffs-than-xi-jinping-military-threat/news-story/05307ed9415181683badf6257ca144ef",
       "methodUrl": "https://pyxispolling.com/methodology-statement/newspoll-18-8-2025"
     },
     {
@@ -2009,7 +2009,7 @@
       "tpp_alp": 58,
       "tpp_lnp": 42,
       "undecidedLeaner": 5,
-      "url": "https://thenightly.com.au/politics/australia/newspoll-coalition-slumps-to-worst-ever-primary-vote-in-days-after-jacinta-price-dumped-from-frontbench-c-20017489",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-coalition-records-its-worst-ever-primary-vote/news-story/ff6fc647bd2b283d45d28a9b62106b7a",
       "methodUrl": "https://pyxispolling.com/methodology-statement/newspoll-15-9-2025"
     },
     {
@@ -2633,7 +2633,6 @@
       "oth": 6,
       "tpp_alp": null,
       "tpp_lnp": null,
-      "url": "https://www.news24.com.au/australia-news/politics/pauline-hansons-one-nation-could-form-opposition-if-an-election-were-held-today-sky-news-pulse-reveals/news-story/43b93b2bc0936232a70553f2cea09a83",
       "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News_SkyPulsePolling_Council_Methodology_Statement_021225.pdf"
     },
     {
@@ -2789,7 +2788,6 @@
       "oth": 6,
       "tpp_alp": null,
       "tpp_lnp": null,
-      "url": "https://www.news24.com.au/australia-news/politics/pauline-hansons-one-nation-could-form-opposition-if-an-election-were-held-today-sky-news-pulse-reveals/news-story/43b93b2bc0936232a70553f2cea09a83",
       "methodUrl": "https://d3nnbamw3dez3b.cloudfront.net/documents/Sky_News23_12_25_Polling_Council_Methodology_Statement_Dec25.pdf"
     },
     {
@@ -2810,6 +2808,7 @@
       "tpp_alp": 52,
       "tpp_lnp": 48,
       "url": "https://www.capitalbrief.com/article/one-nation-neck-and-neck-with-coalition-on-primary-vote-new-polling-shows-25e8e4a8-40b3-45bd-8c16-c570e232aa3e/",
+      "releaseUrl": "https://demosau.com/wp-content/uploads/2026/01/DemosAU-Australian-Federal-Poll-Jan-5-6-2026.pdf",
       "methodUrl": "https://demosau.com/wp-content/uploads/2026/01/DemosAU-Australian-Federal-Poll-Jan-5-6-2026.pdf"
     },
     {
@@ -3416,7 +3415,7 @@
       "tpp_alp": null,
       "tpp_lnp": null,
       "undecidedLeaner": 5,
-      "url": "https://www.pollbludger.net/2026/03/01/newspoll-labor-32-one-nation-27-coalition-20-greens-11-open-thread/",
+      "url": "https://www.theaustralian.com.au/nation/politics/newspoll-angus-taylor-closes-the-gap-anthony-albaneses-popularity-plunges-to-new-low-amid-costofliving-crisis/news-story/e9f4b168c545ceb19ac22c74d4808c3b",
       "methodUrl": "https://pyxispolling.com/api.php/images/document/23739820/NewspollMethodologyStatement2March2026byPyxis-9A40zTlIA5TflJOBgYdh9g.pdf"
     },
     {
@@ -4393,7 +4392,7 @@
       "oth": null,
       "tpp_alp": null,
       "tpp_lnp": null,
-      "url": "https://www.pollbludger.net/2026/05/17/post-budget-federal-polling-part-one-open-thread/"
+      "url": "https://www.afr.com/politics/federal/labor-s-housing-revamp-fails-to-convince-voters-20260515-p5zaxa"
     },
     {
       "date": "2026-05-14",
