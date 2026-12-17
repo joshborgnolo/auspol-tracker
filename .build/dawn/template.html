@@ -245,8 +245,16 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .now-title-row h2{margin:0}
 .now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
-.hero-voters .fd-pop{background:var(--bg);border:0;box-shadow:none;color:var(--ink)}
-.hero-voters .fd-opt,.hero-voters .fd-group{color:inherit}
+.hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
+.hero-voters .fd-opt{color:inherit}
+.hero-voters .fd-group{color:rgb(238 238 255/.62)}
+/* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
+   so over the hero the list is the sky (the figures behind it hidden), and past it the menu's night */
+.hv-twin{position:fixed;z-index:29;top:0;left:0;width:0;height:0;overflow:hidden;border-radius:16px;pointer-events:none;background:#0b1433;opacity:0}
+.hv-twin.on{opacity:1}
+.hv-off{position:absolute;top:0;left:0}
+/* a hairline over the copy (not a border, which would shift the copy off the hero's sky by its width) */
+.hv-twin::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 .hero-voters .fd-opt:hover,.hero-voters .fd-opt:focus-visible{background:rgb(243 240 255/.10)}
 .hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -468,7 +476,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
   <div class="grain" id="grain" aria-hidden="true"></div>
   <div class="now" id="now">
-    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select></label></div>
+    <div class="now-title-row"><h2>Primaries</h2><label class="pick hero-voters"><span class="pl">Among&nbsp;</span><select id="hero-grp-sel"></select><div class="hv-twin" id="hv-twin" aria-hidden="true"><div class="hv-off"><div class="tsky"><div class="stars"><canvas id="hv-cv"></canvas></div><div class="wash rise"></div><div class="wash set"></div><div class="sun"><div class="halo"></div><div class="limb"></div><div class="core"></div></div><div class="grain" id="hv-grain"></div></div></div></div></label></div>
     <p class="now-d">Estimated first preferences at <span id="now-date">{{asOf}}</span>. <span id="now-latest">{{latestPoll}}</span> <span id="whisk-note">Whiskers mark the 2025 election</span>; = means a statistical tie.</p>
     <div class="now-mode"><button type="button" class="flip" id="pv-whisker-mode" aria-label="Whiskers show change since May 2025; switch them to 95% credible intervals" title="Switch the whiskers to 95% credible intervals"><span id="pv-whisker-label">Change since May 2025</span> <span aria-hidden="true">⇄</span></button></div>
     <div class="pv-h"><span id="range-label" aria-hidden="true">since 2025</span><button type="button" class="rp" id="replay" aria-pressed="false" aria-label="Replay week by week since the 2025 election"><svg class="i1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.8h2.8"/></svg><svg class="i2" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg></button></div>
@@ -605,6 +613,7 @@ function drawSky(){
   }
   // the bar's copy of the sky
   const tc=$('#twin-cv');tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d').drawImage(skyCv,0,0);
+  const hc=$('#hv-cv');hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0);
 }
 new ResizeObserver(drawSky).observe(hero);
 const SC={
@@ -652,9 +661,9 @@ function paintCycle(f){
 {const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  let g=99;const r=()=>(g=g*16807%2147483647)/2147483647;
  for(let i=0;i<d.length;i+=4){let u=0;while(!u)u=r();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r());const v=n>0?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?26:34))}
- x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;}
+ x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;$('#hv-grain').style.backgroundImage=u;}
 /* browsers without scroll timelines slide the bar's sky from the scroll event */
-if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const ts=$('#tsky'),f=()=>{ts.style.transform=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{const t=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`;$$('.tsky').forEach(e=>e.style.transform=t)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
@@ -1672,7 +1681,7 @@ rpBtn.addEventListener('click',e=>{
 
 /* ---------- section 2: the primary vote, week by week ---------- */
 const POLLS_HREF='polls/';
-const votes=chart({fig:$('#votes-fig'),svg:$('#votes-svg'),scene:primScene,mode:()=>GRP?'among '+GRP:PVSEL.size?$('#pv-name').textContent:'',stopGo:st=>openCompare(st.x)});
+const votes=chart({fig:$('#votes-fig'),svg:$('#votes-svg'),scene:primScene,mode:()=>GRP?'among '+grpName(GRP):PVSEL.size?[...PVSEL].join(', '):'',stopGo:st=>openCompare(st.x)});
 /*@compare*/
 /* Click a point on a generation's line (tap it twice on a phone, or press Enter) and the chart turns into
    columns: every generation's vote in the year it was the ages the clicked one was then. Generations are
@@ -1892,9 +1901,23 @@ function dawnSubgroups(tabs) {
   return menu;
 }
 const dawnOptionLabel=s=>/^(?:NSW|Vic|Qld|SA|WA|ACT\/NT\/Tas|TAFE|English|Gen\b|Millennials|Boomers|Silent)\b/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);
+/* the menus' words (the owner's list, Dec 2026): each group as it reads after "Among", then the short form a closed
+   menu shows when its line can't hold that on a phone; the options' values stay the data's own labels */
+const GRP_WORDS={"Gen Z":["Gen Zers"],"Gen X":["Gen Xers"],"18–34":["18–34s"],"35–54":["35–54s"],"55+":["over-55s"],
+  "Own outright":["outright homeowners","outright owners"],"Mortgage":["mortgage holders"],"Renting":["renters"],
+  "Inner metro":["inner-metro voters","inner metro"],"Outer metro":["outer-metro voters","outer metro"],"Provincial":["provincial voters","provincial"],"Rural":["rural voters"],
+  "Full time":["full-time workers","full-timers"],"Part time":["part-time workers","part-timers"],"Retired":["retirees"],
+  "Year 12 or less":["voters educated to Year 12 or below","Year 12 or below"],"TAFE or trade":["TAFE- or trade-qualified voters","TAFE or trade"],"University":["university graduates","uni graduates"],
+  "NSW":["NSW voters"],"Vic":["Victorians"],"Qld":["Queenslanders"],"SA":["South Australians","SA voters"],"WA":["Western Australians","WA voters"],
+  "ACT/NT/Tas":["ACT/NT/Tas voters","ACT/NT/Tas"],"Non-NSW/Vic/Qld":["non-NSW/Vic/Qld voters","non-NSW/Vic/Qld"],
+  "English only":["voters who speak only English at home","English only"],"Other language":["voters who speak another language at home","other language"],
+  "Lower earners (bottom 50%)":["lower-income earners (bottom 50%)","lower earners"],"Higher earners (top 15%)":["higher-income earners (top 15%)","higher earners"]};
+const GRP_HEADS={"Age group":"Age","Housing tenure":"Housing","Home":"Housing","Seat type":"Geography / urbanity","Work status":"Employment","State/territory":"State","State or territory":"State","Language at home":"Language"};
+const grpName=g=>(GRP_WORDS[g]||[dawnOptionLabel(g)])[0];
+const grpOption=g=>{const sh=(GRP_WORDS[g]||[])[1];return `<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:''}>${esc(grpName(g))}</option>`};
 const grpHeroSel=$('#hero-grp-sel'),grpSel=$('#grp-sel'),pvBtn=$('#pv-btn'),pvPop=$('#pv-pop'),pvName=$('#pv-name');
 [grpHeroSel,grpSel].forEach(el=>{
-  el.innerHTML='<option value="">all voters</option>'+dawnSubgroups(DATA.groupMenu).map(t=>`<optgroup label="${esc(t.label)}">${t.groups.map(gl=>`<option value="${esc(gl)}">${esc(dawnOptionLabel(gl))}</option>`).join('')}</optgroup>`).join('');
+  el.innerHTML='<optgroup label="Overall"><option value="">all voters</option></optgroup>'+dawnSubgroups(DATA.groupMenu).map(t=>`<optgroup label="${esc(GRP_HEADS[t.label]||t.label)}">${t.groups.map(grpOption).join('')}</optgroup>`).join('');
   if(!DATA.groupMenu)el.closest('.pick').hidden=true;
 });
 const indexGroups=()=>{GIDX={};if(GROUPS)GROUPS.tabs.forEach(t=>t.sets.forEach(st=>st.groups.forEach(g=>{GIDX[g.label]={...g,setId:st.id,tab:t.label}})))};
@@ -1918,6 +1941,16 @@ grpHeroSel.addEventListener('change',()=>{
 });
 filterSelect({select:grpSel,label:"Subpopulation"});
 filterSelect({select:grpHeroSel,label:"Subpopulation",fixedToViewport:true});
+/* the hero list's sky: kept on the list's box, offset by it so the copy lines up with the hero's sky, and fed
+   the sky's colours and sun as they turn */
+{const pop=$('#hero-grp-sel-pop'),bd=$('#hv-twin'),off=$('.hv-off',bd);
+ const vars=()=>{if(!bd.classList.contains('on'))return;for(const k of sky.style)if(k.startsWith('--'))bd.style.setProperty(k,sky.style.getPropertyValue(k))};
+ const put=()=>{const on=!pop.hidden;bd.classList.toggle('on',on);if(!on)return;
+   const r=pop.getBoundingClientRect();Object.assign(bd.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
+   Object.assign(off.style,{top:-r.top+'px',left:-r.left+'px',width:document.documentElement.clientWidth+'px'});vars()};
+ new MutationObserver(put).observe(pop,{attributes:true,attributeFilter:['hidden','style']});
+ new ResizeObserver(put).observe(pop);addEventListener('resize',put);
+ new MutationObserver(vars).observe(sky,{attributes:true,attributeFilter:['style']});}
 /* which pollsters: the model re-run in the browser on the ticked houses' polls alone (the site's pollster
    menu, pv-agg.js pmAgg), at the build's settings, read week by week; the band is the smoother's, carried
    to the shares by the delta method. Every house ticked is every house: the published figures. */
@@ -1943,10 +1976,12 @@ function subsetWeekly(houses){
   return out.from==null?null:out;
 }
 if(!DATA.pm||!window.AP||!window.AP.pmEngine)pvBtn.closest('.pick').hidden=true;
-filterSelect({trigger:pvBtn,popup:pvPop,textElement:pvName,label:"Pollsters",multiple:true,
+const pvMenu=filterSelect({trigger:pvBtn,popup:pvPop,textElement:pvName,label:"Pollsters",multiple:true,
   options:()=>[{label:"all pollsters",value:"",data:{h:""}},...(DATA.pvHouses||[]).map(h=>({label:h,value:h,data:{h:h}}))],
   selected:()=>PVSEL,
   summary:()=>{const n=PVSEL.size;return !n||n===(DATA.pvHouses||[]).length?"all pollsters":[...PVSEL].join(", ")},
+  /* several houses named run off a phone's line; their count takes their place */
+  summaryShort:()=>{const n=PVSEL.size;return n>1&&n<(DATA.pvHouses||[]).length?n+" pollsters":""},
   onPick:h=>{
     if(!h)PVSEL.clear();else if(PVSEL.has(h))PVSEL.delete(h);else PVSEL.add(h);
     if(PVSEL.size===(DATA.pvHouses||[]).length)PVSEL.clear();
@@ -1959,7 +1994,7 @@ function applyPv(){
   pvCounted();
   $$('button[data-h]',pvPop).forEach(b=>{if(b.dataset.h)b.setAttribute('aria-selected',String(PVSEL.has(b.dataset.h)))});
   const n=PVSEL.size,all=(DATA.pvHouses||[]).length;
-  pvName.textContent=!n||n===all?'all pollsters':[...PVSEL].join(", ");
+  pvMenu.refresh();
   grpSel.disabled=!!n;
   if(n&&!inCur(WIN))WIN={kind:'term',year:CUR.year};
   SUBW=n?subsetWeekly([...PVSEL]):null;
@@ -2136,7 +2171,7 @@ addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
-  const t=$('#tsky');if(t){t.style.animationName='none';void t.offsetHeight;t.style.animationName=''}onScroll()}).observe(document.body)}
+  $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());

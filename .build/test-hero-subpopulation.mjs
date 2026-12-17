@@ -50,7 +50,7 @@ try {
       assert.ok(state.inChartPane, `${width}px: this is the chart pane's own subgroup selector`);
       assert.ok(state.selectorWidth > 0 && state.fits, `${width}px: ${group || "all voters"} is visible and fits within the chart pane (${JSON.stringify(state)})`);
       assert.ok(state.overflow <= 0, `${width}px: no horizontal document overflow (${state.overflow})`);
-      assert.equal(state.label, (group || "all voters").toLowerCase(), `${width}px: selector label updates to ${group || "all voters"}`);
+      assert.equal(state.label, { Retired: "retirees", "Lower earners (bottom 50%)": "lower-income earners (bottom 50%)", "": "all voters" }[group], `${width}px: selector label updates to ${group || "all voters"}`);
     }
     await page.close();
   }

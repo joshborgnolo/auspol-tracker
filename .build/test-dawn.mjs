@@ -858,7 +858,17 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(primaryHtml.indexOf("data-measured") > primaryHtml.indexOf('id="votes-fig"'), "the primary inference toggle sits beneath its chart");
   ok(html.includes('label:"all pollsters"'), "the first pollster menu option uses lowercase all pollsters");
   ok(html.includes('<option value="">all voters</option>') && !html.includes('<option value="">All voters</option>'), "the all-voters option is sentence case");
-  ok(html.includes('value="${esc(gl)}">${esc(dawnOptionLabel(gl))}</option>'), "menu labels are formatted separately from canonical option values");
+  ok(html.includes('<option value="${esc(g)}"${sh?` data-short="${esc(sh)}"`:\'\'}>${esc(grpName(g))}</option>'), "menu labels are formatted separately from canonical option values");
+  {
+    const words = vm.runInNewContext(html.slice(html.indexOf("const dawnOptionLabel="), html.indexOf("const grpHeroSel=")) + ";({grpName,GRP_WORDS,GRP_HEADS})", { esc: (s) => s });
+    eq(["Gen Z", "55+", "Own outright", "Inner metro", "Full time", "Year 12 or less", "Vic", "English only", "Lower earners (bottom 50%)", "Higher earners (top 15%)", "Men"].map(words.grpName).join("|"),
+      "Gen Zers|over-55s|outright homeowners|inner-metro voters|full-time workers|voters educated to Year 12 or below|Victorians|voters who speak only English at home|lower-income earners (bottom 50%)|higher-income earners (top 15%)|men",
+      "subpopulation menus use the owner's names, read after Among");
+    ok(Object.values(words.GRP_WORDS).every(([name, short]) => !short || short.length < name.length), "every short form is shorter than its name");
+    eq(words.GRP_HEADS["Seat type"] + "|" + words.GRP_HEADS["Work status"], "Geography / urbanity|Employment", "the menus' categories are the owner's");
+  }
+  ok(html.includes('<optgroup label="Overall"><option value="">all voters</option></optgroup>'), "all voters sits under Overall");
+  ok(html.includes('summaryShort:()=>') && html.includes('short = (cfg.summaryShort ? cfg.summaryShort(shown) : o.short) || "";'), "a closed menu that overflows its line shows the short form");
   ok(html.includes('<span data-party="alp" style="color:var(--alp)">Labor</span>') && html.includes('against <span data-party="${RIV}" style="color:var(--${RIV})">${RIV===\'lnp\'?\'the \':\'\'}${FNAME[RIV]}</span>'), "the Sankey margin colours 'the Coalition' as one party label");
   ok(html.includes("color:var(--${lead>0?'alp':RIV})") && html.includes("header.style.color='var(--mute)'"), "the signed lead follows the winner, with the other connecting words neutral");
   ok(indexed(html), "the front page: indexed under its own address");

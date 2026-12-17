@@ -1,7 +1,7 @@
 function nativeOptions(select) {
   return [...select.children].flatMap(e => {
-    if (e.tagName === "OPTGROUP") return [...e.children].map(o => ({ value: o.value, label: o.textContent, group: e.label, disabled: o.disabled }));
-    return [{ value: e.value, label: e.textContent, disabled: e.disabled }];
+    if (e.tagName === "OPTGROUP") return [...e.children].map(o => ({ value: o.value, label: o.textContent, short: o.dataset.short, group: e.label, disabled: o.disabled }));
+    return [{ value: e.value, label: e.textContent, short: e.dataset.short, disabled: e.disabled }];
   });
 }
 
@@ -16,7 +16,7 @@ export function filterSelect(cfg) {
   const labelFor = cfg.label || (select && select.getAttribute("aria-label")) || "Filter";
   const selected = cfg.selected || (() => select.value);
   const optionsOf = cfg.options || (() => nativeOptions(select));
-  let shown = [], active = 0;
+  let shown = [], active = 0, full = "", short = "";
   if (!cfg.trigger) { trigger.type = "button"; root.appendChild(trigger); }
   if (select) select.hidden = true;
   let text = trigger.querySelector(".fd-text");
@@ -47,7 +47,12 @@ export function filterSelect(cfg) {
   function refresh() {
     shown = optionsOf() || [];
     if (cfg.disabled) { trigger.disabled = !!cfg.disabled(); if (trigger.disabled) close(false); }
-    if (!trigger.disabled) text.textContent = cfg.summary ? cfg.summary(shown) : ((shown.find(o => valueChosen(o.value)) || shown[0] || {}).label || "");
+    if (!trigger.disabled) {
+      const o = shown.find(o => valueChosen(o.value)) || shown[0] || {};
+      full = cfg.summary ? cfg.summary(shown) : (o.label || "");
+      short = (cfg.summaryShort ? cfg.summaryShort(shown) : o.short) || "";
+      fit();
+    }
     if (pop.hidden) return;
     pop.replaceChildren();
     let lastGroup;
@@ -68,6 +73,13 @@ export function filterSelect(cfg) {
       });
       pop.appendChild(b);
     });
+  }
+  /* a closed menu whose line can't hold its choice's name shows the short form, where the option has one */
+  function fit() {
+    text.textContent = full;
+    if (!short || short === full) return;
+    const bound = (cfg.bound || root.parentElement || root).getBoundingClientRect(), r = root.getBoundingClientRect();
+    if (text.scrollWidth > text.clientWidth + 1 || trigger.scrollWidth > trigger.clientWidth + 1 || (r.width && r.right > bound.right + 0.5)) text.textContent = short;
   }
   function place() {
     if (cfg.fixedToViewport) {
@@ -108,6 +120,8 @@ export function filterSelect(cfg) {
     select.addEventListener("change", refresh);
     if (typeof MutationObserver !== "undefined") new MutationObserver(refresh).observe(select, { childList: true, attributes: true, attributeFilter: ["disabled"] });
   }
+  if (typeof addEventListener === "function") addEventListener("resize", () => { if (short) fit(); });
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (short) fit(); });
   refresh();
-  return { trigger, popup: pop, refresh, close };
+  return { trigger, popup: pop, refresh, close, fit };
 }

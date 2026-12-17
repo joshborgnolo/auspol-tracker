@@ -264,8 +264,16 @@ svg .el{font-size:12px;fill:var(--ink2)}
 .now-title-row h2{margin:0}
 .now-title-row .hero-voters{min-width:0;margin-left:auto;font:500 13.5px/1 var(--sans);color:var(--ink2)}
 .now-title-row .hero-voters .pl{white-space:nowrap}
-.hero-voters .fd-pop{background:var(--bg);border:0;box-shadow:none;color:var(--ink)}
-.hero-voters .fd-opt,.hero-voters .fd-group{color:inherit}
+.hero-voters .fd-pop{background:none;border:0;box-shadow:none;color:#f6f4ff}
+.hero-voters .fd-opt{color:inherit}
+.hero-voters .fd-group{color:rgb(238 238 255/.62)}
+/* the list's ground is the bar's trick again: a copy of the sky, clipped to the list and slid with the scroll,
+   so over the hero the list is the sky (the figures behind it hidden), and past it the menu's night */
+.hv-twin{position:fixed;z-index:29;top:0;left:0;width:0;height:0;overflow:hidden;border-radius:16px;pointer-events:none;background:#0b1433;opacity:0}
+.hv-twin.on{opacity:1}
+.hv-off{position:absolute;top:0;left:0}
+/* a hairline over the copy (not a border, which would shift the copy off the hero's sky by its width) */
+.hv-twin::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(255 255 255/.2)}
 .hero-voters .fd-opt:hover,.hero-voters .fd-opt:focus-visible{background:rgb(243 240 255/.10)}
 .hero-voters .fd-opt[aria-selected="true"]{background:rgb(243 240 255/.16)}
 .now-title-row .hero-voters .fd-trigger{display:inline-flex;align-items:center;min-height:28px;gap:5px;max-width:100%;padding:0;border:0;background:none;color:rgb(238 238 255/.72);font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -620,6 +628,7 @@ function drawSky(){
   }
   // the bar's copy of the sky
   const tc=$('#twin-cv');tc.width=skyCv.width;tc.height=skyCv.height;tc.style.width=W+'px';tc.style.height=H+'px';tc.getContext('2d').drawImage(skyCv,0,0);
+  const hc=$('#hv-cv');hc.width=skyCv.width;hc.height=skyCv.height;hc.style.width=W+'px';hc.style.height=H+'px';hc.getContext('2d').drawImage(skyCv,0,0);
 }
 new ResizeObserver(drawSky).observe(hero);
 const SC={
@@ -667,9 +676,9 @@ function paintCycle(f){
 {const N=256,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data;
  let g=99;const r=()=>(g=g*16807%2147483647)/2147483647;
  for(let i=0;i<d.length;i+=4){let u=0;while(!u)u=r();const n=Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*r());const v=n>0?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.min(255,Math.abs(n)*(n>0?26:34))}
- x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;}
+ x.putImageData(im,0,0);const u=`url(${c.toDataURL()})`;$('#grain').style.backgroundImage=u;$('#twin-grain').style.backgroundImage=u;$('#hv-grain').style.backgroundImage=u;}
 /* browsers without scroll timelines slide the bar's sky from the scroll event */
-if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const ts=$('#tsky'),f=()=>{ts.style.transform=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
+if(!(window.CSS&&CSS.supports('animation-timeline','scroll()'))){const f=()=>{const t=`translateY(${-Math.min(Math.max(scrollY,0),hero.offsetHeight)}px)`;$$('.tsky').forEach(e=>e.style.transform=t)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}
 addEventListener('resize',paintNow);
 paintNow();setInterval(paintNow,60000);
 
@@ -701,7 +710,7 @@ addEventListener('resize',onScroll);
 onScroll();tintTop(nav.classList.contains('over'));
 /* a page that grows after it opens can leave the copy's slide stale part-way, so start it afresh then */
 {let tall=0;new ResizeObserver(()=>{const h=document.body.offsetHeight;if(h===tall)return;tall=h;
-  const t=$('#tsky');if(t){t.style.animationName='none';void t.offsetHeight;t.style.animationName=''}onScroll()}).observe(document.body)}
+  $$('.tsky').forEach(t=>{t.style.animationName='none';void t.offsetHeight;t.style.animationName=''});onScroll()}).observe(document.body)}
 function openMenu(){clearPageNumber();menuOpen=true;menu.hidden=false;root.classList.add('menu-on');burger.setAttribute('aria-expanded','true');root.style.overflow='hidden';onScroll();const f=$('a',menu);if(f)f.focus({preventScroll:true})}
 function closeMenu(){clearPageNumber();if(!menuOpen)return;menuOpen=false;menu.hidden=true;root.classList.remove('menu-on');burger.setAttribute('aria-expanded','false');root.style.overflow='';onScroll()}
 burger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
