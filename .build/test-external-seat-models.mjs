@@ -119,6 +119,14 @@ assert.equal(poliwaveProjection.summary.hasMajority, false);
 assert.equal(poliwaveProjection.summary.shortOfMajority, 9);
 assert.equal(poliwaveProjection.summary.anyMajorityPct, 62.25);
 
+const codeOnlyFixture = structuredClone(apiFixture);
+delete codeOnlyFixture.projection.parties[2].name;
+delete codeOnlyFixture.projection.parties[3].name;
+const codeOnlyProjection = readPoliwaveProjection(codeOnlyFixture);
+assert.equal(codeOnlyProjection.statistics[0].parties[2].label, "ONP");
+assert.equal(codeOnlyProjection.statistics[0].parties[2].seats, 31);
+assert.equal(codeOnlyProjection.statistics[1].parties[3].seats, 4.5);
+
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
 assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);

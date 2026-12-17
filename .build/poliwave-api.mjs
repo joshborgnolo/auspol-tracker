@@ -19,7 +19,7 @@ export function readPoliwaveProjection(payload) {
   if (!Array.isArray(projection.parties) || projection.parties.length === 0) throw new Error("Poliwave: parties array missing or empty");
 
   const rows = projection.parties.map((party, index) => {
-    const label = party.name || party.shortName || party.label || party.party;
+    const label = party.code || party.name || party.shortName || party.label || party.party;
     if (typeof label !== "string" || !label.trim()) {
       const fields = party && typeof party === "object" ? Object.keys(party).join(", ") : `type=${typeof party}`;
       throw new Error(`Poliwave: party ${index + 1} has no name; available fields: ${fields}`);

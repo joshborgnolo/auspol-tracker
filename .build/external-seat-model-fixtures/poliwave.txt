@@ -38,6 +38,7 @@
         "seatsHigh": 54
       },
       {
+        "code": "ONP",
         "name": "One Nation",
         "seats": 31,
         "change": 31,
@@ -47,6 +48,7 @@
         "seatsHigh": 40
       },
       {
+        "code": "GRN",
         "name": "Greens",
         "seats": 5,
         "change": 1,
