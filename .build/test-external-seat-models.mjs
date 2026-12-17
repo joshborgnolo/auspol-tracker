@@ -149,6 +149,17 @@ assert.deepEqual(
 assert.equal(coalitionProjection.statistics[0].parties[1].votePct, 20);
 assert.equal(coalitionProjection.statistics[1].parties[2].votePct, 3);
 
+const tealFixture = structuredClone(apiFixture);
+tealFixture.projection.parties.at(-1).seats -= 1;
+tealFixture.projection.parties.at(-1).seatsMean -= 0.5;
+tealFixture.projection.parties.push({ code: "I-TEAL", seats: 1, change: 1, votePct: 2, seatsMean: 0.5, seatsLow: 1, seatsHigh: 1 });
+const tealProjection = readPoliwaveProjection(tealFixture);
+const tealRow = tealProjection.statistics[0].parties.find((p) => p.canonical === "IND");
+assert.equal(tealRow.label, "I-TEAL");
+assert.equal(tealRow.canonical, "IND");
+assert.equal(tealRow.seats, 1);
+assert.deepEqual(tealRow.range, [1, 1]);
+
 const incompleteRange = structuredClone(apiFixture);
 incompleteRange.projection.parties[0].seatsLow = null;
 assert.throws(() => readPoliwaveProjection(incompleteRange), /incomplete range/);
