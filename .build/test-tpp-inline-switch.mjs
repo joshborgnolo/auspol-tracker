@@ -155,8 +155,8 @@ try {
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Coalition, the Greens, and others";
-    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus`, "the heading introduces its separate contest-and-invert control row");
-    assert.equal(s.labelledBy, "flow-pop-h flow-pop-contest", "the dialog's accessible title still includes the contest switch");
+    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
+    assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, name, "the panel switch names only the current rival");
     assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
     assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");

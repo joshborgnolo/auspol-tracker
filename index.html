@@ -649,8 +649,8 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
     <header class="hd">
       <h2 id="flows-h">Two-party preferred</h2>
       <p class="dek" id="flow-dek"><span id="flow-dek-t">% of the vote received by Labor versus the Coalition after preferences are distributed under</span> <button type="button" class="flow-edit" id="flow-edit" aria-expanded="false" aria-controls="flow-pop" aria-haspopup="dialog">preference-flow assumptions</button></p>
-      <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h flow-pop-contest" hidden>
-        <div class="fp-top"><h3 id="flow-pop-h">Share of preferences from <span id="flow-pop-sources">the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span></span> reaching <span data-party="alp">Labor</span> versus</h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
+      <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden>
+        <div class="fp-top"><h3 id="flow-pop-h">Share of preferences from <span id="flow-pop-sources">the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span></span> reaching <span id="flow-recipient" data-party="alp">Labor</span> versus <span id="flow-other" data-party="lnp">the Coalition</span></h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
         <div class="fp-contest-row"><button type="button" class="fp-contest" id="flow-pop-contest" role="switch" aria-checked="false" aria-label="Labor versus the Coalition" data-r="lnp"><span data-flow-contest-name>the Coalition</span> <span aria-hidden="true">⇄</span></button><button type="button" class="fp-invert" id="flow-invert">Invert flows</button></div>
         <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
         <div id="flow-rows"></div>
@@ -3000,8 +3000,9 @@ flowNote();flowSrc();paintKeys();tppSrc();
 /* ---------- the reader's own preference flows ---------- */
 const fpBtn=$('#flow-edit'),fpPop=$('#flow-pop'),fpRows=$('#flow-rows');
 const FP_LAB={grn:'Greens',on:'One Nation',oth:'Others',lnp:'Coalition'};
+const INVERT={lnp:false,on:false};
 const pct=x=>Math.round(x*1000)/10;
-const fpDef=(c,k)=>c==='lnp'?'Counted at the 2025 election: '+pct(FDEF.lnp[k])+'%':'Site’s estimate: '+pct(FDEF.on[k])+'% (±'+pct(DATA.flows.onBand[k])+')';
+const fpDef=(c,k,inverted)=>{const v=inverted?1-FDEF[c][k]:FDEF[c][k];return c==='lnp'?'Counted at the 2025 election: '+pct(v)+'%':'Site’s estimate: '+pct(v)+'% (±'+pct(DATA.flows.onBand[k])+')'};
 let fpURL=0,fpRAF=0;
 function flowsChanged(){
   setFlows();
@@ -3011,7 +3012,10 @@ function flowsChanged(){
 function paintMine(){const any=!!(MINE.lnp||MINE.on);$('#flow-mine').hidden=!any;$('#tpp-mine').hidden=!any}
 function flowPanel(){
   if(fpPop.hidden)return;
-  const c=RIV,F=FLOWS[c],label=c==='lnp'?'the Coalition':'One Nation',button=$('#flow-pop-contest');
+  const c=RIV,F=FLOWS[c],label=c==='lnp'?'the Coalition':'One Nation',inverted=INVERT[c],recipient=inverted?label:'Labor',button=$('#flow-pop-contest');
+  const recEl=$('#flow-recipient'),otherEl=$('#flow-other');
+  recEl.dataset.party=inverted?c:'alp';recEl.textContent=recipient;
+  otherEl.dataset.party=inverted?'alp':c;otherEl.textContent=inverted?'Labor':label;
   button.dataset.r=c;
   button.setAttribute('aria-checked',String(c==='on'));
   button.setAttribute('aria-label','Labor versus '+label);
@@ -3019,15 +3023,15 @@ function flowPanel(){
   $('#flow-pop-sources').innerHTML=c==='lnp'
     ?'the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span>'
     :'the <span data-party="lnp">Coalition</span>, the <span data-party="grn">Greens</span>, and <span data-party="oth">others</span>';
-  fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
-    return `<div class="fp-row" data-k="${k}" data-party="${k}"><span class="fp-n"><input type="number" id="${id}" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to Labor, percent"><span aria-hidden="true">%</span></span><label for="${id}">${FP_LAB[k]}</label><span class="fp-def">${fpDef(c,k)}</span></div>`}).join('');
-  $('#flow-pop-note').textContent=c==='lnp'?'Against the Coalition: where the Greens’, One Nation’s and others’ preferences end up.':'Against One Nation: where the Coalition’s, the Greens’ and others’ preferences end up. No federal election has counted this pair.';
+  fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(inverted?1-F[k]:F[k]),id='fp-'+c+'-'+k;
+    return `<div class="fp-row" data-k="${k}" data-party="${k}"><span class="fp-n"><input type="number" id="${id}" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to ${recipient}, percent"><span aria-hidden="true">%</span></span><label for="${id}">${FP_LAB[k]}</label><span class="fp-def">${fpDef(c,k,inverted)}</span></div>`}).join('');
+  $('#flow-pop-note').textContent=(inverted?'Against Labor: where ':'Against '+label+': where ')+(c==='lnp'?'the Greens’, One Nation’s and others’ preferences end up.':'the Coalition’s, the Greens’ and others’ preferences end up. No federal election has counted this pair.');
 }
 fpRows.addEventListener('input',e=>{
   const row=e.target.closest('.fp-row');if(!row)return;
   let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;v=Math.max(0,Math.min(100,v));
   const k=row.dataset.k,c=RIV;
-  MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
+  MINE[c]=fcClean(c,{...FLOWS[c],[k]:INVERT[c]?1-v/100:v/100},FDEF);
   flowsChanged();
 });
 function openFlows(){fpPop.hidden=false;fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=number]');if(r)r.focus()}
@@ -3037,11 +3041,11 @@ $('#flow-pop-x').addEventListener('click',()=>closeFlows(true));
 $('#flow-pop-done').addEventListener('click',()=>closeFlows(true));
 $('#flow-pop-contest').addEventListener('click',()=>setRiv(RIV==='lnp'?'on':'lnp'));
 $('#flow-invert').addEventListener('click',()=>{
-  const c=RIV,mine={};for(const k of FC_ORDER[c])mine[k]=1-FLOWS[c][k];
+  const c=RIV,mine={};INVERT[c]=!INVERT[c];for(const k of FC_ORDER[c])mine[k]=1-FLOWS[c][k];
   MINE[c]=fcClean(c,mine,FDEF);flowsChanged();flowPanel();
 });
 document.addEventListener('click',e=>{
-  if(e.target.closest('[data-flow-reset]')){MINE={lnp:null,on:null};flowsChanged();flowPanel();return}
+  if(e.target.closest('[data-flow-reset]')){MINE={lnp:null,on:null};INVERT.lnp=INVERT.on=false;flowsChanged();flowPanel();return}
   if(!fpPop.hidden&&!fpPop.contains(e.target)&&e.target!==fpBtn)closeFlows(false);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fpPop.hidden){e.preventDefault();closeFlows(true)}});
