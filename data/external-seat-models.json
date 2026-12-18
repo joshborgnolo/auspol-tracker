@@ -5714,128 +5714,1708 @@
         }
       ],
       "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "76-to-win",
+      "model": "poll-average",
+      "publishedAt": "2026-12-18T13:06:56.546Z",
+      "inputThrough": "2026-12-15",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://76towin.com.au/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 56
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 49,
+              "components": [
+                {
+                  "label": "Liberal",
+                  "seats": 40
+                },
+                {
+                  "label": "Nationals",
+                  "seats": 9
+                }
+              ]
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 29
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 6
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 8
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 2
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "method": "publisher-engine",
+        "scenario": "next / polls",
+        "base": "https://76towin.com.au/data/swing.json?v=6",
+        "engine": "https://76towin.com.au/js/swing.js?v=18",
+        "polls": "https://76towin.com.au/api/polls"
+      }
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "aef-nowcast",
+      "model": "nowcast",
+      "publishedAt": "2026-12-18 01:01:09 because of: Essential",
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.aeforecasts.com/forecast/2028fed/nowcast/",
+      "statistics": [
+        {
+          "type": "interval",
+          "parties": [
+            {
+              "label": "ALP",
+              "canonical": "ALP",
+              "seats": 59,
+              "range": [
+                37,
+                78
+              ]
+            },
+            {
+              "label": "L–NC",
+              "canonical": "LNP",
+              "seats": 43,
+              "range": [
+                23,
+                64
+              ]
+            },
+            {
+              "label": "ON",
+              "canonical": "ONP",
+              "seats": 33,
+              "range": [
+                12,
+                60
+              ]
+            },
+            {
+              "label": "IND",
+              "canonical": "IND",
+              "seats": 8,
+              "range": [
+                3,
+                14
+              ]
+            },
+            {
+              "label": "GRN",
+              "canonical": "GRN",
+              "seats": 4,
+              "range": [
+                1,
+                9
+              ]
+            },
+            {
+              "label": "KAP",
+              "canonical": "KAP",
+              "seats": 1,
+              "range": [
+                0,
+                1
+              ]
+            },
+            {
+              "label": "CA",
+              "canonical": "CA",
+              "seats": 1,
+              "range": [
+                0,
+                1
+              ]
+            },
+            {
+              "label": "???",
+              "canonical": "OTH",
+              "seats": 0,
+              "range": [
+                0,
+                0
+              ]
+            },
+            {
+              "label": "UAP",
+              "canonical": "UAP",
+              "seats": 0,
+              "range": [
+                0,
+                0
+              ]
+            }
+          ],
+          "sum": 149,
+          "expectedTotal": 150,
+          "partial": true
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "aef-regular",
+      "model": "regular",
+      "publishedAt": "2026-12-18 01:01:06 because of: Essential",
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.aeforecasts.com/forecast/2028fed/regular/",
+      "statistics": [
+        {
+          "type": "interval",
+          "parties": [
+            {
+              "label": "ALP",
+              "canonical": "ALP",
+              "seats": 65,
+              "range": [
+                30,
+                92
+              ]
+            },
+            {
+              "label": "L–NC",
+              "canonical": "LNP",
+              "seats": 46,
+              "range": [
+                14,
+                76
+              ]
+            },
+            {
+              "label": "ON",
+              "canonical": "ONP",
+              "seats": 16,
+              "range": [
+                1,
+                73
+              ]
+            },
+            {
+              "label": "IND",
+              "canonical": "IND",
+              "seats": 9,
+              "range": [
+                3,
+                23
+              ]
+            },
+            {
+              "label": "GRN",
+              "canonical": "GRN",
+              "seats": 4,
+              "range": [
+                0,
+                11
+              ]
+            },
+            {
+              "label": "KAP",
+              "canonical": "KAP",
+              "seats": 1,
+              "range": [
+                0,
+                1
+              ]
+            },
+            {
+              "label": "CA",
+              "canonical": "CA",
+              "seats": 1,
+              "range": [
+                0,
+                1
+              ]
+            },
+            {
+              "label": "???",
+              "canonical": "OTH",
+              "seats": 0,
+              "range": [
+                0,
+                4
+              ]
+            },
+            {
+              "label": "UAP",
+              "canonical": "UAP",
+              "seats": 0,
+              "range": [
+                0,
+                0
+              ]
+            }
+          ],
+          "sum": 142,
+          "expectedTotal": 150,
+          "partial": true
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "auspoll-au",
+      "model": "held-today",
+      "publishedAt": "27 November 2026, 11:16pm",
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://auspoll.au/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 84
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 30
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 23
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 1
+            },
+            {
+              "label": "IND+CA+KAP",
+              "canonical": "XBK",
+              "seats": 11
+            }
+          ],
+          "sum": 149,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "australian-polls",
+      "model": "held-today",
+      "publishedAt": null,
+      "inputThrough": "15 Dec 2026",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://australianpolls.com/federal/today/",
+      "statistics": [
+        {
+          "type": "estimate",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 69,
+              "range": [
+                61,
+                76
+              ]
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 20,
+              "range": [
+                12,
+                34
+              ]
+            },
+            {
+              "label": "Independents & others",
+              "canonical": "XOTH",
+              "seats": 7,
+              "range": [
+                5,
+                10
+              ]
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 5,
+              "range": [
+                2,
+                6
+              ]
+            },
+            {
+              "label": "Liberal–National Coalition",
+              "canonical": "LNP",
+              "seats": 49,
+              "components": [
+                {
+                  "label": "Liberal / LNP",
+                  "seats": 42,
+                  "range": [
+                    29,
+                    51
+                  ]
+                },
+                {
+                  "label": "Nationals",
+                  "seats": 7,
+                  "range": [
+                    4,
+                    12
+                  ]
+                }
+              ],
+              "range": [
+                33,
+                63
+              ]
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "canberra-projector",
+      "model": "weighted-poll-average",
+      "publishedAt": null,
+      "inputThrough": "2026-12-01",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://projector-series.neocities.org/australia-election-projector",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 66
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 49
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 17
+            },
+            {
+              "label": "Independent / crossbench",
+              "canonical": "IND",
+              "seats": 9
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 7
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 2
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "civic-ballot",
+      "model": "current-poll-average",
+      "publishedAt": null,
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://civicballot.org/swing",
+      "statistics": [
+        {
+          "type": "scenario",
+          "parties": [
+            {
+              "label": "Labor (ALP)",
+              "canonical": "ALP",
+              "seats": 71
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 66
+            },
+            {
+              "label": "Crossbench",
+              "canonical": "XBK",
+              "seats": 13
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "demosau-mrp",
+      "model": "latest-mrp",
+      "publishedAt": "2026-12-17T05:00",
+      "inputThrough": "2026-12-02",
+      "periodLabel": "2026-12-02",
+      "scenarios": null,
+      "url": "https://demosau.com/",
+      "statistics": [
+        {
+          "type": "centralProjection",
+          "parties": [
+            {
+              "label": "alp",
+              "canonical": "ALP",
+              "seats": 63
+            },
+            {
+              "label": "lnp",
+              "canonical": "LNP",
+              "seats": 58
+            },
+            {
+              "label": "onp",
+              "canonical": "ONP",
+              "seats": 20
+            },
+            {
+              "label": "grn",
+              "canonical": "GRN",
+              "seats": 1
+            },
+            {
+              "label": "oth",
+              "canonical": "OTH",
+              "seats": 8
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": {
+        "committedMRP": true
+      }
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "earth-elects",
+      "model": "current",
+      "publishedAt": "18 Dec",
+      "inputThrough": null,
+      "periodLabel": "18 Dec, 9",
+      "scenarios": null,
+      "url": "https://earthelects.com/australia/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 7
+            },
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 52
+            },
+            {
+              "label": "Independent",
+              "canonical": "IND",
+              "seats": 3
+            },
+            {
+              "label": "Community Strong Australia",
+              "canonical": "CSA",
+              "seats": 1
+            },
+            {
+              "label": "CA",
+              "canonical": "CA",
+              "seats": 1
+            },
+            {
+              "label": "KAP",
+              "canonical": "KAP",
+              "seats": 1
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 56,
+              "components": [
+                {
+                  "label": "Liberal",
+                  "seats": 30
+                },
+                {
+                  "label": "LNP",
+                  "seats": 15
+                },
+                {
+                  "label": "CLP",
+                  "seats": 1
+                },
+                {
+                  "label": "Nationals",
+                  "seats": 10
+                }
+              ]
+            },
+            {
+              "label": "ONP",
+              "canonical": "ONP",
+              "seats": 29
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 0
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "election-enjoyer",
+      "model": "current-polling",
+      "publishedAt": null,
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://electionenjoyer.com/australia/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 58
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 52
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 27
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 5
+            },
+            {
+              "label": "Katter’s Australian Party",
+              "canonical": "KAP",
+              "seats": 1
+            }
+          ],
+          "sum": 143,
+          "expectedTotal": null,
+          "partial": true
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "election-forecast-net",
+      "model": "current",
+      "publishedAt": null,
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.electionforecast.net/au/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 70
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 49
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 9
+            },
+            {
+              "label": "Green",
+              "canonical": "GRN",
+              "seats": 7
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 15
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "global-election-simulator",
+      "model": "current",
+      "publishedAt": null,
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://globalelectionsimulator.com/australia/",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 59
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 44
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 33
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 6
+            },
+            {
+              "label": "Others",
+              "canonical": "OTH",
+              "seats": 8
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "on-the-margins",
+      "model": "weekly",
+      "publishedAt": "3 Dec Most likely Labor-led minority 29.3% Labor 61.1 average seats One Nation-led minority 25% Labor majority 18% Coalition-led minority 15% Forecast · Model your own scenario NSW 2027 Interim · updated 11 Dec Most likely Labor majority 64.6% Labor 47.7 average seats Labor-led minority 31% Coalition-led minority 4% One Nation-led minority 1% Forecast · Model your own scenario Victoria 2026 Final forecast · 27 Nov Most likely Coalition majority 73.0% Coalition 50.1 average seats Coalition-led minority 23% Labor-led minority 2% Deadlock or unclear <1% Forecast · Results Latest analysis All analysis 1 Dec Initial reflections on Victoria and what&#x27;s next 26 Nov How we&#x27;ll judge our Victorian forecast 16 Nov Our Victorian election schedule 14 Nov How to read our forecasts Closest federal seats All 150 Division Favourite Next McEwen VIC One Nation 38% Labor 36% Dunkley VIC One Nation 40% Labor 38% Petrie QLD Coalition 40% One Nation 37% Solomon NT Coalition 41% One Nation 27% Moore WA Coalition 42% Labor 42% Hughes NSW Labor 43% Coalition 39% Paterson NSW One Nation 44% Labor 39% Gilmore NSW Labor 44% Coalition 36% On The Margins Modelling and analysis of Australian elections Methods Sources Glossary About Privacy onthemarginsau@gmail.com Follow",
+      "inputThrough": null,
+      "periodLabel": "Weekly",
+      "scenarios": null,
+      "url": "https://onthemargins.au/",
+      "statistics": [
+        {
+          "type": "average",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 61.1
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 39.2
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 34.7
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 8.5
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 4.8
+            },
+            {
+              "label": "Others",
+              "canonical": "OTH",
+              "seats": 1.7
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        },
+        {
+          "type": "centralCount",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 63
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 39
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 37
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 4
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 5
+            },
+            {
+              "label": "Others",
+              "canonical": "OTH",
+              "seats": 2
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        },
+        {
+          "type": "favoured",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 67
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 40
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 34
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 3
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 4
+            },
+            {
+              "label": "Others",
+              "canonical": "OTH",
+              "seats": 2
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "parl-search",
+      "model": "current-poll-average",
+      "publishedAt": null,
+      "inputThrough": "2026-12-15",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://parlsearch.net/explore/election-whatif?from=average",
+      "statistics": [
+        {
+          "type": "scenario",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 53
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 2
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 7
+            },
+            {
+              "label": "Others",
+              "canonical": "OTH",
+              "seats": 2
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 1
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 85
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "polling-forecast",
+      "model": "nowcast",
+      "publishedAt": null,
+      "inputThrough": "16 December",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.pollingforecast.com/au",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 60
+            },
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 50
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 22
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 10
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 7
+            },
+            {
+              "label": "Centre Alliance",
+              "canonical": "CA",
+              "seats": 1
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "polls-down-under",
+      "model": "2028-work-in-progress",
+      "publishedAt": null,
+      "inputThrough": null,
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://pollsdownunder.com/map/",
+      "statistics": [
+        {
+          "type": "median",
+          "parties": [
+            {
+              "label": "ALP",
+              "canonical": "ALP",
+              "seats": 65,
+              "range": [
+                49,
+                81
+              ]
+            },
+            {
+              "label": "ONP",
+              "canonical": "ONP",
+              "seats": 38,
+              "range": [
+                25,
+                54
+              ]
+            },
+            {
+              "label": "LNP",
+              "canonical": "LNP",
+              "seats": 31,
+              "range": [
+                19,
+                48
+              ]
+            },
+            {
+              "label": "GRN",
+              "canonical": "GRN",
+              "seats": 5,
+              "range": [
+                2,
+                9
+              ]
+            },
+            {
+              "label": "CSA",
+              "canonical": "CSA",
+              "seats": 1,
+              "range": [
+                0,
+                2
+              ]
+            },
+            {
+              "label": "IND",
+              "canonical": "IND",
+              "seats": 4,
+              "range": [
+                0,
+                12
+              ]
+            },
+            {
+              "label": "Centre Alliance",
+              "canonical": "CA",
+              "seats": 1
+            },
+            {
+              "label": "Katter's Australian Party",
+              "canonical": "KAP",
+              "seats": 1
+            }
+          ],
+          "sum": 146,
+          "expectedTotal": 150,
+          "partial": true
+        },
+        {
+          "type": "favoured",
+          "parties": [
+            {
+              "label": "ALP",
+              "canonical": "ALP",
+              "seats": 67
+            },
+            {
+              "label": "ONP",
+              "canonical": "ONP",
+              "seats": 43
+            },
+            {
+              "label": "LNP",
+              "canonical": "LNP",
+              "seats": 30
+            },
+            {
+              "label": "GRN",
+              "canonical": "GRN",
+              "seats": 4
+            },
+            {
+              "label": "CSA",
+              "canonical": "CSA",
+              "seats": 0
+            },
+            {
+              "label": "IND",
+              "canonical": "IND",
+              "seats": 4
+            }
+          ],
+          "sum": 148,
+          "expectedTotal": null,
+          "partial": true
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "redbridge-accent-mrp",
+      "model": "latest-mrp",
+      "publishedAt": "16 December 2026",
+      "inputThrough": "3 December 2026",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.accent-research.com/projects/afr-redbridge-group-and-accent-research-federal-vote-intention-mrp",
+      "statistics": [
+        {
+          "type": "favoured",
+          "parties": [
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 68
+            },
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 49,
+              "range": [
+                36,
+                62
+              ]
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 23,
+              "range": [
+                16,
+                32
+              ]
+            }
+          ],
+          "sum": 140,
+          "expectedTotal": null,
+          "partial": true
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "stephen-oates",
+      "model": "next-federal-election",
+      "publishedAt": "2026-12-14",
+      "inputThrough": "2026-12-14",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://srepho.github.io/predictions/australia-next.html",
+      "statistics": [
+        {
+          "type": "median",
+          "parties": [
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 72,
+              "range": [
+                39,
+                115
+              ]
+            },
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 67,
+              "range": [
+                24,
+                100
+              ]
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 9,
+              "range": [
+                7,
+                10
+              ]
+            },
+            {
+              "label": "Others (KAP, Centre Alliance)",
+              "canonical": "OTH",
+              "seats": 2,
+              "range": [
+                1,
+                2
+              ]
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 1,
+              "range": [
+                0,
+                1
+              ]
+            }
+          ],
+          "sum": 151,
+          "expectedTotal": 150,
+          "partial": false
+        },
+        {
+          "type": "mean",
+          "parties": [
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 74.2
+            },
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 64.7
+            },
+            {
+              "label": "Independents",
+              "canonical": "IND",
+              "seats": 8.5
+            },
+            {
+              "label": "Others (KAP, Centre Alliance)",
+              "canonical": "OTH",
+              "seats": 1.7
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 0.8
+            }
+          ],
+          "sum": 149.9,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "swing-is-on",
+      "model": "current",
+      "publishedAt": null,
+      "inputThrough": "19 Dec 2026",
+      "periodLabel": "19 Dec 2026",
+      "scenarios": null,
+      "url": "https://theswingison.com/fed28",
+      "statistics": [
+        {
+          "type": "average",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 56.9,
+              "range": [
+                45,
+                69
+              ]
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 55.6,
+              "range": [
+                46,
+                65
+              ]
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 23.3,
+              "range": [
+                14,
+                31
+              ]
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 8.7,
+              "range": [
+                4,
+                12
+              ]
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 5.4,
+              "range": [
+                4,
+                7
+              ]
+            }
+          ],
+          "sum": 149.9,
+          "expectedTotal": 150,
+          "partial": false
+        },
+        {
+          "type": "seatLeader",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 64
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 61
+            },
+            {
+              "label": "One Nation",
+              "canonical": "ONP",
+              "seats": 12
+            },
+            {
+              "label": "Other",
+              "canonical": "OTH",
+              "seats": 6
+            },
+            {
+              "label": "Greens",
+              "canonical": "GRN",
+              "seats": 7
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
+    },
+    {
+      "week": "2026-12-14",
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "source": "two-seventy-one",
+      "model": "election-day-forecast",
+      "publishedAt": null,
+      "inputThrough": "14 Dec",
+      "periodLabel": null,
+      "scenarios": null,
+      "url": "https://www.twoseventyone.com/auspol.html",
+      "statistics": [
+        {
+          "type": "projection",
+          "parties": [
+            {
+              "label": "Labor",
+              "canonical": "ALP",
+              "seats": 82
+            },
+            {
+              "label": "Crossbench",
+              "canonical": "XBK",
+              "seats": 13
+            },
+            {
+              "label": "Coalition",
+              "canonical": "LNP",
+              "seats": 55
+            }
+          ],
+          "sum": 150,
+          "expectedTotal": 150,
+          "partial": false
+        }
+      ],
+      "proof": null
     }
   ],
   "health": {
     "swing-is-on": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-19",
+        "ageDays": 0,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "aef-regular": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "publishedAt",
+        "asOf": "2026-12-18",
+        "ageDays": 1,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "aef-nowcast": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "publishedAt",
+        "asOf": "2026-12-18",
+        "ageDays": 1,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "earth-elects": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "publishedAt",
+        "asOf": "2026-12-18",
+        "ageDays": 1,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "poliwave": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
       "lastSuccess": "2026-12-17T18:07:59.487Z",
-      "failures": 1,
+      "failures": 2,
       "error": "Poliwave: POLIWAVE_API_KEY is not configured; authorised API access is required, never a browser-check workaround"
     },
     "auspoll-au": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "publishedAt",
+        "asOf": "2026-11-27",
+        "ageDays": 22,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "global-election-simulator": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "unknown",
+        "basis": null,
+        "asOf": null,
+        "ageDays": null,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "polling-forecast": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-16",
+        "ageDays": 3,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "election-forecast-net": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "unknown",
+        "basis": null,
+        "asOf": null,
+        "ageDays": null,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "on-the-margins": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "publishedAt",
+        "asOf": "2026-12-03",
+        "ageDays": 16,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "australian-polls": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-15",
+        "ageDays": 4,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "polls-down-under": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "unknown",
+        "basis": null,
+        "asOf": null,
+        "ageDays": null,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "two-seventy-one": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-14",
+        "ageDays": 5,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "stephen-oates": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-14",
+        "ageDays": 5,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "the-margin": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
       "lastSuccess": "2026-12-17T18:17:52.661Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "stale",
+        "basis": "inputThrough",
+        "asOf": "2026-06-22",
+        "ageDays": 180,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "76-to-win": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-15",
+        "ageDays": 4,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "election-enjoyer": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "unknown",
+        "basis": null,
+        "asOf": null,
+        "ageDays": null,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "canberra-projector": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-01",
+        "ageDays": 18,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "civic-ballot": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "unknown",
+        "basis": null,
+        "asOf": null,
+        "ageDays": null,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "parl-search": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-15",
+        "ageDays": 4,
+        "maxAgeDays": 45,
+        "checkedAt": "2026-12-19"
+      }
     },
     "six-news": {
       "lastAttempt": "2026-12-16T16:14:41.857Z",
@@ -5850,17 +7430,336 @@
       }
     },
     "demosau-mrp": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-02",
+        "ageDays": 17,
+        "maxAgeDays": 120,
+        "checkedAt": "2026-12-19"
+      }
     },
     "redbridge-accent-mrp": {
-      "lastAttempt": "2026-12-17T18:17:52.661Z",
-      "lastSuccess": "2026-12-17T18:17:52.661Z",
+      "lastAttempt": "2026-12-18T13:07:06.385Z",
+      "lastSuccess": "2026-12-18T13:07:06.385Z",
       "failures": 0,
-      "error": null
+      "error": null,
+      "freshness": {
+        "status": "fresh",
+        "basis": "inputThrough",
+        "asOf": "2026-12-03",
+        "ageDays": 16,
+        "maxAgeDays": 120,
+        "checkedAt": "2026-12-19"
+      }
     }
   },
-  "updatedAt": "2026-12-17T18:17:52.661Z"
+  "updatedAt": "2026-12-18T13:07:06.385Z",
+  "ensembleMedians": [
+    {
+      "day": "2026-12-19",
+      "collectedAt": "2026-12-18T13:07:06.385Z",
+      "unknownFreshness": [
+        "global-election-simulator",
+        "election-forecast-net",
+        "polls-down-under",
+        "election-enjoyer",
+        "civic-ballot"
+      ],
+      "parties": {
+        "ALP": {
+          "seats": 63,
+          "n": 19,
+          "models": [
+            {
+              "source": "swing-is-on",
+              "model": "current",
+              "statistic": "average"
+            },
+            {
+              "source": "aef-regular",
+              "model": "regular",
+              "statistic": "interval"
+            },
+            {
+              "source": "aef-nowcast",
+              "model": "nowcast",
+              "statistic": "interval"
+            },
+            {
+              "source": "earth-elects",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "auspoll-au",
+              "model": "held-today",
+              "statistic": "projection"
+            },
+            {
+              "source": "global-election-simulator",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "polling-forecast",
+              "model": "nowcast",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-forecast-net",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "on-the-margins",
+              "model": "weekly",
+              "statistic": "average"
+            },
+            {
+              "source": "australian-polls",
+              "model": "held-today",
+              "statistic": "estimate"
+            },
+            {
+              "source": "polls-down-under",
+              "model": "2028-work-in-progress",
+              "statistic": "median"
+            },
+            {
+              "source": "two-seventy-one",
+              "model": "election-day-forecast",
+              "statistic": "projection"
+            },
+            {
+              "source": "stephen-oates",
+              "model": "next-federal-election",
+              "statistic": "median"
+            },
+            {
+              "source": "76-to-win",
+              "model": "poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-enjoyer",
+              "model": "current-polling",
+              "statistic": "projection"
+            },
+            {
+              "source": "canberra-projector",
+              "model": "weighted-poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "civic-ballot",
+              "model": "current-poll-average",
+              "statistic": "scenario"
+            },
+            {
+              "source": "parl-search",
+              "model": "current-poll-average",
+              "statistic": "scenario"
+            },
+            {
+              "source": "demosau-mrp",
+              "model": "latest-mrp",
+              "statistic": "centralProjection"
+            }
+          ]
+        },
+        "LNP": {
+          "seats": 49,
+          "n": 19,
+          "models": [
+            {
+              "source": "swing-is-on",
+              "model": "current",
+              "statistic": "average"
+            },
+            {
+              "source": "aef-regular",
+              "model": "regular",
+              "statistic": "interval"
+            },
+            {
+              "source": "aef-nowcast",
+              "model": "nowcast",
+              "statistic": "interval"
+            },
+            {
+              "source": "earth-elects",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "auspoll-au",
+              "model": "held-today",
+              "statistic": "projection"
+            },
+            {
+              "source": "global-election-simulator",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "polling-forecast",
+              "model": "nowcast",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-forecast-net",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "on-the-margins",
+              "model": "weekly",
+              "statistic": "average"
+            },
+            {
+              "source": "australian-polls",
+              "model": "held-today",
+              "statistic": "estimate"
+            },
+            {
+              "source": "polls-down-under",
+              "model": "2028-work-in-progress",
+              "statistic": "median"
+            },
+            {
+              "source": "two-seventy-one",
+              "model": "election-day-forecast",
+              "statistic": "projection"
+            },
+            {
+              "source": "stephen-oates",
+              "model": "next-federal-election",
+              "statistic": "median"
+            },
+            {
+              "source": "76-to-win",
+              "model": "poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-enjoyer",
+              "model": "current-polling",
+              "statistic": "projection"
+            },
+            {
+              "source": "canberra-projector",
+              "model": "weighted-poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "civic-ballot",
+              "model": "current-poll-average",
+              "statistic": "scenario"
+            },
+            {
+              "source": "parl-search",
+              "model": "current-poll-average",
+              "statistic": "scenario"
+            },
+            {
+              "source": "demosau-mrp",
+              "model": "latest-mrp",
+              "statistic": "centralProjection"
+            }
+          ]
+        },
+        "ONP": {
+          "seats": 26.15,
+          "n": 16,
+          "models": [
+            {
+              "source": "swing-is-on",
+              "model": "current",
+              "statistic": "average"
+            },
+            {
+              "source": "aef-regular",
+              "model": "regular",
+              "statistic": "interval"
+            },
+            {
+              "source": "aef-nowcast",
+              "model": "nowcast",
+              "statistic": "interval"
+            },
+            {
+              "source": "earth-elects",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "auspoll-au",
+              "model": "held-today",
+              "statistic": "projection"
+            },
+            {
+              "source": "global-election-simulator",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "polling-forecast",
+              "model": "nowcast",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-forecast-net",
+              "model": "current",
+              "statistic": "projection"
+            },
+            {
+              "source": "on-the-margins",
+              "model": "weekly",
+              "statistic": "average"
+            },
+            {
+              "source": "australian-polls",
+              "model": "held-today",
+              "statistic": "estimate"
+            },
+            {
+              "source": "polls-down-under",
+              "model": "2028-work-in-progress",
+              "statistic": "median"
+            },
+            {
+              "source": "76-to-win",
+              "model": "poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "election-enjoyer",
+              "model": "current-polling",
+              "statistic": "projection"
+            },
+            {
+              "source": "canberra-projector",
+              "model": "weighted-poll-average",
+              "statistic": "projection"
+            },
+            {
+              "source": "parl-search",
+              "model": "current-poll-average",
+              "statistic": "scenario"
+            },
+            {
+              "source": "demosau-mrp",
+              "model": "latest-mrp",
+              "statistic": "centralProjection"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
