@@ -42,8 +42,11 @@
         "onp": 26,
         "pmApp": 33,
         "pmDis": 64,
-        "pmNet": -31
+        "pmNet": -31,
+        "ppm2A": 47,
+        "ppm2O": 53
       },
+      "evidence": "however, after preferences were distributed between the top two leaders, mr taylor maintained a lead of 53 per cent to 47 per cent over Mr Albanese.",
       "missing": [
         "ind",
         "oth",
@@ -58,9 +61,7 @@
         "ppmO",
         "ppm3A",
         "ppm3O",
-        "ppm3H",
-        "ppm2A",
-        "ppm2O"
+        "ppm3H"
       ],
       "verdict": {
         "alp": "quoted",
@@ -84,8 +85,8 @@
         "ppm3A": "not stated",
         "ppm3O": "not stated",
         "ppm3H": "not stated",
-        "ppm2A": "not stated",
-        "ppm2O": "not stated"
+        "ppm2A": "quoted",
+        "ppm2O": "quoted"
       }
     },
     {
@@ -200,12 +201,14 @@
     "ppm3A": 42,
     "ppm3H": 28,
     "ppm3O": 30,
+    "ppm2A": 47,
+    "ppm2O": 53,
     "sample": 1232,
     "undecidedLeaner": 4
   },
   "adjudications": [
     "The Poll Bludger's Taylor 39% satisfied / 42% dissatisfied split was quarantined: the structured Infogram and AAP both report net -4, while The West Australian's Newspoll report gives 39% / 43%. Its Hanson 48% / 48% split reconciles exactly with the previous 45% / 49% and the quoted +3 / -1 movement, so it was retained.",
     "No current-wave static Infogram figures were merged: embed 8b461452-4d45-46fc-8d8f-d1c761a4932e is still the October 26-29 wave.",
-    "No 2PP, forced-choice 2PMP, effective sample or methodology URL was inferred."
+    "No 2PP, effective sample or methodology URL was inferred. The 47–53 forced-choice 2PMP pair was subsequently recovered from the user-supplied publisher sentence above."
   ]
 }

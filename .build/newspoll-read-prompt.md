@@ -40,6 +40,9 @@ leader).
     preferred" (2PMP) contest between the prime minister and opposition
     leader. Its two shares sum to 100 with no uncommitted remainder. Keep
     it distinct from the traditional two-way and the three-way contest.
+    Wording such as "after preferences were distributed between the top two
+    leaders" also identifies this contest when the article does not print
+    "2PMP".
 
 ## Rules
 

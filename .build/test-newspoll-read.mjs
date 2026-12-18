@@ -27,6 +27,7 @@ const paras = [
   "On which party is best to handle the economy, the Coalition rose to 29 per cent.",
   "Pauline Hanson's net rating was minus 15, with 44 per cent satisfied and 51 per cent dissatisfied.",
   "The Newspoll showed Mr Albanese trailing Mr Taylor on both the traditional better prime minister measure and new two prime minister preferred (2PMP) question. Mr Taylor holds a 53 per cent to 47 per cent 2PMP lead over Mr Albanese.",
+  "however, after preferences were distributed between the top two leaders, mr taylor maintained a lead of 53 per cent to 47 per cent over Mr Albanese.",
 ];
 const era = { pm: "Albanese", opp: "Taylor", third: "Hanson" };
 const prev = { alp: 29, onp: 30, grn: 13, ind: 9, lnp: 20 };
@@ -81,6 +82,8 @@ v = read({ ppmA: cite(8, "a 53 per cent to 47 per cent 2PMP lead over Mr Albanes
 eq("the separate 2PMP contest is not filed as traditional preferred PM", [v.ok.ppmA, v.ok.ppmO], [undefined, undefined]);
 v = read({ ppm2A: cite(8, "a 53 per cent to 47 per cent 2PMP lead over Mr Albanese", 47), ppm2O: cite(8, "Mr Taylor holds a 53 per cent to 47 per cent 2PMP lead", 53) });
 eq("2PMP files as its own Albanese–Taylor pair", [v.ok.ppm2A, v.ok.ppm2O], [47, 53]);
+v = read({ ppm2A: cite(9, "47 per cent over Mr Albanese", 47), ppm2O: cite(9, "mr taylor maintained a lead of 53 per cent", 53) });
+eq("preference distribution between the top two leaders is 2PMP without the acronym", [v.ok.ppm2A, v.ok.ppm2O], [47, 53]);
 v = read({ ppm2A: cite(4, "with 42 per cent backing the Labor leader", 42) });
 eq("traditional preferred PM cannot be filed as 2PMP", v.ok.ppm2A, undefined);
 v = verifyReading({ scope: "newspoll", fields: { ppm2A: cite(1, "47 per cent 2PMP lead over Mr Albanese", 47), ppm2O: cite(1, "Mr Taylor holds a 52 per cent", 52) } },

@@ -107,7 +107,7 @@ function lex(field, era) {
   const han = new RegExp(`\\b(${era.third}|one nation leader)\\b`, "i");
   const sat = /satisf|approv|rating|performance|net\b/i;
   const better = /better|preferred|prime minister|\bpm\b|contest|head-to-head|one-on-one/i;
-  const twoPmp = /\b2PMP\b|two prime minister preferred/i;
+  const twoPmp = /\b2PMP\b|two prime minister preferred|preferences (?:were|are) distributed between the top two leaders/i;
   return {
     alp: [/\b(labor|alp|albanese government)\b/i], lnp: [/\b(coalition|liberals?|lnp|nationals)\b/i], grn: [/\bgreens\b/i],
     onp: [/\bone nation\b/i], ind: [/\b(others?|independents?)\b/i], oth: [/\bothers?\b|\bminor\b/i],
@@ -177,7 +177,7 @@ export function verifyReading(reading, paras, prev, era) {
     if (miss) { verdict[f] = `sentence does not name what ${f} measures (${miss})`; continue; }
     if (PRIMARY.has(f) && ISSUE_TALK.test(ctx)) { verdict[f] = "sentence is about issue ratings, not the vote"; continue; }
     if ((f === "ppmA" || f === "ppmO") && /three-way|three way|three-cornered/i.test(ctx)) { verdict[f] = "two-way PPM cited from the three-way contest"; continue; }
-    if ((f === "ppmA" || f === "ppmO") && /\b2PMP\b|two prime minister preferred/i.test(ctx)) { verdict[f] = "traditional PPM cited from the separate 2PMP contest"; continue; }
+    if ((f === "ppmA" || f === "ppmO") && /\b2PMP\b|two prime minister preferred|preferences (?:were|are) distributed between the top two leaders/i.test(ctx)) { verdict[f] = "traditional PPM cited from the separate 2PMP contest"; continue; }
     // the earlier figure is in the quote, or follows from a change the quote
     // states ("fell a point to 29 per cent", "remains at 28"); either way it
     // must be the previous Newspoll's, else the sentence is about some other

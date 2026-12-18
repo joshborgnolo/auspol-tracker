@@ -269,17 +269,23 @@ for (const c of A.cycles) {
 }
 
 // ---- Newspoll's 2PMP is not the traditional preferred-PM chart pair ---------------
+const twoPmpWaves = [
+  { date: "2026-11-19", threeWay: [44, 28, 28], traditional: [41, 42] },
+  { date: "2026-12-10", threeWay: [42, 30, 28], traditional: [39, 44] },
+];
 for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", A.pollsterTable]]) {
-  const p = rows.find((q) => q.pollster === "Newspoll" && q.released === "2026-11-19");
-  /* Latest polls keeps only each house's newest release, so this wave leaves it */
-  if (!p && label === "Latest polls") continue;
-  assert.ok(p, `${label} carries the 19 November Newspoll`);
-  const twoPmp = p.ppmSets.find((s) => s.label === "Two-PM preferred");
-  assert.ok(twoPmp, `${label} names the separate forced-choice contest`);
-  assert.deepEqual([twoPmp.alb, twoPmp.taylor, twoPmp.unc], [47, 53, 0], `${label} reports the article's 53–47 2PMP result`);
-  assert.ok(!p.ppmSets.some((s) => s.alb === 41 && s.taylor === 42), `${label} drops the traditional chart pair from the 2PMP slot`);
-  const three = p.ppmSets.find((s) => s.label == null && s.hanson != null && s.taylor != null);
-  assert.deepEqual([three?.alb, three?.taylor, three?.hanson], [44, 28, 28], `${label} keeps the distinct three-way result`);
+  for (const w of twoPmpWaves) {
+    const p = rows.find((q) => q.pollster === "Newspoll" && q.released === w.date);
+    /* Latest polls keeps only each house's newest release, so older waves leave it */
+    if (!p && label === "Latest polls") continue;
+    assert.ok(p, `${label} carries the ${w.date} Newspoll`);
+    const twoPmp = p.ppmSets.find((s) => s.label === "Two-PM preferred");
+    assert.ok(twoPmp, `${label} ${w.date} names the separate forced-choice contest`);
+    assert.deepEqual([twoPmp.alb, twoPmp.taylor, twoPmp.unc], [47, 53, 0], `${label} ${w.date} reports the article's 53–47 2PMP result`);
+    assert.ok(!p.ppmSets.some((s) => s.alb === w.traditional[0] && s.taylor === w.traditional[1]), `${label} ${w.date} drops the traditional chart pair from the 2PMP slot`);
+    const three = p.ppmSets.find((s) => s.label == null && s.hanson != null && s.taylor != null);
+    assert.deepEqual([three?.alb, three?.taylor, three?.hanson], w.threeWay, `${label} ${w.date} keeps the distinct three-way result`);
+  }
 }
 {
   const src = read(path.join(".build", "newtracker", "assets", "rd-allpolls.jsx"));
