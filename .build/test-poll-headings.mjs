@@ -25,6 +25,14 @@ try {
       await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=${facet}`, { waitUntil: "networkidle0" });
       await page.waitForFunction(wanted => document.body.dataset.f === wanted, {}, facet);
       if (["primary", "demographics", "seats"].includes(facet)) await page.$eval("#intervals", el => { if (!el.checked) el.click(); });
+      if (facet === "demographics") {
+        const centres = await page.$$eval("#list .poll td.value", cells => cells.filter(cell => cell.querySelector(".number")).map(cell => {
+          const c = cell.getBoundingClientRect(), n = cell.querySelector(".number").getBoundingClientRect();
+          return { align: getComputedStyle(cell).textAlign, offset: Math.abs((c.left + c.right) / 2 - (n.left + n.right) / 2) };
+        }));
+        assert.ok(centres.length > 0, `${width}px Demographics: figures are present for the centre check`);
+        assert.ok(centres.every(c => c.align === "center" && c.offset < 0.75), `${width}px Demographics: every figure box is centred inside its column`);
+      }
       const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis em", els =>
         els.filter(el => el.getClientRects().length).map(el => ({ text: el.textContent, align: getComputedStyle(el).textAlign })));
       assert.ok(notes.length > 0, `${width}px ${facet}: annotations are present for the alignment check`);
