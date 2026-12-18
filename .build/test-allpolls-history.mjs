@@ -390,7 +390,10 @@ try {
   assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => {
     if (!/^published /.test(e.textContent)) return true;
     const dashes = [...e.closest(".readout.tp-pair").children].filter((x) => x.classList.contains("tp-dash"));
-    return dashes.length === 2 && dashes.every((d) => {
+    const ink = document.createRange();
+    ink.selectNodeContents(e);
+    const gap = dashes[1].getBoundingClientRect().left - ink.getBoundingClientRect().right;
+    return dashes.length === 2 && gap < 0.75 && dashes.every((d) => {
       const a = dashes[0].getBoundingClientRect(), b = d.getBoundingClientRect();
       return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
     });
