@@ -1144,7 +1144,9 @@ function refillSplitOptions(){
 }
 refillSplitOptions();smallSplit.addEventListener('change',refillSplitOptions);
 function houses(rows){const c=new Map();rows.forEach(p=>c.set(p.h,(c.get(p.h)||0)+1));return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))}
-function fillHouses(){const fa=FACETS[F],rows=fa.rows(),cur=sel.value;sel.innerHTML=`<option value="">all pollsters</option>`+houses(rows).map(([h])=>`<option value="${esc(h)}">${esc(houseName(h))}</option>`).join('');sel.value=houses(rows).some(([h])=>h===cur)?cur:''}
+function fillHouses(){const rows=FACETS[F].rows(),cur=sel.value,list=houses(rows);
+  if(cur&&!list.some(([h])=>h===cur))list.push([cur,0]);
+  sel.innerHTML=`<option value="">all pollsters</option>`+list.map(([h])=>`<option value="${esc(h)}">${esc(houseName(h))}</option>`).join('');sel.value=cur}
 /* search: a pollster, its client, a date in any of the ways it is written, or a figure */
 function hayOf(p){
   const dates=[fieldDate(p),p.pub].filter(Boolean).map(date=>[date,monthLabel(date.slice(0,7)),date.length>=10?fdate(date):''].join(' '));
@@ -1543,7 +1545,7 @@ async function chooseCycle(id){
   ORDER=CYCLE==='current'?ORDER0.slice():ORDER0.concat(['dem','dlp']).filter(k=>HISTORY.some(p=>p.p?.[k]!=null));
   document.body.style.setProperty('--partyN',ORDER.length);
   const rival=$('#rival');rival.dataset.r='lnp';rival.setAttribute('aria-checked','false');
-  sel.value='';q.value='';cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
+  cycleSelect.value=id;drawTabs();fillHouses();setCycleNote();render();
   if(CYCLE==='current'||HISTORY.length)return;
   $('#list').innerHTML='<p class="empty">Loading historical polls…</p>';
   try{
