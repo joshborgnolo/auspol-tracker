@@ -202,7 +202,8 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .headings button .sort-arr{font-size:10px;margin-left:3px}
 .headings th:nth-child(-n+2),.basis{text-align:left}
 .headings th:first-child{padding-left:0}
-@media(min-width:64em){body[data-f=leaders] .ledger .sample-col{width:7%}}
+@media(min-width:64em){body[data-f=leaders] .ledger .sample-col{width:9%}
+  body[data-f=leaders] .ppm-secondary>.f{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule2)}}
 .measure-head abbr,.short-date,.short-sample,.basis-long{display:none}
 .poll>th,.poll>td{padding:10px 6px;vertical-align:top;border-bottom:1px solid var(--rule)}
 .poll>th{padding-left:0;text-align:left;font-weight:400}
@@ -729,15 +730,15 @@ const FACETS={
     cols:()=>{
       const approvals=leaderDefs().filter(([,,,kind])=>kind==='approval').map(([,label])=>label);
       const favs=leaderDefs().filter(([,,,kind])=>kind==='fav').map(([,label])=>label);
-      return ['Preferred PM',...approvals,...(hasPpm2()?['Two-PM preferred']:[]),...favs];
+      return ['Preferred PM',...approvals,...(compact.matches&&hasPpm2()?['Two-PM preferred']:[]),...favs];
     },
     fig:p=>{
-      const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}</span>`;
       const two=ppm2Of(p);
+      const ppmFig=(pp,heading=false,empty=false)=>`<span class="f${empty?' ppm2-empty':''}">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}${!compact.matches&&two&&heading?`<span class="ppm-secondary">${ppmFig(two)}</span>`:''}</span>`;
       const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
         cls=kind==='fav'?` rating-fav fav-col-${(two?2:1)+i}`:'';
         return `<span class="f${cls}"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`});
-      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[]),...netFigs('fav')];
+      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(compact.matches&&hasPpm2()?[(two?ppmFig(two):ppmFig(null,false,true))]:[]),...netFigs('fav')];
     },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
@@ -891,7 +892,7 @@ function measureSortValue(p,index){
   }
   if(F==='leaders'){
     if(index===0){const pp=ppmOf(p);return pp?(pp.history?pp.s.PM:pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const n=leaderDefs(p).length/2,with2=hasPpm2()?1:0;
+    const n=leaderDefs(p).length/2,with2=compact.matches&&hasPpm2()?1:0;
     if(with2&&index===n+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
     const def=leaderDefs(p)[index-1-(index>n?with2:0)];return def?netOf(p,def[0],def[3])?.v:null;
   }

@@ -77,7 +77,7 @@ try {
     const row = { ppms: [{ alb: 42, taylor: 30, hanson: 28, unc: 0, label: "three-way" }, { alb: 47, taylor: 53, unc: 0, label: "Two-PM preferred" }] };
     const history = { ppms: [{ s: { PM: 60, Opposition: 40 } }] };
     const helper = vm.runInNewContext(`${definitions}\n${sorter}\n;({ lab: ppmOf(historyRow).lab, twoPmp: measureSortValue(row, 4), fav: measureSortValue(row, 5), favNet: netOf(row, "alb", "fav")?.v ?? null })`,
-      { CYCLE: "current", CYCLE_TERMS: [], F: "leaders", archiveRows: () => [row], row, historyRow: history, diffMoe: () => null });
+      { CYCLE: "current", CYCLE_TERMS: [], F: "leaders", compact: { matches: true }, archiveRows: () => [row], row, historyRow: history, diffMoe: () => null });
     assert.equal(helper.lab, null, "historical PPM does not repeat 'Preferred prime minister' under its figures");
     assert.equal(helper.twoPmp, 47, "the 2PMP sort key is the extra PPM reading, not favourability");
     assert.equal(helper.fav ?? null, helper.favNet, "the next sort key remains Albanese's favourability net");
@@ -106,6 +106,18 @@ try {
   for (const width of [1280, 1440]) {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('tr.poll[data-poll="newspoll-2026-12-10"] > td.other-cell .ppm-secondary');
+    const currentDesktop = await page.$$eval('tr.poll[data-poll="newspoll-2026-12-10"] > td.other-cell', (els) => els.map((el) => ({
+      text: el.textContent.replace(/\s+/g, " "), second: el.querySelector(".ppm-secondary")?.getBoundingClientRect().top || null, top: el.getBoundingClientRect().top,
+    })));
+    assert.equal(currentDesktop.length, 7, `${width}px: desktop keeps PPM plus the six rating cells, not a separate 2PMP column`);
+    assert.match(currentDesktop[0].text, /42 – 30 – 28/, `${width}px: the three-way PPM contest is in the first column`);
+    assert.match(currentDesktop[0].text, /Two-PM preferred/, `${width}px: 2PMP is labelled inside the first column`);
+    assert.match(currentDesktop[0].text, /47 – 53/, `${width}px: the 47–53 reading stays in the first column`);
+    assert.ok(currentDesktop[0].second > currentDesktop[0].top, `${width}px: 2PMP sits beneath the three-way figures`);
+    assert.ok(currentDesktop.slice(1).every((c) => !c.text.includes("Two-PM preferred")), `${width}px: no rating column contains the second PPM contest`);
+    const desktopHeaders = await page.$$eval("#list .measure-head", (els) => els.map((el) => el.textContent));
+    assert.ok(desktopHeaders.every((s) => !s.includes("Two-PM preferred")), `${width}px: no separate 2PMP column header`);
     await page.waitForSelector("#cycle option[value=\"2022\"]");
     await page.select("#cycle", "2022");
     await page.waitForFunction(() => document.querySelector("#cycle").value === "2022" && document.querySelectorAll("#list tr.poll").length > 10);
@@ -114,11 +126,10 @@ try {
       sample: el.querySelector(".headings th:nth-child(3)")?.getBoundingClientRect().width || 0,
       full: el.getBoundingClientRect().width,
     })));
-    console.log(JSON.stringify({ width, widths }));
-    assert.ok(widths.length && widths.every((w) => w.sample > 0 && w.sample / w.full <= 0.08), `${width}px: the leadership sample column is deliberately smaller`);
+    assert.ok(widths.length && widths.every((w) => w.sample / w.full > 0.08 && w.sample / w.full <= 0.095), `${width}px: sample gains a little width over the former 7% allocation`);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: no horizontal document overflow`);
     assert.ok(await page.$eval("#list .measure-head", (el) => !/Hanson/.test(el.textContent)), `${width}px: historical leadership has no Hanson header`);
-    console.log(`PASS: ${width}px — contracted sample column and no historical Hanson column`);
+    console.log(`PASS: ${width}px — 9% sample column and no historical Hanson column`);
   }
   assert.deepEqual(errors, [], "no page errors");
 } finally {
