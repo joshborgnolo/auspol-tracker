@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+/* Phone poll rows show an effective sample only when it has a useful state. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import vm from "node:vm";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const start = template.indexOf("function rowMarkup("), end = template.indexOf("function render()", start);
+assert.ok(start >= 0 && end > start, "the poll row renderer is findable");
+const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "rowMarkup = function rowMarkup");
+{
+  const ctx = vm.createContext({
+    F: "primary", esc: String, houseName: (h) => h, sampleMarkup: (p) => Number(p.n).toLocaleString("en-AU") + " D",
+    dateCells: () => ({ mobile: "8–15 Dec", main: "", sub: "" }), resultCells: () => "", effTxt: () => "eff. undisclosed", effWord: () => "TBC",
+  });
+  vm.runInContext(renderRow, ctx);
+  const short = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
+  assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), "n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
+  assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), "n 1,504 D (eff. TBC)", "TBC rides the phone row");
+  assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), " (eff. missing)", "missing appears even when no raw n is stated");
+  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), "n 1,504 D", "a plain undisclosed effective sample stays out");
+  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), "n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+}
+const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
+const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the phone-sample regression");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname), absolute = path.join(ROOT, pathname.endsWith("/") ? pathname + "index.html" : pathname);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+try {
+  const page = await browser.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  for (const width of [390, 320]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
+    const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => ({ k: el.closest("tr").dataset.poll, text: el.textContent })));
+    let known = 0, effNumbers = 0;
+    for (const row of rows) {
+      const p = byKey[row.k];
+      if (!p) continue;
+      known++;
+      if (p.se != null) {
+        const want = ` (eff. ${Number(p.se).toLocaleString("en-AU")})`;
+        assert.ok(row.text.endsWith(want), `${width}px ${row.k}: ${row.text} ends with ${want}`);
+        effNumbers++;
+      } else if (p.eb === "TBC" || p.eb === "missing") assert.ok(row.text.endsWith(` (eff. ${p.eb})`), `${width}px ${row.k}: ${p.eb} is shown`);
+      else assert.doesNotMatch(row.text, /eff\./, `${width}px ${row.k}: undisclosed effective sample is not shown`);
+      assert.doesNotMatch(row.text, /eff\. undisclosed/, `${width}px ${row.k}: eff. undisclosed never appears`);
+    }
+    assert.ok(known > 5 && effNumbers > 0, "live polls exercise the phone formatter, including effective figures");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: added effective samples cause no document overflow`);
+    console.log(`PASS: Dawn phone poll rows — ${width}px, effective figures, TBC/missing and undisclosed states`);
+  }
+  assert.deepEqual(errors, [], "no page errors");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
