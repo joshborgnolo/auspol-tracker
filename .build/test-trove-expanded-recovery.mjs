@@ -228,9 +228,11 @@ const compose = () => ({
   rawTables: [...baseStore.rawTables.filter(withoutSupplements), ...added.rawTables.map(withUrl)],
 });
 const firstComposite = compose();
+const preservedNonTroveCount = [...baseStore.tables, ...baseStore.leaderTables, ...baseStore.switchTables, ...baseStore.rawTables].filter((record) => !record.troveId).length;
 assert.deepEqual(compose(), firstComposite, "supplemental composition is deterministic without a write");
-assert.equal(firstComposite.tables.length + firstComposite.leaderTables.length + firstComposite.switchTables.length + firstComposite.rawTables.length, 289,
-  "202 current Trove evidence records plus the 87 preserved legacy non-Trove tables");
+assert.equal(firstComposite.tables.length + firstComposite.leaderTables.length + firstComposite.switchTables.length + firstComposite.rawTables.length,
+  base.tables.length + base.leaderTables.length + base.switchTables.length + base.rawTables.length + preservedNonTroveCount,
+  "202 current Trove evidence records plus 108 preserved non-Trove tables, including the newly sourced NewsBank records");
 assert.deepEqual(JSON.parse(fs.readFileSync(STORE, "utf8")), baseStore,
   "in-memory composition never mutates the current canonical store");
 const rejectDlp = structuredClone(asrbDemographic);

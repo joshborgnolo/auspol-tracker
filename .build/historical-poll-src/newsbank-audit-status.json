@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "bounded-newsbank-audit-checkpoint",
   "date": "2026-12-17",
-  "status": "bounded-admissions-and-generated-output-verified; further-NewsBank-retrieval-required-for-completeness",
+  "status": "bounded-admissions-and-rebased-generation-checks-in-progress; further-NewsBank-retrieval-required-for-completeness",
   "coverageClaim": null,
   "sourceRetention": {
     "verifiedSources": 143,
@@ -35,13 +35,14 @@
   ],
   "verification": {
     "newsBankReceipts": 143,
-    "historicalManifestRows": 69,
-    "retainedHistoricalSourceGroups": 70,
-    "canonicalPollValidation": "polls 205; errors 0; documented exceptions 153; leadership-only rows 14",
-    "journalTables": "newspapers group tables 88; leader tables 20; filed pre-2006 group rows 63",
+    "historicalManifestRows": 74,
+    "retainedHistoricalSourceGroups": 89,
+    "historicalEnrichments": 13,
+    "canonicalPollValidation": "polls 208; errors 0; documented exceptions 153; leadership-only rows 14",
+    "journalTables": "newspapers group tables 134; leader tables 109; filed pre-2006 group rows 63",
     "dawnSuite": "PASS: 5,849 checks; deterministic leader-splits.csv rebuild; 100 final-poll methods including the exact ACNielsen 2010 joins",
-    "fullProjectSuite": "PASS: npm test exited 0; schema, idempotence, historical replay and built federal/Vic output verified",
-    "generated": "federal and Vic builds, archive selectors, source links and asset references checked",
+    "fullProjectSuite": "verification in progress after upstream replay and Trove ordering corrections; an earlier stopped attempt was not a full pass",
+    "generated": "federal and Vic builds, archive selectors, source links and asset references checked before the final replay; fresh full-suite verification is still required",
     "importantBasisGuards": [
       "Newspoll firm-era identities are preserved; source enrichment cannot rename or merge houses.",
       "Pooled evidence does not become ordinary VI, cycleApproval or national aggregate input.",
@@ -86,7 +87,7 @@
     },
     {
       "ledger": ".matilda/followup-2017-2018/report.json",
-      "status": "active targeted follow-up; no inference until returned captures and quotations have been adjudicated"
+      "status": "bounded 12-document follow-up completed and admitted; the remaining result pages and hit ledger still need retrieval"
     }
   ],
   "independentSourceBoundaries": [

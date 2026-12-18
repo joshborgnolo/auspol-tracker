@@ -63,7 +63,7 @@ try {
     const reset = await read();
     assert.equal(reset.trigger, "all voters", `${width}px: reset restores the all-voters label`);
     assert.deepEqual(reset.hero, before.hero, `${width}px: reset restores the actual nationwide hero figures`);
-    assert.ok(!reset.note.includes("Retired"), `${width}px: reset drops the group-specific caption`);
+    assert.ok(!reset.note.toLowerCase().includes("retirees"), `${width}px: reset drops the group-specific caption`);
     assert.deepEqual(errors, [], `${width}px: no script errors during selection`);
     await page.close();
   }

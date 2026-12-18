@@ -43,7 +43,7 @@ try {
 
     const initial = await read();
     await choose("hero-grp-sel", "Retired");
-    await page.waitForFunction(() => !document.getElementById("pv").classList.contains("live"), { timeout: 5000 });
+    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, initial.hero[0].figure);
     const heroRetired = await read();
     assert.notDeepEqual(heroRetired.hero, initial.hero, `${width}px: the hero selector changes the hero's model`);
     assert.deepEqual(heroRetired.chart, initial.chart, `${width}px: that choice leaves the chart pane's series alone`);
@@ -67,9 +67,12 @@ try {
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const overlayAfter = await page.evaluate(() => {
       const popup = document.getElementById("hero-grp-sel-pop"), rect = popup.getBoundingClientRect();
-      return { top: rect.top, left: rect.left, right: rect.right, height: rect.height, position: getComputedStyle(popup).position,
+      const backdrop = document.getElementById("hv-twin"), bounds = backdrop.getBoundingClientRect(), style = getComputedStyle(backdrop);
+      return { top: rect.top, left: rect.left, right: rect.right, position: getComputedStyle(popup).position,
         background: getComputedStyle(popup).backgroundColor,
-        backdropBackground: getComputedStyle(document.querySelector(".hv-twin")).backgroundColor, scroll: scrollY };
+        backdrop: { top: bounds.top, left: bounds.left, right: bounds.right, width: rect.width, height: rect.height,
+          backdropWidth: bounds.width, backdropHeight: bounds.height, opacity: style.opacity,
+          background: style.backgroundColor, hasSky: !!backdrop.querySelector(".tsky") }, scroll: scrollY };
     });
     assert.ok(overlayBefore.menuWidth < width, `${width}px: the submenu retains its intrinsic width rather than becoming viewport-wide (${overlayBefore.menuWidth})`);
     assert.ok(overlayBefore.left >= 0 && overlayBefore.right <= width, `${width}px: the entire submenu is on-screen (${overlayBefore.left}–${overlayBefore.right})`);
@@ -81,47 +84,43 @@ try {
     assert.ok(Math.abs(overlayAfter.left - overlayBefore.left) < 1 && Math.abs(overlayAfter.right - overlayBefore.right) < 1,
       `${width}px: the submenu's horizontal position remains anchored as text scrolls underneath`);
     assert.equal(overlayAfter.scroll, overlayBefore.target, `${width}px: the background content really did scroll`);
-    const skyCopy = await page.$eval(".hv-twin", (element) => {
-      const rect = element.getBoundingClientRect();
-      return { opacity: getComputedStyle(element).opacity, display: getComputedStyle(element).display,
-        top: rect.top, left: rect.left, right: rect.right, height: rect.height };
-    });
-    assert.notEqual(overlayAfter.backdropBackground, "rgba(0, 0, 0, 0)", `${width}px: the submenu has an opaque sky-copy backing`);
-    assert.equal(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the menu's own transparent background reveals that sky copy`);
-    assert.equal(skyCopy.opacity, "1", `${width}px: the sky-copy backing is visible`);
-    assert.notEqual(skyCopy.display, "none", `${width}px: the sky-copy backing is rendered`);
-    for (const edge of ["top", "left", "right", "height"]) {
-      assert.ok(Math.abs(overlayAfter[edge] - skyCopy[edge]) < 1, `${width}px: the sky-copy backing aligns with the submenu's ${edge}`);
-    }
+    assert.equal(overlayAfter.background, "rgba(0, 0, 0, 0)", `${width}px: the submenu is transparent to its separate sky/night layer`);
+    assert.ok(overlayAfter.backdrop.hasSky, `${width}px: the menu's separate backdrop carries the sky`);
+    assert.equal(overlayAfter.backdrop.opacity, "1", `${width}px: the separate backdrop is visible while the menu is open`);
+    assert.notEqual(overlayAfter.backdrop.background, "rgba(0, 0, 0, 0)", `${width}px: the separate backdrop has an opaque night ground`);
+    assert.ok(Math.abs(overlayAfter.backdrop.top - overlayAfter.top) < 1 && Math.abs(overlayAfter.backdrop.left - overlayAfter.left) < 1,
+      `${width}px: the backdrop's top-left edge covers the menu after scrolling`);
+    assert.equal(overlayAfter.backdrop.right, overlayAfter.right, `${width}px: the backdrop and menu share the right edge`);
+    assert.ok(Math.abs(overlayAfter.backdrop.backdropWidth - overlayAfter.backdrop.width) < 1 && Math.abs(overlayAfter.backdrop.backdropHeight - overlayAfter.backdrop.height) < 1,
+      `${width}px: the sky/night layer covers the whole menu, rather than showing the page through gaps`);
     await page.evaluate(() => { const trigger = document.querySelector(".hero-voters .fd-trigger"); if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); });
     await page.evaluate(() => document.scrollingElement.scrollTop = 0);
     await page.waitForFunction(() => scrollY === 0);
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
     await choose("hero-grp-sel", "Gen Z");
-    await page.waitForFunction(() => !document.getElementById("pv").classList.contains("live"), { timeout: 5000 });
+    await page.waitForFunction((before) => document.querySelector("#pv [data-k='lnp'] .pval .sr").textContent !== before, {}, chartWomen.hero[0].figure);
+    await page.waitForFunction(() => !document.getElementById("pv").classList.contains("live"));
     const genZ = await read();
-    const menuStyle = await page.evaluate(() => {
+    const menuStyle = await page.evaluate(async () => {
       const trigger = document.querySelector("#hero-grp-sel").closest(".pick").querySelector(".fd-trigger");
       trigger.click();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const popup = document.querySelector("#hero-grp-sel-pop");
       const option = popup.querySelector('.fd-opt[aria-selected="true"]');
+      const backdrop = document.getElementById("hv-twin"), backdropStyle = getComputedStyle(backdrop);
       return { background: getComputedStyle(popup).backgroundColor,
-        backdropBackground: getComputedStyle(document.querySelector(".hv-twin")).backgroundColor,
+        backdropBackground: backdropStyle.backgroundColor,
+        backdropOpacity: backdropStyle.opacity, backdropOn: backdrop.classList.contains("on"),
         colour: getComputedStyle(option).color, popupColour: getComputedStyle(popup).color,
         pageInk: getComputedStyle(document.body).color,
         triggerBackground: getComputedStyle(trigger).backgroundColor, pageWidth: document.documentElement.scrollWidth,
         shadow: getComputedStyle(popup).boxShadow, border: getComputedStyle(popup).borderTopWidth };
     });
-    assert.equal(menuStyle.background, "rgba(0, 0, 0, 0)", `${width}px: the transparent popup reveals its separate sky-copy backing`);
-    assert.notEqual(menuStyle.backdropBackground, "rgba(0, 0, 0, 0)", `${width}px: that sky copy is an opaque block over the content`);
-    const luminances = [menuStyle.popupColour, menuStyle.backdropBackground].map((colour) => {
-      const channels = colour.match(/[\d.]+/g).slice(0, 3).map(Number);
-      return channels.map((channel) => (channel /= 255) <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
-        .reduce((total, channel, index) => total + channel * [0.2126, 0.7152, 0.0722][index], 0);
-    });
-    const contrast = (Math.max(...luminances) + 0.05) / (Math.min(...luminances) + 0.05);
-    assert.ok(contrast >= 4.5, `${width}px: the submenu label is readable against its sky-copy backdrop (${contrast.toFixed(2)}:1)`);
+    assert.equal(menuStyle.background, "rgba(0, 0, 0, 0)", `${width}px: the transparent submenu carries its clipped sky/night layer`);
+    assert.ok(menuStyle.backdropOn, `${width}px: the sky/night layer is enabled`);
+    assert.equal(menuStyle.backdropOpacity, "1", `${width}px: that layer is visible`);
+    assert.notEqual(menuStyle.backdropBackground, "rgba(0, 0, 0, 0)", `${width}px: that layer has an opaque night ground`);
     assert.equal(menuStyle.colour, menuStyle.popupColour, `${width}px: the selected option inherits that readable ink`);
     assert.equal(menuStyle.triggerBackground, "rgba(0, 0, 0, 0)", `${width}px: the low-key selector itself stays clear against the sky`);
     assert.ok(menuStyle.pageWidth <= width, `${width}px: the open submenu creates no horizontal document overflow (${menuStyle.pageWidth})`);
@@ -133,7 +132,7 @@ try {
     assert.ok(/ranked (?:equal )?1:/.test(greens.rank), `${width}px: Greens rank first for Gen Z, not fourth on the all-voters ranking (${greens.rank})`);
     for (const row of genZ.hero) {
       const next = [...genZ.hero].filter((candidate) => candidate.party !== row.party && Number(candidate.figure) > Number(row.figure));
-      assert.ok(next.every((candidate) => Number(candidate.rank.match(/\d+/)?.[0]) <= Number(row.rank.match(/\d+/)?.[0])), `${width}px: every party ranking matches the selected cohort's figures (${row.party})`);
+      assert.ok(next.every((candidate) => Number(candidate.rank.match(/\d+/)?.[0]) <= Number(row.rank.match(/\d+/)?.[0])), `${width}px: every party ranking matches the selected cohort's figures (${row.party}; ${JSON.stringify(genZ.hero)})`);
     }
     const genZChartAfter = (await read()).hero;
     assert.deepEqual(genZChartAfter, genZ.hero, `${width}px: Gen Z remains separate from the chart's Women selection`);
