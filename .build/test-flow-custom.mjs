@@ -96,7 +96,7 @@ const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 ok(!html.includes("{{FLOWCUSTOM}}"), "the script is inlined");
 ok(html.includes("function fcWeek("), "flow-custom.js is on the page");
 ok(/<button type="button" class="flow-edit" id="flow-edit" aria-expanded="false" aria-controls="flow-pop" aria-haspopup="dialog">preference-flow assumptions<\/button>/.test(html), "the dek's words open the panel");
-ok(/id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden/.test(html), "the panel is a labelled dialog, shut at first");
+ok(/id="flow-pop" role="dialog" aria-labelledby="flow-pop-h flow-pop-contest" hidden/.test(html), "the panel's heading and contest switch form its accessible title, shut at first");
 ok(html.includes('id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button>'), "'Using your assumptions · Reset' under the headline");
 ok(html.includes('id="tpp-mine" hidden>Custom flows · <button type="button" data-flow-reset>Reset</button>'), "the chart says when its flows are custom");
 ok(!html.includes('<input type="range"'), "the flow panel carries no sliders");
@@ -124,22 +124,35 @@ try {
   await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
   eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
   const audit = (groups) => page.evaluate((expected) => {
-    const partyVar = { grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
+    const partyVar = { alp: "--alp", grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
+    const expectedColour = (party) => {
+      const probe = document.createElement("span");
+      probe.style.color = `var(${partyVar[party]})`;
+      probe.style.display = "none";
+      document.body.append(probe);
+      const colour = getComputedStyle(probe).color;
+      probe.remove();
+      return colour;
+    };
     const rows = [...document.querySelectorAll("#flow-rows .fp-row")].map((row) => {
       const input = row.querySelector("input[type=number]"), label = row.querySelector("label"), rect = input.getBoundingClientRect();
-      const probe = document.createElement("span");
-      probe.style.color = `var(${partyVar[row.dataset.party]})`;
-      probe.style.display = "none";
-      row.append(probe);
-      const partyColour = getComputedStyle(probe).color;
-      probe.remove();
       return { key: row.dataset.k, label: label.textContent, labelFor: label.htmlFor, inputId: input.id,
-        inputColour: getComputedStyle(input).color, labelColour: getComputedStyle(label).color, partyColour,
+        inputColour: getComputedStyle(input).color, labelColour: getComputedStyle(label).color, partyColour: expectedColour(row.dataset.party),
         fontSize: parseFloat(getComputedStyle(input).fontSize), height: rect.height, top: rect.top, left: rect.left,
         overflow: row.scrollWidth > row.clientWidth, labelled: input.getAttribute("aria-label") };
     });
+    const title = [...document.querySelectorAll("#flow-pop-h [data-party], #flow-pop-contest")].map((el) => ({
+      text: el.textContent.replace(/\s+/g, " ").trim(), party: el.dataset.party || el.dataset.r,
+      colour: getComputedStyle(el).color, partyColour: expectedColour(el.dataset.party || el.dataset.r),
+    }));
     const pop = document.querySelector("#flow-pop").getBoundingClientRect();
-    return { rows, expected, rangeCount: document.querySelectorAll("#flow-pop input[type=range]").length,
+    const row = document.querySelector(".fp-contest-row").getBoundingClientRect();
+    const contest = document.querySelector("#flow-pop-contest"), invert = document.querySelector("#flow-invert");
+    const cr = contest.getBoundingClientRect(), ir = invert.getBoundingClientRect();
+    const controlRow = { left: cr.left, right: ir.right, rowLeft: row.left, rowRight: row.right,
+      centre: (cr.top + cr.bottom) / 2, invertCentre: (ir.top + ir.bottom) / 2,
+      contestRight: cr.right, invertLeft: ir.left, invertHeight: ir.height, labelledBy: document.querySelector("#flow-pop").getAttribute("aria-labelledby") };
+    return { rows, title, controlRow, expected, rangeCount: document.querySelectorAll("#flow-pop input[type=range]").length,
       panelRight: pop.right, viewport: innerWidth, documentWidth: document.documentElement.scrollWidth };
   }, groups);
   const checkAudit = (a, width) => {
@@ -152,21 +165,50 @@ try {
     ok(a.rows.every((r) => Math.abs(r.top - a.rows[0].top) < 1), `${width}px: all three figures sit on one line`);
     ok(a.rows.every((r, i) => !i || r.left > a.rows[i - 1].left), `${width}px: the figures read left to right`);
     ok(a.rows.every((r) => !r.overflow), `${width}px: no editor overflows its cell`);
+    const titleParties = a.expected[0] === "grn" ? ["grn", "on", "oth", "alp", "lnp"] : ["lnp", "grn", "oth", "alp", "on"];
+    eq(a.title.map((r) => r.party).join(","), titleParties.join(","), `${width}px: every source, Labor and the current rival are named in the title`);
+    ok(a.title.every((r) => r.colour === r.partyColour), `${width}px: every party name in the title uses its party colour`);
+    const c = a.controlRow;
+    eq(c.labelledBy, "flow-pop-h flow-pop-contest", `${width}px: the dialog name still carries the contest`);
+    ok(Math.abs(c.left - c.rowLeft) < 1 && Math.abs(c.right - c.rowRight) < 1, `${width}px: switch left, Invert right`);
+    ok(Math.abs(c.centre - c.invertCentre) < 1 && c.invertLeft > c.contestRight && c.invertHeight >= 44, `${width}px: both controls share one touch-sized row`);
     ok(a.panelRight <= width && a.documentWidth <= width, `${width}px: the panel and document do not overflow`);
   };
   checkAudit(await audit(["grn", "on", "oth"]), 1280);
+  const values = () => page.$$eval("#flow-rows input[type=number]", (els) => els.map((el) => Number(el.value)));
+  const exerciseInversion = async (contest) => {
+    const before = await values(), svg = "#flow-svg-" + contest;
+    const beforeLabel = await page.$eval(svg, (el) => el.getAttribute("aria-label"));
+    await page.click("#flow-invert");
+    const inverted = await values();
+    for (const [i, value] of before.entries()) near(inverted[i] + value, 100, 0.101, `${contest}: Invert complements the displayed share`);
+    await page.waitForFunction(() => !document.querySelector("#flow-mine").hidden);
+    eq(await page.$eval("#flow-mine", (el) => el.hidden), false, `${contest}: inversion marks the flows as mine`);
+    await page.waitForFunction(() => !!new URL(location.href).searchParams.get("flows"));
+    ok(await page.$eval(svg, (el, old) => el.getAttribute("aria-label") !== old, {}, beforeLabel), `${contest}: inversion redraws the Sankey`);
+    await page.click("#flow-invert");
+    const restored = await values();
+    for (const [i, value] of before.entries()) near(restored[i], value, 1e-9, `${contest}: a second inversion restores the share`);
+    await page.waitForFunction((selector, old) => document.querySelector(selector).getAttribute("aria-label") === old, {}, svg, beforeLabel);
+  };
+  await exerciseInversion("lnp");
   await page.$eval("#fp-lnp-grn", (el) => { el.focus(); el.value = ""; });
   await page.keyboard.type("55.5");
   await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.startsWith("lnp:55.5"));
   eq(await page.$eval("#flow-mine", (el) => el.hidden), false, "editing a big digit marks the flows as mine");
   await page.click("#flow-pop-contest");
   checkAudit(await audit(["lnp", "grn", "oth"]), 1280);
+  ok((await page.$eval("#flow-pop-note", (el) => el.textContent)).endsWith("No federal election has counted this pair."), "the One Nation note specifies no federal election");
   await page.$eval("#fp-on-lnp", (el) => { el.focus(); el.value = ""; });
   await page.keyboard.type("44.4");
   await page.waitForFunction(() => new URL(location.href).searchParams.get("flows")?.includes("on:44.4"));
+  const beforeInvertUrl = await page.evaluate(() => new URL(location.href).searchParams.get("flows"));
+  await exerciseInversion("on");
+  await page.waitForFunction((expected) => new URL(location.href).searchParams.get("flows") === expected, {}, beforeInvertUrl);
+  eq(await page.evaluate(() => new URL(location.href).searchParams.get("flows")), beforeInvertUrl, "inverting one contest preserves the other's flows and restores its address");
   await page.setViewport({ width: 390, height: 844 });
   checkAudit(await audit(["lnp", "grn", "oth"]), 390);
-  await page.click("#flow-pop .fp-foot [data-flow-reset]");
+  await page.click('#flow-pop .fp-foot [data-flow-reset]');
   await page.waitForFunction(() => !new URL(location.href).searchParams.has("flows"));
   eq(await page.$eval("#flow-mine", (el) => el.hidden), true, "reset returns to the site's flows");
   await page.click("#flow-pop-contest");

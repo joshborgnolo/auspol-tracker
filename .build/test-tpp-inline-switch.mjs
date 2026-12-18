@@ -146,7 +146,7 @@ try {
       const partyColor = getComputedStyle(probe).color; probe.remove();
       return {
         text: text(document.querySelector("#flow-pop-h")), name: text(button.querySelector("[data-flow-contest-name]")),
-        checked: button.getAttribute("aria-checked"), aria: button.getAttribute("aria-label"),
+        checked: button.getAttribute("aria-checked"), aria: button.getAttribute("aria-label"), labelledBy: document.querySelector("#flow-pop").getAttribute("aria-labelledby"),
         rows: [...document.querySelectorAll("#flow-rows .fp-row")].map((row) => row.dataset.k),
         background: style.backgroundColor, radius: style.borderRadius, border: style.borderWidth,
         font: [style.fontSize, style.fontWeight], color: style.color, partyColor,
@@ -155,7 +155,8 @@ try {
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Coalition, the Greens, and others";
-    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name} ⇄`, "the title names the flow sources and contest in one sentence");
+    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus`, "the heading introduces its separate contest-and-invert control row");
+    assert.equal(s.labelledBy, "flow-pop-h flow-pop-contest", "the dialog's accessible title still includes the contest switch");
     assert.equal(s.name, name, "the panel switch names only the current rival");
     assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
     assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");
