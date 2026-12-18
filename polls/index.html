@@ -1147,7 +1147,7 @@ const FACETS={
     hay:p=>[p.conf.v,p.conf.lab].join(' ')},
 };
 const FDEK={demographics:'Each poll’s own gap between two groups, party by party: the first group less the second.',confidence:'Each confidence or sentiment release, as the bank or pollster published it.'};
-const HIST_FDEK={leaders:'Preferred prime minister and net approval or favourability, from the term’s own leader ratings. Compare figures only where the question and wording agree.',direction:'National direction readings and each source’s wording, which varies across the record.',demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
+const HIST_FDEK={direction:'National direction readings and each source’s wording, which varies across the record.',demographics:'The party-by-party gap between the named subgroup and the rest of that poll, in points. The survey’s own bands are preserved.',confidence:'Monthly confidence readings on each survey’s own scale, not one common index.'};
 /* the sample: the count and what the shares are of, the house's published effective sample beneath or undisclosed */
 function sampleMarkup(p){
   const basis=(F==='twopp'&&p.b2)||p.b;
@@ -1208,7 +1208,7 @@ function resultCells(p){
   }
   return FACETS[F].fig(p).map(cell=>cell.startsWith('<td')?cell:'<td class="value other-cell">'+cell+'</td>').join('');
 }
-const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Leadership',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
+const facetTitle={consideration:'Voting consideration',primary:'Voting intention (%)',twopp:'Two-party preferred (%)',leaders:'Preferred PM, net approval, and net favourability',direction:'National direction',issues:'Issue ownership',demographics:'Demographics',seats:'Seats',confidence:'Confidence'};
 const compact=matchMedia('(max-width:64em)'),intervalSwitch=$('#intervals');
 let intervalPreference;
 function setIntervals(){
@@ -1347,7 +1347,7 @@ function render(){
   $('#measure').textContent=measure;
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
-  const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
+  const methodSubtitle={leaders:'Preferred PM, net approval, and net favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
   $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');

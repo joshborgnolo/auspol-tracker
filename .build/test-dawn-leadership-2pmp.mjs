@@ -30,6 +30,9 @@ try {
     await page.setViewport({ width, height: 900 });
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll("#list tr.poll").length > 10);
+    assert.equal(await page.$eval("#measure", (el) => el.textContent.trim()), "Preferred PM, net approval, and net favourability", "the facet title is the supplied wording");
+    assert.equal(await page.$eval("#method-key", (el) => el.textContent.trim()), "Preferred PM, net approval, and net favourability", "the facet subtitle is the supplied wording");
+    assert.ok(await page.$eval("#fdek", (el) => el.hidden && !el.textContent.trim()), "no note sits below the facet selector");
     for (const [id, three] of [["newspoll-2026-11-19", [44, 28, 28]], ["newspoll-2026-12-10", [42, 30, 28]]]) {
       const cells = await page.$$eval(`tr.poll[data-poll="${id}"] > td.other-cell`, (els) => els.map((el) => {
         const r = el.getBoundingClientRect(), c = getComputedStyle(el);
