@@ -412,25 +412,25 @@ try {
   assert(prefixPlacement < 0.75, "published remains left-aligned, independently of the centred numeric pair");
   const abbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
-    el.querySelector(".pub-prefix").style.marginRight = "12px";
+    el.style.width = "32px";
     fitPublishedLabels();
     const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
     const ink = document.createRange();
     ink.selectNodeContents(el);
     const dash = el.closest(".tp-pair").querySelector(":scope > .tp-dash.lab");
     const gap = dash.getBoundingClientRect().left - ink.getBoundingClientRect().right;
-    el.querySelector(".pub-prefix").style.marginRight = "";
+    el.style.width = "";
     fitPublishedLabels();
     return { shortened, gap, restoredLong: !el.querySelector(".pub-long").hidden };
   });
-  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published abbreviates only when its gap exceeds one space");
+  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published abbreviates on wrap or overlap, never merely a large justified gap");
   assert.equal(abbreviation.gap, 0, "the abbreviated number stays flush with the en dash");
   const overlapAbbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
     el.querySelector(".pub-prefix").style.marginRight = "-10px";
     fitPublishedLabels();
     const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.querySelector(".pub-prefix").style.marginRight = "";
+    el.style.width = "";
     fitPublishedLabels();
     return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
   });
@@ -439,10 +439,10 @@ try {
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-long", (e) => e.textContent), "implied", "published mode labels Coalition implied figures as implied");
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "imp.", "implied's overflow abbreviation is imp.");
   const impliedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
-    el.querySelector(".pub-prefix").style.marginRight = "12px";
+    el.style.width = "32px";
     fitPublishedLabels();
     const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.querySelector(".pub-prefix").style.marginRight = "";
+    el.style.width = "";
     fitPublishedLabels();
     return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
   });
@@ -451,7 +451,7 @@ try {
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-long", (e) => e.textContent), "estimated", "One Nation implied figures are labelled estimated");
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "est.", "estimated's overflow abbreviation is est.");
   const estimatedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
-    el.querySelector(".pub-prefix").style.marginRight = "12px";
+    el.style.width = "32px";
     fitPublishedLabels();
     return el.querySelector(".pub-short").hidden === false;
   });
