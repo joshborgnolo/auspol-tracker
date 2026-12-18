@@ -182,7 +182,7 @@ h1{font:400 clamp(28px,7.3vw,46px)/1.06 var(--serif);letter-spacing:-.01em;margi
 .ledger{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.35;font-variant-numeric:tabular-nums}
 .ledger+.ledger{margin-top:18px}
 .sample-base{font-variant-caps:all-small-caps;letter-spacing:.035em}
-.rival-pick{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}
+.rival-pick{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;color:var(--ink2)}
 .poll-col{width:17%}.date-col{width:15%}.sample-col{width:10%}
 .lanes .poll-col{width:15%}.lanes .date-col{width:12%}.lanes .sample-col{width:9%}.lanes .lf{width:14%}.lanes .ls{width:7.5%}
 .groups th{text-align:right;font:600 13px/1.2 var(--sans);color:var(--ink);padding:5px 6px 6px 14px}
@@ -913,7 +913,7 @@ function render(){
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
   const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
-  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated from preference-flow assumptions':CONTEST==='on'?'Using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated from preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';

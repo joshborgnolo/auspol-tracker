@@ -347,6 +347,11 @@ try {
   assert(rivalStyle.text.includes("⇄"), "the phone switch has exactly one switch glyph");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor versus", "the compact contest label spells out versus");
+  assert(await page.$eval(".rival-pick", (e) => {
+    const prefix = document.createRange();
+    prefix.selectNodeContents(document.querySelector("#rival-prefix"));
+    return document.querySelector("#rival").getBoundingClientRect().left - prefix.getBoundingClientRect().right <= 4.5;
+  }), "the rival name stays one ordinary word-space from versus");
   assert.equal(await page.$eval("#basis-comma", (e) => e.hidden), false, "the compact basis switch carries its comma");
   const switchOrder = await page.evaluate(() => {
     const basis = document.querySelector("#basis-toggle"), rival = document.querySelector("#rival");
@@ -365,7 +370,7 @@ try {
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
   await page.click("#rival");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "One Nation");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Using preference-flow estimates (see votes)", "the implied One Nation subtitle points to the preference-flow estimates");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Calculated using preference-flow estimates (see votes)", "the implied One Nation subtitle uses the calculated wording");
   assert.equal(await page.$eval("#method-key em", (e) => e.textContent), "votes", "votes is italicised in the One Nation subtitle");
   assert.equal(await page.$eval("#rival", (b) => getComputedStyle(b).color), "rgb(220, 106, 22)", "the phone rival name follows One Nation's colour");
   assert(await page.$eval("#rival", (b) => b.textContent.includes("Coalition") === false && b.textContent.includes("⇄")), "a contest flip changes only the name, not the switch glyph");
