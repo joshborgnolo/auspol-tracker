@@ -251,7 +251,7 @@ const NO_AGG_NOTE = {
   "EMRS (Tas)": "Because this poll surveyed Tasmanian voters only, its state-level figures sit outside the national aggregates.",
 };
 const noAggNoteFor = (p) => NO_AGG_NOTE[p.pollster] || (p.noAgg != null ? NO_AGG_ROW_NOTE[p.noAgg] : undefined)
-  || (reusesWaves(p) ? "Because this model\u2019s fieldwork contains " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s own regular polls, which already count, it is taken to reuse their respondents, so it does not count towards any aggregates." : undefined);
+  || (reusesWaves(p) ? "This model\u2019s fieldwork dates span those of " + p.pollster.replace(/ \(MRP\)$/, "") + "\u2019s regular polls, which already count. " + p.pollster.replace(/ \(MRP\)$/, "") + " does not say whether its regular polls\u2019 respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting." : undefined);
 const ppm = D.ppm;
 /* Leader satisfaction the fallback filed (D.fallbackApproval) joins the
    approval rows on the same terms as fallbackPolls above, but on its own:

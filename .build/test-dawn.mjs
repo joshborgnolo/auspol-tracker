@@ -403,6 +403,19 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
     ok(Object.values(MM).filter((m) => m.tier === "stated" && m.weighting === undefined).length === 0 && Object.values(MM).every((m) => m.weighting == null || /weight/i.test(m.weighting)), "each house's weighting is stated or explicitly null");
     ok(polls.includes("function methodLine(p)") && polls.includes("b.push(methodLine(p));"), "the opened poll's Sources and fieldwork gives interview mode and sampling");
     ok(polls.includes('"methods":{"YouGov"'), "the polls data carries the per-house methods");
+    const at = polls.indexOf("function methodLine(p)"), end = polls.indexOf("function detail(p)", at), methodSrc = polls.slice(at, end);
+    const methodFor = (p) => vm.runInNewContext(methodSrc + "\nmethodLine(P)", { P: p, esc: String, DATA: { methods: {
+      DemosAU: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/ordinary.pdf", tier: "stated" },
+      Newspoll: { mode: "Online", sampling: "Online panel", weighting: "Rim weighted", url: "https://example.test/newspoll.pdf", tier: "stated" },
+    } } });
+    const pending = methodFor({ h: "DemosAU (MRP)", links: [{ k: "cite", href: "https://example.test/report" }] });
+    ok(pending.includes("Interview mode, sampling and weighting: not stated") && !pending.includes("ordinary.pdf"), "an MRP without its own statement never borrows the ordinary house methodology");
+    for (const link of [{ k: "method", href: "https://example.test/mrp.pdf" }, { k: "release", t: "DemosAU’s release, with methodology", href: "https://example.test/mrp-combined.pdf" }]) {
+      const out = methodFor({ h: "DemosAU (MRP)", links: [link] });
+      ok(out.includes(link.href) && !out.includes("ordinary.pdf"), "an MRP's own method source wins over the ordinary house fallback: " + link.k);
+    }
+    ok(methodFor({ h: "DemosAU" }).includes("ordinary.pdf"), "the ordinary house keeps its methodology fallback");
+    ok(methodFor({ h: "Newspoll (pooled)" }).includes("newspoll.pdf"), "a pooled house still shares its base methodology");
   }
   ok(noTags(pollHeading({ ...E, se: null, eb: "TBC" })).includes("(eff. TBC)"), "a pending effective sample reads TBC in the expanded header");
   ok(!pollHeading({ ...E, se: null, eb: "~790" }).includes("Estimated from the raw sample"), "no model-estimate tooltip remains on the raw sample");

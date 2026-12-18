@@ -351,6 +351,7 @@ for (const [label, rows] of [["All polls", A.individualPolls], ["Latest polls", 
   const dm = A.individualPolls.find((p) => p.pollster === "DemosAU (MRP)" && p.released === "2026-09-19");
   assert.equal(dm.noAgg, true, "other respondent-reusing MRPs remain excluded");
   assert.equal(dm.peff, undefined, "an excluded MRP carries no aggregate effect");
+  assert.equal(dm.noAggWhy, "This model’s fieldwork dates span those of DemosAU’s regular polls, which already count. DemosAU does not say whether its regular polls’ respondents are included in this MRP sample, so it stays out of all aggregates on the assumption of double-counting.", "the exclusion is explained as a conservative overlap assumption, not documented respondent reuse");
 }
 
 console.log(`PASS: invariants – ${A.cycles.length} cycles inside their caps, finite-figure sweep, feed vocabulary, changelog tags, np-project purity, past rows' bases, Newspoll overview links and separate 2PMP`);
