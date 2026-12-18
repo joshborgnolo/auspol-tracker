@@ -45,7 +45,7 @@
 #tax [data-win],#tax .ctl>button,#spend [data-win],#spend .ctl>button,#debt [data-win],#debt .ctl>button{display:none}
 .ecp>.ec-reads{order:1}
 .ecp>.keys{order:2}
-.ecp>.src,.ecp>.ec-about{order:3}
+.ecp>.src,.ecp>.ec-about,.ecp>.caption-less{order:3}
 .ecp>.sr{order:4}
 .ec-reads{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:var(--ink2)}
 .ec-reads span{display:inline-flex;align-items:center;gap:6px}
@@ -601,7 +601,7 @@ const lanesOf={consumers:()=>[DATA.consumer.lanes,'idx','Consumer confidence'],b
 const paintExtra=id=>{if(id==='spend')$('#spend-reads').classList.toggle('keys-row',spendAbroadOn());if(id==='debt')$('#debt-reads').classList.toggle('keys-row',debtAbroadOn());if(id==='tax')$('#tax-reads').classList.toggle('keys-row',taxAbroadOn());if(id==='prices')$('#prices-reads').classList.toggle('keys-row',PRICE_V==='countries');if(id==='housing'){const r=$('#housing-reads'),on=HOME_V==='compare';r.classList.toggle('keys-row',on);r.classList.toggle('tri',!on)}$('#'+id+'-reads').innerHTML=readsFor[id]();const [l,u,cap]=lanesOf[id]();srTable('#'+id+'-table',cap,l,u,id==='tax'||id==='debt'||id==='spend');
   const el=$('#'+id+'-table');el.parentElement.querySelectorAll('ul').forEach(q=>q.remove());
   el.insertAdjacentHTML('afterend','<ul aria-label="Events marked on the chart">'+(DATA.events[specs[id]().ev]||[]).map(e=>'<li>'+esc(e.l)+', '+MON[+e.d.slice(5,7)-1]+' '+e.d.slice(0,4)+'. '+esc(e.t)+'</li>').join('')+'</ul>')};
-$$('.ecp .src').forEach(src=>{
+$$('.ecp .src:not(.caption-short)').forEach(src=>{
   const b=document.createElement('button');b.type='button';b.className='ec-about';b.textContent='About these figures';
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',src.id);src.after(b);
   const set=on=>{src.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on));b.textContent=on?'Close':'About these figures'};

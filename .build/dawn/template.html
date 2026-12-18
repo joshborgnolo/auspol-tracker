@@ -231,6 +231,9 @@ svg .el{font-size:12px;fill:var(--ink2)}
 #flow-svg{touch-action:pan-y;cursor:default}
 .note{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink2);text-wrap:pretty}
 .src{margin:5px 0 0;font-size:13px;line-height:1.4;color:var(--mute);text-wrap:pretty}
+[hidden]{display:none!important}
+.caption-toggle{margin:0 0 0 3px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.caption-less{display:block;margin-top:3px;margin-left:0}
 
 /* the time window: steps and spans, shared by both charts */
 .win{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -747,6 +750,7 @@ const isoX=iso=>{const [y,m,d]=iso.split('-').map(Number);return y+(Date.UTC(y,m
 const fdate=iso=>{const [y,m,d]=iso.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
 const xMonth=(x,full)=>{const y=Math.floor(x+1e-9);return (full?MONF:MON)[Math.max(0,Math.min(11,Math.floor((x-y)*12+1e-6)))]+' '+y};
 const monthSpan=(a,b)=>a+'–'+(a.slice(0,3)===b.slice(0,3)?b.slice(4):b);
+/*{{CAPTIONFIT}}*/
 /*@end dates*/
 const PK=DATA.parties;                      // alp, lnp, grn, onp, oth
 const CV={alp:'alp',lnp:'lnp',grn:'grn',onp:'on',oth:'oth'};
@@ -1924,33 +1928,20 @@ function compactPopNote(label){
   const g=GROUPS&&GROUPS.pop&&GROUPS.pop.fixed[label];
   return g&&g.note?`The long-dashed line is this group’s share of ${unit}.`:'';
 }
-function fitVoteSrc(){
-  const el=$('#votes-src'), full=el.dataset.fullNote||el.textContent;
-  const lines=()=>{const s=getComputedStyle(el),n=parseFloat(s.lineHeight)||parseFloat(s.fontSize)*1.5;return Math.ceil(el.getBoundingClientRect().height/n-0.02)};
-  el.textContent=full;delete el.dataset.condensed;
-  if(lines()<=3)return;
-  el.title=full;
-  let text;
+function chartNoteCandidates(el){
+  if(el.id!=='votes-src')return [];
   if(GRP){
-    text='Monthly group estimates with 95% bands; dots show polls. '+compactPopNote(GRP);
-  }else if(PVSEL.size){
-    text='Lines: the model re-run on the selected pollsters, with 95% bands. Dots: their polls. Rings: the 2025 count.';
-  }else{
-    text='Lines and bands: model estimates; dots: polls; rings: the 2025 count. Tap a dot for its poll or a number for its event.';
+    const first=CMP?'Generation estimates with 95% intervals; generations and parties without a reading are left blank.':'Monthly group estimates with 95% bands; dots show polls. '+compactPopNote(GRP);
+    return [first,'Model estimates for this group. '+compactPopNote(GRP),'Group-vote model estimates; poll dots are shown where published.'];
   }
-  if(lines() > 3 && GRP && CMP){text='Generation estimates with 95% intervals; generations and parties without a reading are left blank.';}
-  el.textContent=text;
-  if(lines() > 3)el.textContent=GRP?'Model estimates for this group. '+compactPopNote(GRP):'Model estimates with 95% bands; dots are polls and rings are election results.';
-  if(lines() > 3)el.textContent=GRP?'Group-vote model estimates; poll dots are shown where published.':'Model estimates with 95% bands; dots show polls; elections are rings.';
-  el.dataset.condensed='true';
+  if(PVSEL.size)return ['Lines: the model re-run on the selected pollsters, with 95% bands. Dots: their polls. Rings: the 2025 count.'];
+  return ['Lines and bands: model estimates; dots: polls; rings: the 2025 count. Tap a dot for its poll or a number for its event.','Model estimates with 95% bands; dots are polls and rings are election results.','Model estimates with 95% bands; dots show polls; elections are rings.'];
 }
+function fitVoteSrc(){fitChartNote($('#votes-src'))}
 function setVoteSrc(text){
   const el=$('#votes-src');
   el.dataset.fullNote=text;el.title=text;el.textContent=text;fitVoteSrc();
 }
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(fitVoteSrc).observe($('#votes-src'));
-else addEventListener('resize',fitVoteSrc);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitVoteSrc);
 
 const votesSrc=()=>{
   const cur=inCur(WIN);

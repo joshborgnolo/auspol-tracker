@@ -324,6 +324,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
   html = html.replace(/\{\{(HIST|GROUPS|GHIST|FONT|asOf|latestPoll|votesHead|votesDek|tppHead|tppDek|flowsHead)\}\}/g, (m, k) => fill[k]);
   const filterStyle = fs.readFileSync(path.join(HERE, "filter-select.css"), "utf8");
   const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
+  const captionFit = fs.readFileSync(path.join(HERE, "caption-fit.js"), "utf8").replace(/<\/script/gi, "<\\/script");
+  html = html.replace("/*{{CAPTIONFIT}}*/", () => captionFit);
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
   html = html.replace("/*{{FLOWCUSTOM}}*/", () => fs.readFileSync(path.join(HERE, "flow-custom.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
   html = html.replace("/*{{HZCOPY}}*/", () => fs.readFileSync(path.join(HERE, "horizon-copy.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
@@ -365,7 +367,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{POLLINTERVALS}}*/", () => fs.readFileSync(path.join(HERE, "poll-intervals.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("/*{{POLLHEADING}}*/", () => "const {pollHeading,houseName,sampleBase,effWord}=(()=>{" + fs.readFileSync(path.join(HERE, "poll-heading.mjs"), "utf8").replaceAll("export function", "function") + "return {pollHeading,houseName,sampleBase,effWord};})();")
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
-      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const leftP = ph.match(/\{\{[A-Za-z]+\}\}/);
     if (leftP) throw new Error("dawn: polls template placeholder left unfilled: " + leftP[0]);
     fs.mkdirSync(path.join(out, "polls"), { recursive: true });
@@ -406,7 +409,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     let h = fs.readFileSync(path.join(HERE, template), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
-      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("/*{{CHARTWINDOWS}}*/", () => fs.readFileSync(path.join(HERE, "chart-windows.js"), "utf8"))
       .replace("/*{{ISSUECHARTJS}}*/", () => fs.readFileSync(path.join(HERE, "issue-charts.mjs"), "utf8").replaceAll("export function", "function"))
@@ -540,7 +544,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     let h = fs.readFileSync(path.join(HERE, "template-emap.html"), "utf8")
       .replace(/\/\*\{\{SHARED:([a-z]+)\}\}\*\//g, (m, k) => sharedBlock(base, k))
       .replace("/*{{FILTERSCSS}}*/", () => filterStyle)
-      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();");
+      .replace("/*{{FILTERSJS}}*/", () => "const filterSelect=(()=>{" + filterScript + "return filterSelect;})();")
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{PASTEVENTS}}", () => "[]")
       .replace("{{DATA}}", () => JSON.stringify(EM).replace(/</g, "\\u003c"))
@@ -571,7 +576,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"))
       .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
       .replace("{{DATA}}", () => JSON.stringify(DC).replace(/</g, "\\u003c"))
-      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: template-decided.html placeholder left unfilled: " + unfilled[0]);
     fs.mkdirSync(path.join(out, "decidedness"), { recursive: true });
@@ -590,7 +596,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{PASTEVENTS}}", () => JSON.stringify(past).replace(/</g, "\\u003c"))
       .replace("{{DATA}}", () => JSON.stringify(PD).replace(/</g, "\\u003c"))
-      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: template-disagree.html placeholder left unfilled: " + unfilled[0]);
     fs.mkdirSync(path.join(out, "poll-disagreement"), { recursive: true });
@@ -635,7 +642,8 @@ menuThemeSwitch(document.getElementById("menu"));})();
       .replace("/*{{PUBOPCSS}}*/", () => pubopCss(fs.readFileSync(path.join(newtracker, "template.html"), "utf8")));
     h = h.replace(/\{\{([A-Za-z]+)\}\}/g, (m, k) => (k in words ? words[k] : m))
       .replace("{{DATA}}", () => JSON.stringify(PO).replace(/</g, "\\u003c"))
-      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim());
+      .replace("/*{{STARS}}*/", () => fs.readFileSync(path.join(HERE, "stars.js"), "utf8").trim())
+      .replace("/*{{CAPTIONFIT}}*/", () => captionFit);
     const unfilled = h.match(/\{\{[A-Za-z:]+\}\}/);
     if (unfilled) throw new Error("dawn: template-public-opinion.html placeholder left unfilled: " + unfilled[0]);
     fs.mkdirSync(path.join(out, "public-opinion"), { recursive: true });
