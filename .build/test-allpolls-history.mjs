@@ -398,6 +398,16 @@ try {
       return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
     });
   })), "main and published en dashes line up on the same desktop centre line");
+  const abbreviation = await page.evaluate(() => {
+    const el = document.querySelector("#list td.value .lab.tp-left");
+    el.style.width = "32px";
+    fitPublishedLabels();
+    const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
+    el.style.width = "";
+    fitPublishedLabels();
+    return { shortened, restoredLong: !el.querySelector(".pub-long").hidden };
+  });
+  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published shortens to pub. on overflow and restores when it fits");
   for (const facet of ["direction", "leaders"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
