@@ -22,13 +22,13 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   vm.runInContext(renderRow, ctx);
   const html = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx);
   const short = (p) => html(p).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
-  assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span>, <span class="short-sample">n 4,962 D (eff. 4,174)</span>'), "a comma separates date and sample");
+  assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">, n 4,962 D (eff. 4,174)</span>'), "the comma and sample share the same styled span and colour");
   assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
-  assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), "n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
-  assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), "n 1,504 D (eff. TBC)", "TBC rides the phone row");
-  assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), " (eff. missing)", "missing appears even when no raw n is stated");
-  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), "n 1,504 D", "a plain undisclosed effective sample stays out");
-  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), "n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+  assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ", n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
+  assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), ", n 1,504 D (eff. TBC)", "TBC rides the phone row");
+  assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ", (eff. missing)", "missing appears even when no raw n is stated");
+  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ", n 1,504 D", "a plain undisclosed effective sample stays out");
+  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ", n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
@@ -51,11 +51,11 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
     const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => ({
-      k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.previousSibling.nodeType === 3 ? el.previousSibling.textContent : "",
+      k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.textContent.slice(0, 2),
     })));
     let known = 0, effNumbers = 0;
     for (const row of rows) {
-      assert.equal(row.separator, row.text.trim() ? ", " : "", `${width}px ${row.k}: a comma separates the phone date and sample where one is shown`);
+      assert.equal(row.separator, row.text.trim() ? ", " : "", `${width}px ${row.k}: the comma is inside the sample-coloured span`);
       const p = byKey[row.k];
       if (!p) continue;
       known++;
