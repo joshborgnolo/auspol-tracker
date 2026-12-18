@@ -22,13 +22,13 @@ const renderRow = template.slice(start, end).replace(/^function rowMarkup/, "row
   vm.runInContext(renderRow, ctx);
   const html = (p) => vm.runInContext(`rowMarkup(${JSON.stringify(p)}, 9)`, ctx);
   const short = (p) => html(p).match(/<span class="short-sample">([^<]*)<\/span>/)[1];
-  assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">, n 4,962 D (eff. 4,174)</span>'), "the comma and sample share the same styled span and colour");
+  assert.ok(html({ k: "punctuated", h: "YouGov", n: 4962, se: 4174 }).includes('<span class="short-date">8–15 Dec</span><span class="short-sample">,&ensp;n 4,962 D (eff. 4,174)</span>'), "an en space separates the comma from the sample without shifting the comma");
   assert.ok(!html({ k: "empty", h: "Essential" }).includes('<span class="short-date">8–15 Dec</span>,'), "no comma dangles after an unsampled date");
-  assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ", n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
-  assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), ", n 1,504 D (eff. TBC)", "TBC rides the phone row");
-  assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ", (eff. missing)", "missing appears even when no raw n is stated");
-  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ", n 1,504 D", "a plain undisclosed effective sample stays out");
-  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ", n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
+  assert.equal(short({ k: "n", h: "YouGov", n: 1504, se: 1051 }), ",&ensp;n 1,504 D (eff. 1,051)", "an effective figure follows the raw sample and basis");
+  assert.equal(short({ k: "tbc", h: "YouGov", n: 1504, eb: "TBC" }), ",&ensp;n 1,504 D (eff. TBC)", "TBC rides the phone row");
+  assert.equal(short({ k: "missing", h: "Essential", eb: "missing" }), ",&ensp;(eff. missing)", "missing appears even when no raw n is stated");
+  assert.equal(short({ k: "undisclosed", h: "Roy Morgan", n: 1504 }), ",&ensp;n 1,504 D", "a plain undisclosed effective sample stays out");
+  assert.equal(short({ k: "unknown", h: "Essential", n: 1000, ns: 1 }), ",&ensp;n 1,000 D (sample undisclosed)", "raw-sample disclosure does not turn into eff. undisclosed");
 }
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, ".build/newtracker/assets/dawn-polls.json"), "utf8"));
 const byKey = Object.fromEntries(D.polls.map((p) => [p.k, p]));
@@ -51,15 +51,20 @@ try {
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=primary`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.body.dataset.f === "primary" && document.querySelectorAll("#list .short-sample").length > 5);
     const rows = await page.$$eval("#list .short-sample", (els) => els.filter((el) => el.getClientRects().length).map((el) => {
-      const r = el.getBoundingClientRect(), date = el.previousElementSibling.getBoundingClientRect();
-      return { k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.textContent.slice(0, 2),
+      const r = el.getBoundingClientRect(), date = el.previousElementSibling.getBoundingClientRect(), text = el.firstChild;
+      let spaceAfter = null;
+      if (text && text.data.startsWith(",")) { const q = document.createRange(); q.setStart(text, 1); q.setEnd(text, 2); spaceAfter = q.getBoundingClientRect().width; }
+      return { k: el.closest("tr").dataset.poll, text: el.textContent, separator: el.textContent.slice(0, 2), spaceAfter,
         margin: getComputedStyle(el).marginLeft, gap: r.left - date.right, sameLine: Math.abs(r.top - date.top) <= 0.5 };
     }));
     let known = 0, effNumbers = 0;
     for (const row of rows) {
-      assert.equal(row.separator, row.text.trim() ? ", " : "", `${width}px ${row.k}: the comma is inside the sample-coloured span`);
+      assert.equal(row.separator, row.text.trim() ? ",\u2002" : "", `${width}px ${row.k}: an en space follows the comma inside the sample-coloured span`);
       assert.equal(row.margin, "0px", `${width}px ${row.k}: no margin opens a gap before the comma`);
-      if (row.text.trim() && row.sameLine) assert.ok(Math.abs(row.gap) <= 0.5, `${width}px ${row.k}: the comma follows the date directly (${row.gap}px)`);
+      if (row.text.trim() && row.sameLine) {
+        assert.ok(Math.abs(row.gap) <= 0.5, `${width}px ${row.k}: the comma follows the date directly (${row.gap}px)`);
+        assert.ok(row.spaceAfter >= 5 && row.spaceAfter <= 8, `${width}px ${row.k}: a small en-space gap follows the comma (${row.spaceAfter}px)`);
+      }
       const p = byKey[row.k];
       if (!p) continue;
       known++;
