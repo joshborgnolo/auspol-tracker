@@ -225,7 +225,7 @@ body:is([data-f=twopp],[data-f=direction],[data-f=leaders]) .poll>td.value:has(>
 body[data-f=twopp] .readout.tp-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 .tp-pair>i{grid-column:1/-1}
 body[data-f=twopp] .tp-pair > .tp-left{grid-column:1;text-align:right}
-body[data-f=twopp] .tp-pair > .lab.tp-left{text-align:left}
+body[data-f=twopp] .tp-pair > .lab.tp-left{display:flex;justify-content:space-between;text-align:left}
 .tp-pair .tp-dash{grid-column:2;text-align:center}
 .tp-pair .tp-right{grid-column:3;text-align:left}
 body:is([data-f=direction],[data-f=leaders]) .poll>td.value .readout>em{text-align:center}
@@ -977,10 +977,14 @@ function fitPublishedLabels(){
     if(!full||!short)return;
     full.hidden=false;short.hidden=true;
     const ink=document.createRange();ink.selectNodeContents(left);
-    const lines=new Set(Array.from(ink.getClientRects(),(r)=>Math.round(r.y)));
-    const prefix=left.querySelector('.pub-prefix'),rest=document.createRange();
+    const rects=Array.from(ink.getClientRects()),firstY=rects[0]?.y??0;
+    const wrapped=rects.some((r)=>r.y>firstY+2);
+    const prefix=left.querySelector('.pub-prefix'),rest=document.createRange(),cv=document.createElement('canvas'),space=cv.getContext('2d');
     rest.selectNodeContents(left);rest.setStartAfter(prefix);
-    const overflow=lines.size>1||rest.getBoundingClientRect().left<prefix.getBoundingClientRect().right;
+    space.font=getComputedStyle(left).font;
+    const needed=prefix.getBoundingClientRect().width+rest.getBoundingClientRect().width+space.measureText(' ').width;
+    const overlaps=rest.getBoundingClientRect().left<prefix.getBoundingClientRect().right;
+    const overflow=wrapped||overlaps||needed>left.clientWidth+0.5;
     full.hidden=overflow;short.hidden=!full.hidden;
   });
 }
