@@ -18809,7 +18809,8 @@
       "lnp": 37,
       "grn": 9,
       "onp": 10,
-      "oth": 9
+      "oth": 9,
+      "published": "2017-03-19"
     },
     {
       "house": "Essential",
@@ -19014,15 +19015,16 @@
     {
       "house": "Newspoll",
       "method": "mixed:online+robo (IVR)",
-      "start": "2017-05-12",
-      "end": "2017-05-15",
+      "start": "2017-05-11",
+      "end": "2017-05-14",
       "n": 1716,
       "base": "D+L",
       "alp": 36,
       "lnp": 36,
       "grn": 10,
       "onp": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2017-05-15"
     },
     {
       "house": "Essential",
@@ -19056,8 +19058,8 @@
     {
       "house": "Newspoll",
       "method": "mixed:online+robo (IVR)",
-      "start": "2017-05-26",
-      "end": "2017-05-29",
+      "start": "2017-05-25",
+      "end": "2017-05-28",
       "published": "2017-05-29",
       "n": 1716,
       "base": "D+L",
@@ -19107,7 +19109,8 @@
       "lnp": 36,
       "grn": 9,
       "onp": 11,
-      "oth": 7
+      "oth": 7,
+      "published": "2017-06-18"
     },
     {
       "house": "Essential",
@@ -19191,7 +19194,8 @@
       "lnp": 35,
       "grn": 10,
       "onp": 11,
-      "oth": 8
+      "oth": 8,
+      "published": "2017-07-09"
     },
     {
       "house": "Essential",
@@ -19704,7 +19708,8 @@
       "lnp": 35,
       "grn": 10,
       "onp": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2017-10-29"
     },
     {
       "house": "YouGov",
@@ -19753,7 +19758,7 @@
       "start": "2017-11-09",
       "end": "2017-11-12",
       "published": "2017-11-13",
-      "n": 1624,
+      "n": 1625,
       "base": "D+L",
       "alp": 38,
       "lnp": 34,
@@ -19873,7 +19878,8 @@
       "lnp": 36,
       "grn": 10,
       "onp": 8,
-      "oth": 9
+      "oth": 9,
+      "published": "2017-12-03"
     },
     {
       "house": "Essential",
@@ -20213,7 +20219,8 @@
       "lnp": 38,
       "grn": 10,
       "onp": 7,
-      "oth": 8
+      "oth": 8,
+      "published": "2018-04-08"
     },
     {
       "house": "Essential",
@@ -20240,7 +20247,8 @@
       "lnp": 38,
       "grn": 9,
       "onp": 7,
-      "oth": 9
+      "oth": 9,
+      "published": "2018-04-22"
     },
     {
       "house": "ReachTEL",
@@ -20550,7 +20558,8 @@
       "lnp": 37,
       "grn": 10,
       "onp": 9,
-      "oth": 9
+      "oth": 9,
+      "published": "2018-08-12"
     },
     {
       "house": "Ipsos",
@@ -20762,7 +20771,8 @@
       "lnp": 36,
       "grn": 9,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2018-10-28"
     },
     {
       "house": "Essential",
@@ -20789,7 +20799,8 @@
       "lnp": 35,
       "grn": 9,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2018-11-11"
     },
     {
       "house": "Ipsos",
@@ -20832,7 +20843,8 @@
       "lnp": 34,
       "grn": 9,
       "onp": 8,
-      "oth": 9
+      "oth": 9,
+      "published": "2018-11-25"
     },
     {
       "house": "Essential",
@@ -20871,7 +20883,8 @@
       "lnp": 35,
       "grn": 9,
       "onp": 7,
-      "oth": 8
+      "oth": 8,
+      "published": "2018-12-09"
     },
     {
       "house": "Ipsos",
@@ -20927,7 +20940,8 @@
       "lnp": 37,
       "grn": 9,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2019-01-27"
     },
     {
       "house": "Essential",
@@ -21010,7 +21024,8 @@
       "lnp": 37,
       "grn": 9,
       "onp": 5,
-      "oth": 10
+      "oth": 10,
+      "published": "2019-02-24"
     },
     {
       "house": "Roy Morgan",
@@ -21061,7 +21076,8 @@
       "lnp": 36,
       "grn": 9,
       "onp": 7,
-      "oth": 9
+      "oth": 9,
+      "published": "2019-03-10"
     },
     {
       "house": "Essential",
@@ -21154,7 +21170,8 @@
       "lnp": 38,
       "grn": 9,
       "onp": 6,
-      "oth": 10
+      "oth": 10,
+      "published": "2019-04-07"
     },
     {
       "house": "Roy Morgan",
@@ -21196,7 +21213,8 @@
       "lnp": 39,
       "grn": 9,
       "onp": 4,
-      "oth": 9
+      "oth": 9,
+      "published": "2019-04-14"
     },
     {
       "house": "Roy Morgan",
@@ -21238,7 +21256,8 @@
       "lnp": 38,
       "grn": 9,
       "onp": 4,
-      "oth": 12
+      "oth": 12,
+      "published": "2019-04-28"
     },
     {
       "house": "Roy Morgan",
@@ -21289,7 +21308,7 @@
       "start": "2019-05-02",
       "end": "2019-05-05",
       "published": "2019-05-05",
-      "n": 1846,
+      "n": 2003,
       "base": "D+L",
       "und": 4,
       "alp": 36,
@@ -21404,14 +21423,15 @@
       "method": "mixed:online+robo (IVR)",
       "start": "2019-05-15",
       "end": "2019-05-16",
-      "n": 3038,
+      "n": 3008,
       "base": "D+L",
       "und": 4,
       "alp": 37,
       "lnp": 38,
       "grn": 9,
       "onp": 3,
-      "oth": 13
+      "oth": 13,
+      "published": "2019-05-17"
     },
     {
       "house": "Newspoll",

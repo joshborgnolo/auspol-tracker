@@ -501,7 +501,7 @@ try {
   const leadershipCells = (key) => page.evaluate((wanted) => {
     const row = [...document.querySelectorAll("tr.poll")].find((r) => r.dataset.poll?.startsWith(wanted));
     if (!row) throw new Error("missing leadership row: " + wanted);
-    return [...row.querySelectorAll("td.value .f")].slice(1).map((cell) => ({
+    return [...row.querySelectorAll("td.value .f")].filter((cell) => cell.querySelector("i") && cell.querySelector("i").textContent !== "preferred PM").map((cell) => ({
       label: cell.querySelector("i").textContent,
       value: cell.querySelector("b").textContent,
     }));
@@ -548,7 +548,7 @@ try {
     };
   }, prefix);
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
-    const expected = { leaders: ["Leadership", "Net approval or favourability"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
+    const expected = { leaders: ["Preferred PM, net approval, and net favourability", "Preferred PM, net approval, and net favourability"], direction: ["National direction", "Right direction or wrong track?"], demographics: ["Demographic gaps", "Young vs old (points)"], confidence: ["Confidence", "Consumer and business confidence"] }[f];
     await page.$eval(`#tabs button[data-f=${f}]`, (b) => b.click());
     await page.waitForFunction((wanted) => document.body.dataset.f === wanted && document.querySelector("tr.poll .expand"), {}, f);
     if (expected) {
@@ -568,7 +568,7 @@ try {
       assert.deepEqual(pair.tokens, ["var(--alp)", "var(--lnp)"], "Labor's PM share is red and the Coalition opposition share is blue");
       assert.deepEqual(pair.colours, pair.nets, "both preferred-PM shares use the same party inks as their net ratings");
       const cells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-      assert.deepEqual(cells.map((c) => c.label), ["PM", "Opposition", "PM fav", "Opposition fav"], "historical ratings join the same approval-first office columns");
+      assert.deepEqual(cells.map((c) => c.label), ["PM", "Opposition", "PM fav", "Opp. fav"], "historical ratings join the same approval-first office columns");
       assert.deepEqual(cells.map((c) => c.value), ["−10", "−28", "–", "–"], "approval-only history does not invent favourability readings");
     }
     await page.$eval("tr.poll .expand", (b) => b.click());

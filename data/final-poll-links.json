@@ -166,9 +166,10 @@
       "year": 2019,
       "firm": "Newspoll",
       "url": "https://web.archive.org/web/20190518220253id_/https://www.theaustralian.com.au/nation/politics/election-2019-electioneve-newspoll-sees-labor-widen-lead/news-story/0a9d12394f20bb990606e3fa435e089d",
-      "fieldEnd": "2019-05-17",
+      "fieldEnd": "2019-05-16",
       "und": 4,
-      "evidence": "Most of the final 2,108 of 3,008 interviews were completed in the 24 hours to midday on Friday 17 May. Goot reports 4% hard undecided after the leaner. The inquiry gives 14–17 May in one table but 15–16 May in another, so no start date is asserted here."
+      "evidence": "The Australian's sample was 3,008 nationally; 2,108 interviews were completed in the 24 hours to midday on 16 May. Its article:published_time metadata dates publication to 17 May, so 'midday yesterday' identifies 16 May. The inquiry's conflicting tables are not used to infer a new fieldwork start.",
+      "published": "2019-05-17"
     },
     {
       "year": 2019,

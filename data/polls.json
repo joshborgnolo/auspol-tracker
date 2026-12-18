@@ -51430,18 +51430,6 @@
     "2019": [
       {
         "date": "2016-06-29",
-        "firm": "Ipsos",
-        "lnp": 40,
-        "alp": 33,
-        "grn": 13,
-        "onp": null,
-        "oth": 14,
-        "tpp_lnp": 50,
-        "tpp_alp": 50,
-        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html"
-      },
-      {
-        "date": "2016-06-29",
         "firm": "Galaxy",
         "lnp": 43,
         "alp": 36,
@@ -51451,6 +51439,18 @@
         "tpp_lnp": 51,
         "tpp_alp": 49,
         "url": "https://www.pollbludger.net/2016/06/30/fairfax-ipsos-50-50-3/"
+      },
+      {
+        "date": "2016-06-29",
+        "firm": "Ipsos",
+        "lnp": 40,
+        "alp": 33,
+        "grn": 13,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "url": "https://www.theage.com.au/federal-politics/federal-election-2016/fairfaxipsos-poll-dead-heat-on-election-eve--coalition-faces-shock-loss-20160630-gpvmom.html"
       },
       {
         "date": "2016-06-30",
@@ -51670,18 +51670,6 @@
       },
       {
         "date": "2016-09-25",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 37,
-        "grn": 10,
-        "onp": null,
-        "oth": 15,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-biggest-lead-for-labor-in-malcolm-turnbull-era/news-story/f5db2c0c9a4f3362e9060f035fdaac22"
-      },
-      {
-        "date": "2016-09-25",
         "firm": "Essential",
         "lnp": 39,
         "alp": 36,
@@ -51691,6 +51679,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/09/Essential-Report_160927.pdf"
+      },
+      {
+        "date": "2016-09-25",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 37,
+        "grn": 10,
+        "onp": null,
+        "oth": 15,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-biggest-lead-for-labor-in-malcolm-turnbull-era/news-story/f5db2c0c9a4f3362e9060f035fdaac22"
       },
       {
         "date": "2016-10-02",
@@ -51742,18 +51742,6 @@
       },
       {
         "date": "2016-10-23",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 37,
-        "grn": 10,
-        "onp": 5,
-        "oth": 9,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2016/10/24/newspoll-52-48-labor-3/"
-      },
-      {
-        "date": "2016-10-23",
         "firm": "Essential",
         "lnp": 38,
         "alp": 37,
@@ -51763,6 +51751,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/10/Essential-Report_161024_FULL-REPORT.pdf"
+      },
+      {
+        "date": "2016-10-23",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 37,
+        "grn": 10,
+        "onp": 5,
+        "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2016/10/24/newspoll-52-48-labor-3/"
       },
       {
         "date": "2016-10-30",
@@ -51778,18 +51778,6 @@
       },
       {
         "date": "2016-11-06",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 38,
-        "grn": 10,
-        "onp": null,
-        "oth": 13,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-labor-vote-highest-since-turnbull-became-pm/news-story/06bad63df71b3b54043b8c5a21f7e6a1"
-      },
-      {
-        "date": "2016-11-06",
         "firm": "Essential",
         "lnp": 38,
         "alp": 37,
@@ -51799,6 +51787,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/11/Essential-Report_161108.pdf"
+      },
+      {
+        "date": "2016-11-06",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 38,
+        "grn": 10,
+        "onp": null,
+        "oth": 13,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-labor-vote-highest-since-turnbull-became-pm/news-story/06bad63df71b3b54043b8c5a21f7e6a1"
       },
       {
         "date": "2016-11-14",
@@ -51814,18 +51814,6 @@
       },
       {
         "date": "2016-11-20",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 38,
-        "grn": 10,
-        "onp": 4,
-        "oth": 10,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2016/11/21/newspoll-53-47-labor-2/"
-      },
-      {
-        "date": "2016-11-20",
         "firm": "Essential",
         "lnp": 38,
         "alp": 37,
@@ -51835,6 +51823,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://essentialvision.com.au/federal-voting-intention-42"
+      },
+      {
+        "date": "2016-11-20",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 38,
+        "grn": 10,
+        "onp": 4,
+        "oth": 10,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.pollbludger.net/2016/11/21/newspoll-53-47-labor-2/"
       },
       {
         "date": "2016-11-26",
@@ -51862,18 +51862,6 @@
       },
       {
         "date": "2016-12-04",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 36,
-        "grn": 10,
-        "onp": 5,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-fix-economy-say-voters-as-pm-support-falls-to-lowest-level/news-story/12f2659c283aff92940fff5525b8f04d"
-      },
-      {
-        "date": "2016-12-04",
         "firm": "Essential",
         "lnp": 38,
         "alp": 36,
@@ -51883,6 +51871,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2016/12/Essential-Report_161206.pdf"
+      },
+      {
+        "date": "2016-12-04",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 36,
+        "grn": 10,
+        "onp": 5,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-fix-economy-say-voters-as-pm-support-falls-to-lowest-level/news-story/12f2659c283aff92940fff5525b8f04d"
       },
       {
         "date": "2016-12-12",
@@ -51958,18 +51958,6 @@
       },
       {
         "date": "2017-02-05",
-        "firm": "Newspoll",
-        "lnp": 35,
-        "alp": 36,
-        "grn": 10,
-        "onp": 8,
-        "oth": 11,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2017/02/05/newspoll-54-46-to-labor-11/"
-      },
-      {
-        "date": "2017-02-05",
         "firm": "Essential",
         "lnp": 36,
         "alp": 37,
@@ -51979,6 +51967,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/02/Essential-Report_170207.pdf"
+      },
+      {
+        "date": "2017-02-05",
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 36,
+        "grn": 10,
+        "onp": 8,
+        "oth": 11,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.pollbludger.net/2017/02/05/newspoll-54-46-to-labor-11/"
       },
       {
         "date": "2017-02-12",
@@ -52006,18 +52006,6 @@
       },
       {
         "date": "2017-02-26",
-        "firm": "Newspoll",
-        "lnp": 34,
-        "alp": 37,
-        "grn": 10,
-        "onp": 10,
-        "oth": 9,
-        "tpp_lnp": 45,
-        "tpp_alp": 55,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-loses-more-ground-amid-tensions-between-pm-and-tony-abbott/news-story/b663ad837c3a47bac74dde409b21ee3a"
-      },
-      {
-        "date": "2017-02-26",
         "firm": "Essential",
         "lnp": 37,
         "alp": 37,
@@ -52027,6 +52015,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/02/Essential-Report_170228-1.pdf"
+      },
+      {
+        "date": "2017-02-26",
+        "firm": "Newspoll",
+        "lnp": 34,
+        "alp": 37,
+        "grn": 10,
+        "onp": 10,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-loses-more-ground-amid-tensions-between-pm-and-tony-abbott/news-story/b663ad837c3a47bac74dde409b21ee3a"
       },
       {
         "date": "2017-03-06",
@@ -52150,18 +52150,6 @@
       },
       {
         "date": "2017-04-23",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 35,
-        "grn": 9,
-        "onp": 10,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2017/04/24/newspoll-52-48-labor-6/"
-      },
-      {
-        "date": "2017-04-23",
         "firm": "Essential",
         "lnp": 37,
         "alp": 36,
@@ -52171,6 +52159,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/04/Essential-Report_170425_final.pdf"
+      },
+      {
+        "date": "2017-04-23",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 35,
+        "grn": 9,
+        "onp": 10,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2017/04/24/newspoll-52-48-labor-6/"
       },
       {
         "date": "2017-04-30",
@@ -52233,7 +52233,7 @@
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/05/Essential-Report_170516.pdf"
       },
       {
-        "date": "2017-05-15",
+        "date": "2017-05-14",
         "firm": "Newspoll",
         "lnp": 36,
         "alp": 36,
@@ -52269,7 +52269,7 @@
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/05/Essential-Report_170530.pdf"
       },
       {
-        "date": "2017-05-29",
+        "date": "2017-05-28",
         "firm": "Newspoll",
         "lnp": 36,
         "alp": 36,
@@ -52306,18 +52306,6 @@
       },
       {
         "date": "2017-06-18",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 37,
-        "grn": 9,
-        "onp": 11,
-        "oth": 7,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2017/06/18/newspoll-53-47-labor-5/"
-      },
-      {
-        "date": "2017-06-18",
         "firm": "Essential",
         "lnp": 38,
         "alp": 35,
@@ -52327,6 +52315,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://essentialvision.com.au/federal-voting-intention-69"
+      },
+      {
+        "date": "2017-06-18",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 37,
+        "grn": 9,
+        "onp": 11,
+        "oth": 7,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.pollbludger.net/2017/06/18/newspoll-53-47-labor-5/"
       },
       {
         "date": "2017-06-25",
@@ -52378,18 +52378,6 @@
       },
       {
         "date": "2017-07-09",
-        "firm": "Newspoll",
-        "lnp": 35,
-        "alp": 36,
-        "grn": 10,
-        "onp": 11,
-        "oth": 8,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-shorten-closes-in-on-turnbull-as-libs-brawl/news-story/b03de494626db99fecb10a1cb8f7a153"
-      },
-      {
-        "date": "2017-07-09",
         "firm": "Essential",
         "lnp": 36,
         "alp": 36,
@@ -52399,6 +52387,18 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2017/07/Essential-Report_170711-2.pdf"
+      },
+      {
+        "date": "2017-07-09",
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 36,
+        "grn": 10,
+        "onp": 11,
+        "oth": 8,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-shorten-closes-in-on-turnbull-as-libs-brawl/news-story/b03de494626db99fecb10a1cb8f7a153"
       },
       {
         "date": "2017-07-11",
@@ -52726,18 +52726,6 @@
       },
       {
         "date": "2017-10-15",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 37,
-        "grn": 10,
-        "onp": 9,
-        "oth": 8,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-malcolm-turnbull-coalition-lose-ground-to-bill-shorten/news-story/0f4353da7817a380cb538982827029b2"
-      },
-      {
-        "date": "2017-10-15",
         "firm": "Essential",
         "lnp": 37,
         "alp": 36,
@@ -52747,6 +52735,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.theguardian.com/australia-news/2017/oct/17/coalition-balks-on-finkel-target-but-will-unveil-energy-and-emissions-policy"
+      },
+      {
+        "date": "2017-10-15",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 37,
+        "grn": 10,
+        "onp": 9,
+        "oth": 8,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-malcolm-turnbull-coalition-lose-ground-to-bill-shorten/news-story/0f4353da7817a380cb538982827029b2"
       },
       {
         "date": "2017-10-24",
@@ -52797,7 +52797,7 @@
         "url": "https://www.theguardian.com/australia-news/2017/nov/07/yes-vote-on-top-as-marriage-survey-closes-guardian-essential-poll"
       },
       {
-        "date": "2017-11-13",
+        "date": "2017-11-12",
         "firm": "Newspoll",
         "lnp": 34,
         "alp": 38,
@@ -53074,18 +53074,6 @@
       },
       {
         "date": "2018-03-11",
-        "firm": "Roy Morgan",
-        "lnp": 36,
-        "alp": 36,
-        "grn": 13.5,
-        "onp": 3,
-        "oth": 11.5,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
-      },
-      {
-        "date": "2018-03-11",
         "firm": "Essential",
         "lnp": 36,
         "alp": 38,
@@ -53097,16 +53085,28 @@
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/03/Essential-Report_130318.pdf"
       },
       {
-        "date": "2018-03-25",
+        "date": "2018-03-11",
         "firm": "Roy Morgan",
-        "lnp": 40,
-        "alp": 35,
-        "grn": 12,
-        "onp": 3.5,
-        "oth": 9.5,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
+        "lnp": 36,
+        "alp": 36,
+        "grn": 13.5,
+        "onp": 3,
+        "oth": 11.5,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
         "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
+      },
+      {
+        "date": "2018-03-25",
+        "firm": "Essential",
+        "lnp": 38,
+        "alp": 36,
+        "grn": 9,
+        "onp": 8,
+        "oth": 9,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/03/Essential-Report_270318.pdf"
       },
       {
         "date": "2018-03-25",
@@ -53122,15 +53122,15 @@
       },
       {
         "date": "2018-03-25",
-        "firm": "Essential",
-        "lnp": 38,
-        "alp": 36,
-        "grn": 9,
-        "onp": 8,
-        "oth": 9,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/03/Essential-Report_270318.pdf"
+        "firm": "Roy Morgan",
+        "lnp": 40,
+        "alp": 35,
+        "grn": 12,
+        "onp": 3.5,
+        "oth": 9.5,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.roymorgan.com/morgan-poll/primary-voting-intention"
       },
       {
         "date": "2018-03-28",
@@ -53170,18 +53170,6 @@
       },
       {
         "date": "2018-04-08",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 37,
-        "grn": 10,
-        "onp": 7,
-        "oth": 8,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2018/04/08/newspoll-52-48-labor-8/"
-      },
-      {
-        "date": "2018-04-08",
         "firm": "Essential",
         "lnp": 38,
         "alp": 37,
@@ -53193,16 +53181,16 @@
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/04/Essential-Report_100418.pdf"
       },
       {
-        "date": "2018-04-22",
+        "date": "2018-04-08",
         "firm": "Newspoll",
         "lnp": 38,
         "alp": 37,
-        "grn": 9,
+        "grn": 10,
         "onp": 7,
-        "oth": 9,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/malcolm-turnbull-coalition-hit-back-ahead-of-may-budget/news-story/b6861c8585971354881fb505e8fbdb79"
+        "oth": 8,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2018/04/08/newspoll-52-48-labor-8/"
       },
       {
         "date": "2018-04-22",
@@ -53215,6 +53203,18 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/04/Essential-Report_240418.pdf"
+      },
+      {
+        "date": "2018-04-22",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 37,
+        "grn": 9,
+        "onp": 7,
+        "oth": 9,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/malcolm-turnbull-coalition-hit-back-ahead-of-may-budget/news-story/b6861c8585971354881fb505e8fbdb79"
       },
       {
         "date": "2018-04-30",
@@ -53254,18 +53254,6 @@
       },
       {
         "date": "2018-05-13",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 38,
-        "grn": 9,
-        "onp": 6,
-        "oth": 8,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-malcolm-turnbulls-popularity-surges-on-the-back-of-the-budget/news-story/9866e9ac3dea87576b4140e04449b0d7"
-      },
-      {
-        "date": "2018-05-13",
         "firm": "Essential",
         "lnp": 38,
         "alp": 36,
@@ -53275,6 +53263,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/05/Essential-Report-150518.pdf"
+      },
+      {
+        "date": "2018-05-13",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 38,
+        "grn": 9,
+        "onp": 6,
+        "oth": 8,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-malcolm-turnbulls-popularity-surges-on-the-back-of-the-budget/news-story/9866e9ac3dea87576b4140e04449b0d7"
       },
       {
         "date": "2018-05-20",
@@ -53422,18 +53422,6 @@
       },
       {
         "date": "2018-07-29",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 36,
-        "grn": 10,
-        "onp": 7,
-        "oth": 8,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-shorten-brought-back-to-earth-after-weekend-byelections/news-story/e3597f871b354bdd600ecd7e64877e4e"
-      },
-      {
-        "date": "2018-07-29",
         "firm": "Essential",
         "lnp": 41,
         "alp": 36,
@@ -53443,6 +53431,18 @@
         "tpp_lnp": 49,
         "tpp_alp": 51,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/07/Essential-Report-310718-1.pdf"
+      },
+      {
+        "date": "2018-07-29",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 36,
+        "grn": 10,
+        "onp": 7,
+        "oth": 8,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-shorten-brought-back-to-earth-after-weekend-byelections/news-story/e3597f871b354bdd600ecd7e64877e4e"
       },
       {
         "date": "2018-08-02",
@@ -53457,18 +53457,6 @@
       },
       {
         "date": "2018-08-12",
-        "firm": "Newspoll",
-        "lnp": 37,
-        "alp": 35,
-        "grn": 10,
-        "onp": 9,
-        "oth": 9,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-turnbulls-popularity-plunges-in-wake-of-super-saturday/news-story/173bc47190e6c539412be241b15047c2"
-      },
-      {
-        "date": "2018-08-12",
         "firm": "Essential",
         "lnp": 39,
         "alp": 37,
@@ -53478,6 +53466,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/08/Essential-Report-140818-1.pdf"
+      },
+      {
+        "date": "2018-08-12",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 35,
+        "grn": 10,
+        "onp": 9,
+        "oth": 9,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll/newspoll-turnbulls-popularity-plunges-in-wake-of-super-saturday/news-story/173bc47190e6c539412be241b15047c2"
       },
       {
         "date": "2018-08-18",
@@ -53541,18 +53541,6 @@
       },
       {
         "date": "2018-09-09",
-        "firm": "Newspoll",
-        "lnp": 34,
-        "alp": 42,
-        "grn": 10,
-        "onp": 6,
-        "oth": 8,
-        "tpp_lnp": 44,
-        "tpp_alp": 56,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-faces-election-wipeout-with-40th-straight-loss/news-story/6af0bb063357212982062540914ac9ab"
-      },
-      {
-        "date": "2018-09-09",
         "firm": "Essential",
         "lnp": 36,
         "alp": 37,
@@ -53562,6 +53550,18 @@
         "tpp_lnp": 46,
         "tpp_alp": 54,
         "url": "https://www.essentialvision.com.au/wp-content/uploads/2018/09/Essential-Report-110918.pdf"
+      },
+      {
+        "date": "2018-09-09",
+        "firm": "Newspoll",
+        "lnp": 34,
+        "alp": 42,
+        "grn": 10,
+        "onp": 6,
+        "oth": 8,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-coalition-faces-election-wipeout-with-40th-straight-loss/news-story/6af0bb063357212982062540914ac9ab"
       },
       {
         "date": "2018-09-15",
@@ -53613,18 +53613,6 @@
       },
       {
         "date": "2018-10-13",
-        "firm": "Newspoll",
-        "lnp": 37,
-        "alp": 38,
-        "grn": 11,
-        "onp": 6,
-        "oth": 8,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-scott-morrison-takes-fight-to-bill-shorten/news-story/6dfa1063c4a1c070178de4147d980210"
-      },
-      {
-        "date": "2018-10-13",
         "firm": "Ipsos",
         "lnp": 35,
         "alp": 35,
@@ -53634,6 +53622,18 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "url": "https://www.afr.com/news/fairfaxipsos-labor-leads-coalition-5545-20181013-h16ly6"
+      },
+      {
+        "date": "2018-10-13",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 38,
+        "grn": 11,
+        "onp": 6,
+        "oth": 8,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.theaustralian.com.au/national-affairs/newspoll-scott-morrison-takes-fight-to-bill-shorten/news-story/6dfa1063c4a1c070178de4147d980210"
       },
       {
         "date": "2018-10-21",
@@ -54188,17 +54188,6 @@
       },
       {
         "date": "2019-05-18",
-        "firm": "YouGov-Galaxy Exit",
-        "lnp": 39,
-        "alp": 38,
-        "grn": 10,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52
-      },
-      {
-        "date": "2019-05-18",
         "firm": "Election",
         "lnp": 41.44,
         "alp": 33.34,
@@ -54208,6 +54197,17 @@
         "tpp_lnp": 51.53,
         "tpp_alp": 48.47,
         "url": "https://results.aec.gov.au/24310/Website/HouseStateFirstPrefsByParty-24310-NAT.htm"
+      },
+      {
+        "date": "2019-05-18",
+        "firm": "YouGov-Galaxy Exit",
+        "lnp": 39,
+        "alp": 38,
+        "grn": 10,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52
       }
     ],
     "2022": [
@@ -73835,19 +73835,19 @@
       },
       {
         "date": "2016-10-09",
-        "firm": "Newspoll",
-        "pmNet": -25,
-        "oppNet": -16,
-        "pmPpm": 45,
-        "oppPpm": 30
-      },
-      {
-        "date": "2016-10-09",
         "firm": "Essential",
         "pmNet": -3,
         "oppNet": -3,
         "pmPpm": 41,
         "oppPpm": 28
+      },
+      {
+        "date": "2016-10-09",
+        "firm": "Newspoll",
+        "pmNet": -25,
+        "oppNet": -16,
+        "pmPpm": 45,
+        "oppPpm": 30
       },
       {
         "date": "2016-10-23",
@@ -73865,19 +73865,19 @@
       },
       {
         "date": "2016-11-06",
-        "firm": "Newspoll",
-        "pmNet": -28,
-        "oppNet": -15,
-        "pmPpm": 42,
-        "oppPpm": 32
-      },
-      {
-        "date": "2016-11-06",
         "firm": "Essential",
         "pmNet": -8,
         "oppNet": -9,
         "pmPpm": 40,
         "oppPpm": 28
+      },
+      {
+        "date": "2016-11-06",
+        "firm": "Newspoll",
+        "pmNet": -28,
+        "oppNet": -15,
+        "pmPpm": 42,
+        "oppPpm": 32
       },
       {
         "date": "2016-11-20",
@@ -74010,7 +74010,7 @@
         "oppNet": null
       },
       {
-        "date": "2017-05-15",
+        "date": "2017-05-14",
         "firm": "Newspoll",
         "pmNet": -20,
         "oppNet": -22,
@@ -74018,7 +74018,7 @@
         "oppPpm": 31
       },
       {
-        "date": "2017-05-29",
+        "date": "2017-05-28",
         "firm": "Newspoll",
         "pmNet": -19,
         "oppNet": -20,
@@ -74152,7 +74152,7 @@
         "oppPpm": 28
       },
       {
-        "date": "2017-11-13",
+        "date": "2017-11-12",
         "firm": "Newspoll",
         "pmNet": -29,
         "oppNet": -19,
@@ -74365,19 +74365,19 @@
       },
       {
         "date": "2018-08-12",
-        "firm": "Newspoll",
-        "pmNet": -19,
-        "oppNet": -24,
-        "pmPpm": 44,
-        "oppPpm": 32
-      },
-      {
-        "date": "2018-08-12",
         "firm": "Essential",
         "pmNet": 0,
         "oppNet": -10,
         "pmPpm": 41,
         "oppPpm": 27
+      },
+      {
+        "date": "2018-08-12",
+        "firm": "Newspoll",
+        "pmNet": -19,
+        "oppNet": -24,
+        "pmPpm": 44,
+        "oppPpm": 32
       },
       {
         "date": "2018-08-17",
