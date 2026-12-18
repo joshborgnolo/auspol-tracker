@@ -6913,12 +6913,33 @@
       "sample": 7874,
       "alp": 25,
       "lnp": 24,
-      "grn": null,
+      "grn": 13,
       "onp": 26,
-      "ind": null,
+      "ind": 12,
       "oth": null,
       "tpp_alp": null,
       "tpp_lnp": null,
+      "seats": {
+        "total": 150,
+        "basis": "2025 election",
+        "p": {
+          "alp": {
+            "est": 63
+          },
+          "lnp": {
+            "est": 58
+          },
+          "onp": {
+            "est": 20
+          },
+          "grn": {
+            "est": 1
+          },
+          "oth": {
+            "est": 8
+          }
+        }
+      },
       "url": "https://www.capitalbrief.com/article/labor-now-has-0-probability-of-winning-election-majority-after-polling-collapse-39248f14-1def-48c6-8114-582ca6a0630d/"
     },
     {
