@@ -7,8 +7,11 @@ const ROOT = path.resolve( path.dirname(fileURLToPath(import.meta.url)), ".." );
 const ASSETS = path.join(ROOT, ".build/newtracker/assets");
 const current = engine(ASSETS, ASSETS);
 const fixture = current.D.individualPolls.find((poll) => poll.pollster === "DemosAU (MRP)" && poll.released.startsWith("2026-12"));
-assert.ok(fixture, "the current partial MRP fixture is present");
+assert.ok(fixture, "the current MRP fixture is present");
 assert.ok(fixture.sample > 0);
+// Keep the incomplete-primary case stable when the live MRP later becomes complete.
+fixture.alpImp = fixture.alpOnImp = null;
+fixture.p = { ...fixture.p, grn: null, oth: null };
 assert.ok(fixture.alpImp == null, "the incomplete MRP has no implied two-party share");
 assert.equal(fixture.p.grn, null);
 assert.equal(fixture.p.oth, null);

@@ -9,7 +9,7 @@ const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.htm
 const block = template.match(/const tpLeanInk=[\s\S]*?const tpCells=\(p,c\)=>\{[\s\S]*?\n\};/);
 assert.ok(block, "both lean-cell builders are present");
 const ctx = vm.createContext({
-  BASIS: "imp", tpKeyOf: (c) => c, ydKeyOf: (c) => c,
+  BASIS: "imp", compact: { matches: false }, tpKeyOf: (c) => c, ydKeyOf: (c) => c,
   num: (v) => String(v), sg: (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1),
 });
 vm.runInContext(block[0], ctx);

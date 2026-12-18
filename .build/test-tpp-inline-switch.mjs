@@ -154,15 +154,15 @@ try {
         dot: getComputedStyle(button, "::before").content,
       };
     });
-    const name = expected === "lnp" ? "the Coalition" : "One Nation";
+    const headingName = expected === "lnp" ? "the Coalition" : "One Nation", switchName = expected === "lnp" ? "Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
     assert.equal(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "hidden", "the explanatory dek is hidden without collapsing its space");
     assert.ok(await page.evaluate(() => Math.abs(document.querySelector("#flow-pop").getBoundingClientRect().top - document.querySelector("#flow-dek").getBoundingClientRect().top) <= 1), "the popup directly covers the explanatory dek");
-    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
+    assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${headingName}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
-    assert.equal(s.name, name, "the panel switch names only the current rival");
+    assert.equal(s.name, switchName, "the panel switch names only the current rival");
     assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
-    assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");
+    assert.equal(s.aria, `Labor versus ${switchName}`, "the accessible name follows the visible contest");
     assert.deepEqual(s.rows, expected === "lnp" ? ["grn", "on", "oth"] : ["grn", "lnp", "oth"], "the flow inputs put Greens before either Coalition party listed, then the other source");
     assert.equal(s.background, "rgba(0, 0, 0, 0)", "the panel switch has no pill background");
     assert.equal(s.radius, "0px", "the panel switch has no rounded pill outline");

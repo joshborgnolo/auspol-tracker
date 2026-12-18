@@ -64,7 +64,7 @@ try {
       if (centred) {
         const mismatches = notes.filter(note => !note.grouped || note.offset === null || note.offset >= 0.75);
         assert.equal(mismatches.length, 0, `${width}px ${facet}: each annotation shares its figure's centre axis (${JSON.stringify(mismatches.slice(0, 3))})`);
-      } else assert.ok(notes.every(note => note.align === "left"), `${width}px ${facet}: annotations remain left aligned`);
+      } else assert.ok(notes.every(note => note.align === (width > 1024 && ["leaders", "direction"].includes(facet) && note.grouped && /^±/.test(note.text) ? "center" : "left")), `${width}px ${facet}: annotations match the compact and desktop-readout layouts`);
     }
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
     assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");
