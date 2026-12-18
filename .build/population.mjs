@@ -28,15 +28,24 @@
    territories (September 1993) and Norfolk Island (June 2016) also sit in that gap. Nothing here
    fills or shares it out: the three published series are filed as printed.
 
+   The migration outlook is a separate store, data/nom-outlook.json, sourced from the ABS's Leading
+   Indicator article and Treasury's Budget Appendix A (PDF through pdftotext). Those modelled and
+   forecast records never enter the observed rows above.
+
    Run by the daily crosstabs pass (.build/crosstabs-updater.sh). Every run re-reads the whole series
    (the ABS revises it) and writes only on a change.
    - exit 0 success; last line `POPULATION_STATUS {json}`; exit 1 fetch/parse; exit 2 guard
    - --check never writes; --fixture-dir <dir> reads population.csv, completed.csv, approved.csv,
-     apartments.csv, privateCompleted.csv and stock.csv there instead of the API */
+     apartments.csv, privateCompleted.csv and stock.csv there instead of the API, with the migration
+     outlook read from abs-nom-leading.html and treasury-nom.txt in the same directory */
 import { readFileSync, existsSync } from "node:fs";
-import { TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, writeAtomic } from "./extract-common.mjs";
+import { execFileSync } from "node:child_process";
+import { TRACKER_UA, FETCH_TRIES, FETCH_TIMEOUT_MS, clean, writeAtomic } from "./extract-common.mjs";
 
 const OUT = "data/population.json";
+export const NOM_OUTLOOK_OUT = "data/nom-outlook.json";
+export const ABS_NOM_URL = "https://www.abs.gov.au/articles/introducing-leading-indicator-net-overseas-migration";
+export const TREASURY_NOM_URL = "https://budget.gov.au/content/bp3/download/bp3_14_appendix_a.pdf";
 const API = "https://data.api.abs.gov.au/rest/data/ABS,";
 const URLS = {
   population: API + "ERP_COMP_Q,1.0.0/3+9+10.AUS.Q",
@@ -176,6 +185,178 @@ async function pull(id) {
   throw new Error("ABS " + id + ": " + last.message);
 }
 
+/* ---- NOM outlook: sourced model/forecast records, never observed rows ---- */
+const QEND = { Mar: "03-31", Jun: "06-30", Sep: "09-30", Dec: "12-31" };
+const MONTHS = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+const isoDay = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+function outlookQuarter(label) {
+  const q = /^(Mar|Jun|Sep|Dec)[ -](\d{4}|\d{2})$/.exec(label.trim());
+  if (!q) throw new Error("NOM outlook: not a named quarter: " + label);
+  const year = q[2].length === 2 ? 2000 + Number(q[2]) : Number(q[2]);
+  return `${year}-${QEND[q[1]]}`;
+}
+const sourceNumber = (v, what) => {
+  const printed = String(v).trim();
+  if (!/^-?[\d,]+(?:\.\d+)?$/.test(printed)) throw new Error("NOM outlook: non-finite " + what);
+  const n = Number(printed.replaceAll(",", ""));
+  if (!Number.isFinite(n)) throw new Error("NOM outlook: non-finite " + what);
+  return n;
+};
+const chartJson = (s) => JSON.parse(s.replaceAll("&quot;", '"').replaceAll("&amp;", "&"));
+
+/* Each chart's own caption, headers and embedded arrays identify the series. No chart relies on
+   its position on the article, nor on a browser-generated CSV. */
+export function absNomCharts(html) {
+  return [...html.matchAll(/<pre class="chart-caption">([\s\S]*?)<\/pre>\s*<pre class="chart-headers">([\s\S]*?)<\/pre>\s*<pre class="chart-data">([\s\S]*?)<\/pre>/g)]
+    .map((m) => ({ caption: clean(m[1]), headers: chartJson(m[2]), data: chartJson(m[3]) }));
+}
+function absChartRows(chart, seriesName) {
+  const [labels, ...series] = chart.data, index = chart.headers.indexOf(seriesName);
+  if (chart.headers[0] !== "" || index < 1 || series.length !== chart.headers.length - 1) {
+    throw new Error(`ABS NOM outlook: ${seriesName}: missing chart column`);
+  }
+  if (!labels.every((d) => typeof d === "string")) throw new Error("ABS NOM outlook: no quarter labels");
+  for (const row of series) if (row.length !== labels.length) throw new Error("ABS NOM outlook: shifted chart column");
+  return labels.map((label, i) => ({ label, nomPeople: series[index - 1][i]?.[0] }))
+    .filter((r) => r.nomPeople != null).map((r) => ({ date: outlookQuarter(r.label), nomPeople: sourceNumber(r.nomPeople, chart.caption) }));
+}
+function absRevisionRow(html) {
+  for (const table of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/g)) {
+    const rows = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((r) =>
+      [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((c) => clean(c[1])));
+    const head = rows[0] || [];
+    if (!["Measure released", "Reference quarter", "Revision Status", "Estimate"].every((h) => head.includes(h))) continue;
+    const at = (name) => head.indexOf(name), row = rows.slice(1).find((r) => r[at("Measure released")] === "Leading Indicator of NOM");
+    if (!row) throw new Error("ABS NOM outlook: no leading row in the revision table");
+    const date = outlookQuarter(row[at("Reference quarter")]), revisionStatus = row[at("Revision Status")];
+    const release = /released on (\d{1,2}) ([A-Za-z]+) (\d{4})/.exec(revisionStatus);
+    if (!release || !MONTHS[release[2].toLowerCase()]) throw new Error("ABS NOM outlook: no preliminary release date in its revision status");
+    return { date, nomPeople: sourceNumber(row[at("Estimate")], "ABS quarterly leading indicator"), revisionStatus,
+      preliminaryReleaseDate: isoDay(Number(release[3]), MONTHS[release[2].toLowerCase()], Number(release[1])) };
+  }
+  throw new Error("ABS NOM outlook: revision-status table not found");
+}
+
+/* Raw ABS records only: the annual flow and the separate quarter amount are deliberately not
+   interchangeable. The page's method wording is checked because an article replaced by a generic
+   landing page must not publish a stale-looking number. */
+export function parseAbsNomOutlook(html) {
+  const article = clean(html);
+  for (const phrase of ["does not replace official NOM estimates", "only one month of extra data", "usual four months"])
+    if (!article.toLowerCase().includes(phrase.toLowerCase())) throw new Error("ABS NOM outlook: method wording missing: " + phrase);
+  const charts = absNomCharts(html), annualChart = charts.find((c) => /\(annual\)/.test(c.caption));
+  if (!annualChart) throw new Error("ABS NOM outlook: annual graph not found");
+  const annual = absChartRows(annualChart, "Leading Indicator of NOM").at(-1);
+  if (!annual) throw new Error("ABS NOM outlook: annual leading series is empty");
+  const comparison = charts.find((c) => /comparison with initial estimate/.test(c.caption));
+  if (!comparison) throw new Error("ABS NOM outlook: quarterly leading graph not found");
+  const comparisonRows = absChartRows(comparison, "Leading Indicator of NOM"), quarter = absRevisionRow(html);
+  const chartQuarter = comparisonRows.find((r) => r.date === quarter.date)?.nomPeople;
+  if (chartQuarter !== quarter.nomPeople) throw new Error("ABS NOM outlook: quarterly graph and revision-status table disagree");
+  if (annual.date !== quarter.date) throw new Error("ABS NOM outlook: annual and quarterly leading periods differ");
+  const label = Object.keys(QEND)[Number(quarter.date.slice(5, 7)) / 3 - 1] + " " + quarter.date.slice(0, 4);
+  return {
+    name: "ABS Leading Indicator of NOM", source: ABS_NOM_URL, kind: "early modelled leading indicator",
+    method: "The ABS's earliest modelled indication, using one month of extra data rather than the usual four for preliminary NOM modelling; it does not replace the official NOM estimates.",
+    annual: { ...annual, period: "12 months to " + label, periodMonths: 12, revisionStatus: "Leading Indicator of NOM" },
+    quarterly: { ...quarter, period: label, periodMonths: 3 },
+  };
+}
+
+function fiscalDate(financialYear) {
+  const m = /^(\d{4})-(\d{2})$/.exec(financialYear);
+  if (!m || Number(m[2]) !== Number(m[1].slice(2)) + 1) throw new Error("Treasury NOM: not a financial year: " + financialYear);
+  return `${Number(m[1]) + 1}-06-30`;
+}
+
+/* Treasury Appendix A, as pdftotext -layout. Table A.2's rightmost Australia column, not its
+   states-only Total(a), supplies population; million becomes thousands explicitly. Table A.5's
+   unmarked financial years are forecasts, while its (a) estimate is retained only in the source
+   table and never made a forecast. */
+export function parseTreasuryNomOutlook(text) {
+  const edition = /Budget Paper No\. 1, (Budget Strategy and Outlook (\d{4}–\d{2}))/.exec(text);
+  if (!edition) throw new Error("Treasury NOM: Budget edition not identified");
+  if (!/The Centre forecasts net overseas migration/.test(text)) throw new Error("Treasury NOM: forecast wording not found");
+  const popPart = text.split(/Table A\.2: Population by state, at 30 June \(million\)/)[1]?.split(/\n\s*Fertility\s*\n/)[0];
+  if (!popPart || !/Total\(a\)\s+Australia/.test(popPart)) throw new Error("Treasury NOM: Table A.2 million/Australia headings not found");
+  const population = [];
+  for (const line of popPart.split(/\r?\n/)) {
+    const m = /^\s*((?:\d{4}-\d{2})(?:\([a-z]\))?)\s+(.+)$/.exec(line);
+    if (!m) continue;
+    const financialYear = m[1].slice(0, 7), values = m[2].trim().split(/\s+/).map((v) => sourceNumber(v, "Treasury population"));
+    if (values.length !== 10) throw new Error("Treasury NOM: Table A.2 column count changed at " + financialYear);
+    population.push({ financialYear, date: fiscalDate(financialYear), populationThousands: values.at(-1) * 1000,
+      revisionStatus: m[1].includes("(b)") ? "estimate" : "forecast" });
+  }
+  const nomPart = text.split(/Table A\.5: Net overseas migration, for years ending 30 June/)[1]?.split(/\n\s*Interstate migration\s*\n/)[0];
+  if (!nomPart) throw new Error("Treasury NOM: Table A.5 heading not found");
+  const header = nomPart.split(/\r?\n/).find((l) => /\d{4}-\d{2}/.test(l));
+  const periods = header ? [...header.matchAll(/(\d{4}-\d{2})(?:\s*\(([a-z])\))?/g)].map((m) => ({ financialYear: m[1], estimate: !!m[2] })) : [];
+  const nomLine = nomPart.split(/\r?\n/).find((l) => /Net overseas migration, Australia/.test(l));
+  if (!nomLine || !periods.length) throw new Error("Treasury NOM: Table A.5 period or Australia row missing");
+  const amounts = nomLine.split(/Net overseas migration, Australia/)[1].trim().split(/\s+/).map((v) => sourceNumber(v, "Treasury NOM"));
+  if (amounts.length !== periods.length) throw new Error("Treasury NOM: Table A.5 columns shifted");
+  const forecasts = periods.map((p, i) => ({ financialYear: p.financialYear, date: fiscalDate(p.financialYear), nomPeople: amounts[i], revisionStatus: p.estimate ? "estimate" : "forecast" }))
+    .filter((r) => r.revisionStatus === "forecast");
+  const out = { name: `Treasury ${edition[2]} Budget NOM forecasts`, publication: edition[1], edition: edition[2], source: TREASURY_NOM_URL,
+    kind: "Budget forecasts, not targets", period: "financial years ending 30 June", populationTable: "Table A.2, rightmost Australia column, million converted to thousands",
+    population, forecasts };
+  treasuryNomRecords(out); // every forecast, its same-year row and its preceding-year denominator
+  return out;
+}
+
+/* Match each forecast's denominator from its own source table. Shares derived later must never reuse
+   one old population for the whole forecast horizon. */
+export function treasuryNomRecords(treasury) {
+  if (!treasury?.population?.length || !treasury?.forecasts?.length) throw new Error("Treasury NOM: empty population or forecast table");
+  const at = new Map(treasury.population.map((r) => [r.date, r.populationThousands]));
+  return treasury.forecasts.map((r) => {
+    const denominatorDate = `${Number(r.date.slice(0, 4)) - 1}-06-30`, denominatorThousands = at.get(denominatorDate), populationThousands = at.get(r.date);
+    if (![r.nomPeople, denominatorThousands, populationThousands].every(Number.isFinite)) throw new Error(`Treasury NOM: no matching population for ${r.financialYear}`);
+    const sharePct = r.nomPeople / 1000 / denominatorThousands * 100;
+    if (!Number.isFinite(sharePct) || Math.abs(sharePct) > 20) throw new Error(`Treasury NOM: implausible derived share for ${r.financialYear}`);
+    return { ...r, populationThousands, denominatorDate, denominatorThousands, sharePct };
+  });
+}
+
+export function makeNomOutlook(absHtml, treasuryText) {
+  const abs = parseAbsNomOutlook(absHtml), treasury = parseTreasuryNomOutlook(treasuryText);
+  const out = {
+    _about: "Raw migration-outlook records for Dawn's NOM overlays, generated by .build/population.mjs; never hand-edit. ABS annual.nomPeople is the flow over the stated 12 months and quarterly.nomPeople is the separate September-quarter amount, both people. Treasury nomPeople are whole people and populationThousands are thousands of people from Table A.2's Australia column (million multiplied by 1000). These are modelled/forecast records, not observed NOM results and not policy targets. Derived percentage shares are calculated in .build/dawn/economy-data.mjs against population at the preceding period end.",
+    abs, treasury,
+  };
+  for (const r of [abs.annual, abs.quarterly, ...treasury.forecasts]) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || !Number.isFinite(r.nomPeople) || Math.abs(r.nomPeople) > 1000000)
+      throw new Error("NOM outlook: shifted date or non-finite/implausible NOM record");
+  }
+  if (new Set(treasury.forecasts.map((r) => r.date)).size !== treasury.forecasts.length || treasury.forecasts.some((r, i, a) => i && r.date <= a[i - 1].date))
+    throw new Error("Treasury NOM: duplicate or shifted financial years");
+  treasuryNomRecords(treasury);
+  return out;
+}
+
+async function pullOutlookUrl(url, binary = false) {
+  let last;
+  for (let n = 0; n < FETCH_TRIES; n++) {
+    try {
+      const res = await fetch(url, { headers: { "user-agent": TRACKER_UA }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return binary ? Buffer.from(await res.arrayBuffer()) : await res.text();
+    } catch (e) { last = e; }
+  }
+  throw new Error("NOM outlook source " + url + ": " + last.message);
+}
+async function pullNomOutlook() {
+  const i = process.argv.indexOf("--fixture-dir");
+  if (i >= 0) {
+    const dir = process.argv[i + 1];
+    return makeNomOutlook(readFileSync(dir + "/abs-nom-leading.html", "utf8"), readFileSync(dir + "/treasury-nom.txt", "utf8"));
+  }
+  const absHtml = await pullOutlookUrl(ABS_NOM_URL), pdf = await pullOutlookUrl(TREASURY_NOM_URL, true);
+  const treasuryText = execFileSync("pdftotext", ["-layout", "-", "-"], { input: pdf, encoding: "utf8", maxBuffer: 8 << 20 });
+  return makeNomOutlook(absHtml, treasuryText);
+}
+
 const block = (key, rows) => ' "' + key + '": [\n  ' + rows.map((r) => JSON.stringify(r)).join(",\n  ") + "\n ]";
 
 async function main() {
@@ -183,7 +364,9 @@ async function main() {
   const homes = {};
   for (const id of Object.keys(HOMES)) homes[id] = homeRows(await pull(id));
   const stock = stockRows(await pull("stock"));
+  const nomOutlook = await pullNomOutlook();
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+  const oldOutlook = existsSync(NOM_OUTLOOK_OUT) ? JSON.parse(readFileSync(NOM_OUTLOOK_OUT, "utf8")) : null;
   const bad = [...populationGuard(rows, old?.rows || []), ...Object.keys(HOMES).flatMap((id) => homesGuard(id, homes[id], old?.[id] || []))];
   bad.push(...stockGuard(stock, old?.stock || []));
   const all = new Map(homes.approved);
@@ -194,10 +377,16 @@ async function main() {
   const about = "Behind Dawn’s two population charts. rows: Australia’s estimated resident population by quarter, [quarter end, population, natural increase in the quarter, net overseas migration in the quarter], thousands of people as printed (ABS cat 3101.0, data API ERP_COMP_Q measures 10, 3 and 9); the two sources do not add up to the change where it also holds an intercensal difference. completed and approved: [quarter end, dwellings] in new building work, all sectors, original (ABS cat 8752.0, data API BUILDING_ACTIVITY M7; cat 8731.0, BA_GCCSA, its months added into whole quarters). apartments: the flats, units and apartments among approved (BA_GCCSA building type 130). privateCompleted: the completed built for private-sector owners (BUILDING_ACTIVITY sector 1); the rest are public sector. stock: [quarter end, residential dwellings standing, thousands] (cat 6432.0, RES_DWELL_ST measure 4). Built by .build/population.mjs, never hand-edit.";
   const next = '{\n "_about": ' + JSON.stringify(about) + ",\n" + [block("rows", rows), ...Object.keys(HOMES).map((id) => block(id, homes[id])), block("stock", stock)].join(",\n") + "\n}\n";
   const series = { population: [rows, STALE_DAYS, old?.rows], stock: [stock, STOCK.stale, old?.stock], ...Object.fromEntries(Object.keys(HOMES).map((id) => [id, [homes[id], HOMES[id].stale, old?.[id]]])) };
-  const changed = !old || Object.values(series).some(([now, , was]) => JSON.stringify(was) !== JSON.stringify(now));
-  if (changed && !process.argv.includes("--check")) writeAtomic(OUT, next);
+  const populationChanged = !old || Object.values(series).some(([now, , was]) => JSON.stringify(was) !== JSON.stringify(now));
+  const outlookText = JSON.stringify(nomOutlook, null, 2) + "\n", outlookChanged = JSON.stringify(oldOutlook) !== JSON.stringify(nomOutlook);
+  const changed = populationChanged || outlookChanged;
+  if (!process.argv.includes("--check")) {
+    if (populationChanged) writeAtomic(OUT, next);
+    if (outlookChanged) writeAtomic(NOM_OUTLOOK_OUT, outlookText);
+  }
   console.log("POPULATION_STATUS " + JSON.stringify({ changed,
     newest: Object.fromEntries(Object.entries(series).map(([k, [now]]) => [k, now.at(-1)[0]])),
-    stale: Object.entries(series).filter(([, [now, days]]) => (Date.now() - Date.parse(now.at(-1)[0])) / 864e5 > days).map(([k]) => k) }));
+    stale: Object.entries(series).filter(([, [now, days]]) => (Date.now() - Date.parse(now.at(-1)[0])) / 864e5 > days).map(([k]) => k),
+    outlook: { annual: nomOutlook.abs.annual.date, quarterly: nomOutlook.abs.quarterly.date, treasuryThrough: nomOutlook.treasury.forecasts.at(-1).date } }));
 }
 if (process.argv[1] && process.argv[1].endsWith("population.mjs")) main().catch((e) => { console.error(e.message); process.exit(1); });

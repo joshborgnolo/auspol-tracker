@@ -492,7 +492,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   /* the economy page (template-economy.html): the main site's Economic sentiment figures
      (economy-data.mjs), its opening screen written here */
   const dataFile = (name) => JSON.parse(fs.readFileSync(path.resolve(HERE, "../../data", name), "utf8"));
-  const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"), dataFile("tax-burden.json"), dataFile("public-debt.json"), dataFile("gov-spending.json"));
+  const EC = economyData(mainData, D, dataFile("population.json"), dataFile("population-history.json"), dataFile("homes-peers.json"), dataFile("house-prices.json"), dataFile("tax-burden.json"), dataFile("public-debt.json"), dataFile("gov-spending.json"), dataFile("nom-outlook.json"));
   const ecMarkup = economyMarkup(EC);
   const economyFile = sunPage({ data: () => EC, dir: "economy", template: "template-economy.html",
     markup: { stats: () => ecMarkup.stats },

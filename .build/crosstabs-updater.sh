@@ -9,8 +9,8 @@
 # + abs-releases.mjs (when the ABS next publishes each series on
 # /dawn/economy/, for that page's countdown)
 # + population.mjs (ABS quarterly population, natural increase and net
-# overseas migration, and new homes completed and approved, for Dawn's
-# economy page)
+# overseas migration, the ABS leading migration indicator and Treasury Budget
+# migration forecasts, and new homes completed and approved, for Dawn's economy page)
 # + homes-peers.mjs (New Zealand's and the United States' homes approved, for
 # that page's comparison)
 # + house-prices.mjs (the OECD's price-to-income ratio and the BIS's real
@@ -198,7 +198,7 @@ if $CHANGED; then
     log "FAIL build; no commit made"
     exit 1
   fi
-  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/population.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
+  FILES=(data/vote-switching.json data/demographics.json data/issues.json data/confidence.json data/macro.json data/population.json data/nom-outlook.json data/homes-peers.json data/house-prices.json data/tax-burden.json data/public-debt.json data/gov-spending.json data/abs-releases.json data/polls.json data/sec-direction-states.json data/sec-issues.json data/sec-social-cohesion.json data/scanlon-cohesion.json data/ipsos-issues-history.json data/ipsos-worries.json .build/ipsos-src .build/ipsos-history-src .build/secnewgate-src .build/emrs-src .build/macro-src "${SITE_FILES[@]}")
   git add "${FILES[@]}" || { log "FAIL git add"; exit 1; }
   MSG="Update crosstab tables $(date '+%Y-%m-%d')"
   if ! git commit -m "$MSG" >> "$LOG" 2>&1; then

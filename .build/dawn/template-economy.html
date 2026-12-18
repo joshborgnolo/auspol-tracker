@@ -201,11 +201,11 @@
 <section class="sec" id="population" data-sec="economy" aria-labelledby="population-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes ecp">
-    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth over a year and from each source; the dashed line is average growth</p></header>
+    <header class="hd"><h2 id="population-h">{{populationHead}}</h2><p class="dek" id="population-dek">% growth over a year and from each source; dashed are the average and migration outlook</p></header>
     <div class="ctl"><div class="win" data-win aria-label="Time window" role="group"></div>
       <div class="opts"><div class="seg" role="radiogroup" aria-label="Measure" id="pop-view"><button type="button" role="radio" data-v="change" aria-checked="true">Growth</button><button type="button" role="radio" data-v="sums" aria-checked="false">Totals</button></div></div></div>
     <div class="ec-reads tri" id="population-reads"></div>
-    <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of Australia’s population, natural increase and net overseas migration, over time. Use the left and right arrow keys to read values."></svg></div>
+    <div class="fig" id="population-fig"><div class="tip" aria-live="polite"></div><svg id="population-svg" tabindex="0" aria-label="Line chart of population growth and its observed sources, with the ABS leading migration indicator and Treasury Budget migration forecasts. Use the left and right arrow keys to read values."></svg></div>
     <p class="src" id="population-src"></p>
     <div class="sr"><table id="population-table"></table></div>
   </div>
@@ -380,6 +380,9 @@ function ecScene(spec,narrow){
     const from=spine[0],to=spine[spine.length-1];
     spine=spine.length?[...l.filter(x=>x<from-1/24),...spine,...l.filter(x=>x>to+1/24)]:l;
   }
+  /* A short forecast point can sit inside another lane's endpoints (the ABS leading NOM point, in
+     particular); only this view's declared extra stops add it without changing every chart's spine. */
+  if(spec.extraStops)spine=[...new Set([...spine,...spec.extraStops.filter(x=>x>=x0-1e-6&&x<=x1+1e-6)])].sort((a,b)=>a-b);
   if(spine.length>220){const byM=new Map();spine.forEach(x=>byM.set(Math.floor(x*12),x));spine=[...byM.values()]}
   const asLines=spec.lanes.map(L=>({...L,pts:L.line.map(p=>({x:p[0],y:p[1]}))}));
   S.stops=spine.map(x=>{const items=asLines.map(L=>{
@@ -387,7 +390,7 @@ function ecScene(spec,narrow){
     if(L.census){const i=L.line.findIndex(p=>p[0]<=x+1e-6&&p[0]>x-1+1e-6);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+L.said[i]+' ('+L.dates[i].slice(0,4)+' census)'}}
     if(L.points){const i=L.line.findIndex(p=>Math.abs(p[0]-x)<.5);return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+L.dates[i].slice(0,4)+')'}}
     if(L.annual){const i=L.dates.findIndex(d=>+d.slice(0,4)===Math.floor(x-1e-6));return i<0?null:{color:L.color,tc:L.color,y:L.line[i][1],v:L.line[i][1],txt:L.abbr+' '+U.fmt(L.line[i][1])+' ('+yrOf(L,L.dates[i])+(L.projX!=null&&L.line[i][0]>=L.projX?(L.fy?', '+(L.estName||'Budget estimate'):', IMF projection'):'')+')'}}
-    if(L.fc!=null&&x<L.fc-1e-6)return null;const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+(L.two?y.toFixed(2)+'%':U.fmt(y))+(L.fc!=null?' (forecast)':'')}}).filter(Boolean);
+    if(L.fc!=null&&x<L.fc-1e-6)return null;const y=along(L.pts,x);return y==null?null:{color:L.color,tc:L.color,y,v:y,txt:L.abbr+' '+(L.two?y.toFixed(2)+'%':U.fmt(y))+(L.fc!=null?' ('+(L.fcLabel||'forecast')+')':'')}}).filter(Boolean);
     if(S.band){const y=along(S.band.map(r=>({x:r.x,y:r.mean})),x);if(y!=null)items.push({color:'var(--mute)',tc:'var(--mute)',y,v:y,txt:'Past terms '+f1(y)})}
     items.sort((p,q)=>q.v-p.v);return {x,label:spec.census?Math.floor(x)+' census':spec.unit==='gini'||spec.years?String(Math.floor(x)):(spec.yearly?'Year to ':'')+xMonth(x,true),sub:'',items}});
   if(cur&&(!long||spec.allEnds)&&x1>=lastX){
@@ -421,8 +424,8 @@ const lastOf=L=>L.line[L.line.length-1];
 const confRead=L=>{const d=L.dots[L.dots.length-1];return `<span style="--c:${L.color}"><i></i>${esc(L.name)} <b>${L.id==='nabBusiness'?(d[2]>0?'+':d[2]<0?'−':'')+Math.abs(d[2]):f1(d[2])}</b><small>${fdate(d[3]).replace(/ \d{4}$/,'')}</small></span>`};
 /* a financial-year line (L.fy) sits at its year's 1 July and is named 2025–26, not 2025 */
 const yrOf=(L,iso)=>L&&L.fy?iso.slice(0,4)+'–'+String(+iso.slice(0,4)+1).slice(2):String(iso).slice(0,4);
-const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):L.two?(L.observed??p[1]).toFixed(2)+'%':UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}</small></span>`};
-const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name,L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:L.two?p[1].toFixed(2)+'%':UNIT[unit].fmt(p[1]),L]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?yrOf(r[3],r[1]):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
+const printRead=(L,unit,when)=>{const p=lastOf(L),iso=L.dates[L.dates.length-1];return `<span style="--c:${L.color}"><i${L.census?' class="rings"':L.dash?' class="dash"':''}></i><em class="full">${esc(L.name)}</em><em class="ab">${esc(L.abbr||L.name)}</em> <b>${L.census?L.said.at(-1):L.two?(L.observed??p[1]).toFixed(2)+'%':UNIT[unit].fmt(p[1])}</b><small>${L.census?iso.slice(0,4)+' census':when?when(iso):MON[+iso.slice(5,7)-1]+' '+iso.slice(0,4)}${L.derived?' · derived rate':''}</small></span>`};
+const srTable=(el,cap,lanes,unit,years)=>{$(el).innerHTML=`<caption>${cap}: the latest readings</caption><tr><th>Series</th><th>Date</th><th>Value</th></tr>`+lanes.flatMap(L=>(L.dots?L.dots.slice(-12).map(d=>[L.name,d[3],f1(d[2])]):L.line.slice(-12).map((p,i,a)=>[L.name+(L.derived?' (derived rate)':''),L.dates[L.dates.length-a.length+i],L.census?L.said[L.said.length-a.length+i]:L.two?p[1].toFixed(2)+'%':UNIT[unit].fmt(p[1]),L]))).map(r=>`<tr><td>${esc(r[0])}</td><td>${years?yrOf(r[3],r[1]):fdate(r[1])}</td><td>${r[2]}</td></tr>`).join('')};
 
 /* ---------- the charts ---------- */
 const BANDS={consumers:true,businesses:true};
@@ -524,7 +527,7 @@ const rebased=()=>{const at=priceBase();return PRICES_ABROAD.map(L=>{const i=L.d
 const priceLit=all=>[...HPLIT.keys()].map(id=>all.find(L=>L.id===id)).filter(Boolean).map(L=>({...L,color:'var(--cy'+HPLIT.get(L.id)+')',w:L.id==='au'?3.2:2,pick:L.id!=='au'}));
 const priceLanes=()=>PRICE_V==='countries'?priceLit(rebased()):DATA.prices[PRICE_V];
 const homeUnit=()=>standingOn()?(HOME_V==='person'?'whole':'two'):HOME_VIEWS[HOME_V][1],homeLanes=()=>HOME_V==='compare'?litLanes():standingOn()?standingView().lanes:homeKey()==='stock'?DATA.housing.stock.lanes:DATA.housing[HOME_V];
-const POP_DEK={change:'% growth over a year and from each source; the dashed line is average growth',sums:'Millions of people, and what each source has added since 1860'};
+const POP_DEK={change:'% growth over a year and from each source; dashed are the average and migration outlook',sums:'Millions of people, and what each source has added since 1860'};
 const popUnit=()=>POP==='change'?'pct':'people',popLanes=()=>DATA.population[POP==='change'?'lanes':'sums'];
 const liveM=()=>{if(SPLIT==='sectors'&&DATA.livingSplit[LIVE])return DATA.livingSplit[LIVE][LV==='actual'?'actual':'rate'];return LV==='actual'&&DATA.livingActual[LIVE]?DATA.livingActual[LIVE]:DATA.living.find(m=>m.id===LIVE)};
 let JOBS_V='unemployment';
@@ -542,7 +545,7 @@ const specs={
   living:()=>{const m=liveM();return {ev:m.id,lanes:m.lanes,unit:m.unit,zero:m.unit==='pct',dots:'prints',ends:'values'}},
   jobs:()=>({ev:'jobs',lanes:jobsView().lanes,unit:'pct',fromZero:false,zero:JOBS_V==='growth',dots:'prints',ends:'values'}),
   businesses:()=>({ev:'businesses',lanes:DATA.business.lanes,unit:'idx',neutral:100,band:BANDS.businesses?DATA.business.band:null,dots:'conf'}),
-  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split}
+  population:()=>POP==='change'?{ev:'population',lanes:popLanes(),unit:'pct',yearly:true,few:true,avg:DATA.population.avg,dots:'prints',ends:'values',split:DATA.population.split,extraStops:DATA.population.outlookStops}
     :{ev:'population',lanes:popLanes(),unit:'people',zero:true,fromZero:true,dots:'prints',ends:'values'},
   housing:()=>standingOn()?{ev:'standing',lanes:homeLanes(),unit:homeUnit(),few:true,dots:'prints',ends:'values',split:standingView().split}:homeKey()==='stock'?{ev:'stock',lanes:homeLanes(),unit:'pct',zero:true,fromZero:true,few:true,census:true,split:DATA.housing.stock.split,dots:'prints',ends:'values',allEnds:true}:({ev:homeKey()==='compareDone'?'compareDone':HOME_VIEWS[HOME_V][2],lanes:homeLanes(),unit:homeUnit(),yearly:true,few:true,fromZero:true,zero:HOME_V!=='ratio'&&HOME_V!=='person',avg:DATA.housing.avg[HOME_V],dots:'prints',ends:'values',...(HOME_V==='compare'?{grey:greyLanes(),allEnds:true}:{})}),
 };
@@ -552,7 +555,7 @@ const notes={
   spend:c=>{$('#spend-src').textContent=DATA.spend.note[SPEND_V]},
   debt:c=>{$('#debt-src').textContent=DATA.debt.note[DEBT_V]},
   housing:c=>{$('#housing-src').textContent=standingOn()?standingView().note:homeKey()==='stock'?DATA.housing.stock.note:DATA.housing.note[homeKey()]},
-  population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote']},
+  population:c=>{$('#population-src').textContent=DATA.population[POP==='change'?'note':'sumNote'];$('#population-svg').setAttribute('aria-label',POP==='change'?'Line chart of population growth and its observed sources, with the ABS leading migration indicator and Treasury Budget migration forecasts. Use the left and right arrow keys to read values.':'Line chart of Australia’s population and its observed sources of growth over time. Use the left and right arrow keys to read values.')},
   consumers:c=>{confNote(c,'consumers',' DemosAU’s index, neutral at 50, is drawn doubled.');},
   businesses:c=>confNote(c,'businesses',' NAB prints a net balance, neutral at 0, drawn 100 points up.'),
   inflation:c=>{$('#inflation-src').textContent=(INFL==='rate'?'ABS consumer prices: quarterly until the monthly series begins in 2025, then monthly. The shaded strip is the Reserve Bank’s target. ':'Australia’s inflation less the middle of the Reserve Bank’s 2–3% target, 2.5%; the OECD line is the median member’s gap from its own central bank’s target. ')+DATA.inflation.note+' '+DATA.inflation.forecastNote},

@@ -280,7 +280,43 @@ export function popYears({ rows }, history) {
   }).filter((q) => q.date > end);
   return old.concat(rolling);
 }
-export function populationData(population, history) {
+/* NOM outlook overlays, never additional observations. Every percentage is derived here from the
+   source's people count over population at the preceding period end; the raw inputs and matched
+   denominator travel with the lane so the chart and its notes cannot present them as published rates. */
+export function nomOutlookLanes(population, actual, outlook) {
+  if (!outlook || !actual?.dates?.length) return [];
+  const last = { date: actual.dates.at(-1), v: actual.line.at(-1)[1] }, overlays = [];
+  const lane = (records, o) => {
+    const visible = records.filter((r) => r.date >= last.date);
+    if (!visible.length) return;
+    /* A same-date forecast begins on its own figure, not a duplicate of the observed point. Where its
+       first point is later, the connector from the latest actual observation is only a visual bridge. */
+    const points = [...(visible[0].date > last.date ? [last] : []), ...visible.map((r) => ({ date: r.date, v: r.sharePct }))];
+    overlays.push({ ...o, fc: r4(isoX(visible[0].date)), dash: "4 3", src: o.src, basis: visible, derived: true,
+      dates: points.map((r) => r.date), line: points.map((r) => [r4(isoX(r.date)), r4(r.v)]) });
+  };
+  const a = outlook.abs?.annual;
+  if (a && a.date > last.date) {
+    const denominatorDate = `${Number(a.date.slice(0, 4)) - 1}${a.date.slice(4)}`;
+    const denominatorThousands = population.rows.find((r) => r[0] === denominatorDate)?.[1];
+    if (![a.nomPeople, denominatorThousands].every(Number.isFinite)) throw new Error(`ABS leading NOM: no population denominator at ${denominatorDate}`);
+    lane([{ ...a, denominatorDate, denominatorThousands, quarterlyNomPeople: outlook.abs.quarterly.nomPeople,
+      preliminaryReleaseDate: outlook.abs.quarterly.preliminaryReleaseDate, sharePct: a.nomPeople / 1000 / denominatorThousands * 100 }],
+      { id: "nomAbsLeading", name: "ABS leading indicator", abbr: "ABS leading", color: "var(--cy0)", src: outlook.abs.source, fcLabel: "ABS leading indicator, derived" });
+  }
+  const populationByDate = new Map((outlook.treasury?.population || []).map((r) => [r.date, r.populationThousands]));
+  const treasuryRows = (outlook.treasury?.forecasts || []).map((r) => {
+    const denominatorDate = `${Number(r.date.slice(0, 4)) - 1}-06-30`, denominatorThousands = populationByDate.get(denominatorDate), populationThousands = populationByDate.get(r.date);
+    if (![r.nomPeople, denominatorThousands, populationThousands].every(Number.isFinite)) throw new Error(`Treasury NOM forecast: no matching population for ${r.financialYear}`);
+    return { ...r, denominatorDate, denominatorThousands, populationThousands, sharePct: r.nomPeople / 1000 / denominatorThousands * 100 };
+  });
+  lane(treasuryRows, { id: "nomTreasuryForecast", name: `Treasury ${outlook.treasury.edition} Budget forecast`, abbr: "Budget forecast", color: "var(--cy1)",
+    src: outlook.treasury.source, fcLabel: "Budget forecast, derived" });
+  for (const L of overlays) if (!L.line.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))) throw new Error(`${L.name}: non-finite derived migration share`);
+  return overlays;
+}
+
+export function populationData(population, history, outlook = null) {
   const years = popYears(population, history);
   const share = years.map((q) => ({ date: q.date, t: q.broken ? null : (q.pop - q.was) / q.was * 100, ni: q.ni / q.was * 100, nom: q.nom / q.was * 100 }));
   /* the totals: the count, and each source added up from the end of 1860: calendar years to 1981,
@@ -301,6 +337,7 @@ export function populationData(population, history) {
   });
   const lanes = lanesFrom(share, { id: "t", name: "All growth", abbr: "All" }, (q, id) => q[id]);
   const sums = lanesFrom(totals, { id: "pop", name: "Population", abbr: "All" }, (q, id) => q[id] / 1000);
+  lanes.push(...nomOutlookLanes(population, lanes.find((L) => L.id === "nom"), outlook));
 
   const end = totals.at(-1);
   const grown = share.filter((q) => q.t != null).map((q) => [q.date, q.t]);
@@ -316,14 +353,21 @@ export function populationData(population, history) {
     + f1(m1(end.ni)) + " million from natural increase since, makes " + f1(made) + " million. "
     + (shownGap === 0 ? "That matches the count only because the gaps along the way (changes in the counting, the world wars, census corrections) roughly cancel."
       : "Changes in the counting, the world wars and census corrections " + (netGap < 0 ? "take that down" : "bring that up") + " to the count of " + f1(m1(end.pop)) + " million.");
+  const leading = lanes.find((L) => L.id === "nomAbsLeading"), treasury = lanes.find((L) => L.id === "nomTreasuryForecast");
+  const outlookNote = (leading || treasury) ? " " + [
+    leading && `The ABS leading indicator is early ABS modelling, not an official NOM result: ${leading.basis[0].nomPeople.toLocaleString("en-AU")} people over the 12 months to ${monthYear(leading.basis[0].date.slice(0, 7))}. It uses one month of extra data instead of the usual four. Its separate ${leading.basis[0].quarterlyNomPeople.toLocaleString("en-AU")} quarterly-indicator figure is not the annual flow; preliminary NOM is scheduled for ${dayWords(leading.basis[0].preliminaryReleaseDate)}.`,
+    treasury && `${outlook.treasury.publication} supplies Treasury’s NOM Budget forecasts, not targets, for financial years ending 30 June.`,
+    "Each leading-indicator and Budget percentage here is derived, not published as a rate by its source: annual NOM divided by population at the preceding period end. ABS uses its population as the year began; Treasury uses Table A.2’s matching previous-financial-year-end Australia population. Dashed connectors from the latest observed result are visual bridges only.",
+  ].filter(Boolean).join(" ") : "";
   return {
-    lanes, sums,
+    lanes, sums, outlookNote,
+    outlookStops: lanes.filter((L) => L.derived).flatMap((L) => L.line.map((p) => p[0])),
     split: { x: r4(isoX(NOM_RULE.from)), s: "New migration count (+" + NOM_RULE.higher + "%)" },
     avg: r4(longAverage(grown)),
     head: longHead("Population growth", grown, false),
     sumHead: totalsHead(end.pop, totals[0].pop, year0),
     note: "Calendar years to 1981, then years to each quarter. Aboriginal and Torres Strait Islander people count from 1961. No totals for 1961 or 1971, when counting changed. "
-      + gapNote + " +" + NOM_RULE.higher + "%: new v old migration count, ABS average, late 2003 to September 2006. Earlier years aren’t adjusted.",
+      + gapNote + " +" + NOM_RULE.higher + "%: new v old migration count, ABS average, late 2003 to September 2006. Earlier years aren’t adjusted." + outlookNote,
     sumNote: "Yearly to 1981, then quarterly. " + sumNote + " Aboriginal and Torres Strait Islander people count from 1961.",
   };
 }
@@ -1160,7 +1204,7 @@ export function moodLines(standing, allBelow, count) {
   return [own, allBelow ? "All " + count + " confidence surveys are below neutral" : null].filter(Boolean);
 }
 
-export function economyData(D, base, population, history, peers, prices, tax, debt, spend) {
+export function economyData(D, base, population, history, peers, prices, tax, debt, spend, nomOutlook = null) {
   const M = D.confidence, X = D.macro;
   const lanes = (view) => CONF_LANES.filter((s) => s.view === view && M[s.k] && M[s.k].polls.length)
     .map((s) => ({ id: s.k, name: s.name, abbr: s.abbr, color: s.color, shift: s.shift, scale: s.scale,
@@ -1323,7 +1367,7 @@ export function economyData(D, base, population, history, peers, prices, tax, de
   const med = X.oecdCpiMed && X.oecdCpiMed.rows.at(-1), umed = X.oecdUnempMed && X.oecdUnempMed.rows.at(-1);
   return {
     livingActual, livingSplit,
-    population: populationData(population, history),
+    population: populationData(population, history, nomOutlook),
     housing: housingData(population, history, peers),
     prices: priceData(prices),
     tax: taxData(tax),

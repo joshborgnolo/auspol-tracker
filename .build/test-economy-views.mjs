@@ -96,6 +96,66 @@ try {
     assert.match(treasuryDollars.head, /net debt was \$\d+(?:\.\d+)?b/);
     assert.match(treasuryDollars.note, /printed AUD \$m|shown here in \$ billions/);
     assert.ok(treasuryDollars.width <= width, `Treasury dollar debt causes horizontal overflow at ${width}`); checks += 3;
+
+    /* NOM outlook: click the actual measure switch, verify totals remain actual-only, then return
+       to Growth for the two sourced overlay lanes and their per-source tooltip labels. */
+    await page.click('#pop-view [data-v="sums"]');
+    await page.waitForFunction(() => document.querySelector('#pop-view [data-v="sums"]').getAttribute('aria-checked') === 'true');
+    const totals = await page.evaluate(() => ({ reads: document.querySelector('#population-reads').textContent, head: document.querySelector('#population-h').textContent }));
+    assert.doesNotMatch(totals.reads, /ABS leading|Budget forecast/);
+    assert.match(totals.head, /Australia’s population is/); checks += 2;
+    await page.click('#pop-view [data-v="change"]');
+    await page.waitForFunction(() => document.querySelector('#pop-view [data-v="change"]').getAttribute('aria-checked') === 'true' && document.querySelector('#population-reads').textContent.includes('ABS leading indicator'));
+    const population = await page.evaluate(() => {
+      const data = JSON.parse(document.querySelector('#dawn-data').textContent);
+      const lanes = data.population.lanes;
+      return {
+        head: document.querySelector('#population-h').textContent,
+        reads: document.querySelector('#population-reads').textContent,
+        note: document.querySelector('#population-src').textContent,
+        aria: document.querySelector('#population-svg').getAttribute('aria-label'),
+        dashes: [...document.querySelectorAll('#population-svg path')].map(el => getComputedStyle(el).strokeDasharray).filter(value => value && value !== 'none'),
+        table: document.querySelector('#population-table').textContent,
+        ids: lanes.map(lane => lane.id),
+        leading: lanes.find(lane => lane.id === 'nomAbsLeading'),
+        treasury: lanes.find(lane => lane.id === 'nomTreasuryForecast'),
+        latestActualMigration: lanes.find(lane => lane.id === 'nom').dates.at(-1),
+        popTotalsEnd: data.population.sums[0].dates.at(-1),
+        hero: document.querySelector('a[href="#population"] b').textContent,
+        width: document.documentElement.scrollWidth,
+      };
+    });
+    assert.deepEqual(population.ids, ['t', 'ni', 'nom', 'nomAbsLeading', 'nomTreasuryForecast']);
+    assert.equal(population.latestActualMigration, '2026-06-30');
+    assert.equal(population.popTotalsEnd, '2026-06-30');
+    assert.equal(population.leading.basis[0].nomPeople, 254400);
+    assert.equal(population.leading.basis[0].quarterlyNomPeople, 53930);
+    assert.deepEqual(population.treasury.basis.map(row => row.denominatorThousands), [27614, 28012, 28364, 28700, 29036]);
+    assert.match(population.reads, /ABS leading indicator/);
+    assert.match(population.reads, /Treasury 2026–27 Budget forecast/);
+    assert.match(population.reads, /derived rate/);
+    assert.match(population.note, /early ABS modelling, not an official NOM result/);
+    assert.match(population.note, /53,930/);
+    assert.match(population.note, /Budget forecasts, not targets/);
+    assert.match(population.note, /derived, not published as a rate/);
+    assert.match(population.aria, /ABS leading migration indicator and Treasury Budget migration forecasts/);
+    assert.match(population.table, /ABS leading indicator \(derived rate\)/);
+    assert.ok(population.dashes.length >= 2, 'NOM outlook has rendered dashed line styles');
+    assert.equal(population.hero, '286,000');
+    assert.match(population.head, /^Population growth is/);
+    assert.ok(population.width <= width, `NOM outlook causes horizontal overflow at ${width}`); checks += 19;
+    if (width <= 720) {
+      await page.click('#population .ec-about');
+      assert.equal(await page.$eval('#population-src', el => getComputedStyle(el).display), 'block');
+      assert.match(await page.$eval('#population-src', el => el.textContent), /one month of extra data/); checks += 2;
+      await page.click('#population .ec-about');
+    }
+    await page.$eval('#population-svg', el => el.focus());
+    await page.keyboard.press('End');
+    await page.waitForFunction(() => document.querySelector('#population-svg .scrub').textContent.includes('Budget forecast'));
+    assert.match(await page.$eval('#population-svg .scrub', el => el.textContent), /Budget forecast .+\(Budget forecast, derived\)/); checks++;
+    for (let i = 0; i < 50 && !(await page.$eval('#population-svg .scrub', el => el.textContent)).includes('ABS leading indicator, derived'); i++) await page.keyboard.press('ArrowLeft');
+    assert.match(await page.$eval('#population-svg .scrub', el => el.textContent), /ABS leading .+\(ABS leading indicator, derived\)/); checks++;
     assert.deepEqual(errors, [], `browser errors at ${width}: ${errors.join(" | ")}`); checks++;
   }
   console.log(`PASS: Economy MYEFO views – ${checks} checks at desktop and phone widths`);

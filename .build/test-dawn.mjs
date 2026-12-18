@@ -2527,7 +2527,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const TAXDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "tax-burden.json"), "utf8"));
   const DEBTDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "public-debt.json"), "utf8"));
   const SPENDDATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gov-spending.json"), "utf8"));
-  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA);
+  const NOMLOOK = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "nom-outlook.json"), "utf8"));
+  const EC = E.economyData(M, D0, POPDATA, POPHIST, PEERDATA, PRICEDATA, TAXDATA, DEBTDATA, SPENDDATA, NOMLOOK);
   const jobYouth = EC.jobs.lanes.find((l) => l.id === "youth");
   ok(jobYouth && jobYouth.dates.at(-1) === M.macro.youthUnemp.rows.at(-1).date && jobYouth.line.at(-1)[1] === M.macro.youthUnemp.rows.at(-1).v, "economy: youth unemployment is its own 15–24 labour-force lane");
   const cash = EC.inflation.rate.find((l) => l.id === "cashRate");
@@ -2552,6 +2553,20 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   ok(E.POP_BREAKS.every((y) => !PO.lanes[0].dates.includes(y + "-12-31") && PO.lanes[2].dates.includes(y + "-12-31")), "population: a year the counting changed has sources and no total");
   ok(PO.lanes[0].dates.every((d, i, a) => !i || d > a[i - 1]), "population: calendar years hand over to rolling years in order");
   eq(PO.split.s, "New migration count (+25%)", "population: the rule is labelled with the ABS's measured difference");
+  /* NOM outlooks join Growth only: observed years, totals and the actual-only head remain untouched */
+  const POActual = E.populationData(POPDATA, POPHIST);
+  assert.deepEqual(PO.sums, POActual.sums, "population outlook: no forecast amounts enter population sums");
+  assert.deepEqual(PO.lanes.slice(0, 3), POActual.lanes, "population outlook: every observed growth lane stays unchanged");
+  eq(PO.head, POActual.head, "population outlook: the latest-actual long-run head does not advance");
+  const absLook = PO.lanes.find((L) => L.id === "nomAbsLeading"), tsyLook = PO.lanes.find((L) => L.id === "nomTreasuryForecast");
+  eq(NOMLOOK.abs.annual.nomPeople, 254400, "population outlook: ABS annual indicator remains the sourced 254,400 people");
+  eq(NOMLOOK.abs.quarterly.nomPeople, 53930, "population outlook: its 53,930 quarterly amount stays a separate record");
+  near(absLook.line.at(-1)[1], 254400 / 1000 / POPDATA.rows.find((r) => r[0] === "2025-09-30")[1] * 100, 0.0001, "population outlook: ABS rate is derived against September 2025 population");
+  eq(absLook.basis[0].denominatorThousands, 27710.8, "population outlook: ABS matches its denominator to the preceding same-quarter end");
+  assert.deepEqual(tsyLook.basis.map((r) => r.denominatorThousands), [27614, 28012, 28364, 28700, 29036], "population outlook: every Treasury year gets its own preceding-financial-year denominator");
+  assert.deepEqual(tsyLook.line.map((p) => p[1]), [1.0683, 0.8746, 0.7933, 0.784, 0.7749], "population outlook: Treasury's derived forecast rates retain all five sourced NOM records");
+  ok(absLook.fc > absLook.line[0][0] && absLook.dash && absLook.fcLabel.includes("leading indicator") && tsyLook.fcLabel.includes("Budget forecast"), "population outlook: ABS and Treasury stay distinct dashed future labels");
+  ok(PO.note.includes("early ABS modelling") && PO.note.includes("Budget forecasts, not targets") && PO.note.includes("derived, not published as a rate"), "population outlook: source note makes model, forecast-not-target and derived-rate status explicit");
   /* why the older migration isn't scaled up: between censuses the sources already outrun the count */
   for (const [a, b] of [["1986-09-30", "1991-06-30"], ["1991-09-30", "1996-06-30"], ["1996-09-30", "2001-06-30"], ["2001-09-30", "2006-06-30"]]) {
     const over = POPDATA.rows.reduce((s, r, i) => (r[0] >= a && r[0] <= b ? s + r[2] + r[3] - (r[1] - POPDATA.rows[i - 1][1]) : s), 0);
@@ -2630,6 +2645,8 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     && EC.housing.note.ratio.includes("Being below it doesn’t show there were enough homes") && EC.housing.ratio[0].name === "Per home completed", "housing: the note says how to read household size, and how not to");
   const ecPage = fs.readFileSync(path.join(ROOT, "economy", "index.html"), "utf8");
   ok(ecPage.includes(EC.housing.head.person) && ecPage.includes(EC.population.head), "economy: the built page carries the long-run heads");
+  ok(ecPage.includes("nomAbsLeading") && ecPage.includes("nomTreasuryForecast") && ecPage.includes("early ABS modelling") && ecPage.includes("Budget forecasts, not targets"), "economy: the built page keeps both sourced NOM outlooks and their explicit status");
+  ok(ecPage.includes("ABS leading migration indicator") && ecPage.includes("derived rate") && ecPage.includes("L.fcLabel||'forecast'"), "economy: the overlay's accessible label, derived markers and per-lane tooltip wording are rendered");
   ok(!hh.dash && /L\.census\)\{for\(const p of L\.line\).*S\.rings\.push/.test(ecPage) && ecPage.includes(".ec-reads i.rings{") && !ecPage.includes("dotted is household size"),
     "economy: household size is unbroken with a ring at each census, unlike the dotted event rules and the dashed average");
   ok(/id="cmp-stage" hidden>/.test(ecPage) && ecPage.includes(".seg[hidden]{display:none}"), "economy: the approved and completed switch starts hidden, and hidden means gone");
