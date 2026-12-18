@@ -408,6 +408,7 @@ export const cycleChapeau = (C) => C.months + (C.months === 1 ? " month in:" : "
 /* each chart's head: the same rank, as a sentence */
 const HEADS = {
   primary: { who: "government", did: "lost this much primary vote", more: "lost more primary vote", thing: "The government’s primary vote", up: "The government’s primary vote has not fallen since the election" },
+  tpp: { who: "government", did: "lost this much two-party vote", more: "lost more two-party vote", thing: "The government’s two-party vote", up: "The government’s two-party vote has not fallen since the election" },
   oppr: { who: "opposition", did: "lost this much primary vote", more: "lost more primary vote", thing: "The opposition’s primary vote", up: "The opposition’s primary vote has not fallen since the election" },
   net: { who: "prime minister", did: "been rated this low", more: "been rated lower", thing: "The prime minister’s net approval" },
   oppnet: { who: "opposition leader", did: "been rated this low", more: "been rated lower", thing: "The opposition leader’s net approval" },
@@ -432,6 +433,7 @@ export function cycleHead(C, key, mode = cycleMode(key)) {
 }
 const CYCLE_DEKS = {
   primary: "Change in the government’s primary vote since each election, points",
+  tpp: "Change in the government’s two-party vote since each election, points",
   net: "The prime minister’s net approval, % approving less % disapproving",
   ppmm: "The prime minister’s lead as preferred PM, points, among those who chose one of the two",
   oppr: "Change in the opposition’s primary vote since each election, points",

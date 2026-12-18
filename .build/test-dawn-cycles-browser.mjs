@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/* The 2PP panel on Past cycles, in the browser: its place, terms and full-term reading. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const html = fs.readFileSync(path.join(ROOT, "past-cycles/index.html"), "utf8");
+const D = JSON.parse(html.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the past-cycles browser regression");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  let file = pathname.endsWith("/") ? pathname + "index.html" : pathname;
+  if (!path.extname(file)) file += "/index.html";
+  const absolute = path.join(ROOT, file);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const port = server.address().port;
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+const maxX = (paths, year) => {
+  const d = paths.find((p) => p.year === String(year))?.d || "";
+  return Math.max(-Infinity, ...[...d.matchAll(/[ML](-?[\d.]+) /g)].map((m) => Number(m[1])));
+};
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => { errors.push(String(e.stack || e)); console.error("Past-cycles page error:", errors.at(-1)); });
+  for (const width of [1280, 390]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${port}/past-cycles/`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .cy-line.lit").length > 0 && document.querySelectorAll("#net-svg .cy-line.lit").length > 0)
+      .catch(async (error) => { console.error("Past-cycles diagnostics", errors, await page.evaluate(() => ({ sections: [...document.querySelectorAll("section[data-key]")].map((el) => ({ key: el.dataset.key, width: el.querySelector(".fig").clientWidth, height: el.querySelector(".fig").clientHeight, lines: el.querySelectorAll(".cy-line").length })), heading: document.querySelector("h2")?.textContent }))); throw error; });
+    assert.deepEqual(await page.$$eval("main > section[data-key]", (els) => els.map((el) => el.dataset.key)),
+      ["primary", "tpp", "net", "ppmm", "oppr", "oppnet"], `${width}px: 2PP follows the government primary panel`);
+    assert.equal(await page.$eval("#tpp", (el) => el.querySelector(".cy-mode")), null, "the 2PP chart is in points, with no primary-share switch");
+    assert.match(await page.$eval("#tpp-h", (el) => el.textContent), /two-party vote/i, "the panel carries its data-written 2PP headline");
+    assert.match(await page.$eval("#tpp .src", (el) => el.textContent), /two-party model/, "the panel carries the 2PP methodology note");
+    assert.match(await page.$eval("#tpp table caption", (el) => el.textContent), /points$/, "the accessible table is in points");
+    assert.equal(await page.$$eval("#tpp .cy-mode", (els) => els.length), 0);
+    assert.ok(await page.$$eval("#tpp .cy-chip", (els) => els.some((el) => el.dataset.y === String(JSON.parse(document.querySelector("#dawn-data").textContent).terms.find((t) => t.current).year))), "the current term is brought out");
+    const year = D.terms.find((t) => !t.current && !D.lit.tpp.includes(t.year) && t.tpp[D.days.length - 1] != null)?.year;
+    assert.ok(year, "a past 2PP term is available to bring out");
+    await page.select("#tpp .cy-pick", String(year));
+    await page.waitForFunction((y) => document.querySelector(`#tpp .cy-chip[data-y="${y}"]`), {}, year);
+    assert.ok(await page.$eval(`#tpp-svg .cy-line.lit[data-y="${year}"]`, (el) => !!el.getAttribute("d")), "a selected 2PP term gets a drawn line");
+    await page.click(`#tpp .cy-chip[data-y="${year}"]`);
+    await page.waitForFunction((y) => !document.querySelector(`#tpp .cy-chip[data-y="${y}"]`), {}, year);
+    const before = await page.$$eval("#tpp-svg .cy-line", (els) => els.map((el) => ({ year: el.dataset.y, d: el.getAttribute("d") })));
+    await page.click("#tpp .cy-full");
+    assert.equal(await page.$eval("#tpp .cy-full", (el) => el.getAttribute("aria-checked")), "true", "full terms is selected on 2PP too");
+    const after = await page.$$eval("#tpp-svg .cy-line", (els) => els.map((el) => ({ year: el.dataset.y, d: el.getAttribute("d") })));
+    assert.ok(maxX(after, 2022) > maxX(after, D.terms.find((t) => t.current).year), `${width}px: the 2PP full-term line reaches beyond the current term`);
+    assert.notEqual(maxX(before, 2022), maxX(after, 2022), "the full-term 2PP line extends to its closing election");
+    assert.ok(await page.$eval("#tpp .src", (el) => el.textContent.includes("The dotted rule marks where this term has got to")), "the full-term explanation updates");
+    const geometry = await page.evaluate(() => ({ viewport: innerWidth, scroll: document.documentElement.scrollWidth }));
+    assert.ok(geometry.scroll <= geometry.viewport, `${width}px: the 2PP panel causes no horizontal overflow`);
+    console.log(`PASS: Dawn past-cycles 2PP — ${width}px, six panels, term selection and full terms`);
+  }
+  assert.deepEqual(errors, [], "no page errors");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

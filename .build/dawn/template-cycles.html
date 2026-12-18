@@ -112,6 +112,21 @@
   </div>
 </section>
 
+<section class="sec" id="tpp" data-sec="cycles" data-key="tpp" aria-labelledby="tpp-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes cyc">
+    <header class="hd">
+      <h2 id="tpp-h">{{tppHead}}</h2>
+      <p class="dek">{{tppDek}}</p>
+    </header>
+    <div class="ctl"><button type="button" class="chk cy-full" role="checkbox" aria-checked="false"><i></i>Show full terms</button></div>
+    <div class="fig" id="tpp-fig"><div class="tip" aria-live="polite"></div><svg id="tpp-svg" tabindex="0" aria-label="Line chart of the government’s change in two-party-preferred vote, one line a term, by months since its election. Up and down arrows move between terms; Enter brings a term out."></svg></div>
+    <div class="cy-keys"></div>
+    <p class="src"></p>
+    <div class="sr"><table></table></div>
+  </div>
+</section>
+
 <section class="sec" id="net" data-sec="cycles" data-key="net" aria-labelledby="net-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes cyc">
@@ -197,7 +212,7 @@ const BY=Object.fromEntries(TERMS.map(t=>[t.year,t]));
 /* the reader's one choice for every chart: to today, or to the close of each term. END is the last point drawn */
 let full=false,END=M;
 const COLOURS=8;
-const whoOf=(t,key)=>key==='oppnet'?t.oppLeader:key==='oppr'?t.oppParty:key==='primary'?t.govLead:t.pm;
+const whoOf=(t,key)=>key==='oppnet'?t.oppLeader:key==='oppr'?t.oppParty:(key==='primary'||key==='tpp')?t.govLead:t.pm;
 const label=(t,key)=>t.year+' '+(whoOf(t,key)||'');
 /* the two primary charts read a change as a share of the starting vote, or in points: one choice for both */
 const VIEWS=DATA.views,modeCharts=[],fullCharts=[];
@@ -209,6 +224,7 @@ const whenAt=i=>i===0?'election day':'week '+weeksAt(i)+(monthsAt(i)?' ('+plural
 const lastRead=line=>{for(let m=END;m>=0;m--)if(line[m]!=null)return {m,v:line[m]};return null};
 const NOTES={
   primary:'Each line is one term’s estimate week by week from the primary vote model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
+  tpp:'Each line is one term’s estimate week by week from the two-party model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   oppr:'Each line is one term’s estimate week by week from the primary vote model, less the opposition’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   net:'Each line is the model’s estimate week by week for whoever was prime minister then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the prime minister changes.',
   oppnet:'Each line is the model’s estimate week by week for whoever led the opposition then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the opposition leader changes.',

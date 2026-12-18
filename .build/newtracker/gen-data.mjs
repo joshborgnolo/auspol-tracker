@@ -13781,7 +13781,7 @@ if (!JUR && LDM && PRIMM && TPM) {
     for (const t of terms) {
       if (t.current) continue;
       const own = {};
-      for (const k of ["primary", "oppr", "net", "ppmm", "oppnet"]) { own[k] = t[k].slice(at.length); if (!own[k].some((v) => v != null)) own[k] = []; }
+      for (const k of ["tpp", "primary", "oppr", "net", "ppmm", "oppnet"]) { own[k] = t[k].slice(at.length); if (!own[k].some((v) => v != null)) own[k] = []; }
       tail.terms[t.year] = own;
     }
     for (const t of terms) for (const k of ["tpp", "primary", "oppr", "net", "ppmm", "oppnet"]) t[k] = t[k].slice(0, at.length);
