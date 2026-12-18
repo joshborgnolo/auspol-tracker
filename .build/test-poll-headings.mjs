@@ -33,10 +33,20 @@ try {
         assert.ok(centres.length > 0, `${width}px Demographics: figures are present for the centre check`);
         assert.ok(centres.every(c => c.align === "center" && c.offset < 0.75), `${width}px Demographics: every figure box is centred inside its column`);
       }
+      const centred = ["primary", "seats", "demographics"].includes(facet);
+      const expectedAlign = centred ? "center" : "left";
       const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis em", els =>
-        els.filter(el => el.getClientRects().length).map(el => ({ text: el.textContent, align: getComputedStyle(el).textAlign })));
+        els.filter(el => el.getClientRects().length).map(el => {
+          const cell = el.closest("td"), c = cell.getBoundingClientRect(), cs = getComputedStyle(cell);
+          const contentLeft = c.left + parseFloat(cs.paddingLeft), contentRight = c.right - parseFloat(cs.paddingRight);
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const n = range.getBoundingClientRect();
+          return { text: el.textContent, align: getComputedStyle(el).textAlign, offset: Math.abs((contentLeft + contentRight) / 2 - (n.left + n.right) / 2) };
+        }));
       assert.ok(notes.length > 0, `${width}px ${facet}: annotations are present for the alignment check`);
-      assert.ok(notes.every(note => note.align === "left"), `${width}px ${facet}: every range and published-band annotation is left aligned`);
+      assert.ok(notes.every(note => note.align === expectedAlign), `${width}px ${facet}: range and published-band annotations are ${expectedAlign} aligned`);
+      if (centred) assert.ok(notes.every(note => note.offset < 0.75), `${width}px ${facet}: annotation text is centred under the value`);
     }
     await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=issues`, { waitUntil: "networkidle0" });
     assert.equal(await page.$eval("#measure-plain", (e) => e.textContent), "Issue ownership");

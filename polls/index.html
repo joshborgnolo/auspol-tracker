@@ -250,6 +250,8 @@ body:is([data-f=primary],[data-f=seats]):not(.intervals-on) .poll em,body[data-f
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
 .other-cell .f>i{display:none}
 .other-cell .lab{text-align:left}
+body:is([data-f=primary],[data-f=seats],[data-f=demographics]) :is(.value,.basis) :is(em,.lab){display:block;margin-left:0;margin-right:0;text-align:center}
+body:is([data-f=primary],[data-f=seats],[data-f=demographics]) .poll>.basis{padding-left:0}
 .ledger .bar{min-width:0}
 .extra>td{padding:0;border-bottom:1px solid var(--rule2)}
 .extra[hidden]{display:none}
