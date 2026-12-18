@@ -13116,6 +13116,20 @@ if (!JUR && PRIMM && TPM) {
       imp.v.push(r2t(a.m + FLOW_3CNR)); imp.ci.push(r2(1.96 * a.sd));
       on.v.push(r2t(b.m)); on.cs.push(r2(1.96 * b.sd)); on.cf.push(r2(100 * m.reduce((t, s, q) => t + s * BANDW[q], 0)));
     }
+    /* each week's covariance of the five shares across the draws, in
+       points squared (upper triangle, PM_PARTIES order), so the page can
+       give the model's sampling band for a reader's own preference flows
+       (dawn/flow-custom.js): a two-party read is linear in the shares, so
+       its variance is f'Σf. Aligned with imp/on, last week included. */
+    const cov = weeks.map((d) => {
+      const dr = drawsOf(d), n = dr.length / P, m = meanVec(dr), out = [];
+      for (let a = 0; a < P; a++) for (let b = a; b < P; b++) {
+        let t = 0;
+        for (let i = 0; i < n; i++) t += (dr[i * P + a] - m[a]) * (dr[i * P + b] - m[b]);
+        out.push(+(1e4 * t / (n - 1)).toFixed(4));
+      }
+      return out;
+    });
     /* the published pair: its own two-category fit (§2t), the same weeks
        from its first poll on */
     const pf = TPM.pub && TPM.pub.fit;
@@ -13170,7 +13184,7 @@ if (!JUR && PRIMM && TPM) {
       nextElection: { date: NEXT_ELECTION.date, announced: NEXT_ELECTION.announced },
       parties: PM_PARTIES, weeks: [ELECTION.date, ...weeks.map(isoD)], prim, rank,
       pAhead: PRIMM.pAhead,
-      tpp: { imp, on, pub },
+      tpp: { imp, on, pub, cov },
       /* the site's monthly two-party lines on the implied basis, which its
          chart story is written from (rd-hero.jsx story) */
       months: {

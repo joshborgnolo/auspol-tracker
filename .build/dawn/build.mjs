@@ -325,6 +325,7 @@ menuThemeSwitch(document.getElementById("menu"));})();
   const filterStyle = fs.readFileSync(path.join(HERE, "filter-select.css"), "utf8");
   const filterScript = fs.readFileSync(path.join(HERE, "filter-select.mjs"), "utf8").replaceAll("export function", "function");
   html = html.replace("/*{{PMENGINE}}*/", () => engine);
+  html = html.replace("/*{{FLOWCUSTOM}}*/", () => fs.readFileSync(path.join(HERE, "flow-custom.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
   html = html.replace("/*{{HZCOPY}}*/", () => fs.readFileSync(path.join(HERE, "horizon-copy.js"), "utf8").replace(/<\/script/gi, "<\\/script"));
   html = html.replace("/*{{GROUPLABELS}}*/", () => fs.readFileSync(path.join(HERE, "group-labels.mjs"), "utf8").replaceAll("export const", "const"));
   html = html.replace("/*{{POLLMETA}}*/", () => fs.readFileSync(path.join(HERE, "poll-meta.mjs"), "utf8").replaceAll("export function", "function"));

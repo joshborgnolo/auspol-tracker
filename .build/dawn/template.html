@@ -338,6 +338,34 @@ svg .el{font-size:12px;fill:var(--ink2)}
 #flow-margin-head .rival-toggle[data-r=on]{color:var(--on)}
 #flow-margin-head .rival-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #flow-margin-head .rival-toggle:disabled{cursor:default}
+/* the reader's own preference flows: the dek's last words open the panel */
+.flow-edit{display:inline;position:relative;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline dotted color-mix(in srgb,var(--ink) 45%,transparent);text-underline-offset:3px;cursor:pointer;text-align:inherit}
+.flow-edit::before{content:"";position:absolute;inset:-12px -4px}
+.flow-edit:focus-visible,.flow-pop button:focus-visible,.flow-pop input:focus-visible,.flow-mine button:focus-visible,.flow-tag button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.flow-mine{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.flow-mine button,.flow-tag button{position:relative;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.flow-mine button::before,.flow-tag button::before{content:"";position:absolute;inset:-14px -8px}
+.flow-tag{font-weight:500;color:var(--ink2);border:1px solid var(--rule2);border-radius:99px;padding:2px 10px}
+.flow-pop{margin:10px 0 0;max-width:30rem;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 32px rgb(20 10 40/.12);padding:10px 12px 8px}
+.flow-pop[hidden]{display:none}
+.fp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fp-top h3{margin:6px 0 0;font:600 14px/1.3 var(--sans);color:var(--ink)}
+.fp-x{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;border:0;background:none;color:var(--mute);font:400 24px/1 var(--sans);cursor:pointer}
+.fp-c{display:flex;gap:6px;margin:4px 0 2px}
+.fp-c button{min-height:44px;padding:0 12px;border:1px solid var(--rule2);border-radius:99px;background:none;color:var(--ink2);font:500 13.5px var(--sans);cursor:pointer}
+.fp-c button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fp-row{display:grid;grid-template-columns:minmax(0,1fr) 5.4rem;align-items:center;column-gap:10px;padding:4px 0 2px;border-top:1px solid var(--rule)}
+.fp-row:first-child{border-top:0}
+.fp-row label{font:500 14px var(--sans);color:var(--ink)}
+.fp-row .fp-def{grid-column:1/-1;font-size:12.5px;color:var(--mute);margin-top:-2px}
+.fp-row input[type=range]{grid-column:1/-1;width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+.fp-row .fp-n{grid-column:2;grid-row:1;display:flex;align-items:center;gap:3px;font-size:14px;color:var(--ink2)}
+.fp-row input[type=number]{width:100%;min-height:44px;box-sizing:border-box;padding:0 6px;border:1px solid var(--rule2);border-radius:8px;background:var(--bg);color:var(--ink);font:500 15px var(--sans);text-align:right}
+.fp-note{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.fp-foot{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.fp-foot button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink2);font:500 14px var(--sans);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fp-foot .fp-done{padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none}
+@media(max-width:899px){#flows .hd .flow-mine,#flows .hd .flow-pop{order:4;flex-basis:100%}}
 .tpp .hd>h2{min-width:0}
 @media(max-width:899px){
   #flows .hd{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
@@ -533,7 +561,15 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   <div class="wrap flow">
     <header class="hd">
       <h2 id="flows-h">{{flowsHead}}</h2>
-      <p class="dek" id="flow-dek">% of the vote received by Labor versus the Coalition after preferences are distributed under preference-flow assumptions</p>
+      <p class="dek" id="flow-dek"><span id="flow-dek-t">% of the vote received by Labor versus the Coalition after preferences are distributed under</span> <button type="button" class="flow-edit" id="flow-edit" aria-expanded="false" aria-controls="flow-pop" aria-haspopup="dialog">preference-flow assumptions</button></p>
+      <p class="flow-mine" id="flow-mine" hidden>Using your assumptions · <button type="button" data-flow-reset>Reset</button></p>
+      <div class="flow-pop" id="flow-pop" role="dialog" aria-labelledby="flow-pop-h" hidden>
+        <div class="fp-top"><h3 id="flow-pop-h">Share of each party’s preferences reaching Labor</h3><button type="button" class="fp-x" id="flow-pop-x" aria-label="Close">×</button></div>
+        <div class="fp-c" role="group" aria-label="Contest"><button type="button" data-fc="lnp" aria-pressed="true">v Coalition</button><button type="button" data-fc="on" aria-pressed="false">v One Nation</button></div>
+        <div id="flow-rows"></div>
+        <p class="fp-note" id="flow-pop-note"></p>
+        <div class="fp-foot"><button type="button" data-flow-reset>Reset to the site’s flows</button><button type="button" class="fp-done" id="flow-pop-done">Done</button></div>
+      </div>
     </header>
     <div class="flow-pair" id="flow-pair" hidden>
       <figure class="flow-match"><h3>Labor v Coalition</h3><div class="fig" id="flow-lnp"><svg id="flow-svg-lnp" role="img" aria-label="Preferences, Labor v Coalition"></svg></div></figure>
@@ -562,6 +598,7 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
       <button type="button" class="chk" role="checkbox" aria-checked="false" id="cmp-ext"><i></i>Outside estimates</button>
       <button type="button" class="tgl tgl-ph" role="switch" aria-checked="false" data-measured hidden><i aria-hidden="true"></i><span><b>Inferred</b><em> support</em></span></button><button type="button" class="tgl tgl-ph" role="switch" aria-checked="true" data-smooth hidden><i aria-hidden="true"></i><span><b>Smoothed</b></span></button>
       <span class="ext" id="ext-key" hidden></span>
+      <span class="flow-tag" id="tpp-mine" hidden>Custom flows · <button type="button" data-flow-reset>Reset</button></span>
     </div>
     <p class="src" id="tpp-src"></p>
     <div class="sr"><table id="tpp-table"></table></div>
@@ -1445,12 +1482,16 @@ function primScene(narrow,W=600){
 /* Labor's two-party vote */
 let RIV='lnp',CMP_PUB=false,CMP_EXT=false;
 const TPP=DATA.tpp,EXT=DATA.ext;
+/*{{FLOWCUSTOM}}*/
+/* the reader's own preference flows, per contest (null: the site's), read from the address */
+const FDEF=fcDefaults(DATA.flows);
+let MINE=(()=>{try{return fcParse(new URLSearchParams(location.search).get('flows'),FDEF)}catch(e){return {lnp:null,on:null}}})();
 const hasTppRival=()=>{
   const [a,b]=winRange(WIN,'');
   return b>CUR.a&&Array.isArray(TPP.on?.v)&&GX.some((x,i)=>i>0&&x>=a&&x<=b&&Number.isFinite(TPP.on.v[i-1]));
 };
 /* the two-party series start a week after polling day: week i is entry i−1 */
-const tppMain=(c,i)=>c==='lnp'?{v:TPP.imp.v[i-1],ci:TPP.imp.ci[i-1]}:{v:TPP.on.v[i-1],ci:Math.hypot(TPP.on.cs[i-1],TPP.on.cf[i-1])};
+const tppMain=(c,i)=>fcWeek(DATA,c,MINE[c],i);
 const ymX=ym=>{const [y,m]=ym.split('-').map(Number);return y+(m-.5)/12};
 const RCOL={lnp:'var(--lnp)',on:'var(--on)'},RNAME={lnp:'Coalition',on:'One Nation'};
 function tppScene(narrow,W=600){
@@ -1481,7 +1522,7 @@ function tppScene(narrow,W=600){
     if(!long)S.bands.push({color:RCOL[curOnly?main:'lnp'],pts:open(curOnly?main:'lnp',M.bd,true),smooth:true});
     S.lines.push({color:RCOL[curOnly?main:'lnp'],pts:open(curOnly?main:'lnp',M.pts),smooth:true,w:long?1.6:2.5,thin:long});
     if((curOnly?main:'lnp')==='lnp'||OTH==='lnp')if(ELX>=x0-1e-6)S.rings.push({x:ELX,y:DATA.election.tpp,color:RCOL.lnp,r:long?3:4.5});
-    if(span<=4.6){const key=(curOnly?main:'lnp')==='lnp'?'i':'io';POLLS.forEach(p=>{if(p[key]==null||p.x<x0||p.x>x1)return;S.dots.push({x:p.x,y:p[key],color:RCOL[curOnly?main:'lnp'],poll:{who:p.h,when:pollWhen(p),n:pollN(p,'twopp'),k:p.k},txt:f1(p[key])})})}
+    if(span<=4.6){const dc=curOnly?main:'lnp';POLLS.forEach(p=>{const y=fcPoll(DATA,p,dc,MINE[dc]);if(y==null||p.x<x0||p.x>x1)return;S.dots.push({x:p.x,y,color:RCOL[dc],poll:{who:p.h,when:pollWhen(p),n:pollN(p,'twopp'),k:p.k},txt:f1(y)})})}
     if(ELX>=x0-1e-6)S.stops.push({x:ELX,label:'2025 election',sub:'the count',items:[{color:RCOL.lnp,y:DATA.election.tpp,v:DATA.election.tpp,ring:true,tc:RCOL.lnp}]});
     for(let i=i0;i<=LAST;i++){const ev=EVENTS.find(e=>Math.abs(e.x-GX[i])<3.5/365);const items=[{color:RCOL[curOnly?main:'lnp'],y:M.pts[i-i0].y,v:M.pts[i-i0].y,tc:RCOL[curOnly?main:'lnp']},{color:RCOL[curOnly?OTH:'on'],y:O.pts[i-i0].y,v:O.pts[i-i0].y,tc:RCOL[curOnly?OTH:'on']}];
       for(const e of extras){const v=along(e.pts,GX[i]);if(v!=null)items.push({color:e.color,y:v,v,tc:e.color,txt:e.name+' '+f1(v)})}
@@ -1829,9 +1870,9 @@ const reachesNow=grp=>winRange(WIN,grp)[1]>CUR.a+1e-3;
 const dotsOn=grp=>{const [a,b]=winRange(WIN,grp);return b-a<=4.6};
 const tppSrc=()=>{
   const c=hasTppRival()?RIV:'lnp',cur=inCur(WIN,''),wk=reachesNow('')?' This term is weekly.':'';
-  $('#tpp-src').textContent=(cur?(c==='lnp'?'Dots are polls, each one’s primary votes run through the 2025 election’s preference flows; the line is the model’s weekly estimate with its 95% band. The ring is the 2025 count.'
+  $('#tpp-src').textContent=(cur?(MINE[c]?'Dots are polls and the line is the model’s weekly estimate, both run through your preference flows; the band is the model’s sampling error alone.'+(c==='lnp'?' The ring is the 2025 count.':''):c==='lnp'?'Dots are polls, each one’s primary votes run through the 2025 election’s preference flows; the line is the model’s weekly estimate with its 95% band. The ring is the 2025 count.'
     :'Dots are polls, each one’s primary votes run through the site’s flows for Labor against One Nation (no election has counted that pair); the band adds the doubt about those flows to the model’s.')
-    :(MEASURED?'Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+', Labor against the Coalition, drawn through the election results at both ends.')+wk)+(dotsOn('')?' Tap a dot for its poll.':'');
+    :(MEASURED?'Past terms are the polls’ own '+(SMOOTH?'figures smoothed across months':'monthly figures')+', Labor against the Coalition, before the election adjustment; the rings are the results.':'Past terms are '+(SMOOTH?'smoothed across months':'monthly')+', Labor against the Coalition, drawn through the election results at both ends.')+wk+(reachesNow('')&&MINE.lnp?' This term runs through your preference flows.':''))+(dotsOn('')?' Tap a dot for its poll.':'');
 };
 /* a group's past window: the dots (each poll's reading of the group), or why there are none. Lines the
    model draws with no poll cut behind them say so, in the words the data allows: no poll in the term
@@ -2051,11 +2092,13 @@ function table(el,label,cols,rowOf){
   el.innerHTML=`<caption>${label}</caption><tr><th>Week of</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>`+idx.map(i=>`<tr><td>${fdate(G[i])}</td>${rowOf(i).map(v=>`<td>${f1(v)}</td>`).join('')}</tr>`).join('');
 }
 table($('#votes-table'),'Estimated first-preference vote, %',PK.map(k=>NAME[k]),i=>PK.map(k=>EST[k][i].m));
-table($('#tpp-table'),'Labor’s two-party-preferred vote, %',['v Coalition','v One Nation'],i=>[TPP.imp.v[i-1],TPP.on.v[i-1]]);
+const tppTable=()=>table($('#tpp-table'),'Labor’s two-party-preferred vote, %'+(MINE.lnp||MINE.on?', under your preference flows':''),['v Coalition','v One Nation'],i=>[tppMain('lnp',i).v,tppMain('on',i).v]);
+tppTable();
 
 /* ---------- section 4: preference flows (share of each party's preferences reaching Labor) ---------- */
 const FL=DATA.flows;
-const FLOWS={lnp:{grn:FL.lnp.grn,on:FL.lnp.onp,oth:FL.lnp.oth},on:{grn:FL.on.grn,lnp:FL.on.lnp,oth:FL.on.oth}};
+const FLOWS={};
+const setFlows=()=>{FLOWS.lnp=MINE.lnp||FDEF.lnp;FLOWS.on=MINE.on||FDEF.on};setFlows();
 const FNAME={alp:'Labor',lnp:'Coalition',on:'One Nation',grn:'Greens',oth:'Others'};
 const sankeyClears=new Map();
 /* today's shares, unrounded, so the totals are the two-party figures the chart ends on */
@@ -2064,7 +2107,12 @@ const PV={alp:DATA.nowShares.alp,lnp:DATA.nowShares.lnp,on:DATA.nowShares.onp,gr
 const toLab=(k,F,rival=RIV)=>k==='alp'?1:k===rival?(rival==='lnp'?FL.cnr/PV.lnp:0):F[k];
 const rivName=k=>k==='lnp'?'the Coalition':'One Nation';
 const NOTES={{FLOWNOTES}};
-function flowNote(){$('#flow-note').textContent=NOTES[RIV]}
+const labNow=r=>['alp','lnp','on','grn','oth'].reduce((s,k)=>s+PV[k]*toLab(k,FLOWS[r],r),0);
+function flowNote(){
+  if(!MINE[RIV]){$('#flow-note').textContent=NOTES[RIV];return}
+  const lab=labNow(RIV);
+  $('#flow-note').textContent=`Under your flows, Labor finishes on ${f1(lab)}% to ${f1(100-lab)}% against ${rivName(RIV)}.`;
+}
 /*@shared spread*/
 /* labels spread along one line: each as near its own spot as the others allow, none touching,
    all inside lo–hi; false when they cannot all fit */
@@ -2154,10 +2202,10 @@ document.addEventListener('click',e=>{
   sankeyClears.forEach((clear,svg)=>{if(!svg.contains(e.target))clear()});
 });
 /* where a phone has no room for each party's share to Labor on the drawing, the note under it names them */
-const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate. Tap or hover over a flow to see its size.'};
+const flowSrc=()=>{$('#flow-src').textContent='Primary votes are the model’s estimates at '+fdate(DATA.asOf)+(MINE[RIV]?'; the preference flows are yours.':'; Coalition flows are counted at the 2025 election, One Nation flows are the site’s estimate.')+' Tap or hover over a flow to see its size.'};
 function drawFlows(){
   const wide=matchMedia('(min-width:900px)').matches;
-  $('#flow-dek').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under preference-flow assumptions';
+  $('#flow-dek-t').textContent='% of the vote received by Labor versus '+(RIV==='lnp'?'the ':'')+FNAME[RIV]+' after preferences are distributed under';
   $('#flow-fig').hidden=wide;$('#flow-pair').hidden=!wide;
   if(wide){sankey('lnp',$('#flow-lnp'),$('#flow-svg-lnp'));sankey('on',$('#flow-on'),$('#flow-svg-on'))}
   else sankey();
@@ -2168,11 +2216,53 @@ new ResizeObserver(drawFlows).observe($('#flows'));
 function setRiv(r){
   $$('.rival-toggle').forEach(toggle=>{toggle.dataset.r=r;const name=toggle.querySelector('[data-rival-name]');if(name)name.textContent=FNAME[r];
     toggle.setAttribute('aria-checked',String(r==='on'));toggle.setAttribute('aria-label',r==='lnp'?'Switch to One Nation':'Switch to Coalition')});
-  RIV=r;drawFlows();paintKeys();tppSrc();tpp.clear();tpp.draw()
+  RIV=r;drawFlows();paintKeys();tppSrc();tpp.clear();tpp.draw();paintMine();flowPanel()
 }
 /* the phone header is redrawn with its Sankey: delegate once, never bind another button per draw */
 document.addEventListener('click',e=>{const toggle=e.target.closest('#flow-margin-head .rival-toggle');if(toggle)setRiv(RIV==='lnp'?'on':'lnp')});
 flowNote();flowSrc();paintKeys();tppSrc();
+
+/* ---------- the reader's own preference flows ---------- */
+const fpBtn=$('#flow-edit'),fpPop=$('#flow-pop'),fpRows=$('#flow-rows');
+const FP_LAB={grn:'Greens',on:'One Nation',oth:'Others',lnp:'Coalition'};
+const pct=x=>Math.round(x*1000)/10;
+const fpDef=(c,k)=>c==='lnp'?'Counted at the 2025 election: '+pct(FDEF.lnp[k])+'%':'Site’s estimate: '+pct(FDEF.on[k])+'% (±'+pct(DATA.flows.onBand[k])+')';
+let fpURL=0,fpRAF=0;
+function flowsChanged(){
+  setFlows();
+  if(!fpRAF)fpRAF=requestAnimationFrame(()=>{fpRAF=0;drawFlows();tpp.clear();tpp.draw();tppSrc();tppTable();paintMine()});
+  clearTimeout(fpURL);fpURL=setTimeout(()=>{const u=new URL(location.href),f=fcFormat(MINE);if(f)u.searchParams.set('flows',f);else u.searchParams.delete('flows');history.replaceState(history.state,'',u)},250);
+}
+function paintMine(){const any=!!(MINE.lnp||MINE.on);$('#flow-mine').hidden=!any;$('#tpp-mine').hidden=!any}
+function flowPanel(){
+  if(fpPop.hidden)return;
+  $$('[data-fc]',fpPop).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fc===RIV)));
+  const c=RIV,F=FLOWS[c];
+  fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
+    return `<div class="fp-row" data-k="${k}"><label for="${id}">${FP_LAB[k]}</label><span class="fp-n"><input type="number" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to Labor, percent"><span aria-hidden="true">%</span></span><input type="range" id="${id}" min="0" max="100" step="1" value="${v}" aria-valuetext="${v}% to Labor"><span class="fp-def">${fpDef(c,k)}</span></div>`}).join('');
+  $('#flow-pop-note').textContent=c==='lnp'?'Against the Coalition: where the Greens’, One Nation’s and others’ preferences end up.':'Against One Nation: where the Coalition’s, the Greens’ and others’ preferences end up. No election has counted this pair.';
+}
+fpRows.addEventListener('input',e=>{
+  const row=e.target.closest('.fp-row');if(!row)return;
+  let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;v=Math.max(0,Math.min(100,v));
+  const k=row.dataset.k,c=RIV,num=row.querySelector('input[type=number]'),slider=row.querySelector('input[type=range]');
+  if(e.target===slider)num.value=v;else slider.value=v;
+  slider.setAttribute('aria-valuetext',v+'% to Labor');
+  MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
+  flowsChanged();
+});
+function openFlows(){fpPop.hidden=false;fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=range]');if(r)r.focus()}
+function closeFlows(back){if(fpPop.hidden)return;fpPop.hidden=true;fpBtn.setAttribute('aria-expanded','false');if(back)fpBtn.focus()}
+fpBtn.addEventListener('click',e=>{e.stopPropagation();if(fpPop.hidden)openFlows();else closeFlows(true)});
+$('#flow-pop-x').addEventListener('click',()=>closeFlows(true));
+$('#flow-pop-done').addEventListener('click',()=>closeFlows(true));
+$$('[data-fc]',fpPop).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.fc!==RIV)setRiv(b.dataset.fc)}));
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-flow-reset]')){MINE={lnp:null,on:null};flowsChanged();flowPanel();return}
+  if(!fpPop.hidden&&!fpPop.contains(e.target)&&e.target!==fpBtn)closeFlows(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fpPop.hidden){e.preventDefault();closeFlows(true)}});
+paintMine();
 
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{charts.forEach(c=>c.draw());drawFlows()});
 /* the past terms arrive once the page is idle, so a step back never waits */
