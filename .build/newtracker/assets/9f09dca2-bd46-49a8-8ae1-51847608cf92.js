@@ -462,7 +462,7 @@ window.AUSPOL = (function () {
   /* the House as it stands (/map/'s data) - the menu's Election map line; null off the federal page */
   const house = {"asOf":"2026-10-25","total":150,"seats":{"alp":94,"lnp":41,"grn":1,"onp":2,"ind":10,"oth":2},"changed":4,"senate":{"asOf":"2026-11-26","total":76,"seats":{"alp":30,"lnp":26,"grn":10,"onp":5,"ind":2,"oth":3}}};
   /* the seat model's latest run (/model/) - the menu's Election model line; null off the federal page */
-  const seatModel = {"headline":"No party is clearly ahead on seats, and a hung parliament is very likely","pollsTo":"2026-12-15","draws":20000,"expectedSeats":{"alp":50.4,"lnp":43.08,"on":32.65,"grn":4.67,"oth":0,"member":19.19},"mostSeats":{"alp":0.5673,"lnp":0.2698,"on":0.1628,"grn":0.0002,"oth":0,"member":0},"majority":{"alp":0.0189,"coalition":0.0102,"on":0.0127,"noMajority":0.9583}};
+  const seatModel = {"headline":"No party is clearly ahead on seats, and a hung parliament is very likely","pollsTo":"2026-12-15","draws":20000,"expectedSeats":{"alp":50.42,"lnp":43.09,"on":32.65,"grn":4.67,"oth":0,"member":19.18},"mostSeats":{"alp":0.5675,"lnp":0.27,"on":0.1623,"grn":0.0002,"oth":0,"member":0},"majority":{"alp":0.019,"coalition":0.0102,"on":0.0127,"noMajority":0.9582}};
   /* which All-polls rows a public-opinion wave pairs to (§8e): rk → { h:
      the pollster's store key, n: questions, t: topic shorts }. The poll
      ledger's "Public opinion" line reads it - null off the federal page */
