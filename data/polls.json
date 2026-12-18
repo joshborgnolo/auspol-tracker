@@ -7088,6 +7088,7 @@
       "pollster": "Essential",
       "client": "The Guardian",
       "sample": 1010,
+      "sampleEff": 799,
       "alp": 27,
       "lnp": 26,
       "grn": 12,
@@ -7099,6 +7100,7 @@
       "tpp_lnp": 53,
       "url": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
       "releaseUrl": "https://essentialreport.com.au/reports/december-2026",
+      "methodUrl": "https://essentialreport.com.au/wp-content/uploads/2026/12/Essential-Report-Disclosure-Statement-Full-Questionnaire.pdf",
       "assimilated": true
     }
   ],

@@ -1,13 +1,14 @@
-/* Unit test for sampleeff-pending.mjs — the gate for sampleeff-update.yml's
-   hourly sweep. Fixtures are rolled per run (the window is relative to
-   Date.now()), keeping 2-day margins off the 7-day edge so the Sydney
-   +10/+11 wobble in the gate's clock can't flip an assertion.
+/* Tests for sampleeff-pending.mjs and Essential's disclosure-table parser.
+   Gate fixtures are rolled per run (the window is relative to Date.now()),
+   keeping 2-day margins off the 7-day edge so the Sydney +10/+11 wobble in
+   the gate's clock can't flip an assertion.
    Run: node .build/test-sampleeff-pending.mjs */
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 
 const GATE = path.join(import.meta.dirname, "sampleeff-pending.mjs");
 const WATCH_HOURS = Number(readFileSync(GATE, "utf8").match(/const WATCH_HOURS = (\d+)/)[1]);
@@ -68,5 +69,23 @@ const need = [...new Set(
 )];
 const watch = readFileSync(GATE, "utf8").match(/const WATCH_BASES = \[([^\]]+)\]/)[1].match(/"[^"]+"/g).map((s) => s.slice(1, -1));
 assert.deepEqual([...need].sort(), [...watch].sort(), "gate houses mirror NEED_HOUSES bases (− RedBridge/Accent)");
+
+const extractor = readFileSync(path.join(import.meta.dirname, "extract-sampleeff.mjs"), "utf8");
+const disclosureParser = vm.runInNewContext(extractor.slice(
+  extractor.indexOf("const MONTH3 ="),
+  extractor.indexOf("async function legEssential"),
+) + ";({ parseEssentialTable, ddMmmYy })", {
+  iso: (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
+});
+const decemberDisclosure = (start) => `Individual Survey Details
+  Publication Date  Fieldwork Start  Fieldwork End  Target  Sample Weighting  Effective Sample  Margin
+  16-Dec-26  ${start}  14-Dec-26  National  1,010  79%  799  ±3.5%
+Questionnaire Content`;
+const decemberRow = [{ end: "2026-12-14", pub: "2026-12-16", sample: 1010, eff: 799, moe: "3.5" }];
+for (const start of ["9-Dec-26", "09-Dec-26"]) {
+  const parsed = JSON.parse(JSON.stringify(disclosureParser.parseEssentialTable(decemberDisclosure(start))));
+  assert.deepEqual(parsed, decemberRow, `December statement with ${start} start date parses`);
+  assert.equal(disclosureParser.ddMmmYy(start), "2026-12-09", `date helper accepts ${start}`);
+}
 
 console.log("test-sampleeff-pending: ok");

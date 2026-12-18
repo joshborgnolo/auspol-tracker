@@ -459,8 +459,8 @@ function legAccentEff() {
 
 /* ---- leg: Essential disclosure statement (one living PDF) -------------- */
 const MONTH3 = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-const DDMMMYY = (s) => s.match(/(\d{2})-([A-Za-z]{3})-?(\d{2,4})/);
-const TOK = "[0-9]{2}-[A-Za-z]{3}-?[0-9]{2,4}";
+const DDMMMYY = (s) => s.match(/(\d{1,2})-([A-Za-z]{3})-?(\d{2,4})/);
+const TOK = "[0-9]{1,2}-[A-Za-z]{3}-?[0-9]{2,4}";
 const ddMmmYy = (s) => { const m = DDMMMYY(s); return iso(2000 + (+m[3] % 100), MONTH3[m[2]], +m[1]); };
 
 function parseEssentialTable(txt) {
