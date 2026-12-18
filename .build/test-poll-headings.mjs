@@ -32,6 +32,15 @@ try {
         }));
         assert.ok(centres.length > 0, `${width}px Demographics: figures are present for the centre check`);
         assert.ok(centres.every(c => c.align === "center" && c.offset < 0.75), `${width}px Demographics: every figure box is centred inside its column`);
+        const ranges = await page.$$eval("#list .poll td.value em", els => els.filter(el => el.getClientRects().length).map(el => {
+          const [lower, upper] = el.textContent.split("–");
+          return { lower: Number(lower.replace("−", "-")), upper: Number(upper.replace("+", "").replace("−", "-")), explicitPositive: upper.startsWith("+") };
+        }));
+        assert.ok(ranges.length > 0, `${width}px Demographics: ranges are present for the sign check`);
+        const crossZero = ranges.filter(({ lower, upper }) => lower < 0 && upper > 0);
+        assert.ok(crossZero.length > 0, `${width}px Demographics: cross-zero ranges are covered`);
+        const signErrors = crossZero.filter(({ explicitPositive }) => !explicitPositive);
+        assert.deepEqual(signErrors, [], `${width}px Demographics: cross-zero ranges sign their positive upper bound`);
       }
       const centred = ["primary", "seats", "demographics"].includes(facet);
       const notes = await page.$$eval("#list .poll td.value em, #list .poll td.value .lab, #list .poll td.basis em", els =>
