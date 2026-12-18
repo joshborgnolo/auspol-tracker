@@ -2,7 +2,7 @@
   "schema": 1,
   "kind": "bounded-newsbank-audit-checkpoint",
   "date": "2026-12-17",
-  "status": "bounded-admissions-and-rebased-generation-checks-in-progress; further-NewsBank-retrieval-required-for-completeness",
+  "status": "bounded-admissions-and-source-export-verified; further-NewsBank-retrieval-required-for-completeness",
   "coverageClaim": null,
   "sourceRetention": {
     "verifiedSources": 143,
@@ -22,6 +22,8 @@
   ],
   "durableProofWriters": [
     ".build/admit-newsbank-1986-1994.mjs",
+    ".build/admit-acnielsen-2010-methods.mjs",
+    ".build/admit-2005-2010-newsbank.mjs",
     ".build/admit-newsbank-1995-1999.mjs",
     ".build/admit-newsbank-2011-2014.mjs",
     ".build/admit-newsbank-2015.mjs",
@@ -40,9 +42,9 @@
     "historicalEnrichments": 13,
     "canonicalPollValidation": "polls 208; errors 0; documented exceptions 153; leadership-only rows 14",
     "journalTables": "newspapers group tables 134; leader tables 109; filed pre-2006 group rows 63",
-    "dawnSuite": "PASS: 5,849 checks; deterministic leader-splits.csv rebuild; 100 final-poll methods including the exact ACNielsen 2010 joins",
-    "fullProjectSuite": "verification in progress after upstream replay and Trove ordering corrections; an earlier stopped attempt was not a full pass",
-    "generated": "federal and Vic builds, archive selectors, source links and asset references checked before the final replay; fresh full-suite verification is still required",
+    "dawnSuite": "PASS: 6,208 checks; deterministic leader-splits.csv rebuild; 100 final-poll methods including the exact ACNielsen 2010 joins",
+    "fullProjectSuite": "Earlier monolithic npm-test runs stopped on source-join and probe defects. The AGB and 2008–10 Nielsen source joins were restored through receipt-guarded writers; their exports, the corrected probes and every subsequent configured lane passed after those restorations.",
+    "generated": "federal and Vic builds, archive selectors, source links and local asset references regenerated and checked after the final source admissions",
     "importantBasisGuards": [
       "Newspoll firm-era identities are preserved; source enrichment cannot rename or merge houses.",
       "Pooled evidence does not become ordinary VI, cycleApproval or national aggregate input.",

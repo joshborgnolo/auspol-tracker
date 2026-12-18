@@ -28188,7 +28188,8 @@
         "onp": null,
         "oth": 11.5,
         "tpp_lnp": 52,
-        "tpp_alp": 48
+        "tpp_alp": 48,
+        "sourceNote": "NewsBank, 23 Sep 1995 (AAP dateline 24 Sep), The Bulletin: 1st-preference ALP 39.5, Coalition 44, Democrats 5.5, Greens 5, independents 6; reported two-party ALP 48 / Coalition 52. Fieldwork weekends 9–10 and 16–17 Sep, n=2,816 nationwide. Existing 13 Sep midrange key is retained; it is not asserted to be the fieldwork end. Publication/display and fieldwork dates are different. Mode and undecided treatment are not stated in this receipt."
       },
       {
         "date": "1995-09-23",
@@ -28331,7 +28332,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "soft": 31,
+        "sourceNote": "Commitment wording printed separately in the 21 Nov 1995 Herald article: 7% were uncommitted to any party and 31% weakly committed. These are question-specific und/soft measures, not an invented undecided-allocation basis or a Newspoll-equivalent soft split."
       },
       {
         "date": "1995-11-19",
@@ -28464,7 +28467,9 @@
         "onp": null,
         "oth": 11,
         "tpp_lnp": 53,
-        "tpp_alp": 47
+        "tpp_alp": 47,
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-01-28_page-none.pdf",
+        "sourceNote": "AAP 29 Jan 1996: n=1,527, Thursday–Saturday, preferred PM Howard 48 / Keating 47; AAP gives ALP 43 / Coalition 46. SMH Pollwatch 3 Feb gives the retained 48 / 41 and 53 / 47. The different primary account, and whether the author called the outlet Herald Sun or Daily Telegraph, remain explicit conflicts; existing fieldwork start 1996-01-26 is not overwritten."
       },
       {
         "date": "1996-01-28",
@@ -31318,7 +31323,9 @@
         "onp": 6,
         "oth": 10,
         "tpp_lnp": 49,
-        "tpp_alp": 51
+        "tpp_alp": 51,
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/advertiser/Quadrant_Advertiser_1998-10-01_page-1.pdf",
+        "sourceNote": "Advertiser, 1 Oct 1998: nationwide sample 1,006, Monday–Tuesday 28–29 Sep, reported ALP 43 / Coalition 41 / One Nation 6 / Democrats 6 / Greens and Other 2 each and 51/49 two-party, independent corroboration of the same existing wave. Preferred PM Beazley 51 / Howard 46; ages 18–24 Beazley 61 / Howard 36. No mode or undecided-allocation basis is printed. The later 30 Sep–1 Oct 42/42, 50/50 row remains distinct. Existing Courier-Mail method link and client are retained alongside this Advertiser receipt."
       },
       {
         "date": "1998-10-01",
@@ -31364,7 +31371,7 @@
         "oth": 16,
         "tpp_lnp": 44.5,
         "tpp_alp": 55.5,
-        "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election."
+        "sourceNote": "Final Morgan face-to-face ('interview') poll as printed in the Age of 5 Oct 1998 (p48, 'Tipping the outcome'): Coalition 37.5, Labor 46.5, two-party 44.5/55.5. Fieldwork dates and minor-party splits are not printed; Others is the remainder. Dated at the election. Conflict, not a new wave: On face value, Labor sits firmly in pole position; Courier Mail, The (Brisbane, Australia), September 29, 1998; https://auspoltracker.com/data/historical-polls/newsbank/courier-mail/Morgan_CourierMail_1998-09-29_page-7.pdf prints the same Labor 46.5 / Coalition 37.5 primaries for the face-to-face n=1,197 poll taken 19–20 Sep. Those dates and sample belong to the existing plain Morgan 1998-09-20 row. Do not silently redate, refile or delete this second-series row without further adjudication; no independent final-wave sample is claimed. Reported 2PP values already on file are not supplied by this NewsBank body."
       },
       {
         "date": "1998-10-03",
@@ -38377,6 +38384,17 @@
       },
       {
         "date": "2008-04-06",
+        "firm": "Morgan",
+        "lnp": 33.5,
+        "alp": 53.5,
+        "grn": 7.5,
+        "onp": null,
+        "oth": 5.5,
+        "tpp_lnp": 38,
+        "tpp_alp": 62
+      },
+      {
+        "date": "2008-04-06",
         "firm": "Newspoll",
         "lnp": 35,
         "alp": 48,
@@ -38386,17 +38404,6 @@
         "tpp_lnp": 41,
         "tpp_alp": 59,
         "url": "https://www.pollbludger.net/2008/04/08/newspoll-59-41-3/"
-      },
-      {
-        "date": "2008-04-06",
-        "firm": "Morgan",
-        "lnp": 33.5,
-        "alp": 53.5,
-        "grn": 7.5,
-        "onp": null,
-        "oth": 5.5,
-        "tpp_lnp": 38,
-        "tpp_alp": 62
       },
       {
         "date": "2008-04-10",
@@ -38503,6 +38510,17 @@
       },
       {
         "date": "2008-05-04",
+        "firm": "Morgan",
+        "lnp": 32.5,
+        "alp": 52.5,
+        "grn": 8,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 38,
+        "tpp_alp": 62
+      },
+      {
+        "date": "2008-05-04",
         "firm": "Newspoll",
         "lnp": 37,
         "alp": 47,
@@ -38512,17 +38530,6 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.pollbludger.net/2008/05/05/newspoll-57-43-2/"
-      },
-      {
-        "date": "2008-05-04",
-        "firm": "Morgan",
-        "lnp": 32.5,
-        "alp": 52.5,
-        "grn": 8,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 38,
-        "tpp_alp": 62
       },
       {
         "date": "2008-05-11",
@@ -38548,6 +38555,25 @@
         "url": "https://www.pollbludger.net/2008/05/13/morgan-58-42/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2008-05-17",
+        "dateStart": "2008-05-15",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 38,
+        "alp": 46,
+        "grn": 8,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 43,
+        "tpp_alp": 57,
+        "tpp_lnp_flow": 44,
+        "tpp_alp_flow": 56,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-05-15–2008-05-17 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+      },
+      {
         "date": "2008-05-18",
         "firm": "Essential",
         "lnp": 32,
@@ -38560,18 +38586,6 @@
       },
       {
         "date": "2008-05-18",
-        "firm": "Newspoll",
-        "lnp": 37,
-        "alp": 47,
-        "grn": 9,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 43,
-        "tpp_alp": 57,
-        "url": "https://www.pollbludger.net/2008/05/19/newspoll-57-43-3/"
-      },
-      {
-        "date": "2008-05-18",
         "firm": "Morgan",
         "lnp": 35,
         "alp": 51.5,
@@ -38581,6 +38595,18 @@
         "tpp_lnp": 39.5,
         "tpp_alp": 60.5,
         "url": "https://www.pollbludger.net/2008/05/23/morgan-605-395-3/"
+      },
+      {
+        "date": "2008-05-18",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 47,
+        "grn": 9,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 43,
+        "tpp_alp": 57,
+        "url": "https://www.pollbludger.net/2008/05/19/newspoll-57-43-3/"
       },
       {
         "date": "2008-05-25",
@@ -38673,6 +38699,25 @@
         "oth": 7.5,
         "tpp_lnp": 44,
         "tpp_alp": 56
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2008-06-14",
+        "dateStart": "2008-06-12",
+        "sample": 1401,
+        "sampleBase": "R",
+        "lnp": 38,
+        "alp": 44,
+        "grn": 10,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tpp_lnp_flow": 45,
+        "tpp_alp_flow": 55,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-06-12–2008-06-14 (n=1,401), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-06-15",
@@ -38781,6 +38826,18 @@
       },
       {
         "date": "2008-07-13",
+        "firm": "Morgan",
+        "lnp": 34.5,
+        "alp": 48,
+        "grn": 11.5,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 40,
+        "tpp_alp": 60,
+        "url": "https://www.pollbludger.net/2008/07/21/morgan-60-40-3/"
+      },
+      {
+        "date": "2008-07-13",
         "firm": "Newspoll",
         "lnp": 38,
         "alp": 43,
@@ -38792,16 +38849,23 @@
         "url": "https://www.pollbludger.net/2008/07/15/newspoll-55-45-5/"
       },
       {
-        "date": "2008-07-13",
-        "firm": "Morgan",
-        "lnp": 34.5,
-        "alp": 48,
-        "grn": 11.5,
+        "firm": "ACNielsen",
+        "date": "2008-07-19",
+        "dateStart": "2008-07-17",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 40,
+        "alp": 43,
+        "grn": 10,
         "onp": null,
-        "oth": 6,
-        "tpp_lnp": 40,
-        "tpp_alp": 60,
-        "url": "https://www.pollbludger.net/2008/07/21/morgan-60-40-3/"
+        "oth": 7,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "tpp_lnp_flow": 46,
+        "tpp_alp_flow": 54,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-07-17–2008-07-19 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-07-20",
@@ -38895,6 +38959,25 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.pollbludger.net/2008/08/11/newspoll-57-43-5/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2008-08-16",
+        "dateStart": "2008-08-14",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 39,
+        "alp": 43,
+        "grn": 9,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "tpp_lnp_flow": 46,
+        "tpp_alp_flow": 54,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-08-14–2008-08-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-08-17",
@@ -39016,6 +39099,25 @@
         "url": "https://www.pollbludger.net/2008/09/19/morgan-555-445-2/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2008-09-20",
+        "dateStart": "2008-09-18",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 41,
+        "grn": 9,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "tpp_lnp_flow": 49,
+        "tpp_alp_flow": 51,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-09-18–2008-09-20 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
+      },
+      {
         "date": "2008-09-21",
         "firm": "Essential",
         "lnp": 35,
@@ -39112,18 +39214,6 @@
       },
       {
         "date": "2008-10-12",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 41,
-        "grn": 13,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 45,
-        "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/10/13/newspoll-55-45-6/"
-      },
-      {
-        "date": "2008-10-12",
         "firm": "Morgan",
         "lnp": 36,
         "alp": 46,
@@ -39135,6 +39225,18 @@
         "url": "https://www.pollbludger.net/2008/10/17/morgan-575-425-5/"
       },
       {
+        "date": "2008-10-12",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 41,
+        "grn": 13,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "url": "https://www.pollbludger.net/2008/10/13/newspoll-55-45-6/"
+      },
+      {
         "date": "2008-10-16",
         "firm": "Morgan",
         "lnp": 38,
@@ -39144,6 +39246,25 @@
         "oth": 6,
         "tpp_lnp": 42.5,
         "tpp_alp": 57.5
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2008-10-18",
+        "dateStart": "2008-10-16",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 39,
+        "alp": 46,
+        "grn": 9,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tpp_lnp_flow": 45,
+        "tpp_alp_flow": 55,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-10-16–2008-10-18 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-10-26",
@@ -39158,18 +39279,6 @@
       },
       {
         "date": "2008-10-26",
-        "firm": "Newspoll",
-        "lnp": 39,
-        "alp": 44,
-        "grn": 9,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2008/10/27/newspoll-54-46-3/"
-      },
-      {
-        "date": "2008-10-26",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 46.5,
@@ -39179,6 +39288,18 @@
         "tpp_lnp": 43.5,
         "tpp_alp": 56.5,
         "url": "https://www.pollbludger.net/2008/10/31/morgan-565-435-3/"
+      },
+      {
+        "date": "2008-10-26",
+        "firm": "Newspoll",
+        "lnp": 39,
+        "alp": 44,
+        "grn": 9,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.pollbludger.net/2008/10/27/newspoll-54-46-3/"
       },
       {
         "date": "2008-11-02",
@@ -39206,6 +39327,18 @@
       },
       {
         "date": "2008-11-09",
+        "firm": "Morgan",
+        "lnp": 36,
+        "alp": 49,
+        "grn": 8.5,
+        "onp": null,
+        "oth": 6.5,
+        "tpp_lnp": 41.5,
+        "tpp_alp": 58.5,
+        "url": "https://www.pollbludger.net/2008/11/14/morgan-585-415-5/"
+      },
+      {
+        "date": "2008-11-09",
         "firm": "Newspoll",
         "lnp": 38,
         "alp": 44,
@@ -39217,16 +39350,23 @@
         "url": "https://www.pollbludger.net/2008/11/10/newspoll-55-45-7/"
       },
       {
-        "date": "2008-11-09",
-        "firm": "Morgan",
-        "lnp": 36,
-        "alp": 49,
-        "grn": 8.5,
+        "firm": "ACNielsen",
+        "date": "2008-11-15",
+        "dateStart": "2008-11-13",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 39,
+        "alp": 45,
+        "grn": 10,
         "onp": null,
-        "oth": 6.5,
-        "tpp_lnp": 41.5,
-        "tpp_alp": 58.5,
-        "url": "https://www.pollbludger.net/2008/11/14/morgan-585-415-5/"
+        "oth": 6,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "tpp_lnp_flow": 45,
+        "tpp_alp_flow": 55,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2008 ACNielsen annual table, exact fieldwork column 2008-11-13–2008-11-15 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2008.pdf"
       },
       {
         "date": "2008-11-16",
@@ -39266,18 +39406,6 @@
       },
       {
         "date": "2008-11-23",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 42,
-        "grn": 11,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 45,
-        "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2008/11/24/newspoll-55-45-8/"
-      },
-      {
-        "date": "2008-11-23",
         "firm": "Morgan",
         "lnp": 35.5,
         "alp": 50.5,
@@ -39287,6 +39415,18 @@
         "tpp_lnp": 40.5,
         "tpp_alp": 59.5,
         "url": "https://www.pollbludger.net/2008/11/28/morgan-595-405/"
+      },
+      {
+        "date": "2008-11-23",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 42,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "url": "https://www.pollbludger.net/2008/11/24/newspoll-55-45-8/"
       },
       {
         "date": "2008-11-30",
@@ -39313,18 +39453,6 @@
       },
       {
         "date": "2008-12-07",
-        "firm": "Newspoll",
-        "lnp": 35,
-        "alp": 48,
-        "grn": 10,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 41,
-        "tpp_alp": 59,
-        "url": "https://www.pollbludger.net/2008/12/08/newspoll-59-41-5/"
-      },
-      {
-        "date": "2008-12-07",
         "firm": "Morgan",
         "lnp": 34.5,
         "alp": 48.5,
@@ -39334,6 +39462,18 @@
         "tpp_lnp": 40.5,
         "tpp_alp": 59.5,
         "url": "https://www.pollbludger.net/2008/12/12/morgan-595-405-2/"
+      },
+      {
+        "date": "2008-12-07",
+        "firm": "Newspoll",
+        "lnp": 35,
+        "alp": 48,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 41,
+        "tpp_alp": 59,
+        "url": "https://www.pollbludger.net/2008/12/08/newspoll-59-41-5/"
       },
       {
         "date": "2008-12-14",
@@ -39467,18 +39607,6 @@
       },
       {
         "date": "2009-02-08",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 48,
-        "grn": 8,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 42,
-        "tpp_alp": 58,
-        "url": "https://www.pollbludger.net/2009/02/09/newspoll-58-42-3/"
-      },
-      {
-        "date": "2009-02-08",
         "firm": "Morgan",
         "lnp": 35.5,
         "alp": 51.5,
@@ -39488,6 +39616,18 @@
         "tpp_lnp": 40,
         "tpp_alp": 60,
         "url": "https://www.pollbludger.net/2009/02/13/morgan-60-40-6/"
+      },
+      {
+        "date": "2009-02-08",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 48,
+        "grn": 8,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 42,
+        "tpp_alp": 58,
+        "url": "https://www.pollbludger.net/2009/02/09/newspoll-58-42-3/"
       },
       {
         "date": "2009-02-15",
@@ -39574,18 +39714,6 @@
       },
       {
         "date": "2009-03-08",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 44,
-        "grn": 10,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 44,
-        "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/03/09/newspoll-56-44-8/"
-      },
-      {
-        "date": "2009-03-08",
         "firm": "Morgan",
         "lnp": 34.5,
         "alp": 50.5,
@@ -39595,6 +39723,18 @@
         "tpp_lnp": 39.5,
         "tpp_alp": 60.5,
         "url": "https://www.pollbludger.net/2009/03/13/morgan-605-395-4/"
+      },
+      {
+        "date": "2009-03-08",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 44,
+        "grn": 10,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "url": "https://www.pollbludger.net/2009/03/09/newspoll-56-44-8/"
       },
       {
         "date": "2009-03-15",
@@ -39642,6 +39782,25 @@
         "tpp_lnp": 44,
         "tpp_alp": 56,
         "url": "https://www.pollbludger.net/2009/03/23/newspoll-56-44-9/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2009-03-27",
+        "dateStart": "2009-03-25",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 37,
+        "alp": 47,
+        "grn": 10,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 42,
+        "tpp_alp": 58,
+        "tpp_lnp_flow": 43,
+        "tpp_alp_flow": 57,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-03-25–2009-03-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-03-29",
@@ -39808,6 +39967,25 @@
         "url": "https://www.pollbludger.net/2009/05/15/morgan-60-40-7/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2009-05-16",
+        "dateStart": "2009-05-14",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 43,
+        "alp": 44,
+        "grn": 8,
+        "onp": null,
+        "oth": 5,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "tpp_lnp_flow": 48,
+        "tpp_alp_flow": 52,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-05-14–2009-05-16 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-05-17",
         "firm": "Essential",
         "lnp": 32,
@@ -39820,18 +39998,6 @@
       },
       {
         "date": "2009-05-17",
-        "firm": "Newspoll",
-        "lnp": 37,
-        "alp": 46,
-        "grn": 9,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 44,
-        "tpp_alp": 56,
-        "url": "https://www.pollbludger.net/2009/05/18/newspoll-56-44-10/"
-      },
-      {
-        "date": "2009-05-17",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 49.5,
@@ -39841,6 +40007,18 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "url": "https://www.pollbludger.net/2009/05/22/morgan-58-42545-455/"
+      },
+      {
+        "date": "2009-05-17",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 46,
+        "grn": 9,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "url": "https://www.pollbludger.net/2009/05/18/newspoll-56-44-10/"
       },
       {
         "date": "2009-05-21",
@@ -39880,18 +40058,6 @@
       },
       {
         "date": "2009-05-31",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 43,
-        "grn": 10,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 45,
-        "tpp_alp": 55,
-        "url": "https://www.pollbludger.net/2009/06/02/newspoll-55-45-10/"
-      },
-      {
-        "date": "2009-05-31",
         "firm": "Morgan",
         "lnp": 36,
         "alp": 49,
@@ -39901,6 +40067,18 @@
         "tpp_lnp": 42,
         "tpp_alp": 58,
         "url": "https://www.pollbludger.net/2009/06/05/morgan-58-42-3/"
+      },
+      {
+        "date": "2009-05-31",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 43,
+        "grn": 10,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "url": "https://www.pollbludger.net/2009/06/02/newspoll-55-45-10/"
       },
       {
         "date": "2009-06-04",
@@ -39951,18 +40129,6 @@
       },
       {
         "date": "2009-06-14",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 41,
-        "grn": 11,
-        "onp": null,
-        "oth": 8,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2009/06/15/newspoll-53-47-2/"
-      },
-      {
-        "date": "2009-06-14",
         "firm": "Morgan",
         "lnp": 38,
         "alp": 48.5,
@@ -39972,6 +40138,18 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.pollbludger.net/2009/06/21/morgan-57-43-3/"
+      },
+      {
+        "date": "2009-06-14",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 41,
+        "grn": 11,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.pollbludger.net/2009/06/15/newspoll-53-47-2/"
       },
       {
         "date": "2009-06-21",
@@ -39996,6 +40174,25 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "url": "https://www.pollbludger.net/2009/06/26/morgan-55-45-4/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2009-06-27",
+        "dateStart": "2009-06-25",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 37,
+        "alp": 46,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 42,
+        "tpp_alp": 58,
+        "tpp_lnp_flow": 43,
+        "tpp_alp_flow": 57,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-06-25–2009-06-27 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-06-28",
@@ -40184,6 +40381,25 @@
         "url": "https://www.pollbludger.net/2009/08/10/newspoll-57-43-7/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2009-08-15",
+        "dateStart": "2009-08-13",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 38,
+        "alp": 46,
+        "grn": 8,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tpp_lnp_flow": 44,
+        "tpp_alp_flow": 56,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-08-13–2009-08-15 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-08-16",
         "firm": "Essential",
         "lnp": 35,
@@ -40278,6 +40494,25 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "url": "https://www.pollbludger.net/2009/09/08/newspoll-55-45-13/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2009-09-12",
+        "dateStart": "2009-09-10",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 40,
+        "alp": 44,
+        "grn": 8,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "tpp_lnp_flow": 46,
+        "tpp_alp_flow": 54,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-09-10–2009-09-12 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-09-13",
@@ -40387,6 +40622,25 @@
         "url": "https://www.pollbludger.net/2009/10/17/morgan-60-40-8/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2009-10-10",
+        "dateStart": "2009-10-08",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 37,
+        "alp": 46,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 43,
+        "tpp_alp": 57,
+        "tpp_lnp_flow": 43,
+        "tpp_alp_flow": 57,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-10-08–2009-10-10 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-10-11",
         "firm": "Essential",
         "lnp": 37,
@@ -40400,17 +40654,6 @@
       },
       {
         "date": "2009-10-11",
-        "firm": "Newspoll",
-        "lnp": 36,
-        "alp": 47,
-        "grn": 10,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 42,
-        "tpp_alp": 58
-      },
-      {
-        "date": "2009-10-11",
         "firm": "Morgan",
         "lnp": 34,
         "alp": 49.5,
@@ -40420,6 +40663,17 @@
         "tpp_lnp": 40,
         "tpp_alp": 60,
         "url": "https://www.pollbludger.net/2009/10/17/morgan-60-40-8/"
+      },
+      {
+        "date": "2009-10-11",
+        "firm": "Newspoll",
+        "lnp": 36,
+        "alp": 47,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 42,
+        "tpp_alp": 58
       },
       {
         "date": "2009-10-18",
@@ -40481,6 +40735,18 @@
       },
       {
         "date": "2009-11-01",
+        "firm": "Morgan",
+        "lnp": 32.5,
+        "alp": 51,
+        "grn": 9.5,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 39,
+        "tpp_alp": 61,
+        "url": "https://www.pollbludger.net/2009/11/06/morgan-61-39-8/"
+      },
+      {
+        "date": "2009-11-01",
         "firm": "Newspoll",
         "lnp": 41,
         "alp": 41,
@@ -40492,16 +40758,23 @@
         "url": "https://www.pollbludger.net/2009/11/02/newspoll-52-48-2/"
       },
       {
-        "date": "2009-11-01",
-        "firm": "Morgan",
-        "lnp": 32.5,
-        "alp": 51,
-        "grn": 9.5,
+        "firm": "ACNielsen",
+        "date": "2009-11-07",
+        "dateStart": "2009-11-05",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 38,
+        "alp": 45,
+        "grn": 9,
         "onp": null,
         "oth": 7,
-        "tpp_lnp": 39,
-        "tpp_alp": 61,
-        "url": "https://www.pollbludger.net/2009/11/06/morgan-61-39-8/"
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tpp_lnp_flow": 44,
+        "tpp_alp_flow": 56,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-11-05–2009-11-07 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
       },
       {
         "date": "2009-11-08",
@@ -40551,18 +40824,6 @@
       },
       {
         "date": "2009-11-15",
-        "firm": "Newspoll",
-        "lnp": 37,
-        "alp": 43,
-        "grn": 11,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 44,
-        "tpp_alp": 56,
-        "url": "https://www.theaustralian.com.au/politics/labor-increases-support-newspoll/story-e6frgczf-1225798362542"
-      },
-      {
-        "date": "2009-11-15",
         "firm": "Morgan",
         "lnp": 36.5,
         "alp": 45,
@@ -40572,6 +40833,18 @@
         "tpp_lnp": 43.5,
         "tpp_alp": 56.5,
         "url": "https://www.pollbludger.net/2009/11/20/morgan-56-5-43-5/"
+      },
+      {
+        "date": "2009-11-15",
+        "firm": "Newspoll",
+        "lnp": 37,
+        "alp": 43,
+        "grn": 11,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "url": "https://www.theaustralian.com.au/politics/labor-increases-support-newspoll/story-e6frgczf-1225798362542"
       },
       {
         "date": "2009-11-22",
@@ -40598,6 +40871,25 @@
         "url": "https://www.pollbludger.net/2009/11/27/morgan-58-5-41-5/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2009-11-28",
+        "dateStart": "2009-11-27",
+        "sample": 1200,
+        "sampleBase": "R",
+        "lnp": 37,
+        "alp": 42,
+        "grn": 13,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 44,
+        "tpp_alp": 56,
+        "tpp_lnp_flow": 44,
+        "tpp_alp_flow": 56,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2009 ACNielsen annual table, exact fieldwork column 2009-11-27–2009-11-28 (n=1,200), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2009.pdf"
+      },
+      {
         "date": "2009-11-29",
         "firm": "Essential",
         "lnp": 35,
@@ -40611,6 +40903,17 @@
       },
       {
         "date": "2009-11-29",
+        "firm": "Morgan",
+        "lnp": 35,
+        "alp": 47,
+        "grn": 9.5,
+        "onp": null,
+        "oth": 8.5,
+        "tpp_lnp": 41.5,
+        "tpp_alp": 58.5
+      },
+      {
+        "date": "2009-11-29",
         "firm": "Newspoll",
         "lnp": 35,
         "alp": 43,
@@ -40620,17 +40923,6 @@
         "tpp_lnp": 43,
         "tpp_alp": 57,
         "url": "https://www.theaustralian.com.au/news/malcolm-turnbull-pays-the-price-for-mayhem/story-e6frg6n6-1225805158001"
-      },
-      {
-        "date": "2009-11-29",
-        "firm": "Morgan",
-        "lnp": 35,
-        "alp": 47,
-        "grn": 9.5,
-        "onp": null,
-        "oth": 8.5,
-        "tpp_lnp": 41.5,
-        "tpp_alp": 58.5
       },
       {
         "date": "2009-12-03",
@@ -40753,18 +41045,6 @@
       },
       {
         "date": "2010-01-17",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 40,
-        "grn": 12,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2010/01/18/newspoll-54-46-5/"
-      },
-      {
-        "date": "2010-01-17",
         "firm": "Morgan",
         "lnp": 35.5,
         "alp": 47.5,
@@ -40774,6 +41054,18 @@
         "tpp_lnp": 41.5,
         "tpp_alp": 58.5,
         "url": "https://www.pollbludger.net/2010/01/21/morgan-58-5-41-5-2/"
+      },
+      {
+        "date": "2010-01-17",
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 40,
+        "grn": 12,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.pollbludger.net/2010/01/18/newspoll-54-46-5/"
       },
       {
         "date": "2010-01-24",
@@ -40801,6 +41093,18 @@
       },
       {
         "date": "2010-01-31",
+        "firm": "Morgan",
+        "lnp": 38,
+        "alp": 46,
+        "grn": 8.5,
+        "onp": null,
+        "oth": 7.5,
+        "tpp_lnp": 43.5,
+        "tpp_alp": 56.5,
+        "url": "https://www.pollbludger.net/2010/02/05/morgan-56-5-43-5-2/"
+      },
+      {
+        "date": "2010-01-31",
         "firm": "Newspoll",
         "lnp": 41,
         "alp": 40,
@@ -40812,16 +41116,23 @@
         "url": "https://www.theaustralian.com.au/news/tony-abbott-closes-gap-to-kevin-rudd-newspoll/story-e6frg6n6-1225825683416"
       },
       {
-        "date": "2010-01-31",
-        "firm": "Morgan",
-        "lnp": 38,
-        "alp": 46,
-        "grn": 8.5,
+        "firm": "ACNielsen",
+        "date": "2010-02-06",
+        "dateStart": "2010-02-04",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 41,
+        "alp": 42,
+        "grn": 10,
         "onp": null,
-        "oth": 7.5,
-        "tpp_lnp": 43.5,
-        "tpp_alp": 56.5,
-        "url": "https://www.pollbludger.net/2010/02/05/morgan-56-5-43-5-2/"
+        "oth": 9,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "tpp_lnp_flow": 47,
+        "tpp_alp_flow": 53,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-02-04–2010-02-06 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 3; literal sub-threshold cells stay labelled, not guessed to a numeric share. Direct components make OTH=9 (ALP 42 + Coalition 41 + Greens 10 = 93), distinguishing this from the previous history value 10; do not force the table's printed total to 100.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-02-07",
@@ -40861,18 +41172,6 @@
       },
       {
         "date": "2010-02-14",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 39,
-        "grn": 12,
-        "onp": null,
-        "oth": 9,
-        "tpp_lnp": 47,
-        "tpp_alp": 53,
-        "url": "https://www.pollbludger.net/2010/02/15/newspoll-53-47-3/"
-      },
-      {
-        "date": "2010-02-14",
         "firm": "Morgan",
         "lnp": 37,
         "alp": 47,
@@ -40882,6 +41181,18 @@
         "tpp_lnp": 42.5,
         "tpp_alp": 57.5,
         "url": "https://www.pollbludger.net/2010/02/19/morgan-57-5-42-5/"
+      },
+      {
+        "date": "2010-02-14",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 39,
+        "grn": 12,
+        "onp": null,
+        "oth": 9,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "url": "https://www.pollbludger.net/2010/02/15/newspoll-53-47-3/"
       },
       {
         "date": "2010-02-21",
@@ -40930,6 +41241,25 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.theaustralian.com.au/politics/personal-vote-for-tony-abbott-now-close-to-kevin-rudds/story-e6frgczf-1225835841697"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-03-06",
+        "dateStart": "2010-03-04",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 42,
+        "grn": 9,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "tpp_lnp_flow": 48,
+        "tpp_alp_flow": 52,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-03-04–2010-03-06 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-03-07",
@@ -41062,6 +41392,25 @@
         "url": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-21"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2010-04-17",
+        "dateStart": "2010-04-15",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 39,
+        "grn": 12,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "tpp_lnp_flow": 49,
+        "tpp_alp_flow": 51,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-04-15–2010-04-17 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-04-18",
         "firm": "Essential",
         "lnp": 39,
@@ -41075,18 +41424,6 @@
       },
       {
         "date": "2010-04-18",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 43,
-        "grn": 10,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 46,
-        "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2010/04/19/newspoll-54-46-6/"
-      },
-      {
-        "date": "2010-04-18",
         "firm": "Morgan",
         "lnp": 37.5,
         "alp": 43,
@@ -41096,6 +41433,18 @@
         "tpp_lnp": 44,
         "tpp_alp": 56,
         "url": "https://www.pollbludger.net/2010/04/23/morgan-56-44-4/"
+      },
+      {
+        "date": "2010-04-18",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 43,
+        "grn": 10,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "url": "https://www.pollbludger.net/2010/04/19/newspoll-54-46-6/"
       },
       {
         "date": "2010-04-25",
@@ -41156,6 +41505,25 @@
         "tpp_alp": 50
       },
       {
+        "firm": "ACNielsen",
+        "date": "2010-05-08",
+        "dateStart": "2010-05-06",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 37,
+        "grn": 13,
+        "onp": null,
+        "oth": 8,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
+        "tpp_lnp_flow": 49,
+        "tpp_alp_flow": 51,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-05-06–2010-05-08 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-05-09",
         "firm": "Essential",
         "lnp": 42,
@@ -41205,7 +41573,7 @@
       },
       {
         "date": "2010-05-16",
-        "firm": "Newspoll",
+        "firm": "Galaxy",
         "lnp": 43,
         "alp": 37,
         "grn": 12,
@@ -41213,7 +41581,7 @@
         "oth": 8,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.pollbludger.net/2010/05/17/galaxy-50-50/"
+        "url": "https://www.heraldsun.com.au/news/julia-gillard-soars-as-preferred-prime-minister-for-australians/story-e6frf7jo-1225867480615"
       },
       {
         "date": "2010-05-16",
@@ -41229,7 +41597,7 @@
       },
       {
         "date": "2010-05-16",
-        "firm": "Galaxy",
+        "firm": "Newspoll",
         "lnp": 43,
         "alp": 37,
         "grn": 12,
@@ -41237,7 +41605,7 @@
         "oth": 8,
         "tpp_lnp": 50,
         "tpp_alp": 50,
-        "url": "https://www.heraldsun.com.au/news/julia-gillard-soars-as-preferred-prime-minister-for-australians/story-e6frf7jo-1225867480615"
+        "url": "https://www.pollbludger.net/2010/05/17/galaxy-50-50/"
       },
       {
         "date": "2010-05-23",
@@ -41288,6 +41656,18 @@
       },
       {
         "date": "2010-05-30",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 42,
+        "grn": 8.5,
+        "onp": null,
+        "oth": 8.5,
+        "tpp_lnp": 47.5,
+        "tpp_alp": 52.5,
+        "url": "https://www.pollbludger.net/2010/06/04/morgan-52-5-47-5/"
+      },
+      {
+        "date": "2010-05-30",
         "firm": "Newspoll",
         "lnp": 41,
         "alp": 35,
@@ -41299,16 +41679,23 @@
         "url": "https://www.pollbludger.net/2010/05/31/newspoll-51-49/"
       },
       {
-        "date": "2010-05-30",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 42,
-        "grn": 8.5,
+        "firm": "ACNielsen",
+        "date": "2010-06-05",
+        "dateStart": "2010-06-03",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 43,
+        "alp": 33,
+        "grn": 15,
         "onp": null,
-        "oth": 8.5,
-        "tpp_lnp": 47.5,
-        "tpp_alp": 52.5,
-        "url": "https://www.pollbludger.net/2010/06/04/morgan-52-5-47-5/"
+        "oth": 9,
+        "tpp_lnp": 53,
+        "tpp_alp": 47,
+        "tpp_lnp_flow": 52,
+        "tpp_alp_flow": 48,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-06-03–2010-06-05 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 4, Family First 2, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-06-06",
@@ -41372,18 +41759,6 @@
       },
       {
         "date": "2010-06-20",
-        "firm": "Newspoll",
-        "lnp": 40,
-        "alp": 35,
-        "grn": 15,
-        "onp": null,
-        "oth": 10,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/06/20/newspoll-52-48-to-labor/"
-      },
-      {
-        "date": "2010-06-20",
         "firm": "Morgan",
         "lnp": 41,
         "alp": 41,
@@ -41395,6 +41770,18 @@
         "url": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/"
       },
       {
+        "date": "2010-06-20",
+        "firm": "Newspoll",
+        "lnp": 40,
+        "alp": 35,
+        "grn": 15,
+        "onp": null,
+        "oth": 10,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2010/06/20/newspoll-52-48-to-labor/"
+      },
+      {
         "date": "2010-06-24",
         "firm": "McCrindle",
         "lnp": 38.8,
@@ -41404,7 +41791,30 @@
         "oth": 6.4,
         "tpp_lnp": 46,
         "tpp_alp": 54,
-        "url": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/"
+        "url": "https://www.pollbludger.net/2010/06/25/galaxy-52-48-to-labor/",
+        "releaseUrl": "https://auspoltracker.com/data/historical-polls/newsbank/weekend-australian/McCrindle_WeekendAustralian_2010-06-26_page-1.pdf"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-06-25",
+        "dateStart": "2010-06-24",
+        "sample": 993,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 47,
+        "grn": 8,
+        "onp": null,
+        "oth": 4,
+        "othSubthreshold": {
+          "democrats": "<0.5"
+        },
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
+        "tpp_lnp_flow": 46,
+        "tpp_alp_flow": 54,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-06-24–2010-06-25 (n=993), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat <0.5, Independent 2, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-06-27",
@@ -41467,6 +41877,25 @@
         "url": "https://www.pollbludger.net/2010/07/09/morgan-56-5-43-5-to-labor/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2010-07-10",
+        "dateStart": "2010-07-08",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 42,
+        "alp": 39,
+        "grn": 13,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "tpp_lnp_flow": 48,
+        "tpp_alp_flow": 52,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-07-08–2010-07-10 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 3, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-07-11",
         "firm": "Essential",
         "lnp": 38,
@@ -41480,18 +41909,6 @@
       },
       {
         "date": "2010-07-11",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 40.5,
-        "grn": 12,
-        "onp": null,
-        "oth": 6.5,
-        "tpp_lnp": 45.5,
-        "tpp_alp": 54.5,
-        "url": "https://www.pollbludger.net/2010/07/16/morgan-54-5-45-5-to-labor-2/"
-      },
-      {
-        "date": "2010-07-11",
         "firm": "Galaxy",
         "lnp": 42,
         "alp": 39,
@@ -41501,6 +41918,18 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://www.couriermail.com.au/news/national/jump-to-right-wins-gillard-support/story-e6freooo-1225890463071"
+      },
+      {
+        "date": "2010-07-11",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 40.5,
+        "grn": 12,
+        "onp": null,
+        "oth": 6.5,
+        "tpp_lnp": 45.5,
+        "tpp_alp": 54.5,
+        "url": "https://www.pollbludger.net/2010/07/16/morgan-54-5-45-5-to-labor-2/"
       },
       {
         "date": "2010-07-17",
@@ -41528,14 +41957,14 @@
       },
       {
         "date": "2010-07-18",
-        "firm": "Newspoll",
-        "lnp": 38,
-        "alp": 42,
+        "firm": "Galaxy",
+        "lnp": 44,
+        "alp": 38,
         "grn": 12,
         "onp": null,
-        "oth": 8,
-        "tpp_lnp": 45,
-        "tpp_alp": 55,
+        "oth": 6,
+        "tpp_lnp": 50,
+        "tpp_alp": 50,
         "url": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/"
       },
       {
@@ -41552,14 +41981,14 @@
       },
       {
         "date": "2010-07-18",
-        "firm": "Galaxy",
-        "lnp": 44,
-        "alp": 38,
+        "firm": "Newspoll",
+        "lnp": 38,
+        "alp": 42,
         "grn": 12,
         "onp": null,
-        "oth": 6,
-        "tpp_lnp": 50,
-        "tpp_alp": 50,
+        "oth": 8,
+        "tpp_lnp": 45,
+        "tpp_alp": 55,
         "url": "https://www.pollbludger.net/2010/07/18/newspoll-55-45-to-labor-galaxy-50-50/"
       },
       {
@@ -41575,6 +42004,28 @@
         "url": "https://www.pollbludger.net/2010/07/23/morgan-55-5-44-5-to-labor/"
       },
       {
+        "firm": "ACNielsen",
+        "date": "2010-07-22",
+        "dateStart": "2010-07-20",
+        "sample": 1400,
+        "sampleBase": "R",
+        "lnp": 41,
+        "alp": 42,
+        "grn": 12,
+        "onp": null,
+        "oth": 5,
+        "othSubthreshold": {
+          "democrats": "<0.5"
+        },
+        "tpp_lnp": 46,
+        "tpp_alp": 54,
+        "tpp_lnp_flow": 46,
+        "tpp_alp_flow": 54,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-07-20–2010-07-22 (n=1,400), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat <0.5, Independent 3, Family First 1, Other 1; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
         "date": "2010-07-25",
         "firm": "Essential",
         "lnp": 39,
@@ -41585,18 +42036,6 @@
         "tpp_lnp": 45,
         "tpp_alp": 55,
         "url": "https://essentialvision.com.au/federal-politics-%e2%80%93-voting-intention-8"
-      },
-      {
-        "date": "2010-07-25",
-        "firm": "Newspoll",
-        "lnp": 42,
-        "alp": 40,
-        "grn": 12,
-        "onp": null,
-        "oth": 6,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/07/25/newspoll-52-48-to-labor-2/"
       },
       {
         "date": "2010-07-25",
@@ -41611,6 +42050,18 @@
         "url": "https://www.pollbludger.net/2010/07/29/morgan-53-47-phone-poll-54-46-face-to-face/"
       },
       {
+        "date": "2010-07-25",
+        "firm": "Newspoll",
+        "lnp": 42,
+        "alp": 40,
+        "grn": 12,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2010/07/25/newspoll-52-48-to-labor-2/"
+      },
+      {
         "date": "2010-07-28",
         "firm": "Morgan",
         "lnp": 42,
@@ -41621,6 +42072,28 @@
         "tpp_lnp": 47,
         "tpp_alp": 53,
         "url": "https://www.pollbludger.net/2010/07/29/morgan-53-47-phone-poll-54-46-face-to-face/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-07-29",
+        "dateStart": "2010-07-27",
+        "sample": 1356,
+        "sampleBase": "R",
+        "lnp": 45,
+        "alp": 36,
+        "grn": 12,
+        "onp": null,
+        "oth": 6,
+        "othSubthreshold": {
+          "democrats": "<0.5"
+        },
+        "tpp_lnp": 52,
+        "tpp_alp": 48,
+        "tpp_lnp_flow": 52,
+        "tpp_alp_flow": 48,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-07-27–2010-07-29 (n=1,356), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat <0.5, Independent 3, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-08-01",
@@ -41636,6 +42109,17 @@
       },
       {
         "date": "2010-08-01",
+        "firm": "Morgan",
+        "lnp": 41,
+        "alp": 44,
+        "grn": 10,
+        "onp": null,
+        "oth": 5,
+        "tpp_lnp": 47,
+        "tpp_alp": 53
+      },
+      {
+        "date": "2010-08-01",
         "firm": "Newspoll",
         "lnp": 44,
         "alp": 37,
@@ -41645,17 +42129,6 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "url": "https://www.pollbludger.net/2010/08/01/newspoll-50-50/"
-      },
-      {
-        "date": "2010-08-01",
-        "firm": "Morgan",
-        "lnp": 41,
-        "alp": 44,
-        "grn": 10,
-        "onp": null,
-        "oth": 5,
-        "tpp_lnp": 47,
-        "tpp_alp": 53
       },
       {
         "date": "2010-08-03",
@@ -41668,6 +42141,25 @@
         "tpp_lnp": 50,
         "tpp_alp": 50,
         "url": "https://www.pollbludger.net/2010/08/04/morgan-phone-poll-50-50/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-08-05",
+        "dateStart": "2010-08-03",
+        "sample": 1369,
+        "sampleBase": "R",
+        "lnp": 44,
+        "alp": 36,
+        "grn": 13,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 51,
+        "tpp_alp": 49,
+        "tpp_lnp_flow": 51,
+        "tpp_alp_flow": 49,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-08-03–2010-08-05 (n=1,369), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-08-08",
@@ -41683,15 +42175,15 @@
       },
       {
         "date": "2010-08-08",
-        "firm": "Newspoll",
+        "firm": "Galaxy",
         "lnp": 42,
         "alp": 38,
         "grn": 13,
         "onp": null,
         "oth": 7,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/08/08/newspoll-52-48-to-labor-3/"
+        "tpp_lnp": 49,
+        "tpp_alp": 51,
+        "url": "https://www.couriermail.com.au/news/national/less-than-half-of-voters-consider-tony-abbott-fit-to-govern-says-galaxy-poll/story-fn5z3z83-1225902759855"
       },
       {
         "date": "2010-08-08",
@@ -41707,15 +42199,34 @@
       },
       {
         "date": "2010-08-08",
-        "firm": "Galaxy",
+        "firm": "Newspoll",
         "lnp": 42,
         "alp": 38,
         "grn": 13,
         "onp": null,
         "oth": 7,
-        "tpp_lnp": 49,
-        "tpp_alp": 51,
-        "url": "https://www.couriermail.com.au/news/national/less-than-half-of-voters-consider-tony-abbott-fit-to-govern-says-galaxy-poll/story-fn5z3z83-1225902759855"
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2010/08/08/newspoll-52-48-to-labor-3/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-08-12",
+        "dateStart": "2010-08-10",
+        "sample": 1346,
+        "sampleBase": "R",
+        "lnp": 41,
+        "alp": 40,
+        "grn": 12,
+        "onp": null,
+        "oth": 6,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "tpp_lnp_flow": 48,
+        "tpp_alp_flow": 52,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-08-10–2010-08-12 (n=1,346), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
       },
       {
         "date": "2010-08-14",
@@ -41743,15 +42254,18 @@
       },
       {
         "date": "2010-08-15",
-        "firm": "Newspoll",
-        "lnp": 41,
-        "alp": 38,
-        "grn": 14,
+        "firm": "JWS",
+        "lnp": 42.2,
+        "alp": 36.5,
+        "grn": 14.9,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.pollbludger.net/2010/08/15/newspoll-52-48-to-labor-4/"
+        "oth": 6.4,
+        "tpp_lnp": null,
+        "tpp_alp": null,
+        "cycleScope": "selected-seat-54",
+        "seatCount": 54,
+        "sourceNote": "Selected-seat aggregate (54 seats JWS judged possibly in play), not an unqualified national poll. NewsBank, The Australian 19 Aug 2010 (page 9): 28,000 respondents, interactive voice response (robopoll), age/gender weighting. The review reports individual-seat samples of 400, not an authorised 54×400 allocation or a 21,600 total. Do not invent a party 2PP, a measured response rate, a seat list or a client from this article.",
+        "releaseUrl": "https://auspoltracker.com/data/historical-polls/newsbank/australian/JWS_Australian_2010-08-19_page-9.pdf"
       },
       {
         "date": "2010-08-15",
@@ -41766,16 +42280,47 @@
         "url": "https://www.pollbludger.net/2010/08/19/morgan-face-to-face-52-48-to-labor/"
       },
       {
-        "date": "2010-08-19",
+        "date": "2010-08-15",
         "firm": "Newspoll",
-        "lnp": 43.4,
-        "alp": 36.2,
-        "grn": 13.9,
+        "lnp": 41,
+        "alp": 38,
+        "grn": 14,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.pollbludger.net/2010/08/15/newspoll-52-48-to-labor-4/"
+      },
+      {
+        "firm": "ACNielsen",
+        "date": "2010-08-19",
+        "dateStart": "2010-08-17",
+        "sample": 2040,
+        "sampleBase": "R",
+        "lnp": 41.5,
+        "alp": 39,
+        "grn": 13,
         "onp": null,
         "oth": 6.5,
-        "tpp_lnp": 49.8,
-        "tpp_alp": 50.2,
-        "url": "https://www.pollbludger.net/2010/08/21/newspoll-nielsen-westpoll/"
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "tpp_lnp_flow": 48,
+        "tpp_alp_flow": 52,
+        "tpp_alt_basis": "preferences as they flowed at the 2007 election",
+        "sourceNote": "2010 ACNielsen annual table, exact fieldwork column 2010-08-17–2010-08-19 (n=2,040), telephone nationwide. Uncommitted voters were redistributed (base R). Published 2PP is respondent-allocated; tpp_alp_flow/tpp_lnp_flow preserves the separately printed preference-flow block at the 2007 election. OTH sums Democrat 1, Independent 2, Family First 1.5, Other 2; literal sub-threshold cells stay labelled, not guessed to a numeric share.",
+        "releaseUrl": "https://auspoltracker.com/data/acnielsen/ACNielsenPoll2010.pdf"
+      },
+      {
+        "date": "2010-08-19",
+        "firm": "Galaxy",
+        "lnp": 41,
+        "alp": 38,
+        "grn": 14,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 48,
+        "tpp_alp": 52,
+        "url": "https://www.heraldsun.com.au/news/special-reports/labor-pins-hopes-on-gains-in-victoria/story-fn5ko0pw-1225907520511"
       },
       {
         "date": "2010-08-19",
@@ -41791,15 +42336,15 @@
       },
       {
         "date": "2010-08-19",
-        "firm": "Galaxy",
-        "lnp": 41,
-        "alp": 38,
-        "grn": 14,
+        "firm": "Newspoll",
+        "lnp": 43.4,
+        "alp": 36.2,
+        "grn": 13.9,
         "onp": null,
-        "oth": 7,
-        "tpp_lnp": 48,
-        "tpp_alp": 52,
-        "url": "https://www.heraldsun.com.au/news/special-reports/labor-pins-hopes-on-gains-in-victoria/story-fn5ko0pw-1225907520511"
+        "oth": 6.5,
+        "tpp_lnp": 49.8,
+        "tpp_alp": 50.2,
+        "url": "https://www.pollbludger.net/2010/08/21/newspoll-nielsen-westpoll/"
       },
       {
         "date": "2010-08-20",
@@ -41814,17 +42359,6 @@
       },
       {
         "date": "2010-08-21",
-        "firm": "Morgan",
-        "lnp": 41.5,
-        "alp": 38.5,
-        "grn": 13,
-        "onp": null,
-        "oth": 7,
-        "tpp_lnp": 48.5,
-        "tpp_alp": 51.5
-      },
-      {
-        "date": "2010-08-21",
         "firm": "Election",
         "lnp": 43.3,
         "alp": 38,
@@ -41834,6 +42368,17 @@
         "tpp_lnp": 49.9,
         "tpp_alp": 50.1,
         "url": "https://results.aec.gov.au/15508/Website/HouseStateFirstPrefsByParty-15508-NAT.htm"
+      },
+      {
+        "date": "2010-08-21",
+        "firm": "Morgan",
+        "lnp": 41.5,
+        "alp": 38.5,
+        "grn": 13,
+        "onp": null,
+        "oth": 7,
+        "tpp_lnp": 48.5,
+        "tpp_alp": 51.5
       }
     ],
     "2013": [
@@ -47653,6 +48198,22 @@
         "tpp_lnp": 48,
         "tpp_alp": 52,
         "url": "https://essentialvision.com.au/federal-politics-voting-intention-34"
+      },
+      {
+        "date": "2014-05-16",
+        "dateStart": "2014-05-14",
+        "published": "2014-05-18",
+        "firm": "Galaxy",
+        "lnp": 38,
+        "alp": 38,
+        "grn": 10,
+        "onp": null,
+        "oth": 14,
+        "tpp_lnp": 47,
+        "tpp_alp": 53,
+        "sample": 1399,
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/guardian-web-edition/Galaxy_Guardian_2014-05-18_page-none.pdf",
+        "sourceNote": "Support for government falls only slightly despite widespread negativity towards Tuesday's package, Guardian Australia, 18 May 2014. The report verifies ALP/Coalition 38 each and 53–47 two-party; n=1,399, fieldwork and mode come from the existing history-polls record. PUP=8 is a component, not the whole Others=14 aggregate retained from that record."
       },
       {
         "date": "2014-05-17",
@@ -66494,7 +67055,10 @@
         "date": "1995-03-11",
         "firm": "AGB McNair",
         "pmNet": -21,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 37,
+        "oppPpm": 49,
+        "sourceNote": "NewsBank retained report: Howard soars: He's now Mr - 57%; Sydney Morning Herald, The (Australia), March 16, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-03-16_page-4.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-03-12",
@@ -66622,7 +67186,10 @@
         "date": "1995-07-01",
         "firm": "AGB McNair",
         "pmNet": -13,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 41,
+        "oppPpm": 45,
+        "sourceNote": "NewsBank retained report: Huge revival sees Labor closing on Libs - HERALD AGB McNAIR; Sydney Morning Herald, The (Australia), July 4, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-07-04_page-1.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-07-02",
@@ -66658,7 +67225,10 @@
         "date": "1995-07-29",
         "firm": "AGB McNair",
         "pmNet": -23,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 50,
+        "sourceNote": "NewsBank retained report: Poll shows Coalition soaring - HERALD AGB McNAIR POLL; Sydney Morning Herald, The (Australia), August 1, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-01_page-4.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-07-30",
@@ -66672,7 +67242,10 @@
         "date": "1995-08-12",
         "firm": "AGB McNair",
         "pmNet": -17,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 42,
+        "oppPpm": 45,
+        "sourceNote": "NewsBank retained report: PM more popular, Labor still behind; Sydney Morning Herald, The (Australia), August 16, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-08-16_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-08-13",
@@ -66716,7 +67289,10 @@
         "date": "1995-09-09",
         "firm": "AGB McNair",
         "pmNet": -19,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 39,
+        "oppPpm": 48,
+        "sourceNote": "NewsBank retained report: Coalition lead dashes Labor hopes - Resurgent Keating fails to halt Government's loss of support; Sydney Morning Herald, The (Australia), September 12, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-09-12_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-09-10",
@@ -66810,7 +67386,10 @@
         "date": "1995-11-18",
         "firm": "AGB McNair",
         "pmNet": -15,
-        "oppNet": null
+        "oppNet": null,
+        "pmPpm": 44,
+        "oppPpm": 43,
+        "sourceNote": "NewsBank retained report: Paul overtakes John in PM stakes for first time; Sydney Morning Herald, The (Australia), November 21, 1995; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1995-11-21_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1995-11-26",
@@ -66847,11 +67426,11 @@
       {
         "date": "1996-01-26",
         "firm": "AGB McNair",
-        "pmNet": null,
-        "oppNet": null,
+        "pmNet": -12,
+        "oppNet": 14,
         "pmPpm": 43,
         "oppPpm": 46,
-        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 5 and 12 Feb 1996); net approval not asked in that table."
+        "sourceNote": "Preferred prime minister from the Herald-AGB McNair table (SMH 5 and 12 Feb 1996); net approval not asked in that table. NewsBank retained report: Howard leads as preferred PM - ELECTION'96; Sydney Morning Herald, The (Australia), January 29, 1996; https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/AGB-McNair_SMH_1996-01-29_page-2.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end. Post-announcement approval: Keating 40 approve / 52 disapprove; Howard 53 / 39, hence -12 / +14. This replaces the former inaccurate statement that net approval was not asked; pre/post comparison baselines differ from SMH's mid-January comparison and are not mixed."
       },
       {
         "date": "1996-02-02",
@@ -66949,6 +67528,24 @@
       }
     ],
     "1996": [
+      {
+        "date": "1995-09-13",
+        "firm": "Morgan",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 35,
+        "oppPpm": 48,
+        "sourceNote": "NewsBank retained report: FED: POLL COULD FUEL PRE-XMAS POLL TALK; Australian Associated Press (Australia), September 23, 1995; https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Morgan_AAP_1995-09-23_page-none.pdf. Published preferred-PM pair, not approval. NewsBank displayDate September 23; article dateline CANBERRA, Sept 24 AAP"
+      },
+      {
+        "date": "1996-01-27",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 48,
+        "sourceNote": "NewsBank retained report: FED: THREE POLLS SHOW ALP TRAILING BADLY; Australian Associated Press (Australia), January 28, 1996; https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/Quadrant_AAP_1996-01-28_page-none.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end. Conflict: AAP reports Thursday–Saturday, whereas the existing Friday start is 1996-01-26; do not overwrite from inference. AAP has ALP 43 / Coalition 46 on primary, contrary to SMH Pollwatch's 41 / 48 retained in cyclePolls."
+      },
       {
         "date": "1996-03-31",
         "firm": "Newspoll",
@@ -67708,6 +68305,15 @@
         "oppNet": 19,
         "pmPpm": 47,
         "oppPpm": 42
+      },
+      {
+        "date": "1998-09-29",
+        "firm": "Quadrant",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 46,
+        "oppPpm": 51,
+        "sourceNote": "NewsBank retained report: Major parties neck and neck, poll finds; IT'S STILL IN THE - BALANCE; Advertiser, The (Adelaide, Australia), October 1, 1998; https://auspoltracker.com/data/historical-polls/newsbank/advertiser/Quadrant_Advertiser_1998-10-01_page-1.pdf. Published preferred-PM pair, not approval. The filing key is the existing historical wave key, not an inferred fieldwork end."
       },
       {
         "date": "1998-10-01",
@@ -70898,6 +71504,14 @@
         "oppPpm": 37
       },
       {
+        "date": "2010-06-24",
+        "firm": "McCrindle",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 64.8,
+        "oppPpm": 35.2
+      },
+      {
         "date": "2010-06-27",
         "firm": "Essential",
         "pmNet": null,
@@ -71089,19 +71703,19 @@
       },
       {
         "date": "2010-11-21",
-        "firm": "Newspoll",
-        "pmNet": 9,
-        "oppNet": -3,
-        "pmPpm": 54,
-        "oppPpm": 31
-      },
-      {
-        "date": "2010-11-21",
         "firm": "Essential",
         "pmNet": 5,
         "oppNet": 0,
         "pmPpm": 45,
         "oppPpm": 34
+      },
+      {
+        "date": "2010-11-21",
+        "firm": "Newspoll",
+        "pmNet": 9,
+        "oppNet": -3,
+        "pmPpm": 54,
+        "oppPpm": 31
       },
       {
         "date": "2010-12-05",
@@ -71267,19 +71881,19 @@
       },
       {
         "date": "2011-06-12",
-        "firm": "Newspoll",
-        "pmNet": -25,
-        "oppNet": -17,
-        "pmPpm": 41,
-        "oppPpm": 38
-      },
-      {
-        "date": "2011-06-12",
         "firm": "Essential",
         "pmNet": -20,
         "oppNet": -10,
         "pmPpm": 41,
         "oppPpm": 36
+      },
+      {
+        "date": "2011-06-12",
+        "firm": "Newspoll",
+        "pmNet": -25,
+        "oppNet": -17,
+        "pmPpm": 41,
+        "oppPpm": 38
       },
       {
         "date": "2011-06-16",
@@ -71297,19 +71911,19 @@
       },
       {
         "date": "2011-07-10",
-        "firm": "Newspoll",
-        "pmNet": -29,
-        "oppNet": -7,
-        "pmPpm": 38,
-        "oppPpm": 43
-      },
-      {
-        "date": "2011-07-10",
         "firm": "Essential",
         "pmNet": -33,
         "oppNet": -10,
         "pmPpm": 37,
         "oppPpm": 39
+      },
+      {
+        "date": "2011-07-10",
+        "firm": "Newspoll",
+        "pmNet": -29,
+        "oppNet": -7,
+        "pmPpm": 38,
+        "oppPpm": 43
       },
       {
         "date": "2011-07-16",
@@ -71491,19 +72105,19 @@
       },
       {
         "date": "2012-02-12",
-        "firm": "Newspoll",
-        "pmNet": -25,
-        "oppNet": -16,
-        "pmPpm": 37,
-        "oppPpm": 40
-      },
-      {
-        "date": "2012-02-12",
         "firm": "Essential",
         "pmNet": -17,
         "oppNet": -18,
         "pmPpm": 41,
         "oppPpm": 34
+      },
+      {
+        "date": "2012-02-12",
+        "firm": "Newspoll",
+        "pmNet": -25,
+        "oppNet": -16,
+        "pmPpm": 37,
+        "oppPpm": 40
       },
       {
         "date": "2012-02-23",
@@ -71521,18 +72135,18 @@
       },
       {
         "date": "2012-03-11",
-        "firm": "Newspoll",
-        "pmNet": -34,
-        "oppNet": -26,
-        "pmPpm": 39,
-        "oppPpm": 37
-      },
-      {
-        "date": "2012-03-11",
         "firm": "Essential",
         "pmNet": -29,
         "oppNet": -16,
         "pmPpm": 40,
+        "oppPpm": 37
+      },
+      {
+        "date": "2012-03-11",
+        "firm": "Newspoll",
+        "pmNet": -34,
+        "oppNet": -26,
+        "pmPpm": 39,
         "oppPpm": 37
       },
       {
@@ -71551,19 +72165,19 @@
       },
       {
         "date": "2012-04-15",
-        "firm": "Newspoll",
-        "pmNet": -34,
-        "oppNet": -19,
-        "pmPpm": 39,
-        "oppPpm": 41
-      },
-      {
-        "date": "2012-04-15",
         "firm": "Essential",
         "pmNet": -26,
         "oppNet": -12,
         "pmPpm": 38,
         "oppPpm": 36
+      },
+      {
+        "date": "2012-04-15",
+        "firm": "Newspoll",
+        "pmNet": -34,
+        "oppNet": -19,
+        "pmPpm": 39,
+        "oppPpm": 41
       },
       {
         "date": "2012-04-29",
@@ -71581,19 +72195,19 @@
       },
       {
         "date": "2012-05-13",
-        "firm": "Newspoll",
-        "pmNet": -36,
-        "oppNet": -22,
-        "pmPpm": 36,
-        "oppPpm": 40
-      },
-      {
-        "date": "2012-05-13",
         "firm": "Essential",
         "pmNet": -29,
         "oppNet": -17,
         "pmPpm": 38,
         "oppPpm": 37
+      },
+      {
+        "date": "2012-05-13",
+        "firm": "Newspoll",
+        "pmNet": -36,
+        "oppNet": -22,
+        "pmPpm": 36,
+        "oppPpm": 40
       },
       {
         "date": "2012-05-27",
@@ -71611,19 +72225,19 @@
       },
       {
         "date": "2012-06-10",
-        "firm": "Newspoll",
-        "pmNet": -26,
-        "oppNet": -27,
-        "pmPpm": 42,
-        "oppPpm": 38
-      },
-      {
-        "date": "2012-06-10",
         "firm": "Essential",
         "pmNet": -24,
         "oppNet": -22,
         "pmPpm": 37,
         "oppPpm": 37
+      },
+      {
+        "date": "2012-06-10",
+        "firm": "Newspoll",
+        "pmNet": -26,
+        "oppNet": -27,
+        "pmPpm": 42,
+        "oppPpm": 38
       },
       {
         "date": "2012-06-24",
@@ -71691,7 +72305,11 @@
         "date": "2012-08-25",
         "firm": "Nielsen",
         "pmNet": -18,
-        "oppNet": -18
+        "oppNet": -18,
+        "pmPpm": 46,
+        "oppPpm": 45,
+        "sourceNote": "Poll gives Labor glimmer of hope, Sydney Morning Herald, The (Australia), August 27, 2012; The contemporaneous Herald/Nielsen press report is dated 27 August 2012; the inconsistent existing secondary publication field is not treated as evidence.",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Nielsen_SMH_2012-08-27_page-1.pdf"
       },
       {
         "date": "2012-09-02",
@@ -71761,18 +72379,18 @@
       },
       {
         "date": "2012-11-11",
-        "firm": "Newspoll",
-        "pmNet": -15,
-        "oppNet": -36,
-        "pmPpm": 46,
-        "oppPpm": 32
-      },
-      {
-        "date": "2012-11-11",
         "firm": "Essential",
         "pmNet": -8,
         "oppNet": -25,
         "pmPpm": 45,
+        "oppPpm": 32
+      },
+      {
+        "date": "2012-11-11",
+        "firm": "Newspoll",
+        "pmNet": -15,
+        "oppNet": -36,
+        "pmPpm": 46,
         "oppPpm": 32
       },
       {
@@ -71791,17 +72409,17 @@
       },
       {
         "date": "2012-12-09",
-        "firm": "Newspoll",
+        "firm": "Essential",
         "pmNet": -16,
-        "oppNet": -31,
+        "oppNet": -23,
         "pmPpm": 43,
         "oppPpm": 34
       },
       {
         "date": "2012-12-09",
-        "firm": "Essential",
+        "firm": "Newspoll",
         "pmNet": -16,
-        "oppNet": -23,
+        "oppNet": -31,
         "pmPpm": 43,
         "oppPpm": 34
       },
@@ -71813,18 +72431,18 @@
       },
       {
         "date": "2013-01-13",
-        "firm": "Newspoll",
-        "pmNet": -11,
-        "oppNet": -29,
-        "pmPpm": 45,
-        "oppPpm": 33
-      },
-      {
-        "date": "2013-01-13",
         "firm": "Essential",
         "pmNet": -8,
         "oppNet": -24,
         "pmPpm": 42,
+        "oppPpm": 33
+      },
+      {
+        "date": "2013-01-13",
+        "firm": "Newspoll",
+        "pmNet": -11,
+        "oppNet": -29,
+        "pmPpm": 45,
         "oppPpm": 33
       },
       {
@@ -71859,19 +72477,19 @@
       },
       {
         "date": "2013-03-10",
-        "firm": "Newspoll",
-        "pmNet": -25,
-        "oppNet": -19,
-        "pmPpm": 42,
-        "oppPpm": 38
-      },
-      {
-        "date": "2013-03-10",
         "firm": "Essential",
         "pmNet": -20,
         "oppNet": -14,
         "pmPpm": 39,
         "oppPpm": 39
+      },
+      {
+        "date": "2013-03-10",
+        "firm": "Newspoll",
+        "pmNet": -25,
+        "oppNet": -19,
+        "pmPpm": 42,
+        "oppPpm": 38
       },
       {
         "date": "2013-03-16",
@@ -71897,17 +72515,21 @@
       },
       {
         "date": "2013-04-14",
-        "firm": "Nielsen",
-        "pmNet": -22,
-        "oppNet": -10
-      },
-      {
-        "date": "2013-04-14",
         "firm": "Essential",
         "pmNet": -22,
         "oppNet": -15,
         "pmPpm": 37,
         "oppPpm": 39
+      },
+      {
+        "date": "2013-04-14",
+        "firm": "Nielsen",
+        "pmNet": -22,
+        "oppNet": -10,
+        "pmPpm": 42,
+        "oppPpm": 50,
+        "sourceNote": "Labor's poll blow - LOWEST VOTE SINCE JUNE 2012 - ABBOTT EXTENDS LEAD - RUDD STILL PREFERRED, Age, The (Melbourne, Australia), April 15, 2013; Age/Nielsen, 15 April 2013, published preferred-PM detail.",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/age/Nielsen_Age_2013-04-15_page-1.pdf"
       },
       {
         "date": "2013-04-21",
@@ -72036,12 +72658,14 @@
         "oppNet": -7
       },
       {
-        "date": "2013-08-11",
-        "firm": "Newspoll",
-        "pmNet": -9,
-        "oppNet": -14,
-        "pmPpm": 46,
-        "oppPpm": 37
+        "date": "2013-08-10",
+        "firm": "ReachTEL",
+        "pmNet": null,
+        "oppNet": null,
+        "pmPpm": 47,
+        "oppPpm": 53,
+        "sourceNote": "FED:Abbott leads, women switch off Rudd: poll, Australian Associated Press (Australia), August 10, 2013; AAP/ReachTEL report for the Seven Network, 10 August 2013. Approval was not published and nets remain unknown. The original ReachTEL report remains the detector of wave metadata and is not replaced by this complementary newspaper source.",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-associated-press/ReachTEL_AAP_2013-08-10_page-none.pdf"
       },
       {
         "date": "2013-08-11",
@@ -72050,6 +72674,14 @@
         "oppNet": -14,
         "pmPpm": 47,
         "oppPpm": 35
+      },
+      {
+        "date": "2013-08-11",
+        "firm": "Newspoll",
+        "pmNet": -9,
+        "oppNet": -14,
+        "pmPpm": 46,
+        "oppPpm": 37
       },
       {
         "date": "2013-08-18",
@@ -72067,14 +72699,6 @@
       },
       {
         "date": "2013-08-25",
-        "firm": "Newspoll",
-        "pmNet": -16,
-        "oppNet": -7,
-        "pmPpm": 44,
-        "oppPpm": 40
-      },
-      {
-        "date": "2013-08-25",
         "firm": "Essential",
         "pmNet": -4,
         "oppNet": -15,
@@ -72082,12 +72706,12 @@
         "oppPpm": 34
       },
       {
-        "date": "2013-09-01",
+        "date": "2013-08-25",
         "firm": "Newspoll",
-        "pmNet": -26,
-        "oppNet": -10,
-        "pmPpm": 41,
-        "oppPpm": 43
+        "pmNet": -16,
+        "oppNet": -7,
+        "pmPpm": 44,
+        "oppPpm": 40
       },
       {
         "date": "2013-09-01",
@@ -72096,6 +72720,14 @@
         "oppNet": -9,
         "pmPpm": 44,
         "oppPpm": 38
+      },
+      {
+        "date": "2013-09-01",
+        "firm": "Newspoll",
+        "pmNet": -26,
+        "oppNet": -10,
+        "pmPpm": 41,
+        "oppPpm": 43
       },
       {
         "date": "2013-09-05",
@@ -72209,7 +72841,11 @@
         "date": "2014-02-15",
         "firm": "Nielsen",
         "pmNet": -2,
-        "oppNet": 0
+        "oppNet": 0,
+        "pmPpm": 49,
+        "oppPpm": 39,
+        "sourceNote": "Voters return to Abbott - Fairfax exclusive - Shorten poll dive - Coalition regains Nielsen lead - Support for building inquiry, Australian Financial Review, The (Australia), February 17, 2014; AFR/Fairfax-Nielsen, 17 February 2014, published preferred-PM detail.",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/australian-financial-review/Nielsen_AFR_2014-02-17_page-1.pdf"
       },
       {
         "date": "2014-02-23",
@@ -72437,7 +73073,11 @@
         "date": "2014-11-01",
         "firm": "Ipsos",
         "pmNet": -7,
-        "oppNet": 3
+        "oppNet": 3,
+        "pmPpm": 41,
+        "oppPpm": 41,
+        "sourceNote": "Fighting back - EXCLUSIVE   -  PREFERRED PRIME MINISTER  Fairfax Ipsos Poll Tony Abbott 41 Bill Shorten 41, Sydney Morning Herald, The (Australia), November 3, 2014; The first Fairfax Ipsos nationwide poll, SMH, 3 November 2014; a published NewsBank report. Net approval is not implied from this preferred-PM question.",
+        "url": "https://auspoltracker.com/data/historical-polls/newsbank/sydney-morning-herald/Ipsos_SMH_2014-11-03_page-1.pdf"
       },
       {
         "date": "2014-11-04",
