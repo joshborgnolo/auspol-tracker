@@ -1134,7 +1134,8 @@ function winZoom(w,id){
 function winWords(w,grp){
   const [a,b]=winRange(w,grp),{hi}=REACH(grp),nowEnd=b>=hi-1/24;
   if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
-    const pms=t.pm.split(' → '),names=pms.join(', then '),nh=pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
+    const pms=t.pm.split(' → '),names=pms.join(', then '),sameParty=pms.every(n=>PM_ALP.has(n)===PM_ALP.has(pms[0]));
+    const nh=sameParty?`<b class="pm" style="color:var(--${PM_ALP.has(pms[0])?'alp':'lnp'})">${esc(names)}</b>`:pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
     return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};

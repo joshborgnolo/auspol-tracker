@@ -1516,7 +1516,8 @@ function winZoom(w,id){
 function winWords(w,grp){
   const [a,b]=winRange(w,grp),{hi}=REACH(grp),nowEnd=b>=hi-1/24;
   if(w.kind==='term'){const t=TERMS.find(x=>x.year===w.year)||CUR;const s=x=>xMonth(isoX(x));
-    const pms=t.pm.split(' → '),names=pms.join(', then '),nh=pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
+    const pms=t.pm.split(' → '),names=pms.join(', then '),sameParty=pms.every(n=>PM_ALP.has(n)===PM_ALP.has(pms[0]));
+    const nh=sameParty?`<b class="pm" style="color:var(--${PM_ALP.has(pms[0])?'alp':'lnp'})">${esc(names)}</b>`:pms.map(pmName).join(', then '),tail=t.current?', since '+s(t.e):', '+monthSpan(s(t.e),xMonth(t.b));
     return {head:t.current?'This term':'The '+t.year+' term',sub:names+tail,subHtml:nh+esc(tail)}}
   if(w.kind==='all')return {head:'Every year on record',sub:xMonth(a)+' to now'};
   if(nowEnd)return {head:'The last '+(w.years<1?Math.round(w.years*12)+' months':w.years+' years'),sub:xMonth(a)+' to now'};
@@ -3023,7 +3024,7 @@ function flowPanel(){
   $('#flow-pop-sources').innerHTML=c==='lnp'
     ?'the <span data-party="grn">Greens</span>, <span data-party="on">One Nation</span>, and <span data-party="oth">others</span>'
     :'the <span data-party="lnp">Coalition</span>, the <span data-party="grn">Greens</span>, and <span data-party="oth">others</span>';
-  fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(inverted?1-F[k]:F[k]),id='fp-'+c+'-'+k;
+  fpRows.innerHTML=FC_ORDER[c].map(k=>{const v=pct(F[k]),id='fp-'+c+'-'+k;
     return `<div class="fp-row" data-k="${k}" data-party="${k}"><span class="fp-n"><input type="number" id="${id}" min="0" max="100" step="0.1" inputmode="decimal" value="${v}" aria-label="${FP_LAB[k]} to ${recipient}, percent"><span aria-hidden="true">%</span></span><label for="${id}">${FP_LAB[k]}</label><span class="fp-def">${fpDef(c,k,inverted)}</span></div>`}).join('');
   $('#flow-pop-note').textContent=(inverted?'Against Labor: where ':'Against '+label+': where ')+(c==='lnp'?'the Greens’, One Nation’s and others’ preferences end up.':'the Coalition’s, the Greens’ and others’ preferences end up. No federal election has counted this pair.');
 }
@@ -3031,7 +3032,7 @@ fpRows.addEventListener('input',e=>{
   const row=e.target.closest('.fp-row');if(!row)return;
   let v=parseFloat(e.target.value);if(!Number.isFinite(v))return;v=Math.max(0,Math.min(100,v));
   const k=row.dataset.k,c=RIV;
-  MINE[c]=fcClean(c,{...FLOWS[c],[k]:INVERT[c]?1-v/100:v/100},FDEF);
+  MINE[c]=fcClean(c,{...FLOWS[c],[k]:v/100},FDEF);
   flowsChanged();
 });
 function openFlows(){fpPop.hidden=false;fpBtn.setAttribute('aria-expanded','true');flowPanel();const r=fpRows.querySelector('input[type=number]');if(r)r.focus()}

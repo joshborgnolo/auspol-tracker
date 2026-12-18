@@ -347,10 +347,10 @@ const PRIM_ = ["alp", "lnp", "grn", "onp", "oth"];
   eq(label({ kind: "term", year: 2016 }).sub, "Turnbull, then Morrison, Jul 2016–May 2019", "different months are kept in full");
   eq(label({ kind: "term", year: 2025 }).sub, "Albanese, since May 2025", "the current term keeps its open-ended wording");
   // the caption's prime ministers are bold and in their own party's colour (Josh, 17 Dec 2026)
-  eq(label({ kind: "term", year: 2016 }).subHtml, '<b class="pm" style="color:var(--lnp)">Turnbull</b>, then <b class="pm" style="color:var(--lnp)">Morrison</b>, Jul 2016–May 2019', "a Coalition term's prime ministers take the Coalition colour");
+  eq(label({ kind: "term", year: 2016 }).subHtml, '<b class="pm" style="color:var(--lnp)">Turnbull, then Morrison</b>, Jul 2016–May 2019', "one same-party run, including 'then', takes the Coalition colour");
   eq(label({ kind: "term", year: 2010 }).subHtml.split(", then ").length, 2, "a two-PM term names both");
-  ok(label({ kind: "term", year: 2010 }).subHtml.startsWith('<b class="pm" style="color:var(--alp)">Gillard</b>, then <b class="pm" style="color:var(--alp)">Rudd</b>'), "a Labor term's prime ministers take the Labor colour");
-  ok(label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--alp)">Curtin</b>') && label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--lnp)">Menzies</b>'), "a term that changed hands colours each prime minister by their own party");
+  ok(label({ kind: "term", year: 2010 }).subHtml.startsWith('<b class="pm" style="color:var(--alp)">Gillard, then Rudd</b>'), "a same-party Labor run takes the Labor colour as one phrase");
+  ok(label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--alp)">Curtin</b>') && label({ kind: "term", year: 1940 }).subHtml.includes('style="color:var(--lnp)">Menzies</b>'), "a term that changed hands still colours each prime minister by their own party");
 }
 
 /* which gaps are real: Dawn's ternary calculation against the ledger's own */

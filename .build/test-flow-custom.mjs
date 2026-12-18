@@ -222,7 +222,7 @@ try {
     }, {}, contest, beforeStored);
     const afterStored = await addressValues(contest);
     for (const [i, value] of before.entries()) {
-      near(inverted[i], value, 0.1, `${contest}: the displayed figure follows its reversed recipient`);
+      near(inverted[i] + value, 100, 0.1, `${contest}: Invert visibly complements the displayed figure`);
       near(afterStored[i], 100 - beforeStored[i], 0.051, `${contest}: the stored Labor share is complemented`);
     }
     await page.waitForFunction(() => !document.querySelector("#flow-mine").hidden);
@@ -238,10 +238,10 @@ try {
     await page.$eval("#flow-rows input[type=number]", (el) => { el.value = "41.2"; el.dispatchEvent(new Event("input", { bubbles: true })); });
     await page.waitForFunction((c) => {
       const part = (new URL(location.href).searchParams.get("flows") || "").split("|").find((p) => p.startsWith(c + ":"));
-      return part && Math.abs(Number(part.slice(c.length + 1).split(",")[0]) - 58.8) < 1e-9;
+      return part && Math.abs(Number(part.slice(c.length + 1).split(",")[0]) - 41.2) < 1e-9;
     }, {}, contest);
-    near((await addressValues(contest))[0], 58.8, 1e-9, `${contest}: a rival-facing edit stores its Labor complement`);
-    await page.$eval("#flow-rows input[type=number]", (el, value) => { el.value = String(value); el.dispatchEvent(new Event("input", { bubbles: true })); }, before[0]);
+    near((await addressValues(contest))[0], 41.2, 1e-9, `${contest}: an inverted edit stores the displayed share`);
+    await page.$eval("#flow-rows input[type=number]", (el, value) => { el.value = String(value); el.dispatchEvent(new Event("input", { bubbles: true })); }, inverted[0]);
     await page.click("#flow-invert");
     await checkDirection(false);
     const restored = await values();
