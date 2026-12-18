@@ -220,8 +220,15 @@ body:is([data-f=primary],[data-f=seats]) .measure-head:not(:last-child){padding-
 .value em,.basis em{white-space:nowrap;display:block;font:400 11.5px/1.3 var(--sans);color:var(--mute);margin-top:3px;text-align:left}
 body:is([data-f=primary],[data-f=seats]) .poll>td.value{text-align:center}
 body[data-f=demographics] .poll>td.value{text-align:center}
-@media(min-width:64.01em){body:is([data-f=twopp],[data-f=direction],[data-f=leaders]) .poll>td.value .lab,
-body:is([data-f=direction],[data-f=leaders]) .poll>td.value>span.f>em{text-align:center}}
+@media(min-width:64.01em){
+body:is([data-f=twopp],[data-f=direction],[data-f=leaders]) .poll>td.value:has(>span.f>.readout){text-align:center}
+body[data-f=twopp] .readout.tp-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+.tp-pair>i{grid-column:1/-1}
+.tp-pair .tp-left{grid-column:1;text-align:right}
+.tp-pair .tp-dash{grid-column:2;text-align:center}
+.tp-pair .tp-right{grid-column:3;text-align:left}
+body:is([data-f=direction],[data-f=leaders]) .poll>td.value .readout>em{text-align:center}
+}
 body:is([data-f=primary],[data-f=seats]):not(.intervals-on) .poll em,body[data-f=demographics]:not(.intervals-on) .poll em{display:none}
 .poll>.basis,body:is([data-f=primary],[data-f=seats]) .headings th:last-child{text-align:left;padding-left:14px}
 .ledger .other-cell .f{display:block;white-space:normal;text-align:inherit}
@@ -655,7 +662,10 @@ const tpLeanInk=(v,c)=>v==null||Math.abs(v)<.05?'var(--ink2)':v>0?'var(--alp)':'
 const tpCells=(p,c)=>{const v=p[tpKeyOf(c)],ab=c==='lnp'?'v L/NP':'v ON';
   if(v==null)return [`<span class="f"><i>${ab}</i><b style="--c:var(--mute)">–</b></span>`,'<span class="f"><i>lean</i><b style="--c:var(--mute)">–</b></span>','<span class="f"><i>house</i><b style="--c:var(--mute)">–</b></span>'];
   const y=p.yd&&p.yd[ydKeyOf(c)],lean=y?v-y[0]:null,he=y?y[1]:null,rc=c,pub=BASIS==='imp'?p[c==='lnp'?'t':'to']:null;
-  return [`<span class="f"><i>${ab}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}</span>`
+  const pair = compact.matches
+    ? `<i>${ab}</i><b style="--c:var(--alp)">${num(v)}</b> – <b style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab">published ${num(pub)}–${num(Math.round((100-pub)*10)/10)}</span>`:''}`
+    : `<i>${ab}</i><b class="tp-left" style="--c:var(--alp)">${num(v)}</b><span class="tp-dash" aria-hidden="true">–</span><b class="tp-right" style="--c:var(--${rc})">${num(Math.round((100-v)*10)/10)}</b>${pub!=null?`<span class="lab tp-left">published ${num(pub)}</span><span class="lab tp-dash" aria-hidden="true">–</span><b class="lab tp-right" style="--c:var(--${rc})">${num(Math.round((100-pub)*10)/10)}</b>`:''}`;
+  return [`<span class="f"><span class="readout tp-pair">${pair}</span></span>`
     ,`<span class="f"><i>lean</i><b style="--c:${tpLeanInk(lean,rc)}">${lean==null?'–':sg(Math.round(lean*10)/10)}</b></span>`,`<span class="f"><i>house</i><b style="--c:${tpLeanInk(he,rc)}">${he==null?'–':sg(Math.round(he*10)/10)}</b></span>`]};
 let consideration=false;
 function readout(markup){return `<span class="readout">${markup}</span>`}
@@ -677,12 +687,13 @@ const FACETS={
     hay:p=>LANES()?[p[tpKeyOf('lnp')],p[tpKeyOf('on')]].filter(v=>v!=null).map(num).join(' '):num(p[tpKey()])},
   leaders:{label:'Leaders',rows:()=>archiveRows().filter(p=>ppmOf(p)||leaderDefs(p).some(([k])=>netOf(p,k))),cols:()=>['Better PM',...leaderDefs().map(([,label])=>label)],
     fig:p=>{const pp=ppmOf(p);const cells=[`<span class="f"><i>better PM</i>${pp?(pp.history?`<b>${num(pp.s.PM)} – ${num(pp.s.Opposition)}</b>`:pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${LEAD.find(l=>l[0]===k)[2]})">${num(pp.s[k])}</b>`).join(''))+`<span class="lab">${esc(pp.lab)}</span>`:'<b>–</b><span class="lab">not asked</span>'}</span>`];
-      leaderDefs().forEach(([k,nm,c])=>{const n=netOf(p,k);cells.push(`<span class="f"><i>${nm}</i><b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}${n&&n.fav?'<span class="lab">favourability</span>':''}</span>`)});return cells},
+      leaderDefs().forEach(([k,nm,c])=>{const n=netOf(p,k),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}${n&&n.fav?'<span class="lab">favourability</span>':''}`;
+        cells.push(`<span class="f"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`)});return cells},
     hay:p=>leaderDefs().map(([k])=>{const n=netOf(p,k);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
     fig:p=>{const d=p.dir;
-      return [`<span class="f"><i>right</i><b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}</span>`,`<span class="f"><i>wrong</i><b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}</span>`,`<span class="f"><i>unsure</i><b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}</span>`
-        ,`<span class="f"><i>net</i><b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
+      return [`<span class="f"><i>right</i>${compact.matches?`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`:readout(`<b style="--c:var(--pos)">${num(d.right)}</b>${pm(shareMoe(p,d.right))}`)}</span>`,`<span class="f"><i>wrong</i>${compact.matches?`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`:readout(`<b style="--c:var(--neg)">${num(d.wrong)}</b>${pm(shareMoe(p,d.wrong))}`)}</span>`,`<span class="f"><i>unsure</i>${compact.matches?`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`:readout(`<b style="--c:var(--ink2)">${num(d.unsure)}</b>${pm(shareMoe(p,d.unsure))}`)}</span>`
+        ,`<span class="f"><i>net</i>${compact.matches?`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`:readout(`<b>${sg(d.net!=null?d.net:d.right-d.wrong)}</b>${pm(diffMoe(p,d.right,d.wrong))}`)}</span>`,`<span class="f wide"><span class="bar" aria-hidden="true"><i style="width:${d.right}%;background:var(--pos)"></i><i style="width:${d.unsure||0}%;background:var(--rule2)"></i><i style="width:${d.wrong}%;background:var(--neg)"></i></span></span>`]},
     hay:p=>[p.dir.right,p.dir.wrong,p.dir.unsure].join(' ')},
   issues:{label:'Issues',rows:()=>CYCLE==='current'?POLLS.filter(p=>ISS.some(id=>issOwn(p,id))):[],cols:()=>ISS.map(id=>ISSL[id]),
     fig:p=>ISS.map(id=>{const own=issOwn(p,id),L=issLead(own);if(!L)return `<span class="f"><i>${ISSL[id]}</i><b style="--c:var(--mute)">–</b></span>`;
@@ -923,7 +934,7 @@ function render(){
   $('#measure-plain').textContent=measure;
   $('#measure-plain').hidden=F==='primary';
   const methodSubtitle={leaders:'Net approval or favourability',direction:'Right direction or wrong track?',issues:'Party rated as best on key issues (with lead on runner-up)',seats:'MRP seat projections',confidence:'Consumer and business confidence',demographics:{age:'Young vs old (points)',gender:'Women vs men (points)',education:'Uni vs school (points)',place:'City vs regional (points)',home:'Renters vs owners (points)',income:'Higher vs lower income (points)'}[SPLIT]||'Between groups (points)'};
-  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated from preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
+  $('#method-key').innerHTML=showingConsideration?'Which parties voters <em>would consider</em> supporting':F==='primary'?'First preferences':F==='twopp'?(BASIS==='imp'?(LANES()?'Estimated using preference-flow assumptions':CONTEST==='on'?'Calculated using preference-flow estimates (see <em>votes</em>)':'Estimated from preference flows at last election'):'As published by each pollster'):methodSubtitle[F]||'';
   const noun=fa.noun||'poll',count=house||terms.length?rows.length.toLocaleString('en-AU')+' of '+all.length.toLocaleString('en-AU'):rows.length.toLocaleString('en-AU');
   $('#count').textContent=count+' '+noun+(all.length===1?'':'s')+(F==='primary'?(consideration?' with voting consideration':' with primary votes'):'');
   const labels=fa.cols(),colCount=3+labels.length,dateLabel=sortSelect.value==='publication'?'Published':'Fieldwork';

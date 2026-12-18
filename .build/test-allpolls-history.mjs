@@ -384,13 +384,24 @@ try {
   assert.equal(await page.$eval("#rival-prefix", (e) => e.textContent), "Labor v", "wide screens keep the short contest prefix");
   assert.equal(await page.$eval("#rival [data-rival-name]", (e) => e.textContent), "Coalition", "wide screens keep Coalition without the article");
   assert(await page.$eval(".rival-pick", (e) => e.hidden), "the wide two-contest layout has no rival switch");
-  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated from preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
+  assert.equal(await page.$eval("#method-key", (e) => e.textContent), "Estimated using preference-flow assumptions", "the implied subtitle is neutral when both contests appear");
   assert.equal(await page.$eval("#basis-toggle [data-basis-name]", (e) => e.textContent), "Implied 2PP");
-  assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => /^published /.test(e.textContent) && getComputedStyle(e).textAlign === "center")), "published 2PP sublines centre inside their desktop figure cells");
+  assert(await page.$$eval("#list td.value .lab", (els) => els.length > 0 && els.every((e) => {
+    if (!/^published /.test(e.textContent)) return true;
+    const dashes = [...e.closest(".readout.tp-pair").children].filter((x) => x.classList.contains("tp-dash"));
+    return dashes.length === 2 && dashes.every((d) => {
+      const a = dashes[0].getBoundingClientRect(), b = d.getBoundingClientRect();
+      return Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 0.75;
+    });
+  })), "main and published en dashes line up on the same desktop centre line");
   for (const facet of ["direction", "leaders"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
-    assert(await page.$$eval("#list td.value > span.f > em", (els) => els.length > 0 && els.every((e) => /^±/.test(e.textContent) && getComputedStyle(e).textAlign === "center")), `${facet}: margins centre beneath their desktop figures`);
+    assert(await page.$$eval("#list td.value .readout > em", (els) => els.length > 0 && els.every((e) => {
+      if (!/^±/.test(e.textContent)) return false;
+      const group = e.closest(".readout").getBoundingClientRect(), own = e.getBoundingClientRect();
+      return Math.abs(group.left + group.width / 2 - own.left - own.width / 2) < 0.75;
+    })), `${facet}: each margin shares its figure group's centre line`);
   }
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
