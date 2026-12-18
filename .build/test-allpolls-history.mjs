@@ -415,11 +415,16 @@ try {
     el.querySelector(".pub-prefix").style.marginRight = "12px";
     fitPublishedLabels();
     const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
+    const ink = document.createRange();
+    ink.selectNodeContents(el);
+    const dash = el.closest(".tp-pair").querySelector(":scope > .tp-dash.lab");
+    const gap = dash.getBoundingClientRect().left - ink.getBoundingClientRect().right;
     el.querySelector(".pub-prefix").style.marginRight = "";
     fitPublishedLabels();
-    return { shortened, restoredLong: !el.querySelector(".pub-long").hidden };
+    return { shortened, gap, restoredLong: !el.querySelector(".pub-long").hidden };
   });
   assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published abbreviates only when its gap exceeds one space");
+  assert.equal(abbreviation.gap, 0, "the abbreviated number stays flush with the en dash");
   const overlapAbbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
     el.querySelector(".pub-prefix").style.marginRight = "-10px";
