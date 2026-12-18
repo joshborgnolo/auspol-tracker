@@ -979,11 +979,13 @@ function fitPublishedLabels(){
     const ink=document.createRange();ink.selectNodeContents(left);
     const rects=Array.from(ink.getClientRects()),firstY=rects[0]?.y??0;
     const wrapped=rects.some((r)=>r.y>firstY+2);
-    const prefix=left.querySelector('.pub-prefix'),rest=document.createRange(),cv=document.createElement('canvas'),space=cv.getContext('2d');
+    const prefix=left.querySelector('.pub-prefix'),prefixText=document.createRange(),rest=document.createRange();
+    prefixText.selectNodeContents(full);
     rest.selectNodeContents(left);rest.setStartAfter(prefix);
-    space.font=getComputedStyle(left).font;
-    const needed=prefix.getBoundingClientRect().width+rest.getBoundingClientRect().width+space.measureText(' ').width;
-    const overlaps=rest.getBoundingClientRect().left<prefix.getBoundingClientRect().right;
+    const restBox=rest.getBoundingClientRect(),prefixStyle=getComputedStyle(prefix);
+    // Prefix boxes shrink in flex layout; the remainder range already includes the separating space.
+    const needed=prefixText.getBoundingClientRect().width+restBox.width+parseFloat(prefixStyle.marginLeft)+parseFloat(prefixStyle.marginRight);
+    const overlaps=restBox.left<prefix.getBoundingClientRect().right;
     const overflow=wrapped||overlaps||needed>left.clientWidth+0.5;
     full.hidden=overflow;short.hidden=!full.hidden;
   });
@@ -994,9 +996,9 @@ new ResizeObserver(fitPublishedLabels).observe($('#list'));
 /*{{POLLHEADING}}*/
 /* how the poll was taken: interview mode and sampling, from the house's methodology (data/poll-methods.json) */
 function methodLine(p){
-  const methods=DATA.methods||{},inherited=p.cycle==null?methods[p.h]||methods[p.h.replace(/ \(pooled\)$/,'')]:null,
-    linked=(p.links||[]).find(l=>l.k==='method'||(l.k==='release'&&/with methodology/i.test(l.t))),
-    specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting;
+  const specific=p.methodUrl||p.methodMode||p.methodSampling||p.methodWeighting,
+    methods=DATA.methods||{},inherited=!specific&&p.cycle==null?methods[p.h]||methods[p.h.replace(/ \(pooled\)$/,'')]:null,
+    linked=(p.links||[]).find(l=>l.k==='method'||(l.k==='release'&&/with methodology/i.test(l.t)));
   const m=specific?{mode:p.methodMode,sampling:p.methodSampling,weighting:p.methodWeighting,url:p.methodUrl,tier:'stated'}:linked?{...(inherited||{}),url:linked.href,tier:'stated'}:inherited;
   if(!m)return '<p>Interview mode, sampling and weighting: not stated.</p>';
   const tier=[m.tier,p.methodTier,p.methodModeTier,p.modeTier,p.methodSamplingTier,p.samplingTier,p.methodWeightingTier,p.weightingTier].includes('era')?'era':'stated';

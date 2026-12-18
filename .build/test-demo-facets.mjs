@@ -19,7 +19,7 @@ const ctx = vm.createContext({
   F: "demographics", SPLIT: "age", pairOf: (p) => ({ lab: p.lab, gap: p.gap }),
   esc: (s) => String(s), sg: (v) => (v < 0 ? "−" : v > 0 ? "+" : "") + Math.abs(v),
   pm: () => "", gapMoe: (p, pr, k) => k === "alp" ? 5 : null,
-  f1: (v) => Number(v).toFixed(1),
+  f1: (v) => Number(v).toFixed(1), readout: (markup) => `<span class="readout">${markup}</span>`,
 });
 vm.runInContext("FACETS = { demographics: " + template.slice(start + "  demographics:".length, template.lastIndexOf(",", end)) + " };", ctx);
 const gap = { alp: -5, lnp: 12, grn: 2, onp: 7, oth: -1 };

@@ -413,6 +413,7 @@ try {
   const abbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
     el.style.width = "60px";
+    el.style.justifySelf = "end";
     fitPublishedLabels();
     const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
     const ink = document.createRange();
@@ -420,6 +421,7 @@ try {
     const dash = el.closest(".tp-pair").querySelector(":scope > .tp-dash.lab");
     const gap = dash.getBoundingClientRect().left - ink.getBoundingClientRect().right;
     el.style.width = "";
+    el.style.justifySelf = "";
     fitPublishedLabels();
     return { shortened, gap, restoredLong: !el.querySelector(".pub-long").hidden };
   });
@@ -427,22 +429,26 @@ try {
   assert.equal(abbreviation.gap, 0, "the abbreviated number stays flush with the en dash");
   const overlapAbbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
-    el.querySelector(".pub-prefix").style.marginRight = "-10px";
+    el.querySelector(".pub-prefix").style.transform = "translateX(10px)";
     fitPublishedLabels();
     const shortVisible = !el.querySelector(".pub-short").hidden;
-    el.style.width = "";
+    el.querySelector(".pub-prefix").style.transform = "";
     fitPublishedLabels();
     return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
   });
   assert(overlapAbbreviation.shortVisible && overlapAbbreviation.restored, "pushing the number into its dash counts as overflow too");
+  await page.setViewport({ width: 800, height: 850 });
+  await page.waitForFunction(() => !document.querySelector(".rival-pick").hidden);
   await page.click("#basis-toggle");
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-long", (e) => e.textContent), "implied", "published mode labels Coalition implied figures as implied");
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "imp.", "implied's overflow abbreviation is imp.");
   const impliedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
     el.style.width = "60px";
+    el.style.justifySelf = "end";
     fitPublishedLabels();
     const shortVisible = !el.querySelector(".pub-short").hidden;
     el.style.width = "";
+    el.style.justifySelf = "";
     fitPublishedLabels();
     return { shortVisible, restored: !el.querySelector(".pub-long").hidden };
   });
@@ -452,13 +458,20 @@ try {
   assert.equal(await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left .pub-short", (e) => e.textContent), "est.", "estimated's overflow abbreviation is est.");
   const estimatedOverflow = await page.$eval("#list tr.poll[data-poll^=yougov] .lab.tp-left", (el) => {
     el.style.width = "60px";
+    el.style.justifySelf = "end";
     fitPublishedLabels();
-    return el.querySelector(".pub-short").hidden === false;
+    const shortVisible = !el.querySelector(".pub-short").hidden;
+    el.style.width = "";
+    el.style.justifySelf = "";
+    fitPublishedLabels();
+    return shortVisible;
   });
   assert(estimatedOverflow, "estimated abbreviates to est. on overflow");
   await page.$eval(".pub-prefix", (el) => { el.style.marginRight = ""; fitPublishedLabels(); });
   await page.click("#rival");
   await page.click("#basis-toggle");
+  await page.setViewport({ width: 1280, height: 850 });
+  await page.waitForFunction(() => document.querySelector(".rival-pick").hidden);
   for (const facet of ["direction", "leaders"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
