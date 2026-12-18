@@ -123,6 +123,10 @@ try {
   await page.click("#flow-edit");
   await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
   eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
+  const keyboardY = await page.evaluate(() => scrollY);
+  eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "none", "the editor releases mandatory scroll snapping while keyboard focus is inside");
+  await page.$eval("#fp-lnp-on", (el) => el.focus());
+  eq(await page.evaluate(() => scrollY), keyboardY, "moving between editable figures does not move the document");
   const audit = (groups) => page.evaluate((expected) => {
     const partyVar = { alp: "--alp", grn: "--grn", lnp: "--lnp", on: "--on", oth: "--oth" };
     const expectedColour = (party) => {
@@ -278,6 +282,10 @@ try {
   eq(await page.$eval("#flow-mine", (el) => el.hidden), true, "reset returns to the site's flows");
   await page.click("#flow-pop-contest");
   checkAudit(await audit(["grn", "on", "oth"]), 390);
+  await page.click("#flow-pop-done");
+  eq(await page.evaluate(() => document.documentElement.classList.contains("flow-editing")), false, "closing restores the ordinary scroll container");
+  eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "y mandatory", "closing also restores mandatory snap on a phone");
+  eq(await page.evaluate(() => document.activeElement.id), "flow-edit", "closing returns focus to the opener without barrelling through the page");
   eq(errors.length, 0, "the flow panel runs without page errors");
 } finally {
   await browser.close();
