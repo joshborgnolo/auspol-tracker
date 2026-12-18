@@ -1053,7 +1053,7 @@ const FACETS={
       const g=pr.gap[k];
       if(g==null)return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})"><b class="number">–</b></td>`;
       const [whole,fraction]=sg(Math.round(g*10)/10).split('.'),m=gapMoe(p,pr,k),ciFmt=v=>f1(v).replace(/^-/,'−');
-      const ci=m==null?'':`<em>${ciFmt(g-m)}–${ciFmt(g+m)}</em>`;
+      const ci=m==null?'':`<em>${ciFmt(g-m)}–${g-m<0&&g+m>0?'+':''}${ciFmt(g+m)}</em>`;
       return `<td class="value" data-party="${ABBR[k]}" style="--c:var(--${CV[k]})">${readout(`<b class="number">${whole}<span class="fraction">${fraction?'.'+fraction:''}</span></b>${ci}`)}</td>`;
     });
     cells.push(`<td class="basis"><span class="basis-short">${esc(pr.lab)}</span><span class="basis-long">${esc(pr.lab)}, in points</span></td>`);

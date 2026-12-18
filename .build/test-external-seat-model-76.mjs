@@ -2,19 +2,12 @@ import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
 import { read76ToWin, WIN76_DEPENDENCIES, WIN76_BASE, WIN76_POLLS } from "./76to-win-engine.mjs";
 import { SOURCE_BY_ID, readSource } from "./external-seat-model-readers.mjs";
+import { fetchText as fetchRemoteText } from "./extract-common.mjs";
 
 async function fetchText(url) {
-  let last;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(35_000) });
-      if (!response.ok) throw new Error(`76toWin: HTTP ${response.status} for ${url}`);
-      const content = await response.text();
-      if (!response.url.startsWith("https://76towin.com.au/")) throw new Error("76toWin: unexpected source host");
-      return content;
-    } catch (error) { last = error; }
-  }
-  throw last;
+  const { url: finalUrl, text } = await fetchRemoteText(url, { timeoutMs: 35_000 });
+  if (!finalUrl.startsWith("https://76towin.com.au/")) throw new Error("76toWin: unexpected source host");
+  return text;
 }
 
 const [base, polls, scripts] = await Promise.all([
