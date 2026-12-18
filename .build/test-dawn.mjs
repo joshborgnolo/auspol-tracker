@@ -2140,7 +2140,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   eq(fieldOf(1975, "Roy Morgan").field, "6–7 Dec", "fieldwork: the 1975 pre-election weekend is not artificially one day");
   eq(fieldOf(2013, "Newspoll").undText, "3% uncommitted + 1% refused", "fieldwork: 2013 Newspoll's two excluded components remain distinct");
   eq(fieldOf(2016, "Essential").undText, "6% already voted / 7% not yet voted", "fieldwork: 2016 Essential cohorts are not forced into one undecided share");
-  eq(fieldOf(2019, "Newspoll").field, "to 17 May", "fieldwork: conflicting 2019 start dates are not resolved by guesswork");
+  eq(fieldOf(2019, "Newspoll").field, "to 16 May", "fieldwork: The Australian's final interviews ended 16 May, the day before publication");
   eq(fieldOf(2013, "Roy Morgan").v.lnp, 44, "fieldwork: 2013 Morgan's Coalition figure is corrected to the final table");
   eq(fieldOf(2013, "Roy Morgan").v.grn, 10.5, "fieldwork: 2013 Morgan's Greens figure is corrected to the final table");
   eq(fieldOf(2013, "Roy Morgan").tpp.pub[0], 46.5, "fieldwork: respondent allocation is the published Morgan 2PP");
