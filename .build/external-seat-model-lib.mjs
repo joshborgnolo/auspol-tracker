@@ -139,6 +139,44 @@ export function assessModelFreshness(result, source, now = new Date()) {
   return { status: ageDays > maxAgeDays ? "stale" : "fresh", basis, asOf, ageDays, maxAgeDays, checkedAt: sydneyDay(now) };
 }
 
+const CENTRAL_STATISTICS = new Set(["average", "central", "centralProjection", "estimate", "interval", "median", "projection", "scenario"]);
+const COALITION_CODES = new Set(["LIB", "LNP", "NAT", "L/NP"]);
+const medianOf = (values) => {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+};
+
+export function buildEnsembleMedian(outcomes, now) {
+  const members = { ALP: [], LNP: [], ONP: [] };
+  const unknownFreshness = [];
+  for (const result of outcomes) {
+    if (result.error || result.freshness?.status === "stale") continue;
+    if (result.freshness?.status === "unknown") unknownFreshness.push(result.source);
+    const statistic = result.statistics.find((item) => CENTRAL_STATISTICS.has(item.type));
+    if (!statistic) continue;
+    for (const party of Object.keys(members)) {
+      const rows = statistic.parties.filter((item) => party === "LNP" ? COALITION_CODES.has(item.canonical) : item.canonical === party);
+      if (!rows.length) continue;
+      members[party].push({
+        seats: rows.reduce((sum, row) => sum + row.seats, 0),
+        model: { source: result.source, model: result.model, statistic: statistic.type },
+      });
+    }
+  }
+  return {
+    day: sydneyDay(now),
+    collectedAt: now.toISOString(),
+    unknownFreshness,
+    parties: Object.fromEntries(Object.entries(members).map(([party, entries]) => [party, {
+      seats: medianOf(entries.map((entry) => entry.seats)),
+      n: entries.length,
+      models: entries.map((entry) => entry.model),
+    }])),
+  };
+}
+
 export function nextDoc(doc, health) {
   return {
     schemaVersion: 1,
@@ -146,7 +184,16 @@ export function nextDoc(doc, health) {
     sources: doc.sources || [],
     snapshots: doc.snapshots || [],
     health,
+    ensembleMedians: doc.ensembleMedians || [],
   };
+}
+
+export function mergeEnsembleMedian(doc, median) {
+  const out = nextDoc(doc, doc.health);
+  out.ensembleMedians = [...(doc.ensembleMedians || []).filter((row) => row.collectedAt !== median.collectedAt), median]
+    .sort((a, b) => a.collectedAt.localeCompare(b.collectedAt));
+  out.updatedAt = median.collectedAt;
+  return out;
 }
 
 export function loadDoc(path) {
@@ -206,7 +253,7 @@ export function mergeStore(doc, { source, results, collectedAt, now }) {
   }));
   const observationKey = (row) => row.day || row.week;
   const snapshots = doc.snapshots.filter((old) => !incoming.some((row) => row.source === old.source && row.model === old.model && observationKey(row) === observationKey(old)));
-  const out = nextDoc({ sources }, health);
+  const out = nextDoc({ sources, ensembleMedians: doc.ensembleMedians || [] }, health);
   out.snapshots = [...snapshots, ...incoming].sort((a, b) => observationKey(a).localeCompare(observationKey(b)) || a.source.localeCompare(b.source) || a.model.localeCompare(b.model));
   out.updatedAt = collectedAt;
   return out;

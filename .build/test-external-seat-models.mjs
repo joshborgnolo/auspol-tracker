@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
-import { assessModelFreshness, loadDoc, mergeStore, modelDate, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { assessModelFreshness, buildEnsembleMedian, loadDoc, mergeEnsembleMedian, mergeStore, modelDate, nextDoc, stat, sydneyDay, textOf, weekOf } from "./external-seat-model-lib.mjs";
 import { readPoliwaveProjection } from "./poliwave-api.mjs";
 
 const FIXTURES = ".build/external-seat-model-fixtures";
@@ -45,6 +45,9 @@ assert.equal(doc.schemaVersion, 1);
 assert.equal(doc.updatedAt, "2026-12-16T02:00:00.000Z");
 assert.equal(doc.snapshots.length, 21);
 assert.equal(doc.sources.length, 23);
+assert.equal(doc.ensembleMedians.length, 1);
+assert.equal(doc.ensembleMedians[0].collectedAt, status.ensembleMedian.collectedAt);
+assert.deepEqual(doc.ensembleMedians[0].unknownFreshness, status.freshnessUnknown);
 for (const snapshot of doc.snapshots) {
   assert.equal(snapshot.week, "2026-12-14");
   assert.ok(snapshot.statistics.length > 0, `${snapshot.source} has at least one statistic`);
@@ -118,6 +121,53 @@ assert.deepEqual(staleMerge.snapshots, marginHistory.snapshots, "a stale read pr
 assert.equal(staleMerge.health["the-margin"].lastSuccess, "2026-06-25T02:00:00.000Z");
 assert.equal(staleMerge.health["the-margin"].error, null);
 
+const fixtureMedian = doc.ensembleMedians[0];
+assert.equal(fixtureMedian.parties.ALP.seats, 65);
+assert.equal(fixtureMedian.parties.ALP.n, 20);
+assert.equal(fixtureMedian.parties.LNP.seats, 45);
+assert.equal(fixtureMedian.parties.LNP.n, 20);
+assert.equal(fixtureMedian.parties.ONP.seats, 28);
+assert.equal(fixtureMedian.parties.ONP.n, 17);
+for (const value of Object.values(fixtureMedian.parties)) {
+  assert.equal(value.models.length, value.n);
+  assert.ok(value.models.every((model) => model.source !== "the-margin"), "stale models cannot contribute");
+  assert.ok(value.models.every((model) => model.source !== "redbridge-accent-mrp"), "favoured-only counts never join the central median");
+  assert.ok(value.models.every((model) => model.source && model.model && model.statistic));
+}
+assert.ok(fixtureMedian.parties.ONP.models.some((model) => model.source === "poliwave"));
+assert.ok(fixtureMedian.parties.ONP.models.every((model) => !["two-seventy-one", "stephen-oates", "civic-ballot"].includes(model.source)), "a combined crossbench is not a One Nation count");
+
+const ensembleCase = (source, alp, lnp = 50, on = null, extra = {}) => {
+  const rows = [{ label: "Labor", seats: alp }, { label: "Coalition", seats: lnp }];
+  if (on !== null) rows.push({ label: "One Nation", seats: on });
+  return { source, model: "test", freshness: { status: "fresh" }, statistics: [stat("projection", rows, { total: null })], ...extra };
+};
+const syntheticMedian = buildEnsembleMedian([
+  ensembleCase("fresh-a", 10, 20, 1),
+  ensembleCase("unknown", 20, 25, null, { freshness: { status: "unknown" } }),
+  ensembleCase("fresh-b", 80, 60, 3),
+  ensembleCase("stale", 99, 99, 99, { freshness: { status: "stale" } }),
+  ensembleCase("failed", 100, 100, 100, { error: "not collected" }),
+  ensembleCase("favoured", 99, 99, 99, { statistics: [stat("favoured", [{ label: "Labor", seats: 99 }], { total: null })] }),
+], freshnessNow);
+assert.equal(syntheticMedian.parties.ALP.seats, 20, "median works with an odd member count");
+assert.equal(syntheticMedian.parties.ALP.n, 3);
+assert.equal(syntheticMedian.parties.LNP.seats, 25);
+assert.equal(syntheticMedian.parties.ONP.seats, 2, "even-member medians average the two middle observations");
+assert.equal(syntheticMedian.parties.ONP.n, 2, "missing parties do not become zeros");
+assert.deepEqual(syntheticMedian.unknownFreshness, ["unknown"]);
+const noMembers = buildEnsembleMedian([], freshnessNow);
+assert.equal(noMembers.parties.ALP.seats, null);
+assert.equal(noMembers.parties.ALP.n, 0);
+assert.deepEqual(noMembers.parties.ALP.models, []);
+assert.equal(buildEnsembleMedian([...Array.from({ length: 4 }, () => ensembleCase("only", 10, 20, 10))], freshnessNow).parties.ALP.seats, 10);
+
+const firstMedianBatch = buildEnsembleMedian([], freshnessNow);
+const secondMedianBatch = buildEnsembleMedian([], new Date("2026-12-16T04:00:00.000Z"));
+const twoRuns = mergeEnsembleMedian(mergeEnsembleMedian(doc, firstMedianBatch), secondMedianBatch);
+assert.equal(twoRuns.ensembleMedians.length, 2, "separate collection instances on one Sydney day are retained");
+assert.equal(mergeEnsembleMedian(twoRuns, secondMedianBatch).ensembleMedians.length, 2, "an exact-timestamp rerun replaces only its own record");
+
 const repeated = loadDoc(output);
 assert.equal(runner(output).captured, 21);
 assert.equal(loadDoc(output).snapshots.length, repeated.snapshots.length, "rerunning the same week adds no duplicate rows");
@@ -140,6 +190,7 @@ const later = mergeStore(doc, {
 });
 assert.equal(weekOf(new Date("2026-12-21T02:00:00.000Z")), "2026-12-21");
 assert.equal(later.snapshots.length, seatsAfterFailure + 1, "a new collection week adds a new snapshot");
+assert.deepEqual(later.ensembleMedians, doc.ensembleMedians, "per-source merges preserve median history");
 
 assert.throws(() => stat("example", [{ label: "Made-up party", seats: 1 }]), /unmapped party/);
 assert.throws(() => stat("sum", [{ label: "Labor", seats: 104 }, { label: "Coalition", seats: 50 }]), /expected 150/);
@@ -169,6 +220,9 @@ assert.equal(poliwaveHeadline.sum, 150);
 assert.equal(poliwaveMean.type, "simulationMean");
 assert.equal(poliwaveMean.parties.find((p) => p.canonical === "ALP").seats, 66.5);
 assert.equal(poliwaveMean.sum, 150);
+const poliwaveMedian = buildEnsembleMedian([{ ...poliwaveProjection, source: "poliwave", model: "current", freshness: { status: "fresh" } }], freshnessNow);
+assert.equal(poliwaveMedian.parties.LNP.seats, 44, "Poliwave coalition components are combined for its comparison");
+assert.equal(poliwaveMedian.parties.LNP.n, 1);
 assert.equal(poliwaveProjection.summary.simulations, 40000);
 assert.equal(poliwaveProjection.summary.hasMajority, false);
 assert.equal(poliwaveProjection.summary.shortOfMajority, 9);

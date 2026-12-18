@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { writeJsonAtomic } from "./atomic-write.mjs";
-import { assessModelFreshness, loadDoc, mergeStore, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
+import { assessModelFreshness, buildEnsembleMedian, loadDoc, mergeEnsembleMedian, mergeStore, stat, textOf, weekOf } from "./external-seat-model-lib.mjs";
 import { SOURCES, SOURCE_BY_ID, readSource, sourceSupportedOn, isNavigationTimeout } from "./external-seat-model-readers.mjs";
 import { read76ToWin, WIN76_BASE, WIN76_POLLS, WIN76_DEPENDENCIES } from "./76to-win-engine.mjs";
 
@@ -258,6 +258,7 @@ let changed = false;
 const failures = [];
 const stale = [];
 const freshnessUnknown = [];
+const medianOutcomes = [];
 const summaries = [];
 for (const source of sources) {
   let result;
@@ -279,7 +280,10 @@ for (const source of sources) {
     result = { error: error.message };
     failures.push({ source: source.id, error: error.message });
   }
-  if (!result.error) result.freshness = assessModelFreshness(result, source, NOW);
+  if (!result.error) {
+    result.freshness = assessModelFreshness(result, source, NOW);
+    medianOutcomes.push({ ...result, source: source.id, model: source.model });
+  }
   const output = mergeStore(doc, { source, results: [result], collectedAt: NOW.toISOString(), now: NOW });
   if (JSON.stringify(output) !== JSON.stringify(doc)) changed = true;
   Object.assign(doc, output);
@@ -296,11 +300,16 @@ for (const source of sources) {
     for (const item of result.statistics) console.log(`${source.id} ${item.type}: ${item.parties.map((party) => `${party.canonical} ${party.seats}${party.range ? ` [${party.range[0]}–${party.range[1]}]` : ""}`).join("; ")}${item.partial ? " (partial)" : ""}`);
   }
 }
+const ensembleMedian = buildEnsembleMedian(medianOutcomes, NOW);
+const medianOutput = mergeEnsembleMedian(doc, ensembleMedian);
+if (JSON.stringify(medianOutput) !== JSON.stringify(doc)) changed = true;
+Object.assign(doc, medianOutput);
+console.log(`Ensemble median: ${Object.entries(ensembleMedian.parties).map(([party, value]) => `${party} ${value.seats ?? "n/a"} (n=${value.n})`).join("; ")}`);
 if (browser) await browser.close();
 if (manualOnly.length) console.log(`Manual-only on this platform: ${manualOnly.join(", ")}; existing sourced history is retained`);
 if (APPLY && changed) writeJsonAtomic(OUT, doc);
 console.log("MODEL_STATUS " + JSON.stringify({
   changed, apply: APPLY, captured: summaries.length,
-  failures: failures.map((f) => f.source), stale, freshnessUnknown, manualOnly, out: OUT, week: weekOf(NOW),
+  failures: failures.map((f) => f.source), stale, freshnessUnknown, manualOnly, ensembleMedian, out: OUT, week: weekOf(NOW),
 }));
 if ((failures.length || manualOnly.length) && process.env.MODEL_REQUIRE_ALL === "1") process.exitCode = 2;
