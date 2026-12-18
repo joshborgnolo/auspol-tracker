@@ -486,7 +486,9 @@ const nearAppr = (firm, end) => canonAppr.some((r) => r.firm === firm && Math.ab
 const fallbackAppr = Array.isArray(D.fallbackApproval) ? D.fallbackApproval : [];
 const keptAppr = [];
 for (const f of fallbackAppr) {
-  if (nearAppr(f.firm, f.date)) status.prunedApproval.push({ firm: f.firm, date: f.date, reason: "canonical approval row landed" });
+  const ignored = f.provisional?.feedId && ignore[f.provisional.feedId];
+  if (ignored) status.prunedApproval.push({ firm: f.firm, date: f.date, feedId: f.provisional.feedId, reason: `ignored: ${ignored}` });
+  else if (nearAppr(f.firm, f.date)) status.prunedApproval.push({ firm: f.firm, date: f.date, reason: "canonical approval row landed" });
   else keptAppr.push(f);
 }
 for (const p of points.leaders) {

@@ -164,6 +164,17 @@ assert.deepEqual(data().fallbackPolls.map((f) => f.pollster).sort(), ["DemosAU",
 const seen = JSON.parse(readFileSync(path.join(SRC, "seen.json"), "utf8"));
 assert.ok(!Object.values(seen).some((s) => s.pollster === "Newspoll"), "ledger forgets a covered wave");
 
+// A human-ignored leader feed ID retires an already-filed provisional row even
+// when its date is too far from the canonical wave for the proximity guard.
+writeFileSync(path.join(SRC, "ignore.json"), JSON.stringify({ 1604: "commissioned one-off the tracker omits", 71: "superseded provisional approval" }));
+r = run(["--apply", "--now", "2026-09-23T04:00:00Z"]);
+assert.equal(r.status.changed, true);
+assert.deepEqual(r.status.prunedApproval.map((p) => p.firm), ["YouGov"]);
+assert.equal(r.status.prunedApproval[0].feedId, "71");
+assert.equal(data().fallbackApproval, undefined);
+assert.deepEqual(data().fallbackPolls.map((f) => f.pollster).sort(), ["DemosAU", "Roy Morgan"], "approval retirement leaves fallback VI rows alone");
+assert.deepEqual(validate(data()).errors, []);
+
 // ---- dry run never writes -----------------------------------------------------------------
 const before = readFileSync(POLLS, "utf8");
 r = run(["--check", "--now", "2026-09-23T02:00:00Z"]);
