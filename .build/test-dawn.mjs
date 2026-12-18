@@ -1103,6 +1103,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
     const without = [...own.keys()].filter((h) => !/^https:\/\/\S+$/.test(own.get(h) || own.get(h.replace(/\s+\((MRP|pooled)\)$/, "")) || ""));
     eq(without.join(), "", "next: every pollster on the schedule has a publishing page, its own or its parent’s (add its site to pollsterRules)");
     const tpl = fs.readFileSync(path.join(HERE, "dawn", "template-next.html"), "utf8");
+    ok(tpl.includes('<h2 id="rh-h">Pollster calendars</h2>'), "next: the calendar section is titled Pollster calendars");
     ok(tpl.includes("<b>${named(r.pollster)}</b>") && tpl.includes("<b>${named(h)}</b>") && tpl.includes("<td>${named(h)}</td>"), "next: the weeks ahead, each pollster’s row and the record all write the name as that link");
     ok(/const named=[^\n]*class="pn" href="\$\{esc\(u\)\}" target="_blank" rel="noopener noreferrer"/.test(tpl), "next: the link opens the publisher in its own tab");
     ok(!/<button[^`]*named\(/.test(tpl) && !tpl.includes("rw>button") && tpl.includes('.rw .tg::after{content:"";position:absolute;inset:0') && /a\.pn\{[^}]*z-index:1/.test(tpl),
