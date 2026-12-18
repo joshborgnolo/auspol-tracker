@@ -120,9 +120,12 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "domcontentloaded" });
+  const previousDekBottom = await page.$eval("#flow-dek", (el) => el.getBoundingClientRect().bottom + scrollY);
   await page.click("#flow-edit");
   await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
   eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
+  eq(await page.$eval("#flow-dek", (el) => el.hidden), true, "the explanatory dek is hidden while the dialog is open");
+  ok(await page.$eval("#flow-pop", (el) => el.getBoundingClientRect().top + scrollY) < previousDekBottom, "the dialog occupies the freed dek area rather than sitting underneath it");
   const keyboardY = await page.evaluate(() => scrollY), keyboardSnap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
   ok(["y", "y proximity"].includes(keyboardSnap), "opening preserves the desktop scroll-snap setting");
   await page.$eval("#fp-lnp-on", (el) => el.focus());
@@ -284,6 +287,7 @@ try {
   await page.click("#flow-pop-contest");
   checkAudit(await audit(["grn", "on", "oth"]), 390);
   await page.click("#flow-pop-done");
+  eq(await page.$eval("#flow-dek", (el) => el.hidden), false, "closing restores the explanatory dek");
   eq(await page.evaluate(() => document.documentElement.classList.contains("flow-editing")), false, "closing restores the ordinary scroll container");
   eq(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType), "y mandatory", "closing also restores mandatory snap on a phone");
   eq(await page.evaluate(() => document.activeElement.id), "flow-edit", "closing returns focus to the opener without barrelling through the page");

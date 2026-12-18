@@ -155,6 +155,7 @@ try {
     });
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
+    assert.equal(await page.$eval("#flow-dek", (el) => el.hidden), true, "the explanatory dek stays hidden throughout this dialog state");
     assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, name, "the panel switch names only the current rival");
@@ -182,6 +183,7 @@ try {
   await page.click("#flow-pop-contest");
   await checkPanel("lnp");
   await page.click("#flow-pop-done");
+  assert.equal(await page.$eval("#flow-dek", (el) => el.hidden), false, "Done restores the explanatory dek and its opener");
 
   /* Resizing hides the phone's one switch; it never turns the desktop's two
      static figure headings into another pair of opponent controls. */
