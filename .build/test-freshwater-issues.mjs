@@ -24,9 +24,9 @@ deep(JSON.parse(diskText), store, "on-disk schema/data matches the in-memory sto
 
 // Counts include two source-native exceptions, never padding or dropped rows.
 deep(store.summary, {
-  importanceWaves: 9,
-  importanceRows: 144,
-  importanceCells: 144,
+  importanceWaves: 10,
+  importanceRows: 161,
+  importanceCells: 161,
   managementWaves: 12,
   managementRows: 179,
   managementResponseCells: 537,
@@ -35,6 +35,9 @@ deep(store.summary, {
   netLeadCells: 44,
   netLeadDistinctMonths: 6,
   missingBatteryMarkersPerMeasure: 3,
+  transcribedWaves: 2,
+  leaderManagementWaves: 1,
+  leaderManagementRows: 11,
 }, "exact wave/row/cell coverage");
 
 const wave = (kind, month) => {
@@ -73,7 +76,7 @@ addressSources: {
 {
   const all = [...store.importance.waves, ...store.management.waves, ...store.netLeadSupplements];
   equal(all.filter((w) => w.questionStem !== null).length, 2, "exactly two PNG-backed question stems");
-  equal(all.filter((w) => w.questionStem === null).length, 21, "21 tabular waves have no inferred stem");
+  equal(all.filter((w) => w.questionStem === null).length, 22, "21 tabular waves and the May 2025 transcription have no inferred stem");
   equal(wave("importance", "2022-12").sample, 1209, "December PNG n=1,209 corroborated by both accurate OCR footers");
   equal(wave("management", "2022-12").sample, 1209, "same December management sample");
   for (const f of [
@@ -85,6 +88,27 @@ addressSources: {
     ok(fs.statSync(path.join(CACHE, f)).size > 100, `${f} retained for mechanical verification`);
   }
   ok(!fs.existsSync(path.join(CACHE, "2022-12-png-verified.json")), "the unsupported model transcription no longer exists");
+}
+
+// May 2025: typed by Josh from the AFR app, labelled as such, never joined to the mechanical reads.
+{
+  const imp = wave("importance", "2025-05");
+  equal(imp.coverage, "transcribed-from-afr-app-chart", "May 2025 importance marked as a transcription");
+  equal(imp.source.chartId, null, "May 2025 has no Datawrapper id");
+  equal(imp.source.articleUrl, "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3", "May 2025 AFR source");
+  equal(imp.rows.length, 17, "May 2025 importance rows as transcribed");
+  deep(imp.rows[0], { issue: "Cost of living", share: 74 }, "May 2025 cost of living");
+  deep(imp.rows.at(-1), { issue: "Nothing", share: 0 }, "May 2025 Nothing row kept as transcribed");
+  equal(imp.fieldworkEnd, "2025-05-01", "May 2025 dated to the month's Freshwater wave");
+  equal(imp.fieldworkStart, null, "no invented fieldwork start");
+  ok(!store.management.waves.some((w) => w.month === "2025-05"), "leader-named management not merged into government management");
+  const lm = store.leaderManagement.waves;
+  equal(lm.length, 1, "one leader-management wave");
+  deep(lm[0].responseOptions, ["Albanese", "Dutton", "Neither / unsure"], "leader management options as printed");
+  equal(lm[0].title, "Management of other priorities, %", "leader management chart title");
+  deep(lm[0].rows[0], { issue: "Healthcare", shares: [46, 26, 27] }, "leader management first row");
+  deep(lm[0].missingIssues, ["Crime", "Immigration", "Tax", "Defence"], "absent issues listed, not zeroed");
+  ok(!lm[0].rows.some((r) => lm[0].missingIssues.includes(r.issue)), "missing issues carry no row");
 }
 
 // December 2022: 15/14 rows, no job-security zero, exact title/options/grammar.
@@ -262,7 +286,7 @@ function expectBuildError(file, mutate, re, label) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "freshwater-issues-test-"));
   try {
     for (const name of fs.readdirSync(CACHE)) {
-      if (name.endsWith(".dataset.csv") || name.endsWith(".chart.html") || name.endsWith("-accurate.json")) {
+      if (name.endsWith(".dataset.csv") || name.endsWith(".chart.html") || name.endsWith("-accurate.json") || name.endsWith("-transcription.json")) {
         fs.copyFileSync(path.join(CACHE, name), path.join(temp, name));
       }
     }

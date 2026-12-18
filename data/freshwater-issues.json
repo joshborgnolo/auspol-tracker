@@ -1,5 +1,5 @@
 {
-  "_about": "Freshwater Strategy / AFR issue-importance and issue-management tables, read only from official Datawrapper TSV payloads and the two official December 2022 PNGs. Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
+  "_about": "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which Josh transcribed from the AFR app (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
   "schemaVersion": 1,
   "house": "Freshwater Strategy",
   "publisher": "Australian Financial Review",
@@ -8,7 +8,8 @@
   "universes": {
     "importance": "Usually 16 printed rows including Other; December 2022 has 15 because its PNG omits job security, and January 2024 has 17 because its TSV adds Indigenous affairs",
     "management": "Three response columns over 15 issues in the tabular waves; the December 2022 PNG has those three responses over 14 printed issues because it omits job security",
-    "netLeadSupplements": "Four issues only, printed Labor-minus-Coalition leads by month; supplement, not full three-response management"
+    "netLeadSupplements": "Four issues only, printed Labor-minus-Coalition leads by month; supplement, not full three-response management",
+    "leaderManagement": "May 2025 only: Albanese / Dutton / neither or unsure over 11 issues; crime, immigration, tax and defence are missing, not zero"
   },
   "importance": {
     "measure": "share naming the issue among up to three voter priorities",
@@ -859,6 +860,104 @@
             "share": 2
           }
         ]
+      },
+      {
+        "measure": "issue-importance",
+        "month": "2025-05",
+        "fieldworkStart": null,
+        "fieldworkEnd": "2025-05-01",
+        "fieldworkText": null,
+        "sample": null,
+        "marginOfError": null,
+        "title": "Top 3 most important issues",
+        "printedLabel": "Top 3 most important issues",
+        "questionStem": null,
+        "questionStemStatus": "not-transcribed-not-inferred",
+        "sourceNotes": "Freshwater Strategy May 2025 issue charts as Josh transcribed them from the AFR app on 18 December 2026, typing the values rather than screenshotting. Labels are Josh's typed labels, capitalised; he typed 'defense', filed as 'Defence'. Not a mechanical read of a published table. Fieldwork end: date of the month's only Freshwater voting-intention wave in data/polls.json; fieldwork start and sample not on file.",
+        "source": {
+          "month": "2025-05",
+          "chartId": null,
+          "datasetUrl": null,
+          "chartUrl": null,
+          "articleUrl": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+          "articleTitle": "Explore the latest Freshwater Strategy Poll",
+          "articleUpdated": "2025-05-01",
+          "transcriptionCache": "2025-05-afr-app-transcription.json",
+          "verification": "Transcribed by Josh on 2026-12-18 from the AFR app; not machine-read"
+        },
+        "coverage": "transcribed-from-afr-app-chart",
+        "universeException": "17 rows as transcribed: no Other row; adds Industrial action, Unsure and Nothing",
+        "sourceHeaders": null,
+        "rows": [
+          {
+            "issue": "Cost of living",
+            "share": 74
+          },
+          {
+            "issue": "Housing",
+            "share": 40
+          },
+          {
+            "issue": "Economy",
+            "share": 28
+          },
+          {
+            "issue": "Healthcare",
+            "share": 27
+          },
+          {
+            "issue": "Crime",
+            "share": 26
+          },
+          {
+            "issue": "Immigration",
+            "share": 18
+          },
+          {
+            "issue": "Climate change",
+            "share": 18
+          },
+          {
+            "issue": "Tax",
+            "share": 14
+          },
+          {
+            "issue": "Defence",
+            "share": 12
+          },
+          {
+            "issue": "Employment",
+            "share": 9
+          },
+          {
+            "issue": "Welfare",
+            "share": 8
+          },
+          {
+            "issue": "Education",
+            "share": 6
+          },
+          {
+            "issue": "Infrastructure",
+            "share": 5
+          },
+          {
+            "issue": "Family",
+            "share": 3
+          },
+          {
+            "issue": "Industrial action",
+            "share": 1
+          },
+          {
+            "issue": "Unsure",
+            "share": 0
+          },
+          {
+            "issue": "Nothing",
+            "share": 0
+          }
+        ]
       }
     ],
     "coverage": [
@@ -950,6 +1049,14 @@
         "printedRows": null,
         "coverage": "missing-not-zero",
         "note": "Importance battery wave left missing exactly as requested for 2025-02; no cell was set to zero and no net-lead supplement was promoted into a full table"
+      },
+      {
+        "month": "2025-05",
+        "status": "imported",
+        "chartId": null,
+        "printedRows": 17,
+        "coverage": "transcribed-from-afr-app-chart",
+        "note": "17 rows as transcribed: no Other row; adds Industrial action, Unsure and Nothing"
       }
     ]
   },
@@ -3132,10 +3239,144 @@
       ]
     }
   ],
+  "leaderManagement": {
+    "measure": "three-response leader-named best-to-manage shares by issue (Albanese / Dutton / neither or unsure), kept apart from the government-named management table",
+    "waves": [
+      {
+        "measure": "issue-management-leader-named",
+        "month": "2025-05",
+        "fieldworkStart": null,
+        "fieldworkEnd": "2025-05-01",
+        "fieldworkText": null,
+        "sample": null,
+        "marginOfError": null,
+        "title": "Management of other priorities, %",
+        "printedLabel": "Management of other priorities, %",
+        "questionStem": null,
+        "questionStemStatus": "not-transcribed-not-inferred",
+        "sourceNotes": "Freshwater Strategy May 2025 issue charts as Josh transcribed them from the AFR app on 18 December 2026, typing the values rather than screenshotting. Labels are Josh's typed labels, capitalised; he typed 'defense', filed as 'Defence'. Not a mechanical read of a published table. Fieldwork end: date of the month's only Freshwater voting-intention wave in data/polls.json; fieldwork start and sample not on file.",
+        "source": {
+          "month": "2025-05",
+          "chartId": null,
+          "datasetUrl": null,
+          "chartUrl": null,
+          "articleUrl": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+          "articleTitle": "Explore the latest Freshwater Strategy Poll",
+          "articleUpdated": "2025-05-01",
+          "transcriptionCache": "2025-05-afr-app-transcription.json",
+          "verification": "Transcribed by Josh on 2026-12-18 from the AFR app; not machine-read"
+        },
+        "coverage": "transcribed-from-afr-app-chart-11-issues",
+        "missingIssues": [
+          "Crime",
+          "Immigration",
+          "Tax",
+          "Defence"
+        ],
+        "universeException": "Not in this chart (likely a separate 'top priorities' chart not yet transcribed); missing, not zero",
+        "sourceHeaders": null,
+        "responseOptions": [
+          "Albanese",
+          "Dutton",
+          "Neither / unsure"
+        ],
+        "rows": [
+          {
+            "issue": "Healthcare",
+            "shares": [
+              46,
+              26,
+              27
+            ]
+          },
+          {
+            "issue": "Welfare",
+            "shares": [
+              46,
+              28,
+              26
+            ]
+          },
+          {
+            "issue": "Family",
+            "shares": [
+              43,
+              28,
+              29
+            ]
+          },
+          {
+            "issue": "Education",
+            "shares": [
+              40,
+              32,
+              29
+            ]
+          },
+          {
+            "issue": "Employment",
+            "shares": [
+              38,
+              29,
+              33
+            ]
+          },
+          {
+            "issue": "Climate change",
+            "shares": [
+              38,
+              40,
+              22
+            ]
+          },
+          {
+            "issue": "Housing",
+            "shares": [
+              35,
+              34,
+              30
+            ]
+          },
+          {
+            "issue": "Infrastructure",
+            "shares": [
+              34,
+              33,
+              32
+            ]
+          },
+          {
+            "issue": "Industrial action",
+            "shares": [
+              34,
+              36,
+              30
+            ]
+          },
+          {
+            "issue": "Cost of living",
+            "shares": [
+              34,
+              32,
+              35
+            ]
+          },
+          {
+            "issue": "Economy",
+            "shares": [
+              33,
+              29,
+              38
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "summary": {
-    "importanceWaves": 9,
-    "importanceRows": 144,
-    "importanceCells": 144,
+    "importanceWaves": 10,
+    "importanceRows": 161,
+    "importanceCells": 161,
     "managementWaves": 12,
     "managementRows": 179,
     "managementResponseCells": 537,
@@ -3143,6 +3384,9 @@
     "netLeadPeriodRows": 11,
     "netLeadCells": 44,
     "netLeadDistinctMonths": 6,
-    "missingBatteryMarkersPerMeasure": 3
+    "missingBatteryMarkersPerMeasure": 3,
+    "transcribedWaves": 2,
+    "leaderManagementWaves": 1,
+    "leaderManagementRows": 11
   }
 }

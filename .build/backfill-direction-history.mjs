@@ -292,7 +292,10 @@ async function main() {
     const liveSameMonth = liveDirection.filter((d) => d.pollster === w.pollster && d.date.startsWith(w.month));
     if (liveSameMonth.some((d) => d.right === w.right && d.wrong === w.wrong)) continue;
     if (liveSameMonth.length) throw new Error(`${w.pollster} ${w.month}: historical reprint disagrees with the dated row`);
-    byKey.set(`${w.pollster}|${w.month}|${w.right}|${w.wrong}`, w);
+    /* waves filed with exact dates carry no month: key on the end date, or
+       two waves of one house with the same rounded shares (Freshwater
+       Dec 2023 and Feb 2024, both 32/54) collapse into one */
+    byKey.set(`${w.pollster}|${w.month || w.end}|${w.right}|${w.wrong}`, w);
   }
   const recoveredSamples = ["rm-samples-2007-2013.json", "rm-samples-2014-2025.json"]
     .flatMap((name) => JSON.parse(fs.readFileSync(path.join(SRC, name), "utf8")).waves);

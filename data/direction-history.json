@@ -1,6 +1,6 @@
 {
  "$comment": "Roy Morgan waves carry fieldwork dates where published; house-reprinted series carry an exact month only. Roy Morgan tables tabulate January 2012 onward; earlier rows are individually sourced releases; SEC Newgate's reprinted chart is read by series colour, and RedBridge's image table is reconciled across two reports. No interpolation or invented fieldwork days. Live rows (polls.json direction[]) take precedence. Rebuilt by .build/backfill-direction-history.mjs.",
- "generated": "2026-11-21",
+ "generated": "2026-12-18",
  "sources": [
   {
    "label": "Roy Morgan Government Confidence Rating table (2012–2025)",
@@ -171,15 +171,19 @@
    "url": "https://essentialreport.com.au/questions/direction-of-australia-4"
   },
   {
-   "label": "Freshwater Strategy national direction, May 2023; figures reconciled against September's printed 31% right / 56% wrong and down 6 / up 8 changes",
+   "label": "Freshwater Strategy national direction, December 2022; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
+  },
+  {
+   "label": "Freshwater Strategy national direction, May 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 37/48 agrees)",
    "url": "https://www.afr.com/politics/federal/public-support-shifting-away-from-the-voice-poll-20230519-p5d9nv"
   },
   {
-   "label": "Freshwater Strategy national direction, September 2023",
+   "label": "Freshwater Strategy national direction, September 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 31/56 agrees)",
    "url": "https://www.afr.com/politics/federal/support-for-labor-albanese-voice-slides-20230924-p5e73r"
   },
   {
-   "label": "Freshwater Strategy national direction, December 2023",
+   "label": "Freshwater Strategy national direction, December 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 32/54 agrees)",
    "url": "https://www.afr.com/politics/federal/labor-loses-lead-pm-s-ratings-slump-poll-20231217-p5es0f"
   },
   {
@@ -189,6 +193,26 @@
   {
    "label": "Freshwater Strategy national direction, February 2024; published rounded shares sum to 101",
    "url": "https://freshwaterstrategy.com/2024/02/20/afr-freshwater-strategy-federal-poll-february-2024-insights/"
+  },
+  {
+   "label": "Freshwater Strategy national direction, March 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
+  },
+  {
+   "label": "Freshwater Strategy national direction, June 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
+  },
+  {
+   "label": "Freshwater Strategy national direction, September 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
+  },
+  {
+   "label": "Freshwater Strategy national direction, January 2025; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
+  },
+  {
+   "label": "Freshwater Strategy national direction, May 2025; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3"
   },
   {
    "label": "Freshwater Strategy national direction, January 2026",
@@ -7334,6 +7358,18 @@
    "source": "Roy Morgan Government Confidence Rating table (2012–2025)"
   },
   {
+   "end": "2022-12-18",
+   "month": "2022-12",
+   "pollster": "Freshwater",
+   "right": 43.5,
+   "wrong": 41.8,
+   "unsure": 14.7,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, December 2022; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2022-12-18"
+  },
+  {
    "start": "2023-01-08",
    "end": "2023-01-08",
    "published": null,
@@ -7668,12 +7704,11 @@
    "end": "2023-05-17",
    "pollster": "Freshwater",
    "right": 37,
-   "wrong": 48,
-   "unsure": null,
-   "unsureDerived": true,
+   "wrong": 48.1,
+   "unsure": 14.9,
    "sample": 1005,
    "url": "https://www.afr.com/politics/federal/public-support-shifting-away-from-the-voice-poll-20230519-p5d9nv",
-   "source": "Freshwater Strategy national direction, May 2023; figures reconciled against September's printed 31% right / 56% wrong and down 6 / up 8 changes",
+   "source": "Freshwater Strategy national direction, May 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 37/48 agrees)",
    "start": "2023-05-15",
    "label": "2023-05-15 to 2023-05-17"
   },
@@ -7996,13 +8031,12 @@
    "dateStart": "2023-09-22",
    "end": "2023-09-24",
    "pollster": "Freshwater",
-   "right": 31,
-   "wrong": 56,
-   "unsure": null,
-   "unsureDerived": true,
+   "right": 31.2,
+   "wrong": 55.9,
+   "unsure": 12.9,
    "sample": 1003,
    "url": "https://www.afr.com/politics/federal/support-for-labor-albanese-voice-slides-20230924-p5e73r",
-   "source": "Freshwater Strategy national direction, September 2023",
+   "source": "Freshwater Strategy national direction, September 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 31/56 agrees)",
    "start": "2023-09-22",
    "label": "2023-09-22 to 2023-09-24"
   },
@@ -8210,6 +8244,19 @@
    "source": "Roy Morgan Government Confidence Rating table (2012–2025)",
    "sampleUrl": "https://www.roymorgan.com/findings/9418-federal-voting-intention-december-17-2023",
    "sampleQuote": "The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,720 Australian electors from December 11-17, 2023."
+  },
+  {
+   "dateStart": "2023-12-15",
+   "end": "2023-12-17",
+   "pollster": "Freshwater",
+   "right": 31.9,
+   "wrong": 54.5,
+   "unsure": 13.7,
+   "sample": 1109,
+   "url": "https://www.afr.com/politics/federal/labor-loses-lead-pm-s-ratings-slump-poll-20231217-p5es0f",
+   "source": "Freshwater Strategy national direction, December 2023; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app (article's rounded 32/54 agrees)",
+   "start": "2023-12-15",
+   "label": "2023-12-15 to 2023-12-17"
   },
   {
    "start": "2024-01-07",
@@ -8431,6 +8478,18 @@
    "source": "Roy Morgan Government Confidence Rating table (2012–2025)",
    "sampleUrl": "https://www.roymorgan.com/findings/9487-federal-voting-intention-march-12-2024",
    "sampleQuote": "The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,714 Australian electors from March 4-10, 2024."
+  },
+  {
+   "end": "2024-03-10",
+   "month": "2024-03",
+   "pollster": "Freshwater",
+   "right": 31.4,
+   "wrong": 51.9,
+   "unsure": 16.8,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, March 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2024-03-10"
   },
   {
    "start": "2024-03-17",
@@ -8696,6 +8755,18 @@
    "sampleQuote": "Michele Levine, CEO of Roy Morgan, says: Block Quote The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,724 Australian electors from June 10-16, 2024."
   },
   {
+   "end": "2024-06-16",
+   "month": "2024-06",
+   "pollster": "Freshwater",
+   "right": 30.3,
+   "wrong": 56.2,
+   "unsure": 13.5,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, June 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2024-06-16"
+  },
+  {
    "start": "2024-06-23",
    "end": "2024-06-23",
    "published": null,
@@ -8955,6 +9026,18 @@
    "source": "Roy Morgan Government Confidence Rating table (2012–2025)",
    "sampleUrl": "https://www.roymorgan.com/findings/federal-voting-intention-virtually-unchanged-this-week-with-alp-50-5-marginally-ahead-of-the-coalition-49-5-but-greens-lost-support-after-violent-protests",
    "sampleQuote": "Michele Levine, CEO of Roy Morgan, says: Block Quote The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,634 Australian electors from September 9-15, 2024."
+  },
+  {
+   "end": "2024-09-15",
+   "month": "2024-09",
+   "pollster": "Freshwater",
+   "right": 29.5,
+   "wrong": 55.7,
+   "unsure": 14.8,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, September 2024; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2024-09-15"
   },
   {
    "start": "2024-09-22",
@@ -9254,6 +9337,18 @@
    "sampleQuote": "Michele Levine, CEO of Roy Morgan, says: Block Quote The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,564 Australian electors from January 13-19, 2025."
   },
   {
+   "end": "2025-01-19",
+   "month": "2025-01",
+   "pollster": "Freshwater",
+   "right": 27.9,
+   "wrong": 57.5,
+   "unsure": 14.6,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, January 2025; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2025-01-19"
+  },
+  {
    "start": "2025-01-26",
    "end": "2025-01-26",
    "published": null,
@@ -9526,6 +9621,18 @@
    "source": "Roy Morgan Government Confidence Rating table (2012–2025)",
    "sampleUrl": "https://www.roymorgan.com/findings/9877-federal-voting-intention-april-28-2025",
    "sampleQuote": "Michele Levine, CEO of Roy Morgan, says: Block Quote The latest Roy Morgan survey is based on interviewing a representative cross-section of 1,524 Australian electors from April 21-27, 2025."
+  },
+  {
+   "end": "2025-05-01",
+   "month": "2025-05",
+   "pollster": "Freshwater",
+   "right": 27.7,
+   "wrong": 57.7,
+   "unsure": 14.6,
+   "sample": null,
+   "url": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+   "source": "Freshwater Strategy national direction, May 2025; one-decimal shares from the AFR's \"Explore the latest Freshwater Strategy Poll\" direction chart (updated 1 May 2025), transcribed by Josh from the AFR app; dated to the end of the month's only Freshwater voting-intention wave (fieldwork start not on file)",
+   "label": "undefined to 2025-05-01"
   },
   {
    "month": "2025-07",

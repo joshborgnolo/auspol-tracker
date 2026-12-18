@@ -1,0 +1,31 @@
+{
+  "about": "Freshwater Strategy May 2025 issue charts as Josh transcribed them from the AFR app on 18 December 2026, typing the values rather than screenshotting. Labels are Josh's typed labels, capitalised; he typed 'defense', filed as 'Defence'. Not a mechanical read of a published table.",
+  "transcribedBy": "Josh",
+  "transcribedOn": "2026-12-18",
+  "articleTitle": "Explore the latest Freshwater Strategy Poll",
+  "articleUrl": "https://www.afr.com/politics/federal/freshwater-strategy-poll-20250128-p5l7p3",
+  "articleUpdated": "2025-05-01",
+  "month": "2025-05",
+  "fieldworkEnd": "2025-05-01",
+  "fieldworkEndBasis": "date of the month's only Freshwater voting-intention wave in data/polls.json; fieldwork start and sample not on file",
+  "importance": {
+    "title": "Top 3 most important issues",
+    "rows": [
+      ["Cost of living", 74], ["Housing", 40], ["Economy", 28], ["Healthcare", 27], ["Crime", 26],
+      ["Immigration", 18], ["Climate change", 18], ["Tax", 14], ["Defence", 12], ["Employment", 9],
+      ["Welfare", 8], ["Education", 6], ["Infrastructure", 5], ["Family", 3], ["Industrial action", 1],
+      ["Unsure", 0], ["Nothing", 0]
+    ]
+  },
+  "leaderManagement": {
+    "title": "Management of other priorities, %",
+    "responseOptions": ["Albanese", "Dutton", "Neither / unsure"],
+    "rows": [
+      ["Healthcare", 46, 26, 27], ["Welfare", 46, 28, 26], ["Family", 43, 28, 29], ["Education", 40, 32, 29],
+      ["Employment", 38, 29, 33], ["Climate change", 38, 40, 22], ["Housing", 35, 34, 30], ["Infrastructure", 34, 33, 32],
+      ["Industrial action", 34, 36, 30], ["Cost of living", 34, 32, 35], ["Economy", 33, 29, 38]
+    ],
+    "missingIssues": ["Crime", "Immigration", "Tax", "Defence"],
+    "missingNote": "Not in this chart (likely a separate 'top priorities' chart not yet transcribed); missing, not zero"
+  }
+}

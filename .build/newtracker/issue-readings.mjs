@@ -61,7 +61,10 @@ const jwsKey = (l) => {
 const FW_IMP = { "Cost of & standard of living": "col", "The cost & standard of living": "col", "Cost & standard of living": "col",
   "Housing & accommodation": "housing", "Health & social care": "health", "Managing the economy": "economy",
   "The environment & climate change": "climate", "Crime & social order": "crime", "Defence and national security": "security",
-  "Defence & national security": "security", "Immigration & asylum": "immigration" };
+  "Defence & national security": "security", "Immigration & asylum": "immigration",
+  /* May 2025, labels as typed from the AFR app's chart */
+  "Cost of living": "col", Housing: "housing", Healthcare: "health", Economy: "economy",
+  "Climate change": "climate", Crime: "crime", Defence: "security", Immigration: "immigration" };
 const SPECTRE = { "The cost & standard of living": "col", "Cost of Living": "col", "Housing affordability & availability": "housing", Housing: "housing",
   "Health & aged care": "health", "Managing the economy": "economy", "Economic Management": "economy",
   "Immigration & population growth": "immigration", Immigration: "immigration", "Climate change & the environment": "climate", Climate: "climate",

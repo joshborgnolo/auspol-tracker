@@ -553,6 +553,60 @@ function decemberWaves(cache) {
   };
 }
 
+/* May 2025: typed by Josh from the AFR app's charts (no tabular download
+   was reachable). Kept apart from the mechanical reads by its coverage and
+   source fields; leader-named management is its own measure. */
+export const MAY25_TRANSCRIPTION = "2025-05-afr-app-transcription.json";
+function may2025Waves(cache) {
+  const t = JSON.parse(read(cache, MAY25_TRANSCRIPTION));
+  const common = (measure, title) => ({
+    measure,
+    month: t.month,
+    fieldworkStart: null,
+    fieldworkEnd: t.fieldworkEnd,
+    fieldworkText: null,
+    sample: null,
+    marginOfError: null,
+    title,
+    printedLabel: title,
+    questionStem: null,
+    questionStemStatus: "not-transcribed-not-inferred",
+    sourceNotes: `${t.about} Fieldwork end: ${t.fieldworkEndBasis}.`,
+    source: {
+      month: t.month, chartId: null, datasetUrl: null, chartUrl: null,
+      articleUrl: t.articleUrl, articleTitle: t.articleTitle, articleUpdated: t.articleUpdated,
+      transcriptionCache: MAY25_TRANSCRIPTION,
+      verification: `Transcribed by ${t.transcribedBy} on ${t.transcribedOn} from the AFR app; not machine-read`,
+    },
+  });
+  const imp = t.importance.rows.map(([issue, share]) => ({ issue, share }));
+  if (imp.some((r) => !Number.isInteger(r.share) || r.share < 0 || r.share > 100)) throw new Error("2025-05 importance: bad share");
+  checkRanked(imp, "2025-05-importance-transcription");
+  const lm = t.leaderManagement.rows.map(([issue, ...shares]) => ({ issue, shares }));
+  for (const r of lm) {
+    const sum = r.shares.reduce((a, b) => a + b, 0);
+    if (r.shares.length !== 3 || sum < 99 || sum > 101) throw new Error(`2025-05 ${r.issue}: responses sum to ${sum}`);
+  }
+  return {
+    importance: {
+      ...common("issue-importance", t.importance.title),
+      coverage: "transcribed-from-afr-app-chart",
+      universeException: "17 rows as transcribed: no Other row; adds Industrial action, Unsure and Nothing",
+      sourceHeaders: null,
+      rows: imp,
+    },
+    leaderManagement: {
+      ...common("issue-management-leader-named", t.leaderManagement.title),
+      coverage: "transcribed-from-afr-app-chart-11-issues",
+      missingIssues: [...t.leaderManagement.missingIssues],
+      universeException: t.leaderManagement.missingNote,
+      sourceHeaders: null,
+      responseOptions: [...t.leaderManagement.responseOptions],
+      rows: lm,
+    },
+  };
+}
+
 function coverageRows(waves, kind) {
   const rows = waves.map((w) => ({
     month: w.month,
@@ -577,7 +631,8 @@ function coverageRows(waves, kind) {
 
 export function buildStore(cache = CACHE) {
   const dec = decemberWaves(cache);
-  const importance = [dec.importance, ...SPECS.importance.map(([month, id]) => parseImportance(month, id, cache))]
+  const may25 = may2025Waves(cache);
+  const importance = [dec.importance, may25.importance, ...SPECS.importance.map(([month, id]) => parseImportance(month, id, cache))]
     .sort((a, b) => a.month.localeCompare(b.month));
   const management = [dec.management, ...SPECS.management.map(([month, id]) => parseManagement(month, id, cache))]
     .sort((a, b) => a.month.localeCompare(b.month));
@@ -586,7 +641,7 @@ export function buildStore(cache = CACHE) {
   const managementCells = management.reduce((n, w) => n + w.rows.length * 3, 0);
   const netLeadCells = netLeadSupplements.reduce((n, w) => n + w.rows.length * w.issues.length, 0);
   return {
-    _about: "Freshwater Strategy / AFR issue-importance and issue-management tables, read only from official Datawrapper TSV payloads and the two official December 2022 PNGs. Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
+    _about: "Freshwater Strategy / AFR issue-importance and issue-management tables, read from official Datawrapper TSV payloads and the two official December 2022 PNGs, except May 2025, which Josh transcribed from the AFR app (coverage and source fields say so). Importance, full three-response management and the four-issue Labor-net-lead supplements are separate measures. Printed labels and source row order are retained, including source spelling/grammar changes. Tabular/chart downloads do not print exact question stems, so only the two PNG-backed December 2022 stems are filed; no stem is inferred for another wave. May 2023, September 2023 and February 2025 are explicit missing-battery markers, never zeros. Nothing here is joined to polls.json.",
     schemaVersion: 1,
     house: "Freshwater Strategy",
     publisher: "Australian Financial Review",
@@ -596,6 +651,7 @@ export function buildStore(cache = CACHE) {
       importance: "Usually 16 printed rows including Other; December 2022 has 15 because its PNG omits job security, and January 2024 has 17 because its TSV adds Indigenous affairs",
       management: "Three response columns over 15 issues in the tabular waves; the December 2022 PNG has those three responses over 14 printed issues because it omits job security",
       netLeadSupplements: "Four issues only, printed Labor-minus-Coalition leads by month; supplement, not full three-response management",
+      leaderManagement: "May 2025 only: Albanese / Dutton / neither or unsure over 11 issues; crime, immigration, tax and defence are missing, not zero",
     },
     importance: {
       measure: "share naming the issue among up to three voter priorities",
@@ -608,6 +664,10 @@ export function buildStore(cache = CACHE) {
       coverage: coverageRows(management, "Management"),
     },
     netLeadSupplements,
+    leaderManagement: {
+      measure: "three-response leader-named best-to-manage shares by issue (Albanese / Dutton / neither or unsure), kept apart from the government-named management table",
+      waves: [may25.leaderManagement],
+    },
     summary: {
       importanceWaves: importance.length,
       importanceRows: importanceCells,
@@ -620,6 +680,9 @@ export function buildStore(cache = CACHE) {
       netLeadCells,
       netLeadDistinctMonths: new Set(netLeadSupplements.flatMap((w) => w.rows.map((r) => r.month))).size,
       missingBatteryMarkersPerMeasure: MISSING_BATTERIES.length,
+      transcribedWaves: 2,
+      leaderManagementWaves: 1,
+      leaderManagementRows: may25.leaderManagement.rows.length,
     },
   };
 }
@@ -660,7 +723,7 @@ export function run({ check = false } = {}) {
   for (const kind of ["importance", "management"]) {
     for (const w of store[kind].waves) {
       const url = w.source.datasetUrl || w.source.imageUrl;
-      console.log(`${kind} ${w.month}: ${w.rows.length} rows — ${w.coverage} — ${url}`);
+      console.log(`${kind} ${w.month}: ${w.rows.length} rows — ${w.coverage} — ${url || w.source.articleUrl}`);
     }
   }
   for (const w of store.netLeadSupplements) console.log(`net-lead ${w.month}: ${w.rows.length} periods x ${w.issues.length} issues — supplement only — ${w.source.datasetUrl}`);
