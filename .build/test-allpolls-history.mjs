@@ -507,12 +507,12 @@ try {
     }));
   }, key);
   const resolveCells = await leadershipCells("resolve-2026-10-10");
-  assert.deepEqual(resolveCells.map((c) => c.label), ["PM", "Albanese fav", "Opposition", "Taylor fav", "Hanson", "Hanson fav"], "approval uses offices while favourability keeps leader names");
-  assert.deepEqual(resolveCells.map((c) => c.value), ["−18", "−15", "+7", "+8", "+4", "0"], "Resolve keeps approval and alternate favourability as separate net series");
+  assert.deepEqual(resolveCells.map((c) => c.label), ["PM", "Opposition", "Hanson", "Albanese fav", "Taylor fav", "Hanson fav"], "all net-approval columns precede the separately named favourability columns");
+  assert.deepEqual(resolveCells.map((c) => c.value), ["−18", "+7", "+4", "−15", "+8", "0"], "Resolve keeps approval and alternate favourability as separate net series");
   const redbridgeCells = await leadershipCells("redbridge-accent-2026-11-06");
-  assert.deepEqual(redbridgeCells.map((c) => c.value), ["–", "−23", "–", "−5", "–", "−14"], "favourability-only waves leave approval blank instead of duplicating favourability");
+  assert.deepEqual(redbridgeCells.map((c) => c.value), ["–", "–", "–", "−23", "−5", "−14"], "favourability-only waves leave approval blank instead of duplicating favourability");
   const netOnlyCells = await leadershipCells("newspoll-2026-02-26");
-  assert.deepEqual(netOnlyCells.map((c) => c.value), ["−15", "–", "−3", "–", "–", "–"], "stored nets survive when the wave has no approve/disapprove splits");
+  assert.deepEqual(netOnlyCells.map((c) => c.value), ["−15", "−3", "–", "–", "–", "–"], "stored nets survive when the wave has no approve/disapprove splits");
   await page.$eval("#tabs button[data-f=primary]", (b) => b.click());
   assert.equal(await page.$$eval(".poll", (rs) => rs.some((r) => !r.hidden && r.dataset.poll === "roy-morgan-2026-12-13" && r.textContent.includes("6.5%"))), true, "the latest Roy Morgan has its 6.5 undecided share");
   await page.$$eval("#list button[data-sort]", (bs) => bs.find((b) => b.dataset.sort === "m0").click());
@@ -544,7 +544,7 @@ try {
       values: shares.map((b) => b.textContent),
       tokens: shares.map((b) => b.style.getPropertyValue("--c")),
       colours: shares.map((b) => getComputedStyle(b).color),
-      nets: [cells[1], cells[3]].map((cell) => getComputedStyle(cell.querySelector("b")).color),
+      nets: [cells[1], cells[2]].map((cell) => getComputedStyle(cell.querySelector("b")).color),
     };
   }, prefix);
   for (const f of ["leaders", "direction", "demographics", "confidence"]) {
@@ -568,8 +568,8 @@ try {
       assert.deepEqual(pair.tokens, ["var(--alp)", "var(--lnp)"], "Labor's PM share is red and the Coalition opposition share is blue");
       assert.deepEqual(pair.colours, pair.nets, "both preferred-PM shares use the same party inks as their net ratings");
       const cells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
-      assert.deepEqual(cells.map((c) => c.label), ["PM", "PM fav", "Opposition", "Opposition fav"], "historical ratings join the same office and metric columns");
-      assert.deepEqual(cells.map((c) => c.value), ["−10", "–", "−28", "–"], "approval-only history does not invent favourability readings");
+      assert.deepEqual(cells.map((c) => c.label), ["PM", "Opposition", "PM fav", "Opposition fav"], "historical ratings join the same approval-first office columns");
+      assert.deepEqual(cells.map((c) => c.value), ["−10", "−28", "–", "–"], "approval-only history does not invent favourability readings");
     }
     await page.$eval("tr.poll .expand", (b) => b.click());
     assert(await page.$eval("#list .det", (e) => e.textContent.length > 10), `${f} has a populated expanded row`);
@@ -636,7 +636,7 @@ try {
   await page.waitForFunction(() => document.body.dataset.f === "leaders");
   const mixedHistoryCells = await leadershipCells("2022|leader|Newspoll|2025-05-01|");
   assert.deepEqual(mixedHistoryCells.map((c) => c.label), resolveCells.map((c) => c.label), "mixed-cycle historical and current rows share the same leadership columns");
-  assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "–", "−28", "–", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
+  assert.deepEqual(mixedHistoryCells.map((c) => c.value), ["−10", "−28", "–", "–", "–", "–"], "historical approvals map to PM and Opposition inside the mixed view");
   assert.equal((await leadershipCells("resolve-2026-10-10")).length, mixedHistoryCells.length, "mixed-cycle rows cannot become ragged");
   await page.$eval("#tabs button[data-f=confidence]", (b) => b.click());
   await page.waitForFunction(() => document.body.dataset.f === "confidence");

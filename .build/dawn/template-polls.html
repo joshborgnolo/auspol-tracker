@@ -662,7 +662,10 @@ const netOf=(p,k,kind='approval')=>{
 };
 const leaderDefs=p=>{
   const base=p&&CYCLE!=='all'&&p.cycle?HIST_LEAD:LEAD;
-  return base.flatMap(([k,nm,c,person])=>[[k,nm,c,'approval'],[k,person+' fav',c,'fav']]);
+  return [
+    ...base.map(([k,nm,c])=>[k,nm,c,'approval']),
+    ...base.map(([k,,c,person])=>[k,person+' fav',c,'fav']),
+  ];
 };
 const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s,t=CYCLE_TERMS.find(t=>t.year===p.cycle)||{};return {ks:['PM','Opposition'],s,lab:'Preferred prime minister',history:true,colors:[t.gov||'alp',t.opp||'lnp']}}
   const s=(p.ppms&&p.ppms[0])||p.ppm;if(!s)return null;const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ')),colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null};
