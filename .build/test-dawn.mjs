@@ -1524,6 +1524,7 @@ eq(votesHead(fall("grn", E.grn - 3, E.grn - 1)).head, "The Greens are down 3.0 p
   const built = fs.readFileSync(buildDawn({ root: tmp, assets: A }).mood, "utf8");
   fs.rmSync(tmp, { recursive: true, force: true });
   ok(!/\{\{[A-Za-z:]+\}\}/.test(built), "mood: every placeholder filled");
+  ok(!built.includes('id="range-label"') && !built.includes("$('#range-label')"), "mood: no right-aligned intervals/since-2025 label");
   const moodData = JSON.parse(built.match(/<script id="dawn-data" type="application\/json">(.*?)<\/script>/s)[1]);
   eq(moodData.asOf, M0.asOf, "mood: its data parses");
   const guide = built.match(/<dialog class="q-panel" id="questions-life".*?<\/dialog>/s)[0];
