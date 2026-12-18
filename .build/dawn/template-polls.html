@@ -271,6 +271,11 @@ body[data-f=issues] .headings th:nth-child(n+4),body[data-f=issues] .other-cell{
 .other-cell .f>i{display:block;margin:0;white-space:normal}
 body[data-f=direction] .poll{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:6px}
 body[data-f=leaders] .poll{grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));column-gap:6px}
+body[data-f=leaders] .poll>td:has(> .rating-fav){grid-row:3}
+body[data-f=leaders] .poll>td:has(> .fav-col-1){grid-column:1}
+body[data-f=leaders] .poll>td:has(> .fav-col-2){grid-column:2}
+body[data-f=leaders] .poll>td:has(> .fav-col-3){grid-column:3}
+body[data-f=leaders] .poll>td:has(> .fav-col-4){grid-column:4}
 .other-cell:has(.wide){grid-column:1/-1}
 .other-cell:has(.f:empty){display:none}
 body:is([data-f=primary],[data-f=seats]) .poll,body:is([data-f=primary],[data-f=seats]) .headings{display:grid;grid-template-columns:repeat(var(--partyN,5),minmax(0,1fr));column-gap:6px}
@@ -650,7 +655,7 @@ const pairOf=(p,split,famId)=>{const raw=p.dem?.[split],sp=SPLITS.find(s=>s.id==
 const ISS=['col','housing','health','immigration','crime','economy'],ISSL={col:'Cost of living',housing:'Housing',health:'Health',immigration:'Immigration',crime:'Crime',economy:'Economy'};
 const issOwn=(p,id)=>{const i=p.iss;if(!i)return null;if(i.own&&i.own[id])return i.own[id];if(id==='col'&&i.bp)return {alp:i.bp.alp,lnp:i.bp.lnp,onp:i.bp.onp,grn:i.bp.grn,oth:i.bp.rest};return null};
 const issLead=own=>{if(!own)return null;const ps=['alp','lnp','onp','grn'].filter(k=>own[k]!=null).map(k=>[k,+own[k]]).sort((a,b)=>b[1]-a[1]);if(!ps.length)return null;const lead=ps.length>1?ps[0][1]-ps[1][1]:null;return {who:ps[0][0],v:ps[0][1],b:ps[1]?ps[1][1]:null,lead,level:lead!=null&&lead<.5}};
-/* leaders: each net from its own approve and disapprove; better PM the first question the house asked */
+/* leaders: each net from its own approve and disapprove; preferred-PM contests stay distinct */
 const LEAD=[['alb','PM','alp','Albanese'],['taylor','Opposition','lnp','Taylor'],['hanson','Hanson','on','Hanson']],HIST_LEAD=[['pm','PM','alp','PM'],['opp','Opposition','lnp','Opposition']];
 const netOf=(p,k,kind='approval')=>{
   const ap=p.ap||{},slot=p.cycle&&CYCLE==='all'?({alb:'pm',taylor:'opp'}[k]||k):k,primary=ap.mb?.[slot]||p.apMetric||'approval';
@@ -667,8 +672,15 @@ const leaderDefs=p=>{
     ...base.map(([k,,c,person])=>[k,person+' fav',c,'fav']),
   ];
 };
-const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s,t=CYCLE_TERMS.find(t=>t.year===p.cycle)||{};return {ks:['PM','Opposition'],s,lab:'Preferred prime minister',history:true,colors:[t.gov||'alp',t.opp||'lnp']}}
-  const s=(p.ppms&&p.ppms[0])||p.ppm;if(!s)return null;const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ')),colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null};
+const ppmShape=s=>{
+  if(!s)return null;
+  const ks=['alb','taylor','hanson'].filter(k=>s[k]!=null);
+  return ks.length?{ks,s,lab:s.label||(ks.length>2?'three-way':ks.map(k=>LEAD.find(l=>l[0]===k)[1]).join(' v ')),colors:ks.map(k=>LEAD.find(l=>l[0]===k)[2])}:null;
+};
+const ppmOf=p=>{if(p.ppms?.[0]?.s){const s=p.ppms[0].s,t=CYCLE_TERMS.find(t=>t.year===p.cycle)||{};return {ks:['PM','Opposition'],s,lab:null,history:true,colors:[t.gov||'alp',t.opp||'lnp']}}
+  return ppmShape((p.ppms&&p.ppms[0])||p.ppm)};
+const ppm2Of=p=>ppmShape((p.ppms||[]).find(s=>s.label==='Two-PM preferred'));
+const hasPpm2=()=>archiveRows().some(ppm2Of);
 
 /* ---------- facets ---------- */
 let F='primary',CONTEST='lnp',BASIS='imp',SPLIT='age';
@@ -711,10 +723,19 @@ const FACETS={
     cols:()=>LANES()?['2PP','Lean','House lean','2PP','Lean','House lean']:['Labor v '+(CONTEST==='lnp'?'Coalition':'One Nation'),'Lean','House lean'],
     fig:p=>LANES()?[...tpCells(p,'lnp'),...tpCells(p,'on')]:tpCells(p,CONTEST),
     hay:p=>LANES()?[p[tpKeyOf('lnp')],p[tpKeyOf('on')]].filter(v=>v!=null).map(num).join(' '):num(p[tpKey()])},
-  leaders:{label:'Leaders',rows:()=>archiveRows().filter(p=>ppmOf(p)||leaderDefs(p).some(([k,,,kind])=>netOf(p,k,kind))),cols:()=>['Better PM',...leaderDefs().map(([,label])=>label)],
-    fig:p=>{const pp=ppmOf(p);const cells=[`<span class="f"><i>better PM</i>${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+`<span class="lab">${esc(pp.lab)}</span>`:'<b>–</b><span class="lab">not asked</span>'}</span>`];
-      leaderDefs(p).forEach(([k,nm,c,kind])=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`;
-        cells.push(`<span class="f"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`)});return cells},
+  leaders:{label:'Leaders',rows:()=>archiveRows().filter(p=>ppmOf(p)||leaderDefs(p).some(([k,,,kind])=>netOf(p,k,kind))),
+    cols:()=>{
+      const approvals=leaderDefs().filter(([,,,kind])=>kind==='approval').map(([,label])=>label);
+      const favs=leaderDefs().filter(([,,,kind])=>kind==='fav').map(([,label])=>label);
+      return ['Preferred PM',...approvals,...(hasPpm2()?['Two-PM preferred']:[]),...favs];
+    },
+    fig:p=>{
+      const ppmFig=(pp,heading=false)=>`<span class="f">${heading?'<i>preferred PM</i>':''}${pp?pp.ks.map((k,i)=>`${i?' – ':''}<b style="--c:var(--${pp.colors[i]})">${num(pp.s[k])}</b>`).join('')+(pp.lab?`<span class="lab">${esc(pp.lab)}</span>`:''):'<b>–</b><span class="lab">not asked</span>'}</span>`;
+      const netFigs=kind=>leaderDefs(p).filter(([,,,k])=>k===kind).map(([k,nm,c],i)=>{const n=netOf(p,k,kind),main=`<b style="--c:var(--${c})">${n?sg(n.v):'–'}</b>${n?pm(n.m):''}`,
+        cls=kind==='fav'?` rating-fav fav-col-${(hasPpm2()?2:1)+i}`:'';
+        return `<span class="f${cls}"><i>${nm}</i>${compact.matches?main:readout(main)}</span>`});
+      return [ppmFig(ppmOf(p),true),...netFigs('approval'),...(hasPpm2()?[ppmFig(ppm2Of(p))]:[]),...netFigs('fav')];
+    },
     hay:p=>leaderDefs(p).map(([k,,,kind])=>{const n=netOf(p,k,kind);return n?n.v:''}).join(' ')},
   direction:{label:'Direction',rows:()=>archiveRows().filter(p=>p.dir&&p.dir.right!=null),cols:()=>['Right','Wrong','Unsure','Net','Right direction, unsure, wrong track'],
     fig:p=>{const d=p.dir;
@@ -867,7 +888,9 @@ function measureSortValue(p,index){
   }
   if(F==='leaders'){
     if(index===0){const pp=ppmOf(p);return pp?(pp.history?pp.s.PM:pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
-    const def=leaderDefs(p)[index-1];return def?netOf(p,def[0],def[3])?.v:null;
+    const n=leaderDefs(p).length/2,with2=hasPpm2()?1:0;
+    if(with2&&index===n+1){const pp=ppm2Of(p);return pp?(pp.s.alb??pp.s.taylor??pp.s.hanson??null):null}
+    const def=leaderDefs(p)[index-1-(index>n?with2:0)];return def?netOf(p,def[0],def[3])?.v:null;
   }
   if(F==='direction')return p.dir?p.dir[['right','wrong','unsure','net'][index]||'net']:null;
   if(F==='issues')return issLead(issOwn(p,ISS[index]))?.lead;

@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+/* Dawn leadership: a labelled second preferred-PM contest gets the spare phone cell. */
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import http from "node:http";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
+const template = fs.readFileSync(path.join(ROOT, ".build/dawn/template-polls.html"), "utf8");
+const definitions = template.slice(template.indexOf("const LEAD="), template.indexOf("/* ---------- facets ---------- */"));
+const sorter = template.slice(template.indexOf("function measureSortValue("), template.indexOf("function comparePollRows("));
+const CHROME = process.env.CHROME || ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome-stable", "/usr/bin/google-chrome"].find((p) => fs.existsSync(p));
+if (!CHROME) throw new Error("No Chrome executable found; set CHROME for the leadership regression");
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname), absolute = path.join(ROOT, pathname.endsWith("/") ? pathname + "index.html" : pathname);
+  if (!absolute.startsWith(ROOT) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) { res.writeHead(404); res.end(); return; }
+  res.setHeader("Content-Type", MIME[path.extname(absolute)] || "application/octet-stream");
+  fs.createReadStream(absolute).pipe(res);
+});
+await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox"] });
+try {
+  const page = await browser.newPage(), errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  for (const width of [390, 320]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`http://127.0.0.1:${server.address().port}/polls/?facet=leaders`, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.body.dataset.f === "leaders" && document.querySelectorAll("#list tr.poll").length > 10);
+    for (const [id, three] of [["newspoll-2026-11-19", [44, 28, 28]], ["newspoll-2026-12-10", [42, 30, 28]]]) {
+      const cells = await page.$$eval(`tr.poll[data-poll="${id}"] > td.other-cell`, (els) => els.map((el) => {
+        const r = el.getBoundingClientRect(), c = getComputedStyle(el);
+        return { text: el.textContent.replace(/\s+/g, " ").trim(), top: r.top, right: r.right, left: r.left,
+          row: `${c.gridRowStart}/${c.gridRowEnd}`, column: `${c.gridColumnStart}/${c.gridColumnEnd}`, childClass: el.firstElementChild?.className };
+      }));
+      assert.equal(cells.length, 8, `${id}: PPM, 2PMP and six ratings fill the grid`);
+      for (const n of three) assert.ok(cells[0].text.includes(String(n)), `${id}: the three-way figure ${n} remains`);
+      assert.match(cells[0].text, /preferred PM/i, `${id}: the first column says preferred PM`);
+      assert.match(cells[0].text, /three-way/, `${id}: its three-way sublabel names the distinct measure`);
+      assert.doesNotMatch(cells[0].text, /better PM/i, `${id}: no better-PM label remains`);
+      assert.match(cells[4].text, /Two-PM preferred/);
+      assert.match(cells[4].text, /47/);
+      assert.match(cells[4].text, /53/);
+      assert.ok(cells[4].top > cells[0].top, `${id}: 2PMP sits beneath the three-way PPM`);
+      assert.ok(Math.abs(cells[4].left - cells[0].left) <= 1, `${id}: the two PPM contests share their left edge`);
+      for (const i of [1, 2, 3]) assert.ok(Math.abs(cells[i].top - cells[0].top) <= 1, `${id}: approval ${i} remains on the first row`);
+      for (const i of [5, 6, 7]) {
+        assert.match(cells[i].text, /\bfav\b/i, `${id}: cell ${i} is a favourability figure, not approval`);
+        assert.ok(Math.abs(cells[i].top - cells[4].top) <= 1, `${id}: favourability ${i} sits beside 2PMP`);
+        assert.ok(cells[i].left > cells[i - 1].left, `${id}: favourability ${i} shifts right`);
+      }
+      console.log(`PASS: ${id} ${width}px — PPM / approvals, then 2PMP / favourabilities`);
+    }
+    const placeholder = await page.$eval('tr.poll[data-poll="yougov-2026-12-15"] > td.other-cell:nth-of-type(7)', (el) => el.textContent);
+    assert.match(placeholder, /not asked/, "another wave retains a placeholder rather than shifting favourability left");
+    const headings = await page.$$eval("#list .measure-head", (els) => els.map((el) => el.textContent.replace(/\s+/g, " ")));
+    assert.ok(headings.some((s) => /Preferred PM/.test(s)), "the desktop header says Preferred PM");
+    assert.ok(headings.some((s) => /Two-PM preferred/.test(s)), "the desktop header includes Two-PM preferred");
+    assert.ok(headings.every((s) => !/Better PM/.test(s)), "the old Better PM heading is gone everywhere");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px: the eight-cell grid causes no document overflow`);
+    const row = { ppms: [{ alb: 42, taylor: 30, hanson: 28, unc: 0, label: "three-way" }, { alb: 47, taylor: 53, unc: 0, label: "Two-PM preferred" }] };
+    const history = { ppms: [{ s: { PM: 60, Opposition: 40 } }] };
+    const helper = vm.runInNewContext(`${definitions}\n${sorter}\n;({ lab: ppmOf(historyRow).lab, twoPmp: measureSortValue(row, 4), fav: measureSortValue(row, 5), favNet: netOf(row, "alb", "fav")?.v ?? null })`,
+      { CYCLE: "current", CYCLE_TERMS: [], F: "leaders", archiveRows: () => [row], row, historyRow: history, diffMoe: () => null });
+    assert.equal(helper.lab, null, "historical PPM does not repeat 'Preferred prime minister' under its figures");
+    assert.equal(helper.twoPmp, 47, "the 2PMP sort key is the extra PPM reading, not favourability");
+    assert.equal(helper.fav ?? null, helper.favNet, "the next sort key remains Albanese's favourability net");
+
+    await page.select("#cycle", "2022");
+    await page.waitForFunction(() => document.querySelectorAll("#list tr.poll").length > 10);
+    const pastRows = await page.$$eval("#list tr.poll", (els) => els.map((row) => [...row.querySelectorAll(":scope > td.other-cell")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { text: el.textContent.replace(/\s+/g, " ").trim(), top: r.top, left: r.left };
+    })));
+    const past = pastRows.find((cells) => cells.length === 5 && cells.every((c) => !c.text.includes("Two-PM preferred")) && cells[4].text.startsWith("Opposition fav"));
+    assert.ok(past, "a past-cycle five-figure leadership row is present");
+    assert.ok(Math.abs(past[1].top - past[0].top) <= 1, "past-cycle approvals share the PPM row");
+    assert.ok(Math.abs(past[2].top - past[0].top) <= 1, "past-cycle opposition approval shares the PPM row");
+    assert.ok(past[3].top > past[0].top, "past-cycle PM favourability moves to the second row");
+    assert.ok(past[4].top > past[0].top, "past-cycle opposition favourability is no longer stranded alone");
+    assert.ok(Math.abs(past[3].top - past[4].top) <= 1, "both past-cycle favourabilities share a row");
+    assert.ok(Math.abs(past[3].left - past[0].left) <= 1, "PM favourability remains below preferred PM");
+    assert.ok(past[4].left > past[3].left, "Opposition favourability follows PM favourability");
+    console.log(`PASS: past-cycle ${width}px — both favourabilities share the second row`);
+  }
+  assert.deepEqual(errors, [], "no page errors");
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}
+console.log("PASS: Dawn leadership phone grid, labels, sorting and historical PPM sublabel");
