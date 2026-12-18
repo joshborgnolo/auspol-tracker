@@ -38,8 +38,25 @@ try {
     await page.goto(`http://127.0.0.1:${port}/past-cycles/`, { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelectorAll("#tpp-svg .cy-line.lit").length > 0 && document.querySelectorAll("#net-svg .cy-line.lit").length > 0)
       .catch(async (error) => { console.error("Past-cycles diagnostics", errors, await page.evaluate(() => ({ sections: [...document.querySelectorAll("section[data-key]")].map((el) => ({ key: el.dataset.key, width: el.querySelector(".fig").clientWidth, height: el.querySelector(".fig").clientHeight, lines: el.querySelectorAll(".cy-line").length })), heading: document.querySelector("h2")?.textContent }))); throw error; });
-    assert.deepEqual(await page.$$eval("main > section[data-key]", (els) => els.map((el) => el.dataset.key)),
-      ["primary", "tpp", "net", "ppmm", "oppr", "oppnet"], `${width}px: 2PP follows the government primary panel`);
+    const panes = await page.$$eval("main > section[data-key]", (els) => els.map((el) => {
+      const c = getComputedStyle(el);
+      return { key: el.dataset.key, classes: el.className, wrap: el.firstElementChild.nextElementSibling.className, label: el.getAttribute("aria-labelledby"),
+        heading: el.firstElementChild.nextElementSibling.querySelector("h2")?.id, figure: el.firstElementChild.nextElementSibling.querySelector(".fig")?.id,
+        nested: el.querySelectorAll("section[data-key]").length, height: c.height, paddingTop: c.paddingTop };
+    }));
+    assert.deepEqual(panes.map((p) => p.key), ["primary", "tpp", "net", "ppmm", "oppr", "oppnet"], `${width}px: six panes sit after primary in the expected order`);
+    for (const pane of panes) {
+      assert.equal(pane.classes, "sec", `${pane.key} is its own section pane`);
+      assert.equal(pane.wrap, "wrap votes cyc", `${pane.key} uses the same pane wrapper`);
+      assert.equal(pane.label, pane.key + "-h", `${pane.key} names its own heading`);
+      assert.equal(pane.heading, pane.key + "-h", `${pane.key} keeps its own heading`);
+      assert.equal(pane.figure, pane.key + "-fig", `${pane.key} keeps its own chart`);
+      assert.equal(pane.nested, 0, `${pane.key} has no chart nested inside it`);
+    }
+    for (const prop of ["height", "paddingTop"]) {
+      const value = panes.find((p) => p.key === "net")[prop];
+      assert.ok(panes.every((p) => p[prop] === value), `${width}px: all panes share ${prop}; nested 2PP cannot add a second height`);
+    }
     assert.equal(await page.$eval("#tpp", (el) => el.querySelector(".cy-mode")), null, "the 2PP chart is in points, with no primary-share switch");
     assert.match(await page.$eval("#tpp-h", (el) => el.textContent), /two-party vote/i, "the panel carries its data-written 2PP headline");
     assert.match(await page.$eval("#tpp .src", (el) => el.textContent), /two-party model/, "the panel carries the 2PP methodology note");

@@ -619,9 +619,6 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
 </section>
 
-<section class="sec" id="net" data-sec="cycles" data-key="net" aria-labelledby="net-h">
-  <i class="snap" aria-hidden="true"></i>
-  <div class="wrap votes cyc">
 <section class="sec" id="tpp" data-sec="cycles" data-key="tpp" aria-labelledby="tpp-h">
   <i class="snap" aria-hidden="true"></i>
   <div class="wrap votes cyc">
@@ -637,6 +634,9 @@ svg .gv{font-size:11.5px;font-weight:500;stroke-width:3px}
   </div>
 </section>
 
+<section class="sec" id="net" data-sec="cycles" data-key="net" aria-labelledby="net-h">
+  <i class="snap" aria-hidden="true"></i>
+  <div class="wrap votes cyc">
     <header class="hd">
       <h2 id="net-h">Not since Gillard’s 2010 term has a prime minister been rated this low 19 months in</h2>
       <p class="dek">The prime minister’s net approval, % approving less % disapproving: the first 19 months of every term since 1969</p>
@@ -864,6 +864,7 @@ const whenAt=i=>i===0?'election day':'week '+weeksAt(i)+(monthsAt(i)?' ('+plural
 const lastRead=line=>{for(let m=END;m>=0;m--)if(line[m]!=null)return {m,v:line[m]};return null};
 const NOTES={
   primary:'Each line is one term’s estimate week by week from the primary vote model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
+  tpp:'Each line is one term’s estimate week by week from the two-party model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   oppr:'Each line is one term’s estimate week by week from the primary vote model, less the opposition’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
   net:'Each line is the model’s estimate week by week for whoever was prime minister then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the prime minister changes.',
   oppnet:'Each line is the model’s estimate week by week for whoever led the opposition then, from approval and satisfaction questions. A line starts where the questions do, and breaks where the opposition leader changes.',
@@ -1067,7 +1068,6 @@ function menuPageShortcuts(menu) {
     const badge = doc.createElement('span');
     badge.className = 'menu-page-number';
     badge.textContent = number;
-  tpp:'Each line is one term’s estimate week by week from the two-party model, less the government’s vote at the election that opened the term; past terms are moved part of the way toward the result that closed them.',
     badge.setAttribute('aria-hidden', 'true');
     a.prepend(badge);
   });
