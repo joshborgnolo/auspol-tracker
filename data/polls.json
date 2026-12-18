@@ -55141,15 +55141,16 @@
         "url": "https://www.roymorgan.com/findings/the-alp-continues-to-hold-a-commanding-lead-over-the-l-np-as-the-russia-ukraine-war-continues-and-petrol-prices-spike-alp-56-cf-l-np-44"
       },
       {
-        "date": "2022-03-16",
+        "date": "2022-03-20",
         "firm": "Essential",
-        "lnp": 36,
-        "alp": 35,
+        "lnp": 37,
+        "alp": 37,
         "grn": 9,
-        "onp": 4,
-        "oth": 9,
-        "tpp_lnp": 46,
-        "tpp_alp": 48
+        "onp": 3,
+        "oth": 6,
+        "tpp_lnp": 44,
+        "tpp_alp": 48,
+        "url": "https://www.theguardian.com/australia-news/2022/mar/22/guardian-essential-poll-voters-mark-morrison-government-down-on-flood-response"
       },
       {
         "date": "2022-03-20",
