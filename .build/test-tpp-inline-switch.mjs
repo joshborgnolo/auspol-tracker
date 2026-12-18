@@ -135,6 +135,44 @@ try {
   await page.waitForFunction(() => document.querySelector("#flow-margin-head .rival-toggle")?.dataset.r === "lnp");
   await checkPhone("lnp");
 
+  await page.click("#flow-edit");
+  await page.waitForFunction(() => !document.querySelector("#flow-pop").hidden);
+  const checkPanel = async (expected) => {
+    const s = await page.evaluate(() => {
+      const button = document.querySelector("#flow-pop-contest"), style = getComputedStyle(button), text = (el) => el.textContent.replace(/\s+/g, " ").trim();
+      const probe = document.createElement("span");
+      probe.style.color = `var(--${button.dataset.r})`; document.body.append(probe);
+      const partyColor = getComputedStyle(probe).color; probe.remove();
+      return {
+        text: text(document.querySelector(".fp-c")), name: text(button.querySelector("[data-flow-contest-name]")),
+        checked: button.getAttribute("aria-checked"), aria: button.getAttribute("aria-label"),
+        rows: [...document.querySelectorAll("#flow-rows .fp-row")].map((row) => row.dataset.k),
+        background: style.backgroundColor, radius: style.borderRadius, border: style.borderWidth,
+        font: [style.fontSize, style.fontWeight], color: style.color, partyColor,
+        dot: getComputedStyle(button, "::before").content,
+      };
+    });
+    const name = expected === "lnp" ? "the Coalition" : "One Nation";
+    assert.equal(s.text, `Labor versus ${name} ⇄`, "the custom-flow panel uses the polls table's inline contest wording");
+    assert.equal(s.name, name, "the panel switch names only the current rival");
+    assert.equal(s.checked, String(expected === "on"), "the panel switch follows the shared rival state");
+    assert.equal(s.aria, `Labor versus ${name}`, "the accessible name follows the visible contest");
+    assert.deepEqual(s.rows, expected === "lnp" ? ["grn", "on", "oth"] : ["lnp", "grn", "oth"], "the flow inputs follow the panel switch");
+    assert.equal(s.background, "rgba(0, 0, 0, 0)", "the panel switch has no pill background");
+    assert.equal(s.radius, "0px", "the panel switch has no rounded pill outline");
+    assert.equal(s.border, "0px", "the panel switch has no border");
+    assert.deepEqual(s.font, ["13.5px", "500"], "the panel switch matches the polls table's compact type");
+    assert.equal(s.dot, "none", "the panel switch has no party dot");
+    assert.equal(s.color, s.partyColor, "the panel switch takes the current party's colour");
+    await checkPhone(expected);
+  };
+  await checkPanel("lnp");
+  await page.click("#flow-pop-contest");
+  await checkPanel("on");
+  await page.click("#flow-pop-contest");
+  await checkPanel("lnp");
+  await page.click("#flow-pop-done");
+
   /* Resizing hides the phone's one switch; it never turns the desktop's two
      static figure headings into another pair of opponent controls. */
   await page.setViewport({ width: 1280, height: 900 });
