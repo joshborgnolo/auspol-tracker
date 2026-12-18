@@ -157,6 +157,7 @@ try {
     const name = expected === "lnp" ? "the Coalition" : "One Nation";
     const sources = expected === "lnp" ? "the Greens, One Nation, and others" : "the Greens, the Coalition, and others";
     assert.equal(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "hidden", "the explanatory dek is hidden without collapsing its space");
+    assert.ok(await page.evaluate(() => Math.abs(document.querySelector("#flow-pop").getBoundingClientRect().top - document.querySelector("#flow-dek").getBoundingClientRect().top) <= 1), "the popup directly covers the explanatory dek");
     assert.equal(s.text, `Share of preferences from ${sources} reaching Labor versus ${name}`, "the dynamic heading names the flow sources, recipient and opponent in full");
     assert.equal(s.labelledBy, "flow-pop-h", "that complete heading is the dialog's accessible title");
     assert.equal(s.name, name, "the panel switch names only the current rival");

@@ -121,10 +121,12 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: "domcontentloaded" });
   const previousDekBottom = await page.$eval("#flow-dek", (el) => el.getBoundingClientRect().bottom + scrollY);
+  const previousDekTop = await page.$eval("#flow-dek", (el) => el.getBoundingClientRect().top + scrollY);
   await page.click("#flow-edit");
   await page.waitForSelector("#flow-pop:not([hidden]) #flow-rows input[type=number]");
   eq(await page.evaluate(() => document.activeElement.id), "fp-lnp-grn", "opening focuses the first editable figure");
   eq(await page.$eval("#flow-dek", (el) => getComputedStyle(el).visibility), "hidden", "the explanatory dek is invisible, but its space stays reserved");
+  near(await page.$eval("#flow-pop", (el) => el.getBoundingClientRect().top + scrollY), previousDekTop, 1, "the dialog opens exactly over the explanatory sentence");
   near(await page.$eval("#flow-dek", (el) => el.getBoundingClientRect().bottom + scrollY), previousDekBottom, 0.1, "hiding the dek does not collapse the header or move the content beneath it");
   const keyboardY = await page.evaluate(() => scrollY), keyboardSnap = await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType);
   ok(["y", "y proximity"].includes(keyboardSnap), "opening preserves the desktop scroll-snap setting");
