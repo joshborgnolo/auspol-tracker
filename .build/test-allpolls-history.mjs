@@ -405,6 +405,11 @@ try {
   });
   assert.equal(mainSpacing.alignment, "right", "the main figure's left number is right-aligned against its dash");
   assert.equal(mainSpacing.gap, 0, "no space opens between the main figure and its en dash");
+  const prefixPlacement = await page.$eval("#list td.value .lab.tp-left", (el) => {
+    const prefix = el.querySelector(".pub-prefix").getBoundingClientRect(), cell = el.getBoundingClientRect();
+    return Math.abs(prefix.left - cell.left);
+  });
+  assert(prefixPlacement < 0.75, "published remains left-aligned, independently of the centred numeric pair");
   const abbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
     el.style.width = "32px";
