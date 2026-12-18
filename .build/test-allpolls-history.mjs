@@ -412,14 +412,14 @@ try {
   assert(prefixPlacement < 0.75, "published remains left-aligned, independently of the centred numeric pair");
   const abbreviation = await page.evaluate(() => {
     const el = document.querySelector("#list td.value .lab.tp-left");
-    el.style.width = "32px";
+    el.querySelector(".pub-prefix").style.marginRight = "12px";
     fitPublishedLabels();
     const shortened = { long: el.querySelector(".pub-long").hidden, short: el.querySelector(".pub-short").hidden };
-    el.style.width = "";
+    el.querySelector(".pub-prefix").style.marginRight = "";
     fitPublishedLabels();
     return { shortened, restoredLong: !el.querySelector(".pub-long").hidden };
   });
-  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published shortens to pub. on overflow and restores when it fits");
+  assert(abbreviation.shortened.long && !abbreviation.shortened.short && abbreviation.restoredLong, "published abbreviates only when its gap exceeds one space");
   for (const facet of ["direction", "leaders"]) {
     await page.$eval(`#tabs button[data-f=${facet}]`, (b) => b.click());
     await page.waitForFunction((f) => document.body.dataset.f === f, {}, facet);
